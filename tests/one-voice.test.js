@@ -1,5 +1,5 @@
 /**
- * one-voice.test.js — "one voice at a time" must mean all five pairs.
+ * one-voice.test.js — "one voice at a time" must mean all six voices.
  *
  * THE DEFECT THIS PINS
  *
@@ -32,21 +32,25 @@ import { readFileSync, readdirSync } from 'node:fs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(`${ROOT}${p}`, 'utf8');
 
-/** The five voices, and the engine that owns each. */
-const VOICES = ['player', 'verse', 'speech', 'adhkar', 'adhan'];
+/** The six voices, and the engine that owns each. */
+const VOICES = ['player', 'verse', 'speech', 'adhkar', 'adhan', 'audition'];
 
 /** What each voice must silence when it starts. */
 const MUST_DISPLACE = {
-  player: ['verse', 'speech', 'adhkar'],
-  verse: ['player', 'speech', 'adhkar'],
-  speech: ['player', 'verse', 'adhkar'],
-  adhkar: ['player', 'verse', 'speech'],
-  adhan: ['player', 'verse', 'speech', 'adhkar'],
+  player: ['verse', 'speech', 'adhkar', 'audition'],
+  verse: ['player', 'speech', 'adhkar', 'audition'],
+  speech: ['player', 'verse', 'adhkar', 'audition'],
+  adhkar: ['player', 'verse', 'speech', 'audition'],
+  adhan: ['player', 'verse', 'speech', 'adhkar', 'audition'],
+  // (v5.17.191, C21) the reciter audition is a single-shot voice like
+  // adhkar: it displaces the resumable/narration voices, and every other
+  // voice — including the adhan — displaces it.
+  audition: ['player', 'verse', 'speech', 'adhkar'],
 };
 
 const engine = read('js/app/audioEngine.js');
 
-test('the arbiter exists and names all five voices', () => {
+test('the arbiter exists and names all six voices', () => {
   assert.match(engine, /export function claimSpeaker\(/);
   for (const v of VOICES) {
     assert.match(engine, new RegExp(`'${v}'`), `VOICES should name ${v}`);
@@ -153,7 +157,7 @@ test('VOICES and the matrix cannot drift from the doc', () => {
   const declared = engine.match(/VOICES = Object\.freeze\(\[([^\]]+)\]/);
   assert.ok(declared, 'VOICES should be a frozen array');
   const names = [...declared[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
-  assert.deepEqual(names.sort(), [...VOICES].sort(), 'VOICES drifted from the five engines');
+  assert.deepEqual(names.sort(), [...VOICES].sort(), 'VOICES drifted from the six engines');
 });
 
 test('the project doc still claims the decision this implements', () => {

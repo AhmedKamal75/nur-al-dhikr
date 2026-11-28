@@ -6,7 +6,14 @@
 
 import { searchReciters } from '../../services/audioCatalog.js';
 import { rt } from '../../app/rt.js';
-import { downloadOne, startAudioPlay, toggleAudioMute, claimSpeaker } from '../audioEngine.js';
+import {
+  downloadOne,
+  startAudioPlay,
+  stopReciterAudition,
+  toggleAudioMute,
+  toggleReciterAudition,
+  claimSpeaker,
+} from '../audioEngine.js';
 import { fetchJSON } from '../net.js';
 import { MUSHAF_META_URL, QURAN_META_URL, VIEWS } from '../../core/config.js';
 import { QURAN_RECITER_IDS } from '../../core/config/quran.js';
@@ -81,13 +88,25 @@ export const clickHandlers = {
   'audio-catalog-more': () => expandCatalog(false),
   'audio-catalog-all': () => expandCatalog(true),
   'audio-select-moshaf': (ds) => {
+    // (v5.17.191, C21) choosing a voice ends its audition — the sample's
+    // whole purpose was the choice.
+    stopReciterAudition();
     store.dispatch(actions.setAudioPrefs({ moshafId: ds.id }));
+  },
+
+  // (v5.17.191, C21) audition a reciter before choosing: one fixed short
+  // sample (Surah 112 from that reciter's own server) on the shared
+  // audition element, one at a time through the one-voice arbiter.
+  'audio-audition-toggle': async (ds) => {
+    if (!ds.id) return;
+    await toggleReciterAudition(ds.id);
   },
 
   // Command-palette pick: select the voice AND land on the Audio view so
   // the choice is visible (a bare select would close the palette onto
   // whatever view was behind it with no feedback).
   'audio-pick-moshaf': (ds) => {
+    stopReciterAudition();
     if (ds.id) store.dispatch(actions.setAudioPrefs({ moshafId: ds.id }));
     go(VIEWS.AUDIO, {});
   },

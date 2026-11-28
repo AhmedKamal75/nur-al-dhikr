@@ -11,6 +11,7 @@ import {
   ensureRecitersData,
   maybeSyncVerseStatus,
   maybeSyncBatchResume,
+  stopReciterAudition,
   updateCompassLifecycle,
   syncPlayerIdleArmed,
 } from './audioEngine.js';
@@ -206,6 +207,13 @@ export function onStateChange(stateArg, action) {
     // and progress bar — the same ownership rule as the modal above.
     if (action && action.type === 'NAVIGATE' && store.getState().listenAll) {
       stopListenAll();
+      state = store.getState();
+    }
+    // (v5.17.191, C21) a reciter audition belongs to the Audio view's
+    // rows: any navigation ends it — the same ownership rule as the
+    // "Listen to all" session above.
+    if (action && action.type === 'NAVIGATE' && store.getState().audioManager?.audition) {
+      stopReciterAudition();
       state = store.getState();
     }
     // The mobile "More" drawer belongs to its view too: Back-button and

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 261 — data files: 29 — tests: 315
+- js modules: 262 — data files: 29 — tests: 316
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -28,7 +28,7 @@ job: / Shared request ownership. Resource adapters retain their own data/UI poli
 
 job: full-surah audio: reciter catalog, offline downloads (IndexedDB), and the single shared <audio> player.
 
-- exports: `yieldFullSurahPlayer` (function), `VOICES` (const), `claimSpeaker` (function), `startAudioPlay` (function), `wirePlayer` (function), `PLAYER_IDLE_MS` (const), `syncPlayerIdleArmed` (function), `resetPlayerIdleTimer` (function), `SHORTCUT_SEEK_SEC` (const), `setAudioMuted` (function), `toggleAudioMute` (function), `wireAudioShortcuts` (function), `unwireAudioShortcutsForTests` (function), `ensureRecitersData` (function), `maybeSyncVerseStatus` (function), `maybeSyncBatchResume` (function), `downloadOne` (function), `updateCompassLifecycle` (function)
+- exports: `yieldFullSurahPlayer` (function), `VOICES` (const), `claimSpeaker` (function), `AUDITION_SAMPLE_SURAH` (const), `stopReciterAudition` (function), `toggleReciterAudition` (function), `startAudioPlay` (function), `wirePlayer` (function), `PLAYER_IDLE_MS` (const), `syncPlayerIdleArmed` (function), `resetPlayerIdleTimer` (function), `SHORTCUT_SEEK_SEC` (const), `setAudioMuted` (function), `toggleAudioMute` (function), `wireAudioShortcuts` (function), `unwireAudioShortcutsForTests` (function), `ensureRecitersData` (function), `maybeSyncVerseStatus` (function), `maybeSyncBatchResume` (function), `downloadOne` (function), `updateCompassLifecycle` (function)
 - emits: —
 - handles: —
 - i18n: `audio.fallbackVoice`, `audio.playFailed`, `common.retry`
@@ -394,7 +394,7 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 - exports: `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const), `resolveRangeSave` (function)
 - emits: —
-- handles: `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-download-surah`, `audio-mute-toggle`, `audio-pick-moshaf`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `player-close`, `player-min-toggle`, `player-next`, `player-prev`, `player-rate`, `player-repeat`, `player-seek-back`, `player-seek-fwd`, `player-sleep-cycle`, `player-toggle`, `playlist-create`, `playlist-delete`, `playlist-delete-confirmed`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `playlist-save-range`, `quran-play-surah`, `verse-pack-delete`, `verse-pack-download`
+- handles: `audio-audition-toggle`, `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-download-surah`, `audio-mute-toggle`, `audio-pick-moshaf`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `player-close`, `player-min-toggle`, `player-next`, `player-prev`, `player-rate`, `player-repeat`, `player-seek-back`, `player-seek-fwd`, `player-sleep-cycle`, `player-toggle`, `playlist-create`, `playlist-delete`, `playlist-delete-confirmed`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `playlist-save-range`, `quran-play-surah`, `verse-pack-delete`, `verse-pack-download`
 - i18n: `audio.allDone`, `audio.batchCancelled`, `audio.batchDone`, `audio.batchDoneSkipped`, `audio.batchStarted`, `audio.deleted`, `audio.downloadDone`, `audio.downloadFailed`, `audio.downloading`, `audio.echoNeedsRepeat`, `audio.evictedWarning`, `audio.loopNeedsSession`, `audio.quota`, `audio.reciteStartFailed`, `audio.sleepArmed`, `audio.sleepOff`, `audio.surahUnavailable`, `audio.versePackDone`, `common.retry`, `playlist.addedRange` (+7 more)
 - routes: `VIEWS.AUDIO`
 
@@ -2114,6 +2114,16 @@ job: (no header comment)
 - i18n: —
 - routes: —
 
+### `js/services/reciterAudition.js`
+
+job: (v5.17.191, C21) audition a reciter before choosing: one fixed short sample (Surah 112 from the reciter's own server, via the catalog's surahUrl) played once, streaming-only.
+
+- exports: `playAudition` (function), `stopAudition` (function), `auditioningId` (function), `resetAuditionForTests` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
 ### `js/services/shareCard.js`
 
 job: Renders a dua / adhkar as a beautiful shareable image on a <canvas> — the feature people expect from a devotional app: send the words themselves, styled like the app, not a bare screenshot.
@@ -2337,9 +2347,9 @@ job: Ambient / kiosk display: a big-text, chrome-free nightstand view. Four disp
 job: Reciters & offline downloads: - searchable catalog of 312 mushafs (mp3quran + quranicaudio) + the user's custom reciters,
 
 - exports: `resumeBannerHTML` (function), `renderAudio` (function)
-- emits: `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `playlist-create`, `playlist-delete`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `set-setting` (+ dynamic `data-action="${...}"`)
+- emits: `audio-audition-toggle`, `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `playlist-create`, `playlist-delete`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `set-setting` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadAll`, `audio.downloadFile`, `audio.downloadMissing`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce` (+36 more)
+- i18n: `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadAll`, `audio.downloadFile`, `audio.downloadMissing`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce` (+37 more)
 - routes: —
 
 ### `js/views/ayahStudy.js`
@@ -2847,6 +2857,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `add-preset`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `add-reminder`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `ambient-mode`: emitted by `js/views/ambient.js`; handled in `js/app/handlers/items.js`
+- `audio-audition-toggle`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-batch-dismiss`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-batch-stop`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-catalog-all`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
@@ -3256,6 +3267,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ASR_FACTORS`: `js/domain/prayer.js`
 - `AUDIO_CACHE_DEFAULT_MAX_BYTES`: `js/services/audioStore.js`
 - `AUDIO_PROVIDERS_URL`: `js/core/config/quran.js`
+- `AUDITION_SAMPLE_SURAH`: `js/app/audioEngine.js`
 - `AUTO_BACKUP_DAYS`: `js/services/backup.js`
 - `AUTO_BACKUP_KEY`: `js/services/backup.js`
 - `BACKUP_ERRORS`: `js/services/backup.js`
@@ -3572,6 +3584,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `asTranslationEdition`: `js/core/config/quran.js`
 - `audioCacheUsage`: `js/services/audioStore.js`
 - `audioKey`: `js/services/audioStore.js`
+- `auditioningId`: `js/services/reciterAudition.js`
 - `autoBackupDue`: `js/services/backup.js`
 - `availableLanguages`: `js/core/i18n.js`
 - `availableSessions`: `js/domain/tajweedCourse.js`
@@ -4360,6 +4373,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `plannerPanel`: `js/views/ramadan.js`
 - `play`: `js/services/player.js`, `js/services/recitation.js`
 - `playAlert`: `js/services/prayerSound.js`
+- `playAudition`: `js/services/reciterAudition.js`
 - `playDhikrAudio`: `js/services/dhikrAudio.js`
 - `playFlipSound`: `js/app/inputs.js`
 - `playKhatmaChime`: `js/services/soundDesign.js`
@@ -4511,6 +4525,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `requestMushafNativeFullscreen`: `js/app/fullscreen.js`
 - `requestPermission`: `js/domain/compass.js`, `js/services/notifications.js`
 - `reset`: `js/services/tasbih.js`
+- `resetAuditionForTests`: `js/services/reciterAudition.js`
 - `resetAyahCardMemoForTests`: `js/views/quran.js`
 - `resetCatalogForTests`: `js/services/audioCatalog.js`
 - `resetDhikrAudioForTests`: `js/services/dhikrAudio.js`
@@ -4737,11 +4752,13 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `statsForConvention`: `js/domain/tajweedPractice.js`
 - `stop`: `js/domain/compass.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/speech.js`, `js/services/surahPlayback.js`
 - `stopAdhan`: `js/services/prayerSound.js`
+- `stopAudition`: `js/services/reciterAudition.js`
 - `stopCompass`: `js/app/compassRuntime.js`
 - `stopDhikrAudio`: `js/services/dhikrAudio.js`
 - `stopFocusWake`: `js/app/focusWakeLock.js`
 - `stopListenAll`: `js/app/listenAll.js`
 - `stopOfflineBatch`: `js/app/offlineJobs.js`
+- `stopReciterAudition`: `js/app/audioEngine.js`
 - `stopScheduler`: `js/services/notifications.js`
 - `storageAvailable`: `js/core/utils.js`
 - `store`: `js/core/state/store.js`, `js/core/state.js`
@@ -4803,6 +4820,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggle`: `js/services/player.js`
 - `toggleAudioMute`: `js/app/audioEngine.js`
 - `toggleFocusWake`: `js/app/focusWakeLock.js`
+- `toggleReciterAudition`: `js/app/audioEngine.js`
 - `topSurahsByPages`: `js/domain/statistics.js`
 - `totalInLastDays`: `js/domain/statistics.js`
 - `translationBMap`: `js/app/quranData.js`, `js/domain/translationCompare.js`
@@ -5030,6 +5048,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audiokey`: `js/services/audioStore.js`
 - `audiostore`: `js/domain/audioBatch.js`
 - `audit`: `js/app/autoFit.js`, `js/domain/localeContent.js`
+- `audition`: `js/app/audioEngine.js`, `js/services/reciterAudition.js`
+- `auditioningid`: `js/services/reciterAudition.js`
 - `authored`: `js/services/editor.js`
 - `authority`: `js/app/handlers/content.js`, `js/domain/contentLens.js`
 - `auto`: `js/app/autoFit.js`, `js/app/focusRuntime.js`, `js/services/backup.js`, `js/services/focusQueue.js`, `js/ui/toast.js`
@@ -5242,7 +5262,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `carry`: `js/domain/hadithStudy.js`
 - `carrying`: `js/views/settings.js`
 - `case`: `js/domain/grammarDrill.js`, `js/domain/wordStudy.js`, `js/services/speech.js`
-- `catalog`: `js/app/audioEngine.js`, `js/core/config/app.js`, `js/core/state/slices/audio.js`, `js/services/audioCatalog.js`, `js/services/moshafAvailability.js`, `js/ui/skeleton.js`, `js/views/audioManager.js`
+- `catalog`: `js/app/audioEngine.js`, `js/core/config/app.js`, `js/core/state/slices/audio.js`, `js/services/audioCatalog.js`, `js/services/moshafAvailability.js`, `js/services/reciterAudition.js`, `js/ui/skeleton.js`, `js/views/audioManager.js`
 - `catch`: `js/app/triggers.js`
 - `categories`: `js/domain/fasting.js`, `js/views/editor.js`
 - `category`: `js/app/listenAll.js`, `js/domain/tasbihMeaning.js`, `js/views/category.js`, `js/views/editor.js`, `js/views/focus.js`, `js/views/mood.js`
@@ -5270,6 +5290,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `chip`: `js/ui/missingData.js`
 - `choice`: `js/core/config/app.js`, `js/views/mushafBookmarks.js`, `js/views/quiz.js`
 - `choices`: `js/core/config/views.js`, `js/domain/adhkarTiming.js`, `js/domain/sleepTimer.js`, `js/domain/tajweed.js`, `js/services/surahPlayback.js`
+- `choosing`: `js/services/reciterAudition.js`
 - `chrome`: `js/core/config/nav.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/i18n.js`, `js/views/ambient.js`
 - `circle`: `js/domain/qibla.js`
 - `citation`: `js/domain/tajweedSources.js`
@@ -5836,6 +5857,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fitmushafpreview`: `js/app/autoFit.js`
 - `fitr`: `js/domain/zakat.js`, `js/views/zakat.js`
 - `five`: `js/domain/prayerLog.js`, `js/domain/sunnah.js`, `js/services/checklist.js`, `js/views/checklist.js`
+- `fixed`: `js/services/reciterAudition.js`
 - `flags`: `js/app/installPrompt.js`, `js/core/theme.js`, `js/domain/sessionFlags.js`
 - `flash`: `js/domain/celebrate.js`
 - `flashcard`: `js/app/handlers/grammar.js`
@@ -6601,7 +6623,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `onboarding`: `js/views/installRow.js`, `js/views/onboardingPanel.js`
 - `onboardingcomplete`: `js/domain/onboarding.js`
 - `onboardingpanelhtml`: `js/views/onboardingPanel.js`
-- `once`: `js/app/installPrompt.js`, `js/domain/hifz.js`, `js/domain/install.js`, `js/ui/calendarModals.js`, `js/ui/modal.js`, `js/views/playerBar.js`
+- `once`: `js/app/installPrompt.js`, `js/domain/hifz.js`, `js/domain/install.js`, `js/services/reciterAudition.js`, `js/ui/calendarModals.js`, `js/ui/modal.js`, `js/views/playerBar.js`
 - `onerror`: `js/services/surahPlayback.js`
 - `onplaybackchange`: `js/services/recitation.js`
 - `onplaybackended`: `js/services/recitation.js`
@@ -6744,8 +6766,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `platforms`: `js/services/speech.js`
 - `play`: `js/domain/playerShortcuts.js`, `js/services/player.js`, `js/services/recitation.js`, `js/views/ayahStudy.js`
 - `playalert`: `js/services/prayerSound.js`
+- `playaudition`: `js/services/reciterAudition.js`
 - `playback`: `js/core/state/slices/shell.js`, `js/domain/sleepTimer.js`, `js/services/dhikrAudio.js`
 - `playdhikraudio`: `js/services/dhikrAudio.js`
+- `played`: `js/services/reciterAudition.js`
 - `player`: `js/app/audioEngine.js`, `js/core/state/slices/audio.js`, `js/domain/audioQueue.js`, `js/domain/gestures.js`, `js/services/dhikrAudio.js`, `js/ui/recitationConsole.js`, `js/views/mushafPlayer.js`, `js/views/playerBar.js`
 - `players`: `js/domain/playerShortcuts.js`
 - `playflipsound`: `js/app/inputs.js`
@@ -6928,7 +6952,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `recitationchipshtml`: `js/ui/recitationConsole.js`
 - `recitationechohtml`: `js/ui/recitationConsole.js`
 - `recitations`: `js/core/utils.js`
-- `reciter`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/onboarding.js`, `js/services/audioCatalog.js`, `js/views/offline.js`, `js/views/onboardingPanel.js`
+- `reciter`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/onboarding.js`, `js/services/audioCatalog.js`, `js/services/reciterAudition.js`, `js/views/offline.js`, `js/views/onboardingPanel.js`
 - `recitercatalogpage`: `js/services/audioCatalog.js`
 - `reciterdisplayname`: `js/core/config/quran.js`
 - `reciters`: `js/core/config/quran.js`, `js/core/state/slices/audio.js`, `js/services/audioCatalog.js`, `js/ui/skeleton.js`, `js/views/audioManager.js`, `js/views/palette.js`
@@ -7052,6 +7076,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resetappbadgefortests`: `js/services/appBadge.js`
 - `resetaudiocontextfortests`: `js/services/audioContext.js`
 - `resetaudiostorefortests`: `js/services/audioStore.js`
+- `resetauditionfortests`: `js/services/reciterAudition.js`
 - `resetavailabilityfortests`: `js/services/moshafAvailability.js`
 - `resetayahcardmemofortests`: `js/views/quran.js`
 - `resetcatalogfortests`: `js/services/audioCatalog.js`
@@ -7186,7 +7211,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `salvage`: `js/app/inputs.js`
 - `same`: `js/domain/adhkarTiming.js`, `js/domain/ambient.js`, `js/domain/khatma.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/domain/tajweedPractice.js`, `js/services/editor.js`, `js/ui/emptyState.js`, `js/ui/recitationConsole.js`, `js/ui/viewSheet.js`, `js/views/certificate.js`, `js/views/library.js`, `js/views/qibla.js`, `js/views/ramadan.js`, `js/views/studyTray.js`
 - `samesurfaceword`: `js/domain/tajweed.js`
-- `sample`: `js/domain/roots.js`, `js/views/tajweedSettings.js`
+- `sample`: `js/app/audioEngine.js`, `js/domain/roots.js`, `js/services/reciterAudition.js`, `js/views/tajweedSettings.js`
 - `samples`: `js/services/gapTelemetry.js`
 - `sanitization`: `js/core/config/sanitize.js`
 - `sanitizeayahrecords`: `js/domain/hifz.js`
@@ -7280,7 +7305,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `separate`: `js/app/focusWakeLock.js`, `js/domain/adhkarTiming.js`, `js/domain/qibla.js`, `js/domain/sunnah.js`, `js/services/audioStore.js`
 - `separation`: `js/domain/localeContent.js`
 - `sequenced`: `js/domain/tajweedCourse.js`
-- `server`: `js/services/notifications.js`
+- `server`: `js/services/notifications.js`, `js/services/reciterAudition.js`
 - `servers`: `js/services/moshafAvailability.js`
 - `service`: `js/app/offlineJobs.js`, `js/app/triggers.js`, `js/domain/lastPosition.js`, `js/services/notifications.js`
 - `services`: `js/app/handlers/content.js`, `js/app/listenAll.js`, `js/domain/audioBatch.js`, `js/domain/hadithSearch.js`, `js/services/dhikrAudio.js`, `js/views/backupSummary.js`
@@ -7355,7 +7380,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ship`: `js/services/dhikrAudio.js`
 - `shipped`: `js/domain/hadithStudy.js`
 - `ships`: `js/services/floatingCounter.js`
-- `short`: `js/services/soundDesign.js`, `js/ui/emptyState.js`, `js/views/kids.js`, `js/views/quiz.js`
+- `short`: `js/services/reciterAudition.js`, `js/services/soundDesign.js`, `js/ui/emptyState.js`, `js/views/kids.js`, `js/views/quiz.js`
 - `shortcut`: `js/app/audioEngine.js`, `js/ui/shell.js`
 - `shortcutactionforkey`: `js/domain/playerShortcuts.js`
 - `shot`: `js/app/tickers.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/ui/readingTokens.js`
@@ -7478,11 +7503,13 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `steps`: `js/domain/onboarding.js`
 - `stop`: `js/domain/compass.js`, `js/domain/sleepTimer.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/speech.js`, `js/services/surahPlayback.js`
 - `stopadhan`: `js/services/prayerSound.js`
+- `stopaudition`: `js/services/reciterAudition.js`
 - `stopcompass`: `js/app/compassRuntime.js`
 - `stopdhikraudio`: `js/services/dhikrAudio.js`
 - `stopfocuswake`: `js/app/focusWakeLock.js`
 - `stoplistenall`: `js/app/listenAll.js`
 - `stopofflinebatch`: `js/app/offlineJobs.js`
+- `stopreciteraudition`: `js/app/audioEngine.js`
 - `stopscheduler`: `js/services/notifications.js`
 - `stor`: `js/domain/zakat.js`
 - `storage`: `js/app/tickers.js`, `js/core/config/app.js`, `js/core/schema.js`, `js/core/utils.js`, `js/domain/prayerLog.js`, `js/services/audioStore.js`, `js/services/calendarNotes.js`, `js/views/offline.js`
@@ -7491,6 +7518,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `stored`: `js/core/config/sanitize.js`
 - `streak`: `js/core/state/streak.js`, `js/domain/nudge.js`, `js/domain/statistics.js`, `js/domain/sunnah.js`
 - `streakcoaching`: `js/domain/statistics.js`
+- `streaming`: `js/services/reciterAudition.js`
 - `strict`: `js/domain/localeContent.js`
 - `strictly`: `js/app/fullscreen.js`
 - `string`: `js/domain/launchIntents.js`, `js/domain/prayerExport.js`, `js/views/khatma.js`, `js/views/mushafBookmarks.js`
@@ -7531,14 +7559,14 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `supplied`: `js/domain/garden.js`
 - `support`: `js/domain/hifz.js`
 - `supported`: `js/app/triggers.js`, `js/services/backup.js`
-- `surah`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/audioQueue.js`, `js/domain/grammarDrill.js`, `js/domain/hifz.js`, `js/domain/kids.js`, `js/domain/lastPosition.js`, `js/domain/milestones.js`, `js/domain/reminderPresets.js`, `js/domain/sleepTimer.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/moshafAvailability.js`, `js/ui/skeleton.js`, `js/views/kids.js`, `js/views/playerBar.js`, `js/views/quran.js`
+- `surah`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/audioQueue.js`, `js/domain/grammarDrill.js`, `js/domain/hifz.js`, `js/domain/kids.js`, `js/domain/lastPosition.js`, `js/domain/milestones.js`, `js/domain/reminderPresets.js`, `js/domain/sleepTimer.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/moshafAvailability.js`, `js/services/reciterAudition.js`, `js/ui/skeleton.js`, `js/views/kids.js`, `js/views/playerBar.js`, `js/views/quran.js`
 - `surahnumber`: `js/services/audioStore.js`
 - `surahpagecounts`: `js/domain/statistics.js`
 - `surahpagerange`: `js/domain/hifz.js`
 - `surahplayback`: `js/domain/audioQueue.js`
 - `surahs`: `js/domain/kids.js`, `js/services/moshafAvailability.js`, `js/views/kids.js`, `js/views/palette.js`, `js/views/quran.js`
 - `surahstartpage`: `js/services/mushaf.js`
-- `surahurl`: `js/services/audioCatalog.js`
+- `surahurl`: `js/services/audioCatalog.js`, `js/services/reciterAudition.js`
 - `surface`: `js/core/config/nav.js`, `js/core/fetch.js`, `js/core/state/reducer.js`, `js/core/state.js`, `js/domain/gestures.js`, `js/ui/emptyState.js`, `js/views/mushafPageFind.js`, `js/views/studyContext.js`
 - `surfaces`: `js/services/countUndo.js`, `js/ui/skeleton.js`, `js/views/mushafPlayer.js`
 - `surfacing`: `js/domain/adhkarTiming.js`
@@ -7640,6 +7668,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggle`: `js/services/player.js`, `js/ui/shell.js`, `js/views/category.js`, `js/views/tajweedSettings.js`
 - `toggleaudiomute`: `js/app/audioEngine.js`
 - `togglefocuswake`: `js/app/focusWakeLock.js`
+- `togglereciteraudition`: `js/app/audioEngine.js`
 - `togregorian`: `js/domain/calendar.js`
 - `tohijri`: `js/domain/calendar.js`
 - `tokens`: `js/ui/readingTokens.js`
@@ -8024,7 +8053,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/offline-persistence-131.test.js` — (no header comment) (pins: —)
 - `tests/onboarding.test.js` — first-run wizard logic (pure module, v5.17.48: three decisions — language, location-or-offset, reciter — with the other five legacy steps deferred to Settings). (pins: `../js/core/config.js`, `../js/domain/onboarding.js`)
 - `tests/onboardingWizard.test.js` — item 9 (onboarding wizard) gates, v5.17.48 (3-step wizard: language → location-or-offset → reciter): 1. ONBOARDING_STEP_SEEN records only live confirms; legacy confirms (pins: `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/onboardingPanel.js`, `../js/views/settings.js`)
-- `tests/one-voice.test.js` — "one voice at a time" must mean all five pairs. THE DEFECT THIS PINS docs/PROJECT-PICTURE.md §3 lists "One voice at a time" as a standing (pins: —)
+- `tests/one-voice.test.js` — "one voice at a time" must mean all six voices. THE DEFECT THIS PINS docs/PROJECT-PICTURE.md §3 lists "One voice at a time" as a standing (pins: —)
 - `tests/open-issues-ledger.test.js` — the ledger must not lie about itself (v5.17.23) docs/OPEN-ISSUES.md states its own totals in a header AND in a summary (pins: —)
 - `tests/orphan-actions.test.js` — Every static data-action emitted by js/views + js/ui + js/app must resolve somewhere: the click delegation table, a change/input registry entry, or the explicit allowlist (hold-gestures, overlay dism… (pins: `../js/app/events.js`)
 - `tests/overhaulP0Contract.test.js` — (no header comment) (pins: —)
@@ -8079,6 +8108,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/recitation-honesty.test.js` — two claims that audits have reported as open, repeatedly, and which are in fact shipped. Both are pinned here by EXECUTION so the report stops costing time: (pins: `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/views/playerBar.js`)
 - `tests/recitation-listeners.test.js` — B3 regression: verse-failure listeners coexist (toast wiring + verse session) instead of clobbering one slot, and a stopped session unregisters so later single-ayah failures still (pins: —)
 - `tests/reciter-catalog-page.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/audioCatalog.js`)
+- `tests/reciterAudition.test.js` — (v5.17.191, C21) audition a reciter before choosing: one small play/stop control per catalog row playing a fixed short sample (Surah 112 from that reciter's own server via the (pins: `../js/app/events.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/services/audioCatalog.js`, `../js/services/reciterAudition.js`, `../js/views/audioManager.js`)
 - `tests/recovery-gift-lists.test.js` — (no header comment) (pins: `../js/views/hadith.js`, `../js/views/home.js`)
 - `tests/referenceAr.test.js` — audit §5.4 first light (v5.2.70) gates: 1. collection matching folds diacritics + curly quotes (Ṣaḥīḥ, Aḥmad, Tirmidhī, Jami’, Qur’an) with byte-identical remainders from RAW; (pins: `../js/core/schema.js`, `../js/domain/localeContent.js`)
 - `tests/reminder-settings.test.js` — B-2: the first-class clock settings (Jumu'ah, daily verse, Zakat al-Fitr) persisted since v4.4 now fire through the scheduler. Firing is observed two ways: captured (pins: `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/services/notifications.js`)

@@ -8,6 +8,8 @@
  * each in turn).
  */
 
+import { isSafeKey } from '../../utils.js';
+
 export function reduceAudio(state, action) {
   switch (action.type) {
     case 'AUDIO_SET_PLAYER':
@@ -110,6 +112,25 @@ export function reduceAudio(state, action) {
     case 'AUDIO_CATALOG_READY':
       if (state.audioManager.catalogReady) return state;
       return { ...state, audioManager: { ...state.audioManager, catalogReady: true } };
+
+    // (v5.17.191, C21) the reciter audition: ephemeral, reducer-level
+    // sanitize (a plain safe id + a known status, or null to clear), and
+    // a no-op on an unchanged value so the engine's sync dispatches
+    // never loop a render.
+    case 'AUDIO_AUDITION_SET': {
+      const prev = state.audioManager.audition || null;
+      let next = null;
+      const a = action.audition;
+      if (a && typeof a === 'object' && !Array.isArray(a)) {
+        const id = typeof a.id === 'string' && isSafeKey(a.id) ? a.id : null;
+        const status = a.status === 'playing' || a.status === 'error' ? a.status : null;
+        if (id && status) next = { id, status };
+      }
+      if (prev === next || (prev && next && prev.id === next.id && prev.status === next.status)) {
+        return state;
+      }
+      return { ...state, audioManager: { ...state.audioManager, audition: next } };
+    }
 
     case 'AUDIO_CATALOG_EXPAND': {
       if (!Number.isFinite(Number(action.count))) return state;

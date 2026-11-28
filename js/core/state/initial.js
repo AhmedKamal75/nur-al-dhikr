@@ -255,6 +255,9 @@ export function initialState() {
       catalogReady: false,
       batchRunning: false,
       batchResume: null,
+      // (v5.17.191, C21) the reciter audition in flight — ephemeral like
+      // batchRunning: { id, status: 'playing' | 'error' } or null.
+      audition: null,
     },
     // (v5.3.0) Offline-library batch jobs. Ephemeral: progress resets on
     // reload; completion lands in settings.offline (persisted) per group.

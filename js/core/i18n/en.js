@@ -287,6 +287,10 @@ export const en = {
   'audio.batchResume': 'Interrupted download \u2014 {n} surahs left.',
   'audio.batchResumeGo': 'Resume',
   'audio.surahUnavailable': 'This surah is not available from this reciter.',
+  // (v5.17.191, C21) audition a reciter before choosing (Surah 112 sample).
+  'audio.auditionPlay': 'Hear a sample',
+  'audio.auditionStop': 'Stop the sample',
+  'audio.sampleUnavailable': 'Sample unavailable',
   'audio.verseVoices': 'Verse-by-verse voices',
   'audio.verseVoicesHint':
     'These 16 voices play ayah by ayah in the reader — from memory when downloaded below, streaming otherwise. Voice B and compare mode live under Settings \u2192 Reciter.',

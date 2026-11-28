@@ -1,3 +1,9 @@
+# v5.17.191 - Audition a reciter before choosing
+
+- Each reciter row in Reciters & Audio now has a small play/stop control that streams a fixed short sample - Surah 112 from that reciter's own server - so a voice can be heard before it is chosen. One sample plays at a time; the playing row shows its state.
+- The sample stops when another row's sample starts, when any other audio begins, when a reciter is selected, and when leaving the view. An unreachable or blocked server shows "Sample unavailable" instead of failing silently.
+- Auditioning never changes the chosen reciter, never marks downloads, and never writes history or statistics.
+
 # v5.17.190 - Install invite and reminder label polish
 
 - The install invitation now hides the moment the browser's install prompt is accepted, instead of lingering until the app-installed event lands.

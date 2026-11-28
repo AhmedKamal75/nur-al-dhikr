@@ -355,6 +355,8 @@ export const actions = {
   // (v5.3.0) offline-library batch progress (ephemeral; throttled).
   setOfflineProgress: (progress) => ({ type: 'OFFLINE_PROGRESS_SET', progress }),
   setAudioCatalogReady: () => ({ type: 'AUDIO_CATALOG_READY' }),
+  // (v5.17.191, C21) reciter audition lifecycle: { id, status } or null.
+  setAudioAudition: (audition) => ({ type: 'AUDIO_AUDITION_SET', audition }),
   setRecitingAyah: (key) => ({ type: 'RECITATION_SET_ACTIVE', key }),
   toggleChecklistItem: (item, date) => ({ type: 'CHECKLIST_TOGGLE', item, date }),
   // (v4.6.0) "Clear today's checklist" — the sheet affordance. Deletes the
