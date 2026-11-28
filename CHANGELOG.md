@@ -1,3 +1,9 @@
+# v5.17.190 - Install invite and reminder label polish
+
+- The install invitation now hides the moment the browser's install prompt is accepted, instead of lingering until the app-installed event lands.
+- In the iOS install steps sheet the Share glyph sits inline with the steps text instead of on its own line above it.
+- The adhkar reminder lead-time labels read naturally in English: "When the window opens", "15/30/60 minutes after it opens".
+
 # v5.17.189 - Install invitation on Home
 
 - A fourth Home invitation (below the adhkar grid, with the Hijri/Friday/Ramadan cards) invites a returning reader - three or more distinct active days, never a first run - to install the app. The action follows the device: the browser's own install dialog where it exists, otherwise a steps sheet per platform; the iOS sheet shows the real Share glyph and says plainly that only Safari can install.
