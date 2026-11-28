@@ -142,17 +142,21 @@ export function shouldShowInvite(id, date = new Date(), dismissedInvites = {}) {
  * (statistics owns what "active" means), so never on a first run — and
  * only while this device still has something to install: not already
  * installed, no "not now" inside its 7-day cooldown (install.js owns the
- * deferral memory), and today's calm dismissal clear. Every input is
- * injected; the view derives them from the store.
+ * deferral memory), today's calm dismissal clear, and the prompt's own
+ * outcome not already accepted (an accepted prompt means the install is
+ * underway even before appinstalled lands — the card must not linger).
+ * Every input is injected; the view derives them from the store.
  */
 export function shouldShowInstallInvite({
   activeDayCount = 0,
   platform = 'desktop',
   deferral = null,
   dismissedInvites = {},
+  installOutcome = null,
   date = new Date(),
 } = {}) {
   if (platform === 'installed') return false;
+  if (installOutcome === 'accepted') return false;
   if (!Number.isFinite(activeDayCount) || activeDayCount < INSTALL_INVITE_MIN_ACTIVE_DAYS) {
     return false;
   }

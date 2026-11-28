@@ -87,6 +87,22 @@ describe('trigger: a returning reader only, never first run', () => {
     );
   });
 
+  // (v5.17.190, planner nit on C19) an accepted prompt means the install
+  // is underway — the card must not linger until appinstalled lands.
+  test('an accepted prompt outcome hides the card immediately', () => {
+    const base = {
+      activeDayCount: 30,
+      platform: 'prompt',
+      deferral: null,
+      dismissedInvites: {},
+      date: NOW,
+    };
+    assert.equal(shouldShowInstallInvite(base), true);
+    assert.equal(shouldShowInstallInvite({ ...base, installOutcome: 'accepted' }), false);
+    assert.equal(shouldShowInstallInvite({ ...base, installOutcome: 'dismissed' }), true);
+    assert.equal(shouldShowInstallInvite({ ...base, installOutcome: null }), true);
+  });
+
   test('statistics owns "active": dhikr days and read-only days both count', () => {
     const statistics = {
       dailyHistory: {
@@ -205,6 +221,14 @@ describe('the card renders per its trigger inside homeInvitesHTML', () => {
       NOW
     );
     assert.ok(!deferred.includes('data-home-invite="install"'), 'cooldown: no card');
+
+    // (v5.17.190) an accepted prompt outcome hides the card without
+    // waiting for appinstalled.
+    const accepted = homeInvitesHTML(
+      inviteState({ install: { installed: false, promptReady: true, outcome: 'accepted' } }),
+      NOW
+    );
+    assert.ok(!accepted.includes('data-home-invite="install"'), 'accepted outcome: no card');
   });
 
   test('prompt-ready platforms get the Install label, others See how', () => {

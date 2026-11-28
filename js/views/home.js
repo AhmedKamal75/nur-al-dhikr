@@ -975,6 +975,7 @@ export function homeInvitesHTML(state, today = new Date()) {
           platform,
           deferral: state.settings.installDeferral,
           dismissedInvites: dismissed,
+          installOutcome: state.install?.outcome ?? null,
           date: today,
         })
       )

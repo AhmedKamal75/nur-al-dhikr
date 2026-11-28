@@ -1268,6 +1268,14 @@ button.home-invite__act {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/* (v5.17.190) the iOS Share glyph inside the install steps sheet sits
+   inline with the steps text; the global img/svg display:block reset
+   would otherwise drop it onto its own line above the sentence. */
+.install-sheet__steps .icon {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-inline-end: 0.25em;
+}
 
 /* Quick actions — modern horizontal cards: tinted icon tile + bold label.
    No markup change: the icon svg becomes its own tile via CSS. */
