@@ -55,6 +55,7 @@ import {
 } from '../../services/mushaf.js';
 import { closeModal, getModalGeneration, isModalOpen, openModal } from '../../ui/modal.js';
 import { showToast } from '../../ui/toast.js';
+import { escapeHTML } from '../../core/utils.js';
 import * as recitation from '../../services/recitation.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { verseAudioCandidates } from '../../services/surahPlayback.js';
@@ -585,6 +586,42 @@ export const clickHandlers = {
 
   'study-tray-close': () => {
     store.dispatch(actions.closeStudyTray());
+  },
+
+  // (v5.17.192, C23) Personal ayah notes: a small modal with the existing
+  // note (if any). Local only, never shared. Saving an empty note
+  // deletes it (same contract as hadith notes).
+  'ayah-note-open': (ds) => {
+    const st = store.getState();
+    const lang = st.settings.language;
+    const surah = Math.floor(Number(ds.surah));
+    const ayah = Math.floor(Number(ds.ayah));
+    if (!(surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286)) return;
+    const key = `${surah}:${ayah}`;
+    const cur = (st.ayahNotes || {})[key] || '';
+    openModal(
+      `
+      <form class="editor-form" data-form="ayah-note" data-key="${escapeHTML(key)}">
+        <h2 id="modal-title-ayah-note">${t('notes.modalTitle', lang)}</h2>
+        <p class="editor-form__note" dir="ltr">${escapeHTML(key)}</p>
+        <label class="field">${t('notes.field', lang)}
+          <textarea class="input" name="note" dir="auto" rows="4" maxlength="2000" placeholder="${escapeHTML(t('notes.placeholder', lang))}">${escapeHTML(cur)}</textarea>
+        </label>
+        <div class="editor-form__actions">
+          ${cur ? `<button type="button" class="btn btn--danger btn--sm" data-action="ayah-note-delete" data-key="${escapeHTML(key)}">${t('common.delete', lang)}</button>` : ''}
+          <button type="button" class="btn btn--ghost" data-action="modal-close">${t('editor.cancel', lang)}</button>
+          <button type="submit" class="btn btn--primary">${t('common.save', lang)}</button>
+        </div>
+      </form>`,
+      { labelledBy: 'modal-title-ayah-note' }
+    );
+  },
+
+  'ayah-note-delete': (ds) => {
+    if (!ds.key) return;
+    closeModal();
+    store.dispatch(actions.setAyahNote(ds.key, ''));
+    showToast(t('notes.deleted', store.getState().settings.language));
   },
 
   // Word chips inside the tray: select the word in place (the tray shows

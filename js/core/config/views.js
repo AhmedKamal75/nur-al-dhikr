@@ -46,6 +46,9 @@ export const VIEWS = Object.freeze({
   // text corpus for offline use (views/offline.js).
   OFFLINE: 'offline',
   TAJWEED_COURSE: 'tajweed-course',
+  // (v5.17.192, C23) My notes: the private per-ayah notes list
+  // (views/myNotes.js, lazy).
+  MY_NOTES: 'my-notes',
 });
 
 export const DEFAULT_VIEW = VIEWS.HOME;

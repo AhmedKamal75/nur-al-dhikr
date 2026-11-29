@@ -5163,3 +5163,41 @@ button.toggle-row:focus-visible {
 .counter-reset__phrase {
   overflow-wrap: anywhere;
 }
+
+/* (v5.17.192, C23) the My notes list. */
+.my-notes__list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.my-notes__row {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.my-notes__ref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.my-notes__open {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.my-notes__key {
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: var(--fs-sm);
+}
+.my-notes__text {
+  margin: var(--space-2) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}

@@ -103,7 +103,8 @@ describe('v5.17.84 main menu hierarchy', () => {
     const you = DOORS.find((d) => d.entry === 'CHECKLIST');
     assert.deepEqual(
       you.members.map((m) => m.route),
-      ['CHECKLIST', 'GARDEN', 'FAVORITES', 'JOURNAL', 'STATISTICS', 'CERTIFICATE']
+      // (v5.17.192, C23) +MY_NOTES: the private per-ayah notes list.
+      ['CHECKLIST', 'GARDEN', 'FAVORITES', 'JOURNAL', 'MY_NOTES', 'STATISTICS', 'CERTIFICATE']
     );
     assert.deepEqual(
       APP_MENU_ENTRIES.map((x) => x.view),

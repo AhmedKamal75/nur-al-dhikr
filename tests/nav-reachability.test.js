@@ -531,15 +531,16 @@ describe('IA-7 pin: sections with pinned member counts (extend, never weaken)', 
         HADITH: 1,
         PRAYER: 4,
         TASBIH: 2,
-        CHECKLIST: 6,
+        // (v5.17.192, C23) +MY_NOTES in the You section.
+        CHECKLIST: 7,
       },
       'a section gained or lost a member without updating the map — extend the map AND this pin together'
     );
   });
 
-  test('30 membered + 3 internal-only + kids scope = all 34 VIEWS routes', () => {
+  test('31 membered + 3 internal-only + kids scope = all 35 VIEWS routes', () => {
     const membered = DOORS.reduce((n, d) => n + d.members.length, 0);
-    assert.equal(membered, 26, `the worship/personal sections carry ${membered} members, not 26`);
+    assert.equal(membered, 27, `the worship/personal sections carry ${membered} members, not 27`);
     assert.deepEqual([...ORPHANS].sort(), ['AMBIENT', 'EDITOR', 'SEARCH']);
     assert.equal(
       membered + APP_MENU_ENTRIES.length + ORPHANS.length + 1,

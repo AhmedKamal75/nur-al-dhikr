@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 262 — data files: 29 — tests: 316
-- exhaustive dump: `docs/agent-map-full.md` (607 entries)
+- js modules: 263 — data files: 29 — tests: 317
+- exhaustive dump: `docs/agent-map-full.md` (609 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -37,6 +37,7 @@ Seven sections own the chrome. Each row is derived from `js/core/config/nav.js` 
 | 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | GARDEN (`you.growth`) → `js/views/garden.js` _(lazy)_                           | 2   | `main-menu`               |
 | 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | FAVORITES (`nav.favorites`) → `js/views/favorites.js`                           | 2   | `main-menu`               |
 | 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | JOURNAL (`journal.title`) → `js/views/journal.js` _(lazy)_                      | 2   | `main-menu`               |
+| 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | MY_NOTES (`notes.title`) → `js/views/myNotes.js` _(lazy)_                       | 2   | `main-menu`               |
 | 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | STATISTICS (`nav.statistics`) → `js/views/statistics.js` _(lazy)_               | 2   | `main-menu`               |
 | 7   | `nav.you`           | `CHECKLIST` → `#/checklist` | CERTIFICATE (`certificate.title`) → `js/views/certificate.js` _(lazy)_          | 2   | `main-menu`               |
 
@@ -77,14 +78,14 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 77      | [open](agent-map-full.md#domain)       |
 | `js/services`     | side-effect owners: audio, notifications, persistence helpers.               | 32      | [open](agent-map-full.md#services)     |
 | `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 13      | [open](agent-map-full.md#ui)           |
-| `js/views`        | pure state→HTML templates + their pure helpers.                              | 53      | [open](agent-map-full.md#views)        |
+| `js/views`        | pure state→HTML templates + their pure helpers.                              | 54      | [open](agent-map-full.md#views)        |
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
-- `data-action` values emitted anywhere: **390** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **19** of 262.
-- exported symbols: **1659**.
-- i18n keys touched by js/: **1597** of the two dictionaries.
+- `data-action` values emitted anywhere: **392** — every one resolves to a handler (see the Allowlist section of the dump).
+- files that handle at least one click/change/form action: **19** of 263.
+- exported symbols: **1661**.
+- i18n keys touched by js/: **1607** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
 

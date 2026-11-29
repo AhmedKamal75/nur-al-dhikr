@@ -167,6 +167,8 @@ export const DOORS = Object.freeze([
       Object.freeze({ route: 'GARDEN', labelKey: 'you.growth', taps: 2, via: 'main-menu' }),
       Object.freeze({ route: 'FAVORITES', labelKey: 'nav.favorites', taps: 2, via: 'main-menu' }),
       Object.freeze({ route: 'JOURNAL', labelKey: 'journal.title', taps: 2, via: 'main-menu' }),
+      // (v5.17.192, C23) the private per-ayah notes list.
+      Object.freeze({ route: 'MY_NOTES', labelKey: 'notes.title', taps: 2, via: 'main-menu' }),
       Object.freeze({ route: 'STATISTICS', labelKey: 'nav.statistics', taps: 2, via: 'main-menu' }),
       Object.freeze({
         route: 'CERTIFICATE',

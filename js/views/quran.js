@@ -354,6 +354,10 @@ function ayahCardDeps(state, number, num, meta, a) {
     state.tafsir,
     state.tafsirEditions,
     state.mushafSession?.tafsirTab ?? null,
+    // (v5.17.192, C23) this card's private note: saving/deleting it from
+    // the open tray must rebuild this card (and only this card — the
+    // scalar, not the whole map).
+    (state.ayahNotes || {})[`${number}:${a.number}`] ?? null,
   ];
 }
 

@@ -208,6 +208,8 @@ export const actions = {
   deleteProfile: (id) => ({ type: 'PROFILE_DELETE', id }),
   // Personal hadith notes — empty/blank text deletes the note.
   setHadithNote: (key, text) => ({ type: 'HADITH_NOTE_SET', key, text }),
+  // (v5.17.192, C23) Personal ayah notes — empty/blank text deletes.
+  setAyahNote: (key, text) => ({ type: 'AYAH_NOTE_SET', key, text }),
   // Hadith memorization (SRS records over "<bookId>:<n>" keys).
   markHadithMemorized: (key) => ({ type: 'HADITH_MEM_MARK', key }),
   reviewHadithMem: (key, grade) => ({ type: 'HADITH_MEM_REVIEW', key, grade }),

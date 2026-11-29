@@ -43,6 +43,10 @@ export function initialState() {
     // Personal notes on individual hadiths: { "<bookId>:<n>": text }.
     // Persisted + restore-sanitized like bookmarks (capped, key-shaped).
     hadithNotes: {},
+    // (v5.17.192, C23) Personal notes on individual ayahs:
+    // { "<surah>:<ayah>": text }. Local only, never shared; persisted +
+    // restore-sanitized like hadithNotes (capped, key-shaped).
+    ayahNotes: {},
     // Recitation queues (playlists): [{ id, name, items: [{ surah, from,
     // to }], createdAt }]. Persisted + restore-sanitized (capped counts,
     // clamped surah/ayah ints). Played in order through the verse engine.
@@ -493,6 +497,7 @@ export const PERSISTED_KEYS = [
   'favorites',
   'hadithBookmarks',
   'hadithNotes',
+  'ayahNotes',
   'hadithMemRecords',
   'byHeartRecords',
   'kidsHeard',

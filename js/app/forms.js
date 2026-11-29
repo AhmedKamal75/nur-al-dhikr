@@ -558,6 +558,18 @@ export const formHandlers = {
     showToast(t(text.trim() ? 'hadith.noteSaved' : 'hadith.noteDeleted', lang));
   },
 
+  'ayah-note': (form) => {
+    // (v5.17.192, C23) Personal ayah note save: blank text deletes
+    // (reducer contract). Local only, never shared.
+    const key = String(form.dataset.key || '');
+    const fd = new FormData(form);
+    const text = String(fd.get('note') ?? '');
+    closeModal();
+    store.dispatch(actions.setAyahNote(key, text));
+    const lang = store.getState().settings.language;
+    showToast(t(text.trim() ? 'notes.saved' : 'notes.deleted', lang));
+  },
+
   'sadaqah-entry': async (form) => {
     // (v5.2.29) sadaqah amount/note editor: amount is optional (blank or
     // garbage degrades to null in the reducer — never a throw, never a 0

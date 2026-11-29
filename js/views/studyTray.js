@@ -225,12 +225,29 @@ function studyJourneyHTML(state, lang, surah, ayah) {
  * loaded surah doc is the fallback, a skeleton the last resort — never a
  * blank panel pretending to be empty.
  */
+/**
+ * (v5.17.192, C23) The reader's own private note on this ayah, shown
+ * inside the tray when one exists. Local-only user content (never
+ * shared, never a fiqh claim): dir=auto so Arabic and English notes
+ * both read correctly.
+ */
+function noteBlock(state, lang, key) {
+  const note = (state?.ayahNotes || {})[key] || '';
+  if (!note) return '';
+  return `
+    <div class="study-tray__note">
+      <p class="study-tray__note-label">${escapeHTML(t('notes.trayLabel', lang))}</p>
+      <p class="study-tray__note-text" dir="auto">${escapeHTML(note)}</p>
+    </div>`;
+}
+
 export function buildStudyTray(state, surahNumber, ayahNumber, arabicText = null) {
   const lang = state?.settings?.language || 'en';
   const surah = Math.floor(Number(surahNumber));
   const ayah = Math.floor(Number(ayahNumber));
   if (!(surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286)) return '';
   const key = `${surah}:${ayah}`;
+  const hasNote = Boolean((state?.ayahNotes || {})[key]);
   const surahDoc = state?.quran?.surahs?.[String(surah)];
   const ayahDoc = surahDoc?.ayahs?.find((a) => String(a.number) === String(ayah));
   const arabic = arabicText || ayahDoc?.text || '';
@@ -255,9 +272,13 @@ export function buildStudyTray(state, surahNumber, ayahNumber, arabicText = null
     ${wordsBlock}
     ${buildAyahStudyExtras(state, surah, ayah, state?.mushafSession?.tafsirTab ?? null)}
     ${studyJourneyHTML(state, lang, surah, ayah)}
+    ${noteBlock(state, lang, key)}
     <div class="study-tray__foot">
       <button type="button" class="btn btn--secondary btn--sm" data-action="tafsir-open" data-surah="${surah}" data-ayah="${ayah}">
         ${icon('book', { size: 15 })} ${t('wordStudy.openTafsir', lang)}
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-action="ayah-note-open" data-surah="${surah}" data-ayah="${ayah}">
+        ${icon('edit', { size: 15 })} ${escapeHTML(t(hasNote ? 'notes.edit' : 'notes.add', lang))}
       </button>
       <button type="button" class="btn btn--ghost btn--sm" data-action="study-tray-close" data-surah="${surah}" data-ayah="${ayah}">
         ${t('study.trayClose', lang)}

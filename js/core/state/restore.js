@@ -71,6 +71,30 @@ function cleanHadithNotes(raw) {
 }
 
 /**
+ * (v5.17.192, C23) Personal ayah notes from a backup: "<surah>:<ayah>"
+ * keys with both halves in the real corpus ranges (surah 1-114, ayah
+ * 1-286), plain text values capped at 2000 chars, blank texts dropped,
+ * whole map capped at 1000 entries. Numeric keys make prototype-pollution
+ * names impossible by shape; cleanObject is defense in depth.
+ */
+function cleanAyahNotes(raw) {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const out = {};
+  for (const k of Object.keys(src)) {
+    if (Object.keys(out).length >= 1000) break;
+    const m = /^(\d{1,3}):(\d{1,3})$/.exec(String(k));
+    if (!m) continue;
+    const s = Number(m[1]);
+    const a = Number(m[2]);
+    if (!(s >= 1 && s <= 114 && a >= 1 && a <= 286)) continue;
+    const v = src[k];
+    if (typeof v !== 'string' || !v.trim()) continue;
+    out[`${s}:${a}`] = v.slice(0, 2000);
+  }
+  return cleanObject(out);
+}
+
+/**
  * Recitation queues from a backup: at most 50 lists, safe-key ids,
  * trimmed names, at most 200 range items each with surah 1–114 and
  * positive from/to ints. Anything else drops silently.
@@ -366,6 +390,9 @@ export function sanitizeRestoredPayload(payload) {
       .slice(0, 1000),
     // Personal hadith notes: same key shape, plain capped text values.
     hadithNotes: cleanHadithNotes(p.hadithNotes),
+    // (v5.17.192, C23) Personal ayah notes: "<surah>:<ayah>" keys,
+    // corpus-ranged, plain capped text values.
+    ayahNotes: cleanAyahNotes(p.ayahNotes),
     // Hadith memorization SRS records (same ladder math as hifz).
     hadithMemRecords: sanitizeMemRecords(p.hadithMemRecords, 'hadith'),
     // By-heart dhikr SRS records over library item ids.

@@ -347,6 +347,9 @@ describe('mushaf regroup: zero feature loss', () => {
     'tajweed-set-convention', // Phase B preference only, detector/palette unchanged.
     // v5.17.186 (C17): memorize toggle on the Mushaf (word-level hide slice).
     'mushaf-hifz-toggle',
+    // v5.17.192 (C23): private per-ayah note editor, opened from the study rail.
+    'ayah-note-open',
+    'ayah-note-delete',
     // v5.17.19: the tajweed course. A new data-action needs a handler AND an
     // entry here, which is why these are listed rather than discovered.
     'tajweed-course-drill',
