@@ -69,7 +69,7 @@ export function renderMyNotes(state) {
     <p class="view__subtitle">${escapeHTML(t('notes.subtitle', lang))}</p>
     ${
       rows.length
-        ? `<p class="view__meta" role="status">${escapeHTML(t('notes.count', lang, { n: rows.length }))}</p>
+        ? `<p class="view__meta" role="status">${escapeHTML(t(rows.length === 1 ? 'notes.countOne' : 'notes.count', lang, { n: rows.length }))}</p>
     <ul class="my-notes__list">
       ${rows.map((row) => noteRow(state, lang, row)).join('')}
     </ul>`

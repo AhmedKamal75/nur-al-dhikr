@@ -2599,6 +2599,7 @@ export const en = {
   'notes.title': 'My notes',
   'notes.subtitle': 'Your private reflections on ayahs — kept on this device only.',
   'notes.count': '{n} notes',
+  'notes.countOne': '1 note',
   'notes.emptyTitle': 'No notes yet',
   'notes.emptyHint':
     'Open an ayah in the Qur’an reader, open its ayah study panel, and add your first note from there.',

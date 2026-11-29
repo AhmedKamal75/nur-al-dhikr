@@ -10,8 +10,14 @@ import { reduce } from '../js/core/state/reducer.js';
 import { initialState, PERSISTED_KEYS } from '../js/core/state/initial.js';
 import { actions } from '../js/core/state/actions.js';
 import { sanitizeRestoredPayload } from '../js/core/state/restore.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import { buildStudyTray } from '../js/views/studyTray.js';
 import { renderMyNotes, myNotesRows } from '../js/views/myNotes.js';
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
 describe('AYAH_NOTE_SET', () => {
   test('sets, updates, and deletes on blank', () => {
@@ -185,6 +191,12 @@ describe('my notes list', () => {
     );
   });
 
+  test('singular count reads "1 note" / "ملاحظة واحدة"', () => {
+    assert.match(renderMyNotes(listState('en', { '1:1': 'one' })), /1 note/);
+    assert.ok(!renderMyNotes(listState('en', { '1:1': 'one' })).includes('1 notes'));
+    assert.match(renderMyNotes(listState('ar', { '1:1': 'واحدة' })), /ملاحظة واحدة/);
+  });
+
   test('renders rows with deep links, edit controls, and the count', () => {
     const html = renderMyNotes(listState('en', { '1:1': 'opening note', '2:255': 'throne verse' }));
     assert.match(html, /My notes/);
@@ -206,5 +218,37 @@ describe('my notes list', () => {
     assert.match(html, /ملاحظاتي/);
     assert.match(html, /البقرة/);
     assert.match(html, /تدبر/);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* Planner-caught regressions (v5.17.192 review)                        */
+/* ------------------------------------------------------------------ */
+
+describe('C23 review fixes', () => {
+  test('my-notes styles ride the always-loaded cards.css, never quran.css', () => {
+    // quran.css is route-lazy (PERF-02-ARCH): a cold #/my-notes open would
+    // render unstyled if the rules lived there.
+    assert.ok(
+      !read('assets/css/quran.css').includes('.my-notes__'),
+      'quran.css must not style my-notes'
+    );
+    assert.ok(
+      read('assets/css/cards.css').includes('.my-notes__row'),
+      'cards.css owns my-notes styles'
+    );
+    assert.ok(read('index.html').includes('assets/css/cards.css'), 'cards.css is always loaded');
+  });
+
+  test('the ayah card memo depends on this ayah note scalar', () => {
+    // Saving a note from the open study tray must rebuild that card, or
+    // the tray stays stale until reopened. The dep is the per-ayah scalar
+    // (never the whole map) so other cards keep their memo.
+    const src = read('js/views/quran.js');
+    const depsBody = src.slice(
+      src.indexOf('function ayahCardDeps'),
+      src.indexOf('function sameMemoDeps')
+    );
+    assert.ok(depsBody.includes('ayahNotes'), 'ayahCardDeps lost the ayahNotes dep');
   });
 });

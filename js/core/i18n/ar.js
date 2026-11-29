@@ -2479,6 +2479,7 @@ export const ar = {
   'notes.title': 'ملاحظاتي',
   'notes.subtitle': 'تأملاتك الخاصة على الآيات — تُحفظ على هذا الجهاز فقط.',
   'notes.count': '{n} ملاحظات',
+  'notes.countOne': 'ملاحظة واحدة',
   'notes.emptyTitle': 'لا ملاحظات بعد',
   'notes.emptyHint': 'افتح آية في القارئ، وافتح لوحة دراسة الآية، وأضف أول ملاحظة من هناك.',
   'notes.trayLabel': 'ملاحظتي',
