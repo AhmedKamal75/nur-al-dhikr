@@ -22,6 +22,7 @@ import * as audioStore from '../services/audioStore.js';
 import * as mediaSession from '../services/mediaSession.js';
 import * as player from '../services/player.js';
 import { stopDhikrAudio } from '../services/dhikrAudio.js';
+import { playAudition, stopAudition, auditioningId } from '../services/reciterAudition.js';
 import * as speech from '../services/speech.js';
 import { onAdhanStart } from '../services/prayerSound.js';
 import * as recitation from '../services/recitation.js';
@@ -50,7 +51,7 @@ export function yieldFullSurahPlayer() {
 /* ------------------------------------------------------------------ */
 
 /**
- * The five voices that can hold the speaker, and which engine owns each:
+ * The six voices that can hold the speaker, and which engine owns each:
  *
  *   'player'  — a full moshaf FILE (js/services/player.js), docked
  *   'verse'   — verse-by-verse AND a single-ayah tap. These share the
@@ -58,6 +59,8 @@ export function yieldFullSurahPlayer() {
  *   'speech'  — TTS narration (js/services/speech.js)
  *   'adhkar'  — a per-dhikr clip (js/services/dhikrAudio.js), single-shot
  *   'adhan'   — a prayer alert (js/services/prayerSound.js)
+ *   'audition'— a reciter sample (js/services/reciterAudition.js),
+ *               single-shot like adhkar (v5.17.191, C21)
  *
  * WHY THIS EXISTS, AND WHY IT IS ONE FUNCTION RATHER THAN SIX EDITS
  *
@@ -82,7 +85,7 @@ export function yieldFullSurahPlayer() {
  * @param {string[]} [opts.alsoKeep] voices this call is *not* displacing
  * @returns {string[]} the voices it displaced
  */
-export const VOICES = Object.freeze(['player', 'verse', 'speech', 'adhkar', 'adhan']);
+export const VOICES = Object.freeze(['player', 'verse', 'speech', 'adhkar', 'adhan', 'audition']);
 
 /** What happened to each displaced voice, for tests and for honest reporting. */
 export function claimSpeaker(voice, { alsoKeep = [] } = {}) {
@@ -107,6 +110,16 @@ export function claimSpeaker(voice, { alsoKeep = [] } = {}) {
     stopDhikrAudio();
     store.dispatch(actions.setDhikrAudioItem(null));
     displaced.push('adhkar');
+  }
+
+  // (v5.17.191, C21) the reciter audition is a single-shot voice like
+  // adhkar: any other playback ends it outright, never pauses it.
+  if (!keep.has('audition') && auditioningId() !== null) {
+    stopAudition();
+    if (store.getState().audioManager?.audition) {
+      store.dispatch(actions.setAudioAudition(null));
+    }
+    displaced.push('audition');
   }
 
   if (
@@ -137,6 +150,79 @@ export function claimSpeaker(voice, { alsoKeep = [] } = {}) {
   }
 
   return displaced;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reciter audition (v5.17.191, C21)                                    */
+/* ------------------------------------------------------------------ */
+
+/** The fixed audition sample: Surah 112 — short, and every moshaf has it. */
+export const AUDITION_SAMPLE_SURAH = 112;
+
+/**
+ * Stop any in-flight audition and clear its state. Idempotent. Used by
+ * the toggle itself, by reciter selection (choosing a voice ends its
+ * audition), and by navigation (the sample belongs to the Audio view).
+ */
+export function stopReciterAudition() {
+  stopAudition();
+  if (store.getState().audioManager?.audition) {
+    store.dispatch(actions.setAudioAudition(null));
+  }
+}
+
+/**
+ * Play/stop a reciter's fixed sample (Surah 112 from that reciter's own
+ * server) on the single audition element. One at a time: a second tap
+ * displaces the first through the one-voice arbiter. Never changes
+ * settings.reciter, never marks a download, never writes history or
+ * statistics — the only state is the ephemeral audioManager.audition.
+ * An unreachable or CORS-blocked server lands the row on the honest
+ * "sample unavailable" state.
+ */
+export async function toggleReciterAudition(moshafId, { AudioImpl } = {}) {
+  const state = store.getState();
+  const current = state.audioManager?.audition || null;
+  // Tapping the playing row's own control stops its sample.
+  if (current && current.id === moshafId && current.status === 'playing') {
+    stopReciterAudition();
+    return 'stopped';
+  }
+  // Same guarantee as startAudioPlay: the catalog is lazily loaded by the
+  // Audio view, and loadCatalog is idempotent and cached.
+  await loadCatalog();
+  const moshaf = findMoshaf(moshafId, state.settings.customReciters || []);
+  if (!moshaf) {
+    stopReciterAudition();
+    return 'missing';
+  }
+  // One voice at a time: the sample displaces whatever holds the speaker
+  // (a docked surah pauses and keeps its place; a single-shot voice ends).
+  claimSpeaker('audition');
+  store.dispatch(actions.setAudioAudition({ id: moshafId, status: 'playing' }));
+  const res = playAudition(
+    { id: moshafId, url: surahUrl(moshaf.server, AUDITION_SAMPLE_SURAH) },
+    {
+      AudioImpl,
+      onEnd: (id) => {
+        if (store.getState().audioManager?.audition?.id === id) {
+          store.dispatch(actions.setAudioAudition(null));
+        }
+      },
+      onError: () => {
+        // Unreachable, offline, CORS-blocked — the media element gives no
+        // finer distinction, and the honest label is the same for all.
+        const cur = store.getState().audioManager?.audition;
+        if (cur && cur.id === moshafId && cur.status === 'playing') {
+          store.dispatch(actions.setAudioAudition({ id: moshafId, status: 'error' }));
+        }
+      },
+    }
+  );
+  if (res === 'unsupported') {
+    store.dispatch(actions.setAudioAudition({ id: moshafId, status: 'error' }));
+  }
+  return res;
 }
 
 export async function startAudioPlay(moshafId, surah) {

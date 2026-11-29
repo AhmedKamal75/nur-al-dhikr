@@ -75,8 +75,21 @@ export function renderAudio(state) {
   const downloads = state.audioDownloads || {};
 
   const catalogPage = reciterCatalogPage(hits, selected, state.audioManager?.visibleCount);
+  const audition = state.audioManager?.audition || null;
   const renderRow = (r, pinned = false) => {
     const active = r.id === selectedId;
+    // (v5.17.191, C21) audition before choosing: one small play/stop
+    // control per row (Surah 112 from this reciter's own server). The
+    // playing row shows the stop glyph and aria-pressed; a failed sample
+    // (unreachable, offline, CORS-blocked) shows the honest unavailable
+    // chip and the control stays so a retry is one tap.
+    const auditionHere = audition && audition.id === r.id;
+    const auditionPlaying = !!(auditionHere && audition.status === 'playing');
+    const auditionBtn = `<button type="button" class="icon-btn icon-btn--sm reciter-row__audition${auditionPlaying ? ' is-playing' : ''}" data-action="audio-audition-toggle" data-id="${escapeHTML(r.id)}" aria-pressed="${auditionPlaying ? 'true' : 'false'}" aria-label="${escapeHTML(t(auditionPlaying ? 'audio.auditionStop' : 'audio.auditionPlay', lang))}">${icon(auditionPlaying ? 'stop' : 'play', { size: 14 })}</button>`;
+    const auditionError =
+      auditionHere && audition.status === 'error'
+        ? `<span class="chip chip--muted reciter-row__audition-error">${escapeHTML(t('audio.sampleUnavailable', lang))}</span>`
+        : '';
     // Riwaya renders localized in AR (unmapped Latin omitted, never leaked).
     const rewaya = lang === 'ar' ? rewayaAr(r.rewaya) : String(r.rewaya || '');
     const trans = translationLabel(r, lang);
@@ -95,6 +108,7 @@ export function renderAudio(state) {
         <span class="reciter-row__name">${pinned ? `<span class="reciter-row__selected-label">${t('audio.selectedOutside', lang)}</span>` : ''}${highlightMatch(lang === 'ar' && r.nameAr ? r.nameAr : r.nameEn, String(q).split(/\s+/))}</span><span class="reciter-row__badges">${trans ? ` <span class="chip chip--muted">${escapeHTML(trans)}</span>` : ''}${timingBadge}</span>
         ${subBits.length ? `<span class="reciter-row__sub">${escapeHTML(subBits.join(' — '))}</span>` : ''}
       </button>
+      ${auditionBtn}${auditionError}
       ${r.source === 'custom' ? `<button type="button" class="icon-btn icon-btn--sm" data-action="audio-remove-custom" data-id="${escapeHTML(r.id)}" aria-label="${t('common.delete', lang)}">${icon('trash', { size: 14 })}</button>` : ''}
     </div>`;
   };

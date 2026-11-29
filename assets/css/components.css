@@ -2328,6 +2328,24 @@ body.is-mushaf-fullscreen #playerbar:has(.player-bar--min) {
   overflow-wrap: anywhere;
 }
 
+/* (v5.17.191, C21) the per-row audition control: quiet until played,
+   then tinted so the sounding row is findable at a glance; the
+   unavailable chip wraps under long Arabic names on phones. */
+.reciter-row__audition {
+  flex-shrink: 0;
+  align-self: center;
+}
+.reciter-row__audition.is-playing {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+.reciter-row__audition-error {
+  align-self: center;
+  max-inline-size: 40%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .reciter-list {
   display: flex;
   flex-direction: column;

@@ -267,6 +267,10 @@ export const ar = {
   'audio.batchResume': 'تحميل متقطع — تبقى {n} سور.',
   'audio.batchResumeGo': 'استئناف',
   'audio.surahUnavailable': 'هذه السورة غير متوفرة لدى هذا القارئ.',
+  // (v5.17.191, C21) audition a reciter before choosing — see en.js.
+  'audio.auditionPlay': 'استمع إلى عيّنة',
+  'audio.auditionStop': 'أوقف العيّنة',
+  'audio.sampleUnavailable': 'العيّنة غير متاحة',
   'audio.verseVoices': 'أصوات التلاوة آيةً بآية',
   'audio.verseVoicesHint':
     'هذه الأصوات الستة عشر تُشغَّل آيةً بآية في القارئ — من الذاكرة عند تنزيلها أدناه، وإلا فبالبث المباشر. الصوت الثاني ووضع المقارنة في الإعدادات ← القارئ.',
