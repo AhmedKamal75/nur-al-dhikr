@@ -1,3 +1,9 @@
+# v5.17.192 - Private notes on any ayah
+
+- The ayah study panel now has an Add note control: write a private reflection on any ayah, and it appears in the panel whenever you study that ayah again.
+- A new My notes page (in the You section) lists every ayah note in order, each linking back to its ayah. Notes can be edited or deleted from the panel or the list.
+- Notes stay on this device only - they are never uploaded, shared, or synced anywhere.
+
 # v5.17.191 - Audition a reciter before choosing
 
 - Each reciter row in Reciters & Audio now has a small play/stop control that streams a fixed short sample - Surah 112 from that reciter's own server - so a voice can be heard before it is chosen. One sample plays at a time; the playing row shows its state.

@@ -2342,6 +2342,8 @@ export const ar = {
   'title.ambient': 'المنضدة',
   'title.mutashabihat': 'المتشابهات',
   'title.journal': 'اليوميات',
+  // (v5.17.192, C23) private per-ayah notes list — see en.js.
+  'title.my-notes': 'ملاحظاتي',
   'title.certificate': 'الشهادة',
   // (REORG Phase 6) document title tracks the renamed heading — see en.js.
   'title.garden': 'النمو',
@@ -2473,6 +2475,20 @@ export const ar = {
   'hadith.editNote': 'تحرير ملاحظتك',
   'hadith.noteSaved': 'حُفظت الملاحظة',
   'hadith.noteDeleted': 'حُذفت الملاحظة',
+  // (v5.17.192, C23) private per-ayah notes — local only, never shared.
+  'notes.title': 'ملاحظاتي',
+  'notes.subtitle': 'تأملاتك الخاصة على الآيات — تُحفظ على هذا الجهاز فقط.',
+  'notes.count': '{n} ملاحظات',
+  'notes.emptyTitle': 'لا ملاحظات بعد',
+  'notes.emptyHint': 'افتح آية في القارئ، وافتح لوحة دراسة الآية، وأضف أول ملاحظة من هناك.',
+  'notes.trayLabel': 'ملاحظتي',
+  'notes.add': 'إضافة ملاحظة',
+  'notes.edit': 'تحرير الملاحظة',
+  'notes.modalTitle': 'ملاحظة على هذه الآية',
+  'notes.field': 'ملاحظتي',
+  'notes.placeholder': 'تأملك أو سياقك أو تذكيرك…',
+  'notes.saved': 'حُفظت الملاحظة',
+  'notes.deleted': 'حُذفت الملاحظة',
   'hadith.memorize': 'حفظ هذا الحديث',
   'hadith.memorizeClose': 'الخروج من وضع الحفظ',
   'byheart.hint':

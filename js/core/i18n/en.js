@@ -2457,6 +2457,8 @@ export const en = {
   'title.ambient': 'Nightstand',
   'title.mutashabihat': 'Look-alike Verses',
   'title.journal': 'Journal',
+  // (v5.17.192, C23) private per-ayah notes list.
+  'title.my-notes': 'My notes',
   'title.certificate': 'Certificate',
   // (REORG Phase 6) document title tracks the renamed heading.
   'title.garden': 'Growth',
@@ -2593,6 +2595,21 @@ export const en = {
   'hadith.editNote': 'Edit your note',
   'hadith.noteSaved': 'Note saved',
   'hadith.noteDeleted': 'Note deleted',
+  // (v5.17.192, C23) private per-ayah notes — local only, never shared.
+  'notes.title': 'My notes',
+  'notes.subtitle': 'Your private reflections on ayahs — kept on this device only.',
+  'notes.count': '{n} notes',
+  'notes.emptyTitle': 'No notes yet',
+  'notes.emptyHint':
+    'Open an ayah in the Qur’an reader, open its ayah study panel, and add your first note from there.',
+  'notes.trayLabel': 'My note',
+  'notes.add': 'Add note',
+  'notes.edit': 'Edit note',
+  'notes.modalTitle': 'Note on this ayah',
+  'notes.field': 'My note',
+  'notes.placeholder': 'Your reflection, context, or reminder…',
+  'notes.saved': 'Note saved',
+  'notes.deleted': 'Note deleted',
   'hadith.memorize': 'Memorize this hadith',
   'hadith.memorizeClose': 'Exit memorize mode',
   'byheart.hint':

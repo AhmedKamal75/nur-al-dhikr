@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 262 — data files: 29 — tests: 316
+- js modules: 263 — data files: 29 — tests: 317
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -140,7 +140,7 @@ job: (empty header comment)
 
 - exports: `reminderFormHTML` (function), `manualLocationFormHTML` (function), `locationPermissionGuidanceHTML` (function), `formHandlers` (object), `handlePromptForm` (function)
 - emits: `modal-close`, `prayer-manual-location`
-- handles: `form:audio-custom-reciter`, `form:calendar-note`, `form:category`, `form:hadith-jump`, `form:hadith-note`, `form:item`, `form:khatma-plan`, `form:library`, `form:mushaf-jump-page`, `form:prayer-location`, `form:quran-range`, `form:reminder`, `form:sadaqah-entry`, `form:schedule`
+- handles: `form:audio-custom-reciter`, `form:ayah-note`, `form:calendar-note`, `form:category`, `form:hadith-jump`, `form:hadith-note`, `form:item`, `form:khatma-plan`, `form:library`, `form:mushaf-jump-page`, `form:prayer-location`, `form:quran-range`, `form:reminder`, `form:sadaqah-entry`, `form:schedule`
 - i18n: `audio.customChecking`, `audio.customNotAudio`, `calendar.untilDate`, `common.close`, `common.done`, `common.error`, `editor.cancel`, `editor.categoryNotFound`, `editor.fieldTitleEn`, `editor.save`, `editor.saved`, `editor.savedWithWarning`, `editor.validationError`, `hadith.jumpInvalid`, `hadith.jumpOutOfRange`, `khatma.needOne`, `khatma.planSaved`, `mushaf.jumpInvalid`, `playlist.created`, `prayer.chooseCityPlaceholder` (+20 more)
 - routes: `VIEWS.COLLECTION`, `VIEWS.HADITH`, `VIEWS.MUSHAF`
 
@@ -312,7 +312,7 @@ job: Treats state as read-only input and produces DOM output. Two render tiers: 
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `a11y.fileImports`, `audio.player`, `common.skipToContent`, `common.unknownRoute`, `title.home`
-- routes: `VIEWS.ABOUT`, `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.GARDEN`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
+- routes: `VIEWS.ABOUT`, `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.GARDEN`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.MY_NOTES`, `VIEWS.OFFLINE`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/app/rt.js`
 
@@ -503,9 +503,9 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 job: (no header comment)
 
 - exports: `applyTajweedColors` (function), `navigateMushafPage` (function), `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
-- emits: `tajweed-course-mode`, `word-bookmark`
-- handles: `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-tap`, `tajweed-course-mode` (change/input)
-- i18n: `card.copied`, `card.copyFailed`, `common.error`, `common.retry`, `khatma.planCleared`, `mushaf.khatmaResetDone`, `mushaf.loadFailed`, `practice.nearestAyah`, `practice.nothingHere`, `tajweed.resetDone`, `wordStudy.savedWordRemoved`, `wordStudy.soundOff`, `wordStudy.speechUnsupported`, `wordStudy.title`
+- emits: `ayah-note-delete`, `modal-close`, `tajweed-course-mode`, `word-bookmark`
+- handles: `ayah-note-delete`, `ayah-note-open`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-tap`, `tajweed-course-mode` (change/input)
+- i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `editor.cancel`, `khatma.planCleared`, `mushaf.khatmaResetDone`, `mushaf.loadFailed`, `notes.deleted`, `notes.field`, `notes.modalTitle`, `notes.placeholder`, `practice.nearestAyah`, `practice.nothingHere`, `tajweed.resetDone`, `wordStudy.savedWordRemoved`, `wordStudy.soundOff`, `wordStudy.speechUnsupported` (+1 more)
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
 ### `js/app/handlers/quranAudio.js`
@@ -2622,6 +2622,16 @@ job: Look-alike (mutashabihat) drill — a hifz practice mode for ayat that rese
 - i18n: `mutashabihat.backToQuran`, `mutashabihat.correct`, `mutashabihat.drill`, `mutashabihat.drillHint`, `mutashabihat.incorrect`, `mutashabihat.loadingCorpus`, `mutashabihat.next`, `mutashabihat.noPairs`, `mutashabihat.partial`, `mutashabihat.pickSurah`, `mutashabihat.poolAll`, `mutashabihat.poolLapsed`, `mutashabihat.sharedRunHint`, `mutashabihat.subtitle`, `mutashabihat.title`
 - routes: `VIEWS.MUSHAF`
 
+### `js/views/myNotes.js`
+
+job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader.
+
+- exports: `myNotesRows` (function), `renderMyNotes` (function)
+- emits: `ayah-note-open`, `navigate`
+- handles: —
+- i18n: `notes.count`, `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
+- routes: `VIEWS.QURAN`
+
 ### `js/views/offline.js`
 
 job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text corpus, per-group status, a storage meter, and a pointer to reciter-audio downloads (which stay per-reciter in Audio).
@@ -2650,7 +2660,7 @@ job: command palette ("search all things", Spotlight-style). One overlay to reac
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.hint`, `palette.journal`, `palette.library`, `palette.navigate`, `palette.reciter`, `palette.seeAll`, `palette.settings`, `palette.shown`, `palette.surah`, `palette.tafsir`, `search.placeholder`, `search.recent`
-- routes: `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CERTIFICATE`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUTASHABIHAT`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`
+- routes: `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CERTIFICATE`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUTASHABIHAT`, `VIEWS.MY_NOTES`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`
 
 ### `js/views/playerBar.js`
 
@@ -2767,9 +2777,9 @@ job: Shared Qur'an study context. A related study surface may be entered from an
 job: (v5.17.54, merged-plan item 7) the inline Qur'an study tray. Tapping an ayah's Study control renders the SAME study panel inline UNDER
 
 - exports: `studyTrayKey` (function), `isStudyTrayOpen` (function), `buildStudyTray` (function)
-- emits: `navigate`, `study-tray-close`, `study-tray-word`, `tafsir-open`, `word-study-from-tray` (+ dynamic `data-action="${...}"`)
+- emits: `ayah-note-open`, `navigate`, `study-tray-close`, `study-tray-word`, `tafsir-open`, `word-study-from-tray` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `study.journeyTitle`, `study.title`, `study.trayClose`, `study.trayTitle`, `study.trayTranslation`, `study.trayWords`, `wordStudy.noData`, `wordStudy.open`, `wordStudy.openTafsir`, `wordStudy.rootCount`, `wordStudy.rootNotApplicable`, `wordStudy.wordN`
+- i18n: `notes.trayLabel`, `study.journeyTitle`, `study.title`, `study.trayClose`, `study.trayTitle`, `study.trayTranslation`, `study.trayWords`, `wordStudy.noData`, `wordStudy.open`, `wordStudy.openTafsir`, `wordStudy.rootCount`, `wordStudy.rootNotApplicable`, `wordStudy.wordN`
 - routes: `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/tafsirPanel.js`
@@ -2870,6 +2880,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audio-remove-custom`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-select-moshaf`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-sleep-cycle`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
+- `ayah-note-delete`: emitted by `js/app/handlers/quran.js`; handled in `js/app/handlers/quran.js`
+- `ayah-note-open`: emitted by `js/views/myNotes.js`, `js/views/studyTray.js`; handled in `js/app/handlers/quran.js`
 - `ayah-share`: emitted by `js/views/ayahStudy.js`, `js/views/quran.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/items.js`
 - `backup-link-file`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `bookmark-delete-folder`: emitted by `js/views/mushafBookmarks.js`; handled in `js/app/handlers/zakat.js`
@@ -3022,7 +3034,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `listen-all-toggle-pause`: emitted by `js/views/category.js`; handled in `js/app/handlers/items.js`
 - `location-profile-apply`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `location-profile-save`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
-- `modal-close`: emitted by `js/app/counterReset.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quranAudio.js`, `js/ui/calendarModals.js`, `js/ui/editorDiscardGuard.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/editor.js`, `js/views/focus.js`, `js/views/home.js`, `js/views/mood.js`, `js/views/mushafBookmarks.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/editor.js`
+- `modal-close`: emitted by `js/app/counterReset.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/ui/calendarModals.js`, `js/ui/editorDiscardGuard.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/editor.js`, `js/views/focus.js`, `js/views/home.js`, `js/views/mood.js`, `js/views/mushafBookmarks.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/editor.js`
 - `modal-close-overlay`: emitted by `js/ui/modal.js`; handled in `js/app/events.js`
 - `mood-select-all`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `mood-select-cancel`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
@@ -3059,7 +3071,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mutashabihat-pool`: emitted by `js/views/mutashabihat.js`; handled in `js/app/handlers/journal.js`
 - `nav-drawer-close`: emitted by `js/app/drawer.js`, `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
 - `nav-toggle`: emitted by `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
-- `navigate`: emitted by `js/app/handlers/quranAudio.js`, `js/ui/card.js`, `js/ui/emptyState.js`, `js/ui/shell.js`, `js/ui/viewSheet.js`, `js/views/about.js`, `js/views/ambient.js`, `js/views/ayahStudy.js`, `js/views/backupSummary.js`, `js/views/calendar.js`, `js/views/category.js`, `js/views/certificate.js`, `js/views/checklist.js`, `js/views/collection.js`, `js/views/collections.js`, `js/views/favorites.js`, `js/views/focus.js`, `js/views/garden.js`, `js/views/hadith.js`, `js/views/hadithCard.js`, `js/views/home.js`, `js/views/journal.js`, `js/views/kids.js`, `js/views/library.js`, `js/views/mood.js`, `js/views/mushafReader.js`, `js/views/mutashabihat.js`, `js/views/offline.js`, `js/views/onboardingPanel.js`, `js/views/quran.js`, `js/views/ramadan.js`, `js/views/roots.js`, `js/views/search.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`, `js/views/tasbih.js`; handled in `js/app/handlers/navigation.js`
+- `navigate`: emitted by `js/app/handlers/quranAudio.js`, `js/ui/card.js`, `js/ui/emptyState.js`, `js/ui/shell.js`, `js/ui/viewSheet.js`, `js/views/about.js`, `js/views/ambient.js`, `js/views/ayahStudy.js`, `js/views/backupSummary.js`, `js/views/calendar.js`, `js/views/category.js`, `js/views/certificate.js`, `js/views/checklist.js`, `js/views/collection.js`, `js/views/collections.js`, `js/views/favorites.js`, `js/views/focus.js`, `js/views/garden.js`, `js/views/hadith.js`, `js/views/hadithCard.js`, `js/views/home.js`, `js/views/journal.js`, `js/views/kids.js`, `js/views/library.js`, `js/views/mood.js`, `js/views/mushafReader.js`, `js/views/mutashabihat.js`, `js/views/myNotes.js`, `js/views/offline.js`, `js/views/onboardingPanel.js`, `js/views/quran.js`, `js/views/ramadan.js`, `js/views/roots.js`, `js/views/search.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`, `js/views/tasbih.js`; handled in `js/app/handlers/navigation.js`
 - `nudge-dismiss`: emitted by `js/views/home.js`; handled in `js/app/handlers/worship.js`
 - `offline-clear-study`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-download-all`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
@@ -4247,6 +4259,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushafSpreadActive`: `js/services/mushaf.js`
 - `mushafSwipeTurn`: `js/domain/gestures.js`
 - `mushafUrls`: `js/domain/offline.js`
+- `myNotesRows`: `js/views/myNotes.js`
 - `narratorFor`: `js/domain/localeContent.js`
 - `navigateFocusAdjacent`: `js/app/focusRuntime.js`
 - `navigateMushafPage`: `js/app/handlers/quran.js`
@@ -4502,6 +4515,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `renderMushaf`: `js/views/mushafReader.js`
 - `renderMushafPageFindResults`: `js/views/mushafPageFind.js`
 - `renderMutashabihat`: `js/views/mutashabihat.js`
+- `renderMyNotes`: `js/views/myNotes.js`
 - `renderNav`: `js/ui/shell.js`
 - `renderOffline`: `js/views/offline.js`
 - `renderPlayerBar`: `js/views/playerBar.js`
@@ -5060,7 +5074,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `availablesessions`: `js/domain/tajweedCourse.js`
 - `averageperday`: `js/domain/statistics.js`
 - `aware`: `js/domain/lexicalProvenance.js`, `js/domain/rootAwareSearch.js`
-- `ayah`: `js/core/state/slices/quran.js`, `js/domain/mutashabihat.js`, `js/domain/playerShortcuts.js`, `js/domain/readerWindow.js`, `js/domain/tajweedPractice.js`, `js/services/mushaf.js`, `js/views/ayahStudy.js`, `js/views/search.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`
+- `ayah`: `js/core/state/slices/quran.js`, `js/domain/mutashabihat.js`, `js/domain/playerShortcuts.js`, `js/domain/readerWindow.js`, `js/domain/tajweedPractice.js`, `js/services/mushaf.js`, `js/views/ayahStudy.js`, `js/views/myNotes.js`, `js/views/search.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`
 - `ayahaudiourl`: `js/services/mushaf.js`
 - `ayahcardfilename`: `js/services/shareCard.js`
 - `ayahcardmemostats`: `js/views/quran.js`
@@ -5071,7 +5085,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahtranslit`: `js/domain/wordStudy.js`
 - `ayat`: `js/app/handlers/journal.js`, `js/views/mutashabihat.js`
 - `azkar`: `js/views/library.js`, `js/views/mushafReader.js`
-- `back`: `js/core/router.js`, `js/services/backup.js`, `js/services/speech.js`
+- `back`: `js/core/router.js`, `js/services/backup.js`, `js/services/speech.js`, `js/views/myNotes.js`
 - `backend`: `js/services/appBadge.js`, `js/services/mediaSession.js`
 - `backfilltajweedpool`: `js/domain/tajweedPractice.js`
 - `backlog`: `js/domain/qada.js`, `js/views/prayer.js`
@@ -5302,7 +5316,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clampjournalpage`: `js/views/journal.js`
 - `clamppage`: `js/services/hadith.js`, `js/services/mushaf.js`
 - `clampslidernum`: `js/app/inputs.js`
-- `classic`: `js/core/state/slices/quran.js`, `js/domain/lastPosition.js`, `js/domain/mutashabihat.js`, `js/domain/readerWindow.js`, `js/domain/translationCompare.js`
+- `classic`: `js/core/state/slices/quran.js`, `js/domain/lastPosition.js`, `js/domain/mutashabihat.js`, `js/domain/readerWindow.js`, `js/domain/translationCompare.js`, `js/views/myNotes.js`
 - `classical`: `js/domain/tajweedCourse.js`
 - `classifier`: `js/domain/tajweedPractice.js`
 - `classify`: `js/domain/tajweed.js`
@@ -5438,7 +5452,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `copied`: `js/core/icons.js`, `js/ui/toast.js`
 - `copy`: `js/domain/nudge.js`, `js/ui/recitationConsole.js`, `js/views/ayahStudy.js`, `js/views/installRow.js`
 - `core`: `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/core/config.js`, `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/reducer.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`, `js/domain/grades.js`, `js/domain/offline.js`
-- `corpus`: `js/app/offlineJobs.js`, `js/core/config/quran.js`, `js/domain/tajweedSites.js`, `js/views/offline.js`, `js/views/roots.js`
+- `corpus`: `js/app/offlineJobs.js`, `js/core/config/quran.js`, `js/domain/tajweedSites.js`, `js/views/myNotes.js`, `js/views/offline.js`, `js/views/roots.js`
 - `correction`: `js/app/compassRuntime.js`
 - `corrupt`: `js/services/audioStore.js`
 - `cors`: `js/services/audioCatalog.js`
@@ -6301,8 +6315,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `line`: `js/app/rt.js`, `js/core/icons.js`, `js/domain/nudge.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/mushafJump.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/tajweedSettings.js`, `js/views/tasbih.js`
 - `lines`: `js/domain/hadithStudy.js`, `js/views/zakat.js`
 - `linkable`: `js/views/favorites.js`
+- `linking`: `js/views/myNotes.js`
 - `links`: `js/app/hadithData.js`, `js/core/router.js`
-- `list`: `js/app/listenAll.js`, `js/domain/kids.js`, `js/domain/lexicalProvenance.js`, `js/domain/reflections.js`, `js/domain/roots.js`, `js/views/favorites.js`, `js/views/mood.js`, `js/views/quran.js`
+- `list`: `js/app/listenAll.js`, `js/domain/kids.js`, `js/domain/lexicalProvenance.js`, `js/domain/reflections.js`, `js/domain/roots.js`, `js/views/favorites.js`, `js/views/mood.js`, `js/views/myNotes.js`, `js/views/quran.js`
 - `listcompletion`: `js/domain/reflections.js`
 - `listen`: `js/app/listenAll.js`, `js/domain/sleepTimer.js`, `js/services/speech.js`
 - `listenallcurrentitemid`: `js/app/listenAll.js`
@@ -6512,6 +6527,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mutated`: `js/domain/readerWindow.js`
 - `mutation`: `js/views/tajweedCourseView.js`
 - `mute`: `js/domain/playerShortcuts.js`
+- `mynotesrows`: `js/views/myNotes.js`
 - `name`: `js/core/config/app.js`, `js/core/icons.js`, `js/domain/kids.js`, `js/domain/wmm-coefs.js`, `js/views/calendar.js`, `js/views/palette.js`
 - `named`: `js/domain/fasting.js`, `js/services/prayerSound.js`, `js/ui/editorDiscardGuard.js`
 - `names`: `js/app/quizDeck.js`, `js/ui/emptyState.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/quiz.js`, `js/views/search.js`, `js/views/statistics.js`, `js/views/tasbih.js`
@@ -6587,12 +6603,12 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `normalizespeed`: `js/services/surahPlayback.js`
 - `normalizetajweedanswermode`: `js/domain/tajweedPractice.js`
 - `north`: `js/domain/wmm.js`
-- `note`: `js/domain/homeInvitations.js`, `js/domain/reminderPresets.js`, `js/services/calendarNotes.js`, `js/ui/calendarModals.js`
+- `note`: `js/domain/homeInvitations.js`, `js/domain/reminderPresets.js`, `js/services/calendarNotes.js`, `js/ui/calendarModals.js`, `js/views/myNotes.js`
 - `notecompleted`: `js/domain/completedCards.js`
 - `notefor`: `js/domain/localeContent.js`
 - `notelongtask`: `js/services/gapTelemetry.js`
 - `notepreloadsample`: `js/services/surahPlayback.js`
-- `notes`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`
+- `notes`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`, `js/views/myNotes.js`
 - `notesfordate`: `js/services/calendarNotes.js`
 - `notfound`: `js/ui/missingData.js`
 - `notfoundstatehtml`: `js/ui/emptyState.js`
@@ -6654,7 +6670,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `operation`: `js/core/storage.js`
 - `optional`: `js/services/soundDesign.js`, `js/services/speech.js`
 - `orchestration`: `js/domain/audioBatch.js`, `js/services/hadith.js`
-- `order`: `js/app/listenAll.js`, `js/domain/gestures.js`, `js/domain/homePanels.js`, `js/domain/onboarding.js`, `js/domain/prayer.js`, `js/domain/prayerExport.js`, `js/domain/quickTiles.js`, `js/services/alertTriggers.js`
+- `order`: `js/app/listenAll.js`, `js/domain/gestures.js`, `js/domain/homePanels.js`, `js/domain/onboarding.js`, `js/domain/prayer.js`, `js/domain/prayerExport.js`, `js/domain/quickTiles.js`, `js/services/alertTriggers.js`, `js/views/myNotes.js`
 - `origin`: `js/views/studyContext.js`
 - `ornamenttokenkind`: `js/domain/tajweed.js`
 - `otherwise`: `js/app/triggers.js`
@@ -6845,7 +6861,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `printable`: `js/app/handlers/journal.js`, `js/views/certificate.js`
 - `printed`: `js/views/mushafReader.js`
 - `privacy`: `js/domain/duaJournal.js`, `js/views/about.js`
-- `private`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/checklist.js`, `js/views/journal.js`
+- `private`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/myNotes.js`
 - `probe`: `js/app/tickers.js`
 - `processdocument`: `js/core/schema.js`
 - `produces`: `js/app/renderer.js`
@@ -6897,7 +6913,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `quranindexsize`: `js/domain/quranSearch.js`
 - `quranurls`: `js/domain/offline.js`
 - `race`: `js/app/focusRuntime.js`
-- `rail`: `js/core/config/nav.js`, `js/ui/shell.js`
+- `rail`: `js/core/config/nav.js`, `js/ui/shell.js`, `js/views/myNotes.js`
 - `raise`: `js/domain/lexicalProvenance.js`
 - `ramadan`: `js/app/tickers.js`, `js/domain/adhkarTiming.js`, `js/domain/fasting.js`, `js/domain/homeInvitations.js`, `js/domain/ramadan.js`, `js/domain/ramadanPlanner.js`, `js/views/ramadan.js`
 - `ramadanalerttimes`: `js/domain/ramadan.js`
@@ -6929,7 +6945,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reacts`: `js/core/theme.js`
 - `read`: `js/app/renderer.js`, `js/domain/milestones.js`, `js/domain/statistics.js`, `js/domain/tasbihMeaning.js`, `js/services/editor.js`, `js/services/moodSelection.js`, `js/views/favorites.js`
 - `readautosnapshot`: `js/services/backup.js`
-- `reader`: `js/core/state/slices/hadith.js`, `js/core/state/slices/quran.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/timezone.js`, `js/domain/translationCompare.js`, `js/services/floatingCounter.js`, `js/services/mushaf.js`, `js/ui/recitationConsole.js`, `js/views/hadith.js`, `js/views/quran.js`
+- `reader`: `js/core/state/slices/hadith.js`, `js/core/state/slices/quran.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/timezone.js`, `js/domain/translationCompare.js`, `js/services/floatingCounter.js`, `js/services/mushaf.js`, `js/ui/recitationConsole.js`, `js/views/hadith.js`, `js/views/myNotes.js`, `js/views/quran.js`
 - `readers`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/ui/toast.js`
 - `readerwindow`: `js/domain/readerWindow.js`
 - `readfileastext`: `js/services/backup.js`
@@ -7038,6 +7054,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rendermushaf`: `js/views/mushafReader.js`
 - `rendermushafpagefindresults`: `js/views/mushafPageFind.js`
 - `rendermutashabihat`: `js/views/mutashabihat.js`
+- `rendermynotes`: `js/views/myNotes.js`
 - `rendernav`: `js/ui/shell.js`
 - `renderoffline`: `js/views/offline.js`
 - `renderplayerbar`: `js/views/playerBar.js`
@@ -7530,7 +7547,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `stripposition`: `js/domain/prayerTimeline.js`
 - `stripquranannotations`: `js/core/utils.js`, `js/domain/quranSearch.js`
 - `structuralkey`: `js/app/renderer.js`
-- `study`: `js/core/config/quran.js`, `js/core/state/slices/quran.js`, `js/views/ayahStudy.js`, `js/views/studyContext.js`, `js/views/studyTray.js`
+- `study`: `js/core/config/quran.js`, `js/core/state/slices/quran.js`, `js/views/ayahStudy.js`, `js/views/myNotes.js`, `js/views/studyContext.js`, `js/views/studyTray.js`
 - `studycontexthtml`: `js/views/studyContext.js`
 - `studycontextof`: `js/views/studyContext.js`
 - `studycontextparams`: `js/views/studyContext.js`
@@ -7870,6 +7887,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `writebackuptohandle`: `js/services/backup.js`
 - `writes`: `js/domain/compass.js`, `js/domain/statistics.js`
 - `writescrolltop`: `js/app/renderer.js`
+- `written`: `js/views/myNotes.js`
 - `wrong`: `js/domain/quiz.js`
 - `year`: `js/domain/review.js`
 - `yearly`: `js/ui/calendarModals.js`
@@ -7918,6 +7936,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/audit-fixes-5.2.77.test.js` — regression pins for the 360° audit wave. Pure reducer/sanitizer/selector checks only (no DOM, no network). (pins: `../js/app/renderer.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/audit-p0-52186.test.js` — Agent-3 (v5.2.86) P0 regression pins, unified in v5.4.0 with the v5.3.0 audit's richer implementations: P0-1: the word-study popup renders four labeled study blocks (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`, `../js/views/tafsirPanel.js`)
 - `tests/auditFixes.test.js` — regression pins for the independent audit round (scheduler guard, journal dates, stats, restore clamps, scroll keys, collection counts). Each test names the defect it guards. (pins: `../js/app/renderer.js`, `../js/core/state/restore.js`, `../js/domain/duaJournal.js`, `../js/domain/statistics.js`, `../js/domain/zakat.js`, `../js/services/notifications.js`, `../js/views/collections.js`)
+- `tests/ayahNotes.test.js` — (v5.17.192, C23) private per-ayah notes: the reducer contract (corpus-ranged keys, blank-deletes, caps), the restore sanitizer boundary, the study-rail affordance, and the My notes list. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`, `../js/views/studyTray.js`)
 - `tests/backlog-consistency.test.js` — the backlog must be true (v5.17.24) The owner asked for the goals, the backlog and the open issues to be durable artefacts rather than something living in one agent's memory. That (pins: —)
 - `tests/backup-summary.test.js` — merged-plan item 12 (v5.17.59): the ONE unified offline+backup summary card. The Offline view and the Settings data section render the same builder (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/backup.js`, `../js/views/backupSummary.js`, `../js/views/offline.js`, `../js/views/settings.js`)
 - `tests/backupAuto.test.js` — item 10 (backup) gates: 1. autoBackupDue fires for returning users past the interval only; backupStale flags never/old manual exports; (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/backup.js`, `../js/views/settings.js`)

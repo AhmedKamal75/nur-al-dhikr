@@ -4366,6 +4366,62 @@ body.has-player .reader-immersive-echo {
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* (v5.17.192, C23) the reader's private note inside the tray. */
+.study-tray__note {
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+.study-tray__note-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  opacity: 0.75;
+}
+.study-tray__note-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+/* (v5.17.192, C23) the My notes list. */
+.my-notes__list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.my-notes__row {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.my-notes__ref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.my-notes__open {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.my-notes__key {
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: var(--fs-sm);
+}
+.my-notes__text {
+  margin: var(--space-2) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
 .study-tray__word-actions {
   display: flex;
   justify-content: flex-start;

@@ -52,6 +52,7 @@ const NAV_TARGETS = [
   { view: VIEWS.ROOTS, icon: 'list', label: 'title.roots' },
   { view: VIEWS.MUTASHABIHAT, icon: 'copy', label: 'title.mutashabihat' },
   { view: VIEWS.JOURNAL, icon: 'book', label: 'title.journal' },
+  { view: VIEWS.MY_NOTES, icon: 'edit', label: 'title.my-notes' },
   { view: VIEWS.CERTIFICATE, icon: 'shield', label: 'title.certificate' },
   { view: VIEWS.AMBIENT, icon: 'rayah', label: 'title.ambient' },
   { view: VIEWS.EDITOR, icon: 'edit', label: 'title.editor' },

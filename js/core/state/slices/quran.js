@@ -88,6 +88,32 @@ export function reduceQuran(state, action) {
       return { ...state, quranBookmark: { surah, ts: Date.now() } };
     }
 
+    // (v5.17.192, C23) Personal ayah notes: { "<surah>:<ayah>": text },
+    // local only, never shared. Keys must carry both halves inside the
+    // real corpus ranges (the numeric shape makes prototype-polluting
+    // keys impossible); text capped at 2000 chars; blank text deletes;
+    // the map caps at 1000 entries so a hostile dispatch cannot bloat
+    // the persisted blob. Same contract as HADITH_NOTE_SET.
+    case 'AYAH_NOTE_SET': {
+      const key = typeof action.key === 'string' ? action.key : '';
+      const m = /^(\d{1,3}):(\d{1,3})$/.exec(key);
+      const s = m ? Number(m[1]) : 0;
+      const a = m ? Number(m[2]) : 0;
+      if (!(s >= 1 && s <= 114 && a >= 1 && a <= 286)) return state;
+      const canonical = `${s}:${a}`;
+      const text = typeof action.text === 'string' ? action.text.slice(0, 2000) : '';
+      const notes = { ...(state.ayahNotes || {}) };
+      if (!text.trim()) {
+        if (!(canonical in notes)) return state;
+        delete notes[canonical];
+        return { ...state, ayahNotes: notes };
+      }
+      if (!(canonical in notes) && Object.keys(notes).length >= 1000) return state;
+      if (notes[canonical] === text) return state;
+      notes[canonical] = text;
+      return { ...state, ayahNotes: notes };
+    }
+
     case 'MUSHAF_META_LOADED':
       return { ...state, mushaf: { ...state.mushaf, meta: action.meta } };
 
