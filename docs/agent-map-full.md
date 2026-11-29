@@ -2629,7 +2629,7 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 - exports: `myNotesRows` (function), `renderMyNotes` (function)
 - emits: `ayah-note-open`, `navigate`
 - handles: —
-- i18n: `notes.count`, `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
+- i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
 - routes: `VIEWS.QURAN`
 
 ### `js/views/offline.js`
