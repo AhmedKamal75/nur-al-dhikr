@@ -1,3 +1,8 @@
+# v5.17.195 - Export my writing, names fixed
+
+- Export my writing now shows real surah and hadith book names even when you start it straight from Settings, for example "Al-Baqarah 2:255". If the names cannot be loaded, the file still exports and reads "Surah 2, ayah 255".
+- Journal duas and reflections in the file now run oldest first, the same order as your notes.
+
 # v5.17.194 - Export my writing
 
 - New "Export my writing": one plain-text file of everything you wrote yourself. Journal duas (with the answered mark), weekly reflections, your notes on ayahs (by surah and ayah number), your notes on hadiths (by book and number) and your calendar notes (with their dates).

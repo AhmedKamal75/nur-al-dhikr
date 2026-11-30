@@ -51,7 +51,9 @@ test("Settings > Data downloads one text file of the person's own words", async 
     'my ayah words',
     'my hadith words',
     'my calendar words',
-    '2:255',
+    // Straight from Settings the name metadata is not loaded yet; the export loads it first.
+    'Al-Baqarah 2:255',
+    'Forty Hadith of an-Nawawi',
   ]) {
     expect(body).toContain(s);
   }
