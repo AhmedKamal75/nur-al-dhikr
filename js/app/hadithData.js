@@ -132,7 +132,18 @@ export async function ensureHadithIndex() {
   if (store.getState().hadith.index) return true;
   if (rt.hadithIndexFetch) return rt.hadithIndexFetch;
   rt.hadithIndexStarted = true;
-  const flight = (async () => {
+  // (v5.17.197, C26d) Publish the in-flight promise BEFORE invoking the
+  // loader. The loader's first synchronous steps can notify the store, which
+  // re-enters this function through stateSub; with the promise assigned only
+  // after the async body had started, every re-entry saw "nothing in flight"
+  // and issued its own GET (3 identical index requests on one page load).
+  // Same ownership rule as createAsyncResource.
+  let settle;
+  const flight = new Promise((resolve) => {
+    settle = resolve;
+  });
+  rt.hadithIndexFetch = flight;
+  const load = async () => {
     try {
       const raw = await fetchJSON(HADITH_INDEX_URL);
       const index = validateHadithIndex(raw);
@@ -146,8 +157,8 @@ export async function ensureHadithIndex() {
       rt.hadithIndexStarted = false;
       return false;
     }
-  })();
-  rt.hadithIndexFetch = flight;
+  };
+  load().then(settle, () => settle(false));
   try {
     return await flight;
   } finally {

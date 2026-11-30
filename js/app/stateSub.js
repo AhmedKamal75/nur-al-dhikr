@@ -170,8 +170,13 @@ export function resetStaleFetchGuards(state) {
   // the qur'an full-text search corpus (rt latch + domain index + ready
   // flag — a stale "ready" with an empty corpus bricks search).
   if (!state.hadith.index) {
-    rt.hadithIndexStarted = false;
-    rt.hadithIndexFetch = null;
+    // (v5.17.197, C26d) This block runs on EVERY store notification while the
+    // index is absent, including the ones fired mid-fetch. Nulling the
+    // in-flight promise here made each notification start another GET (3-4
+    // identical index requests per page load). A fetch that is actually in
+    // flight owns itself and clears its own handle when it settles, so only
+    // a stale latch (no fetch running) is reset.
+    if (!rt.hadithIndexFetch) rt.hadithIndexStarted = false;
     rt.hadithDailyStarted = null;
     rt.hadithSearchFlight = null;
     rt.lastHadithSearchDocs = '';

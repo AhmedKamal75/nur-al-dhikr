@@ -1,3 +1,7 @@
+## v5.17.197 - Fewer duplicate downloads
+
+- The Ahadeeth library no longer downloads its book index several times on one page load. It is fetched once and shared, which saves data and speeds up the first open.
+
 ## v5.17.196 - Export my writing, smoother
 
 - Export my writing now warms up the surah and book names while Settings or the journal is open, so the download starts the moment you tap (this also keeps Safari happy, which only allows a download straight after a tap).
