@@ -342,7 +342,7 @@ job: (no header comment)
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.AUDIO`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.AUDIO`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/app/tafsirSearch.js`
 
@@ -455,7 +455,7 @@ job: Feature-scoped controller module for the private journal (duas + weekly ref
 - exports: `clickHandlers` (object)
 - emits: —
 - handles: `certificate-print`, `dua-edit-save`, `dua-remove`, `dua-save`, `dua-toggle-answered`, `export-writing`, `journal-edit-cancel`, `journal-edit-open`, `journal-export`, `journal-page`, `mutashabihat-next`, `mutashabihat-pick`, `mutashabihat-pool`, `reflection-edit-save`, `reflection-remove`, `reflection-save`
-- i18n: `journal.duaEmptyInput`, `journal.duaSaved`, `journal.reflectionEmptyInput`, `journal.reflectionSaved`, `writing.exportEmpty`
+- i18n: `journal.duaEmptyInput`, `journal.duaSaved`, `journal.reflectionEmptyInput`, `journal.reflectionSaved`, `writing.exportEmpty`, `writing.exportFailed`
 - routes: `VIEWS.JOURNAL`
 
 ### `js/app/handlers/location.js`

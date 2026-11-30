@@ -86,3 +86,19 @@ test('nothing written: says so, downloads nothing', async ({ page }) => {
   ).toBeVisible();
   expect(downloaded).toBe(false);
 });
+
+test('names are warmed while Settings renders, before any click', async ({ page }) => {
+  await seed(page, WRITING);
+  await openData(page);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const { store } = await import('/js/core/state.js');
+          const st = store.getState();
+          return Boolean(st.quran.meta) && Boolean(st.hadith.index);
+        }),
+      { timeout: 20000 }
+    )
+    .toBe(true);
+});

@@ -130,6 +130,40 @@ test('the download loads the surah and book metadata before building', () => {
   assert.match(fn, /allSettled/, 'a failed load never blocks the export');
 });
 
+test('an entry with no date omits the date line instead of "[]"', () => {
+  const st = initialState();
+  st.duaJournal = [
+    { id: 'a', text: 'undated dua', answered: false },
+    { id: 'b', text: 'undated answered dua', answered: true },
+  ];
+  st.reflections = [{ id: 'r', text: 'undated reflection' }];
+  const { text } = buildWritingExport(st, 'en');
+  assert.ok(!text.includes('[]'), 'no empty brackets');
+  assert.ok(text.includes('undated dua') && text.includes('undated reflection'));
+  assert.ok(text.includes('\u2713\nundated answered dua'), 'answered mark kept');
+});
+
+test('click handlers catch the async export; names are warmed when Settings/Journal render', () => {
+  const h = read('js/app/handlers/journal.js');
+  assert.match(h, /downloadWritingExport\(\)\.catch\(/);
+  assert.ok(h.includes("'writing.exportFailed'"));
+  assert.ok(
+    !/'(journal-export|export-writing)': \(\) => \{\s*downloadWritingExport\(\);/.test(h),
+    'no bare floating promise'
+  );
+  const sub = read('js/app/stateSub.js');
+  const at = sub.indexOf('(v5.17.196, C26c)');
+  assert.ok(at > 0);
+  const block = sub.slice(at, at + 900);
+  assert.ok(block.includes('VIEWS.SETTINGS') && block.includes('VIEWS.JOURNAL'));
+  assert.ok(block.includes('ensureQuranMeta()') && block.includes('ensureHadithIndex()'));
+  assert.ok(
+    block.includes('indexFailed') && block.includes("loadErrors?.['quran-meta']"),
+    'no retry loop on failure'
+  );
+  assert.ok(EN['writing.exportFailed'] && AR['writing.exportFailed']);
+});
+
 test('malformed keys never reach the file', () => {
   const { text } = buildWritingExport(full(), 'en');
   assert.ok(!text.includes('bad'));
@@ -184,8 +218,8 @@ test("only the person's own words: the module never touches corpus text, network
 
 test('wiring: journal link and Settings > Data share one download; backup untouched', () => {
   const h = read('js/app/handlers/journal.js');
-  assert.match(h, /'journal-export': \(\) => \{\s*downloadWritingExport\(\)/);
-  assert.match(h, /'export-writing': \(\) => \{\s*downloadWritingExport\(\)/);
+  assert.match(h, /'journal-export': \(\) => \{\s*runWritingExport\(\)/);
+  assert.match(h, /'export-writing': \(\) => \{\s*runWritingExport\(\)/);
   assert.ok(
     !/\bfetch\(/.test(
       h.slice(
