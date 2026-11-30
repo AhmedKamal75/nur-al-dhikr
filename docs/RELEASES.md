@@ -1,3 +1,10 @@
+## v5.17.193 - Listen says what it is doing
+
+- Listen now tells you when it reads the transliteration instead of the Arabic, because this device has no Arabic voice. The switch to Latin letters is no longer silent.
+- New Settings > Spoken voice: choose which installed Arabic voice Listen uses and how fast it reads (0.75x, 0.85x, 1x, 1.15x), with a preview you can hear.
+- The chosen voice is checked against the device's own voice list every time it is used, so a voice that was uninstalled falls back to another Arabic voice instead of going silent. When there is no Arabic voice at all, Settings says so plainly.
+- Recorded recitation is untouched: this only covers the Listen button's text-to-speech.
+
 ## v5.17.192 - Private notes on any ayah
 
 - The ayah study panel now has an Add note control: write a private reflection on any ayah, and it appears in the panel whenever you study that ayah again.

@@ -21,6 +21,8 @@ import {
   TASBIH_MILESTONES,
   APP_VERSION,
   VIEWS,
+  SPEECH_RATES,
+  DEFAULT_SPEECH_RATE,
 } from '../core/config.js';
 import { formatBytes, dryRunVerdict } from '../services/dataHealth.js';
 import { filePickerSupported } from '../services/backup.js';
@@ -31,6 +33,7 @@ import { splitEditions } from '../domain/wordStudy.js';
 import { HOME_PANEL_IDS, resolveHomePanels } from '../domain/homePanels.js';
 import { QUICK_TILE_DEFS, resolveQuickTiles } from '../domain/quickTiles.js';
 import { DAILY_THEMES } from '../domain/dailyAyah.js';
+import * as speech from '../services/speech.js';
 import { installRowHTML } from './installRow.js';
 import { backupSummaryHTML } from './backupSummary.js';
 
@@ -296,6 +299,7 @@ export const SETTINGS_SECTIONS = [
     hint: 'settings.compareHint',
   },
   { id: 'settings-sec-feedback', title: 'settings.feedback', hint: 'settings.feedbackHint' },
+  { id: 'settings-sec-voice', title: 'settings.spokenVoice', hint: 'settings.spokenVoiceHint' },
   { id: 'settings-sec-notifications', title: 'settings.notifications' },
   { id: 'settings-sec-accessibility', title: 'settings.accessibility' },
   { id: 'settings-sec-profiles', title: 'settings.profiles', hint: 'settings.profilesHint' },
@@ -335,6 +339,7 @@ export const SETTINGS_GROUPS = [
       'settings-sec-translation',
       'settings-sec-compare',
       'settings-sec-feedback',
+      'settings-sec-voice',
     ],
   },
   {
@@ -396,6 +401,46 @@ export function matchSettingsSection(sec, query) {
     .split(' ')
     .filter(Boolean)
     .every((term) => hay.includes(term));
+}
+
+/**
+ * (v5.17.193, C25) The Listen voice & speed row — ONE row in Settings that
+ * opens the picker sheet. Its value is honest about the device: the chosen
+ * voice's own name, "Automatic", "No Arabic voice installed", or "checking"
+ * while the platform's async voice list is still on its way (B60 — the list
+ * is usually a beat behind boot, and calling that "no Arabic voice" was the
+ * bug this row exists to avoid).
+ */
+function spokenVoiceRow(state, lang) {
+  // Never reads the live voice list here: a render must not depend on a
+  // platform API (and a Node render has no window). Boot dispatches the
+  // snapshot; before that lands the row honestly says it is checking.
+  const st = state.speechVoices || { supported: true, ready: false, all: 0, arabic: 0 };
+  const p = state.settings || {};
+  const rate = SPEECH_RATES.includes(Number(p.voiceRate))
+    ? Number(p.voiceRate)
+    : DEFAULT_SPEECH_RATE;
+  const savedUri = typeof p.voiceURI === 'string' ? p.voiceURI : '';
+  let value = t('settings.voiceRowChecking', lang);
+  if (st.supported === false) {
+    // No speech synthesis in this browser: neither "checking" nor "install a
+    // voice" is true, so the row says the honest thing.
+    value = t('hadith.speechUnsupported', lang);
+  } else if (st.ready) {
+    if (!st.arabic) {
+      value = t('settings.voiceRowNone', lang);
+    } else {
+      const hit = savedUri ? speech.arabicVoiceList().find((v) => v.voiceURI === savedUri) : null;
+      value = hit ? hit.name : t('settings.voiceRowAuto', lang);
+    }
+  }
+  return `
+  <button type="button" class="reciter-row settings-voice-row" data-action="speech-voice-open" aria-haspopup="dialog">
+    <span class="reciter-row__name">${escapeHTML(value)}<span class="reciter-row__meta"> — ${escapeHTML(
+      `${rate}\u00d7`
+    )}</span></span>
+    ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 16 })}
+  </button>`;
 }
 
 export function renderSettings(state, flags = {}) {
@@ -673,6 +718,11 @@ export function renderSettings(state, flags = {}) {
           )
           .join('')}
       </div>
+    </details>
+
+    <details data-open-controlled class="panel settings-acc" id="settings-sec-voice"${filterQ ? (hideSettings.has('settings-sec-voice') ? ' hidden' : ' open') : openId === 'settings-sec-voice' ? ' open' : ''}>
+      ${accHeader(t('settings.spokenVoice', lang), 'volume', lang, 'settings.spokenVoiceHint')}
+      ${spokenVoiceRow(state, lang)}
     </details>
     ${groupClose()}
     ${groupOpen(G_PRAYER)}

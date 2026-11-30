@@ -57,6 +57,7 @@ import {
   inputHandlers as worshipInput,
 } from './handlers/worship.js';
 import { clickHandlers as zakatClick, inputHandlers as zakatInput } from './handlers/zakat.js';
+import { clickHandlers as speechClick } from './handlers/speech.js';
 import {
   clickHandlers as audioClick,
   changeHandlers as audioChange,
@@ -100,6 +101,7 @@ const clickHandlers = {
   ...hifzClick,
   ...worshipClick,
   ...zakatClick,
+  ...speechClick,
   ...audioClick,
   ...tasbihClick,
   ...editorClick,
@@ -126,6 +128,7 @@ export const handlerMaps = [
   ['hifz', hifzClick],
   ['worship', worshipClick],
   ['zakat', zakatClick],
+  ['speech', speechClick],
   ['audio', audioClick],
   ['tasbih', tasbihClick],
   ['editor', editorClick],

@@ -159,7 +159,9 @@ describe('group hierarchy renders in both languages', () => {
       html.match(
         /<details data-open-controlled class="panel settings-acc" id="settings-sec-[a-z]+"/g
       ) || [];
-    assert.equal(details.length, 12, 'all 12 accordions survive inside the groups');
+    // (v5.17.193, C25) 13: the twelve original accordions plus the one-row
+    // "Spoken voice (Listen)" section, which lives in the audio group.
+    assert.equal(details.length, 13, 'all 13 accordions survive inside the groups');
   });
 
   test('AR renders the same shelves with no raw-key leaks', () => {

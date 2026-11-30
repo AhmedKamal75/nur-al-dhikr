@@ -610,7 +610,18 @@ export const clickHandlers = {
     }
     // A pseudo-item so the speech service's start/stop toggle contract
     // works unchanged (id, arabic text, no english).
-    speech.speakItem({ id: `hadith-${bookId}-${h.n}`, arabic: h.ar, english: '' }, {});
+    // (v5.17.193, C25) a hadith has no transliteration line, so the honest
+    // fallback is silence + "no Arabic voice installed" - never Arabic text
+    // pronounced by an English voice while a notice claims otherwise.
+    speech.speakItem(
+      { id: `hadith-${bookId}-${h.n}`, arabic: h.ar, english: '' },
+      {
+        fallbackText: '',
+        onMode: (mode) => {
+          if (mode !== 'arabic') showToast(t('speech.noArabicVoice', lang));
+        },
+      }
+    );
   },
 
   'hadith-recovery-more': () => {
@@ -745,16 +756,18 @@ export const clickHandlers = {
   'toggle-speech': (ds) => {
     const entry = getItemEntry(ds.itemId);
     if (!entry) return;
-    // (v5.17.179, C18) any Listen tap ends a "Listen to all" session; a
-    // tap on the item it was reading is a stop, not a solo restart.
+    // (C25) no engine: toast before the speaking state is set.
+    if (!speech.isSupported()) {
+      showToast(t('hadith.speechUnsupported', store.getState().settings.language));
+      closeModal();
+      return;
+    }
+    // (C18) a Listen tap ends a Listen-all session.
     if (endListenAllForListenTap(ds.itemId)) {
       closeModal();
       return;
     }
-    // (v5.17.30, generalised v5.17.43) one voice: a playing recitation clip
-    // yields to synthesis — narration over recitation is unintelligible. This
-    // handled clips and the full-surah track; a live verse session or an
-    // adhan kept playing underneath the narration.
+    // one voice (v5.17.43): the arbiter silences everything else.
     claimSpeaker('speech');
     if (speech.isSpeakingItem(ds.itemId)) {
       speech.stop();
@@ -770,6 +783,17 @@ export const clickHandlers = {
         if (store.getState().speakingItemId === ds.itemId) {
           store.dispatch(actions.setSpeakingItem(null));
         }
+      },
+      // (v5.17.193, C25) Listen honesty: when the device has no Arabic voice
+      // the app reads the transliteration — and now says so instead of
+      // silently switching language on the person.
+      fallbackText: entry.item.transliteration || '',
+      onMode: (mode) => {
+        if (mode === 'arabic') return;
+        const lang = store.getState().settings.language;
+        showToast(
+          t(entry.item.transliteration ? 'speech.fallbackTranslit' : 'speech.noArabicVoice', lang)
+        );
       },
     });
     closeModal();

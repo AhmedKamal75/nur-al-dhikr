@@ -1457,6 +1457,20 @@ export const ar = {
   'settings.feedback': 'استجابة العدّ',
   'settings.feedbackHint':
     'كيف يجيبك اللمس: اهتزاز على الأجهزة الداعمة، وصوت نقرة خفيف، وموجة تتفتح عند اللمس.',
+  // (v5.17.193, C25) الصوت المنطوق للاستماع وسرعته.
+  'settings.spokenVoice': 'الصوت المنطوق (استماع)',
+  'settings.spokenVoiceHint': 'الصوت والسرعة عند قراءة الذكر بصوت مسموع',
+  'settings.voiceRowAuto': 'تلقائي',
+  'settings.voiceRowNone': 'لا يوجد صوت عربي مثبَّت',
+  'settings.voiceRowChecking': 'جارٍ التحقق من الأصوات المثبَّتة…',
+  'settings.voiceAutoHint': 'أول صوت عربي',
+  'settings.voiceSheetTitle': 'صوت الاستماع وسرعته',
+  'settings.voiceSheetHint':
+    'يُستخدم في زر الاستماع على بطاقات الأذكار. لا يؤثر على التلاوة المسجَّلة.',
+  'settings.voiceSpeed': 'السرعة',
+  'settings.voicePreview': 'تجربة',
+  'settings.voiceNoneBody':
+    'لا يوجد صوت عربي مثبَّت على هذا الجهاز، لذا يقرأ الاستماع النقل الحرفي بدلًا منه. ثبِّت صوتًا عربيًا في إعدادات نظامك لتسمع العربية.',
   'settings.translation': 'ترجمة القرآن',
   'settings.pageTurn': 'صوت قلب صفحات المصحف',
   'settings.khatmaChime': 'نغمة إتمام الختمة',
@@ -2508,6 +2522,8 @@ export const ar = {
   'grammar.done': 'انتهت الجولة — {r}/{n} صحيحة',
   'grammar.restart': 'جولة جديدة',
   'grammar.exit': 'إنهاء التدريب',
+  'speech.fallbackTranslit': 'لا يوجد صوت عربي على هذا الجهاز — يُقرأ النقل الحرفي بدلًا منه.',
+  'speech.noArabicVoice': 'لا يوجد صوت عربي مثبَّت على هذا الجهاز.',
   'hadith.speechUnsupported': 'النطق غير متاح في هذا المتصفح',
   'tajweedCourse.title': 'دورة التجويد',
   'tajweedCourse.intro':

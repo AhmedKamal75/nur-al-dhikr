@@ -20,6 +20,7 @@ import {
   MUSHAF_PAPERS,
   PALETTES,
   SHAPES,
+  SPEECH_RATES,
   THEME_MODES,
 } from './views.js';
 import { TASBIH_MILESTONES } from './app.js';
@@ -89,6 +90,7 @@ export const SETTINGS_SECTION_SLUGS = new Set([
   'translation',
   'compare',
   'feedback',
+  'voice',
   'notifications',
   'accessibility',
   'profiles',
@@ -394,6 +396,11 @@ export function sanitizeSettings(raw) {
     // Verse voices live in a fixed 5-id CDN namespace — a stale/typo id
     // would 404 at play time, so coerce unknown values to the default.
     // (Moshaf ids stay free-form: 314 catalog + user customs, validated live.)
+    // (v5.17.193, C25) Listen voice + speed. The URI is opaque platform
+    // text (compared, never rendered as markup), so a short string cap is
+    // enough; the rate is a four-rung allowlist shared with the view.
+    voiceURI: asShortStr(s.voiceURI, d.voiceURI, 200),
+    voiceRate: SPEECH_RATES.includes(Number(s.voiceRate)) ? Number(s.voiceRate) : d.voiceRate,
     reciter: QURAN_RECITER_IDS.has(s.reciter) ? s.reciter : DEFAULT_RECITER,
     // (v5.10.5) playback mode: strict two-value allowlist.
     // (v5.10.7) unknown → 'surah' (the default, including pre-pref backups).

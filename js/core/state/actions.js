@@ -77,6 +77,10 @@ export const actions = {
   // persisted (see initial.js). `session` is
   // { categoryId, itemIds, index, paused } or null.
   setListenAll: (session) => ({ type: 'LISTEN_ALL_SET', session }),
+  // (v5.17.193, C25) the device's live voice list ({ ready, all, arabic }) —
+  // ephemeral, dispatched when `voiceschanged` lands so the Settings row
+  // stops saying "checking" without a reload (see initial.js).
+  setSpeechVoices: (value) => ({ type: 'SPEECH_VOICES_SET', value }),
   // (v5.2.77, BUG-01) notify-only re-render nudge for per-second tickers.
   // The old code abused setSpeakingItem(null) as a cheap pulse, which
   // nulled a genuinely-speaking TTS item on every prayer/day/phase

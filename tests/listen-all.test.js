@@ -82,7 +82,11 @@ function stubSpeech() {
     speaking: false,
     paused: false,
     _current: null,
-    getVoices: () => [],
+    // (v5.17.193, C25) a LOADED list with no Arabic voice: the fallback is
+    // then decided immediately, which is the mode these session tests are
+    // about. (An unloaded list is 'pending' by design — B60 — and is pinned
+    // in tests/speech-voice.test.js.)
+    getVoices: () => [{ name: 'English', lang: 'en-US', voiceURI: 'en-1' }],
     speak(u) {
       log.push(u.text);
       synth._current = u;

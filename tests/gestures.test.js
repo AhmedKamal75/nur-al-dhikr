@@ -134,13 +134,14 @@ const settingsState = {
   activeProfile: 'main',
 };
 
-test('settings: 12 collapsible accordion panels, first open', () => {
+test('settings: 13 collapsible accordion panels, first open', () => {
   const html = renderSettings(settingsState);
   const panels =
     html.match(
       /<details data-open-controlled class="panel settings-acc" id="settings-sec-[a-z]+"/g
     ) || [];
-  assert.equal(panels.length, 12, 'every settings section is an accordion panel');
+  // (v5.17.193, C25) 13 = the twelve original accordions + Spoken voice.
+  assert.equal(panels.length, 13, 'every settings section is an accordion panel');
   assert.ok(
     html.includes(
       '<details data-open-controlled class="panel settings-acc" id="settings-sec-language" open>'
@@ -151,7 +152,7 @@ test('settings: 12 collapsible accordion panels, first open', () => {
   assert.ok(!html.includes('${panelHeader('), 'no unexpanded template leftovers');
 });
 
-test('settings: TOC jump chips are gone, the 12 accordion panels stand alone', () => {
+test('settings: TOC jump chips are gone, the accordion panels stand alone', () => {
   const html = renderSettings(settingsState);
   assert.ok(!html.includes('settings-toc'), 'no TOC nav renders');
   assert.ok(!html.includes('settings-toc-go'), 'no TOC action emitted');
@@ -159,7 +160,7 @@ test('settings: TOC jump chips are gone, the 12 accordion panels stand alone', (
     html.match(
       /<details data-open-controlled class="panel settings-acc" id="settings-sec-[a-z]+"/g
     ) || [];
-  assert.equal(panels.length, 12, 'every settings section is still an accordion panel');
+  assert.equal(panels.length, 13, 'every settings section is still an accordion panel');
   assert.ok(
     html.includes(
       '<details data-open-controlled class="panel settings-acc" id="settings-sec-language" open>'

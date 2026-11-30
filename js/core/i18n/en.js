@@ -1533,6 +1533,20 @@ export const en = {
   'settings.feedback': 'Counting feedback',
   'settings.feedbackHint':
     'How a tap answers you: vibration on supporting devices, a soft tick sound, and the ripple bloom.',
+  // (v5.17.193, C25) Listen voice & speed — one Settings row + its sheet.
+  'settings.spokenVoice': 'Spoken voice (Listen)',
+  'settings.spokenVoiceHint': 'The voice and speed used when the app reads a dhikr aloud',
+  'settings.voiceRowAuto': 'Automatic',
+  'settings.voiceRowNone': 'No Arabic voice installed',
+  'settings.voiceRowChecking': 'Checking installed voices\u2026',
+  'settings.voiceAutoHint': 'first Arabic voice',
+  'settings.voiceSheetTitle': 'Listen voice & speed',
+  'settings.voiceSheetHint':
+    'Used by the Listen button on dhikr cards. Recorded recitation is not affected.',
+  'settings.voiceSpeed': 'Speed',
+  'settings.voicePreview': 'Preview',
+  'settings.voiceNoneBody':
+    'No Arabic voice is installed on this device, so Listen reads the transliteration instead. Install an Arabic voice in your system settings to hear the Arabic.',
   'settings.translation': 'Qur\u2019an translation',
   'settings.pageTurn': 'Mushaf page-turn sound',
   'settings.khatmaChime': 'Khatma completion chime',
@@ -2629,6 +2643,9 @@ export const en = {
   'grammar.done': 'Round done — {r}/{n} right',
   'grammar.restart': 'New round',
   'grammar.exit': 'Exit drill',
+  'speech.fallbackTranslit':
+    'No Arabic voice on this device \u2014 reading the transliteration instead.',
+  'speech.noArabicVoice': 'No Arabic voice installed on this device.',
   'hadith.speechUnsupported': 'Speech is not available in this browser',
   'tajweedCourse.title': 'Tajweed course',
   'tajweedCourse.intro':
