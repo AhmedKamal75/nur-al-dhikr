@@ -1,3 +1,7 @@
+## v5.17.198 - No retry storm
+
+- The Qur'an reader no longer keeps re-requesting its surah list in a loop when it cannot load. It tries once, waits, and the Retry button tries again right away.
+
 ## v5.17.197 - Fewer duplicate downloads
 
 - The Ahadeeth library no longer downloads its book index several times on one page load. It is fetched once and shared, which saves data and speeds up the first open.

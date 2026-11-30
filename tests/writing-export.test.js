@@ -261,3 +261,12 @@ test('C26d: the guard-reset block never drops an in-flight hadith index fetch', 
     'promise published before the loader runs'
   );
 });
+
+test('C27: quran-meta failure backs off and an explicit Retry clears it', async () => {
+  const lazy = readFileSync(new URL('../js/app/lazyData.js', import.meta.url), 'utf8');
+  assert.match(lazy, /singleton\('quranMetaFetchStarted', 'quranMetaCooldownUntil'\)/);
+  assert.match(lazy, /rt\.quranMetaCooldownUntil = Date\.now\(\) \+ 30_000/);
+  assert.match(lazy, /export function retryQuranMeta\(\) \{\s*rt\.quranMetaCooldownUntil = 0;/);
+  const sys = readFileSync(new URL('../js/app/handlers/system.js', import.meta.url), 'utf8');
+  assert.match(sys, /ds\.key === 'quran-meta'\) retryQuranMeta\(\)/);
+});

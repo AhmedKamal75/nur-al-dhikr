@@ -78,7 +78,7 @@ function singleton(startKey = null, cooldownKey = null) {
   singletonResources.push(resource);
   return resource;
 }
-const quranMetaResource = singleton('quranMetaFetchStarted');
+const quranMetaResource = singleton('quranMetaFetchStarted', 'quranMetaCooldownUntil');
 const mushafMetaResource = singleton('mushafMetaFetchStarted');
 const wordDictResource = singleton(null);
 const rootsMeaningResource = singleton(null);
@@ -192,6 +192,11 @@ function fetchQuranMetaShared({ announce = false } = {}) {
       failure: (err, { current }) => {
         console.error('[quran] failed to load meta', err);
         rt.quranMetaFetchStarted = false;
+        // (v5.17.198, C27) stateSub re-runs the ensure pass on every store
+        // notification, and the flag dispatch below is one: without a
+        // cooldown a blocked quran-meta re-requested ~10x/second. Back off;
+        // an explicit Retry clears it (retryQuranMeta).
+        rt.quranMetaCooldownUntil = Date.now() + 30_000;
         flagLoad('quran-meta', true);
         if (!current()) return false;
         if (announce) {
@@ -200,6 +205,7 @@ function fetchQuranMetaShared({ announce = false } = {}) {
             assertive: true,
             actionLabel: t('common.retry', retryLang),
             onAction: () => {
+              retryQuranMeta();
               void ensureQuranData(store.getState());
             },
           });
@@ -239,6 +245,11 @@ export function ensureMushafMeta() {
  *  extended app-wide in v4.1). */
 function flagLoad(key, failed) {
   store.dispatch(actions.setLoadError(key, failed));
+}
+
+/** An explicit Retry (button or toast action) skips the failure backoff. */
+export function retryQuranMeta() {
+  rt.quranMetaCooldownUntil = 0;
 }
 
 /** Meta-only ensure for surfaces needing ayah counts (verse packs). */
