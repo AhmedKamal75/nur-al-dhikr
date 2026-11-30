@@ -61,6 +61,8 @@ export const rt = {
   storageProbeStarted: null,
   // Compatibility mirrors for lazyData.js async-resource adapters.
   quranMetaFetchStarted: null,
+  // (v5.17.198, C27) failure backoff for quran-meta; explicit Retry clears it.
+  quranMetaCooldownUntil: 0,
   mushafMetaFetchStarted: null,
   mushafNavigationIntent: 0,
   wordStudyRequestId: 0,

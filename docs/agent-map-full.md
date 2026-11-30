@@ -188,7 +188,7 @@ job: the PWA install flow (beforeinstallprompt can be consumed exactly once; the
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `retryQuranMeta` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -4633,6 +4633,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resumeListenAll`: `js/app/listenAll.js`
 - `resumePanelHTML`: `js/views/home.js`
 - `retryLibraryLoad`: `js/app/net.js`
+- `retryQuranMeta`: `js/app/lazyData.js`
 - `reviewDigestCardHTML`: `js/views/home.js`
 - `reviewIsEmpty`: `js/domain/review.js`
 - `rewayaAr`: `js/services/audioCatalog.js`
@@ -7221,6 +7222,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `retain`: `js/app/asyncResource.js`
 - `retry`: `js/app/hadithData.js`
 - `retrylibraryload`: `js/app/net.js`
+- `retryquranmeta`: `js/app/lazyData.js`
 - `return`: `js/views/studyContext.js`
 - `returns`: `js/core/state/slices/hadith.js`, `js/core/storage.js`, `js/domain/prayer.js`, `js/ui/editorDiscardGuard.js`
 - `reusable`: `js/ui/modal.js`

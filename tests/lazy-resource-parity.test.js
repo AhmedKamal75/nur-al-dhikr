@@ -11,7 +11,15 @@ const deferred = () => {
 const json = (value) =>
   new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json' } });
 const configs = [
-  ['QuranMeta', 'quran-meta', 'quran', 'meta', null, null, {}],
+  [
+    'QuranMeta',
+    'quran-meta',
+    'quran',
+    'meta',
+    'quranMetaCooldownUntil',
+    'quranMetaFetchStarted',
+    {},
+  ],
   ['MushafMeta', 'mushaf-meta', 'mushaf', 'meta', null, null, {}],
   ['WordDict', 'word-dict', 'wordDict', 'index', null, null, { entries: {} }],
   ['RootsMeaning', 'roots-meaning', 'rootsMeaning', 'index', null, null, { entries: {} }],
