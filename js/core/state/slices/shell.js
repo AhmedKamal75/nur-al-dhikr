@@ -223,7 +223,10 @@ export function reduceShell(state, action) {
 
     // (v5.17.15) floating counter window state (ephemeral, like minimize).
     case 'TASBIH_FLOAT_SET':
-      if ((state.ui?.tasbihFloat ?? false) === (action.on === true)) return state;
+      // (C29e) deliberately NO same-value early return: the button's pressed
+      // state is read from the live window (floatingCounter.isOpen()), which
+      // can differ from this flag after a navigation reset it. The dispatch
+      // after a tap must still produce a new state so the view repaints.
       return { ...state, ui: { ...state.ui, tasbihFloat: action.on === true } };
 
     // (v5.17.183, C15) the Meaning card's open flag (ephemeral ui, like

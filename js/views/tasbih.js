@@ -7,7 +7,10 @@ import { escapeHTML } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { selectors } from '../core/state.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
-import { isSupported as floatingCounterSupported } from '../services/floatingCounter.js';
+import {
+  isSupported as floatingCounterSupported,
+  isOpen as floatingCounterOpen,
+} from '../services/floatingCounter.js';
 import * as countUndo from '../services/countUndo.js';
 import { resolveMeaning, MORE_CATEGORY_ID } from '../domain/tasbihMeaning.js';
 
@@ -152,7 +155,7 @@ export function renderTasbih(state) {
       <div class="tasbih-options__body">
         ${
           floatingCounterSupported()
-            ? `<button type="button" class="btn btn--ghost" data-action="tasbih-float" data-phrase-id="${escapeHTML(active.id)}" aria-pressed="${state.ui?.tasbihFloat === true}">${icon('expand', { size: 14 })} ${t('tasbih.float', lang)}</button>`
+            ? `<button type="button" class="btn btn--ghost" data-action="tasbih-float" data-phrase-id="${escapeHTML(active.id)}" aria-pressed="${floatingCounterOpen()}">${icon('expand', { size: 14 })} ${t('tasbih.float', lang)}</button>`
             : ''
         }
         <div class="target-stepper">
