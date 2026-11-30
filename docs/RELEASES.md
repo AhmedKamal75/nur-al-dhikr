@@ -1,3 +1,8 @@
+## v5.17.202 - Jump to a hadith number inside the book
+
+- The "go to hadith number" box inside a book now turns to the right page, scrolls to the hadith and highlights it, the same way a shared link does. Before, it only changed the address, so a number past the first page left the reader where they were with nothing highlighted.
+- A hadith card taller than the screen no longer scrolls its own header out of sight when it is revealed.
+
 ## v5.17.201 - Hadith links land on the hadith
 
 - A shared Hadith link (a book plus a hadith number) now opens straight on that hadith: the page scrolls to it, centred, and the screen reader lands on it. Before, the right page opened but you had to hunt for the highlighted card. If you have reduced motion on, it jumps instead of gliding.

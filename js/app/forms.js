@@ -8,6 +8,7 @@ import { escapeHTML, uid } from '../core/utils.js';
 import { customMoshafId, surahUrl, validateCustomServer } from '../services/audioCatalog.js';
 import { fetchWithTimeout, FETCH_TIMEOUT_MS } from './net.js';
 import { clampPage } from '../services/mushaf.js';
+import { pageForNumber } from '../services/hadith.js';
 import { closeModal, openLazyModal, openModal } from '../ui/modal.js';
 import { showToast } from '../ui/toast.js';
 import * as editorApi from '../services/editor.js';
@@ -121,6 +122,18 @@ export const formHandlers = {
       return;
     }
     input.value = '';
+    // (v5.17.202, C29c) An in-book jump is a deep link into the book already on
+    // screen, but only the ARRIVAL path (ensureHadithData) resolved the number's
+    // page and stamped `consumedN` — the jump merely changed the hash, so the
+    // reader stayed on its current page with nothing to highlight and the card
+    // on page 2+ was never rendered (y 0, no highlight). Stamp both here, the
+    // same way arrival does, so the card renders highlighted on its own page
+    // and the shared reveal lands on it.
+    if (doc) {
+      const bookView = store.getState().hadith.bookView || {};
+      const page = pageForNumber(doc, raw, bookView.section, bookView.query);
+      store.dispatch(actions.setHadithView({ page: page ?? 1, consumedN: String(raw) }));
+    }
     go(VIEWS.HADITH, { id: bookId, n: String(raw) });
   },
 

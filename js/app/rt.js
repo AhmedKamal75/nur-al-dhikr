@@ -40,8 +40,6 @@ export const rt = {
   hadithBookViewLastId: null,
   hadithDeepRef: null,
   hadithDailyStarted: null,
-  pendingHadithScroll: null,
-  hadithScrollAttempts: null,
   lastFollowedAyahKey: null,
   compassRunning: null,
   compassRAFHandle: null,

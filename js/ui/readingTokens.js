@@ -125,6 +125,19 @@ export function spendHadithRevealFrame() {
   return true;
 }
 
+/**
+ * (v5.17.202, C29c) Scroll alignment for a revealed hadith card. A card taller
+ * than the viewport cannot be centred without pushing its own header (number,
+ * chapter, actions) off the top, so it takes the minimal-scroll alignment
+ * instead and the reader still sees where the card starts.
+ */
+export function hadithRevealBlock(cardHeight, viewportHeight) {
+  const h = Number(cardHeight);
+  const v = Number(viewportHeight);
+  if (!Number.isFinite(h) || !Number.isFinite(v) || v <= 0) return 'center';
+  return h > v ? 'nearest' : 'center';
+}
+
 export function completeHadithReveal(key) {
   if (hadithReveal.key === key) hadithReveal.done = true;
 }

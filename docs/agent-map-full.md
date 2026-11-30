@@ -158,7 +158,7 @@ job: (v4.4) Side-effect owner for TRUE fullscreen Mushaf reading. Three browser 
 
 job: the Ahadeeth library data layer: index warm-up, per-book lazy loading with retry state, deep links, daily pick.
 
-- exports: `resetHadithBookFetches` (function), `routeWorkerReply` (function), `ensureHadithIndex` (function), `ensureHadithBook` (function), `ensureHadithData` (function), `warmHadithDaily` (function), `maybeScrollToFocusHadith` (function), `scrollToHadithListTop` (function), `ensureHadithSearchIndex` (function), `maybeStartHadithSearchBuild` (function), `isHadithIndexAllConfirmed` (function), `confirmHadithIndexAll` (function)
+- exports: `resetHadithBookFetches` (function), `routeWorkerReply` (function), `ensureHadithIndex` (function), `ensureHadithBook` (function), `ensureHadithData` (function), `warmHadithDaily` (function), `scrollToHadithListTop` (function), `ensureHadithSearchIndex` (function), `maybeStartHadithSearchBuild` (function), `isHadithIndexAllConfirmed` (function), `confirmHadithIndexAll` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2282,7 +2282,7 @@ job: A single reusable modal/dialog host mounted once in index.html (#modal-root
 
 job: one-shot reading-animation tokens. (v5.2.16) The neutral home for the single-use transients that used to live as module state in views/mushafReader.js: the page-flip direction
 
-- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `trackHadithReveal` (function), `pendingHadithReveal` (function), `spendHadithRevealFrame` (function), `completeHadithReveal` (function), `resetReadingTokensForTests` (function)
+- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `trackHadithReveal` (function), `pendingHadithReveal` (function), `spendHadithRevealFrame` (function), `hadithRevealBlock` (function), `completeHadithReveal` (function), `resetReadingTokensForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4065,6 +4065,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithNarrator`: `js/domain/hadithStudy.js`
 - `hadithNarratorFromAr`: `js/domain/hadithStudy.js`
 - `hadithNarratorFromEn`: `js/domain/hadithStudy.js`
+- `hadithRevealBlock`: `js/ui/readingTokens.js`
 - `hadithUrls`: `js/domain/offline.js`
 - `handleAdhanImport`: `js/app/fileImports.js`
 - `handleCompassHeading`: `js/app/compassRuntime.js`
@@ -4256,7 +4257,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybeMarkNudgeShown`: `js/app/tickers.js`
 - `maybeProbeStorage`: `js/app/tickers.js`
 - `maybeScrollToFocusAyah`: `js/app/quranSearch.js`
-- `maybeScrollToFocusHadith`: `js/app/hadithData.js`
 - `maybeStartHadithSearchBuild`: `js/app/hadithData.js`
 - `maybeStartHifzFromParam`: `js/app/quranSearch.js`
 - `maybeStartQuranSearchBuild`: `js/app/quranSearch.js`
@@ -6056,6 +6056,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithnarrator`: `js/domain/hadithStudy.js`
 - `hadithnarratorfromar`: `js/domain/hadithStudy.js`
 - `hadithnarratorfromen`: `js/domain/hadithStudy.js`
+- `hadithrevealblock`: `js/ui/readingTokens.js`
 - `hadithurls`: `js/domain/offline.js`
 - `half`: `js/app/palette.js`, `js/domain/quiz.js`
 - `halves`: `js/domain/hifz.js`
@@ -6471,7 +6472,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybemarknudgeshown`: `js/app/tickers.js`
 - `maybeprobestorage`: `js/app/tickers.js`
 - `maybescrolltofocusayah`: `js/app/quranSearch.js`
-- `maybescrolltofocushadith`: `js/app/hadithData.js`
 - `maybestarthadithsearchbuild`: `js/app/hadithData.js`
 - `maybestarthifzfromparam`: `js/app/quranSearch.js`
 - `maybestartquransearchbuild`: `js/app/quranSearch.js`

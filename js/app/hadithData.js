@@ -267,39 +267,6 @@ export async function warmHadithDaily() {
   }
 }
 
-/** Deep-link scroll for '#/hadith/<book>?n=<n>' — the hadith card may still
- *  be loading when the view first renders, so attempts repeat across
- *  renders until success or navigation away (same contract as the ayah one). */
-
-export function maybeScrollToFocusHadith(state) {
-  if (state.activeView !== VIEWS.HADITH || state.activeParams?.n == null) {
-    rt.pendingHadithScroll = null;
-    return;
-  }
-  const want = String(state.activeParams.n);
-  const key = `${state.activeParams?.id}:${want}`;
-  if (rt.pendingHadithScroll === null || rt.pendingHadithScroll.queryKey !== key) {
-    rt.pendingHadithScroll = { n: want, queryKey: key };
-    rt.hadithScrollAttempts = 0;
-  }
-  requestAnimationFrame(() => {
-    if (!rt.pendingHadithScroll) return;
-    const el = document.getElementById(`hadith-${CSS.escape(rt.pendingHadithScroll.n)}`);
-    if (el) {
-      rt.pendingHadithScroll = null;
-      el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-      // (v5.2.75, UX-02) announce the landing like the ayah path above.
-      try {
-        el.focus({ preventScroll: true });
-      } catch {
-        /* focus is best-effort; never let it break rendering */
-      }
-    } else if (++rt.hadithScrollAttempts > 20) {
-      rt.pendingHadithScroll = null;
-    }
-  });
-}
-
 /** Page flips land the list's top in view — otherwise the pager buttons
  *  scroll away underneath the reader's thumb/finger. */
 export function scrollToHadithListTop() {

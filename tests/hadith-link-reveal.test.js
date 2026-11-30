@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   completeHadithReveal,
+  hadithRevealBlock,
   pendingHadithReveal,
   resetReadingTokensForTests,
   spendHadithRevealFrame,
@@ -71,4 +72,17 @@ test('the renderer wires the reveal after render and focuses with preventScroll'
   assert.match(src, /block: 'center'/);
   assert.match(src, /trackHadithReveal\(hId && hN != null/);
   assert.match(src, /el\.focus\?\.\(\{ preventScroll: true \}\)/);
+});
+
+test('scroll alignment: a card taller than the viewport is not centred', () => {
+  // (v5.17.202, C29c) centring a card taller than the screen pushes its own
+  // header off the top; it takes the minimal-scroll alignment instead.
+  assert.equal(hadithRevealBlock(600, 844), 'center');
+  assert.equal(hadithRevealBlock(844, 844), 'center', 'exactly a viewport still centres');
+  assert.equal(hadithRevealBlock(845, 844), 'nearest');
+  assert.equal(hadithRevealBlock(2000, 390), 'nearest');
+  // Unmeasurable input degrades to the old behaviour, never to a guess.
+  assert.equal(hadithRevealBlock(NaN, 844), 'center');
+  assert.equal(hadithRevealBlock(600, 0), 'center');
+  assert.equal(hadithRevealBlock(undefined, undefined), 'center');
 });
