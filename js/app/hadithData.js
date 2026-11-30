@@ -215,6 +215,14 @@ export function ensureHadithData(state) {
         recoveryLimit: 40,
       })
     );
+    // (C29d) read the reset back: the deep-link page below must be computed
+    // against the cleared query/section, not the previous book's.
+    state = store.getState();
+    // The search box keeps its live typed value across patches (user-owned by
+    // design), so the cleared query would still show the old book's text.
+    const queryBox =
+      typeof document !== 'undefined' ? document.querySelector('[data-bind="hadith-query"]') : null;
+    if (queryBox && queryBox.value) queryBox.value = '';
   }
   const doc = state.hadith.docs[bookId];
   // (v4.1) THE missing trigger: nothing ever fetched a non-bundled book on
