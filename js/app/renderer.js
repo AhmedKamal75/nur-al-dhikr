@@ -55,7 +55,15 @@
  * without a DOM (tests/renderPatch.test.js).
  */
 
-import { clearMushafTarget, consumeMushafTarget, setMushafTarget } from '../ui/readingTokens.js';
+import {
+  clearMushafTarget,
+  completeHadithReveal,
+  consumeMushafTarget,
+  pendingHadithReveal,
+  setMushafTarget,
+  spendHadithRevealFrame,
+  trackHadithReveal,
+} from '../ui/readingTokens.js';
 import { VIEWS, APP_NAME } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
@@ -756,6 +764,42 @@ function revealMushafTarget() {
   requestAnimationFrame(attempt);
 }
 
+/**
+ * (v5.17.201, C29) Reveal the hadith a shared link (#/hadith/<book>?n=N)
+ * asked for: centre the highlighted card and focus it (preventScroll, the
+ * card carries tabindex -1) so a screen reader announces it. The book renders
+ * a skeleton while its document loads and the pager page is resolved a render
+ * later, so wait for the card across a bounded number of frames; the pending
+ * key survives later renders until the card exists, then completes once.
+ */
+let hadithRevealLoop = false;
+function revealHadithTarget() {
+  if (hadithRevealLoop) return;
+  const key = pendingHadithReveal();
+  if (!key) return;
+  hadithRevealLoop = true;
+  const attempt = () => {
+    const el = document.querySelector('[data-hadith-target]');
+    if (el) {
+      hadithRevealLoop = false;
+      completeHadithReveal(key);
+      el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+      try {
+        el.focus?.({ preventScroll: true });
+      } catch {
+        /* focus is best-effort; never let it break rendering */
+      }
+      return;
+    }
+    if (pendingHadithReveal() === key && spendHadithRevealFrame()) {
+      requestAnimationFrame(attempt);
+      return;
+    }
+    hadithRevealLoop = false;
+  };
+  requestAnimationFrame(attempt);
+}
+
 function scrollToSettingsSection(sectionId) {
   requestAnimationFrame(() => {
     const el = document.getElementById(sectionId);
@@ -790,6 +834,8 @@ export function render(state) {
   const keyChanging = nextKeyEarly !== lastViewKey;
   let wasPopNavigation = false;
   let sameViewPop = false;
+  // (v5.17.201, C29) a Back step that restored a saved offset wins over a reveal.
+  let restoredScroll = false;
   if (viewChanging) {
     wasPopNavigation = consumePopNavigation();
     if (wasPopNavigation) {
@@ -975,6 +1021,7 @@ export function render(state) {
     // captured. Scroll restore keeps using the same answer.
     const wasPop = wasPopNavigation;
     const saved = wasPop ? scrollMemory.get(nextKey) : null;
+    restoredScroll = saved != null;
     if (saved != null) {
       writeScrollTop(saved);
     } else {
@@ -1030,6 +1077,7 @@ export function render(state) {
     // offset for this key, forward jumps to top.
     const nextKey = viewKeyOf(state.activeView, state.activeParams);
     const saved = sameViewPop ? scrollMemory.get(nextKey) : null;
+    restoredScroll = saved != null;
     if (saved != null) {
       writeScrollTop(saved);
     } else if (!sameViewPop) {
@@ -1046,6 +1094,15 @@ export function render(state) {
       lastSettingsSlugScroll = target;
       scrollToSettingsSection(target);
     }
+  }
+  // (v5.17.201, C29) shared hadith link: reveal its card once per link.
+  if (state.activeView === VIEWS.HADITH) {
+    const hId = state.activeParams?.id;
+    const hN = state.activeParams?.n;
+    trackHadithReveal(hId && hN != null && hN !== '' ? `${hId}:${hN}` : null, restoredScroll);
+    revealHadithTarget();
+  } else {
+    trackHadithReveal(null);
   }
   // (v5.13.0, V21) language switch without navigation: re-title the tab.
   if (!viewChanging && lastTitleLang !== state.settings.language && lastView) {
