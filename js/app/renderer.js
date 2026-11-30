@@ -59,6 +59,7 @@ import {
   clearMushafTarget,
   completeHadithReveal,
   consumeMushafTarget,
+  hadithRevealBlock,
   pendingHadithReveal,
   setMushafTarget,
   spendHadithRevealFrame,
@@ -783,7 +784,10 @@ function revealHadithTarget() {
     if (el) {
       hadithRevealLoop = false;
       completeHadithReveal(key);
-      el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+      el.scrollIntoView({
+        behavior: scrollBehavior(),
+        block: hadithRevealBlock(el.getBoundingClientRect().height, window.innerHeight),
+      });
       try {
         el.focus?.({ preventScroll: true });
       } catch {

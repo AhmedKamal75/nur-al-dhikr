@@ -544,8 +544,14 @@ describe('UX polish batch (v5.2.75)', () => {
       readSrc('js/app/quranSearch.js').includes('el.focus({ preventScroll: true })'),
       'ayah deep links move focus after scrolling'
     );
+    // (v5.17.202, C29c) the hadith reveal moved out of hadithData's old
+    // maybeScrollToFocusHadith into the renderer's shared reveal hook; the
+    // invariant is unchanged — scroll to the card, then move focus without
+    // a second scroll.
+    const rendererSrc = readSrc('js/app/renderer.js');
+    const hadithRevealSrc = rendererSrc.slice(rendererSrc.indexOf('function revealHadithTarget'));
     assert.ok(
-      readSrc('js/app/hadithData.js').includes('el.focus({ preventScroll: true })'),
+      hadithRevealSrc.includes('scrollIntoView') && hadithRevealSrc.includes('preventScroll: true'),
       'hadith deep links move focus after scrolling'
     );
   });

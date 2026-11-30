@@ -21,7 +21,6 @@ import { stopListenAll } from './listenAll.js';
 import {
   ensureHadithData,
   ensureHadithIndex,
-  maybeScrollToFocusHadith,
   maybeStartHadithSearchBuild,
   resetHadithBookFetches,
 } from './hadithData.js';
@@ -479,7 +478,6 @@ export function onStateChange(stateArg, action) {
     // starts/stops the clock; same-view param changes never disturb it).
     syncReadingTimer(state, action);
     maybeScrollToFocusAyah(state);
-    maybeScrollToFocusHadith(state);
     // (v5.11.0 C) mirror the opt-in flag into the telemetry service
     // (idempotent — observer starts/stops only on change).
     setGapTelemetry(state.settings.gapTelemetry === true);
