@@ -1,3 +1,7 @@
+# v5.17.203 - The mute button no longer forgets
+
+- Pressing M (or the mute button) right after turning a Mushaf page could leave the sound off while the button still showed it on. The button now keeps its state when the page changes.
+
 # v5.17.202 - Jump to a hadith number inside the book
 
 - The "go to hadith number" box inside a book now takes you there: it turns to the right page, scrolls to the hadith and highlights it, the same way a shared link does. Before, it only changed the address, so a number past the first page left you where you were with nothing highlighted.
