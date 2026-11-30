@@ -30,7 +30,11 @@ async function stubSpeech(page) {
       speaking: false,
       paused: false,
       _current: null,
-      getVoices: () => [],
+      // A loaded, English-only voice list (the list is no longer "unknown", so
+      // Listen decides at once instead of waiting for it, B60).
+      getVoices: () => [
+        { lang: 'en-US', name: 'Stub EN', voiceURI: 'stub-en', localService: true },
+      ],
       speak(u) {
         log.push(u.text);
         synth._current = u;
