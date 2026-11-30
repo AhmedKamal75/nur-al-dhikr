@@ -467,6 +467,7 @@ test('no speechSynthesis at all: honest row, honest sheet, and boot still dispat
   );
   assert.ok(sheet.includes('data-voice-state="unsupported"'), 'unsupported state');
   assert.ok(!sheet.includes('data-action="speech-preview"'), 'no preview offered');
+  assert.ok(!sheet.includes('speech-rate-pick'), 'no speed chips when there is no engine');
 
   const boot = read('js/app/boot.js');
   const dispatchAt = boot.indexOf('actions.setSpeechVoices(speech.voicesState())');
@@ -585,4 +586,23 @@ test('every new string ships EN + AR with no fallback', () => {
     assert.ok(AR_STRINGS[k], `AR missing ${k}`);
     assert.notEqual(AR_STRINGS[k], EN_STRINGS[k], `AR fell back to EN for ${k}`);
   }
+});
+
+test('reducer keeps supported:false so the Settings row can say "not available here"', async () => {
+  const { reduceLibrary } = await import('../js/core/state/slices/library.js');
+  const s0 = initialState();
+  const s1 = reduceLibrary(s0, {
+    type: 'SPEECH_VOICES_SET',
+    value: { supported: false, ready: true, all: 0, arabic: 0 },
+  });
+  assert.equal(s1.speechVoices.supported, false);
+  const row = renderSettings({ ...settingsState({}), speechVoices: s1.speechVoices });
+  assert.ok(row.includes(EN_STRINGS['hadith.speechUnsupported']), 'row says unsupported');
+  assert.ok(!row.includes('No Arabic voice installed'), 'not the install-a-voice line');
+  // a later supported flip is not swallowed by the dedupe
+  const s2 = reduceLibrary(s1, {
+    type: 'SPEECH_VOICES_SET',
+    value: { supported: true, ready: true, all: 0, arabic: 0 },
+  });
+  assert.equal(s2.speechVoices.supported, true);
 });

@@ -99,13 +99,17 @@ export function buildVoicePick(state) {
       <h2 id="${MODAL_TITLE_ID}">${t('settings.voiceSheetTitle', lang)}</h2>
       <p class="panel__subtext">${escapeHTML(t('settings.voiceSheetHint', lang))}</p>
       ${voiceBlock}
-      <p class="field-label">${escapeHTML(t('settings.voiceSpeed', lang))}</p>
+      ${
+        st.supported === false
+          ? ''
+          : `      <p class="field-label">${escapeHTML(t('settings.voiceSpeed', lang))}</p>
       <div class="chip-row" role="group" aria-label="${escapeHTML(t('settings.voiceSpeed', lang))}">
         ${SPEECH_RATES.map(
           (r) => `
         <button type="button" class="chip ${r === rate ? 'chip--active' : ''}" data-action="speech-rate-pick" data-value="${r}" aria-pressed="${r === rate}">${r}\u00d7</button>`
         ).join('')}
-      </div>
+      </div>`
+      }
       ${
         canPreview
           ? `<div class="editor-form__actions">

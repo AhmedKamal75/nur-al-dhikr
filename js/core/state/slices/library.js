@@ -852,9 +852,19 @@ export function reduceLibrary(state, action) {
       const v = action.value;
       if (!v || typeof v !== 'object') return state;
       const count = (n) => Math.max(0, Math.min(999, Math.floor(Number(n)) || 0));
-      const next = { ready: v.ready === true, all: count(v.all), arabic: count(v.arabic) };
+      const next = {
+        supported: v.supported !== false,
+        ready: v.ready === true,
+        all: count(v.all),
+        arabic: count(v.arabic),
+      };
       const prev = state.speechVoices || {};
-      if (prev.ready === next.ready && prev.all === next.all && prev.arabic === next.arabic) {
+      if (
+        prev.supported === next.supported &&
+        prev.ready === next.ready &&
+        prev.all === next.all &&
+        prev.arabic === next.arabic
+      ) {
         return state;
       }
       return { ...state, speechVoices: next };
