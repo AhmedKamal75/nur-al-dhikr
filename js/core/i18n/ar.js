@@ -2161,8 +2161,11 @@ export const ar = {
   'journal.answered': 'مُستجاب',
   // v5.2.75 journal self-stats footer (UP-12).
   'journal.monthStats': '{n} مدخلات · {m} مُستجاب هذا الشهر',
-  'journal.export': 'تصدير نصي',
-  'journal.exportEmpty': 'لا شيء للتصدير بعد.',
+  'journal.export': 'تصدير ما كتبته',
+  // (v5.17.194, C26) Export my writing.
+  'writing.export': 'تصدير ما كتبته',
+  'writing.exportEmpty':
+    'لا شيء مما كتبته للتصدير بعد. ستظهر هنا الأدعية والتأملات والملاحظات عند إضافتها.',
 
   /* ===== (إكمال v4.4) الشهادة ===== */
   'certificate.title': 'شهادة الحفظ',

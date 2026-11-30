@@ -1,3 +1,9 @@
+## v5.17.194 - Export my writing
+
+- New "Export my writing": one plain-text file of everything you wrote yourself. Journal duas (with the answered mark), weekly reflections, your notes on ayahs (by surah and ayah number), your notes on hadiths (by book and number) and your calendar notes (with their dates).
+- Find it in Settings > Data, and behind the journal's export link, which now gives you the same file. If you have written nothing yet, it says so instead of downloading an empty file.
+- Only your own words go in the file: no Qur'an text, no hadith text. It is built on this device and saved through your browser's normal download, and nothing is uploaded. The JSON backup is unchanged.
+
 ## v5.17.193 - Listen says what it is doing
 
 - Listen now tells you when it reads the transliteration instead of the Arabic, because this device has no Arabic voice. The switch to Latin letters is no longer silent.

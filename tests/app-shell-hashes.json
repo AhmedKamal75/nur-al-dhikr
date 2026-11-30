@@ -1,10 +1,10 @@
 {
-  "version": "5.17.193",
+  "version": "5.17.194",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "a086b95928bd5eb9d659c7a4495979ca9a9f8e908553c0b29e574f5f3995a01d",
+    "manifest.json": "b93a835f3623a2674ca01bc1a39d9b23663aec35a1474c02a6d73cece4901469",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "18aee200a2019ab12d4241f2b161a166c95f89c629a87d05f956d60476da074f",
@@ -37,7 +37,7 @@
     "js/app/handlers/grammar.js": "5e65bc9cd4764e2ff64264dee70150fa0c6c967f4b09166dc19872dbe5308f0e",
     "js/app/handlers/hifz.js": "5772d1b7a9600d90220b061f0b9294a9078d3d1d38a7fc81c6a1b40d72b10c8a",
     "js/app/handlers/items.js": "0e111da92b8f0fd66408bb4de0c9bcd8b47e4d567fd621e59300f464068d3a10",
-    "js/app/handlers/journal.js": "cc7c123cc0d9c61c8144041f291c0ebccd3cba0f74c2405653611f6d37e8849d",
+    "js/app/handlers/journal.js": "504184f96e5eacdda5397f4e63a821067ae894f2afa7127f3096313f098f9edc",
     "js/app/handlers/location.js": "4632422e61d527ec2627993763b586c0f480317858f5d5fb43ff54e277ab4575",
     "js/app/handlers/navigation.js": "7386b35e67f6393123b31934fb3c93c6ed663f0cb81c8b88e605fe609e604012",
     "js/app/handlers/offline.js": "106b3918556feda524abb59ce5fa9c3b943e46022f2a1ed5e38d353b43216484",
@@ -72,7 +72,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "45ea466de28bf5f848746e0ba7f57303c03cd2fe5e3082575ebf44548f0fd509",
-    "js/core/config.js": "ab7cc11413069f1086a3c7a46fcd6401c9d367e530ee77f150598c864ca95c49",
+    "js/core/config.js": "3b7f777a2cc1c6e8af5a7f5e7059f1cc67da30b16d54426e7a34ecd2b80ccefc",
     "js/core/config/app.js": "b8237b2ea9a82475822d0644fc591d95786e7cd017e92b5f5b5c8ac143363a39",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -80,8 +80,8 @@
     "js/core/config/views.js": "4865614358a69fef30598884907be47c23747f1e9561bac21012ff5bbb126d36",
     "js/core/fetch.js": "ad1e97518b73c69e3fd88af18941d0387a74960fa13104cd4e11903553494faf",
     "js/core/i18n.js": "84cc4087d47bd674ee19e1737deb1d7c23f535b4eff97322977994f0129d6ec8",
-    "js/core/i18n/ar.js": "001300613d7ba4ebacd8185e275fe3efbdaca7c37b4c3ef6e33cd24d0fa99d8a",
-    "js/core/i18n/en.js": "2b87c0b6f6643870537c6a5c7b75e18b01e250f4b33f82c7bb5cf172997a3cc5",
+    "js/core/i18n/ar.js": "9cd4e346e64f27bda4b0421c7f818589e211bd3d06e532a30f4e048c019d2aed",
+    "js/core/i18n/en.js": "79a670da9f7ade74e2fc57acb2d59247877e18c9fcd0d0c479bf55f8a11bcf4c",
     "js/core/icons.js": "34684317dfdefc743b9f0f300201341f85a7743598a61d2f352107490b0b2bf8",
     "js/core/migration.js": "749f800f78bbf0c8b5872355c88ff30e447ecb5ee8c022cdff1601a15f7b8424",
     "js/core/router.js": "ebe9893dcca23a2c248077166270bcf1ad5e57bfd6ccc1e25daf6744305fe24d",
@@ -184,6 +184,7 @@
     "js/domain/wmm.js": "1b6bf6d0022d50ac38d116def2293a26491e0a4c8b71a06d94af8ed7f2c8c711",
     "js/domain/wordStudy.js": "61e7bfb950c052f970e576c218610cfea8e89b5164e7af3a8dbef4ba90a3578e",
     "js/domain/worship.js": "da29e0b1eda17653f8ee212f25ecb2092a27e68c8ce377b91b1064c6f329ed71",
+    "js/domain/writingExport.js": "07f09635f94072fa6a84eaa55ba287e341fdda17f5208bb081415cdac04a6e75",
     "js/domain/zakat.js": "c3e9e5538081ecec6edd7ec0a909d982b9c174cd6e953ddd04335cce0143967a",
     "js/services/alertTriggers.js": "70a7f0e32e397ddedc24ca81e0cfc80e9f999c250cb2ccd1e105fc051e49c518",
     "js/services/appBadge.js": "d2467c9669bb29b69ae08c84affb8f11ec9055b722cb22b7a9b07c0e89f96419",
@@ -270,7 +271,7 @@
     "js/views/ramadan.js": "050ad89d69bad6dc2373ca67a8d57ab4c97c5c4439dd4927b59f081cea3456a2",
     "js/views/roots.js": "85142b0a165a74c107e73eb0ca8649dccc6a17a1b297d1a9e86edc36906c665e",
     "js/views/search.js": "6b1cb8a048cc7f1bbd83bad9623e0604159485015b1461aa26fe0216731e9a8a",
-    "js/views/settings.js": "8539a00e2b3bb9bbd7a0e47c46783c7f07335c0666dc1f5c48513932f8084044",
+    "js/views/settings.js": "89919d349611afe4d0ff236a95463bb25e2690c8a4a8f1a7bf23e9ebcf704662",
     "js/views/statistics.js": "dc7a9bb071445a3fc659fa78fc82af4d76980dbdd8c715337d9fb88b30ca397e",
     "js/views/studyTray.js": "de6e9f33c85ea7ed2b692286313caa6eecaa0b1680040e1ef21586138ba0bbda",
     "js/views/tafsirPanel.js": "b6404269c93a9e2ed257ad99c6770f038ad7e1898574c6230905e6b418e1ec9e",
@@ -298,6 +299,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "22bd99e71328c338afd5b2d1988f772c15bc74e9d7c4db6e40e2b8e8a98af758"
+    "sw.js": "b0b934e5801187b0c6cdf811cc9049c3403853851d2acb121970d472d0722f58"
   }
 }

@@ -2272,8 +2272,11 @@ export const en = {
   'journal.answered': 'Answered',
   // v5.2.75 journal self-stats footer (UP-12).
   'journal.monthStats': '{n} entries · {m} answered this month',
-  'journal.export': 'Export as text',
-  'journal.exportEmpty': 'Nothing to export yet.',
+  'journal.export': 'Export my writing',
+  // (v5.17.194, C26) Export my writing.
+  'writing.export': 'Export my writing',
+  'writing.exportEmpty':
+    'Nothing you have written to export yet. Duas, reflections and notes will appear here once you add them.',
 
   /* ===== (v4.4 completion) Certificate ===== */
   'certificate.title': 'Memorization Certificate',

@@ -842,6 +842,7 @@ export function renderSettings(state, flags = {}) {
         <a class="btn btn--primary" href="${buildHash(VIEWS.OFFLINE)}" data-action="navigate" data-view="${VIEWS.OFFLINE}">${icon('download', { size: 16 })} ${t('nav.offline', lang)}</a>
         <button type="button" class="btn btn--secondary" data-action="verify-backup">${icon('check', { size: 16 })} ${t('settings.dataVerify', lang)}</button>
         <button type="button" class="btn btn--secondary" data-action="export-backup">${icon('download', { size: 16 })} ${t('settings.exportBackup', lang)}</button>
+        <button type="button" class="btn btn--secondary" data-action="export-writing">${icon('download', { size: 16 })} ${t('writing.export', lang)}</button>
         ${filePickerSupported() ? `<button type="button" class="btn btn--secondary" data-action="backup-link-file">${icon('folder', { size: 16 })} ${t('settings.dataLinkFile', lang)}</button>` : ''}
         ${state.backupMeta?.lastAutoBackupAt ? `<button type="button" class="btn btn--secondary" data-action="restore-auto-backup">${icon('upload', { size: 16 })} ${t('settings.restoreAutoBackup', lang)}</button>` : ''}
         <button type="button" class="btn btn--secondary" data-action="import-backup">${icon('upload', { size: 16 })} ${t('settings.importBackup', lang)}</button>
