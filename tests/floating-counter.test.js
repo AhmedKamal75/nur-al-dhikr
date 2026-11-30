@@ -171,13 +171,17 @@ describe('the control is wired end to end', () => {
     assert.match(actions, /tasbihFloatSet/, 'and has an action');
   });
 
-  test('the button state follows state, not the service, so the view stays pure', () => {
+  test('the pressed state is read from the live window, not a state mirror', () => {
+    // (C29e) the window outlives navigation and the user can close it from its
+    // own chrome, so a mirrored flag goes stale: the button read "off" while a
+    // window was open and the next tap closed it. The service is the truth.
     const view = readFileSync(join(ROOT, 'js/views/tasbih.js'), 'utf8');
     assert.match(
       view,
-      /aria-pressed="\$\{state\.ui\?\.tasbihFloat === true\}"/,
-      'pressed is read from state'
+      /aria-pressed="\$\{floatingCounterOpen\(\)\}"/,
+      'pressed is read from floatingCounter.isOpen()'
     );
+    assert.doesNotMatch(view, /state\.ui\?\.tasbihFloat/, 'no mirrored flag in the view');
   });
 
   test('every user-facing string exists in both languages', () => {

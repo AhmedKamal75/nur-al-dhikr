@@ -48,3 +48,48 @@ test('moving to another book with ?n= after a search clears the old query and la
   expect(top).toBeLessThan(844);
   expect(errors).toEqual([]);
 });
+
+test('a later-page target in the new book lands on its page, not the page of the old search', async ({
+  page,
+}) => {
+  // Without the read-back after the book-switch reset, the page for n=30 was
+  // computed against the previous book's "Allah" filter, so the card (page 2
+  // of an unfiltered Qudsi) never rendered.
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'nurAlDhikr:v2:state',
+      JSON.stringify({
+        settings: { language: 'en', reduceMotion: true, offlineEssentialsAuto: false },
+      })
+    );
+  });
+  // Qudsi is visited first so its document is cached: the reset and the
+  // deep-link page then run in the same render, where the stale state bites.
+  await page.goto('#/hadith/qudsi');
+  await expect(page.locator('#hadith-1')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => {
+    location.hash = '#/hadith/nawawi';
+  });
+  await expect(page.locator('#hadith-1')).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText('Forty Hadith of an-Nawawi').first()).toBeVisible();
+  await page.locator('[data-bind="hadith-query"]').fill('Allah');
+  await expect(page.locator('[data-bind="hadith-query"]')).toHaveValue('Allah');
+
+  await page.evaluate(() => {
+    location.hash = '#/hadith/qudsi?n=30';
+  });
+  const card = page.locator('#hadith-30[data-hadith-target]');
+  await expect(card).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('[data-bind="hadith-query"]')).toHaveValue('');
+  await expect(card).toBeFocused();
+  await expect
+    .poll(() => card.evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
+      timeout: 5000,
+    })
+    .toBeGreaterThanOrEqual(0);
+  const top = await card.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(top).toBeLessThan(844);
+  expect(errors).toEqual([]);
+});

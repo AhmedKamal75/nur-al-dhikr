@@ -110,3 +110,43 @@ test('floating counter: opens a second window that follows the count', async ({ 
   expect(closed, 'the window is closed again').toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('floating counter: the button stays honest after leaving and coming back to the view', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('#/tasbih');
+  await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  const supported = await page.evaluate(
+    () =>
+      !!window.documentPictureInPicture &&
+      typeof window.documentPictureInPicture.requestWindow === 'function'
+  );
+  if (!supported) return;
+  const options = page.locator('#main details.tasbih-options');
+  if (!(await options.evaluate((el) => el.open))) await options.locator('summary').click();
+  const button = page.locator('[data-action="tasbih-float"]');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+
+  // Navigation resets the ephemeral ui flags but the window stays open.
+  await page.evaluate(() => {
+    location.hash = '#/';
+  });
+  await expect(page.locator('[data-action="tasbih-float"]')).toHaveCount(0);
+  await page.evaluate(() => {
+    location.hash = '#/tasbih';
+  });
+  await expect(page.locator('#main details.tasbih-options')).toHaveCount(1);
+  const opts = page.locator('#main details.tasbih-options');
+  if (!(await opts.evaluate((el) => el.open))) await opts.locator('summary').click();
+  const back = page.locator('[data-action="tasbih-float"]');
+  await expect(back, 'the open window shows as pressed').toHaveAttribute('aria-pressed', 'true');
+
+  // One tap closes it (it used to read "off" and the tap looked like a no-op).
+  await back.click();
+  await expect(back).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => !!window.documentPictureInPicture.window)).toBe(false);
+  expect(errors).toEqual([]);
+});
