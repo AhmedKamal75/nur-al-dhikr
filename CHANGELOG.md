@@ -1,3 +1,7 @@
+# v5.17.200 - Qur'an headers, tested
+
+- The Qur'an page title and the surah reader's "All Surahs" back link are now visible on phones. Both were hidden since v5.17.23 (fixed in v5.17.199); this release adds the tests that keep them that way, including Arabic and the smallest phone width.
+
 # v5.17.199 - Qur'an title visible
 
 - On phones, the Qur'an page title ("The Holy Qur'an") is no longer hidden behind the Mushaf View and Reciters buttons. The buttons now sit on their own row under the title.

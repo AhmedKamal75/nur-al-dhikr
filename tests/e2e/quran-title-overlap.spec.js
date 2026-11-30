@@ -1,17 +1,29 @@
 /**
- * e2e/quran-title-overlap.spec.js (v5.17.199, C28) — the Qur'an page title
- * must not sit under the Mushaf View / Reciters buttons (it did from v5.17.23:
- * the title box overflowed a zero-width start column).
+ * e2e/quran-title-overlap.spec.js (v5.17.199 C28, extended v5.17.200 C28b) —
+ * the Qur'an page title and the surah reader's "All Surahs" back link must be
+ * visible on phones. Since v5.17.23 the topbar's start column could collapse
+ * to zero width, so the title overflowed it and the action buttons were drawn
+ * on top (list), and the back link was 0px wide (reader).
  */
 import { test, expect } from '@playwright/test';
 
-for (const [lang, width] of [
-  ['en', 390],
-  ['en', 320],
-  ['ar', 390],
-  ['en', 1280],
-]) {
-  test(`Qur'an title clears the action buttons (${lang} ${width}px)`, async ({ page }) => {
+const CASES = [
+  ['en', 390, '#/quran'],
+  ['en', 320, '#/quran'],
+  ['ar', 390, '#/quran'],
+  ['ar', 320, '#/quran'],
+  ['en', 1280, '#/quran'],
+  ['en', 390, '#/quran/2'],
+  ['en', 320, '#/quran/2'],
+  ['ar', 390, '#/quran/2'],
+  ['ar', 320, '#/quran/2'],
+];
+
+const hit = (a, b) =>
+  Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1;
+
+for (const [lang, width, hash] of CASES) {
+  test(`topbar head is visible and uncovered (${lang} ${width}px ${hash})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.addInitScript((l) => {
       localStorage.setItem(
@@ -19,25 +31,32 @@ for (const [lang, width] of [
         JSON.stringify({ settings: { language: l, offlineEssentialsAuto: false } })
       );
     }, lang);
-    await page.goto('#/quran');
-    await expect(page.locator('#main .quran-topbar .view__title')).toBeVisible({ timeout: 20000 });
-    const boxes = await page.evaluate(() => {
+    await page.goto(hash);
+    await expect(page.locator('#main .quran-topbar__start > *').first()).toBeVisible({
+      timeout: 20000,
+    });
+    const m = await page.evaluate(() => {
       const r = (e) => {
         const b = e.getBoundingClientRect();
-        return { l: b.left, t: b.top, r: b.right, b: b.bottom };
+        return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width };
       };
       const bar = document.querySelector('#main .quran-topbar');
+      const start = [...bar.querySelector('.quran-topbar__start').children];
       return {
-        title: r(bar.querySelector('.view__title')),
+        vw: document.documentElement.clientWidth,
+        head: r(start[0]),
+        // chips and badges that share the start column with the title
+        siblings: start.slice(1).map(r),
         actions: [...bar.querySelectorAll('.quran-topbar__actions > *')].map(r),
       };
     });
-    expect(boxes.actions.length).toBeGreaterThan(0);
-    for (const a of boxes.actions) {
-      const overlap =
-        Math.min(a.r, boxes.title.r) - Math.max(a.l, boxes.title.l) > 1 &&
-        Math.min(a.b, boxes.title.b) - Math.max(a.t, boxes.title.t) > 1;
-      expect(overlap, 'an action button covers the title').toBe(false);
-    }
+    // not collapsed: a title or back link squeezed to nothing is as hidden as a covered one
+    expect(m.head.w, 'head has real width').toBeGreaterThan(40);
+    expect(m.head.l, 'head starts inside the screen').toBeGreaterThanOrEqual(-1);
+    expect(m.head.r, 'head ends inside the screen').toBeLessThanOrEqual(m.vw + 1);
+    expect(m.actions.length).toBeGreaterThan(0);
+    for (const a of m.actions)
+      expect(hit(a, m.head), 'an action button covers the head').toBe(false);
+    for (const s of m.siblings) expect(hit(s, m.head), 'a chip covers the head').toBe(false);
   });
 }
