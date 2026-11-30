@@ -30,7 +30,20 @@ function takeTextareaValue(bind) {
 /** (v5.17.194, C26) "Export my writing": one plain-text file of everything
  *  the person wrote (journal duas + reflections, ayah/hadith/calendar notes).
  *  Existing download path (blob + anchor): no server, no new storage. */
-function downloadWritingExport() {
+async function downloadWritingExport() {
+  // Surah and book names live in lazily-loaded metadata that is null at boot
+  // when the person comes straight from Settings. Load what the file needs
+  // (only when there are such notes); on failure the file falls back to the
+  // bare "Surah 2, ayah 255" reference instead of blocking the export.
+  const pre = store.getState();
+  const loads = [];
+  if (Object.keys(pre.ayahNotes || {}).length && !pre.quran?.meta) {
+    loads.push(import('../lazyData.js').then((m) => m.ensureQuranMeta()));
+  }
+  if (Object.keys(pre.hadithNotes || {}).length && !pre.hadith?.index) {
+    loads.push(import('../hadithData.js').then((m) => m.ensureHadithIndex()));
+  }
+  if (loads.length) await Promise.allSettled(loads);
   const state = store.getState();
   const lang = state.settings.language;
   const out = buildWritingExport(state, lang);

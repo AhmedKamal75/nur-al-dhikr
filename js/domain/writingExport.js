@@ -26,6 +26,8 @@ const HEADINGS = {
     hadith: 'Notes on hadiths',
     calendar: 'Calendar notes',
     surah: 'Surah',
+    ayahWord: 'ayah',
+    comma: ', ',
     hadithNo: 'Hadith',
   },
   ar: {
@@ -39,6 +41,8 @@ const HEADINGS = {
     calendar:
       '\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u062a\u0642\u0648\u064a\u0645',
     surah: '\u0633\u0648\u0631\u0629',
+    ayahWord: '\u0622\u064a\u0629',
+    comma: '\u060c ',
     hadithNo: '\u062d\u062f\u064a\u062b',
   },
 };
@@ -51,19 +55,28 @@ function localized(obj, lang) {
   return String(obj[lang] || obj.en || obj.ar || '');
 }
 
-function surahLabel(state, n, lang, h) {
-  const meta = state?.quran?.meta?.surahs?.find((s) => s.number === n);
+/** "Al-Baqarah 2:255" when the surah name is known, else "Surah 2, ayah 255". */
+function ayahLabel(state, surah, ayah, lang, h) {
+  const meta = state?.quran?.meta?.surahs?.find((s) => s.number === surah);
   const name = meta
     ? lang === 'ar'
       ? meta.nameAr || meta.nameTransliteration || meta.nameEn
       : meta.nameTransliteration || meta.nameEn || meta.nameAr
     : '';
-  return name ? `${name}` : `${h.surah} ${n}`;
+  return name ? `${name} ${surah}:${ayah}` : `${h.surah} ${surah}${h.comma}${h.ayahWord} ${ayah}`;
 }
 
 function bookLabel(state, bookId, lang) {
   const book = (state?.hadith?.index?.books || []).find((b) => b.id === bookId);
   return localized(book?.name, lang) || bookId;
+}
+
+/** Stable oldest-first by timestamp (missing ts keeps its place at the start). */
+function oldestFirst(list) {
+  return list
+    .map((e, i) => [e, i])
+    .sort((x, y) => (Number(x[0].ts) || 0) - (Number(y[0].ts) || 0) || y[1] - x[1])
+    .map((x) => x[0]);
 }
 
 /** Ayah notes in corpus order: [{ surah, ayah, text }]. Bad keys are dropped. */
@@ -114,8 +127,10 @@ function calendarRows(notes) {
  */
 export function buildWritingExport(state, lang = 'en') {
   const h = HEADINGS[lang] || HEADINGS.en;
-  const duas = (state?.duaJournal || []).filter((d) => d && isText(d.text));
-  const reflections = (state?.reflections || []).filter((r) => r && isText(r.text));
+  // Oldest first, like the notes sections (the journal itself shows newest
+  // first; a file read top to bottom reads best in the order it was written).
+  const duas = oldestFirst((state?.duaJournal || []).filter((d) => d && isText(d.text)));
+  const reflections = oldestFirst((state?.reflections || []).filter((r) => r && isText(r.text)));
   const ayahs = ayahRows(state?.ayahNotes);
   const hadiths = hadithRows(state?.hadithNotes);
   const cal = calendarRows(state?.calendarNotes);
@@ -147,7 +162,7 @@ export function buildWritingExport(state, lang = 'en') {
   if (ayahs.length) {
     lines.push(`== ${h.ayah} ==`, '');
     for (const a of ayahs) {
-      lines.push(`${surahLabel(state, a.surah, lang, h)} ${a.surah}:${a.ayah}`);
+      lines.push(ayahLabel(state, a.surah, a.ayah, lang, h));
       lines.push(a.text, '');
     }
   }

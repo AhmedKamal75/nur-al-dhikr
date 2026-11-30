@@ -99,6 +99,37 @@ test('every kind of writing lands in one file, labelled and ordered', () => {
   assert.ok(text.indexOf('Retreat') < text.indexOf('Fast'), 'calendar notes by date');
 });
 
+test('duas and reflections read oldest first, like the notes sections', () => {
+  const st = full();
+  st.reflections = [
+    { id: 'r2', ts: Date.UTC(2026, 10, 9), text: 'later reflection' },
+    { id: 'r1', ts: Date.UTC(2026, 10, 3), text: 'earlier reflection' },
+  ];
+  const { text } = buildWritingExport(st, 'en');
+  assert.ok(text.indexOf('Guide my family') < text.indexOf('Ya Allah, ease my exams'), 'duas');
+  assert.ok(text.indexOf('earlier reflection') < text.indexOf('later reflection'), 'reflections');
+});
+
+test('Arabic fallback when the surah name is not loaded', () => {
+  const st = initialState();
+  st.ayahNotes = { '2:255': 'n' };
+  assert.ok(buildWritingExport(st, 'ar').text.includes('سورة 2، آية 255'));
+});
+
+test('the download loads the surah and book metadata before building', () => {
+  const h = read('js/app/handlers/journal.js');
+  const fn = h.slice(
+    h.indexOf('async function downloadWritingExport'),
+    h.indexOf('/* ---------------- In-place edit')
+  );
+  assert.ok(fn.indexOf('ensureQuranMeta') < fn.indexOf('buildWritingExport('), 'quran meta first');
+  assert.ok(
+    fn.indexOf('ensureHadithIndex') < fn.indexOf('buildWritingExport('),
+    'hadith index first'
+  );
+  assert.match(fn, /allSettled/, 'a failed load never blocks the export');
+});
+
 test('malformed keys never reach the file', () => {
   const { text } = buildWritingExport(full(), 'en');
   assert.ok(!text.includes('bad'));
@@ -120,7 +151,7 @@ test('names degrade to the bare reference when metadata is not loaded', () => {
   st.ayahNotes = { '2:255': 'n' };
   st.hadithNotes = { bukhari: undefined, 'bukhari:7': 'h' };
   const { text } = buildWritingExport(st, 'en');
-  assert.ok(text.includes('Surah 2 2:255'));
+  assert.ok(text.includes('Surah 2, ayah 255'));
   assert.ok(text.includes('bukhari \u2014 Hadith 7'));
 });
 
