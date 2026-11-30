@@ -549,7 +549,13 @@ describe('UX polish batch (v5.2.75)', () => {
     // invariant is unchanged — scroll to the card, then move focus without
     // a second scroll.
     const rendererSrc = readSrc('js/app/renderer.js');
-    const hadithRevealSrc = rendererSrc.slice(rendererSrc.indexOf('function revealHadithTarget'));
+    const revealAt = rendererSrc.indexOf('function revealHadithTarget');
+    assert.ok(revealAt >= 0, 'revealHadithTarget exists');
+    // Bound the slice at the next top-level function: an unbounded slice runs
+    // to the end of the file, where an unrelated preventScroll would satisfy it.
+    const revealEnd = rendererSrc.indexOf('function scrollToSettingsSection', revealAt);
+    assert.ok(revealEnd > revealAt, 'slice has an end bound');
+    const hadithRevealSrc = rendererSrc.slice(revealAt, revealEnd);
     assert.ok(
       hadithRevealSrc.includes('scrollIntoView') && hadithRevealSrc.includes('preventScroll: true'),
       'hadith deep links move focus after scrolling'

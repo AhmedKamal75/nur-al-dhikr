@@ -376,7 +376,14 @@ export function onStateChange(stateArg, action) {
     if (state.activeView === VIEWS.AUDIO) ensureRecitersData(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncVerseStatus(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncBatchResume(state);
-    if (state.activeView === VIEWS.HADITH) ensureHadithData(state);
+    if (state.activeView === VIEWS.HADITH) {
+      // (C29d) ensureHadithData dispatches (book-switch reset, deep-link page
+      // stamp). The nested notify already rendered the new state; re-read so
+      // the outer render below does not paint the stale one back over it.
+      const beforeHadith = store.getState();
+      ensureHadithData(state);
+      if (store.getState() !== beforeHadith) state = store.getState();
+    }
     // (v5.17.196, C26c) "Export my writing" lives on Settings and Journal:
     // warm the surah/book names when the person has such notes, so the
     // download click does not have to wait on a fetch (it stays inside the
