@@ -89,8 +89,49 @@ export function clearMushafTarget() {
   mushafTarget = null;
 }
 
+/**
+ * (v5.17.201, C29) Hadith deep-link reveal. A shared #/hadith/<book>?n=N link
+ * should scroll to and focus the target card once. The reveal state is keyed
+ * by the link ("book:n"): a new key arms it, finding the card completes it,
+ * an unrelated re-render of the same key does nothing, and leaving the
+ * Hadith view or dropping ?n= clears it so re-opening the link reveals again.
+ * `frames` is the bounded wait budget for the book's skeleton to give way.
+ */
+const HADITH_REVEAL_FRAMES = 40;
+let hadithReveal = { key: null, done: true, frames: 0 };
+
+/**
+ * Track the route's link key. `restored` is true when this render restored a
+ * saved scroll offset (Back): that offset wins, so the link counts as done.
+ */
+export function trackHadithReveal(key, restored = false) {
+  if (key == null) {
+    hadithReveal = { key: null, done: true, frames: 0 };
+    return;
+  }
+  if (hadithReveal.key === key) return;
+  hadithReveal = { key, done: !!restored, frames: HADITH_REVEAL_FRAMES };
+}
+
+/** The pending link key, or null when nothing is waiting to be revealed. */
+export function pendingHadithReveal() {
+  return hadithReveal.key != null && !hadithReveal.done ? hadithReveal.key : null;
+}
+
+/** Spend one frame of the wait budget; false once it is used up. */
+export function spendHadithRevealFrame() {
+  if (hadithReveal.frames <= 0) return false;
+  hadithReveal.frames -= 1;
+  return true;
+}
+
+export function completeHadithReveal(key) {
+  if (hadithReveal.key === key) hadithReveal.done = true;
+}
+
 export function resetReadingTokensForTests() {
   flipDirection = null;
   fullscreenAnim = null;
   mushafTarget = null;
+  hadithReveal = { key: null, done: true, frames: 0 };
 }

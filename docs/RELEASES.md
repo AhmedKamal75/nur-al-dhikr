@@ -1,3 +1,7 @@
+## v5.17.201 - Hadith links land on the hadith
+
+- A shared Hadith link (a book plus a hadith number) now opens straight on that hadith: the page scrolls to it, centred, and the screen reader lands on it. Before, the right page opened but you had to hunt for the highlighted card. If you have reduced motion on, it jumps instead of gliding.
+
 ## v5.17.200 - Qur'an headers, tested
 
 - The Qur'an page title and the surah reader's "All Surahs" back link are now visible on phones. Both were hidden since v5.17.23 (fixed in v5.17.199); this release adds the tests that keep them that way, including Arabic and the smallest phone width.

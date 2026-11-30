@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 265 — data files: 29 — tests: 319
+- js modules: 265 — data files: 29 — tests: 320
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2282,7 +2282,7 @@ job: A single reusable modal/dialog host mounted once in index.html (#modal-root
 
 job: one-shot reading-animation tokens. (v5.2.16) The neutral home for the single-use transients that used to live as module state in views/mushafReader.js: the page-flip direction
 
-- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `resetReadingTokensForTests` (function)
+- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `trackHadithReveal` (function), `pendingHadithReveal` (function), `spendHadithRevealFrame` (function), `completeHadithReveal` (function), `resetReadingTokensForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3800,6 +3800,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `collectionSessionStart`: `js/services/focusQueue.js`
 - `compactPrayerMethodLine`: `js/domain/prayer.js`
 - `compareVisible`: `js/domain/translationCompare.js`
+- `completeHadithReveal`: `js/ui/readingTokens.js`
 - `completeOldest`: `js/domain/qada.js`
 - `completedCount`: `js/services/checklist.js`
 - `completenessBucket`: `js/domain/prayerLog.js`
@@ -4402,6 +4403,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `peekNextTriples`: `js/services/surahPlayback.js`
 - `peekNextUrl`: `js/services/surahPlayback.js`
 - `pendingByPrayer`: `js/domain/qada.js`
+- `pendingHadithReveal`: `js/ui/readingTokens.js`
 - `pendingQada`: `js/domain/qada.js`
 - `percentile`: `js/services/gapTelemetry.js`
 - `permissionState`: `js/services/notifications.js`
@@ -4787,6 +4789,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `spanBetween`: `js/domain/prayerTimeline.js`
 - `speakItem`: `js/services/speech.js`
 - `speakPreview`: `js/services/speech.js`
+- `spendHadithRevealFrame`: `js/ui/readingTokens.js`
 - `splitAyahWord`: `js/domain/roots.js`
 - `splitEditions`: `js/domain/wordStudy.js`
 - `spreadLeftPage`: `js/services/mushaf.js`
@@ -4877,6 +4880,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggleReciterAudition`: `js/app/audioEngine.js`
 - `topSurahsByPages`: `js/domain/statistics.js`
 - `totalInLastDays`: `js/domain/statistics.js`
+- `trackHadithReveal`: `js/ui/readingTokens.js`
 - `translationBMap`: `js/app/quranData.js`, `js/domain/translationCompare.js`
 - `translationFor`: `js/domain/localeContent.js`
 - `translationLabel`: `js/services/audioCatalog.js`
@@ -5438,6 +5442,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `complete`: `js/views/quran.js`
 - `completed`: `js/core/utils.js`, `js/views/tajweedConvention.js`
 - `completedcount`: `js/services/checklist.js`
+- `completehadithreveal`: `js/ui/readingTokens.js`
 - `completenessbucket`: `js/domain/prayerLog.js`
 - `completeoldest`: `js/domain/qada.js`
 - `completion`: `js/app/handlers/offline.js`, `js/domain/celebrate.js`, `js/domain/reflections.js`, `js/domain/sunnah.js`, `js/services/tasbih.js`, `js/views/khatma.js`, `js/views/onboardingPanel.js`
@@ -6782,6 +6787,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `peeknexturl`: `js/services/surahPlayback.js`
 - `pending`: `js/app/focusRuntime.js`, `js/core/idb/openDB.js`
 - `pendingbyprayer`: `js/domain/qada.js`
+- `pendinghadithreveal`: `js/ui/readingTokens.js`
 - `pendingqada`: `js/domain/qada.js`
 - `people`: `js/services/dataHealth.js`, `js/services/shareCard.js`
 - `percentile`: `js/services/gapTelemetry.js`
@@ -7535,6 +7541,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `speech`: `js/app/listenAll.js`, `js/core/config/views.js`, `js/core/state/slices/library.js`, `js/services/speech.js`
 - `speechsynthesis`: `js/services/speech.js`
 - `speed`: `js/app/handlers/speech.js`, `js/ui/recitationConsole.js`
+- `spendhadithrevealframe`: `js/ui/readingTokens.js`
 - `spin`: `js/services/audioContext.js`
 - `spine`: `js/domain/tajweedCourse.js`, `js/views/tajweedCourseView.js`
 - `split`: `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/state.js`
@@ -7755,6 +7762,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `touches`: `js/core/schema.js`
 - `tracked`: `js/domain/review.js`
 - `tracker`: `js/domain/fasting.js`, `js/domain/qada.js`, `js/domain/sunnah.js`, `js/views/checklist.js`, `js/views/khatma.js`, `js/views/prayer.js`, `js/views/ramadan.js`
+- `trackhadithreveal`: `js/ui/readingTokens.js`
 - `transient`: `js/core/state/slices/hadith.js`, `js/domain/celebrate.js`, `js/views/tajweedPracticeView.js`
 - `transients`: `js/core/state/slices/audio.js`, `js/core/state/slices/library.js`, `js/ui/readingTokens.js`
 - `transitions`: `js/core/state/reducer.js`
@@ -8054,6 +8062,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/grades.test.js` — (no header comment) (pins: `../js/domain/grades.js`)
 - `tests/grammarDrill.test.js` — grammar flashcards: pure deck building (deterministic shuffle, candidate filtering, caps) + the ephemeral session reducer walk. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/grammarDrill.js`)
 - `tests/growth-delights.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/sessionFlags.js`, `../js/views/checklist.js`)
+- `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
 - `tests/hadith-p1.test.js` — (no header comment) (pins: `../js/views/hadithCard.js`)
 - `tests/hadith.test.js` — (no header comment) (pins: `../js/services/hadith.js`, `./helpers/seedMode.mjs`)
 - `tests/hadithBookmarks.test.js` — hadith bookmarks (v5.2.0): the reducer toggle contract + the restore sanitizer boundary for "<bookId>:<n>" keys. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
