@@ -62,6 +62,15 @@ async function downloadWritingExport() {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+/** Click entry: an unexpected throw becomes a toast, never an unhandled
+ *  rejection. */
+function runWritingExport() {
+  downloadWritingExport().catch((err) => {
+    console.error('[export] writing export failed', err);
+    showToast(t('writing.exportFailed', store.getState().settings.language));
+  });
+}
+
 /* ---------------- In-place edit + pagination (v5.2.49) ---------------- */
 // Edit mode rides on `?edit=<id>` (no new state — Back exits it, reloads
 // never resurrect a half-typed draft). Paging rides on `?page=` via
@@ -177,10 +186,10 @@ export const clickHandlers = {
 
   // The journal's link and the Settings > Data button hand out the SAME file.
   'journal-export': () => {
-    downloadWritingExport();
+    runWritingExport();
   },
   'export-writing': () => {
-    downloadWritingExport();
+    runWritingExport();
   },
 
   /* ---------------- Certificate ---------------- */

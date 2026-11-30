@@ -1,3 +1,9 @@
+## v5.17.196 - Export my writing, smoother
+
+- Export my writing now warms up the surah and book names while Settings or the journal is open, so the download starts the moment you tap (this also keeps Safari happy, which only allows a download straight after a tap).
+- If the export ever fails unexpectedly, it now says so with a message instead of doing nothing.
+- A journal entry with no date no longer shows an empty "[]" line in the file.
+
 ## v5.17.195 - Export my writing, names fixed
 
 - Export my writing now shows real surah and hadith book names even when you start it straight from Settings, for example "Al-Baqarah 2:255". If the names cannot be loaded, the file still exports and reads "Surah 2, ayah 255".

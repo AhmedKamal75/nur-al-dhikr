@@ -20,6 +20,7 @@ import { renderErrorScreen, closeNavDrawer } from './drawer.js';
 import { stopListenAll } from './listenAll.js';
 import {
   ensureHadithData,
+  ensureHadithIndex,
   maybeScrollToFocusHadith,
   maybeStartHadithSearchBuild,
   resetHadithBookFetches,
@@ -372,6 +373,26 @@ export function onStateChange(stateArg, action) {
     if (state.activeView === VIEWS.AUDIO) maybeSyncVerseStatus(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncBatchResume(state);
     if (state.activeView === VIEWS.HADITH) ensureHadithData(state);
+    // (v5.17.196, C26c) "Export my writing" lives on Settings and Journal:
+    // warm the surah/book names when the person has such notes, so the
+    // download click does not have to wait on a fetch (it stays inside the
+    // user gesture, which WebKit insists on). Failure flags stop retries.
+    if (state.activeView === VIEWS.SETTINGS || state.activeView === VIEWS.JOURNAL) {
+      if (
+        Object.keys(state.ayahNotes || {}).length &&
+        !state.quran.meta &&
+        !state.loadErrors?.['quran-meta']
+      ) {
+        void ensureQuranMeta();
+      }
+      if (
+        Object.keys(state.hadithNotes || {}).length &&
+        !state.hadith.index &&
+        !state.hadith.indexFailed
+      ) {
+        void ensureHadithIndex();
+      }
+    }
     if (state.activeView === VIEWS.OFFLINE) ensureOfflineQuota();
     updateCompassLifecycle(state);
     updateRamadanLifecycle(state);

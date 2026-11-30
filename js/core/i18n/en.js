@@ -2277,6 +2277,7 @@ export const en = {
   'writing.export': 'Export my writing',
   'writing.exportEmpty':
     'Nothing you have written to export yet. Duas, reflections and notes will appear here once you add them.',
+  'writing.exportFailed': 'Could not create the file. Please try again.',
 
   /* ===== (v4.4 completion) Certificate ===== */
   'certificate.title': 'Memorization Certificate',

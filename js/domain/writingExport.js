@@ -148,14 +148,18 @@ export function buildWritingExport(state, lang = 'en') {
   if (duas.length) {
     lines.push(`== ${h.duas} ==`, '');
     for (const d of duas) {
-      lines.push(`[${d.date || localDayKey(d.ts)}]${d.answered ? ' \u2713' : ''}`);
+      const when = d.date || localDayKey(d.ts);
+      // An entry with no usable date omits the date line instead of "[]".
+      const head = when ? `[${when}]${d.answered ? ' \u2713' : ''}` : d.answered ? '\u2713' : '';
+      if (head) lines.push(head);
       lines.push(d.text.trim(), '');
     }
   }
   if (reflections.length) {
     lines.push(`== ${h.reflections} ==`, '');
     for (const r of reflections) {
-      lines.push(`[${r.date || localDayKey(r.ts)}]`);
+      const when = r.date || localDayKey(r.ts);
+      if (when) lines.push(`[${when}]`);
       lines.push(r.text.trim(), '');
     }
   }
