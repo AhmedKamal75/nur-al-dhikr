@@ -38,8 +38,13 @@ test('moving to another book with ?n= after a search clears the old query and la
   const card = page.locator('#hadith-1[data-hadith-target]');
   await expect(card).toBeVisible({ timeout: 20000 });
   await expect(page.locator('[data-bind="hadith-query"]')).toHaveValue('');
+  // the shared reveal runs on the next frame after the card renders
+  await expect
+    .poll(() => card.evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
+      timeout: 5000,
+    })
+    .toBeGreaterThanOrEqual(0);
   const top = await card.evaluate((el) => Math.round(el.getBoundingClientRect().top));
-  expect(top).toBeGreaterThanOrEqual(0);
   expect(top).toBeLessThan(844);
   expect(errors).toEqual([]);
 });

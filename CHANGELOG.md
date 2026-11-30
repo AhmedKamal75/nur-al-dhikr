@@ -1,3 +1,7 @@
+# v5.17.204 - Switching hadith books keeps the right page
+
+- Moving from one open book to another with a number (for example from a search in Nawawi to Hadith Qudsi number 1) could open on the wrong page with the old search words still in the box and the hadith missing. The new book now starts clean and lands on the hadith.
+
 # v5.17.203 - The mute button no longer forgets
 
 - Pressing M (or the mute button) right after turning a Mushaf page could leave the sound off while the button still showed it on. The button now keeps its state when the page changes.
