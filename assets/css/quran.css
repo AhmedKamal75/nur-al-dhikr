@@ -104,12 +104,14 @@
    never stacked. */
 .quran-topbar {
   justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
 }
 .quran-topbar__start {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-width: 0;
+  min-width: min-content;
   /* (v5.17.23) Wraps instead of clipping. An 18-route clipping census at
      390px found the Quran view's H1 — the page's accessible name — rendered
      as "The …" inside a 98px box: scrollWidth 229, clientWidth 98. A heading
