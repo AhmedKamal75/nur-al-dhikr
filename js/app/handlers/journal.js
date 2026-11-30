@@ -11,7 +11,8 @@ import { actions, store } from '../../core/state.js';
 import { replaceGo } from '../../core/router.js';
 import { VIEWS } from '../../core/config.js';
 import { vibrate } from '../../core/utils.js';
-import { journalExportText } from '../../domain/duaJournal.js';
+import { localDayKey } from '../../domain/duaJournal.js';
+import { buildWritingExport } from '../../domain/writingExport.js';
 import { buildDrillRound, buildSimilarPairs } from '../../domain/mutashabihat.js';
 import { showToast } from '../../ui/toast.js';
 
@@ -26,19 +27,22 @@ function takeTextareaValue(bind) {
   return value;
 }
 
-/** Plain-text journal export — a .txt download the user owns. */
-function downloadJournalExport() {
+/** (v5.17.194, C26) "Export my writing": one plain-text file of everything
+ *  the person wrote (journal duas + reflections, ayah/hadith/calendar notes).
+ *  Existing download path (blob + anchor): no server, no new storage. */
+function downloadWritingExport() {
   const state = store.getState();
-  const text = journalExportText({ duas: state.duaJournal, reflections: state.reflections });
-  if (!text.trim() || text === 'Nur al-Dhikr — Journal export') {
-    showToast(t('journal.exportEmpty', state.settings.language));
+  const lang = state.settings.language;
+  const out = buildWritingExport(state, lang);
+  if (out.empty) {
+    showToast(t('writing.exportEmpty', lang));
     return;
   }
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const blob = new Blob([out.text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `nur-al-dhikr-journal-${new Date().toISOString().slice(0, 10)}.txt`;
+  a.download = `nur-al-dhikr-writing-${localDayKey(Date.now())}.txt`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -158,8 +162,12 @@ export const clickHandlers = {
     showToast(t('journal.reflectionSaved', after.settings.language));
   },
 
+  // The journal's link and the Settings > Data button hand out the SAME file.
   'journal-export': () => {
-    downloadJournalExport();
+    downloadWritingExport();
+  },
+  'export-writing': () => {
+    downloadWritingExport();
   },
 
   /* ---------------- Certificate ---------------- */
