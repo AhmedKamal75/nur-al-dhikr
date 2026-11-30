@@ -23,6 +23,9 @@
 let hideTimer = null;
 
 function clearToast() {
+  // Headless (unit tests, any non-DOM render): a notice has nowhere to go,
+  // so it must not throw out of the caller's own flow.
+  if (typeof document === 'undefined') return;
   const root = document.getElementById('toast-root');
   if (!root) return;
   const pill = root.querySelector('.toast:not(.toast--sticky)');
@@ -44,6 +47,9 @@ export function showToast(
   message,
   { duration = 2200, actionLabel = null, onAction = null, assertive = false } = {}
 ) {
+  // Headless (unit tests, any non-DOM render): a notice has nowhere to go,
+  // so it must not throw out of the caller's own flow.
+  if (typeof document === 'undefined') return;
   const root = document.getElementById('toast-root');
   if (!root) return;
 

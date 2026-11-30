@@ -844,6 +844,22 @@ export function reduceLibrary(state, action) {
     case 'DHIKR_AUDIO_SET_ACTIVE':
       return { ...state, dhikrAudioItemId: action.itemId };
 
+    // (v5.17.193, C25) the device's live voice list — ephemeral, reducer-
+    // sanitized (plain counts, never anything renderable as markup). The
+    // Settings row reads it so a late `voiceschanged` re-renders the row
+    // instead of leaving "checking installed voices" on screen (B60).
+    case 'SPEECH_VOICES_SET': {
+      const v = action.value;
+      if (!v || typeof v !== 'object') return state;
+      const count = (n) => Math.max(0, Math.min(999, Math.floor(Number(n)) || 0));
+      const next = { ready: v.ready === true, all: count(v.all), arabic: count(v.arabic) };
+      const prev = state.speechVoices || {};
+      if (prev.ready === next.ready && prev.all === next.all && prev.arabic === next.arabic) {
+        return state;
+      }
+      return { ...state, speechVoices: next };
+    }
+
     // (v5.17.179, C18) category "Listen to all" session — ephemeral like
     // speech. Reducer-level sanitize: the queue is plain string ids, the
     // index is clamped into it, and anything hostile leaves state alone.

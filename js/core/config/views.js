@@ -344,6 +344,14 @@ export const SHAPES = Object.freeze([
 
 export const THEME_MODES = Object.freeze(['light', 'dark', 'auto']);
 
+/**
+ * (v5.17.193, C25) Listen speeds. Four rungs, no free slider: a narration
+ * rate is a preference, not a mixing desk, and a fixed set keeps the saved
+ * value valid across releases (the sanitizer allowlists exactly these).
+ */
+export const SPEECH_RATES = Object.freeze([0.75, 0.85, 1, 1.15]);
+export const DEFAULT_SPEECH_RATE = 0.85;
+
 export const DEFAULT_SETTINGS = Object.freeze({
   language: 'en',
   themeMode: 'light',
@@ -410,6 +418,12 @@ export const DEFAULT_SETTINGS = Object.freeze({
   installDeferral: { at: null, count: 0 },
   soundEnabled: true,
   hapticsEnabled: true,
+  // (v5.17.193, C25) The Listen (text-to-speech) voice and speed. An empty
+  // voiceURI means "the first Arabic voice this device has"; the saved URI
+  // is validated against the LIVE voice list at use time, so a voice
+  // uninstalled since the pick falls back instead of leaving Listen dead.
+  voiceURI: '',
+  voiceRate: 0.85,
   // v3.14 Phase C: optional soft sounds — off by default (the owner-facing
   // rule from the Tier-2 sound-design item: opt-in, never imposed).
   pageTurnSound: false,

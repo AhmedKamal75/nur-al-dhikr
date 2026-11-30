@@ -610,7 +610,15 @@ export const clickHandlers = {
     }
     // A pseudo-item so the speech service's start/stop toggle contract
     // works unchanged (id, arabic text, no english).
-    speech.speakItem({ id: `hadith-${bookId}-${h.n}`, arabic: h.ar, english: '' }, {});
+    // (v5.17.193, C25) the transliteration fallback is said out loud.
+    speech.speakItem(
+      { id: `hadith-${bookId}-${h.n}`, arabic: h.ar, english: '' },
+      {
+        onMode: (mode) => {
+          if (mode !== 'arabic') showToast(t('speech.fallbackTranslit', lang));
+        },
+      }
+    );
   },
 
   'hadith-recovery-more': () => {
@@ -769,6 +777,14 @@ export const clickHandlers = {
       onEnd: () => {
         if (store.getState().speakingItemId === ds.itemId) {
           store.dispatch(actions.setSpeakingItem(null));
+        }
+      },
+      // (v5.17.193, C25) Listen honesty: when the device has no Arabic voice
+      // the app reads the transliteration — and now says so instead of
+      // silently switching language on the person.
+      onMode: (mode) => {
+        if (mode !== 'arabic') {
+          showToast(t('speech.fallbackTranslit', store.getState().settings.language));
         }
       },
     });

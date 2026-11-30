@@ -122,7 +122,15 @@ export async function boot() {
     rt.lastCustomContentRef = store.getState().customContent;
 
     watchSystemTheme(() => applyTheme(store.getState().settings));
-    speech.warmVoices();
+    // (v5.17.193, C25) Listen reads its voice + speed from live settings at
+    // use time (no re-sync needed when the preference changes), and the
+    // Settings row learns when the platform finally delivers its voice list
+    // (B60) through the ephemeral speechVoices snapshot.
+    speech.configureSpeech(() => {
+      const s = store.getState().settings;
+      return { voiceURI: s.voiceURI, rate: s.voiceRate };
+    });
+    speech.warmVoices(() => store.dispatch(actions.setSpeechVoices(speech.voicesState())));
     // Reflect the shared recitation <audio> element's play/stop state back
     // into the store so any card/button showing that ayah re-renders with
     // the right "now playing" affordance, the same way speakingItemId does

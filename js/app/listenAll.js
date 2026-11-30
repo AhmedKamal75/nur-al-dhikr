@@ -28,11 +28,17 @@
  * chain into whatever state replaced it.
  */
 import { store, actions } from '../core/state.js';
+import { t } from '../core/i18n.js';
 import * as speech from '../services/speech.js';
 import { claimSpeaker } from './audioEngine.js';
 import { getItemEntry } from './shared.js';
+import { showToast } from '../ui/toast.js';
 
 let sessionToken = 0;
+// (v5.17.193, C25) the transliteration fallback is announced ONCE per
+// session: a device without an Arabic voice would otherwise toast on every
+// single item of a 40-item pass.
+let warnedFallback = false;
 
 export function listenAllSession() {
   return store.getState().listenAll;
@@ -57,6 +63,7 @@ export function startListenAll(categoryId, itemIds) {
   stopListenAll();
   claimSpeaker('speech');
   const token = ++sessionToken;
+  warnedFallback = false;
   store.dispatch(
     actions.setListenAll({ categoryId: String(categoryId), itemIds: ids, index: 0, paused: false })
   );
@@ -82,6 +89,14 @@ function speakCurrent(token) {
       // session; its stale onEnd must not restart the chain.
       if (!listenAllSession()) return;
       advance(token);
+    },
+    // (v5.17.193, C25) Listen honesty, once per session — the same voice
+    // will fall back for every item, so one notice is the truth and forty
+    // would be noise.
+    onMode: (mode) => {
+      if (mode === 'arabic' || warnedFallback) return;
+      warnedFallback = true;
+      showToast(t('speech.fallbackTranslit', store.getState().settings.language));
     },
   });
 }

@@ -448,6 +448,12 @@ export function initialState() {
     // reactive-render purpose as speakingItemId (the inline progress bar);
     // deliberately NOT in PERSISTED_KEYS — a reload has nothing playing.
     listenAll: null,
+    // (v5.17.193, C25) Ephemeral — what the platform's voice list looks
+    // like right now: { ready, all, arabic }. The list loads asynchronously
+    // (B60), so the Settings row renders from this and re-renders when
+    // `voiceschanged` lands instead of freezing on "checking". Never
+    // persisted: it is a property of the device, not a preference.
+    speechVoices: { ready: false, all: 0, arabic: 0 },
     // (v5.17.182, C14) Ephemeral — the undoable last count tap: { itemId,
     // categoryId, step, target, cycleCompleted, dayKey, appliedRecitations,
     // appliedDayRecitations, appliedCycles, favCatApplied, surface, ts } or

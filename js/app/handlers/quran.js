@@ -674,7 +674,16 @@ export const clickHandlers = {
     if (!found) return;
     // A pseudo-item so the speech service's toggle contract works
     // unchanged (the hadith reader does the same for single hadiths).
-    speech.speakItem({ id: `word-${found.key}`, arabic: found.word.text, transliteration: '' }, {});
+    // (v5.17.193, C25) no Arabic voice means nothing to read here — say so
+    // rather than leaving the tap silent.
+    speech.speakItem(
+      { id: `word-${found.key}`, arabic: found.word.text, transliteration: '' },
+      {
+        onMode: (mode) => {
+          if (mode !== 'arabic') showToast(t('speech.noArabicVoice', lang));
+        },
+      }
+    );
   },
 
   'word-copy': async (ds, e, target) => {
