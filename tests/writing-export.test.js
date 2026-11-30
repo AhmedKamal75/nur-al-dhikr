@@ -243,3 +243,21 @@ test('EN and AR strings exist and differ', () => {
     assert.notEqual(EN[k], AR[k], k);
   }
 });
+
+test('C26d: the guard-reset block never drops an in-flight hadith index fetch', () => {
+  const sub = read('js/app/stateSub.js');
+  const at = sub.indexOf('if (!state.hadith.index) {');
+  assert.ok(at > 0);
+  const block = sub.slice(at, at + 700);
+  assert.ok(!/rt\.hadithIndexFetch = null/.test(block), 'does not null the in-flight promise');
+  assert.match(block, /if \(!rt\.hadithIndexFetch\) rt\.hadithIndexStarted = false/);
+  const hd = read('js/app/hadithData.js');
+  const fn = hd.slice(
+    hd.indexOf('export async function ensureHadithIndex'),
+    hd.indexOf('export async function ensureHadithBook')
+  );
+  assert.ok(
+    fn.indexOf('rt.hadithIndexFetch = flight') < fn.indexOf('await fetchJSON(HADITH_INDEX_URL)'),
+    'promise published before the loader runs'
+  );
+});

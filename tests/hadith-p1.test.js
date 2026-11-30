@@ -24,8 +24,14 @@ test('concurrent Hadeeth index callers share one flight and can retry', () => {
 
 test('reset re-arms every Hadeeth loader latch', () => {
   const src = read('../js/app/stateSub.js');
+  // (v5.17.197, C26d) the index latch is reset only when no fetch is in
+  // flight: the in-flight handle clears itself when it settles, and nulling
+  // it here on every notification made each notification start another GET.
+  assert.ok(
+    src.includes('if (!rt.hadithIndexFetch) rt.hadithIndexStarted = false'),
+    'stale index latch reset, in-flight fetch left alone'
+  );
   for (const key of [
-    'rt.hadithIndexFetch = null',
     'rt.hadithDailyStarted = null',
     'rt.hadithSearchFlight = null',
     "rt.lastHadithSearchDocs = ''",

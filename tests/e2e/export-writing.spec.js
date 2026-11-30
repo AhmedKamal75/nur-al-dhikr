@@ -102,3 +102,42 @@ test('names are warmed while Settings renders, before any click', async ({ page 
     )
     .toBe(true);
 });
+
+test('one GET each for the hadith index and quran meta, even across re-navigation', async ({
+  page,
+}) => {
+  const hits = {};
+  page.on('request', (r) => {
+    const u = new URL(r.url()).pathname;
+    if (/hadith\/index|quran-meta/.test(u)) hits[u] = (hits[u] || 0) + 1;
+  });
+  await seed(page, WRITING);
+  await openData(page);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const { store } = await import('/js/core/state.js');
+          const st = store.getState();
+          return Boolean(st.quran.meta) && Boolean(st.hadith.index);
+        }),
+      { timeout: 20000 }
+    )
+    .toBe(true);
+  for (const hash of ['#/journal', '#/settings', '#/quran']) {
+    await page.evaluate((h) => {
+      location.hash = h;
+    }, hash);
+    await page.waitForTimeout(800);
+  }
+  const idx = Object.keys(hits).filter((u) => u.includes('hadith/index'));
+  const meta = Object.keys(hits).filter((u) => u.includes('quran-meta'));
+  expect(
+    idx.map((u) => hits[u]),
+    'hadith index requests'
+  ).toEqual([1]);
+  expect(
+    meta.map((u) => hits[u]),
+    'quran-meta requests'
+  ).toEqual([1]);
+});
