@@ -123,7 +123,14 @@ export function reduceShell(state, action) {
         // (v4.5.2) manage mode is a per-surface editing gesture — it never
         // survives navigation onto a different surface (same DFA hygiene
         // as the modes above).
-        ui: { contentManage: false },
+        // (v5.17.202+, C29b) ...but the mute chip mirrors an AUDIO-ENGINE flag
+        // that navigation never touches. Resetting it here left the audio
+        // muted while the chip read "unmuted" whenever a NAVIGATE (a mushaf
+        // page-turn bookmark sync, a hash change) landed after the M key.
+        ui: {
+          contentManage: false,
+          ...(state.ui?.audioMuted === true ? { audioMuted: true } : {}),
+        },
       };
       // The onboarding "Personalize" step completes the first time the
       // person actually opens Settings. Tracked here (not in a view) to
