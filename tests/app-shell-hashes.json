@@ -1,16 +1,16 @@
 {
-  "version": "5.17.198",
+  "version": "5.17.199",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "801524249d6fa078c1c96de6abd5dac9fb2e5766d5dca8b167c3ccee9364d267",
+    "manifest.json": "1bc9252702f75c7b22200a62b5ef2e127da7fdbe827a656500caed52bf7672a6",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "18aee200a2019ab12d4241f2b161a166c95f89c629a87d05f956d60476da074f",
     "assets/css/components.css": "956d36bad4904cf991aec5d0192496a174418071c02dfc22ede6021824f20df6",
     "assets/css/cards.css": "91335eea75614d80f6ec7e3cc7eaf901cfc441db63d29aea5e9f36da7e1fd977",
-    "assets/css/quran.css": "179e3f891d3172d3801ab07fb3b530f90dd589156030b0296fdc524de75411bc",
+    "assets/css/quran.css": "b1781f81c222c6ad016edcb0d48f9bfb473ce70a2f552036817332a249463eb9",
     "assets/css/tajweed-course.css": "357219a9aba8c38657e92c446fb970fb71afa97fe8e304a26dbcf4fff98f7ca1",
     "assets/css/animations.css": "248895a7e5f93fe108af454b1bc068c340d19d430dae2136e3639e77a1c87aea",
     "assets/css/desktop.css": "eb200d865341ddb6287f2d4800796279b6ac792dbcf4f290d11cb8d0e281729f",
@@ -72,7 +72,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "45ea466de28bf5f848746e0ba7f57303c03cd2fe5e3082575ebf44548f0fd509",
-    "js/core/config.js": "3d6c8f2c6bbdf2220c73b5493e51ec595c7e4393e74641e107f4687d647ab829",
+    "js/core/config.js": "9f40c029314fac10e090a499c6c7308393e3d5525bb00d111ebbd184ed90eb82",
     "js/core/config/app.js": "b8237b2ea9a82475822d0644fc591d95786e7cd017e92b5f5b5c8ac143363a39",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -299,6 +299,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "2fd05c3eeae2798342e3aaef48f1fe95b45d2a93a6497bbbe7f1946c816edbf0"
+    "sw.js": "0dd61b5cf22bc5a04dfb13288ac7a231bcf0d94af769120ee5e6ff0f687866ae"
   }
 }

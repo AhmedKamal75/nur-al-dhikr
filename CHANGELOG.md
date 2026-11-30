@@ -1,3 +1,7 @@
+# v5.17.199 - Qur'an title visible
+
+- On phones, the Qur'an page title ("The Holy Qur'an") is no longer hidden behind the Mushaf View and Reciters buttons. The buttons now sit on their own row under the title.
+
 # v5.17.198 - No retry storm
 
 - The Qur'an reader no longer keeps re-requesting its surah list in a loop when it cannot load. It tries once, waits, and the Retry button tries again right away.
