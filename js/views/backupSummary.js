@@ -66,6 +66,39 @@ export function describeBackupSummary(state, now = Date.now()) {
 }
 
 /**
+ * (C30) the Home backup invitation's content measure: authored or curated
+ * things that only live on this device and would be gone with it. Counts
+ * over the stores that already exist (arrays by length, keyed maps by key
+ * count): no new persisted state, nothing read for display. Reading history
+ * and statistics are deliberately not counted; isReturningUser already
+ * covers "has used the app". Lives here, not in domain/homeInvitations.js,
+ * which is test-pinned to read no personal stores.
+ */
+export const BACKUP_CONTENT_KEYS = Object.freeze([
+  'favorites',
+  'collections',
+  'playlists',
+  'hadithBookmarks',
+  'ayahBookmarks',
+  'hadithNotes',
+  'ayahNotes',
+  'calendarNotes',
+  'tasbihCustom',
+  'duaJournal',
+  'reflections',
+]);
+
+export function backupContentCount(state) {
+  let total = 0;
+  for (const key of BACKUP_CONTENT_KEYS) {
+    const v = state?.[key];
+    if (Array.isArray(v)) total += v.length;
+    else if (v && typeof v === 'object') total += Object.keys(v).length;
+  }
+  return total;
+}
+
+/**
  * The shared card. `variant` picks the cross-link direction only —
  * 'offline' (rendered on the Offline view, links into the Settings data
  * section where restore lives) or 'settings' (rendered in the Settings

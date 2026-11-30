@@ -2167,6 +2167,12 @@ export const en = {
     'Install Nur al-Dhikr on this device — it opens like an app and keeps working fully offline. Free, no account.',
   'home.invite.installCtaPrompt': 'Install',
   'home.invite.installCtaSteps': 'See how',
+  'home.invite.backupTitle': 'Keep a copy of what you have saved',
+  'home.invite.backupBody':
+    'Your favorites and notes live only on this device. Save a backup file now and then, so you can bring them back on a new phone or after clearing browser data. No account, nothing uploaded.',
+  'home.invite.backupCta': 'Save a backup',
+  'home.invite.backupNoAuto':
+    'This device cannot keep an automatic copy, so a saved file is the only backup.',
   'quran.recitersLink': 'Reciters',
   'quran.immersiveEnter': 'Immersive reading',
   'quran.immersiveExit': 'Exit immersive reading',

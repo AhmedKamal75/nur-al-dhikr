@@ -35,10 +35,13 @@ import {
   INVITE_IDS,
   shouldShowInvite,
   shouldShowInstallInvite,
+  shouldShowBackupInvite,
   hijriInviteState,
   ramadanInviteState,
 } from '../domain/homeInvitations.js';
 import { detectInstallPlatform } from '../domain/install.js';
+import { describeBackupSummary, backupContentCount } from './backupSummary.js';
+import { defaultBackupStorage } from '../services/backup.js';
 import { activeDays } from '../domain/statistics.js';
 import { EVENT_LABELS, toHijri } from '../domain/calendar.js';
 import {
@@ -992,6 +995,33 @@ export function homeInvitesHTML(state, today = new Date()) {
         line: escapeHTML(t('home.invite.installBody', lang)),
         extra: '',
         cta: `<span class="home-invite__actions">${act} ${later}</span>`,
+      });
+    },
+    // (C30) the backup invitation: one door, the same export action Settings
+    // uses (export-backup stamps lastBackupAt, which clears the nudge and so
+    // the card). The decision reuses describeBackupSummary(state).nudge; it
+    // also needs real content to lose. One honest line when this device has
+    // no storage for the automatic copy.
+    backup: () => {
+      if (
+        !shouldShowBackupInvite({
+          nudge: describeBackupSummary(state, today.getTime()).nudge,
+          contentCount: backupContentCount(state),
+          dismissedInvites: dismissed,
+          date: today,
+        })
+      )
+        return '';
+      const noAuto = defaultBackupStorage()
+        ? ''
+        : `<p class="panel__subtext">${escapeHTML(t('home.invite.backupNoAuto', lang))}</p>`;
+      return card({
+        id: 'backup',
+        iconName: 'shield',
+        title: escapeHTML(t('home.invite.backupTitle', lang)),
+        line: escapeHTML(t('home.invite.backupBody', lang)),
+        extra: noAuto,
+        cta: `<button type="button" class="panel--nudge__cta home-invite__act" data-action="export-backup">${icon('download', { size: 13 })} ${escapeHTML(t('home.invite.backupCta', lang))}</button>`,
       });
     },
   };

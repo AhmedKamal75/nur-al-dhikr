@@ -1,3 +1,7 @@
+## v5.17.206 - A gentle reminder to keep a backup
+
+- If you have saved favorites, notes or bookmarks and have not saved a backup file in a while, the Azkar page now shows one quiet card inviting you to save one. It has a single button, the same "Export backup" you already have in Settings, and a close button that hides it for the day. If this device cannot keep an automatic copy, the card says so. Nothing is uploaded and no account is needed.
+
 ## v5.17.205 - The floating counter button tells the truth
 
 - The Float button on the Tasbih page now shows whether the floating counter window is really open. If you left the page and came back with the window still open, it read "off" and the next tap closed the window instead of acting like a switch; now it shows "on" and one tap closes it.

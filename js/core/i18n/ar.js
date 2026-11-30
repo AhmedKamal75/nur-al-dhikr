@@ -2058,6 +2058,12 @@ export const ar = {
     'ثبّت نور الذكر على جهازك — يفتح كتطبيق ويعمل دون اتصال بالكامل. مجانًا ودون حساب.',
   'home.invite.installCtaPrompt': 'تثبيت',
   'home.invite.installCtaSteps': 'كيف أثبّته؟',
+  'home.invite.backupTitle': 'احتفظ بنسخة مما حفظته',
+  'home.invite.backupBody':
+    'مفضلتك وملاحظاتك محفوظة على هذا الجهاز وحده. احفظ ملف نسخة احتياطية بين حين وآخر لتستعيدها على هاتف جديد أو بعد مسح بيانات المتصفح. دون حساب ودون رفع أي شيء.',
+  'home.invite.backupCta': 'احفظ نسخة احتياطية',
+  'home.invite.backupNoAuto':
+    'لا يستطيع هذا الجهاز حفظ نسخة تلقائية، فالملف المحفوظ هو النسخة الاحتياطية الوحيدة.',
   'quran.recitersLink': 'القراء',
   'quran.immersiveEnter': 'قراءة بلا تشويش',
   'quran.immersiveExit': 'إنهاء القراءة بلا تشويش',

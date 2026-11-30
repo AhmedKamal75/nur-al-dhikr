@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 265 — data files: 29 — tests: 321
+- js modules: 265 — data files: 29 — tests: 322
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1294,7 +1294,7 @@ job: Hifz (memorization) support, v3.17. Two halves, both DOM-free: 1. A lightwe
 
 job: (v5.17.56, merged-plan item 9) the three below-fold home invitations: a Hijri date note, a Friday Al-Kahf invitation, and a Ramadan countdown/companion invitation.
 
-- exports: `INVITE_IDS` (const), `RAMADAN_COUNTDOWN_DAYS` (const), `inviteDayKey` (function), `fridayOf` (function), `isFridayInviteDay` (function), `ramadanInviteState` (function), `hijriInviteState` (function), `isInviteDismissed` (function), `shouldShowInvite` (function), `shouldShowInstallInvite` (function)
+- exports: `INVITE_IDS` (const), `RAMADAN_COUNTDOWN_DAYS` (const), `inviteDayKey` (function), `fridayOf` (function), `isFridayInviteDay` (function), `ramadanInviteState` (function), `hijriInviteState` (function), `isInviteDismissed` (function), `shouldShowInvite` (function), `shouldShowInstallInvite` (function), `BACKUP_INVITE_MIN_ITEMS` (const), `shouldShowBackupInvite` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2386,7 +2386,7 @@ job: the per-ayah detail modal: Arabic, translation, play/copy/share/study actio
 
 job: (v5.17.59, merged-plan item 12) the ONE unified offline+backup summary card: a shared view partial (like installRow.js), because ui/ may not import services/ or domain/ and this card needs both
 
-- exports: `MAX_SNAPSHOT_BYTES` (const), `cleanSnapshotBytes` (function), `describeBackupSummary` (function), `backupSummaryHTML` (function)
+- exports: `MAX_SNAPSHOT_BYTES` (const), `cleanSnapshotBytes` (function), `describeBackupSummary` (function), `BACKUP_CONTENT_KEYS` (const), `backupContentCount` (function), `backupSummaryHTML` (function)
 - emits: `export-backup`, `import-backup`, `navigate`, `restore-auto-backup`
 - handles: —
 - i18n: `backup.openData`, `backup.openOffline`, `backup.summarySize`, `backup.summaryTitle`, `settings.dataAutoLine`, `settings.dataAutoNever`, `settings.dataBackupNever`, `settings.dataBackupStale`, `settings.dataLastBackupDays`, `settings.dataLastBackupNever`, `settings.exportBackup`, `settings.importBackup`, `settings.restoreAutoBackup`
@@ -2517,9 +2517,9 @@ job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Ho
 job: (header names file only — no job line)
 
 - exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
-- emits: `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`
+- emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`
 - handles: —
-- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint`, `home.blankPage`, `home.browserSub`, `home.browserTitle` (+89 more)
+- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint`, `home.blankPage`, `home.browserSub`, `home.browserTitle` (+93 more)
 - routes: `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/views/installRow.js`
@@ -2972,7 +2972,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `editor-new-category`: emitted by `js/views/editor.js`; handled in `js/app/handlers/editor.js`
 - `editor-new-item`: emitted by `js/views/editor.js`; handled in `js/app/handlers/editor.js`
 - `editor-new-library`: emitted by `js/views/editor.js`; handled in `js/app/handlers/editor.js`
-- `export-backup`: emitted by `js/views/backupSummary.js`, `js/views/settings.js`; handled in `js/app/handlers/system.js`
+- `export-backup`: emitted by `js/views/backupSummary.js`, `js/views/home.js`, `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `export-plan`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `export-writing`: emitted by `js/views/settings.js`; handled in `js/app/handlers/journal.js`
 - `fasting-cycle-remind-time`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
@@ -3307,7 +3307,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `AUDITION_SAMPLE_SURAH`: `js/app/audioEngine.js`
 - `AUTO_BACKUP_DAYS`: `js/services/backup.js`
 - `AUTO_BACKUP_KEY`: `js/services/backup.js`
+- `BACKUP_CONTENT_KEYS`: `js/views/backupSummary.js`
 - `BACKUP_ERRORS`: `js/services/backup.js`
+- `BACKUP_INVITE_MIN_ITEMS`: `js/domain/homeInvitations.js`
 - `BISMILLAH_AR`: `js/domain/tajweed.js`
 - `BISMILLAH_AYAH_REF`: `js/views/tafsirPanel.js`
 - `BISMILLAH_STYLES`: `js/core/config/sanitize.js`
@@ -3640,6 +3642,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahMistakes`: `js/domain/hifz.js`
 - `ayahTranslit`: `js/domain/wordStudy.js`
 - `backfillTajweedPool`: `js/domain/tajweedPractice.js`
+- `backupContentCount`: `js/views/backupSummary.js`
 - `backupErrorText`: `js/app/fileImports.js`
 - `backupFileText`: `js/services/backup.js`
 - `backupStale`: `js/services/backup.js`
@@ -4765,6 +4768,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shouldFire`: `js/services/notifications.js`
 - `shouldMarkViewEnter`: `js/app/renderer.js`
 - `shouldReofferInstall`: `js/domain/install.js`
+- `shouldShowBackupInvite`: `js/domain/homeInvitations.js`
 - `shouldShowInstallInvite`: `js/domain/homeInvitations.js`
 - `shouldShowInvite`: `js/domain/homeInvitations.js`
 - `shouldShowNudge`: `js/domain/nudge.js`
@@ -5136,7 +5140,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `backend`: `js/services/appBadge.js`, `js/services/mediaSession.js`
 - `backfilltajweedpool`: `js/domain/tajweedPractice.js`
 - `backlog`: `js/domain/qada.js`, `js/views/prayer.js`
-- `backup`: `js/app/fileImports.js`, `js/services/backup.js`, `js/views/backupSummary.js`
+- `backup`: `js/app/fileImports.js`, `js/domain/homeInvitations.js`, `js/services/backup.js`, `js/views/backupSummary.js`
+- `backupcontentcount`: `js/views/backupSummary.js`
 - `backuperrortext`: `js/app/fileImports.js`
 - `backupfiletext`: `js/services/backup.js`
 - `backups`: `js/services/dataHealth.js`
@@ -5485,7 +5490,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `containment`: `js/app/drawer.js`
 - `containsarabic`: `js/domain/localeContent.js`
 - `containssurfaceword`: `js/domain/tajweed.js`
-- `content`: `js/app/boot.js`, `js/app/handlers/content.js`, `js/core/i18n.js`, `js/core/schema.js`, `js/core/state/slices/library.js`, `js/domain/ambient.js`, `js/domain/contentLens.js`, `js/domain/grades.js`, `js/domain/localeContent.js`, `js/domain/offline.js`, `js/services/contentPrefs.js`, `js/services/editor.js`, `js/ui/calendarModals.js`, `js/views/about.js`, `js/views/category.js`, `js/views/editor.js`, `js/views/playerBar.js`
+- `content`: `js/app/boot.js`, `js/app/handlers/content.js`, `js/core/i18n.js`, `js/core/schema.js`, `js/core/state/slices/library.js`, `js/domain/ambient.js`, `js/domain/contentLens.js`, `js/domain/grades.js`, `js/domain/localeContent.js`, `js/domain/offline.js`, `js/services/contentPrefs.js`, `js/services/editor.js`, `js/ui/calendarModals.js`, `js/views/about.js`, `js/views/backupSummary.js`, `js/views/category.js`, `js/views/editor.js`, `js/views/playerBar.js`
 - `contentprefs`: `js/app/handlers/content.js`
 - `contentprefsof`: `js/services/contentPrefs.js`
 - `contenttitlefor`: `js/domain/localeContent.js`
@@ -6268,7 +6273,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `itemclipboardtext`: `js/app/shared.js`
 - `itemindex`: `js/domain/search.js`
 - `itemiscustomized`: `js/domain/contentLens.js`
-- `items`: `js/app/listenAll.js`, `js/core/config/app.js`, `js/core/i18n.js`, `js/domain/ramadanPlanner.js`, `js/domain/search.js`, `js/domain/sunnah.js`, `js/domain/tasbihMeaning.js`, `js/views/editor.js`
+- `items`: `js/app/listenAll.js`, `js/core/config/app.js`, `js/core/i18n.js`, `js/domain/homeInvitations.js`, `js/domain/ramadanPlanner.js`, `js/domain/search.js`, `js/domain/sunnah.js`, `js/domain/tasbihMeaning.js`, `js/views/editor.js`
 - `itemsformood`: `js/domain/moods.js`
 - `itemtargetof`: `js/services/contentPrefs.js`
 - `itikafcount`: `js/domain/ramadanPlanner.js`
@@ -6300,7 +6305,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `kernel`: `js/core/fetch.js`
 - `keyboard`: `js/app/focusRuntime.js`, `js/domain/playerShortcuts.js`
 - `keyed`: `js/core/icons.js`, `js/services/editor.js`
-- `keys`: `js/app/renderer.js`, `js/core/config/app.js`, `js/core/config/nav.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/state/initial.js`, `js/core/state.js`, `js/domain/contentLens.js`, `js/domain/prayerLog.js`, `js/domain/ramadanPlanner.js`, `js/domain/searchPagination.js`, `js/services/focusQueue.js`
+- `keys`: `js/app/renderer.js`, `js/core/config/app.js`, `js/core/config/nav.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/state/initial.js`, `js/core/state.js`, `js/domain/contentLens.js`, `js/domain/prayerLog.js`, `js/domain/ramadanPlanner.js`, `js/domain/searchPagination.js`, `js/services/focusQueue.js`, `js/views/backupSummary.js`
 - `keytodate`: `js/domain/review.js`
 - `keywords`: `js/domain/dailyAyah.js`
 - `khatma`: `js/domain/khatma.js`, `js/domain/planExport.js`, `js/views/khatma.js`
@@ -7464,6 +7469,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shouldfire`: `js/services/notifications.js`
 - `shouldmarkviewenter`: `js/app/renderer.js`
 - `shouldreofferinstall`: `js/domain/install.js`
+- `shouldshowbackupinvite`: `js/domain/homeInvitations.js`
 - `shouldshowinstallinvite`: `js/domain/homeInvitations.js`
 - `shouldshowinvite`: `js/domain/homeInvitations.js`
 - `shouldshownudge`: `js/domain/nudge.js`
@@ -8075,6 +8081,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/hadithStudy.test.js` — (v5.10.1) narrator extraction + grade guide: high-confidence EN/AR patterns, enriched-field precedence, chain-style honesty (null over wrong), and card/guide rendering. (pins: `../js/domain/hadithStudy.js`, `../js/views/hadithCard.js`)
 - `tests/hifz.test.js` — (no header comment) (pins: `../js/domain/hifz.js`)
 - `tests/hifzAyah.test.js` — item 21 (ayah-level hifz SRS) gates: 1. four grades share one step math (again resets+lapses, hard holds, good climbs one, easy climbs two capped); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/hifz.js`, `../js/views/ayahStudy.js`, `../js/views/quran.js`)
+- `tests/home-backup-invite.test.js` — (C30) the Home backup invitation. Decision reuses describeBackupSummary(state).nudge (one definition of stale + returning), plus real content to lose; dismissal is the existing (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/views/backupSummary.js`, `../js/views/home.js`)
 - `tests/home-design-c4.test.js` — C4 home design pass (HANDOFF §5d, B2.4). The review correction stands: home is 9 sections / 80 category tiles, not 560 items — so this pass ranks sections and tiles instead of (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/onboardingPanel.js`)
 - `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
 - `tests/home-today-ribbon.test.js` — merged-plan item 3: time-aware Today. The Home hero grows from a next-only strip into a six-prayer ribbon (every prayer taps into the Prayer view; current/next highlighted), (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`)
