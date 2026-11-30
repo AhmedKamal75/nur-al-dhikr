@@ -355,7 +355,19 @@ test('the row is honest about the device in all three states', () => {
       settingsState({ speechVoices: { ready: true, all: 1, arabic: 0 } })
     );
     assert.ok(none.includes('No Arabic voice installed'), 'EN no-voice state');
-    assert.ok(none.includes('reads the transliteration instead'), 'and what that means');
+    // The explanation lives in the sheet only: with the sheet open over
+    // Settings the paragraph used to render twice (planner nit, C25).
+    assert.ok(!none.includes('reads the transliteration instead'), 'no duplicated paragraph');
+
+    // A browser with no speech synthesis at all is its own honest state.
+    const unsupported = renderSettings(
+      settingsState({ speechVoices: { supported: false, ready: true, all: 0, arabic: 0 } })
+    );
+    assert.ok(
+      unsupported.includes(EN_STRINGS['hadith.speechUnsupported']),
+      'unsupported says speech is not available here'
+    );
+    assert.ok(!unsupported.includes('No Arabic voice installed'), 'and not "install a voice"');
 
     const named = renderSettings(
       settingsState({
@@ -413,6 +425,91 @@ test('the sheet does not offer a preview it cannot deliver', () => {
   } finally {
     loading.restore();
   }
+});
+
+/* ------------------------------------------------------------------ */
+/* The open sheet follows the snapshot (planner HOLD, C25 #1)           */
+/* ------------------------------------------------------------------ */
+
+test('a snapshot change re-renders the sheet, and the sheet is a pure function of it', () => {
+  freshSpeech();
+  const stub = stubSpeech([]);
+  try {
+    // Open state: the list has not arrived yet, so the sheet says so.
+    const before = buildVoicePick(
+      settingsState({ speechVoices: { supported: true, ready: false, all: 0, arabic: 0 } })
+    );
+    assert.ok(before.includes('data-voice-state="checking"'), 'checking while the list loads');
+
+    // The platform delivers the list: boot dispatches the snapshot, and the
+    // sheet's subscription re-renders it from the SAME builder.
+    stub.setVoices([AR1]);
+    speech.warmVoices();
+    const after = buildVoicePick(
+      settingsState({ speechVoices: { supported: true, ready: true, all: 1, arabic: 1 } })
+    );
+    assert.ok(after.includes('Arabic One'), 'the voices appear');
+    assert.ok(!after.includes('data-voice-state="checking"'));
+
+    // Wiring pin: the module subscribes to the store and re-opens the sheet
+    // when the snapshot changes (the page re-render cannot touch a modal).
+    const src = read('js/app/handlers/speech.js');
+    assert.match(src, /store\.subscribe\(/, 'the sheet watches the snapshot');
+    assert.match(src, /onDispose: stopWatching/, 'and stops watching when it closes');
+  } finally {
+    stub.restore();
+  }
+});
+
+test('no speechSynthesis at all: honest row, honest sheet, and boot still dispatches', () => {
+  const sheet = buildVoicePick(
+    settingsState({ speechVoices: { supported: false, ready: true, all: 0, arabic: 0 } })
+  );
+  assert.ok(sheet.includes('data-voice-state="unsupported"'), 'unsupported state');
+  assert.ok(!sheet.includes('data-action="speech-preview"'), 'no preview offered');
+
+  const boot = read('js/app/boot.js');
+  const dispatchAt = boot.indexOf('actions.setSpeechVoices(speech.voicesState())');
+  const warmAt = boot.indexOf('speech.warmVoices(');
+  assert.ok(dispatchAt !== -1, 'boot dispatches the snapshot once');
+  assert.ok(dispatchAt < warmAt, 'before warmVoices, which returns early when unsupported');
+
+  // And the Listen tap must not light a button that can never clear.
+  const items = read('js/app/handlers/items.js');
+  const toggleAt = items.indexOf("'toggle-speech': (ds) => {");
+  const guardAt = items.indexOf('if (!speech.isSupported())', toggleAt);
+  const speakAt = items.indexOf('speech.speakItem(', toggleAt);
+  assert.ok(guardAt !== -1 && guardAt < speakAt, 'the tap checks support before it speaks');
+});
+
+/* ------------------------------------------------------------------ */
+/* A notice must match what actually happens (planner HOLD, C25 #3)     */
+/* ------------------------------------------------------------------ */
+
+test('no transliteration means nothing is read in the default voice', () => {
+  freshSpeech();
+  const stub = stubSpeech([EN1]);
+  try {
+    const modes = [];
+    // A hadith: Arabic text, no transliteration line at all.
+    const mode = speech.speakItem(
+      { id: 'hadith-x', arabic: 'حديث', english: '' },
+      { fallbackText: '', onMode: (m) => modes.push(m) }
+    );
+    assert.equal(mode, 'transliteration');
+    assert.deepEqual(modes, ['transliteration']);
+    assert.equal(stub.log.length, 0, 'Arabic is never pronounced by an English voice');
+  } finally {
+    stub.restore();
+  }
+});
+
+test('the hadith reader passes the empty fallback and its own notice', () => {
+  const items = read('js/app/handlers/items.js');
+  const hadithAt = items.indexOf("'hadith-speak': (ds) => {");
+  const block = items.slice(hadithAt, items.indexOf("'hadith-recovery-more'", hadithAt));
+  assert.match(block, /fallbackText: ''/, 'nothing honest to read in the default voice');
+  assert.match(block, /speech\.noArabicVoice/, 'and the notice says that, not "transliteration"');
 });
 
 /* ------------------------------------------------------------------ */

@@ -130,6 +130,10 @@ export async function boot() {
       const s = store.getState().settings;
       return { voiceURI: s.voiceURI, rate: s.voiceRate };
     });
+    // Dispatch once up front as well: on a browser with no speechSynthesis
+    // warmVoices returns early, and without this the Settings row would sit
+    // on "checking installed voices" forever.
+    store.dispatch(actions.setSpeechVoices(speech.voicesState()));
     speech.warmVoices(() => store.dispatch(actions.setSpeechVoices(speech.voicesState())));
     // Reflect the shared recitation <audio> element's play/stop state back
     // into the store so any card/button showing that ayah re-renders with

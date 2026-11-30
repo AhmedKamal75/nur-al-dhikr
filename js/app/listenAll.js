@@ -82,6 +82,7 @@ function speakCurrent(token) {
     return;
   }
   store.dispatch(actions.setSpeakingItem(itemId));
+  const translit = String(entry.item.transliteration || '');
   speech.speakItem(entry.item, {
     onEnd: () => {
       if (token !== sessionToken) return;
@@ -90,11 +91,24 @@ function speakCurrent(token) {
       if (!listenAllSession()) return;
       advance(token);
     },
-    // (v5.17.193, C25) Listen honesty, once per session — the same voice
-    // will fall back for every item, so one notice is the truth and forty
-    // would be noise.
+    // (v5.17.193, C25) an item with no transliteration has nothing honest to
+    // read in the default voice: skip it rather than pronounce Arabic with
+    // an English voice (the skip still advances the chain below).
+    fallbackText: translit,
+    // Listen honesty, once per session — the same voice will fall back for
+    // every item, so one notice is the truth and forty would be noise.
     onMode: (mode) => {
-      if (mode === 'arabic' || warnedFallback) return;
+      if (mode === 'arabic') return;
+      if (!translit) {
+        // Nothing was spoken, so no onEnd will fire: keep the pass moving.
+        setTimeout(() => {
+          if (token !== sessionToken) return;
+          if (!listenAllSession()) return;
+          advance(token);
+        }, 0);
+        return;
+      }
+      if (warnedFallback) return;
       warnedFallback = true;
       showToast(t('speech.fallbackTranslit', store.getState().settings.language));
     },

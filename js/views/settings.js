@@ -415,14 +415,18 @@ function spokenVoiceRow(state, lang) {
   // Never reads the live voice list here: a render must not depend on a
   // platform API (and a Node render has no window). Boot dispatches the
   // snapshot; before that lands the row honestly says it is checking.
-  const st = state.speechVoices || { ready: false, all: 0, arabic: 0 };
+  const st = state.speechVoices || { supported: true, ready: false, all: 0, arabic: 0 };
   const p = state.settings || {};
   const rate = SPEECH_RATES.includes(Number(p.voiceRate))
     ? Number(p.voiceRate)
     : DEFAULT_SPEECH_RATE;
   const savedUri = typeof p.voiceURI === 'string' ? p.voiceURI : '';
   let value = t('settings.voiceRowChecking', lang);
-  if (st.ready) {
+  if (st.supported === false) {
+    // No speech synthesis in this browser: neither "checking" nor "install a
+    // voice" is true, so the row says the honest thing.
+    value = t('hadith.speechUnsupported', lang);
+  } else if (st.ready) {
     if (!st.arabic) {
       value = t('settings.voiceRowNone', lang);
     } else {
@@ -430,19 +434,13 @@ function spokenVoiceRow(state, lang) {
       value = hit ? hit.name : t('settings.voiceRowAuto', lang);
     }
   }
-  const none = st.ready && !st.arabic;
   return `
   <button type="button" class="reciter-row settings-voice-row" data-action="speech-voice-open" aria-haspopup="dialog">
     <span class="reciter-row__name">${escapeHTML(value)}<span class="reciter-row__meta"> — ${escapeHTML(
       `${rate}\u00d7`
     )}</span></span>
     ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 16 })}
-  </button>${
-    none
-      ? `
-  <p class="panel__subtext">${escapeHTML(t('settings.voiceNoneBody', lang))}</p>`
-      : ''
-  }`;
+  </button>`;
 }
 
 export function renderSettings(state, flags = {}) {

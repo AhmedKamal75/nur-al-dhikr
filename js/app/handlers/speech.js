@@ -53,7 +53,14 @@ export function buildVoicePick(state) {
     : 0.85;
 
   let voiceBlock;
-  if (!st.ready) {
+  if (st.supported === false) {
+    // No speech synthesis at all: the honest line is "not available here",
+    // not "install a voice" (there would be nothing to install it for).
+    voiceBlock = `
+      <p class="panel__subtext" data-voice-state="unsupported">${escapeHTML(
+        t('hadith.speechUnsupported', lang)
+      )}</p>`;
+  } else if (!st.ready) {
     voiceBlock = `
       <p class="panel__subtext" data-voice-state="checking">${escapeHTML(
         t('settings.voiceRowChecking', lang)
@@ -86,7 +93,7 @@ export function buildVoicePick(state) {
       </div>`;
   }
 
-  const canPreview = st.ready && arabic.length > 0;
+  const canPreview = st.supported !== false && st.ready && arabic.length > 0;
   return `
     <div class="voice-pick">
       <h2 id="${MODAL_TITLE_ID}">${t('settings.voiceSheetTitle', lang)}</h2>
@@ -109,8 +116,43 @@ export function buildVoicePick(state) {
     </div>`;
 }
 
+/**
+ * Open (or refresh) the sheet and keep it honest while it is open: the
+ * platform's voice list can arrive AFTER the sheet is drawn (B60), and the
+ * page re-render the snapshot triggers does not touch an open modal. So the
+ * sheet watches the ephemeral snapshot and re-renders itself in place — the
+ * same refresh-in-place discipline as the reciter picker.
+ */
+let unsubscribeVoices = null;
+
+function snapshotKey(snapshot) {
+  const s = snapshot || {};
+  return `${s.supported !== false}|${s.ready === true}|${Number(s.arabic) || 0}`;
+}
+
+function stopWatching() {
+  if (unsubscribeVoices) {
+    unsubscribeVoices();
+    unsubscribeVoices = null;
+  }
+}
+
 function reopen(state) {
-  openModal(buildVoicePick(state), { labelledBy: MODAL_TITLE_ID });
+  stopWatching();
+  openModal(buildVoicePick(state), { labelledBy: MODAL_TITLE_ID, onDispose: stopWatching });
+  let lastKey = snapshotKey(store.getState().speechVoices);
+  unsubscribeVoices = store.subscribe(() => {
+    const next = store.getState();
+    const key = snapshotKey(next.speechVoices);
+    if (key === lastKey) return;
+    lastKey = key;
+    // Only while our sheet is still the one on screen.
+    if (!document.getElementById(MODAL_TITLE_ID)) {
+      stopWatching();
+      return;
+    }
+    reopen(next);
+  });
 }
 
 export const clickHandlers = {
