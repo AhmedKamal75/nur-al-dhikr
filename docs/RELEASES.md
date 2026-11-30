@@ -1,3 +1,7 @@
+## v5.17.205 - The floating counter button tells the truth
+
+- The Float button on the Tasbih page now shows whether the floating counter window is really open. If you left the page and came back with the window still open, it read "off" and the next tap closed the window instead of acting like a switch; now it shows "on" and one tap closes it.
+
 ## v5.17.204 - Switching hadith books keeps the right page
 
 - Moving from one open book to another with a number (for example from a search in Nawawi to Hadith Qudsi number 1) could open on the wrong page with the old search words still in the box and the hadith missing. The new book now starts clean and lands on the hadith.
