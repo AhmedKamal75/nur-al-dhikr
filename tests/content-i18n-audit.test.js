@@ -421,6 +421,9 @@ describe('dict: en/ar parity, no orphan keys', () => {
       'profiles.save_',
       'settings.adhkarLead.',
       'settings.themeMode.',
+      // (v5.17.211, C31) built as 'settings.clockFormat.' + m in
+      // views/settings.js from the CLOCK_FORMATS allowlist.
+      'settings.clockFormat.',
       'sunnah.',
       'title.',
       'worship.',

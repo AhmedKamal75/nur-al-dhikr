@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 266 — data files: 29 — tests: 326
+- js modules: 266 — data files: 29 — tests: 327
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -750,7 +750,7 @@ job: settings sanitization (the stored-XSS boundary). (Split from core/config.js
 
 job: routes, Mushaf type/paper choices, hadith grades, theme palettes/shapes and the DEFAULT_SETTINGS tree. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `ARABIC_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
+- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `ARABIC_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -1484,7 +1484,7 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
 - i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
@@ -2779,7 +2779,7 @@ job: Settings reorganized into calm, purposeful sections — one panel per inten
 - exports: `settingsSectionIds` (function), `settingsSlugForSection` (function), `settingsSectionForSlug` (function), `openSettingsSectionFor` (function), `deferredSetupHTML` (function), `settingRow` (function), `SETTINGS_SECTIONS` (const), `SETTINGS_GROUPS` (const), `matchSettingsSection` (function), `renderSettings` (function)
 - emits: `add-preset`, `add-reminder`, `backup-link-file`, `content-restore-all`, `delete-reminder`, `export-backup`, `export-plan`, `export-writing`, `home-panel-move`, `home-panel-toggle`, `import-backup`, `import-plan`, `mushaf-set-tafsir`, `navigate`, `onboarding-reshow`, `profile-create`, `profile-delete`, `profile-switch`, `quick-tile-move`, `quick-tile-toggle`, `reset-all-data`, `restore-auto-backup`, `schedule-open-manager`, `set-setting`, `speech-voice-open`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-reminder`, `toggle-setting`, `verify-backup` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.noSecondVoice`, `common.delete`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint`, `settings.adhkarReminderLead`, `settings.appearance` (+83 more)
+- i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+87 more)
 - routes: `#/offline`, `VIEWS.AUDIO`, `VIEWS.OFFLINE`
 
 ### `js/views/statistics.js`
@@ -3331,6 +3331,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `CITY_PRESETS`: `js/domain/locations.js`
 - `CITY_REGIONS`: `js/domain/locations.js`
 - `CLASSIFY_MEMO_CAP`: `js/domain/tajweed.js`
+- `CLOCK_FORMATS`: `js/core/config/views.js`
 - `COLLECTION_SUGGESTIONS`: `js/core/config/app.js`
 - `CONFIRM_STEPS`: `js/domain/onboarding.js`
 - `COURSE_STAGES`: `js/domain/tajweedCourse.js`
@@ -3911,6 +3912,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `deleteVerseAudio`: `js/services/audioStore.js`
 - `describeBackupSummary`: `js/views/backupSummary.js`
 - `desiredPlayingState`: `js/services/mediaSession.js`
+- `detectDeviceHour12`: `js/domain/prayer.js`
 - `detectInstallPlatform`: `js/domain/install.js`
 - `dictEntryFor`: `js/domain/wordStudy.js`
 - `diffDays`: `js/domain/hifz.js`
@@ -4042,6 +4044,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `formatArabicCommentary`: `js/views/tafsirPanel.js`
 - `formatBytes`: `js/core/utils.js`, `js/services/audioStore.js`, `js/services/dataHealth.js`
 - `formatClock`: `js/domain/prayer.js`
+- `formatClockHHMM`: `js/domain/prayer.js`
 - `formatCountdown`: `js/domain/ramadan.js`
 - `formatEnglishCommentary`: `js/views/tafsirPanel.js`
 - `formatReadingMinutes`: `js/views/statistics.js`
@@ -4624,6 +4627,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resolveConventionSites`: `js/domain/tajweedSites.js`
 - `resolveFocusQueue`: `js/services/focusQueue.js`
 - `resolveHomePanels`: `js/domain/homePanels.js`
+- `resolveHour12`: `js/domain/prayer.js`
 - `resolveIrabProvenance`: `js/domain/lexicalProvenance.js`
 - `resolveKidsView`: `js/core/config/views.js`
 - `resolveLemmaProvenance`: `js/domain/lexicalProvenance.js`
@@ -5419,7 +5423,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `client`: `js/services/notifications.js`
 - `clipboard`: `js/ui/toast.js`
 - `clips`: `js/services/dhikrAudio.js`
-- `clock`: `js/app/readingTimer.js`, `js/domain/timezone.js`, `js/services/sleepTimerController.js`
+- `clock`: `js/app/readingTimer.js`, `js/core/config/views.js`, `js/domain/timezone.js`, `js/services/sleepTimerController.js`
 - `clone`: `js/core/utils.js`
 - `close`: `js/app/drawer.js`
 - `closeaudiostoreforreset`: `js/services/audioStore.js`
@@ -5660,6 +5664,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `desktop`: `js/ui/shell.js`, `js/views/playerBar.js`
 - `destinations`: `js/views/palette.js`
 - `detail`: `js/ui/calendarModals.js`, `js/views/ayahStudy.js`
+- `detectdevicehour12`: `js/domain/prayer.js`
 - `detectinstallplatform`: `js/domain/install.js`
 - `detection`: `js/domain/ramadan.js`
 - `detector`: `js/domain/tajweedRules.js`
@@ -5976,9 +5981,11 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `formatarabiccommentary`: `js/views/tafsirPanel.js`
 - `formatbytes`: `js/core/utils.js`, `js/services/audioStore.js`, `js/services/dataHealth.js`
 - `formatclock`: `js/domain/prayer.js`
+- `formatclockhhmm`: `js/domain/prayer.js`
 - `formatcountdown`: `js/domain/ramadan.js`
 - `formatenglishcommentary`: `js/views/tafsirPanel.js`
 - `formatreadingminutes`: `js/views/statistics.js`
+- `formats`: `js/core/config/views.js`
 - `formatting`: `js/domain/wordStudy.js`
 - `former`: `js/core/i18n/ar.js`, `js/core/i18n/en.js`
 - `formhandlers`: `js/app/forms.js`
@@ -7211,6 +7218,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resolveconventionsites`: `js/domain/tajweedSites.js`
 - `resolvefocusqueue`: `js/services/focusQueue.js`
 - `resolvehomepanels`: `js/domain/homePanels.js`
+- `resolvehour12`: `js/domain/prayer.js`
 - `resolveirabprovenance`: `js/domain/lexicalProvenance.js`
 - `resolvekidsview`: `js/core/config/views.js`
 - `resolvelemmaprovenance`: `js/domain/lexicalProvenance.js`
@@ -8043,6 +8051,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/checklist-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/checklist.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/utils.js`, `../js/services/checklist.js`)
 - `tests/city-presets.test.js` — the offline city directory: unique ids, sane coordinates, known regions, both languages named. A wrong coordinate is a wrong Fajr; this gate keeps the directory honest. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/locations.js`)
+- `tests/clock-format.test.js` — C31 (v5.17.211): the 12/24-hour clock setting ('device' '12h' '24h'), read at the prayer view, the Home ribbon, the Ramadan panels, the month timetable and (B74) the reminder (pins: `../js/core/config/sanitize.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/domain/prayerExport.js`, `../js/views/home.js`, `../js/views/prayer.js`, `../js/views/settings.js`)
 - `tests/collection-readable-count.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/services/focusQueue.js`, `../js/views/collection.js`, `../js/views/collections.js`, `../js/views/home.js`)
 - `tests/collection-session.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/focusQueue.js`)
 - `tests/collections.test.js` — item 7 (collections) gates: 1. COLLECTION_MOVE_ITEM swaps neighbors; edges, unknown ids and hostile dirs no-op; (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/collection.js`)
