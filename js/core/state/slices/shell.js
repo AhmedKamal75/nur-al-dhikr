@@ -127,9 +127,16 @@ export function reduceShell(state, action) {
         // that navigation never touches. Resetting it here left the audio
         // muted while the chip read "unmuted" whenever a NAVIGATE (a mushaf
         // page-turn bookmark sync, a hash change) landed after the M key.
+        // (v5.17.209) playerMin is the same kind of mirror: minimizing the
+        // player collapses chrome around audio that KEEPS PLAYING across
+        // page turns, so the minimized pill must survive NAVIGATE too —
+        // a page turn that restored the full bar would un-minimize a player
+        // the person deliberately collapsed. (Ephemeral stays ephemeral: a
+        // reload still restores the full bar, since no audio is playing.)
         ui: {
           contentManage: false,
           ...(state.ui?.audioMuted === true ? { audioMuted: true } : {}),
+          ...(state.ui?.playerMin === true ? { playerMin: true } : {}),
         },
       };
       // The onboarding "Personalize" step completes the first time the

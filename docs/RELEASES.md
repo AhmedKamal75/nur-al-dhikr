@@ -1,3 +1,7 @@
+## v5.17.209 - The minimized player stays minimized
+
+- Collapsing the audio player to its small pill now keeps it collapsed when you move between pages, including turning a Mushaf page. Before, any page change brought the full player bar back. A fresh visit still opens the full bar.
+
 ## v5.17.208 - Backups no longer carry a per-device note
 
 - Backup files no longer carry the note that your browser was already asked to keep its storage. Restoring a backup on a new phone or browser now lets that device ask once for itself. Nothing changes for the backup you restore on the same device.
