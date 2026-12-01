@@ -1,3 +1,7 @@
+## v5.17.208 - Backups no longer carry a per-device note
+
+- Backup files no longer carry the note that your browser was already asked to keep its storage. Restoring a backup on a new phone or browser now lets that device ask once for itself. Nothing changes for the backup you restore on the same device.
+
 ## v5.17.207 - Asked once, quietly, to keep your saved things safe
 
 - Once you have a few saved things (favorites, notes, bookmarks), the app now asks your browser one time to keep its storage from being cleared when the device runs low on space. It waits until you have been reading for a little while. If the browser agrees, you see nothing. If it says no, or cannot be asked, you get one short note saying so and reminding you to keep a backup. It never asks again on that device, and nothing is sent anywhere.

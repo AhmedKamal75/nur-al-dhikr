@@ -59,13 +59,30 @@ export const STALE_BACKUP_DAYS = 30;
 /** localStorage key for the rolling auto-snapshot (a valid backup file). */
 export const AUTO_BACKUP_KEY = 'nur-al-dhikr-auto-backup';
 
-export function buildBackupPayload(persistedState) {
+/**
+ * Settings that describe THIS device's browser, not the reader. A file that
+ * travels to another device must not carry them: that device has fresh
+ * storage and its own one-time questions (persistAsked: whether we already
+ * asked this browser to keep its storage). The on-device rolling snapshot
+ * restores onto the same browser, so it keeps them.
+ */
+const DEVICE_ONLY_SETTINGS = ['persistAsked'];
+
+function withoutDeviceSettings(persistedState) {
+  const settings = persistedState?.settings;
+  if (!settings || typeof settings !== 'object') return persistedState;
+  const kept = { ...settings };
+  for (const k of DEVICE_ONLY_SETTINGS) delete kept[k];
+  return { ...persistedState, settings: kept };
+}
+
+export function buildBackupPayload(persistedState, { keepDeviceSettings = false } = {}) {
   return {
     kind: 'nur-al-dhikr-backup',
     appVersion: APP_VERSION,
     schemaVersion: SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
-    data: persistedState,
+    data: keepDeviceSettings ? persistedState : withoutDeviceSettings(persistedState),
   };
 }
 
@@ -218,7 +235,10 @@ export function writeAutoSnapshot(
   try {
     storage.setItem(
       AUTO_BACKUP_KEY,
-      JSON.stringify({ savedAt: now, backup: buildBackupPayload(persistedState) })
+      JSON.stringify({
+        savedAt: now,
+        backup: buildBackupPayload(persistedState, { keepDeviceSettings: true }),
+      })
     );
     return true;
   } catch {
