@@ -1,3 +1,7 @@
+# v5.17.207 - Asked once, quietly, to keep your saved things safe
+
+- Once you have a few saved things (favorites, notes, bookmarks), the app now asks your browser one time to keep its storage from being cleared when the device runs low on space. It waits until you have been reading for a little while. If the browser agrees, you see nothing. If it says no, or cannot be asked, you get one short note saying so and reminding you to keep a backup. It never asks again on that device, and nothing is sent anywhere.
+
 # v5.17.206 - A gentle reminder to keep a backup
 
 - If you have saved favorites, notes or bookmarks and have not saved a backup file in a while, the Azkar page now shows one quiet card inviting you to save one. It has a single button, the same "Export backup" you already have in Settings, and a close button that hides it for the day. If this device cannot keep an automatic copy, the card says so. Nothing is uploaded and no account is needed.

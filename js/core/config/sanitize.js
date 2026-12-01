@@ -328,6 +328,7 @@ export function sanitizeSettings(raw) {
     homeOrder: sanitizeHomeOrder(s.homeOrder),
     hiddenHome: sanitizeHiddenHome(s.hiddenHome),
     dismissedInvites: sanitizeDismissedInvites(s.dismissedInvites),
+    persistAsked: asBool(s.persistAsked, d.persistAsked),
     quickOrder: sanitizeQuickOrder(s.quickOrder),
     hiddenQuick: sanitizeHiddenQuick(s.hiddenQuick),
     offline: sanitizeOfflineStatus(s.offline),

@@ -346,6 +346,15 @@ export async function boot() {
       console.error('[offline] essentials auto-download unavailable', err);
     }
 
+    // (v5.17.207, C30 B) one quiet persistent-storage request, once per
+    // device, only when the reader has content to lose. Never blocks boot.
+    try {
+      const { schedulePersistenceRequest } = await import('./persistRequest.js');
+      schedulePersistenceRequest();
+    } catch (err) {
+      console.error('[persist] request unavailable', err);
+    }
+
     wireInstallPrompt();
     bindGlobalEvents();
 
