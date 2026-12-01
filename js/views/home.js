@@ -498,7 +498,7 @@ export function resolveBrowserWindow(state) {
  */
 export function prayerRibbonHTML(state, lang, times, now = new Date()) {
   const p = state.settings.prayer;
-  // (v5.17.210, C31) 12/24-hour display preference.
+  // (v5.17.211, C31) 12/24-hour display preference.
   const hour12 = resolveHour12(state.settings?.clockFormat);
   const hasLocation = p.latitude != null && p.longitude != null;
   const navAttrs = `href="${buildHash(VIEWS.PRAYER)}" data-action="navigate" data-view="${VIEWS.PRAYER}"`;

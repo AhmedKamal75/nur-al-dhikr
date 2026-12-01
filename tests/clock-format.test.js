@@ -1,5 +1,5 @@
 /**
- * tests/clock-format.test.js — C31 (v5.17.210): the 12/24-hour clock
+ * tests/clock-format.test.js — C31 (v5.17.211): the 12/24-hour clock
  * setting ('device' | '12h' | '24h'), read at the prayer view, the Home
  * ribbon, the Ramadan panels, the month timetable and (B74) the reminder
  * rows. Display-only: alert scheduling compares raw "HH:MM" strings in

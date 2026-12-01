@@ -65,7 +65,7 @@ function phaseCard(state, lang, times, tomorrowFajr) {
   // (v5.17.143) compare on the location's clock, matching the times.
   const phase = fastPhase(prayerClock(state.settings.prayer, new Date()).date, times, tomorrowFajr);
   const isFasting = phase.phase === 'fasting';
-  // (v5.17.210, C31) 12/24-hour display preference.
+  // (v5.17.211, C31) 12/24-hour display preference.
   const hour12 = resolveHour12(state.settings?.clockFormat);
   const targetClock = formatClock(phase.targetHours, hour12);
 
@@ -226,7 +226,7 @@ export function khatmPanel(state, lang, hijri, total) {
 }
 
 function alertsPanel(state, lang, times) {
-  // (v5.17.210, C31) 12/24-hour display preference.
+  // (v5.17.211, C31) 12/24-hour display preference.
   const hour12 = resolveHour12(state.settings?.clockFormat);
   const ra = state.settings.prayer.ramadanAlerts || {
     suhoor: false,

@@ -99,7 +99,7 @@ export function alertStatusHTML(status, lang) {
 export function renderPrayer(state) {
   const lang = state.settings.language;
   const p = state.settings.prayer;
-  // (v5.17.210, C31) 12/24-hour display preference ('device' resolves
+  // (v5.17.211, C31) 12/24-hour display preference ('device' resolves
   // against the runtime locale). Display-only — alerts compare "HH:MM".
   const hour12 = resolveHour12(state.settings?.clockFormat);
   const hasLocation = p.latitude != null && p.longitude != null;
@@ -648,7 +648,7 @@ export function monthTimetableContext(p, year, month, lang) {
 export function buildMonthModal(state, year, month) {
   const lang = state.settings.language;
   const p = state.settings.prayer;
-  // (v5.17.210, C31) the printable month follows the same clock setting.
+  // (v5.17.211, C31) the printable month follows the same clock setting.
   const hour12 = resolveHour12(state.settings?.clockFormat);
   const table = buildMonthTimetable({
     year,

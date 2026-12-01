@@ -141,7 +141,7 @@ export function buildMonthTimetable({
 }
 
 /** One cell of the timetable: "05:12" or "—" for missing/unreachable.
- * (v5.17.210, C31) hour12 threads the clock-format preference through
+ * (v5.17.211, C31) hour12 threads the clock-format preference through
  * (default true keeps the historical 12-hour cells). */
 export function timetableCell(times, name, hour12 = true) {
   const h = times?.[name];

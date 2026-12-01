@@ -478,7 +478,7 @@ export function renderSettings(state, flags = {}) {
     <button type="button" class="segmented__btn ${s.themeMode === m ? 'segmented__btn--active' : ''}" data-action="set-setting" data-key="themeMode" data-value="${m}" aria-pressed="${s.themeMode === m}">${t('settings.themeMode.' + m, lang)}</button>`
   ).join('');
 
-  // (v5.17.210, C31) 12/24-hour clock display: device default or pinned.
+  // (v5.17.211, C31) 12/24-hour clock display: device default or pinned.
   const clockButtons = CLOCK_FORMATS.map(
     (m) => `
     <button type="button" class="segmented__btn ${s.clockFormat === m ? 'segmented__btn--active' : ''}" data-action="set-setting" data-key="clockFormat" data-value="${m}" aria-pressed="${s.clockFormat === m}">${t('settings.clockFormat.' + m, lang)}</button>`
@@ -561,7 +561,7 @@ export function renderSettings(state, flags = {}) {
     )
     .join('');
 
-  // (v5.17.210, C31/B74) reminder rows show their stored "HH:MM" under
+  // (v5.17.211, C31/B74) reminder rows show their stored "HH:MM" under
   // the same 12/24-hour clock setting as every other clock in the app.
   const remindersHour12 = resolveHour12(s.clockFormat);
   const remindersAmPm = { am: t('common.am', lang), pm: t('common.pm', lang) };

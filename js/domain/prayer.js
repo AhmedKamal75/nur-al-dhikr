@@ -338,7 +338,7 @@ export function hoursToClock(decimalHours) {
  * Day-relative inputs (negative or >= 24) are normalized for display.
  */
 /**
- * (v5.17.210, C31) Does THIS device/browser show clocks in 12-hour form by
+ * (v5.17.211, C31) Does THIS device/browser show clocks in 12-hour form by
  * default? Resolved from the runtime locale: explicit hour12/hourCycle
  * first, then a probe of how 13:00 prints. Defaults to true when Intl
  * cannot answer (the historical app default). `locale` is injectable for
@@ -363,7 +363,7 @@ export function detectDeviceHour12(locale) {
 }
 
 /**
- * (v5.17.210, C31) The clock-format setting ('device' | '12h' | '24h',
+ * (v5.17.211, C31) The clock-format setting ('device' | '12h' | '24h',
  * see CLOCK_FORMATS) as the boolean formatClock takes. 'device' asks the
  * runtime (injectable for tests). Display-only: alert scheduling compares
  * raw "HH:MM" strings and never reads this.
@@ -375,7 +375,7 @@ export function resolveHour12(clockFormat, deviceHour12 = detectDeviceHour12()) 
 }
 
 /**
- * (v5.17.210, C31/B74) Format a stored "HH:MM" clock string (reminder
+ * (v5.17.211, C31/B74) Format a stored "HH:MM" clock string (reminder
  * rows) under the resolved preference. Anything that is not a plain clock
  * string is returned verbatim — a stored label is never mangled.
  */
