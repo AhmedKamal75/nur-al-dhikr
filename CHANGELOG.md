@@ -1,3 +1,7 @@
+# v5.17.213 - A correction about restoring a backup
+
+- One note in the v5.17.208 release was wrong: restoring a backup on the same device can ask the one-time question about keeping your saved things safe once more, because backup files never carry that answer. It still never asks more than once without a restore in between. Nothing else changed; this release only corrects that note and tightens two backup tests.
+
 # v5.17.212 - Suhoor reminder follows your clock format
 
 - The Suhoor reminder during Ramadan now shows the Fajr time in your chosen clock format, with the right AM/PM wording for your language. It still fires at exactly the same time as before.

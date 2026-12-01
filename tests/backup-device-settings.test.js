@@ -19,6 +19,7 @@ describe('C30c: device-only settings stay out of exported files', () => {
     const p = buildBackupPayload(state());
     assert.equal('persistAsked' in p.data.settings, false);
     assert.equal(p.data.settings.language, 'ar');
+    assert.equal(p.data.settings.themeMode, 'dark');
     assert.deepEqual(p.data.favorites, ['adh-mor-001']);
   });
 
@@ -34,8 +35,18 @@ describe('C30c: device-only settings stay out of exported files', () => {
 
   test('importing an exported file leaves the flag to its default', () => {
     const r = parseBackup(backupFileText(state()));
-    assert.ok(!r.error);
-    assert.notEqual(r.data?.settings?.persistAsked, true);
+    assert.ok(r.success);
+    assert.ok(!r.value?.settings?.persistAsked);
+  });
+
+  // Mutation guard for the test above: parseBackup preserves a flag that
+  // IS in the file (the keepDeviceSettings path the on-device snapshot
+  // uses), so the strip assertion can never pass vacuously.
+  test('a file that DOES carry the flag parses with it present', () => {
+    const payload = buildBackupPayload(state(), { keepDeviceSettings: true });
+    const r = parseBackup(JSON.stringify(payload));
+    assert.ok(r.success);
+    assert.equal(r.value?.settings?.persistAsked, true);
   });
 
   test('the on-device rolling snapshot keeps it (same browser)', () => {
