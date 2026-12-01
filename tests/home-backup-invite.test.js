@@ -56,6 +56,10 @@ afterEach(() => {
 });
 
 describe('C30 (A): backup invitation trigger', () => {
+  test('the content floor is 3 items', () => {
+    assert.equal(BACKUP_INVITE_MIN_ITEMS, 3);
+  });
+
   test('backup is the fifth invitation id', () => {
     assert.equal(INVITE_IDS.at(-1), 'backup');
   });
