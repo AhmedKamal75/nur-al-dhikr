@@ -45,7 +45,6 @@ for (const lang of ['en', 'ar']) {
     await page.goto('#/library');
     await expect(card(page)).toBeVisible({ timeout: 20000 });
     await card(page).scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `/downloads/c30-backup-invite-${lang}-390.png` });
 
     const [download] = await Promise.all([
       page.waitForEvent('download'),
