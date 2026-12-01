@@ -1654,6 +1654,10 @@ export const en = {
   'settings.themeMode.light': 'Light',
   'settings.themeMode.dark': 'Dark',
   'settings.themeMode.auto': 'Auto',
+  'settings.clockFormat': 'Clock format',
+  'settings.clockFormat.device': 'Device default',
+  'settings.clockFormat.12h': '12-hour',
+  'settings.clockFormat.24h': '24-hour',
   'about.title': 'About Nūr al-Dhikr',
   'about.whatItIs': 'What this is',
   'about.whatItIsBody':

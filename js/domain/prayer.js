@@ -337,6 +337,57 @@ export function hoursToClock(decimalHours) {
  * of the localized string table, passed in by the caller as 'am'/'pm'.
  * Day-relative inputs (negative or >= 24) are normalized for display.
  */
+/**
+ * (v5.17.210, C31) Does THIS device/browser show clocks in 12-hour form by
+ * default? Resolved from the runtime locale: explicit hour12/hourCycle
+ * first, then a probe of how 13:00 prints. Defaults to true when Intl
+ * cannot answer (the historical app default). `locale` is injectable for
+ * tests; production callers pass nothing and get the device locale.
+ */
+export function detectDeviceHour12(locale) {
+  try {
+    const ro = Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions();
+    if (typeof ro.hour12 === 'boolean') return ro.hour12;
+    if (ro.hourCycle === 'h23' || ro.hourCycle === 'h24') return false;
+    if (ro.hourCycle === 'h11' || ro.hourCycle === 'h12') return true;
+  } catch {
+    // fall through to the probe
+  }
+  try {
+    return !Intl.DateTimeFormat(locale, { hour: 'numeric' })
+      .format(new Date(2020, 0, 1, 13, 0))
+      .includes('13');
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * (v5.17.210, C31) The clock-format setting ('device' | '12h' | '24h',
+ * see CLOCK_FORMATS) as the boolean formatClock takes. 'device' asks the
+ * runtime (injectable for tests). Display-only: alert scheduling compares
+ * raw "HH:MM" strings and never reads this.
+ */
+export function resolveHour12(clockFormat, deviceHour12 = detectDeviceHour12()) {
+  if (clockFormat === '12h') return true;
+  if (clockFormat === '24h') return false;
+  return deviceHour12 === true;
+}
+
+/**
+ * (v5.17.210, C31/B74) Format a stored "HH:MM" clock string (reminder
+ * rows) under the resolved preference. Anything that is not a plain clock
+ * string is returned verbatim — a stored label is never mangled.
+ */
+export function formatClockHHMM(timeStr, hour12 = true, amPm = null) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(timeStr || '').trim());
+  if (!m) return String(timeStr ?? '');
+  const h = Number(m[1]);
+  const min = Number(m[2]);
+  if (h > 23 || min > 59) return String(timeStr ?? '');
+  return formatClock(h + min / 60, hour12, amPm);
+}
+
 export function formatClock(decimalHours, hour12 = true, amPm = null) {
   const { h, m } = hoursToClock(decimalHours);
   const mm = String(m).padStart(2, '0');

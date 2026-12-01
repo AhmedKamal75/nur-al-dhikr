@@ -16,6 +16,7 @@ import {
   PALETTES,
   SHAPES,
   THEME_MODES,
+  CLOCK_FORMATS,
   QURAN_RECITERS,
   TRANSLATION_EDITIONS,
   TASBIH_MILESTONES,
@@ -33,6 +34,7 @@ import { splitEditions } from '../domain/wordStudy.js';
 import { HOME_PANEL_IDS, resolveHomePanels } from '../domain/homePanels.js';
 import { QUICK_TILE_DEFS, resolveQuickTiles } from '../domain/quickTiles.js';
 import { DAILY_THEMES } from '../domain/dailyAyah.js';
+import { resolveHour12, formatClockHHMM } from '../domain/prayer.js';
 import * as speech from '../services/speech.js';
 import { installRowHTML } from './installRow.js';
 import { backupSummaryHTML } from './backupSummary.js';
@@ -476,6 +478,12 @@ export function renderSettings(state, flags = {}) {
     <button type="button" class="segmented__btn ${s.themeMode === m ? 'segmented__btn--active' : ''}" data-action="set-setting" data-key="themeMode" data-value="${m}" aria-pressed="${s.themeMode === m}">${t('settings.themeMode.' + m, lang)}</button>`
   ).join('');
 
+  // (v5.17.210, C31) 12/24-hour clock display: device default or pinned.
+  const clockButtons = CLOCK_FORMATS.map(
+    (m) => `
+    <button type="button" class="segmented__btn ${s.clockFormat === m ? 'segmented__btn--active' : ''}" data-action="set-setting" data-key="clockFormat" data-value="${m}" aria-pressed="${s.clockFormat === m}">${t('settings.clockFormat.' + m, lang)}</button>`
+  ).join('');
+
   const langButtons = availableLanguages()
     .map(
       (l) => `
@@ -553,6 +561,10 @@ export function renderSettings(state, flags = {}) {
     )
     .join('');
 
+  // (v5.17.210, C31/B74) reminder rows show their stored "HH:MM" under
+  // the same 12/24-hour clock setting as every other clock in the app.
+  const remindersHour12 = resolveHour12(s.clockFormat);
+  const remindersAmPm = { am: t('common.am', lang), pm: t('common.pm', lang) };
   const reminders = state.reminders
     .map(
       (r) => `
@@ -562,7 +574,7 @@ export function renderSettings(state, flags = {}) {
         <span class="switch__track"></span>
       </label>
       <span class="reminder-row__label">${escapeHTML(r.label || r.time)}</span>
-      <span class="reminder-row__time">${escapeHTML(r.time)}</span>
+      <span class="reminder-row__time">${escapeHTML(formatClockHHMM(r.time, remindersHour12, remindersAmPm))}</span>
       <button type="button" class="icon-btn" data-action="delete-reminder" data-id="${escapeHTML(r.id)}" aria-label="${t('common.delete', lang)}">${icon('trash', { size: 16 })}</button>
     </div>`
     )
@@ -611,6 +623,8 @@ export function renderSettings(state, flags = {}) {
       ${accHeader(t('settings.appearance', lang), 'sun', lang)}
       <p class="field-label">${t('settings.theme', lang)}</p>
       <div class="segmented">${modeButtons}</div>
+      <p class="field-label">${t('settings.clockFormat', lang)}</p>
+      <div class="segmented">${clockButtons}</div>
       <p class="field-label">${t('settings.palette', lang)}</p>
       <div class="swatch-row">${paletteSwatches}</div>
       <p class="field-label">${t('settings.shape', lang)}</p>

@@ -88,6 +88,7 @@ import {
   currentPrayer,
   PRAYER_ORDER,
   formatClock,
+  resolveHour12,
   prayerMethodLine,
 } from '../domain/prayer.js';
 import { prayerClock } from '../domain/timezone.js';
@@ -497,6 +498,8 @@ export function resolveBrowserWindow(state) {
  */
 export function prayerRibbonHTML(state, lang, times, now = new Date()) {
   const p = state.settings.prayer;
+  // (v5.17.210, C31) 12/24-hour display preference.
+  const hour12 = resolveHour12(state.settings?.clockFormat);
   const hasLocation = p.latitude != null && p.longitude != null;
   const navAttrs = `href="${buildHash(VIEWS.PRAYER)}" data-action="navigate" data-view="${VIEWS.PRAYER}"`;
   const title = `<h2 class="home-prayer-ribbon__title">${icon('sunrise', { size: 18 })} ${t('home.prayerRibbon', lang)}</h2>`;
@@ -537,7 +540,7 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
     return `
       <a class="home-prayer-ribbon__cell${isCurrent ? ' home-prayer-ribbon__cell--current' : ''}${isNext ? ' home-prayer-ribbon__cell--next' : ''}" ${navAttrs}${isCurrent ? ' aria-current="true"' : ''}>
         <span class="home-prayer-ribbon__topline"><span class="home-prayer-ribbon__name">${t('prayer.' + name, lang)}</span>${badge}</span>
-        <span class="home-prayer-ribbon__time" dir="ltr">${formatClock(times[name], true, amPm)}</span>
+        <span class="home-prayer-ribbon__time" dir="ltr">${formatClock(times[name], hour12, amPm)}</span>
       </a>`;
   }).join('');
 
@@ -546,7 +549,7 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
     <div class="home-prayer-ribbon__head">
       ${title}
       <p class="home-prayer-ribbon__next">
-        <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span dir="ltr">${formatClock(next.hours, true, amPm)}</span></span>
+        <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span dir="ltr">${formatClock(next.hours, hour12, amPm)}</span></span>
         <span class="home-prayer-strip__countdown" dir="ltr" data-home-countdown>—</span>
       </p>
     </div>

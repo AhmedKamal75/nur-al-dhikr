@@ -18,6 +18,7 @@ import {
   calculateTimes,
   applyPrayerOffsets,
   formatClock,
+  resolveHour12,
   nextPrayer,
   prayerMethodLine,
   compactPrayerMethodLine,
@@ -98,6 +99,9 @@ export function alertStatusHTML(status, lang) {
 export function renderPrayer(state) {
   const lang = state.settings.language;
   const p = state.settings.prayer;
+  // (v5.17.210, C31) 12/24-hour display preference ('device' resolves
+  // against the runtime locale). Display-only — alerts compare "HH:MM".
+  const hour12 = resolveHour12(state.settings?.clockFormat);
   const hasLocation = p.latitude != null && p.longitude != null;
 
   if (!hasLocation) {
@@ -194,7 +198,7 @@ export function renderPrayer(state) {
     const iq = isFard ? Math.floor(Number(iqama[name])) || 0 : 0;
     const iqamaLine =
       iq > 0 && Number.isFinite(Number(times[name]))
-        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, true, { am: t('common.am', lang), pm: t('common.pm', lang) }) })}</span>`
+        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }) })}</span>`
         : '';
     const logBtn = !isFard
       ? ''
@@ -206,7 +210,7 @@ export function renderPrayer(state) {
     <div class="prayer-row ${isNext ? 'prayer-row--active' : ''} ${isFallback ? 'prayer-row--fallback' : ''}">
       <span class="prayer-row__icon">${icon(PRAYER_ICONS[name], { size: 18 })}</span>
       <span class="prayer-row__name">${t('prayer.' + name, lang)}${isFallback ? ' <span class="prayer-row__fallback-mark" aria-hidden="true">*</span>' : ''}</span>
-      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], true, { am: t('common.am', lang), pm: t('common.pm', lang) })}</span>
+      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}</span>
       ${iqamaLine}
       ${logBtn}
       <button type="button" class="icon-btn icon-btn--sm ${alertOn ? 'icon-btn--active-bell' : ''}" data-action="toggle-prayer-alert" data-prayer="${name}" aria-pressed="${alertOn}" aria-label="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}" title="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}">
@@ -340,7 +344,7 @@ export function renderPrayer(state) {
         const dots = tl.markers
           .map(
             (m) =>
-              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], true, { am: t('common.am', lang), pm: t('common.pm', lang) })}`)}"></span>`
+              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}`)}"></span>`
           )
           .join('');
         return `
@@ -644,6 +648,8 @@ export function monthTimetableContext(p, year, month, lang) {
 export function buildMonthModal(state, year, month) {
   const lang = state.settings.language;
   const p = state.settings.prayer;
+  // (v5.17.210, C31) the printable month follows the same clock setting.
+  const hour12 = resolveHour12(state.settings?.clockFormat);
   const table = buildMonthTimetable({
     year,
     month,
@@ -674,7 +680,7 @@ export function buildMonthModal(state, year, month) {
           (r) => `
       <tr>
         <th scope="row" dir="ltr">${r.day}</th>
-        ${PRAYER_EXPORT_ORDER.map((n) => `<td dir="ltr">${timetableCell(r.times, n)}</td>`).join('')}
+        ${PRAYER_EXPORT_ORDER.map((n) => `<td dir="ltr">${timetableCell(r.times, n, hour12)}</td>`).join('')}
       </tr>`
         )
         .join('')

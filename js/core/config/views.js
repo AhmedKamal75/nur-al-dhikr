@@ -344,6 +344,12 @@ export const SHAPES = Object.freeze([
 
 export const THEME_MODES = Object.freeze(['light', 'dark', 'auto']);
 
+// (v5.17.210, C31) 12/24-hour clock display. 'device' follows the
+// device/browser locale (resolved at render time, see resolveHour12 in
+// domain/prayer.js); '12h' and '24h' pin it. Alert scheduling compares
+// raw "HH:MM" and is untouched by this display-only setting.
+export const CLOCK_FORMATS = Object.freeze(['device', '12h', '24h']);
+
 /**
  * (v5.17.193, C25) Listen speeds. Four rungs, no free slider: a narration
  * rate is a preference, not a mixing desk, and a fixed set keeps the saved
@@ -355,6 +361,8 @@ export const DEFAULT_SPEECH_RATE = 0.85;
 export const DEFAULT_SETTINGS = Object.freeze({
   language: 'en',
   themeMode: 'light',
+  // (v5.17.210, C31) see CLOCK_FORMATS above. Display-only.
+  clockFormat: 'device',
   palette: 'emerald',
   shape: 'rounded',
   fontScale: 1,
