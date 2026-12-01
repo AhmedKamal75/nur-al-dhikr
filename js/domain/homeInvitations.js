@@ -35,7 +35,7 @@ import { fridayAnchor, dayKey } from './reminderPresets.js';
 import { shouldReofferInstall, INSTALL_INVITE_MIN_ACTIVE_DAYS } from './install.js';
 
 /** The invitation ids, in render order. */
-export const INVITE_IDS = Object.freeze(['hijri', 'friday', 'ramadan', 'install']);
+export const INVITE_IDS = Object.freeze(['hijri', 'friday', 'ramadan', 'install', 'backup']);
 
 /**
  * Ramadan countdown window: outside it the card stays silent most of the
@@ -131,8 +131,9 @@ export function shouldShowInvite(id, date = new Date(), dismissedInvites = {}) {
   if (id === 'hijri') return true;
   if (id === 'friday') return isFridayInviteDay(date);
   if (id === 'ramadan') return ramadanInviteState(date).mode !== 'far';
-  // 'install' needs device + activity inputs this signature does not
-  // carry — shouldShowInstallInvite below owns that trigger.
+  // 'install' and 'backup' need device / state inputs this signature does
+  // not carry — shouldShowInstallInvite and shouldShowBackupInvite below own
+  // those triggers.
   return false;
 }
 
@@ -162,4 +163,25 @@ export function shouldShowInstallInvite({
   }
   if (!shouldReofferInstall(deferral, date.getTime())) return false;
   return !isInviteDismissed(dismissedInvites, 'install', date);
+}
+
+/** How many saved things before a backup is worth inviting (one favorite is not a library). */
+export const BACKUP_INVITE_MIN_ITEMS = 3;
+
+/**
+ * The backup invitation's trigger. `nudge` is describeBackupSummary(state).nudge
+ * (views/backupSummary.js): the ONE definition of "stale export for a
+ * returning reader" that the Offline and Settings cards already use, passed
+ * in so it cannot drift from a second copy here. On top of it the reader
+ * must have real content to lose, and today's calm dismissal must be clear.
+ */
+export function shouldShowBackupInvite({
+  nudge = false,
+  contentCount = 0,
+  dismissedInvites = {},
+  date = new Date(),
+} = {}) {
+  if (nudge !== true) return false;
+  if (!Number.isFinite(contentCount) || contentCount < BACKUP_INVITE_MIN_ITEMS) return false;
+  return !isInviteDismissed(dismissedInvites, 'backup', date);
 }

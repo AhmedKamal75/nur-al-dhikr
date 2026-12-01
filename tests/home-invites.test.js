@@ -152,9 +152,10 @@ describe('item 9: invitation triggers', () => {
     assert.equal(shouldShowInvite(null, FRIDAY, {}), false);
   });
 
-  test('INVITE_IDS is exactly the four invitations, in render order', () => {
+  test('INVITE_IDS is exactly the five invitations, in render order', () => {
     // v5.17.189 (C19): + 'install' (returning-reader install invitation).
-    assert.deepEqual([...INVITE_IDS], ['hijri', 'friday', 'ramadan', 'install']);
+    // (C30): + 'backup' (stale-export nudge for readers with content).
+    assert.deepEqual([...INVITE_IDS], ['hijri', 'friday', 'ramadan', 'install', 'backup']);
   });
 
   test('hijri invitation is seasonless (orientation, not occasion)', () => {
@@ -265,7 +266,8 @@ describe('item 9: invitation cards render per trigger', () => {
     while (d.getDay() !== 5) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
     for (const lang of ['en', 'ar']) {
       const html = homeInvitesHTML(inviteState({ lang }), d);
-      for (const id of INVITE_IDS) {
+      // 'backup' needs saved content and a stale export: tests/home-backup-invite.test.js
+      for (const id of INVITE_IDS.filter((x) => x !== 'backup')) {
         assert.ok(html.includes(`data-home-invite="${id}"`), `${lang}: ${id} card renders`);
       }
       assert.ok(!html.includes('>Read now<') || lang === 'en', `${lang}: no stray English CTA`);
