@@ -1,3 +1,7 @@
+# v5.17.211 - Choose 12-hour or 24-hour clocks
+
+- A new Clock format setting (Settings, next to Theme) chooses how prayer times and other clocks are shown: follow the device, 12-hour, or 24-hour. Prayer rows, the Home prayer strip, the Ramadan panels, the printable month, and your reminder times all follow it. Prayer alerts fire exactly as before.
+
 # v5.17.210 - A closed player opens in full next time
 
 - Closing the audio player while it was collapsed to its small pill no longer leaves the next session collapsed. The player now always opens in full after being closed, exactly like a fresh visit does.

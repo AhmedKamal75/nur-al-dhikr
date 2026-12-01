@@ -21,6 +21,7 @@ import {
   PALETTES,
   SHAPES,
   SPEECH_RATES,
+  CLOCK_FORMATS,
   THEME_MODES,
 } from './views.js';
 import { TASBIH_MILESTONES } from './app.js';
@@ -304,6 +305,7 @@ export function sanitizeSettings(raw) {
   return {
     language: s.language === 'ar' ? 'ar' : 'en',
     themeMode: asEnum(s.themeMode, new Set(THEME_MODES), d.themeMode),
+    clockFormat: asEnum(s.clockFormat, new Set(CLOCK_FORMATS), d.clockFormat),
     palette: asEnum(s.palette, PALETTE_IDS, d.palette),
     shape: asEnum(s.shape, SHAPE_IDS, d.shape),
     searchScope: asEnum(s.searchScope, new Set(['all', 'saved']), d.searchScope),

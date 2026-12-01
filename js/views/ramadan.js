@@ -17,7 +17,7 @@ import { emptyStateHTML } from '../ui/emptyState.js';
 import { pickLocale } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS, SUHOOR_OFFSETS } from '../core/config.js';
-import { calculateTimes, formatClock } from '../domain/prayer.js';
+import { calculateTimes, formatClock, resolveHour12 } from '../domain/prayer.js';
 import { prayerClock } from '../domain/timezone.js';
 import { permissionState } from '../services/notifications.js';
 import {
@@ -65,7 +65,9 @@ function phaseCard(state, lang, times, tomorrowFajr) {
   // (v5.17.143) compare on the location's clock, matching the times.
   const phase = fastPhase(prayerClock(state.settings.prayer, new Date()).date, times, tomorrowFajr);
   const isFasting = phase.phase === 'fasting';
-  const targetClock = formatClock(phase.targetHours);
+  // (v5.17.211, C31) 12/24-hour display preference.
+  const hour12 = resolveHour12(state.settings?.clockFormat);
+  const targetClock = formatClock(phase.targetHours, hour12);
 
   const duaId = isFasting
     ? resolveDuaId(state.library.itemIndex, IFTAR_PREFERENCE, /iftar|breaking fast|fasting person/)
@@ -224,6 +226,8 @@ export function khatmPanel(state, lang, hijri, total) {
 }
 
 function alertsPanel(state, lang, times) {
+  // (v5.17.211, C31) 12/24-hour display preference.
+  const hour12 = resolveHour12(state.settings?.clockFormat);
   const ra = state.settings.prayer.ramadanAlerts || {
     suhoor: false,
     iftar: false,
@@ -257,7 +261,7 @@ function alertsPanel(state, lang, times) {
       <div class="prayer-row">
         <span class="prayer-row__icon">${icon('utensils', { size: 18 })}</span>
         <span class="prayer-row__name">${t('ramadan.suhoorAlert', lang)}</span>
-        <span class="prayer-row__time" dir="ltr">${formatClock(Math.max(0, times.fajr - (ra.suhoorOffset || 30) / 60))}</span>
+        <span class="prayer-row__time" dir="ltr">${formatClock(Math.max(0, times.fajr - (ra.suhoorOffset || 30) / 60), hour12)}</span>
         <button type="button" class="icon-btn icon-btn--sm ${ra.suhoor ? 'icon-btn--active-bell' : ''}" data-action="toggle-ramadan-alert" data-alert="suhoor" aria-pressed="${ra.suhoor}" aria-label="${t('ramadan.suhoorAlert', lang)}">
           ${icon('bell', { size: 15 })}
         </button>
@@ -265,7 +269,7 @@ function alertsPanel(state, lang, times) {
       <div class="prayer-row">
         <span class="prayer-row__icon">${icon('sunset', { size: 18 })}</span>
         <span class="prayer-row__name">${t('ramadan.iftarAlert', lang)}</span>
-        <span class="prayer-row__time" dir="ltr">${formatClock(times.maghrib)}</span>
+        <span class="prayer-row__time" dir="ltr">${formatClock(times.maghrib, hour12)}</span>
         <button type="button" class="icon-btn icon-btn--sm ${ra.iftar ? 'icon-btn--active-bell' : ''}" data-action="toggle-ramadan-alert" data-alert="iftar" aria-pressed="${ra.iftar}" aria-label="${t('ramadan.iftarAlert', lang)}">
           ${icon('bell', { size: 15 })}
         </button>
