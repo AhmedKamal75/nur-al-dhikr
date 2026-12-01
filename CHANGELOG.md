@@ -1,3 +1,8 @@
+# v5.17.212 - Suhoor reminder follows your clock format
+
+- The Suhoor reminder during Ramadan now shows the Fajr time in your chosen clock format, with the right AM/PM wording for your language. It still fires at exactly the same time as before.
+- Devices whose language or region prefers a 24-hour clock now show times in 24-hour form while the Clock format setting follows the device. Choose 12-hour in Settings to keep AM/PM times.
+
 # v5.17.211 - Choose 12-hour or 24-hour clocks
 
 - A new Clock format setting (Settings, next to Theme) chooses how prayer times and other clocks are shown: follow the device, 12-hour, or 24-hour. Prayer rows, the Home prayer strip, the Ramadan panels, the printable month, and your reminder times all follow it. Prayer alerts fire exactly as before.
