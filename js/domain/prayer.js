@@ -332,12 +332,6 @@ export function hoursToClock(decimalHours) {
 }
 
 /**
- * Format decimal hours as a clock string. In 12-hour mode the AM/PM
- * marker follows the app language ("ص/م" in Arabic) — the marker is part
- * of the localized string table, passed in by the caller as 'am'/'pm'.
- * Day-relative inputs (negative or >= 24) are normalized for display.
- */
-/**
  * (v5.17.211, C31) Does THIS device/browser show clocks in 12-hour form by
  * default? Resolved from the runtime locale: explicit hour12/hourCycle
  * first, then a probe of how 13:00 prints. Defaults to true when Intl
@@ -388,6 +382,12 @@ export function formatClockHHMM(timeStr, hour12 = true, amPm = null) {
   return formatClock(h + min / 60, hour12, amPm);
 }
 
+/**
+ * Format decimal hours as a clock string. In 12-hour mode the AM/PM
+ * marker follows the app language ("ص/م" in Arabic) — the marker is part
+ * of the localized string table, passed in by the caller as 'am'/'pm'.
+ * Day-relative inputs (negative or >= 24) are normalized for display.
+ */
 export function formatClock(decimalHours, hour12 = true, amPm = null) {
   const { h, m } = hoursToClock(decimalHours);
   const mm = String(m).padStart(2, '0');

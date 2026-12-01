@@ -9,7 +9,7 @@
 import { t } from '../core/i18n.js';
 import { appliesToDate } from './calendarNotes.js';
 import { dateKey } from '../core/utils.js';
-import { calculateTimes, formatClock } from '../domain/prayer.js';
+import { calculateTimes, formatClock, resolveHour12 } from '../domain/prayer.js';
 import { playAlert, isQuietNow, refreshCustomAdhanFlags } from './prayerSound.js';
 import { toHijri } from '../domain/calendar.js';
 import { ramadanAlertTimes } from '../domain/ramadan.js';
@@ -358,7 +358,14 @@ function tick(
             t('ramadan.alertSuhoorTitle', lang),
             t('ramadan.alertSuhoorBody', lang, {
               n: rAlerts.suhoorOffset || 30,
-              fajr: formatClock(times.fajr),
+              fajr:
+                // (v5.17.212, C31b) honor the 12/24-hour clock setting and
+                // the language's own AM/PM markers; scheduling above still
+                // compares raw "HH:MM" and is untouched.
+                formatClock(times.fajr, resolveHour12(appSettings?.clockFormat), {
+                  am: t('common.am', lang),
+                  pm: t('common.pm', lang),
+                }),
             }),
             'ramadan-suhoor'
           );
