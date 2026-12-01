@@ -19,11 +19,12 @@
     "js/app.js": "61cb1b322d45c74122dafe71ea9f5d10b7e25f3364c9f17af09b70db538c5385",
     "js/app/audioEngine.js": "5230654742f339e1d8c29f996387dd6f031bca695d5f387a3ee4f898e0c73397",
     "js/app/autoFit.js": "40834221b201f4b7ee1adf18dcaa974662e019337d795734a6dad99df8737536",
-    "js/app/boot.js": "1b62c2842eee5e74cc37fab180075cc499b68f13e0126bb17d2e1e7db5d202c1",
+    "js/app/boot.js": "64a7107d9c92737d88ddf0b66e96601b9bba444e9b444b9c4431f93ec764c742",
     "js/app/compassRuntime.js": "46992b2b513b7063014c20adde72a72b0dbf15bda6e832467f48eab611237457",
     "js/app/drawer.js": "46f749ee4a464c6dd4cfd2bfc83cc28a4d2307c53b664f07f93900fe7bb2b8a6",
     "js/app/events.js": "e0206e1b3c9f83159886fe9dc6f48886c7c33fa0a7fb4e8fcd535eb608027306",
     "js/app/mushafSwipe.js": "264b19ff125437ae1977603bd08217d17132d3c1da82445dbdb8dbafc5d732ac",
+    "js/app/surahPlaybackMirror.js": "ef93d1ea15e96e1466efc506a9dfcee72647b5c0e1f9cb5051022f0858cd8863",
     "js/app/fileImports.js": "69de1889d504e94289ad057321ddd15a9414f2f83b5889001fa4f5ba268c421c",
     "js/app/focusRuntime.js": "5eb75484f939bdcfe0a307f8002b5faf7a06ec2432ed94d1c89dcc4708b9169f",
     "js/app/counterReset.js": "b9926e5ca6469d92b0c9ee8f7f6233a03fcf6a8e927ca1602fc5f26d1037f1c9",
@@ -300,6 +301,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "551544e28e8e0efb0c8c647233bbf800fe78e7bfdff806b0fd0396eba9cdd7c7"
+    "sw.js": "2b7ab2320856d139962d987aea899f49d9d77a7c2234ce92575ed8dc5146cb77"
   }
 }

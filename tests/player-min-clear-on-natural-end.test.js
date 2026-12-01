@@ -30,13 +30,20 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 describe('the three no-gesture end paths clear the minimized flag', () => {
   test('verse-session mirror: session over (ayah == null) clears the flag', () => {
-    const src = read('js/app/boot.js');
-    const body = src.match(/surahPlayback\.onAyahChange\(\(surah, ayah\) => \{[\s\S]*?\n    \}\);/);
-    assert.ok(body, 'onAyahChange wiring found');
+    // The mirror lives in app/surahPlaybackMirror.js (extracted from
+    // boot.js so tests can drive the real wiring). The clear is deferred
+    // to a microtask and guarded by isActive(): start() stops the old
+    // session first, which notifies (null, null) synchronously, and only
+    // a microtask can see the replacement session already exists.
+    const boot = read('js/app/boot.js');
+    assert.match(boot, /wireSurahPlaybackMirror\(/, 'boot wires the extracted mirror');
+    const src = read('js/app/surahPlaybackMirror.js');
+    assert.match(src, /if \(ayah == null\)/, 'session-over branch found');
+    assert.match(src, /queueMicrotask/, 'the clear is deferred past replacement');
     assert.match(
-      body[0],
-      /ayah == null\) store\.dispatch\(actions\.playerMinSet\(false\)\)/,
-      'session-over clears the minimized flag'
+      src,
+      /!surahPlayback\.isActive\(\)\) store\.dispatch\(actions\.playerMinSet\(false\)\)/,
+      'session-over with NO replacement clears the minimized flag'
     );
   });
 

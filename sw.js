@@ -47,6 +47,7 @@ const APP_SHELL = [
   'js/app/drawer.js',
   'js/app/events.js',
   'js/app/mushafSwipe.js',
+  'js/app/surahPlaybackMirror.js',
   'js/app/fileImports.js',
   'js/app/focusRuntime.js',
   'js/app/counterReset.js',
