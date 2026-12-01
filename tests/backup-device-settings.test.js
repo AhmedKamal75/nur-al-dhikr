@@ -19,6 +19,7 @@ describe('C30c: device-only settings stay out of exported files', () => {
     const p = buildBackupPayload(state());
     assert.equal('persistAsked' in p.data.settings, false);
     assert.equal(p.data.settings.language, 'ar');
+    assert.equal(p.data.settings.themeMode, 'dark');
     assert.deepEqual(p.data.favorites, ['adh-mor-001']);
   });
 
@@ -35,7 +36,7 @@ describe('C30c: device-only settings stay out of exported files', () => {
   test('importing an exported file leaves the flag to its default', () => {
     const r = parseBackup(backupFileText(state()));
     assert.ok(!r.error);
-    assert.notEqual(r.data?.settings?.persistAsked, true);
+    assert.ok(!r.data?.settings?.persistAsked);
   });
 
   test('the on-device rolling snapshot keeps it (same browser)', () => {
