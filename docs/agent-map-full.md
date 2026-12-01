@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 266 — data files: 29 — tests: 325
+- js modules: 266 — data files: 29 — tests: 326
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8183,6 +8183,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/phaseC.test.js` — v3.14 Phase C (loading & feedback) gates: - skeleton builders: shape, bounds, sr-only signal, no raw HTML leakage - empty-state builder: escaping, optional hint/action (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/services/soundDesign.js`, `../js/ui/emptyState.js`, `../js/ui/skeleton.js`)
 - `tests/planExport.test.js` — B-5: the restored family plan-sharing primitive. Pure builders/sanitizers: hostile shapes degrade to null, never throw, never invent data. (pins: `../js/core/state/slices/worship.js`, `../js/domain/planExport.js`)
 - `tests/player-chrome.test.js` — (v5.12.0) player chrome: minimize pill, M-mute, keyboard guards, from-here affordances, and the fullscreen file-player row. One player, every side. (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/domain/playerShortcuts.js`, `../js/services/player.js`, `../js/services/recitation.js`, `../js/ui/recitationConsole.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`)
+- `tests/player-min-clear-on-close.test.js` — playerMin clears when the player or recitation closes. v5.17.209 made the minimized pill survive NAVIGATE (mirroring the C29b mute chip); closing the audio is the one transition that must still clear… (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/player-min-survives-navigate.test.js` — A minimized audio player stays minimized across page turns. Minimizing collapses the chrome around audio that keeps playing, and NAVIGATE never stops playback — so dropping playerMin on navigation un… (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/player-pause.test.js` — F-001/U-01: pause() must win over an in-flight play(). Two windows: pause during the offline-blob lookup must not be overridden when it resolves; pause during a pending a.play() must not (pins: —)
 - `tests/player-race.test.js` — B1 regression: concurrent play() calls must be safe. Loser unwinds silently (no ghost error), winner owns the element src, and blob URLs are never leaked. (pins: —)

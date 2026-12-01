@@ -645,6 +645,10 @@ export const clickHandlers = {
     player.stop();
     player.clearSleepTimer();
     mediaSession.clearMetadata();
+    // (v5.17.210) closing the player clears the minimized flag too:
+    // playerMin mirrors chrome around LIVE audio, so with no audio a
+    // surviving "minimized" would open the NEXT session as a pill.
+    store.dispatch(actions.playerMinSet(false));
     store.dispatch(
       actions.setAudioPlayer({
         moshafId: null,

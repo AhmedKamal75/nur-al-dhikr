@@ -218,6 +218,9 @@ export const clickHandlers = {
   'recite-stop': () => {
     surahPlayback.stop();
     mediaSession.clearMetadata();
+    // (v5.17.210) same contract as player-close: a stopped recitation has
+    // no chrome to minimize, so the next session opens with the full bar.
+    store.dispatch(actions.playerMinSet(false));
   },
 
   // Pause/resume mid-ayah (the console's pause button): freezes in place,

@@ -92,3 +92,53 @@ test('player chrome: minimize, keys, idle fade keep one session', async ({ page 
   await expect(page.locator('body.player-idle')).toHaveCount(0, { timeout: 5000 });
   expect(pageErrors).toEqual([]);
 });
+
+// (v5.17.210) closing a MINIMIZED player clears the flag: the next
+// session opens with the full console, not the pill — playerMin mirrors
+// chrome around live audio, and dead audio has nothing to minimize.
+test('player chrome: close while minimized, then a fresh session opens full', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', (err) => pageErrors.push(String(err)));
+  const fulfillSilentMedia = (route) =>
+    route.fulfill({
+      status: 200,
+      headers: {
+        'Content-Type': 'audio/mpeg',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store',
+      },
+      body: SILENT_MP3,
+    });
+  await page.route('https://cdn.islamic.network/quran/audio/**', fulfillSilentMedia);
+  await page.route('https://everyayah.com/data/**', fulfillSilentMedia);
+
+  await page.goto('#/mushaf?page=2');
+  await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  await page.waitForTimeout(3000);
+  const play = page.locator('[data-action="surah-play"][data-surah="2"]').first();
+  await expect(play, 'the intended surah-play control is present').toBeVisible({
+    timeout: 20000,
+  });
+  await play.click();
+  await expect(page.locator('.player-bar--recite')).toBeVisible({ timeout: 20000 });
+
+  // Minimize, then close from the pill.
+  await page.locator('.player-bar--recite [data-action="player-min-toggle"]').first().click();
+  await expect(page.locator('.player-bar--min')).toBeVisible({ timeout: 10000 });
+  await page.locator('.player-bar--min [data-action="recite-stop"]').first().click();
+  await expect(page.locator('.player-bar--min')).toHaveCount(0, { timeout: 10000 });
+
+  // A page turn must not resurrect anything (close-then-navigate).
+  await page.goto('#/home');
+  await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  await expect(page.locator('.player-bar--min')).toHaveCount(0);
+
+  // A fresh session opens with the full console, not the pill.
+  await page.goto('#/mushaf?page=2');
+  await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  await page.waitForTimeout(1500);
+  await page.locator('[data-action="surah-play"][data-surah="2"]').first().click();
+  await expect(page.locator('.player-bar--recite')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('.player-bar--min')).toHaveCount(0);
+  expect(pageErrors).toEqual([]);
+});
