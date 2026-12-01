@@ -246,9 +246,9 @@ job: command-palette wiring (Spotlight-style overlay). App-layer half of views/p
 
 ### `js/app/persistRequest.js`
 
-job: (v5.17.207, C30 B) the one quiet persistent-storage request. Everything this reader saves lives in the browser, and a browser under storage pressure may evict best-effort origins. Asking
+job: (v5.17.207, C30 B) the one quiet persistent-storage request. Everything a reader saves lives in the browser, and a browser under storage pressure may evict best-effort origins. navigator.storage.pers…
 
-- exports: `PERSIST_DEFER_MS` (const), `requestPersistenceOnce` (function), `schedulePersistenceRequest` (function)
+- exports: `requestPersistenceOnce` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3463,7 +3463,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `PATHS`: `js/core/icons.js`
 - `PATH_MODES`: `js/domain/tajweedCourse.js`
 - `PERSISTED_KEYS`: `js/core/state/initial.js`, `js/core/state.js`
-- `PERSIST_DEFER_MS`: `js/app/persistRequest.js`
 - `PLAN_KIND`: `js/domain/planExport.js`
 - `PLAN_VERSION`: `js/domain/planExport.js`
 - `PLAN_WINDOW_MS`: `js/services/alertTriggers.js`
@@ -4707,7 +4706,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `saveVerseAudio`: `js/services/audioStore.js`
 - `scheduleAutoAdvance`: `js/app/focusRuntime.js`
 - `scheduleExpiry`: `js/services/countUndo.js`
-- `schedulePersistenceRequest`: `js/app/persistRequest.js`
 - `scheduleTriggerArm`: `js/app/triggers.js`
 - `scoreRound`: `js/domain/tajweedPractice.js`
 - `scoreWordRound`: `js/domain/tajweedPractice.js`
@@ -5110,7 +5108,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `artwork`: `js/services/mediaSession.js`
 - `ashura`: `js/domain/fasting.js`
 - `asked`: `js/domain/onboarding.js`
-- `asking`: `js/app/persistRequest.js`
 - `asks`: `js/views/about.js`
 - `asma`: `js/views/quiz.js`
 - `asset`: `js/views/zakat.js`
@@ -5631,7 +5628,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `defaults`: `js/app/handlers/content.js`, `js/domain/quickTiles.js`
 - `defaultsearchedition`: `js/domain/tafsirSearch.js`
 - `defaulttajweedpracticestats`: `js/domain/tajweedPractice.js`
-- `defer`: `js/app/offlineJobs.js`, `js/app/persistRequest.js`
+- `defer`: `js/app/offlineJobs.js`
 - `deferrals`: `js/domain/install.js`
 - `deferred`: `js/domain/onboarding.js`
 - `deferredsetuphtml`: `js/views/settings.js`
@@ -6615,6 +6612,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `navigatefocusadjacent`: `js/app/focusRuntime.js`
 - `navigatemushafpage`: `js/app/handlers/quran.js`
 - `navigation`: `js/app/focusRuntime.js`, `js/app/inputs.js`, `js/core/state/slices/shell.js`, `js/services/mushaf.js`, `js/ui/shell.js`, `js/views/focus.js`, `js/views/palette.js`
+- `navigator`: `js/app/persistRequest.js`
 - `near`: `js/views/mushafJump.js`
 - `nearbymosquemapurl`: `js/domain/locations.js`
 - `need`: `js/domain/moods.js`, `js/domain/tajweedSources.js`, `js/services/moodSelection.js`, `js/views/mood.js`
@@ -6815,7 +6813,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `periodicsync`: `js/app/triggers.js`
 - `permission`: `js/app/compassRuntime.js`
 - `permissionstate`: `js/services/notifications.js`
-- `persist`: `js/app/persistRequest.js`
+- `pers`: `js/app/persistRequest.js`
 - `persisted`: `js/core/state/initial.js`, `js/core/state.js`, `js/domain/homePanels.js`, `js/domain/sessionFlags.js`, `js/services/backup.js`
 - `persistedsnapshot`: `js/core/state/restore.js`, `js/core/state.js`
 - `persistence`: `js/domain/audioBatch.js`
@@ -7351,7 +7349,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `schedule`: `js/domain/planExport.js`
 - `scheduleautoadvance`: `js/app/focusRuntime.js`
 - `scheduleexpiry`: `js/services/countUndo.js`
-- `schedulepersistencerequest`: `js/app/persistRequest.js`
 - `scheduler`: `js/domain/hifz.js`, `js/domain/reminderPresets.js`
 - `schedules`: `js/services/notifications.js`
 - `scheduletriggerarm`: `js/app/triggers.js`

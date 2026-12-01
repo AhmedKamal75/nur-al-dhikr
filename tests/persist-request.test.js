@@ -1,12 +1,13 @@
 // C30 (B): the one quiet persistent-storage request.
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import { initialState } from '../js/core/state/initial.js';
 import { reduce } from '../js/core/state/reducer.js';
 import { actions } from '../js/core/state/actions.js';
 import { DEFAULT_SETTINGS, sanitizeSettings } from '../js/core/config.js';
-import { requestPersistenceOnce, PERSIST_DEFER_MS } from '../js/app/persistRequest.js';
+import { requestPersistenceOnce } from '../js/app/persistRequest.js';
 import { en } from '../js/core/i18n/en.js';
 import { ar } from '../js/core/i18n/ar.js';
 
@@ -57,10 +58,6 @@ function harness({ n = 5, lang = 'en', asked = false, storage } = {}) {
 }
 
 describe('C30 (B): persistence request decision', () => {
-  test('the defer is a real idle-length wait, not a boot-time ask', () => {
-    assert.ok(PERSIST_DEFER_MS >= 10000);
-  });
-
   test('no content: no request, no stamp, no toast', async () => {
     const h = harness({ n: 2 });
     assert.equal(await requestPersistenceOnce(h.deps), 'no-content');
@@ -144,5 +141,22 @@ describe('C30 (B): the settings flag', () => {
     assert.equal(sanitizeSettings({}).persistAsked, false);
     assert.equal(sanitizeSettings({ persistAsked: true }).persistAsked, true);
     assert.equal(sanitizeSettings({ persistAsked: 'yes' }).persistAsked, false);
+  });
+});
+
+describe('C30 (B): the request never delays boot', () => {
+  test('boot imports persistRequest at fire time, inside the timer, without awaiting it', () => {
+    const src = readFileSync(new URL('../js/app/boot.js', import.meta.url), 'utf8');
+    const a = src.indexOf('(v5.17.207, C30 B)');
+    const b = src.indexOf('wireInstallPrompt();', a);
+    assert.ok(a > 0 && b > a, 'markers found');
+    const slice = src.slice(a, b);
+    assert.ok(!/await\s+import\(\s*'\.\/persistRequest\.js'/.test(slice), 'no awaited import');
+    assert.ok(
+      /\(\)\s*=>\s*import\(\s*'\.\/persistRequest\.js'/.test(slice),
+      'the import is wrapped in a function, so it runs at fire time'
+    );
+    assert.ok(slice.includes('setTimeout('), 'a timer defers the ask');
+    assert.ok(!/^import .*persistRequest/m.test(src), 'no static import');
   });
 });

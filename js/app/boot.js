@@ -347,12 +347,19 @@ export async function boot() {
     }
 
     // (v5.17.207, C30 B) one quiet persistent-storage request, once per
-    // device, only when the reader has content to lose. Never blocks boot.
-    try {
-      const { schedulePersistenceRequest } = await import('./persistRequest.js');
-      schedulePersistenceRequest();
-    } catch (err) {
-      console.error('[persist] request unavailable', err);
+    // device, only when the reader has content to lose. The module is
+    // imported at fire time inside the timer, never during boot: an await
+    // here delays bindGlobalEvents() and a fast first tap lands unhandled.
+    {
+      const idle = globalThis.requestIdleCallback;
+      const ask = () =>
+        import('./persistRequest.js')
+          .then((m) => m.requestPersistenceOnce())
+          .catch((err) => console.error('[persist] request unavailable', err));
+      setTimeout(() => {
+        if (typeof idle === 'function') idle(ask, { timeout: 5000 });
+        else ask();
+      }, 20000);
     }
 
     wireInstallPrompt();
