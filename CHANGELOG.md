@@ -1,3 +1,7 @@
+# v5.17.210 - A closed player opens in full next time
+
+- Closing the audio player while it was collapsed to its small pill no longer leaves the next session collapsed. The player now always opens in full after being closed, exactly like a fresh visit does.
+
 # v5.17.209 - The minimized player stays minimized
 
 - Collapsing the audio player to its small pill now keeps it collapsed when you move between pages, including turning a Mushaf page. Before, any page change brought the full player bar back. A fresh visit still opens the full bar.
