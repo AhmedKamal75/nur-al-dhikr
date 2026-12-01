@@ -392,6 +392,9 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // dismiss. A stamp hides its card for that day only (reloads included);
   // the next trigger day starts clean. Sanitized like everything else.
   dismissedInvites: {},
+  // (v5.17.207, C30 B) true once the one-time persistent-storage request has
+  // been made on this device (stamped BEFORE asking, so it never asks twice).
+  persistAsked: false,
   // (v5.2.54) quick-tile order (null = usage-driven) + per-tile hides.
   quickOrder: null,
   hiddenQuick: {},

@@ -346,6 +346,22 @@ export async function boot() {
       console.error('[offline] essentials auto-download unavailable', err);
     }
 
+    // (v5.17.207, C30 B) one quiet persistent-storage request, once per
+    // device, only when the reader has content to lose. The module is
+    // imported at fire time inside the timer, never during boot: an await
+    // here delays bindGlobalEvents() and a fast first tap lands unhandled.
+    {
+      const idle = globalThis.requestIdleCallback;
+      const ask = () =>
+        import('./persistRequest.js')
+          .then((m) => m.requestPersistenceOnce())
+          .catch((err) => console.error('[persist] request unavailable', err));
+      setTimeout(() => {
+        if (typeof idle === 'function') idle(ask, { timeout: 5000 });
+        else ask();
+      }, 20000);
+    }
+
     wireInstallPrompt();
     bindGlobalEvents();
 
