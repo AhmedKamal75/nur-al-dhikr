@@ -193,6 +193,12 @@ export async function boot() {
           })
         );
         store.dispatch(actions.setRecitingAyah(recitingKey));
+        // (v5.17.214, B77) this mirror is the ONLY path a natural end
+        // takes: ayah == null means the verse session is over, so no live
+        // audio remains to be minimized. Reset the pill flag here or the
+        // next session opens as a pill. (Manual stops already clear it in
+        // recite-stop; PLAYER_MIN_SET no-ops on an unchanged flag.)
+        if (ayah == null) store.dispatch(actions.playerMinSet(false));
       });
       // Lock-screen / headset metadata follows the reciting ayah (cleared
       // when the session closes) — best-effort, silent where unsupported.

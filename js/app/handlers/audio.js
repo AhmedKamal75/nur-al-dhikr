@@ -389,6 +389,11 @@ export const clickHandlers = {
     // the reducer clears the store shape, but only the engine owns sound.
     const p = store.getState().player;
     if (p?.moshafId === ds.id) player.stop();
+    // (v5.17.214, B77) the reducer nulls player.moshafId for the removed
+    // voice; with no live audio the minimized mirror must reset, exactly
+    // like player-close — a surviving "minimized" would open the NEXT
+    // session as a pill.
+    if (p?.moshafId === ds.id) store.dispatch(actions.playerMinSet(false));
     store.dispatch(actions.removeCustomReciter(ds.id));
   },
 
