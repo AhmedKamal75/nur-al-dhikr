@@ -93,7 +93,13 @@ import {
 } from '../domain/prayer.js';
 import { prayerClock } from '../domain/timezone.js';
 import { dailyHadithCardHTML } from './hadithCard.js';
-import { countMemorized, dueCounts, dueSurahs, suggestFromKhatma } from '../domain/hifz.js';
+import {
+  countMemorized,
+  dueCounts,
+  dueMemRecords,
+  dueSurahs,
+  suggestFromKhatma,
+} from '../domain/hifz.js';
 import { worshipTodayRows } from '../domain/worship.js';
 import { DAILY_THEMES, dailyEligibleEntries, matchesTheme } from '../domain/dailyAyah.js';
 import { computeNudge, shouldShowNudge } from '../domain/nudge.js';
@@ -1196,6 +1202,7 @@ export function renderHome(state) {
       : '',
     hadith: dailyHadithCardHTML(state),
     hifz: hifzReviewCardHTML(state),
+    hadithreview: hadithReviewCardHTML(state),
     review: reviewDigestCardHTML(state),
     worship: worshipTodayCardHTML(state),
     recent: recentEntries.length
@@ -1408,6 +1415,46 @@ export function hifzReviewCardHTML(state) {
         : ''
     }
     <p><a class="btn btn--ghost btn--sm" href="${buildHash(VIEWS.STATISTICS)}" data-action="navigate" data-view="${VIEWS.STATISTICS}">${escapeHTML(t('hifz.openLedger', lang))} ${goIcon(lang, 14)}</a></p>
+  </section>`;
+}
+
+/**
+ * (v5.17.215, C32) Home due list for memorized hadith: the hifz card's
+ * pattern over the shared SRS ladder. A calm count plus up to three
+ * chips deep-linking into the reader (#/hadith/<book>?n=<n>). Reads the
+ * persisted records only — no new storage, zero network, zero boot cost;
+ * the card is silently absent until the person has memorized a hadith,
+ * and book names fall back to the raw id until the hadith index loads.
+ * Keys arrive sanitized ("<bookId>:<n>", see MEM_KEY_RES.hadith); the
+ * shape guard below keeps a hostile backup from rendering a broken chip.
+ */
+export function hadithReviewCardHTML(state) {
+  const lang = state.settings.language;
+  const records = state.hadithMemRecords ?? {};
+  if (!Object.keys(records).length) return '';
+  const parseKey = (key) => /^([A-Za-z0-9_-]{1,40}):(\d{1,6})$/.exec(key);
+  const dueAll = dueMemRecords(records).filter((d) => parseKey(d.key));
+  const due = dueAll.slice(0, 3);
+  const books = state.hadith?.index?.books ?? [];
+  const labelOf = (key) => {
+    const [, bookId, n] = parseKey(key);
+    const meta = books.find((b) => b.id === bookId);
+    return `${meta ? pickLocale(meta.name, lang) : bookId} · #${n}`;
+  };
+  const chips = due
+    .map((d) => {
+      const [, bookId, n] = parseKey(d.key);
+      return `
+      <a class="chip" href="${buildHash(VIEWS.HADITH, { id: bookId, n })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-id="${escapeHTML(bookId)}" data-n="${escapeHTML(n)}" title="${t('hadith.reviewBadge', lang, { date: d.due })}">${escapeHTML(labelOf(d.key))}</a>`;
+    })
+    .join('');
+  return `
+  <section class="panel panel--hadith-review">
+    <div class="panel__header">
+      <h2>${icon('target', { size: 16 })} ${t('hadith.reviewTitle', lang)}</h2>
+    </div>
+    <p class="panel__subtext">${escapeHTML(dueAll.length ? t('hadith.reviewReady', lang, { n: dueAll.length }) : t('hadith.reviewNone', lang))}</p>
+    ${chips ? `<div class="chip-row chip-row--scroll">${chips}</div>` : ''}
   </section>`;
 }
 

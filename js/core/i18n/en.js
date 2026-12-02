@@ -1804,6 +1804,12 @@ export const en = {
   'hadith.onDemand': 'Loads on first open, then offline',
   'hadith.bookCount': '{n} hadith · {c} chapters',
   'hadith.bookCountOne': '{n} hadith · {c} chapter',
+  // (v5.17.215, C32) Home due list for memorized hadith — the hifz
+  // card's gentle tone: "available", never "due"/"overdue".
+  'hadith.reviewTitle': 'Hadith review',
+  'hadith.reviewReady': '{n} available for review',
+  'hadith.reviewNone': 'Reviewed hadith return here when they are ready again.',
+  'hadith.reviewBadge': 'Memorized · available {date}',
   'hadith.loaded': 'loaded',
   'hadith.standingSahih': 'Sahih collection',
   // (v5.10.1) narrator lines, enriched grade chips, collection grade guide.
@@ -1931,6 +1937,7 @@ export const en = {
   'home.panel.verse': 'Verse of the day',
   'home.panel.hadith': 'Daily hadith',
   'home.panel.hifz': 'Hifz review',
+  'home.panel.hadithreview': 'Hadith review',
   'home.panel.worship': 'Worship today',
   'home.panel.recent': 'Recently read',
   'home.panel.favorites': 'Favorites',

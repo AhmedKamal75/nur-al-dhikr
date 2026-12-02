@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 267 — data files: 29 — tests: 330
+- js modules: 267 — data files: 29 — tests: 331
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2536,10 +2536,10 @@ job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Ho
 
 job: (header names file only — no job line)
 
-- exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
+- exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
 - emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`
 - handles: —
-- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint`, `home.blankPage`, `home.browserSub`, `home.browserTitle` (+93 more)
+- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger` (+97 more)
 - routes: `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/views/installRow.js`
@@ -4092,6 +4092,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithNarratorFromAr`: `js/domain/hadithStudy.js`
 - `hadithNarratorFromEn`: `js/domain/hadithStudy.js`
 - `hadithRevealBlock`: `js/ui/readingTokens.js`
+- `hadithReviewCardHTML`: `js/views/home.js`
 - `hadithUrls`: `js/domain/offline.js`
 - `handleAdhanImport`: `js/app/fileImports.js`
 - `handleCompassHeading`: `js/app/compassRuntime.js`
@@ -6092,6 +6093,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithnarratorfromar`: `js/domain/hadithStudy.js`
 - `hadithnarratorfromen`: `js/domain/hadithStudy.js`
 - `hadithrevealblock`: `js/ui/readingTokens.js`
+- `hadithreviewcardhtml`: `js/views/home.js`
 - `hadithurls`: `js/domain/offline.js`
 - `half`: `js/app/palette.js`, `js/domain/quiz.js`
 - `halves`: `js/domain/hifz.js`
@@ -8111,6 +8113,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/growth-delights.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/sessionFlags.js`, `../js/views/checklist.js`)
 - `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
 - `tests/hadith-p1.test.js` — (no header comment) (pins: `../js/views/hadithCard.js`)
+- `tests/hadith-review-card.test.js` — (v5.17.215, C32) the Home due list for memorized hadith. The contract, in one place: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`, `../js/views/home.js`)
 - `tests/hadith.test.js` — (no header comment) (pins: `../js/services/hadith.js`, `./helpers/seedMode.mjs`)
 - `tests/hadithBookmarks.test.js` — hadith bookmarks (v5.2.0): the reducer toggle contract + the restore sanitizer boundary for "<bookId>:<n>" keys. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/hadithDeepLink.test.js` — honest not-found states for hadith deep links (audit rank 8, completed v5.2.69): 1. an unknown book id says so (v5.2.32, pinned against regression); (pins: `../js/core/state/initial.js`, `../js/views/hadith.js`)

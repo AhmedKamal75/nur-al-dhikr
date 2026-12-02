@@ -1,3 +1,7 @@
+## v5.17.215 - A Home list for hadith review
+
+- Memorized hadith now have their own Home panel: a calm count of how many are ready for review, with up to three chips that open the exact hadith in its book. Like the other optional panels it starts hidden; turn it on under Settings > Home panels. It appears only after you have memorized a hadith, and nothing leaves your device.
+
 ## v5.17.214 - The minimized pill resets when audio ends on its own
 
 - The small minimized player pill now resets when audio ends without you closing it: a recitation that plays out to its last ayah, a track whose reciter could not be loaded, or removing the reciter that is playing. Before, the next session could open as the small pill instead of the full player. Closing the player already reset it.

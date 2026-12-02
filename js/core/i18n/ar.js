@@ -1717,6 +1717,12 @@ export const ar = {
   'hadith.onDemand': 'يُحمَّل عند أول فتح ثم يعمل دون اتصال',
   'hadith.bookCount': '{n} حديث · {c} باباً',
   'hadith.bookCountOne': '{n} حديث · {c} باباً',
+  // (v5.17.215, C32) قائمة مراجعة الأحاديث المحفوظة على الرئيسية —
+  // نبرة بطاقة الحفظ نفسها: "متاحة" لا "مستحقة".
+  'hadith.reviewTitle': 'مراجعة الأحاديث',
+  'hadith.reviewReady': '{n} متاحة للمراجعة',
+  'hadith.reviewNone': 'ما راجعته من أحاديثك المحفوظة يعود هنا عندما يحين وقته.',
+  'hadith.reviewBadge': 'محفوظ · متاح {date}',
   'hadith.loaded': 'محمل',
   'hadith.standingSahih': 'مجموعة صحيحة',
   // (v5.10.1) سطور الرواة وشارات الدرجات ودليل درجات الكتاب.
@@ -1837,6 +1843,7 @@ export const ar = {
   'home.panel.verse': 'آية اليوم',
   'home.panel.hadith': 'حديث اليوم',
   'home.panel.hifz': 'مراجعة الحفظ',
+  'home.panel.hadithreview': 'مراجعة الأحاديث',
   'home.panel.worship': 'عبادة اليوم',
   'home.panel.recent': 'قُرئ مؤخرًا',
   'home.panel.favorites': 'المفضلة',
