@@ -1,3 +1,7 @@
+## v5.17.214 - The minimized pill resets when audio ends on its own
+
+- The small minimized player pill now resets when audio ends without you closing it: a recitation that plays out to its last ayah, a track whose reciter could not be loaded, or removing the reciter that is playing. Before, the next session could open as the small pill instead of the full player. Closing the player already reset it.
+
 ## v5.17.213 - A correction about restoring a backup
 
 - One note in the v5.17.208 release was wrong: restoring a backup on the same device can ask the one-time question about keeping your saved things safe once more, because backup files never carry that answer. It still never asks more than once without a restore in between. Nothing else changed; this release only corrects that note and tightens two backup tests.

@@ -243,6 +243,9 @@ export async function startAudioPlay(moshafId, surah) {
   }
   if (!moshaf) {
     showToast(t('audio.playFailed', state.settings.language), { assertive: true });
+    // (v5.17.214, B77) this fallback nulls player.moshafId; clear the
+    // minimized mirror with it, same contract as player-close.
+    store.dispatch(actions.playerMinSet(false));
     store.dispatch(actions.setAudioPlayer({ moshafId: null, surah: null, playing: false }));
     return;
   }
