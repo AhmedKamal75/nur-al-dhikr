@@ -111,6 +111,7 @@ import {
 } from '../domain/reflections.js';
 import { isDismissed } from '../domain/completedCards.js';
 import { readLastPositions } from '../domain/lastPosition.js';
+import { keyToDate } from '../domain/review.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
 
 /**
@@ -1436,6 +1437,19 @@ export function hadithReviewCardHTML(state) {
   const dueAll = dueMemRecords(records).filter((d) => parseKey(d.key));
   const due = dueAll.slice(0, 3);
   const books = state.hadith?.index?.books ?? [];
+  // (v5.17.216, B82) the chip title speaks the reader's locale, digits
+  // pinned Latin like every neighboring date (statistics S11).
+  const fmtDue = (iso) => {
+    const dt = keyToDate(iso);
+    return dt
+      ? dt.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          numberingSystem: 'latn',
+        })
+      : iso;
+  };
   const labelOf = (key) => {
     const [, bookId, n] = parseKey(key);
     const meta = books.find((b) => b.id === bookId);
@@ -1445,7 +1459,7 @@ export function hadithReviewCardHTML(state) {
     .map((d) => {
       const [, bookId, n] = parseKey(d.key);
       return `
-      <a class="chip" href="${buildHash(VIEWS.HADITH, { id: bookId, n })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-id="${escapeHTML(bookId)}" data-n="${escapeHTML(n)}" title="${t('hadith.reviewBadge', lang, { date: d.due })}">${escapeHTML(labelOf(d.key))}</a>`;
+      <a class="chip" href="${buildHash(VIEWS.HADITH, { id: bookId, n })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-id="${escapeHTML(bookId)}" data-n="${escapeHTML(n)}" title="${t('hadith.reviewBadge', lang, { date: fmtDue(d.due) })}">${escapeHTML(labelOf(d.key))}</a>`;
     })
     .join('');
   return `

@@ -750,7 +750,7 @@ job: Qur'an corpus, Mushaf, tafsir, tajweed-pool, hadith and reciter data URLs +
 
 job: settings sanitization (the stored-XSS boundary). (Split from core/config.js; re-exported by that facade so every existing .../config.js import keeps working.)
 
-- exports: `BISMILLAH_STYLES` (const), `SETTINGS_SECTION_SLUGS` (const), `sanitizeMushafPrefs` (function), `sanitizeSettings` (function)
+- exports: `BISMILLAH_STYLES` (const), `SETTINGS_SECTION_SLUGS` (const), `sanitizeMushafPrefs` (function), `sanitizeSettings` (function), `HOME_PANEL_ID_SET` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -3405,6 +3405,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `HOME_DEFAULT_VISIBLE`: `js/domain/homePanels.js`
 - `HOME_HIGHLIGHT_PANEL_IDS`: `js/domain/homePanels.js`
 - `HOME_PANEL_IDS`: `js/domain/homePanels.js`
+- `HOME_PANEL_ID_SET`: `js/core/config/sanitize.js`
 - `HOME_PRIMARY_PANEL_IDS`: `js/domain/homePanels.js`
 - `HOME_QUICK_TILE_DEFAULTS`: `js/domain/quickTiles.js`
 - `ICON_SIZES`: `js/core/config/app.js`
@@ -6159,7 +6160,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hizbstartpage`: `js/services/mushaf.js`
 - `holding`: `js/domain/writingExport.js`, `js/services/audioStore.js`
 - `holds`: `js/core/router.js`
-- `home`: `js/app/net.js`, `js/core/i18n.js`, `js/domain/adhkarTiming.js`, `js/domain/dailyAyah.js`, `js/domain/homeInvitations.js`, `js/domain/homePanels.js`, `js/domain/locations.js`, `js/domain/onboarding.js`, `js/domain/quickTiles.js`, `js/domain/reflections.js`, `js/ui/readingTokens.js`, `js/views/hadithCard.js`, `js/views/kids.js`, `js/views/library.js`, `js/views/onboardingPanel.js`
+- `home`: `js/app/net.js`, `js/core/config/sanitize.js`, `js/core/i18n.js`, `js/domain/adhkarTiming.js`, `js/domain/dailyAyah.js`, `js/domain/homeInvitations.js`, `js/domain/homePanels.js`, `js/domain/locations.js`, `js/domain/onboarding.js`, `js/domain/quickTiles.js`, `js/domain/reflections.js`, `js/ui/readingTokens.js`, `js/views/hadithCard.js`, `js/views/kids.js`, `js/views/library.js`, `js/views/onboardingPanel.js`
 - `homeinviteshtml`: `js/views/home.js`
 - `homeorder`: `js/domain/homePanels.js`
 - `hometick`: `js/app/tickers.js`
@@ -6797,7 +6798,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `paletterowcount`: `js/views/palette.js`
 - `palettes`: `js/core/config/views.js`
 - `paletteshellhtml`: `js/views/palette.js`
-- `panel`: `js/domain/homePanels.js`, `js/domain/tajweedSources.js`, `js/views/khatma.js`, `js/views/settings.js`, `js/views/studyTray.js`, `js/views/tajweedSettings.js`, `js/views/zakat.js`
+- `panel`: `js/core/config/sanitize.js`, `js/domain/homePanels.js`, `js/domain/tajweedSources.js`, `js/views/khatma.js`, `js/views/settings.js`, `js/views/studyTray.js`, `js/views/tajweedSettings.js`, `js/views/zakat.js`
 - `panels`: `js/app/handlers/viewMenus.js`
 - `paper`: `js/core/config/views.js`, `js/views/certificate.js`, `js/views/mushafReader.js`
 - `papers`: `js/core/config/views.js`
@@ -8129,7 +8130,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/home-design-c4.test.js` — C4 home design pass (HANDOFF §5d, B2.4). The review correction stands: home is 9 sections / 80 category tiles, not 560 items — so this pass ranks sections and tiles instead of (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/onboardingPanel.js`)
 - `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
 - `tests/home-today-ribbon.test.js` — merged-plan item 3: time-aware Today. The Home hero grows from a next-only strip into a six-prayer ribbon (every prayer taps into the Prayer view; current/next highlighted), (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`)
-- `tests/homePanels.test.js` — home panel order + visibility: pure resolve/ move helpers and the settings sanitizer boundary. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`)
+- `tests/homePanels.test.js` — home panel order + visibility: pure resolve/ move helpers and the settings sanitizer boundary. (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`)
 - `tests/hostile-import-boundary.test.js` — Hostile review: untrusted local-file import boundaries. Guards against memory-pressure / parse-DoS from arbitrarily large JSON files and reserved object keys entering family-plan counter maps. (pins: `../js/domain/planExport.js`, `../js/services/backup.js`)
 - `tests/hostile-provenance.test.js` — (no header comment) (pins: —)
 - `tests/hostile-v125-remediation.test.js` — v5.17.126 hostile-review remediation contracts. These are source-level traps for defects found by the local Chromium pass on v5.17.125. They do not replace browser evidence; they prevent reintroducing (pins: —)
