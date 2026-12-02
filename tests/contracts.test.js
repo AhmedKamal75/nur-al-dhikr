@@ -264,6 +264,11 @@ describe('contract: version markers in lockstep', () => {
     const headings = [...releases.matchAll(/^##\s+v(\d+\.\d+\.\d+)/gm)].map((m) => m[1]);
     assert.ok(headings.length > 0, 'RELEASES.md has versioned entries');
     assert.equal(headings[0], pkg.version, 'newest RELEASES.md entry matches package.json');
+    // (v5.17.216, B82 hardening) the newest-entry check above passed on a
+    // WIPED file once (a 4-line RELEASES.md still had the newest heading).
+    // The history is append-only, so a floor well under the real count
+    // (326 at v5.17.216) can never flake and always catches a wipe.
+    assert.ok(headings.length >= 300, `RELEASES.md keeps its history (found ${headings.length})`);
   });
 });
 

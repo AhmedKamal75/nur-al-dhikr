@@ -433,7 +433,11 @@ export function sanitizeSettings(raw) {
   };
 }
 
-const HOME_PANEL_ID_SET = new Set([
+// (v5.17.216, B82) kept in lock-step with domain/homePanels.js
+// HOME_PANEL_IDS by the set-equality gate in tests/homePanels.test.js —
+// 'review' drifted out of this list at v5.6.0 and its Settings toggle
+// could never persist until now.
+export const HOME_PANEL_ID_SET = new Set([
   'ramadan',
   'checklist',
   'continue',
@@ -441,10 +445,8 @@ const HOME_PANEL_ID_SET = new Set([
   'verse',
   'hadith',
   'hifz',
-  // (v5.17.215, C32) kept in step with domain/homePanels.js by
-  // tests/hadith-review-card.test.js — without it the Settings toggle
-  // could never persist this panel.
   'hadithreview',
+  'review',
   'worship',
   'recent',
   'favorites',

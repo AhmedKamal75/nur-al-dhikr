@@ -14,6 +14,7 @@ import {
   defaultHiddenHome,
 } from '../js/domain/homePanels.js';
 import { sanitizeSettings } from '../js/core/config.js';
+import { HOME_PANEL_ID_SET } from '../js/core/config/sanitize.js';
 import { initialState } from '../js/core/state/initial.js';
 
 describe('resolveHomePanels', () => {
@@ -72,6 +73,19 @@ describe('sanitizer', () => {
     assert.deepEqual(sanitizeSettings({ hiddenHome: { worship: true } }).hiddenHome, {
       worship: true,
     });
+  });
+
+  test('(v5.17.216, B82) the sanitizer set never drifts from the registry', () => {
+    assert.deepEqual(
+      [...HOME_PANEL_ID_SET].sort(),
+      [...HOME_PANEL_IDS].sort(),
+      'an id missing here can never persist through the Settings toggle'
+    );
+    // The drift this gates: 'review' (v5.6.0 digest) sat outside the
+    // sanitizer set until B82, so its toggle never persisted.
+    const s = sanitizeSettings({ homeOrder: ['review'], hiddenHome: { review: true } });
+    assert.deepEqual(s.homeOrder, ['review']);
+    assert.equal(s.hiddenHome.review, true);
   });
 });
 

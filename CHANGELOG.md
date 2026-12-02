@@ -1,3 +1,8 @@
+# v5.17.216 - The review panel switch stays on
+
+- Turning on the "Due for review" panel in Settings > Home panels now actually keeps it on. Since that panel was added, its switch silently forgot itself because the panel's id was missing from the settings safelist; nothing else about the panel changes.
+- In the new Hadith review panel, a chip's hint now shows the review date in your language and date style instead of the raw yyyy-mm-dd form.
+
 # v5.17.215 - A Home list for hadith review
 
 - Memorized hadith now have their own Home panel: a calm count of how many are ready for review, with up to three chips that open the exact hadith in its book. Like the other optional panels it starts hidden; turn it on under Settings > Home panels. It appears only after you have memorized a hadith, and nothing leaves your device.

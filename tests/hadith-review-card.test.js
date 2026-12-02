@@ -136,7 +136,13 @@ describe('C32: count plus up to three chips, oldest first', () => {
     const html = hadithReviewCardHTML(dueState('en'));
     assert.ok(html.includes('data-view="hadith"'), 'SPA navigation wired');
     assert.ok(html.includes('data-id="bukhari" data-n="1"'), 'reader params present');
-    assert.ok(html.includes('Memorized · available 2020-01-01'), 'chip title carries the date');
+    assert.ok(
+      html.includes('Memorized · available January 1, 2020'),
+      'chip title carries the locale date'
+    );
+    const arHtml = hadithReviewCardHTML(dueState('ar'));
+    assert.ok(arHtml.includes('محفوظ · متاح 1'), 'Arabic chip title localizes the date');
+    assert.ok(!arHtml.includes('متاح 2020-01-01'), 'no raw ISO date leaks into the title');
   });
 
   test('labels localize from the index and fall back to the raw id', () => {
