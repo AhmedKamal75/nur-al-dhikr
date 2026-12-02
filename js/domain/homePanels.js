@@ -14,6 +14,9 @@ export const HOME_PANEL_IDS = Object.freeze([
   'verse',
   'hadith',
   'hifz',
+  // (v5.17.215, C32) the memorized-hadith due list: the hifz card's
+  // pattern over the shared SRS ladder, opt-in like every optional panel.
+  'hadithreview',
   // (v5.6.0, B-1) one daily "due for review" nudge aggregating the three
   // persisted memories (hifz lapses, quiz misses, tajweed weak rules).
   'review',

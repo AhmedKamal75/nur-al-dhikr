@@ -441,6 +441,10 @@ const HOME_PANEL_ID_SET = new Set([
   'verse',
   'hadith',
   'hifz',
+  // (v5.17.215, C32) kept in step with domain/homePanels.js by
+  // tests/hadith-review-card.test.js — without it the Settings toggle
+  // could never persist this panel.
+  'hadithreview',
   'worship',
   'recent',
   'favorites',
