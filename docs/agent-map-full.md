@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 267 — data files: 29 — tests: 331
+- js modules: 268 — data files: 29 — tests: 332
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -374,6 +374,16 @@ job: (no header comment)
 - i18n: —
 - routes: `VIEWS.SEARCH`
 
+### `js/app/tasbihWakeLock.js`
+
+job: (v5.17.217, C33) Tasbih owns its own session-only Screen Wake Lock, separate from Focus and the readers, reusing the same pattern (app/focusWakeLock.js). Opt-in per visit, off by default, never
+
+- exports: `tasbihWakeSessionKey` (function), `syncTasbihWake` (function), `toggleTasbihWake` (function), `stopTasbihWake` (function), `initTasbihWake` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: `VIEWS.TASBIH`
+
 ### `js/app/tickers.js`
 
 job: the live tickers (next-prayer + Ramadan countdowns), nudge shown-marking, and the one-shot storage estimate probe.
@@ -464,7 +474,7 @@ job: (no header comment)
 
 - exports: `triggerRipple` (function), `shareAyahCard` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `collection-picker-toggle`, `counter-tap`, `hadith-note-delete`, `modal-close`, `mood-select-toggle`
-- handles: `ambient-mode`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
+- handles: `ambient-mode`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `tasbih-wake-toggle`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
 - i18n: `card.copied`, `card.copyFailed`, `card.imageSaved`, `collections.itemCount`, `collections.namePrompt`, `collections.shareEmpty`, `common.delete`, `common.error`, `common.retry`, `common.save`, `dhikrAudio.failed`, `editor.cancel`, `editor.deleteConfirm`, `favorites.clearConfirm`, `hadith.note`, `hadith.noteDeleted`, `hadith.notePh`, `hadith.noteTitle`, `hadith.speechUnsupported`, `kids.quizWin` (+3 more)
 - routes: `#/hadith`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.SEARCH`
 
@@ -2877,9 +2887,9 @@ job: The Tajweed rules & colors panel: every rule of the standard chart with an 
 job: (header names file only — no job line)
 
 - exports: `renderTasbih` (function), `PRESETS` (re-export)
-- emits: `count-undo`, `navigate`, `tasbih-custom-remove`, `tasbih-custom-save`, `tasbih-float`, `tasbih-meaning-toggle`, `tasbih-reset`, `tasbih-select`, `tasbih-tap`, `tasbih-target-set`, `tasbih-target-step`
+- emits: `count-undo`, `navigate`, `tasbih-custom-remove`, `tasbih-custom-save`, `tasbih-float`, `tasbih-meaning-toggle`, `tasbih-reset`, `tasbih-select`, `tasbih-tap`, `tasbih-target-set`, `tasbih-target-step`, `tasbih-wake-toggle`
 - handles: —
-- i18n: `focus.progress`, `focus.tapToCount`, `nav.tasbih`, `tasbih.customAdd`, `tasbih.customPhrase`, `tasbih.customPlaceholder`, `tasbih.customRemove`, `tasbih.cyclesCompleted`, `tasbih.float`, `tasbih.lifetime`, `tasbih.meaning`, `tasbih.meaningClose`, `tasbih.meaningMore`, `tasbih.meaningOwnWords`, `tasbih.meaningSource`, `tasbih.meaningUnavailable`, `tasbih.meaningVirtue`, `tasbih.optionsTitle`, `tasbih.reset`, `tasbih.target` (+4 more)
+- i18n: `focus.progress`, `focus.tapToCount`, `nav.tasbih`, `tasbih.customAdd`, `tasbih.customPhrase`, `tasbih.customPlaceholder`, `tasbih.customRemove`, `tasbih.cyclesCompleted`, `tasbih.float`, `tasbih.lifetime`, `tasbih.meaning`, `tasbih.meaningClose`, `tasbih.meaningMore`, `tasbih.meaningOwnWords`, `tasbih.meaningSource`, `tasbih.meaningUnavailable`, `tasbih.meaningVirtue`, `tasbih.optionsTitle`, `tasbih.reset`, `tasbih.target` (+5 more)
 - routes: `view:category`
 
 ### `js/views/viewSheets.js`
@@ -3273,6 +3283,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tasbih-tap`: emitted by `js/views/tasbih.js`; handled in `js/app/handlers/tasbih.js`
 - `tasbih-target-set`: emitted by `js/views/tasbih.js`; handled in `js/app/handlers/tasbih.js`
 - `tasbih-target-step`: emitted by `js/views/tasbih.js`; handled in `js/app/handlers/tasbih.js`
+- `tasbih-wake-toggle`: emitted by `js/views/tasbih.js`; handled in `js/app/handlers/items.js`
 - `toggle-elder-mode`: emitted by `js/app/handlers/system.js`, `js/views/settings.js`; handled in `js/app/handlers/system.js`
 - `toggle-favorite`: emitted by `js/ui/card.js`, `js/views/focus.js`; handled in `js/app/handlers/items.js`
 - `toggle-kids-mode`: emitted by `js/app/handlers/system.js`, `js/views/settings.js`; handled in `js/app/handlers/system.js`
@@ -4132,6 +4143,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `initFullscreenSync`: `js/app/fullscreen.js`
 - `initMushafSwipe`: `js/app/mushafSwipe.js`
 - `initRouter`: `js/core/router.js`
+- `initTasbihWake`: `js/app/tasbihWakeLock.js`
 - `initialReaderWindow`: `js/domain/readerWindow.js`
 - `initialState`: `js/core/state/initial.js`, `js/core/state.js`
 - `initialTimerState`: `js/domain/sleepTimer.js`
@@ -4848,6 +4860,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `stopOfflineBatch`: `js/app/offlineJobs.js`
 - `stopReciterAudition`: `js/app/audioEngine.js`
 - `stopScheduler`: `js/services/notifications.js`
+- `stopTasbihWake`: `js/app/tasbihWakeLock.js`
 - `storageAvailable`: `js/core/utils.js`
 - `store`: `js/core/state/store.js`, `js/core/state.js`
 - `streakCoaching`: `js/domain/statistics.js`
@@ -4881,6 +4894,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncPlayerIdleArmed`: `js/app/audioEngine.js`
 - `syncPlayingState`: `js/services/mediaSession.js`
 - `syncReadingTimer`: `js/app/readingTimer.js`
+- `syncTasbihWake`: `js/app/tasbihWakeLock.js`
 - `t`: `js/core/i18n.js`
 - `tafsirBulkResource`: `js/app/bulkResources.js`
 - `tafsirIndexEdition`: `js/domain/tafsirSearch.js`
@@ -4896,6 +4910,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tajweedRule`: `js/domain/tajweed.js`
 - `takeoverManualZoom`: `js/app/autoFit.js`
 - `taraweehCount`: `js/domain/ramadanPlanner.js`
+- `tasbihWakeSessionKey`: `js/app/tasbihWakeLock.js`
 - `throttle`: `js/core/utils.js`
 - `tickForTests`: `js/services/notifications.js`
 - `tickSleepForTests`: `js/services/sleepTimerController.js`
@@ -4909,6 +4924,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggleAudioMute`: `js/app/audioEngine.js`
 - `toggleFocusWake`: `js/app/focusWakeLock.js`
 - `toggleReciterAudition`: `js/app/audioEngine.js`
+- `toggleTasbihWake`: `js/app/tasbihWakeLock.js`
 - `topSurahsByPages`: `js/domain/statistics.js`
 - `totalInLastDays`: `js/domain/statistics.js`
 - `trackHadithReveal`: `js/ui/readingTokens.js`
@@ -5635,7 +5651,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dedup`: `js/services/notifications.js`
 - `dedupeentries`: `js/domain/reflections.js`
 - `deep`: `js/app/hadithData.js`, `js/core/router.js`, `js/views/favorites.js`
-- `default`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/domain/homePanels.js`, `js/domain/quickTiles.js`, `js/domain/tajweedCourse.js`, `js/services/audioStore.js`, `js/services/editor.js`, `js/services/soundDesign.js`, `js/services/surahPlayback.js`, `js/views/tajweedSettings.js`
+- `default`: `js/app/tasbihWakeLock.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/domain/homePanels.js`, `js/domain/quickTiles.js`, `js/domain/tajweedCourse.js`, `js/services/audioStore.js`, `js/services/editor.js`, `js/services/soundDesign.js`, `js/services/surahPlayback.js`, `js/views/tajweedSettings.js`
 - `defaultbackupstorage`: `js/services/backup.js`
 - `defaultfastingprefs`: `js/domain/fasting.js`
 - `defaulthiddenhome`: `js/domain/homePanels.js`
@@ -5969,7 +5985,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `floatingcounterhtml`: `js/services/floatingCounter.js`
 - `flow`: `js/app/installPrompt.js`, `js/domain/completedCards.js`, `js/domain/install.js`, `js/views/qibla.js`
 - `flushreading`: `js/app/readingTimer.js`
-- `focus`: `js/app/drawer.js`, `js/app/focusRuntime.js`, `js/app/focusWakeLock.js`, `js/domain/gestures.js`, `js/services/countUndo.js`, `js/services/focusQueue.js`, `js/services/tasbih.js`, `js/ui/card.js`
+- `focus`: `js/app/drawer.js`, `js/app/focusRuntime.js`, `js/app/focusWakeLock.js`, `js/app/tasbihWakeLock.js`, `js/domain/gestures.js`, `js/services/countUndo.js`, `js/services/focusQueue.js`, `js/services/tasbih.js`, `js/ui/card.js`
 - `focused`: `js/core/config.js`, `js/core/state/reducer.js`, `js/core/state.js`, `js/views/prayer.js`
 - `focusenterclass`: `js/views/focus.js`
 - `focusexitroute`: `js/services/focusQueue.js`
@@ -5979,6 +5995,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `focussizesheethtml`: `js/views/focus.js`
 - `focussizestep`: `js/views/focus.js`
 - `focusswipeturn`: `js/domain/gestures.js`
+- `focuswakelock`: `js/app/tasbihWakeLock.js`
 - `fold`: `js/domain/homeInvitations.js`, `js/domain/tafsirSearch.js`
 - `folder`: `js/views/mushafBookmarks.js`
 - `folders`: `js/core/state/slices/quran.js`, `js/views/mushafBookmarks.js`
@@ -6209,6 +6226,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `initialtimerstate`: `js/domain/sleepTimer.js`
 - `initmushafswipe`: `js/app/mushafSwipe.js`
 - `initrouter`: `js/core/router.js`
+- `inittasbihwake`: `js/app/tasbihWakeLock.js`
 - `inline`: `js/core/icons.js`, `js/views/studyTray.js`
 - `input`: `js/app/palette.js`, `js/app/renderer.js`
 - `inputhandlers`: `js/app/handlers/audio.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
@@ -6443,7 +6461,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `located`: `js/domain/tajweedSites.js`
 - `location`: `js/core/state/slices/worship.js`, `js/domain/locations.js`, `js/domain/onboarding.js`, `js/views/onboardingPanel.js`, `js/views/qibla.js`
 - `locationpermissionguidancehtml`: `js/app/forms.js`
-- `lock`: `js/app/focusWakeLock.js`, `js/services/mediaSession.js`
+- `lock`: `js/app/focusWakeLock.js`, `js/app/tasbihWakeLock.js`, `js/services/mediaSession.js`
 - `logayahreview`: `js/domain/hifz.js`
 - `logged`: `js/domain/qada.js`
 - `loggedcount`: `js/domain/prayerLog.js`
@@ -6642,7 +6660,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `needspermission`: `js/domain/compass.js`
 - `network`: `js/core/fetch.js`, `js/core/schema.js`, `js/domain/prayer.js`, `js/domain/ramadan.js`
 - `neutral`: `js/ui/readingTokens.js`
-- `never`: `js/app/handlers/content.js`, `js/core/idb/openDB.js`, `js/core/storage.js`, `js/core/utils.js`, `js/domain/install.js`, `js/domain/lexicalProvenance.js`, `js/domain/localeContent.js`, `js/domain/milestones.js`, `js/domain/sessionFlags.js`, `js/domain/tajweedLessons.js`, `js/domain/tickets.js`, `js/services/audioStore.js`, `js/services/dataHealth.js`, `js/services/gapTelemetry.js`, `js/views/certificate.js`, `js/views/quran.js`
+- `never`: `js/app/handlers/content.js`, `js/app/tasbihWakeLock.js`, `js/core/idb/openDB.js`, `js/core/storage.js`, `js/core/utils.js`, `js/domain/install.js`, `js/domain/lexicalProvenance.js`, `js/domain/localeContent.js`, `js/domain/milestones.js`, `js/domain/sessionFlags.js`, `js/domain/tajweedLessons.js`, `js/domain/tickets.js`, `js/services/audioStore.js`, `js/services/dataHealth.js`, `js/services/gapTelemetry.js`, `js/views/certificate.js`, `js/views/quran.js`
 - `next`: `js/app/tickers.js`, `js/app/triggers.js`, `js/domain/playerShortcuts.js`, `js/domain/ramadan.js`, `js/ui/emptyState.js`, `js/views/ambient.js`, `js/views/focus.js`, `js/views/prayer.js`
 - `nextayah`: `js/services/surahPlayback.js`
 - `nexteidalfitr`: `js/domain/ramadan.js`
@@ -6775,7 +6793,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `override`: `js/domain/contentLens.js`
 - `owner`: `js/app/fullscreen.js`
 - `ownership`: `js/app/asyncResource.js`, `js/domain/tickets.js`
-- `owns`: `js/app/focusWakeLock.js`, `js/app/handlers/speech.js`, `js/app/surahPlaybackMirror.js`, `js/core/state/slices/audio.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`, `js/core/state/slices/shell.js`, `js/core/state/slices/worship.js`, `js/domain/ambient.js`, `js/domain/audioQueue.js`, `js/domain/duaJournal.js`, `js/domain/install.js`, `js/domain/playerShortcuts.js`, `js/services/calendarNotes.js`, `js/services/checklist.js`, `js/views/category.js`
+- `owns`: `js/app/focusWakeLock.js`, `js/app/handlers/speech.js`, `js/app/surahPlaybackMirror.js`, `js/app/tasbihWakeLock.js`, `js/core/state/slices/audio.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`, `js/core/state/slices/shell.js`, `js/core/state/slices/worship.js`, `js/domain/ambient.js`, `js/domain/audioQueue.js`, `js/domain/duaJournal.js`, `js/domain/install.js`, `js/domain/playerShortcuts.js`, `js/services/calendarNotes.js`, `js/services/checklist.js`, `js/views/category.js`
 - `package`: `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`
 - `pad3`: `js/services/audioCatalog.js`
 - `page`: `js/core/config/quran.js`, `js/domain/gestures.js`, `js/domain/roots.js`, `js/domain/searchPagination.js`, `js/services/audioContext.js`, `js/services/hadith.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/readingTokens.js`, `js/views/about.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/prayer.js`
@@ -6820,7 +6838,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `patching`: `js/app/compassRuntime.js`
 - `path`: `js/domain/install.js`, `js/domain/tajweedCourse.js`, `js/views/kids.js`
 - `paths`: `js/core/icons.js`
-- `pattern`: `js/ui/missingData.js`, `js/views/mood.js`
+- `pattern`: `js/app/tasbihWakeLock.js`, `js/ui/missingData.js`, `js/views/mood.js`
 - `pause`: `js/domain/playerShortcuts.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`
 - `pauselistenall`: `js/app/listenAll.js`
 - `peeknexttriples`: `js/services/surahPlayback.js`
@@ -7045,7 +7063,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `read`: `js/app/renderer.js`, `js/domain/milestones.js`, `js/domain/statistics.js`, `js/domain/tasbihMeaning.js`, `js/services/editor.js`, `js/services/moodSelection.js`, `js/views/favorites.js`
 - `readautosnapshot`: `js/services/backup.js`
 - `reader`: `js/app/persistRequest.js`, `js/app/surahPlaybackMirror.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/quran.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/timezone.js`, `js/domain/translationCompare.js`, `js/services/floatingCounter.js`, `js/services/mushaf.js`, `js/ui/recitationConsole.js`, `js/views/hadith.js`, `js/views/myNotes.js`, `js/views/quran.js`
-- `readers`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/ui/toast.js`
+- `readers`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/app/tasbihWakeLock.js`, `js/ui/toast.js`
 - `readerwindow`: `js/domain/readerWindow.js`
 - `readfileastext`: `js/services/backup.js`
 - `reading`: `js/app/fullscreen.js`, `js/app/readingTimer.js`, `js/domain/khatma.js`, `js/domain/planExport.js`, `js/domain/tajweedPractice.js`, `js/services/speech.js`, `js/ui/readingTokens.js`, `js/views/focus.js`, `js/views/library.js`, `js/views/mushafPageFind.js`
@@ -7281,6 +7299,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reused`: `js/views/installRow.js`
 - `reuses`: `js/domain/prayerLog.js`, `js/views/qibla.js`
 - `reusin`: `js/domain/hadithSearch.js`
+- `reusing`: `js/app/tasbihWakeLock.js`
 - `reverting`: `js/ui/editorDiscardGuard.js`
 - `review`: `js/app/counterReset.js`, `js/domain/hifz.js`, `js/domain/quiz.js`, `js/domain/review.js`
 - `reviewdigestcardhtml`: `js/views/home.js`
@@ -7330,7 +7349,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sajda`: `js/services/mushaf.js`
 - `salawat`: `js/domain/reminderPresets.js`
 - `salvage`: `js/app/inputs.js`
-- `same`: `js/domain/adhkarTiming.js`, `js/domain/ambient.js`, `js/domain/khatma.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/domain/tajweedPractice.js`, `js/services/editor.js`, `js/ui/emptyState.js`, `js/ui/recitationConsole.js`, `js/ui/viewSheet.js`, `js/views/certificate.js`, `js/views/library.js`, `js/views/qibla.js`, `js/views/ramadan.js`, `js/views/studyTray.js`
+- `same`: `js/app/tasbihWakeLock.js`, `js/domain/adhkarTiming.js`, `js/domain/ambient.js`, `js/domain/khatma.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/domain/tajweedPractice.js`, `js/services/editor.js`, `js/ui/emptyState.js`, `js/ui/recitationConsole.js`, `js/ui/viewSheet.js`, `js/views/certificate.js`, `js/views/library.js`, `js/views/qibla.js`, `js/views/ramadan.js`, `js/views/studyTray.js`
 - `samesurfaceword`: `js/domain/tajweed.js`
 - `sample`: `js/app/audioEngine.js`, `js/domain/roots.js`, `js/services/reciterAudition.js`, `js/views/tajweedSettings.js`
 - `samples`: `js/services/gapTelemetry.js`
@@ -7382,7 +7401,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `scopepage`: `js/domain/searchPagination.js`
 - `scoreround`: `js/domain/tajweedPractice.js`
 - `scorewordround`: `js/domain/tajweedPractice.js`
-- `screen`: `js/app/focusWakeLock.js`, `js/domain/garden.js`, `js/services/mediaSession.js`, `js/services/tasbih.js`, `js/ui/toast.js`, `js/views/ambient.js`, `js/views/editor.js`, `js/views/garden.js`, `js/views/qibla.js`, `js/views/tajweedCourseView.js`
+- `screen`: `js/app/focusWakeLock.js`, `js/app/tasbihWakeLock.js`, `js/domain/garden.js`, `js/services/mediaSession.js`, `js/services/tasbih.js`, `js/ui/toast.js`, `js/views/ambient.js`, `js/views/editor.js`, `js/views/garden.js`, `js/views/qibla.js`, `js/views/tajweedCourseView.js`
 - `screens`: `js/views/hadith.js`
 - `screenshot`: `js/services/shareCard.js`
 - `scripts`: `js/domain/wmm-coefs.js`
@@ -7424,7 +7443,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sendtriggerplan`: `js/app/triggers.js`
 - `sensor`: `js/app/compassRuntime.js`, `js/domain/compass.js`
 - `sensors`: `js/domain/qibla.js`
-- `separate`: `js/app/focusWakeLock.js`, `js/domain/adhkarTiming.js`, `js/domain/qibla.js`, `js/domain/sunnah.js`, `js/services/audioStore.js`
+- `separate`: `js/app/focusWakeLock.js`, `js/app/tasbihWakeLock.js`, `js/domain/adhkarTiming.js`, `js/domain/qibla.js`, `js/domain/sunnah.js`, `js/services/audioStore.js`
 - `separation`: `js/domain/localeContent.js`
 - `sequenced`: `js/domain/tajweedCourse.js`
 - `server`: `js/services/notifications.js`, `js/services/reciterAudition.js`
@@ -7432,7 +7451,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `service`: `js/app/offlineJobs.js`, `js/app/triggers.js`, `js/domain/lastPosition.js`, `js/services/notifications.js`
 - `services`: `js/app/handlers/content.js`, `js/app/listenAll.js`, `js/domain/audioBatch.js`, `js/domain/hadithSearch.js`, `js/services/dhikrAudio.js`, `js/views/backupSummary.js`
 - `serving`: `js/services/audioCatalog.js`
-- `session`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/domain/completedCards.js`, `js/domain/quiz.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/services/mediaSession.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`
+- `session`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/app/tasbihWakeLock.js`, `js/domain/completedCards.js`, `js/domain/quiz.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/services/mediaSession.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`
 - `sessionflag`: `js/domain/sessionFlags.js`
 - `sessions`: `js/domain/tajweedCourse.js`
 - `sessionsforrule`: `js/domain/tajweedCourse.js`
@@ -7638,6 +7657,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `stopofflinebatch`: `js/app/offlineJobs.js`
 - `stopreciteraudition`: `js/app/audioEngine.js`
 - `stopscheduler`: `js/services/notifications.js`
+- `stoptasbihwake`: `js/app/tasbihWakeLock.js`
 - `stor`: `js/domain/zakat.js`
 - `storage`: `js/app/persistRequest.js`, `js/app/tickers.js`, `js/core/config/app.js`, `js/core/schema.js`, `js/core/utils.js`, `js/domain/prayerLog.js`, `js/services/audioStore.js`, `js/services/calendarNotes.js`, `js/views/offline.js`
 - `storageavailable`: `js/core/utils.js`
@@ -7713,6 +7733,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncplayeridlearmed`: `js/app/audioEngine.js`
 - `syncplayingstate`: `js/services/mediaSession.js`
 - `syncreadingtimer`: `js/app/readingTimer.js`
+- `synctasbihwake`: `js/app/tasbihWakeLock.js`
 - `synonyms`: `js/domain/lexicalProvenance.js`
 - `synthesized`: `js/services/prayerSound.js`
 - `system`: `js/app.js`, `js/core/icons.js`, `js/domain/prayerExport.js`
@@ -7742,7 +7763,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `taraweehcount`: `js/domain/ramadanPlanner.js`
 - `target`: `js/domain/completedCards.js`, `js/domain/launchIntents.js`, `js/services/contentPrefs.js`, `js/views/category.js`
 - `targets`: `js/domain/planExport.js`
-- `tasbih`: `js/core/config/app.js`, `js/core/state/slices/library.js`, `js/domain/celebrate.js`, `js/domain/planExport.js`, `js/domain/tasbihMeaning.js`, `js/services/audioContext.js`, `js/services/countUndo.js`, `js/services/tasbih.js`
+- `tasbih`: `js/app/tasbihWakeLock.js`, `js/core/config/app.js`, `js/core/state/slices/library.js`, `js/domain/celebrate.js`, `js/domain/planExport.js`, `js/domain/tasbihMeaning.js`, `js/services/audioContext.js`, `js/services/countUndo.js`, `js/services/tasbih.js`
+- `tasbihwakesessionkey`: `js/app/tasbihWakeLock.js`
 - `telemetry`: `js/services/gapTelemetry.js`
 - `template`: `js/ui/card.js`
 - `templates`: `js/views/khatma.js`, `js/views/mushafBookmarks.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`
@@ -7797,6 +7819,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggleaudiomute`: `js/app/audioEngine.js`
 - `togglefocuswake`: `js/app/focusWakeLock.js`
 - `togglereciteraudition`: `js/app/audioEngine.js`
+- `toggletasbihwake`: `js/app/tasbihWakeLock.js`
 - `togregorian`: `js/domain/calendar.js`
 - `tohijri`: `js/domain/calendar.js`
 - `tokens`: `js/ui/readingTokens.js`
@@ -7912,6 +7935,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `visibility`: `js/domain/homePanels.js`, `js/domain/quickTiles.js`, `js/services/moodSelection.js`
 - `visible`: `js/app/listenAll.js`, `js/domain/homePanels.js`, `js/views/garden.js`, `js/views/mushafPageFind.js`
 - `visiblecategoryitems`: `js/services/contentPrefs.js`
+- `visit`: `js/app/tasbihWakeLock.js`
 - `visual`: `js/ui/viewSheet.js`
 - `visualization`: `js/domain/garden.js`
 - `vocabulary`: `js/domain/grades.js`
@@ -7922,7 +7946,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `volumes`: `js/ui/skeleton.js`
 - `voluntary`: `js/domain/fasting.js`
 - `voluntaryfastcount`: `js/domain/fasting.js`
-- `wake`: `js/app/focusWakeLock.js`
+- `wake`: `js/app/focusWakeLock.js`, `js/app/tasbihWakeLock.js`
 - `walking`: `js/services/floatingCounter.js`
 - `walks`: `js/domain/offline.js`
 - `wall`: `js/app/readingTimer.js`, `js/services/sleepTimerController.js`
@@ -8325,6 +8349,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/tajweed.test.js` — the deterministic Tajweed rule classifier. Test cases are chosen from well-known textbook examples so each assertion doubles as documentation of the rule it's checking. (pins: `../js/domain/tajweed.js`)
 - `tests/tajweedLessons.test.js` — (v5.10.1) guided rule lessons: validated pool-drawn examples, unknown-id safety, and the lesson modal render (definition, example deep links, drill CTA). (pins: `../js/core/state/initial.js`, `../js/domain/tajweedLessons.js`, `../js/views/tajweedPracticeView.js`)
 - `tests/tajweedPractice.test.js` — (no header comment) (pins: `../js/domain/tajweedPractice.js`)
+- `tests/tasbih-wake-lock.test.js` — (v5.17.217, C33) the Tasbih session-only keep-screen-on switch. The lock mechanics come from the shared pattern (app/focusWakeLock.js); these tests pin what Tasbih adds on top: the view-owned session… (pins: `../js/app/focusWakeLock.js`, `../js/app/tasbihWakeLock.js`, `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/slices/shell.js`)
 - `tests/tasbihCaps.test.js` — OPEN-ISSUES #19: tasbih lifetime counters are unbounded. count is bounded by its target, but completedCycles and totalRecitations grew without end — a mashed dial (or a crafted (pins: `../js/core/state.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/services/tasbih.js`)
 - `tests/tasbihCustom.test.js` — item 3 (tasbih custom dhikr) gates: 1. TASBIH_CUSTOM_ADD builds a capped entry (trimmed text, clamped named goal) and no-ops on empty input; (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/tasbih.js`, `../js/views/tasbih.js`)
 - `tests/tasbihMeaning.test.js` — C15 "Meaning at the counter" (v5.17.183): 1. the three CEO-granted exact matches (astaghfirullah → glm-gt-009, lahawla → adh-tas-005, salawat → adh-tas-006) resolve as match (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/contentLens.js`, `../js/domain/tasbihMeaning.js`, `../js/views/tasbih.js`)

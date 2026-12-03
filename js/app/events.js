@@ -1,5 +1,6 @@
 import { initMushafSwipe } from './mushafSwipe.js';
 import { initFocusWake } from './focusWakeLock.js';
+import { initTasbihWake } from './tasbihWakeLock.js';
 import { rt } from './rt.js';
 import { closeNavDrawer } from './drawer.js';
 import { handleAdhanImport, handleImportFile, handleImportPlanFile } from './fileImports.js';
@@ -402,6 +403,7 @@ export function bindGlobalEvents() {
   // (v4.4) TRUE fullscreen Mushaf: browser-exit sync + wake-lock re-arm.
   initFullscreenSync();
   initFocusWake();
+  initTasbihWake();
   // (v4.4) Control auto-fade: any pointer/key activity in a fullscreen
   // session brings the bar back and re-arms the fade timer. pointermove
   // covers mouse approach; pointerdown covers TOUCH — a stationary tap

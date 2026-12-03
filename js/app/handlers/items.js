@@ -1,5 +1,6 @@
 import { requestCounterReset, confirmCounterReset } from '../counterReset.js';
 import { toggleFocusWake } from '../focusWakeLock.js';
+import { toggleTasbihWake } from '../tasbihWakeLock.js';
 /**
  * app/handlers — feature-scoped controller modules. Each exports a
  * partial click-handler map (pure (dataset, element, event) functions);
@@ -341,6 +342,7 @@ export const clickHandlers = {
     syncFocusSizeSheet(scale);
   },
   'focus-wake-toggle': () => toggleFocusWake(),
+  'tasbih-wake-toggle': () => toggleTasbihWake(),
 
   'focus-reset': (ds) => requestCounterReset('focus', ds.itemId),
   'counter-reset-confirm': (ds) => confirmCounterReset(ds.token),

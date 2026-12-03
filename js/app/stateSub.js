@@ -6,6 +6,7 @@ import { cancelBulkResources } from './bulkResources.js';
  */
 
 import { syncFocusWake, stopFocusWake } from './focusWakeLock.js';
+import { syncTasbihWake, stopTasbihWake } from './tasbihWakeLock.js';
 import { rt } from './rt.js';
 import {
   ensureRecitersData,
@@ -195,6 +196,9 @@ export function onStateChange(stateArg, action) {
     const wakeBefore = store.getState();
     if (action?.type === 'RESET_ALL' || action?.type === 'RESTORE_STATE') stopFocusWake();
     syncFocusWake(state);
+    // (v5.17.217, C33) the Tasbih wake lock follows the same ownership rule.
+    if (action?.type === 'RESET_ALL' || action?.type === 'RESTORE_STATE') stopTasbihWake();
+    syncTasbihWake(state);
     if (store.getState() !== wakeBefore) state = store.getState();
     // FIX (walkthrough v3.4 W-1): a modal left open used to survive view
     // navigation — most reproducibly via the browser Back button / mobile

@@ -53,6 +53,17 @@ const PRESETS = [
   },
 ];
 
+// (v5.17.217, C33) session-only keep-screen-on status lines.
+const WAKE_STATUS_KEYS = {
+  off: 'tasbih.wake.off',
+  waiting: 'tasbih.wake.waiting',
+  requesting: 'tasbih.wake.requesting',
+  active: 'tasbih.wake.active',
+  released: 'tasbih.wake.released',
+  denied: 'tasbih.wake.denied',
+  unsupported: 'tasbih.wake.unsupported',
+};
+
 export function renderTasbih(state) {
   const lang = state.settings.language;
   const customs = Array.isArray(state.tasbihCustom) ? state.tasbihCustom.filter(Boolean) : [];
@@ -70,6 +81,7 @@ export function renderTasbih(state) {
   };
   const pct = Math.min(100, Math.round((counter.count / Math.max(1, counter.target)) * 100));
   const lifetime = state.statistics.totalRecitations;
+  const wake = state.tasbihWake || { enabled: false, status: 'off' };
 
   const chips = PRESETS.map(
     (p) => `
@@ -146,6 +158,15 @@ export function renderTasbih(state) {
           : ''
       }
       <button type="button" class="btn btn--ghost" data-action="tasbih-reset" data-phrase-id="${escapeHTML(active.id)}" data-target="${escapeHTML(String(counter.target))}">${t('tasbih.reset', lang)}</button>
+    </div>
+
+    <!-- (v5.17.217, C33) session-only keep-screen-on: off by default, never
+         persisted, released on leaving this view. It lives OUTSIDE the
+         tap-to-count stage so toggling it never increments, and the status
+         line is honest when the browser cannot hold a wake lock. -->
+    <div class="tasbih-wake">
+      <button type="button" class="btn btn--ghost" data-action="tasbih-wake-toggle" aria-pressed="${wake.enabled === true}">${t('tasbih.wakeToggle', lang)}</button>
+      <span class="tasbih-wake__status" role="status" aria-live="polite">${escapeHTML(t(WAKE_STATUS_KEYS[wake.status] || WAKE_STATUS_KEYS.off, lang))}</span>
     </div>
 
     ${state.ui?.tasbihMeaningOpen === true ? meaningCardHTML(state, active, isCustom, lang) : ''}
