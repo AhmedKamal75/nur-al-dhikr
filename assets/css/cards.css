@@ -5138,6 +5138,22 @@ button.toggle-row:focus-visible {
   flex: 1 1 10rem;
 }
 
+/* (v5.17.217, C33) the Tasbih wake opt-in stays OUTSIDE the tap-to-count
+   stage, in its own row under the controls — toggling it never counts. */
+.tasbih-wake {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+.tasbih-wake__status {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
 .mood-selection {
   margin-block: 1rem;
 }

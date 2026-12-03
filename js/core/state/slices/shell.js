@@ -30,6 +30,16 @@ export function reduceShell(state, action) {
         return state;
       return { ...state, focusWake: { enabled: value.enabled === true, status: value.status } };
     }
+    case 'TASBIH_WAKE_STATUS': {
+      const value = action.value || {};
+      if (
+        !['off', 'waiting', 'requesting', 'active', 'released', 'denied', 'unsupported'].includes(
+          value.status
+        )
+      )
+        return state;
+      return { ...state, tasbihWake: { enabled: value.enabled === true, status: value.status } };
+    }
     case 'BOOT_COMPLETE': {
       // (v5.0.0) The library slice keeps BOTH shapes: `raw` = the immutable
       // bundled documents as fetched (the restore-to-default source of

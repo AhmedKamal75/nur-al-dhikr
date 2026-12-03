@@ -1,3 +1,7 @@
+# v5.17.217 - Keep the screen on while counting
+
+- Tasbih has a "Keep screen on" switch for long sessions. It starts off every time, turns itself off when you leave the page, asks again if the tab was hidden, and says so honestly when the browser cannot keep the screen on. Nothing is saved.
+
 # v5.17.216 - The review panel switch stays on
 
 - Turning on the "Due for review" panel in Settings > Home panels now actually keeps it on. Since that panel was added, its switch silently forgot itself because the panel's id was missing from the settings safelist; nothing else about the panel changes.
