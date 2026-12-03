@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 268 — data files: 29 — tests: 332
+- js modules: 268 — data files: 29 — tests: 333
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8350,6 +8350,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/tajweedLessons.test.js` — (v5.10.1) guided rule lessons: validated pool-drawn examples, unknown-id safety, and the lesson modal render (definition, example deep links, drill CTA). (pins: `../js/core/state/initial.js`, `../js/domain/tajweedLessons.js`, `../js/views/tajweedPracticeView.js`)
 - `tests/tajweedPractice.test.js` — (no header comment) (pins: `../js/domain/tajweedPractice.js`)
 - `tests/tasbih-wake-lock.test.js` — (v5.17.217, C33) the Tasbih session-only keep-screen-on switch. The lock mechanics come from the shared pattern (app/focusWakeLock.js); these tests pin what Tasbih adds on top: the view-owned session… (pins: `../js/app/focusWakeLock.js`, `../js/app/tasbihWakeLock.js`, `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/slices/shell.js`)
+- `tests/tasbih-wake-wiring.test.js` — (v5.17.217, C33) Tasbih keep-screen-on WIRING, planner round 2: the four mutants that survived the first slice lived here — the visibilitychange and pagehide listeners from initTasbihWake, the stopTa… (pins: —)
 - `tests/tasbihCaps.test.js` — OPEN-ISSUES #19: tasbih lifetime counters are unbounded. count is bounded by its target, but completedCycles and totalRecitations grew without end — a mashed dial (or a crafted (pins: `../js/core/state.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/services/tasbih.js`)
 - `tests/tasbihCustom.test.js` — item 3 (tasbih custom dhikr) gates: 1. TASBIH_CUSTOM_ADD builds a capped entry (trimmed text, clamped named goal) and no-ops on empty input; (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/tasbih.js`, `../js/views/tasbih.js`)
 - `tests/tasbihMeaning.test.js` — C15 "Meaning at the counter" (v5.17.183): 1. the three CEO-granted exact matches (astaghfirullah → glm-gt-009, lahawla → adh-tas-005, salawat → adh-tas-006) resolve as match (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/contentLens.js`, `../js/domain/tasbihMeaning.js`, `../js/views/tasbih.js`)
