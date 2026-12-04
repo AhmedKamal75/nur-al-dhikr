@@ -23,6 +23,7 @@ import { isTafsirSearchReady, searchTafsir, tafsirIndexEdition } from '../domain
 import { ensureTafsirSearchData } from './tafsirSearch.js';
 import { loadCatalog } from '../services/audioCatalog.js';
 import { ensureQuranSearchData } from './quranSearch.js';
+import { ownNoteEntries } from '../views/myNotes.js';
 
 let groupLimits = {};
 let lastQuery = null;
@@ -90,6 +91,9 @@ function collectDeps(query) {
           sub: e.week || '',
           query: qTrim,
         })),
+        // (v5.17.218, C34) the reader's own ayah + hadith notes join the
+        // group; rows carry a ref and land on the noted ayah / hadith.
+        ...ownNoteEntries(state, lang, qTrim),
       ]
     : [];
   return {

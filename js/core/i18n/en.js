@@ -307,7 +307,7 @@ export const en = {
   'palette.book': 'Hadith books',
   'palette.action': 'Actions',
   'palette.tafsir': 'Tafsir',
-  'palette.journal': 'Journal',
+  'palette.journal': 'Journal & notes',
   'palette.settings': 'Settings',
   'palette.seeAll': 'See all {n}',
   'palette.shown': 'Showing {n} of {total}',

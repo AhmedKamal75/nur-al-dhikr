@@ -457,7 +457,7 @@ describe('palette round 2: journal + settings providers', () => {
     });
     const j = groups.find((g) => g.key === 'journal');
     assert.ok(j && j.rows.length === 1);
-    assert.equal(j.title, 'Journal');
+    assert.equal(j.title, 'Journal & notes');
     assert.equal(j.rows[0].action, 'navigate');
     assert.ok(j.rows[0].data.q === 'mother' && j.rows[0].href.includes('journal'));
   });

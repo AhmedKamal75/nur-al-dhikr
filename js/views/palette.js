@@ -272,15 +272,41 @@ export function buildPaletteGroups(deps) {
     groups.push({
       key: 'journal',
       title: t('palette.journal', lang),
-      rows: journalHits.map((j) => ({
-        kind: 'link',
-        icon: 'book',
-        primary: j.text.length > 100 ? `${j.text.slice(0, 100)}…` : j.text,
-        secondary: j.sub || '',
-        href: buildHash(VIEWS.JOURNAL, { q: String(j.query || '').slice(0, 60) }),
-        action: 'navigate',
-        data: { view: VIEWS.JOURNAL, q: String(j.query || '').slice(0, 60) },
-      })),
+      rows: journalHits.map((j) => {
+        const primary = j.text.length > 100 ? `${j.text.slice(0, 100)}…` : j.text;
+        // (v5.17.218, C34) own notes jump to their ayah / hadith.
+        if (j.kind === 'ayah')
+          return {
+            kind: 'link',
+            icon: 'edit',
+            primary,
+            secondary: j.sub || '',
+            dirAuto: true,
+            href: buildHash(VIEWS.QURAN, { id: j.s, ay: String(j.a) }),
+            action: 'navigate',
+            data: { view: VIEWS.QURAN, id: String(j.s), ay: String(j.a) },
+          };
+        if (j.kind === 'hadith')
+          return {
+            kind: 'link',
+            icon: 'edit',
+            primary,
+            secondary: j.sub || '',
+            dirAuto: true,
+            href: buildHash(VIEWS.HADITH, { id: j.bookId, n: String(j.n) }),
+            action: 'navigate',
+            data: { view: VIEWS.HADITH, id: String(j.bookId), n: String(j.n) },
+          };
+        return {
+          kind: 'link',
+          icon: 'book',
+          primary,
+          secondary: j.sub || '',
+          href: buildHash(VIEWS.JOURNAL, { q: String(j.query || '').slice(0, 60) }),
+          action: 'navigate',
+          data: { view: VIEWS.JOURNAL, q: String(j.query || '').slice(0, 60) },
+        };
+      }),
     });
   }
 
@@ -347,7 +373,7 @@ function paletteRowHTML(row, terms, idx, active) {
   const dataAttrs = Object.entries(row.data || {})
     .map(([k, v]) => `data-${k}="${escapeHTML(String(v ?? ''))}"`)
     .join(' ');
-  const inner = `${icon(row.icon || 'search', { size: 16 })}<span class="palette__text"><span class="palette__main">${primary}</span>${secondary}</span>`;
+  const inner = `${icon(row.icon || 'search', { size: 16 })}<span class="palette__text"><span class="palette__main"${row.dirAuto ? ' dir="auto"' : ''}>${primary}</span>${secondary}</span>`;
   if (row.kind === 'link') {
     return `<a class="${cls}" href="${escapeHTML(row.href)}" data-action="${escapeHTML(row.action)}" ${dataAttrs} data-idx="${idx}">${inner}</a>`;
   }

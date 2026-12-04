@@ -34,7 +34,56 @@ export function myNotesRows(state) {
   return rows;
 }
 
-function surahName(state, n) {
+/**
+ * (v5.17.218, C34) Sorted { bookId, n, key, text } hadith-note rows. Same
+ * key shape the restore sanitizer and the writing export accept; a
+ * malformed key or blank text never renders.
+ */
+export function hadithNoteRows(state) {
+  const notes = state?.hadithNotes || {};
+  const rows = [];
+  for (const k of Object.keys(notes)) {
+    const m = /^([A-Za-z0-9_-]{1,40}):(\d{1,6})$/.exec(k);
+    if (!m) continue;
+    const text = typeof notes[k] === 'string' ? notes[k] : '';
+    if (!text.trim()) continue;
+    rows.push({ bookId: m[1], n: Number(m[2]), key: k, text });
+  }
+  rows.sort((a, b) => (a.bookId < b.bookId ? -1 : a.bookId > b.bookId ? 1 : a.n - b.n));
+  return rows;
+}
+
+/**
+ * (v5.17.218, C34) palette entries for the reader's own notes: ayah notes
+ * first, then hadith notes, each { text, sub, kind, ..., query }. `sub` is
+ * "Surah · s:a" or "Book · #n" (bare key when the name is not loaded).
+ */
+export function ownNoteEntries(state, lang, query) {
+  const ayahs = myNotesRows(state).map(([key, s, a, text]) => ({
+    text,
+    sub: `${surahName(state, s)} · ${key}`.replace(/^ · /, ''),
+    kind: 'ayah',
+    s,
+    a,
+    query,
+  }));
+  const books = state?.hadith?.index?.books || [];
+  const hadiths = hadithNoteRows(state).map((r) => {
+    const book = books.find((b) => b.id === r.bookId);
+    const name = book ? pickLocale(book.name || { en: r.bookId }, lang) : r.bookId;
+    return {
+      text: r.text,
+      sub: `${name} · #${r.n}`,
+      kind: 'hadith',
+      bookId: r.bookId,
+      n: r.n,
+      query,
+    };
+  });
+  return [...ayahs, ...hadiths];
+}
+
+export function surahName(state, n) {
   const meta = state?.quran?.meta?.surahs?.find((s) => s.number === Number(n));
   const lang = state?.settings?.language || 'en';
   return meta
