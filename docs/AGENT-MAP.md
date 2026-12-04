@@ -84,7 +84,7 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 
 - `data-action` values emitted anywhere: **398** — every one resolves to a handler (see the Allowlist section of the dump).
 - files that handle at least one click/change/form action: **20** of 268.
-- exported symbols: **1700**.
+- exported symbols: **1701**.
 - i18n keys touched by js/: **1632** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump

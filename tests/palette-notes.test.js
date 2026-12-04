@@ -7,12 +7,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPaletteGroups, paletteGroupsHTML } from '../js/views/palette.js';
-import { myNotesRows, hadithNoteRows } from '../js/views/myNotes.js';
+import { readFileSync } from 'node:fs';
+import { myNotesRows, hadithNoteRows, ownNoteEntries } from '../js/views/myNotes.js';
 import { en } from '../js/core/i18n/en.js';
 import { ar } from '../js/core/i18n/ar.js';
 
+const LONG_BOOK = 'b'.repeat(41);
 const state = {
   settings: { language: 'en' },
+  quran: {
+    meta: {
+      surahs: [
+        { number: 2, nameEn: 'Al-Baqarah', nameTransliteration: 'Al-Baqarah', nameAr: 'البقرة' },
+      ],
+    },
+  },
+  hadith: {
+    index: { books: [{ id: 'bukhari', name: { en: 'Sahih al-Bukhari', ar: 'صحيح البخاري' } }] },
+  },
   ayahNotes: {
     '2:255': 'Throne verse and my patience',
     '9999:1': 'patience bad',
@@ -21,28 +33,13 @@ const state = {
   },
   hadithNotes: {
     'bukhari:1': 'Intentions and patience',
+    'bukhari:2': '   ',
     '../evil:2': 'patience bad',
     'muslim:abc': 'patience bad',
+    [`${LONG_BOOK}:3`]: 'patience bad',
   },
 };
-const journalFrom = (q) => [
-  ...myNotesRows(state).map(([key, s, a, text]) => ({
-    text,
-    sub: key,
-    kind: 'ayah',
-    s,
-    a,
-    query: q,
-  })),
-  ...hadithNoteRows(state).map((r) => ({
-    text: r.text,
-    sub: `#${r.n}`,
-    kind: 'hadith',
-    bookId: r.bookId,
-    n: r.n,
-    query: q,
-  })),
-];
+const journalFrom = (q, lang = 'en') => ownNoteEntries(state, lang, q);
 const run = (query, journal, lang = 'en') =>
   buildPaletteGroups({
     query,
@@ -118,4 +115,45 @@ test('group label is renamed in both languages', () => {
   assert.ok(ar['palette.journal'].includes('الملاحظات'));
   const g = run('patience', journalFrom('patience'), 'ar').groups.find((x) => x.key === 'journal');
   assert.equal(g.title, ar['palette.journal']);
+});
+
+test('ownNoteEntries maps ayah then hadith notes with kind, ids and ref text', () => {
+  const [ayah, hadith, ...rest] = ownNoteEntries(state, 'en', 'patience');
+  assert.equal(rest.length, 0);
+  assert.deepEqual(ayah, {
+    text: 'Throne verse and my patience',
+    sub: 'Al-Baqarah · 2:255',
+    kind: 'ayah',
+    s: 2,
+    a: 255,
+    query: 'patience',
+  });
+  assert.deepEqual(hadith, {
+    text: 'Intentions and patience',
+    sub: 'Sahih al-Bukhari · #1',
+    kind: 'hadith',
+    bookId: 'bukhari',
+    n: 1,
+    query: 'patience',
+  });
+  const ar = ownNoteEntries({ ...state, settings: { language: 'ar' } }, 'ar', 'q');
+  assert.equal(ar[0].sub, 'البقرة · 2:255');
+  assert.equal(ar[1].sub, 'صحيح البخاري · #1');
+});
+
+test('unknown book / unloaded surah degrade to the bare ref', () => {
+  const bare = ownNoteEntries(
+    { ayahNotes: { '2:255': 'x' }, hadithNotes: { 'zz:7': 'y' } },
+    'en',
+    'q'
+  );
+  assert.equal(bare[0].sub, '2:255');
+  assert.equal(bare[1].sub, 'zz · #7');
+});
+
+test('collectDeps feeds the palette from ownNoteEntries', () => {
+  const src = readFileSync(new URL('../js/app/palette.js', import.meta.url), 'utf8');
+  assert.ok(/\.\.\.ownNoteEntries\(state, lang, qTrim\)/.test(src));
+  const at = src.indexOf('const journal = qTrim');
+  assert.ok(at > -1 && src.indexOf('ownNoteEntries(state, lang, qTrim)', at) > at);
 });

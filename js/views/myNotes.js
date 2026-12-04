@@ -53,6 +53,36 @@ export function hadithNoteRows(state) {
   return rows;
 }
 
+/**
+ * (v5.17.218, C34) palette entries for the reader's own notes: ayah notes
+ * first, then hadith notes, each { text, sub, kind, ..., query }. `sub` is
+ * "Surah · s:a" or "Book · #n" (bare key when the name is not loaded).
+ */
+export function ownNoteEntries(state, lang, query) {
+  const ayahs = myNotesRows(state).map(([key, s, a, text]) => ({
+    text,
+    sub: `${surahName(state, s)} · ${key}`.replace(/^ · /, ''),
+    kind: 'ayah',
+    s,
+    a,
+    query,
+  }));
+  const books = state?.hadith?.index?.books || [];
+  const hadiths = hadithNoteRows(state).map((r) => {
+    const book = books.find((b) => b.id === r.bookId);
+    const name = book ? pickLocale(book.name || { en: r.bookId }, lang) : r.bookId;
+    return {
+      text: r.text,
+      sub: `${name} · #${r.n}`,
+      kind: 'hadith',
+      bookId: r.bookId,
+      n: r.n,
+      query,
+    };
+  });
+  return [...ayahs, ...hadiths];
+}
+
 export function surahName(state, n) {
   const meta = state?.quran?.meta?.surahs?.find((s) => s.number === Number(n));
   const lang = state?.settings?.language || 'en';

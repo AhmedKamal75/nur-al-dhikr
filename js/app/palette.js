@@ -23,8 +23,7 @@ import { isTafsirSearchReady, searchTafsir, tafsirIndexEdition } from '../domain
 import { ensureTafsirSearchData } from './tafsirSearch.js';
 import { loadCatalog } from '../services/audioCatalog.js';
 import { ensureQuranSearchData } from './quranSearch.js';
-import { myNotesRows, hadithNoteRows, surahName } from '../views/myNotes.js';
-import { pickLocale } from '../core/utils.js';
+import { ownNoteEntries } from '../views/myNotes.js';
 
 let groupLimits = {};
 let lastQuery = null;
@@ -94,26 +93,7 @@ function collectDeps(query) {
         })),
         // (v5.17.218, C34) the reader's own ayah + hadith notes join the
         // group; rows carry a ref and land on the noted ayah / hadith.
-        ...myNotesRows(state).map(([key, s, a, text]) => ({
-          text,
-          sub: `${surahName(state, s)} · ${key}`.replace(/^ · /, ''),
-          kind: 'ayah',
-          s,
-          a,
-          query: qTrim,
-        })),
-        ...hadithNoteRows(state).map((r) => {
-          const book = (state.hadith?.index?.books || []).find((b) => b.id === r.bookId);
-          const name = book ? pickLocale(book.name || { en: r.bookId }, lang) : r.bookId;
-          return {
-            text: r.text,
-            sub: `${name} · #${r.n}`,
-            kind: 'hadith',
-            bookId: r.bookId,
-            n: r.n,
-            query: qTrim,
-          };
-        }),
+        ...ownNoteEntries(state, lang, qTrim),
       ]
     : [];
   return {

@@ -2676,7 +2676,7 @@ job: Look-alike (mutashabihat) drill — a hifz practice mode for ayat that rese
 
 job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader.
 
-- exports: `myNotesRows` (function), `hadithNoteRows` (function), `surahName` (function), `renderMyNotes` (function)
+- exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `surahName` (function), `renderMyNotes` (function)
 - emits: `ayah-note-open`, `navigate`
 - handles: —
 - i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
@@ -4422,6 +4422,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `openSettingsSectionFor`: `js/views/settings.js`
 - `ornamentTokenKind`: `js/domain/tajweed.js`
 - `overlayTranslation`: `js/core/config/quran.js`
+- `ownNoteEntries`: `js/views/myNotes.js`
 - `pad3`: `js/services/audioCatalog.js`
 - `pageChapters`: `js/views/mushafPlayer.js`, `js/views/mushafReader.js`
 - `pageCount`: `js/services/hadith.js`
@@ -6796,6 +6797,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `override`: `js/domain/contentLens.js`
 - `owner`: `js/app/fullscreen.js`
 - `ownership`: `js/app/asyncResource.js`, `js/domain/tickets.js`
+- `ownnoteentries`: `js/views/myNotes.js`
 - `owns`: `js/app/focusWakeLock.js`, `js/app/handlers/speech.js`, `js/app/surahPlaybackMirror.js`, `js/app/tasbihWakeLock.js`, `js/core/state/slices/audio.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`, `js/core/state/slices/shell.js`, `js/core/state/slices/worship.js`, `js/domain/ambient.js`, `js/domain/audioQueue.js`, `js/domain/duaJournal.js`, `js/domain/install.js`, `js/domain/playerShortcuts.js`, `js/services/calendarNotes.js`, `js/services/checklist.js`, `js/views/category.js`
 - `package`: `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`
 - `pad3`: `js/services/audioCatalog.js`
