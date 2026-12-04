@@ -85,6 +85,10 @@ for (const lang of ['en', 'ar'])
     await input.fill(query);
     await expect(expand).toHaveCount(0);
     await input.fill('zz-no-matches');
+    // (C36) typing is debounced: wait for the search to land. With the group
+    // expanded no See-all row exists, so the count alone would pass early.
+    await expect(page.locator('#palette-results')).not.toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('#palette-results .palette__item')).toHaveCount(0);
     await expect(page.locator('[data-palette-group]')).toHaveCount(0);
     await input.fill(query);
     await expect(expand).toContainText(lang === 'en' ? 'Showing 4 of 125' : 'عرض 4 من 125');

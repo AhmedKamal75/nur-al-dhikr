@@ -23,6 +23,7 @@ import { isTafsirSearchReady, searchTafsir, tafsirIndexEdition } from '../domain
 import { ensureTafsirSearchData } from './tafsirSearch.js';
 import { loadCatalog } from '../services/audioCatalog.js';
 import { ensureQuranSearchData } from './quranSearch.js';
+import { createPaletteTyping } from './paletteTyping.js';
 import { ownNoteEntries } from '../views/myNotes.js';
 
 let groupLimits = {};
@@ -31,6 +32,17 @@ let activeIdx = 0;
 let rowTotal = 0;
 let chromeArmed = false;
 let expansionToken = 0;
+
+// (v5.17.219, C36) typing keeps the search off the keystroke path.
+const typing = createPaletteTyping({
+  run: () => updatePalette(),
+  setBusy: (busy) => {
+    const box = document.getElementById('palette-results');
+    if (!box) return;
+    if (busy) box.setAttribute('aria-busy', 'true');
+    else box.removeAttribute('aria-busy');
+  },
+});
 
 function paletteRoot() {
   return document.getElementById('palette-input') ? document.getElementById('modal-root') : null;
@@ -149,10 +161,13 @@ function paletteChrome(e) {
     document.removeEventListener('keydown', paletteChrome);
     document.removeEventListener('click', paletteClickCloser, true);
     chromeArmed = false;
+    typing.stop();
     return;
   }
   if (e.type === 'keydown') {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+    // Enter acts on what is typed, so land a pending search first.
+    if (e.key === 'Enter') typing.flush();
     if (!rowTotal) return;
     e.preventDefault();
     const focusedRow = e.target?.closest?.('#palette-results .palette__item');
@@ -231,7 +246,10 @@ export function openPalette() {
   const lang = store.getState().settings.language;
   openModal(paletteShellHTML(lang), { labelledBy: 'palette-title' });
   updatePalette();
-  document.getElementById('palette-input')?.addEventListener('input', updatePalette);
+  const input2 = document.getElementById('palette-input');
+  input2?.addEventListener('input', () => typing.input());
+  input2?.addEventListener('compositionstart', () => typing.compositionStart());
+  input2?.addEventListener('compositionend', () => typing.compositionEnd());
   if (!chromeArmed) {
     chromeArmed = true;
     document.addEventListener('keydown', paletteChrome);

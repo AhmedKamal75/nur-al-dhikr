@@ -1,3 +1,7 @@
+# v5.17.219 - Smoother typing in search
+
+- On slower phones the search palette no longer stutters while you type. Each letter appears at once and the results catch up a moment later; pressing Enter shows the latest results straight away, and Arabic keyboards are not delayed. The results and their order are the same as before.
+
 # v5.17.218 - Your notes in the search palette
 
 - The command palette now finds your own ayah and hadith notes as well as your journal. Type a word from a note and its row shows where it belongs (surah and ayah, or book and number); tapping it opens that ayah or hadith. The group is now called "Journal & notes". Nothing is uploaded and nothing about your saved notes changes.
