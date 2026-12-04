@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 268 — data files: 29 — tests: 333
+- js modules: 268 — data files: 29 — tests: 334
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2676,7 +2676,7 @@ job: Look-alike (mutashabihat) drill — a hifz practice mode for ayat that rese
 
 job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader.
 
-- exports: `myNotesRows` (function), `renderMyNotes` (function)
+- exports: `myNotesRows` (function), `hadithNoteRows` (function), `surahName` (function), `renderMyNotes` (function)
 - emits: `ayah-note-open`, `navigate`
 - handles: —
 - i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
@@ -4103,6 +4103,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithNarrator`: `js/domain/hadithStudy.js`
 - `hadithNarratorFromAr`: `js/domain/hadithStudy.js`
 - `hadithNarratorFromEn`: `js/domain/hadithStudy.js`
+- `hadithNoteRows`: `js/views/myNotes.js`
 - `hadithRevealBlock`: `js/ui/readingTokens.js`
 - `hadithReviewCardHTML`: `js/views/home.js`
 - `hadithUrls`: `js/domain/offline.js`
@@ -4882,6 +4883,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sunnahPanelHTML`: `js/views/prayer.js`
 - `sunnahToday`: `js/domain/sunnah.js`
 - `sunnahWeek`: `js/domain/sunnah.js`
+- `surahName`: `js/views/myNotes.js`
 - `surahPageCounts`: `js/domain/statistics.js`
 - `surahPageRange`: `js/domain/hifz.js`
 - `surahStartPage`: `js/services/mushaf.js`
@@ -6110,6 +6112,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithnarrator`: `js/domain/hadithStudy.js`
 - `hadithnarratorfromar`: `js/domain/hadithStudy.js`
 - `hadithnarratorfromen`: `js/domain/hadithStudy.js`
+- `hadithnoterows`: `js/views/myNotes.js`
 - `hadithrevealblock`: `js/ui/readingTokens.js`
 - `hadithreviewcardhtml`: `js/views/home.js`
 - `hadithurls`: `js/domain/offline.js`
@@ -7707,6 +7710,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `support`: `js/domain/hifz.js`
 - `supported`: `js/app/triggers.js`, `js/services/backup.js`
 - `surah`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/audioQueue.js`, `js/domain/grammarDrill.js`, `js/domain/hifz.js`, `js/domain/kids.js`, `js/domain/lastPosition.js`, `js/domain/milestones.js`, `js/domain/reminderPresets.js`, `js/domain/sleepTimer.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/moshafAvailability.js`, `js/services/reciterAudition.js`, `js/ui/skeleton.js`, `js/views/kids.js`, `js/views/playerBar.js`, `js/views/quran.js`
+- `surahname`: `js/views/myNotes.js`
 - `surahnumber`: `js/services/audioStore.js`
 - `surahpagecounts`: `js/domain/statistics.js`
 - `surahpagerange`: `js/domain/hifz.js`
@@ -8227,6 +8231,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/p2-roadmap-fixes.test.js` — v5.2.75 P2 regressions for Nur-al-Dhikr-Agent2-Overhaul-Roadmap-v5.2.72: 1. BUG-08: rapid double-tap on two ayah play buttons must not toast a (pins: `../js/app/drawer.js`, `../js/app/hadithData.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/state.js`, `../js/domain/hifz.js`, `../js/services/alertTriggers.js`, `../js/services/audioStore.js`, `../js/services/mushaf.js`, `../js/services/prayerSound.js`, `../js/services/recitation.js`, `../js/views/hadithCard.js`, `../js/views/qibla.js`, `../js/views/quran.js`, `../js/views/statistics.js`, `./helpers/seedMode.mjs`)
 - `tests/palette-expansion.test.js` — (no header comment) (pins: `../js/views/palette.js`)
 - `tests/palette-glass.test.js` — v5.17.62 palette + liquid-glass upgrade (HANDOFF §5d: worship instrument, paper-not-screen, gilt restraint; 4-LLM consensus: cream paper, deep green ink, gold only for now/here, (pins: `../js/core/config.js`)
+- `tests/palette-notes.test.js` — (v5.17.218, C34) the reader's own ayah + hadith notes in the command palette's own-writing group: a query matches note text, a malformed key never renders, jump hrefs are exact, the 4-row cap holds, … (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/views/myNotes.js`, `../js/views/palette.js`)
 - `tests/palette.test.js` — command-palette providers (pure, store-free). Pins the Spotlight-style overlay logic: literal-match highlighting, provider grouping/caps, surah names in every script, translation-aware (pins: `../js/core/utils.js`, `../js/domain/search.js`, `../js/views/palette.js`)
 - `tests/persist-request.test.js` — C30 (B): the one quiet persistent-storage request. A tiny harness: real reducer for the stamp, recorded storage calls and toasts. (pins: `../js/app/persistRequest.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/phaseC.test.js` — v3.14 Phase C (loading & feedback) gates: - skeleton builders: shape, bounds, sr-only signal, no raw HTML leakage - empty-state builder: escaping, optional hint/action (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/services/soundDesign.js`, `../js/ui/emptyState.js`, `../js/ui/skeleton.js`)

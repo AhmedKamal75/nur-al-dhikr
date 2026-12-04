@@ -1,3 +1,7 @@
+## v5.17.218 - Your notes in the search palette
+
+- The command palette now finds your own ayah and hadith notes as well as your journal. Type a word from a note and its row shows where it belongs (surah and ayah, or book and number); tapping it opens that ayah or hadith. The group is now called "Journal & notes". Nothing is uploaded and nothing about your saved notes changes.
+
 ## v5.17.217 - Keep the screen on while counting
 
 - Tasbih has a "Keep screen on" switch for long sessions. It starts off every time, turns itself off when you leave the page, asks again if the tab was hidden, and says so honestly when the browser cannot keep the screen on. Nothing is saved.

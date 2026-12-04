@@ -287,7 +287,7 @@ export const ar = {
   'palette.book': 'كتب الحديث',
   'palette.action': 'إجراءات',
   'palette.tafsir': 'التفسير',
-  'palette.journal': 'اليوميات',
+  'palette.journal': 'اليوميات والملاحظات',
   'palette.settings': 'الإعدادات',
   'palette.seeAll': 'عرض الكل ({n})',
   'palette.shown': 'عرض {n} من {total}',
