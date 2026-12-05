@@ -31,7 +31,9 @@ for (const lang of ['en', 'ar']) {
     const pageErrors = [];
     page.on('pageerror', (e) => pageErrors.push(String(e)));
     // verse audio is irrelevant here: keep the network out of it
-    await page.route(/everyayah|cdn\.islamic|verses?\//, (r) => r.abort());
+    // (also the mp3quran hosts: when verse audio fails, the first-ayah fallback
+    // in boot.js streams the full surah from there)
+    await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
     await page.addInitScript(seed({}), {
       lang,
       listening: { surah: 2, from: 3, ayah: 5, positionSec: 4, ageMs: HOUR },
@@ -47,18 +49,38 @@ for (const lang of ['en', 'ar']) {
       }),
       'nothing plays on launch'
     ).toBe(false);
+    // Verse audio is aborted above, so playback starts at the saved ayah and
+    // stops again on the first failed fetch: `active` is true for roughly
+    // 0.1 to 0.5 seconds depending on load (meta fetches before the start).
+    // Sampling with a poll can miss that window (it did, in CI), so latch the
+    // FIRST occurrence from inside the page before the tap: the store state
+    // and what the reader sees (the recitation bar's ayah counter).
+    await page.evaluate(async () => {
+      const { store } = await import('/js/core/state.js');
+      window.__firstActive = null;
+      window.__firstCounter = null;
+      const seeCounter = (root) => {
+        const el = root.querySelector?.('.player-bar--recite .player-bar__ayah-counter');
+        if (el && window.__firstCounter === null) window.__firstCounter = el.textContent.trim();
+      };
+      new MutationObserver((muts) => {
+        for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) seeCounter(n);
+      }).observe(document.body, { childList: true, subtree: true });
+      seeCounter(document);
+      store.subscribe(() => {
+        const sp = store.getState().surahPlayback;
+        if (sp?.active && window.__firstActive === null) {
+          window.__firstActive = `${sp.surah}:${sp.ayah}`;
+        }
+      });
+    });
     await row.click();
     await expect
-      .poll(
-        () =>
-          page.evaluate(async () => {
-            const { store } = await import('/js/core/state.js');
-            const sp = store.getState().surahPlayback;
-            return sp?.active ? `${sp.surah}:${sp.ayah}` : null;
-          }),
-        { timeout: 20000 }
-      )
+      .poll(() => page.evaluate(() => window.__firstActive), { timeout: 20000 })
       .toBe('2:5');
+    await expect
+      .poll(() => page.evaluate(() => window.__firstCounter), { timeout: 20000 })
+      .toMatch(/^5 \/ \d+/);
     expect(pageErrors).toEqual([]);
   });
 
