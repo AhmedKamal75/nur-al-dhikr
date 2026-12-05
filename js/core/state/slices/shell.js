@@ -40,6 +40,11 @@ export function reduceShell(state, action) {
         return state;
       return { ...state, tasbihWake: { enabled: value.enabled === true, status: value.status } };
     }
+    case 'WHATS_NEW_READY':
+      return {
+        ...state,
+        whatsNew: { releases: action.releases ?? null, failed: action.releases == null },
+      };
     case 'BOOT_COMPLETE': {
       // (v5.0.0) The library slice keeps BOTH shapes: `raw` = the immutable
       // bundled documents as fetched (the restore-to-default source of

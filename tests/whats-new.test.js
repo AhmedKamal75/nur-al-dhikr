@@ -1,0 +1,334 @@
+/**
+ * tests/whats-new.test.js — C40 (v5.17.224): the What's new surface.
+ * data/whats-new.json is generated from docs/RELEASES.md (staleness is a
+ * test failure), About lists the last five passively, Arabic shows the
+ * Arabic line or says once that older notes are in English, and the update
+ * toast names the version the waiting worker reports.
+ */
+import { test, describe, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  WHATS_NEW_COUNT,
+  buildWhatsNew,
+  cleanWhatsNew,
+  entryForLang,
+  firstSentences,
+  parseReleases,
+} from '../js/domain/whatsNew.js';
+import { whatsNewHTML, renderAbout } from '../js/views/about.js';
+import { store, actions } from '../js/core/state.js';
+import { initialState } from '../js/core/state/initial.js';
+import { ensureWhatsNew } from '../js/app/lazyData.js';
+import {
+  askWorkerVersion,
+  offerUpdate,
+  updatePromptText,
+  versionFromCacheName,
+} from '../js/app/updatePrompt.js';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const MD = `# Notes
+
+## v5.20.3 - Newest
+- First sentence is short. Second sentence follows. Third is dropped.
+- A later bullet is detail and never shown.
+Arabic: ملخص عربي
+Date: 2026-12-09
+
+## v5.20.2 - Middle
+- A note with no Arabic and no date, \`code\` and **bold** words stripped.
+
+## v5.20.1 - Oldest
+- Only note.
+
+## v5.20.0 - Beyond the window
+- Never shown.
+`;
+
+describe('generated file', () => {
+  test('data/whats-new.json matches what RELEASES.md generates (stale = fail)', () => {
+    const generated = `${JSON.stringify(buildWhatsNew(read('docs/RELEASES.md')), null, 2)}\n`;
+    assert.equal(read('data/whats-new.json'), generated, 'run: node scripts/whats-new.mjs --write');
+  });
+  test('the staleness check really trips when RELEASES.md gains an entry', () => {
+    const real = read('docs/RELEASES.md');
+    const fresh = buildWhatsNew(`## v9.9.9 - Next\n- Something new.\n\n${real}`);
+    assert.notEqual(JSON.stringify(fresh), JSON.stringify(JSON.parse(read('data/whats-new.json'))));
+  });
+  test('newest entry is the shipped version and has an Arabic line and a date', () => {
+    const doc = JSON.parse(read('data/whats-new.json'));
+    assert.equal(doc.releases.length, WHATS_NEW_COUNT);
+    assert.equal(doc.releases[0].version, JSON.parse(read('package.json')).version);
+    assert.ok(doc.releases[0].ar && /[\u0600-\u06FF]/.test(doc.releases[0].ar));
+    assert.match(doc.releases[0].date, /^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe('parsing', () => {
+  test('entries come newest first, limited, with Arabic, date, first bullet only', () => {
+    const r = parseReleases(MD, 3);
+    assert.deepEqual(
+      r.map((x) => x.version),
+      ['5.20.3', '5.20.2', '5.20.1']
+    );
+    assert.equal(r[0].title, 'Newest');
+    assert.equal(r[0].ar, 'ملخص عربي');
+    assert.equal(r[0].date, '2026-12-09');
+    assert.equal(r[0].en, 'First sentence is short. Second sentence follows.');
+    assert.equal(r[1].ar, null);
+    assert.equal(r[1].date, null);
+    assert.equal(r[1].en, 'A note with no Arabic and no date, code and bold words stripped.');
+    assert.equal(parseReleases(MD, 10).length, 4);
+    assert.equal(parseReleases(MD).length, 4);
+  });
+  test('first-sentence truncation', () => {
+    const long = `${'A'.repeat(100)}. Second one.`;
+    assert.equal(firstSentences(long), `${'A'.repeat(100)}.`, 'long first sentence stands alone');
+    assert.equal(firstSentences('Short one. Another here. Third.'), 'Short one. Another here.');
+    const huge = `${'word '.repeat(100)}end.`;
+    const out = firstSentences(huge);
+    assert.ok(out.length <= 280 && out.endsWith('…'), out.length);
+    assert.ok(!out.slice(0, -1).endsWith(' '));
+    assert.equal(firstSentences(''), '');
+    assert.equal(firstSentences('No end punctuation'), 'No end punctuation');
+  });
+  test('cleanWhatsNew drops malformed rows and keeps well-formed ones', () => {
+    const out = cleanWhatsNew({
+      releases: [
+        { version: '1.2.3', title: 'T', date: '2026-01-02', en: 'E', ar: 'ع' },
+        { version: '<script>', en: 'x' },
+        null,
+        { version: '1.2.2', date: 'nope', en: 5 },
+      ],
+    });
+    assert.deepEqual(out, [
+      { version: '1.2.3', title: 'T', date: '2026-01-02', en: 'E', ar: 'ع' },
+      { version: '1.2.2', title: '', date: null, en: '', ar: null },
+    ]);
+    assert.deepEqual(cleanWhatsNew(null), []);
+  });
+  test('entryForLang: Arabic line when present, flagged English otherwise', () => {
+    const e = { version: '1.0.0', title: 'T', date: null, en: 'English', ar: 'عربي' };
+    assert.deepEqual(entryForLang(e, 'ar'), { text: 'عربي', english: false, title: '' });
+    assert.deepEqual(entryForLang({ ...e, ar: null }, 'ar'), {
+      text: 'English',
+      english: true,
+      title: 'T',
+    });
+    assert.deepEqual(entryForLang(e, 'en'), { text: 'English', english: false, title: 'T' });
+  });
+});
+
+const rel = (v, ar) => ({ version: v, title: `T${v}`, date: null, en: `English ${v}.`, ar });
+
+describe('About section', () => {
+  test('Arabic: English fallback + the single plain line only when an entry lacks Arabic', () => {
+    const mixed = { whatsNew: { releases: [rel('2.0.0', 'عربي ٢'), rel('1.0.0', null)] } };
+    const html = whatsNewHTML(mixed, 'ar');
+    assert.equal(html.split('ملاحظات الإصدارات هذه بالإنجليزية').length - 1, 1);
+    assert.match(html, /عربي ٢/);
+    assert.match(html, /English 1\.0\.0\./);
+    const allAr = whatsNewHTML(
+      { whatsNew: { releases: [rel('2.0.0', 'عربي ٢'), rel('1.9.0', 'عربي ١')] } },
+      'ar'
+    );
+    assert.doesNotMatch(allAr, /بالإنجليزية/);
+    assert.doesNotMatch(allAr, /English 2\.0\.0/);
+  });
+  test('English never shows the English-only line; shows version, title and date', () => {
+    const html = whatsNewHTML(
+      { whatsNew: { releases: [{ ...rel('2.0.0', 'عربي'), date: '2026-12-05' }] } },
+      'en'
+    );
+    assert.doesNotMatch(html, /in English for now/);
+    assert.match(html, /Version 2\.0\.0/);
+    assert.match(html, /T2\.0\.0/);
+    assert.match(html, /2026-12-05/);
+    assert.match(html, /English 2\.0\.0\./);
+    assert.doesNotMatch(html, /عربي/, 'EN reader sees the English note');
+  });
+  test('closed by default, loading and failed states, text escaped', () => {
+    const html = whatsNewHTML({ whatsNew: { releases: null, failed: false } }, 'en');
+    assert.match(html, /<details class="panel about-disclosure" id="about-whats-new">/);
+    assert.doesNotMatch(html, /<details[^>]*\bopen\b/);
+    assert.match(html, /Loading the latest notes/);
+    assert.match(
+      whatsNewHTML({ whatsNew: { releases: null, failed: true } }, 'en'),
+      /could not be loaded/
+    );
+    const evil = whatsNewHTML(
+      { whatsNew: { releases: [{ ...rel('1.0.0', null), en: '<img src=x onerror=1>' }] } },
+      'en'
+    );
+    assert.doesNotMatch(evil, /<img/);
+  });
+  test('the real About renders the section', () => {
+    const state = { ...initialState(), whatsNew: { releases: [rel('3.0.0', 'ع')], failed: false } };
+    state.library = { documents: {} };
+    assert.match(renderAbout(state, {}), /id="about-whats-new"/);
+  });
+});
+
+describe('loading (real ensureWhatsNew + reducer)', () => {
+  const realFetch = globalThis.fetch;
+  beforeEach(() => {
+    store.dispatch(actions.setWhatsNew(null));
+    store.dispatch({ type: 'WHATS_NEW_READY', releases: undefined });
+  });
+  test('ensureWhatsNew fetches the bundled file and fills the slice', async () => {
+    const seen = [];
+    globalThis.fetch = async (u) => {
+      seen.push(String(u));
+      return new Response(JSON.stringify(JSON.parse(read('data/whats-new.json'))), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    };
+    try {
+      store.dispatch({ type: 'WHATS_NEW_READY', releases: undefined });
+      assert.equal(await ensureWhatsNew(), true);
+      assert.ok(seen.some((u) => u.includes('data/whats-new.json')));
+      assert.equal(store.getState().whatsNew.releases.length, WHATS_NEW_COUNT);
+      assert.equal(store.getState().whatsNew.failed, false);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+  test('a failed load flags failed and leaves releases null', async () => {
+    globalThis.fetch = async () => new Response('{}', { status: 500 });
+    try {
+      store.dispatch({ type: 'WHATS_NEW_READY', releases: undefined });
+      await ensureWhatsNew();
+      assert.equal(store.getState().whatsNew.releases, null);
+      assert.equal(store.getState().whatsNew.failed, true);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+  test('stateSub loads it only when About is the active view', () => {
+    const sub = read('js/app/stateSub.js');
+    assert.match(sub, /state\.activeView === VIEWS\.ABOUT[\s\S]{0,120}ensureWhatsNew\(\)/);
+  });
+});
+
+describe('update prompt', () => {
+  const fakeChannel = (reply) => () => {
+    const ch = { port1: {}, port2: {} };
+    ch.reply = (v) => ch.port1.onmessage?.({ data: { type: 'version', version: v } });
+    ch._r = reply;
+    return ch;
+  };
+  const workerThatAnswers = (version) => ({
+    sent: [],
+    postMessage(msg, ports) {
+      this.sent.push(msg);
+      if (msg?.type === 'GET_VERSION') setTimeout(() => this.chan.reply(version), 0);
+    },
+    chan: null,
+  });
+
+  test('versionFromCacheName', () => {
+    assert.equal(versionFromCacheName('nur-al-dhikr-v5.17.224'), '5.17.224');
+    assert.equal(versionFromCacheName('nur-al-dhikr'), null);
+    assert.equal(versionFromCacheName(undefined), null);
+    assert.equal(versionFromCacheName('x-v1.2'), null);
+  });
+  test('sw.js answers GET_VERSION with its own VERSION, which matches package.json', () => {
+    const sw = read('sw.js');
+    assert.match(
+      sw,
+      /event\.data\.type === 'GET_VERSION'\) \{[\s\S]{0,200}postMessage\(\{ type: 'version', version: VERSION \}\)/
+    );
+    const v = /const VERSION = '([^']+)'/.exec(sw)[1];
+    assert.equal(versionFromCacheName(v), JSON.parse(read('package.json')).version);
+  });
+  test('asks the worker and reads its version; silence resolves null', async () => {
+    const worker = workerThatAnswers('nur-al-dhikr-v7.8.9');
+    const createChannel = () => (worker.chan = fakeChannel()());
+    assert.equal(await askWorkerVersion(worker, { createChannel }), '7.8.9');
+    assert.equal(worker.sent[0].type, 'GET_VERSION');
+    const mute = { postMessage() {} };
+    assert.equal(
+      await askWorkerVersion(mute, { timeoutMs: 5, createChannel: fakeChannel() }),
+      null
+    );
+    const broken = {
+      postMessage() {
+        throw new Error('x');
+      },
+    };
+    assert.equal(await askWorkerVersion(broken, { createChannel: fakeChannel() }), null);
+  });
+  test('toast text names the version in EN and AR, plain line without one', () => {
+    assert.equal(
+      updatePromptText('5.17.224', 'en'),
+      'Version 5.17.224 is ready. After refreshing, see What’s new in About.'
+    );
+    assert.match(updatePromptText('5.17.224', 'ar'), /^يتوفر الإصدار 5\.17\.224\./);
+    assert.equal(updatePromptText(null, 'en'), 'A new version is ready');
+  });
+  test('the real offer shows a persistent toast naming the version, and Refresh skips waiting', async () => {
+    const worker = workerThatAnswers('nur-al-dhikr-v5.17.224');
+    const toasts = [];
+    const listeners = [];
+    const timers = [];
+    let reloads = 0;
+    const deps = {
+      showToast: (text, opts) => toasts.push({ text, opts }),
+      getLang: () => 'en',
+      reload: () => reloads++,
+      win: { addEventListener: (n, fn, o) => listeners.push({ n, fn, o }) },
+      setTimer: (fn, ms) => timers.push({ fn, ms }),
+    };
+    const origMC = globalThis.MessageChannel;
+    globalThis.MessageChannel = function () {
+      return (worker.chan = fakeChannel()());
+    };
+    try {
+      await offerUpdate(worker, deps);
+    } finally {
+      globalThis.MessageChannel = origMC;
+    }
+    assert.equal(toasts.length, 1);
+    assert.match(toasts[0].text, /^Version 5\.17\.224 is ready\./);
+    assert.equal(toasts[0].opts.duration, 0);
+    assert.equal(toasts[0].opts.actionLabel, 'Refresh');
+    toasts[0].opts.onAction();
+    assert.ok(worker.sent.includes('SKIP_WAITING'));
+    assert.equal(listeners[0].n, 'controllerchange');
+    listeners[0].fn();
+    assert.equal(reloads, 1);
+    assert.equal(timers[0].ms, 4000);
+  });
+  test('a worker that does not answer still gets the plain offer', async () => {
+    const toasts = [];
+    const origMC = globalThis.MessageChannel;
+    globalThis.MessageChannel = function () {
+      return { port1: {}, port2: {} };
+    };
+    const realSetTimeout = globalThis.setTimeout;
+    globalThis.setTimeout = (fn, ms, ...a) => realSetTimeout(fn, ms > 100 ? 5 : ms, ...a);
+    try {
+      await offerUpdate(
+        { postMessage() {} },
+        {
+          showToast: (text) => toasts.push(text),
+          getLang: () => 'en',
+          reload() {},
+          win: { addEventListener() {} },
+        }
+      );
+    } finally {
+      globalThis.MessageChannel = origMC;
+      globalThis.setTimeout = realSetTimeout;
+    }
+    assert.deepEqual(toasts, ['A new version is ready']);
+  });
+  test('triggers.js routes the offer through updatePrompt', () => {
+    assert.match(
+      read('js/app/triggers.js'),
+      /offerUpdate as offerUpdateToast[\s\S]*offerUpdateToast\(worker/
+    );
+  });
+});

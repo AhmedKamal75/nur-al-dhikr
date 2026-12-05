@@ -12,6 +12,7 @@ import { escapeHTML, pickLocale } from '../core/utils.js';
 import { APP_VERSION, VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { installRowHTML } from './installRow.js';
+import { entryForLang } from '../domain/whatsNew.js';
 
 /** A "what you can do" row — icon + plain sentence. */
 function capabilityRow(iconName, textKey, lang) {
@@ -71,6 +72,42 @@ function guideRow(row, lang) {
   </a>`;
 }
 
+/**
+ * (v5.17.224, C40) the passive "What's new" list: the last few releases,
+ * each a version, a date when the note has one, and its first sentence or
+ * two. Arabic shows the Arabic line when a note has one; otherwise the
+ * English, with ONE plain line saying so. Closed by default, never a modal.
+ */
+export function whatsNewHTML(state, lang) {
+  const wn = state.whatsNew || {};
+  let body;
+  if (Array.isArray(wn.releases) && wn.releases.length) {
+    const rows = wn.releases.map((r) => ({ r, v: entryForLang(r, lang) }));
+    const englishNote = rows.some((x) => x.v.english)
+      ? `<p class="panel__subtext about-whatsnew__note">${t('about.whatsNewEnglish', lang)}</p>`
+      : '';
+    body = `${englishNote}<ul class="about-whatsnew">${rows
+      .map(({ r, v }) => {
+        const title = v.title ? ` \u2014 <bdi dir="ltr">${escapeHTML(v.title)}</bdi>` : '';
+        const date = r.date
+          ? ` <span class="about-whatsnew__date">${escapeHTML(r.date)}</span>`
+          : '';
+        const dir = lang === 'ar' && !v.english ? 'rtl' : v.english ? 'ltr' : undefined;
+        return `<li class="about-whatsnew__item"><p class="about-whatsnew__head"><strong>${t('about.version', lang)} ${escapeHTML(r.version)}</strong>${title}${date}</p><p class="about-whatsnew__text"${dir ? ` dir="${dir}"` : ''}>${escapeHTML(v.text)}</p></li>`;
+      })
+      .join('')}</ul>`;
+  } else if (wn.failed) {
+    body = `<p class="panel__subtext">${t('about.whatsNewUnavailable', lang)}</p>`;
+  } else {
+    body = `<p class="panel__subtext">${t('about.whatsNewLoading', lang)}</p>`;
+  }
+  return `
+    <details class="panel about-disclosure" id="about-whats-new">
+      <summary class="about-disclosure__summary">${t('about.whatsNew', lang)}</summary>
+      <div class="about-disclosure__body">${body}</div>
+    </details>`;
+}
+
 export function renderAbout(state, flags = {}) {
   const lang = state.settings.language;
   const docs = Object.values(state.library.documents);
@@ -105,6 +142,8 @@ export function renderAbout(state, flags = {}) {
         ${capabilityRow('stats', 'about.capProgress', lang)}
       </ul>
     </section>
+
+    ${whatsNewHTML(state, lang)}
 
     <details class="panel about-disclosure">
       <summary class="about-disclosure__summary">${t('about.guide', lang)}</summary>

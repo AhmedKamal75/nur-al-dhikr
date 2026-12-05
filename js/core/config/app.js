@@ -12,6 +12,8 @@ export const DB_NAME = 'nurAlDhikrDB';
 export const DB_VERSION = 1;
 
 export const CATALOG_URL = 'data/catalog.json';
+/** (v5.17.224, C40) the last few release notes, generated from docs/RELEASES.md. */
+export const WHATS_NEW_URL = 'data/whats-new.json';
 
 /** (v4.4) Legal tasbih milestone pings (counts between pings). */
 export const TASBIH_MILESTONES = new Set([0, 10, 25, 33, 50, 100]);

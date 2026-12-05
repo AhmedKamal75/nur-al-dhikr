@@ -150,6 +150,9 @@ export function initialState() {
     // app-authored one-line AR+EN senses): { entries: { [root]: {ar,en} } }.
     // Fetched once on first word-study open; ephemeral like wordDict.
     rootsMeaning: { index: null, failed: false },
+    // (v5.17.224, C40) last few release notes (data/whats-new.json); ephemeral,
+    // fetched when About opens. releases: null until loaded.
+    whatsNew: { releases: null, failed: false },
     // (v5.2.75, UP-01) per-word bookmarks: { "surah:ayah:i": true }.
     // Persisted + restore-sanitized like ayah bookmarks.
     wordBookmarks: {},

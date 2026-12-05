@@ -168,6 +168,8 @@ export const actions = {
   // (v5.2.75, UP-01) lemma-dict readiness + per-word bookmarks.
   setWordDict: (index) => ({ type: 'WORD_STUDY_DICT_READY', index }),
   // (v5.6.0) root-meaning readiness (ephemeral, same tier as wordDict).
+  // (v5.17.224, C40) the bundled release notes for About (ephemeral).
+  setWhatsNew: (releases) => ({ type: 'WHATS_NEW_READY', releases }),
   setRootsMeaning: (index) => ({ type: 'ROOTS_MEANING_READY', index }),
   toggleWordBookmark: (key) => ({ type: 'WORD_BOOKMARK_TOGGLE', key }),
   removeWordBookmark: (key) => ({ type: 'WORD_BOOKMARK_REMOVE', key }),
