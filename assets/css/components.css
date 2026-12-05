@@ -3349,6 +3349,12 @@ a.view-sheet__row {
   color: inherit;
   border-radius: 2px;
 }
+.palette__status {
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+  margin: var(--space-2, 8px) var(--space-3, 12px) 0;
+  min-height: 1.2em;
+}
 .palette__hint {
   font-size: var(--fs-caption);
   color: var(--color-text-muted);

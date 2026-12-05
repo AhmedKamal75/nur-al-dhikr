@@ -8,7 +8,12 @@
  * data (no store reads here); the app layer (app/palette.js) wires the
  * overlay, shortcut, and live updates.
  */
-import { escapeHTML, normalizeSearch, highlightMatch } from '../core/utils.js';
+import {
+  escapeHTML,
+  normalizeSearch,
+  highlightMatch,
+  toEasternArabicNumerals,
+} from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
 import { icon } from '../core/icons.js';
@@ -399,6 +404,41 @@ export function paletteGroupsHTML(groups, terms, lang, activeIdx = 0) {
     .join('');
 }
 
+/**
+ * (v5.17.222, C39) the ONE status line for a settled search: the overall
+ * count (summed from the groups' own totals, no second search), or, when
+ * nothing matched, what was actually searched. '' for a blank query.
+ * `scope` says which indexes were ready, so the line never claims a source
+ * that was not searched.
+ */
+export function paletteCountPhrase(n, lang) {
+  if (lang === 'ar') {
+    if (n === 1) return t('palette.countOne', lang);
+    if (n === 2) return t('palette.countTwo', lang);
+    const num = toEasternArabicNumerals(n);
+    return n >= 3 && n <= 10
+      ? t('palette.countFew', lang, { n: num })
+      : t('palette.countMany', lang, { n: num });
+  }
+  return n === 1 ? t('palette.countOne', lang) : t('palette.countMany', lang, { n });
+}
+
+export function paletteStatusText(groups, query, lang, scope = {}) {
+  if (!String(query || '').trim()) return '';
+  const total = groups.reduce((n, g) => n + (g.total ?? g.rows.length), 0);
+  if (total > 0) return paletteCountPhrase(total, lang);
+  const names = [];
+  if (scope.quran) names.push(t('palette.scopeQuran', lang));
+  if (scope.tafsir) names.push(t('palette.scopeTafsir', lang));
+  names.push(t('palette.scopeAzkar', lang), t('palette.scopeHadith', lang));
+  names.push(t('palette.scopeNotes', lang));
+  const last = names.pop();
+  const list = names.length
+    ? names.join(t('palette.listJoin', lang)) + t('palette.listLast', lang) + last
+    : last;
+  return `${t('palette.noResults', lang)} ${t('palette.searched', lang, { scope: list })}`;
+}
+
 /** Count selectable rows (for keyboard wrap-around). */
 export function paletteRowCount(groups) {
   return groups.reduce((n, g) => n + g.rows.length + (g.total > g.rows.length ? 1 : 0), 0);
@@ -412,6 +452,7 @@ export function paletteShellHTML(lang) {
     <input type="search" class="palette__input" id="palette-input"
       placeholder="${escapeHTML(t('search.placeholder', lang))}" aria-label="${escapeHTML(t('search.placeholder', lang))}"
       autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-results" aria-activedescendant="" />
+    <p class="palette__status" id="palette-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="palette__results" id="palette-results" role="listbox" aria-label="${escapeHTML(t('nav.search', lang))}"></div>
     <p class="palette__hint">${escapeHTML(t('palette.hint', lang))}</p>
   </div>`;

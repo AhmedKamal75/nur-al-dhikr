@@ -1,3 +1,7 @@
+# v5.17.222 - Search palette tells you the result count
+
+- The search palette now says how many results the search found, once the results settle (for example "18 results"), and a screen reader announces that line politely instead of on every keystroke. When nothing matches, it names what was searched: Qur'an text and tafsir when they are loaded, adhkar and duas, hadith books, and your own notes and journal. The results, their order and your saved data are unchanged.
+
 # v5.17.221 - Download one hadith book for offline
 
 - Any hadith book can now be downloaded for offline use on its own, from its tile in Ahadeeth or from the book's page. The button tells you how many hadith are in the book, not a size, and shows progress with a Stop button. Only that book gets the Offline badge, the whole-library download works as before, and the downloaded text is exactly what the app already loads, with nothing changed or uploaded.
