@@ -1724,6 +1724,7 @@ export const ar = {
   'hadith.unknownBook': 'لا يوجد كتاب بهذا المعرف في المكتبة — تحقق من الرابط.',
   'hadith.unknownNumber': 'لا يوجد حديث برقم {n} في هذا الكتاب — تحقق من الرابط.',
   'hadith.backToLibrary': 'عودة إلى المكتبة',
+  'hadith.downloadBook': 'تحميل للاستخدام دون اتصال · {n} حديث',
   'hadith.offlineReady': 'يعمل دون اتصال',
   'hadith.onDemand': 'يُحمَّل عند أول فتح ثم يعمل دون اتصال',
   'hadith.bookCount': '{n} حديث · {c} باباً',

@@ -14,7 +14,7 @@ import {
   clearStudyData,
   maybeAutoDownloadEssentials,
 } from '../offlineJobs.js';
-import { OFFLINE_GROUP_IDS } from '../../domain/offline.js';
+import { OFFLINE_GROUP_IDS, hadithBookJob } from '../../domain/offline.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
 
 export const clickHandlers = {
@@ -25,6 +25,13 @@ export const clickHandlers = {
   'offline-download-group': (ds) => {
     const id = String(ds.group || '');
     if (OFFLINE_GROUP_IDS.includes(id)) runOfflineBatch([id]);
+  },
+
+  // (v5.17.221, C38) one hadith book through the same runner. The id must
+  // be in the loaded catalog; anything else starts nothing.
+  'offline-download-book': (ds) => {
+    const job = hadithBookJob(store.getState().hadith?.index?.books, String(ds.bookId || ''));
+    if (job) void runOfflineBatch([job]);
   },
 
   'offline-stop': () => {

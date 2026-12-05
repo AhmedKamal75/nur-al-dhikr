@@ -1,3 +1,7 @@
+# v5.17.221 - Download one hadith book for offline
+
+- Any hadith book can now be downloaded for offline use on its own, from its tile in Ahadeeth or from the book's page. The button tells you how many hadith are in the book, not a size, and shows progress with a Stop button. Only that book gets the Offline badge, the whole-library download works as before, and the downloaded text is exactly what the app already loads, with nothing changed or uploaded.
+
 # v5.17.220 - Pick up listening where you stopped
 
 - When you listen verse by verse and then pause, switch apps or close the page, the app remembers the surah and ayah. For a week afterwards, the Continue where you left off panel on Home has a "Continue listening" row; tapping it starts the recitation from that ayah. Nothing ever plays on its own, the place is kept only on your device, and it travels with your backup like your other saved places.
