@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { paletteCountPhrase, paletteShellHTML, paletteStatusText } from '../js/views/palette.js';
 import { updatePalette, announceStatus } from '../js/app/palette.js';
 import { store, actions } from '../js/core/state.js';
+import { setQuranIndexReady } from '../js/domain/quranSearch.js';
 
 const G = (total, shown = total) => ({
   key: 'k',
@@ -31,7 +32,9 @@ describe('palette status text', () => {
     const p = (n) => paletteCountPhrase(n, 'ar');
     assert.equal(p(1), 'نتيجة واحدة');
     assert.equal(p(2), 'نتيجتان');
+    assert.equal(p(3), '٣ نتائج');
     assert.equal(p(5), '٥ نتائج');
+    assert.equal(p(10), '١٠ نتائج');
     assert.equal(p(11), '١١ نتيجة');
     assert.equal(p(125), '١٢٥ نتيجة');
   });
@@ -133,6 +136,31 @@ describe('real updatePalette announces once per settled query', () => {
     query = '';
     updatePalette();
     assert.equal(els['palette-status'].textContent, '');
+  });
+
+  test('Qur’an text is named only when its index is ready (real updatePalette)', () => {
+    query = 'zzqxjv';
+    updatePalette();
+    assert.doesNotMatch(els['palette-status'].textContent, /Qur’an text/);
+    setQuranIndexReady(true);
+    try {
+      els['palette-status']._t = '';
+      updatePalette();
+      assert.match(
+        els['palette-status'].textContent,
+        /^No results\. Searched Qur’an text, adhkar and duas, hadith books and your notes and journal\.$/
+      );
+    } finally {
+      setQuranIndexReady(false);
+    }
+  });
+
+  test('the reader language reaches the status line (Arabic, real updatePalette)', () => {
+    store.dispatch(actions.updateSettings({ language: 'ar' }));
+    query = 'zzqxjv';
+    updatePalette();
+    assert.match(els['palette-status'].textContent, /^لا توجد نتائج\. تم البحث في /);
+    assert.doesNotMatch(els['palette-status'].textContent, /No results/);
   });
 
   test('missing status node is harmless', () => {

@@ -1,3 +1,7 @@
+## v5.17.223 - Extra checks for the palette result count
+
+- Nothing changes on screen. The search palette's result count line now has extra automatic checks: the Arabic number forms for 3 to 10 results, the Qur'an text being named only when it is searched, and the line following your chosen language.
+
 ## v5.17.222 - Search palette tells you the result count
 
 - The search palette now says how many results the search found, once the results settle (for example "18 results"), and a screen reader announces that line politely instead of on every keystroke. When nothing matches, it names what was searched: Qur'an text and tafsir when they are loaded, adhkar and duas, hadith books, and your own notes and journal. The results, their order and your saved data are unchanged.
