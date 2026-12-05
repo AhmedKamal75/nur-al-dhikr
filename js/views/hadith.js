@@ -22,16 +22,57 @@ import { hadithIndexStats, searchHadith } from '../domain/hadithSearch.js';
 import { contentPrefsOf } from '../services/contentPrefs.js';
 import { skeletonHadithCard } from '../ui/skeleton.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { hadithBookOfflineState, hadithBookRowKey } from '../domain/offline.js';
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */
 
-function offlineBadge(book, lang) {
-  if (book.bundled) {
+function offlineBadge(book, lang, state = null) {
+  // (v5.17.221, C38) a book downloaded on its own shows the same badge, for
+  // that book only; the group row also counts when the whole group finished.
+  const own = state && hadithBookOfflineState(state.settings?.offline, book.id) === 'done';
+  if (book.bundled || own) {
     return `<span class="hadith-tile__badge">${icon('download', { size: 12 })} ${t('hadith.offlineReady', lang)}</span>`;
   }
   return `<span class="hadith-tile__badge hadith-tile__badge--ondemand">${t('hadith.onDemand', lang)}</span>`;
+}
+
+/**
+ * (v5.17.221, C38) the one-book offline control: a download button (the
+ * record count, never an invented size), or the running job's progress and
+ * Stop, same shape as the Offline screen. Nothing for a book that is
+ * already offline (the badge says so).
+ */
+function bookDownloadHTML(state, lang, book) {
+  if (!book || book.bundled) return '';
+  if (hadithBookOfflineState(state.settings?.offline, book.id) === 'done') return '';
+  const key = hadithBookRowKey(book.id);
+  const jobs = state.offlineJobs || {};
+  const running = jobs.running === true;
+  if (running && jobs.group === key) {
+    const pct = jobs.total > 0 ? Math.min(100, Math.round((jobs.done / jobs.total) * 100)) : 0;
+    return `
+    <div class="hadith-offline" data-hadith-offline="${escapeHTML(book.id)}">
+      <div class="progress-bar" role="progressbar" aria-label="${escapeHTML(t('offline.downloading', lang))}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm" data-action="offline-stop">${icon('stop', { size: 14 })} ${escapeHTML(t('offline.stop', lang))}</button>
+    </div>`;
+  }
+  return `
+    <div class="hadith-offline" data-hadith-offline="${escapeHTML(book.id)}">
+      <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-book" data-book-id="${escapeHTML(book.id)}" ${running ? 'disabled' : ''}>${icon('download', { size: 14 })} ${escapeHTML(t('hadith.downloadBook', lang, { n: book.count }))}</button>
+    </div>`;
+}
+
+/** The book page line: the offline badge when offline, else the control. */
+function offlineBookLine(state, lang, book) {
+  if (book.bundled) return '';
+  const done = hadithBookOfflineState(state.settings?.offline, book.id) === 'done';
+  return done
+    ? `<p class="hadith-offline hadith-offline--done">${offlineBadge(book, lang, state)}</p>`
+    : bookDownloadHTML(state, lang, book);
 }
 
 /* ------------------------------------------------------------------ */
@@ -230,7 +271,7 @@ function renderBookGrid(state, lang) {
         <a class="hadith-tile" data-roving-item href="${buildHash(VIEWS.HADITH, { id: book.id })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-id="${escapeHTML(book.id)}">
           <div class="hadith-tile__head">
             <span class="hadith-tile__icon">${icon('mosque', { size: 20 })}</span>
-            ${offlineBadge(book, lang)}
+            ${offlineBadge(book, lang, state)}
           </div>
           <span class="hadith-tile__name" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${escapeHTML(pickLocale(book.name, lang))}</span>
           ${book.standing === 'sahih' ? `<span class="chip chip--grade chip--grade-sahih">${t('hadith.standingSahih', lang)}</span>` : ''}
@@ -245,6 +286,7 @@ function renderBookGrid(state, lang) {
             }
           )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}</span>
         </a>
+        ${bookDownloadHTML(state, lang, book)}
         ${manageRow}
         </div>`;
         })
@@ -364,6 +406,7 @@ function renderBookReader(state, lang) {
         ${bookMeta?.standing === 'sahih' ? `<span class="chip chip--grade chip--grade-sahih">${t('hadith.standingSahih', lang)}</span>` : ''}
         ${viewMenuButton('hadith-book', lang, { labelKey: 'viewMenu.hadithBook' })}
       </div>
+      ${bookMeta ? offlineBookLine(state, lang, bookMeta) : ''}
     </header>`;
 
   if (!doc) {

@@ -549,6 +549,9 @@ function sanitizeHiddenQuick(raw) {
 /** Offline-library group ids (mirrors domain/offline.js GROUPS — kept
  *  literal here so core/config never imports app/domain layers). */
 const OFFLINE_GROUP_IDS = new Set(['quran', 'translations', 'mushaf', 'hadith', 'tafsir', 'words']);
+/** (v5.17.221, C38) one-hadith-book rows `hadith:<id>`: same { done, total, at }
+ *  row as a group (mirrors HADITH_BOOK_ROW_RE in domain/offline.js). */
+const HADITH_BOOK_ROW_RE = /^hadith:[a-z0-9-]{1,40}$/;
 /** (v5.17.31) Install-prompt deferral memory { at, count }: mirror of
  *  sanitizeInstallDeferral in domain/install.js — kept inline so config
  *  never imports domain (layer rule). `at` is the last "not now" stamp
@@ -571,7 +574,7 @@ function sanitizeOfflineStatus(raw) {
   const out = {};
   if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
     for (const [k, v] of Object.entries(raw)) {
-      if (!OFFLINE_GROUP_IDS.has(k) || !isSafeKey(k)) continue;
+      if (!(OFFLINE_GROUP_IDS.has(k) || HADITH_BOOK_ROW_RE.test(k)) || !isSafeKey(k)) continue;
       if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
       const done = Math.max(0, Math.min(100000, Math.floor(Number(v.done) || 0)));
       const total = Math.max(0, Math.min(100000, Math.floor(Number(v.total) || 0)));

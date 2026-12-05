@@ -69,6 +69,54 @@ export function wordsUrls() {
   ];
 }
 
+/**
+ * (v5.17.221, C38) one hadith book as its own offline job. Its completion
+ * row lives in settings.offline under `hadith:<bookId>`, the same
+ * { done, total, at } row every group uses, so no new storage shape. The
+ * `hadith` GROUP row is never touched by a single-book job, so one book
+ * can neither complete nor fail the group.
+ */
+export const HADITH_BOOK_ROW_RE = /^hadith:[a-z0-9-]{1,40}$/;
+
+export function hadithBookRowKey(bookId) {
+  return typeof bookId === 'string' && ID_RE.test(bookId) ? `hadith:${bookId}` : null;
+}
+
+/** A settings.offline key is a group id or a single-hadith-book row. */
+export function isOfflineRowKey(key) {
+  return (
+    typeof key === 'string' && (OFFLINE_GROUP_IDS.includes(key) || HADITH_BOOK_ROW_RE.test(key))
+  );
+}
+
+/**
+ * The job for ONE book, or null when the id is not in the catalog. The URL
+ * is exactly the one the group job and the reader fetch (HADITH_BOOK_URL),
+ * so the cached bytes are what the network serves, untouched.
+ */
+export function hadithBookJob(books, bookId) {
+  const key = hadithBookRowKey(bookId);
+  if (!key || !Array.isArray(books) || !books.some((b) => b?.id === bookId)) return null;
+  return { key, urls: [HADITH_BOOK_URL(bookId)] };
+}
+
+/**
+ * 'done' | 'partial' | 'none' for one book: its own row, or the whole
+ * hadith group row when that finished. Strict done === total, like groups.
+ */
+export function hadithBookOfflineState(offline, bookId) {
+  const complete = (row) => {
+    const total = Number(row?.total);
+    const done = Number(row?.done);
+    return Number.isFinite(total) && total > 0 && done === total;
+  };
+  const key = hadithBookRowKey(bookId);
+  if (complete(offline?.hadith)) return 'done';
+  const row = key ? offline?.[key] : null;
+  if (complete(row)) return 'done';
+  return row && Number(row.total) > 0 ? 'partial' : 'none';
+}
+
 /** Index-first groups: book/edition ids come from their catalogs. */
 export async function hadithUrls(fetchJSON) {
   const index = await fetchJSON(HADITH_INDEX_URL);

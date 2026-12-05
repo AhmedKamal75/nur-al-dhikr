@@ -19,6 +19,7 @@ import { rt } from './rt.js';
 import { audioCacheUsage } from '../services/audioStore.js';
 import {
   OFFLINE_GROUPS,
+  HADITH_BOOK_ROW_RE,
   quranUrls,
   translationUrls,
   mushafUrls,
@@ -231,6 +232,12 @@ export async function ensureOfflineQuota() {
   }
 }
 
+/**
+ * Run the batch for group ids (strings) and/or one custom job
+ * `{ key, urls }` (C38: a single hadith book). A custom job fetches exactly
+ * its URL list through the same fetchJSON pool and records its completion
+ * under its own row key only; it never writes a group row.
+ */
 export async function runOfflineBatch(groupIds) {
   const lang = store.getState().settings.language;
   if (store.getState().offlineJobs?.running) return;
@@ -245,7 +252,17 @@ export async function runOfflineBatch(groupIds) {
     return;
   }
   const ids = OFFLINE_GROUPS.map((g) => g.id).filter((id) => groupIds.includes(id));
-  if (!ids.length) return;
+  const customJobs = groupIds.filter(
+    (j) =>
+      j &&
+      typeof j === 'object' &&
+      typeof j.key === 'string' &&
+      HADITH_BOOK_ROW_RE.test(j.key) && // never a group row key
+      Array.isArray(j.urls) &&
+      j.urls.length > 0 &&
+      j.urls.every((u) => typeof u === 'string')
+  );
+  if (!ids.length && !customJobs.length) return;
   const room = await checkOfflineRoom(ids, lang);
   if (!room.ok) return;
 
@@ -253,7 +270,7 @@ export async function runOfflineBatch(groupIds) {
   const build = builders();
   // Index-first groups resolve their URL lists up front (one catalog
   // fetch each); a failed index fails just that group, not the batch.
-  const lists = [];
+  const lists = customJobs.map((j) => ({ id: j.key, urls: [...j.urls] }));
   for (const id of ids) {
     try {
       lists.push({ id, urls: await build[id]() });

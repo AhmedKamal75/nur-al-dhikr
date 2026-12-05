@@ -1812,6 +1812,7 @@ export const en = {
   'hadith.unknownNumber': 'No hadith #{n} in this book — check the link.',
   'hadith.backToLibrary': 'Back to the library',
   'hadith.offlineReady': 'Offline',
+  'hadith.downloadBook': 'Download for offline · {n} hadith',
   'hadith.onDemand': 'Loads on first open, then offline',
   'hadith.bookCount': '{n} hadith · {c} chapters',
   'hadith.bookCountOne': '{n} hadith · {c} chapter',

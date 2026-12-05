@@ -2882,6 +2882,24 @@ body.has-player .tasbih-meaning {
   color: var(--cat-ocean-text);
 }
 
+/* (v5.17.221, C38) one-book offline control: a quiet row under the tile or
+   book title, inset like the tile's own padding. */
+.hadith-offline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  margin: var(--space-2, 8px) var(--space-3, 12px) var(--space-3, 12px);
+}
+.hadith-offline .progress-bar {
+  flex: 1;
+}
+.hadith-offline--done {
+  margin-block: var(--space-2, 8px) 0;
+}
+.view-header > .hadith-offline {
+  margin-inline: 0;
+}
+
 .hadith-list {
   display: flex;
   flex-direction: column;
