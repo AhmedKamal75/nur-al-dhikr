@@ -13,6 +13,7 @@ import {
   buildPaletteGroups,
   paletteGroupsHTML,
   paletteRowCount,
+  paletteStatusText,
   paletteShellHTML,
   searchLibrary,
   searchQuran,
@@ -139,6 +140,23 @@ export function updatePalette(preserveActive = false) {
   activeIdx = preserveActive === true ? Math.min(activeIdx, Math.max(0, rowTotal - 1)) : 0;
   box.innerHTML = paletteGroupsHTML(groups, terms, state.settings.language, activeIdx);
   paintActive();
+  announceStatus(groups, query, state.settings.language);
+}
+
+/**
+ * (v5.17.222, C39) one polite status line per settled query. Nothing is
+ * written while a debounced search is pending (aria-busy), and identical text
+ * is never rewritten, so a screen reader hears each outcome once.
+ */
+export function announceStatus(groups, query, lang) {
+  const status = document.getElementById('palette-status');
+  const box = document.getElementById('palette-results');
+  if (!status || box?.hasAttribute('aria-busy')) return;
+  const text = paletteStatusText(groups, query, lang, {
+    quran: isQuranSearchReady(),
+    tafsir: isTafsirSearchReady(),
+  });
+  if (status.textContent !== text) status.textContent = text;
 }
 
 function paintActive() {
