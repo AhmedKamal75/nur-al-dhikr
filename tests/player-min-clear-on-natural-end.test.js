@@ -36,7 +36,12 @@ describe('the three no-gesture end paths clear the minimized flag', () => {
     // session first, which notifies (null, null) synchronously, and only
     // a microtask can see the replacement session already exists.
     const boot = read('js/app/boot.js');
-    assert.match(boot, /wireSurahPlaybackMirror\(/, 'boot wires the extracted mirror');
+    assert.match(boot, /wireAudioMirrors\(/, 'boot installs the audio mirrors');
+    assert.match(
+      read('js/app/audioMirrors.js'),
+      /wireSurahPlaybackMirror\(/,
+      'which wires the extracted mirror'
+    );
     const src = read('js/app/surahPlaybackMirror.js');
     assert.match(src, /if \(ayah == null\)/, 'session-over branch found');
     assert.match(src, /queueMicrotask/, 'the clear is deferred past replacement');

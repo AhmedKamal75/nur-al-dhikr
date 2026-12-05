@@ -12,8 +12,8 @@ import { initialState } from '../js/core/state/initial.js';
 import { actions } from '../js/core/state/actions.js';
 import * as surahPlayback from '../js/services/surahPlayback.js';
 import { configureDriver } from '../js/services/recitation.js';
-import { wireSurahPlaybackMirror } from '../js/app/surahPlaybackMirror.js';
-import { wireListeningStamp, STAMP_THROTTLE_MS } from '../js/app/listeningStamp.js';
+import { wireAudioMirrors } from '../js/app/audioMirrors.js';
+import { STAMP_THROTTLE_MS } from '../js/app/listeningStamp.js';
 import {
   sanitizeListening,
   readListeningPosition,
@@ -75,21 +75,8 @@ function wire() {
   const doc = Object.assign(new EventTarget(), { visibilityState: 'visible' });
   const win = new EventTarget();
   let clock = NOW;
-  const stamp = wireListeningStamp({
-    surahPlayback,
-    store,
-    actions,
-    doc,
-    win,
-    now: () => clock,
-  });
-  wireSurahPlaybackMirror({
-    surahPlayback,
-    store,
-    actions,
-    ...noops,
-    afterChange: stamp.ayahChanged,
-  });
+  // the SAME helper boot calls, so a dropped hook fails here
+  wireAudioMirrors({ surahPlayback, store, actions, ...noops, doc, win, now: () => clock });
   return {
     driver,
     store,
@@ -129,6 +116,18 @@ describe('the record is validated and recent', () => {
     assert.equal(readListeningPosition(stale, NOW), null, 'stale hidden');
     const future = { lastPosition: { listening: rec({ updatedAt: NOW + 3_600_000 }) } };
     assert.equal(readListeningPosition(future, NOW), null, 'future-dated hidden');
+  });
+
+  test('the seven-day boundary, in literal numbers', () => {
+    const MIN = 60 * 1000;
+    const week = 7 * 24 * 60 * MIN; // 604,800,000 ms
+    assert.equal(LISTENING_RECENT_MS, 604_800_000);
+    const at = (age) => ({ lastPosition: { listening: rec({ updatedAt: NOW - age }) } });
+    assert.ok(readListeningPosition(at(week - MIN), NOW), '7 days minus a minute shows');
+    assert.equal(readListeningPosition(at(week + MIN), NOW), null, '7 days plus a minute hides');
+    assert.equal(readListeningPosition(at(70 * 24 * 60 * MIN), NOW), null, '70 days hides');
+    assert.ok(readListeningPosition(at(-4 * MIN), NOW), '4 minutes of clock skew shows');
+    assert.equal(readListeningPosition(at(-6 * MIN), NOW), null, '6 minutes in the future hides');
   });
 
   test('invalid shapes are hidden', () => {
@@ -268,6 +267,15 @@ describe('stamping through the real wiring', () => {
     const s = reduce(store.getState(), actions.setListeningPosition(rec()));
     resumePanelHTML(s, { now: NOW });
     assert.equal(driver.played.length, 0);
+  });
+});
+
+describe('boot installs the wiring', () => {
+  test('boot calls the shared helper (the one the tests above drive)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const boot = readFileSync(new URL('../js/app/boot.js', import.meta.url), 'utf8');
+    assert.match(boot, /wireAudioMirrors\(\{ surahPlayback, store, actions,/);
+    assert.doesNotMatch(boot, /wireSurahPlaybackMirror\(/, 'no second, hook-less wiring');
   });
 });
 

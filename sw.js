@@ -87,6 +87,7 @@ const APP_SHELL = [
   'js/app/palette.js',
   'js/app/paletteTyping.js',
   'js/app/listeningStamp.js',
+  'js/app/audioMirrors.js',
   'js/app/practice.js',
   'js/app/quizDeck.js',
   'js/app/quranData.js',
