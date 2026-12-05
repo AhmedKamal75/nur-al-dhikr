@@ -114,28 +114,41 @@ for (const lang of ['en', 'ar']) {
     for (const query of lang === 'en' ? ['Abdul', 'Abdul Ahmad'] : ['عبد', 'عبد أحمد']) {
       await input.fill(query);
       await expect(custom.locator('mark').first()).toBeVisible();
+      // The search re-renders ~150ms after the keystroke (debounce). Marks from
+      // the PREVIOUS query are already on screen, so "a mark is visible" is
+      // true before the new render lands; measuring then reads the stale row,
+      // and a re-render between resolving the row and measuring it detaches it
+      // (zero client rects: lines 0). Wait until the last mark is the last word
+      // of THIS query, which only the new render produces.
+      await expect(custom.locator('mark').last()).toHaveText(query.split(' ').pop());
       await expect(custom.locator('.reciter-row__name')).toBeVisible();
       await expect
         .poll(async () =>
           custom.locator('.reciter-row__name').evaluate((el) => el.getBoundingClientRect().width)
         )
         .toBeGreaterThan(0);
-      const m = await custom.locator('.reciter-row__name').evaluate((el) => {
-        const tops = new Set();
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node = walker.nextNode())) {
-          const r = document.createRange();
-          r.selectNodeContents(node);
-          for (const box of r.getClientRects()) if (box.width) tops.add(Math.round(box.top));
-        }
-        return {
-          lines: tops.size,
-          marks: el.querySelectorAll('mark').length,
-          bottom: el.getBoundingClientRect().bottom,
-          badgeTop: el.nextElementSibling.getBoundingClientRect().top,
-        };
-      });
+      const measure = () =>
+        custom.locator('.reciter-row__name').evaluate((el) => {
+          const tops = new Set();
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const r = document.createRange();
+            r.selectNodeContents(node);
+            for (const box of r.getClientRects()) if (box.width) tops.add(Math.round(box.top));
+          }
+          return {
+            lines: tops.size,
+            marks: el.querySelectorAll('mark').length,
+            bottom: el.getBoundingClientRect().bottom,
+            badgeTop: el.nextElementSibling.getBoundingClientRect().top,
+          };
+        });
+      // Only a connected, laid-out row is a measurement; anything else is a
+      // row caught mid-replace and is measured again. A real layout break
+      // (lines 2, badge overlap) is connected and laid out, so it still fails.
+      await expect.poll(async () => (await measure()).lines > 0).toBe(true);
+      const m = await measure();
       expect(m.marks).toBeGreaterThanOrEqual(2);
       expect(m.lines).toBe(1);
       expect(m.badgeTop).toBeGreaterThanOrEqual(m.bottom - 1);
