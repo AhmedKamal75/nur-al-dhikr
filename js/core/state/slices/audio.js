@@ -9,6 +9,7 @@
  */
 
 import { isSafeKey } from '../../utils.js';
+import { sanitizeListening } from '../../../domain/lastPosition.js';
 
 export function reduceAudio(state, action) {
   switch (action.type) {
@@ -209,6 +210,25 @@ export function reduceAudio(state, action) {
           ? action.patch
           : {};
       return { ...state, surahPlayback: { ...state.surahPlayback, ...patch } };
+    }
+
+    // (v5.17.220, C37) the listening stamp: one bounded record in the existing
+    // lastPosition slice, validated here so a hostile caller can never store a
+    // malformed place. An unchanged record is a no-op (no persist, no render).
+    case 'LISTENING_POSITION_SET': {
+      const next = sanitizeListening(action.record);
+      if (!next) return state;
+      const prev = state.lastPosition?.listening;
+      if (
+        prev &&
+        prev.surah === next.surah &&
+        prev.from === next.from &&
+        prev.ayah === next.ayah &&
+        prev.positionSec === next.positionSec
+      ) {
+        return state;
+      }
+      return { ...state, lastPosition: { ...(state.lastPosition || {}), listening: next } };
     }
 
     default:

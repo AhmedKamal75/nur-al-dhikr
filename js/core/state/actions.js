@@ -237,6 +237,8 @@ export const actions = {
   // (v5.2.75, UP-11) reorder one range up/down inside its queue.
   movePlaylistItem: (id, index, dir) => ({ type: 'PLAYLIST_MOVE_ITEM', id, index, dir }),
   setSurahPlayback: (patch) => ({ type: 'SURAH_PLAYBACK_SET', patch }),
+  // (v5.17.220, C37) where verse-by-verse listening stopped; validated in the slice.
+  setListeningPosition: (record) => ({ type: 'LISTENING_POSITION_SET', record }),
   // Hifz (memorization, v3.17)
   hifzSessionStart: ({ surah, level }) => ({ type: 'HIFZ_SESSION_START', surah, level }),
   hifzSessionEnd: () => ({ type: 'HIFZ_SESSION_END' }),

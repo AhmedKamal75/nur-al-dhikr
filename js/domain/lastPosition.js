@@ -53,6 +53,7 @@ export function defaultLastPosition() {
     hadith: null,
     tajweedLesson: null,
     tajweedRule: null,
+    listening: null,
   };
 }
 
@@ -97,6 +98,48 @@ function sanitizeTajweedRule(raw) {
   return { ruleId: raw.ruleId, ts: asTs(raw.ts) };
 }
 
+/** (v5.17.220, C37) a listening record is "recent" for a week; older reads as absent. */
+export const LISTENING_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
+const LISTENING_FUTURE_SKEW_MS = 5 * 60 * 1000;
+const MAX_AYAH = 286;
+const MAX_POSITION_SEC = 3600;
+
+/**
+ * (v5.17.220, C37) where verse-by-verse listening stopped:
+ * { surah 1..114, from 1..ayah, ayah 1..286, positionSec 0..3600, updatedAt }.
+ * Local-only, validated on every read and at restore. Anything malformed is
+ * null (honest absence), never a guess. Numbers only, no strings from a
+ * backup ever reach markup.
+ */
+export function sanitizeListening(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const whole = (v, lo, hi) => {
+    if (typeof v !== 'number' && typeof v !== 'string') return null;
+    if (typeof v === 'string' && !/^\d{1,6}$/.test(v)) return null;
+    const n = Number(v);
+    return Number.isInteger(n) && n >= lo && n <= hi ? n : null;
+  };
+  const surah = whole(raw.surah, 1, 114);
+  const ayah = whole(raw.ayah, 1, MAX_AYAH);
+  const from = whole(raw.from ?? 1, 1, MAX_AYAH);
+  if (surah == null || ayah == null || from == null || from > ayah) return null;
+  const pos = Number(raw.positionSec);
+  const positionSec =
+    Number.isFinite(pos) && pos >= 0 ? Math.min(MAX_POSITION_SEC, Math.floor(pos)) : 0;
+  const updatedAt = asTs(raw.updatedAt);
+  if (!updatedAt) return null;
+  return { surah, from, ayah, positionSec, updatedAt };
+}
+
+/** The listening record only while it is valid AND recent; otherwise null. */
+export function readListeningPosition(state, now = Date.now()) {
+  const rec = sanitizeListening(state?.lastPosition?.listening);
+  if (!rec) return null;
+  const age = now - rec.updatedAt;
+  if (age > LISTENING_RECENT_MS || age < -LISTENING_FUTURE_SKEW_MS) return null;
+  return rec;
+}
+
 /**
  * Restore-time twin of the slice validators: a crafted backup can only
  * smuggle well-shaped ids, never markup, never a prototype key. Hostile
@@ -111,6 +154,7 @@ export function sanitizeLastPosition(raw) {
     hadith: sanitizeHadith(raw.hadith),
     tajweedLesson: sanitizeTajweedLesson(raw.tajweedLesson),
     tajweedRule: sanitizeTajweedRule(raw.tajweedRule),
+    listening: sanitizeListening(raw.listening),
   };
 }
 

@@ -49,6 +49,7 @@ import {
   driverPause,
   driverResume,
   driverHasEnded,
+  driverPositionSec,
   driverPreload,
   onPreloadSample,
   lastPlaySwapped,
@@ -776,6 +777,11 @@ function failSession() {
   // mirror (ayah === from) when deciding what to do.
   errorCb?.(surah, ayah);
   stop();
+}
+
+/** (v5.17.220, C37) playhead inside the current ayah's file, in seconds. */
+export function positionSec() {
+  return session && session.active ? driverPositionSec() : 0;
 }
 
 export function isActive() {

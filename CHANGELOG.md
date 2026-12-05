@@ -1,3 +1,7 @@
+# v5.17.220 - Pick up listening where you stopped
+
+- When you listen verse by verse and then pause, switch apps or close the page, the app remembers the surah and ayah. For a week afterwards, the Continue where you left off panel on Home has a "Continue listening" row; tapping it starts the recitation from that ayah. Nothing ever plays on its own, the place is kept only on your device, and it travels with your backup like your other saved places.
+
 # v5.17.219 - Smoother typing in search
 
 - On slower phones the search palette no longer stutters while you type. Each letter appears at once and the results catch up a moment later; pressing Enter shows the latest results straight away, and Arabic keyboards are not delayed. The results and their order are the same as before.

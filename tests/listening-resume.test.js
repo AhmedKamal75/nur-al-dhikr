@@ -1,0 +1,350 @@
+/**
+ * C37 (v5.17.220): "Continue listening" — listening picks up where you stopped.
+ *
+ * Drives the REAL engine (fake audio driver), the REAL boot wiring
+ * (app/surahPlaybackMirror.js + app/listeningStamp.js), the REAL reducer and
+ * the REAL Home panel renderer. No re-typed copies.
+ */
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { reduce } from '../js/core/state/reducer.js';
+import { initialState } from '../js/core/state/initial.js';
+import { actions } from '../js/core/state/actions.js';
+import * as surahPlayback from '../js/services/surahPlayback.js';
+import { configureDriver } from '../js/services/recitation.js';
+import { wireAudioMirrors } from '../js/app/audioMirrors.js';
+import { STAMP_THROTTLE_MS } from '../js/app/listeningStamp.js';
+import {
+  sanitizeListening,
+  readListeningPosition,
+  sanitizeLastPosition,
+  defaultLastPosition,
+  LISTENING_RECENT_MS,
+} from '../js/domain/lastPosition.js';
+import { resumePanelHTML } from '../js/views/home.js';
+
+const SURAHS = [
+  { number: 1, ayahCount: 7 },
+  { number: 2, ayahCount: 286 },
+];
+const NOW = 1_800_000_000_000;
+
+function makeDriver() {
+  const d = { played: [], endedCb: null, currentTime: 0 };
+  d.play = (url, key) => d.played.push({ url, key });
+  d.setRate = () => {};
+  d.pause = () => {};
+  d.resume = () => {};
+  d.stop = () => {};
+  d.onEnded = (cb) => {
+    d.endedCb = cb;
+  };
+  d.onError = () => {};
+  d.end = (key) => d.endedCb?.(key);
+  return d;
+}
+
+function makeStore() {
+  let s = initialState();
+  const store = {
+    flushes: 0,
+    getState: () => s,
+    dispatch: (a) => {
+      s = reduce(s, a);
+      return a;
+    },
+    batch: (fn) => fn(),
+    flushPersist: () => {
+      store.flushes += 1;
+    },
+  };
+  return store;
+}
+
+const noops = {
+  mediaSession: { syncMetadata() {}, clearMetadata() {}, verseMetadata: () => ({}) },
+  gapTelemetry: { markDispatch() {} },
+  showToast: () => {},
+};
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+function wire() {
+  const driver = makeDriver();
+  configureDriver(driver);
+  const store = makeStore();
+  const doc = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+  const win = new EventTarget();
+  let clock = NOW;
+  // the SAME helper boot calls, so a dropped hook fails here
+  wireAudioMirrors({ surahPlayback, store, actions, ...noops, doc, win, now: () => clock });
+  return {
+    driver,
+    store,
+    doc,
+    win,
+    advance: (ms) => {
+      clock += ms;
+    },
+  };
+}
+
+const start = (o = {}) =>
+  surahPlayback.start({
+    surah: 2,
+    from: 1,
+    total: 286,
+    reciterId: 'ar.alafasy',
+    surahsMeta: SURAHS,
+    ...o,
+  });
+const rec = (o = {}) => ({
+  surah: 2,
+  from: 1,
+  ayah: 5,
+  positionSec: 3,
+  updatedAt: NOW - 1000,
+  ...o,
+});
+
+describe('the record is validated and recent', () => {
+  test('a valid fresh record reads back; stale and future ones are hidden', () => {
+    const fresh = { lastPosition: { listening: rec() } };
+    assert.deepEqual(readListeningPosition(fresh, NOW), rec());
+    const stale = {
+      lastPosition: { listening: rec({ updatedAt: NOW - LISTENING_RECENT_MS - 1 }) },
+    };
+    assert.equal(readListeningPosition(stale, NOW), null, 'stale hidden');
+    const future = { lastPosition: { listening: rec({ updatedAt: NOW + 3_600_000 }) } };
+    assert.equal(readListeningPosition(future, NOW), null, 'future-dated hidden');
+  });
+
+  test('the seven-day boundary, in literal numbers', () => {
+    const MIN = 60 * 1000;
+    const week = 7 * 24 * 60 * MIN; // 604,800,000 ms
+    assert.equal(LISTENING_RECENT_MS, 604_800_000);
+    const at = (age) => ({ lastPosition: { listening: rec({ updatedAt: NOW - age }) } });
+    assert.ok(readListeningPosition(at(week - MIN), NOW), '7 days minus a minute shows');
+    assert.equal(readListeningPosition(at(week + MIN), NOW), null, '7 days plus a minute hides');
+    assert.equal(readListeningPosition(at(70 * 24 * 60 * MIN), NOW), null, '70 days hides');
+    assert.ok(readListeningPosition(at(-4 * MIN), NOW), '4 minutes of clock skew shows');
+    assert.equal(readListeningPosition(at(-6 * MIN), NOW), null, '6 minutes in the future hides');
+  });
+
+  test('invalid shapes are hidden', () => {
+    const bad = [
+      null,
+      'x',
+      [],
+      rec({ surah: 0 }),
+      rec({ surah: 115 }),
+      rec({ surah: 'abc' }),
+      rec({ ayah: 0 }),
+      rec({ ayah: 287 }),
+      rec({ from: 9, ayah: 5 }),
+      rec({ updatedAt: 'soon' }),
+      rec({ updatedAt: 0 }),
+      rec({ surah: { toString: () => '2' } }),
+    ];
+    for (const b of bad) {
+      assert.equal(sanitizeListening(b), null, JSON.stringify(b));
+      assert.equal(readListeningPosition({ lastPosition: { listening: b } }, NOW), null);
+    }
+    // a hostile positionSec is clamped, never trusted
+    assert.equal(sanitizeListening(rec({ positionSec: 1e12 })).positionSec, 3600);
+    assert.equal(sanitizeListening(rec({ positionSec: -4 })).positionSec, 0);
+    assert.equal(sanitizeListening(rec({ positionSec: 'NaN' })).positionSec, 0);
+  });
+
+  test('backup restore keeps a valid record and drops a hostile one', () => {
+    assert.deepEqual(sanitizeLastPosition({ listening: rec() }).listening, rec());
+    assert.equal(sanitizeLastPosition({ listening: rec({ surah: 999 }) }).listening, null);
+    assert.equal(defaultLastPosition().listening, null);
+    assert.equal(sanitizeLastPosition(undefined).listening, null);
+  });
+
+  test('the reducer refuses a malformed record and no-ops an unchanged one', () => {
+    const s0 = initialState();
+    assert.equal(reduce(s0, actions.setListeningPosition(rec({ surah: 0 }))), s0);
+    const s1 = reduce(s0, actions.setListeningPosition(rec()));
+    assert.deepEqual(s1.lastPosition.listening, rec());
+    assert.equal(reduce(s1, actions.setListeningPosition(rec({ updatedAt: NOW }))), s1);
+    assert.notEqual(reduce(s1, actions.setListeningPosition(rec({ ayah: 6 }))), s1);
+  });
+});
+
+describe('stamping through the real wiring', () => {
+  test('pause stamps the ayah and the playhead', async () => {
+    const { driver, store, advance } = wire();
+    start({ from: 3 });
+    await tick();
+    assert.equal(store.getState().lastPosition.listening.ayah, 3, 'start stamps the first ayah');
+    driver.currentTime = 4.7;
+    advance(1000);
+    surahPlayback.pause();
+    await tick();
+    const l = store.getState().lastPosition.listening;
+    assert.equal(l.surah, 2);
+    assert.equal(l.ayah, 3);
+    assert.equal(l.from, 3);
+    assert.equal(l.positionSec, 4);
+    assert.equal(l.updatedAt, NOW + 1000);
+    surahPlayback.stop();
+  });
+
+  test('a track change stamps, and the stamp is throttled inside the window', async () => {
+    const { driver, store, advance } = wire();
+    start();
+    await tick();
+    driver.end('2:1');
+    await tick();
+    assert.equal(store.getState().lastPosition.listening.ayah, 1, 'throttled: ayah 2 waits');
+    advance(STAMP_THROTTLE_MS + 1);
+    driver.end('2:2');
+    await tick();
+    assert.equal(store.getState().lastPosition.listening.ayah, 3, 'after the window it lands');
+    surahPlayback.stop();
+  });
+
+  test('a pause inside the throttle window still stamps the ayah being heard', async () => {
+    const { driver, store, advance } = wire();
+    start();
+    await tick();
+    advance(1000);
+    driver.end('2:1');
+    await tick();
+    assert.equal(store.getState().lastPosition.listening.ayah, 1, 'ayah 2 throttled');
+    advance(500);
+    surahPlayback.pause();
+    await tick();
+    assert.equal(store.getState().lastPosition.listening.ayah, 2, 'pause is never throttled');
+    surahPlayback.stop();
+  });
+
+  test('a stopped session leaves the last stamp alone on page hide', async () => {
+    const { store, win, advance } = wire();
+    start({ from: 6 });
+    await tick();
+    const before = store.getState().lastPosition.listening;
+    surahPlayback.stop();
+    await tick();
+    advance(60_000);
+    win.dispatchEvent(new Event('pagehide'));
+    assert.deepEqual(store.getState().lastPosition.listening, before);
+    assert.equal(store.flushes, 0);
+  });
+
+  test('pagehide and hidden visibility stamp the live ayah and flush the persist', async () => {
+    const { driver, store, doc, win, advance } = wire();
+    start({ from: 4 });
+    await tick();
+    driver.currentTime = 2.2;
+    advance(2000);
+    doc.visibilityState = 'visible';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(store.flushes, 0, 'a visible change stamps nothing');
+    doc.visibilityState = 'hidden';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(store.getState().lastPosition.listening.positionSec, 2);
+    assert.equal(store.flushes, 1);
+    advance(1000);
+    driver.currentTime = 6.9;
+    win.dispatchEvent(new Event('pagehide'));
+    assert.equal(store.getState().lastPosition.listening.positionSec, 6);
+    assert.equal(store.flushes, 2);
+    surahPlayback.stop();
+  });
+
+  test('no session, no stamp, and nothing ever autoplays', async () => {
+    const { driver, store, doc, win } = wire();
+    surahPlayback.stop();
+    doc.visibilityState = 'hidden';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    win.dispatchEvent(new Event('pagehide'));
+    assert.equal(store.getState().lastPosition.listening, null);
+    assert.equal(store.flushes, 0);
+    assert.equal(driver.played.length, 0, 'wiring never starts playback');
+    // a saved record plus a render does not start audio either
+    const s = reduce(store.getState(), actions.setListeningPosition(rec()));
+    resumePanelHTML(s, { now: NOW });
+    assert.equal(driver.played.length, 0);
+  });
+});
+
+describe('boot installs the wiring', () => {
+  test('boot calls the shared helper (the one the tests above drive)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const boot = readFileSync(new URL('../js/app/boot.js', import.meta.url), 'utf8');
+    assert.match(boot, /wireAudioMirrors\(\{ surahPlayback, store, actions,/);
+    assert.doesNotMatch(boot, /wireSurahPlaybackMirror\(/, 'no second, hook-less wiring');
+  });
+});
+
+describe('the Home row', () => {
+  const withRec = (o, extra = {}) => ({
+    ...initialState(),
+    ...extra,
+    lastPosition: { ...defaultLastPosition(), listening: o },
+  });
+
+  test('a recent valid record shows one tap-to-play row', () => {
+    const html = resumePanelHTML(withRec(rec()), { now: NOW });
+    assert.match(html, /Continue listening/);
+    assert.match(html, /data-action="surah-play" data-surah="2" data-from="5"/);
+    assert.match(html, /ayah\u00a05/);
+    assert.equal((html.match(/data-action="surah-play"/g) || []).length, 1);
+  });
+
+  test('stale, invalid or already-playing records show nothing', () => {
+    for (const s of [
+      withRec(rec({ updatedAt: NOW - LISTENING_RECENT_MS - 5 })),
+      withRec(rec({ surah: 500 })),
+      withRec(null),
+      withRec(rec(), { surahPlayback: { ...initialState().surahPlayback, active: true } }),
+    ]) {
+      assert.doesNotMatch(resumePanelHTML(s, { now: NOW }), /surah-play/);
+    }
+  });
+
+  test('tap restores: the real surah-play handler starts at the saved ayah', async () => {
+    const { clickHandlers } = await import('../js/app/handlers/quranAudio.js');
+    const { store: appStore } = await import('../js/core/state.js');
+    const html = resumePanelHTML(withRec(rec()), { now: NOW });
+    const ds = {
+      surah: /data-surah="(\d+)"/.exec(html)[1],
+      from: /data-from="(\d+)"/.exec(html)[1],
+    };
+    const played = [];
+    configureDriver({
+      play: (u, k) => played.push(k),
+      stop() {},
+      onEnded() {},
+      onError() {},
+      pause() {},
+      resume() {},
+      setRate() {},
+    });
+    appStore.dispatch(actions.setQuranMeta({ surahs: SURAHS }));
+    appStore.dispatch(actions.setMushafMeta({}));
+    globalThis.document = {
+      getElementById: () => ({
+        querySelector: () => null,
+        classList: { remove() {} },
+        innerHTML: '',
+      }),
+      querySelector: () => null,
+      body: { classList: { remove() {} } },
+      removeEventListener() {},
+      addEventListener() {},
+      contains: () => false,
+    };
+    try {
+      assert.equal(played.length, 0, 'nothing plays until the tap');
+      await clickHandlers['surah-play'](ds);
+      await tick();
+      assert.equal(played[0], '2:5', 'resumes at the saved ayah, not ayah 1');
+    } finally {
+      surahPlayback.stop();
+      delete globalThis.document;
+    }
+  });
+});

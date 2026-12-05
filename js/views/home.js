@@ -110,7 +110,7 @@ import {
   nextFreshIndex,
 } from '../domain/reflections.js';
 import { isDismissed } from '../domain/completedCards.js';
-import { readLastPositions } from '../domain/lastPosition.js';
+import { readLastPositions, readListeningPosition } from '../domain/lastPosition.js';
 import { keyToDate } from '../domain/review.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
 
@@ -205,7 +205,7 @@ export function worshipTodayCardHTML(state) {
  * touched, the panel says so and offers al-Fatihah — absence stated,
  * never faked. Pure (state → HTML); exported for tests.
  */
-export function resumePanelHTML(state) {
+export function resumePanelHTML(state, opts = {}) {
   const lang = state.settings.language;
   const slots = readLastPositions(state);
 
@@ -233,6 +233,24 @@ export function resumePanelHTML(state) {
       </a>`;
 
   const rows = [];
+  // (v5.17.220, C37) "Continue listening": only a valid, recent record, and
+  // not while that session is already playing. It never autoplays; the tap
+  // runs the existing surah-play action from the saved ayah. Numbers and
+  // the surah's own name only, no pressure copy.
+  const listening = readListeningPosition(state, opts.now ?? Date.now());
+  if (listening && !state.surahPlayback?.active) {
+    const meta = state.quran?.meta?.surahs?.find((s) => s.number === listening.surah);
+    const sName = meta
+      ? pickLocale({ en: meta.nameTransliteration || meta.nameEn, ar: meta.nameAr }, lang)
+      : `${t('quran.surah', lang)} ${listening.surah}`;
+    rows.push(`
+      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(listening.surah) })}" data-action="surah-play" data-surah="${listening.surah}" data-from="${listening.ayah}">
+        <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
+        <span class="worship-row__name">${escapeHTML(t('home.resume.listening', lang))}</span>
+        <span class="worship-row__value" dir="auto">${escapeHTML(t('home.resume.listeningValue', lang, { name: sName, n: listening.ayah }))}</span>
+        ${goIcon(lang, 13)}
+      </a>`);
+  }
   if (slots.mushaf) {
     rows.push(
       row({

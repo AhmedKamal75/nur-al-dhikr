@@ -518,6 +518,12 @@ export function resume() {
   });
 }
 
+/** (v5.17.220, C37) the audible element's playhead in seconds (0 when idle). */
+export function currentTimeSec() {
+  const v = frontEl?.currentTime;
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
+
 /** True when the element already played through (resume would no-op). */
 export function hasEnded() {
   return !!frontEl && !!frontEl.currentSrc && frontEl.ended;
@@ -595,6 +601,12 @@ export function driverPause() {
 export function driverResume() {
   if (driver?.resume) driver.resume();
   else resume();
+}
+
+/** (v5.17.220, C37) seconds into the audible file; 0 when the driver cannot say. */
+export function driverPositionSec() {
+  const v = typeof driver?.currentTime === 'number' ? driver.currentTime : currentTimeSec();
+  return Number.isFinite(v) && v > 0 ? v : 0;
 }
 
 export function driverHasEnded() {
