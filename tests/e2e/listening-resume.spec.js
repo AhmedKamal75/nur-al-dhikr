@@ -61,7 +61,11 @@ for (const lang of ['en', 'ar']) {
       window.__firstCounter = null;
       const seeCounter = (root) => {
         const el = root.querySelector?.('.player-bar--recite .player-bar__ayah-counter');
-        if (el && window.__firstCounter === null) window.__firstCounter = el.textContent.trim();
+        if (el && window.__firstCounter === null) {
+          window.__firstCounter = el.textContent.trim();
+          // presence is not paint: record the rendered width too
+          window.__firstCounterWidth = el.getBoundingClientRect().width;
+        }
       };
       new MutationObserver((muts) => {
         for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) seeCounter(n);
@@ -80,7 +84,11 @@ for (const lang of ['en', 'ar']) {
       .toBe('2:5');
     await expect
       .poll(() => page.evaluate(() => window.__firstCounter), { timeout: 20000 })
-      .toMatch(/^5 \/ \d+/);
+      .toBe('5 / 286');
+    expect(
+      await page.evaluate(() => window.__firstCounterWidth),
+      'the counter is painted, not just in the DOM'
+    ).toBeGreaterThan(0);
     expect(pageErrors).toEqual([]);
   });
 
