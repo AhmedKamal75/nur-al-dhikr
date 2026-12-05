@@ -114,31 +114,42 @@ for (const lang of ['en', 'ar']) {
     for (const query of lang === 'en' ? ['Abdul', 'Abdul Ahmad'] : ['عبد', 'عبد أحمد']) {
       await input.fill(query);
       await expect(custom.locator('mark').first()).toBeVisible();
+      // The search re-renders ~150ms after the keystroke (debounce). Marks from
+      // the PREVIOUS query are already on screen, so "a mark is visible" is
+      // true before the new render lands. Wait until the last mark is the last
+      // word of THIS query, which only the new render produces.
+      // Fixture assumption: no query repeats an earlier word (a future query
+      // like "Abdul Abdul" would weaken this wait, since the old row's last
+      // mark would already match).
+      await expect(custom.locator('mark').last()).toHaveText(query.split(' ').pop());
       await expect(custom.locator('.reciter-row__name')).toBeVisible();
-      await expect
-        .poll(async () =>
-          custom.locator('.reciter-row__name').evaluate((el) => el.getBoundingClientRect().width)
-        )
-        .toBeGreaterThan(0);
-      const m = await custom.locator('.reciter-row__name').evaluate((el) => {
-        const tops = new Set();
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node = walker.nextNode())) {
-          const r = document.createRange();
-          r.selectNodeContents(node);
-          for (const box of r.getClientRects()) if (box.width) tops.add(Math.round(box.top));
-        }
-        return {
-          lines: tops.size,
-          marks: el.querySelectorAll('mark').length,
-          bottom: el.getBoundingClientRect().bottom,
-          badgeTop: el.nextElementSibling.getBoundingClientRect().top,
-        };
-      });
-      expect(m.marks).toBeGreaterThanOrEqual(2);
-      expect(m.lines).toBe(1);
-      expect(m.badgeTop).toBeGreaterThanOrEqual(m.bottom - 1);
+      const measure = () =>
+        custom.locator('.reciter-row__name').evaluate((el) => {
+          const tops = new Set();
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const r = document.createRange();
+            r.selectNodeContents(node);
+            for (const box of r.getClientRects()) if (box.width) tops.add(Math.round(box.top));
+          }
+          return {
+            lines: tops.size,
+            marks: el.querySelectorAll('mark').length,
+            bottom: el.getBoundingClientRect().bottom,
+            badgeTop: el.nextElementSibling.getBoundingClientRect().top,
+          };
+        });
+      // Measure and assert as ONE retried unit: a re-render between resolving
+      // the row and measuring it yields a detached row (0 rects), and a retry
+      // re-resolves it. A real layout break is persistent, so it still fails
+      // when the expect timeout runs out.
+      await expect(async () => {
+        const m = await measure();
+        expect(m.marks).toBeGreaterThanOrEqual(2);
+        expect(m.lines).toBe(1);
+        expect(m.badgeTop).toBeGreaterThanOrEqual(m.bottom - 1);
+      }).toPass({ timeout: 10000 });
       await page.screenshot({ path: testInfo.outputPath(`search-${lang}-${query.length}.png`) });
     }
   });
