@@ -25,6 +25,7 @@ import { isBackupFile, parseProtocolLaunch, parseShareTarget } from '../domain/l
 import { loadLibraries, refreshLibraryIndex } from './net.js';
 import { showToast } from '../ui/toast.js';
 import { wireSurahPlaybackMirror } from './surahPlaybackMirror.js';
+import { wireListeningStamp } from './listeningStamp.js';
 import { flushReading } from './readingTimer.js';
 import { clearAppBadge, refreshAppBadge } from '../services/appBadge.js';
 import { maybeAutoBackupNow } from '../services/backup.js';
@@ -151,6 +152,9 @@ export async function boot() {
     // Continuous recitation: the engine owns the audio; the mirror lives
     // in app/surahPlaybackMirror.js (extracted v5.17.214 so unit tests
     // drive the real wiring against the fake audio driver).
+    // (v5.17.220, C37) where listening stopped: stamped on pause, ayah change
+    // and page hide; shown on Home only when the reader taps it.
+    const listeningStamp = wireListeningStamp({ surahPlayback, store, actions });
     wireSurahPlaybackMirror({
       surahPlayback,
       store,
@@ -158,6 +162,7 @@ export async function boot() {
       mediaSession,
       gapTelemetry,
       showToast,
+      afterChange: listeningStamp.ayahChanged,
     });
     // Lock-screen controls: the verse session wins when active (prev/next
     // ayah, play/pause in place), otherwise the full-surah player steps

@@ -18,6 +18,7 @@ export function wireSurahPlaybackMirror({
   mediaSession,
   gapTelemetry,
   showToast,
+  afterChange = null,
 }) {
   surahPlayback.onAyahChange((surah, ayah) => {
     // carry the live repeat budget too, so the recitation console's chip
@@ -100,6 +101,15 @@ export function wireSurahPlaybackMirror({
     if (finished != null && store.getState().settings.kidsMode === true) {
       store.dispatch(actions.recordKidsHeard());
       showToast(t('kids.heardDone', store.getState().settings.language));
+    }
+    // (v5.17.220, C37) the engine has ONE ayah-change slot; the listening
+    // stamp rides this callback instead of replacing it. Never breaks the mirror.
+    if (afterChange) {
+      try {
+        afterChange(surah, ayah);
+      } catch {
+        /* a stamp failure must never break playback mirroring */
+      }
     }
   });
 }
