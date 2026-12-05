@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.223';
+const VERSION = 'nur-al-dhikr-v5.17.224';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -85,6 +85,7 @@ const APP_SHELL = [
   'js/app/offlineJobs.js',
   'js/app/persistRequest.js',
   'js/app/palette.js',
+  'js/app/updatePrompt.js',
   'js/app/paletteTyping.js',
   'js/app/listeningStamp.js',
   'js/app/audioMirrors.js',
@@ -292,6 +293,7 @@ const APP_SHELL = [
   'js/views/myNotes.js',
   'js/views/offline.js',
   'js/views/palette.js',
+  'js/domain/whatsNew.js',
   'js/views/playerBar.js',
   'js/views/prayer.js',
   'js/views/qibla.js',
@@ -407,7 +409,10 @@ async function precacheShell() {
 // worker then claims the page (below) and the app reloads into it.
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
-  else if (event.data && event.data.type === 'PRECACHE_RETRY') {
+  else if (event.data && event.data.type === 'GET_VERSION') {
+    // (v5.17.224, C40) the update toast names the version this worker carries.
+    event.ports?.[0]?.postMessage({ type: 'version', version: VERSION });
+  } else if (event.data && event.data.type === 'PRECACHE_RETRY') {
     // (v4.3) the page's "precache failed → Retry" toast gives the failed
     // install another attempt at filling this worker's shell cache.
     event.waitUntil(

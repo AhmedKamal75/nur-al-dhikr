@@ -29,6 +29,7 @@ import { ensureOfflineQuota } from './offlineJobs.js';
 import {
   invalidateLazyFetches,
   ensureMushafData,
+  ensureWhatsNew,
   ensureMushafMeta,
   ensureQuranData,
   ensureQuranMeta,
@@ -409,6 +410,13 @@ export function onStateChange(stateArg, action) {
       }
     }
     if (state.activeView === VIEWS.OFFLINE) ensureOfflineQuota();
+    if (
+      state.activeView === VIEWS.ABOUT &&
+      state.whatsNew?.releases === null &&
+      !state.whatsNew?.failed
+    ) {
+      void ensureWhatsNew();
+    }
     updateCompassLifecycle(state);
     updateRamadanLifecycle(state);
     updateHomeTickerLifecycle(state);

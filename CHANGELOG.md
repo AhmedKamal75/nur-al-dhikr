@@ -1,3 +1,7 @@
+# v5.17.224 - What's new in About
+
+- About now has a What's new section listing the last five releases, each with its version and the first sentence or two of its note. It is closed until you open it, works offline and sends nothing anywhere. When an update is ready, the notice now names the version and tells you where to read what changed.
+
 # v5.17.223 - Extra checks for the palette result count
 
 - Nothing changes on screen. The search palette's result count line now has extra automatic checks: the Arabic number forms for 3 to 10 results, the Qur'an text being named only when it is searched, and the line following your chosen language.

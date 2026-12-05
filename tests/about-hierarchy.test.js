@@ -25,7 +25,8 @@ test('About keeps identity and capabilities visible while secondary material is 
   const html = renderAbout(state, { install: { platform: 'desktop' } });
   assert.match(html, /class="about-hero"/);
   assert.match(html, /What you can do here/);
-  assert.equal((html.match(/class="panel about-disclosure"/g) || []).length, 4);
+  assert.equal((html.match(/class="panel about-disclosure"/g) || []).length, 5);
+  assert.match(html, /<summary class="about-disclosure__summary">What.s new/);
   assert.match(html, /<summary class="about-disclosure__summary">Feature guide/);
   assert.match(html, /<summary class="about-disclosure__summary">Privacy/);
   assert.match(html, /<summary class="about-disclosure__summary">Sources/);
@@ -37,7 +38,7 @@ test('About secondary disclosures are collapsed by default in Arabic too', () =>
     { ...state, settings: { language: 'ar' } },
     { install: { platform: 'desktop' } }
   );
-  assert.equal((ar.match(/class="panel about-disclosure"/g) || []).length, 4);
+  assert.equal((ar.match(/class="panel about-disclosure"/g) || []).length, 5);
   assert.doesNotMatch(ar, /<details[^>]* open/);
   assert.match(ar, /المصادر|الخصوصية|غير متصل/);
   assert.match(CSS, /:root\[dir='rtl'\] \.view--about \.about-disclosure__summary::before/);

@@ -20,6 +20,7 @@ import {
   QURAN_WORDS_URL,
   QURAN_WORD_STUDY_URL,
   ROOTS_MEANING_URL,
+  WHATS_NEW_URL,
   TAFSIR_EDITIONS_URL,
   TAFSIR_REMOTE_URL,
   TAFSIR_TEXT_URL,
@@ -39,6 +40,7 @@ import {
   prevSpreadPage,
 } from '../services/mushaf.js';
 import { getModalGeneration, openModal } from '../ui/modal.js';
+import { cleanWhatsNew } from '../domain/whatsNew.js';
 import { sessionValue } from '../domain/sessionFlags.js';
 import { showToast } from '../ui/toast.js';
 import * as soundDesign from '../services/soundDesign.js';
@@ -82,6 +84,7 @@ const quranMetaResource = singleton('quranMetaFetchStarted', 'quranMetaCooldownU
 const mushafMetaResource = singleton('mushafMetaFetchStarted');
 const wordDictResource = singleton(null);
 const rootsMeaningResource = singleton(null);
+const whatsNewResource = singleton(null);
 const quranRootsResource = singleton('quranRootsFetchStarted', 'quranRootsCooldownUntil');
 const quranRootsFullResource = singleton(
   'quranRootsFullFetchStarted',
@@ -508,6 +511,26 @@ export function ensureWordDict() {
       },
     }
   );
+}
+
+/**
+ * (v5.17.224, C40) the bundled release notes for About: fetched once when
+ * About first opens, ephemeral. Failure is quiet (About shows a plain
+ * line and retries on the next open); nothing is ever sent anywhere.
+ */
+export function ensureWhatsNew() {
+  if (store.getState().whatsNew?.releases) return Promise.resolve(true);
+  return whatsNewResource.run(async () => cleanWhatsNew(await fetchJSON(WHATS_NEW_URL)), {
+    success: (releases) => {
+      store.dispatch(actions.setWhatsNew(releases));
+      return releases.length > 0;
+    },
+    failure: (err) => {
+      console.warn('[whatsNew] not available', err);
+      store.dispatch(actions.setWhatsNew(null));
+      return false;
+    },
+  });
 }
 
 /**

@@ -38,7 +38,8 @@ inputs — don't commit them.
 5. **Version bumps are lockstep — and a version isn't real until it's
    committed**: `package.json`, `APP_VERSION` in
    `js/core/config.js`, `VERSION` in `sw.js`, `version` + `version_name`
-   in `manifest.json`, a `docs/RELEASES.md` entry — then
+   in `manifest.json`, a `docs/RELEASES.md` entry (with an `Arabic:` one-line
+   summary and a `Date:` line under the note) — then `npm run whats-new` and
    `npm run snapshot-shell` (the contract gate enforces all of it).
    The bump rides in its release commit, made in the same session that
    produced it, with the version first in the message (`v5.17.2 …`).

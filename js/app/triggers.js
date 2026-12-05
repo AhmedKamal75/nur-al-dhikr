@@ -15,6 +15,7 @@ import {
   triggersSupported,
 } from '../services/alertTriggers.js';
 import { showToast } from '../ui/toast.js';
+import { offerUpdate as offerUpdateToast } from './updatePrompt.js';
 
 /* Prayer-alert reliability (v3.20)                                    */
 /* ------------------------------------------------------------------ */
@@ -261,20 +262,11 @@ export function registerServiceWorker() {
         // (sw.js) and the reload lands in the new version.
         const offerUpdate = (worker) => {
           if (!navigator.serviceWorker.controller) return; // first install, nothing to update
-          showToast(t('update.available', store.getState().settings.language), {
-            duration: 0, // no auto-dismiss: an update notice should stay tappable
-            actionLabel: t('update.refresh', store.getState().settings.language),
-            onAction: () => {
-              navigator.serviceWorker.addEventListener(
-                'controllerchange',
-                () => window.location.reload(),
-                { once: true }
-              );
-              worker.postMessage('SKIP_WAITING');
-              // Belt-and-braces: if controllerchange never fires (e.g. the
-              // browser decided otherwise), still reload after a grace period.
-              setTimeout(() => window.location.reload(), 4000);
-            },
+          void offerUpdateToast(worker, {
+            showToast,
+            getLang: () => store.getState().settings.language,
+            reload: () => window.location.reload(),
+            win: navigator.serviceWorker,
           });
         };
 

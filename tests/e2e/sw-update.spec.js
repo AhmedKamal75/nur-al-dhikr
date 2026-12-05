@@ -106,9 +106,12 @@ test.describe('the update path is wired and proven', () => {
     // Two halves of a contract, in two files, with no test between them until
     // now. A rename on one side would leave the app silently unable to update.
     const sw = read('sw.js');
-    const app = read('js/app/triggers.js');
+    // (v5.17.224, C40) the toast moved to js/app/updatePrompt.js; triggers.js
+    // only hands it the waiting worker.
+    const app = read('js/app/updatePrompt.js');
     expect(sw).toContain("event.data === 'SKIP_WAITING'");
     expect(app).toContain("postMessage('SKIP_WAITING')");
+    expect(read('js/app/triggers.js')).toContain('offerUpdateToast(');
   });
 
   test('the notice and its action exist in both languages', () => {

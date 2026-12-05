@@ -1699,6 +1699,10 @@ export const en = {
   'about.capSchedules': 'Schedule any section or book to remind you daily at a time you choose.',
   'about.capProgress':
     'Watch your streaks, heatmap and the Garden grow as you keep coming back — gently, never guiltily.',
+  'about.whatsNew': 'What’s new — tap to open',
+  'about.whatsNewLoading': 'Loading the latest notes…',
+  'about.whatsNewUnavailable': 'The release notes could not be loaded right now.',
+  'about.whatsNewEnglish': 'These release notes are in English for now.',
   'about.guide': 'Feature guide — tap to open',
   'about.guideHint': 'Everything below opens right where it lives. Start anywhere.',
   'about.guide.mushaf': 'Mushaf reader',
@@ -1902,6 +1906,7 @@ export const en = {
   'a11y.counterComplete': 'Completed. Cycle {n}.',
   'a11y.countUndone': 'Count undone.',
   'update.available': 'A new version is ready',
+  'update.availableVersion': 'Version {v} is ready. After refreshing, see What’s new in About.',
   'sw.precacheFailed':
     'Offline files could not be downloaded — the app works online for now. Retry when your connection allows.',
   'update.refresh': 'Refresh',

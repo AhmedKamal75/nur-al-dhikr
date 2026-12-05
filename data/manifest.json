@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.223",
+  "version": "5.17.224",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -11758,6 +11758,11 @@
       "path": "translations/ur-jalandhry/99.json",
       "bytes": 924,
       "sha256": "a79ef55badf57cf79663a130a7b3d80e6d1664857c4e152a51a57b9d6bff9b36"
+    },
+    {
+      "path": "whats-new.json",
+      "bytes": 1798,
+      "sha256": "dc3a819839963edc32bb0243697ea15975bbb0e2eba457ed786a26b37c76370c"
     },
     {
       "path": "zakat-notes.json",
