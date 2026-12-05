@@ -281,7 +281,10 @@ export async function runOfflineBatch(groupIds) {
     if (rt.offlineBatchCancelled) break;
   }
   const total = lists.reduce((n, l) => n + l.urls.length, 0);
-  setProgress({ running: true, group: null, done: 0, total, failed: 0, quota: null });
+  // A lone one-book job names its row from the start: it can finish before
+  // the first throttled flush, and the book page needs the key to show Stop.
+  const soloKey = !ids.length && customJobs.length === 1 ? customJobs[0].key : null;
+  setProgress({ running: true, group: soloKey, done: 0, total, failed: 0, quota: null });
   showToast(t('offline.started', lang, { n: total }));
 
   let done = 0;

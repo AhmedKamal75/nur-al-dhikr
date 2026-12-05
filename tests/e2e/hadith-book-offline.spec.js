@@ -61,3 +61,33 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
   ).toHaveCount(1, { timeout: 20000 });
   expect(errors).toEqual([]);
 });
+
+test('Stop is visible during a single-book download and ends it', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem(
+      'nurAlDhikr:v2:state',
+      JSON.stringify({
+        settings: { language: 'en', reduceMotion: true, offlineEssentialsAuto: false },
+      })
+    );
+  });
+  await page.route(/\/data\/hadith\/bukhari\.json(\.gz)?$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 3000));
+    await route.continue();
+  });
+  await page.goto('#/hadith/bukhari');
+  const download = page.locator('[data-action="offline-download-book"][data-book-id="bukhari"]');
+  await expect(download).toBeVisible({ timeout: 20000 });
+  await download.click();
+  const stop = page.locator('[data-action="offline-stop"]');
+  await expect(stop).toBeVisible({ timeout: 2500 });
+  await expect(page.locator('[role="progressbar"]').first()).toBeVisible();
+  await stop.click();
+  await expect(stop).toHaveCount(0, { timeout: 15000 });
+  const rows = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('nurAlDhikr:v2:state'))?.settings?.offline || {}
+  );
+  expect(rows.hadith).toBeUndefined();
+});

@@ -95,7 +95,7 @@ describe('C38 one hadith book offline', () => {
     clickHandlers['offline-download-book']({ bookId: 'abudawud' });
     await settle();
     assert.equal(store.getState().offlineJobs.running, true);
-    assert.equal(store.getState().offlineJobs.group ?? null, null, 'no file finished yet');
+    assert.equal(store.getState().offlineJobs.group, 'hadith:abudawud');
     clickHandlers['offline-stop']();
     assert.equal(rt.offlineBatchCancelled, true, 'stop flags the runner');
     release();
@@ -180,6 +180,35 @@ describe('C38 one hadith book offline', () => {
     assert.doesNotMatch(
       grid,
       /data-book-id="nawawi"[^>]*offline-download-book|offline-download-book" data-book-id="nawawi"/
+    );
+  });
+
+  test('real runner names the solo book job at once, so Stop renders during the run', async () => {
+    let release;
+    const gate = new Promise((r) => (release = r));
+    const inner = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      await gate;
+      return inner(url);
+    };
+    clickHandlers['offline-download-book']({ bookId: 'muslim' });
+    await settle();
+    assert.equal(store.getState().offlineJobs.group, 'hadith:muslim');
+    assert.match(renderHadith(readerState('muslim')), /data-action="offline-stop"/);
+    assert.match(renderHadith(gridState()), /data-action="offline-stop"/);
+    release();
+    await settle();
+    assert.doesNotMatch(renderHadith(readerState('muslim')), /data-action="offline-stop"/);
+  });
+
+  test('a partial group row (5 of 10) does not mark any book offline', () => {
+    assert.equal(
+      hadithBookOfflineState({ hadith: { done: 5, total: 10, at: 1 } }, 'muslim'),
+      'none'
+    );
+    assert.equal(
+      hadithBookOfflineState({ hadith: { done: 10, total: 10, at: 1 } }, 'muslim'),
+      'done'
     );
   });
 
