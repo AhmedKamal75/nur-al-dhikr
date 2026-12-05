@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 273 — data files: 30 — tests: 339
+- js modules: 273 — data files: 30 — tests: 340
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8384,6 +8384,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/phaseC.test.js` — v3.14 Phase C (loading & feedback) gates: - skeleton builders: shape, bounds, sr-only signal, no raw HTML leakage - empty-state builder: escaping, optional hint/action (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/services/soundDesign.js`, `../js/ui/emptyState.js`, `../js/ui/skeleton.js`)
 - `tests/planExport.test.js` — B-5: the restored family plan-sharing primitive. Pure builders/sanitizers: hostile shapes degrade to null, never throw, never invent data. (pins: `../js/core/state/slices/worship.js`, `../js/domain/planExport.js`)
 - `tests/player-chrome.test.js` — (v5.12.0) player chrome: minimize pill, M-mute, keyboard guards, from-here affordances, and the fullscreen file-player row. One player, every side. (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/domain/playerShortcuts.js`, `../js/services/player.js`, `../js/services/recitation.js`, `../js/ui/recitationConsole.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`)
+- `tests/player-errored-element.test.js` — v5.17.225. A browser element that failed to load keeps paused === false and gets a MediaError. The player used to report that as "playing": the error event reverted the store, then the (pins: —)
 - `tests/player-min-clear-on-close.test.js` — playerMin clears when the player or recitation closes. v5.17.209 made the minimized pill survive NAVIGATE (mirroring the C29b mute chip); closing the audio is the one transition that must still clear… (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/player-min-clear-on-natural-end.test.js` — playerMin clears when audio ends WITHOUT a close gesture (B77). v5.17.210 cleared the minimized flag on player-close and recite-stop, but three no-gesture paths also end live audio while the flag sta… (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/player-min-replace-session.test.js` — B77 behavior test (planner HOLD on #118): replacing a minimized verse session must KEEP the pill minimized, while a session that truly ends (natural end or manual stop) must clear it. (pins: `../js/app/surahPlaybackMirror.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)

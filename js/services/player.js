@@ -128,7 +128,12 @@ export function onPlayingStateChange(fn) {
 function notifyState() {
   if (!stateFn || switching) return;
   const a = el();
-  stateFn(!a.paused && !a.ended);
+  // (v5.17.225) An errored element is not playing. After a load or decode
+  // failure the element keeps paused === false, so this used to report
+  // "playing" right after the error handler had reverted the store and shown
+  // "Playback failed": play()'s own unwind calls notifyState() once the
+  // rejected play() settles, and flipped the store back to playing.
+  stateFn(!a.paused && !a.ended && !a.error);
 }
 
 function emit() {

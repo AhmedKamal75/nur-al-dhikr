@@ -1,3 +1,9 @@
+## v5.17.225 - Failed playback stays stopped
+
+- After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the "Playback failed" message appeared but the play button and the saved state could flip back to playing a moment later. They now stay stopped, and Retry with a working connection starts playback normally.
+  Arabic: بعد فشل تحميل التلاوة يبقى المشغّل متوقفًا ولا يظهر أنه يعمل، وعند الضغط على إعادة المحاولة مع اتصال سليم تبدأ التلاوة بشكل طبيعي.
+  Date: 2026-12-06
+
 ## v5.17.224 - What's new in About
 
 - About now has a What's new section listing the last five releases, each with its version and the first sentence or two of its note. It is closed until you open it, works offline and sends nothing anywhere. When an update is ready, the notice now names the version and tells you where to read what changed.
