@@ -5,7 +5,7 @@
 import { sanitizeSettings } from '../config.js';
 import { debounce } from '../utils.js';
 import { normalizeCustomContentMap } from '../schema.js';
-import { loadState, saveState } from '../storage.js';
+import { clearRecovery, loadRecovery, loadState, saveRecovery, saveState } from '../storage.js';
 import { initialState, pickPersisted, PERSISTED_KEYS } from './initial.js';
 import { reduce } from './reducer.js';
 import { sanitizeRestoredPayload, freshSessionCounters, isFuturePayload } from './restore.js';
@@ -32,6 +32,10 @@ class Store {
     this.state = initialState();
     this._listeners = new Set();
     this._persistFailed = false;
+    // (v5.17.226, C41) another tab wrote the shared snapshot: this tab's
+    // state is behind it. Set once, for the life of the page. While stale,
+    // saves go to the recovery copy instead of over the newer snapshot.
+    this._stale = false;
     // v3.7: multi-action atomicity. A single logical user gesture (e.g. one
     // tasbih tap = counter update + statistics + history) used to notify
     // subscribers — and therefore re-render the whole app via innerHTML —
@@ -88,14 +92,25 @@ class Store {
     // (v5.2.74, BUG-03) a future writer's blob (e.g. localStorage shared
     // across an app downgrade) is left on disk untouched and ignored —
     // never mangled into live state. The next upgrade hydrates it again.
-    if (isFuturePayload(result.value)) {
+    this._applySnapshot(result.value);
+    return this.state;
+  }
+
+  /**
+   * Adopt a persisted payload as live state. Used by hydrate() and by
+   * restoreFromRecovery() (v5.17.226, C41), so a restored copy is
+   * sanitized exactly like a normal load. Returns false when the payload is
+   * from a newer schema and must be left alone.
+   */
+  _applySnapshot(payload) {
+    if (isFuturePayload(payload)) {
       console.warn(
         '[state] ignoring persisted snapshot with future schemaVersion',
-        result.value.schemaVersion
+        payload.schemaVersion
       );
-      return this.state;
+      return false;
     }
-    const sanitized = sanitizeRestoredPayload(result.value);
+    const sanitized = sanitizeRestoredPayload(payload);
     this.state = {
       ...this.state,
       ...sanitized,
@@ -111,16 +126,16 @@ class Store {
       // every field, clamps numbers, checks enums, and deep-merges the
       // nested objects (prayer / audio / mushafPrefs) over their
       // defaults.
-      settings: migrateFocusAutoAdvanceSetting(sanitizeSettings(result.value.settings)),
+      settings: migrateFocusAutoAdvanceSetting(sanitizeSettings(payload.settings)),
       // Defense-in-depth: localStorage can end up holding malformed custom
       // content from a bad import, manual tampering, or a bug in an older
       // version of this app. Normalize on every load so a single corrupted
       // field can never crash boot — see the "type confusion" incident in
       // the product review (a string where an array was expected crashed
       // the entire app on every subsequent load until storage was wiped).
-      customContent: normalizeCustomContentMap(result.value.customContent),
+      customContent: normalizeCustomContentMap(payload.customContent),
     };
-    return this.state;
+    return true;
   }
 
   /** Run the pending debounced persist NOW (if any). Safe to call when
@@ -133,12 +148,63 @@ class Store {
 
   _persistNow() {
     this._persistPending = false;
-    const result = saveState(pickPersisted(this.state));
+    // (v5.17.226, C41) while this tab is stale the shared snapshot belongs
+    // to the other tab. Writing it here would overwrite the reader's newer
+    // work there. The stale tab's own state is still saved, to its recovery
+    // copy, so nothing typed after the banner is lost either.
+    const result = this._stale
+      ? saveRecovery(pickPersisted(this.state))
+      : saveState(pickPersisted(this.state));
     if (!result.success && !this._persistFailed) {
       this._persistFailed = true;
       this.onPersistError?.(result.error);
     }
     if (result.success) this._persistFailed = false;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* (v5.17.226, C41) another tab wrote the shared snapshot            */
+  /* ---------------------------------------------------------------- */
+
+  /** This tab is stale from now on. True only on the first call. */
+  markStale() {
+    if (this._stale) return false;
+    this._stale = true;
+    // Anything already dirty lands in the recovery copy rather than being
+    // dropped, then subscribers re-render so the banner can appear.
+    this.flushPersist();
+    this._notifyAll({ type: 'STALE_TAB' });
+    return true;
+  }
+
+  isStale() {
+    return this._stale;
+  }
+
+  /** The stale tab's saved copy, if there is one. */
+  recoverySnapshot() {
+    return loadRecovery();
+  }
+
+  /**
+   * Adopt the recovery copy as this tab's state and write it to the shared
+   * snapshot. The reader asked for it explicitly; nothing is merged.
+   */
+  restoreFromRecovery() {
+    const result = loadRecovery();
+    if (!result.success || !result.value) return false;
+    if (!this._applySnapshot(result.value)) return false;
+    this._stale = false;
+    this._notifyAll({ type: 'RESTORE_RECOVERY' });
+    this._persistPending = true;
+    this._persistNow();
+    clearRecovery();
+    return true;
+  }
+
+  /** Throw the recovery copy away (the reader chose to). */
+  discardRecovery() {
+    return clearRecovery().success;
   }
 
   getState() {

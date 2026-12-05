@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.225';
+const VERSION = 'nur-al-dhikr-v5.17.226';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -131,6 +131,7 @@ const APP_SHELL = [
   'js/core/state/store.js',
   'js/core/state/streak.js',
   'js/core/storage.js',
+  'js/core/crossTab.js',
   'js/core/idb/openDB.js',
   'js/core/theme.js',
   'js/core/utils.js',
@@ -257,6 +258,7 @@ const APP_SHELL = [
   'js/ui/recitationConsole.js',
   'js/ui/shell.js',
   'js/ui/skeleton.js',
+  'js/ui/staleBanner.js',
   'js/ui/toast.js',
   'js/ui/viewSheet.js',
   'js/views/about.js',

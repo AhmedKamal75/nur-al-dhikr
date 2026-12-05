@@ -1024,6 +1024,62 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   (v5.17.226, C41) cross-tab stale banner
+
+   A strip above the top bar, in normal flow (not fixed): it pushes the app
+   down instead of covering the reader's text. Two tabs share one snapshot;
+   when another tab writes it, this tab says so here and keeps its own work
+   in a recovery copy. Logical properties only, so RTL is free.
+   ========================================================================== */
+.stale-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-warning-bg);
+  color: var(--color-text);
+  border-block-end: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.stale-banner--compact {
+  background: var(--color-surface-alt);
+}
+.stale-banner__text {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+}
+.stale-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+.stale-banner__hide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.stale-banner__hide:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.stale-banner__hide svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================================
    6. Toasts
    ========================================================================== */
 #toast-root {

@@ -2741,4 +2741,16 @@ export const en = {
   'practice.classifyRight': 'Correct.',
   'practice.classifyWrong': 'Not quite — this is the rule:',
   'practice.readAyah': 'Read it in the Qur’an (verse {n})',
+  'stale.body':
+    'This app was changed in another tab. What you write here is kept in a separate copy, but it is not saved to the shared data. Reload to use the newest data.',
+  'stale.compact':
+    'What you write here is not saved to the shared data. Reload to use the newest data.',
+  'stale.reload': 'Reload',
+  'stale.hide': 'Hide this message',
+  'stale.recoveryBody':
+    'The other tab kept changes that were not saved here. Restore them to keep them, or discard them.',
+  'stale.restore': 'Restore them',
+  'stale.discard': 'Discard',
+  'stale.restored': 'The other tab’s changes are now saved here.',
+  'stale.restoreFailed': 'Those changes could not be restored.',
 };
