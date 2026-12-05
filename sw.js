@@ -412,8 +412,7 @@ self.addEventListener('message', (event) => {
   else if (event.data && event.data.type === 'GET_VERSION') {
     // (v5.17.224, C40) the update toast names the version this worker carries.
     event.ports?.[0]?.postMessage({ type: 'version', version: VERSION });
-  }
-  else if (event.data && event.data.type === 'PRECACHE_RETRY') {
+  } else if (event.data && event.data.type === 'PRECACHE_RETRY') {
     // (v4.3) the page's "precache failed → Retry" toast gives the failed
     // install another attempt at filling this worker's shell cache.
     event.waitUntil(

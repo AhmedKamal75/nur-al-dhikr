@@ -18,8 +18,8 @@ const MAX_SUMMARY_CHARS = 280;
 const SHORT_FIRST_SENTENCE = 90;
 
 const HEADING_RE = /^## v(\d+\.\d+\.\d+) - (.+?)\s*$/;
-const ARABIC_RE = /^Arabic:\s*(.+?)\s*$/;
-const DATE_RE = /^Date:\s*(\d{4}-\d{2}-\d{2})\s*$/;
+const ARABIC_RE = /^\s*Arabic:\s*(.+?)\s*$/;
+const DATE_RE = /^\s*Date:\s*(\d{4}-\d{2}-\d{2})\s*$/;
 
 /** Split into sentences at . ! ? followed by space and a capital/quote/paren. */
 function sentences(text) {

@@ -236,7 +236,7 @@
     "js/ui/skeleton.js": "60d2790b8cde7c0111fd16680a29bf797d4039106e991ebf89f295aa70c2324f",
     "js/ui/toast.js": "581f6371087f8fa10c443cd02ac29e865011fde4931ed46002be1756c44c2de1",
     "js/ui/viewSheet.js": "3b661fe3254122f5a947355b143e23d4034284f09b8021df2d210eb0bce12806",
-    "js/views/about.js": "cd4d58184e5ae39685be7fa206796e95d82704897529b69bbf0971b19ff79ca4",
+    "js/views/about.js": "cff0782a0115e1be444250c5fd6d3afbabdcb4cac8233dffd0e763818e6c72ac",
     "js/views/ambient.js": "e045e06e7197e55acb75481d6f300611977b7c58ec90b8ac4208ed22048b0666",
     "js/views/audioManager.js": "dd901b1c96d2dd2e68ec1f937f1e71a055f47c89f9470ce20459898de04a8f02",
     "js/views/ayahStudy.js": "e35596cdeb4ce9c156f753851446ad0c1988c6b72523648e8c9e805d83ba1f3c",
@@ -270,7 +270,7 @@
     "js/views/myNotes.js": "176fe06a361ed92f29f4edaa1105d2b9ad9d4413231decc938ddd7b777cc8eb7",
     "js/views/offline.js": "61b4d62028ad32b0bd99d6265b7cce13c86a27ff4c9833ace459baf35cb15c44",
     "js/views/palette.js": "52f86554119562046c1a05431299abb067a7e6ea458499f3ed373466ec6c2922",
-    "js/domain/whatsNew.js": "ab97f6d46b285cd7e310e5bec1c79f17923318efbed2e2e4227b6d3eb21b0180",
+    "js/domain/whatsNew.js": "4ca2685c406c4cff488330320b80a7afaac8b22569441bc6e38abd4456c0b41b",
     "js/views/playerBar.js": "a28c19eb88169e332022476d362d9ca1a6ad2b230b7edfcdc44212fd93b0ac32",
     "js/views/prayer.js": "e7f0e6a283bd19650759b8171aa9de8718a8630a3dc3bf7b80f8b4f2e48b2fa9",
     "js/views/qibla.js": "317b2d901cb31124ea912818af7a46be6770b5cfe7b76100fe254f3c6b4d47b0",
@@ -307,6 +307,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "267682313a7a467d5cb9d6d720d7e663907f9c19a9234fed250c56c3491ab55b"
+    "sw.js": "e8a577ec2e42a0dc67b9a8dc402c65ca5635caddfc00c0c538cdc3535321f8a7"
   }
 }

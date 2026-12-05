@@ -90,7 +90,7 @@ export function whatsNewHTML(state, lang) {
       .map(({ r, v }) => {
         const title = v.title ? ` \u2014 <bdi dir="ltr">${escapeHTML(v.title)}</bdi>` : '';
         const date = r.date
-          ? ` <span class="about-whatsnew__date">${escapeHTML(r.date)}</span>`
+          ? ` <bdi class="about-whatsnew__date" dir="ltr">${escapeHTML(r.date)}</bdi>`
           : '';
         const dir = lang === 'ar' && !v.english ? 'rtl' : v.english ? 'ltr' : undefined;
         return `<li class="about-whatsnew__item"><p class="about-whatsnew__head"><strong>${t('about.version', lang)} ${escapeHTML(r.version)}</strong>${title}${date}</p><p class="about-whatsnew__text"${dir ? ` dir="${dir}"` : ''}>${escapeHTML(v.text)}</p></li>`;

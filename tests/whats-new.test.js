@@ -332,3 +332,25 @@ describe('update prompt', () => {
     );
   });
 });
+
+describe('review pins (C40 delta)', () => {
+  test('prettier-formatted entry (indented Arabic/Date lines) still parses', () => {
+    const md = '## v1.0.1 - T\n- Note one.\n  Arabic: عربي\n  Date: 2026-12-05\n';
+    const [e] = parseReleases(md);
+    assert.equal(e.ar, 'عربي');
+    assert.equal(e.date, '2026-12-05');
+    assert.equal(e.en, 'Note one.');
+  });
+  test('only the first bullet is the note, later bullets never leak in', () => {
+    const md = '## v1.0.2 - T\n- First note.\n- Second bullet detail.\n- Third.\n';
+    assert.equal(parseReleases(md)[0].en, 'First note.');
+  });
+  test('title and date are isolated LTR so Arabic lines keep their order', () => {
+    const html = whatsNewHTML(
+      { whatsNew: { releases: [{ ...rel('2.0.0', null), date: '2026-12-05' }] } },
+      'ar'
+    );
+    assert.match(html, /<bdi dir="ltr">T2\.0\.0<\/bdi>/);
+    assert.match(html, /<bdi class="about-whatsnew__date" dir="ltr">2026-12-05<\/bdi>/);
+  });
+});
