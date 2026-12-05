@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.225",
+      "title": "Failed playback stays stopped",
+      "date": "2026-12-06",
+      "en": "After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the \"Playback failed\" message appeared but the play button and the saved state could flip back to playing a moment later.",
+      "ar": "بعد فشل تحميل التلاوة يبقى المشغّل متوقفًا ولا يظهر أنه يعمل، وعند الضغط على إعادة المحاولة مع اتصال سليم تبدأ التلاوة بشكل طبيعي."
+    },
+    {
       "version": "5.17.224",
       "title": "What's new in About",
       "date": "2026-12-05",
@@ -27,13 +34,6 @@
       "title": "Download one hadith book for offline",
       "date": null,
       "en": "Any hadith book can now be downloaded for offline use on its own, from its tile in Ahadeeth or from the book's page.",
-      "ar": null
-    },
-    {
-      "version": "5.17.220",
-      "title": "Pick up listening where you stopped",
-      "date": null,
-      "en": "When you listen verse by verse and then pause, switch apps or close the page, the app remembers the surah and ayah.",
       "ar": null
     }
   ]
