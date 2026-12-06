@@ -16,32 +16,32 @@ async function boot(page, width, height) {
   await expect(page.locator('.topbar__menu')).toBeVisible({ timeout: 10000 });
 }
 
-// A width read straight after a click can land mid-transition. Wait for the value
-// to stop moving and assert on the settled number, instead of polling for "close
-// enough" - the poll is what forced a whole pixel of slack, and one pixel of slack
-// passes a rail that is systematically 1px off its own variable.
+// A width read straight after a click can land mid-transition. Wait for the
+// transition to actually finish - one frame for it to start, then every running
+// animation's finished promise - and assert on the settled number, instead of
+// polling for "close enough". The poll is what forced a whole pixel of slack, and
+// one pixel of slack passes a rail that is systematically 1px off its own
+// variable.
+//
+// Two consecutive equal reads are NOT a settle: sampled before the transition
+// starts, every read is equal to the pre-click width and the loop returns the
+// wrong number immediately. That is what the first version of this helper did,
+// and the clean run caught it at 56.75px.
 //
 // The slack is now half a pixel, which is the most a computed width and a CSS
 // custom property can disagree by through rounding. That the assertion still has
-// teeth was checked on 2026-12-06 with a +2 mutant - `#bottomnav { width:
+// teeth was checked with a +2 mutant - `#bottomnav { width:
 // calc(var(--sidenav-width-collapsed) + 2px) }` injected at runtime - which fails
-// the assertion below.
+// it. The mutant changes the element's width without moving the variable, so it
+// cannot pass by moving both sides.
 async function settledWidth(page, selector) {
-  return page.evaluate(async (sel) => {
-    const el = document.querySelector(sel);
-    if (!el) throw new Error(`no element for ${sel}`);
-    const read = () => parseFloat(getComputedStyle(el).width);
-    let prev = read();
-    for (let i = 0; i < 180; i += 1) {
-      // One frame between reads: a transition that is still running changes the
-      // value on every frame, and a settled one repeats it.
-      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
-      const next = read();
-      if (Math.abs(next - prev) < 0.01) return next;
-      prev = next;
-    }
-    return prev;
-  }, selector);
+  return page.locator(selector).evaluate(async (el) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    // Let the click's transition begin before asking what is running.
+    await nextFrame();
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => null)));
+    return parseFloat(getComputedStyle(el).width);
+  });
 }
 
 test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
