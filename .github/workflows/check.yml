@@ -60,9 +60,23 @@ jobs:
       # (v5.17.228) No retries on the gate: a first-attempt failure used to be
       # retried and the job went green, so the suite's real flakes were
       # invisible. A red run here is a flake to diagnose, not a rerun.
-      - run: npm run e2e
+      # A red gate nobody can read is half a gate. Tee the run so the job
+      # ships its own log (pipefail keeps the exit status), and upload the
+      # traces plus that log on failure, mirroring the browser-evidence job
+      # below with short retention. It cannot turn a green job red:
+      # if: failure() never runs on success, and a failure inside the upload
+      # happens on a job that is already red.
+      - run: set -o pipefail; npm run e2e 2>&1 | tee e2e-output.log
         env:
           PW_RETRIES: 0
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-smoke-failure
+          path: |
+            test-results/
+            e2e-output.log
+          retention-days: 3
 
   browser-evidence:
     name: 4-viewport evidence matrix + traces

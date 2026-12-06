@@ -44,11 +44,14 @@ for (const language of ['en', 'ar'])
     // (v5.17.228) PAUSE at the target time; do not setSystemTime. A fake clock
     // left RUNNING keeps every due timer firing for the life of the page —
     // measured: Date.now advancing 31801 -> 33041 with the interval still
-    // ticking, where pauseAt freezes at 31925 — so the error surface goes on
-    // doing work while this test clicks it. On CI that showed up as a 90s
-    // timeout at the click below: "element is not stable", then "element was
-    // detached from the DOM". pauseAt moves time to the same instant and stops
-    // there, so the cooldown still elapses and the page stops churning.
+    // ticking, where pauseAt freezes at 31925 — so the page keeps doing timer
+    // work while the test clicks it. The CI run at 81b73ac timed out here at
+    // 90s ("element is not stable", then "element was detached from the DOM");
+    // whether the running clock caused it is not established — that job uploads
+    // no trace, and the failure does not reproduce off CI (workers=4, 8x CPU
+    // throttle, every core saturated). pauseAt moves time to the same instant
+    // and stops there, so the cooldown still elapses and no timer runs while
+    // the test clicks.
     await page.clock.install();
     await page.clock.pauseAt(Date.now() + 31000);
     failRoots = false;
