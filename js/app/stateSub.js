@@ -28,6 +28,7 @@ import {
 import { ensureOfflineQuota } from './offlineJobs.js';
 import {
   invalidateLazyFetches,
+  isQuranMetaFetchInFlight,
   ensureMushafData,
   ensureWhatsNew,
   ensureMushafMeta,
@@ -153,7 +154,12 @@ export function resetEphemeralCaches(action) {
  * skeleton). Pure over rt + the qur'an search index; exported for tests.
  */
 export function resetStaleFetchGuards(state) {
-  if (!state.quran.meta) rt.quranMetaFetchStarted = false;
+  // (v5.17.233) Only a STALE latch is wrong. This runs on every store
+  // notification, so an unconditional clear wiped the latch about 40ms into a
+  // live fetch (the roots view dispatches around 25 notifications a second) and
+  // the surface fell back to its skeleton for the rest of the flight. C26d
+  // fixed the same shape for the hadith index latch (v5.17.197).
+  if (!state.quran.meta && !isQuranMetaFetchInFlight()) rt.quranMetaFetchStarted = false;
   if (!state.mushaf.meta) rt.mushafMetaFetchStarted = false;
   // FIX (review v3.26 F1): the roots browser's uncapped index, the
   // tafsir editions catalog, and the tajweed practice pool are all

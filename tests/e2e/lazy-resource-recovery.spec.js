@@ -51,17 +51,16 @@ for (const language of ['en', 'ar'])
     // no trace, and the failure does not reproduce off CI (workers=4, 8x CPU
     // throttle, every core saturated). pauseAt moves time to the same instant
     // and stops there, so the cooldown still elapses - but the jump itself
-    // fires every timer that fell due in it, which is why the block below
-    // allows for the app recovering without the click (trace of job
-    // 146003799515).
+    // fires every timer that fell due in it, and the roots tiers' cooldowns
+    // have expired by then, so the tiles can come back with no click at all
+    // (trace of job 146003799515).
     // (v5.17.231) The paused instant is derived from the cooldowns this page has
     // actually set, not from a fixed offset: a fixed +31s is only past a 30s
     // cooldown when the failure is more than a second old. Measured on main
     // 3f1a3ff this spec failed 6 of 10 runs at :84 - quranMetaFetchStarted never
     // flipped - because the frozen instant was still inside the cooldown that
     // js/app/lazyData.js:202 set on the phase-1 failure, and a live cooldown
-    // suppresses the next attempt. invalidateLazyFetches() does not clear it;
-    // only retryQuranMeta does (lazyData.js:255), so the spec must land after it
+    // suppresses the next attempt. The spec must land after the cooldown
     // expires rather than reset it, which would skip the behaviour under test.
     const cooldownTarget = await page.evaluate(async () => {
       const { rt } = await import('/js/app/rt.js');
@@ -79,25 +78,18 @@ for (const language of ['en', 'ar'])
     // button mid-click ("element was detached from the DOM, retrying" for the
     // rest of the 90s budget). So the response is allowed BEFORE the jump, so a
     // timer the jump fires gets the recovered 200 instead of another 404; then
-    // whatever the jump set in motion is allowed to settle; then Retry is
-    // clicked only if the error surface is still up.
+    // whatever the jump set in motion is allowed to settle before the recovery
+    // assertion below.
     failRoots = false;
     await page.clock.install();
     await page.clock.pauseAt(cooldownTarget);
     await page.waitForLoadState('networkidle').catch(() => {});
-    // (v5.17.231) Click at the DOM level, not through Playwright's actionability
-    // loop. Once the jump fires the roots tiers' cooldown timers the view
-    // re-renders repeatedly, so the button is replaced under the pointer and an
-    // actionability click can never land: measured 10/10 on en, and on ar a 90s
-    // "element was detached from the DOM, retrying" with the node resolved and
-    // stable at the moment of the attempt (job 146003799515 is the same shape).
-    // Dispatching on the live node reaches the same delegated handler
-    // (js/app/handlers/system.js:184) without depending on that node surviving,
-    // and the recovery assertion below still proves the tier came back - whether
-    // the click or the cooldown timer did it.
-    await page.evaluate(() => {
-      document.querySelector('[data-action="retry-load"][data-key="quran-roots"]')?.click();
-    });
+    // (v5.17.233) No click. After the jump the roots tiers recover on their own
+    // (their cooldowns have expired and the route is healthy), so a click would
+    // not change what this proves: recovery once the cooldown has elapsed. The
+    // Retry button itself is covered by retry-clears-tier-cooldown.spec.js,
+    // which uses no fake clock. The click that used to sit here only papered
+    // over the latch race this version fixes.
     await expect(page.locator('.root-tile').first()).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-recovered-${language}.png`) });
     // Deferred study meta resolves after invalidation and modal generation change.
@@ -113,17 +105,17 @@ for (const language of ['en', 'ar'])
       await gate;
       await r.continue();
     });
+    // (v5.17.233) Wait for the request, not for the app's latch.
+    // rt.quranMetaFetchStarted is a UI hint that stateSub cleared on every store
+    // notification while the slice was empty, so polling it measured the guard
+    // rather than the fetch. The network request is the fact, and it is observed
+    // from outside the app, so it cannot race. Armed BEFORE the study opens:
+    // waitForRequest only sees requests issued after the call.
+    const metaRequest = page.waitForRequest('**/data/quran-meta.json', { timeout: 20000 });
     await page.evaluate(() => {
       window.studyPromise = import('/js/app/lazyData.js').then((m) => m.openAyahStudy(1, 1));
     });
-    await expect
-      .poll(() =>
-        page.evaluate(async () => {
-          const { rt } = await import('/js/app/rt.js');
-          return rt.quranMetaFetchStarted;
-        })
-      )
-      .toBe(true);
+    await metaRequest;
     await page.evaluate(async () => {
       const lazy = await import('/js/app/lazyData.js');
       lazy.invalidateLazyFetches();

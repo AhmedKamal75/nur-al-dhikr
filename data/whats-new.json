@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.233",
+      "title": "The loading latch is only cleared when nothing is loading",
+      "date": "2026-12-06",
+      "en": "Nothing changes on screen. An internal loading flag was being cleared while its own fetch was still running, so a slow load could look like it had restarted and the automatic checks could not tell a real start from a stale one. …",
+      "ar": "لا تغيير مرئي. كان علم تحميل داخلي يُصفَّر بينما طلبه ما زال جاريًا، فكان التحميل البطيء يبدو كأنه بدأ من جديد. صار يُصفَّر فقط عندما لا يكون هناك طلب جارٍ."
+    },
+    {
       "version": "5.17.232",
       "title": "Retry works straight away",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "The six prayer times on Home take a second row of three when a prayer name no longer fits its column, so a name like Maghrib is never broken across two lines mid-word; on a roomy screen the ribbon stays one row of six, and the switch is decided before the card is first drawn.",
       "ar": "أوقات الصلوات الست في الرئيسية تصبح صفّين من ثلاثة عندما لا يتّسع اسم الصلاة لعموده، فلا يُقطع اسم مثل «المغرب» في منتصف الكلمة، وتبقى صفًّا واحدًا من ستة على الشاشات الواسعة، ويُحسم الاختيار قبل أول رسم للبطاقة."
-    },
-    {
-      "version": "5.17.228",
-      "title": "Release notes that stop early say so",
-      "date": "2026-12-06",
-      "en": "Notes that stop early now end with an ellipsis instead of reading as complete. The build also fails when an in-app note drops part of its release text without saying so.",
-      "ar": "ملاحظات الإصدارات التي تُختصر صارت تنتهي بعلامة «…» بدل أن تُقرأ كأنها كاملة، وصار البناء يفشل إذا أسقطت ملاحظة داخل التطبيق جزءًا من نصّها دون أن تدلّ على ذلك."
     }
   ]
 }

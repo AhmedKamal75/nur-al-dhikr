@@ -198,7 +198,7 @@ job: the PWA install flow (beforeinstallprompt can be consumed exactly once; the
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -4308,6 +4308,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isPlayingDhikrAudioItem`: `js/services/dhikrAudio.js`
 - `isQuietNow`: `js/services/prayerSound.js`
 - `isQuizItemId`: `js/domain/quiz.js`
+- `isQuranMetaFetchInFlight`: `js/app/lazyData.js`
 - `isQuranSearchReady`: `js/domain/quranSearch.js`
 - `isRTL`: `js/core/i18n.js`
 - `isReadingView`: `js/app/readingTimer.js`
@@ -6478,6 +6479,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isplayingdhikraudioitem`: `js/services/dhikrAudio.js`
 - `isquietnow`: `js/services/prayerSound.js`
 - `isquizitemid`: `js/domain/quiz.js`
+- `isquranmetafetchinflight`: `js/app/lazyData.js`
 - `isquransearchready`: `js/domain/quranSearch.js`
 - `isreadingview`: `js/app/readingTimer.js`
 - `isreturninguser`: `js/domain/onboarding.js`
