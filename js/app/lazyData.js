@@ -281,6 +281,13 @@ export function isQuranMetaFetchInFlight() {
   return Boolean(quranMetaResource.pending);
 }
 
+/** (v5.17.234) Same ownership rule for the tajweed practice pool: a fetch that
+ *  is actually in flight owns itself, so stateSub only clears a STALE latch.
+ *  Same shape as isQuranMetaFetchInFlight (v5.17.233) and C26d. */
+export function isTajweedPoolFetchInFlight() {
+  return Boolean(tajweedPoolResource.pending);
+}
+
 /** Meta-only ensure for surfaces needing ayah counts (verse packs). */
 export function ensureQuranMeta() {
   return fetchQuranMetaShared();
