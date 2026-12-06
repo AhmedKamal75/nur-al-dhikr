@@ -150,6 +150,10 @@ function fitOneWrap(wrap) {
   // Commit: the fit var wins over the user var in fullscreen (min()
   // semantics deliberately NOT applied here — see the header contract).
   wrap.style.setProperty('--mushaf-fit-scale', String(effective));
+  // Test-visible proof that the COMMIT happened: measureAt() also writes
+  // trial values to the same var, so a non-empty var alone cannot tell a
+  // settled fit from a measurement in progress.
+  wrap.dataset.mushafFit = 'committed';
   return effective;
 }
 
@@ -165,7 +169,10 @@ export function refreshMushafFit() {
   const prefs = store.getState().settings?.mushafPrefs || {};
   if (prefs.autoFit === false) {
     const manual = Math.min(FIT_MAX, Math.max(FIT_MIN, Number(prefs.fontScale) || 1));
-    for (const wrap of wraps) wrap.style.setProperty('--mushaf-fit-scale', String(manual));
+    for (const wrap of wraps) {
+      wrap.style.setProperty('--mushaf-fit-scale', String(manual));
+      wrap.dataset.mushafFit = 'committed';
+    }
     return;
   }
   for (const wrap of wraps) {
@@ -226,7 +233,10 @@ export function deactivateMushafAutoFit() {
     refreshTimer = null;
   }
   const wraps = pageWrapEls();
-  for (const wrap of wraps) wrap.style.removeProperty('--mushaf-fit-scale');
+  for (const wrap of wraps) {
+    wrap.style.removeProperty('--mushaf-fit-scale');
+    delete wrap.dataset.mushafFit;
+  }
 }
 
 /** Store-subscription hook (called per dispatch from app/stateSub.js):

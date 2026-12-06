@@ -1,3 +1,9 @@
+## v5.17.230 - The fullscreen fit reports when it has committed
+
+- Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale, so the automatic checks can tell a settled fit from a measurement still in progress. A check that used to read the scale a frame too early now waits for the commit.
+  Arabic: لا يتغيّر شيء على الشاشة. صار محرّك ملاءمة صفحة المصحف في وضع ملء الشاشة يضع علامة على غلاف الصفحة عند تثبيت مقياسه المحسوب، ليتيح للاختبارات الآلية التمييز بين ملاءمة مستقرة وقياس لا يزال جاريًا. والاختبار الذي كان يقرأ المقياس مرة واحدة قبل اكتماله صار ينتظر إتمام التثبيت.
+  Date: 2026-12-06
+
 ## v5.17.229 - Prayer names are never split
 
 - The six prayer times on Home take a second row of three when a prayer name no longer fits its column, so a name like Maghrib is never broken across two lines mid-word; on a roomy screen the ribbon stays one row of six, and the switch is decided before the card is first drawn.
