@@ -41,11 +41,14 @@ for (const language of ['en', 'ar'])
     await expect(rootsRetry).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-error-${language}.png`) });
     // Preserve exact cooldown: advance wall clock, do not bypass the adapter.
-    // (v5.17.228) PAUSE at the target time instead of leaving the fake clock
-    // running. setSystemTime left every interval due at once, so the error
-    // surface kept re-rendering: the retry button was never stable and kept
-    // detaching, and CI failed this test at 90s with "element was detached
-    // from the DOM, retrying" while it passed on a fast machine.
+    // (v5.17.228) PAUSE at the target time; do not setSystemTime. A fake clock
+    // left RUNNING keeps every due timer firing for the life of the page —
+    // measured: Date.now advancing 31801 -> 33041 with the interval still
+    // ticking, where pauseAt freezes at 31925 — so the error surface goes on
+    // doing work while this test clicks it. On CI that showed up as a 90s
+    // timeout at the click below: "element is not stable", then "element was
+    // detached from the DOM". pauseAt moves time to the same instant and stops
+    // there, so the cooldown still elapses and the page stops churning.
     await page.clock.install();
     await page.clock.pauseAt(Date.now() + 31000);
     failRoots = false;
