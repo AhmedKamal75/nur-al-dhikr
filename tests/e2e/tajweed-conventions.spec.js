@@ -162,6 +162,24 @@ for (const lang of ['en', 'ar']) {
       lang === 'en' ? 'do not replace learning with a teacher' : 'ولا تغني عن التعلم'
     );
     await page.screenshot({ path: testInfo.outputPath(`convention-phone-${lang}.png`) });
+    // (2026-12-06) page.reload() installs a fresh document and a fresh probe, so
+    // the afterEach annotation describes only the post-reload document: measured
+    // locally, the first document records 2 clicks and the second 1, so a failing
+    // run loses the clicks that led to it. The snapshot below keeps the first
+    // document, and these two assertions make its absence a failure rather than
+    // a silent gap.
+    testInfo.annotations.push({
+      type: 'tajweed-convention-probe-before-reload',
+      description: JSON.stringify(await page.evaluate(() => window.__tajweedProbe || null)),
+    });
+    const preReload = testInfo.annotations.filter(
+      (a) => a.type === 'tajweed-convention-probe-before-reload'
+    );
+    expect(preReload.length, 'the pre-reload probe snapshot must be recorded').toBeGreaterThan(0);
+    expect(
+      JSON.parse(preReload[0].description)?.clicks?.length ?? 0,
+      'the pre-reload probe snapshot must carry the clicks that preceded the reload'
+    ).toBeGreaterThan(0);
     await page.reload();
     // (2026-12-06) `#main` ships empty (index.html:80) and boot fills it with
     // the skeleton ("Nur al-Dhikr / Loading...") before initRouter dispatches
