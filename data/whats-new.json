@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.236",
+      "title": "A slow page load no longer hides a linked verse",
+      "date": "2026-12-06",
+      "en": "A verse link now lands on the verse even when the mushaf page takes seconds to load. The reveal used to give up while the page was still a skeleton, so the verse stayed below the fold.",
+      "ar": "صارت روابط الآيات تصل بك إلى الآية حتى إذا استغرق تحميل صفحة المصحف ثوانٍ. كان الانتقال إلى الآية يتوقف قبل وصول الصفحة، فتبقى الآية أسفل الشاشة."
+    },
+    {
       "version": "5.17.235",
       "title": "A linked verse stays where it lands",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Retry now works straight away on the word-roots, full roots, tafsir and tajweed screens. After a failed load, tapping Retry used to do nothing for up to 30 seconds; it now tries again at once, as it already did for the Qur'an list.",
       "ar": "يعمل زر إعادة المحاولة فورًا في شاشات الجذور والجذور الكاملة والتفسير والتجويد. كان الضغط عليه بعد فشل التحميل لا يفعل شيئًا لمدة تصل إلى 30 ثانية؛ وصار يعيد المحاولة في الحال كما كان يفعل في قائمة القرآن."
-    },
-    {
-      "version": "5.17.231",
-      "title": "The app says when it has finished starting",
-      "date": "2026-12-06",
-      "en": "Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay.",
-      "ar": "لا تغيير مرئي. صارت الصفحة تعلن انتهاء تشغيلها، لتنتظر اختبارات المتصفح جاهزية التطبيق بدل مهلة ثابتة."
     }
   ]
 }

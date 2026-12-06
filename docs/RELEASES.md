@@ -1,3 +1,9 @@
+## v5.17.236 - A slow page load no longer hides a linked verse
+
+- A verse link now lands on the verse even when the mushaf page takes seconds to load. The reveal used to give up while the page was still a skeleton, so the verse stayed below the fold.
+  Arabic: صارت روابط الآيات تصل بك إلى الآية حتى إذا استغرق تحميل صفحة المصحف ثوانٍ. كان الانتقال إلى الآية يتوقف قبل وصول الصفحة، فتبقى الآية أسفل الشاشة.
+  Date: 2026-12-06
+
 ## v5.17.235 - A linked verse stays where it lands
 
 - A linked verse now stays where it lands. Once you start reading, the page never pulls you back.
