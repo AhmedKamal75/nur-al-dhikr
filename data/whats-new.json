@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.234",
+      "title": "The tajweed loading flag is only cleared when nothing is loading",
+      "date": "2026-12-06",
+      "en": "Nothing changes on screen. The tajweed practice pool's loading flag was cleared while its own fetch was still running, the same fault the Qur'an list had; it now clears only when no fetch is in flight.",
+      "ar": "لا تغيير مرئي. كان علم تحميل مجموعة تدريبات التجويد يُصفَّر بينما طلبه ما زال جاريًا، وهو الخطأ نفسه الذي كان في قائمة القرآن؛ وصار يُصفَّر فقط عندما لا يكون هناك طلب جارٍ."
+    },
+    {
       "version": "5.17.233",
       "title": "The loading latch is only cleared when nothing is loading",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale, so the automatic checks can tell a settled fit from a measurement still in progress. …",
       "ar": "لا يتغيّر شيء على الشاشة. صار محرّك ملاءمة صفحة المصحف في وضع ملء الشاشة يضع علامة على غلاف الصفحة عند تثبيت مقياسه المحسوب، ليتيح للاختبارات الآلية التمييز بين ملاءمة مستقرة وقياس لا يزال جاريًا. والاختبار الذي كان يقرأ المقياس مرة واحدة قبل اكتماله صار ينتظر إتمام التثبيت."
-    },
-    {
-      "version": "5.17.229",
-      "title": "Prayer names are never split",
-      "date": "2026-12-06",
-      "en": "The six prayer times on Home take a second row of three when a prayer name no longer fits its column, so a name like Maghrib is never broken across two lines mid-word; on a roomy screen the ribbon stays one row of six, and the switch is decided before the card is first drawn.",
-      "ar": "أوقات الصلوات الست في الرئيسية تصبح صفّين من ثلاثة عندما لا يتّسع اسم الصلاة لعموده، فلا يُقطع اسم مثل «المغرب» في منتصف الكلمة، وتبقى صفًّا واحدًا من ستة على الشاشات الواسعة، ويُحسم الاختيار قبل أول رسم للبطاقة."
     }
   ]
 }
