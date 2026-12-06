@@ -229,10 +229,17 @@ for (const vp of vpNames) {
       // and goes must not be able to change a state's grid. If an overlay ever
       // deserves coverage, give it its own explicit state rather than letting it
       // appear at random.
+      //
+      // Only #toast-root: that is where the banner lives, and it holds nothing
+      // else. An earlier selector also hid [role="status"] and [role="alert"],
+      // which is how the app marks its own live regions all over its screens -
+      // AUDIO's "Showing 60 of 312", TASBIH's "Off for this session",
+      // MUTASHABIHAT's "0 / 0". Hiding those blanked real content, and because
+      // visibility keeps the layout box a regression inside them produced no
+      // grid change and no failure. Transient chrome is the banner, nothing more.
       await page
         .addStyleTag({
-          content:
-            '#toast-root, [role="status"], [role="alert"] { visibility: hidden !important; }',
+          content: '#toast-root { visibility: hidden !important; }',
         })
         .catch(() => {});
       await page.waitForTimeout(400);
@@ -312,6 +319,27 @@ for (const vp of vpNames) {
     continue;
   }
   const base = JSON.parse(readFileSync(target, 'utf8'));
+  // An emptied baseline is the missing baseline's twin: with no states to compare
+  // against, every state reports as "new state", nothing fails, and the gate is
+  // off while the run looks clean. Same shape as the missing-file branch above.
+  if (!base.states || Object.keys(base.states).length === 0) {
+    const msg = `qa-sweep ${vp}: baseline at ${target} has no states - an emptied baseline would report every state as new and pass`;
+    console.log(msg);
+    if (process.env.GITHUB_STEP_SUMMARY)
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${msg}\n`);
+    if (flag('require-baseline') || process.env.CI) {
+      console.error(`qa-sweep ${vp}: failing because the baseline has no states`);
+      failures += 1;
+    }
+    summary.push({
+      viewport: vp,
+      states: routes.length,
+      baseline: target,
+      changed: 0,
+      emptyBaseline: true,
+    });
+    continue;
+  }
   const changed = [];
   for (const [key, now] of Object.entries(states)) {
     const before = base.states?.[key];
