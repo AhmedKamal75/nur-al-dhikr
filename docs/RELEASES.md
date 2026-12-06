@@ -1,6 +1,6 @@
 ## v5.17.227 - Play works again after a failed load
 
-- After a failed recitation load the bar's Play button did nothing at all: the tap went to a player with no usable source. It now restarts the surah. In the Arabic About panel, the line saying older release notes are in English now sits directly above the entries it applies to, instead of above the whole list.
+- Play now restarts a surah whose load failed, instead of a button that did nothing. In the Arabic About panel, the line saying older notes are in English now sits directly above the entries it applies to.
   Arabic: بعد فشل تحميل التلاوة كان زر التشغيل في شريط المشغّل لا يفعل شيئًا عند الضغط عليه، وصار الآن يعيد تشغيل السورة من جديد. وفي صفحة «عن نور الذكر» بالعربية صار سطر التنبيه بأن ملاحظات الإصدارات القديمة بالإنجليزية يظهر فوق الإصدارات التي تنقصها الترجمة العربية تحديدًا، لا فوق القائمة كلها.
   Date: 2026-12-06
 
