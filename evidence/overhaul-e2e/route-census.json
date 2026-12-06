@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-07T11:57:04.651Z",
+  "generatedAt": "2026-12-06T13:37:28.124Z",
   "source": "js/core/config/views.js",
-  "routeCount": 34,
+  "routeCount": 35,
   "routes": [
     {
       "key": "HOME",
@@ -172,6 +172,11 @@
       "key": "TAJWEED_COURSE",
       "path": "#/tajweed-course",
       "view": "tajweed-course"
+    },
+    {
+      "key": "MY_NOTES",
+      "path": "#/my-notes",
+      "view": "my-notes"
     }
   ],
   "kidsAllowed": [

@@ -1,0 +1,324 @@
+{
+  "version": "5.17.234",
+  "sha": "b6d8169",
+  "viewport": "desktop",
+  "generatedAt": "2026-12-06T14:00:03.183Z",
+  "routeCount": 35,
+  "states": {
+    "HOME": {
+      "route": "#/home",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9492,
+      "grid": "eeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeeeeefffffffefffeeeefffffffffffedeeefffeefeeffeeeeeeddeeeefffffeeeeeeeeeeeeeeeeeeeeeeffeeeedeeeeeeeeeefeeefeeeeeeeedeeeeeeeeeeeeeeeeeeffffffffffeeeeeeefffffffffeeeefffffffffffeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "LIBRARY": {
+      "route": "#/library",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9434,
+      "grid": "eeeddeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeedcceeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeffeeffeffeeeddfeefedeeeefeeeeffffffffffffeeeeffeffeffeeeeeeeeefeefeeffeeedeeeffeffffffeeeeeefffffffffeeeeeeedeeeeeeeeeeee",
+      "blank": false
+    },
+    "CATEGORY": {
+      "route": "#/category",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9424,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "MOOD": {
+      "route": "#/mood",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9614,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedccdeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeeefffffffffeeeeeeffffffffffeeeeeeffffffffffeeeeefffffffffffeeeeeeffffffffffeeeeeeffffffffffeeeeeeffffffffffedeeeeffffffffffeeeeefffffffffffeeeeeeffffffffffe",
+      "blank": false
+    },
+    "FOCUS": {
+      "route": "#/focus",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9196,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeddeeeeeeeeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeedeeeeeeeeeeeedeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeddeeeeeeeeeee",
+      "blank": false
+    },
+    "SEARCH": {
+      "route": "#/search",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9421,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "FAVORITES": {
+      "route": "#/favorites",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9393,
+      "grid": "eeeddeeeeeeeeeeeeeeeceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeedddeeeeeeeeeeeeeedeeeeeeeeeeeeeed9deeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "COLLECTIONS": {
+      "route": "#/collections",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9383,
+      "grid": "eeeddeeeeeeeeeeeeeeecdeeeeeeecadeeeeeeeeeeeeedceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeedeeeeeeedddeeeeeeeeeeeeedadeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeeeeeeffffffeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "COLLECTION": {
+      "route": "#/collection",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9424,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "STATISTICS": {
+      "route": "#/statistics",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9511,
+      "grid": "eeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffffeeefffffffffffffeeeffffffeffffffdeeffeeeeeeeefffeeeffffff9ffffffeeefffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddeeeeeeeeeeeeeceeeeeeeeeeeeeeedeeeeeeeeeefffffffffffeeeeedeffefffffff",
+      "blank": false
+    },
+    "TASBIH": {
+      "route": "#/tasbih",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9404,
+      "grid": "eeeddeeeeeeeeeeeeeeeceeeeeeeeeeeeeeedeeeeeeeeeeeeeeebceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeedeeeeeeeeeeeeeeeceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffe",
+      "blank": false
+    },
+    "PRAYER": {
+      "route": "#/prayer",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9378,
+      "grid": "eeeddeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedbdeeeeedeeeeeeecbdeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "QIBLA": {
+      "route": "#/qibla",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9374,
+      "grid": "eeeddeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcbddeeeeeeeeeeeecaceeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "CHECKLIST": {
+      "route": "#/checklist",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9592,
+      "grid": "eeeddeeeeeeeeeeeeeedceeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffffeeeeeeeeeeeeeeeeedeeeeffffffffffeeeeeeeeeeeeeeeeeeeeeffffffffffffeeeeffffffffffffeeeeefffffffffffeeeeffffffffffffeeeeefffffffffffeeeeffffffffffffeeeeeeeeeeeeeeeeeeeeefffffffffff",
+      "blank": false
+    },
+    "QUIZ": {
+      "route": "#/quiz",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9435,
+      "grid": "eeeddeeeeeeeeeeeeeeeecddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddbdddeeedeeeeeeedadeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeeeeeeeefeeeeeeeeeffeffffeeeeeeeffefeeeeeeeeeeeeeffffeeefeeeeeeeeffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "CALENDAR": {
+      "route": "#/calendar",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9591,
+      "grid": "eeeddeeeeeeeeeeeeeeeceeeeeeeeeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffeefffffeeeeefffffffffffeeeeefffffffffffeeeeefffffffffffeeeeeeefffffffffeeeeeeefffffffffeeeeeeefffffffffeeeeefffffffffffedeeefffffffffffeeeeefffffeeeeffeeeeefffffeeeeefe",
+      "blank": false
+    },
+    "RAMADAN": {
+      "route": "#/ramadan",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.935,
+      "grid": "eeeddeeeeeeeeeeeeeeecdddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcbddeeeeeeeeeeeecaceeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "ZAKAT": {
+      "route": "#/zakat",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.954,
+      "grid": "eeeddeeeeeeeeeeeeeeedddeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeed9efffffffffedeeeeffeeffeeffeeeeefffffffffffedeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeefefeffefefeeeeefffffffffffeeeeeeeeefeeeeeeeeeeefffffffefffeeeeeeeeeeefffffeeeeeffeefffffffe",
+      "blank": false
+    },
+    "AUDIO": {
+      "route": "#/audio",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9448,
+      "grid": "eeeddeeeeeeeeeeeeeedcceeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeeeeeeeeeeeeefeeffffffffffeeeeeeeeeeeeeeeeeeefeeffffffffffeeefffffffffffffeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeddeeeeeeeeeeeeeddeeeeeeeeeee",
+      "blank": false
+    },
+    "QURAN": {
+      "route": "#/quran",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9468,
+      "grid": "eeeddeeeeeeeeeeeeeedddeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffeeffeeffeeeeeeefeeefeeefeeeeeeffeeffeeffedeeeeffeeefeeefeeeeeeffeeffeeefeeeeefffefffefffeeeeeeffeeffeeffeeeeefffefffefffe",
+      "blank": false
+    },
+    "ROOTS": {
+      "route": "#/roots",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9547,
+      "grid": "eeeddeeeeeeeeeeeeeedccceeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeeeeefffffffeeeeeeeffffffffeeeeeeefffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffefffffefffdeefffefffffffffeeefffefffffefffeeefffefffffefffeeefffffffffffffeeefffefffffefff",
+      "blank": false
+    },
+    "HADITH": {
+      "route": "#/hadith",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9336,
+      "grid": "eeeddeeeeeeeeeeeeeedceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeffffeeeeeeeeeeeeeeeeeeeeedeeeeefeeeffefffeeedbccdbcceeeffeeedbbbdbbbeeeeeeeeeeeeeeeeeeefeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffeeeffeeefeeeeeffeeeeeeeffeeeeeeeeeeeeeeeeeeeeeeeeeffeeeee",
+      "blank": false
+    },
+    "MUSHAF": {
+      "route": "#/mushaf",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9292,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeedeedeedeeeeeeeeeeeedeedeeeeeeeeeeeeddedeeeeeeeeeeeedeedeeeeeeeeededddeeedeeeeeeddeddeedeeeeeeeedeeedeeeeeedeeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeeeeeeedeeeeeeeeeedeeddddeeedeeeeeeeedddddeeee",
+      "blank": false
+    },
+    "SETTINGS": {
+      "route": "#/settings",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.947,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeffeeedeeefffffffffeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeedeeeeeeffffffeeeeeeeeefffffffeeeeeeeeeeeeffffeeeeeeeeffffffffeeeeeeeeefffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "ABOUT": {
+      "route": "#/about",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.945,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeccceeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeeeeeeeeeeeeedeeeeeeeeeeeeefeeeeeeeeeeeeeeeeeeeeeeefffffffffeeeeeeeeeeeeeeeeedeeeeeeeeeeeeefeeeeeeeeeeeeeeefeeeeeeeeeeefffffeeeeeeeeeeeeeeffeeeeeeeeeeeeeeeeeeeeefeeffffffffe",
+      "blank": false
+    },
+    "EDITOR": {
+      "route": "#/editor",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9363,
+      "grid": "eeeddeeeeeeeeeeeeeeddcadeeeeeeeeeeeeeeceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddbddeeeedeeeeeeedadeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "MUTASHABIHAT": {
+      "route": "#/mutashabihat",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9463,
+      "grid": "eeeddeeeeeeeeeeeeeedcdeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeeeeeefffffeeeeeeeeeefffffeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffeeeeeeeeeeffffffeeedeeeeeeffffffeeeeeeeeeefffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "JOURNAL": {
+      "route": "#/journal",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9537,
+      "grid": "eeeddeeeeeeeeeeeeeedceeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffeeeeeeedeeefffffffffffeeeeeffffffffffffeeeeffffffffffffeeedefffffffffffeeeddffffffffffeeeeeeeffffffffffeeeeefffffffffffeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "CERTIFICATE": {
+      "route": "#/certificate",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9379,
+      "grid": "eeeddeeeeeeeeeeeeeedcccdeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeedeeeeeeeedeeeeeeeeeeeeeeeaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "GARDEN": {
+      "route": "#/garden",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.959,
+      "grid": "eeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffffffeeeffffffeffffffdeeffffffdefffffeeefffffefffffffeeefffffeeffffffeeefffffeeffffffeeeffeefeeefffffeeeeefffffffffffeeefefffffffffffeeefefefefefffefeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "AMBIENT": {
+      "route": "#/ambient",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9753,
+      "grid": "fffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffddddddffffeeefffeeeeeeffffeeeffffeeeeeffffeeefffffdaffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeeefffffffffffffeee",
+      "blank": false
+    },
+    "KIDS": {
+      "route": "#/kids",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9339,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeedeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeededeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "OFFLINE": {
+      "route": "#/offline",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9477,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeddeeefffffffffffeeeeefffffffffffeeeeeeeefffffffeeeeeeeeeefffffffeeeddddddffffffeeeeeffffffffffffeeeffffffeffffffeeeeeeeeeeeeeeee",
+      "blank": false
+    },
+    "TAJWEED_COURSE": {
+      "route": "#/tajweed-course",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9149,
+      "grid": "eeeddeeeeeeeeeeeeeedddeeeeeeeeeeeeedddeeeeeeeeeeeeedddddeeeeeeeeeeeeededeeeeeeeeeeeddeeeeeeeeb8beeeeeeeeeeeeeeeeeeeeeefffffffffeeeedcccdeeedeeeeeeeeeeeeeeeeeeeeeeedcdeeeeeeeeeedeeddddeeeeeeeeeeeebbeeeeeeeeeeeeeeedddeeeeeeeeeeeedddddeeeeeeeeeeedddddddeeeeee",
+      "blank": false
+    },
+    "MY_NOTES": {
+      "route": "#/my-notes",
+      "viewport": "desktop",
+      "dimensions": "1440x900",
+      "state": "ok",
+      "mean": 0.9402,
+      "grid": "eeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "blank": false
+    }
+  }
+}
