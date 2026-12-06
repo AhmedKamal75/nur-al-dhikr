@@ -52,6 +52,14 @@ wrong layer.
 - **Pure functions are cheap to pin.** The lens, the sanitizer, the counters and
   the tasbih rules are all pure on purpose. Test them directly rather than
   through a view.
+- **Presence is not paint.** A node in the DOM can be `display: none`, offscreen
+  or zero-height and the assertion still passes. Latch the rendered surface —
+  the added node's text plus a non-zero `getBoundingClientRect()` — not just
+  its existence.
+- **A transient state is not a behaviour.** When the point is that something
+  briefly showed, latch it from the rendered node while it is up (a
+  `MutationObserver` on the added node); polling internal state for a few
+  seconds proves the state machine, not what the reader saw.
 - **Flakes get isolated, not deleted.** If a browser test fails, re-run it alone
   and say so in the report. Deleting a test to get green is worse than a red
   checkmark.
