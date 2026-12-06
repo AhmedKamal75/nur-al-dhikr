@@ -9,7 +9,7 @@ import { discardConfirmed } from '../staleTab.js';
 import { reminderFormHTML } from '../forms.js';
 import { retryLibraryLoad } from '../net.js';
 import { takeoverManualZoom } from '../autoFit.js';
-import { ensureQuranData, retryQuranMeta } from '../lazyData.js';
+import { clearTierCooldown, ensureQuranData, retryQuranMeta } from '../lazyData.js';
 import { VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
 import { go } from '../../core/router.js';
@@ -195,7 +195,7 @@ export const clickHandlers = {
       ensureQuranData(store.getState());
       return;
     }
-    if (ds.key === 'quran-meta') retryQuranMeta();
+    clearTierCooldown(ds.key);
     if (typeof ds.key === 'string' && ds.key) store.dispatch(actions.retryDataLoad(ds.key));
   },
 

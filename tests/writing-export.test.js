@@ -262,11 +262,25 @@ test('C26d: the guard-reset block never drops an in-flight hadith index fetch', 
   );
 });
 
-test('C27: quran-meta failure backs off and an explicit Retry clears it', async () => {
+test('C27: every backoff tier is in TIER_COOLDOWNS and an explicit Retry clears it', async () => {
   const lazy = readFileSync(new URL('../js/app/lazyData.js', import.meta.url), 'utf8');
   assert.match(lazy, /singleton\('quranMetaFetchStarted', 'quranMetaCooldownUntil'\)/);
-  assert.match(lazy, /rt\.quranMetaCooldownUntil = Date\.now\(\) \+ 30_000/);
-  assert.match(lazy, /export function retryQuranMeta\(\) \{\s*rt\.quranMetaCooldownUntil = 0;/);
+  const map = lazy.slice(
+    lazy.indexOf('const TIER_COOLDOWNS = {'),
+    lazy.indexOf('};', lazy.indexOf('const TIER_COOLDOWNS = {'))
+  );
+  // Every field that arms a 30s backoff must be clearable by key.
+  const armed = [...lazy.matchAll(/rt\.(\w+CooldownUntil) = Date\.now\(\) \+ 30_000/g)].map(
+    (m) => m[1]
+  );
+  assert.equal(new Set(armed).size, 5, 'five tiers arm a cooldown');
+  for (const field of new Set(armed))
+    assert.ok(map.includes(`'${field}'`), `${field} is in TIER_COOLDOWNS`);
+  assert.match(
+    lazy,
+    /export function clearTierCooldown\(key\) \{\s*const field = TIER_COOLDOWNS\[key\];\s*if \(field\) rt\[field\] = 0;/
+  );
+  assert.match(lazy, /export function retryQuranMeta\(\) \{\s*clearTierCooldown\('quran-meta'\);/);
   const sys = readFileSync(new URL('../js/app/handlers/system.js', import.meta.url), 'utf8');
-  assert.match(sys, /ds\.key === 'quran-meta'\) retryQuranMeta\(\)/);
+  assert.match(sys, /clearTierCooldown\(ds\.key\)/);
 });
