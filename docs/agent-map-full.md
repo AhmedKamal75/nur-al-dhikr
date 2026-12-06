@@ -198,7 +198,7 @@ job: the PWA install flow (beforeinstallprompt can be consumed exactly once; the
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `retryQuranMeta` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -3922,6 +3922,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearSleepTimer`: `js/services/player.js`, `js/services/surahPlayback.js`
 - `clearStudyData`: `js/app/offlineJobs.js`
 - `clearTextCache`: `js/app/offlineJobs.js`
+- `clearTierCooldown`: `js/app/lazyData.js`
 - `clearTimer`: `js/domain/sleepTimer.js`
 - `clickHandlers`: `js/app/handlers/audio.js`, `js/app/handlers/content.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/items.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/offline.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/speech.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/viewMenus.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `clone`: `js/core/utils.js`
@@ -5606,6 +5607,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearsleeptimer`: `js/services/player.js`, `js/services/surahPlayback.js`
 - `clearstudydata`: `js/app/offlineJobs.js`
 - `cleartextcache`: `js/app/offlineJobs.js`
+- `cleartiercooldown`: `js/app/lazyData.js`
 - `cleartimer`: `js/domain/sleepTimer.js`
 - `click`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/offline.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `clickhandlers`: `js/app/handlers/audio.js`, `js/app/handlers/content.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/items.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/offline.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/speech.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/viewMenus.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
