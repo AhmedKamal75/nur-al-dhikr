@@ -58,7 +58,11 @@ export function firstSentences(text) {
     out = cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length).trimEnd();
     truncated = true;
   }
-  if ((truncated || shown < parts.length) && !out.endsWith('…')) out = `${out}…`;
+  if ((truncated || shown < parts.length) && !out.endsWith('…')) {
+    // A mark glued to a full stop reads as a typo at 12px ("a copy.…"), so a
+    // note that ends on a sentence stop keeps a space before the ellipsis.
+    out = /[.!?]$/.test(out) ? `${out} …` : `${out}…`;
+  }
   return out;
 }
 
@@ -134,6 +138,9 @@ export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
  * note). Returns a list of problems, empty when the document is honest.
  */
 export function auditWhatsNew(markdown, doc) {
+  // Every failure says the same thing in its own way: this file is generated,
+  // so hand-editing it is not a fix, it is a second divergence.
+  const GENERATED = 'data/whats-new.json is generated from docs/RELEASES.md - never hand-edit it.';
   const problems = [];
   const rows = Array.isArray(doc?.releases) ? doc.releases : [];
   const entries = parseEntries(markdown, rows.length + WHATS_NEW_COUNT);
@@ -147,7 +154,7 @@ export function auditWhatsNew(markdown, doc) {
     if (!entry) {
       problems.push(
         `${row.version}: the in-app note has no entry in docs/RELEASES.md. ` +
-          'Add the note there and run: npm run whats-new --write'
+          `Add the note there and run: npm run whats-new --write. ${GENERATED}`
       );
       continue;
     }
@@ -157,22 +164,22 @@ export function auditWhatsNew(markdown, doc) {
     if (!bullet.startsWith(shown)) {
       problems.push(
         `${row.version}: the in-app English does not begin with its docs/RELEASES.md note. ` +
-          'Regenerate with: npm run whats-new --write, and check the note and the file came ' +
-          'from the same RELEASES.md.'
+          `Regenerate with: npm run whats-new --write, and check the note and the file came ` +
+          `from the same RELEASES.md. ${GENERATED}`
       );
     } else if (shown.length < bullet.length && !en.endsWith('\u2026')) {
       problems.push(
         `${row.version}: the in-app English stops before the end of its docs/RELEASES.md note ` +
-          'and does not say so, so a reader takes a cut note for the whole note. ' +
-          'Fix: end the shortened text with an ellipsis (firstSentences), or reword the ' +
-          'RELEASES.md note so the part that is shown is what you meant to say.'
+          `and does not say so, so a reader takes a cut note for the whole note. ` +
+          `Fix: end the shortened text with an ellipsis (firstSentences), or reword the ` +
+          `RELEASES.md note so the part that is shown is what you meant to say. ${GENERATED}`
       );
     }
     if (norm(entry.ar) !== norm(row.ar)) {
       problems.push(
         `${row.version}: the in-app Arabic line differs from the one in docs/RELEASES.md. ` +
-          'Fix: edit the Arabic line in docs/RELEASES.md (never the generated file) and run: ' +
-          'npm run whats-new --write'
+          `Fix: edit the Arabic line in docs/RELEASES.md and run: npm run whats-new --write. ` +
+          `${GENERATED}`
       );
     }
   }
