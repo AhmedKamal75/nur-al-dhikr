@@ -1,0 +1,82 @@
+/**
+ * tests/repo-root.test.js — the root of the repository is a surface no other
+ * gate can see.
+ *
+ * Twice now a blanket `git add -A` during a rebase has swept a scratch file
+ * onto a release head: `.measure-reveal.mjs`, and then `.sweep.mjs` — 127 lines
+ * of harness that no CI step, npm script, doc or import mentioned. Both were
+ * caught by a reviewer reading the diff, not by a gate.
+ *
+ * The reason no gate saw them is worth stating, because it is why this rule is
+ * a shape rule and not a list of the two names we happen to know:
+ *
+ *  - `format:check` runs `prettier --check "**\/*.{js,css,html,json,md}"`, and
+ *    prettier's own ignore handling means a root dotfile is not matched.
+ *  - `eslint .` uses the flat config's `files` globs; a root `.mjs` outside
+ *    them is simply not linted.
+ *
+ * So the rule here is: at the repository root, a dotfile or a JavaScript file
+ * must be on the allowlist below, or the suite fails. Anything else — a
+ * directory, a document, an image — is not this test's business, which keeps
+ * the rule narrow enough to survive new documentation without churn.
+ *
+ * To add a legitimate root dotfile or script, add it to the allowlist in the
+ * same commit and say what owns it. A new name should be a decision, not an
+ * accident.
+ */
+
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+
+/** Root dotfiles and dot-directories that are part of the project's own setup. */
+const ALLOWED_DOT_ENTRIES = new Set([
+  '.editorconfig',
+  '.git',
+  '.github',
+  '.gitignore',
+  '.prettierignore',
+  '.prettierrc.json',
+]);
+
+/**
+ * Root-level JavaScript that legitimately lives at the root: the service worker
+ * (APP_SHELL) and the two tool configs that their tools require to be found
+ * there. Everything else that is JavaScript lives under js/ or scripts/.
+ */
+const ALLOWED_ROOT_SCRIPTS = new Set(['sw.js', 'eslint.config.js', 'playwright.config.js']);
+
+const isDotEntry = (name) => name.startsWith('.');
+const isRootScript = (name) => /\.(mjs|cjs|js)$/i.test(name);
+
+describe('repository root', () => {
+  test('carries no dotfile or script outside the allowlist', () => {
+    const entries = readdirSync(ROOT).sort();
+    const offenders = entries.filter(
+      (name) =>
+        (isDotEntry(name) && !ALLOWED_DOT_ENTRIES.has(name)) ||
+        (isRootScript(name) && !ALLOWED_ROOT_SCRIPTS.has(name))
+    );
+    assert.deepEqual(
+      offenders,
+      [],
+      `Unexpected file(s) at the repository root: ${offenders.join(', ')}. ` +
+        'A dotfile or a .js/.mjs/.cjs at the root is invisible to format:check ' +
+        'and to eslint, so it needs to be either moved under scripts/ or js/ ' +
+        'or added to the allowlist in tests/repo-root.test.js with a note ' +
+        'saying what owns it.'
+    );
+  });
+
+  test('the allowlist names only entries that exist', () => {
+    const entries = new Set(readdirSync(ROOT));
+    const stale = [...ALLOWED_DOT_ENTRIES, ...ALLOWED_ROOT_SCRIPTS].filter(
+      (name) => !entries.has(name)
+    );
+    assert.deepEqual(stale, [], `Allowlist names that no longer exist: ${stale.join(', ')}`);
+  });
+});
