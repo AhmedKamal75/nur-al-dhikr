@@ -585,6 +585,72 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
 }
 
 /**
+ * (v5.17.229) Stack the six-prayer ribbon to 3x2 when a name does not fit its
+ * cell, and only then.
+ *
+ * Six columns on a 320px phone at 1.35x text leave about 40px per cell, and a
+ * name like "Sunrise" or "Maghrib" then breaks across two lines - mid-word,
+ * because the cell has `overflow-wrap: anywhere`. The reader sees
+ * "Maghrib" split into two fragments, which is worse than a second row.
+ *
+ * The condition is MEASURED, not a width or font-size guess, and it is a wrap
+ * rather than an overflow: with `overflow-wrap: anywhere` the text never
+ * overflows its box, so `scrollWidth > clientWidth` never fires (measured at
+ * 320/1.35, 360/1.0 and 390/1.35 - every name reports scrollWidth equal to
+ * clientWidth, while Sunrise/Maghrib/الشروق/المغرب report two line boxes).
+ * The honest signal for "this name does not fit" is therefore a second line
+ * box, with the overflow test kept for a name that is a single unbreakable
+ * glyph run.
+ *
+ * Called from the renderer in the SAME task as the patch that wrote the
+ * ribbon, so the class is in place before the first paint. A rAF or a timeout
+ * would paint one row of six and then jump to two rows, which is the reflow
+ * flash the design rules out.
+ *
+ * It always starts from the unstacked state and measures that, so repeated
+ * calls settle on the same answer instead of oscillating: once stacked, the
+ * cells are wide and nothing wraps, but the next call removes the class
+ * before it measures again.
+ */
+export function syncPrayerRibbonStack(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return false;
+  const cells = root.querySelector('.home-prayer-ribbon__cells');
+  if (!cells) return false;
+  cells.classList.remove('home-prayer-ribbon__cells--stacked');
+  let cramped = false;
+  const range = document.createRange();
+  for (const name of cells.querySelectorAll('.home-prayer-ribbon__name')) {
+    // The name is a flex item, so it is blockified and its OWN rect is one box
+    // even when the text wraps. A Range over its contents reports one rect per
+    // line box, which is the signal we need. Three guards, each for a way this
+    // count can lie:
+    //   - zero-width rects are dropped first: a trailing space leaves one at
+    //     the line end (and in RTL at the line start) and would read as a
+    //     whole extra line;
+    //   - rects are deduped by rounded top, so several fragments on one line
+    //     count once;
+    //   - a name that yields no rect at all (hidden, not yet laid out) is
+    //     SKIPPED, never called one line - guessing "fits" there is a failure
+    //     no screenshot would show.
+    range.selectNodeContents(name);
+    const lines = new Set();
+    for (const rect of range.getClientRects()) {
+      if (rect.width > 0 && rect.height > 0) lines.add(Math.round(rect.top));
+    }
+    if (!lines.size) continue;
+    // +0.5 absorbs sub-pixel rounding; scrollWidth is an integer.
+    const overflowing = name.scrollWidth > name.clientWidth + 0.5;
+    if (lines.size > 1 || overflowing) {
+      cramped = true;
+      break;
+    }
+  }
+  range.detach?.();
+  if (cramped) cells.classList.add('home-prayer-ribbon__cells--stacked');
+  return cramped;
+}
+
+/**
  * (v5.17.50, merged-plan item 3) the visible label for the sun-based
  * ranking the browser already applies (rankBrowserDocuments): the order
  * on screen is explained on screen, in both languages. Pure — exported

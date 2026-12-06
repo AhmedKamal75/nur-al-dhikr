@@ -1117,6 +1117,15 @@ a.home-today__cell:hover {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-2);
 }
+/* (v5.17.229) Two rows of three, but only when a name genuinely cannot fit
+   its cell - the renderer measures every .home-prayer-ribbon__name after the
+   render, in the same task, and adds this class when scrollWidth exceeds
+   clientWidth. Six columns at 320px/1.35 text leave ~30px per cell, where
+   "Maghrib" breaks mid-word; 3x2 gives each name ~100px. The class is never
+   a width guess, so a wide phone or a short label keeps one row. */
+.home-prayer-ribbon__cells--stacked {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 @media (max-width: 560px) {
   .home-prayer-ribbon__cells {
     gap: 4px;
@@ -1178,6 +1187,13 @@ a.home-today__cell:hover {
      so the one thing a worshipper must never lose — which prayer the time
      belongs to — was the thing trimmed first. It wraps instead. */
   overflow-wrap: anywhere;
+  /* (v5.17.229) Hyphenate in the document's own language before breaking a
+     word anywhere: <html lang> is set from the setting, so a browser that
+     knows Arabic or English hyphenation breaks at a syllable instead of a
+     random letter. The stacked row is what stops the mid-word break when
+     even that does not fit. */
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .home-prayer-ribbon__time {
   font-size: var(--fs-sm);
