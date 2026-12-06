@@ -57,7 +57,12 @@ jobs:
       - run: npm ci
       - run: npm run compress-data
       - run: npx playwright install --with-deps chromium
+      # (v5.17.228) No retries on the gate: a first-attempt failure used to be
+      # retried and the job went green, so the suite's real flakes were
+      # invisible. A red run here is a flake to diagnose, not a rerun.
       - run: npm run e2e
+        env:
+          PW_RETRIES: 0
 
   browser-evidence:
     name: 4-viewport evidence matrix + traces
