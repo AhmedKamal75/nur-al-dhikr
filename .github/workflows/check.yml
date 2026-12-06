@@ -81,13 +81,13 @@ jobs:
         with:
           name: browser-smoke-log-${{ github.run_attempt }}
           path: e2e-output.log
-          retention-days: 3
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
           name: browser-smoke-traces-${{ github.run_attempt }}
           path: test-results/
-          retention-days: 2
+          retention-days: 7
 
   browser-evidence:
     name: 4-viewport evidence matrix + traces
