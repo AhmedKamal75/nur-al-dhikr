@@ -68,14 +68,21 @@ describe('repository root', () => {
         'A dotfile or a .js/.mjs/.cjs at the root is invisible to format:check ' +
         'and to eslint, so it needs to be either moved under scripts/ or js/ ' +
         'or added to the allowlist in tests/repo-root.test.js with a note ' +
-        'saying what owns it.'
+        'saying what owns it. A root directory is not a safe place either: ' +
+        'qa/ already exists at the root, so "move it into a folder" is a ' +
+        'bypass that looks like housekeeping. The rule is deliberately narrow ' +
+        '(see the header): it does not police .ts, .jsx, .sh, extensionless ' +
+        'files or anything inside a root directory, and widening the ' +
+        'extension list is not the fix for that.'
     );
   });
 
   test('the allowlist names only entries that exist', () => {
     const entries = new Set(readdirSync(ROOT));
+    // `.git` belongs to the checkout, not to the repository: a source tarball
+    // or an export has no .git and must not fail this test.
     const stale = [...ALLOWED_DOT_ENTRIES, ...ALLOWED_ROOT_SCRIPTS].filter(
-      (name) => !entries.has(name)
+      (name) => name !== '.git' && !entries.has(name)
     );
     assert.deepEqual(stale, [], `Allowlist names that no longer exist: ${stale.join(', ')}`);
   });
