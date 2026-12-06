@@ -21,6 +21,7 @@ import { staleBannerHTML } from '../js/ui/staleBanner.js';
 import { actions, store } from '../js/core/state.js';
 import {
   clearAllRecoveries,
+  lastWrittenSnapshot,
   loadRecoveryCopies,
   loadState,
   RECOVERY_INDEX_KEY,
@@ -390,4 +391,18 @@ describe('the banner copy, in both languages', () => {
     assert.match(ar, /تجاهل/);
     assert.doesNotMatch(ar, /not saved here/i);
   });
+});
+
+// Last on purpose: this writes the shared snapshot, and the tests above assert
+// a stale tab never touched it.
+test('the snapshot this tab wrote itself is remembered', () => {
+  saveState({ schemaVersion: 2, settings: { fontScale: 1.05 } });
+  const mine = lastWrittenSnapshot();
+  assert.equal(
+    mine,
+    JSON.stringify({ schemaVersion: 2, settings: { fontScale: 1.05 } }),
+    'the exact raw string this tab wrote'
+  );
+  saveState({ schemaVersion: 2, settings: { fontScale: 1.1 } });
+  assert.notEqual(lastWrittenSnapshot(), mine, 'the newest own write is the one remembered');
 });

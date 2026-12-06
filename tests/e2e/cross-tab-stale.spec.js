@@ -421,11 +421,17 @@ test('a stale line is never replaced by a recovery offer', async ({ page }) => {
   expect((await copies(page)).length, 'the copy is still on disk, just not offered yet').toBe(1);
 });
 
-test('a tab’s own change during boot is not another tab', async ({ page }) => {
+test('a slow boot: the tab’s own prune is not another tab', async ({ page }) => {
   // A dangling favorite is pruned while this tab boots, so it changes its own
-  // persisted content in exactly the window the cross-tab baseline watches.
-  // That must not read as another tab: a single-tab reader would get a false
-  // banner and stop writing the shared snapshot for the rest of the page.
+  // persisted content in exactly the window the cross-tab baseline watches —
+  // and on a slow boot that change can still be sitting in the 200ms debounce
+  // when the listener attaches, so disk and memory differ with no other tab
+  // open. Delaying the data loads widens that window on purpose: on a fast
+  // boot the write lands first and the bug is invisible.
+  await page.route('**/data/**', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await route.continue();
+  });
   await page.addInitScript((key) => {
     localStorage.setItem(
       key,
@@ -433,7 +439,7 @@ test('a tab’s own change during boot is not another tab', async ({ page }) => 
     );
   }, SHARED);
   const errors = await boot(page);
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(2500);
   await expect(page.locator('#stale-banner')).toHaveCount(0);
 
   const seen = await page.evaluate(async () => {

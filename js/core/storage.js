@@ -44,15 +44,29 @@ function readKey(key) {
   }
 }
 
+/**
+ * The raw snapshot string this tab last wrote. A tab's own write is not
+ * another tab's, and the boot window cannot tell them apart by content alone:
+ * a pending change lives in memory while the disk still holds this tab's
+ * previous write, so disk and state differ without anything foreign happening.
+ */
+let lastOwnSnapshot = null;
+
 function writeKey(key, state) {
   try {
     const raw = JSON.stringify(state);
     if (hasLocalStorage) localStorage.setItem(key, raw);
     else memoryFallback.set(key, raw);
+    if (key === STORAGE_KEY) lastOwnSnapshot = raw;
     return ok(true);
   } catch (err) {
     return fail(err);
   }
+}
+
+/** The raw snapshot this tab last wrote, or null if it has not written one. */
+export function lastWrittenSnapshot() {
+  return lastOwnSnapshot;
 }
 
 function removeKey(key) {

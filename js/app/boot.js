@@ -18,7 +18,7 @@ import { APP_NAME, VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { go, initRouter } from '../core/router.js';
 import { actions, store } from '../core/state.js';
-import { loadStateRaw } from '../core/storage.js';
+import { lastWrittenSnapshot, loadStateRaw } from '../core/storage.js';
 import { applyTheme, watchSystemTheme } from '../core/theme.js';
 import { applyTajweedColors } from './handlers/quran.js';
 import { handleImportFile } from './fileImports.js';
@@ -281,10 +281,14 @@ export async function boot() {
     // out of scope — one silent loss must not become a guessed merge.
     initCrossTab({
       baseline: snapshotAtHydrate,
-      // Only another tab makes this foreign: this tab dispatches its own
+      // Only another tab makes this foreign. This tab dispatches its own
       // changes during boot (library index, dangling-ref prune, load errors),
-      // and a false alarm would stop it writing the shared snapshot.
-      isForeign: (raw) => store.isForeignSnapshot(raw),
+      // and one of them can still be sitting in the 200ms debounce when the
+      // listener attaches — then the disk holds this tab's PREVIOUS write and
+      // differs from its state without anything foreign happening. So a value
+      // this tab wrote itself is never foreign, and anything else must hold
+      // something this tab's state does not.
+      isForeign: (raw) => raw !== lastWrittenSnapshot() && store.isForeignSnapshot(raw),
       onStale: () => {
         if (store.markStale()) showStale();
       },

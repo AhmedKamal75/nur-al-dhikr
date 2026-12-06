@@ -756,7 +756,7 @@ job: the store package facade. Single source of truth for Nūr al-Dhikr, split s
 
 job: The only module allowed to touch localStorage directly. Everything returns a Result ({ success, value, error }) and never throws during normal operation.
 
-- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `loadState` (function), `loadStateRaw` (function), `saveState` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
+- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `lastWrittenSnapshot` (function), `loadState` (function), `loadStateRaw` (function), `saveState` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4361,6 +4361,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `lapsedAyahKeys`: `js/domain/mutashabihat.js`
 - `lastActivity`: `js/domain/nudge.js`
 - `lastPlaySwapped`: `js/services/recitation.js`
+- `lastWrittenSnapshot`: `js/core/storage.js`
 - `lensCategoryItems`: `js/domain/contentLens.js`
 - `lensDocumentCategories`: `js/domain/contentLens.js`
 - `lensLibrary`: `js/domain/contentLens.js`
@@ -6558,6 +6559,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `lastactivity`: `js/domain/nudge.js`
 - `lastplayswapped`: `js/services/recitation.js`
 - `lastposition`: `js/app/listeningStamp.js`
+- `lastwrittensnapshot`: `js/core/storage.js`
 - `latch`: `js/domain/readerWindow.js`
 - `lateness`: `js/services/alertTriggers.js`
 - `latitude`: `js/domain/locations.js`, `js/domain/prayer.js`, `js/views/qibla.js`
