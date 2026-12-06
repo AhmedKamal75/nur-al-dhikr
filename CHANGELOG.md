@@ -1,3 +1,7 @@
+# v5.17.228 - Release notes that stop early say so
+
+- A release note that the app shortens now ends with an ellipsis, so it no longer reads as the whole note, and the build fails when an in-app note drops part of its release text without saying so.
+
 # v5.17.227 - Play works again after a failed load
 
 - After a failed recitation load the bar's Play button did nothing when tapped; it now restarts the surah. The Arabic About panel's note about older notes being in English now sits directly above the entries it covers.

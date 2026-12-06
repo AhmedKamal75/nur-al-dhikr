@@ -31,8 +31,14 @@ function sentences(text) {
 
 /**
  * The first sentence, plus the second when the first is short. Capped so a
- * long note never fills the list; the cut lands on a word and gets an
- * ellipsis. Never the whole note.
+ * long note never fills the list; the cut lands on a word. Never the whole
+ * note.
+ *
+ * (v5.17.228) Anything left out is MARKED with an ellipsis. This used to cut
+ * silently, and the cost was real: v5.17.227's English note dropped the
+ * sentence that said the bug was fixed, so the in-app text described only the
+ * fault and read as if it were still there, while the Arabic said both. A
+ * note that stops mid-story without a mark is read as the whole note.
  */
 export function firstSentences(text) {
   const flat = String(text || '')
@@ -41,16 +47,32 @@ export function firstSentences(text) {
   if (!flat) return '';
   const parts = sentences(flat);
   let out = parts[0] || '';
-  if (out.length < SHORT_FIRST_SENTENCE && parts[1]) out = `${out} ${parts[1]}`;
+  let shown = 1;
+  let truncated = false;
+  if (out.length < SHORT_FIRST_SENTENCE && parts[1]) {
+    out = `${out} ${parts[1]}`;
+    shown = 2;
+  }
   if (out.length > MAX_SUMMARY_CHARS) {
     const cut = out.slice(0, MAX_SUMMARY_CHARS - 1);
-    out = `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length).trimEnd()}…`;
+    out = cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length).trimEnd();
+    truncated = true;
+  }
+  if ((truncated || shown < parts.length) && !out.endsWith('…')) {
+    // A mark glued to a full stop reads as a typo at 12px ("a copy.…"), so a
+    // note that ends on a sentence stop keeps a space before the ellipsis.
+    // (v5.17.228) It is a NO-BREAK space: at 388px a regular space let the
+    // mark wrap onto a line of its own, which is the orphan this PR exists to
+    // remove - a stray "…" alone under the paragraph reads as a defect. A
+    // sweep of 300-430px in 2px steps found orphans at 300-310, 312, 334-336,
+    // 348-354, 388 and 430 with U+0020, and none with U+00A0.
+    out = /[.!?]$/.test(out) ? `${out}\u00a0…` : `${out}…`;
   }
   return out;
 }
 
-/** Newest-first entries from RELEASES.md text: { version, title, date, en, ar }. */
-export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
+/** Newest-first entries from RELEASES.md, including the whole note body. */
+function parseEntries(markdown, limit) {
   const lines = String(markdown || '').split(/\r?\n/);
   const entries = [];
   let cur = null;
@@ -66,6 +88,7 @@ export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
       date: cur.date,
       en: firstSentences(body),
       ar: cur.ar,
+      body,
     });
   };
   for (const raw of lines) {
@@ -98,6 +121,74 @@ export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
   }
   finish();
   return entries.slice(0, limit);
+}
+
+/** Newest-first entries from RELEASES.md text: { version, title, date, en, ar }. */
+export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
+  return parseEntries(markdown, limit).map(({ version, title, date, en, ar }) => ({
+    version,
+    title,
+    date,
+    en,
+    ar,
+  }));
+}
+
+/**
+ * (v5.17.228) Every in-app note must be the START of its RELEASES.md note, and
+ * must say so with an ellipsis when the rest was left out. Regenerating is not
+ * enough on its own: `whats-new --check` used to compare the file with a fresh
+ * build from the same rule, so a rule that silently dropped the sentence
+ * saying "and it is fixed now" passed with a straight face (#133's English
+ * note). Returns a list of problems, empty when the document is honest.
+ */
+export function auditWhatsNew(markdown, doc) {
+  // Every failure says the same thing in its own way: this file is generated,
+  // so hand-editing it is not a fix, it is a second divergence.
+  const GENERATED = 'data/whats-new.json is generated from docs/RELEASES.md - never hand-edit it.';
+  const problems = [];
+  const rows = Array.isArray(doc?.releases) ? doc.releases : [];
+  const entries = parseEntries(markdown, rows.length + WHATS_NEW_COUNT);
+  const byVersion = new Map(entries.map((e) => [e.version, e]));
+  const norm = (v) =>
+    String(v ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  for (const row of rows) {
+    const entry = byVersion.get(row.version);
+    if (!entry) {
+      problems.push(
+        `${row.version}: the in-app note has no entry in docs/RELEASES.md. ` +
+          `Add the note there and run: npm run whats-new --write. ${GENERATED}`
+      );
+      continue;
+    }
+    const bullet = norm(entry.body);
+    const en = norm(row.en);
+    const shown = en.endsWith('\u2026') ? norm(en.slice(0, -1)) : en;
+    if (!bullet.startsWith(shown)) {
+      problems.push(
+        `${row.version}: the in-app English does not begin with its docs/RELEASES.md note. ` +
+          `Regenerate with: npm run whats-new --write, and check the note and the file came ` +
+          `from the same RELEASES.md. ${GENERATED}`
+      );
+    } else if (shown.length < bullet.length && !en.endsWith('\u2026')) {
+      problems.push(
+        `${row.version}: the in-app English stops before the end of its docs/RELEASES.md note ` +
+          `and does not say so, so a reader takes a cut note for the whole note. ` +
+          `Fix: end the shortened text with an ellipsis (firstSentences), or reword the ` +
+          `RELEASES.md note so the part that is shown is what you meant to say. ${GENERATED}`
+      );
+    }
+    if (norm(entry.ar) !== norm(row.ar)) {
+      problems.push(
+        `${row.version}: the in-app Arabic line differs from the one in docs/RELEASES.md. ` +
+          `Fix: edit the Arabic line in docs/RELEASES.md and run: npm run whats-new --write. ` +
+          `${GENERATED}`
+      );
+    }
+  }
+  return problems;
 }
 
 /** The JSON document the generator writes and the app reads. */

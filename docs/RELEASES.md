@@ -1,3 +1,9 @@
+## v5.17.228 - Release notes that stop early say so
+
+- Notes that stop early now end with an ellipsis instead of reading as complete. The build also fails when an in-app note drops part of its release text without saying so.
+  Arabic: ملاحظات الإصدارات التي تُختصر صارت تنتهي بعلامة «…» بدل أن تُقرأ كأنها كاملة، وصار البناء يفشل إذا أسقطت ملاحظة داخل التطبيق جزءًا من نصّها دون أن تدلّ على ذلك.
+  Date: 2026-12-06
+
 ## v5.17.227 - Play works again after a failed load
 
 - Play now restarts a surah whose load failed, instead of a button that did nothing. In the Arabic About panel, the line saying older notes are in English now sits directly above the entries it applies to.

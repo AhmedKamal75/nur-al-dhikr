@@ -8,18 +8,37 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildWhatsNew } from '../js/domain/whatsNew.js';
+import { auditWhatsNew, buildWhatsNew } from '../js/domain/whatsNew.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'data', 'whats-new.json');
-const doc = buildWhatsNew(readFileSync(join(root, 'docs', 'RELEASES.md'), 'utf8'));
+const markdown = readFileSync(join(root, 'docs', 'RELEASES.md'), 'utf8');
+const doc = buildWhatsNew(markdown);
 const text = `${JSON.stringify(doc, null, 2)}\n`;
 const mode = process.argv[2];
+
+/**
+ * (v5.17.228) Regenerating proves the file matches the RULE, not that the rule
+ * kept the note: a silent cut at a sentence boundary passed for weeks. So the
+ * built document is audited against the RELEASES.md text it came from, in both
+ * modes. Returns true when there is something to fail on.
+ */
+function reportAudit(markdownText, document) {
+  const problems = auditWhatsNew(markdownText, document);
+  if (!problems.length) return false;
+  for (const problem of problems) console.error(`whats-new: ${problem}`);
+  console.error('whats-new: the in-app notes do not honestly represent docs/RELEASES.md.');
+  return true;
+}
 if (mode === '--write') {
   writeFileSync(out, text);
   console.log(
     `whats-new: wrote ${doc.releases.length} releases (newest v${doc.releases[0]?.version})`
   );
+  // (v5.17.228) Audit on the way OUT as well as on the way in. Writing first
+  // means the developer has the regenerated file to look at, and exiting
+  // non-zero means they meet the problem here rather than in CI an hour later.
+  if (reportAudit(markdown, doc)) process.exit(1);
 } else if (mode === '--check') {
   let current = '';
   try {
@@ -33,6 +52,7 @@ if (mode === '--write') {
     );
     process.exit(1);
   }
+  if (reportAudit(markdown, doc)) process.exit(1);
   console.log('whats-new: current');
 } else {
   console.error('Usage: node scripts/whats-new.mjs --write|--check');
