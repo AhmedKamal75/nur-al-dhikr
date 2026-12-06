@@ -166,18 +166,23 @@ for (const lang of ['en', 'ar']) {
     // the afterEach annotation describes only the post-reload document: measured
     // locally, the first document records 2 clicks and the second 1, so a failing
     // run loses the clicks that led to it. The snapshot below keeps the first
-    // document, and these two assertions make its absence a failure rather than
-    // a silent gap.
+    // document. Its presence is true by construction (one push, one annotation),
+    // so the guard that matters is the click count: a dead probe must fail loudly
+    // rather than read as "no click happened".
+    //
+    // The probe's `overlay` flag tests the identical predicate the backdrop branch
+    // uses (events.js:508, `t.classList.contains('modal-overlay')`), which is why a
+    // failing click with overlay true is conclusive against the backdrop branch
+    // rather than merely suggestive.
     testInfo.annotations.push({
       type: 'tajweed-convention-probe-before-reload',
       description: JSON.stringify(await page.evaluate(() => window.__tajweedProbe || null)),
     });
-    const preReload = testInfo.annotations.filter(
+    const preReload = testInfo.annotations.find(
       (a) => a.type === 'tajweed-convention-probe-before-reload'
     );
-    expect(preReload.length, 'the pre-reload probe snapshot must be recorded').toBeGreaterThan(0);
     expect(
-      JSON.parse(preReload[0].description)?.clicks?.length ?? 0,
+      JSON.parse(preReload?.description ?? 'null')?.clicks?.length ?? 0,
       'the pre-reload probe snapshot must carry the clicks that preceded the reload'
     ).toBeGreaterThan(0);
     await page.reload();
