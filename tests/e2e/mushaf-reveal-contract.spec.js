@@ -66,6 +66,15 @@ test('after the reveal window closes, the app does not drag the reader back', as
   // The guard on the fix, not a reproduction: this passes on v5.17.234 too. An
   // app that re-scrolls you to a verse while you are reading it is worse than one
   // that leaves you where you were, so the re-scroll must be windowed.
+  //
+  // The setup is asserted, not assumed. The first version scrolled to the top and
+  // required the verse to be off screen, which is false at 1440x900: the verse
+  // sits about 684px down and is visible from the very top of the page, so the
+  // assertion failed with scrollY 0 and no re-scroll at all - a red that said
+  // nothing about the app. The reader is now scrolled past the verse, far enough
+  // that it is genuinely off screen at any viewport height, and if the setup
+  // cannot put it off screen the failure says so with the numbers instead of
+  // quietly testing nothing.
   test.setTimeout(60000);
   await page.goto('./#/mushaf?s=2&ay=255');
   await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
@@ -76,16 +85,56 @@ test('after the reveal window closes, the app does not drag the reader back', as
   // Past the window (3000ms from the reveal), plus room to be sure.
   await page.waitForTimeout(4000);
 
+  // Scroll as far as the document allows, then require that to be a real
+  // position. "The app did not move the scroll" proves nothing at scrollY 0,
+  // where a reset to the top is invisible, so the setup has to establish a
+  // non-zero scroll and say so loudly if the page cannot provide one.
+  const setup = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const absTop = el.getBoundingClientRect().top + window.scrollY;
+    const furthest = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, furthest);
+    const rect = el.getBoundingClientRect();
+    return {
+      scrollY: Math.round(window.scrollY),
+      absTop: Math.round(absTop),
+      furthest: Math.round(furthest),
+      vh: window.innerHeight,
+      top: Math.round(rect.top),
+      inView: rect.top < window.innerHeight && rect.bottom > 0,
+    };
+  }, TARGET);
+  expect(
+    setup.scrollY,
+    `setup: the document must scroll for this test to mean anything, got ${JSON.stringify(setup)}`
+  ).toBeGreaterThan(0);
+  test.info().annotations.push({
+    type: 'reveal-scroll-setup',
+    description: JSON.stringify(setup),
+  });
+
+  const before = setup.scrollY;
   await page.evaluate((sel) => {
     const el = document.querySelector(sel);
     el.replaceWith(el.cloneNode(true));
-    window.scrollTo(0, 0);
   }, TARGET);
-
   await page.waitForTimeout(800);
-  const after = await box(page);
+
+  const after = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const rect = el.getBoundingClientRect();
+    return {
+      scrollY: Math.round(window.scrollY),
+      top: Math.round(rect.top),
+      inView: rect.top < window.innerHeight && rect.bottom > 0,
+    };
+  }, TARGET);
+  test.info().annotations.push({
+    type: 'reveal-scroll-after',
+    description: JSON.stringify({ before, after }),
+  });
   expect(
-    after.inView,
-    `the app must not re-scroll after the window closes, got ${JSON.stringify(after)}`
-  ).toBe(false);
+    after.scrollY,
+    `the app must not move the reader after the window closes, got ${JSON.stringify({ before, after })}`
+  ).toBe(before);
 });
