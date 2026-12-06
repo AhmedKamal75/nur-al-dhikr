@@ -2,6 +2,16 @@ import { test, expect } from '@playwright/test';
 
 test.setTimeout(60000);
 
+// One pixel of slack on a layout measurement. Heights and tops are fractional -
+// CI produced 700.910 against 700.406 for the same untouched page - so the
+// half-pixel tolerance that toBeCloseTo(x, 0) means is an assertion that cannot
+// be stable: it fails on rounding, not on a defect. Half a pixel is not
+// something a reader can see. Line counts stay exact, because a lost line is
+// exactly what these tests exist to catch.
+const PX_SLACK = 1;
+const expectSameGeometry = (actual, expected, label) =>
+  expect(Math.abs(actual - expected), label).toBeLessThanOrEqual(PX_SLACK);
+
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
 async function drag(page, client, points, { release = true } = {}) {
@@ -63,7 +73,7 @@ for (const lang of ['en', 'ar']) {
       const s = samples[i];
       expect(s.outgoing).toBeTruthy();
       expect(s.incoming.page).toBe('5');
-      expect(s.outgoing.x - s.incoming.x).toBeCloseTo(s.outgoing.width, 0);
+      expectSameGeometry(s.outgoing.x - s.incoming.x, s.outgoing.width, 'pages meet at the seam');
       expect(s.hash).toContain('page=4');
       if (i) expect(s.outgoing.x).toBeGreaterThan(samples[i - 1].outgoing.x + 20);
     }
@@ -299,16 +309,18 @@ for (const language of ['en', 'ar']) {
     await drag(page, client, [80, 110, 150, 200], { release: false });
     const outgoing = await geometry('.mushaf-drag-outgoing');
     const incoming = await geometry('.mushaf-drag-incoming');
-    for (const key of ['font', 'top', 'height', 'scroll', 'lines'])
-      expect(outgoing[key], `outgoing ${key}`).toBeCloseTo(before[key], 0);
+    for (const key of ['font', 'top', 'height', 'scroll'])
+      expectSameGeometry(outgoing[key], before[key], `outgoing ${key}`);
+    expect(outgoing.lines, 'outgoing lines').toBe(before.lines);
     expect(incoming.scroll).toBeLessThanOrEqual(incoming.height + 1);
     await page.screenshot({ path: testInfo.outputPath(`fitted-mid-${language}.png`) });
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(page).toHaveURL(/page=5/);
     await expect(page.locator('.mushaf-drag-stage')).toHaveCount(0);
     const settled = await geometry('#main .mushaf-book');
-    for (const key of ['font', 'top', 'height', 'scroll', 'lines'])
-      expect(settled[key], `incoming/settled ${key}`).toBeCloseTo(incoming[key], 0);
+    for (const key of ['font', 'top', 'height', 'scroll'])
+      expectSameGeometry(settled[key], incoming[key], `incoming/settled ${key}`);
+    expect(settled.lines, 'incoming/settled lines').toBe(incoming.lines);
   });
 }
 
@@ -385,8 +397,8 @@ for (const mode of ['windowed', 'manual', 'madinah']) {
     const incoming = await measure('.mushaf-drag-incoming');
     for (const key of ['font', 'spacing', 'line', 'color', 'marker', 'scroll'])
       expect(outgoing[key], key).toBe(before[key]);
-    expect(outgoing.top).toBeCloseTo(before.top, 0);
-    expect(outgoing.height).toBeCloseTo(before.height, 0);
+    expectSameGeometry(outgoing.top, before.top, 'outgoing top');
+    expectSameGeometry(outgoing.height, before.height, 'outgoing height');
     await page.screenshot({ path: testInfo.outputPath(`context-${mode}.png`) });
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(page).toHaveURL(/page=5/);
