@@ -16,6 +16,34 @@ async function boot(page, width, height) {
   await expect(page.locator('.topbar__menu')).toBeVisible({ timeout: 10000 });
 }
 
+// A width read straight after a click can land mid-transition. Wait for the
+// transition to actually finish - one frame for it to start, then every running
+// animation's finished promise - and assert on the settled number, instead of
+// polling for "close enough". The poll is what forced a whole pixel of slack, and
+// one pixel of slack passes a rail that is systematically 1px off its own
+// variable.
+//
+// Two consecutive equal reads are NOT a settle: sampled before the transition
+// starts, every read is equal to the pre-click width and the loop returns the
+// wrong number immediately. That is what the first version of this helper did,
+// and the clean run caught it at 56.75px.
+//
+// The slack is now half a pixel, which is the most a computed width and a CSS
+// custom property can disagree by through rounding. That the assertion still has
+// teeth was checked with a +2 mutant - `#bottomnav { width:
+// calc(var(--sidenav-width-collapsed) + 2px) }` injected at runtime - which fails
+// it. The mutant changes the element's width without moving the variable, so it
+// cannot pass by moving both sides.
+async function settledWidth(page, selector) {
+  return page.locator(selector).evaluate(async (el) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    // Let the click's transition begin before asking what is running.
+    await nextFrame();
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => null)));
+    return parseFloat(getComputedStyle(el).width);
+  });
+}
+
 test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
   await boot(page, 1440, 900);
 
@@ -30,26 +58,19 @@ test('navigation shell: desktop rail collapse and expand are reachable', async (
   await expect(page.locator('html')).toHaveAttribute('data-nav-collapsed', 'true');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 
-  const collapsed = await page.locator('#bottomnav').evaluate((el) => ({
-    width: parseFloat(getComputedStyle(el).width),
-    railVar: parseFloat(
+  const railVar = await page.evaluate(() =>
+    parseFloat(
       getComputedStyle(document.documentElement)
         .getPropertyValue('--sidenav-width-collapsed')
         .trim()
-    ),
-  }));
-  expect(collapsed.railVar).toBeGreaterThan(0);
-  // One pixel of slack: a computed width and a CSS custom property are both
-  // fractional, and toBeCloseTo(x, 0) is a half-pixel tolerance - the same
-  // rounding-sensitive shape that went red in mushaf-physical-swipe.spec.js.
-  await expect
-    .poll(async () => {
-      const width = await page
-        .locator('#bottomnav')
-        .evaluate((el) => parseFloat(getComputedStyle(el).width));
-      return Math.abs(width - collapsed.railVar);
-    })
-    .toBeLessThanOrEqual(1);
+    )
+  );
+  expect(railVar).toBeGreaterThan(0);
+  const width = await settledWidth(page, '#bottomnav');
+  expect(
+    Math.abs(width - railVar),
+    'collapsed rail settles on its own CSS variable'
+  ).toBeLessThanOrEqual(0.5);
 
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-nav-collapsed', 'false');

@@ -21,6 +21,87 @@ const settleAnimations = (page) =>
     )
   );
 
+/**
+ * (2026-12-06) The CI failure at :59 is "element(s) not found": the chip is gone,
+ * not unpressed. The retained trace shows the click completing normally, the
+ * panel still present after it, and #modal-root carrying `is-leaving` a few
+ * hundred ms later, so something called closeModal after the chip's own handler
+ * ran. The trace cannot say what. This records the two candidates: every click
+ * with the [data-action] it resolves to and whether its target was the overlay
+ * itself, and every transition of #modal-root.
+ *
+ * A zero here is not evidence: the afterEach guard below fails the test if the
+ * probe never observed a click, so a dead probe cannot read as "no click".
+ */
+const installProbe = (page) =>
+  page.addInitScript(() => {
+    const P = {
+      t0: performance.now(),
+      clicks: [],
+      keys: [],
+      hashes: [],
+      modal: [],
+      modalMutations: 0,
+    };
+    window.__tajweedProbe = P;
+    const at = () => Math.round(performance.now() - P.t0);
+    document.addEventListener(
+      'click',
+      (e) => {
+        const t = e.target;
+        P.clicks.push({
+          at: at(),
+          action: t?.closest?.('[data-action]')?.getAttribute('data-action') || null,
+          ownAction: t?.getAttribute?.('data-action') || null,
+          overlay: !!(t?.classList?.contains?.('modal-overlay') || false),
+          tag: t?.tagName || null,
+        });
+      },
+      true
+    );
+    document.addEventListener(
+      'keydown',
+      (e) => P.keys.push({ at: at(), key: e.key, trusted: e.isTrusted }),
+      true
+    );
+    window.addEventListener('hashchange', () => P.hashes.push({ at: at(), hash: location.hash }));
+    window.addEventListener('popstate', () =>
+      P.hashes.push({ at: at(), hash: location.hash, popstate: true })
+    );
+    const watch = () => {
+      const root = document.getElementById('modal-root');
+      if (!root) return requestAnimationFrame(watch);
+      let last = '';
+      new MutationObserver(() => {
+        P.modalMutations += 1;
+        const overlay = root.querySelector('.modal-overlay');
+        const sig = `${!!overlay}|${!!overlay?.classList?.contains('is-leaving')}|${
+          root.innerHTML.trim() === ''
+        }`;
+        if (sig === last) return;
+        last = sig;
+        P.modal.push({
+          at: at(),
+          overlay: !!overlay,
+          leaving: !!overlay?.classList?.contains('is-leaving'),
+          empty: root.innerHTML.trim() === '',
+        });
+      }).observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    };
+    watch();
+  });
+
+test.afterEach(async ({ page }, testInfo) => {
+  const p = await page.evaluate(() => window.__tajweedProbe || null).catch(() => null);
+  if (p)
+    testInfo.annotations.push({ type: 'tajweed-convention-probe', description: JSON.stringify(p) });
+});
+
 for (const lang of ['en', 'ar']) {
   test(`convention selection persists without losing overrides (${lang})`, async ({
     page,
@@ -41,6 +122,7 @@ for (const lang of ['en', 'ar']) {
         })
       );
     }, lang);
+    await installProbe(page);
     await page.goto('./#/quran');
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
     const open = () =>
@@ -56,6 +138,12 @@ for (const lang of ['en', 'ar']) {
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
     await settleAnimations(page);
     await lpmq.click();
+    // Guard against a dead probe: a zero click count must fail loudly rather than
+    // be read as "the click never happened".
+    expect(
+      await page.evaluate(() => (window.__tajweedProbe?.clicks || []).length),
+      'the click probe must observe at least one click'
+    ).toBeGreaterThan(0);
     await expect(lpmq).toHaveAttribute('aria-pressed', 'true');
     await expect(
       page.locator('[data-action="tajweed-toggle-rule"][data-rule="ghunnah"]')

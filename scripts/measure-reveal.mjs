@@ -1,3 +1,25 @@
+/**
+ * scripts/measure-reveal.mjs - does the mushaf reveal re-scroll cost frames?
+ *
+ * Not a test and not a gate: a measurement tool a human runs and reads. It loads
+ * the mushaf at 2:255, waits for the target ayah, and samples 3.2s of frames
+ * (an init-script rAF loop) plus CDP Performance layout and style-recalc counts,
+ * at 4x and 6x CPU throttle on a 390x844 touch viewport.
+ *
+ * THE BLIND SPOT, in this file rather than only in a pull request body: after the
+ * reveal the page is static, and a per-frame rect read costs nothing measurable
+ * until something dirties the layout. Measured on 2026-12-06, every arm read the
+ * same to the millisecond at both throttle levels - including the per-frame build
+ * the cost was alleged against. So an "all arms equal" result from this harness
+ * means THIS HARNESS CANNOT TELL THEM APART on a static page. It is not evidence
+ * that the shapes cost the same. Any future performance claim needs a page that is
+ * actually re-laying-out, not a rerun of this script.
+ *
+ * Usage: start a static server on the port below from the repository root
+ *   python3 -m http.server 8099
+ * then: node scripts/measure-reveal.mjs <label>
+ * It prints JSON to stdout: {label, arms: [{rate, frames, mean, max, over50, layouts}]}.
+ */
 import { chromium } from '@playwright/test';
 
 const label = process.argv[2] || 'run';

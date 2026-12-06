@@ -30,6 +30,38 @@ const inView = async (page) =>
 
 test('the marked verse stays on screen after a re-render', async ({ page }) => {
   test.setTimeout(60000);
+  // The reveal's own timer is a closure variable, so it cannot be read from the
+  // page without changing app code. What it does IS observable: every scroll
+  // commit, and every replacement of the target node that could cancel one.
+  // Installed before the first navigation so the reveal's own scroll is on the
+  // record, not just the re-scrolls after it. Annotated on every run, pass or
+  // fail: a green that cannot say whether the scroll committed tells us nothing
+  // about the load it ran under.
+  await page.addInitScript(() => {
+    const SEL = '.mushaf-ayah--target[data-surah="2"][data-ayah="255"]';
+    const P = { t0: performance.now(), scrolls: [], removals: [], adds: [] };
+    window.__revealProbe = P;
+    const at = () => Math.round(performance.now() - P.t0);
+    const isTarget = (n) => n && n.nodeType === 1 && n.matches && n.matches(SEL);
+    window.addEventListener(
+      'scroll',
+      () => P.scrolls.push({ at: at(), y: Math.round(window.scrollY) }),
+      { passive: true }
+    );
+    new MutationObserver((records) => {
+      for (const r of records) {
+        // A container swap takes the ayah with it, so a direct-node check alone
+        // reads zero removals for the most common re-render shape.
+        for (const n of r.removedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(SEL))) P.removals.push(at());
+        }
+        for (const n of r.addedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(SEL))) P.adds.push(at());
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+
   await page.goto('./#/mushaf?s=2&ay=255');
   await expect(
     page.locator('.mushaf-ayah--target[data-surah="2"][data-ayah="255"]'),
@@ -48,8 +80,27 @@ test('the marked verse stays on screen after a re-render', async ({ page }) => {
   await page.waitForTimeout(1200);
 
   const after = await inView(page);
+  const probe = await page.evaluate(() => window.__revealProbe || null);
+  const lastScroll = probe && probe.scrolls.length ? probe.scrolls[probe.scrolls.length - 1] : null;
+  const lastRemoval =
+    probe && probe.removals.length ? probe.removals[probe.removals.length - 1] : null;
+  // Annotated on every run, pass or fail: a green that cannot say whether the
+  // scroll committed tells us nothing about the load it ran under.
+  const observed = {
+    ...after,
+    scrollCommits: probe ? probe.scrolls.length : null,
+    lastScrollY: lastScroll ? lastScroll.y : null,
+    lastScrollAtMs: lastScroll ? lastScroll.at : null,
+    targetRemovals: probe ? probe.removals.length : null,
+    lastRemovalAtMs: lastRemoval,
+    scrollBeforeLastRemoval: lastScroll && lastRemoval ? lastScroll.at < lastRemoval : null,
+  };
+  test.info().annotations.push({
+    type: 'reveal-rerender-observed',
+    description: JSON.stringify(observed),
+  });
   expect(
     after.inView,
-    `the verse must still be on screen after the re-render, got ${JSON.stringify(after)}`
+    `the verse must still be on screen after the re-render, got ${JSON.stringify(observed)}`
   ).toBe(true);
 });
