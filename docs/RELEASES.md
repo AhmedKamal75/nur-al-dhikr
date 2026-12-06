@@ -1,3 +1,9 @@
+## v5.17.226 - Two tabs keep each other's work
+
+- Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy. A reload offers the kept copy back.
+  Arabic: عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم.
+  Date: 2026-12-06
+
 ## v5.17.225 - Failed playback stays stopped
 
 - After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the "Playback failed" message appeared but the play button and the saved state could flip back to playing a moment later. They now stay stopped, and Retry with a working connection starts playback normally.

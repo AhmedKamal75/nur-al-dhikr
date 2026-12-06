@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.226",
+      "title": "Two tabs keep each other's work",
+      "date": "2026-12-06",
+      "en": "Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy.",
+      "ar": "عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم."
+    },
+    {
       "version": "5.17.225",
       "title": "Failed playback stays stopped",
       "date": "2026-12-06",
@@ -27,13 +34,6 @@
       "title": "Search palette tells you the result count",
       "date": null,
       "en": "The search palette now says how many results the search found, once the results settle (for example \"18 results\"), and a screen reader announces that line politely instead of on every keystroke.",
-      "ar": null
-    },
-    {
-      "version": "5.17.221",
-      "title": "Download one hadith book for offline",
-      "date": null,
-      "en": "Any hadith book can now be downloaded for offline use on its own, from its tile in Ahadeeth or from the book's page.",
       "ar": null
     }
   ]

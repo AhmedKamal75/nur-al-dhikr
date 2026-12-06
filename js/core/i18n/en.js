@@ -2741,4 +2741,28 @@ export const en = {
   'practice.classifyRight': 'Correct.',
   'practice.classifyWrong': 'Not quite — this is the rule:',
   'practice.readAyah': 'Read it in the Qur’an (verse {n})',
+  'stale.body':
+    'This app was changed in another tab. What you write here is kept in a separate copy, but it is not saved to the shared data. Reload to use the newest data.',
+  'stale.compact':
+    'What you write here is not saved to the shared data. Reload to use the newest data.',
+  'stale.reload': 'Reload',
+  'stale.hide': 'Hide this message',
+  'stale.recoveryBody':
+    'The other tab kept changes that were not saved here. Restore them to keep them, or discard them.',
+  'stale.restore': 'Restore them',
+  'stale.discard': 'Discard',
+  'stale.discardConfirm':
+    'Discard the changes kept from the other tab? They will be deleted and cannot be recovered.',
+  'stale.discarded': 'Discarded.',
+  'stale.failed':
+    'Storage is full, so nothing you write here is being saved, not even the separate copy. Keep this tab open until you have copied your work out; reloading will lose it.',
+  'stale.more': '{n} more from another tab will be offered after this one.',
+  'stale.restored': 'The other tab’s changes are now saved here.',
+  'stale.restoredReplaced':
+    'Restored. What was here a moment ago is kept in a copy, so nothing was lost.',
+  'stale.restoreFailed': 'Those changes could not be restored.',
+  'stale.restoredNotSaved':
+    'Restored here, but storage is full, so they are still only in the kept copy.',
+  'stale.restoreBlocked':
+    'Not restored: storage is full, so what is here now could not be kept in a copy first. Nothing was changed, and the kept copy is still there.',
 };

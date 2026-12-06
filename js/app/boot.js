@@ -18,12 +18,20 @@ import { APP_NAME, VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { go, initRouter } from '../core/router.js';
 import { actions, store } from '../core/state.js';
+import { lastWrittenSnapshot, loadStateRaw } from '../core/storage.js';
 import { applyTheme, watchSystemTheme } from '../core/theme.js';
 import { applyTajweedColors } from './handlers/quran.js';
 import { handleImportFile } from './fileImports.js';
 import { isBackupFile, parseProtocolLaunch, parseShareTarget } from '../domain/launchIntents.js';
 import { loadLibraries, refreshLibraryIndex } from './net.js';
 import { showToast } from '../ui/toast.js';
+import {
+  nextRecoveryNotice,
+  refreshStaleBanner,
+  showStale,
+  showStaleSaveFailed,
+} from './staleTab.js';
+import { initCrossTab } from '../core/crossTab.js';
 import { wireAudioMirrors } from './audioMirrors.js';
 import { flushReading } from './readingTimer.js';
 import { clearAppBadge, refreshAppBadge } from '../services/appBadge.js';
@@ -50,6 +58,9 @@ export async function boot() {
     // of the error screen every other boot failure gets.
     mountShell();
     store.hydrate();
+    // (v5.17.226, C41) what this tab hydrated, so a foreign write that lands
+    // before the cross-tab listener is attached is still detected.
+    const snapshotAtHydrate = loadStateRaw();
     // (v5.14.0, V10b) restored audio budget applies before any download —
     // otherwise a 50 MiB pref would idle behind the 200 MiB default.
     try {
@@ -249,12 +260,51 @@ export async function boot() {
     // FIX (review v3.1 A4): persistence failures (e.g. storage quota
     // exceeded) were silent — the app looked like it was saving while every
     // write was lost. One honest toast, once per broken session.
-    store.onPersistError = () => {
+    store.onPersistError = (error, meta) => {
       showToast(t('storage.persistFailed', store.getState().settings.language), {
         duration: 6000,
         assertive: true,
       });
+      // A failed recovery copy while stale means nothing is being saved
+      // anywhere, so the strip must stop promising a copy.
+      if (meta && meta.stale) showStaleSaveFailed();
     };
+    // A write that works again must unstick the strip: it stops claiming
+    // nothing is saved and goes back to the ordinary stale line.
+    store.onPersistRecovered = (meta) => {
+      if (meta && meta.stale) showStale();
+    };
+    // (v5.17.226, C41) two tabs share one snapshot. The moment another tab
+    // writes it, this tab is stale: say so once, keep this tab's own work in
+    // its own recovery copy instead of writing over the newer snapshot, and
+    // let the reader reload. Merging two divergent snapshots is deliberately
+    // out of scope — one silent loss must not become a guessed merge.
+    initCrossTab({
+      baseline: snapshotAtHydrate,
+      // Only another tab makes this foreign. This tab dispatches its own
+      // changes during boot (library index, dangling-ref prune, load errors),
+      // and one of them can still be sitting in the 200ms debounce when the
+      // listener attaches — then the disk holds this tab's PREVIOUS write and
+      // differs from its state without anything foreign happening. So a value
+      // this tab wrote itself is never foreign, and anything else must hold
+      // something this tab's state does not.
+      isForeign: (raw) => raw !== lastWrittenSnapshot() && store.isForeignSnapshot(raw),
+      onStale: () => {
+        if (store.markStale()) showStale();
+      },
+    });
+    // A previous stale tab left work behind: offer it before the reader
+    // starts, one copy at a time. Nothing is deleted without them seeing it.
+    nextRecoveryNotice();
+    // The strip can stay up indefinitely, so it follows a language change
+    // instead of stranding English text inside an Arabic page.
+    let bannerLang = store.getState().settings.language;
+    store.subscribe((state) => {
+      if (state.settings.language !== bannerLang) {
+        bannerLang = state.settings.language;
+        refreshStaleBanner();
+      }
+    });
     wirePlayer();
     initRouter(); // dispatches the first NAVIGATE
     render(store.getState());

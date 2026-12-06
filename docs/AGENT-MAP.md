@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 273 — data files: 30 — tests: 340
-- exhaustive dump: `docs/agent-map-full.md` (643 entries)
+- js modules: 276 — data files: 30 — tests: 341
+- exhaustive dump: `docs/agent-map-full.md` (647 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -67,9 +67,9 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 
 | subsystem         | what lives there                                                             | modules | where in the dump                      |
 | ----------------- | ---------------------------------------------------------------------------- | ------- | -------------------------------------- |
-| `js/app`          | wiring + event handlers: boot, render dispatch, delegation, feature runners. | 44      | [open](agent-map-full.md#app)          |
+| `js/app`          | wiring + event handlers: boot, render dispatch, delegation, feature runners. | 45      | [open](agent-map-full.md#app)          |
 | `js/app/handlers` | feature-scoped click-handler maps merged by app/events.js.                   | 19      | [open](agent-map-full.md#app/handlers) |
-| `js/core`         | state container, hash router, config, i18n, storage, schema, utils.          | 11      | [open](agent-map-full.md#core)         |
+| `js/core`         | state container, hash router, config, i18n, storage, schema, utils.          | 12      | [open](agent-map-full.md#core)         |
 | `js/core/config`  | routes (views.js), chrome doors (nav.js), defaults, sanitizer.               | 5       | [open](agent-map-full.md#core/config)  |
 | `js/core/i18n`    | bilingual dictionaries (en/ar).                                              | 2       | [open](agent-map-full.md#core/i18n)    |
 | `js/core/idb`     | IndexedDB open helpers.                                                      | 1       | [open](agent-map-full.md#core/idb)     |
@@ -77,15 +77,15 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | `data/`           | offline-first corpora consumed by domain/app layers.                         | 30      | [open](agent-map-full.md#data)         |
 | `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 79      | [open](agent-map-full.md#domain)       |
 | `js/services`     | side-effect owners: audio, notifications, persistence helpers.               | 32      | [open](agent-map-full.md#services)     |
-| `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 13      | [open](agent-map-full.md#ui)           |
+| `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 14      | [open](agent-map-full.md#ui)           |
 | `js/views`        | pure state→HTML templates + their pure helpers.                              | 54      | [open](agent-map-full.md#views)        |
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
 - `data-action` values emitted anywhere: **399** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **20** of 273.
-- exported symbols: **1733**.
-- i18n keys touched by js/: **1653** of the two dictionaries.
+- files that handle at least one click/change/form action: **20** of 276.
+- exported symbols: **1755**.
+- i18n keys touched by js/: **1659** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
 

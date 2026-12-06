@@ -5,7 +5,15 @@
 import { sanitizeSettings } from '../config.js';
 import { debounce } from '../utils.js';
 import { normalizeCustomContentMap } from '../schema.js';
-import { loadState, saveState } from '../storage.js';
+import {
+  clearAllRecoveries as clearAllRecoveryCopies,
+  clearRecoveryCopy,
+  loadRecoveryCopies,
+  loadState,
+  newTabId,
+  saveRecovery,
+  saveState,
+} from '../storage.js';
 import { initialState, pickPersisted, PERSISTED_KEYS } from './initial.js';
 import { reduce } from './reducer.js';
 import { sanitizeRestoredPayload, freshSessionCounters, isFuturePayload } from './restore.js';
@@ -27,11 +35,38 @@ export function migrateFocusAutoAdvanceSetting(settings) {
   return out;
 }
 
+/**
+ * Stable serialization: key order must not make two equal snapshots look
+ * different, or a restore would keep a copy of the identical snapshot.
+ */
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value).sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value === undefined ? null : value);
+}
+
+/** True when the two persisted payloads differ in anything the app saves. */
+export function snapshotsDiffer(a, b) {
+  const left = pickPersisted(a && typeof a === 'object' ? a : {});
+  const right = pickPersisted(b && typeof b === 'object' ? b : {});
+  return PERSISTED_KEYS.some((key) => canonical(left[key]) !== canonical(right[key]));
+}
+
 class Store {
   constructor() {
     this.state = initialState();
     this._listeners = new Set();
     this._persistFailed = false;
+    // (v5.17.226, C41) another tab wrote the shared snapshot: this tab's
+    // state is behind it. Set once, for the life of the page. While stale,
+    // saves go to the recovery copy instead of over the newer snapshot.
+    this._stale = false;
+    // Recovery copies are per tab: two stale tabs writing one shared slot
+    // would erase each other exactly like the shared snapshot did.
+    this._tabId = newTabId();
     // v3.7: multi-action atomicity. A single logical user gesture (e.g. one
     // tasbih tap = counter update + statistics + history) used to notify
     // subscribers — and therefore re-render the whole app via innerHTML —
@@ -88,14 +123,25 @@ class Store {
     // (v5.2.74, BUG-03) a future writer's blob (e.g. localStorage shared
     // across an app downgrade) is left on disk untouched and ignored —
     // never mangled into live state. The next upgrade hydrates it again.
-    if (isFuturePayload(result.value)) {
+    this._applySnapshot(result.value);
+    return this.state;
+  }
+
+  /**
+   * Adopt a persisted payload as live state. Used by hydrate() and by
+   * restoreFromRecovery() (v5.17.226, C41), so a restored copy is
+   * sanitized exactly like a normal load. Returns false when the payload is
+   * from a newer schema and must be left alone.
+   */
+  _applySnapshot(payload) {
+    if (isFuturePayload(payload)) {
       console.warn(
         '[state] ignoring persisted snapshot with future schemaVersion',
-        result.value.schemaVersion
+        payload.schemaVersion
       );
-      return this.state;
+      return false;
     }
-    const sanitized = sanitizeRestoredPayload(result.value);
+    const sanitized = sanitizeRestoredPayload(payload);
     this.state = {
       ...this.state,
       ...sanitized,
@@ -111,16 +157,16 @@ class Store {
       // every field, clamps numbers, checks enums, and deep-merges the
       // nested objects (prayer / audio / mushafPrefs) over their
       // defaults.
-      settings: migrateFocusAutoAdvanceSetting(sanitizeSettings(result.value.settings)),
+      settings: migrateFocusAutoAdvanceSetting(sanitizeSettings(payload.settings)),
       // Defense-in-depth: localStorage can end up holding malformed custom
       // content from a bad import, manual tampering, or a bug in an older
       // version of this app. Normalize on every load so a single corrupted
       // field can never crash boot — see the "type confusion" incident in
       // the product review (a string where an array was expected crashed
       // the entire app on every subsequent load until storage was wiped).
-      customContent: normalizeCustomContentMap(result.value.customContent),
+      customContent: normalizeCustomContentMap(payload.customContent),
     };
-    return this.state;
+    return true;
   }
 
   /** Run the pending debounced persist NOW (if any). Safe to call when
@@ -131,14 +177,130 @@ class Store {
     this._persistNow();
   }
 
+  /** Write now. Returns true when the write landed. */
   _persistNow() {
     this._persistPending = false;
-    const result = saveState(pickPersisted(this.state));
+    // (v5.17.226, C41) while this tab is stale the shared snapshot belongs
+    // to the other tab. Writing it here would overwrite the reader's newer
+    // work there. The stale tab's own state is still saved, to its recovery
+    // copy, so nothing typed after the banner is lost either.
+    const result = this._stale
+      ? saveRecovery(this._tabId, pickPersisted(this.state))
+      : saveState(pickPersisted(this.state));
     if (!result.success && !this._persistFailed) {
       this._persistFailed = true;
-      this.onPersistError?.(result.error);
+      // The caller needs to know WHICH promise broke: a failed recovery copy
+      // while stale means nothing is being saved anywhere, and the banner
+      // must stop promising a copy.
+      this.onPersistError?.(result.error, { stale: this._stale });
     }
-    if (result.success) this._persistFailed = false;
+    if (result.success) {
+      // A write that works again must unstick anything that reported the
+      // failure (the stale strip stops saying nothing is saved anywhere).
+      // The flag is cleared BEFORE the callback so a listener that asks
+      // isPersistFailed() sees the recovered truth, not the old failure.
+      const wasFailed = this._persistFailed;
+      this._persistFailed = false;
+      if (wasFailed) this.onPersistRecovered?.({ stale: this._stale });
+    }
+    return result.success === true;
+  }
+
+  /**
+   * True when a raw snapshot on disk holds anything this tab's own state does
+   * not. Used only for the window between hydrate and the cross-tab listener
+   * being attached: boot dispatches its own changes in that window (library
+   * index, dangling-ref prune, load errors), and those are not another tab.
+   */
+  isForeignSnapshot(raw) {
+    if (raw == null) return true; // the snapshot was removed under this tab
+    let parsed = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return true;
+    }
+    if (!parsed || typeof parsed !== 'object') return true;
+    return snapshotsDiffer(parsed, this.state);
+  }
+
+  /** True while writes are failing (storage full, storage blocked). */
+  isPersistFailed() {
+    return this._persistFailed === true;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* (v5.17.226, C41) another tab wrote the shared snapshot            */
+  /* ---------------------------------------------------------------- */
+
+  /** This tab is stale from now on. True only on the first call. */
+  markStale() {
+    if (this._stale) return false;
+    this._stale = true;
+    // Anything already dirty lands in the recovery copy rather than being
+    // dropped, then subscribers re-render so the banner can appear.
+    this.flushPersist();
+    this._notifyAll({ type: 'STALE_TAB' });
+    return true;
+  }
+
+  isStale() {
+    return this._stale;
+  }
+
+  /** Every live recovery copy, newest first: [{ id, at, state }]. */
+  recoveryCopies() {
+    return loadRecoveryCopies();
+  }
+
+  /**
+   * Adopt one recovery copy as this tab's state and write it to the shared
+   * snapshot. The reader asked for it explicitly; nothing is merged.
+   *
+   * The shared snapshot holds the OTHER tab's work, and it is in no copy of
+   * its own. So a restore keeps it first, as a copy of its own, whenever it
+   * holds anything this copy lacks. Content decides that, not time: a stale
+   * tab's copy is written AFTER the foreign write that made it stale, so the
+   * copy is normally newer than the snapshot it must not destroy, and a
+   * timestamp can never answer "does the snapshot contain work this copy
+   * lacks" — a stale tab's state is never derived from the newer snapshot.
+   *
+   * If that keep write fails, the restore does not happen at all: going
+   * ahead would delete saved work while telling the reader nothing was lost.
+   */
+  restoreRecovery(id) {
+    const copy = loadRecoveryCopies().find((c) => c.id === id);
+    if (!copy) return { restored: false, replaced: false, reason: 'missing' };
+    const live = loadState();
+    const liveState = live.success && live.value ? live.value : null;
+    const replaced = liveState ? snapshotsDiffer(liveState, copy.state) : false;
+    if (replaced) {
+      // Two restores can land in the same millisecond; the random tail keeps
+      // the second one from overwriting the first one's kept copy.
+      const keepId = `keep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const kept = saveRecovery(keepId, liveState);
+      if (!kept.success) return { restored: false, replaced: true, reason: 'keep-failed' };
+    }
+    if (!this._applySnapshot(copy.state)) return { restored: false, replaced, reason: 'future' };
+    this._stale = false;
+    this._notifyAll({ type: 'RESTORE_RECOVERY' });
+    this._persistPending = true;
+    // The copy is the only record of this work until the write lands. A
+    // failed write (storage full) must leave it in place, or restoring would
+    // destroy the very thing it was rescuing.
+    const saved = this._persistNow();
+    if (saved) clearRecoveryCopy(id);
+    return { restored: true, replaced, saved };
+  }
+
+  /** Throw one copy away (the reader confirmed it). */
+  discardRecovery(id) {
+    return clearRecoveryCopy(id).success;
+  }
+
+  /** A reset means reset: no copy may survive to be offered on next boot. */
+  clearAllRecoveries() {
+    return clearAllRecoveryCopies().success;
   }
 
   getState() {

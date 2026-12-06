@@ -1,3 +1,7 @@
+# v5.17.226 - Two tabs keep each other's work
+
+- When the app is open in two tabs, the second one now says the app was changed in another tab and offers a reload. What you write there is kept in a separate copy instead of quietly replacing the other tab's notes, journal and memorisation records, and a reload offers that copy back, so nothing is lost without you seeing it.
+
 # v5.17.225 - Failed playback stays stopped
 
 - After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the "Playback failed" message appeared but the play button and the saved state could flip back to playing a moment later. They now stay stopped, and Retry with a working connection starts playback normally.
