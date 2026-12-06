@@ -70,7 +70,12 @@ const installProbe = (page) =>
           leaving: !!overlay?.classList?.contains('is-leaving'),
           empty: root.innerHTML.trim() === '',
         });
-      }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      }).observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class'],
+      });
     };
     watch();
   });

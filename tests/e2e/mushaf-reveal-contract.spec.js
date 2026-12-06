@@ -113,7 +113,8 @@ test('a re-render that leaves the marked verse off-screen brings it back', async
       tops: samples.map((b) => b.top),
       scrollCommits: probe ? probe.scrolls.length : null,
       scrollY: probe ? probe.scrolls.map((x) => x.y) : null,
-      lastScrollAtMs: probe && probe.scrolls.length ? probe.scrolls[probe.scrolls.length - 1].at : null,
+      lastScrollAtMs:
+        probe && probe.scrolls.length ? probe.scrolls[probe.scrolls.length - 1].at : null,
       targetRemovals: probe ? probe.removals.length : null,
     };
     test.info().annotations.push({
