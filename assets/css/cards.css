@@ -1118,11 +1118,16 @@ a.home-today__cell:hover {
   gap: var(--space-2);
 }
 /* (v5.17.229) Two rows of three, but only when a name genuinely cannot fit
-   its cell - the renderer measures every .home-prayer-ribbon__name after the
-   render, in the same task, and adds this class when scrollWidth exceeds
-   clientWidth. Six columns at 320px/1.35 text leave ~30px per cell, where
-   "Maghrib" breaks mid-word; 3x2 gives each name ~100px. The class is never
-   a width guess, so a wide phone or a short label keeps one row. */
+   its cell. The renderer measures every .home-prayer-ribbon__name after the
+   render, in the same task, and adds this class when a name's text occupies
+   more than one line box (a Range over its contents, zero-width rects dropped
+   and lines deduped by rounded top; the overflow test is kept only for a name
+   that is one unbreakable run). It is NOT a scrollWidth test: with
+   `overflow-wrap: anywhere` a name never overflows, it wraps, so overflow
+   would never fire. Six columns at 320px/1.35 text leave ~40px per cell, where
+   "Maghrib" and "Sunrise" take two lines; 3x2 gives each name ~85px. The
+   class is never a width guess, so a wide phone or a short label keeps one
+   row. */
 .home-prayer-ribbon__cells--stacked {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
