@@ -49,3 +49,31 @@ test('a re-render that leaves the marked verse off-screen brings it back', async
   // Nothing re-runs the reveal on 234, so this is the assertion that fails there.
   await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
 });
+
+test('after the reveal window closes, the app does not drag the reader back', async ({ page }) => {
+  // The guard on the fix, not a reproduction: this passes on v5.17.234 too. An
+  // app that re-scrolls you to a verse while you are reading it is worse than one
+  // that leaves you where you were, so the re-scroll must be windowed.
+  test.setTimeout(60000);
+  await page.goto('./#/mushaf?s=2&ay=255');
+  await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
+    timeout: 20000,
+  });
+  await expect.poll(async () => (await box(page)).inView, { timeout: 10000 }).toBe(true);
+
+  // Past the window (3000ms from the reveal), plus room to be sure.
+  await page.waitForTimeout(4000);
+
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    el.replaceWith(el.cloneNode(true));
+    window.scrollTo(0, 0);
+  }, TARGET);
+
+  await page.waitForTimeout(800);
+  const after = await box(page);
+  expect(
+    after.inView,
+    `the app must not re-scroll after the window closes, got ${JSON.stringify(after)}`
+  ).toBe(false);
+});

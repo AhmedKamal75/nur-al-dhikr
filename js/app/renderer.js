@@ -750,7 +750,60 @@ function revealMushafTarget() {
       }
       return;
     }
+    // (v5.17.235) The reveal is ONE scroll, and the mushaf re-renders after it:
+    // the page document arrives, then the fit scale commits. A smooth scroll
+    // whose target node is replaced mid-flight is cancelled, and a rebuild from
+    // the top leaves the marked ayah off-screen with nothing to bring it back -
+    // CI caught exactly that (mushaf-deep-link.spec.js:61, #141 run 41627502).
+    // So watch the target for a short window and re-scroll while it is out of
+    // view, at most twice, the second attempt instant so the last one always
+    // lands. It keys off "is the target on screen", never off "did a render
+    // happen", so a third render trigger later cannot defeat it. The window is
+    // measured from the reveal itself: the document can land a few hundred ms
+    // after the first render and the fit commit follows the fonts, which on a
+    // slow device is seconds rather than milliseconds - a 1500ms window closed
+    // before the commit on a loaded machine and the contract test caught it. 3s
+    // covers both triggers with room to spare and still ends well before a reader
+    // has settled into reading. The sharper version of this would key off the
+    // fit-commit marker (v5.17.230) instead of a clock, and that is the better
+    // long-term shape; it is not wired here because the marker is fullscreen-only
+    // today. After the window closes
+    // nothing re-scrolls, and a trusted scroll from the reader stops it early -
+    // an app that yanks you back to a verse while you are reading is worse than
+    // one that leaves you at the top.
     el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+    const revealStartedAt = Date.now();
+    let reScrolls = 0;
+    let readerTookOver = false;
+    const onReaderScroll = (event) => {
+      if (event.isTrusted) readerTookOver = true;
+    };
+    window.addEventListener('wheel', onReaderScroll, { passive: true });
+    window.addEventListener('touchstart', onReaderScroll, { passive: true });
+    window.addEventListener('keydown', onReaderScroll, { passive: true });
+    const keepInView = () => {
+      if (readerTookOver) return;
+      if (Date.now() - revealStartedAt > 3000 || reScrolls >= 2) {
+        window.removeEventListener('wheel', onReaderScroll);
+        window.removeEventListener('touchstart', onReaderScroll);
+        window.removeEventListener('keydown', onReaderScroll);
+        return;
+      }
+      const current = document.querySelector(sel);
+      if (current) {
+        const rect = current.getBoundingClientRect();
+        const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+        if (!onScreen) {
+          reScrolls += 1;
+          current.scrollIntoView({
+            behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
+            block: 'center',
+          });
+        }
+      }
+      requestAnimationFrame(keepInView);
+    };
+    requestAnimationFrame(keepInView);
     try {
       // focus({preventScroll}) is a no-op without a tab stop, and in
       // word-study mode the ayah body deliberately has none (the marker
