@@ -99,6 +99,7 @@ const APP_SHELL = [
   'js/app/rt.js',
   'js/app/shared.js',
   'js/app/stateSub.js',
+  'js/app/staleTab.js',
   'js/app/tafsirSearch.js',
   'js/app/tickers.js',
   'js/app/triggers.js',

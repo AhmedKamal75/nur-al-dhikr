@@ -2751,6 +2751,12 @@ export const en = {
     'The other tab kept changes that were not saved here. Restore them to keep them, or discard them.',
   'stale.restore': 'Restore them',
   'stale.discard': 'Discard',
+  'stale.discardConfirm':
+    'Discard the changes kept from the other tab? They will be deleted and cannot be recovered.',
+  'stale.discarded': 'Discarded.',
+  'stale.failed':
+    'Storage is full, so nothing you write here is being saved, not even the separate copy. Keep this tab open until you have copied your work out; reloading will lose it.',
+  'stale.more': '{n} more from another tab will be offered after this one.',
   'stale.restored': 'The other tab’s changes are now saved here.',
   'stale.restoreFailed': 'Those changes could not be restored.',
 };

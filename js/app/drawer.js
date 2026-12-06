@@ -116,6 +116,24 @@ export async function wipeAppDataForReset() {
   }
   const idbDeleted = [];
   const idbBlocked = [];
+  // (v5.17.226, C41) recovery copies are per tab (`<key>:recovery:<id>` plus
+  // an index). A reset means reset: none may survive to be offered back on
+  // the next boot as "work from another tab".
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const stale = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(`${STATE_KEY}:recovery`)) stale.push(key);
+      }
+      for (const key of stale) {
+        localStorage.removeItem(key);
+        localRemoved.push(key);
+      }
+    }
+  } catch {
+    /* the reload below is still the guarantee */
+  }
   try {
     await closeLiveDatabases();
     await closeAudioStoreForReset();

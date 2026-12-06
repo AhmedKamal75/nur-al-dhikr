@@ -5,6 +5,7 @@
  */
 
 import { rt } from '../../app/rt.js';
+import { discardConfirmed } from '../staleTab.js';
 import { reminderFormHTML } from '../forms.js';
 import { retryLibraryLoad } from '../net.js';
 import { takeoverManualZoom } from '../autoFit.js';
@@ -161,6 +162,13 @@ export const clickHandlers = {
     closeModal();
     store.dispatch(actions.deleteProfile(ds.id));
     showToast(t('settings.profileDeleted', store.getState().settings.language));
+  },
+
+  // (v5.17.226, C41) discarding a stale tab's kept work deletes the only
+  // copy, so it is confirmed first and acknowledged after.
+  'stale-discard-confirmed': (ds) => {
+    if (!ds.id) return;
+    discardConfirmed(ds.id);
   },
 
   /**

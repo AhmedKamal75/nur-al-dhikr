@@ -3,13 +3,15 @@
  *
  * The failure this covers is silent: the whole persisted app is one
  * localStorage key, so a second tab's write replaces the first tab's notes,
- * journal and hifz records with no error anywhere. These tests pin the three
+ * journal and hifz records with no error anywhere. These tests pin the
  * halves of the fix against the real modules:
  *   1. detection — a storage event for that key marks this tab stale, once;
- *   2. preservation — while stale, the store's saves go to the recovery copy
- *      and never to the shared snapshot;
- *   3. recovery — restoring adopts the copy, writes it to the shared
- *      snapshot and clears the copy; the banner copy exists in EN and AR.
+ *   2. preservation — while stale, the store's saves go to THIS TAB's
+ *      recovery copy and never to the shared snapshot;
+ *   3. no clobbering — two stale tabs keep two copies, and discarding one
+ *      leaves the other (the single-slot bug this replaced);
+ *   4. recovery — restoring adopts one copy, writes it to the shared
+ *      snapshot and clears that copy; the banner copy exists in EN and AR.
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +19,14 @@ import assert from 'node:assert/strict';
 import { initCrossTab, isForeignWrite } from '../js/core/crossTab.js';
 import { staleBannerHTML } from '../js/ui/staleBanner.js';
 import { actions, store } from '../js/core/state.js';
-import { clearRecovery, loadRecovery, loadState, RECOVERY_KEY } from '../js/core/storage.js';
+import {
+  clearAllRecoveries,
+  loadRecoveryCopies,
+  loadState,
+  RECOVERY_INDEX_KEY,
+  RECOVERY_PREFIX,
+  saveRecovery,
+} from '../js/core/storage.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 
@@ -40,6 +49,9 @@ function fakeWindow() {
     },
   };
 }
+
+const copyIds = () => loadRecoveryCopies().map((c) => c.id);
+const copyOf = (id) => loadRecoveryCopies().find((c) => c.id === id);
 
 describe('crossTab detection', () => {
   test('only a write to the shared snapshot counts', () => {
@@ -77,8 +89,8 @@ describe('crossTab detection', () => {
 });
 
 describe('a stale tab never overwrites the newer snapshot', () => {
-  test('saves go to the recovery copy, and restoring moves them back', () => {
-    clearRecovery();
+  test('saves go to this tab’s own copy, and restoring moves them back', () => {
+    clearAllRecoveries();
     assert.equal(store.isStale(), false, 'a fresh page is not stale');
 
     assert.equal(store.markStale(), true, 'the first foreign write marks it stale');
@@ -97,16 +109,13 @@ describe('a stale tab never overwrites the newer snapshot', () => {
       null,
       'the shared snapshot was not touched by the stale tab'
     );
-    const recovery = loadRecovery();
-    assert.ok(recovery.success, 'the recovery copy was written');
-    assert.equal(
-      recovery.value.settings?.fontScale,
-      1.15,
-      'the post-banner work is in the recovery copy'
-    );
+    const copies = loadRecoveryCopies();
+    assert.equal(copies.length, 1, 'one copy, for this tab');
+    assert.equal(copies[0].state.settings?.fontScale, 1.15, 'the post-banner work is in the copy');
+    const id = copies[0].id;
 
     // Reload-equivalent: the reader is offered the copy and takes it.
-    assert.equal(store.restoreFromRecovery(), true, 'restore adopts the copy');
+    assert.equal(store.restoreRecovery(id), true, 'restore adopts the copy');
     assert.equal(store.isStale(), false, 'the tab is no longer stale after a restore');
     assert.equal(store.getState().settings.fontScale, 1.15, 'the restored work is live state');
     assert.equal(
@@ -114,33 +123,42 @@ describe('a stale tab never overwrites the newer snapshot', () => {
       1.15,
       'and it was written to the shared snapshot'
     );
-    const after = loadRecovery();
-    assert.equal(after.success && after.value, null, 'the copy is cleared once restored');
+    assert.deepEqual(copyIds(), [], 'the copy is cleared once restored');
 
     store.dispatch(actions.updateSettings({ fontScale: 1 }));
     store.flushPersist();
   });
 
-  test('discarding drops the copy without touching the shared snapshot', () => {
-    clearRecovery();
-    store.markStale();
-    store.dispatch(actions.updateSettings({ fontScale: 1.3 }));
-    store.flushPersist();
-    assert.ok(loadRecovery().value, 'a copy exists to discard');
-    assert.equal(store.discardRecovery(), true);
-    assert.equal(loadRecovery().value, null, 'the copy is gone');
-    // Leave the tab fresh for any later test in this file (a new page is
-    // never stale): the restore path is the only way back, so use it.
-    store.dispatch(actions.updateSettings({ fontScale: 1.3 }));
-    store.flushPersist();
-    assert.equal(store.restoreFromRecovery(), true);
-    assert.equal(store.isStale(), false);
-    store.dispatch(actions.updateSettings({ fontScale: 1 }));
-    store.flushPersist();
+  test('two stale tabs keep two copies: one discard never erases the other', () => {
+    clearAllRecoveries();
+    // Two tabs that both went stale and both kept working.
+    saveRecovery('tabA', { schemaVersion: 2, settings: { fontScale: 1.05 } });
+    saveRecovery('tabB', { schemaVersion: 2, settings: { fontScale: 1.3 } });
+    assert.deepEqual(copyIds().sort(), ['tabA', 'tabB'], 'both copies exist side by side');
+    assert.equal(copyOf('tabA').state.settings.fontScale, 1.05, 'A keeps its own work');
+    assert.equal(copyOf('tabB').state.settings.fontScale, 1.3, 'B keeps its own work');
+
+    assert.equal(store.discardRecovery('tabA'), true, 'discarding A');
+    assert.deepEqual(copyIds(), ['tabB'], 'B is untouched by A’s discard');
+    assert.equal(copyOf('tabB').state.settings.fontScale, 1.3, 'and still holds B’s work');
+    clearAllRecoveries();
   });
 
-  test('the recovery key is its own key, never the shared one', () => {
-    assert.equal(RECOVERY_KEY, `${KEY}:recovery`);
+  test('the index and the copies live under their own keys', () => {
+    assert.equal(RECOVERY_PREFIX, `${KEY}:recovery:`);
+    assert.equal(RECOVERY_INDEX_KEY, `${KEY}:recovery-index`);
+    clearAllRecoveries();
+    saveRecovery('tabC', { schemaVersion: 2 });
+    assert.deepEqual(copyIds(), ['tabC']);
+    clearAllRecoveries();
+    assert.deepEqual(copyIds(), [], 'a reset clears every copy');
+  });
+
+  test('a reset drops the copies too, so none is offered back', () => {
+    saveRecovery('tabD', { schemaVersion: 2, settings: { fontScale: 1.2 } });
+    assert.deepEqual(copyIds(), ['tabD']);
+    store.clearAllRecoveries();
+    assert.deepEqual(copyIds(), [], 'reset means reset');
   });
 });
 
@@ -169,11 +187,24 @@ describe('the banner copy, in both languages', () => {
     assert.match(html, /data-stale-action="reload"/);
   });
 
-  test('recovery offers Restore and Discard in both languages', () => {
+  test('failed says nothing is saved anywhere and offers no reload', () => {
+    const en = staleBannerHTML({ mode: 'failed', lang: 'en' });
+    assert.match(en, /not even the separate copy/i);
+    assert.match(en, /keep this tab open/i);
+    assert.doesNotMatch(en, /data-stale-action="reload"/, 'a reload would lose the work');
+    assert.doesNotMatch(en, /data-stale-action="hide"/);
+    const ar = staleBannerHTML({ mode: 'failed', lang: 'ar' });
+    assert.match(ar, /الذاكرة ممتلئة/);
+    assert.doesNotMatch(ar, /not even the separate copy/i);
+  });
+
+  test('recovery offers Restore and Discard, and counts the copies still waiting', () => {
     const en = staleBannerHTML({ mode: 'recovery', lang: 'en' });
     assert.match(en, /data-stale-action="restore"/);
     assert.match(en, /data-stale-action="discard"/);
     assert.match(en, /not saved here/i);
+    const more = staleBannerHTML({ mode: 'recovery', lang: 'en', more: 2 });
+    assert.match(more, /2 more from another tab/);
     const ar = staleBannerHTML({ mode: 'recovery', lang: 'ar' });
     assert.match(ar, /استعادة/);
     assert.match(ar, /تجاهل/);

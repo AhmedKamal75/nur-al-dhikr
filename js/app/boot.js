@@ -24,7 +24,12 @@ import { handleImportFile } from './fileImports.js';
 import { isBackupFile, parseProtocolLaunch, parseShareTarget } from '../domain/launchIntents.js';
 import { loadLibraries, refreshLibraryIndex } from './net.js';
 import { showToast } from '../ui/toast.js';
-import { mountStaleBanner, removeStaleBanner } from '../ui/staleBanner.js';
+import {
+  nextRecoveryNotice,
+  refreshStaleBanner,
+  showStale,
+  showStaleSaveFailed,
+} from './staleTab.js';
 import { initCrossTab } from '../core/crossTab.js';
 import { wireAudioMirrors } from './audioMirrors.js';
 import { flushReading } from './readingTimer.js';
@@ -39,33 +44,6 @@ import * as gapTelemetry from '../services/gapTelemetry.js';
 
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
-
-/**
- * (v5.17.226, C41) A previous stale tab left work in the recovery copy. Tell
- * the reader before they start, and let them restore or discard it. Nothing
- * is merged, and nothing is deleted without the reader seeing it first.
- */
-function showRecoveryNotice() {
-  if (store.isStale()) return;
-  const rec = store.recoverySnapshot();
-  if (!rec.success || !rec.value) return;
-  mountStaleBanner({
-    mode: 'recovery',
-    lang: store.getState().settings.language,
-    onRestore: () => {
-      const restored = store.restoreFromRecovery();
-      removeStaleBanner();
-      showToast(
-        t(restored ? 'stale.restored' : 'stale.restoreFailed', store.getState().settings.language),
-        { duration: 6000, assertive: !restored }
-      );
-    },
-    onDiscard: () => {
-      store.discardRecovery();
-      removeStaleBanner();
-    },
-  });
-}
 
 export async function boot() {
   try {
@@ -278,36 +256,37 @@ export async function boot() {
     // FIX (review v3.1 A4): persistence failures (e.g. storage quota
     // exceeded) were silent — the app looked like it was saving while every
     // write was lost. One honest toast, once per broken session.
-    store.onPersistError = () => {
+    store.onPersistError = (error, meta) => {
       showToast(t('storage.persistFailed', store.getState().settings.language), {
         duration: 6000,
         assertive: true,
       });
+      // A failed recovery copy while stale means nothing is being saved
+      // anywhere, so the strip must stop promising a copy.
+      if (meta && meta.stale) showStaleSaveFailed();
     };
     // (v5.17.226, C41) two tabs share one snapshot. The moment another tab
     // writes it, this tab is stale: say so once, keep this tab's own work in
-    // a recovery copy instead of writing over the newer snapshot, and let the
-    // reader reload. Merging two divergent snapshots is deliberately out of
-    // scope — one silent loss must not become a guessed merge.
+    // its own recovery copy instead of writing over the newer snapshot, and
+    // let the reader reload. Merging two divergent snapshots is deliberately
+    // out of scope — one silent loss must not become a guessed merge.
     initCrossTab({
       onStale: () => {
-        if (!store.markStale()) return;
-        mountStaleBanner({
-          mode: 'stale',
-          lang: store.getState().settings.language,
-          onReload: () => window.location.reload(),
-          // Hiding the full line must not hide the fact that nothing is being
-          // saved to the shared data: the compact line keeps saying it.
-          onHide: () =>
-            mountStaleBanner({
-              mode: 'compact',
-              lang: store.getState().settings.language,
-              onReload: () => window.location.reload(),
-            }),
-        });
+        if (store.markStale()) showStale();
       },
     });
-    showRecoveryNotice();
+    // A previous stale tab left work behind: offer it before the reader
+    // starts, one copy at a time. Nothing is deleted without them seeing it.
+    nextRecoveryNotice();
+    // The strip can stay up indefinitely, so it follows a language change
+    // instead of stranding English text inside an Arabic page.
+    let bannerLang = store.getState().settings.language;
+    store.subscribe((state) => {
+      if (state.settings.language !== bannerLang) {
+        bannerLang = state.settings.language;
+        refreshStaleBanner();
+      }
+    });
     wirePlayer();
     initRouter(); // dispatches the first NAVIGATE
     render(store.getState());

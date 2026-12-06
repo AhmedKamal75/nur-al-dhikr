@@ -5,7 +5,15 @@
 import { sanitizeSettings } from '../config.js';
 import { debounce } from '../utils.js';
 import { normalizeCustomContentMap } from '../schema.js';
-import { clearRecovery, loadRecovery, loadState, saveRecovery, saveState } from '../storage.js';
+import {
+  clearAllRecoveries as clearAllRecoveryCopies,
+  clearRecoveryCopy,
+  loadRecoveryCopies,
+  loadState,
+  newTabId,
+  saveRecovery,
+  saveState,
+} from '../storage.js';
 import { initialState, pickPersisted, PERSISTED_KEYS } from './initial.js';
 import { reduce } from './reducer.js';
 import { sanitizeRestoredPayload, freshSessionCounters, isFuturePayload } from './restore.js';
@@ -36,6 +44,9 @@ class Store {
     // state is behind it. Set once, for the life of the page. While stale,
     // saves go to the recovery copy instead of over the newer snapshot.
     this._stale = false;
+    // Recovery copies are per tab: two stale tabs writing one shared slot
+    // would erase each other exactly like the shared snapshot did.
+    this._tabId = newTabId();
     // v3.7: multi-action atomicity. A single logical user gesture (e.g. one
     // tasbih tap = counter update + statistics + history) used to notify
     // subscribers — and therefore re-render the whole app via innerHTML —
@@ -153,11 +164,14 @@ class Store {
     // work there. The stale tab's own state is still saved, to its recovery
     // copy, so nothing typed after the banner is lost either.
     const result = this._stale
-      ? saveRecovery(pickPersisted(this.state))
+      ? saveRecovery(this._tabId, pickPersisted(this.state))
       : saveState(pickPersisted(this.state));
     if (!result.success && !this._persistFailed) {
       this._persistFailed = true;
-      this.onPersistError?.(result.error);
+      // The caller needs to know WHICH promise broke: a failed recovery copy
+      // while stale means nothing is being saved anywhere, and the banner
+      // must stop promising a copy.
+      this.onPersistError?.(result.error, { stale: this._stale });
     }
     if (result.success) this._persistFailed = false;
   }
@@ -181,30 +195,35 @@ class Store {
     return this._stale;
   }
 
-  /** The stale tab's saved copy, if there is one. */
-  recoverySnapshot() {
-    return loadRecovery();
+  /** Every live recovery copy, newest first: [{ id, at, state }]. */
+  recoveryCopies() {
+    return loadRecoveryCopies();
   }
 
   /**
-   * Adopt the recovery copy as this tab's state and write it to the shared
+   * Adopt one recovery copy as this tab's state and write it to the shared
    * snapshot. The reader asked for it explicitly; nothing is merged.
    */
-  restoreFromRecovery() {
-    const result = loadRecovery();
-    if (!result.success || !result.value) return false;
-    if (!this._applySnapshot(result.value)) return false;
+  restoreRecovery(id) {
+    const copy = loadRecoveryCopies().find((c) => c.id === id);
+    if (!copy) return false;
+    if (!this._applySnapshot(copy.state)) return false;
     this._stale = false;
     this._notifyAll({ type: 'RESTORE_RECOVERY' });
     this._persistPending = true;
     this._persistNow();
-    clearRecovery();
+    clearRecoveryCopy(id);
     return true;
   }
 
-  /** Throw the recovery copy away (the reader chose to). */
-  discardRecovery() {
-    return clearRecovery().success;
+  /** Throw one copy away (the reader confirmed it). */
+  discardRecovery(id) {
+    return clearRecoveryCopy(id).success;
+  }
+
+  /** A reset means reset: no copy may survive to be offered on next boot. */
+  clearAllRecoveries() {
+    return clearAllRecoveryCopies().success;
   }
 
   getState() {
