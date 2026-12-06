@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.228",
+      "title": "Release notes that stop early say so",
+      "date": "2026-12-06",
+      "en": "Notes that stop early now end with an ellipsis instead of reading as complete. The build also fails when an in-app note drops part of its release text without saying so.",
+      "ar": "ملاحظات الإصدارات التي تُختصر صارت تنتهي بعلامة «…» بدل أن تُقرأ كأنها كاملة، وصار البناء يفشل إذا أسقطت ملاحظة داخل التطبيق جزءًا من نصّها دون أن تدلّ على ذلك."
+    },
+    {
       "version": "5.17.227",
       "title": "Play works again after a failed load",
       "date": "2026-12-06",
@@ -12,29 +19,22 @@
       "version": "5.17.226",
       "title": "Two tabs keep each other's work",
       "date": "2026-12-06",
-      "en": "Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy.",
+      "en": "Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy.…",
       "ar": "عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم."
     },
     {
       "version": "5.17.225",
       "title": "Failed playback stays stopped",
       "date": "2026-12-06",
-      "en": "After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the \"Playback failed\" message appeared but the play button and the saved state could flip back to playing a moment later.",
+      "en": "After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the \"Playback failed\" message appeared but the play button and the saved state could flip back to playing a moment later.…",
       "ar": "بعد فشل تحميل التلاوة يبقى المشغّل متوقفًا ولا يظهر أنه يعمل، وعند الضغط على إعادة المحاولة مع اتصال سليم تبدأ التلاوة بشكل طبيعي."
     },
     {
       "version": "5.17.224",
       "title": "What's new in About",
       "date": "2026-12-05",
-      "en": "About now has a What's new section listing the last five releases, each with its version and the first sentence or two of its note.",
+      "en": "About now has a What's new section listing the last five releases, each with its version and the first sentence or two of its note.…",
       "ar": "في صفحة «عن نور الذكر» قسم جديد «ما الجديد» يعرض آخر خمسة إصدارات، وعند توفر تحديث يذكر الإشعار رقم الإصدار."
-    },
-    {
-      "version": "5.17.223",
-      "title": "Extra checks for the palette result count",
-      "date": null,
-      "en": "Nothing changes on screen. The search palette's result count line now has extra automatic checks: the Arabic number forms for 3 to 10 results, the Qur'an text being named only when it is searched, and the line following your chosen language.",
-      "ar": null
     }
   ]
 }

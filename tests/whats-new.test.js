@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   WHATS_NEW_COUNT,
+  auditWhatsNew,
   buildWhatsNew,
   cleanWhatsNew,
   entryForLang,
@@ -75,7 +76,9 @@ describe('parsing', () => {
     assert.equal(r[0].title, 'Newest');
     assert.equal(r[0].ar, 'ملخص عربي');
     assert.equal(r[0].date, '2026-12-09');
-    assert.equal(r[0].en, 'First sentence is short. Second sentence follows.');
+    // (v5.17.228) the dropped third sentence is marked, so the reader can see
+    // the note continues
+    assert.equal(r[0].en, 'First sentence is short. Second sentence follows.\u2026');
     assert.equal(r[1].ar, null);
     assert.equal(r[1].date, null);
     assert.equal(r[1].en, 'A note with no Arabic and no date, code and bold words stripped.');
@@ -84,14 +87,51 @@ describe('parsing', () => {
   });
   test('first-sentence truncation', () => {
     const long = `${'A'.repeat(100)}. Second one.`;
-    assert.equal(firstSentences(long), `${'A'.repeat(100)}.`, 'long first sentence stands alone');
-    assert.equal(firstSentences('Short one. Another here. Third.'), 'Short one. Another here.');
+    assert.equal(
+      firstSentences(long),
+      `${'A'.repeat(100)}.…`,
+      'a long first sentence stands alone, and the dropped second is marked'
+    );
+    // (v5.17.228) the 90-character boundary itself: 89 takes the second
+    // sentence, 90 does not, and the dropped one is marked either way.
+    assert.equal(firstSentences(`${'A'.repeat(88)}. Bee.`), `${'A'.repeat(88)}. Bee.`);
+    assert.equal(firstSentences(`${'A'.repeat(89)}. Bee.`), `${'A'.repeat(89)}.…`);
+    // (v5.17.228) a dropped tail is marked, never silent
+    assert.equal(firstSentences('Short one. Another here. Third.'), 'Short one. Another here.…');
     const huge = `${'word '.repeat(100)}end.`;
     const out = firstSentences(huge);
     assert.ok(out.length <= 280 && out.endsWith('…'), out.length);
     assert.ok(!out.slice(0, -1).endsWith(' '));
     assert.equal(firstSentences(''), '');
     assert.equal(firstSentences('No end punctuation'), 'No end punctuation');
+  });
+  test('auditWhatsNew: an in-app note must be the start of its RELEASES.md note, and say when it stops', () => {
+    const md = (body, ar) =>
+      `## v1.0.0 - T\n- ${body}\n${ar ? `  Arabic: ${ar}\n` : ''}  Date: 2026-01-01\n`;
+    const honest = md('First one. Second one.', 'عربي');
+    assert.deepEqual(auditWhatsNew(honest, buildWhatsNew(honest)), []);
+    // The #133 shape: the English stops at the first sentence, unmarked.
+    const three = md('First one. Second one. Third one.');
+    const silent = buildWhatsNew(three);
+    silent.releases[0].en = 'First one.';
+    const dropped = auditWhatsNew(three, silent).join(' ');
+    assert.match(dropped, /1\.0\.0/);
+    assert.match(dropped, /does not say so/);
+    assert.match(dropped, /Fix:/);
+    // Marked, it is honest.
+    silent.releases[0].en = 'First one.…';
+    assert.deepEqual(auditWhatsNew(three, silent), []);
+    // Not the start of the note at all.
+    silent.releases[0].en = 'Second one.';
+    const misaligned = auditWhatsNew(three, silent).join(' ');
+    assert.match(misaligned, /does not begin with/);
+    assert.match(misaligned, /whats-new --write/);
+    // The Arabic line must match RELEASES.md exactly.
+    const arabic = buildWhatsNew(honest);
+    arabic.releases[0].ar = 'شيء آخر';
+    const drifted = auditWhatsNew(honest, arabic).join(' ');
+    assert.match(drifted, /Arabic line differs/);
+    assert.match(drifted, /RELEASES\.md/);
   });
   test('cleanWhatsNew drops malformed rows and keeps well-formed ones', () => {
     const out = cleanWhatsNew({

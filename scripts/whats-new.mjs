@@ -8,11 +8,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildWhatsNew } from '../js/domain/whatsNew.js';
+import { auditWhatsNew, buildWhatsNew } from '../js/domain/whatsNew.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'data', 'whats-new.json');
-const doc = buildWhatsNew(readFileSync(join(root, 'docs', 'RELEASES.md'), 'utf8'));
+const markdown = readFileSync(join(root, 'docs', 'RELEASES.md'), 'utf8');
+const doc = buildWhatsNew(markdown);
 const text = `${JSON.stringify(doc, null, 2)}\n`;
 const mode = process.argv[2];
 if (mode === '--write') {
@@ -31,6 +32,15 @@ if (mode === '--write') {
     console.error(
       'whats-new: data/whats-new.json is stale. Run: node scripts/whats-new.mjs --write'
     );
+    process.exit(1);
+  }
+  // (v5.17.228) Regenerating proves the file matches the RULE, not that the
+  // rule kept the note: a silent cut at a sentence boundary passed for weeks.
+  // Audit the built document against the RELEASES.md text it came from.
+  const problems = auditWhatsNew(markdown, doc);
+  if (problems.length) {
+    for (const problem of problems) console.error(`whats-new: ${problem}`);
+    console.error('whats-new: the in-app notes do not honestly represent docs/RELEASES.md.');
     process.exit(1);
   }
   console.log('whats-new: current');
