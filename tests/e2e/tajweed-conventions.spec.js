@@ -35,7 +35,14 @@ const settleAnimations = (page) =>
  */
 const installProbe = (page) =>
   page.addInitScript(() => {
-    const P = { t0: performance.now(), clicks: [], modal: [], modalMutations: 0 };
+    const P = {
+      t0: performance.now(),
+      clicks: [],
+      keys: [],
+      hashes: [],
+      modal: [],
+      modalMutations: 0,
+    };
     window.__tajweedProbe = P;
     const at = () => Math.round(performance.now() - P.t0);
     document.addEventListener(
@@ -51,6 +58,15 @@ const installProbe = (page) =>
         });
       },
       true
+    );
+    document.addEventListener(
+      'keydown',
+      (e) => P.keys.push({ at: at(), key: e.key, trusted: e.isTrusted }),
+      true
+    );
+    window.addEventListener('hashchange', () => P.hashes.push({ at: at(), hash: location.hash }));
+    window.addEventListener('popstate', () =>
+      P.hashes.push({ at: at(), hash: location.hash, popstate: true })
     );
     const watch = () => {
       const root = document.getElementById('modal-root');
