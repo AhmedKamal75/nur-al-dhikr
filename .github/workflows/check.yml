@@ -111,6 +111,32 @@ jobs:
           path: test-results/
           retention-days: 30
 
+      # Two verdicts on one run, deliberately not one switch. A state that fails
+      # to render, paints blank, or throws a console error fails the job from day
+      # one - none of those is a threshold question and none is runner noise. The
+      # grid distance on states that DID render is report-only until it has clean
+      # runs behind it; a perceptual threshold picked before it has any history
+      # goes red on runner-image noise and teaches everyone to ignore the leg.
+      - name: Visual QA sweep against the committed baseline
+        run: |
+          python3 -m http.server 8099 >/tmp/qa-server.log 2>&1 &
+          sleep 2
+          node scripts/qa-sweep.mjs --all
+      - name: Contact sheets for the sweep
+        if: always()
+        run: |
+          mkdir -p /tmp/qa-sheets
+          for vp in desktop phone phone-landscape tablet; do
+            montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
+              -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-sweep-contact-sheets
+          path: /tmp/qa-sheets/
+          retention-days: 30
+
   cross-engine:
     name: cross-engine release matrix (smoke/audio/a11y)
     runs-on: ubuntu-latest
