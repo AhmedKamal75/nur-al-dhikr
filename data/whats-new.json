@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.231",
+      "title": "The app says when it has finished starting",
+      "date": "2026-12-06",
+      "en": "Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay.",
+      "ar": "لا تغيير مرئي. صارت الصفحة تعلن انتهاء تشغيلها، لتنتظر اختبارات المتصفح جاهزية التطبيق بدل مهلة ثابتة."
+    },
+    {
       "version": "5.17.230",
       "title": "The fullscreen fit reports when it has committed",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Play now restarts a surah whose load failed, instead of a button that did nothing. In the Arabic About panel, the line saying older notes are in English now sits directly above the entries it applies to.",
       "ar": "بعد فشل تحميل التلاوة كان زر التشغيل في شريط المشغّل لا يفعل شيئًا عند الضغط عليه، وصار الآن يعيد تشغيل السورة من جديد. وفي صفحة «عن نور الذكر» بالعربية صار سطر التنبيه بأن ملاحظات الإصدارات القديمة بالإنجليزية يظهر فوق الإصدارات التي تنقصها الترجمة العربية تحديدًا، لا فوق القائمة كلها."
-    },
-    {
-      "version": "5.17.226",
-      "title": "Two tabs keep each other's work",
-      "date": "2026-12-06",
-      "en": "Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy. …",
-      "ar": "عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم."
     }
   ]
 }

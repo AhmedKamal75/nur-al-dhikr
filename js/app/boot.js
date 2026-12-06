@@ -48,6 +48,22 @@ import * as gapTelemetry from '../services/gapTelemetry.js';
 
 export async function boot() {
   try {
+    // (v5.17.231) Boot-complete signal. Cleared as the first statement inside
+    // the try and set only as the last statement of a successful boot, before
+    // the catch. Placement is the contract: `data-booted="true"` means the app
+    // finished wiring every listener and surface it wires. It does not mean
+    // data is loaded, and it does not mean the app is healthy now.
+    //
+    // Why the automatic checks wait on it: a real cross-tab write that lands
+    // before the listener is attached is caught by the baseline comparison
+    // (C41); a synthetic StorageEvent a test dispatches into a half-wired app
+    // is not, and neither is anything else fired at a page mid-boot. So a spec
+    // waits for a fully wired app rather than for a first-paint element -
+    // #topbar paints from the shell long before loadLibraries() resolves.
+    //
+    // Do not hoist this line, do not move it after the catch, and re-audit it
+    // if boot() gains an early return or a second caller.
+    document.documentElement.removeAttribute('data-booted');
     // (v4.4) The file:// guard in index.html paints a standalone notice
     // because module scripts never load under file://. If boot ever runs,
     // the context is module-capable — drop the notice before first paint.
@@ -364,6 +380,10 @@ export async function boot() {
     // (v5.2.44) first fresh badge right after boot (the early clear above
     // removed the stale one; this paints today's truth).
     refreshAppBadge(() => store.getState());
+    // (v5.17.231) last statement of a successful boot: from here the app is
+    // fully wired. A throw above leaves this unset on purpose — a failed boot
+    // must never claim readiness.
+    document.documentElement.setAttribute('data-booted', 'true');
   } catch (err) {
     renderErrorScreen(err);
   }

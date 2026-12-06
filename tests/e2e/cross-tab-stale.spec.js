@@ -34,6 +34,12 @@ test.use({ viewport: { width: 390, height: 844 } });
 // from being reported as a broken feature.
 test.setTimeout(90_000);
 
+// (v5.17.231) The marker lands when boot finishes, not at first paint: it was
+// measured at ~3.0s clean and ~8.1s with a 2.5s data delay, against a #topbar
+// wait that used to be satisfied at 0.2-0.9s. 20s left too little headroom on
+// a loaded four-worker runner.
+const BOOT_READY_TIMEOUT_MS = 30_000;
+
 const SHARED = 'nurAlDhikr:v2:state';
 const PREFIX = `${SHARED}:recovery:`;
 
@@ -41,6 +47,14 @@ async function boot(page) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('./#/home');
+  // (v5.17.231) Wait for a LIVE app, not a painted one. #topbar comes from the
+  // shell and paints while loadLibraries() is still running; the cross-tab
+  // listener is attached at the end of boot, so a storage event fired into
+  // that window is delivered to nobody and never replayed. data-booted is set
+  // as the last statement of boot, so this is the app a real user taps.
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', {
+    timeout: BOOT_READY_TIMEOUT_MS,
+  });
   await expect(page.locator('#topbar')).toBeVisible({ timeout: 20000 });
   return errors;
 }

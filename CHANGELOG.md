@@ -1,3 +1,7 @@
+# v5.17.231 - The app says when it has finished starting
+
+- Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay. A real cross-tab write that lands early is still caught by the baseline comparison; a test event fired into a half-wired app was not, and now the test waits for the app to finish starting.
+
 # v5.17.230 - The fullscreen fit reports when it has committed
 
 - Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale. That marker lets the automatic checks tell a settled fit from a measurement still in progress, so a check that used to read the scale a frame too early waits for the commit instead of failing.
