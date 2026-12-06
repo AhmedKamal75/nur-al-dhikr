@@ -41,8 +41,13 @@ for (const language of ['en', 'ar'])
     await expect(rootsRetry).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-error-${language}.png`) });
     // Preserve exact cooldown: advance wall clock, do not bypass the adapter.
+    // (v5.17.228) PAUSE at the target time instead of leaving the fake clock
+    // running. setSystemTime left every interval due at once, so the error
+    // surface kept re-rendering: the retry button was never stable and kept
+    // detaching, and CI failed this test at 90s with "element was detached
+    // from the DOM, retrying" while it passed on a fast machine.
     await page.clock.install();
-    await page.clock.setSystemTime(Date.now() + 31000);
+    await page.clock.pauseAt(Date.now() + 31000);
     failRoots = false;
     await rootsRetry.click();
     await expect(page.locator('.root-tile').first()).toBeVisible({ timeout: 20000 });
