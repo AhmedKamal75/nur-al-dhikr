@@ -27,6 +27,37 @@ const box = (page) =>
 
 test('a re-render that leaves the marked verse off-screen brings it back', async ({ page }) => {
   test.setTimeout(60000);
+  // The reveal's timer is a closure variable in revealMushafTarget and cannot be
+  // read from the page without an app change. What it does is observable, and it
+  // is the difference between two mechanisms that look identical from outside:
+  // no scroll ever committed (the 40-frame budget expired before the ayah
+  // existed, so no watch was installed at all) versus scrolls that committed and
+  // then stopped (both re-scrolls spent, stop() permanent). Installed before the
+  // first navigation so the reveal's own scroll is on the record.
+  await page.addInitScript((sel) => {
+    const P = { t0: performance.now(), scrolls: [], removals: [], adds: [] };
+    window.__revealProbe = P;
+    const at = () => Math.round(performance.now() - P.t0);
+    const isTarget = (n) => n && n.nodeType === 1 && n.matches && n.matches(sel);
+    window.addEventListener(
+      'scroll',
+      () => P.scrolls.push({ at: at(), y: Math.round(window.scrollY) }),
+      { passive: true }
+    );
+    new MutationObserver((records) => {
+      for (const r of records) {
+        // A container swap takes the ayah with it, so a direct-node check alone
+        // reads zero removals for the most common re-render shape.
+        for (const n of r.removedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(sel))) P.removals.push(at());
+        }
+        for (const n of r.addedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(sel))) P.adds.push(at());
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  }, TARGET);
+
   await page.goto('./#/mushaf?s=2&ay=255');
   await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
     timeout: 20000,
@@ -59,7 +90,37 @@ test('a re-render that leaves the marked verse off-screen brings it back', async
   expect(after.found, 'the target must still exist after the re-render').toBe(true);
 
   // Nothing re-runs the reveal on 234, so this is the assertion that fails there.
-  await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
+  // Every sample is kept: the poll's own history is what says whether the verse
+  // sat still at its un-scrolled position or moved and came back.
+  const samples = [];
+  try {
+    await expect
+      .poll(
+        async () => {
+          const b = await box(page);
+          samples.push(b);
+          return b.inView;
+        },
+        { timeout: 5000 }
+      )
+      .toBe(true);
+  } finally {
+    const probe = await page.evaluate(() => window.__revealProbe || null);
+    const observed = {
+      samples: samples.length,
+      firstSample: samples[0] || null,
+      lastSample: samples[samples.length - 1] || null,
+      tops: samples.map((b) => b.top),
+      scrollCommits: probe ? probe.scrolls.length : null,
+      scrollY: probe ? probe.scrolls.map((x) => x.y) : null,
+      lastScrollAtMs: probe && probe.scrolls.length ? probe.scrolls[probe.scrolls.length - 1].at : null,
+      targetRemovals: probe ? probe.removals.length : null,
+    };
+    test.info().annotations.push({
+      type: 'reveal-contract-observed',
+      description: JSON.stringify(observed),
+    });
+  }
 });
 
 test('after the reveal window closes, the app does not drag the reader back', async ({ page }) => {

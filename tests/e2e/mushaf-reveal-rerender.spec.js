@@ -50,10 +50,16 @@ test('the marked verse stays on screen after a re-render', async ({ page }) => {
     );
     new MutationObserver((records) => {
       for (const r of records) {
-        for (const n of r.removedNodes) if (isTarget(n)) P.removals.push(at());
-        for (const n of r.addedNodes) if (isTarget(n)) P.adds.push(at());
+        // A container swap takes the ayah with it, so a direct-node check alone
+        // reads zero removals for the most common re-render shape.
+        for (const n of r.removedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(SEL))) P.removals.push(at());
+        }
+        for (const n of r.addedNodes) {
+          if (isTarget(n) || (n.querySelector && n.querySelector(SEL))) P.adds.push(at());
+        }
       }
-    }).observe(document.documentElement, { childList: true, subtree: true });
+    }).observe(document, { childList: true, subtree: true });
   });
 
   await page.goto('./#/mushaf?s=2&ay=255');
