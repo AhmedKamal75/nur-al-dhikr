@@ -22,7 +22,6 @@ test('recovered: reminder toggles flip, plan buttons present, all persist', asyn
   // below land inside the boot window, where boot's own route render can undo
   // them. data-booted (boot.js:386) is set after initRouter and render.
   await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
-  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   // (v5.2.68, audit F1) the accordion restores its persisted open section
   // across reloads — a blind summary click toggles a restored-open section
