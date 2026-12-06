@@ -88,6 +88,32 @@ describe('crossTab detection', () => {
     assert.doesNotThrow(() => initCrossTab({ win: {}, onStale: () => {} }));
     assert.doesNotThrow(() => initCrossTab({ win: null, onStale: () => {} }));
   });
+
+  test('a write that lands before the listener is attached is still caught', () => {
+    // The window between hydrate and addEventListener is real: a tab booting
+    // while another tab writes never receives that event. Comparing the
+    // snapshot it hydrated against the one on disk closes it.
+    let raw = 'v1';
+    const win = {
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      localStorage: { getItem: (k) => (k === KEY ? raw : null) },
+    };
+    let fired = 0;
+    const onStale = () => {
+      fired += 1;
+    };
+    initCrossTab({ win, baseline: 'v1', onStale });
+    assert.equal(fired, 0, 'nothing changed: no false alarm on a normal boot');
+
+    raw = 'v2';
+    initCrossTab({ win, baseline: 'v1', onStale });
+    assert.equal(fired, 1, 'the snapshot changed under it: it is stale');
+
+    fired = 0;
+    initCrossTab({ win, onStale });
+    assert.equal(fired, 0, 'no baseline means no check, as before');
+  });
 });
 
 describe('a stale tab never overwrites the newer snapshot', () => {

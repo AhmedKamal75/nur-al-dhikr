@@ -402,6 +402,25 @@ test('a restore that cannot keep what it replaces does not happen', async ({ pag
   expect(errors).toEqual([]);
 });
 
+test('a stale line is never replaced by a recovery offer', async ({ page }) => {
+  await boot(page);
+  // Boot wires the cross-tab listener and then asks whether a copy is waiting.
+  // A foreign write that landed during boot has already put the stale line up,
+  // and that line must survive the question: it says work here is not being
+  // saved, which a "restore them?" prompt would bury.
+  await page.evaluate(async () => {
+    const { saveRecovery } = await import('/js/core/storage.js');
+    const { showStale, nextRecoveryNotice } = await import('/js/app/staleTab.js');
+    saveRecovery('other', { schemaVersion: 2, settings: { fontScale: 1.1 } });
+    showStale();
+    nextRecoveryNotice();
+  });
+  const banner = page.locator('#stale-banner');
+  await expect(banner).toHaveClass(/stale-banner--stale/, { timeout: 10000 });
+  await expect(banner).toContainText(/changed in another tab/i);
+  expect((await copies(page)).length, 'the copy is still on disk, just not offered yet').toBe(1);
+});
+
 test('a reset takes the recovery copies with it', async ({ page }) => {
   await boot(page);
   await page.evaluate(async () => {
