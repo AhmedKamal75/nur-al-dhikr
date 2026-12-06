@@ -237,7 +237,7 @@ for (const vp of vpNames) {
 
   if (writeBaseline) {
     mkdirSync(BASELINE_DIR, { recursive: true });
-    writeFileSync(target, JSON.stringify(current, null, 1) + '\n');
+    writeFileSync(target, JSON.stringify(current, null, 2) + '\n');
     console.log(
       `qa-sweep ${vp}: wrote baseline ${target} (${routes.length} states, v${version} @ ${sha})`
     );
