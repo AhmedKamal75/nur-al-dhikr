@@ -24,6 +24,16 @@ test.describe.configure({ mode: 'serial' });
 
 test.use({ viewport: { width: 390, height: 844 } });
 
+// (v5.17.228) This file is the suite's heaviest: several tests drive two to
+// four real pages, and every page is a full app boot. Playwright's default
+// 30s test budget is not enough for that at CI's four workers - the planner
+// measured the first test dying at the restore click after six real
+// interactions and a reload, at workers=4, while the same test took ~8s at
+// workers=1. The budget is per-file and every assertion keeps its own
+// timeout, so a real failure still fails; this only stops a slow machine
+// from being reported as a broken feature.
+test.setTimeout(90_000);
+
 const SHARED = 'nurAlDhikr:v2:state';
 const PREFIX = `${SHARED}:recovery:`;
 

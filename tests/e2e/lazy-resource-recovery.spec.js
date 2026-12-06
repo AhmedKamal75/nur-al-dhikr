@@ -41,8 +41,19 @@ for (const language of ['en', 'ar'])
     await expect(rootsRetry).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-error-${language}.png`) });
     // Preserve exact cooldown: advance wall clock, do not bypass the adapter.
+    // (v5.17.228) PAUSE at the target time; do not setSystemTime. A fake clock
+    // left RUNNING keeps every due timer firing for the life of the page —
+    // measured: Date.now advancing 31801 -> 33041 with the interval still
+    // ticking, where pauseAt freezes at 31925 — so the page keeps doing timer
+    // work while the test clicks it. The CI run at 81b73ac timed out here at
+    // 90s ("element is not stable", then "element was detached from the DOM");
+    // whether the running clock caused it is not established — that job uploads
+    // no trace, and the failure does not reproduce off CI (workers=4, 8x CPU
+    // throttle, every core saturated). pauseAt moves time to the same instant
+    // and stops there, so the cooldown still elapses and no timer runs while
+    // the test clicks.
     await page.clock.install();
-    await page.clock.setSystemTime(Date.now() + 31000);
+    await page.clock.pauseAt(Date.now() + 31000);
     failRoots = false;
     await rootsRetry.click();
     await expect(page.locator('.root-tile').first()).toBeVisible({ timeout: 20000 });

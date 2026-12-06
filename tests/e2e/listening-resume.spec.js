@@ -9,6 +9,12 @@ import { test, expect } from '@playwright/test';
  */
 test.use({ viewport: { width: 390, height: 844 } });
 
+// (v5.17.228) Two full app boots per test plus a latched tap. At CI's four
+// workers the default 30s budget was hit during page.goto (2 of 3 runs at
+// #130's head) while the same file passed serially. The budget is per-file;
+// every assertion keeps its own timeout, so a real failure still fails.
+test.setTimeout(60_000);
+
 function seed({ lang, listening }) {
   return ({ lang: l, listening: rec }) => {
     const now = Date.now();

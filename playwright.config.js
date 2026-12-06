@@ -72,7 +72,18 @@ export default defineConfig({
   // server. Four is the honest point. `PW_WORKERS` overrides for CI.
   fullyParallel: true,
   workers: Number(process.env.PW_WORKERS ?? 4),
-  retries: process.env.CI ? 2 : 0,
+  // (v5.17.228) RETRIES ARE VISIBLE, NOT ABSORBED.
+  //
+  // This was `process.env.CI ? 2 : 0`, so on CI a first-attempt failure was
+  // retried and the job still went green: the gate reported "pass" for a run
+  // that failed, which is the one thing a gate must never do. Two real flakes
+  // in this suite hid behind exactly that (listening-resume at workers=4,
+  // cross-tab-stale's "a full store stops promising a copy").
+  //
+  // The CI browser job now sets PW_RETRIES=0, so a failure is a failure and a
+  // flake gets diagnosed instead of retried. The override exists for a
+  // deliberate local stress run, not for the gate.
+  retries: Number(process.env.PW_RETRIES ?? (process.env.CI ? 2 : 0)),
   use: {
     baseURL: `http://127.0.0.1:${E2E_PORT}`,
     trace: EVIDENCE_MATRIX ? 'on' : 'retain-on-failure',
