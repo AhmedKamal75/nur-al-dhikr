@@ -69,14 +69,25 @@ jobs:
       - run: set -o pipefail; npm run e2e 2>&1 | tee e2e-output.log
         env:
           PW_RETRIES: 0
+      # (v5.17.230) The artifact name carries the run attempt: v4 artifacts are
+      # immutable, so a re-run of the same job that tries to upload the same
+      # name fails the upload step and the evidence for the re-run is lost.
+      # The log and the traces are separate artifacts because they answer
+      # different questions and the traces are the large half: keep the log
+      # longer, the traces briefly. `cancelled()` is included because a job
+      # cancelled mid-run still has whatever it wrote before it died.
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: failure() || cancelled()
         with:
-          name: browser-smoke-failure
-          path: |
-            test-results/
-            e2e-output.log
+          name: browser-smoke-log-${{ github.run_attempt }}
+          path: e2e-output.log
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: browser-smoke-traces-${{ github.run_attempt }}
+          path: test-results/
+          retention-days: 2
 
   browser-evidence:
     name: 4-viewport evidence matrix + traces
