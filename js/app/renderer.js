@@ -69,7 +69,6 @@ import { VIEWS, APP_NAME } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
 import { scrollBehavior } from '../core/utils.js';
-import { FETCH_TIMEOUT_MS } from '../core/fetch.js';
 import { actions, store } from '../core/state.js';
 import { rt } from './rt.js';
 import { showToast } from '../ui/toast.js';
@@ -757,10 +756,17 @@ function revealMushafTarget() {
   // frames can elapse in 667ms or, with the thread starved during boot, in
   // several seconds; in the first case the budget was spent on the SKELETON, so
   // no scroll was attempted and no watch was installed to attempt one later. The
-  // wait is now bounded by the timeout the data layer itself uses
-  // (FETCH_TIMEOUT_MS): giving up before the load it waits on would reproduce the
-  // bug, and waiting past it would hold a pending reveal nobody wants. It polls
-  // at 100ms rather than every frame, for the same reason the watch below does.
+  // wait is now bounded by a time, REVEAL_ARRIVAL_TIMEOUT_MS: giving up before the
+  // load it waits on would reproduce the bug, and waiting past it would hold a
+  // pending reveal nobody wants. It polls at 100ms rather than every frame, for
+  // the same reason the watch below does.
+  //
+  // The bound is declared here rather than borrowed from FETCH_TIMEOUT_MS. The two
+  // are equal today and that is a coincidence worth writing down, not an
+  // inheritance worth relying on: the data layer's timeout is a network decision,
+  // and if it is raised for slow networks this reveal's patience would silently
+  // rise with it while nobody is looking at this file.
+  const REVEAL_ARRIVAL_TIMEOUT_MS = 15000;
   //
   // A reader's own gesture during the wait ends it, so a page that lands slowly
   // cannot yank someone who has already started reading.
@@ -779,15 +785,25 @@ function revealMushafTarget() {
     window.removeEventListener('touchstart', onWaitGesture);
     window.removeEventListener('keydown', onWaitGesture);
   };
-  const arrivalDeadline = performance.now() + FETCH_TIMEOUT_MS;
+  const arrivalDeadline = performance.now() + REVEAL_ARRIVAL_TIMEOUT_MS;
   const attempt = () => {
     if (readerTookOver) {
       stopWaiting();
       return;
     }
+    // First, before the query: a pending wait for one verse must never scroll a
+    // reader who has since asked for another. Checking this only in the
+    // element-absent branch left a sub-100ms window where the old target was
+    // still in the DOM, so this wait would scroll to it and the new navigation
+    // would then scroll to the new verse: a reveal moving a reader who asked for
+    // something else, which is the whole defect this code exists to fix.
+    if (!hashStillPointsHere()) {
+      stopWaiting();
+      return;
+    }
     const el = document.querySelector(sel);
     if (!el) {
-      if (!hashStillPointsHere() || performance.now() >= arrivalDeadline) stopWaiting();
+      if (performance.now() >= arrivalDeadline) stopWaiting();
       return;
     }
     stopWaiting();

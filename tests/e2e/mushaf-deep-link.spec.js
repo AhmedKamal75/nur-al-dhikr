@@ -182,6 +182,7 @@ test.describe('mushaf Basmala', () => {
     // attempt one later, so a verse link lands at the top of the page with the
     // verse below the fold. This holds the page document until the old budget has
     // provably expired (45 real frames, not a wall-clock guess) and releases it.
+    test.setTimeout(60000);
     await page.setViewportSize({ width: 1280, height: 720 });
     let release;
     const held = new Promise((resolve) => {
