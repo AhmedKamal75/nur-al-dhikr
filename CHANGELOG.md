@@ -1,3 +1,7 @@
+# v5.17.234 - The tajweed loading flag is only cleared when nothing is loading
+
+- Nothing changes on screen. The tajweed practice pool's loading flag was cleared while its own fetch was still running, the same fault the Qur'an list had; it now clears only when no fetch is in flight.
+
 # v5.17.233 - The loading latch is only cleared when nothing is loading
 
 - Nothing changes on screen. An internal loading flag was being cleared while its own fetch was still running, so a slow load could look like it had restarted and the automatic checks could not tell a real start from a stale one. It now clears only when no fetch is in flight.

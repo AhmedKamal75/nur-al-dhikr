@@ -29,6 +29,7 @@ import { ensureOfflineQuota } from './offlineJobs.js';
 import {
   invalidateLazyFetches,
   isQuranMetaFetchInFlight,
+  isTajweedPoolFetchInFlight,
   ensureMushafData,
   ensureWhatsNew,
   ensureMushafMeta,
@@ -170,7 +171,7 @@ export function resetStaleFetchGuards(state) {
   // the guard is wrong — reset it so the next navigation refetches.
   if (!state.quranRootsFull) rt.quranRootsFullFetchStarted = false;
   if (!state.tafsirEditions) rt.tafsirEditionsFetchStarted = false;
-  if (!state.tajweedPool) rt.tajweedPoolFetchStarted = false;
+  if (!state.tajweedPool && !isTajweedPoolFetchInFlight()) rt.tajweedPoolFetchStarted = false;
   // (v5.2.73, BUG-02) the three guards this block missed: the hadith
   // index (+ its cached book promises, which would resolve `true` without
   // ever re-dispatching the wiped documents), the small roots index, and

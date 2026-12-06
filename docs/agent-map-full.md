@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 341
+- js modules: 276 — data files: 30 — tests: 342
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -198,7 +198,7 @@ job: the PWA install flow (beforeinstallprompt can be consumed exactly once; the
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `isTajweedPoolFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -4325,6 +4325,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isTafsirLoaded`: `js/domain/wordStudy.js`
 - `isTafsirSearchReady`: `js/domain/tafsirSearch.js`
 - `isTafsirSearchable`: `js/domain/tafsirSearch.js`
+- `isTajweedPoolFetchInFlight`: `js/app/lazyData.js`
 - `isTajweedRuleId`: `js/domain/tajweedPractice.js`
 - `isTimeoutError`: `js/app/net.js`
 - `isUnlocked`: `js/domain/tajweedCourse.js`
@@ -6497,6 +6498,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `istafsirloaded`: `js/domain/wordStudy.js`
 - `istafsirsearchable`: `js/domain/tafsirSearch.js`
 - `istafsirsearchready`: `js/domain/tafsirSearch.js`
+- `istajweedpoolfetchinflight`: `js/app/lazyData.js`
 - `istajweedruleid`: `js/domain/tajweedPractice.js`
 - `istimeouterror`: `js/app/net.js`
 - `isunlocked`: `js/domain/tajweedCourse.js`
@@ -8585,6 +8587,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/tajweed-conventions.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedRules.js`, `../js/views/tajweedConvention.js`)
 - `tests/tajweed-corpus-sweep.test.js` — Corpus-wide Tajweed execution sweep. This is an execution/invariant test, not a scholarly oracle. It runs every bundled Qur'an ayah through the classifier and catches crashes, invalid (pins: `../js/domain/tajweed.js`)
 - `tests/tajweed-course.test.js` — the course spine, and both progression modes Two things are being protected here. First, honesty. The course must not become a place where religious prose (pins: `../js/domain/tajweed.js`, `../js/domain/tajweedCourse.js`, `../js/domain/tajweedSources.js`)
+- `tests/tajweed-latch-guard.test.js` — (v5.17.234, C28b) Behaviour test: a tajweed pool fetch that is in flight keeps its latch through store notifications; a stale latch (no fetch) is still cleared. (pins: `../js/app/lazyData.js`, `../js/app/rt.js`, `../js/app/stateSub.js`, `../js/core/state.js`)
 - `tests/tajweed-lpmq.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`, `../js/domain/tajweedSites.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
 - `tests/tajweed-makharij.test.js` — the makharij/sifat spreads (v5.17.32) Handoff §8.4: render the 17/16/14 spread, never resolve it. There is no TAJ-09 ruling anywhere in the tree (docs/TRUSTED-SOURCES.md §1c and (pins: `../js/domain/tajweedCourse.js`, `../js/domain/tajweedSources.js`, `../js/views/tajweedCourseView.js`)
 - `tests/tajweed-quiz-modes.test.js` — (TAJ-QUIZ-01) unified quiz modes on the existing classifier engine (no second quiz system). Modes: find-spans (existing) / find-word / classify / review. (pins: `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`)

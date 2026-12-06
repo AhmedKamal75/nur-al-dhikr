@@ -1,5 +1,26 @@
 import { test, expect } from '@playwright/test';
 
+/**
+ * (v5.17.234) The settings panel is rebuilt on every convention pick and its
+ * modal runs the sheetIn entry animation. Clicking ~40ms into that first render
+ * raced the animation: under the CI stall recorded in B115 the chip node was
+ * replaced between the click's hit test and its dispatch. Wait for the page's
+ * finite animations to finish before clicking, so the click lands on a settled
+ * node. Infinite animations are skipped (a spinner must not hang the wait).
+ */
+const settleAnimations = (page) =>
+  page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => {
+          const timing = a.effect?.getComputedTiming?.();
+          return timing && Number.isFinite(timing.endTime);
+        })
+        .map((a) => a.finished.catch(() => {}))
+    )
+  );
+
 for (const lang of ['en', 'ar']) {
   test(`convention selection persists without losing overrides (${lang})`, async ({
     page,
@@ -33,6 +54,7 @@ for (const lang of ['en', 'ar']) {
     );
     const lpmq = page.locator('[data-action="tajweed-set-convention"][data-convention="lpmq"]');
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
+    await settleAnimations(page);
     await lpmq.click();
     await expect(lpmq).toHaveAttribute('aria-pressed', 'true');
     await expect(
@@ -47,6 +69,7 @@ for (const lang of ['en', 'ar']) {
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
     await open();
     await expect(lpmq).toHaveAttribute('aria-pressed', 'true');
+    await settleAnimations(page);
     await dam.click();
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
     const settings = await page.evaluate(
