@@ -98,8 +98,20 @@ const installProbe = (page) =>
 
 test.afterEach(async ({ page }, testInfo) => {
   const p = await page.evaluate(() => window.__tajweedProbe || null).catch(() => null);
-  if (p)
-    testInfo.annotations.push({ type: 'tajweed-convention-probe', description: JSON.stringify(p) });
+  if (p) {
+    testInfo.annotations.push({
+      type: 'tajweed-convention-probe',
+      description: JSON.stringify(p),
+    });
+    // (2026-12-06) The annotation above reaches nothing in CI. The smoke leg runs
+    // bare `playwright test` with no reporter, so it gets the list reporter, which
+    // does not print annotations; its only artifacts are e2e-output.log and
+    // test-results/, and neither carries testInfo. So every probe since this
+    // afternoon wrote into a void. stdout does reach e2e-output.log, which the leg
+    // uploads on failure, so the payload is written there too under a stable
+    // prefix a grep can find.
+    console.log(`TAJWEED-PROBE ${JSON.stringify(p)}`);
+  }
 });
 
 for (const lang of ['en', 'ar']) {
@@ -147,6 +159,22 @@ for (const lang of ['en', 'ar']) {
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
     await settleAnimations(page);
     await lpmq.click();
+    // (2026-12-06) "The click was accepted and ignored" and "the click moved the
+    // state and a re-render put it back" are indistinguishable in the probe, and
+    // they are a handler bug and a render bug respectively. One read of the app's
+    // own state here separates them, in the same channel as the probe payload.
+    const afterClick = await page
+      .evaluate(async () => {
+        const { store } = await import('/js/core/state.js');
+        const state = store.getState();
+        return {
+          tajweedConvention: state.settings?.tajweedConvention ?? null,
+          prefsConvention: state.settings?.tajweedPrefs?.convention ?? null,
+          panelOpen: !!document.querySelector('#modal-root .modal-overlay'),
+        };
+      })
+      .catch(() => null);
+    console.log(`TAJWEED-AFTER-CLICK ${JSON.stringify({ lang, ...afterClick })}`);
     // Guard against a dead probe: a zero click count must fail loudly rather than
     // be read as "the click never happened".
     expect(
