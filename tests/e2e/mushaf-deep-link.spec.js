@@ -174,6 +174,59 @@ test.describe('mushaf Basmala', () => {
     expect(surahs).not.toContain(1);
   });
 
+  test('a page document that lands after the frame budget is still revealed', async ({ page }) => {
+    // (v5.17.236) The reveal polled for the marked ayah across 40 frames and then
+    // gave up. Frames are not time: during boot the thread is starved, so 40
+    // frames can span seconds, and on a cold load in CI they elapse on the
+    // SKELETON. When they do, no scroll is attempted and no watch is installed to
+    // attempt one later, so a verse link lands at the top of the page with the
+    // verse below the fold. This holds the page document until the old budget has
+    // provably expired (45 real frames, not a wall-clock guess) and releases it.
+    await page.setViewportSize({ width: 1280, height: 720 });
+    let release;
+    const held = new Promise((resolve) => {
+      release = resolve;
+    });
+    const holdPageDocument = async (route) => {
+      await held;
+      await route.continue();
+    };
+    await page.route('**/data/mushaf/42.json.gz', holdPageDocument);
+    await page.route('**/data/mushaf/42.json', holdPageDocument);
+    const asked = page.waitForRequest(/\/data\/mushaf\/42\.json(\.gz)?$/);
+    await page.goto('./#/mushaf?s=2&ay=255');
+    await asked;
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          let ticks = 0;
+          const tick = () => {
+            ticks += 1;
+            if (ticks >= 45) resolve(ticks);
+            else requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        })
+    );
+    release();
+    const target = page.locator('.mushaf-ayah--target[data-surah="2"][data-ayah="255"]');
+    await expect(target, 'the requested ayah must be marked').toHaveCount(1, { timeout: 25000 });
+    await expect
+      .poll(
+        async () => {
+          const box = await target.boundingBox();
+          if (!box) return { inView: false, top: 9999 };
+          const vh = page.viewportSize().height;
+          return { inView: box.y < vh && box.y + box.height > 0, top: Math.round(box.y) };
+        },
+        {
+          timeout: 10000,
+          message: 'a document that lands after the frame budget must still reveal',
+        }
+      )
+      .toMatchObject({ inView: true });
+  });
+
   test('Al-Baqarah still opens with its header Basmala', async ({ page }) => {
     // The guard for Al-Fatiha must not have been widened by accident. If the
     // exclusion became "any surah starting with the phrase", this catches it.
