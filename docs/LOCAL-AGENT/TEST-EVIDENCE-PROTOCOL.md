@@ -124,7 +124,14 @@ gets read. Every form below has happened in this repository:
   definitely disturbs the node, one log with a known failure in it - and read
   that number before reading any of its zeros.
 
-The rule that covers all seven: name the mechanism, not the colour.
+- **A file edited by script and pushed unformatted.** On 2026-12-06 a push whose
+  content was green spent a whole CI cycle on two red lint legs: `format:check`
+  named exactly the two spec files a python string-surgery edit had touched, and
+  nothing else. `eslint` was clean; prettier was not. After any scripted edit to
+  a source or test file, run `npm run format:check` and `npx eslint <files>`
+  before the push. It is a five-second command against a ten-minute run.
+
+The rule that covers all eight: name the mechanism, not the colour.
 
 ## Running the suite in a worktree
 
