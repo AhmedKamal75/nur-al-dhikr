@@ -111,7 +111,20 @@ gets read. Every form below has happened in this repository:
   confirming it goes red.
 - **A harness that is wrong instead of the code.** See below.
 
-The rule that covers all six: name the mechanism, not the colour.
+- **A probe that reads zero because it never attached.** An instrument that
+  reports "0 removals", "0 failures" or "0 scroll commits" is reporting two very
+  different things: nothing happened, or the probe was never listening. Three of
+  these in one session: the flake-triage parser's numbered-block branch never
+  incremented on a failure, so a log full of numbered blocks parsed as a
+  confident zero; a probe attached its `MutationObserver` to
+  `document.documentElement` at init-script time, when that is still `null`, so
+  `observe()` threw, the removals channel was dead, and only the scroll listener
+  registered before it kept working. Before trusting a zero, make the probe
+  record a non-zero on a case known to produce one - one run of a spec that
+  definitely disturbs the node, one log with a known failure in it - and read
+  that number before reading any of its zeros.
+
+The rule that covers all seven: name the mechanism, not the colour.
 
 ## Running the suite in a worktree
 
