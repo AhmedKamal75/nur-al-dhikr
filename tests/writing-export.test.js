@@ -281,6 +281,36 @@ test('C27: every backoff tier is in TIER_COOLDOWNS and an explicit Retry clears 
     /export function clearTierCooldown\(key\) \{\s*const field = TIER_COOLDOWNS\[key\];\s*if \(field\) rt\[field\] = 0;/
   );
   assert.match(lazy, /export function retryQuranMeta\(\) \{\s*clearTierCooldown\('quran-meta'\);/);
+  // (v5.17.233) Coverage is not pairing: swapping two keys' fields keeps the
+  // loop above green while Retry clears the wrong tier. One exact pair each.
+  for (const [key, field] of [
+    ['quran-meta', 'quranMetaCooldownUntil'],
+    ['quran-roots', 'quranRootsCooldownUntil'],
+    ['quran-roots-full', 'quranRootsFullCooldownUntil'],
+    ['tafsir-editions', 'tafsirEditionsCooldownUntil'],
+    ['tajweed-pool', 'tajweedPoolCooldownUntil'],
+  ]) {
+    assert.ok(map.includes(`'${key}': '${field}'`), `${key} must map to ${field}`);
+  }
   const sys = readFileSync(new URL('../js/app/handlers/system.js', import.meta.url), 'utf8');
   assert.match(sys, /clearTierCooldown\(ds\.key\)/);
+});
+
+test('C28: the quran-meta latch is only cleared when no fetch is in flight', async () => {
+  const lazy = readFileSync(new URL('../js/app/lazyData.js', import.meta.url), 'utf8');
+  assert.match(
+    lazy,
+    /export function isQuranMetaFetchInFlight\(\) \{\s*return Boolean\(quranMetaResource\.pending\);/
+  );
+  const sub = readFileSync(new URL('../js/app/stateSub.js', import.meta.url), 'utf8');
+  assert.match(sub, /isQuranMetaFetchInFlight,[\s\S]*\} from '\.\/lazyData\.js';/);
+  assert.match(
+    sub,
+    /if \(!state\.quran\.meta && !isQuranMetaFetchInFlight\(\)\) rt\.quranMetaFetchStarted = false;/
+  );
+  // The unconditional clear wiped the latch mid-fetch; it must not come back.
+  assert.ok(
+    !/if \(!state\.quran\.meta\) rt\.quranMetaFetchStarted = false;/.test(sub),
+    'the latch is never cleared unconditionally'
+  );
 });

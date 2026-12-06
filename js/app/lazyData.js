@@ -272,6 +272,15 @@ export function retryQuranMeta() {
   clearTierCooldown('quran-meta');
 }
 
+/** (v5.17.233) True while the quran-meta fetch owns itself. The `started`
+ *  latch is a UI hint, not an ownership record: stateSub clears it whenever the
+ *  slice is empty, which used to wipe it mid-fetch and leave a surface on its
+ *  skeleton for the rest of the flight. Same lesson as C26d's hadith-index
+ *  latch (v5.17.197): a fetch that is actually in flight owns itself. */
+export function isQuranMetaFetchInFlight() {
+  return Boolean(quranMetaResource.pending);
+}
+
 /** Meta-only ensure for surfaces needing ayah counts (verse packs). */
 export function ensureQuranMeta() {
   return fetchQuranMetaShared();

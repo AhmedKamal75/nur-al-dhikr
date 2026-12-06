@@ -1,3 +1,7 @@
+# v5.17.233 - The loading latch is only cleared when nothing is loading
+
+- Nothing changes on screen. An internal loading flag was being cleared while its own fetch was still running, so a slow load could look like it had restarted and the automatic checks could not tell a real start from a stale one. It now clears only when no fetch is in flight.
+
 # v5.17.232 - Retry works straight away
 
 - Retry now works straight away on the word-roots, full roots, tafsir and tajweed screens. After a failed load, tapping Retry used to do nothing for up to 30 seconds; it now tries again at once, as it already did for the Qur'an list.
