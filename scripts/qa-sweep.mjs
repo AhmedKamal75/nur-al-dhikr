@@ -30,7 +30,7 @@ import {
 } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { inflateSync } from 'node:zlib';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -179,7 +179,11 @@ const gridDistance = (a, b) => {
 /** Highest-versioned baseline file for a viewport, unless one is named. */
 function baselinePath(vp) {
   const explicit = value('baseline');
-  if (explicit) return join(ROOT, explicit);
+  // An absolute path is the caller's path. join(ROOT, ...) turns /tmp/x.json
+  // into <repo>/tmp/x.json, which then reports "no baseline exists" - a wrong
+  // path wearing a missing baseline's clothes, and a verification run spent on
+  // it. Relative paths stay relative to the repo, as documented.
+  if (explicit) return isAbsolute(explicit) ? explicit : join(ROOT, explicit);
   if (!existsSync(BASELINE_DIR)) return null;
   const files = readdirSync(BASELINE_DIR)
     .filter((f) => f.endsWith(`-${vp}.json`))
