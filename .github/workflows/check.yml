@@ -143,10 +143,41 @@ jobs:
       - run: EVIDENCE_MATRIX=1 npm run e2e
         env:
           CI: true
+          # Keep the trace of a failed attempt, not all four projects' worth.
+          PW_TRACE: retain-on-failure
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-evidence-traces
+          path: test-results/
+          retention-days: 30
+
+  reveal-trace:
+    # One spec, one viewport, tracing on, on demand. Built because answering
+    # "did the app move the scroll or did the assertion race the re-render" took
+    # an hour against a 3 GB artifact that held every project's traces. This job
+    # produces a few megabytes of exactly the attempt in question, and it exists
+    # to be dispatched while a flake is being read, not to gate anything.
+    name: reveal-rerender trace (844x390, tracing on)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      - run: npx playwright install --with-deps chromium
+      # Five attempts: the failure is intermittent, so one run of it proves
+      # nothing either way. Retries stay at 0 - this is a measurement, not a gate.
+      - run: PW_TRACE=on EVIDENCE_MATRIX=1 npx playwright test tests/e2e/mushaf-reveal-rerender.spec.js --project=phone-landscape --workers=1 --retries=0 --repeat-each=5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reveal-rerender-trace
           path: test-results/
           retention-days: 30
 

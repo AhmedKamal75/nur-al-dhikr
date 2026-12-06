@@ -86,7 +86,11 @@ export default defineConfig({
   retries: Number(process.env.PW_RETRIES ?? (process.env.CI ? 2 : 0)),
   use: {
     baseURL: `http://127.0.0.1:${E2E_PORT}`,
-    trace: EVIDENCE_MATRIX ? 'on' : 'retain-on-failure',
+    // PW_TRACE lets a job ask for the cheap mode: the 4-viewport evidence job
+    // writes ~3 GB of traces when it records every attempt, and one failure in
+    // it took an hour to investigate because the answer was buried in that
+    // archive. Retaining only failed attempts keeps the evidence that matters.
+    trace: process.env.PW_TRACE ?? (EVIDENCE_MATRIX ? 'on' : 'retain-on-failure'),
     // (v5.17.17) The app prefetches ~1,400 corpus files 15s after boot. For a
     // reader that is invisible and happens once. For this suite it ran in
     // EVERY context, so specs that outlive the 15s mark saturated the one
