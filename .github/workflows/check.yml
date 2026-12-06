@@ -104,10 +104,15 @@ jobs:
       - run: EVIDENCE_MATRIX=1 npm run e2e
         env:
           CI: true
+      # (v5.17.230) The name carries the run attempt. v4 artifacts are
+      # immutable, so a re-run of this job that uploads the same name fails the
+      # upload step and the re-run keeps no evidence at all - and this is the
+      # 45-minute job that actually gets re-run. Retention stays 30 days because
+      # the traces are the matrix's primary output, not a failure side-effect.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-evidence-traces
+          name: browser-evidence-traces-${{ github.run_attempt }}
           path: test-results/
           retention-days: 30
 
