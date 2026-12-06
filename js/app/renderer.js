@@ -751,6 +751,134 @@ function revealMushafTarget() {
       return;
     }
     el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+    // (v5.17.235) The reveal is ONE scroll, and the mushaf re-renders after it:
+    // the page document arrives, then the fit scale commits. A smooth scroll
+    // whose target node is replaced mid-flight is cancelled, and a rebuild from
+    // the top leaves the marked ayah off-screen with nothing to bring it back -
+    // CI caught exactly that (mushaf-deep-link.spec.js:61, #141 run 41627502).
+    //
+    // So watch the target for a short window and re-scroll while it is out of
+    // view, at most twice, the second attempt instant so the last one always
+    // lands. It keys off "is the target on screen", never off "did a render
+    // happen", so a render trigger added later cannot defeat it.
+    //
+    // The watch polls on a 100ms interval rather than every frame, plus one
+    // final check when the window closes. The first version polled every frame,
+    // which is a querySelector plus a getBoundingClientRect - a synchronous
+    // style and layout flush - sixty times a second for three seconds, on
+    // exactly the slow device this window exists for, while the reader is trying
+    // to read. Thirty checks is not that.
+    //
+    // An event-driven version (MutationObserver on the container that survives
+    // the node replacement, plus a scroll listener) was built and measured
+    // against this one under 4x and 6x CPU throttle with the reveal open. Every
+    // arm - this one, the observer, and a build with no watch at all - read the
+    // same to the millisecond: 60fps, no frame over 17ms, one layout across the
+    // window. So the harness could not tell them apart on a static page, not
+    // that they are equal, and of two indistinguishable shapes the simpler one
+    // is the one to keep. The instrument's limit is the real finding and belongs
+    // with the numbers: after the reveal the page is static, and a per-frame
+    // read costs nothing measurable until something dirties the layout. Do not
+    // read a future performance question off this harness without a page that is
+    // actually re-laying-out.
+    //
+    // The window is measured from the reveal itself: the document can land a few
+    // hundred ms after the first render and the fit commit follows the fonts,
+    // which on a slow device is seconds rather than milliseconds - a 1500ms
+    // window closed before the commit on a loaded machine and the contract test
+    // caught it. 3s covers both triggers with room to spare and still ends well
+    // before a reader has settled into reading. The sharper version of this would
+    // key off the fit-commit marker (v5.17.230) instead of a clock, and that is
+    // the better long-term shape; it is not wired here because the marker is
+    // fullscreen-only today (B119). After the window closes nothing re-scrolls,
+    // and a trusted scroll from the reader stops it early - an app that yanks you
+    // back to a verse while you are reading is worse than one that leaves you at
+    // the top.
+    const REVEAL_WINDOW_MS = 3000;
+    const MAX_REVEAL_RESCRolls = 2;
+    let reScrolls = 0;
+    let stopped = false;
+    let scheduled = 0;
+    let windowTimer = 0;
+    let interval = 0;
+
+    // One exit, one place that cleans up. Every ending goes through stop(): the
+    // reader taking over, the window closing, the deep link moving elsewhere. An
+    // earlier version returned early when the reader took over and left its
+    // wheel/touchstart/keydown listeners attached for the life of the page, and
+    // three more with every later deep link.
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(windowTimer);
+      if (scheduled) cancelAnimationFrame(scheduled);
+      scheduled = 0;
+      window.removeEventListener('wheel', onReaderScroll);
+      window.removeEventListener('touchstart', onReaderScroll);
+      window.removeEventListener('keydown', onReaderScroll);
+      window.removeEventListener('scroll', schedule);
+      clearInterval(interval);
+    };
+
+    // Only a reader's own gesture counts. Programmatic scrolls fire trusted
+    // scroll events too, so scroll is not a signal here - wheel, touch and key
+    // are.
+    const onReaderScroll = (event) => {
+      if (event.isTrusted) stop();
+    };
+
+    // The deep link is the state that says whether the reader is still here:
+    // while the hash still points at this verse, a missing node means the mushaf
+    // is mid-re-render and the target is coming back; a changed hash means they
+    // navigated elsewhere and there is nothing left to keep in view. This is why
+    // the stop is not a timer - a slow device can spend longer re-rendering than
+    // any timer we would pick, and a timer gives up exactly when the fix is
+    // needed. If the hash were ever unavailable at this point, a timer would have
+    // to come back, with that reason written here.
+    const hashStillPointsHere = () => {
+      const query = window.location.hash.split('?')[1];
+      if (!query) return false;
+      const params = new URLSearchParams(query);
+      return params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
+    };
+
+    const check = () => {
+      scheduled = 0;
+      if (stopped) return;
+      const current = document.querySelector(sel);
+      if (!current) {
+        if (!hashStillPointsHere()) stop();
+        return;
+      }
+      const rect = current.getBoundingClientRect();
+      const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      if (onScreen) return;
+      if (reScrolls >= MAX_REVEAL_RESCRolls) {
+        stop();
+        return;
+      }
+      reScrolls += 1;
+      current.scrollIntoView({
+        behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
+        block: 'center',
+      });
+    };
+
+    // Coalesce every signal into at most one check per frame.
+    const schedule = () => {
+      if (stopped || scheduled) return;
+      scheduled = requestAnimationFrame(check);
+    };
+
+    window.addEventListener('wheel', onReaderScroll, { passive: true });
+    window.addEventListener('touchstart', onReaderScroll, { passive: true });
+    window.addEventListener('keydown', onReaderScroll, { passive: true });
+    interval = setInterval(schedule, 100);
+    // One final check as the window closes, then nothing.
+    windowTimer = setTimeout(() => {
+      check();
+      stop();
+    }, REVEAL_WINDOW_MS);
     try {
       // focus({preventScroll}) is a no-op without a tab stop, and in
       // word-study mode the ayah body deliberately has none (the marker

@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.235",
+      "title": "A linked verse stays where it lands",
+      "date": "2026-12-06",
+      "en": "A linked verse now stays where it lands. Once you start reading, the page never pulls you back.",
+      "ar": "تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. كانت الصفحة تعيد رسم نفسها أثناء تحميل المصحف، وقد يترك ذلك الآية المحددة خارج مجال الرؤية؛ وصارت تعود إلى الظهور. وبعد أن تبدأ القراءة، لا تسحبك الصفحة إليها مرة أخرى."
+    },
+    {
       "version": "5.17.234",
       "title": "The tajweed loading flag is only cleared when nothing is loading",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay.",
       "ar": "لا تغيير مرئي. صارت الصفحة تعلن انتهاء تشغيلها، لتنتظر اختبارات المتصفح جاهزية التطبيق بدل مهلة ثابتة."
-    },
-    {
-      "version": "5.17.230",
-      "title": "The fullscreen fit reports when it has committed",
-      "date": "2026-12-06",
-      "en": "Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale, so the automatic checks can tell a settled fit from a measurement still in progress. …",
-      "ar": "لا يتغيّر شيء على الشاشة. صار محرّك ملاءمة صفحة المصحف في وضع ملء الشاشة يضع علامة على غلاف الصفحة عند تثبيت مقياسه المحسوب، ليتيح للاختبارات الآلية التمييز بين ملاءمة مستقرة وقياس لا يزال جاريًا. والاختبار الذي كان يقرأ المقياس مرة واحدة قبل اكتماله صار ينتظر إتمام التثبيت."
     }
   ]
 }
