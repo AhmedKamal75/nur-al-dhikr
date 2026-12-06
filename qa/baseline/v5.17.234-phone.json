@@ -1,8 +1,8 @@
 {
   "version": "5.17.234",
-  "sha": "8898cb7",
+  "sha": "b6d8169",
   "viewport": "phone",
-  "generatedAt": "2026-12-06T13:52:21.640Z",
+  "generatedAt": "2026-12-06T14:00:22.011Z",
   "routeCount": 35,
   "states": {
     "HOME": {
@@ -100,7 +100,7 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9278,
+      "mean": 0.9284,
       "grid": "eee9cdddeeeeeeeeeeddeeeeeeeeeeeeeccceeeeeeeeeeeec999beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecceeeeeeeeeeeeeecceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeeeedeeedeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeefeffefffffffffefefefeeeeeeedfef",
       "blank": false
     },
@@ -172,8 +172,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9333,
-      "grid": "eee9cdddeeeeeeeedddddddcdeeeeeeeedddddddeeeeeeeeeddddddddeeeeeeeeeeeeeeeeeeeeffeeeeeeeeeeeeeeeeeeffeeeeeeefffffeeffffffffffffffeeffeeeeeeffffffeeffeeeeeeffffffeedddedeeeeeeeeeeeddddeeeeeeeeeeeeddddddddeeeeeeeeddddddeeeeeeeeeedddeedddeeeeeeefefefdeeeeefefef",
+      "mean": 0.9344,
+      "grid": "eee9cdddeeeeeeeedddddddcdeeeeeeeedddddddeeeeeeeeeddddddddeeeeeeeeeeeeeeeeeeeeffeeeeeeeeeeeeeeeeeeffeeeeeeefffffeeffffffffffffffeeffeeeeeeffffffeeffeeeeeeffffffeeeeeeeeeeeeeeeeeeddddeeeeeeeeeeeeddddddddeeeeeeeeddddddeeeeeeeeeedddeedddeeeeeeefefefdeeeeefefef",
       "blank": false
     },
     "QURAN": {
@@ -244,8 +244,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9493,
-      "grid": "eee9cdddeeeeeeeeedddddddeeeeeeeeedddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeefffffffeddefffffffffffffffffffeeeeeeeeeeddeedddddeeeefffeefffffffffffffffffffffffffffffffeefffffffffffffeefffffffffffffeeeeeeeeeeeeeeeefefefdeeeeefefef",
+      "mean": 0.9494,
+      "grid": "eee9cdddeeeeeeeeedddddddeeeeeeeeedddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffeeeeeeeeefffffffeddefffffffffffffffffffeeeeeeeeeeddeedddddeeeefffeefffffffffffffffffffffffffffffffeefffffffffffffeefffffffffffffeeeeeeeeeeeeeeeefefefdeeeeefefef",
       "blank": false
     },
     "JOURNAL": {
@@ -298,8 +298,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.8916,
-      "grid": "eee9cdddeeeeeeeeeeeeeeeeeddeeeeeeeddeeeeeddddddeeeeeeeeeeeeeeeeeddddddddddeeeeeedeededddeeeedeeedeedeeeeeeeeeeeededdddddddeeeeeededdddddddeeadeedeedeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeeffffffffffeeefffffffffffffeb888799899999deedaaaaaaaaaaaadefefdfeeeeeeeefef",
+      "mean": 0.9269,
+      "grid": "eee9cdddeeeeeeeeeeeeeeeeeddeeeeeeeddeeeeeddddddeeeeeeeeeeeeeeeeeddddddddddeeeeeedeededddeeeedeeedeedeeeeeeeeeeeededdddddddeeeeeededdddddddeeadeedeedeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeeffffffffffeeefffffffffffffeeeeedfffffffffeeeeeeeeeeeeeeeeefefefeeeeeefefef",
       "blank": false
     },
     "TAJWEED_COURSE": {
@@ -307,8 +307,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.8703,
-      "grid": "eeeaddeeeeeeeeeedddddedddeeeeeeeeddddededeeeeeeeeeeeeeeeeeeeeeeeddddddddddddedeeedddeedeeedeeeeeedcdcdddddeeedeeedddddedeeeeeeeeedddddeeeeeeeeeee8788888beeeeeeeededdeeeeeeeeeeeeeeeeeeeeeeffffeeedcceddcddddddedb899989899998cedc999999999999cefefdedeeeeeeefef",
+      "mean": 0.8983,
+      "grid": "eee9cdddeeeeeeeedddddedddeeeeeeeeddddededeeeeeeeeeeeeeeeeeeeeeeeddddddddddddedeeedddeedeeedeeeeeedcdcdddddeeedeeedddddedeeeeeeeeedddddeeeeeeeeeee8788888beeeeeeeededdeeeeeeeeeeeeeeeeeeeeeeffffeeedcceddcddddddeddddddddddddddeeeddddddddddddddefefefdeeeeefefef",
       "blank": false
     },
     "MY_NOTES": {
@@ -316,8 +316,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9007,
-      "grid": "eee9cdddeeeeeeeedddddeeeeeeeeeeeeddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeeeeeddddeeeeeeeeddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeec999999899998ceedaaaaaaaaaaaadefefdfeeeeeeeeedf",
+      "mean": 0.9343,
+      "grid": "eee9cdddeeeeeeeedddddeeeeeeeeeeeeddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeeeeeeeeeeeeeddddeeeeeeeeddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefefefeeeeeefefdf",
       "blank": false
     }
   }

@@ -85,6 +85,12 @@ function decodePng(buffer) {
       const bitDepth = data.readUInt8(8);
       colorType = data.readUInt8(9);
       if (bitDepth !== 8 || data.readUInt8(12) !== 0) throw new Error('unsupported PNG');
+      // Only truecolour (2) and truecolour+alpha (6). Playwright emits 6. An
+      // 8-bit grayscale (0) frame would otherwise decode to ~0.004 mean and a
+      // palette (3) to ~0.022 - a decoder bug reported as a blank screen, which
+      // would hard-fail the job for the wrong reason. Reject loudly instead.
+      if (colorType !== 2 && colorType !== 6)
+        throw new Error(`unsupported PNG colour type ${colorType}`);
     } else if (type === 'IDAT') idat.push(data);
     else if (type === 'IEND') break;
     pos += 12 + len;
@@ -138,6 +144,15 @@ function fingerprint(buffer) {
     }
   }
   const means = Array.from(cells, (v, i) => (counts[i] ? v / counts[i] : 0));
+  // A blank frame is ONE FLAT COLOUR, so the verdict is variance, not mean. The
+  // mean cannot tell "painted nothing" from "painted a light screen": the app's
+  // own AMBIENT (Nightstand) screen measures mean 0.9753, and a mean ceiling of
+  // 0.98 would have declared a legitimate page blank. It also cannot see a blank
+  // content area at all, because the shell always paints. Variance across the
+  // 16x16 grid is near zero for a flat colour and large for any real screen.
+  const variance =
+    means.reduce((a, m) => a + (m - means.reduce((x, y) => x + y, 0) / means.length) ** 2, 0) /
+    means.length;
   // 16x16 grid of 16 brightness levels, one hex digit per cell. Do NOT "improve"
   // this back into an average hash: an aHash thresholds every cell against the
   // image mean, and this UI is flat enough that nearly every cell lands on the
@@ -149,7 +164,8 @@ function fingerprint(buffer) {
     .join('');
   const mean = Number((sum / (width * height * 255)).toFixed(4));
   // A state that painted nothing is a hard failure, not a threshold question.
-  return { mean, grid, blank: mean < 0.02 || mean > 0.98 };
+  // mean is reported for the reader; it is not the verdict.
+  return { mean, grid, blank: variance < 4 };
 }
 
 /** Cells whose brightness level moved by more than one step. */
@@ -203,14 +219,38 @@ for (const vp of vpNames) {
         },
         { timeout: 12000 }
       );
+      // Transient chrome must not be part of a state's fingerprint. The offline
+      // download banner ("Downloading 721 files - keep this tab open.") is up or
+      // not depending on timing, and two back-to-back runs of the same head
+      // differed by 33 grid cells on GARDEN and 32 on TAJWEED_COURSE, all in the
+      // rows that banner occupies. `visibility: hidden` keeps its layout box, so
+      // hiding it cannot reflow the page and change the very geometry we measure.
+      // This sweep fingerprints LAYOUT, not transient chrome: a banner that comes
+      // and goes must not be able to change a state's grid. If an overlay ever
+      // deserves coverage, give it its own explicit state rather than letting it
+      // appear at random.
+      await page
+        .addStyleTag({
+          content:
+            '#toast-root, [role="status"], [role="alert"] { visibility: hidden !important; }',
+        })
+        .catch(() => {});
       await page.waitForTimeout(400);
     } catch (err) {
       state = 'failed';
       error = String(err.message || err).slice(0, 200);
     }
-    const shot = await page.screenshot({ path: file }).catch(() => null);
+    // Decode inside the per-state guard: one unreadable frame must become THAT
+    // state's hard failure, not the loss of every other state's report.
+    let fp = { mean: 0, grid: '0'.repeat(256), blank: true };
+    try {
+      const shot = await page.screenshot({ path: file });
+      fp = fingerprint(shot);
+    } catch (err) {
+      state = 'failed';
+      error = `screenshot/decode: ${String(err.message || err).slice(0, 160)}`;
+    }
     page.off('console', onConsole);
-    const fp = shot ? fingerprint(shot) : { mean: 0, grid: '0'.repeat(256), blank: true };
     states[r.key] = {
       route: r.path,
       viewport: vp,
@@ -236,6 +276,12 @@ for (const vp of vpNames) {
   };
 
   if (writeBaseline) {
+    // Baselines are regenerated on the runner that compares them, and on each
+    // version bump as part of the release checklist - the printed version and
+    // sha in every file are the baseline's age signal, which is why the name
+    // keeps the version. A baseline captured somewhere else (different font
+    // stack, different device pixel ratio) reports states as changed forever,
+    // and a gate whose reference is machine-specific is worse than no gate.
     mkdirSync(BASELINE_DIR, { recursive: true });
     writeFileSync(target, JSON.stringify(current, null, 2) + '\n');
     console.log(
@@ -246,8 +292,23 @@ for (const vp of vpNames) {
   }
 
   if (!target || !existsSync(target)) {
-    console.log(`qa-sweep ${vp}: no baseline to diff against; run with --write-baseline`);
-    summary.push({ viewport: vp, states: routes.length, baseline: null, changed: 0 });
+    // A missing baseline must never look like a clean run: deleting or renaming
+    // one would switch the gate off and nothing would say so.
+    const msg = `qa-sweep ${vp}: no baseline at ${target || '(none found)'} - run with --write-baseline, or --require-baseline to make this fatal`;
+    console.log(msg);
+    if (process.env.GITHUB_STEP_SUMMARY)
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${msg}\n`);
+    if (flag('require-baseline') || process.env.CI) {
+      console.error(`qa-sweep ${vp}: failing because no baseline exists`);
+      failures += 1;
+    }
+    summary.push({
+      viewport: vp,
+      states: routes.length,
+      baseline: null,
+      changed: 0,
+      missingBaseline: true,
+    });
     continue;
   }
   const base = JSON.parse(readFileSync(target, 'utf8'));
