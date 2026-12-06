@@ -39,11 +39,17 @@ test('navigation shell: desktop rail collapse and expand are reachable', async (
     ),
   }));
   expect(collapsed.railVar).toBeGreaterThan(0);
+  // One pixel of slack: a computed width and a CSS custom property are both
+  // fractional, and toBeCloseTo(x, 0) is a half-pixel tolerance - the same
+  // rounding-sensitive shape that went red in mushaf-physical-swipe.spec.js.
   await expect
-    .poll(async () =>
-      page.locator('#bottomnav').evaluate((el) => parseFloat(getComputedStyle(el).width))
-    )
-    .toBeCloseTo(collapsed.railVar, 0);
+    .poll(async () => {
+      const width = await page
+        .locator('#bottomnav')
+        .evaluate((el) => parseFloat(getComputedStyle(el).width));
+      return Math.abs(width - collapsed.railVar);
+    })
+    .toBeLessThanOrEqual(1);
 
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-nav-collapsed', 'false');

@@ -53,16 +53,24 @@ for (const lang of ['en', 'ar'])
     await expect(page.locator('[data-focus-size-value]')).toHaveText('160%');
     expect(await scroll.evaluate((e) => e.scrollTop)).toBe(top);
     expect(await snapshot()).toBe(baseline);
-    expect(
-      await page.locator('.focus__arabic').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
-    ).toBeCloseTo(originalSize * 1.6, 1);
+    // 0.75px of slack, not the 0.05px that precision 1 means: a computed font
+    // size is a fractional px value and 0.05 fails on rounding rather than on a
+    // wrong ratio. The slack still has to be small enough to kill a nearby
+    // ratio, which is why it is not a whole pixel: at a 16px base, 1.5x against
+    // 1.6x is 1.6px apart and 0.9x against 0.85x is 0.8px apart, so both mutants
+    // stay dead at 0.75.
+    const arabicSize = () =>
+      page.locator('.focus__arabic').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(Math.abs((await arabicSize()) - originalSize * 1.6), 'max size').toBeLessThanOrEqual(
+      0.75
+    );
     await page.screenshot({ path: testInfo.outputPath(`size-max-${lang}.png`) });
     for (let i = 0; i < 15; i++) await smaller.click();
     await expect(smaller).toBeDisabled();
     await expect(page.locator('[data-focus-size-value]')).toHaveText('85%');
-    expect(
-      await page.locator('.focus__arabic').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
-    ).toBeCloseTo(originalSize * 0.85, 1);
+    expect(Math.abs((await arabicSize()) - originalSize * 0.85), 'min size').toBeLessThanOrEqual(
+      0.75
+    );
     await page.screenshot({ path: testInfo.outputPath(`size-min-${lang}.png`) });
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => !!document.activeElement.closest('[role="dialog"]'))).toBe(
