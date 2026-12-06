@@ -75,7 +75,7 @@ import { showToast } from '../ui/toast.js';
 import { renderTopBar, renderNav, languageToggleHTML } from '../ui/shell.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
-import { renderHome } from '../views/home.js';
+import { renderHome, syncPrayerRibbonStack } from '../views/home.js';
 import { renderLibrary } from '../views/library.js';
 import { renderCategory } from '../views/category.js';
 import { renderMood } from '../views/mood.js';
@@ -980,6 +980,12 @@ export function render(state) {
     mainEl,
     !resolvedFn && LAZY_VIEW_LOADERS[state.activeView] ? lazyPlaceholderHTML(state) : view(state)
   );
+  // (v5.17.229) The prayer ribbon stacks to 3x2 only when a name does not fit
+  // its cell, and the measurement happens HERE: the same task that wrote the
+  // ribbon, so the class lands before the first paint. A rAF or a timeout
+  // would paint one row of six and then jump, which is the flash the design
+  // rules out. It is a no-op on every view without a ribbon.
+  syncPrayerRibbonStack(mainEl);
 
   // Persistent player bar: rendered into its own mount AFTER the main view
   // so it survives view switches (it lives outside #main in body flow).

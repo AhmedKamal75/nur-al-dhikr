@@ -1117,6 +1117,20 @@ a.home-today__cell:hover {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-2);
 }
+/* (v5.17.229) Two rows of three, but only when a name genuinely cannot fit
+   its cell. The renderer measures every .home-prayer-ribbon__name after the
+   render, in the same task, and adds this class when a name's text occupies
+   more than one line box (a Range over its contents, zero-width rects dropped
+   and lines deduped by rounded top; the overflow test is kept only for a name
+   that is one unbreakable run). It is NOT a scrollWidth test: with
+   `overflow-wrap: anywhere` a name never overflows, it wraps, so overflow
+   would never fire. Six columns at 320px/1.35 text leave ~40px per cell, where
+   "Maghrib" and "Sunrise" take two lines; 3x2 gives each name ~85px. The
+   class is never a width guess, so a wide phone or a short label keeps one
+   row. */
+.home-prayer-ribbon__cells--stacked {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 @media (max-width: 560px) {
   .home-prayer-ribbon__cells {
     gap: 4px;
@@ -1178,6 +1192,13 @@ a.home-today__cell:hover {
      so the one thing a worshipper must never lose — which prayer the time
      belongs to — was the thing trimmed first. It wraps instead. */
   overflow-wrap: anywhere;
+  /* (v5.17.229) Hyphenate in the document's own language before breaking a
+     word anywhere: <html lang> is set from the setting, so a browser that
+     knows Arabic or English hyphenation breaks at a syllable instead of a
+     random letter. The stacked row is what stops the mid-word break when
+     even that does not fit. */
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .home-prayer-ribbon__time {
   font-size: var(--fs-sm);

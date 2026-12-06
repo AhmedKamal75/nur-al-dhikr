@@ -2632,7 +2632,7 @@ job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Ho
 
 job: (header names file only — no job line)
 
-- exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
+- exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `syncPrayerRibbonStack` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
 - emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`, `surah-play`
 - handles: —
 - i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger` (+99 more)
@@ -5034,6 +5034,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncMetadata`: `js/services/mediaSession.js`
 - `syncPlayerIdleArmed`: `js/app/audioEngine.js`
 - `syncPlayingState`: `js/services/mediaSession.js`
+- `syncPrayerRibbonStack`: `js/views/home.js`
 - `syncReadingTimer`: `js/app/readingTimer.js`
 - `syncTasbihWake`: `js/app/tasbihWakeLock.js`
 - `t`: `js/core/i18n.js`
@@ -7952,6 +7953,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncmetadata`: `js/services/mediaSession.js`
 - `syncplayeridlearmed`: `js/app/audioEngine.js`
 - `syncplayingstate`: `js/services/mediaSession.js`
+- `syncprayerribbonstack`: `js/views/home.js`
 - `syncreadingtimer`: `js/app/readingTimer.js`
 - `synctasbihwake`: `js/app/tasbihWakeLock.js`
 - `synonyms`: `js/domain/lexicalProvenance.js`

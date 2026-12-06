@@ -1,15 +1,15 @@
 {
-  "version": "5.17.228",
+  "version": "5.17.229",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "2a97ee4f51d415e2331103606af08dcfc3820b622812c565a175d21aacf60a0b",
+    "manifest.json": "dc3f82245e4dbb26aa337dde2ff62009408ec2e8004b005bf49784dde3cb67d9",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "18aee200a2019ab12d4241f2b161a166c95f89c629a87d05f956d60476da074f",
     "assets/css/components.css": "03357ca111931165352ecae11c11da4a4200e9167b3eb978a1fd13326a0a5cbc",
-    "assets/css/cards.css": "e3c91670c4086b4264cca8a11835318c75bd91db31b68fbdf4a77c7138fb7e18",
+    "assets/css/cards.css": "ed028230b74aca8860362d8ae25c9116ba90d253b8072fccfcc78dd87232e496",
     "assets/css/quran.css": "b1781f81c222c6ad016edcb0d48f9bfb473ce70a2f552036817332a249463eb9",
     "assets/css/tajweed-course.css": "357219a9aba8c38657e92c446fb970fb71afa97fe8e304a26dbcf4fff98f7ca1",
     "assets/css/animations.css": "248895a7e5f93fe108af454b1bc068c340d19d430dae2136e3639e77a1c87aea",
@@ -72,7 +72,7 @@
     "js/app/quranSearch.js": "e7da5d703685db7ed933757704cb9e3633a8f3ded6273093c8b066472615291b",
     "js/app/readingTimer.js": "2bc3cf4f6d52d0d7dda219609a5e3adbe94483da3436dfc27b3e73d195684726",
     "js/app/recitationFollow.js": "398dccc811a3f05fd10357625e6b73290685e8a357de2713b6d6f9e265c364dc",
-    "js/app/renderer.js": "d4266b57bad8dc3e28ec3ca49919a7d4ae4f31c78c613b0c310b2bdc6e180ccf",
+    "js/app/renderer.js": "75420e466d697a6d4caaa1261352ee9a9208682e9e86d0f31ad946779326aeb1",
     "js/app/rt.js": "49df1e56fbe417fa82b4c2133dd73edc806a0c2fc204711019cd291738522832",
     "js/app/shared.js": "37c0080a048390552d550f3fd2736557ac1859d11528ba833efda7fae38d17a3",
     "js/app/stateSub.js": "895795fcc885438c12128ef6e19843f68be214f872f0b8039df83fab51188e02",
@@ -80,7 +80,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "e3bcc2f6b1b8e60ffc86abf649accc6a89d61ef4732c34dabd50034fcc55b5e3",
+    "js/core/config.js": "dbe879d98e73e2b95e9946896d5acc765bb24b2bda6086a35a4095e13cd53c9a",
     "js/core/config/app.js": "ea1aa7082a28b98d2eea9fa55a9e231d3cdbc3b893cab07ce38d01f6b4463a88",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -256,7 +256,7 @@
     "js/views/focus.js": "9eeddea77accda6a8bd546ddd20da1b9044a0127d8baa48d48a28858d539cadf",
     "js/views/hadith.js": "718797c6b4c76d814f6eeedb40f02c9a0a52d96e50c5c56cb90e05389757c371",
     "js/views/hadithCard.js": "50ace030580ee700f4293ae57ba6a184b972455c0a8a71ba2465c981599d2d59",
-    "js/views/home.js": "9136f5e6a160f2bcfd94e2a0aebe5e388df31e8456db9e31ad91456d011967ca",
+    "js/views/home.js": "67944ce69d1ba1d9cf9a1f99af8e8c7837ff0d0d6d3c2ed0ce01cb5cccdd05a9",
     "js/views/installRow.js": "9c0ead4a20769f302dfe160906afd665b5883defc433eb4500676d719e3ef2ec",
     "js/views/journal.js": "b36017393d104bc9b5fa45bebdb44060bb30b801c499413ea100326065770ef6",
     "js/views/khatma.js": "06bdb4a6d74b756eecddc3adbe029953040ce091af243864af1b2443069b5c4c",
@@ -310,6 +310,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "1c32c5c67770033082a3a6e60e0cda73b000763853a9759ed5e60beb5b7dc7c3"
+    "sw.js": "028db8662d4a53adec20aeba51120d27ec9e2c89e347fd17d0b20933b9187def"
   }
 }

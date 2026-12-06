@@ -9,7 +9,7 @@
 > is the short version, and `tests/backlog-consistency.test.js` fails if the
 > two disagree.
 >
-> Current version: **v5.17.228**. The v5.17.83 full-corpus gates were green; the
+> Current version: **v5.17.229**. The v5.17.83 full-corpus gates were green; the
 > v5.17.84 targeted source/contracts bundle is green, while the full check and
 > Chromium matrix for v5.17.84 still need to be run on the authoritative local machine. The v5.17.77 handoff archive
 > itself failed this tree's own gates (format and version markers), which is
@@ -200,6 +200,7 @@ open. Qur'an source text remains untouched. See GitHub issue #31.
 | **Row 59 — Home desktop balance**                                                                 | v5.17.133 compacted the single-item continuation state; current-browser recapture must confirm the balance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 | **B106 — the release-note guard guarantees "no silent cut", not "the note says what changed"** | The guard fails the build when the in-app English is not the start of its `docs/RELEASES.md` note, or when it leaves text out without an ellipsis. It cannot judge whether the note mentions the thing that was actually fixed: restoring the pre-fix 5.17.227 bullet and regenerating passes, now ending "…the tap went to a player with no usable source.…". So the #133 class of defect becomes visible instead of silent; writing a note that says what changed stays a human job. |
+| **B107 — Arabic times wrap "ص" onto a second line in the unstacked ribbon at 390/1.35** | At 390px with 1.35x text in Arabic, the first two cells' times push "ص" onto its own line while the other four keep it inline, so the row's baselines disagree. Unchanged by v5.17.229 (which only decides one row versus two) and not a regression, but it is the same cramped-cell family and deserves its own look. |
 
 ### UNVERIFIED prayer-method candidates — researched, NOT shipping (v5.17.40)
 

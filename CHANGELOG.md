@@ -1,3 +1,7 @@
+# v5.17.229 - Prayer names are never split
+
+- The six prayer times on Home take a second row of three when a prayer name no longer fits its column, so a name like Maghrib is never broken across two lines mid-word. On a roomy screen the ribbon stays one row of six, and the decision is made before the card is first drawn, so nothing jumps.
+
 # v5.17.228 - Release notes that stop early say so
 
 - A release note that the app shortens now ends with an ellipsis, so it no longer reads as the whole note, and the build fails when an in-app note drops part of its release text without saying so.
