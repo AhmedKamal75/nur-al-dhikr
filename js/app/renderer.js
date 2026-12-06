@@ -762,13 +762,25 @@ function revealMushafTarget() {
     // lands. It keys off "is the target on screen", never off "did a render
     // happen", so a render trigger added later cannot defeat it.
     //
-    // The watch is event-driven, not a frame loop: a MutationObserver on the
-    // container that survives the node replacement, a scroll listener, and one
-    // final check when the window closes. An earlier version polled every frame,
+    // The watch polls on a 100ms interval rather than every frame, plus one
+    // final check when the window closes. The first version polled every frame,
     // which is a querySelector plus a getBoundingClientRect - a synchronous
     // style and layout flush - sixty times a second for three seconds, on
     // exactly the slow device this window exists for, while the reader is trying
-    // to read. The cost is now proportional to renders that actually happen.
+    // to read. Thirty checks is not that.
+    //
+    // An event-driven version (MutationObserver on the container that survives
+    // the node replacement, plus a scroll listener) was built and measured
+    // against this one under 4x and 6x CPU throttle with the reveal open. Every
+    // arm - this one, the observer, and a build with no watch at all - read the
+    // same to the millisecond: 60fps, no frame over 17ms, one layout across the
+    // window. So the harness could not tell them apart on a static page, not
+    // that they are equal, and of two indistinguishable shapes the simpler one
+    // is the one to keep. The instrument's limit is the real finding and belongs
+    // with the numbers: after the reveal the page is static, and a per-frame
+    // read costs nothing measurable until something dirties the layout. Do not
+    // read a future performance question off this harness without a page that is
+    // actually re-laying-out.
     //
     // The window is measured from the reveal itself: the document can land a few
     // hundred ms after the first render and the fit commit follows the fonts,
@@ -788,7 +800,7 @@ function revealMushafTarget() {
     let stopped = false;
     let scheduled = 0;
     let windowTimer = 0;
-    let observer = null;
+    let interval = 0;
 
     // One exit, one place that cleans up. Every ending goes through stop(): the
     // reader taking over, the window closing, the deep link moving elsewhere. An
@@ -805,8 +817,7 @@ function revealMushafTarget() {
       window.removeEventListener('touchstart', onReaderScroll);
       window.removeEventListener('keydown', onReaderScroll);
       window.removeEventListener('scroll', schedule);
-      observer?.disconnect();
-      observer = null;
+      clearInterval(interval);
     };
 
     // Only a reader's own gesture counts. Programmatic scrolls fire trusted
@@ -862,15 +873,7 @@ function revealMushafTarget() {
     window.addEventListener('wheel', onReaderScroll, { passive: true });
     window.addEventListener('touchstart', onReaderScroll, { passive: true });
     window.addEventListener('keydown', onReaderScroll, { passive: true });
-    window.addEventListener('scroll', schedule, { passive: true });
-    // The mushaf rebuilds the page inside #main, replacing the target node, so
-    // the observer watches the container that survives the replacement rather
-    // than the node that does not.
-    observer = new window.MutationObserver(schedule);
-    observer.observe(document.getElementById('main') || document.body, {
-      childList: true,
-      subtree: true,
-    });
+    interval = setInterval(schedule, 100);
     // One final check as the window closes, then nothing.
     windowTimer = setTimeout(() => {
       check();
