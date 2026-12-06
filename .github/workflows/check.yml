@@ -54,9 +54,10 @@ jobs:
     # sub-pixel geometry assertion in mushaf-physical-swipe.spec.js, not one of
     # the three known flakes. Four clean against two carrying the only red is the
     # opposite of the hypothesis, so the count stays at 4 and the per-spec fixes
-    # are the work. Read this as clearing 4 workers on an IDLE runner only: this
-    # A/B ran the smoke job by itself, while the real leg runs beside six other
-    # jobs on the same runner, and contention is exactly what it cannot see.
+    # are the work. No caveat about the A/B running alone: every job here gets
+    # its own ubuntu-latest runner, so this leg never shares one and there is no
+    # cross-job contention to miss. The limit is narrower - the A/B measured
+    # worker count within one job, which is the variable in question.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
