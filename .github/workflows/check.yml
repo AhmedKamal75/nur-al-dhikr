@@ -15,10 +15,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Every job carries a timeout-minutes. Two of them already did;
+# the other six inherited GitHub's six-hour default, so a hang there was
+# indistinguishable from a slow run and cost a whole evening on 2026-12-06.
+# Each number is generous against that job's slowest observed green run and
+# still bounded. A job that cannot finish inside its own budget should fail
+# and say so, not sit silent.
 jobs:
   check:
     name: lint + format + unit tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    # 1m17s observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -65,6 +74,9 @@ jobs:
     # cross-job contention to miss. The limit is narrower - the A/B measured
     # worker count within one job, which is the variable in question.
     runs-on: ubuntu-latest
+    # 8m04s, 13m worst observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -107,8 +119,18 @@ jobs:
           retention-days: 7
 
   browser-evidence:
+    # An evidence producer, not an assertion gate. It writes traces
+    # and screenshots for a human to read; it asserts almost nothing the e2e job
+    # below does not already assert, and it takes 34 minutes. 11 of its last 18
+    # occurrences ended cancelled rather than failed, because the workflow's
+    # concurrency group cancels it whenever the next push supersedes the run - so
+    # treating it as a required check would gate app code on a coin flip. Do not
+    # add it to the branch's required status checks.
     name: 4-viewport evidence matrix + traces
     runs-on: ubuntu-latest
+    # 34m16s observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -121,10 +143,41 @@ jobs:
       - run: EVIDENCE_MATRIX=1 npm run e2e
         env:
           CI: true
+          # Keep the trace of a failed attempt, not all four projects' worth.
+          PW_TRACE: retain-on-failure
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-evidence-traces
+          path: test-results/
+          retention-days: 30
+
+  reveal-trace:
+    # One spec, one viewport, tracing on, on demand. Built because answering
+    # "did the app move the scroll or did the assertion race the re-render" took
+    # an hour against a 3 GB artifact that held every project's traces. This job
+    # produces a few megabytes of exactly the attempt in question, and it exists
+    # to be dispatched while a flake is being read, not to gate anything.
+    name: reveal-rerender trace (844x390, tracing on)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      - run: npx playwright install --with-deps chromium
+      # Five attempts: the failure is intermittent, so one run of it proves
+      # nothing either way. Retries stay at 0 - this is a measurement, not a gate.
+      - run: PW_TRACE=on EVIDENCE_MATRIX=1 npx playwright test tests/e2e/mushaf-reveal-rerender.spec.js --project=phone-landscape --workers=1 --retries=0 --repeat-each=5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reveal-rerender-trace
           path: test-results/
           retention-days: 30
 
@@ -171,6 +224,14 @@ jobs:
           retention-days: 30
 
   qa-baseline:
+    # This job writes to the repository, so it has two hazards the
+    # rest do not. First, `main` is protected: a push from here fails, so a
+    # `write_baseline` dispatch has to run against a scratch branch first and
+    # land its commit through a pull request. Second, a push made with
+    # GITHUB_TOKEN starts no workflows, so a baseline commit that does get
+    # pushed carries no CI run of its own - the fingerprint it changes is only
+    # ever exercised by the next unrelated push. Do the dry run on a scratch
+    # branch before dispatching this against anything that matters.
     # Regenerate the reference on the runner that compares it. A baseline captured
     # on another machine (different font stack or device pixel ratio) reports
     # states as changed forever, and a gate whose reference is machine-specific is
@@ -210,6 +271,9 @@ jobs:
   cross-engine:
     name: cross-engine release matrix (smoke/audio/a11y)
     runs-on: ubuntu-latest
+    # 3m06s observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -240,6 +304,9 @@ jobs:
   accessibility:
     name: accessibility static gates
     runs-on: ubuntu-latest
+    # 1m03s observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -255,6 +322,9 @@ jobs:
   tajweed-rasm-audit:
     name: full-corpus cross-rasm Tajweed diagnostic
     runs-on: ubuntu-latest
+    # 18s observed green on 2026-12-06; bounded well inside GitHub's
+    # six-hour default so a hang fails the job instead of holding the run.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

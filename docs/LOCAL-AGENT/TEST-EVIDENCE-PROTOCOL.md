@@ -85,6 +85,51 @@ For any visual fix, capture:
 
 Do not compare different states and call it an improvement.
 
+## False green (FG)
+
+A false green is a gate that reports pass for a run that failed, or a check whose
+result does not mean what its name says. Both are worse than a red, because a red
+gets read. Every form below has happened in this repository:
+
+- **Retries absorbing the failure.** A first-attempt failure that is retried and
+  then passes reports the job as green. The gate runs with `PW_RETRIES=0` for
+  this reason; a flake gets diagnosed, not retried.
+- **A check that asserts nothing.** The 4-viewport evidence job writes traces and
+  screenshots. It is an evidence producer, not a gate, and it is cancelled
+  whenever the next push supersedes its run - 11 of its last 18 occurrences. Do
+  not read its green as a test result, and do not make it a required check.
+- **A job with no timeout.** "In progress" and "hung" are the same status until
+  something bounds the job. Every job in `.github/workflows/check.yml` now
+  carries `timeout-minutes` for this reason.
+- **A job a push never reaches.** `qa-baseline` is guarded by
+  `github.event_name == 'workflow_dispatch' && inputs.write_baseline`, so its
+  green or skipped state on a push says nothing about it. Read the `if:` before
+  reading the tick.
+- **A tolerance wider than the defect.** An assertion that allows 1px of slack
+  cannot catch a 2px regression. When tightening a geometry check, prove the
+  check still has teeth by mutating the value it guards (the +2 mutant) and
+  confirming it goes red.
+- **A harness that is wrong instead of the code.** See below.
+
+The rule that covers all six: name the mechanism, not the colour.
+
+## Running the suite in a worktree
+
+The app fetches `data/**.json.gz` first when `settings.compressedDownloads` is on,
+which it is by default (`js/core/config/views.js`), and `js/app/net.js` falls back
+to the plain file only on a 404. Those `.gz` files are gitignored and built by
+`npm run compress-data`, so a fresh worktree without that step answers every data
+request with a 404 first.
+
+Two specs notice: any spec that asserts an empty console-error list
+(`about-whats-new.spec.js:35`, `esc-order.spec.js:19`) fails on the 404s, and
+`export-writing.spec.js:106`, which counts requests, sees two GETs where it
+expects one. The code is fine; the harness is not.
+
+So a worktree used for a suite needs `npm run compress-data` before the run, or
+the `.gz` files carried in. CI does this in both the smoke and evidence jobs, which
+is why the same commit can be green there and red locally.
+
 ## Evidence hierarchy
 
 A screenshot without a reproducible state is weak evidence.
