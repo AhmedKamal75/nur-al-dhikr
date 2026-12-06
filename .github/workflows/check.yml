@@ -1,6 +1,12 @@
 name: check
 
 on:
+  workflow_dispatch:
+    inputs:
+      pw_workers:
+        description: 'Playwright workers for the smoke leg (capacity A/B; omit for the default)'
+        type: string
+        required: false
   push:
     branches: [main]
   pull_request:
@@ -66,7 +72,9 @@ jobs:
       # below with short retention. It cannot turn a green job red:
       # if: failure() never runs on success, and a failure inside the upload
       # happens on a job that is already red.
-      - run: set -o pipefail; npm run e2e 2>&1 | tee e2e-output.log
+      - name: Runner shape
+        run: nproc; free -m | head -2; node -e "console.log('cpus', require('os').cpus().length)"
+      - run: set -o pipefail; npx playwright test --workers=${{ inputs.pw_workers || 4 }} 2>&1 | tee e2e-output.log
         env:
           PW_RETRIES: 0
       # (v5.17.230) The artifact name carries the run attempt: v4 artifacts are
