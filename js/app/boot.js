@@ -18,6 +18,7 @@ import { APP_NAME, VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { go, initRouter } from '../core/router.js';
 import { actions, store } from '../core/state.js';
+import { loadStateRaw } from '../core/storage.js';
 import { applyTheme, watchSystemTheme } from '../core/theme.js';
 import { applyTajweedColors } from './handlers/quran.js';
 import { handleImportFile } from './fileImports.js';
@@ -57,6 +58,9 @@ export async function boot() {
     // of the error screen every other boot failure gets.
     mountShell();
     store.hydrate();
+    // (v5.17.226, C41) what this tab hydrated, so a foreign write that lands
+    // before the cross-tab listener is attached is still detected.
+    const snapshotAtHydrate = loadStateRaw();
     // (v5.14.0, V10b) restored audio budget applies before any download —
     // otherwise a 50 MiB pref would idle behind the 200 MiB default.
     try {
@@ -276,6 +280,7 @@ export async function boot() {
     // let the reader reload. Merging two divergent snapshots is deliberately
     // out of scope — one silent loss must not become a guessed merge.
     initCrossTab({
+      baseline: snapshotAtHydrate,
       onStale: () => {
         if (store.markStale()) showStale();
       },

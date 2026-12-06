@@ -62,12 +62,12 @@ function paint() {
 }
 
 function restoreCopy(id) {
-  const { restored, replacedNewer, saved } = store.restoreRecovery(id);
+  const { restored, replaced, saved, reason } = store.restoreRecovery(id);
   const lang = store.getState().settings.language;
   let key = 'stale.restored';
-  if (!restored) key = 'stale.restoreFailed';
+  if (!restored) key = reason === 'keep-failed' ? 'stale.restoreBlocked' : 'stale.restoreFailed';
   else if (saved === false) key = 'stale.restoredNotSaved';
-  else if (replacedNewer) key = 'stale.restoredReplaced';
+  else if (replaced) key = 'stale.restoredReplaced';
   showToast(t(key, lang), { duration: 6000, assertive: !restored });
   nextRecoveryNotice();
 }
@@ -89,8 +89,18 @@ export function showStaleSaveFailed() {
   paint();
 }
 
-/** Offer the newest copy first, one at a time. */
+/**
+ * Offer the newest copy first, one at a time.
+ *
+ * A stale, compact or failed line outranks a recovery offer: those say that
+ * work here is not being saved, and that warning must not be replaced by a
+ * "restore them?" prompt. Boot calls this right after wiring the cross-tab
+ * listener, and a foreign write that landed during boot has already put the
+ * stale line up — clearing it there was how a stale tab could end up with no
+ * strip at all.
+ */
 export function nextRecoveryNotice() {
+  if (view && view.mode !== 'recovery') return;
   const copies = store.recoveryCopies();
   if (!copies.length) {
     view = null;

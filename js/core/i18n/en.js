@@ -2763,4 +2763,6 @@ export const en = {
   'stale.restoreFailed': 'Those changes could not be restored.',
   'stale.restoredNotSaved':
     'Restored here, but storage is full, so they are still only in the kept copy.',
+  'stale.restoreBlocked':
+    'Not restored: storage is full, so what is here now could not be kept in a copy first. Nothing was changed, and the kept copy is still there.',
 };

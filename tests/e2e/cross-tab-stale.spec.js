@@ -127,13 +127,17 @@ test('a tab behind another write says so, keeps its own work, and a reload offer
   expect(theme, 'a reload hydrates the newer snapshot').toBe('dark');
 
   await tabB.locator('[data-stale-action="restore"]').click();
-  await expect(tabB.locator('#stale-banner')).toHaveCount(0);
   const restoredScale = await tabB.evaluate(async () => {
     const { store } = await import('/js/core/state.js');
     return store.getState().settings.fontScale;
   });
   expect(restoredScale, 'the kept work is live state again').toBe(1.15);
-  expect((await copies(tabB)).length, 'the copy is cleared once restored').toBe(0);
+  // The restore replaced the other tab's saved snapshot, so that snapshot is
+  // kept as its own copy and offered back rather than vanishing.
+  const left = await copies(tabB);
+  expect(left.length, 'the restored copy is gone, the replaced snapshot is kept').toBe(1);
+  expect(left[0].key.startsWith(`${PREFIX}keep-`), 'and it is a keep copy').toBe(true);
+  await expect(tabB.locator('#stale-banner')).toContainText(/not saved here/i);
   expect((await sharedOf(tabA)).settings?.fontScale, 'and written to the shared snapshot').toBe(
     1.15
   );
@@ -286,7 +290,14 @@ test('a full store stops promising a copy, and the honest line comes back', asyn
   await expect(tabB.locator('.toast', { hasText: /still only in the kept copy/i })).toBeVisible({
     timeout: 10000,
   });
-  expect((await copies(tabB)).length, 'a failed write keeps the copy it was rescuing').toBe(1);
+  const afterRestore = await copies(tabB);
+  const rescued = afterRestore.filter((c) => !c.key.includes(':recovery:keep-'));
+  expect(rescued.length, 'a failed write keeps the copy it was rescuing').toBe(1);
+  expect(rescued[0].state.settings?.fontScale, 'and it is the work, not a stub').toBe(1.25);
+  expect(
+    afterRestore.filter((c) => c.key.includes(':recovery:keep-')).length,
+    'what it replaced was kept first'
+  ).toBe(1);
   await tabB.evaluate(() => {
     Storage.prototype.setItem = window.__realSetItem;
   });
@@ -342,7 +353,53 @@ test('a copy whose index entry never landed is still offered', async ({ page }) 
     return store.getState().settings.fontScale;
   });
   expect(scale, 'the unlisted copy is adopted, not lost').toBe(1.15);
-  expect((await copies(page)).length, 'and cleared once restored').toBe(0);
+  const after = await copies(page);
+  expect(after.length, 'the restored copy is cleared, the replaced snapshot is kept').toBe(1);
+  expect(after[0].key.startsWith(`${PREFIX}keep-`)).toBe(true);
+});
+
+test('a restore that cannot keep what it replaces does not happen', async ({ page }) => {
+  const errors = await boot(page);
+  await page.evaluate(async () => {
+    const { saveState, saveRecovery } = await import('/js/core/storage.js');
+    // The other tab's work is in the shared snapshot; a stale tab left a
+    // different copy behind.
+    saveState({ schemaVersion: 2, settings: { fontScale: 1.05, themeMode: 'dark' } });
+    saveRecovery('tabB', { schemaVersion: 2, settings: { fontScale: 1.4 } });
+  });
+  await page.reload();
+  await expect(page.locator('#topbar')).toBeVisible({ timeout: 20000 });
+  const banner = page.locator('#stale-banner');
+  await expect(banner).toContainText(/not saved here/i, { timeout: 10000 });
+
+  // Storage is full for the keep write only: the snapshot that is about to be
+  // replaced cannot be saved anywhere, so the restore must not go through.
+  await page.evaluate(() => {
+    window.__realSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (String(k).includes(':recovery:keep-')) {
+        const err = new Error('quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return window.__realSetItem.call(this, k, v);
+    };
+  });
+  await page.locator('[data-stale-action="restore"]').click();
+  await expect(page.locator('.toast', { hasText: /Not restored/i })).toBeVisible({
+    timeout: 10000,
+  });
+
+  const shared = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) || '{}'),
+    SHARED
+  );
+  expect(shared.settings?.themeMode, 'the other tab’s snapshot is untouched').toBe('dark');
+  expect(shared.settings?.fontScale, 'and nothing of it was replaced').toBe(1.05);
+  const still = await copies(page);
+  expect(still.length, 'the copy is still there to try again').toBe(1);
+  expect(still[0].key.endsWith(':recovery:tabB')).toBe(true);
+  expect(errors).toEqual([]);
 });
 
 test('a reset takes the recovery copies with it', async ({ page }) => {

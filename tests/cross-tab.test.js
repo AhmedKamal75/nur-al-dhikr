@@ -119,7 +119,7 @@ describe('a stale tab never overwrites the newer snapshot', () => {
     // Reload-equivalent: the reader is offered the copy and takes it.
     assert.deepEqual(
       store.restoreRecovery(id),
-      { restored: true, replacedNewer: false, saved: true },
+      { restored: true, replaced: false, saved: true },
       'restore adopts the copy'
     );
     assert.equal(store.isStale(), false, 'the tab is no longer stale after a restore');
@@ -160,11 +160,56 @@ describe('a stale tab never overwrites the newer snapshot', () => {
 
     const result = store.restoreRecovery('older');
     assert.equal(result.restored, true, 'the copy is adopted');
-    assert.equal(result.replacedNewer, true, 'and it is older than the live snapshot');
+    assert.equal(result.replaced, true, 'the snapshot holds work this copy lacks');
     assert.equal(store.getState().settings.fontScale, 1.05, 'the copy is live now');
     const kept = loadRecoveryCopies().filter((c) => c.id.startsWith('keep-'));
     assert.equal(kept.length, 1, 'what it replaced is kept as a copy, not destroyed');
     assert.equal(kept[0].state.settings?.fontScale, 1.3, 'and it holds the newer live work');
+    clearAllRecoveries();
+    store.dispatch(actions.updateSettings({ fontScale: 1 }));
+    store.flushPersist();
+  });
+
+  test('the other tab’s snapshot is kept even when the copy is the newer one', async () => {
+    clearAllRecoveries();
+    // The ORDINARY order: another tab writes first (that is what makes the
+    // other tabs stale), then each stale tab writes its own copy after it. So
+    // the copy is newer than the snapshot it is about to replace — a clock
+    // comparison would keep nothing and lose the other tab's saved work.
+    saveState({ schemaVersion: 2, settings: { fontScale: 1.05, themeMode: 'dark' } });
+    await new Promise((r) => setTimeout(r, 5));
+    saveRecovery('tabA', { schemaVersion: 2, settings: { fontScale: 1.2 } });
+    await new Promise((r) => setTimeout(r, 5));
+    saveRecovery('tabB', { schemaVersion: 2, settings: { fontScale: 1.4 } });
+    await new Promise((r) => setTimeout(r, 5));
+
+    assert.equal(loadRecoveryCopies()[0].id, 'tabB', 'the newest copy is offered first');
+    const result = store.restoreRecovery('tabB');
+    assert.equal(result.restored, true);
+    assert.equal(result.replaced, true, 'the snapshot holds work this copy lacks');
+    assert.equal(store.getState().settings.fontScale, 1.4, 'the copy is live now');
+    const kept = loadRecoveryCopies().filter((c) => c.id.startsWith('keep-'));
+    assert.equal(kept.length, 1, 'the other tab’s saved work is kept, not overwritten');
+    assert.equal(kept[0].state.settings?.fontScale, 1.05, 'and it is exactly that snapshot');
+    assert.equal(kept[0].state.settings?.themeMode, 'dark', 'with everything else it held');
+    clearAllRecoveries();
+    store.dispatch(actions.updateSettings({ fontScale: 1, themeMode: 'light' }));
+    store.flushPersist();
+  });
+
+  test('a restore of an identical snapshot keeps nothing', () => {
+    clearAllRecoveries();
+    const snap = { schemaVersion: 2, settings: { fontScale: 1.25 } };
+    saveState(snap);
+    saveRecovery('same', snap);
+    const result = store.restoreRecovery('same');
+    assert.equal(result.restored, true);
+    assert.equal(result.replaced, false, 'nothing differs, so nothing is kept');
+    assert.deepEqual(
+      loadRecoveryCopies().filter((c) => c.id.startsWith('keep-')),
+      [],
+      'no noise copy for a restore that replaces nothing'
+    );
     clearAllRecoveries();
     store.dispatch(actions.updateSettings({ fontScale: 1 }));
     store.flushPersist();
@@ -182,7 +227,7 @@ describe('a stale tab never overwrites the newer snapshot', () => {
     assert.equal(store.getState().settings.fontScale, 1.05, 'the first restore is live');
     const second = store.restoreRecovery('newer');
     assert.equal(second.restored, true);
-    assert.equal(second.replacedNewer, true, 'it replaces the first restore’s write');
+    assert.equal(second.replaced, true, 'it replaces the first restore’s write');
     assert.equal(store.getState().settings.fontScale, 1.4, 'the second copy is live now');
     const kept = loadRecoveryCopies().filter((c) => c.id.startsWith('keep-'));
     assert.deepEqual(

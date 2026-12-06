@@ -10,7 +10,6 @@ import {
   clearRecoveryCopy,
   loadRecoveryCopies,
   loadState,
-  loadStateWrittenAt,
   newTabId,
   saveRecovery,
   saveState,
@@ -34,6 +33,26 @@ export function migrateFocusAutoAdvanceSetting(settings) {
   }
   out.autoAdvanceFocusExplicit = out.autoAdvanceFocusExplicit === true;
   return out;
+}
+
+/**
+ * Stable serialization: key order must not make two equal snapshots look
+ * different, or a restore would keep a copy of the identical snapshot.
+ */
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value).sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value === undefined ? null : value);
+}
+
+/** True when the two persisted payloads differ in anything the app saves. */
+export function snapshotsDiffer(a, b) {
+  const left = pickPersisted(a && typeof a === 'object' ? a : {});
+  const right = pickPersisted(b && typeof b === 'object' ? b : {});
+  return PERSISTED_KEYS.some((key) => canonical(left[key]) !== canonical(right[key]));
 }
 
 class Store {
@@ -220,26 +239,31 @@ class Store {
    * Adopt one recovery copy as this tab's state and write it to the shared
    * snapshot. The reader asked for it explicitly; nothing is merged.
    *
-   * If the live snapshot is newer than the copy, adopting it would discard
-   * work that is already saved, so what is being replaced is kept as a copy
-   * of its own first. That is what stops a second restore from silently
-   * destroying the first one's result. What gets kept is the SHARED snapshot
-   * the other tab wrote; this tab's own state is already safe in its own
-   * recovery copy (markStale flushed it there before the banner appeared).
+   * The shared snapshot holds the OTHER tab's work, and it is in no copy of
+   * its own. So a restore keeps it first, as a copy of its own, whenever it
+   * holds anything this copy lacks. Content decides that, not time: a stale
+   * tab's copy is written AFTER the foreign write that made it stale, so the
+   * copy is normally newer than the snapshot it must not destroy, and a
+   * timestamp can never answer "does the snapshot contain work this copy
+   * lacks" — a stale tab's state is never derived from the newer snapshot.
+   *
+   * If that keep write fails, the restore does not happen at all: going
+   * ahead would delete saved work while telling the reader nothing was lost.
    */
   restoreRecovery(id) {
     const copy = loadRecoveryCopies().find((c) => c.id === id);
-    if (!copy) return { restored: false, replacedNewer: false };
-    const liveAt = loadStateWrittenAt();
-    const replacedNewer = liveAt != null && copy.at > 0 && liveAt > copy.at;
-    if (replacedNewer) {
-      const live = loadState();
+    if (!copy) return { restored: false, replaced: false, reason: 'missing' };
+    const live = loadState();
+    const liveState = live.success && live.value ? live.value : null;
+    const replaced = liveState ? snapshotsDiffer(liveState, copy.state) : false;
+    if (replaced) {
       // Two restores can land in the same millisecond; the random tail keeps
       // the second one from overwriting the first one's kept copy.
       const keepId = `keep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-      if (live.success && live.value) saveRecovery(keepId, live.value);
+      const kept = saveRecovery(keepId, liveState);
+      if (!kept.success) return { restored: false, replaced: true, reason: 'keep-failed' };
     }
-    if (!this._applySnapshot(copy.state)) return { restored: false, replacedNewer: false };
+    if (!this._applySnapshot(copy.state)) return { restored: false, replaced, reason: 'future' };
     this._stale = false;
     this._notifyAll({ type: 'RESTORE_RECOVERY' });
     this._persistPending = true;
@@ -248,7 +272,7 @@ class Store {
     // destroy the very thing it was rescuing.
     const saved = this._persistNow();
     if (saved) clearRecoveryCopy(id);
-    return { restored: true, replacedNewer, saved };
+    return { restored: true, replaced, saved };
   }
 
   /** Throw one copy away (the reader confirmed it). */

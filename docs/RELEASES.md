@@ -1,7 +1,7 @@
 ## v5.17.226 - Two tabs keep each other's work
 
-- When the app is open in two tabs, the second one now says the app was changed in another tab and offers a reload. What you write there is kept in a separate copy instead of quietly replacing the other tab's notes, journal and memorisation records, and a reload offers that copy back, so nothing is lost without you seeing it. Two stale tabs each keep their own copy, so neither erases the other, and if the device is out of storage the line says plainly that nothing is being saved instead of promising a copy.
-  Arabic: عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، وعند إعادة التحميل تُعرض عليك استعادتها فلا يضيع شيء دون أن تعلم. ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة.
+- Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, and if storage is full the line says so instead of promising a copy. Nothing is lost without you seeing it: a reload offers the copy back, and a restore keeps whatever it replaces in a copy of its own.
+  Arabic: عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم.
   Date: 2026-12-06
 
 ## v5.17.225 - Failed playback stays stopped

@@ -29,9 +29,6 @@ const hasLocalStorage = storageAvailable('localStorage');
 export const RECOVERY_PREFIX = `${STORAGE_KEY}:recovery:`;
 /** Index of live copies: JSON { [tabId]: writtenAtMs }. */
 export const RECOVERY_INDEX_KEY = `${STORAGE_KEY}:recovery-index`;
-/** When the shared snapshot was last written (ms), for restore warnings. */
-export const STATE_WRITTEN_AT_KEY = `${STORAGE_KEY}:written-at`;
-
 /** A short id that is unique per page (tab) instance. */
 export function newTabId() {
   return `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -90,19 +87,22 @@ export function loadState() {
   return readKey(STORAGE_KEY);
 }
 
-export function saveState(state) {
-  const written = writeKey(STORAGE_KEY, state);
-  // The write time is what a restore compares a copy against. A failure
-  // here costs only the warning, never the snapshot itself.
-  if (written.success) writeKey(STATE_WRITTEN_AT_KEY, Date.now());
-  return written;
+/**
+ * The raw snapshot string, unparsed. Used only to answer "did another tab
+ * write between my hydrate and my listener being attached" — a string
+ * comparison, so nothing can be lost to a parse.
+ */
+export function loadStateRaw() {
+  try {
+    if (hasLocalStorage) return localStorage.getItem(STORAGE_KEY);
+    return memoryFallback.get(STORAGE_KEY) ?? null;
+  } catch {
+    return null;
+  }
 }
 
-/** When the shared snapshot was last written, or null. */
-export function loadStateWrittenAt() {
-  const result = readKey(STATE_WRITTEN_AT_KEY);
-  const value = Number(result.success ? result.value : NaN);
-  return Number.isFinite(value) ? value : null;
+export function saveState(state) {
+  return writeKey(STORAGE_KEY, state);
 }
 
 /* ------------------------------------------------------------------ */

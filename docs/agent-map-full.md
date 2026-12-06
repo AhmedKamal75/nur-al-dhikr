@@ -756,7 +756,7 @@ job: the store package facade. Single source of truth for Nūr al-Dhikr, split s
 
 job: The only module allowed to touch localStorage directly. Everything returns a Result ({ success, value, error }) and never throws during normal operation.
 
-- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `STATE_WRITTEN_AT_KEY` (const), `newTabId` (function), `loadState` (function), `saveState` (function), `loadStateWrittenAt` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
+- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `loadState` (function), `loadStateRaw` (function), `saveState` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -992,7 +992,7 @@ job: worship-and-practice slice of the store reducer. Owns fasting prefs, sadaqa
 
 job: core/state — package root docs live in core/state.js (the facade).
 
-- exports: `migrateFocusAutoAdvanceSetting` (function), `store` (const)
+- exports: `migrateFocusAutoAdvanceSetting` (function), `snapshotsDiffer` (function), `store` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -3652,7 +3652,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `STALE_BACKUP_DAYS`: `js/services/backup.js`
 - `STALE_BANNER_ID`: `js/ui/staleBanner.js`
 - `STAMP_THROTTLE_MS`: `js/app/listeningStamp.js`
-- `STATE_WRITTEN_AT_KEY`: `js/core/storage.js`
 - `STEP_ICONS`: `js/views/onboardingPanel.js`
 - `STORAGE_KEY`: `js/core/config/app.js`
 - `STREAK_MILESTONES`: `js/domain/statistics.js`
@@ -4381,7 +4380,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadLibraries`: `js/app/net.js`
 - `loadRecoveryCopies`: `js/core/storage.js`
 - `loadState`: `js/core/storage.js`
-- `loadStateWrittenAt`: `js/core/storage.js`
+- `loadStateRaw`: `js/core/storage.js`
 - `loadSurahDoc`: `js/app/quranData.js`
 - `localDayKey`: `js/domain/duaJournal.js`
 - `locationPermissionGuidanceHTML`: `js/app/forms.js`
@@ -4964,6 +4963,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sleepVolumeFor`: `js/services/sleepTimerController.js`
 - `smoothK`: `js/services/surahPlayback.js`
 - `snapshot`: `js/services/surahPlayback.js`
+- `snapshotsDiffer`: `js/core/state/store.js`
 - `sortFavorites`: `js/views/favorites.js`
 - `spanBetween`: `js/domain/prayerTimeline.js`
 - `speakItem`: `js/services/speech.js`
@@ -6629,7 +6629,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadlibraries`: `js/app/net.js`
 - `loadrecoverycopies`: `js/core/storage.js`
 - `loadstate`: `js/core/storage.js`
-- `loadstatewrittenat`: `js/core/storage.js`
+- `loadstateraw`: `js/core/storage.js`
 - `loadsurahdoc`: `js/app/quranData.js`
 - `local`: `js/services/appBadge.js`, `js/services/gapTelemetry.js`, `js/services/mediaSession.js`, `js/services/notifications.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`
 - `localdaykey`: `js/domain/duaJournal.js`
@@ -7789,6 +7789,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `smoothk`: `js/services/surahPlayback.js`
 - `snapshot`: `js/core/crossTab.js`, `js/services/surahPlayback.js`, `js/views/backupSummary.js`
 - `snapshots`: `js/views/zakat.js`
+- `snapshotsdiffer`: `js/core/state/store.js`
 - `soft`: `js/services/soundDesign.js`, `js/ui/emptyState.js`
 - `solar`: `js/domain/prayer.js`, `js/views/ramadan.js`
 - `something`: `js/domain/celebrate.js`, `js/services/floatingCounter.js`
@@ -8251,7 +8252,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `writes`: `js/domain/compass.js`, `js/domain/statistics.js`, `js/domain/whatsNew.js`
 - `writescrolltop`: `js/app/renderer.js`
 - `writing`: `js/domain/writingExport.js`
-- `written`: `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/core/storage.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
+- `written`: `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
 - `wrong`: `js/domain/quiz.js`
 - `wrote`: `js/core/crossTab.js`
 - `year`: `js/domain/review.js`

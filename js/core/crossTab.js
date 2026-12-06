@@ -35,7 +35,7 @@ export function isForeignWrite(event, { key = STORAGE_KEY, area = null } = {}) {
  * at most once per page life; later foreign writes are ignored because the
  * tab is already stale.
  */
-export function initCrossTab({ win = globalThis, key = STORAGE_KEY, onStale } = {}) {
+export function initCrossTab({ win = globalThis, key = STORAGE_KEY, onStale, baseline } = {}) {
   if (!win || typeof win.addEventListener !== 'function') return () => {};
   let area = null;
   try {
@@ -55,6 +55,23 @@ export function initCrossTab({ win = globalThis, key = STORAGE_KEY, onStale } = 
     }
   };
   win.addEventListener('storage', handler);
+  // A write that lands between this tab's hydrate and the listener above is
+  // never delivered as an event, so a tab could sit behind a newer snapshot
+  // with nothing on screen saying so — exactly the silent loss this module
+  // exists to prevent. Compare the snapshot it hydrated against the one on
+  // disk now, and treat a difference as the foreign write it was.
+  // `undefined` means the caller did not ask for the check; null is a real
+  // baseline (nothing was stored yet), so a snapshot that exists now is a
+  // foreign write.
+  if (baseline !== undefined) {
+    let now = null;
+    try {
+      now = win.localStorage ? win.localStorage.getItem(key) : null;
+    } catch {
+      now = null;
+    }
+    if (now !== baseline) handler({ key, newValue: now });
+  }
   return () => {
     try {
       win.removeEventListener('storage', handler);
