@@ -15,8 +15,8 @@
  * nothing the reader typed after the banner is lost. Copies are PER TAB
  * (`<key>:recovery:<tabId>` plus a small index), because two stale tabs
  * sharing one slot would erase each other exactly the way the shared
- * snapshot did. A copy is never merged into live state; the reader restores
- * it or discards it.
+ * snapshot did. Each copy carries its own write time inside an envelope, so
+ * a restore can tell whether it would replace newer live data.
  */
 
 import { STORAGE_KEY } from './config.js';
@@ -29,6 +29,8 @@ const hasLocalStorage = storageAvailable('localStorage');
 export const RECOVERY_PREFIX = `${STORAGE_KEY}:recovery:`;
 /** Index of live copies: JSON { [tabId]: writtenAtMs }. */
 export const RECOVERY_INDEX_KEY = `${STORAGE_KEY}:recovery-index`;
+/** When the shared snapshot was last written (ms), for restore warnings. */
+export const STATE_WRITTEN_AT_KEY = `${STORAGE_KEY}:written-at`;
 
 /** A short id that is unique per page (tab) instance. */
 export function newTabId() {
@@ -89,7 +91,18 @@ export function loadState() {
 }
 
 export function saveState(state) {
-  return writeKey(STORAGE_KEY, state);
+  const written = writeKey(STORAGE_KEY, state);
+  // The write time is what a restore compares a copy against. A failure
+  // here costs only the warning, never the snapshot itself.
+  if (written.success) writeKey(STATE_WRITTEN_AT_KEY, Date.now());
+  return written;
+}
+
+/** When the shared snapshot was last written, or null. */
+export function loadStateWrittenAt() {
+  const result = readKey(STATE_WRITTEN_AT_KEY);
+  const value = Number(result.success ? result.value : NaN);
+  return Number.isFinite(value) ? value : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -114,26 +127,55 @@ function writeIndex(index) {
 /** Save this tab's copy. Never touches another tab's copy. */
 export function saveRecovery(tabId, state) {
   if (!tabId) return fail(new Error('saveRecovery needs a tab id'));
-  const written = writeKey(`${RECOVERY_PREFIX}${tabId}`, state);
+  const at = Date.now();
+  const written = writeKey(`${RECOVERY_PREFIX}${tabId}`, { at, state });
   if (!written.success) return written;
   const index = readIndex();
-  index[tabId] = Date.now();
+  index[tabId] = at;
   return writeIndex(index);
 }
 
-/** Every live copy, newest first: [{ id, at, state }]. */
+/** Accept either the envelope or a bare snapshot (pre-envelope copy). */
+function unpack(value) {
+  if (value && typeof value === 'object' && value.state && typeof value.state === 'object') {
+    return { at: Number.isFinite(Number(value.at)) ? Number(value.at) : 0, state: value.state };
+  }
+  return { at: 0, state: value };
+}
+
+/**
+ * Every live copy, newest first: [{ id, at, state }].
+ *
+ * A copy whose index entry never landed (the index write is the second,
+ * smaller write and can fail at quota) is adopted here rather than left
+ * invisible on disk forever.
+ */
 export function loadRecoveryCopies() {
   const index = readIndex();
+  const next = { ...index };
+  let changed = false;
+  for (const key of allKeys()) {
+    if (!key.startsWith(RECOVERY_PREFIX)) continue;
+    const id = key.slice(RECOVERY_PREFIX.length);
+    if (!id || Object.prototype.hasOwnProperty.call(index, id)) continue;
+    const raw = readKey(key);
+    if (!raw.success || !raw.value) continue;
+    next[id] = unpack(raw.value).at || Date.now();
+    changed = true;
+  }
   const copies = [];
-  const pruned = {};
-  for (const [id, at] of Object.entries(index)) {
+  const kept = {};
+  for (const [id, at] of Object.entries(next)) {
     const result = readKey(`${RECOVERY_PREFIX}${id}`);
     if (result.success && result.value) {
-      copies.push({ id, at, state: result.value });
-      pruned[id] = at;
+      const { at: own, state } = unpack(result.value);
+      copies.push({ id, at: own || at, state });
+      kept[id] = own || at;
+    } else {
+      changed = true; // index entry whose copy is gone
     }
   }
-  if (Object.keys(pruned).length !== Object.keys(index).length) writeIndex(pruned);
+  if (changed) writeIndex(kept);
   return copies.sort((a, b) => b.at - a.at);
 }
 

@@ -62,31 +62,34 @@ function paint() {
 }
 
 function restoreCopy(id) {
-  const restored = store.restoreRecovery(id);
-  showToast(
-    t(restored ? 'stale.restored' : 'stale.restoreFailed', store.getState().settings.language),
-    {
-      duration: 6000,
-      assertive: !restored,
-    }
-  );
+  const { restored, replacedNewer, saved } = store.restoreRecovery(id);
+  const lang = store.getState().settings.language;
+  let key = 'stale.restored';
+  if (!restored) key = 'stale.restoreFailed';
+  else if (saved === false) key = 'stale.restoredNotSaved';
+  else if (replacedNewer) key = 'stale.restoredReplaced';
+  showToast(t(key, lang), { duration: 6000, assertive: !restored });
   nextRecoveryNotice();
 }
 
-/** This tab is behind another tab's write. */
+/**
+ * This tab is behind another tab's write. If writes are failing, the honest
+ * shape is 'failed' (nothing is saved anywhere), not the line that promises
+ * a separate copy — the failure can arrive before this call, and vice versa.
+ */
 export function showStale() {
-  view = { mode: 'stale' };
+  view = { mode: store.isPersistFailed() ? 'failed' : 'stale' };
   paint();
 }
 
 /** Storage is full: even the recovery copy is not landing. */
 export function showStaleSaveFailed() {
-  if (!view || view.mode === 'recovery') return;
+  if (view && view.mode === 'recovery') return;
   view = { mode: 'failed' };
   paint();
 }
 
-/** Offer the oldest-unsaved copy, one at a time. */
+/** Offer the newest copy first, one at a time. */
 export function nextRecoveryNotice() {
   const copies = store.recoveryCopies();
   if (!copies.length) {

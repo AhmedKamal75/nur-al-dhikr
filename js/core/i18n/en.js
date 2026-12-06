@@ -2758,5 +2758,9 @@ export const en = {
     'Storage is full, so nothing you write here is being saved, not even the separate copy. Keep this tab open until you have copied your work out; reloading will lose it.',
   'stale.more': '{n} more from another tab will be offered after this one.',
   'stale.restored': 'The other tab’s changes are now saved here.',
+  'stale.restoredReplaced':
+    'Restored. What was here a moment ago is kept in a copy, so nothing was lost.',
   'stale.restoreFailed': 'Those changes could not be restored.',
+  'stale.restoredNotSaved':
+    'Restored here, but storage is full, so they are still only in the kept copy.',
 };

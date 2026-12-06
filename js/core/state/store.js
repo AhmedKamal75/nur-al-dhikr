@@ -10,6 +10,7 @@ import {
   clearRecoveryCopy,
   loadRecoveryCopies,
   loadState,
+  loadStateWrittenAt,
   newTabId,
   saveRecovery,
   saveState,
@@ -157,6 +158,7 @@ class Store {
     this._persistNow();
   }
 
+  /** Write now. Returns true when the write landed. */
   _persistNow() {
     this._persistPending = false;
     // (v5.17.226, C41) while this tab is stale the shared snapshot belongs
@@ -173,7 +175,21 @@ class Store {
       // must stop promising a copy.
       this.onPersistError?.(result.error, { stale: this._stale });
     }
-    if (result.success) this._persistFailed = false;
+    if (result.success) {
+      // A write that works again must unstick anything that reported the
+      // failure (the stale strip stops saying nothing is saved anywhere).
+      // The flag is cleared BEFORE the callback so a listener that asks
+      // isPersistFailed() sees the recovered truth, not the old failure.
+      const wasFailed = this._persistFailed;
+      this._persistFailed = false;
+      if (wasFailed) this.onPersistRecovered?.({ stale: this._stale });
+    }
+    return result.success === true;
+  }
+
+  /** True while writes are failing (storage full, storage blocked). */
+  isPersistFailed() {
+    return this._persistFailed === true;
   }
 
   /* ---------------------------------------------------------------- */
@@ -203,17 +219,36 @@ class Store {
   /**
    * Adopt one recovery copy as this tab's state and write it to the shared
    * snapshot. The reader asked for it explicitly; nothing is merged.
+   *
+   * If the live snapshot is newer than the copy, adopting it would discard
+   * work that is already saved, so what is being replaced is kept as a copy
+   * of its own first. That is what stops a second restore from silently
+   * destroying the first one's result. What gets kept is the SHARED snapshot
+   * the other tab wrote; this tab's own state is already safe in its own
+   * recovery copy (markStale flushed it there before the banner appeared).
    */
   restoreRecovery(id) {
     const copy = loadRecoveryCopies().find((c) => c.id === id);
-    if (!copy) return false;
-    if (!this._applySnapshot(copy.state)) return false;
+    if (!copy) return { restored: false, replacedNewer: false };
+    const liveAt = loadStateWrittenAt();
+    const replacedNewer = liveAt != null && copy.at > 0 && liveAt > copy.at;
+    if (replacedNewer) {
+      const live = loadState();
+      // Two restores can land in the same millisecond; the random tail keeps
+      // the second one from overwriting the first one's kept copy.
+      const keepId = `keep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      if (live.success && live.value) saveRecovery(keepId, live.value);
+    }
+    if (!this._applySnapshot(copy.state)) return { restored: false, replacedNewer: false };
     this._stale = false;
     this._notifyAll({ type: 'RESTORE_RECOVERY' });
     this._persistPending = true;
-    this._persistNow();
-    clearRecoveryCopy(id);
-    return true;
+    // The copy is the only record of this work until the write lands. A
+    // failed write (storage full) must leave it in place, or restoring would
+    // destroy the very thing it was rescuing.
+    const saved = this._persistNow();
+    if (saved) clearRecoveryCopy(id);
+    return { restored: true, replacedNewer, saved };
   }
 
   /** Throw one copy away (the reader confirmed it). */

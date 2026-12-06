@@ -756,7 +756,7 @@ job: the store package facade. Single source of truth for Nūr al-Dhikr, split s
 
 job: The only module allowed to touch localStorage directly. Everything returns a Result ({ success, value, error }) and never throws during normal operation.
 
-- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `loadState` (function), `saveState` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
+- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `STATE_WRITTEN_AT_KEY` (const), `newTabId` (function), `loadState` (function), `saveState` (function), `loadStateWrittenAt` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3652,6 +3652,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `STALE_BACKUP_DAYS`: `js/services/backup.js`
 - `STALE_BANNER_ID`: `js/ui/staleBanner.js`
 - `STAMP_THROTTLE_MS`: `js/app/listeningStamp.js`
+- `STATE_WRITTEN_AT_KEY`: `js/core/storage.js`
 - `STEP_ICONS`: `js/views/onboardingPanel.js`
 - `STORAGE_KEY`: `js/core/config/app.js`
 - `STREAK_MILESTONES`: `js/domain/statistics.js`
@@ -4380,6 +4381,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadLibraries`: `js/app/net.js`
 - `loadRecoveryCopies`: `js/core/storage.js`
 - `loadState`: `js/core/storage.js`
+- `loadStateWrittenAt`: `js/core/storage.js`
 - `loadSurahDoc`: `js/app/quranData.js`
 - `localDayKey`: `js/domain/duaJournal.js`
 - `locationPermissionGuidanceHTML`: `js/app/forms.js`
@@ -6627,6 +6629,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadlibraries`: `js/app/net.js`
 - `loadrecoverycopies`: `js/core/storage.js`
 - `loadstate`: `js/core/storage.js`
+- `loadstatewrittenat`: `js/core/storage.js`
 - `loadsurahdoc`: `js/app/quranData.js`
 - `local`: `js/services/appBadge.js`, `js/services/gapTelemetry.js`, `js/services/mediaSession.js`, `js/services/notifications.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`
 - `localdaykey`: `js/domain/duaJournal.js`
@@ -8248,7 +8251,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `writes`: `js/domain/compass.js`, `js/domain/statistics.js`, `js/domain/whatsNew.js`
 - `writescrolltop`: `js/app/renderer.js`
 - `writing`: `js/domain/writingExport.js`
-- `written`: `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
+- `written`: `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/core/storage.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
 - `wrong`: `js/domain/quiz.js`
 - `wrote`: `js/core/crossTab.js`
 - `year`: `js/domain/review.js`
@@ -8329,7 +8332,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/counter-flow.test.js` — v5.2.24 counter/accordion/focus wave, permanent. 1. Accordion memory (v5.2.48: persisted settings.settingsSection + #/settings/<slug> deep links): slug helpers round-trip, unknown (pins: `../js/domain/completedCards.js`, `../js/ui/card.js`, `../js/views/focus.js`, `../js/views/settings.js`)
 - `tests/counter-reset.test.js` — (no header comment) (pins: `../js/app/counterReset.js`, `../js/core/state/initial.js`)
 - `tests/counter-rules.test.js` — v5.2.25 counter-standards wave, permanent. Rule 1 (threshold): taps increment 1/3 → 2/3 → 3/3; nothing dismisses before count == target; completion stamps the day and completes. (pins: `../js/core/state.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/domain/reflections.js`, `../js/services/tasbih.js`, `../js/ui/card.js`)
-- `tests/cross-tab.test.js` — (v5.17.226, C41) two tabs, one snapshot. The failure this covers is silent: the whole persisted app is one localStorage key, so a second tab's write replaces the first tab's notes, (pins: `../js/core/crossTab.js`, `../js/core/state.js`, `../js/core/storage.js`, `../js/ui/staleBanner.js`)
+- `tests/cross-tab.test.js` — (v5.17.226, C41) two tabs, one snapshot. The failure this covers is silent: the whole persisted app is one localStorage key, so a second tab's write replaces the first tab's notes, (pins: `../js/app/drawer.js`, `../js/core/crossTab.js`, `../js/core/state.js`, `../js/core/storage.js`, `../js/ui/staleBanner.js`)
 - `tests/cssDesign.test.js` — Phase A (v3.11) design-system gates. These tests make the v3.11 token/contrast/focus/touch-target work permanent policy: (pins: `../js/core/config.js`, `../js/domain/tajweed.js`)
 - `tests/custom-card-reorder.test.js` — OPEN-ISSUES #10 verification: custom library card-level reorder under the shared lens. moveItem pool + visibleCategoryItems reader + category.js buttons (pins: `../js/core/config.js`, `../js/core/schema.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
 - `tests/dailyAyah.test.js` — B-4: the restored verse-of-the-day theme bias. Keyword matching is substring on plain text (no network, no curated lists that could drift); hostile shapes degrade, never throw. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/dailyAyah.js`, `../js/views/home.js`, `../js/views/settings.js`)

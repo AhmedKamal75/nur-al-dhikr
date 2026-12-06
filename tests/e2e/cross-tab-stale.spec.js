@@ -17,6 +17,11 @@ import { test, expect } from '@playwright/test';
  *  3. a reload hydrates the newer snapshot and offers the kept work back;
  *  4. a single tab on its own never sees any of this.
  */
+// Several tests here drive three or four pages in one context. At CI's
+// default workers=4 that only works serial: a parallel worker would open its
+// own browser and lose the shared session these tests depend on.
+test.describe.configure({ mode: 'serial' });
+
 test.use({ viewport: { width: 390, height: 844 } });
 
 const SHARED = 'nurAlDhikr:v2:state';
@@ -47,9 +52,16 @@ function copies(page) {
       const key = localStorage.key(i);
       if (key && key.startsWith(prefix)) {
         try {
-          out.push({ key, state: JSON.parse(localStorage.getItem(key) || 'null') });
+          const raw = JSON.parse(localStorage.getItem(key) || 'null');
+          // Each copy is an envelope { at, state }: unwrap it so a test can
+          // read the saved work directly and still see its write time.
+          out.push({
+            key,
+            at: Number(raw?.at) || 0,
+            state: raw && raw.state ? raw.state : raw,
+          });
         } catch {
-          out.push({ key, state: null });
+          out.push({ key, at: 0, state: null });
         }
       }
     }
@@ -170,10 +182,14 @@ test('three tabs: each stale tab keeps its own copy, and discarding one keeps th
   await expect(banner).toContainText(/1 more from another tab/i);
 
   // Discarding deletes the only copy of that work, so it is confirmed first.
+  // Order matters: opening the question must not delete anything. Both copies
+  // are still on disk while the reader is deciding.
   await tabD.locator('[data-stale-action="discard"]').click();
   const confirm = tabD.locator('[data-action="stale-discard-confirmed"]');
   await expect(confirm).toBeVisible({ timeout: 10000 });
   await expect(tabD.locator('.confirm-dialog')).toContainText(/cannot be recovered/i);
+  expect((await copies(tabD)).length, 'nothing is deleted before the answer').toBe(2);
+  await expect(banner).toContainText(/not saved here/i);
   await confirm.click();
   await expect(tabD.locator('.toast', { hasText: /Discarded/ })).toBeVisible({ timeout: 10000 });
   expect((await copies(tabD)).length, 'one discard leaves the other copy').toBe(1);
@@ -198,4 +214,158 @@ test('a single tab never sees the banner', async ({ page }) => {
   await expect(page.locator('#topbar')).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#stale-banner')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('a full store stops promising a copy, and the honest line comes back', async ({
+  page: tabA,
+}) => {
+  const errorsA = await boot(tabA);
+  const tabB = await tabA.context().newPage();
+  const errorsB = await boot(tabB);
+
+  // Tab A writes: tab B is behind and says so.
+  await persist(tabA, "store.dispatch(actions.updateSettings({ themeMode: 'dark' }));");
+  const banner = tabB.locator('#stale-banner');
+  await expect(banner).toHaveClass(/stale-banner--stale/, { timeout: 10000 });
+
+  // Now the stale tab writes with a full store: writes to its own copy throw
+  // QuotaExceededError, exactly as they do when the browser is out of space.
+  // The strip must stop promising a copy it cannot write.
+  await tabB.evaluate((prefix) => {
+    window.__realSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (String(key).startsWith(prefix)) {
+        const err = new Error('quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return window.__realSetItem.call(this, key, value);
+    };
+  }, PREFIX);
+  await persist(tabB, 'store.dispatch(actions.updateSettings({ fontScale: 1.2 }));');
+  await expect(banner).toHaveClass(/stale-banner--failed/, { timeout: 10000 });
+  await expect(banner).toContainText(/Storage is full/i);
+  await expect(banner).toHaveAttribute('role', 'alert');
+  // A line that cannot save anything must not offer a reload (which would
+  // lose the work) or a hide (which would bury the warning).
+  await expect(tabB.locator('[data-stale-action="reload"]')).toHaveCount(0);
+  await expect(tabB.locator('[data-stale-action="hide"]')).toHaveCount(0);
+  expect((await copies(tabB)).length, 'the copy really did not land').toBe(0);
+
+  // Space frees up. The next write lands, so the strip goes back to the
+  // ordinary stale line: work here is kept in a copy, not in the shared data.
+  await tabB.evaluate(() => {
+    Storage.prototype.setItem = window.__realSetItem;
+  });
+  await persist(tabB, 'store.dispatch(actions.updateSettings({ fontScale: 1.25 }));');
+  await expect(banner).toHaveClass(/stale-banner--stale/, { timeout: 10000 });
+  await expect(banner).toContainText(/changed in another tab/i);
+  await expect(tabB.locator('[data-stale-action="reload"]')).toBeVisible();
+  const kept = await copies(tabB);
+  expect(kept.length, 'the work is kept again').toBe(1);
+  expect(kept[0].state.settings?.fontScale).toBe(1.25);
+
+  // A reload offers that copy. If the write that would save it fails, the
+  // copy must stay: it is the only record of that work, so restoring must
+  // not delete what it was rescuing.
+  await tabB.reload();
+  await expect(tabB.locator('#topbar')).toBeVisible({ timeout: 20000 });
+  await expect(banner).toContainText(/not saved here/i, { timeout: 10000 });
+  await tabB.evaluate((key) => {
+    window.__realSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (String(k) === key) {
+        const err = new Error('quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return window.__realSetItem.call(this, k, v);
+    };
+  }, SHARED);
+  await tabB.locator('[data-stale-action="restore"]').click();
+  await expect(tabB.locator('.toast', { hasText: /still only in the kept copy/i })).toBeVisible({
+    timeout: 10000,
+  });
+  expect((await copies(tabB)).length, 'a failed write keeps the copy it was rescuing').toBe(1);
+  await tabB.evaluate(() => {
+    Storage.prototype.setItem = window.__realSetItem;
+  });
+
+  expect(errorsA).toEqual([]);
+  expect(errorsB).toEqual([]);
+  await tabB.close();
+});
+
+test('a failing write at the moment of detection never promises a copy', async ({ page }) => {
+  const errors = await boot(page);
+  await page.evaluate(async (key) => {
+    const { store, actions } = await import('/js/core/state.js');
+    window.__realSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (String(k).startsWith('nurAlDhikr:v2:state:recovery:')) {
+        const err = new Error('quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return window.__realSetItem.call(this, k, v);
+    };
+    // A save is still in the 200ms debounce when another tab writes. The
+    // flush into the recovery copy fails, and the strip must not paint the
+    // line that promises a copy it could not write.
+    store.dispatch(actions.updateSettings({ fontScale: 1.3 }));
+    window.dispatchEvent(new StorageEvent('storage', { key, newValue: '{"schemaVersion":2}' }));
+  }, SHARED);
+
+  const banner = page.locator('#stale-banner');
+  await expect(banner).toHaveClass(/stale-banner--failed/, { timeout: 10000 });
+  await expect(banner).toContainText(/Storage is full/i);
+  expect((await copies(page)).length, 'nothing landed').toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a copy whose index entry never landed is still offered', async ({ page }) => {
+  await boot(page);
+  await page.evaluate(async () => {
+    const { saveRecovery } = await import('/js/core/storage.js');
+    saveRecovery('orphan', { schemaVersion: 2, settings: { fontScale: 1.15 } });
+    // The index is the second, smaller write; at quota it can fail and leave
+    // the copy on disk with nothing pointing at it.
+    localStorage.removeItem('nurAlDhikr:v2:state:recovery-index');
+  });
+  await page.reload();
+  await expect(page.locator('#topbar')).toBeVisible({ timeout: 20000 });
+  const banner = page.locator('#stale-banner');
+  await expect(banner).toContainText(/not saved here/i, { timeout: 10000 });
+  await page.locator('[data-stale-action="restore"]').click();
+  const scale = await page.evaluate(async () => {
+    const { store } = await import('/js/core/state.js');
+    return store.getState().settings.fontScale;
+  });
+  expect(scale, 'the unlisted copy is adopted, not lost').toBe(1.15);
+  expect((await copies(page)).length, 'and cleared once restored').toBe(0);
+});
+
+test('a reset takes the recovery copies with it', async ({ page }) => {
+  await boot(page);
+  await page.evaluate(async () => {
+    const { saveRecovery } = await import('/js/core/storage.js');
+    saveRecovery('tab-one', { schemaVersion: 2, settings: { fontScale: 1.1 } });
+    saveRecovery('tab-two', { schemaVersion: 2, settings: { fontScale: 1.2 } });
+  });
+  expect((await copies(page)).length, 'two copies, as two stale tabs leave them').toBe(2);
+
+  await page.evaluate(async () => {
+    const { wipeAppDataForReset } = await import('/js/app/drawer.js');
+    await wipeAppDataForReset();
+  });
+
+  expect((await copies(page)).length, 'no copy survives a reset').toBe(0);
+  expect(
+    await page.evaluate((k) => localStorage.getItem(k), `${SHARED}:recovery-index`),
+    'nor the index that points at them'
+  ).toBeNull();
+  expect(
+    await page.evaluate((k) => localStorage.getItem(k), SHARED),
+    'nor the snapshot itself'
+  ).toBeNull();
 });

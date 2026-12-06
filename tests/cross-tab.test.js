@@ -26,7 +26,9 @@ import {
   RECOVERY_INDEX_KEY,
   RECOVERY_PREFIX,
   saveRecovery,
+  saveState,
 } from '../js/core/storage.js';
+import { wipeAppDataForReset } from '../js/app/drawer.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 
@@ -115,7 +117,11 @@ describe('a stale tab never overwrites the newer snapshot', () => {
     const id = copies[0].id;
 
     // Reload-equivalent: the reader is offered the copy and takes it.
-    assert.equal(store.restoreRecovery(id), true, 'restore adopts the copy');
+    assert.deepEqual(
+      store.restoreRecovery(id),
+      { restored: true, replacedNewer: false, saved: true },
+      'restore adopts the copy'
+    );
     assert.equal(store.isStale(), false, 'the tab is no longer stale after a restore');
     assert.equal(store.getState().settings.fontScale, 1.15, 'the restored work is live state');
     assert.equal(
@@ -142,6 +148,81 @@ describe('a stale tab never overwrites the newer snapshot', () => {
     assert.deepEqual(copyIds(), ['tabB'], 'B is untouched by A’s discard');
     assert.equal(copyOf('tabB').state.settings.fontScale, 1.3, 'and still holds B’s work');
     clearAllRecoveries();
+  });
+
+  test('restoring an older copy keeps what it replaces', async () => {
+    clearAllRecoveries();
+    // A copy from before the other tab's write, then a newer shared snapshot.
+    saveRecovery('older', { schemaVersion: 2, settings: { fontScale: 1.05 } });
+    await new Promise((r) => setTimeout(r, 5));
+    saveState({ schemaVersion: 2, settings: { fontScale: 1.3 } });
+    await new Promise((r) => setTimeout(r, 5));
+
+    const result = store.restoreRecovery('older');
+    assert.equal(result.restored, true, 'the copy is adopted');
+    assert.equal(result.replacedNewer, true, 'and it is older than the live snapshot');
+    assert.equal(store.getState().settings.fontScale, 1.05, 'the copy is live now');
+    const kept = loadRecoveryCopies().filter((c) => c.id.startsWith('keep-'));
+    assert.equal(kept.length, 1, 'what it replaced is kept as a copy, not destroyed');
+    assert.equal(kept[0].state.settings?.fontScale, 1.3, 'and it holds the newer live work');
+    clearAllRecoveries();
+    store.dispatch(actions.updateSettings({ fontScale: 1 }));
+    store.flushPersist();
+  });
+
+  test('a second restore does not destroy the first one’s result', async () => {
+    clearAllRecoveries();
+    saveRecovery('older', { schemaVersion: 2, settings: { fontScale: 1.05 } });
+    await new Promise((r) => setTimeout(r, 5));
+    saveRecovery('newer', { schemaVersion: 2, settings: { fontScale: 1.4 } });
+    await new Promise((r) => setTimeout(r, 5));
+    saveState({ schemaVersion: 2, settings: { fontScale: 1.9 } });
+
+    assert.equal(store.restoreRecovery('older').restored, true);
+    assert.equal(store.getState().settings.fontScale, 1.05, 'the first restore is live');
+    const second = store.restoreRecovery('newer');
+    assert.equal(second.restored, true);
+    assert.equal(second.replacedNewer, true, 'it replaces the first restore’s write');
+    assert.equal(store.getState().settings.fontScale, 1.4, 'the second copy is live now');
+    const kept = loadRecoveryCopies().filter((c) => c.id.startsWith('keep-'));
+    assert.deepEqual(
+      kept.map((c) => c.state.settings?.fontScale).sort(),
+      [1.05, 1.9],
+      'both the first restore and the newer shared snapshot are still recoverable'
+    );
+    clearAllRecoveries();
+    store.dispatch(actions.updateSettings({ fontScale: 1 }));
+    store.flushPersist();
+  });
+
+  test('a reset sweeps every recovery key, index included', async () => {
+    const disk = new Map();
+    const realLS = globalThis.localStorage;
+    globalThis.localStorage = {
+      get length() {
+        return disk.size;
+      },
+      key: (i) => [...disk.keys()][i] ?? null,
+      getItem: (k) => (disk.has(k) ? disk.get(k) : null),
+      setItem: (k, v) => disk.set(k, String(v)),
+      removeItem: (k) => disk.delete(k),
+    };
+    try {
+      // Real key shapes, exactly as two stale tabs leave them.
+      disk.set(`${KEY}:recovery:tabone`, '{}');
+      disk.set(`${KEY}:recovery:tabtwo`, '{}');
+      disk.set(`${KEY}:recovery-index`, '{"tabone":1,"tabtwo":2}');
+      disk.set(KEY, '{}');
+      const result = await wipeAppDataForReset();
+      assert.deepEqual([...disk.keys()], [], 'no recovery copy and no index survives a reset');
+      assert.ok(
+        result.localRemoved.includes(`${KEY}:recovery:tabone`),
+        'and the sweep reports what it removed'
+      );
+    } finally {
+      if (realLS === undefined) delete globalThis.localStorage;
+      else globalThis.localStorage = realLS;
+    }
   });
 
   test('the index and the copies live under their own keys', () => {

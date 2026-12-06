@@ -265,6 +265,11 @@ export async function boot() {
       // anywhere, so the strip must stop promising a copy.
       if (meta && meta.stale) showStaleSaveFailed();
     };
+    // A write that works again must unstick the strip: it stops claiming
+    // nothing is saved and goes back to the ordinary stale line.
+    store.onPersistRecovered = (meta) => {
+      if (meta && meta.stale) showStale();
+    };
     // (v5.17.226, C41) two tabs share one snapshot. The moment another tab
     // writes it, this tab is stale: say so once, keep this tab's own work in
     // its own recovery copy instead of writing over the newer snapshot, and
