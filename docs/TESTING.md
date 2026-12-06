@@ -14,6 +14,13 @@ npm run snapshot-shell -- --check      # cache-first bytes unchanged since the b
 `npm run check` is the definition of done. If it is not green, the work is not
 finished, regardless of how correct it looks.
 
+CI keeps its evidence in artifacts whose names end in the run attempt
+(`browser-smoke-log-<attempt>`, `browser-smoke-traces-<attempt>`,
+`browser-evidence-traces-<attempt>`). v4 artifacts are immutable, so a name
+without the attempt collides on a re-run and the re-run uploads nothing. When
+you look for a failure's traces, read the attempt number off the run header
+before searching.
+
 ## What each layer is for
 
 | Layer         | Command                                                   | Catches                                                                                                              |
