@@ -29,6 +29,7 @@ import {
   saveState,
 } from '../js/core/storage.js';
 import { wipeAppDataForReset } from '../js/app/drawer.js';
+import { pickPersisted } from '../js/core/state/initial.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 
@@ -113,6 +114,33 @@ describe('crossTab detection', () => {
     fired = 0;
     initCrossTab({ win, onStale });
     assert.equal(fired, 0, 'no baseline means no check, as before');
+
+    // The caller can rule out its own boot-time writes: this tab dispatches
+    // while it boots (library index, dangling-ref prune), which changes the
+    // stored string without another tab being open.
+    fired = 0;
+    initCrossTab({ win, baseline: 'v1', isForeign: () => false, onStale });
+    assert.equal(fired, 0, 'a change this tab made itself is not another tab');
+    initCrossTab({ win, baseline: 'v1', isForeign: () => true, onStale });
+    assert.equal(fired, 1, 'and a real foreign change still counts');
+  });
+
+  test('a snapshot is foreign only when it holds what this tab does not', () => {
+    // The decision behind the boot window. A tab's own dispatch during boot
+    // must not read as another tab, or a single-tab reader gets a false
+    // "changed in another tab" and stops writing the shared snapshot.
+    // No persist here: the shared snapshot must stay untouched for the
+    // tests that assert a stale tab never wrote it.
+    const own = JSON.stringify(pickPersisted(store.getState()));
+
+    assert.equal(store.isForeignSnapshot(own), false, 'this tab’s own write');
+    const other = JSON.stringify({
+      ...pickPersisted(store.getState()),
+      favorites: ['something-this-tab-does-not-have'],
+    });
+    assert.equal(store.isForeignSnapshot(other), true, 'a snapshot holding more than this tab');
+    assert.equal(store.isForeignSnapshot(null), true, 'a snapshot removed under it');
+    assert.equal(store.isForeignSnapshot('not json'), true, 'an unreadable snapshot');
   });
 });
 

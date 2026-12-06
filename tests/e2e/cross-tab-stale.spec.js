@@ -421,6 +421,30 @@ test('a stale line is never replaced by a recovery offer', async ({ page }) => {
   expect((await copies(page)).length, 'the copy is still on disk, just not offered yet').toBe(1);
 });
 
+test('a tab’s own change during boot is not another tab', async ({ page }) => {
+  // A dangling favorite is pruned while this tab boots, so it changes its own
+  // persisted content in exactly the window the cross-tab baseline watches.
+  // That must not read as another tab: a single-tab reader would get a false
+  // banner and stop writing the shared snapshot for the rest of the page.
+  await page.addInitScript((key) => {
+    localStorage.setItem(
+      key,
+      JSON.stringify({ schemaVersion: 2, settings: { language: 'en' }, favorites: ['dead-id-xyz'] })
+    );
+  }, SHARED);
+  const errors = await boot(page);
+  await page.waitForTimeout(2000);
+  await expect(page.locator('#stale-banner')).toHaveCount(0);
+
+  const seen = await page.evaluate(async () => {
+    const { store } = await import('/js/core/state.js');
+    return { favorites: store.getState().favorites.length, stale: store.isStale() };
+  });
+  expect(seen.favorites, 'the dangling favorite really was pruned during boot').toBe(0);
+  expect(seen.stale, 'and the tab is not stale').toBe(false);
+  expect(errors).toEqual([]);
+});
+
 test('a reset takes the recovery copies with it', async ({ page }) => {
   await boot(page);
   await page.evaluate(async () => {

@@ -35,7 +35,13 @@ export function isForeignWrite(event, { key = STORAGE_KEY, area = null } = {}) {
  * at most once per page life; later foreign writes are ignored because the
  * tab is already stale.
  */
-export function initCrossTab({ win = globalThis, key = STORAGE_KEY, onStale, baseline } = {}) {
+export function initCrossTab({
+  win = globalThis,
+  key = STORAGE_KEY,
+  onStale,
+  baseline,
+  isForeign,
+} = {}) {
   if (!win || typeof win.addEventListener !== 'function') return () => {};
   let area = null;
   try {
@@ -70,7 +76,9 @@ export function initCrossTab({ win = globalThis, key = STORAGE_KEY, onStale, bas
     } catch {
       now = null;
     }
-    if (now !== baseline) handler({ key, newValue: now });
+    if (now !== baseline && (typeof isForeign !== 'function' || isForeign(now))) {
+      handler({ key, newValue: now });
+    }
   }
   return () => {
     try {

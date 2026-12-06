@@ -281,6 +281,10 @@ export async function boot() {
     // out of scope — one silent loss must not become a guessed merge.
     initCrossTab({
       baseline: snapshotAtHydrate,
+      // Only another tab makes this foreign: this tab dispatches its own
+      // changes during boot (library index, dangling-ref prune, load errors),
+      // and a false alarm would stop it writing the shared snapshot.
+      isForeign: (raw) => store.isForeignSnapshot(raw),
       onStale: () => {
         if (store.markStale()) showStale();
       },

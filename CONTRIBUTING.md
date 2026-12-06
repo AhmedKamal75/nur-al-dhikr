@@ -40,7 +40,10 @@ inputs — don't commit them.
    `js/core/config.js`, `VERSION` in `sw.js`, `version` + `version_name`
    in `manifest.json`, a `docs/RELEASES.md` entry (with an `Arabic:` one-line
    summary and a `Date:` line under the note) — then `npm run whats-new` and
-   `npm run snapshot-shell` (the contract gate enforces all of it).
+   `npm run snapshot-shell` (the contract gate enforces all of it). The
+   `data/*.json.gz` files are gitignored build artifacts: run
+   `npm run compress-data` before checking What's new in a browser locally,
+   or a stale `.gz` shows the previous release's text.
    The bump rides in its release commit, made in the same session that
    produced it, with the version first in the message (`v5.17.2 …`).
    File edits alone are not a release: v5.13–v5.17 once lived only as

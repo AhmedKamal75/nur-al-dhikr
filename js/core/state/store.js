@@ -206,6 +206,24 @@ class Store {
     return result.success === true;
   }
 
+  /**
+   * True when a raw snapshot on disk holds anything this tab's own state does
+   * not. Used only for the window between hydrate and the cross-tab listener
+   * being attached: boot dispatches its own changes in that window (library
+   * index, dangling-ref prune, load errors), and those are not another tab.
+   */
+  isForeignSnapshot(raw) {
+    if (raw == null) return true; // the snapshot was removed under this tab
+    let parsed = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return true;
+    }
+    if (!parsed || typeof parsed !== 'object') return true;
+    return snapshotsDiffer(parsed, this.state);
+  }
+
   /** True while writes are failing (storage full, storage blocked). */
   isPersistFailed() {
     return this._persistFailed === true;
