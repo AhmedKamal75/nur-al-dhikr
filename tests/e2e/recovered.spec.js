@@ -16,6 +16,12 @@ test('recovered: reminder toggles flip, plan buttons present, all persist', asyn
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
   await page.goto('#/settings');
+  // (2026-12-06) Same readiness gap as tajweed-conventions.spec.js: `#main`
+  // ships empty and boot fills it with the skeleton before initRouter's first
+  // NAVIGATE, so "not empty" is satisfied by "Loading..." and the interactions
+  // below land inside the boot window, where boot's own route render can undo
+  // them. data-booted (boot.js:386) is set after initRouter and render.
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   // (v5.2.68, audit F1) the accordion restores its persisted open section
   // across reloads — a blind summary click toggles a restored-open section
@@ -43,6 +49,7 @@ test('recovered: reminder toggles flip, plan buttons present, all persist', asyn
   await jumuah.click();
   await expect(jumuah).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   await ensureOpen('settings-sec-notifications');
   await expect(page.locator('[data-action="toggle-jumuah-reminder"]')).toHaveAttribute(
@@ -74,16 +81,19 @@ test('recovered: sadaqah editor logs an amount+note gift into history', async ({
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
   await page.goto('#/home');
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   // Fresh installs cap Home to five panels (UX-1) — the worship card opts
   // in through Settings → Content, exactly like a real first-run user.
   await page.goto('#/settings');
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   await page.locator('#settings-sec-content summary').click();
   const worshipToggle = page.locator('input[data-action="home-panel-toggle"][data-id="worship"]');
   await expect(worshipToggle).toBeVisible({ timeout: 10000 });
   if (!(await worshipToggle.isChecked())) await worshipToggle.check({ force: true });
   await page.goto('#/home');
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   await page.locator('[data-action="sadaqah-open-editor"]').first().click();
   const form = page.locator('form[data-form="sadaqah-entry"]');
@@ -108,6 +118,7 @@ test('recovered: Daily Ayah theme selection lives in Settings and persists', asy
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
   await page.goto('#/settings');
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   const content = page.locator('#settings-sec-content');
   if ((await content.getAttribute('open')) == null) await content.locator('summary').click();
@@ -116,6 +127,7 @@ test('recovered: Daily Ayah theme selection lives in Settings and persists', asy
   await mercy.click();
   await expect(mercy).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   const reopened = page.locator('[data-key="dailyAyahTheme"][data-value="mercy"]');
   await expect(reopened).toBeVisible({ timeout: 10000 });

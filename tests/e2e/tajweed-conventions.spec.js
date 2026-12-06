@@ -124,6 +124,15 @@ for (const lang of ['en', 'ar']) {
     }, lang);
     await installProbe(page);
     await page.goto('./#/quran');
+    // (2026-12-06) `#main` ships empty (index.html:80) and boot fills it with
+    // the skeleton ("Nur al-Dhikr / Loading...") before initRouter dispatches
+    // the first NAVIGATE, so "not empty" is satisfied by the skeleton and the
+    // panel opened below lands inside the boot window. Boot's own NAVIGATE then
+    // closes it - stateSub.js:221 closes any modal on NAVIGATE - which is what
+    // took this test down at the lpmq click (CI job 146224390652: :138 passed,
+    // :140 never resolved). data-booted (boot.js:386) is set after initRouter
+    // and render, so waiting for it puts the open after the boot NAVIGATE.
+    await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
     const open = () =>
       page.evaluate(async () => {
@@ -154,6 +163,15 @@ for (const lang of ['en', 'ar']) {
     );
     await page.screenshot({ path: testInfo.outputPath(`convention-phone-${lang}.png`) });
     await page.reload();
+    // (2026-12-06) `#main` ships empty (index.html:80) and boot fills it with
+    // the skeleton ("Nur al-Dhikr / Loading...") before initRouter dispatches
+    // the first NAVIGATE, so "not empty" is satisfied by the skeleton and the
+    // panel opened below lands inside the boot window. Boot's own NAVIGATE then
+    // closes it - stateSub.js:221 closes any modal on NAVIGATE - which is what
+    // took this test down at the lpmq click (CI job 146224390652: :138 passed,
+    // :140 never resolved). data-booted (boot.js:386) is set after initRouter
+    // and render, so waiting for it puts the open after the boot NAVIGATE.
+    await expect(page.locator('html')).toHaveAttribute('data-booted', 'true', { timeout: 20000 });
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
     await open();
     await expect(lpmq).toHaveAttribute('aria-pressed', 'true');
