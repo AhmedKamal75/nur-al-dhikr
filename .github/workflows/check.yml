@@ -179,10 +179,19 @@ jobs:
       # the ayah to exist at all, which is where a slow page document turns into
       # a missing reveal rather than a late one. Same five attempts, same reason.
       - run: PW_TRACE=on npx playwright test tests/e2e/mushaf-reveal-contract.spec.js --workers=1 --retries=0 --repeat-each=5
+      # ${{ github.run_attempt }} because artifacts are immutable: without it the
+      # second dispatch of this job fails its upload step and loses the evidence,
+      # on the one job whose entire purpose is being dispatched repeatedly while a
+      # flake is read.
+      #
+      # An EMPTY artifact here means there was nothing to record - both specs
+      # passed and PW_TRACE=on still only keeps traces for failures. It does not
+      # mean traces were never recorded. Read it that way, the same way a
+      # Playwright header is not a call log.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reveal-rerender-trace
+          name: reveal-rerender-trace-${{ github.run_attempt }}
           path: test-results/
           retention-days: 30
 
