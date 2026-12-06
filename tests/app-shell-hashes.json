@@ -1,10 +1,10 @@
 {
-  "version": "5.17.231",
+  "version": "5.17.232",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "7ee53a315669431ab1ff83c938c8bb6cf54c082d84e841175679188ac50a659f",
+    "manifest.json": "b67d4b2e16c10786e6349a78d1886f9b2c4b7d8071074827b36bba4bc2e71d24",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "18aee200a2019ab12d4241f2b161a166c95f89c629a87d05f956d60476da074f",
@@ -48,13 +48,13 @@
     "js/app/handlers/quranAudio.js": "38ce26bf050b9b4d469114bdfd5a8e268921f1e4437d11f9c042096316121ec1",
     "js/app/handlers/speech.js": "ef3cb3d9ef978315a8a5b6944c5f75b5ed51236706af96edc79b37458d773ec9",
     "js/app/handlers/viewMenus.js": "91272367685b4914c638e265ee18c4d9166c7bfb3418f6453853cfe6c7e6909b",
-    "js/app/handlers/system.js": "357fc84c2ff2fb11682cd14058c6e1fbf88f630ef8bdd794323b7a96388f5b34",
+    "js/app/handlers/system.js": "4a368971aea19bad41a7f5aa5fb1b8fce8f887bbfa8cdd1c7269dfee0b8737dc",
     "js/app/handlers/tasbih.js": "9d95cc25d257cd6c54fdb53c54a3b9343fa569b275f0a6521876f78dae3ce801",
     "js/app/handlers/worship.js": "dbf3527f09b4519da69e286b78a402e23531092b7b599fa1f843dbefe34bca7b",
     "js/app/handlers/zakat.js": "69e48a5dff4493e2fb6e2c0d31751c2ad33bd89479358fc6bc6885cf609e3fe8",
     "js/app/inputs.js": "e24b4088a0cfd6421fcb1e92477ac1df4f72fa3f2027dbcf80a43445a272e070",
     "js/app/installPrompt.js": "ba8e9f02a823b16bba444d9e0adc36fc4c24d6052161038da5c163b6b3958954",
-    "js/app/lazyData.js": "b1aca121df140e454da4f3af486125c1f9e8997f0322e749fa712a73628e7096",
+    "js/app/lazyData.js": "449bf1ece2ef4b176cbf5a890cd45fa6e04e99acea66880c3c8bf7561eb4880a",
     "js/app/listenAll.js": "99e0b189249281d3620c617a18bae90cc76078797e3fa26f6a403a8011c9ac52",
     "js/app/asyncResource.js": "b093fdc62fb4ce92b0de6da17fa5fcc9f1b0b122c06c6c696831226bce1811ba",
     "js/app/bulkResources.js": "dc04a6d6a39e4e5f1307b69631ab045fe8a4167dbedb115730038c18b21244cc",
@@ -80,7 +80,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "e017ce0ab9af0315ae480a1dffb4525a8a9a12b8dc37da403aec7d5ae7075aa9",
+    "js/core/config.js": "10f122e114970df89093791b4bb6a705561baa10ba2daf54aeb467d101a69298",
     "js/core/config/app.js": "ea1aa7082a28b98d2eea9fa55a9e231d3cdbc3b893cab07ce38d01f6b4463a88",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -310,6 +310,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "dc140c98dbbe8747c5df3ff2a9e74b52939dd34304a2c239d71dec30d76b53b2"
+    "sw.js": "b50e8bff19b2476299164cbb30ecf7a8ac636d340799da1834f9cf0393a66b4b"
   }
 }

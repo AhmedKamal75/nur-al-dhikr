@@ -250,9 +250,26 @@ function flagLoad(key, failed) {
   store.dispatch(actions.setLoadError(key, failed));
 }
 
+/** Every tier that arms a 30s failure backoff, keyed by its load-error key.
+ *  (v5.17.232) An explicit Retry must clear the backoff of the tier it
+ *  retries; before this only quran-meta had a clearer, so Retry on roots,
+ *  roots-full, tafsir or tajweed did nothing for up to 30 seconds. */
+const TIER_COOLDOWNS = {
+  'quran-meta': 'quranMetaCooldownUntil',
+  'quran-roots': 'quranRootsCooldownUntil',
+  'quran-roots-full': 'quranRootsFullCooldownUntil',
+  'tafsir-editions': 'tafsirEditionsCooldownUntil',
+  'tajweed-pool': 'tajweedPoolCooldownUntil',
+};
+
 /** An explicit Retry (button or toast action) skips the failure backoff. */
+export function clearTierCooldown(key) {
+  const field = TIER_COOLDOWNS[key];
+  if (field) rt[field] = 0;
+}
+
 export function retryQuranMeta() {
-  rt.quranMetaCooldownUntil = 0;
+  clearTierCooldown('quran-meta');
 }
 
 /** Meta-only ensure for surfaces needing ayah counts (verse packs). */

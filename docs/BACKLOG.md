@@ -9,7 +9,7 @@
 > is the short version, and `tests/backlog-consistency.test.js` fails if the
 > two disagree.
 >
-> Current version: **v5.17.231**. The v5.17.83 full-corpus gates were green; the
+> Current version: **v5.17.232**. The v5.17.83 full-corpus gates were green; the
 > v5.17.84 targeted source/contracts bundle is green, while the full check and
 > Chromium matrix for v5.17.84 still need to be run on the authoritative local machine. The v5.17.77 handoff archive
 > itself failed this tree's own gates (format and version markers), which is
@@ -203,6 +203,7 @@ open. Qur'an source text remains untouched. See GitHub issue #31.
 | **B107 — Arabic times wrap "ص" onto a second line in the unstacked ribbon at 390/1.35** | At 390px with 1.35x text in Arabic, the first two cells' times push "ص" onto its own line while the other four keep it inline, so the row's baselines disagree. Unchanged by v5.17.229 (which only decides one row versus two) and not a regression, but it is the same cramped-cell family and deserves its own look. |
 | **B109 — a tap that lands during boot is dropped, not queued** | Observed, not fixed: the tap handlers attach partway through boot, after the libraries load, so a tap that arrives before then is lost with no replay. A real cross-tab write in that same window is caught by the baseline comparison (C41); a synthetic event a test dispatches into a half-wired app is not. The boot-complete marker only lets tests wait for a fully wired app. The real fix is to queue input that arrives mid-boot and replay it once the handlers attach. |
 | **B110 — a 44px control once measured 43.99999237060547 in CI** | The received value is exactly 2 float32 ULPs below 44 (ULP at 44 is 2^-18; the gap is 7.6294e-6), i.e. 44 times 0.9999998266 - the signature of a scale a hair under 1, not of a fractional layout. Not reproduced: ratio of rect height to computed height measured 1.0 with no transform, zoom or fit scale on any of the seven ancestors and `--mushaf-fit-scale` unset, across 390/430/1280 x en/ar, 10 repeats of the exact failing test, the phone project at dpr 2.75, and a slow profile (3s delay on `**/data/**`, 6x CPU throttle, oversubscribed workers, a per-frame sampler from the moment the header exists). The cause is therefore transient or present only in CI's state. `mushaf-location-header.spec.js` now carries the scale evidence in its failure message so the next occurrence names the mechanism; the 44px threshold is unchanged. |
+| **B111 — the other four tiers' Retry did nothing for 30s (fixed in v5.17.232)** | Found by the planner while reviewing #142: roots, roots-full, tafsir-editions and tajweed-pool each arm a 30s failure backoff (lazyData.js) but only quran-meta had a clearer, so tapping Retry right after a failure was a no-op. Fixed with one TIER_COOLDOWNS map and clearTierCooldown(key); the retry-load handler calls it for every tier, and C27 fails if a tier drops out of the map. tests/e2e/retry-clears-tier-cooldown.spec.js fails on 231 and passes on 232. | done |
 
 ### UNVERIFIED prayer-method candidates — researched, NOT shipping (v5.17.40)
 

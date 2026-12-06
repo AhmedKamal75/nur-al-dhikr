@@ -1,3 +1,9 @@
+## v5.17.232 - Retry works straight away
+
+- Retry now works straight away on the word-roots, full roots, tafsir and tajweed screens. After a failed load, tapping Retry used to do nothing for up to 30 seconds; it now tries again at once, as it already did for the Qur'an list.
+  Arabic: يعمل زر إعادة المحاولة فورًا في شاشات الجذور والجذور الكاملة والتفسير والتجويد. كان الضغط عليه بعد فشل التحميل لا يفعل شيئًا لمدة تصل إلى 30 ثانية؛ وصار يعيد المحاولة في الحال كما كان يفعل في قائمة القرآن.
+  Date: 2026-12-06
+
 ## v5.17.231 - The app says when it has finished starting
 
 - Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay.
