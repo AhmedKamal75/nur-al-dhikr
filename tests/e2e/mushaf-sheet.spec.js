@@ -72,6 +72,24 @@ test('fullscreen keeps its own geometry: the windowed floor does not leak in', a
     )
     .toBe(true);
 
+  // The fit is committed a frame AFTER the fullscreen render, not with it:
+  // app/stateSub.js queues a microtask then a rAF that calls
+  // refreshMushafFit(), and that pass measures by bounded bisection before it
+  // writes --mushaf-fit-scale. So the wrap's presence is not the commit of
+  // the scale - poll for the commit rather than reading it once. A single
+  // read races that frame; a longer timeout on a single read would only make
+  // the race rarer, not gone. (This is the "presence is not paint" rule from
+  // docs/TESTING.md, applied to a measured commit.)
+  //
+  // The poll watches data-mushaf-fit, not the CSS var: measureAt() writes
+  // TRIAL values to that var, so "non-empty" cannot tell a settled fit from a
+  // measurement in progress. Only the commit sets the marker.
+  const committed = () =>
+    page.evaluate(
+      () => document.querySelector('[data-mushaf-fs] .mushaf-page-wrap')?.dataset.mushafFit ?? ''
+    );
+  await expect.poll(committed, { timeout: 15000 }).toBe('committed');
+
   const m = await page.evaluate(() => {
     const sheet = document.querySelector('.mushaf-page');
     return {

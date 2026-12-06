@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.230",
+      "title": "The fullscreen fit reports when it has committed",
+      "date": "2026-12-06",
+      "en": "Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale, so the automatic checks can tell a settled fit from a measurement still in progress. …",
+      "ar": "لا يتغيّر شيء على الشاشة. صار محرّك ملاءمة صفحة المصحف في وضع ملء الشاشة يضع علامة على غلاف الصفحة عند تثبيت مقياسه المحسوب، ليتيح للاختبارات الآلية التمييز بين ملاءمة مستقرة وقياس لا يزال جاريًا. والاختبار الذي كان يقرأ المقياس مرة واحدة قبل اكتماله صار ينتظر إتمام التثبيت."
+    },
+    {
       "version": "5.17.229",
       "title": "Prayer names are never split",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Two open tabs no longer overwrite each other. The second tab says so and offers a reload; what you write there is kept in its own copy, two stale tabs never erase each other, a restore keeps what it replaces, and if storage is full the line says so instead of promising a copy. …",
       "ar": "عند فتح التطبيق في تبويبين، يُنبّهك التبويب الثاني إلى أن البيانات تغيّرت في تبويب آخر ويعرض إعادة التحميل. وما تكتبه هنا يبقى في نسخة منفصلة بدل أن يمحو ملاحظاتك وسجلّك في التبويب الآخر، ولكل تبويب قديم نسخته الخاصة فلا يمحو أحدهما الآخر، وإذا امتلأت مساحة التخزين نبّهك السطر بوضوح إلى أن شيئًا لا يُحفظ بدل أن يعدك بنسخة. وعند إعادة التحميل تُعرض عليك النسخة، والاستعادة تحفظ ما تحلّ محلّه في نسخة فلا يضيع شيء دون أن تعلم."
-    },
-    {
-      "version": "5.17.225",
-      "title": "Failed playback stays stopped",
-      "date": "2026-12-06",
-      "en": "After a failed recitation load the player no longer claims to be playing. When a surah file could not load, the \"Playback failed\" message appeared but the play button and the saved state could flip back to playing a moment later. …",
-      "ar": "بعد فشل تحميل التلاوة يبقى المشغّل متوقفًا ولا يظهر أنه يعمل، وعند الضغط على إعادة المحاولة مع اتصال سليم تبدأ التلاوة بشكل طبيعي."
     }
   ]
 }
