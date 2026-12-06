@@ -78,7 +78,7 @@ describe('parsing', () => {
     assert.equal(r[0].date, '2026-12-09');
     // (v5.17.228) the dropped third sentence is marked, so the reader can see
     // the note continues
-    assert.equal(r[0].en, 'First sentence is short. Second sentence follows. \u2026');
+    assert.equal(r[0].en, 'First sentence is short. Second sentence follows.\u00a0\u2026');
     assert.equal(r[1].ar, null);
     assert.equal(r[1].date, null);
     assert.equal(r[1].en, 'A note with no Arabic and no date, code and bold words stripped.');
@@ -89,18 +89,26 @@ describe('parsing', () => {
     const long = `${'A'.repeat(100)}. Second one.`;
     assert.equal(
       firstSentences(long),
-      `${'A'.repeat(100)}. …`,
+      `${'A'.repeat(100)}.\u00a0…`,
       'a long first sentence stands alone, and the dropped second is marked'
     );
-    // (v5.17.228) a mark after a sentence stop keeps a space: glued, "copy.…"
-    // reads as a typo at 12px. Mid-word cuts stay glued.
-    assert.equal(firstSentences('Done. More. Later.'), 'Done. More. …');
+    // (v5.17.228) a mark after a sentence stop keeps a NO-BREAK space: glued,
+    // "copy.…" reads as a typo at 12px, and with a regular space the mark
+    // wrapped alone onto its own line at several phone widths.
+    assert.equal(firstSentences('Done. More. Later.'), 'Done. More.\u00a0\u2026');
+    // A cut in the middle of a word stays glued to it - no space, no orphan.
+    const midWord = firstSentences('word '.repeat(100) + 'end.');
+    assert.ok(midWord.endsWith('word\u2026'), midWord.slice(-8));
+    assert.ok(!midWord.includes(' \u2026'), 'a mid-word cut never gets a space');
     // (v5.17.228) the 90-character boundary itself: 89 takes the second
     // sentence, 90 does not, and the dropped one is marked either way.
     assert.equal(firstSentences(`${'A'.repeat(88)}. Bee.`), `${'A'.repeat(88)}. Bee.`);
-    assert.equal(firstSentences(`${'A'.repeat(89)}. Bee.`), `${'A'.repeat(89)}. …`);
+    assert.equal(firstSentences(`${'A'.repeat(89)}. Bee.`), `${'A'.repeat(89)}.\u00a0…`);
     // (v5.17.228) a dropped tail is marked, never silent
-    assert.equal(firstSentences('Short one. Another here. Third.'), 'Short one. Another here. …');
+    assert.equal(
+      firstSentences('Short one. Another here. Third.'),
+      'Short one. Another here.\u00a0\u2026'
+    );
     const huge = `${'word '.repeat(100)}end.`;
     const out = firstSentences(huge);
     assert.ok(out.length <= 280 && out.endsWith('…'), out.length);
@@ -122,7 +130,7 @@ describe('parsing', () => {
     assert.match(dropped, /does not say so/);
     assert.match(dropped, /Fix:/);
     // Marked, it is honest.
-    silent.releases[0].en = 'First one. …';
+    silent.releases[0].en = 'First one.\u00a0…';
     assert.deepEqual(auditWhatsNew(three, silent), []);
     // Not the start of the note at all.
     silent.releases[0].en = 'Second one.';

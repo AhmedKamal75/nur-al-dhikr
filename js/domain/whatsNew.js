@@ -61,7 +61,12 @@ export function firstSentences(text) {
   if ((truncated || shown < parts.length) && !out.endsWith('…')) {
     // A mark glued to a full stop reads as a typo at 12px ("a copy.…"), so a
     // note that ends on a sentence stop keeps a space before the ellipsis.
-    out = /[.!?]$/.test(out) ? `${out} …` : `${out}…`;
+    // (v5.17.228) It is a NO-BREAK space: at 388px a regular space let the
+    // mark wrap onto a line of its own, which is the orphan this PR exists to
+    // remove - a stray "…" alone under the paragraph reads as a defect. A
+    // sweep of 300-430px in 2px steps found orphans at 300-310, 312, 334-336,
+    // 348-354, 388 and 430 with U+0020, and none with U+00A0.
+    out = /[.!?]$/.test(out) ? `${out}\u00a0…` : `${out}…`;
   }
   return out;
 }
