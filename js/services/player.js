@@ -32,6 +32,7 @@ let patchFn = null; // (info) => void — DOM patch callback
 let endedHandler = null; // configured by app.js for repeat/autoplay logic
 let errorFn = null; // notified when the element itself errors mid-stream
 let stateFn = null; // notified on real play/pause/ended transitions
+let restartFn = null; // the engine's restart, for a dead element (see toggle)
 let currentObjectUrl = null;
 let switching = false; // suppresses element→store sync while the CURRENT swap runs
 let intendPlay = false; // we WANT playback — covers stalled loads where the
@@ -118,6 +119,12 @@ export function onTrackEnded(fn) {
 export function onPlayerError(fn) {
   errorFn = fn;
 }
+/** Restart a track from the top through the engine. Registered by
+ *  app/audioEngine.js, because a service cannot import app/ (that would
+ *  cycle) and only the engine knows the moshaf + surah to restart. */
+export function onRestartNeeded(fn) {
+  restartFn = fn;
+}
 /** Called on real playing-state transitions of the element (not while
  *  switching tracks), so the store can never claim "playing" while the
  *  element is actually paused by the OS, headphones, a tab suspension… */
@@ -140,6 +147,9 @@ function emit() {
   if (!patchFn) return;
   const a = el();
   patchFn({
+    // (v5.17.227) NOT the playing truth the store uses: notifyState() also
+    // requires !a.error, and this does not. Today's only consumer (the bar's
+    // time/buffer patch) ignores this field; do not read it as "playing".
     playing: !a.paused && !a.ended,
     currentTime: a.currentTime || 0,
     duration: Number.isFinite(a.duration) ? a.duration : 0,
@@ -338,6 +348,16 @@ export async function play(moshafId, surahNumber, url) {
 
 export function toggle() {
   const a = el();
+  // (v5.17.227) A failed load leaves a DEAD element: error is set, no new src
+  // is coming, so play() rejects for as long as that holds and pause() is a
+  // no-op. The bar honestly reads stopped, the reader taps Play, and nothing
+  // happened at all. Restart the track through the engine instead of poking
+  // the dead element. Registered by audioEngine (a service cannot import app/).
+  if (a.error && restartFn) {
+    intendPlay = false;
+    restartFn();
+    return Promise.resolve(false);
+  }
   if (a.paused) {
     intendPlay = true;
     const sourceTicket = playTickets.current();

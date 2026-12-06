@@ -1,10 +1,10 @@
 {
-  "version": "5.17.226",
+  "version": "5.17.227",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "6c7090575420c52e573b3713fa2f0ad77ca6ce9a8dcb6ad5a76cf6cb091bdcf5",
+    "manifest.json": "9d979d2873d7a9635358ef91590fa6ec41ad386bd951941d2a67baee76e58a83",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "18aee200a2019ab12d4241f2b161a166c95f89c629a87d05f956d60476da074f",
@@ -17,7 +17,7 @@
     "assets/css/accessibility.css": "b6a48a8374105dccfd7f5b675920662005b9a0433ce11d58aaac342c4d8ec386",
     "assets/css/deslopify.css": "ca01bb28ae56f0962bbabd70d3192a2cb283af31201f8bcf476c499bd815b353",
     "js/app.js": "61cb1b322d45c74122dafe71ea9f5d10b7e25f3364c9f17af09b70db538c5385",
-    "js/app/audioEngine.js": "5230654742f339e1d8c29f996387dd6f031bca695d5f387a3ee4f898e0c73397",
+    "js/app/audioEngine.js": "4fa588e7f1a41670ab47956de39affb731f31a14dedb9b7ab409a654c4c97397",
     "js/app/autoFit.js": "40834221b201f4b7ee1adf18dcaa974662e019337d795734a6dad99df8737536",
     "js/app/boot.js": "656f63d9cbed6c45eb4674b231dfdc44c95462693d224f92e39d03d0a743cd3b",
     "js/app/compassRuntime.js": "46992b2b513b7063014c20adde72a72b0dbf15bda6e832467f48eab611237457",
@@ -80,7 +80,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "23b7e1e7cc17c7126f4f5fa2f13ac64de53e56127387f79999b4818384e6723d",
+    "js/core/config.js": "7686e673795b8b229145f545d5475c0b50b4da70d5a3538d42798f43bb8f557e",
     "js/core/config/app.js": "ea1aa7082a28b98d2eea9fa55a9e231d3cdbc3b893cab07ce38d01f6b4463a88",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -215,7 +215,7 @@
     "js/services/moshafAvailability.js": "d865afdf2394505fc4250ac272c4dbf65560d17ce2356c0f24e2f004264c4ac4",
     "js/services/mushaf.js": "7ab93589d9296c6e6247fb58acb62a92cb209a8079c67e43e70caa4f57693bbc",
     "js/services/notifications.js": "1fe90e10b8019d8e008fee4ae4b1d306c7d323bf4bb978010bf9d1cd6c5746f3",
-    "js/services/player.js": "fcb86179d7d8875b5442dce9bf1627810a1e40e59198181ec78b7bdae44de943",
+    "js/services/player.js": "58afacd0868c191a5e05ae5e04265c0208ec2f9ec1f6cee9424650296833edb6",
     "js/services/sleepTimerController.js": "df80db257819c938dd45ee472407152e2b50227a9c4dcb2f6dc306ece0a3ad79",
     "js/services/prayerSound.js": "3da51eab1160a5c743d82cd8471f36c6314d5c3db683ec3fd0e09b448d278c60",
     "js/services/reciterAudition.js": "5f15dd94fe9171f58d0cc621116c4b268921620fe735cdcad33820cf8d189b85",
@@ -239,7 +239,7 @@
     "js/ui/staleBanner.js": "e5f1a1b3d19048474e71f9b695054232b3e4b664dea8879bf922786643fcae0b",
     "js/ui/toast.js": "581f6371087f8fa10c443cd02ac29e865011fde4931ed46002be1756c44c2de1",
     "js/ui/viewSheet.js": "3b661fe3254122f5a947355b143e23d4034284f09b8021df2d210eb0bce12806",
-    "js/views/about.js": "cff0782a0115e1be444250c5fd6d3afbabdcb4cac8233dffd0e763818e6c72ac",
+    "js/views/about.js": "72527c802a0d0e6a3d37e8450929dd8c6c13bcfa3a096f31d0fdfc7e3aedcfaf",
     "js/views/ambient.js": "e045e06e7197e55acb75481d6f300611977b7c58ec90b8ac4208ed22048b0666",
     "js/views/audioManager.js": "dd901b1c96d2dd2e68ec1f937f1e71a055f47c89f9470ce20459898de04a8f02",
     "js/views/ayahStudy.js": "e35596cdeb4ce9c156f753851446ad0c1988c6b72523648e8c9e805d83ba1f3c",
@@ -310,6 +310,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "59724b9df211ce2b2299f0b47c57874f30d58216bfaff80f6f7c1a893ef52333"
+    "sw.js": "fe5d387a628e09342ab00726a8f4d514cf92b4bba5e1e2b667a0db4dac546024"
   }
 }

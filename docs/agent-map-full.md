@@ -2214,7 +2214,7 @@ job: Schedules local (client-side only) reminders using the Notification API and
 
 job: (no header comment)
 
-- exports: `prefetchTrack` (function), `onPlayerPatch` (function), `onTrackEnded` (function), `onPlayerError` (function), `onPlayingStateChange` (function), `setAudioFetcher` (function), `resetPlayerForTests` (function), `play` (function), `toggle` (function), `pause` (function), `seek` (function), `seekBy` (function), `setMuted` (function), `isMuted` (function), `setRate` (function), `setVolume` (function), `userVolume` (function), `armSleepTimer` (function), `clearSleepTimer` (function), `sleepSnapshot` (function), `onSleepTick` (function), `_sleepTickForTests` (function), `stop` (function), `currentSrc` (function), `duration` (function)
+- exports: `prefetchTrack` (function), `onPlayerPatch` (function), `onTrackEnded` (function), `onPlayerError` (function), `onRestartNeeded` (function), `onPlayingStateChange` (function), `setAudioFetcher` (function), `resetPlayerForTests` (function), `play` (function), `toggle` (function), `pause` (function), `seek` (function), `seekBy` (function), `setMuted` (function), `isMuted` (function), `setRate` (function), `setVolume` (function), `userVolume` (function), `armSleepTimer` (function), `clearSleepTimer` (function), `sleepSnapshot` (function), `onSleepTick` (function), `_sleepTickForTests` (function), `stop` (function), `currentSrc` (function), `duration` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4527,6 +4527,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `onPlayerPatch`: `js/services/player.js`
 - `onPlayingStateChange`: `js/services/player.js`
 - `onPreloadSample`: `js/services/recitation.js`
+- `onRestartNeeded`: `js/services/player.js`
 - `onSleepTick`: `js/services/player.js`, `js/services/surahPlayback.js`
 - `onStateChange`: `js/app/stateSub.js`
 - `onTrackEnded`: `js/services/player.js`
@@ -6944,6 +6945,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `onplayerpatch`: `js/services/player.js`
 - `onplayingstatechange`: `js/services/player.js`
 - `onpreloadsample`: `js/services/recitation.js`
+- `onrestartneeded`: `js/services/player.js`
 - `onsleeptick`: `js/services/player.js`, `js/services/surahPlayback.js`
 - `onstatechange`: `js/app/stateSub.js`
 - `ontrackended`: `js/services/player.js`
