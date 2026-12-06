@@ -47,6 +47,16 @@ jobs:
 
   e2e:
     name: browser smoke + races
+    # Worker count is not what makes this leg red. An interleaved A/B on
+    # 2026-12-06 ran this job alone six times at the same head: 3 runs at 4
+    # workers, 3 at 2, in the order 4,2,4,2,4,2, retries 0 both arms. Result:
+    # 4 workers 3/3 green, 2 workers 2/3, one red in six, and that red was a
+    # sub-pixel geometry assertion in mushaf-physical-swipe.spec.js, not one of
+    # the three known flakes. Four clean against two carrying the only red is the
+    # opposite of the hypothesis, so the count stays at 4 and the per-spec fixes
+    # are the work. Read this as clearing 4 workers on an IDLE runner only: this
+    # A/B ran the smoke job by itself, while the real leg runs beside six other
+    # jobs on the same runner, and contention is exactly what it cannot see.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
