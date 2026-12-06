@@ -1,3 +1,7 @@
+# v5.17.227 - Play works again after a failed load
+
+- After a failed recitation load the bar's Play button did nothing when tapped; it now restarts the surah. The Arabic About panel's note about older notes being in English now sits directly above the entries it covers.
+
 # v5.17.226 - Two tabs keep each other's work
 
 - When the app is open in two tabs, the second one now says the app was changed in another tab and offers a reload. What you write there is kept in a separate copy instead of quietly replacing the other tab's notes, journal and memorisation records, and a reload offers that copy back, so nothing is lost without you seeing it.

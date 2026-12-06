@@ -76,24 +76,31 @@ function guideRow(row, lang) {
  * (v5.17.224, C40) the passive "What's new" list: the last few releases,
  * each a version, a date when the note has one, and its first sentence or
  * two. Arabic shows the Arabic line when a note has one; otherwise the
- * English, with ONE plain line saying so. Closed by default, never a modal.
+ * English, with ONE plain line saying so placed directly above the first
+ * entry that lacks Arabic. Closed by default, never a modal.
  */
 export function whatsNewHTML(state, lang) {
   const wn = state.whatsNew || {};
   let body;
   if (Array.isArray(wn.releases) && wn.releases.length) {
     const rows = wn.releases.map((r) => ({ r, v: entryForLang(r, lang) }));
-    const englishNote = rows.some((x) => x.v.english)
-      ? `<p class="panel__subtext about-whatsnew__note">${t('about.whatsNewEnglish', lang)}</p>`
-      : '';
-    body = `${englishNote}<ul class="about-whatsnew">${rows
-      .map(({ r, v }) => {
+    // (v5.17.227) The English-only line is a note ON the English entries, not
+    // a blanket claim over the whole list: it sits directly above the first
+    // entry that lacks Arabic (entries are newest-first, so that is the older
+    // tail) and never appears over an entry that has its own Arabic line.
+    const firstEnglish = rows.findIndex((x) => x.v.english);
+    body = `<ul class="about-whatsnew">${rows
+      .map(({ r, v }, i) => {
         const title = v.title ? ` \u2014 <bdi dir="ltr">${escapeHTML(v.title)}</bdi>` : '';
         const date = r.date
           ? ` <bdi class="about-whatsnew__date" dir="ltr">${escapeHTML(r.date)}</bdi>`
           : '';
         const dir = lang === 'ar' && !v.english ? 'rtl' : v.english ? 'ltr' : undefined;
-        return `<li class="about-whatsnew__item"><p class="about-whatsnew__head"><strong>${t('about.version', lang)} ${escapeHTML(r.version)}</strong>${title}${date}</p><p class="about-whatsnew__text"${dir ? ` dir="${dir}"` : ''}>${escapeHTML(v.text)}</p></li>`;
+        const note =
+          i === firstEnglish
+            ? `<li class="about-whatsnew__note-row"><p class="panel__subtext about-whatsnew__note">${t('about.whatsNewEnglish', lang)}</p></li>`
+            : '';
+        return `${note}<li class="about-whatsnew__item"><p class="about-whatsnew__head"><strong>${t('about.version', lang)} ${escapeHTML(r.version)}</strong>${title}${date}</p><p class="about-whatsnew__text"${dir ? ` dir="${dir}"` : ''}>${escapeHTML(v.text)}</p></li>`;
       })
       .join('')}</ul>`;
   } else if (wn.failed) {

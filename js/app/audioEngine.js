@@ -420,6 +420,14 @@ export function wirePlayer() {
     lastVerseSleepLabel = snap.label;
     store.dispatch(actions.setSurahPlayback(surahPlayback.snapshot()));
   });
+  // (v5.17.227) The bar's Play after a failed load: the element is dead
+  // (error set, no src change), so player.toggle() used to pause() it into
+  // nothing — a button that does nothing at all. Restart the track instead,
+  // through the same path the Retry toast uses.
+  player.onRestartNeeded(() => {
+    const p = store.getState().player;
+    if (p?.moshafId && p.surah != null) void startAudioPlay(p.moshafId, p.surah);
+  });
   // FIX (review A2/R12): a mid-stream drop (tunnel Wi-Fi) reverts the UI
   // and tells the person — no silent lying bar.
   player.onPlayerError(() => {

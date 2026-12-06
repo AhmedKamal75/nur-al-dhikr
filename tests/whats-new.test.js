@@ -136,6 +136,24 @@ describe('About section', () => {
     assert.doesNotMatch(allAr, /بالإنجليزية/);
     assert.doesNotMatch(allAr, /English 2\.0\.0/);
   });
+  test('Arabic: the English-only line sits above the first entry that lacks Arabic', () => {
+    const html = whatsNewHTML(
+      { whatsNew: { releases: [rel('3.0.0', 'عربي ٣'), rel('2.0.0', null), rel('1.0.0', null)] } },
+      'ar'
+    );
+    const note = html.indexOf('ملاحظات الإصدارات هذه بالإنجليزية');
+    assert.ok(note > 0, 'the line is shown once');
+    assert.equal(html.split('ملاحظات الإصدارات هذه بالإنجليزية').length - 1, 1);
+    // Above the first entry without Arabic, below the newest entry that has one.
+    assert.ok(note > html.indexOf('عربي ٣'), 'never above an entry with its own Arabic');
+    assert.ok(note < html.indexOf('English 2\.0\.0') || note < html.indexOf('English 2.0.0'));
+    assert.ok(note < html.indexOf('English 1.0.0'));
+  });
+  test('Arabic: no line at all when the newest entry lacks Arabic only', () => {
+    const html = whatsNewHTML({ whatsNew: { releases: [rel('2.0.0', null)] } }, 'ar');
+    assert.equal(html.split('ملاحظات الإصدارات هذه بالإنجليزية').length - 1, 1);
+    assert.ok(html.indexOf('ملاحظات الإصدارات هذه بالإنجليزية') < html.indexOf('English 2.0.0'));
+  });
   test('English never shows the English-only line; shows version, title and date', () => {
     const html = whatsNewHTML(
       { whatsNew: { releases: [{ ...rel('2.0.0', 'عربي'), date: '2026-12-05' }] } },

@@ -129,6 +129,37 @@ test('a retry with a working source reaches playing cleanly', async () => {
   }
 });
 
+test('the bar Play after a failed load restarts through the engine, not play() on the dead element', async () => {
+  const player = await loadPlayer();
+  try {
+    player.resetPlayerForTests();
+    player.setAudioFetcher(async () => null);
+    const store = wireStore(player);
+    await player.play('m', 1, 'https://cdn/bad-001.mp3');
+    await flush();
+    assert.equal(store.playing, false, 'the failed load left the store stopped');
+    let restarts = 0;
+    player.onRestartNeeded(() => {
+      restarts += 1;
+    });
+    store.sequence.length = 0;
+    const outcome = await player.toggle();
+    assert.equal(outcome, false, 'the store stays stopped until the restart actually plays');
+    assert.equal(restarts, 1, 'the engine restart ran exactly once');
+    assert.deepEqual(store.sequence, [], 'the dead element was not poked into a state change');
+    assert.equal(store.errors, 1, 'no second failure toast from the tap');
+    // and the guard must not swallow a normal resume on a healthy element
+    await player.play('m', 1, 'https://cdn/good-003.mp3');
+    await flush();
+    player.pause();
+    const resumed = await player.toggle();
+    assert.equal(resumed, true, 'a healthy paused element still resumes in place');
+    assert.equal(restarts, 1, 'the restart path is for dead elements only');
+  } finally {
+    player.resetPlayerForTests();
+  }
+});
+
 test('notifyState keeps reporting the element truthfully when it is healthy', async () => {
   const player = await loadPlayer();
   try {
