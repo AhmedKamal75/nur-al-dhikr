@@ -734,22 +734,79 @@ function revealMushafTarget() {
   const target = consumeMushafTarget();
   if (!target) return;
   const sel = `.mushaf-ayah--target[data-surah="${target.surah}"][data-ayah="${target.ayah}"]`;
-  // The mushaf renders a SKELETON while the page document loads, and the
-  // token was being consumed on that pass — so the real page arrived with
-  // nothing left to act on, and the reader got no scroll and no focus. The
-  // reviewer measured the target sitting at 736px inside a 720px viewport
-  // with scrollY still 0. So: wait for the element across a bounded number
-  // of frames rather than betting on one render.
-  let tries = 0;
+  // The deep link is the state that says whether the reader is still here: while
+  // the hash still points at this verse, a missing node means the mushaf is
+  // mid-re-render and the target is coming back; a changed hash means they
+  // navigated elsewhere and there is nothing left to keep in view. Both the
+  // arrival wait below and the watch after the scroll ask this question.
+  const hashStillPointsHere = () => {
+    const query = window.location.hash.split('?')[1];
+    if (!query) return false;
+    const params = new URLSearchParams(query);
+    return params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
+  };
+
+  // The mushaf renders a SKELETON while the page document loads, and the token
+  // was being consumed on that pass — so the real page arrived with nothing left
+  // to act on, and the reader got no scroll and no focus. The reviewer measured
+  // the target sitting at 736px inside a 720px viewport with scrollY still 0.
+  //
+  // (v5.17.236) That wait used to be a FRAME budget, 40 frames, and frames are
+  // not time. On a cold load the page document lands about 1.9s in, while 40
+  // frames can elapse in 667ms or, with the thread starved during boot, in
+  // several seconds; in the first case the budget was spent on the SKELETON, so
+  // no scroll was attempted and no watch was installed to attempt one later. The
+  // wait is now bounded by a time, REVEAL_ARRIVAL_TIMEOUT_MS: giving up before the
+  // load it waits on would reproduce the bug, and waiting past it would hold a
+  // pending reveal nobody wants. It polls at 100ms rather than every frame, for
+  // the same reason the watch below does.
+  //
+  // The bound is declared here rather than borrowed from FETCH_TIMEOUT_MS. The two
+  // are equal today and that is a coincidence worth writing down, not an
+  // inheritance worth relying on: the data layer's timeout is a network decision,
+  // and if it is raised for slow networks this reveal's patience would silently
+  // rise with it while nobody is looking at this file.
+  const REVEAL_ARRIVAL_TIMEOUT_MS = 15000;
+  //
+  // A reader's own gesture during the wait ends it, so a page that lands slowly
+  // cannot yank someone who has already started reading.
+  let arrivalTimer = 0;
+  let readerTookOver = false;
+  const onWaitGesture = (event) => {
+    if (event.isTrusted) readerTookOver = true;
+  };
+  window.addEventListener('wheel', onWaitGesture, { passive: true });
+  window.addEventListener('touchstart', onWaitGesture, { passive: true });
+  window.addEventListener('keydown', onWaitGesture, { passive: true });
+  const stopWaiting = () => {
+    clearInterval(arrivalTimer);
+    arrivalTimer = 0;
+    window.removeEventListener('wheel', onWaitGesture);
+    window.removeEventListener('touchstart', onWaitGesture);
+    window.removeEventListener('keydown', onWaitGesture);
+  };
+  const arrivalDeadline = performance.now() + REVEAL_ARRIVAL_TIMEOUT_MS;
   const attempt = () => {
-    const el = document.querySelector(sel);
-    if (!el) {
-      if (tries < 40) {
-        tries += 1;
-        requestAnimationFrame(attempt);
-      }
+    if (readerTookOver) {
+      stopWaiting();
       return;
     }
+    // First, before the query: a pending wait for one verse must never scroll a
+    // reader who has since asked for another. Checking this only in the
+    // element-absent branch left a sub-100ms window where the old target was
+    // still in the DOM, so this wait would scroll to it and the new navigation
+    // would then scroll to the new verse: a reveal moving a reader who asked for
+    // something else, which is the whole defect this code exists to fix.
+    if (!hashStillPointsHere()) {
+      stopWaiting();
+      return;
+    }
+    const el = document.querySelector(sel);
+    if (!el) {
+      if (performance.now() >= arrivalDeadline) stopWaiting();
+      return;
+    }
+    stopWaiting();
     el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     // (v5.17.235) The reveal is ONE scroll, and the mushaf re-renders after it:
     // the page document arrives, then the fit scale commits. A smooth scroll
@@ -827,20 +884,9 @@ function revealMushafTarget() {
       if (event.isTrusted) stop();
     };
 
-    // The deep link is the state that says whether the reader is still here:
-    // while the hash still points at this verse, a missing node means the mushaf
-    // is mid-re-render and the target is coming back; a changed hash means they
-    // navigated elsewhere and there is nothing left to keep in view. This is why
-    // the stop is not a timer - a slow device can spend longer re-rendering than
-    // any timer we would pick, and a timer gives up exactly when the fix is
-    // needed. If the hash were ever unavailable at this point, a timer would have
-    // to come back, with that reason written here.
-    const hashStillPointsHere = () => {
-      const query = window.location.hash.split('?')[1];
-      if (!query) return false;
-      const params = new URLSearchParams(query);
-      return params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
-    };
+    // The stop below is not a timer: a slow device can spend longer re-rendering
+    // than any timer we would pick, and a timer gives up exactly when the fix is
+    // needed. It keys off the deep link instead, through hashStillPointsHere.
 
     const check = () => {
       scheduled = 0;
@@ -890,6 +936,7 @@ function revealMushafTarget() {
       /* focus is best-effort; never let it break rendering */
     }
   };
+  arrivalTimer = setInterval(attempt, 100);
   requestAnimationFrame(attempt);
 }
 

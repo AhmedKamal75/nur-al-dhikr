@@ -109,6 +109,22 @@ gets read. Every form below has happened in this repository:
   cannot catch a 2px regression. When tightening a geometry check, prove the
   check still has teeth by mutating the value it guards (the +2 mutant) and
   confirming it goes red.
+- **A wall-clock delay standing in for a frame budget.** A test that reproduces a
+  frame budget by holding something for N seconds is a coin flip on how starved
+  the thread happens to be. Two observations, obtained under different
+  conditions and therefore not a controlled pair: 40 frames took 791ms on the
+  planner's box on a warm tree with the route held open, while a real cold load
+  on the implementation box spent the same 40 frames across about 3.4s with the
+  page document arriving late. Same budget, more than four times apart, and a 3s delay
+  was red on the first and green on the second. That is the
+  point: the number is a property of the machine and the load, not of the code.
+  If the budget is counted in frames, expire it by counting frames (45 of them,
+  then release); a delay measures the machine, not the defect.
+- **An instrument that measures a quantity the defect does not move.** A
+  gesture-cancel probe asserted "the verse is not in view" and failed, because a
+  reader who has scrolled 240px has brought the verse into view themselves:
+  `inView` cannot tell a reveal from a reader, while the scroll position can. Ask
+  what else moves the number before trusting it to move only for the defect.
 - **A harness that is wrong instead of the code.** See below.
 
 - **A probe that reads zero because it never attached.** An instrument that
