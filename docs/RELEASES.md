@@ -1,3 +1,9 @@
+## v5.17.231 - The app says when it has finished starting
+
+- Nothing changes on screen. The page now marks its own startup as finished, so the automatic browser checks wait for a ready app instead of a fixed delay.
+  Arabic: لا تغيير مرئي. صارت الصفحة تعلن انتهاء تشغيلها، لتنتظر اختبارات المتصفح جاهزية التطبيق بدل مهلة ثابتة.
+  Date: 2026-12-06
+
 ## v5.17.230 - The fullscreen fit reports when it has committed
 
 - Nothing changes on screen. In fullscreen, the mushaf's fit engine now marks the page wrapper once it has committed its measured scale, so the automatic checks can tell a settled fit from a measurement still in progress. A check that used to read the scale a frame too early now waits for the commit.
