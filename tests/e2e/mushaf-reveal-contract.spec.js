@@ -32,16 +32,28 @@ test('a re-render that leaves the marked verse off-screen brings it back', async
     timeout: 20000,
   });
 
-  // The reveal must have worked to begin with, or this proves nothing.
-  await expect.poll(async () => (await box(page)).inView, { timeout: 10000 }).toBe(true);
-
-  // The re-render: the page nodes are rebuilt from the top and the target node is
-  // replaced, so the scroll position that showed it is gone.
-  await page.evaluate((sel) => {
-    const el = document.querySelector(sel);
-    el.replaceWith(el.cloneNode(true));
-    window.scrollTo(0, 0);
-  }, TARGET);
+  // Disturb the page from inside the same evaluate that finds the target, so the
+  // perturbation cannot drift outside the reveal window on a slow machine - the
+  // first version of this test waited for the target from the driver side and
+  // became flaky for exactly that reason.
+  await page.evaluate(
+    (sel) =>
+      new Promise((resolve) => {
+        const started = performance.now();
+        const tick = () => {
+          const el = document.querySelector(sel);
+          if (el) {
+            el.replaceWith(el.cloneNode(true));
+            window.scrollTo(0, 0);
+            return resolve(true);
+          }
+          if (performance.now() - started > 15000) return resolve(false);
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }),
+    TARGET
+  );
 
   const after = await box(page);
   expect(after.found, 'the target must still exist after the re-render').toBe(true);

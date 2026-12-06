@@ -767,14 +767,14 @@ function revealMushafTarget() {
     // has settled into reading. The sharper version of this would key off the
     // fit-commit marker (v5.17.230) instead of a clock, and that is the better
     // long-term shape; it is not wired here because the marker is fullscreen-only
-    // today. After the window closes
-    // nothing re-scrolls, and a trusted scroll from the reader stops it early -
-    // an app that yanks you back to a verse while you are reading is worse than
-    // one that leaves you at the top.
+    // today. After the window closes nothing re-scrolls, and a trusted scroll
+    // from the reader stops it early - an app that yanks you back to a verse
+    // while you are reading is worse than one that leaves you at the top.
     el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     const revealStartedAt = Date.now();
     let reScrolls = 0;
     let readerTookOver = false;
+    let goneSince = 0;
     const onReaderScroll = (event) => {
       if (event.isTrusted) readerTookOver = true;
     };
@@ -790,16 +790,31 @@ function revealMushafTarget() {
         return;
       }
       const current = document.querySelector(sel);
-      if (current) {
-        const rect = current.getBoundingClientRect();
-        const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
-        if (!onScreen) {
-          reScrolls += 1;
-          current.scrollIntoView({
-            behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
-            block: 'center',
-          });
+      // "The target is gone" and "the target is off-screen" are different facts,
+      // and only the second means the reader is lost. Gone for a frame is a
+      // re-render; gone for good means they navigated to another surah while the
+      // window was open. Then stop: chasing a node that no longer exists is how
+      // you end up scrolling a page they have already left.
+      if (!current) {
+        goneSince = goneSince || Date.now();
+        if (Date.now() - goneSince > 500) {
+          window.removeEventListener('wheel', onReaderScroll);
+          window.removeEventListener('touchstart', onReaderScroll);
+          window.removeEventListener('keydown', onReaderScroll);
+          return;
         }
+        requestAnimationFrame(keepInView);
+        return;
+      }
+      goneSince = 0;
+      const rect = current.getBoundingClientRect();
+      const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!onScreen) {
+        reScrolls += 1;
+        current.scrollIntoView({
+          behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
+          block: 'center',
+        });
       }
       requestAnimationFrame(keepInView);
     };

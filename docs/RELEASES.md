@@ -1,3 +1,9 @@
+## v5.17.235 - A linked verse stays where it lands
+
+- A linked verse now stays where it lands. Once you start reading, the page never pulls you back.
+  Arabic: تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. كانت الصفحة تعيد رسم نفسها أثناء تحميل المصحف، وقد يترك ذلك الآية المحددة خارج مجال الرؤية؛ وصارت تعود إلى الظهور. وبعد أن تبدأ القراءة، لا تسحبك الصفحة إليها مرة أخرى.
+  Date: 2026-12-06
+
 ## v5.17.234 - The tajweed loading flag is only cleared when nothing is loading
 
 - Nothing changes on screen. The tajweed practice pool's loading flag was cleared while its own fetch was still running, the same fault the Qur'an list had; it now clears only when no fetch is in flight.
