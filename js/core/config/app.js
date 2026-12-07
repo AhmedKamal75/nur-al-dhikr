@@ -6,7 +6,31 @@
 
 export const APP_NAME = 'Nūr al-Dhikr';
 export const APP_NAME_AR = 'نور الذكر';
-export const SCHEMA_VERSION = 2;
+/**
+ * The schema stamp. One number covers two things: the persisted state payload
+ * (`state.schemaVersion`, refused when newer - see isFuturePayload in
+ * core/state/restore.js) and the library-document schema `migrate()` writes.
+ *
+ * v5.17.242 moved it 2 -> 3. What that buys: a payload this build writes is
+ * stamped one version past what v5.17.241 and earlier read, so an older build
+ * meeting it refuses the bytes and keeps a rescue copy instead of sanitizing
+ * them down to an empty library. That refusal is the whole point - the guard
+ * landed in v5.17.239 (B127, PR #165); before it, the same encounter
+ * overwrote the notes.
+ *
+ * What it deliberately does NOT do: STORAGE_KEY stays `nurAlDhikr:v2:state`.
+ * The key is an address, not the stamp. Changing it would orphan every
+ * existing reader's state, which is a worse outcome than an old build
+ * refusing a new payload. A payload stamped 2 still hydrates here (2 > 3 is
+ * false), so the upgrade is a no-op for anyone already using the app, and the
+ * shipped data/*.json documents (still schema_version 2) are re-stamped in
+ * memory by migrate() when they load.
+ *
+ * The cost, stated plainly: a backup exported from this build carries
+ * schemaVersion 3, and v5.17.241 and earlier refuse it as future rather than
+ * half-restore it.
+ */
+export const SCHEMA_VERSION = 3;
 export const STORAGE_KEY = 'nurAlDhikr:v2:state';
 export const DB_NAME = 'nurAlDhikrDB';
 export const DB_VERSION = 1;

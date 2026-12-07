@@ -13,7 +13,7 @@
  */
 import { test, expect } from '@playwright/test';
 
-import { APP_VERSION } from '../../js/core/config.js';
+import { APP_VERSION, SCHEMA_VERSION } from '../../js/core/config.js';
 import { en } from '../../js/core/i18n/en.js';
 import { ar } from '../../js/core/i18n/ar.js';
 
@@ -21,10 +21,10 @@ const STORAGE_KEY = 'nurAlDhikr:v2:state';
 const dict = { en, ar };
 const locale = { en: 'en-US', ar: 'ar-EG' };
 
-/** A payload this build cannot read: schemaVersion 3, with notes in it. */
+/** A payload this build cannot read: one schema past it, with notes in it. */
 const futurePayload = () =>
   JSON.stringify({
-    schemaVersion: 3,
+    schemaVersion: SCHEMA_VERSION + 1,
     appVersion: '9.9.9',
     settings: { language: 'en', themeMode: 'dark' },
     ayahNotes: { '2:255': 'a note only a newer shell can read' },
