@@ -1,3 +1,9 @@
+## v5.17.241 - The data section offers each backup action once
+
+- The backup card on the data settings screen no longer repeats a button the same section already lists a few rows below. On a fresh install the screen showed "Import Backup" twice; with a snapshot it showed "Restore from automatic backup" twice. The Offline page keeps its own button, because there it is the only one.
+  Arabic: لم تعد بطاقة النسخ الاحتياطي في قسم البيانات تكرّر زرًّا يسرده القسم نفسه في الأسطر التالية. كان التطبيق عند أول تثبيت يعرض «استيراد نسخة احتياطية» مرتين، ومع وجود نسخة تلقائية يعرض «الاستعادة من النسخة التلقائية» مرتين. وتبقى صفحة المكتبة دون اتصال تحتفظ بزرها، لأنه الزر الوحيد هناك.
+  Date: 2026-12-07
+
 ## v5.17.240 - The status strip no longer collapses the page on a wide screen
 
 - On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column. The strip now sits as a band above the page content, beside the menu and below the top bar, and the page keeps the full width it has with no notice at all.

@@ -99,11 +99,21 @@ export function backupContentCount(state) {
 }
 
 /**
- * The shared card. `variant` picks the cross-link direction only —
- * 'offline' (rendered on the Offline view, links into the Settings data
- * section where restore lives) or 'settings' (rendered in the Settings
- * data section, links out to the Offline library). Facts, nudge and
- * restore entry are identical on both.
+ * The shared card. `variant` picks the cross-link direction AND whether the
+ * card carries a restore entry of its own:
+ *
+ *   - 'offline' (rendered on the Offline view, links into the Settings data
+ *     section): carries the entry, because on that screen it is the only one.
+ *   - 'settings' (rendered in the Settings data section, links out to the
+ *     Offline library): carries NO entry. The same two actions are already in
+ *     that section's button stack eight rows below (settings.js:860 and :862),
+ *     so the card's entry rendered a second identical button on the same
+ *     screen: "Import Backup" twice on a fresh install, "Restore from
+ *     automatic backup" twice once a snapshot exists (v5.17.241, C41b).
+ *     Scoped out rather than turned into a link to the stack, because a card
+ *     whose entry says "the buttons are further down" is worse than no entry.
+ *
+ * Facts and nudge are identical on both.
  */
 export function backupSummaryHTML(state, opts = {}) {
   const variant = opts.variant === 'offline' ? 'offline' : 'settings';
@@ -134,13 +144,25 @@ export function backupSummaryHTML(state, opts = {}) {
     nudge = `<p class="panel__subtext">${icon('shield', { size: 13 })} ${escapeHTML(line)} <button type="button" class="link-btn link-btn--sm" data-action="export-backup">${escapeHTML(t('settings.exportBackup', lang))}</button></p>`;
   }
 
-  // The restore entry: the snapshot restore when a snapshot exists, the
-  // file-import entry otherwise. A restore button for a snapshot that was
-  // never taken would be a lie, so the no-snapshot state links the import
-  // path instead of offering a restore.
-  const restoreEntry = d.hasAuto
-    ? `<button type="button" class="btn btn--secondary btn--sm" data-action="restore-auto-backup">${icon('upload', { size: 14 })} ${escapeHTML(t('settings.restoreAutoBackup', lang))}</button>`
-    : `<button type="button" class="btn btn--secondary btn--sm" data-action="import-backup">${icon('upload', { size: 14 })} ${escapeHTML(t('settings.importBackup', lang))}</button>`;
+  // The restore entry, on the Offline view only. The snapshot restore when a
+  // snapshot exists, the file-import entry otherwise: a restore button for a
+  // snapshot that was never taken would be a lie, so the no-snapshot state
+  // offers the import path instead.
+  //
+  // (v5.17.241, C41b) NOT on the settings variant. That section's own button
+  // stack already renders restore-auto-backup and import-backup
+  // (settings.js:860 and :862), so this entry was a second identical button on
+  // the same screen - one action rendered twice, eight rows apart, and which
+  // pair duplicated flipped with lastAutoBackupAt. The entry is scoped out
+  // here rather than replaced by a link down to the stack: a card that points
+  // at the buttons instead of being one is worse than a card with no entry.
+  // The counts are pinned in tests/backup-summary.test.js, not by presence.
+  const restoreEntry =
+    variant !== 'offline'
+      ? ''
+      : d.hasAuto
+        ? `<button type="button" class="btn btn--secondary btn--sm" data-action="restore-auto-backup">${icon('upload', { size: 14 })} ${escapeHTML(t('settings.restoreAutoBackup', lang))}</button>`
+        : `<button type="button" class="btn btn--secondary btn--sm" data-action="import-backup">${icon('upload', { size: 14 })} ${escapeHTML(t('settings.importBackup', lang))}</button>`;
 
   const crossLink =
     variant === 'offline'

@@ -134,8 +134,19 @@ describe('card render per state, both surfaces', () => {
         !html.includes('data-action="restore-auto-backup"'),
         'no restore without a snapshot'
       );
-      assert.ok(html.includes('data-action="import-backup"'), 'file-import restore entry instead');
       assert.ok(!html.includes('Snapshot size:'), 'no size claimed without bytes');
+      // (v5.17.241, C41b) the entry itself is the offline variant's alone.
+      if (html.includes('data-variant="offline"')) {
+        assert.ok(
+          html.includes('data-action="import-backup"'),
+          'file-import restore entry instead'
+        );
+      } else {
+        assert.ok(
+          !html.includes('data-action="import-backup"'),
+          'settings card defers to its own button stack'
+        );
+      }
     }
   });
 
@@ -155,7 +166,12 @@ describe('card render per state, both surfaces', () => {
       assert.ok(html.includes('Auto-backup on this device: 1 day(s) ago'), 'snapshot age stated');
       assert.ok(html.includes('Snapshot size: 14.2 KB'), 'snapshot size stated');
       assert.ok(!html.includes('last export'), 'fresh exports stay quiet');
-      assert.ok(html.includes('data-action="restore-auto-backup"'), 'snapshot restore offered');
+      // (v5.17.241, C41b) as above: the entry belongs to the offline variant.
+      assert.equal(
+        html.includes('data-action="restore-auto-backup"'),
+        html.includes('data-variant="offline"'),
+        'snapshot restore offered on the offline card only'
+      );
     }
   });
 
@@ -223,7 +239,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
     assert.ok(html.includes('data-view="offline"'), 'navigate contract kept');
   });
 
-  test('one builder serves both (rule 6): same facts, only the link differs', () => {
+  test('one builder serves both (rule 6): same facts, only the link and the entry differ', () => {
     const s = state({
       backupMeta: {
         lastBackupAt: NOW - 2 * DAY_MS,
@@ -241,6 +257,11 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
       'offline links in'
     );
     assert.ok(set.includes('#/offline') && !set.includes('#/settings/data'), 'settings links out');
+    // (v5.17.241, C41b) and the settings variant carries no restore entry of
+    // its own: the section's button stack already has both actions.
+    assert.ok(!set.includes('data-action="restore-auto-backup"'), 'settings card has no restore');
+    assert.ok(!set.includes('data-action="import-backup"'), 'settings card has no import');
+    assert.ok(off.includes('data-action="restore-auto-backup"'), 'offline card keeps its restore');
   });
 
   test('restore entry is gated: snapshot restores, otherwise the import path', () => {
@@ -250,6 +271,45 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
       state({ backupMeta: { lastBackupAt: null, lastAutoBackupAt: NOW - DAY_MS } })
     );
     assert.ok(some.includes('data-action="restore-auto-backup"'), 'snapshot offers restore');
+  });
+
+  /**
+   * (v5.17.241, C41b) Counts, not presence. The Settings data section used to
+   * render the same action twice - the card's restore entry eight rows above
+   * the section's own button stack - and which pair duplicated flipped with
+   * lastAutoBackupAt. A presence test passes with the duplicate still there,
+   * so every assertion here counts the whole rendered screen.
+   */
+  test('the settings data section renders each backup action exactly once', () => {
+    const count = (html, action) =>
+      (html.match(new RegExp(`data-action="${action}"`, 'g')) || []).length;
+
+    const fresh = renderSettings(state());
+    assert.equal(count(fresh, 'import-backup'), 1, 'fresh install: Import Backup exactly once');
+    assert.equal(count(fresh, 'restore-auto-backup'), 0, 'fresh install: no restore offered');
+
+    const withSnapshot = renderSettings(
+      state({ backupMeta: { lastBackupAt: null, lastAutoBackupAt: NOW - DAY_MS } })
+    );
+    assert.equal(
+      count(withSnapshot, 'restore-auto-backup'),
+      1,
+      'snapshot present: Restore from automatic backup exactly once'
+    );
+    assert.equal(count(withSnapshot, 'import-backup'), 1, 'snapshot present: import exactly once');
+
+    // The Offline view has no stack of its own, so its card keeps the entry.
+    assert.equal(count(renderOffline(state()), 'import-backup'), 1, 'offline: import exactly once');
+    assert.equal(
+      count(
+        renderOffline(
+          state({ backupMeta: { lastBackupAt: null, lastAutoBackupAt: NOW - DAY_MS } })
+        ),
+        'restore-auto-backup'
+      ),
+      1,
+      'offline: restore exactly once'
+    );
   });
 
   test('no new data-actions: every card CTA is already handled', async () => {

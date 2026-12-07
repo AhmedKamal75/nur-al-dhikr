@@ -1,3 +1,7 @@
+# v5.17.241 - The data section offers each backup action once
+
+- The backup card on the data settings screen no longer repeats a button the same section already lists a few rows below. On a fresh install the screen showed "Import Backup" twice; with a snapshot it showed "Restore from automatic backup" twice. The Offline page keeps its own button, because there it is the only one.
+
 # v5.17.240 - The status strip no longer collapses the page on a wide screen
 
 - On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column: the strip was the first child of a row-shaped shell, so it took its own width and left almost nothing for the page. The strip now sits as a band above the page content, beside the menu and below the top bar, and the page keeps the full width it has with no notice at all. This was true for every notice the app can show - a stale copy in another tab, a recovered or damaged save, a payload from a newer version, and the compact form.
