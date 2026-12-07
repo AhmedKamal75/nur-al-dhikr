@@ -1,3 +1,7 @@
+# v5.17.245 - A verse reference in the search box is a jump
+
+- Typing a verse reference into the search box now offers that verse as the first row: 2:255, 2.255, 2 255, or 'surah 2 ayah 255', in Western or Arabic-Indic digits, and picking it opens the verse. The row names the surah in the language you are reading in, and picking the same reference a second time lands on it again instead of doing nothing.
+
 # v5.17.244 - A verse link lands on the verse
 
 - Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. It now keeps trying until the verse is actually on screen, stops the moment it is, and never pulls you back once you have scrolled away yourself. If the verse never appears it gives up quietly, exactly as before.
