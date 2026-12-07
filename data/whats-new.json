@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.240",
+      "title": "The status strip no longer collapses the page on a wide screen",
+      "date": "2026-12-07",
+      "en": "On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column. …",
+      "ar": "ولم يعد التنبيه يمتد بطول الصفحة التي خلفه: صار نصّه وأزراره متجاورين في الأعلى، بحجم ما يحتويانه."
+    },
+    {
       "version": "5.17.239",
       "title": "Notes saved by a newer version are no longer overwritten",
       "date": "2026-12-07",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "A verse link now lands on the verse even when the mushaf page takes seconds to load. The reveal used to give up while the page was still a skeleton, so the verse stayed below the fold.",
       "ar": "صارت روابط الآيات تصل بك إلى الآية حتى إذا استغرق تحميل صفحة المصحف ثوانٍ. كان الانتقال إلى الآية يتوقف قبل وصول الصفحة، فتبقى الآية أسفل الشاشة."
-    },
-    {
-      "version": "5.17.235",
-      "title": "A linked verse stays where it lands",
-      "date": "2026-12-06",
-      "en": "A linked verse now stays where it lands. Once you start reading, the page never pulls you back.",
-      "ar": "تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. كانت الصفحة تعيد رسم نفسها أثناء تحميل المصحف، وقد يترك ذلك الآية المحددة خارج مجال الرؤية؛ وصارت تعود إلى الظهور. وبعد أن تبدأ القراءة، لا تسحبك الصفحة إليها مرة أخرى."
     }
   ]
 }

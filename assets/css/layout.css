@@ -276,6 +276,34 @@ body.has-player #main {
     flex-direction: row;
   }
 
+  /* (v5.17.240, B133) The status strip is mounted as #app's FIRST child
+     (js/ui/staleBanner.js:113). Below 960 that is a column, so the strip is a
+     full-width band above the page. This breakpoint turns #app into a ROW, and
+     the strip became a flex item competing for the width: it sized to its own
+     max-content (719px at 1024, 1118px at 1440) and squeezed #main (flex:1,
+     basis 0) to 41px at 1024 and 58px at 1440 for the stale strip, so every view
+     behind a strip collapsed to zero width. Nothing overflowed, so no probe saw
+     it (B133).
+     Wrap, and give the strip a line of its own in the CONTENT column: the rail
+     is fixed at the inline start and the topbar is fixed over the top of that
+     column, so the strip starts beside the rail and below the topbar, exactly
+     where the page content starts. The width is the column's, not the
+     viewport's, so it cannot push the row wider. align-content:flex-start keeps
+     the strip's line at its own height instead of stretching it to the tallest
+     line (that stretch is what made the strip 269px tall and 4846px tall at
+     1024 before this). */
+  #app {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  #stale-banner {
+    flex: 0 0 auto;
+    inline-size: calc(100% - var(--sidenav-width));
+    margin-inline-start: var(--sidenav-width);
+    /* The topbar's own hairline border is not in --topbar-height. */
+    margin-block-start: calc(var(--topbar-height) + 1px);
+  }
+
   #topbar {
     position: fixed;
     inset-inline-start: var(--sidenav-width);
