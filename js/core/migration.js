@@ -12,7 +12,7 @@ import { SCHEMA_VERSION } from './config.js';
  * Supported legacy shapes:
  *  - schema_version 1: { version:1, sections:[{ category, items:[{ ar, en, translit, ... }] }] }
  *  - flat array: [{ arabic, translation, ... }] (no wrapper at all)
- *  - already-current: { schema_version: 2, metadata, categories }
+ *  - already-current: { schema_version: 3, metadata, categories }
  */
 export function migrate(raw, fallbackId = 'imported') {
   if (raw && raw.schema_version === SCHEMA_VERSION && Array.isArray(raw.categories)) {

@@ -135,7 +135,7 @@ describe('card render per state, both surfaces', () => {
         'no restore without a snapshot'
       );
       assert.ok(!html.includes('Snapshot size:'), 'no size claimed without bytes');
-      // (v5.17.241, C41b) the entry itself is the offline variant's alone.
+      // (v5.17.241, B134) the entry itself is the offline variant's alone.
       if (html.includes('data-variant="offline"')) {
         assert.ok(
           html.includes('data-action="import-backup"'),
@@ -166,7 +166,7 @@ describe('card render per state, both surfaces', () => {
       assert.ok(html.includes('Auto-backup on this device: 1 day(s) ago'), 'snapshot age stated');
       assert.ok(html.includes('Snapshot size: 14.2 KB'), 'snapshot size stated');
       assert.ok(!html.includes('last export'), 'fresh exports stay quiet');
-      // (v5.17.241, C41b) as above: the entry belongs to the offline variant.
+      // (v5.17.241, B134) as above: the entry belongs to the offline variant.
       assert.equal(
         html.includes('data-action="restore-auto-backup"'),
         html.includes('data-variant="offline"'),
@@ -257,7 +257,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
       'offline links in'
     );
     assert.ok(set.includes('#/offline') && !set.includes('#/settings/data'), 'settings links out');
-    // (v5.17.241, C41b) and the settings variant carries no restore entry of
+    // (v5.17.241, B134) and the settings variant carries no restore entry of
     // its own: the section's button stack already has both actions.
     assert.ok(!set.includes('data-action="restore-auto-backup"'), 'settings card has no restore');
     assert.ok(!set.includes('data-action="import-backup"'), 'settings card has no import');
@@ -274,7 +274,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
   });
 
   /**
-   * (v5.17.241, C41b) Counts, not presence. The Settings data section used to
+   * (v5.17.241, B134) Counts, not presence. The Settings data section used to
    * render the same action twice - the card's restore entry eight rows above
    * the section's own button stack - and which pair duplicated flipped with
    * lastAutoBackupAt. A presence test passes with the duplicate still there,

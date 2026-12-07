@@ -41,16 +41,18 @@ Object.defineProperty(globalThis, 'window', {
   value: { localStorage: stub },
 });
 
-const { STORAGE_KEY } = await import('../js/core/config.js');
+const { STORAGE_KEY, SCHEMA_VERSION } = await import('../js/core/config.js');
 const { store, actions } = await import('../js/core/state.js');
 const { FAULT_RESCUE_PREFIX, loadFaultRescue } = await import('../js/core/storage.js');
 const { wipeAppDataForReset } = await import('../js/app/drawer.js');
 const { en } = await import('../js/core/i18n/en.js');
 const { ar } = await import('../js/core/i18n/ar.js');
 
-/** A payload this build cannot read: schemaVersion 3, and real notes in it. */
+/** One past what this build reads: derived, so a bump does not have to edit it. */
+const FUTURE_VERSION = SCHEMA_VERSION + 1;
+/** A payload this build cannot read: one schema past it, and real notes in it. */
 const FUTURE = JSON.stringify({
-  schemaVersion: 3,
+  schemaVersion: FUTURE_VERSION,
   appVersion: '9.9.9',
   ayahNotes: { '2:255': 'a note only a newer shell can read' },
   duaJournal: [{ id: 'j1', ts: 1, date: '2026-12-07', text: 'kept', answered: false }],
@@ -58,7 +60,7 @@ const FUTURE = JSON.stringify({
 /** Truncated JSON: no shell can read this, whatever version wrote it. */
 const CORRUPT = '{"schemaVersion":2,"ayahNotes":{"2:255":"a note';
 /** Unparseable AND stamped future: recorded as a parse failure (the ordering). */
-const CORRUPT_FUTURE = '{"schemaVersion":3,"ayahNotes":{"2:255":"a note';
+const CORRUPT_FUTURE = `{"schemaVersion":${FUTURE_VERSION},"ayahNotes":{"2:255":"a note`;
 
 function reset(payload, { fail = [] } = {}) {
   mem.clear();
@@ -83,7 +85,7 @@ describe('the future-payload guard', () => {
     reset(FUTURE);
     assert.deepEqual(store.storageFault, {
       cause: 'future',
-      stampedVersion: 3,
+      stampedVersion: FUTURE_VERSION,
       copyKept: true,
     });
 
@@ -123,7 +125,7 @@ describe('the future-payload guard', () => {
     reset(FUTURE);
     assert.deepEqual(
       writes,
-      [`${FAULT_RESCUE_PREFIX}3`],
+      [`${FAULT_RESCUE_PREFIX}${FUTURE_VERSION}`],
       'the rescue copy is the only write hydrate makes'
     );
     assert.equal(mem.get(STORAGE_KEY), FUTURE, 'byte-identical straight after hydrate');
@@ -133,18 +135,19 @@ describe('the future-payload guard', () => {
   });
 
   test('a rescue copy that cannot be written does not unlock writing', () => {
-    reset(FUTURE, { fail: [`${FAULT_RESCUE_PREFIX}3`] });
+    reset(FUTURE, { fail: [`${FAULT_RESCUE_PREFIX}${FUTURE_VERSION}`] });
     assert.equal(store.storageFault.cause, 'future');
 
     save();
 
     assert.equal(mem.get(STORAGE_KEY), FUTURE, 'the refusal must not depend on the copy');
-    assert.equal(loadFaultRescue(3), null, 'the copy really did fail to land');
+    assert.equal(loadFaultRescue(FUTURE_VERSION), null, 'the copy really did fail to land');
   });
 
   test('the rescue copy is written once per session, not once per persist', () => {
     reset(FUTURE);
-    const rescueWrites = () => writes.filter((k) => k === `${FAULT_RESCUE_PREFIX}3`).length;
+    const rescueWrites = () =>
+      writes.filter((k) => k === `${FAULT_RESCUE_PREFIX}${FUTURE_VERSION}`).length;
     assert.equal(rescueWrites(), 1, 'hydrate keeps one copy');
 
     store.hydrate();
@@ -154,7 +157,11 @@ describe('the future-payload guard', () => {
     save();
 
     assert.equal(rescueWrites(), 1, 'a save must not rewrite the copy');
-    assert.equal(loadFaultRescue(3), FUTURE, 'and the copy is the exact original bytes');
+    assert.equal(
+      loadFaultRescue(FUTURE_VERSION),
+      FUTURE,
+      'and the copy is the exact original bytes'
+    );
   });
 
   test('bytes that will not parse are rescued, and the app saves again', () => {
@@ -176,7 +183,7 @@ describe('the future-payload guard', () => {
     reset(CORRUPT_FUTURE);
     assert.equal(store.storageFault.cause, 'parse');
     assert.equal(loadFaultRescue(null), CORRUPT_FUTURE);
-    assert.equal(loadFaultRescue(3), null, 'nothing is filed under the future slot');
+    assert.equal(loadFaultRescue(FUTURE_VERSION), null, 'nothing is filed under the future slot');
   });
 
   test('the reset the app calls sweeps the rescue slot', async () => {
@@ -184,11 +191,11 @@ describe('the future-payload guard', () => {
     // and a test that exercises a method no path reaches proves a function
     // works, not that the reader's reset does anything.
     reset(FUTURE);
-    assert.equal(loadFaultRescue(3), FUTURE);
+    assert.equal(loadFaultRescue(FUTURE_VERSION), FUTURE);
 
     await wipeAppDataForReset();
 
-    assert.equal(loadFaultRescue(3), null, 'a reset means reset');
+    assert.equal(loadFaultRescue(FUTURE_VERSION), null, 'a reset means reset');
     assert.equal(mem.get(STORAGE_KEY), undefined, 'and the payload goes with it');
   });
 
@@ -275,5 +282,34 @@ describe('the guard speaks in both languages', () => {
       assert.ok(!/update/i.test(en[key]), `en ${key}`);
       assert.ok(!/تحديث|حدّث/.test(ar[key]), `ar ${key}`);
     }
+  });
+
+  // (v5.17.242) The bump has a promise and a cost, and the promise is the one
+  // that can lose a reader's notes: every payload already on disk is stamped 2.
+  test('the stamp moved to 3, one past the 2 every existing payload carries', () => {
+    assert.equal(SCHEMA_VERSION, 3, 'a bump is a decision, not a drift');
+  });
+
+  test('a payload stamped by the previous schema still hydrates, notes and all', () => {
+    // The 2 is a literal on purpose. It is what every payload on disk today
+    // carries, so it must not move with SCHEMA_VERSION: if the stamp ever
+    // lands BELOW the payloads in the wild, this test has to go red rather
+    // than follow the constant down and stay green.
+    reset(
+      JSON.stringify({
+        schemaVersion: 2,
+        ayahNotes: { '2:255': 'a note from the older shell' },
+      })
+    );
+    assert.equal(store.storageFault, null, 'an older payload is not a fault');
+    assert.equal(store.getState().ayahNotes?.['2:255'], 'a note from the older shell');
+
+    save();
+
+    assert.equal(
+      JSON.parse(mem.get(STORAGE_KEY)).schemaVersion,
+      SCHEMA_VERSION,
+      'the next save re-stamps it forward'
+    );
   });
 });

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 344
+- js modules: 276 — data files: 30 — tests: 345
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -734,7 +734,7 @@ job: Minimal hash router. URL shape: #/view/seg1/seg2?q=foo The router only ever
 
 ### `js/core/schema.js`
 
-job: Validation and normalization for the unified content schema (schema_version 2). Nothing here touches the DOM, network, or storage — pure data functions only.
+job: Validation and normalization for the unified content schema (schema_version 3). Nothing here touches the DOM, network, or storage — pure data functions only.
 
 - exports: `normalizeDhikrAudio` (function), `hasVerifiedDhikrAudio` (function), `normalizeItem` (function), `normalizeCategory` (function), `normalizeDocument` (function), `validateDocument` (function), `processDocument` (function), `blankItem` (function), `blankCategory` (function), `normalizeCustomContentMap` (function)
 - emits: —
@@ -8563,6 +8563,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/rtl-mirror.test.js` — F-002/F-006: every hardcoded directional chevron is either mirrored by UI language (isRTL) or explicitly allowlisted with its reason. Book-order page turns (mushaf), surah sequence, (pins: —)
 - `tests/rtlCss.test.js` — RTL discipline gate. User-facing CSS must use logical properties (margin-inline, padding-inline, inset-inline, text-align: start) so Arabic RTL mirrors correctly. Physical (pins: —)
 - `tests/savedWords.test.js` — (no header comment) (pins: `../js/views/tafsirPanel.js`)
+- `tests/schema-migration.test.js` — (v5.17.242) the migrate() branch every shipped document takes now. Before the stamp moved to 3, a data/.json document (all still stamped 2) (pins: `../js/core/config.js`, `../js/core/migration.js`)
 - `tests/schema.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/schema.js`)
 - `tests/scripture-text-integrity.test.js` — (no header comment) (pins: —)
 - `tests/search-cancel-5.2.82.test.js` — BUG-09: background corpus builds stop scheduling chunks once the person leaves Search (no network here: 113 warm surahs + the cancel check runs before any fetch). (pins: `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`)

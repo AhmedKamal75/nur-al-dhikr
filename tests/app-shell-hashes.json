@@ -1,10 +1,10 @@
 {
-  "version": "5.17.241",
+  "version": "5.17.242",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "879ac0619bfada96973c58389419cd98d602c1afa376419c2a7e1add8c4ea00e",
+    "manifest.json": "3741a18cb5cd321102a9f044ec8ee04b87882891dd935d3e1544f0d0fa4970c8",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "2a2778d971493d0fc5a23bbe9b6280c1aca8e47a4c7f8f853bd2c5cec5abd5e8",
@@ -80,8 +80,8 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "be0ef5eb1013a07dc24865ed295aee8fea7718bcd99bec0aab678abe438b4768",
-    "js/core/config/app.js": "ea1aa7082a28b98d2eea9fa55a9e231d3cdbc3b893cab07ce38d01f6b4463a88",
+    "js/core/config.js": "417ec162bd8aaf2c7ba73be5a640c1925aad7a1c5599dea31531e7a726b86db1",
+    "js/core/config/app.js": "29327fc76f1bcb6a128371b825823be485644b2eab7bbfcbb7a347621bb3cb73",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
     "js/core/config/sanitize.js": "f78771d3797318e4f6d2358f61631872cfc47f74d038ed40ec720bd6d02adb2b",
@@ -91,9 +91,9 @@
     "js/core/i18n/ar.js": "e3ff7ed25384bd784f7c743bfd10d90bf6d87fc454d8c69c8ddabf26793cf076",
     "js/core/i18n/en.js": "ff84544de322e38b3fbcc14cf531d9d7d8e25d7fbf2738c0fb6bb3a9789d0881",
     "js/core/icons.js": "34684317dfdefc743b9f0f300201341f85a7743598a61d2f352107490b0b2bf8",
-    "js/core/migration.js": "749f800f78bbf0c8b5872355c88ff30e447ecb5ee8c022cdff1601a15f7b8424",
+    "js/core/migration.js": "051bec2f38326db27e0c0dba17103c8346c1e4c413eb1ee5e4bf3fa794ea1ac9",
     "js/core/router.js": "ebe9893dcca23a2c248077166270bcf1ad5e57bfd6ccc1e25daf6744305fe24d",
-    "js/core/schema.js": "d0a36b78058e903787063e89eb66a9e74d2c4758b881794d15b5657d8d53863d",
+    "js/core/schema.js": "012933f399aa67fc8a373921cf5ded374ccf5308c8fe90d02644ac5a1a7dd832",
     "js/core/state.js": "e440a514139e58fd194c6040b64ed89edad4d2b54d04183d2435e68310971ee4",
     "js/core/state/actions.js": "91be439e0062fcf2bd29c0be3cb1e97420479647fb712ba639e672bdabd28ca1",
     "js/core/state/initial.js": "5ab9fea1bf895fe425ff8d987d0fa8599052fbb8a23e262288a16edc2f9d41bc",
@@ -243,7 +243,7 @@
     "js/views/ambient.js": "e045e06e7197e55acb75481d6f300611977b7c58ec90b8ac4208ed22048b0666",
     "js/views/audioManager.js": "dd901b1c96d2dd2e68ec1f937f1e71a055f47c89f9470ce20459898de04a8f02",
     "js/views/ayahStudy.js": "e35596cdeb4ce9c156f753851446ad0c1988c6b72523648e8c9e805d83ba1f3c",
-    "js/views/backupSummary.js": "34e8f73854e2f4ccec8ad5ae5102b7b98c5827f5160f72bb6f6527d8fcb24636",
+    "js/views/backupSummary.js": "4937c9f50a1eb503c403ab5532d5b400ac4f1873edeb10529e89e9e1f761e96a",
     "js/views/calendar.js": "5805b32692798de756c2fdc02048656f64df4188b5a593d0482011b6b2a49989",
     "js/views/category.js": "52c0f5c9d62a633cb87b182fb01f289e3f18a901f19c5d59e49b1f3b35332507",
     "js/views/certificate.js": "c4a00a34ba49146fcd9b836fc997bf4172e1c437911338550a45ac637d0b045d",
@@ -310,6 +310,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "97e6c7fd04ac745afc65561efdf5865527166c412a69c631ba0706e8adef8915"
+    "sw.js": "5db49c47740425c4382947e123ef286886e4aa42e96d7323de1c1961496bedef"
   }
 }

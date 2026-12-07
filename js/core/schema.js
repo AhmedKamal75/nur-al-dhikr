@@ -1,6 +1,6 @@
 /**
  * schema.js
- * Validation and normalization for the unified content schema (schema_version 2).
+ * Validation and normalization for the unified content schema (schema_version 3).
  * Nothing here touches the DOM, network, or storage — pure data functions only.
  */
 

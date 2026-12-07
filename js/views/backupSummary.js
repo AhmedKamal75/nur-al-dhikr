@@ -106,10 +106,10 @@ export function backupContentCount(state) {
  *     section): carries the entry, because on that screen it is the only one.
  *   - 'settings' (rendered in the Settings data section, links out to the
  *     Offline library): carries NO entry. The same two actions are already in
- *     that section's button stack eight rows below (settings.js:860 and :862),
+ *     that section's button stack eight rows below (settings.js:861 and :862),
  *     so the card's entry rendered a second identical button on the same
  *     screen: "Import Backup" twice on a fresh install, "Restore from
- *     automatic backup" twice once a snapshot exists (v5.17.241, C41b).
+ *     automatic backup" twice once a snapshot exists (v5.17.241, B134).
  *     Scoped out rather than turned into a link to the stack, because a card
  *     whose entry says "the buttons are further down" is worse than no entry.
  *
@@ -149,9 +149,9 @@ export function backupSummaryHTML(state, opts = {}) {
   // snapshot that was never taken would be a lie, so the no-snapshot state
   // offers the import path instead.
   //
-  // (v5.17.241, C41b) NOT on the settings variant. That section's own button
+  // (v5.17.241, B134) NOT on the settings variant. That section's own button
   // stack already renders restore-auto-backup and import-backup
-  // (settings.js:860 and :862), so this entry was a second identical button on
+  // (settings.js:861 and :862), so this entry was a second identical button on
   // the same screen - one action rendered twice, eight rows apart, and which
   // pair duplicated flipped with lastAutoBackupAt. The entry is scoped out
   // here rather than replaced by a link down to the stack: a card that points

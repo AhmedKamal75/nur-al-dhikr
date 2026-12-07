@@ -58,6 +58,22 @@ test('every OPEN ledger row is either listed as open or explicitly not open here
   );
 });
 
+test('no backlog id is used twice', () => {
+  // (v5.17.242) The ids are how rows get cited from code comments, release
+  // notes and PR bodies, so a duplicate makes every citation ambiguous. Two
+  // collisions shipped green - B116 and B117 each meant two different rows -
+  // because this file pinned the version line, the ledger count and open-row
+  // visibility, and never looked at ids at all.
+  const ids = [...backlog.matchAll(/^\|\s*\*\*(B\d+)\b/gm)].map((m) => m[1]);
+  // A floor only so the regex cannot silently match nothing; the assertion
+  // that matters is uniqueness below. 31 rows carry a B-id today.
+  assert.ok(ids.length >= 25, `expected the backlog's B-rows, found ${ids.length}`);
+  const counts = new Map();
+  for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+  const dupes = [...counts].filter(([, n]) => n > 1).map(([id, n]) => `${id} x${n}`);
+  assert.deepEqual(dupes, [], 'duplicate backlog ids make every citation ambiguous');
+});
+
 test('the backlog records the score history it claims', () => {
   // \s+ everywhere: prettier pads the table columns, and a strict single
   // space silently matched zero rows — which would have made this test
