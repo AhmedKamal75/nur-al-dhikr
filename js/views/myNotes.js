@@ -1,7 +1,10 @@
 /**
  * views/myNotes.js — (v5.17.192, C23) the "My notes" list: every private
  * per-ayah note the reader has written from the study rail, in corpus
- * order, each linking back to its ayah in the classic reader.
+ * order, each linking back to its ayah in the classic reader. (v5.17.237,
+ * C43) it also lists hadith notes, read through the same hadithNoteRows()
+ * the palette and the writing export use, so the page cannot drift from
+ * them.
  *
  * Notes are LOCAL ONLY (the C23 contract): never uploaded, never shared,
  * no fiqh claims — just the reader's own reflections next to the ayah
@@ -67,10 +70,8 @@ export function ownNoteEntries(state, lang, query) {
     a,
     query,
   }));
-  const books = state?.hadith?.index?.books || [];
   const hadiths = hadithNoteRows(state).map((r) => {
-    const book = books.find((b) => b.id === r.bookId);
-    const name = book ? pickLocale(book.name || { en: r.bookId }, lang) : r.bookId;
+    const name = hadithBookName(state, r.bookId, lang);
     return {
       text: r.text,
       sub: `${name} · #${r.n}`,
@@ -81,6 +82,13 @@ export function ownNoteEntries(state, lang, query) {
     };
   });
   return [...ayahs, ...hadiths];
+}
+
+/** Book name for a hadith note ref; the bare book id when the index is absent. */
+export function hadithBookName(state, bookId, lang) {
+  const books = state?.hadith?.index?.books || [];
+  const book = books.find((b) => b.id === bookId);
+  return book ? pickLocale(book.name || { en: bookId }, lang) : bookId;
 }
 
 export function surahName(state, n) {
@@ -109,18 +117,38 @@ function noteRow(state, lang, [key, surah, ayah, text]) {
   </li>`;
 }
 
+function hadithNoteRow(state, lang, row) {
+  const name = hadithBookName(state, row.bookId, lang);
+  const href = buildHash(VIEWS.HADITH, { id: row.bookId, n: String(row.n) });
+  return `
+  <li class="my-notes__row" data-note-key="${escapeHTML(row.key)}" data-note-kind="hadith">
+    <div class="my-notes__ref">
+      <a class="my-notes__open" href="${href}" data-action="navigate" data-view="${VIEWS.HADITH}" data-id="${escapeHTML(row.bookId)}" data-n="${row.n}">
+        <span class="my-notes__surah">${escapeHTML(name)}</span>
+        <span class="my-notes__key" dir="ltr">#${row.n}</span>
+      </a>
+      <button type="button" class="icon-btn icon-btn--sm" data-action="hadith-note-open" data-book-id="${escapeHTML(row.bookId)}" data-n="${row.n}" aria-label="${escapeHTML(t('notes.edit', lang))}" title="${escapeHTML(t('notes.edit', lang))}">
+        ${icon('edit', { size: 15 })}
+      </button>
+    </div>
+    <p class="my-notes__text" dir="auto">${escapeHTML(row.text)}</p>
+  </li>`;
+}
+
 export function renderMyNotes(state) {
   const lang = state?.settings?.language || 'en';
   const rows = myNotesRows(state);
+  const hadithRows = hadithNoteRows(state);
+  const total = rows.length + hadithRows.length;
   return `
   <section class="view view--my-notes">
     <h1 class="view__title">${escapeHTML(t('notes.title', lang))}</h1>
     <p class="view__subtitle">${escapeHTML(t('notes.subtitle', lang))}</p>
     ${
-      rows.length
-        ? `<p class="view__meta" role="status">${escapeHTML(t(rows.length === 1 ? 'notes.countOne' : 'notes.count', lang, { n: rows.length }))}</p>
+      total
+        ? `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>
     <ul class="my-notes__list">
-      ${rows.map((row) => noteRow(state, lang, row)).join('')}
+      ${rows.map((row) => noteRow(state, lang, row)).join('')}${hadithRows.map((row) => hadithNoteRow(state, lang, row)).join('')}
     </ul>`
         : emptyStateHTML({
             iconName: 'edit',

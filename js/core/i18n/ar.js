@@ -2543,7 +2543,7 @@ export const ar = {
   'hadith.noteDeleted': 'حُذفت الملاحظة',
   // (v5.17.192, C23) private per-ayah notes — local only, never shared.
   'notes.title': 'ملاحظاتي',
-  'notes.subtitle': 'تأملاتك الخاصة على الآيات — تُحفظ على هذا الجهاز فقط.',
+  'notes.subtitle': 'تأملاتك الخاصة على الآيات والأحاديث — تُحفظ على هذا الجهاز فقط.',
   'notes.count': '{n} ملاحظات',
   'notes.countOne': 'ملاحظة واحدة',
   'notes.emptyTitle': 'لا ملاحظات بعد',
