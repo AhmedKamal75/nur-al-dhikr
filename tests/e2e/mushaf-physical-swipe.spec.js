@@ -303,6 +303,22 @@ for (const language of ['en', 'ar']) {
           lines: tops.size,
         };
       });
+    // (2026-12-07) Wait for the fit to have COMMITTED, not for a clock. The fit
+    // writes --mushaf-fit-scale and stamps wrap.dataset.mushafFit='committed'
+    // (js/app/autoFit.js:152-154; the comment there is explicit that a non-empty
+    // var alone cannot tell a settled fit from a measurement in progress), and
+    // the drag clone copies the scale from the original wrap at drag start
+    // (js/app/mushafSwipe.js:70-71). A read taken before the commit measures
+    // 1.65rem with no scale - 26.4px at the suite's 16px root - while the clone
+    // then carries the committed 17.9256px, and the difference is exactly the
+    // 8.4744 that failed on main at 0d4632f (run 47714144604). The 450ms below
+    // stays for the fullscreen entrance animation only; the fit is no longer on
+    // a clock.
+    await page.waitForFunction(
+      () => !!document.querySelector('#main .mushaf-page-wrap[data-mushaf-fit="committed"]'),
+      null,
+      { timeout: 15000 }
+    );
     await page.waitForTimeout(450); // Let the fullscreen entrance finish before measuring its fixed geometry.
     const before = await geometry('#main .mushaf-book');
     const client = await page.context().newCDPSession(page);
