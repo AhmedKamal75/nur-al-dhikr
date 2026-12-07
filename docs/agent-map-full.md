@@ -2760,13 +2760,13 @@ job: Look-alike (mutashabihat) drill — a hifz practice mode for ayat that rese
 
 ### `js/views/myNotes.js`
 
-job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader.
+job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader. (v5.17.237,
 
-- exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `surahName` (function), `renderMyNotes` (function)
-- emits: `ayah-note-open`, `navigate`
+- exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `hadithBookName` (function), `surahName` (function), `renderMyNotes` (function)
+- emits: `ayah-note-open`, `hadith-note-open`, `navigate`
 - handles: —
 - i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
-- routes: `VIEWS.QURAN`
+- routes: `VIEWS.HADITH`, `VIEWS.QURAN`
 
 ### `js/views/offline.js`
 
@@ -3122,7 +3122,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadith-mem-review`: emitted by `js/views/hadithCard.js`; handled in `js/app/handlers/items.js`
 - `hadith-memorize`: emitted by `js/views/hadithCard.js`; handled in `js/app/handlers/items.js`
 - `hadith-note-delete`: emitted by `js/app/handlers/items.js`; handled in `js/app/handlers/items.js`
-- `hadith-note-open`: emitted by `js/views/hadithCard.js`; handled in `js/app/handlers/items.js`
+- `hadith-note-open`: emitted by `js/views/hadithCard.js`, `js/views/myNotes.js`; handled in `js/app/handlers/items.js`
 - `hadith-page-next`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/items.js`
 - `hadith-page-prev`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/items.js`
 - `hadith-recovery-more`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/items.js`
@@ -4211,6 +4211,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gradeStep`: `js/domain/hifz.js`
 - `h`: `js/core/utils.js`
 - `hadithBookJob`: `js/domain/offline.js`
+- `hadithBookName`: `js/views/myNotes.js`
 - `hadithBookOfflineState`: `js/domain/offline.js`
 - `hadithBookRowKey`: `js/domain/offline.js`
 - `hadithCardHTML`: `js/views/hadithCard.js`
@@ -6280,6 +6281,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `habit`: `js/domain/nudge.js`, `js/domain/prayerLog.js`, `js/services/checklist.js`
 - `hadith`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/domain/hadithSearch.js`, `js/domain/hadithStudy.js`, `js/domain/offline.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/hadithCard.js`, `js/views/palette.js`
 - `hadithbookjob`: `js/domain/offline.js`
+- `hadithbookname`: `js/views/myNotes.js`
 - `hadithbookofflinestate`: `js/domain/offline.js`
 - `hadithbookrowkey`: `js/domain/offline.js`
 - `hadithcardhtml`: `js/views/hadithCard.js`

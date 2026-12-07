@@ -1,3 +1,7 @@
+# v5.17.237 - My notes lists hadith notes
+
+- Notes you write on a hadith now appear on the My notes page, after your ayah notes, each linking back to its hadith. A hadith note was saved and searchable before this, but the page only ever listed ayah notes.
+
 # v5.17.236 - A slow page load no longer hides a linked verse
 
 - A verse link now lands on the verse even when the mushaf page takes seconds to load. The reveal used to give up while the page was still a skeleton, so the verse stayed below the fold.

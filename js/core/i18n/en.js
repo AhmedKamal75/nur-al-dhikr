@@ -2663,7 +2663,7 @@ export const en = {
   'hadith.noteDeleted': 'Note deleted',
   // (v5.17.192, C23) private per-ayah notes — local only, never shared.
   'notes.title': 'My notes',
-  'notes.subtitle': 'Your private reflections on ayahs — kept on this device only.',
+  'notes.subtitle': 'Your private reflections on ayahs and hadith — kept on this device only.',
   'notes.count': '{n} notes',
   'notes.countOne': '1 note',
   'notes.emptyTitle': 'No notes yet',

@@ -222,6 +222,78 @@ describe('my notes list', () => {
 });
 
 /* ------------------------------------------------------------------ */
+/* C43 (v5.17.237): My notes lists hadith notes                         */
+/* ------------------------------------------------------------------ */
+
+const hadithState = (lang = 'en', ayahNotes = {}, hadithNotes = {}, books = null) => ({
+  settings: { language: lang },
+  quran: {
+    meta: {
+      surahs: [
+        { number: 1, nameTransliteration: 'Al-Fatihah', nameAr: 'الفاتحة' },
+        { number: 2, nameTransliteration: 'Al-Baqarah', nameAr: 'البقرة' },
+      ],
+    },
+  },
+  hadith: {
+    index: {
+      books: books || [
+        { id: 'bukhari', name: { en: 'Sahih al-Bukhari', ar: 'صحيح البخاري' } },
+        { id: 'nawawi', name: { en: 'Riyad al-Salihin', ar: 'رياض الصالحين' } },
+      ],
+    },
+  },
+  ayahNotes,
+  hadithNotes,
+});
+
+describe('C43 my-notes lists hadith notes', () => {
+  test('a hadith note renders on its own instead of the empty state', () => {
+    const html = renderMyNotes(hadithState('en', {}, { 'bukhari:1': 'intention' }));
+    assert.match(html, /1 note/);
+    assert.ok(!html.includes('No notes yet'), 'hadith notes are not an empty list');
+    assert.match(html, /intention/);
+    assert.match(html, /data-note-kind="hadith"/);
+  });
+
+  test('the row carries a deep link and the existing edit control', () => {
+    const html = renderMyNotes(hadithState('en', {}, { 'bukhari:12': 'text' }));
+    assert.match(html, /data-action="hadith-note-open" data-book-id="bukhari" data-n="12"/);
+    assert.match(html, /Sahih al-Bukhari/);
+    assert.match(html, /#12/);
+  });
+
+  test('ayah rows keep their order and come before hadith rows', () => {
+    const html = renderMyNotes(
+      hadithState('en', { '2:255': 'verse', '1:1': 'opening' }, { 'nawawi:5': 'hadith text' })
+    );
+    assert.match(html, /3 notes/);
+    const first = html.indexOf('opening');
+    const second = html.indexOf('verse');
+    const third = html.indexOf('hadith text');
+    assert.ok(first > 0 && second > first && third > second, 'ayah notes then hadith notes');
+  });
+
+  test('an unknown book id degrades to the bare id rather than dropping the row', () => {
+    const html = renderMyNotes(hadithState('en', {}, { 'missingbook:3': 'still here' }));
+    assert.match(html, /missingbook/);
+    assert.match(html, /still here/);
+  });
+
+  test('Arabic chrome names the book in Arabic', () => {
+    const html = renderMyNotes(hadithState('ar', {}, { 'bukhari:2': 'نية' }));
+    assert.match(html, /صحيح البخاري/);
+    assert.match(html, /ملاحظة واحدة/);
+  });
+
+  test('the page reads hadith notes through hadithNoteRows, not a second builder', () => {
+    const src = read('js/views/myNotes.js');
+    const body = src.slice(src.indexOf('export function renderMyNotes'));
+    assert.ok(body.includes('hadithNoteRows(state)'), 'renderMyNotes must consume hadithNoteRows');
+  });
+});
+
+/* ------------------------------------------------------------------ */
 /* Planner-caught regressions (v5.17.192 review)                        */
 /* ------------------------------------------------------------------ */
 

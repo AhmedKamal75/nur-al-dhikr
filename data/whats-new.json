@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.237",
+      "title": "My notes lists hadith notes",
+      "date": "2026-12-07",
+      "en": "Notes you write on a hadith now appear on the My notes page, after your ayah notes, each linking back to its hadith. …",
+      "ar": "تظهر الآن ملاحظاتك على الأحاديث في صفحة ملاحظاتي، بعد ملاحظات الآيات، وكلٌّ منها يعود بك إلى حديثه. كان التطبيق يحفظ ملاحظة الحديث ويجدها في البحث، لكن الصفحة لم تكن تعرض إلا ملاحظات الآيات."
+    },
+    {
       "version": "5.17.236",
       "title": "A slow page load no longer hides a linked verse",
       "date": "2026-12-06",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Nothing changes on screen. An internal loading flag was being cleared while its own fetch was still running, so a slow load could look like it had restarted and the automatic checks could not tell a real start from a stale one. …",
       "ar": "لا تغيير مرئي. كان علم تحميل داخلي يُصفَّر بينما طلبه ما زال جاريًا، فكان التحميل البطيء يبدو كأنه بدأ من جديد. صار يُصفَّر فقط عندما لا يكون هناك طلب جارٍ."
-    },
-    {
-      "version": "5.17.232",
-      "title": "Retry works straight away",
-      "date": "2026-12-06",
-      "en": "Retry now works straight away on the word-roots, full roots, tafsir and tajweed screens. After a failed load, tapping Retry used to do nothing for up to 30 seconds; it now tries again at once, as it already did for the Qur'an list.",
-      "ar": "يعمل زر إعادة المحاولة فورًا في شاشات الجذور والجذور الكاملة والتفسير والتجويد. كان الضغط عليه بعد فشل التحميل لا يفعل شيئًا لمدة تصل إلى 30 ثانية؛ وصار يعيد المحاولة في الحال كما كان يفعل في قائمة القرآن."
     }
   ]
 }
