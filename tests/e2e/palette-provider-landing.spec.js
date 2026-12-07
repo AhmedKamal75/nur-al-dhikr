@@ -194,11 +194,12 @@ test('a landing that inserts a row above keeps the selection on the row, not the
         idx: el?.dataset.idx ?? null,
         text: (el?.textContent || '').trim(),
         action: el?.dataset.action ?? null,
+        itemId: el?.dataset.itemid ?? null,
       };
     });
   const before = await read();
   expect(before.idx).toBe('5');
-  expect(before.action).toBe('open-focus');
+  expect(before.itemId).toBe('asma-001');
 
   await page.evaluate(() =>
     document
@@ -220,12 +221,91 @@ test('a landing that inserts a row above keeps the selection on the row, not the
     'navigate'
   );
   const after = await read();
+  // The identity is the row's own id: both this row and the one that would sit
+  // at its old position carry data-action="open-focus", so the action alone
+  // cannot tell them apart and the text could change with a translation.
+  expect(after.itemId).toBe('asma-001');
   expect(after.text).toBe(before.text);
-  expect(after.action).toBe(before.action);
   expect(after.idx).not.toBe(before.idx);
   expect(after.idx).toBe('6');
 
   // And Enter acts on that row, not on whatever moved into its old position.
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#palette-input')).toHaveCount(0);
+});
+
+test('a landing after "See all" keeps the expanded row the reader is looking at (ar)', async ({
+  page,
+}) => {
+  await seed(page, 'ar');
+
+  let arm = false;
+  let release;
+  const landing = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/data/**', async (route) => {
+    if (!arm) return route.continue();
+    await landing;
+    return route.continue();
+  });
+
+  await page.goto('#/home');
+  await expect(page.locator('[data-action="open-palette"]')).toBeVisible({ timeout: 20000 });
+  await page.waitForLoadState('networkidle').catch(() => {});
+
+  arm = true;
+  await page.locator('[data-action="open-palette"]').click();
+  const input = page.locator('#palette-input');
+  await expect(input).toBeVisible();
+  await input.fill('الرحمن');
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(7);
+
+  // The reader taps the library group's "See all", which opens 15 more rows and
+  // leaves them looking at the row where the expansion happened.
+  await page.locator('[data-palette-group="library"]').click();
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(21);
+
+  const read = () =>
+    page.evaluate(() => {
+      const el = document.querySelector('#palette-results .palette__item--active');
+      return {
+        idx: el?.dataset.idx ?? null,
+        itemId: el?.dataset.itemid ?? null,
+        focused: el === document.activeElement,
+      };
+    });
+  const before = await read();
+  expect(before.idx).toBe('6');
+  expect(before.itemId).toBeTruthy();
+  expect(before.focused).toBe(true);
+
+  await page.evaluate(() =>
+    document
+      .querySelector('#palette-results .palette__item--active')
+      ?.setAttribute('data-pre-landing', '1')
+  );
+
+  release();
+  await expect(page.locator('#palette-results [data-pre-landing]')).toHaveCount(0, {
+    timeout: 30000,
+  });
+
+  // The landing inserted "55 · الرحمن" above the reader, so the row they are
+  // looking at moved down one. It is still the active row, still the same row.
+  await expect(page.locator('#palette-results .palette__item').first()).toHaveAttribute(
+    'data-action',
+    'navigate'
+  );
+  // Only the navigate row landed above the reader; the reciter rows that came
+  // with it are below the library group, so the index moves by exactly one.
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(27);
+  const after = await read();
+  expect(after.itemId).toBe(before.itemId);
+  expect(after.idx).toBe('7');
+
+  // Enter goes through the focused-row branch, which is the other path that
+  // moves the highlight, so this one flow covers both.
   await page.keyboard.press('Enter');
   await expect(page.locator('#palette-input')).toHaveCount(0);
 });
