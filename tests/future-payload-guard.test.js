@@ -218,6 +218,7 @@ describe('the guard speaks in both languages', () => {
     'stale.parseBody',
     'stale.parseBodyNoCopy',
     'stale.futureNoUpdate',
+    'stale.futureUpdatePending',
     'notes.futureTitle',
     'notes.futureHint',
     'settings.resetConfirmFuture',
@@ -231,6 +232,36 @@ describe('the guard speaks in both languages', () => {
       assert.equal(typeof ar[key], 'string', `ar is missing ${key}`);
       assert.ok(en[key].length > 10 && ar[key].length > 10, `${key} is too short to be a sentence`);
     }
+  });
+
+  test('the update handshake is the bare string sw.js listens for', async () => {
+    // The message shape is the whole contract between the strip and the worker.
+    // sw.js matches a string; anything else falls through its listener and the
+    // waiting worker never skips, which reads as a plain reload.
+    const fs = await import('node:fs');
+    const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+    const sw = read('sw.js');
+    assert.match(sw, /event\.data === 'SKIP_WAITING'/, 'sw.js must keep listening for the string');
+
+    const staleTab = read('js/app/staleTab.js');
+    assert.match(staleTab, /postMessage\('SKIP_WAITING'\)/, 'the strip must post the string');
+    assert.doesNotMatch(
+      staleTab,
+      /type: 'SKIP_WAITING'/,
+      'the object shape is what made the button a plain reload'
+    );
+
+    // And nothing else in js/ may reintroduce it.
+    const walk = (dir) =>
+      fs
+        .readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })
+        .flatMap((e) => {
+          const rel = `${dir}/${e.name}`;
+          if (e.isDirectory()) return walk(rel);
+          return e.name.endsWith('.js') ? [rel] : [];
+        });
+    const offenders = walk('js').filter((rel) => /type: 'SKIP_WAITING'/.test(read(rel)));
+    assert.deepEqual(offenders, [], 'no module may post SKIP_WAITING as an object');
   });
 
   test('the Arabic strip keeps the sentence the product decided on', () => {

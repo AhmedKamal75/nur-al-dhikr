@@ -1,7 +1,7 @@
 # v5.17.239 - Notes saved by a newer version are no longer overwritten
 
 - If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. The notes page explains what happened and the app does not write anything until it is updated.
-- If the saved notes are damaged rather than newer, the app keeps a copy of them and starts fresh, so you can carry on using it. The notice says a copy has been kept.
+- If the saved notes are damaged rather than newer, the app keeps a copy of them and starts fresh, so you can carry on using it. The notice says whether a copy was kept.
 
 # v5.17.238 - A search hit shows the words around your match
 

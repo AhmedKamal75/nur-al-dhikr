@@ -116,15 +116,46 @@ test.describe('en: the parse path', () => {
 test.describe('en: the future line', () => {
   test.use({ locale: locale.en });
 
-  test('Reload goes through the update path, not a plain reload into the same strip', async ({
-    page,
-  }) => {
+  // This harness runs with no service worker, so it can prove the branch where
+  // nothing is waiting and nothing else. The waiting-worker branch is the next
+  // test, with a registration injected through the app's own runtime object.
+  test('Reload says there is no update when nothing is waiting', async ({ page }) => {
     await seed(page);
-    // No service worker in this harness, so no update can be waiting: the
-    // button must say so instead of reloading into the same strip.
     const before = page.url();
     await page.locator('#stale-banner [data-stale-action="reload"]').click();
     await expect(page.locator('.toast')).toContainText(en['stale.futureNoUpdate']);
+    await expect(page.locator('#stale-banner')).toBeVisible();
+    expect(page.url()).toBe(before);
+  });
+
+  test('Reload hands over to a waiting worker with the bare string sw.js listens for', async ({
+    page,
+  }) => {
+    await seed(page);
+    // sw.js: `if (event.data === 'SKIP_WAITING') self.skipWaiting()`. An object
+    // falls through every branch of that listener, which is how this button was
+    // a plain reload four seconds late while its own test stayed green.
+    await page.evaluate(async () => {
+      const { rt } = await import('/js/app/rt.js');
+      window.__posted = null;
+      rt.swRegistration = {
+        waiting: { postMessage: (message) => (window.__posted = message) },
+        update: async () => {},
+      };
+    });
+
+    const before = page.url();
+    await page.locator('#stale-banner [data-stale-action="reload"]').click();
+
+    await expect
+      .poll(() => page.evaluate(() => window.__posted), { timeout: 3000 })
+      .toBe('SKIP_WAITING');
+    const posted = await page.evaluate(() => ({
+      value: window.__posted,
+      type: typeof window.__posted,
+    }));
+    expect(posted.type, 'the worker listens for a string, not an object').toBe('string');
+    // Nothing navigates: the reload waits for controllerchange.
     await expect(page.locator('#stale-banner')).toBeVisible();
     expect(page.url()).toBe(before);
   });

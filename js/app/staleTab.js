@@ -145,17 +145,33 @@ async function reloadIntoUpdate() {
   const reg = rt.swRegistration;
   const skipInto = (worker) => {
     try {
-      worker.postMessage({ type: 'SKIP_WAITING' });
+      // sw.js listens for the BARE STRING (`event.data === 'SKIP_WAITING'`);
+      // an object falls through every branch of that listener, so the worker
+      // never skips and this button becomes a plain reload, four seconds late.
+      // updatePrompt.js posts the string for the same reason.
+      worker.postMessage('SKIP_WAITING');
     } catch {
       window.location.reload();
       return;
     }
-    navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), {
-      once: true,
-    });
-    // A worker that never takes control must not leave the reader pressing a
-    // button that does nothing.
-    setTimeout(() => window.location.reload(), UPDATE_WAIT_MS);
+    let handedOver = false;
+    try {
+      navigator.serviceWorker.addEventListener(
+        'controllerchange',
+        () => {
+          handedOver = true;
+          window.location.reload();
+        },
+        { once: true }
+      );
+    } catch {
+      /* no controller events here: the timeout below says so instead */
+    }
+    // No blind reload: if the worker is slow, reloading into the old controller
+    // lands on this same strip and explains nothing. Say it instead.
+    setTimeout(() => {
+      if (!handedOver) showToast(t('stale.futureUpdatePending', l), { duration: 8000 });
+    }, UPDATE_WAIT_MS);
   };
   if (reg?.waiting) {
     skipInto(reg.waiting);

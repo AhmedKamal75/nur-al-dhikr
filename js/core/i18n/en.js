@@ -2772,6 +2772,8 @@ export const en = {
   'stale.parseBodyNoCopy':
     "We couldn't read the notes saved on this device, and there wasn't room to keep a copy. The app is starting fresh.",
   'stale.futureNoUpdate': 'No update is ready on this device yet. Try again in a few minutes.',
+  'stale.futureUpdatePending':
+    'The update is still installing on this device. Try Reload again in a moment.',
   'stale.restored': 'The other tab’s changes are now saved here.',
   'stale.restoredReplaced':
     'Restored. What was here a moment ago is kept in a copy, so nothing was lost.',

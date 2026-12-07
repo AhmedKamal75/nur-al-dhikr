@@ -3,8 +3,8 @@
 - If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. The notes page explains what happened and the app does not write anything until it is updated.
   Arabic: إذا كانت ملاحظاتك قد حُفظت بإصدار أحدث من التطبيق، صار التطبيق يتركها كما هي ويخبرك بذلك، بدل أن يعرض صفحة ملاحظات فارغة ويكتب فوقها. وتشرح صفحة الملاحظات ما حدث، ولا يكتب التطبيق شيئًا حتى يُحدَّث.
   Date: 2026-12-07
-- If the saved notes are damaged rather than newer, the app keeps a copy of them and starts fresh, so you can carry on using it. The notice says a copy has been kept.
-  Arabic: وإذا كانت الملاحظات المحفوظة تالفة لا أحدث، احتفظ التطبيق بنسخة منها وبدأ من جديد حتى تستطيع متابعة الاستخدام. ويذكر التنبيه أنه احتُفظ بنسخة منها.
+- If the saved notes are damaged rather than newer, the app keeps a copy of them and starts fresh, so you can carry on using it. The notice says whether a copy was kept.
+  Arabic: وإذا كانت الملاحظات المحفوظة تالفة لا أحدث، احتفظ التطبيق بنسخة منها وبدأ من جديد حتى تستطيع متابعة الاستخدام. ويذكر التنبيه ما إذا كان قد احتُفظ بنسخة منها.
   Date: 2026-12-07
 
 ## v5.17.238 - A search hit shows the words around your match
