@@ -238,6 +238,22 @@ function paletteClickCloser(e) {
     return;
   }
   if (e.target?.closest?.('[data-action]')) {
+    // A row whose href is already the current hash: the router refuses an
+    // identical hash on purpose (after scrolling to the top, v5.2.77 BUG-07),
+    // so a second pick of the same reference would throw the reader to the top
+    // of the surah and never re-enter the reveal. Dispatch the navigation here
+    // instead - a NAVIGATE that reaches the reducer re-arms the reveal, which
+    // is what makes the second pick land like the first.
+    const row = e.target.closest('a[href]');
+    if (row && row.dataset?.ay && row.getAttribute('href') === window.location.hash) {
+      try {
+        store.dispatch(
+          actions.navigate(row.dataset.view, { id: row.dataset.id, ay: row.dataset.ay })
+        );
+      } catch {
+        /* the router still has the hash; this is the reveal's second chance */
+      }
+    }
     // A pick redeems the typed query: record it like any other search so
     // history reflects searches that led somewhere (typing alone never did).
     const q = currentQuery().trim().slice(0, 200);

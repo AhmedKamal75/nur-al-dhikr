@@ -304,6 +304,8 @@ export const en = {
   'palette.navigate': 'Go to',
   'palette.surah': 'Surahs',
   'palette.ayah': 'Quran verses',
+  'palette.reference': 'Go to reference',
+  'palette.referenceGo': 'Surah {surah}, ayah {ayah}',
   'palette.library': 'Adhkar & duas',
   'palette.reciter': 'Reciters',
   'palette.book': 'Hadith books',
