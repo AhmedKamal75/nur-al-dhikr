@@ -18,14 +18,14 @@ for (const lang of ['en', 'ar']) {
     const row = page.locator('#palette-results a[data-ay="255"][data-id="2"]').first();
     await expect(row).toBeVisible({ timeout: 15000 });
     await expect(row).toContainText(lang === 'ar' ? 'سورة 2، الآية 255' : 'Surah 2, ayah 255');
-    await page.screenshot({ path: `/downloads/palette-ref-${lang}-1-row.png` });
+    await page.screenshot({ path: test.info().outputPath(`palette-ref-${lang}-1-row.png`) });
     await row.click();
     await expect(page).toHaveURL(/#\/quran\/2\?ay=255/);
     await expect(page.locator('#ayah-255')).toBeVisible({ timeout: 30000 });
     await page.waitForTimeout(1500);
     console.log(`[${lang}] scrollY=${await page.evaluate(() => window.scrollY)}`);
     await expect(page.locator('#ayah-255')).toBeInViewport({ timeout: 10000 });
-    await page.screenshot({ path: `/downloads/palette-ref-${lang}-2-landed.png` });
+    await page.screenshot({ path: test.info().outputPath(`palette-ref-${lang}-2-landed.png`) });
   });
 }
 
