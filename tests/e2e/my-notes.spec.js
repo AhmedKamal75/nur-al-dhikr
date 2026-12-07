@@ -24,6 +24,11 @@ import { test, expect } from '@playwright/test';
 const AYAH_NOTE = 'The throne verse, and what I keep returning to in it.';
 const HADITH_NOTE = 'A hadith note that should sit after the ayah rows.';
 
+// The empty-state hint, verbatim from `notes.emptyHint` (js/core/i18n/en.js):
+// asserted in full, because a partial match would pass on truncated copy.
+const HINT =
+  'Open an ayah in the Qur’an reader, open its ayah study panel, and add your first note from there.';
+
 const STATE_KEY = 'nurAlDhikr:v2:state';
 
 /**
@@ -70,7 +75,10 @@ test.describe('my notes, as a reader reaches it', () => {
     // Ayah rows carry no kind attribute; hadith rows do. The order is the
     // contract C43 set: a page he already uses does not reshuffle.
     await expect(rows.nth(0)).toHaveAttribute('data-note-key', '2:255');
-    await expect(rows.nth(0)).not.toHaveAttribute('data-note-kind', /.*/);
+    // An ayah row carries no `data-note-kind` at all; the absence is the
+    // contract, so the assertion reads as the null it is rather than as a
+    // regex that never matches.
+    expect(await rows.nth(0).getAttribute('data-note-kind')).toBeNull();
     await expect(rows.nth(0).locator('.my-notes__text')).toHaveText(AYAH_NOTE);
 
     await expect(rows.nth(1)).toHaveAttribute('data-note-kind', 'hadith');
@@ -87,6 +95,10 @@ test.describe('my notes, as a reader reaches it', () => {
     // positively rather than inferred from a missing list.
     await expect(page.locator('.view--my-notes .view__title')).toHaveText('My notes');
     await expect(page.getByText('No notes yet')).toBeVisible();
+    // The hint is the other half of the same claim: the title says the page is
+    // empty, the hint says how to put something in it. Asserting only the title
+    // passes on a page that tells him he has nothing and nothing else.
+    await expect(page.locator('.view--my-notes .empty-state__hint')).toHaveText(HINT);
     await expect(page.locator('.my-notes__row')).toHaveCount(0);
     await expect(page.locator('.view--my-notes .view__meta')).toHaveCount(0);
   });
@@ -104,6 +116,11 @@ test.describe('my notes, as a reader reaches it', () => {
 
     const row = page.locator('.my-notes__row');
     await expect(row).toHaveCount(1);
+    // One note renders through `notes.countOne`, a different string from the
+    // plural `{n} notes`. Nothing pinned that branch: the mutation that dropped
+    // a row out of a two-note state left this line reading "1 note" by
+    // accident, which is the branch working and nobody watching it.
+    await expect(page.locator('.view--my-notes .view__meta')).toHaveText('1 note');
     await expect(row.locator('.my-notes__surah')).toHaveText('bukhari');
     await expect(row.locator('.my-notes__text')).toHaveText(HADITH_NOTE);
   });
