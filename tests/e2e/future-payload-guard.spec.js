@@ -72,6 +72,90 @@ for (const language of ['en', 'ar']) {
   });
 }
 
+/** Truncated JSON: no build can read this, whatever version wrote it. */
+const CORRUPT = '{"schemaVersion":2,"ayahNotes":{"2:255":"a note';
+
+test.describe('en: the parse path', () => {
+  test.use({ locale: locale.en });
+
+  test('the notice is a strip that stays until dismissed, and the app saves again after', async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      ([key, value]) => {
+        if (localStorage.getItem(key) !== value) localStorage.setItem(key, value);
+      },
+      [STORAGE_KEY, CORRUPT]
+    );
+    await page.goto('/#/home');
+    await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
+
+    const strip = page.locator('#stale-banner');
+    await expect(strip).toBeVisible();
+    await expect(strip).toContainText(en['stale.parseBody']);
+    // Dismissible, and nothing else: there is nothing to reload into.
+    await expect(strip.locator('[data-stale-action="reload"]')).toHaveCount(0);
+    const dismiss = strip.locator('[data-stale-action="hide"]');
+    await expect(dismiss).toHaveCount(1);
+
+    // It stays until the reader closes it, so a wait here cannot pass by luck.
+    await expect(strip).toBeVisible({ timeout: 3000 });
+    await dismiss.click();
+    await expect(page.locator('#stale-banner')).toHaveCount(0);
+
+    // And the app carries on saving, which is the whole point of not locking.
+    await page.locator('[data-action="quick-language-toggle"]').first().click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    const stored = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+    expect(stored).not.toBe(CORRUPT);
+    expect(() => JSON.parse(stored)).not.toThrow();
+  });
+});
+
+test.describe('en: the future line', () => {
+  test.use({ locale: locale.en });
+
+  test('Reload goes through the update path, not a plain reload into the same strip', async ({
+    page,
+  }) => {
+    await seed(page);
+    // No service worker in this harness, so no update can be waiting: the
+    // button must say so instead of reloading into the same strip.
+    const before = page.url();
+    await page.locator('#stale-banner [data-stale-action="reload"]').click();
+    await expect(page.locator('.toast')).toContainText(en['stale.futureNoUpdate']);
+    await expect(page.locator('#stale-banner')).toBeVisible();
+    expect(page.url()).toBe(before);
+  });
+
+  test('reset is allowed, names what it erases, and takes the strip down', async ({ page }) => {
+    await seed(page);
+    await page.goto('/#/settings');
+    const resetButton = page.locator('[data-action="reset-all-data"]');
+    // The data group is a collapsed <details>: open it the way a reader does.
+    const group = page.locator('details').filter({ has: resetButton });
+    await group.locator('summary').first().click();
+    await resetButton.scrollIntoViewIfNeeded();
+    await resetButton.click();
+
+    // Step one names the notes rather than asking the usual question.
+    await expect(page.locator('.modal')).toContainText(en['settings.resetConfirmFuture']);
+    await page.locator('[data-action="reset-all-future-step-two"]').click();
+
+    // Step two's button says what it does, and it is not the generic confirm.
+    const erase = page.locator('[data-action="confirm-reset-all"]');
+    await expect(erase).toHaveText(en['settings.resetFutureErase']);
+    await expect(page.locator('.modal')).toContainText(en['settings.resetConfirmFutureFinal']);
+    await erase.click();
+
+    // The app must never explain notes it no longer has.
+    await expect(page.locator('#stale-banner')).toHaveCount(0);
+    const stored = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+    expect(stored).toBeNull();
+  });
+});
+
 test.describe('en: the bytes are never written over', () => {
   test.use({ locale: locale.en });
 

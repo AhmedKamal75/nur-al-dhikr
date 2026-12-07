@@ -61,7 +61,7 @@ job: the composition root: hydrate the store, load the content libraries, wire e
 - exports: `boot` (function)
 - emits: —
 - handles: —
-- i18n: `audio.reciteVerseFailed`, `audio.verseFallbackSurah`, `common.close`, `common.error`, `common.loading`, `common.retry`, `share.received`, `storage.persistFailed`, `storageFault.parseNotice`
+- i18n: `audio.reciteVerseFailed`, `audio.verseFallbackSurah`, `common.error`, `common.loading`, `common.retry`, `share.received`, `storage.persistFailed`
 - routes: `VIEWS.SEARCH`
 
 ### `js/app/bulkResources.js`
@@ -378,10 +378,10 @@ job: shared lookups used across handler modules.
 
 job: (v5.17.226, C41) controller for the cross-tab strip. Holds the one current view of the strip (which shape, which recovery copy) so it can be repainted when the reader switches language, and so the
 
-- exports: `showStale` (function), `showStaleSaveFailed` (function), `showStorageFault` (function), `nextRecoveryNotice` (function), `refreshStaleBanner` (function), `askDiscard` (function), `discardConfirmed` (function)
+- exports: `showStale` (function), `showStaleSaveFailed` (function), `showStorageFault` (function), `showStorageParseNotice` (function), `hideStaleBanner` (function), `nextRecoveryNotice` (function), `refreshStaleBanner` (function), `askDiscard` (function), `discardConfirmed` (function)
 - emits: —
 - handles: —
-- i18n: `stale.discardConfirm`, `stale.discarded`
+- i18n: `stale.discardConfirm`, `stale.discarded`, `stale.futureNoUpdate`
 - routes: —
 
 ### `js/app/stateSub.js`
@@ -614,8 +614,8 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 - exports: `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `home-panel-toggle`, `quick-tile-toggle`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-mushaf-pref`, `toggle-reminder`, `toggle-setting`
-- handles: `add-preset`, `add-reminder`, `backup-link-file`, `confirm-reset-all`, `delete-reminder`, `delete-reminder-confirmed`, `export-backup`, `export-plan`, `home-panel-move`, `import-backup`, `import-backup-confirmed`, `import-plan`, `import-plan-confirmed`, `kids-exit`, `kids-gate-answer`, `profile-create`, `profile-delete`, `profile-delete-confirmed`, `profile-switch`, `quick-tile-move`, `reset-all-data`, `restore-auto-backup`, `retry-load`, `set-setting`, `stale-discard-confirmed`, `toggle-adhkar-evening-reminder`, `toggle-adhkar-morning-reminder`, `toggle-dailyverse-reminder`, `toggle-jumuah-reminder`, `toggle-zakatfitr-reminder`, `verify-backup`, `home-panel-toggle` (change/input), `quick-tile-toggle` (change/input), `toggle-elder-mode` (change/input), `toggle-kids-mode` (change/input), `toggle-mushaf-pref` (change/input), `toggle-reminder` (change/input), `toggle-setting` (change/input)
-- i18n: `audio.voiceModeAyah`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm`, `settings.profileDeleted`, `settings.profileNamePh` (+3 more)
+- handles: `add-preset`, `add-reminder`, `backup-link-file`, `confirm-reset-all`, `delete-reminder`, `delete-reminder-confirmed`, `export-backup`, `export-plan`, `home-panel-move`, `import-backup`, `import-backup-confirmed`, `import-plan`, `import-plan-confirmed`, `kids-exit`, `kids-gate-answer`, `profile-create`, `profile-delete`, `profile-delete-confirmed`, `profile-switch`, `quick-tile-move`, `reset-all-data`, `reset-all-future-step-two`, `restore-auto-backup`, `retry-load`, `set-setting`, `stale-discard-confirmed`, `toggle-adhkar-evening-reminder`, `toggle-adhkar-morning-reminder`, `toggle-dailyverse-reminder`, `toggle-jumuah-reminder`, `toggle-zakatfitr-reminder`, `verify-backup`, `home-panel-toggle` (change/input), `quick-tile-toggle` (change/input), `toggle-elder-mode` (change/input), `toggle-kids-mode` (change/input), `toggle-mushaf-pref` (change/input), `toggle-reminder` (change/input), `toggle-setting` (change/input)
+- i18n: `audio.voiceModeAyah`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm`, `settings.profileDeleted`, `settings.profileNamePh` (+6 more)
 - routes: `VIEWS.HOME`, `VIEWS.KIDS`
 
 ### `js/app/handlers/tasbih.js`
@@ -4242,6 +4242,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hasVerifiedDhikrAudio`: `js/core/schema.js`
 - `hawlDueFor`: `js/domain/zakat.js`
 - `hiddenCategoryItems`: `js/services/contentPrefs.js`
+- `hideStaleBanner`: `js/app/staleTab.js`
 - `hifzHeatmapHTML`: `js/views/quran.js`
 - `hifzReviewCardHTML`: `js/views/home.js`
 - `hifzToolbarHTML`: `js/views/quran.js`
@@ -4959,6 +4960,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `showStale`: `js/app/staleTab.js`
 - `showStaleSaveFailed`: `js/app/staleTab.js`
 - `showStorageFault`: `js/app/staleTab.js`
+- `showStorageParseNotice`: `js/app/staleTab.js`
 - `showToast`: `js/ui/toast.js`
 - `showTranslationFor`: `js/domain/localeContent.js`
 - `showTransliterationFor`: `js/domain/localeContent.js`
@@ -6349,6 +6351,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hiddenhome`: `js/domain/homePanels.js`
 - `hide`: `js/services/contentPrefs.js`, `js/views/category.js`
 - `hides`: `js/views/collection.js`
+- `hidestalebanner`: `js/app/staleTab.js`
 - `hifz`: `js/core/state/slices/quran.js`, `js/domain/hifz.js`, `js/domain/mutashabihat.js`, `js/views/ayahStudy.js`, `js/views/mutashabihat.js`
 - `hifzheatmaphtml`: `js/views/quran.js`
 - `hifzreviewcardhtml`: `js/views/home.js`
@@ -7770,6 +7773,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `showstale`: `js/app/staleTab.js`
 - `showstalesavefailed`: `js/app/staleTab.js`
 - `showstoragefault`: `js/app/staleTab.js`
+- `showstorageparsenotice`: `js/app/staleTab.js`
 - `showtoast`: `js/ui/toast.js`
 - `showtranslationfor`: `js/domain/localeContent.js`
 - `showtransliterationfor`: `js/domain/localeContent.js`

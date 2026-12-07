@@ -72,6 +72,7 @@ class Store {
     // says 'future', nothing here may write over those bytes.
     this.storageFault = null;
     this._faultRescued = false;
+    this._faultCopyKept = false;
     // Recovery copies are per tab: two stale tabs writing one shared slot
     // would erase each other exactly like the shared snapshot did.
     this._tabId = newTabId();
@@ -119,8 +120,12 @@ class Store {
       // record the cause, and carry on as a fresh install so the app can save
       // again — a read-only shell here would trap the reader behind an
       // instruction ("update the app") that cannot possibly help them.
-      this.storageFault = { cause: 'parse', stampedVersion: null };
       this._rescueFault('parse', null);
+      this.storageFault = {
+        cause: 'parse',
+        stampedVersion: null,
+        copyKept: this._faultCopyKept,
+      };
       return this._freshInstall();
     }
     if (!result.value) return this._freshInstall();
@@ -168,11 +173,16 @@ class Store {
   _rescueFault(cause, stampedVersion) {
     if (this._faultRescued) return;
     this._faultRescued = true;
+    this._faultCopyKept = false;
     try {
       const raw = loadStateRaw();
       if (!raw) return;
       const version = cause === 'future' ? stampedVersion : null;
       const written = saveFaultRescue(version, raw);
+      // (v5.17.239, B127) the notice must say which thing happened. A copy that
+      // did not land is the one case where the reader's notes are gone with no
+      // record, and a sentence promising a copy would be a lie.
+      this._faultCopyKept = written.success === true;
       if (!written.success) {
         console.warn(
           '[state] could not keep a copy of the unreadable snapshot',
@@ -197,8 +207,12 @@ class Store {
       // write over it: the next upgrade would find the notes gone. The refusal
       // is decided here, once, and _persistNow only consults the flag — a
       // rescue copy that fails to land must never relax it.
-      this.storageFault = { cause: 'future', stampedVersion: stamped };
       this._rescueFault('future', stamped);
+      this.storageFault = {
+        cause: 'future',
+        stampedVersion: stamped,
+        copyKept: this._faultCopyKept,
+      };
       console.warn(
         '[state] ignoring persisted snapshot with future schemaVersion',
         payload.schemaVersion

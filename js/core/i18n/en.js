@@ -1674,6 +1674,11 @@ export const en = {
   'plan.fileTooLarge': 'That plan file is too large to import safely (maximum 8 MB).',
   'plan.badFile': 'That file is not a shared plan.',
   'settings.resetData': 'Reset All Data',
+  'settings.resetConfirmFuture':
+    'The notes on this device were saved by a newer version of the app, and this version cannot read them. Resetting erases them permanently, and no copy is kept for you to recover.',
+  'settings.resetConfirmFutureFinal':
+    'Erase the notes that were saved by the newer version? This cannot be undone.',
+  'settings.resetFutureErase': 'Erase them permanently',
   'settings.resetConfirm':
     'This will permanently erase all favorites, statistics, and settings on this device. This cannot be undone. Continue?',
   'settings.themeMode.light': 'Light',
@@ -2762,8 +2767,11 @@ export const en = {
   'stale.more': '{n} more from another tab will be offered after this one.',
   'stale.futureBody':
     'This device holds notes saved by a newer version of the app. Nothing will be saved over them until the app is updated.',
-  'storageFault.parseNotice':
+  'stale.parseBody':
     "We couldn't read the notes saved on this device. A copy has been kept, and the app is starting fresh.",
+  'stale.parseBodyNoCopy':
+    "We couldn't read the notes saved on this device, and there wasn't room to keep a copy. The app is starting fresh.",
+  'stale.futureNoUpdate': 'No update is ready on this device yet. Try again in a few minutes.',
   'stale.restored': 'The other tab’s changes are now saved here.',
   'stale.restoredReplaced':
     'Restored. What was here a moment ago is kept in a copy, so nothing was lost.',

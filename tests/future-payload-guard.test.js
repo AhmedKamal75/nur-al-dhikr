@@ -44,6 +44,7 @@ Object.defineProperty(globalThis, 'window', {
 const { STORAGE_KEY } = await import('../js/core/config.js');
 const { store, actions } = await import('../js/core/state.js');
 const { FAULT_RESCUE_PREFIX, loadFaultRescue } = await import('../js/core/storage.js');
+const { wipeAppDataForReset } = await import('../js/app/drawer.js');
 const { en } = await import('../js/core/i18n/en.js');
 const { ar } = await import('../js/core/i18n/ar.js');
 
@@ -80,7 +81,11 @@ function save() {
 describe('the future-payload guard', () => {
   test('a payload from a newer shell makes persistence read-only, and the bytes stay identical', () => {
     reset(FUTURE);
-    assert.deepEqual(store.storageFault, { cause: 'future', stampedVersion: 3 });
+    assert.deepEqual(store.storageFault, {
+      cause: 'future',
+      stampedVersion: 3,
+      copyKept: true,
+    });
 
     save();
 
@@ -154,7 +159,11 @@ describe('the future-payload guard', () => {
 
   test('bytes that will not parse are rescued, and the app saves again', () => {
     reset(CORRUPT);
-    assert.deepEqual(store.storageFault, { cause: 'parse', stampedVersion: null });
+    assert.deepEqual(store.storageFault, {
+      cause: 'parse',
+      stampedVersion: null,
+      copyKept: true,
+    });
     assert.equal(loadFaultRescue(null), CORRUPT, 'the exact bytes are kept');
 
     save();
@@ -170,13 +179,30 @@ describe('the future-payload guard', () => {
     assert.equal(loadFaultRescue(3), null, 'nothing is filed under the future slot');
   });
 
-  test('a factory reset sweeps the rescue slot', () => {
+  test('the reset the app calls sweeps the rescue slot', async () => {
+    // Not store.clearAllRecoveries(): nothing in the app calls that on a reset,
+    // and a test that exercises a method no path reaches proves a function
+    // works, not that the reader's reset does anything.
     reset(FUTURE);
     assert.equal(loadFaultRescue(3), FUTURE);
 
-    store.clearAllRecoveries();
+    await wipeAppDataForReset();
 
     assert.equal(loadFaultRescue(3), null, 'a reset means reset');
+    assert.equal(mem.get(STORAGE_KEY), undefined, 'and the payload goes with it');
+  });
+
+  test('a copy that could not be kept says so, and the notice has no second half', () => {
+    // The one case where nothing of the old notes remains must not be described
+    // with the sentence that promises a copy.
+    reset(CORRUPT, { fail: [`${FAULT_RESCUE_PREFIX}parse`] });
+    assert.equal(store.storageFault.cause, 'parse');
+    assert.equal(store.storageFault.copyKept, false);
+    assert.equal(loadFaultRescue(null), null);
+
+    assert.match(en['stale.parseBodyNoCopy'], /wasn't room/);
+    assert.doesNotMatch(en['stale.parseBodyNoCopy'], /copy has been kept/i);
+    assert.notEqual(ar['stale.parseBodyNoCopy'], ar['stale.parseBody']);
   });
 
   test('a readable payload leaves no fault behind', () => {
@@ -189,9 +215,14 @@ describe('the future-payload guard', () => {
 describe('the guard speaks in both languages', () => {
   const keys = [
     'stale.futureBody',
-    'storageFault.parseNotice',
+    'stale.parseBody',
+    'stale.parseBodyNoCopy',
+    'stale.futureNoUpdate',
     'notes.futureTitle',
     'notes.futureHint',
+    'settings.resetConfirmFuture',
+    'settings.resetConfirmFutureFinal',
+    'settings.resetFutureErase',
   ];
 
   test('every new string exists in en and ar', () => {
@@ -206,10 +237,12 @@ describe('the guard speaks in both languages', () => {
     assert.ok(ar['stale.futureBody'].includes('ولم يحفظ التطبيق شيئًا فوقها'));
   });
 
-  test('the parse notice never tells the reader to update', () => {
+  test('neither parse sentence tells the reader to update', () => {
     // The future case is fixable by updating; the parse case is not, and an
     // instruction that cannot help is worse than no instruction.
-    assert.ok(!/update/i.test(en['storageFault.parseNotice']));
-    assert.ok(!/تحديث|حدّث/.test(ar['storageFault.parseNotice']));
+    for (const key of ['stale.parseBody', 'stale.parseBodyNoCopy']) {
+      assert.ok(!/update/i.test(en[key]), `en ${key}`);
+      assert.ok(!/تحديث|حدّث/.test(ar[key]), `ar ${key}`);
+    }
   });
 });

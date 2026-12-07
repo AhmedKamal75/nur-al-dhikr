@@ -106,6 +106,11 @@ export function buildConfirm({
   confirmData = {},
   lang = 'en',
   danger = true,
+  // (v5.17.239, B127) a destructive confirm whose button must say what it does.
+  // The generic "Confirm" is right for "discard this copy"; it is not right for
+  // "erase notes this build cannot read", where the button is the last thing
+  // between the reader and the loss.
+  confirmLabel = null,
 }) {
   const dataAttrs = toKebabAttrs(confirmData);
   return `
@@ -114,7 +119,7 @@ export function buildConfirm({
     <p>${escapeHTML(message)}</p>
     <div class="editor-form__actions">
       <button type="button" class="btn btn--ghost" data-action="modal-close">${t('common.cancel', lang)}</button>
-      <button type="button" class="btn ${danger ? 'btn--danger' : 'btn--primary'}" data-action="${confirmAction}" ${dataAttrs}>${t('common.confirm', lang)}</button>
+      <button type="button" class="btn ${danger ? 'btn--danger' : 'btn--primary'}" data-action="${confirmAction}" ${dataAttrs}>${confirmLabel ? escapeHTML(confirmLabel) : t('common.confirm', lang)}</button>
     </div>
   </div>`;
 }

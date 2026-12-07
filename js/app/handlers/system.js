@@ -5,7 +5,7 @@
  */
 
 import { rt } from '../../app/rt.js';
-import { discardConfirmed } from '../staleTab.js';
+import { discardConfirmed, hideStaleBanner } from '../staleTab.js';
 import { reminderFormHTML } from '../forms.js';
 import { retryLibraryLoad } from '../net.js';
 import { takeoverManualZoom } from '../autoFit.js';
@@ -453,10 +453,38 @@ export const clickHandlers = {
 
   'reset-all-data': () => {
     const lang = store.getState().settings.language;
+    // (v5.17.239, B127) a reset is still allowed while the disk holds a newer
+    // build's notes - refusing would be a hard lock if that build is not
+    // available. But it must be informed and it must not be the one-tap confirm
+    // every other reset uses: a reader who has just been told his notes are
+    // safe would tap through it out of habit. Two steps, and the second one's
+    // button says what it erases.
+    if (store.storageFault?.cause === 'future') {
+      openModal(
+        buildConfirm({
+          message: t('settings.resetConfirmFuture', lang),
+          confirmAction: 'reset-all-future-step-two',
+          lang,
+        })
+      );
+      return;
+    }
     openModal(
       buildConfirm({
         message: t('settings.resetConfirm', lang),
         confirmAction: 'confirm-reset-all',
+        lang,
+      })
+    );
+  },
+
+  'reset-all-future-step-two': () => {
+    const lang = store.getState().settings.language;
+    openModal(
+      buildConfirm({
+        message: t('settings.resetConfirmFutureFinal', lang),
+        confirmAction: 'confirm-reset-all',
+        confirmLabel: t('settings.resetFutureErase', lang),
         lang,
       })
     );
@@ -471,6 +499,11 @@ export const clickHandlers = {
     } catch {
       /* state reset already landed; storage wipe is best-effort */
     }
+    // (v5.17.239, B127) the fault described bytes that no longer exist: the app
+    // must never explain notes it does not have, so the flag and the strip go
+    // with the data.
+    store.storageFault = null;
+    hideStaleBanner();
     closeModal();
     go(VIEWS.HOME);
   },
