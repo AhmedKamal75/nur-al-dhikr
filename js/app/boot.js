@@ -30,6 +30,8 @@ import {
   refreshStaleBanner,
   showStale,
   showStaleSaveFailed,
+  showStorageFault,
+  showStorageParseNotice,
 } from './staleTab.js';
 import { initCrossTab } from '../core/crossTab.js';
 import { wireAudioMirrors } from './audioMirrors.js';
@@ -74,6 +76,16 @@ export async function boot() {
     // of the error screen every other boot failure gets.
     mountShell();
     store.hydrate();
+    // (v5.17.239, B127) a snapshot this build cannot use. The future case is
+    // read-only, so it gets the strip: nothing to dismiss, nothing this tab can
+    // do. The parse case carries on as a fresh install with the bytes kept, so
+    // it gets one dismissible line that says exactly that.
+    if (store.storageFault?.cause === 'future') {
+      showStorageFault();
+    } else if (store.storageFault?.cause === 'parse') {
+      // Dismissible and persistent, not a toast: losing notes is not a toast.
+      showStorageParseNotice();
+    }
     // (v5.17.226, C41) what this tab hydrated, so a foreign write that lands
     // before the cross-tab listener is attached is still detected.
     const snapshotAtHydrate = loadStateRaw();

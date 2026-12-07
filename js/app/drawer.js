@@ -124,7 +124,14 @@ export async function wipeAppDataForReset() {
       const stale = [];
       for (let i = 0; i < localStorage.length; i += 1) {
         const key = localStorage.key(i);
-        if (key && key.startsWith(`${STATE_KEY}:recovery`)) stale.push(key);
+        // (v5.17.239, B127) the fault slot holds the exact bytes this build
+        // could not read. A reset means reset: it goes with the rest, which is
+        // why the future state's confirmation names what it destroys.
+        if (
+          key &&
+          (key.startsWith(`${STATE_KEY}:recovery`) || key.startsWith(`${STATE_KEY}:future`))
+        )
+          stale.push(key);
       }
       for (const key of stale) {
         localStorage.removeItem(key);

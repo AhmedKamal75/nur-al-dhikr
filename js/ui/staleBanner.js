@@ -15,6 +15,14 @@
  *  - 'recovery': a stale tab left work in its own copy. Offers Restore (adopt
  *    it, write it to the shared snapshot) or Discard (confirmed by the
  *    caller). `more` counts the other copies still waiting.
+ *  - 'parse': (v5.17.239, B127) the snapshot would not parse at all, so the app
+ *    started fresh with a copy of the exact bytes kept. One dismissible line,
+ *    no action: there is nothing to reload into and nothing to restore. It is a
+ *    strip and not a toast because losing notes is not a toast.
+ *  - 'future': (v5.17.239, B127) the snapshot on disk was written by a newer
+ *    version of the app. Nothing is being saved over it, and nothing here can
+ *    make it readable, so the line offers Reload only and cannot be hidden:
+ *    hiding it would hide the reason nothing saves.
  *
  * Text comes from the dictionaries; nothing here is machine-translated.
  */
@@ -24,10 +32,10 @@ import { escapeHTML } from '../core/utils.js';
 
 export const STALE_BANNER_ID = 'stale-banner';
 
-const MODES = ['stale', 'compact', 'failed', 'recovery'];
+const MODES = ['stale', 'compact', 'failed', 'recovery', 'future', 'parse'];
 
 /** The banner's inner markup for a mode. Pure: same input, same string. */
-export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0 } = {}) {
+export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0, copyKept = true } = {}) {
   const m = MODES.includes(mode) ? mode : 'stale';
   const text = (key) => escapeHTML(t(key, lang));
   const moreLine =
@@ -50,6 +58,35 @@ export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0 } = {}) 
 
   if (m === 'failed') {
     return `<p class="stale-banner__text">${text('stale.failed')}</p>`;
+  }
+
+  if (m === 'future') {
+    // (v5.17.239, B127) the disk holds notes from a newer version of the app.
+    // Not dismissible and no compact variant: this tab cannot make them
+    // readable, and a line that can be hidden is a line that gets hidden.
+    return (
+      `<p class="stale-banner__text">${text('stale.futureBody')}</p>` +
+      '<div class="stale-banner__actions">' +
+      `<button type="button" class="btn btn--primary btn--sm" data-stale-action="reload">${text('stale.reload')}</button>` +
+      '</div>'
+    );
+  }
+
+  if (m === 'parse') {
+    // (v5.17.239, B127) the saved bytes would not parse, so the app started
+    // fresh with a copy kept. Dismissible, and it stays until dismissed:
+    // losing notes is not a toast. Two sentences, because a copy that did not
+    // land is the one case where nothing of the old notes remains.
+    return (
+      `<p class="stale-banner__text">${text(
+        copyKept ? 'stale.parseBody' : 'stale.parseBodyNoCopy'
+      )}</p>` +
+      '<div class="stale-banner__actions">' +
+      `<button type="button" class="stale-banner__hide" data-stale-action="hide" aria-label="${escapeHTML(
+        t('stale.hide', lang)
+      )}">${icon('close')}</button>` +
+      '</div>'
+    );
   }
 
   const body = m === 'compact' ? t('stale.compact', lang) : t('stale.body', lang);
@@ -86,6 +123,7 @@ export function mountStaleBanner({
   mode = 'stale',
   lang = 'en',
   more = 0,
+  copyKept = true,
   onReload = null,
   onHide = null,
   onRestore = null,
@@ -98,7 +136,7 @@ export function mountStaleBanner({
   el.className = `stale-banner stale-banner--${m}`;
   el.setAttribute('role', m === 'failed' ? 'alert' : 'status');
   el.setAttribute('dir', isRTL(lang) ? 'rtl' : 'ltr');
-  el.innerHTML = staleBannerHTML({ mode: m, lang, more });
+  el.innerHTML = staleBannerHTML({ mode: m, lang, more, copyKept });
   if (el._staleClick) el.removeEventListener('click', el._staleClick);
   el._staleClick = (event) => {
     const btn =

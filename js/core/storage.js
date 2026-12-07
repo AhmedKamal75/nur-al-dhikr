@@ -120,6 +120,58 @@ export function saveState(state) {
 }
 
 /* ------------------------------------------------------------------ */
+/* (v5.17.239, B127) the rescue slot for a snapshot this build cannot  */
+/* use: a payload stamped by a newer shell, or bytes that will not     */
+/* parse at all.                                                       */
+/* ------------------------------------------------------------------ */
+
+/**
+ * One key per payload version, or `parse` when the bytes could not be read.
+ * It holds the EXACT raw string, because a re-serialized copy would be this
+ * build's reading of a payload it does not understand, which is the thing the
+ * guard exists to prevent.
+ *
+ * `saveState` cannot reach these keys: it writes STORAGE_KEY and nothing else.
+ * Only the rescue path writes here, and a factory reset sweeps the prefix.
+ */
+export const FAULT_RESCUE_PREFIX = `${STORAGE_KEY}:future:`;
+
+function writeRawKey(key, raw) {
+  try {
+    if (hasLocalStorage) localStorage.setItem(key, raw);
+    else memoryFallback.set(key, raw);
+    return ok(true);
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+function readRawKey(key) {
+  try {
+    const raw = hasLocalStorage ? localStorage.getItem(key) : memoryFallback.get(key);
+    return typeof raw === 'string' && raw ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function faultSlot(version) {
+  return version === null || version === undefined ? 'parse' : String(version);
+}
+
+/** Keep the raw snapshot. Returns { success } like every other write. */
+export function saveFaultRescue(version, raw) {
+  if (typeof raw !== 'string' || !raw)
+    return fail(new Error('saveFaultRescue needs the raw snapshot'));
+  return writeRawKey(`${FAULT_RESCUE_PREFIX}${faultSlot(version)}`, raw);
+}
+
+/** The raw snapshot kept for that version, or null. */
+export function loadFaultRescue(version) {
+  return readRawKey(`${FAULT_RESCUE_PREFIX}${faultSlot(version)}`);
+}
+
+/* ------------------------------------------------------------------ */
 /* (v5.17.226, C41) per-tab recovery copies                            */
 /* ------------------------------------------------------------------ */
 
@@ -204,7 +256,14 @@ export function clearRecoveryCopy(tabId) {
 /** Drop every copy and the index (a reset means reset). */
 export function clearAllRecoveries() {
   for (const key of allKeys()) {
-    if (key === RECOVERY_INDEX_KEY || key.startsWith(RECOVERY_PREFIX)) removeKey(key);
+    if (
+      key === RECOVERY_INDEX_KEY ||
+      key.startsWith(RECOVERY_PREFIX) ||
+      // (v5.17.239, B127) a reset means reset: the rescue copy of a payload
+      // this build could not read goes with everything else.
+      key.startsWith(FAULT_RESCUE_PREFIX)
+    )
+      removeKey(key);
   }
   return ok(true);
 }

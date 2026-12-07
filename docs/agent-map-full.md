@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 343
+- js modules: 276 — data files: 30 — tests: 344
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -378,10 +378,10 @@ job: shared lookups used across handler modules.
 
 job: (v5.17.226, C41) controller for the cross-tab strip. Holds the one current view of the strip (which shape, which recovery copy) so it can be repainted when the reader switches language, and so the
 
-- exports: `showStale` (function), `showStaleSaveFailed` (function), `nextRecoveryNotice` (function), `refreshStaleBanner` (function), `askDiscard` (function), `discardConfirmed` (function)
+- exports: `showStale` (function), `showStaleSaveFailed` (function), `showStorageFault` (function), `showStorageParseNotice` (function), `hideStaleBanner` (function), `nextRecoveryNotice` (function), `refreshStaleBanner` (function), `askDiscard` (function), `discardConfirmed` (function)
 - emits: —
 - handles: —
-- i18n: `stale.discardConfirm`, `stale.discarded`
+- i18n: `stale.discardConfirm`, `stale.discarded`, `stale.futureNoUpdate`, `stale.futureUpdatePending`
 - routes: —
 
 ### `js/app/stateSub.js`
@@ -614,8 +614,8 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 - exports: `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `home-panel-toggle`, `quick-tile-toggle`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-mushaf-pref`, `toggle-reminder`, `toggle-setting`
-- handles: `add-preset`, `add-reminder`, `backup-link-file`, `confirm-reset-all`, `delete-reminder`, `delete-reminder-confirmed`, `export-backup`, `export-plan`, `home-panel-move`, `import-backup`, `import-backup-confirmed`, `import-plan`, `import-plan-confirmed`, `kids-exit`, `kids-gate-answer`, `profile-create`, `profile-delete`, `profile-delete-confirmed`, `profile-switch`, `quick-tile-move`, `reset-all-data`, `restore-auto-backup`, `retry-load`, `set-setting`, `stale-discard-confirmed`, `toggle-adhkar-evening-reminder`, `toggle-adhkar-morning-reminder`, `toggle-dailyverse-reminder`, `toggle-jumuah-reminder`, `toggle-zakatfitr-reminder`, `verify-backup`, `home-panel-toggle` (change/input), `quick-tile-toggle` (change/input), `toggle-elder-mode` (change/input), `toggle-kids-mode` (change/input), `toggle-mushaf-pref` (change/input), `toggle-reminder` (change/input), `toggle-setting` (change/input)
-- i18n: `audio.voiceModeAyah`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm`, `settings.profileDeleted`, `settings.profileNamePh` (+3 more)
+- handles: `add-preset`, `add-reminder`, `backup-link-file`, `confirm-reset-all`, `delete-reminder`, `delete-reminder-confirmed`, `export-backup`, `export-plan`, `home-panel-move`, `import-backup`, `import-backup-confirmed`, `import-plan`, `import-plan-confirmed`, `kids-exit`, `kids-gate-answer`, `profile-create`, `profile-delete`, `profile-delete-confirmed`, `profile-switch`, `quick-tile-move`, `reset-all-data`, `reset-all-future-step-two`, `restore-auto-backup`, `retry-load`, `set-setting`, `stale-discard-confirmed`, `toggle-adhkar-evening-reminder`, `toggle-adhkar-morning-reminder`, `toggle-dailyverse-reminder`, `toggle-jumuah-reminder`, `toggle-zakatfitr-reminder`, `verify-backup`, `home-panel-toggle` (change/input), `quick-tile-toggle` (change/input), `toggle-elder-mode` (change/input), `toggle-kids-mode` (change/input), `toggle-mushaf-pref` (change/input), `toggle-reminder` (change/input), `toggle-setting` (change/input)
+- i18n: `audio.voiceModeAyah`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm`, `settings.profileDeleted`, `settings.profileNamePh` (+6 more)
 - routes: `VIEWS.HOME`, `VIEWS.KIDS`
 
 ### `js/app/handlers/tasbih.js`
@@ -756,7 +756,7 @@ job: the store package facade. Single source of truth for Nūr al-Dhikr, split s
 
 job: The only module allowed to touch localStorage directly. Everything returns a Result ({ success, value, error }) and never throws during normal operation.
 
-- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `lastWrittenSnapshot` (function), `loadState` (function), `loadStateRaw` (function), `saveState` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
+- exports: `RECOVERY_PREFIX` (const), `RECOVERY_INDEX_KEY` (const), `newTabId` (function), `lastWrittenSnapshot` (function), `loadState` (function), `loadStateRaw` (function), `saveState` (function), `FAULT_RESCUE_PREFIX` (const), `saveFaultRescue` (function), `loadFaultRescue` (function), `saveRecovery` (function), `loadRecoveryCopies` (function), `clearRecoveryCopy` (function), `clearAllRecoveries` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2765,7 +2765,7 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 - exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `hadithBookName` (function), `surahName` (function), `renderMyNotes` (function)
 - emits: `ayah-note-open`, `hadith-note-open`, `navigate`
 - handles: —
-- i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.subtitle`, `notes.title`
+- i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`
 - routes: `VIEWS.HADITH`, `VIEWS.QURAN`
 
 ### `js/views/offline.js`
@@ -3477,6 +3477,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `FADE_SECONDS`: `js/domain/sleepTimer.js`
 - `FASTING_CATEGORIES`: `js/domain/fasting.js`
 - `FASTING_HORIZON_DAYS`: `js/domain/fasting.js`
+- `FAULT_RESCUE_PREFIX`: `js/core/storage.js`
 - `FAVORITE_SORTS`: `js/views/favorites.js`
 - `FETCH_TIMEOUT_MS`: `js/app/net.js`, `js/core/fetch.js`
 - `FIELD_ICONS`: `js/views/viewSheets.js`
@@ -4241,6 +4242,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hasVerifiedDhikrAudio`: `js/core/schema.js`
 - `hawlDueFor`: `js/domain/zakat.js`
 - `hiddenCategoryItems`: `js/services/contentPrefs.js`
+- `hideStaleBanner`: `js/app/staleTab.js`
 - `hifzHeatmapHTML`: `js/views/quran.js`
 - `hifzReviewCardHTML`: `js/views/home.js`
 - `hifzToolbarHTML`: `js/views/quran.js`
@@ -4384,6 +4386,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadBatchQueue`: `js/services/audioStore.js`
 - `loadCatalog`: `js/services/audioCatalog.js`
 - `loadErrorStateHTML`: `js/ui/emptyState.js`
+- `loadFaultRescue`: `js/core/storage.js`
 - `loadLibraries`: `js/app/net.js`
 - `loadRecoveryCopies`: `js/core/storage.js`
 - `loadState`: `js/core/storage.js`
@@ -4869,6 +4872,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `saveAudio`: `js/services/audioStore.js`
 - `saveBackupHandle`: `js/services/backup.js`
 - `saveBatchQueue`: `js/services/audioStore.js`
+- `saveFaultRescue`: `js/core/storage.js`
 - `saveItem`: `js/services/editor.js`
 - `saveRecovery`: `js/core/storage.js`
 - `saveState`: `js/core/storage.js`
@@ -4955,6 +4959,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shouldShowOnboarding`: `js/domain/onboarding.js`
 - `showStale`: `js/app/staleTab.js`
 - `showStaleSaveFailed`: `js/app/staleTab.js`
+- `showStorageFault`: `js/app/staleTab.js`
+- `showStorageParseNotice`: `js/app/staleTab.js`
 - `showToast`: `js/ui/toast.js`
 - `showTranslationFor`: `js/domain/localeContent.js`
 - `showTransliterationFor`: `js/domain/localeContent.js`
@@ -6096,6 +6102,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fastingcategoriesfordate`: `js/domain/fasting.js`
 - `fastphase`: `js/domain/ramadan.js`
 - `fasttrackerdays`: `js/domain/ramadan.js`
+- `fault`: `js/core/storage.js`
 - `favo`: `js/views/mood.js`
 - `favorite`: `js/views/favorites.js`
 - `favorites`: `js/core/state/slices/library.js`, `js/ui/card.js`, `js/views/collection.js`, `js/views/favorites.js`
@@ -6344,6 +6351,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hiddenhome`: `js/domain/homePanels.js`
 - `hide`: `js/services/contentPrefs.js`, `js/views/category.js`
 - `hides`: `js/views/collection.js`
+- `hidestalebanner`: `js/app/staleTab.js`
 - `hifz`: `js/core/state/slices/quran.js`, `js/domain/hifz.js`, `js/domain/mutashabihat.js`, `js/views/ayahStudy.js`, `js/views/mutashabihat.js`
 - `hifzheatmaphtml`: `js/views/quran.js`
 - `hifzreviewcardhtml`: `js/views/home.js`
@@ -6641,6 +6649,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loaded`: `js/app/quizDeck.js`, `js/domain/hadithSearch.js`, `js/domain/search.js`, `js/services/audioCatalog.js`, `js/ui/skeleton.js`, `js/views/tajweedCourseView.js`
 - `loaderror`: `js/ui/missingData.js`
 - `loaderrorstatehtml`: `js/ui/emptyState.js`
+- `loadfaultrescue`: `js/core/storage.js`
 - `loading`: `js/app/hadithData.js`, `js/services/hadith.js`
 - `loadlibraries`: `js/app/net.js`
 - `loadrecoverycopies`: `js/core/storage.js`
@@ -7424,6 +7433,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `requestmushafnativefullscreen`: `js/app/fullscreen.js`
 - `requestpermission`: `js/domain/compass.js`, `js/services/notifications.js`
 - `requestpersistenceonce`: `js/app/persistRequest.js`
+- `rescue`: `js/core/storage.js`
 - `resemble`: `js/views/mutashabihat.js`
 - `reset`: `js/app/counterReset.js`, `js/core/state/slices/shell.js`, `js/services/tasbih.js`, `js/views/category.js`
 - `resetappbadgefortests`: `js/services/appBadge.js`
@@ -7601,6 +7611,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `savebackuphandle`: `js/services/backup.js`
 - `savebatchqueue`: `js/services/audioStore.js`
 - `saved`: `js/domain/timezone.js`, `js/ui/toast.js`, `js/views/zakat.js`
+- `savefaultrescue`: `js/core/storage.js`
 - `saveitem`: `js/services/editor.js`
 - `saverecovery`: `js/core/storage.js`
 - `saves`: `js/app/persistRequest.js`
@@ -7761,6 +7772,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shows`: `js/views/calendar.js`, `js/views/journal.js`, `js/views/roots.js`
 - `showstale`: `js/app/staleTab.js`
 - `showstalesavefailed`: `js/app/staleTab.js`
+- `showstoragefault`: `js/app/staleTab.js`
+- `showstorageparsenotice`: `js/app/staleTab.js`
 - `showtoast`: `js/ui/toast.js`
 - `showtranslationfor`: `js/domain/localeContent.js`
 - `showtransliterationfor`: `js/domain/localeContent.js`
@@ -8375,6 +8388,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/focus-interactions.test.js` — (no header comment) (pins: —)
 - `tests/focus-size.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/focus.js`)
 - `tests/focus-wake-lock.test.js` — (no header comment) (pins: `../js/app/focusWakeLock.js`, `../js/core/state/initial.js`)
+- `tests/future-payload-guard.test.js` — (v5.17.239, B127) the future-payload guard. What these pin, in the order the guard decides them: 1. a payload stamped by a newer shell makes persistence read-only, and the (pins: —)
 - `tests/gap-telemetry.test.js` — (v5.11.0 C) opt-in, local-only follow-gap telemetry: pure math, the disabled-by-default gate, sample lifecycle, hostile storage/sanitize input, and the ring-buffer cap. (pins: `../js/core/config.js`, `../js/services/gapTelemetry.js`)
 - `tests/garden.test.js` — v4.5.2, the Garden. The growth computation (thresholds, spans, achievements) and the view contract: positive framing, both languages, locale-aware numerals, and (pins: `../js/core/config.js`, `../js/domain/garden.js`, `../js/views/garden.js`)
 - `tests/gentle-ledger.test.js` — (v5.17.57, merged-plan item 10) the gentle memorization queue + private practice ledger. The contract, in one place: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/khatma.js`, `../js/views/statistics.js`)
