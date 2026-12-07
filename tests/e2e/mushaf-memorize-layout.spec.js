@@ -25,10 +25,13 @@ async function wordRects(page) {
   // h — i.e. the line breaks).
   return page.evaluate(() => {
     const col = document.querySelector('.mushaf-page__text').getBoundingClientRect();
-    return [...document.querySelectorAll('.mushaf-page .qword')].map((w) => {
-      const r = w.getBoundingClientRect();
-      return [r.x - col.x, r.y - col.y, r.width, r.height].map((v) => Math.round(v * 100) / 100);
-    });
+    return {
+      colTop: Math.round(col.y * 100) / 100,
+      rects: [...document.querySelectorAll('.mushaf-page .qword')].map((w) => {
+        const r = w.getBoundingClientRect();
+        return [r.x - col.x, r.y - col.y, r.width, r.height].map((v) => Math.round(v * 100) / 100);
+      }),
+    };
   });
 }
 
@@ -46,7 +49,7 @@ for (const vp of [
     await expect(page.locator('.mushaf-page .qword').first()).toBeVisible({ timeout: 30000 });
 
     const before = await wordRects(page);
-    expect(before.length).toBeGreaterThan(20);
+    expect(before.rects.length).toBeGreaterThan(20);
 
     // Turn memorize on through the real UI: action sheet → Memorize row.
     await page.locator('[data-action="mushaf-more"]').click();
@@ -61,15 +64,64 @@ for (const vp of [
     expect(await page.locator('.qword--hifz-hidden').count()).toBe(29);
 
     const after = await wordRects(page);
-    expect(after.length).toBe(before.length);
-    for (let i = 0; i < before.length; i++) {
+    expect(after.rects.length).toBe(before.rects.length);
+
+    // (2026-12-07) Report the whole field, not the first delta that trips the
+    // tolerance. A red that stops at word 0 cannot be told apart from a re-wrap
+    // that moved every word, and those are different faults. Acceptance is
+    // unchanged: the maximum delta must still be within TOL, which accepts
+    // exactly the runs the per-delta loop accepted. Only what a failure says
+    // changes.
+    const deltas = [];
+    let max = { delta: 0, word: -1, component: -1 };
+    for (let i = 0; i < before.rects.length; i++) {
       for (let k = 0; k < 4; k++) {
-        expect(
-          Math.abs(after[i][k] - before[i][k]),
-          `word ${i} rect component ${k} moved by ${Math.abs(after[i][k] - before[i][k])}px at ${vp.width}px`
-        ).toBeLessThanOrEqual(TOL);
+        const delta = Math.abs(after.rects[i][k] - before.rects[i][k]);
+        deltas.push(delta);
+        if (delta > max.delta) max = { delta, word: i, component: k };
       }
     }
+    const over = deltas.filter((d) => d > TOL).length;
+    const wordsOver = before.rects.filter((_, i) =>
+      deltas.slice(i * 4, i * 4 + 4).some((d) => d > TOL)
+    ).length;
+    const colTopDelta = Math.round((after.colTop - before.colTop) * 100) / 100;
+    // One line on every run, green or red, so a green proves the probe attached
+    // and read real geometry rather than reporting a quiet zero.
+    console.log(
+      `MEMORIZE-GEOMETRY ${JSON.stringify({
+        vp: vp.width,
+        words: before.rects.length,
+        max: max.delta,
+        maxWord: max.word,
+        maxComponent: max.component,
+        overTolerance: over,
+        wordsOverTolerance: wordsOver,
+        colTopDelta,
+      })}`
+    );
+    if (over > 0) {
+      const offenders = [];
+      for (let i = 0; i < before.rects.length; i++) {
+        const row = deltas.slice(i * 4, i * 4 + 4);
+        if (row.some((d) => d > TOL)) offenders.push(`word ${i} [${row.join(', ')}]`);
+      }
+      console.log(
+        `MEMORIZE-GEOMETRY-DETAIL ${JSON.stringify({
+          vp: vp.width,
+          colTopDelta,
+          beforeColTop: before.colTop,
+          afterColTop: after.colTop,
+          offenders,
+        })}`
+      );
+    }
+    expect(
+      max.delta,
+      `${over} of ${deltas.length} deltas over ${TOL}px across ${wordsOver} words at ${vp.width}px; ` +
+        `worst is word ${max.word} component ${max.component} at ${max.delta}px; ` +
+        `column top moved ${colTopDelta}px`
+    ).toBeLessThanOrEqual(TOL);
     expect(pageErrors).toEqual([]);
   });
 }
