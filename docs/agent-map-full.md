@@ -381,7 +381,7 @@ job: (v5.17.226, C41) controller for the cross-tab strip. Holds the one current 
 - exports: `showStale` (function), `showStaleSaveFailed` (function), `showStorageFault` (function), `showStorageParseNotice` (function), `hideStaleBanner` (function), `nextRecoveryNotice` (function), `refreshStaleBanner` (function), `askDiscard` (function), `discardConfirmed` (function)
 - emits: —
 - handles: —
-- i18n: `stale.discardConfirm`, `stale.discarded`, `stale.futureNoUpdate`
+- i18n: `stale.discardConfirm`, `stale.discarded`, `stale.futureNoUpdate`, `stale.futureUpdatePending`
 - routes: —
 
 ### `js/app/stateSub.js`

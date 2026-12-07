@@ -13,6 +13,7 @@
  */
 import { test, expect } from '@playwright/test';
 
+import { APP_VERSION } from '../../js/core/config.js';
 import { en } from '../../js/core/i18n/en.js';
 import { ar } from '../../js/core/i18n/ar.js';
 
@@ -135,6 +136,10 @@ test.describe('en: the future line', () => {
     // sw.js: `if (event.data === 'SKIP_WAITING') self.skipWaiting()`. An object
     // falls through every branch of that listener, which is how this button was
     // a plain reload four seconds late while its own test stayed green.
+    // The specifier has to be the app's own module URL. A query string added to
+    // it later (a cache-buster, a version) would make this import a SECOND module
+    // instance, and the test would inject a registration the app never reads and
+    // still pass on its own fake.
     await page.evaluate(async () => {
       const { rt } = await import('/js/app/rt.js');
       window.__posted = null;
@@ -182,8 +187,23 @@ test.describe('en: the future line', () => {
 
     // The app must never explain notes it no longer has.
     await expect(page.locator('#stale-banner')).toHaveCount(0);
-    const stored = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
-    expect(stored).toBeNull();
+    // The promise is "the newer build's payload and its rescue copy are gone",
+    // not "nothing is stored": the app writes a fresh default snapshot straight
+    // after the wipe, so asserting null is a race this test wins on a quiet
+    // runner and loses under load.
+    const after = await page.evaluate(
+      (key) => ({
+        stored: localStorage.getItem(key),
+        futureKeys: Object.keys(localStorage).filter((k) => k.includes(':future:')),
+      }),
+      STORAGE_KEY
+    );
+    expect(after.futureKeys, 'no rescued copy may survive a reset').toEqual([]);
+    if (after.stored !== null) {
+      const fresh = JSON.parse(after.stored);
+      expect(fresh.ayahNotes ?? {}, "the newer build's notes are gone").toEqual({});
+      expect(fresh.appVersion).toBe(APP_VERSION);
+    }
   });
 });
 
