@@ -1,3 +1,8 @@
+# v5.17.240 - The status strip no longer collapses the page on a wide screen
+
+- On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column: the strip was the first child of a row-shaped shell, so it took its own width and left almost nothing for the page. The strip now sits as a band above the page content, beside the menu and below the top bar, and the page keeps the full width it has with no notice at all. This was true for every notice the app can show - a stale copy in another tab, a recovered or damaged save, a payload from a newer version, and the compact form.
+- The strip is also no longer stretched to the height of the page behind it. Its box is now its content's height, so the text and its buttons sit together at the top instead of being spread down a column.
+
 # v5.17.239 - Notes saved by a newer version are no longer overwritten
 
 - If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. The notes page explains what happened and the app does not write anything until it is updated.

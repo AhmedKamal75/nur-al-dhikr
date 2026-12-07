@@ -1,3 +1,12 @@
+## v5.17.240 - The status strip no longer collapses the page on a wide screen
+
+- On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column. The strip now sits as a band above the page content, beside the menu and below the top bar, and the page keeps the full width it has with no notice at all.
+  Arabic: على الحاسوب أو الجهاز اللوحي، كان التنبيه أعلى الصفحة يضغط الصفحة كلها في عمود بعرض 41 بكسل. صار التنبيه الآن شريطًا أعلى محتوى الصفحة، بجانب القائمة وتحت الشريط العلوي، وتبقى الصفحة بعرضها الكامل الذي تكون عليه دون أي تنبيه.
+  Date: 2026-12-07
+- The notice is no longer stretched to the height of the page behind it: its text and its buttons now sit together at the top, sized by what they contain.
+  Arabic: ولم يعد التنبيه يمتد بطول الصفحة التي خلفه: صار نصّه وأزراره متجاورين في الأعلى، بحجم ما يحتويانه.
+  Date: 2026-12-07
+
 ## v5.17.239 - Notes saved by a newer version are no longer overwritten
 
 - If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. The notes page explains what happened and the app does not write anything until it is updated.
