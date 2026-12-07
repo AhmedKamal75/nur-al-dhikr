@@ -159,17 +159,33 @@ for (const lang of ['en', 'ar']) {
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
     await settleAnimations(page);
     await lpmq.click();
-    // (2026-12-06) "The click was accepted and ignored" and "the click moved the
-    // state and a re-render put it back" are indistinguishable in the probe, and
-    // they are a handler bug and a render bug respectively. One read of the app's
-    // own state here separates them, in the same channel as the probe payload.
+    // (2026-12-07) One line that settles what the click record cannot. The probe
+    // says a click happened; it cannot say whether the handler ignored it or the
+    // handler moved the state and a re-render put it back - a handler bug and a
+    // render bug respectively. This payload carries all three readings at once:
+    //   click present + convention old   -> the handler never applied it
+    //   convention new + domPressed old  -> the render reverted it
+    //   convention new + domPressed new  -> healthy
+    //   panelOpen false                  -> the close path, not the convention
+    // `convention` is the derived value (tajweedPrefsOf, js/domain/tajweed.js:1545),
+    // not settings.tajweedPrefs.convention: sanitizeTajweedPrefs keeps rules and
+    // colors only (js/core/config/sanitize.js:597), nothing writes that field, and
+    // reading it would report null on a healthy run and look exactly like the bug.
     const afterClick = await page
       .evaluate(async () => {
         const { store } = await import('/js/core/state.js');
+        const { tajweedPrefsOf } = await import('/js/domain/tajweed.js');
         const state = store.getState();
+        const pressed = (convention) =>
+          document
+            .querySelector(
+              `[data-action="tajweed-set-convention"][data-convention="${convention}"]`
+            )
+            ?.getAttribute('aria-pressed') ?? null;
         return {
-          tajweedConvention: state.settings?.tajweedConvention ?? null,
-          prefsConvention: state.settings?.tajweedPrefs?.convention ?? null,
+          convention: tajweedPrefsOf(state).convention,
+          storedConvention: state.settings?.tajweedConvention ?? null,
+          domPressed: { lpmq: pressed('lpmq'), darAlMaarifah: pressed('dar-al-maarifah') },
           panelOpen: !!document.querySelector('#modal-root .modal-overlay'),
         };
       })
