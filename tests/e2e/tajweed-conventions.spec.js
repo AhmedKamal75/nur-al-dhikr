@@ -162,6 +162,29 @@ for (const lang of ['en', 'ar']) {
       lang === 'en' ? 'do not replace learning with a teacher' : 'ولا تغني عن التعلم'
     );
     await page.screenshot({ path: testInfo.outputPath(`convention-phone-${lang}.png`) });
+    // (2026-12-06) page.reload() installs a fresh document and a fresh probe, so
+    // the afterEach annotation describes only the post-reload document: measured
+    // locally, the first document records 2 clicks and the second 1, so a failing
+    // run loses the clicks that led to it. The snapshot below keeps the first
+    // document. Its presence is true by construction (one push, one annotation),
+    // so the guard that matters is the click count: a dead probe must fail loudly
+    // rather than read as "no click happened".
+    //
+    // The probe's `overlay` flag tests the identical predicate the backdrop branch
+    // uses (events.js:508, `t.classList.contains('modal-overlay')`), which is why a
+    // failing click with overlay true is conclusive against the backdrop branch
+    // rather than merely suggestive.
+    testInfo.annotations.push({
+      type: 'tajweed-convention-probe-before-reload',
+      description: JSON.stringify(await page.evaluate(() => window.__tajweedProbe || null)),
+    });
+    const preReload = testInfo.annotations.find(
+      (a) => a.type === 'tajweed-convention-probe-before-reload'
+    );
+    expect(
+      JSON.parse(preReload?.description ?? 'null')?.clicks?.length ?? 0,
+      'the pre-reload probe snapshot must carry the clicks that preceded the reload'
+    ).toBeGreaterThan(0);
     await page.reload();
     // (2026-12-06) `#main` ships empty (index.html:80) and boot fills it with
     // the skeleton ("Nur al-Dhikr / Loading...") before initRouter dispatches
