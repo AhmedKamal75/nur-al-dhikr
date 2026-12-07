@@ -1,19 +1,19 @@
 ## v5.17.246 - The search box keeps the row you chose
 
 - Moving the selection in the search box now holds it while a background search lands: before, the list could jump back to the first row a moment after you arrowed down, and Enter would open that row instead of the one you had chosen.
-  Arabic: - اختيار صف في صندوق البحث يبقى في مكانه إذا وصلت نتائج بحث متأخرة بعده، بدل أن يعود المؤشّر إلى الصف الأول ويفتح Enter صفًا غير الذي اخترته.
+  Arabic: اختيار صف في صندوق البحث يبقى في مكانه إذا وصلت نتائج بحث متأخرة بعده، بدل أن يعود المؤشّر إلى الصف الأول ويفتح Enter صفًا غير الذي اخترته.
   Date: 2026-12-08
 
 ## v5.17.245 - A verse reference in the search box is a jump
 
 - Typing a verse reference into the search box now offers that verse as the first row: 2:255, 2.255, 2 255, or 'surah 2 ayah 255', in Western or Arabic-Indic digits, and picking it opens the verse. The row names the surah in the language you are reading in, and picking the same reference a second time lands on it again instead of doing nothing.
-  Arabic: - صار كتابة مرجع آية في صندوق البحث تعرض تلك الآية في الصف الأول: 2:255 أو 2.255 أو 2 255 أو «surah 2 ayah 255»، بالأرقام الغربية أو الهندية، واختيارها يفتح الآية. ويسمّي الصف السورة باللغة التي تقرأ بها، واختيار المرجع نفسه مرة ثانية يهبط على الآية من جديد بدل ألا يفعل شيئًا.
+  Arabic: صار كتابة مرجع آية في صندوق البحث تعرض تلك الآية في الصف الأول: 2:255 أو 2.255 أو 2 255 أو «surah 2 ayah 255»، بالأرقام الغربية أو الهندية، واختيارها يفتح الآية. ويسمّي الصف السورة باللغة التي تقرأ بها، واختيار المرجع نفسه مرة ثانية يهبط على الآية من جديد بدل ألا يفعل شيئًا.
   Date: 2026-12-07
 
 ## v5.17.244 - A verse link lands on the verse
 
 - Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. It now keeps trying until the verse is actually on screen, stops the moment it is, and never pulls you back once you have scrolled away yourself. If the verse never appears it gives up quietly, exactly as before.
-  Arabic: - صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل.
+  Arabic: صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل.
   Date: 2026-12-07
 
 ## v5.17.243 - The loading screen names the verse you tapped
