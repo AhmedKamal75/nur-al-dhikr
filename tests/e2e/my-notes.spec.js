@@ -137,13 +137,25 @@ test.describe('my notes, as a reader reaches it', () => {
     await openMyNotes(page);
     await expect(page.locator('.my-notes__row')).toHaveCount(2);
 
+    // The href is not the claim. A link can be right and the target can fail to
+    // render, which is exactly the second risk this page carries: the landing
+    // depends on the reading view's own readiness. So each ref is followed and
+    // the destination is asserted where it lands, by its own marker and its own
+    // reference number - never by the verse or hadith body, which this file
+    // must not carry.
     await page.locator('.my-notes__row').nth(0).locator('a.my-notes__open').click();
     await expect(page).toHaveURL(/#\/quran\/2\?ay=255/);
+    const ayah = page.locator('.view--quran #ayah-255');
+    await expect(ayah).toBeVisible({ timeout: 20000 });
+    await expect(ayah.locator('.ayah-card__badge')).toHaveText('255');
 
     await page.goBack();
     await expect(page.locator('.view--my-notes')).toBeVisible();
 
     await page.locator('.my-notes__row').nth(1).locator('a.my-notes__open').click();
     await expect(page).toHaveURL(/#\/hadith\/bukhari\?n=1/);
+    const hadith = page.locator('#hadith-1');
+    await expect(hadith).toBeVisible({ timeout: 20000 });
+    await expect(hadith.locator('.hadith-card__number')).toHaveText('#1');
   });
 });
