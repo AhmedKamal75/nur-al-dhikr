@@ -181,6 +181,14 @@
   color: var(--color-text-muted);
 }
 
+/* (v5.17.243, C46) the one line naming the tapped verse while it loads. */
+.quran-reader__loading-target {
+  margin-block: var(--space-4) var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .quran-reader__toolbar {
   display: flex;
   flex-wrap: wrap;

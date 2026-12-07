@@ -1,3 +1,9 @@
+## v5.17.243 - The loading screen names the verse you tapped
+
+- A verse link now says which verse it is opening while the chapter loads: one line above the skeleton naming the surah and the verse, or the plain 2:255 form when the chapter list has not loaded yet. It disappears the moment the text arrives, so there is never a second heading.
+  Arabic: صار رابط الآية يقول أي آية يفتح أثناء تحميل السورة: سطر واحد فوق الهيكل يسمّي السورة ورقم الآية، أو الصيغة 2:255 عندما لم تُحمَّل قائمة السور بعد. ويختفي في اللحظة التي يصل فيها النص، فلا يظهر عنوان ثانٍ أبدًا.
+  Date: 2026-12-07
+
 ## v5.17.242 - The saved-state stamp moves to schema 3
 
 - The app now stamps saved state and library documents as schema 3. Nothing you already have is affected: a payload stamped 2 still loads, keeps your notes, and is re-stamped on the next save. What changes is which side refuses: a build from v5.17.239 onward that meets a schema-3 payload keeps it and stops writing over it instead of reading it as empty. A backup exported from this build is refused by v5.17.241 and earlier rather than half-restored.
