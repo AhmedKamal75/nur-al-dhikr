@@ -1,3 +1,9 @@
+## v5.17.244 - A verse link lands on the verse
+
+- Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. It now keeps trying until the verse is actually on screen, stops the moment it is, and never pulls you back once you have scrolled away yourself. If the verse never appears it gives up quietly, exactly as before.
+  Arabic: - صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل.
+  Date: 2026-12-07
+
 ## v5.17.243 - The loading screen names the verse you tapped
 
 - A verse link now says which verse it is opening while the chapter loads: one line above the skeleton naming the surah and the verse, or the plain 2:255 form when the chapter list has not loaded yet. It disappears the moment the text arrives, so there is never a second heading.

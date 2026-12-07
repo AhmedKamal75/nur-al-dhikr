@@ -117,42 +117,123 @@ export async function ensureQuranSearchData() {
   );
 }
 
-/* Deep-link scroll target: '#/quran/36?ay=12' focuses ayah 12 once its
- * element exists. Because the surah document may still be in flight when
- * NAVIGATE fires, attempts repeat across subsequent renders until success
- * or until the user navigates elsewhere (whichever comes first). */
+/* Deep-link scroll target: '#/quran/36?ay=12' focuses ayah 12 once the reader
+ * has actually arrived at it. Because the surah document may still be in
+ * flight when NAVIGATE fires, the intent survives renders and retries on a
+ * short timer until it lands - and only until then. */
 
-export function maybeScrollToFocusAyah(state) {
+const AYAH_REVEAL_INTERVAL_MS = 100;
+// A card that is not in the DOM yet is not a failed landing: the surah may
+// still be in flight. That wait is bounded by time, generously enough for a
+// cold corpus load.
+const AYAH_REVEAL_WAIT_MS = 15000;
+// A timer-driven attempt budget of its own. The old code counted renders, which
+// is a different quantity: renders happen on state changes, these attempts
+// happen every AYAH_REVEAL_INTERVAL_MS until the card is in view.
+const AYAH_REVEAL_MAX_ATTEMPTS = 20;
+
+export function maybeScrollToFocusAyah(state, action = null) {
+  // A NAVIGATE that reaches the reducer is a fresh request for the target, even
+  // when it names the URL the reader is already on: that is how a re-pick of
+  // the same reference lands. Ordinary state changes in the same view are not,
+  // and must not re-arm a scroll the reader has already left.
+  if (action?.type === 'NAVIGATE') rt.ayahSettledKey = null;
   if (state.activeView !== VIEWS.QURAN || state.activeParams?.ay == null) {
-    rt.pendingAyahScroll = null;
+    cancelPendingAyahReveal();
+    rt.ayahSettledKey = null; // left the reader: a later visit re-arms normally
     return;
   }
   const want = String(state.activeParams.ay);
-  if (
-    rt.pendingAyahScroll === null ||
-    rt.pendingAyahScroll.queryKey !== `${state.activeParams.id}:${want}`
-  ) {
-    rt.pendingAyahScroll = { ay: want, queryKey: `${state.activeParams.id}:${want}` };
+  const key = `${state.activeParams.id}:${want}`;
+  if (rt.pendingAyahScroll === null || rt.pendingAyahScroll.queryKey !== key) {
+    // A reference that has already landed stays landed. Every ordinary state
+    // change in the same view (a toggle, a saved note, a re-render) re-enters
+    // this function with `?ay=` still in the URL; re-arming there is what used
+    // to drag a reader back to a verse they had scrolled away from. Only a
+    // different target re-arms.
+    if (rt.ayahSettledKey === key) return;
+    rt.ayahSettledKey = null;
+    rt.pendingAyahScroll = { ay: want, queryKey: key };
     rt.ayahScrollAttempts = 0;
+    rt.ayahRevealDeadline = Date.now() + AYAH_REVEAL_WAIT_MS;
   }
-  requestAnimationFrame(() => {
-    if (!rt.pendingAyahScroll) return;
-    const el = document.getElementById(`ayah-${rt.pendingAyahScroll.ay}`);
-    if (el) {
-      rt.pendingAyahScroll = null;
-      el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-      // (v5.2.75, UX-02) deep links must announce, not just glow: move
-      // focus to the landed card (non-scrolling — already in view) so
-      // screen readers speak the target. tabindex="-1" rides the template.
-      try {
-        el.focus({ preventScroll: true });
-      } catch {
-        /* focus is best-effort; never let it break rendering */
-      }
-    } else if (++rt.ayahScrollAttempts > 20) {
-      rt.pendingAyahScroll = null; // give up silently — never wedge the app
+  requestAnimationFrame(revealPendingAyah);
+}
+
+function cancelPendingAyahReveal() {
+  rt.pendingAyahScroll = null;
+  if (rt.ayahRetryTimer) {
+    clearTimeout(rt.ayahRetryTimer);
+    rt.ayahRetryTimer = null;
+  }
+}
+
+function scheduleAyahReveal() {
+  if (rt.ayahRetryTimer) clearTimeout(rt.ayahRetryTimer);
+  rt.ayahRetryTimer = setTimeout(() => {
+    rt.ayahRetryTimer = null;
+    revealPendingAyah();
+  }, AYAH_REVEAL_INTERVAL_MS);
+}
+
+/** Is this element on screen right now? */
+function ayahOnScreen(el) {
+  const rect = el.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+
+/**
+ * (v5.17.244) Land on the target, or keep trying - and stop the moment it
+ * lands.
+ *
+ * The old code cleared the intent as soon as the element EXISTED and then made
+ * one scroll attempt, and the reveal is driven only by the render path. So the
+ * attempts could all be spent before the verse existed and nothing brought it
+ * back. Measured on the palette's reference row: 5 attempts, every one before
+ * #ayah-255 existed, then the render path stopped calling this, the intent
+ * still set, and the reader sat at the top of the surah in both languages.
+ *
+ * So the condition is arrival, not existence, and arrival is remembered:
+ *   - it stops the moment the card is in view and records the reference as
+ *     settled, so later state changes in the same view do not re-arm it and a
+ *     reader who scrolls away is never dragged back;
+ *   - a scroller that refuses the move is retried on its own bounded timer, and
+ *     a card that never appears is given up on after AYAH_REVEAL_WAIT_MS;
+ *   - giving up is silent and is NOT recorded as settled, so a late-arriving
+ *     surah can still be caught by a later render.
+ * A scroll that MOVED the page counts as landed even while the card is still
+ * settling, which keeps the smooth deep-link path behaving as it did before.
+ */
+function revealPendingAyah() {
+  if (!rt.pendingAyahScroll) return;
+  const el = document.getElementById(`ayah-${rt.pendingAyahScroll.ay}`);
+  if (!el) {
+    if (Date.now() > rt.ayahRevealDeadline) {
+      cancelPendingAyahReveal(); // never appeared: give up silently
+      return;
     }
-  });
+    scheduleAyahReveal();
+    return;
+  }
+  const before = window.scrollY;
+  el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
+  const landed = ayahOnScreen(el) || window.scrollY !== before;
+  if (!landed && ++rt.ayahScrollAttempts <= AYAH_REVEAL_MAX_ATTEMPTS) {
+    scheduleAyahReveal(); // the scroller refused it; try again shortly
+    return;
+  }
+  const settledKey = rt.pendingAyahScroll.queryKey;
+  cancelPendingAyahReveal();
+  if (!landed) return; // out of attempts: leave the reader where they are
+  rt.ayahSettledKey = settledKey;
+  // (v5.2.75, UX-02) deep links must announce, not just glow: move
+  // focus to the landed card (non-scrolling - already in view) so
+  // screen readers speak the target. tabindex="-1" rides the template.
+  try {
+    el.focus({ preventScroll: true });
+  } catch {
+    /* focus is best-effort; never let it break rendering */
+  }
 }
 
 /**
