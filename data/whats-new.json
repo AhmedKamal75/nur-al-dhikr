@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.244",
+      "title": "A verse link lands on the verse",
+      "date": "2026-12-07",
+      "en": "Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. …",
+      "ar": "- صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل."
+    },
+    {
       "version": "5.17.243",
       "title": "The loading screen names the verse you tapped",
       "date": "2026-12-07",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "On a laptop or tablet, a notice at the top of the page used to squeeze the whole page into a 41px column. …",
       "ar": "ولم يعد التنبيه يمتد بطول الصفحة التي خلفه: صار نصّه وأزراره متجاورين في الأعلى، بحجم ما يحتويانه."
-    },
-    {
-      "version": "5.17.239",
-      "title": "Notes saved by a newer version are no longer overwritten",
-      "date": "2026-12-07",
-      "en": "If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. …",
-      "ar": "وإذا كانت الملاحظات المحفوظة تالفة لا أحدث، احتفظ التطبيق بنسخة منها وبدأ من جديد حتى تستطيع متابعة الاستخدام. ويذكر التنبيه ما إذا كان قد احتُفظ بنسخة منها."
     }
   ]
 }
