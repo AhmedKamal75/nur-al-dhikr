@@ -310,6 +310,13 @@ body.has-player #main {
     inline-size: calc(100% - var(--sidenav-width-collapsed));
     margin-inline-start: var(--sidenav-width-collapsed);
   }
+  /* With a strip present the band already reserves the topbar's space, so
+     #main's own allowance (layout.css:436) is paid twice and the page title
+     floats 218px down against 84px with no strip. Only the strip's own bottom
+     edge should separate them. */
+  #app:has(#stale-banner) #main {
+    padding-top: var(--space-5);
+  }
 
   #topbar {
     position: fixed;
