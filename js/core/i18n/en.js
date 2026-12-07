@@ -85,6 +85,8 @@ export const en = {
   'quran.ayahCount': '{n} verses',
   'quran.showPrevious': 'Show {n} previous verses',
   'quran.showNext': 'Show {n} more verses',
+  'quran.loadingVerseNamed': 'Loading {name}, verse {n}',
+  'quran.loadingVerseRef': 'Loading verse {ref}',
   'quran.meccan': 'Meccan',
   'quran.medinan': 'Medinan',
   'quran.surah': 'Surah',

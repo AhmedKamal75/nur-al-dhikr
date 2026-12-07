@@ -73,6 +73,8 @@ export const ar = {
   'quran.searchPlaceholder': 'ابحث باسم السورة أو رقمها…',
   'quran.ayahCount': '{n} آية',
   'quran.showPrevious': 'إظهار {n} آية سابقة',
+  'quran.loadingVerseNamed': 'جارٍ تحميل {name}، الآية {n}',
+  'quran.loadingVerseRef': 'جارٍ تحميل الآية {ref}',
   'quran.showNext': 'إظهار {n} آية أخرى',
   'quran.meccan': 'مكية',
   'quran.medinan': 'مدنية',

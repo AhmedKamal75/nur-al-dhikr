@@ -424,6 +424,26 @@ function surahReaderHTML(state, number) {
     </header>`
     : '';
 
+  // (v5.17.243, C46) The loading branch names where the reader tapped. A verse
+  // link lands on this view with the skeleton on screen and nothing saying
+  // which verse is coming; this line answers that from the hash the reader
+  // already navigated with. It exists ONLY in the loading branch, so the real
+  // header replaces it and a double heading cannot happen. It names the
+  // reference - the surah's name when meta has loaded, the plain 2:255 form
+  // when it has not - plus the verse number, and never any Qur'an text.
+  const targetAyah = numberToInt(state.activeParams?.ay);
+  const loadingTarget =
+    targetAyah > 0
+      ? `<p class="quran-reader__loading-target">${escapeHTML(
+          surahMeta
+            ? t('quran.loadingVerseNamed', lang, {
+                name: lang === 'ar' ? surahMeta.nameAr : surahMeta.nameTransliteration,
+                n: targetAyah,
+              })
+            : t('quran.loadingVerseRef', lang, { ref: `${num}:${targetAyah}` })
+        )}</p>`
+      : '';
+
   const body = surah
     ? `
       ${showBismillah ? buildBismillahHTML({ text: BISMILLAH_AR, surah: number, style: state.settings.mushafPrefs.bismillahStyle, cls: 'quran-bismillah', lang, underline: state.settings.mushafPrefs.wordByWordStudy && state.settings.mushafPrefs.wordUnderline, tajweed: state.settings.mushafPrefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}
@@ -549,7 +569,7 @@ function surahReaderHTML(state, number) {
       ${loadDown}`
     : state.loadErrors?.['quran-surah']
       ? `\n        <h1 class="sr-only">${escapeHTML(surahMeta ? surahMeta.nameAr : t('quran.title', lang))}</h1>\n        ${loadErrorStateHTML({ lang, tierKey: 'quran-surah', t })}`
-      : skeletonAyahCards(lang, 4);
+      : `${loadingTarget}${skeletonAyahCards(lang, 4)}`;
 
   const nav = `
     <nav class="quran-reader__nav">

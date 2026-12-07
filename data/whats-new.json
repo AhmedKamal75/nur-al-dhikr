@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.243",
+      "title": "The loading screen names the verse you tapped",
+      "date": "2026-12-07",
+      "en": "A verse link now says which verse it is opening while the chapter loads: one line above the skeleton naming the surah and the verse, or the plain 2:255 form when the chapter list has not loaded yet. …",
+      "ar": "صار رابط الآية يقول أي آية يفتح أثناء تحميل السورة: سطر واحد فوق الهيكل يسمّي السورة ورقم الآية، أو الصيغة 2:255 عندما لم تُحمَّل قائمة السور بعد. ويختفي في اللحظة التي يصل فيها النص، فلا يظهر عنوان ثانٍ أبدًا."
+    },
+    {
       "version": "5.17.242",
       "title": "The saved-state stamp moves to schema 3",
       "date": "2026-12-07",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "If your notes were saved by a newer version of the app than the one you are running, the app now leaves them exactly as they are and tells you so, instead of showing an empty notes page and saving over them. …",
       "ar": "وإذا كانت الملاحظات المحفوظة تالفة لا أحدث، احتفظ التطبيق بنسخة منها وبدأ من جديد حتى تستطيع متابعة الاستخدام. ويذكر التنبيه ما إذا كان قد احتُفظ بنسخة منها."
-    },
-    {
-      "version": "5.17.238",
-      "title": "A search hit shows the words around your match",
-      "date": "2026-12-07",
-      "en": "A journal or notes hit in the search palette now shows the words around what you typed instead of the opening of the note. …",
-      "ar": "صارت نتائج البحث في ملاحظاتك تُظهر الكلمات المحيطة بما كتبت بدل بداية الملاحظة. كان ما يطابقه بحثك بعد السطر الأول والنصف يظهر في سطر لا يبدو فيه شيء مطابق."
     }
   ]
 }

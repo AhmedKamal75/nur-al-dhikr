@@ -15,6 +15,14 @@ import assert from 'node:assert/strict';
 import { migrate } from '../js/core/migration.js';
 import { SCHEMA_VERSION } from '../js/core/config.js';
 
+// Why this fixture is relative (SCHEMA_VERSION - 1) while the hydrate guard's
+// literal 2 is deliberately literal: they protect opposite things. Here the
+// question is "does the previous stamp take the migration branch", which moves
+// with every bump, so a literal would go stale and test the fast path by
+// accident. There the question is "does the payload every reader actually has
+// on disk still load", and that number does NOT move with the constant - a
+// relative version would follow the stamp down and stay green while real
+// payloads were being refused. Do not make either one match the other.
 test('a document stamped by the previous schema keeps its metadata and every item', () => {
   const doc = {
     schema_version: SCHEMA_VERSION - 1,
