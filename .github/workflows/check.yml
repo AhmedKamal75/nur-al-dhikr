@@ -287,7 +287,45 @@ jobs:
     runs-on: ubuntu-latest
     # 3m06s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
-    timeout-minutes: 20
+    #
+    # (2026-12-07) The SAME install work on this runner, four times: 48s (run
+    # 47897454707, cold, cache miss, whole job 3m13s); 13m36s (run 47883746939
+    # attempt 2, which then passed, job 16m46s); at least 19m44s (the same
+    # run's attempt 1, still inside that step when this job's own 20-minute
+    # budget cancelled it at 20m16s); and 10m12s (run 47898260528, browser
+    # cache restored, which FAILED by this job's then-10-minute step timeout -
+    # a named failure that kept its log, which is the whole point of the caps).
+    # Recorded as B136 in docs/BACKLOG.md.
+    #
+    # Run 47898260528 is the only one of the four that left a log, and it says
+    # which half of the install the time went into: the apt half. For its whole
+    # 10m12s the step was inside `apt-get install` of the dependency set from
+    # azure.archive.ubuntu.com, with 1m40s to 2m33s between single package
+    # downloads (libicu-dev 12.6 MB at 19:06:50 -> next line 19:09:23; libicu78
+    # 11.5 MB -> 19:11:41; mesa-libgallium 12.4 MB -> 19:15:50), and the
+    # browser download never started. A cancelled job serves no log at all,
+    # which is why attempt 1 could not say this. Why that mirror is slow is NOT
+    # established here, and this job does not fix it: a green cross-engine leg
+    # must not be read as "CI fixed".
+    #
+    # What the caps do is make a stall fail by NAME, with its log, in a bounded
+    # time. A cancelled job leaves the leg with NO verdict - not green, not
+    # red - and nothing to read.
+    #
+    # Hence two steps instead of one, each with its own cap, so the next stall
+    # names its half: install-deps 20 clears the 13m36s legitimate success with
+    # room, and install 10 is twelve times the 48s cold three-engine download.
+    # This budget is a BACKSTOP above the sum of the step caps (20 + 10 + 10
+    # plus setup and tests), never a gate: if this budget is what ends a run,
+    # the numbers are wrong again and a leg loses its verdict, which is the
+    # failure being removed. No retries on any of these steps - a retried
+    # install would paper over exactly the instability B136 records.
+    #
+    # (Corrected in the commit that re-scoped this job: an earlier version of
+    # this comment said attempt 2 was "still in the same step 11 minutes in".
+    # It finished that step at 13m36s and the job passed at 16m46s; attempt 1
+    # is the one that was killed, at 19m44s into the step.)
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -296,13 +334,36 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # A browser cache lived here and was removed in this commit. It covers
+      # only the download half, and the log above puts the time in the apt
+      # half: run 47898260528 restored the cache cleanly in 8s and still
+      # failed inside apt at 10m12s. It saved nothing measurable, so it is not
+      # worth the runner-image risk (a cached browser against moved system
+      # libs) or a step nobody can point at a number for. Bring it back only
+      # with a measurement that shows a material drop, not an assumption.
+      #
+      # The two halves of `playwright install --with-deps` are separate steps,
+      # because the one thing a stall most needs to say is WHICH half it was.
+      # The apt half is the one that has actually stalled, so it carries the
+      # widest cap, clearing the 13m36s legitimate success with room.
+      - name: Install system dependencies for the three engines
+        timeout-minutes: 20
+        run: npx playwright install-deps chromium firefox webkit
+      # The download half: 48s measured cold for all three engines, so ten
+      # minutes is twelve times the observed success and still names a stall.
+      - name: Install the three browser engines
+        timeout-minutes: 10
+        run: npx playwright install chromium firefox webkit
       # Firefox/WebKit media fails at the audio output sink when the runner
       # has no sound device (NS_ERROR_DOM_MEDIA_MEDIASINK_ERR on play()); the
       # app's mirror failover then honestly kills the session and chrome
       # assertions lose their bar. Give the job a real (silent) sink instead
       # of weakening any assertion.
       - name: Start a null audio sink for browser media
+        # Same reason as the install steps: this is the other apt call in the
+        # job, and a stalled mirror here would also leave the leg verdictless.
+        # 6 was sized before the apt half was known to run long; 10 now.
+        timeout-minutes: 10
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio
           pulseaudio --start --exit-idle-time=-1
