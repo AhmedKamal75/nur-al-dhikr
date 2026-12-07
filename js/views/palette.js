@@ -158,6 +158,78 @@ export function excerptAround(text, terms, budget = 100) {
 }
 
 /**
+ * (v5.17.245, C47) Parse a typed Quran reference out of the palette query.
+ *
+ * The palette is the app's universal jump box, and it could not take the one
+ * thing a reader most often types: `2:255` matched nothing, because
+ * normalizeSearch() turns the colon into a space, and neither the surah
+ * matcher nor the ayah index can use "2" and "255" together.
+ *
+ * Accepted forms (Arabic-Indic digits included): `2:255`, `2.255`, `2 255`,
+ * `surah 2 ayah 255`. The whole query must be the reference - `2 255 tafsir`
+ * is a search, not a jump - so this never fires on a longer query.
+ *
+ * Validation uses the surah meta the palette already carries
+ * (`state.quran.meta.surahs`, with `ayahCount`). Two deliberate rules:
+ *   - an impossible reference (surah outside 1..114, ayah above that surah's
+ *     count) returns null, so the row is not offered and today's absence line
+ *     is untouched;
+ *   - when the meta is not loaded the row is STILL offered. Three reasons, all
+ *     of them load-bearing: without the meta we cannot know the ayah bound, so
+ *     there is nothing to check the number against; refusing would break the
+ *     feature for the first seconds of every session, which is exactly when a
+ *     deep link is most likely to be followed; and the Quran view already has
+ *     an honest answer for a reference it cannot serve, so a wrong number ends
+ *     in that view's not-found state rather than in a silent refusal here.
+ *     The row also claims no more than it knows: it names the reference, never
+ *     "verse found".
+ *
+ * Returns `{ surah, ayah, name }` (name empty when the meta is absent), or
+ * null. The copy built from it names the reference only - never Quran text.
+ */
+const ARABIC_INDIC = /[\u0660-\u0669\u06F0-\u06F9]/g;
+const REFERENCE_PAIRS = [/^(\d{1,3})\s*[:.\u066A\u060C]\s*(\d{1,3})$/, /^(\d{1,3})\s+(\d{1,3})$/];
+const REFERENCE_WORDS = /^surah\s+(\d{1,3})\s*(?:[:.]|,)?\s*(?:ayah|aya|verse)\s+(\d{1,3})$/i;
+
+function westernDigits(text) {
+  return String(text ?? '').replace(ARABIC_INDIC, (d) => {
+    const code = d.codePointAt(0);
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+  });
+}
+
+export function parseReference(query, metaSurahs, lang = 'en') {
+  const raw = westernDigits(String(query ?? '')).trim();
+  if (!raw) return null;
+  let match = REFERENCE_WORDS.exec(raw);
+  if (!match) {
+    for (const form of REFERENCE_PAIRS) {
+      match = form.exec(raw);
+      if (match) break;
+    }
+  }
+  if (!match) return null;
+  const surah = Number(match[1]);
+  const ayah = Number(match[2]);
+  if (!Number.isInteger(surah) || !Number.isInteger(ayah)) return null;
+  if (surah < 1 || surah > 114) return null;
+  if (ayah < 1) return null;
+  const meta = (metaSurahs || []).find((entry) => Number(entry?.number) === surah);
+  const count = Number(meta?.ayahCount);
+  if (Number.isFinite(count) && count > 0 && ayah > count) return null;
+  // The name follows the UI language, the same way the palette's existing ayah
+  // rows do (app/palette.js picks nameAr for Arabic and the transliteration
+  // otherwise): an Arabic reader should not see "Al-Baqarah" beside البقرة in
+  // the reader header two taps later.
+  const name = meta
+    ? lang === 'ar'
+      ? String(meta.nameAr || meta.nameTransliteration || meta.nameEn || '')
+      : String(meta.nameTransliteration || meta.nameEn || meta.nameAr || '')
+    : '';
+  return { surah, ayah, name };
+}
+
+/**
  * Build grouped palette results. All data arrives injected (deps) so this
  * stays pure and unit-testable:
  *   { query, lang, libraryHits?, surahs?, ayahIndex?: {hits, surahs, meta} | null,
@@ -239,6 +311,45 @@ export function buildPaletteGroups(deps) {
       })),
     });
     return { groups, terms };
+  }
+
+  // (v5.17.245, C47) A typed reference is one row at the TOP, and it is
+  // additive: every group below still builds exactly as it did, so a two-term
+  // search is never hijacked by the space form. The copy names the reference
+  // and the destination; it carries no Quran text.
+  const reference = parseReference(query, deps.surahs || [], lang);
+  if (reference) {
+    // Digits stay WESTERN in both languages, which is what this screen already
+    // does: the palette's own ayah hits render `${s}:${a}`, and C46's Arabic
+    // loading line (v5.17.243) passes the bare number into
+    // `جارٍ تحميل {name}، الآية {n}`. Two features in the same corner of the
+    // app must not disagree about how a verse number looks, so this follows
+    // them rather than introducing Arabic-Indic numerals here.
+    groups.unshift({
+      key: 'reference',
+      title: t('palette.reference', lang),
+      rows: [
+        {
+          kind: 'link',
+          icon: 'quran',
+          primary: t('palette.referenceGo', lang, {
+            surah: String(reference.surah),
+            ayah: String(reference.ayah),
+          }),
+          secondary: reference.name,
+          href: buildHash(VIEWS.QURAN, {
+            id: String(reference.surah),
+            ay: String(reference.ayah),
+          }),
+          action: 'navigate',
+          data: {
+            view: VIEWS.QURAN,
+            id: String(reference.surah),
+            ay: String(reference.ayah),
+          },
+        },
+      ],
+    });
   }
 
   // Surahs — names in every script + number (the surah-list upgrade).

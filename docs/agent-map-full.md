@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 346
+- js modules: 276 — data files: 30 — tests: 347
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2792,10 +2792,10 @@ job: The first-run wizard on Home — three decisions (language, location-or-off
 
 job: command palette ("search all things", Spotlight-style). One overlay to reach everything: navigation destinations, surahs by name/number, Quran ayahs, adhkar/duas, reciters, hadith books, and a few
 
-- exports: `excerptAround` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
+- exports: `excerptAround` (function), `parseReference` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.countFew`, `palette.countMany`, `palette.countOne`, `palette.countTwo`, `palette.hint`, `palette.journal`, `palette.library`, `palette.listJoin`, `palette.listLast`, `palette.navigate`, `palette.noResults`, `palette.reciter`, `palette.scopeAzkar`, `palette.scopeHadith`, `palette.scopeNotes` (+10 more)
+- i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.countFew`, `palette.countMany`, `palette.countOne`, `palette.countTwo`, `palette.hint`, `palette.journal`, `palette.library`, `palette.listJoin`, `palette.listLast`, `palette.navigate`, `palette.noResults`, `palette.reciter`, `palette.reference`, `palette.referenceGo`, `palette.scopeAzkar` (+12 more)
 - routes: `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CERTIFICATE`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUTASHABIHAT`, `VIEWS.MY_NOTES`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`
 
 ### `js/views/playerBar.js`
@@ -4572,6 +4572,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `paletteStatusText`: `js/views/palette.js`
 - `parseBackup`: `js/services/backup.js`
 - `parseProtocolLaunch`: `js/domain/launchIntents.js`
+- `parseReference`: `js/views/palette.js`
 - `parseReleases`: `js/domain/whatsNew.js`
 - `parseShareTarget`: `js/domain/launchIntents.js`
 - `patchElement`: `js/app/renderer.js`
@@ -7037,6 +7038,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `parsebackup`: `js/services/backup.js`
 - `parsed`: `js/domain/whatsNew.js`
 - `parseprotocollaunch`: `js/domain/launchIntents.js`
+- `parsereference`: `js/views/palette.js`
 - `parsereleases`: `js/domain/whatsNew.js`
 - `parsesharetarget`: `js/domain/launchIntents.js`
 - `parsing`: `js/domain/launchIntents.js`
@@ -8491,6 +8493,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/palette-expansion.test.js` — (no header comment) (pins: `../js/views/palette.js`)
 - `tests/palette-glass.test.js` — v5.17.62 palette + liquid-glass upgrade (HANDOFF §5d: worship instrument, paper-not-screen, gilt restraint; 4-LLM consensus: cream paper, deep green ink, gold only for now/here, (pins: `../js/core/config.js`)
 - `tests/palette-notes.test.js` — (v5.17.218, C34) the reader's own ayah + hadith notes in the command palette's own-writing group: a query matches note text, a malformed key never renders, jump hrefs are exact, the 4-row cap holds, … (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/views/myNotes.js`, `../js/views/palette.js`)
+- `tests/palette-reference.test.js` — a typed reference is a jump, not a search (C47) The palette could not take the one thing a reader most often types: 2:255 matched nothing, because normalizeSearch() turns the colon into a space and (pins: `../js/views/palette.js`)
 - `tests/palette-status.test.js` — C39 (v5.17.222): one settled-search status line in the command palette. The count is summed from the groups' own totals; no results names what was searched; nothing is written while a (pins: `../js/app/palette.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/views/palette.js`)
 - `tests/palette-typing.test.js` — (v5.17.219, C36) palette typing controller: a burst runs one search, a stale run is dropped, Enter flushes, IME composition is never debounced, aria-busy follows the pending search, and the palette i… (pins: `../js/app/paletteTyping.js`)
 - `tests/palette.test.js` — command-palette providers (pure, store-free). Pins the Spotlight-style overlay logic: literal-match highlighting, provider grouping/caps, surah names in every script, translation-aware (pins: `../js/core/utils.js`, `../js/domain/search.js`, `../js/views/palette.js`)

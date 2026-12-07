@@ -284,6 +284,8 @@ export const ar = {
   'palette.navigate': 'انتقال إلى',
   'palette.surah': 'السور',
   'palette.ayah': 'آيات القرآن',
+  'palette.reference': 'الانتقال إلى مرجع',
+  'palette.referenceGo': 'سورة {surah}، الآية {ayah}',
   'palette.library': 'الأذكار والأدعية',
   'palette.reciter': 'القراء',
   'palette.book': 'كتب الحديث',
