@@ -98,8 +98,20 @@ const installProbe = (page) =>
 
 test.afterEach(async ({ page }, testInfo) => {
   const p = await page.evaluate(() => window.__tajweedProbe || null).catch(() => null);
-  if (p)
-    testInfo.annotations.push({ type: 'tajweed-convention-probe', description: JSON.stringify(p) });
+  if (p) {
+    testInfo.annotations.push({
+      type: 'tajweed-convention-probe',
+      description: JSON.stringify(p),
+    });
+    // (2026-12-06) The annotation above reaches nothing in CI. The smoke leg runs
+    // bare `playwright test` with no reporter, so it gets the list reporter, which
+    // does not print annotations; its only artifacts are e2e-output.log and
+    // test-results/, and neither carries testInfo. So every probe since this
+    // afternoon wrote into a void. stdout does reach e2e-output.log, which the leg
+    // uploads on failure, so the payload is written there too under a stable
+    // prefix a grep can find.
+    console.log(`TAJWEED-PROBE ${JSON.stringify(p)}`);
+  }
 });
 
 for (const lang of ['en', 'ar']) {
@@ -147,6 +159,38 @@ for (const lang of ['en', 'ar']) {
     await expect(dam).toHaveAttribute('aria-pressed', 'true');
     await settleAnimations(page);
     await lpmq.click();
+    // (2026-12-07) One line that settles what the click record cannot. The probe
+    // says a click happened; it cannot say whether the handler ignored it or the
+    // handler moved the state and a re-render put it back - a handler bug and a
+    // render bug respectively. This payload carries all three readings at once:
+    //   click present + convention old   -> the handler never applied it
+    //   convention new + domPressed old  -> the render reverted it
+    //   convention new + domPressed new  -> healthy
+    //   panelOpen false                  -> the close path, not the convention
+    // `convention` is the derived value (tajweedPrefsOf, js/domain/tajweed.js:1545),
+    // not settings.tajweedPrefs.convention: sanitizeTajweedPrefs keeps rules and
+    // colors only (js/core/config/sanitize.js:597), nothing writes that field, and
+    // reading it would report null on a healthy run and look exactly like the bug.
+    const afterClick = await page
+      .evaluate(async () => {
+        const { store } = await import('/js/core/state.js');
+        const { tajweedPrefsOf } = await import('/js/domain/tajweed.js');
+        const state = store.getState();
+        const pressed = (convention) =>
+          document
+            .querySelector(
+              `[data-action="tajweed-set-convention"][data-convention="${convention}"]`
+            )
+            ?.getAttribute('aria-pressed') ?? null;
+        return {
+          convention: tajweedPrefsOf(state).convention,
+          storedConvention: state.settings?.tajweedConvention ?? null,
+          domPressed: { lpmq: pressed('lpmq'), darAlMaarifah: pressed('dar-al-maarifah') },
+          panelOpen: !!document.querySelector('#modal-root .modal-overlay'),
+        };
+      })
+      .catch(() => null);
+    console.log(`TAJWEED-AFTER-CLICK ${JSON.stringify({ lang, ...afterClick })}`);
     // Guard against a dead probe: a zero click count must fail loudly rather than
     // be read as "the click never happened".
     expect(
