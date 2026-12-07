@@ -31,6 +31,9 @@ let groupLimits = {};
 let lastQuery = null;
 let activeIdx = 0;
 let rowTotal = 0;
+// (v5.17.246, B146) the row the reader moved onto, and whether they moved it.
+let activeKey = null;
+let readerMoved = false;
 let chromeArmed = false;
 let expansionToken = 0;
 
@@ -130,15 +133,37 @@ export function updatePalette(preserveActive = false) {
   if (!root || !box) return;
   const state = store.getState();
   const query = currentQuery();
-  if (lastQuery !== query) {
+  const queryChanged = lastQuery !== query;
+  if (queryChanged) {
     groupLimits = {};
     expansionToken++;
     lastQuery = query;
   }
+  // (v5.17.246, B146) an async provider can land between the reader moving the
+  // selection and pressing Enter. Each landing re-renders the list, and the
+  // re-render used to put the selection back on row 0 - so Enter picked the
+  // first row instead of the one the reader had chosen. Keep the reader's row
+  // across a landing by identity, not by index: a provider that adds a group
+  // above the reader's row moves the index and must not move the selection.
+  const keepKey = !queryChanged && preserveActive !== true && readerMoved ? activeKey : null;
   const { groups, terms } = buildPaletteGroups(collectDeps(query));
   rowTotal = paletteRowCount(groups);
-  activeIdx = preserveActive === true ? Math.min(activeIdx, Math.max(0, rowTotal - 1)) : 0;
   box.innerHTML = paletteGroupsHTML(groups, terms, state.settings.language, activeIdx);
+  if (preserveActive === true) {
+    activeIdx = Math.min(activeIdx, Math.max(0, rowTotal - 1));
+  } else if (keepKey) {
+    const found = findRowIndex(box, keepKey);
+    // The reader's row can genuinely disappear when the list changes under
+    // them. Then the selection keeps its place in the list, clamped to the
+    // last row, rather than jumping back to the top: the highlight stays where
+    // the reader was looking and the next Enter picks the row now under it.
+    activeIdx = found >= 0 ? found : Math.min(activeIdx, Math.max(0, rowTotal - 1));
+    if (found < 0) activeKey = null;
+  } else {
+    activeIdx = 0;
+    activeKey = null;
+    readerMoved = false;
+  }
   paintActive();
   announceStatus(groups, query, state.settings.language);
 }
@@ -157,6 +182,22 @@ export function announceStatus(groups, query, lang) {
     tafsir: isTafsirSearchReady(),
   });
   if (status.textContent !== text) status.textContent = text;
+}
+
+/** A palette row's identity, independent of its position in the list. */
+function rowKey(el) {
+  if (!el) return null;
+  const attrs = [...el.attributes]
+    .filter((a) => a.name.startsWith('data-') && a.name !== 'data-idx')
+    .map((a) => `${a.name}=${a.value}`)
+    .sort()
+    .join(' ');
+  const text = el.querySelector?.('.palette__main')?.textContent?.trim() || '';
+  return `${el.tagName.toLowerCase()}|${el.getAttribute('href') || ''}|${attrs}|${text}`;
+}
+
+function findRowIndex(box, key) {
+  return [...box.querySelectorAll('.palette__item')].findIndex((el) => rowKey(el) === key);
 }
 
 function paintActive() {
@@ -200,6 +241,8 @@ function paletteChrome(e) {
     }
     activeIdx = (activeIdx + (e.key === 'ArrowDown' ? 1 : -1) + rowTotal) % rowTotal;
     paintActive();
+    readerMoved = true;
+    activeKey = rowKey(document.querySelector('#palette-results .palette__item--active'));
     if (focusedRow)
       document
         .querySelector('#palette-results .palette__item--active')
@@ -277,6 +320,8 @@ export function openPalette() {
   }
   groupLimits = {};
   lastQuery = null;
+  activeKey = null;
+  readerMoved = false;
   const lang = store.getState().settings.language;
   openModal(paletteShellHTML(lang), { labelledBy: 'palette-title' });
   updatePalette();
