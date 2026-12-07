@@ -41,42 +41,46 @@ const futurePayload = () =>
  * failed 144.98, future 328.09, recovery 334.05, parse 462.08, compact 541.33.
  * Document slack stays 0 everywhere, which is why no overflow probe sees it.
  *
- * The container is the subject of B133, not of this spec. So this gate is a
- * MEASUREMENT, not a viewport constant: the same page is measured with the
- * strip detached for one synchronous read, and the assertions are skipped only
- * when the strip leaves `#main` a small fraction of that baseline. At 1440 the
- * future strip leaves 328 of 1176, so these assertions run there today and keep
- * running; once B133 is fixed they run everywhere, and a viewport gate would
- * have hidden exactly that coverage.
+ * The container is the subject of B133, not of this spec, so the gate measures
+ * THE SUBJECT: the element these assertions are about, with the strip present.
+ * Measured for `.view--my-notes` and `.view--settings` with the future strip:
+ * 366px at 390, 810px at 844x390, 271px at 1440, 117px at 1280, and 0px at 1024.
+ * A width of 0 is the only case where nothing inside the element can be read, so
+ * it is the only case that skips: at 1280 the view is 117px wide inside a 168px
+ * `#main` and these assertions pass there, which a `#main` floor of 320px had
+ * silently taken away. The skip disappears by itself when B133 is fixed, and no
+ * assertion loses coverage to a bug in the meantime.
  */
-async function skipIfContainerCollapsed(page) {
+async function skipIfSubjectUnrenderable(page, selector) {
   await expect(page.locator('#stale-banner')).toHaveCount(1);
   // Two frames: the strip is inserted during a render, and the row squeeze
   // lands with it rather than with the insert.
   await page.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
   );
-  const { width, baseline } = await page.evaluate(() => {
-    const main = document.getElementById('main');
+  const { subject, main, baseline } = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const mainEl = document.getElementById('main');
     const strip = document.getElementById('stale-banner');
-    const squeezed = Math.round(main.getBoundingClientRect().width);
-    // The same page without the strip. Nothing else runs between the detach and
-    // the re-insert, so this is the width this viewport would have if B133 were
-    // fixed, measured rather than assumed.
+    const squeezed = Math.round(mainEl.getBoundingClientRect().width);
+    // The same page without the strip, measured synchronously: nothing else
+    // runs between the detach and the re-insert, so this is the width this
+    // viewport would have if B133 were fixed, measured rather than assumed.
     const parent = strip.parentElement;
     const next = strip.nextSibling;
     strip.remove();
-    const bare = Math.round(main.getBoundingClientRect().width);
+    const bare = Math.round(mainEl.getBoundingClientRect().width);
     parent.insertBefore(strip, next);
-    return { width: squeezed, baseline: bare };
-  });
-  // The floor, not a fraction: at 1440 the future strip leaves 328px of a 1176px
-  // baseline, and the assertions below do pass in 328px today, so a "small
-  // fraction" rule would hide working coverage. 320 is where a view stops being
-  // measurable at all (41px at 1024 is the measured failure).
+    return {
+      subject: el ? Math.round(el.getBoundingClientRect().width) : 0,
+      main: squeezed,
+      baseline: bare,
+    };
+  }, selector);
   test.skip(
-    width < 320,
-    `B133: the status strip leaves #main ${width}px of a ${baseline}px baseline here`
+    subject === 0,
+    `B133: ${selector} is ${subject}px wide inside #main's ${main}px ` +
+      `(no-strip baseline ${baseline}px) at this viewport`
   );
 }
 
@@ -113,7 +117,7 @@ for (const language of ['en', 'ar']) {
       // Before any visibility check: in a collapsed column the view is hidden,
       // so the gate has to come first or it is the visibility assertion that
       // fails, on a container this spec is not about.
-      await skipIfContainerCollapsed(page);
+      await skipIfSubjectUnrenderable(page, '.view--my-notes');
       const view = page.locator('.view--my-notes');
       await expect(view).toBeVisible({ timeout: 10000 });
 
@@ -221,7 +225,10 @@ test.describe('en: the future line', () => {
   test('reset is allowed, names what it erases, and takes the strip down', async ({ page }) => {
     await seed(page);
     await page.goto('/#/settings');
-    await skipIfContainerCollapsed(page);
+    // The subject here is the settings view the reset controls live in, not the
+    // notes view: at 1024 it is 0px wide and the disclosure's summary is
+    // outside the viewport, which is what the click timed out on.
+    await skipIfSubjectUnrenderable(page, '.view--settings');
     const resetButton = page.locator('[data-action="reset-all-data"]');
     // The data group is a collapsed <details>: open it the way a reader does.
     const group = page.locator('details').filter({ has: resetButton });
