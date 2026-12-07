@@ -89,7 +89,7 @@
     "js/core/fetch.js": "ad1e97518b73c69e3fd88af18941d0387a74960fa13104cd4e11903553494faf",
     "js/core/i18n.js": "84cc4087d47bd674ee19e1737deb1d7c23f535b4eff97322977994f0129d6ec8",
     "js/core/i18n/ar.js": "345f99d5026aba970140b0b79b34b1087e69d450bb428984b4714815321f5dfe",
-    "js/core/i18n/en.js": "58a6c2bc24f1d8ca2dedc106e55ffd8af6a86d47fbe54086c6e06c87f3bcaf25",
+    "js/core/i18n/en.js": "aa5e823635f2133294f79eeeccecbdfb7fb9eb0a86ad771cdc71d4bc7fef0ea8",
     "js/core/icons.js": "34684317dfdefc743b9f0f300201341f85a7743598a61d2f352107490b0b2bf8",
     "js/core/migration.js": "749f800f78bbf0c8b5872355c88ff30e447ecb5ee8c022cdff1601a15f7b8424",
     "js/core/router.js": "ebe9893dcca23a2c248077166270bcf1ad5e57bfd6ccc1e25daf6744305fe24d",
