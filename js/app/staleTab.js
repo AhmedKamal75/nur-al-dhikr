@@ -16,7 +16,7 @@ import { closeModal, openModal } from '../ui/modal.js';
 import { mountStaleBanner, removeStaleBanner } from '../ui/staleBanner.js';
 import { showToast } from '../ui/toast.js';
 
-/** null | { mode: 'stale'|'compact'|'failed' } | { mode: 'recovery', id } */
+/** null | { mode: 'stale'|'compact'|'failed'|'future' } | { mode: 'recovery', id } */
 let view = null;
 
 const lang = () => store.getState().settings.language;
@@ -86,6 +86,19 @@ export function showStale() {
 export function showStaleSaveFailed() {
   if (view && view.mode === 'recovery') return;
   view = { mode: 'failed' };
+  paint();
+}
+
+/**
+ * (v5.17.239, B127) the disk holds a snapshot from a newer version of the app,
+ * so this tab is read-only.
+ *
+ * Outranks every other shape: a stale tab's copy, a full disk and a recovery
+ * offer all describe problems this tab can act on, and this one it cannot.
+ * Called once at boot, after hydrate has recorded the fault.
+ */
+export function showStorageFault() {
+  view = { mode: 'future' };
   paint();
 }
 

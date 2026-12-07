@@ -15,6 +15,10 @@
  *  - 'recovery': a stale tab left work in its own copy. Offers Restore (adopt
  *    it, write it to the shared snapshot) or Discard (confirmed by the
  *    caller). `more` counts the other copies still waiting.
+ *  - 'future': (v5.17.239, B127) the snapshot on disk was written by a newer
+ *    version of the app. Nothing is being saved over it, and nothing here can
+ *    make it readable, so the line offers Reload only and cannot be hidden:
+ *    hiding it would hide the reason nothing saves.
  *
  * Text comes from the dictionaries; nothing here is machine-translated.
  */
@@ -24,7 +28,7 @@ import { escapeHTML } from '../core/utils.js';
 
 export const STALE_BANNER_ID = 'stale-banner';
 
-const MODES = ['stale', 'compact', 'failed', 'recovery'];
+const MODES = ['stale', 'compact', 'failed', 'recovery', 'future'];
 
 /** The banner's inner markup for a mode. Pure: same input, same string. */
 export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0 } = {}) {
@@ -50,6 +54,18 @@ export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0 } = {}) 
 
   if (m === 'failed') {
     return `<p class="stale-banner__text">${text('stale.failed')}</p>`;
+  }
+
+  if (m === 'future') {
+    // (v5.17.239, B127) the disk holds notes from a newer version of the app.
+    // Not dismissible and no compact variant: this tab cannot make them
+    // readable, and a line that can be hidden is a line that gets hidden.
+    return (
+      `<p class="stale-banner__text">${text('stale.futureBody')}</p>` +
+      '<div class="stale-banner__actions">' +
+      `<button type="button" class="btn btn--primary btn--sm" data-stale-action="reload">${text('stale.reload')}</button>` +
+      '</div>'
+    );
   }
 
   const body = m === 'compact' ? t('stale.compact', lang) : t('stale.body', lang);

@@ -10,7 +10,9 @@ import {
   clearRecoveryCopy,
   loadRecoveryCopies,
   loadState,
+  loadStateRaw,
   newTabId,
+  saveFaultRescue,
   saveRecovery,
   saveState,
 } from '../storage.js';
@@ -64,6 +66,12 @@ class Store {
     // state is behind it. Set once, for the life of the page. While stale,
     // saves go to the recovery copy instead of over the newer snapshot.
     this._stale = false;
+    // (v5.17.239, B127) the snapshot on disk is one this build cannot use:
+    // null | { cause: 'future' | 'parse', stampedVersion }. Session-only, set by
+    // hydrate/_applySnapshot, cleared only by a successful hydrate. While it
+    // says 'future', nothing here may write over those bytes.
+    this.storageFault = null;
+    this._faultRescued = false;
     // Recovery copies are per tab: two stale tabs writing one shared slot
     // would erase each other exactly like the shared snapshot did.
     this._tabId = newTabId();
@@ -100,31 +108,80 @@ class Store {
   }
 
   hydrate() {
+    // A hydrate is the one thing that clears the fault: it re-reads the disk.
+    // The rescue latch is session-scoped and deliberately survives a re-hydrate:
+    // one copy per session, written at the boot that found the bytes.
+    this.storageFault = null;
     const result = loadState();
-    if (!result.success || !result.value) {
-      // (v5.13.0, V1) fresh install: honor the OS language once. An
-      // Arabic-only grandmother is otherwise stranded in English chrome
-      // with no way to find Settings. Runs only when nothing is stored;
-      // an explicit choice always wins afterwards.
-      try {
-        const nav = typeof navigator !== 'undefined' ? navigator : null;
-        const first = nav?.languages?.[0] || nav?.language || '';
-        if (typeof first === 'string' && first.toLowerCase().startsWith('ar')) {
-          this.state = {
-            ...this.state,
-            settings: { ...this.state.settings, language: 'ar' },
-          };
-        }
-      } catch {
-        /* detection never breaks boot */
-      }
-      return this.state;
+    if (!result.success) {
+      // (v5.17.239, B127) bytes are there but will not parse: truncated or
+      // corrupt, which no version of this app can read. Keep the exact bytes,
+      // record the cause, and carry on as a fresh install so the app can save
+      // again — a read-only shell here would trap the reader behind an
+      // instruction ("update the app") that cannot possibly help them.
+      this.storageFault = { cause: 'parse', stampedVersion: null };
+      this._rescueFault('parse', null);
+      return this._freshInstall();
     }
+    if (!result.value) return this._freshInstall();
     // (v5.2.74, BUG-03) a future writer's blob (e.g. localStorage shared
     // across an app downgrade) is left on disk untouched and ignored —
     // never mangled into live state. The next upgrade hydrates it again.
-    this._applySnapshot(result.value);
+    // (v5.17.239, B127) a payload from a newer build is not adopted, so this
+    // boot shows a fresh install and gets the same one-time OS-language
+    // courtesy as any other: otherwise an Arabic-only reader meets the strip
+    // in English, which is the exact case _freshInstall exists to prevent.
+    if (!this._applySnapshot(result.value)) return this._freshInstall();
     return this.state;
+  }
+
+  /**
+   * (v5.13.0, V1) fresh install: honor the OS language once. An Arabic-only
+   * grandmother is otherwise stranded in English chrome with no way to find
+   * Settings. Runs only when nothing readable is stored; an explicit choice
+   * always wins afterwards.
+   */
+  _freshInstall() {
+    try {
+      const nav = typeof navigator !== 'undefined' ? navigator : null;
+      const first = nav?.languages?.[0] || nav?.language || '';
+      if (typeof first === 'string' && first.toLowerCase().startsWith('ar')) {
+        this.state = {
+          ...this.state,
+          settings: { ...this.state.settings, language: 'ar' },
+        };
+      }
+    } catch {
+      /* detection never breaks boot */
+    }
+    return this.state;
+  }
+
+  /**
+   * (v5.17.239, B127) Keep the exact bytes this build cannot use, once.
+   *
+   * Best effort on purpose: a full disk must not relax the refusal, and the
+   * cause is already recorded by the caller. The latch is per session and the
+   * slot is per payload version, so a second persist cannot rewrite the copy
+   * and a reboot that finds the same bytes already kept does not either.
+   */
+  _rescueFault(cause, stampedVersion) {
+    if (this._faultRescued) return;
+    this._faultRescued = true;
+    try {
+      const raw = loadStateRaw();
+      if (!raw) return;
+      const version = cause === 'future' ? stampedVersion : null;
+      const written = saveFaultRescue(version, raw);
+      if (!written.success) {
+        console.warn(
+          '[state] could not keep a copy of the unreadable snapshot',
+          written.error?.name || ''
+        );
+      }
+    } catch (err) {
+      console.warn('[state] rescue copy failed', err?.message || err);
+    }
   }
 
   /**
@@ -135,6 +192,13 @@ class Store {
    */
   _applySnapshot(payload) {
     if (isFuturePayload(payload)) {
+      const stamped = Number(payload.schemaVersion);
+      // (v5.17.239, B127) this build cannot read that payload, so it must not
+      // write over it: the next upgrade would find the notes gone. The refusal
+      // is decided here, once, and _persistNow only consults the flag — a
+      // rescue copy that fails to land must never relax it.
+      this.storageFault = { cause: 'future', stampedVersion: stamped };
+      this._rescueFault('future', stamped);
       console.warn(
         '[state] ignoring persisted snapshot with future schemaVersion',
         payload.schemaVersion
@@ -180,6 +244,12 @@ class Store {
   /** Write now. Returns true when the write landed. */
   _persistNow() {
     this._persistPending = false;
+    // (v5.17.239, B127) read-only while the disk holds a payload from a newer
+    // shell. Writing here would replace notes this build cannot read with an
+    // empty copy of its own, and the upgrade that could have read them would
+    // never get the chance. Checked before anything else, and never conditional
+    // on the rescue copy having landed.
+    if (this.storageFault?.cause === 'future') return false;
     // (v5.17.226, C41) while this tab is stale the shared snapshot belongs
     // to the other tab. Writing it here would overwrite the reader's newer
     // work there. The stale tab's own state is still saved, to its recovery

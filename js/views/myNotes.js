@@ -135,26 +135,34 @@ function hadithNoteRow(state, lang, row) {
   </li>`;
 }
 
-export function renderMyNotes(state) {
+export function renderMyNotes(state, { storageFault = null } = {}) {
   const lang = state?.settings?.language || 'en';
-  const rows = myNotesRows(state);
-  const hadithRows = hadithNoteRows(state);
+  // (v5.17.239, B127) the disk holds notes written by a newer version of the
+  // app. This page is exactly where a reader would look for them, so it says
+  // what happened instead of showing the empty state — "No notes yet" would be
+  // a lie about notes that exist and cannot be read. No add affordance either:
+  // nothing typed here could be saved.
+  const readOnly = storageFault?.cause === 'future';
+  const rows = readOnly ? [] : myNotesRows(state);
+  const hadithRows = readOnly ? [] : hadithNoteRows(state);
   const total = rows.length + hadithRows.length;
   return `
   <section class="view view--my-notes">
-    <h1 class="view__title">${escapeHTML(t('notes.title', lang))}</h1>
-    <p class="view__subtitle">${escapeHTML(t('notes.subtitle', lang))}</p>
+    <h1 class="view__title">${escapeHTML(t(readOnly ? 'notes.futureTitle' : 'notes.title', lang))}</h1>
+    <p class="view__subtitle">${escapeHTML(t(readOnly ? 'notes.futureHint' : 'notes.subtitle', lang))}</p>
     ${
-      total
-        ? `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>
+      readOnly
+        ? ''
+        : total
+          ? `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>
     <ul class="my-notes__list">
       ${rows.map((row) => noteRow(state, lang, row)).join('')}${hadithRows.map((row) => hadithNoteRow(state, lang, row)).join('')}
     </ul>`
-        : emptyStateHTML({
-            iconName: 'edit',
-            title: t('notes.emptyTitle', lang),
-            hint: t('notes.emptyHint', lang),
-          })
+          : emptyStateHTML({
+              iconName: 'edit',
+              title: t('notes.emptyTitle', lang),
+              hint: t('notes.emptyHint', lang),
+            })
     }
   </section>`;
 }

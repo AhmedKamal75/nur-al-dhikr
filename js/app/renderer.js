@@ -148,7 +148,10 @@ const LAZY_VIEW_LOADERS = {
   [VIEWS.JOURNAL]: () => import('../views/journal.js').then((m) => m.renderJournal),
   // (v5.17.192, C23) the private per-ayah notes list; lazy like every
   // new view (the renderer is at its static-import cap).
-  [VIEWS.MY_NOTES]: () => import('../views/myNotes.js').then((m) => m.renderMyNotes),
+  [VIEWS.MY_NOTES]: () =>
+    import('../views/myNotes.js').then(
+      (m) => (state) => m.renderMyNotes(state, { storageFault: store.storageFault })
+    ),
   [VIEWS.KIDS]: () => import('../views/kids.js').then((m) => m.renderKids),
   [VIEWS.CERTIFICATE]: () => import('../views/certificate.js').then((m) => m.renderCertificate),
   // (v5.2.18) Heavy views. The Mushaf, the classic reader, and the

@@ -2664,6 +2664,9 @@ export const en = {
   // (v5.17.192, C23) private per-ayah notes — local only, never shared.
   'notes.title': 'My notes',
   'notes.subtitle': 'Your private reflections on ayahs and hadith — kept on this device only.',
+  'notes.futureTitle': 'Notes are waiting for an update',
+  'notes.futureHint':
+    'The notes on this device were saved by a newer version of the app. Update to read them; nothing will be saved over them in the meantime.',
   'notes.count': '{n} notes',
   'notes.countOne': '1 note',
   'notes.emptyTitle': 'No notes yet',
@@ -2757,6 +2760,10 @@ export const en = {
   'stale.failed':
     'Storage is full, so nothing you write here is being saved, not even the separate copy. Keep this tab open until you have copied your work out; reloading will lose it.',
   'stale.more': '{n} more from another tab will be offered after this one.',
+  'stale.futureBody':
+    'This device holds notes saved by a newer version of the app. Nothing will be saved over them until the app is updated.',
+  'storageFault.parseNotice':
+    "We couldn't read the notes saved on this device. A copy has been kept, and the app is starting fresh.",
   'stale.restored': 'The other tab’s changes are now saved here.',
   'stale.restoredReplaced':
     'Restored. What was here a moment ago is kept in a copy, so nothing was lost.',
