@@ -303,6 +303,13 @@ body.has-player #main {
     /* The topbar's own hairline border is not in --topbar-height. */
     margin-block-start: calc(var(--topbar-height) + 1px);
   }
+  /* #main switches to the collapsed rail at layout.css:439, so the strip has to
+     switch with it: without this, collapsing the rail leaves the band 180px
+     inside the page while the content moves out from under it. */
+  html[data-nav-collapsed='true'] #stale-banner {
+    inline-size: calc(100% - var(--sidenav-width-collapsed));
+    margin-inline-start: var(--sidenav-width-collapsed);
+  }
 
   #topbar {
     position: fixed;
