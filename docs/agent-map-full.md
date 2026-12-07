@@ -2792,7 +2792,7 @@ job: The first-run wizard on Home — three decisions (language, location-or-off
 
 job: command palette ("search all things", Spotlight-style). One overlay to reach everything: navigation destinations, surahs by name/number, Quran ayahs, adhkar/duas, reciters, hadith books, and a few
 
-- exports: `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
+- exports: `excerptAround` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.countFew`, `palette.countMany`, `palette.countOne`, `palette.countTwo`, `palette.hint`, `palette.journal`, `palette.library`, `palette.listJoin`, `palette.listLast`, `palette.navigate`, `palette.noResults`, `palette.reciter`, `palette.scopeAzkar`, `palette.scopeHadith`, `palette.scopeNotes` (+10 more)
@@ -4124,6 +4124,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `escapeHTML`: `js/core/utils.js`
 - `essentialsAutoBlocker`: `js/app/offlineJobs.js`
 - `ewmaUpdate`: `js/services/surahPlayback.js`
+- `excerptAround`: `js/views/palette.js`
 - `exitFocus`: `js/app/focusRuntime.js`
 - `expandQueryWithRoots`: `js/domain/rootAwareSearch.js`
 - `expandWindow`: `js/domain/readerWindow.js`
@@ -6058,6 +6059,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `example`: `js/domain/tajweedLessons.js`
 - `except`: `js/core/utils.js`
 - `exceptions`: `js/domain/tajweed.js`
+- `excerptaround`: `js/views/palette.js`
 - `existing`: `js/app/listenAll.js`, `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/domain/ramadanPlanner.js`, `js/domain/reminderPresets.js`, `js/services/moodSelection.js`, `js/views/mood.js`, `js/views/quiz.js`
 - `exists`: `js/domain/sessionFlags.js`, `js/domain/worship.js`
 - `exitfocus`: `js/app/focusRuntime.js`
