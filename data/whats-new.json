@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.238",
+      "title": "A search hit shows the words around your match",
+      "date": "2026-12-07",
+      "en": "A journal or notes hit in the search palette now shows the words around what you typed instead of the opening of the note. …",
+      "ar": "صارت نتائج البحث في ملاحظاتك تُظهر الكلمات المحيطة بما كتبت بدل بداية الملاحظة. كان ما يطابقه بحثك بعد السطر الأول والنصف يظهر في سطر لا يبدو فيه شيء مطابق."
+    },
+    {
       "version": "5.17.237",
       "title": "My notes lists hadith notes",
       "date": "2026-12-07",
@@ -28,13 +35,6 @@
       "date": "2026-12-06",
       "en": "Nothing changes on screen. The tajweed practice pool's loading flag was cleared while its own fetch was still running, the same fault the Qur'an list had; it now clears only when no fetch is in flight.",
       "ar": "لا تغيير مرئي. كان علم تحميل مجموعة تدريبات التجويد يُصفَّر بينما طلبه ما زال جاريًا، وهو الخطأ نفسه الذي كان في قائمة القرآن؛ وصار يُصفَّر فقط عندما لا يكون هناك طلب جارٍ."
-    },
-    {
-      "version": "5.17.233",
-      "title": "The loading latch is only cleared when nothing is loading",
-      "date": "2026-12-06",
-      "en": "Nothing changes on screen. An internal loading flag was being cleared while its own fetch was still running, so a slow load could look like it had restarted and the automatic checks could not tell a real start from a stale one. …",
-      "ar": "لا تغيير مرئي. كان علم تحميل داخلي يُصفَّر بينما طلبه ما زال جاريًا، فكان التحميل البطيء يبدو كأنه بدأ من جديد. صار يُصفَّر فقط عندما لا يكون هناك طلب جارٍ."
     }
   ]
 }

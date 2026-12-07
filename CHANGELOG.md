@@ -1,3 +1,7 @@
+# v5.17.238 - A search hit shows the words around your match
+
+- A journal or notes hit in the search palette now shows the words around what you typed instead of the opening of the note. A match past the first line and a half used to land in a row with nothing marked in it.
+
 # v5.17.237 - My notes lists hadith notes
 
 - Notes you write on a hadith now appear on the My notes page, after your ayah notes, each linking back to its hadith. A hadith note was saved and searchable before this, but the page only ever listed ayah notes.

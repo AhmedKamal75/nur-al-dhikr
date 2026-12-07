@@ -70,6 +70,94 @@ const PALETTE_ACTIONS = [
 ];
 
 /**
+ * (v5.17.238, C44) One-line excerpt centred on the first matching term.
+ *
+ * The journal group used to show `text.slice(0, 100)`, so a match past the
+ * first line and a half landed in a row that displayed no mark at all: the
+ * palette said there was a result and then showed text with nothing matching
+ * in it. The excerpt keeps the same ~100-character budget, so the row does not
+ * grow, but spends it around the match instead of at the start.
+ *
+ * Finding the match needs the same folding the palette searched with, and that
+ * is why there is a character map here rather than a plain `indexOf`:
+ * `normalizeArabic()` folds diacritics away AND maps letters (ة→ه, ى→ي, أ→ا),
+ * so an Arabic note almost never contains the normalized term literally. The
+ * map walks the note once, records which raw index each folded character came
+ * from, and maps the match back to real offsets.
+ *
+ * Falls back to the head of the note when no term is found even after folding.
+ */
+const EXCERPT_DELETE = /[\u064B-\u0652\u0670\u0640]/;
+const EXCERPT_FOLD = {
+  '\u0622': '\u0627',
+  '\u0623': '\u0627',
+  '\u0625': '\u0627',
+  '\u0671': '\u0627',
+  '\u0629': '\u0647',
+  '\u0649': '\u064A',
+  '\u0624': '\u0648',
+  '\u0626': '\u064A',
+};
+
+/** Fold a note the way the palette searches it, keeping raw offsets. */
+function foldWithOffsets(source) {
+  let folded = '';
+  const offsets = [];
+  for (let i = 0; i < source.length; i += 1) {
+    const ch = source[i];
+    if (EXCERPT_DELETE.test(ch)) continue;
+    for (const out of (EXCERPT_FOLD[ch] || ch).toLowerCase()) {
+      folded += out;
+      offsets.push(i);
+    }
+  }
+  return { folded, offsets };
+}
+
+export function excerptAround(text, terms, budget = 100) {
+  const source = String(text ?? '');
+  if (source.length <= budget) return source;
+  const head = `${source.slice(0, budget)}…`;
+  // Fold the terms too, not only the note: the palette passes terms that
+  // normalizeSearch() already folded, and folding them again is a no-op, but a
+  // caller that passes the words as typed gets the same answer either way.
+  const needles = (terms || [])
+    .map((term) => foldWithOffsets(String(term ?? '').trim()).folded)
+    .filter((term, i, all) => term && all.indexOf(term) === i);
+  if (!needles.length) return head;
+  const { folded, offsets } = foldWithOffsets(source);
+  let at = -1;
+  let length = 0;
+  for (const needle of needles) {
+    const found = folded.indexOf(needle);
+    if (found === -1) continue;
+    if (at === -1 || found < at) {
+      at = found;
+      length = needle.length;
+    }
+  }
+  if (at === -1) return head;
+  const matchStart = offsets[at];
+  const matchEnd = offsets[at + length - 1] + 1;
+  // Already visible in the head of the note: keep the familiar shape.
+  if (matchEnd <= budget) return head;
+  let start = Math.max(0, matchStart - 30);
+  let end = Math.min(source.length, start + budget);
+  if (end < matchEnd) end = Math.min(source.length, matchEnd);
+  if (start > 0) {
+    const space = source.indexOf(' ', start);
+    if (space !== -1 && space < matchStart) start = space + 1;
+  }
+  if (end < source.length) {
+    const space = source.lastIndexOf(' ', end);
+    if (space > matchEnd) end = space;
+  }
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < source.length ? '…' : '';
+  return `${prefix}${source.slice(start, end).trim()}${suffix}`;
+}
+
+/**
  * Build grouped palette results. All data arrives injected (deps) so this
  * stays pure and unit-testable:
  *   { query, lang, libraryHits?, surahs?, ayahIndex?: {hits, surahs, meta} | null,
@@ -278,7 +366,7 @@ export function buildPaletteGroups(deps) {
       key: 'journal',
       title: t('palette.journal', lang),
       rows: journalHits.map((j) => {
-        const primary = j.text.length > 100 ? `${j.text.slice(0, 100)}…` : j.text;
+        const primary = excerptAround(j.text, terms, 100);
         // (v5.17.218, C34) own notes jump to their ayah / hadith.
         if (j.kind === 'ayah')
           return {
