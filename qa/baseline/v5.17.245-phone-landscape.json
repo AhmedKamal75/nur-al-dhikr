@@ -1,8 +1,8 @@
 {
   "version": "5.17.245",
-  "sha": "b5224d0",
+  "sha": "e2f23ad",
   "viewport": "phone-landscape",
-  "generatedAt": "2026-12-07T21:54:39.304Z",
+  "generatedAt": "2026-12-07T21:58:35.681Z",
   "routeCount": 35,
   "states": {
     "HOME": {
@@ -10,8 +10,8 @@
       "viewport": "phone-landscape",
       "dimensions": "844x390",
       "state": "ok",
-      "mean": 0.9469,
-      "grid": "eeceeeeeeeeeeeeeee9cceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcdeeeeeeddedddeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffffeeeedddffffeeeeeefeeeffefeffefeeeeeeeffefeffefeffeeeeeeeeeeeeeeeeeefffffffffffffffffefefefeffefefeffefefefeefefefef",
+      "mean": 0.9478,
+      "grid": "eeceeeeeeeeeeeeeee9cceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcdddeeeeddedddeeeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffedeeeddffffeeeeeeffeeffefeffefeffefeeffefeffefeffefeeeeeeeeeeeeeeeefffffffffffffffffefefefeffefefeffefefefeefefefef",
       "blank": false
     },
     "LIBRARY": {
@@ -307,7 +307,7 @@
       "viewport": "phone-landscape",
       "dimensions": "844x390",
       "state": "ok",
-      "mean": 0.9154,
+      "mean": 0.9153,
       "grid": "eeceeeeeeeeeeeeeee9cceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebabadeeeeeeeeedeeeeeeeeeeeeeeeeedddddddddddeeeeeeeeeeeeeeeeeeeeeddddddddeeeeeeeedddddddddddeeeeeeeeeeeeeeeeeeeeeedddeeeeeeee999cdcceeeeeeeee677beeefffffffffdddefefefefeffefefeffefefefeefefefef",
       "blank": false
     },

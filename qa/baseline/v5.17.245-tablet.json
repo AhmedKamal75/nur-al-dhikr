@@ -1,8 +1,8 @@
 {
   "version": "5.17.245",
-  "sha": "b5224d0",
+  "sha": "e2f23ad",
   "viewport": "tablet",
-  "generatedAt": "2026-12-07T21:54:57.641Z",
+  "generatedAt": "2026-12-07T21:58:54.128Z",
   "routeCount": 35,
   "states": {
     "HOME": {
@@ -10,8 +10,8 @@
       "viewport": "tablet",
       "dimensions": "1024x768",
       "state": "ok",
-      "mean": 0.9424,
-      "grid": "eeeeebdeeeeeeeeeeeeeeeeeeeeeeeeeddeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeeeeeeeeeeeeefeeeefeeeeeeeeeeeeeeeeeeeeeeeeeefeeeeeefeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeffeeeffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffeeeeeeeeeeefffffe",
+      "mean": 0.9427,
+      "grid": "eeeeebdeeeeeeeeeeeeeeeeeeeeeeeeeddeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeeeeeeeeeeeeefefeffefeeeeeeeefefeeeefeeeeeeeeffeeeeefeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeffeeefffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeeeffffff",
       "blank": false
     },
     "LIBRARY": {
@@ -298,7 +298,7 @@
       "viewport": "tablet",
       "dimensions": "1024x768",
       "state": "ok",
-      "mean": 0.9396,
+      "mean": 0.9397,
       "grid": "eeeeebdeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeccdeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddeddddeeeeeeeeeeeeedeeeedeeeeeeeeeeeeeeeeeeeeeeeeeffffffffdddeeeefffffffffedeeeeeeefffffffeeeeeeeeffffffffeeeeeeeeeeeeffffeeeedddddefffffeeeeeefffffffffff",
       "blank": false
     },

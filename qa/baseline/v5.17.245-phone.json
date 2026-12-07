@@ -1,8 +1,8 @@
 {
   "version": "5.17.245",
-  "sha": "b5224d0",
+  "sha": "e2f23ad",
   "viewport": "phone",
-  "generatedAt": "2026-12-07T21:54:22.056Z",
+  "generatedAt": "2026-12-07T21:58:18.356Z",
   "routeCount": 35,
   "states": {
     "HOME": {
@@ -244,8 +244,8 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9481,
-      "grid": "eee9cdddeeeeeeeeedddddddeeeeeeeeedddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeefffffffeddefffffffffffffffeeeeeeeeeeeeeedddedeeedddeeeefeeefffffffffffffffffffffffffffffeeffffffffffffffeefffffffffffffeeeeeeeeeeeeeeeefefefdeeeeefefef",
+      "mean": 0.9457,
+      "grid": "eee9cdddeeeeeeeeedddddddeeeeeeeeedddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeffffffffeeeeeeeeefffffffeddeffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddeeffeeefffffffffffffffeffffffffffffffffffffffffffffeeeeeffffffffffefefefdeeeeefefef",
       "blank": false
     },
     "JOURNAL": {
@@ -298,7 +298,7 @@
       "viewport": "phone",
       "dimensions": "390x844",
       "state": "ok",
-      "mean": 0.9268,
+      "mean": 0.9269,
       "grid": "eee9cdddeeeeeeeeeeeeeeeeeddeeeeeeeddeeeeeddddddeeeeeeeeeeeeeeeeeddddddddddeeeeeedeededddeeeedeeedeedeeeeeeeeeeeededdddddddeeeeeededdddddddeeadeedeedeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeefeffffffffeeefffffffffffffeeeeedfffffffffeeeeeeeeeeeeeeeeefefefeeeeeefefef",
       "blank": false
     },

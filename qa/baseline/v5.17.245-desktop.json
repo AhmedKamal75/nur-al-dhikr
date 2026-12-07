@@ -1,8 +1,8 @@
 {
   "version": "5.17.245",
-  "sha": "b5224d0",
+  "sha": "e2f23ad",
   "viewport": "desktop",
-  "generatedAt": "2026-12-07T21:54:04.597Z",
+  "generatedAt": "2026-12-07T21:58:01.040Z",
   "routeCount": 35,
   "states": {
     "HOME": {
@@ -10,8 +10,8 @@
       "viewport": "desktop",
       "dimensions": "1440x900",
       "state": "ok",
-      "mean": 0.9497,
-      "grid": "eeeddeeeeeeeeeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffeeeeeeeeeefffffffefffeeeefffffffffffedeeefffeefeeffeeeeeeddeeeefffffeeeeeeeeeeeeeeeeeeeeeeffeeffeeeeeeeeeeefeeefeeeeeeeedeeeeeeeeeeeeeeeeeeffffffffffeeeeeeefffffffffeeeefffffffffffeeeeeeeeeeeeeeeee",
+      "mean": 0.9475,
+      "grid": "eeeddeeeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeffeeeeeeeeeefefefefefeedeeeeffeefeeefeeeeeeddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffffffffeeeeeeeeefffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "blank": false
     },
     "LIBRARY": {
@@ -298,8 +298,8 @@
       "viewport": "desktop",
       "dimensions": "1440x900",
       "state": "ok",
-      "mean": 0.9452,
-      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeddeeeeffffffffffeeeeefffffffffffeeeeeeeefffffffeeeeeeeeeefffffffeeeddddddddddddeeeeeffffffffffffeeeffffffeffffffeeeeeeeeeeeeeeee",
+      "mean": 0.9463,
+      "grid": "eeeddeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeeeeedeeeeeeeeeeeeeeeeeddeeefffffffffffeeeeefffffffffffeeeeeeeefffffffeeeeeeeeeefffffffeeedddddddddeffeeeeeffffffffffffeeeffffffeffffffeeeeeeeeeeeeeeee",
       "blank": false
     },
     "TAJWEED_COURSE": {
