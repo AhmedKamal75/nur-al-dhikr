@@ -1,3 +1,9 @@
+## v5.17.246 - The search box keeps the row you chose
+
+- Moving the selection in the search box now holds it while a background search lands: before, the list could jump back to the first row a moment after you arrowed down, and Enter would open that row instead of the one you had chosen.
+  Arabic: - اختيار صف في صندوق البحث يبقى في مكانه إذا وصلت نتائج بحث متأخرة بعده، بدل أن يعود المؤشّر إلى الصف الأول ويفتح Enter صفًا غير الذي اخترته.
+  Date: 2026-12-08
+
 ## v5.17.245 - A verse reference in the search box is a jump
 
 - Typing a verse reference into the search box now offers that verse as the first row: 2:255, 2.255, 2 255, or 'surah 2 ayah 255', in Western or Arabic-Indic digits, and picking it opens the verse. The row names the surah in the language you are reading in, and picking the same reference a second time lands on it again instead of doing nothing.
