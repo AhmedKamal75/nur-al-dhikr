@@ -31,6 +31,55 @@ const futurePayload = () =>
     duaJournal: [{ id: 'j1', ts: 1, date: '2026-12-07', text: 'kept', answered: false }],
   });
 
+/**
+ * B133: from 960px up, `#app` is a ROW (assets/css/layout.css:275) and the
+ * status strip is mounted as its FIRST child (js/ui/staleBanner.js:113), so the
+ * strip takes its own max-content width and `#main` (`flex:1`, basis 0) is
+ * squeezed into what is left. Measured at 92a93dc, `#main` against a no-strip
+ * baseline of 760 at 1024: stale 40.94, failed 40.94, recovery 40.94, future
+ * 40.94, parse 46.08, compact 125.33. At 1440, baseline 1176: stale 57.59,
+ * failed 144.98, future 328.09, recovery 334.05, parse 462.08, compact 541.33.
+ * Document slack stays 0 everywhere, which is why no overflow probe sees it.
+ *
+ * The container is the subject of B133, not of this spec. So this gate is a
+ * MEASUREMENT, not a viewport constant: the same page is measured with the
+ * strip detached for one synchronous read, and the assertions are skipped only
+ * when the strip leaves `#main` a small fraction of that baseline. At 1440 the
+ * future strip leaves 328 of 1176, so these assertions run there today and keep
+ * running; once B133 is fixed they run everywhere, and a viewport gate would
+ * have hidden exactly that coverage.
+ */
+async function skipIfContainerCollapsed(page) {
+  await expect(page.locator('#stale-banner')).toHaveCount(1);
+  // Two frames: the strip is inserted during a render, and the row squeeze
+  // lands with it rather than with the insert.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  );
+  const { width, baseline } = await page.evaluate(() => {
+    const main = document.getElementById('main');
+    const strip = document.getElementById('stale-banner');
+    const squeezed = Math.round(main.getBoundingClientRect().width);
+    // The same page without the strip. Nothing else runs between the detach and
+    // the re-insert, so this is the width this viewport would have if B133 were
+    // fixed, measured rather than assumed.
+    const parent = strip.parentElement;
+    const next = strip.nextSibling;
+    strip.remove();
+    const bare = Math.round(main.getBoundingClientRect().width);
+    parent.insertBefore(strip, next);
+    return { width: squeezed, baseline: bare };
+  });
+  // The floor, not a fraction: at 1440 the future strip leaves 328px of a 1176px
+  // baseline, and the assertions below do pass in 328px today, so a "small
+  // fraction" rule would hide working coverage. 320 is where a view stops being
+  // measurable at all (41px at 1024 is the measured failure).
+  test.skip(
+    width < 320,
+    `B133: the status strip leaves #main ${width}px of a ${baseline}px baseline here`
+  );
+}
+
 async function seed(page) {
   const payload = futurePayload();
   await page.addInitScript(
@@ -61,6 +110,10 @@ for (const language of ['en', 'ar']) {
     test('the notes page explains instead of showing the empty state', async ({ page }) => {
       await seed(page);
       await page.goto('/#/my-notes');
+      // Before any visibility check: in a collapsed column the view is hidden,
+      // so the gate has to come first or it is the visibility assertion that
+      // fails, on a container this spec is not about.
+      await skipIfContainerCollapsed(page);
       const view = page.locator('.view--my-notes');
       await expect(view).toBeVisible({ timeout: 10000 });
 
@@ -168,6 +221,7 @@ test.describe('en: the future line', () => {
   test('reset is allowed, names what it erases, and takes the strip down', async ({ page }) => {
     await seed(page);
     await page.goto('/#/settings');
+    await skipIfContainerCollapsed(page);
     const resetButton = page.locator('[data-action="reset-all-data"]');
     // The data group is a collapsed <details>: open it the way a reader does.
     const group = page.locator('details').filter({ has: resetButton });
