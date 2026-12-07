@@ -228,6 +228,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends imagemagick
+      # An apt failure would otherwise surface two steps later as "missing
+      # contact sheet for viewport X", which is red for the wrong reason and
+      # sends the next person to the montage code. The install is this step's
+      # subject, so gate on the install itself.
+      - name: ImageMagick can build a montage
+        if: always()
+        run: |
+          if ! command -v montage >/dev/null 2>&1; then
+            echo "::error::montage is not on PATH after installing imagemagick - no contact sheet can be produced"
+            exit 1
+          fi
+          montage -version
       - name: Contact sheets
         if: always()
         run: |
