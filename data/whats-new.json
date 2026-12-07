@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.246",
+      "title": "The search box keeps the row you chose",
+      "date": "2026-12-08",
+      "en": "Moving the selection in the search box now holds it while a background search lands: before, the list could jump back to the first row a moment after you arrowed down, and Enter would open that row instead of the one you had chosen.",
+      "ar": "- اختيار صف في صندوق البحث يبقى في مكانه إذا وصلت نتائج بحث متأخرة بعده، بدل أن يعود المؤشّر إلى الصف الأول ويفتح Enter صفًا غير الذي اخترته."
+    },
+    {
       "version": "5.17.245",
       "title": "A verse reference in the search box is a jump",
       "date": "2026-12-07",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "The app now stamps saved state and library documents as schema 3. Nothing you already have is affected: a payload stamped 2 still loads, keeps your notes, and is re-stamped on the next save. …",
       "ar": "صار التطبيق يختم الحالة المحفوظة ومستندات المكتبة بالإصدار 3 من المخطط. لا يتأثر شيء لديك: ما هو مختوم بالإصدار 2 يُقرأ كما هو ويحتفظ بملاحظاتك ويُعاد ختمه عند الحفظ التالي. الذي تغيّر هو جهة الرفض: البناء من الإصدار 5.17.239 فصاعدًا إذا صادف بيانات مختومة بالإصدار 3 يبقيها ويمتنع عن الكتابة فوقها، بدل أن يقرأها فارغة. وللسبب نفسه، نسخة احتياطية صدّرت من هذا البناء يرفضها الإصدار 5.17.241 وما قبله بدل أن يستعيدها ناقصة."
-    },
-    {
-      "version": "5.17.241",
-      "title": "The data section offers each backup action once",
-      "date": "2026-12-07",
-      "en": "The backup card on the data settings screen no longer repeats a button the same section already lists a few rows below. …",
-      "ar": "لم تعد بطاقة النسخ الاحتياطي في قسم البيانات تكرّر زرًّا يسرده القسم نفسه في الأسطر التالية. كان التطبيق عند أول تثبيت يعرض «استيراد نسخة احتياطية» مرتين، ومع وجود نسخة تلقائية يعرض «الاستعادة من النسخة التلقائية» مرتين. وتبقى صفحة المكتبة دون اتصال تحتفظ بزرها، لأنه الزر الوحيد هناك."
     }
   ]
 }
