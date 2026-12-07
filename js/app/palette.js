@@ -231,7 +231,11 @@ function paletteChrome(e) {
     if (!rowTotal) return;
     e.preventDefault();
     const focusedRow = e.target?.closest?.('#palette-results .palette__item');
-    if (focusedRow) activeIdx = Number(focusedRow.dataset.idx) || 0;
+    if (focusedRow) {
+      activeIdx = Number(focusedRow.dataset.idx) || 0;
+      readerMoved = true;
+      activeKey = rowKey(focusedRow);
+    }
     if (e.key === 'Enter') {
       if (focusedRow) {
         focusedRow.click();
@@ -257,6 +261,8 @@ async function expandGroup(expand) {
   const query = currentQuery();
   const token = ++expansionToken;
   activeIdx = Number(expand.dataset.idx) || 0;
+  readerMoved = true;
+  activeKey = rowKey(expand);
   const box = document.getElementById('palette-results');
   const scroll = box?.scrollTop || 0;
   let shown = Number(expand.dataset.shown);
@@ -268,6 +274,10 @@ async function expandGroup(expand) {
     updatePalette(true);
     if (box) box.scrollTop = scroll;
   }
+  // The expand row is gone now that the group is open, so track the row the
+  // reader is actually looking at: a landing after an expansion must restore
+  // that row, not the one they arrowed to before they opened the group.
+  activeKey = rowKey(document.querySelector('#palette-results .palette__item--active'));
   document.querySelector('#palette-results .palette__item--active')?.focus({ preventScroll: true });
 }
 

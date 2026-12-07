@@ -18,14 +18,14 @@ import { test, expect } from '@playwright/test';
  * by the landing simply never happening.
  */
 
-async function seed(page) {
+async function seed(page, language = 'en') {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.addInitScript(() => {
+  await page.addInitScript((lang) => {
     localStorage.setItem(
       'nurAlDhikr:v2:state',
       JSON.stringify({
         settings: {
-          language: 'en',
+          language: lang,
           themeMode: 'dark',
           reduceMotion: true,
           customReciters: Array.from({ length: 125 }, (_, i) => ({
@@ -37,12 +37,12 @@ async function seed(page) {
         },
         duaJournal: Array.from({ length: 8 }, (_, i) => ({
           id: `j${i}`,
-          text: `PaletteTest اختبار خاص ${i}`,
+          text: lang === 'ar' ? `الرحمن ${i}` : `PaletteTest اختبار خاص ${i}`,
           date: '2026-11-24',
         })),
       })
     );
-  });
+  }, language);
 }
 
 async function openWithQuery(page, query) {
@@ -154,4 +154,78 @@ test('a row that disappears takes the selection with it, and Enter does nothing'
   // The reader can still pick a row, and the next arrow starts from the top.
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('#palette-results .palette__item--active')).toHaveCount(1);
+});
+
+test('a landing that inserts a row above keeps the selection on the row, not the position (ar)', async ({
+  page,
+}) => {
+  await seed(page, 'ar');
+
+  let arm = false;
+  let release;
+  const landing = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/data/**', async (route) => {
+    if (!arm) return route.continue();
+    await landing;
+    return route.continue();
+  });
+
+  await page.goto('#/home');
+  await expect(page.locator('[data-action="open-palette"]')).toBeVisible({ timeout: 20000 });
+  await page.waitForLoadState('networkidle').catch(() => {});
+
+  arm = true;
+  await page.locator('[data-action="open-palette"]').click();
+  const input = page.locator('#palette-input');
+  await expect(input).toBeVisible();
+  await input.fill('الرحمن');
+  // Seven rows before the Qur'an index lands: the adhkar and asma hits, then
+  // the library group's "See all". The reader arrows onto the sixth of them.
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(7);
+
+  await input.focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowDown');
+  const read = () =>
+    page.evaluate(() => {
+      const el = document.querySelector('#palette-results .palette__item--active');
+      return {
+        idx: el?.dataset.idx ?? null,
+        text: (el?.textContent || '').trim(),
+        action: el?.dataset.action ?? null,
+      };
+    });
+  const before = await read();
+  expect(before.idx).toBe('5');
+  expect(before.action).toBe('open-focus');
+
+  await page.evaluate(() =>
+    document
+      .querySelector('#palette-results .palette__item--active')
+      ?.setAttribute('data-pre-landing', '1')
+  );
+
+  release();
+  await expect(page.locator('#palette-results [data-pre-landing]')).toHaveCount(0, {
+    timeout: 30000,
+  });
+
+  // The landing inserted "55 · الرحمن" at the top, so every row below it moved
+  // down one. The selection follows the ROW: same text, same action, and an
+  // index that changed. Restoring by index would leave the highlight on the row
+  // that now occupies position 5, which is a different row entirely.
+  await expect(page.locator('#palette-results .palette__item').first()).toHaveAttribute(
+    'data-action',
+    'navigate'
+  );
+  const after = await read();
+  expect(after.text).toBe(before.text);
+  expect(after.action).toBe(before.action);
+  expect(after.idx).not.toBe(before.idx);
+  expect(after.idx).toBe('6');
+
+  // And Enter acts on that row, not on whatever moved into its old position.
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#palette-input')).toHaveCount(0);
 });
