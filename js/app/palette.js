@@ -145,19 +145,20 @@ export function updatePalette(preserveActive = false) {
   // first row instead of the one the reader had chosen. Keep the reader's row
   // across a landing by identity, not by index: a provider that adds a group
   // above the reader's row moves the index and must not move the selection.
-  const keepKey = !queryChanged && preserveActive !== true && readerMoved ? activeKey : null;
+  const keepSelection = !queryChanged && preserveActive !== true && readerMoved;
   const { groups, terms } = buildPaletteGroups(collectDeps(query));
   rowTotal = paletteRowCount(groups);
   box.innerHTML = paletteGroupsHTML(groups, terms, state.settings.language, activeIdx);
   if (preserveActive === true) {
     activeIdx = Math.min(activeIdx, Math.max(0, rowTotal - 1));
-  } else if (keepKey) {
-    const found = findRowIndex(box, keepKey);
+  } else if (keepSelection) {
     // The reader's row can genuinely disappear when the list changes under
-    // them. Then the selection keeps its place in the list, clamped to the
-    // last row, rather than jumping back to the top: the highlight stays where
-    // the reader was looking and the next Enter picks the row now under it.
-    activeIdx = found >= 0 ? found : Math.min(activeIdx, Math.max(0, rowTotal - 1));
+    // them. Then the selection is DROPPED, not moved: nothing is highlighted
+    // and Enter does nothing until the reader picks a row again. Holding the
+    // highlight on whatever now sits at that position would act on a row the
+    // reader never chose, which is the same wrong pick as landing on row 0.
+    const found = activeKey ? findRowIndex(box, activeKey) : -1;
+    activeIdx = found;
     if (found < 0) activeKey = null;
   } else {
     activeIdx = 0;

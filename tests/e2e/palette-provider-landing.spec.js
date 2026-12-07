@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 
 /**
  * (v5.17.246, B146) A provider that lands after the reader has moved the
- * selection must not move it back.
+ * selection must not move it back, and a row that genuinely disappears must
+ * not leave the highlight on a row the reader never chose.
  *
  * The palette warms three async providers when it opens, and each one calls
  * updatePalette() with no argument when it resolves. That re-render used to put
@@ -10,13 +11,14 @@ import { test, expect } from '@playwright/test';
  * while a provider was still in flight picked the FIRST row instead of the row
  * they had chosen.
  *
- * This spec reproduces the mechanism, not a timing window: every data response
- * is held at the network and released by the test, so the landing is an event
- * the test causes rather than a race it hopes for. The marker attribute makes
- * the re-render itself observable, so the assertion cannot pass by the landing
- * simply never happening.
+ * The first spec reproduces the mechanism, not a timing window: every data
+ * response is held at the network and released by the test, so the landing is
+ * an event the test causes rather than a race it hopes for. The marker
+ * attribute makes the re-render itself observable, so the assertion cannot pass
+ * by the landing simply never happening.
  */
-test('a provider landing keeps the reader’s row, and Enter acts on it (en)', async ({ page }) => {
+
+async function seed(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     localStorage.setItem(
@@ -41,6 +43,20 @@ test('a provider landing keeps the reader’s row, and Enter acts on it (en)', a
       })
     );
   });
+}
+
+async function openWithQuery(page, query) {
+  await page.goto('#/home');
+  await expect(page.locator('[data-action="open-palette"]')).toBeVisible({ timeout: 20000 });
+  await page.locator('[data-action="open-palette"]').click();
+  const input = page.locator('#palette-input');
+  await expect(input).toBeVisible();
+  await input.fill(query);
+  return input;
+}
+
+test('a provider landing keeps the reader’s row, and Enter acts on it (en)', async ({ page }) => {
+  await seed(page);
 
   // Hold every data response from the moment the palette opens; the test
   // releases them. Nothing here is timed.
@@ -98,4 +114,44 @@ test('a provider landing keeps the reader’s row, and Enter acts on it (en)', a
   await page.keyboard.press('Enter');
   await expect(expand).toHaveCount(0);
   await expect(page.locator('#palette-results [data-action="audio-pick-moshaf"]')).toHaveCount(125);
+});
+
+test('a row that disappears takes the selection with it, and Enter does nothing', async ({
+  page,
+}) => {
+  await seed(page);
+  const input = await openWithQuery(page, 'PaletteTest');
+  const expand = page.locator('[data-palette-group="reciter"]');
+  await expect(expand).toContainText('125');
+
+  await input.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+  await expect(expand).toHaveClass(/palette__item--active/);
+  const url = page.url();
+
+  // The list genuinely changes under the reader: switching the reading
+  // language re-renders every row with new text, so the row the reader had
+  // chosen is no longer in the list, even though the list is still there.
+  await page.evaluate(async () => {
+    const { store, actions } = await import('/js/core/state.js');
+    const { updatePalette } = await import('/js/app/palette.js');
+    store.dispatch(actions.updateSettings({ language: 'ar' }));
+    updatePalette();
+  });
+
+  // The list is still populated - this is not an empty-list case.
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(5);
+  // Nothing is highlighted: the reader's row is gone, so the selection is gone
+  // with it rather than moved onto a row they never chose.
+  await expect(page.locator('#palette-results .palette__item--active')).toHaveCount(0);
+
+  // Enter therefore does nothing: the palette stays open and nothing is picked.
+  await page.keyboard.press('Enter');
+  await expect(input).toBeVisible();
+  await expect(page.locator('#palette-results .palette__item--active')).toHaveCount(0);
+  expect(page.url()).toBe(url);
+
+  // The reader can still pick a row, and the next arrow starts from the top.
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#palette-results .palette__item--active')).toHaveCount(1);
 });
