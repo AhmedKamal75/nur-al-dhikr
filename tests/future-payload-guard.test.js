@@ -110,6 +110,23 @@ describe('the future-payload guard', () => {
     }
   });
 
+  test('a hydrate of a future payload writes nothing but the rescue copy', () => {
+    // The read-only branch is not the only writer that could exist on this
+    // path, so pin the whole path rather than one decision in it: hydrate alone
+    // (no dispatch, no flush, no save) must touch the rescue slot and nothing
+    // else, and the payload must be byte-identical straight after it.
+    reset(FUTURE);
+    assert.deepEqual(
+      writes,
+      [`${FAULT_RESCUE_PREFIX}3`],
+      'the rescue copy is the only write hydrate makes'
+    );
+    assert.equal(mem.get(STORAGE_KEY), FUTURE, 'byte-identical straight after hydrate');
+
+    save();
+    assert.equal(mem.get(STORAGE_KEY), FUTURE, 'and still identical after a real dispatch');
+  });
+
   test('a rescue copy that cannot be written does not unlock writing', () => {
     reset(FUTURE, { fail: [`${FAULT_RESCUE_PREFIX}3`] });
     assert.equal(store.storageFault.cause, 'future');
