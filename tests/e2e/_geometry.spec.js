@@ -40,32 +40,95 @@
  * `page.evaluate` longer than the window's remaining life, roughly 900ms here,
  * against a worst measured round trip of 226ms at 4 workers and 86ms on the
  * runner that failed.
+ *
+ * (2026-12-07, third revision) The window was not the harness's. The renderer
+ * sets `data-view-enter` and clears it on its own timer (`js/app/renderer.js`
+ * 1143 and 1146), so a render landing inside the harness's window closed it
+ * first: the 4-viewport matrix recorded window lifetimes of 66, 132, 192, 65,
+ * 81 and 160ms against the 1200ms the harness asked for, `settleEntrance`
+ * correctly returned on an attribute that really was absent, and the floor
+ * below failed. The measurement was of whichever timer fired first, which is
+ * the B131 defect again, one layer in.
+ *
+ * So the harness now OWNS its window: while it is open, a clear from anything
+ * else is re-armed by an observer, and the only clear that counts is the
+ * harness's own at its deadline. The collision is then exercised deliberately
+ * at 300ms instead of waiting for load to produce it, which is what makes the
+ * guard provable on a quiet box.
+ *
+ * The floor still has to be able to fail, so the mutant check is part of the
+ * contract: with a `settleEntrance` that returns without waiting, the
+ * attribute is still present at return and the first assertion below is red.
+ * Re-arming would be a problem only if it made that mutant pass, and it does
+ * not: ownership stops a FOREIGN clear from ending the window, it cannot stop
+ * the helper from returning while the window is still open. The floor also
+ * still bites on a short window: open it for less than 960ms and the duration
+ * assertion below fails, because `clearedAt` is only ever the harness's own
+ * clear at the deadline.
  */
 import { test, expect } from '@playwright/test';
 
 import { settleEntrance } from './_geometry.js';
 
 const WINDOW_MS = 1200;
+/** When something that is not the harness clears the attribute, inside the window. */
+const FOREIGN_CLEAR_MS = 300;
+/**
+ * The least window life a green run has to show, in absolute milliseconds.
+ * Deliberately NOT `WINDOW_MS * 0.8`: a floor that scales with the window moves
+ * with the thing it measures, so shortening the window would shorten the floor
+ * and the assertion could never fail. 960 is 80% of the 1200ms window.
+ */
+const WINDOW_FLOOR_MS = 960;
 
 test('settleEntrance waits out an entrance that is still running', async ({ page }) => {
   await page.goto('/#/home');
   await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
 
-  const opened = await page.evaluate((ms) => {
-    const main = document.querySelector('#main');
-    if (!main) return false;
-    window.__enter = { setAt: performance.now(), clearedAt: null };
-    // Record the clear where it happens, on the page's clock, so the duration
-    // below is the harness window's and not the host's view of it.
-    const observer = new MutationObserver(() => {
-      if (!main.hasAttribute('data-view-enter') && window.__enter.clearedAt === null)
-        window.__enter.clearedAt = performance.now();
-    });
-    observer.observe(main, { attributes: true, attributeFilter: ['data-view-enter'] });
-    main.setAttribute('data-view-enter', '');
-    setTimeout(() => main.removeAttribute('data-view-enter'), ms);
-    return true;
-  }, WINDOW_MS);
+  const opened = await page.evaluate(
+    ({ ms, foreignMs }) => {
+      const main = document.querySelector('#main');
+      if (!main) return false;
+      // Record the clear where it happens, on the page's clock, so the duration
+      // below is the harness window's and not the host's view of it.
+      const state = (window.__enter = {
+        setAt: performance.now(),
+        clearedAt: null,
+        foreignAt: null,
+        deadlinePassed: false,
+        rearmed: 0,
+      });
+      // Ownership. The renderer clears this attribute on its own timer; while
+      // the harness's window is open, a clear that is not the harness's own is
+      // undone, and only the deadline below ends the window. Re-arming happens
+      // in the observer's microtask, before the next frame in which
+      // `settleEntrance` polls, so the window is never observably closed.
+      const observer = new MutationObserver(() => {
+        if (main.hasAttribute('data-view-enter')) return;
+        if (!state.deadlinePassed) {
+          state.rearmed += 1;
+          main.setAttribute('data-view-enter', '');
+          return;
+        }
+        if (state.clearedAt === null) state.clearedAt = performance.now();
+      });
+      observer.observe(main, { attributes: true, attributeFilter: ['data-view-enter'] });
+      main.setAttribute('data-view-enter', '');
+      // The collision, made deterministic: something that is not the harness
+      // clears the attribute mid-window, as a render did under matrix load.
+      setTimeout(() => {
+        state.foreignAt = performance.now();
+        main.removeAttribute('data-view-enter');
+      }, foreignMs);
+      // The harness's own close, which is the only one that ends the window.
+      setTimeout(() => {
+        state.deadlinePassed = true;
+        main.removeAttribute('data-view-enter');
+      }, ms);
+      return true;
+    },
+    { ms: WINDOW_MS, foreignMs: FOREIGN_CLEAR_MS }
+  );
   expect(opened, 'the harness must be able to open the entrance window').toBe(true);
 
   await settleEntrance(page);
@@ -78,15 +141,21 @@ test('settleEntrance waits out an entrance that is still running', async ({ page
   // that show the window was open and the helper came back after it closed.
   // Evidence only, not an assertion.
   const windowMs = timing.clearedAt === null ? null : Math.round(timing.clearedAt - timing.setAt);
+  const foreignMs = timing.foreignAt === null ? null : Math.round(timing.foreignAt - timing.setAt);
   console.log(
     `settleEntrance: window ${windowMs === null ? 'never closed' : `${windowMs}ms`}, ` +
-      `attribute open on return: ${timing.open}`
+      `foreign clear at ${foreignMs === null ? 'never' : `${foreignMs}ms`} ` +
+      `(re-armed ${timing.rearmed}), attribute open on return: ${timing.open}`
   );
 
   expect(timing.open, 'the window must be closed when settleEntrance returns').toBe(false);
   expect(timing.clearedAt, 'the harness must have seen the window close').not.toBeNull();
   expect(
+    timing.rearmed,
+    'the foreign clear must have happened and been re-armed, or the guard was not exercised'
+  ).toBeGreaterThanOrEqual(1);
+  expect(
     timing.clearedAt - timing.setAt,
     'the harness window must have run its full lifetime'
-  ).toBeGreaterThanOrEqual(WINDOW_MS * 0.8);
+  ).toBeGreaterThanOrEqual(WINDOW_FLOOR_MS);
 });
