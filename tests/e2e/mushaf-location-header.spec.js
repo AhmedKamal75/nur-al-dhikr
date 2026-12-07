@@ -2,62 +2,50 @@
  * mushaf-location-header.spec.js — the Mushaf header stays readable and its
  * controls stay hittable at every width and in both languages.
  *
- * The 44px control claim is a CSS-px property of the layout box, and this file
- * used to read it off `getBoundingClientRect()`. That measured the transformed
- * rect instead, and on 2026-12-07 the gate went red twice on it with the same
- * number and a different test each time: "ar, 430px" in run 47784496615 and
- * "ar, 1280px" in probe run 47789022715, both `Expected: >= 44`,
- * `Received: 43.99999237060547`, on a spec whose only difference was which
- * test happened to read inside the view entrance window.
+ * The 44px control claim is a CSS-px property of the settled layout. This file
+ * read it off `getBoundingClientRect()` while the view was still entering, and
+ * on 2026-12-07 that went red twice with the same number and a different test
+ * each time: "ar, 430px" once on the gate (run 47784496615) and "ar, 1280px"
+ * once on a probe (run 47789022715), both `Expected: >= 44`,
+ * `Received: 43.99999237060547`.
  *
- * What the numbers say, and what they do not:
+ * What the numbers say:
  *
- *  - The shortfall is exactly 2^-17 and the ratio is 0.999999827. It appears
- *    only while `#main[data-view-enter]` is set, which runs `viewIn`
- *    (assets/css/animations.css:20): translateY 6px to 0 over 280ms, with the
- *    attribute held for VIEW_ENTER_MS = 350ms (js/app/renderer.js:325). In
- *    probe run 47789022715 exactly one of the six tests had the attribute at
- *    the read, and that one failed; the other five read 44.000000 with an
- *    empty transform chain. `offsetHeight` was 44 in all six, including the
- *    failing one, so the layout box never changed.
+ *  - The shortfall is exactly 2^-17, ratio 0.999999827, and it appears only
+ *    while `#main[data-view-enter]` is set. That attribute gates the `viewIn`
+ *    entrance (assets/css/animations.css:20): the animation is translateY 6px
+ *    to 0 over 280ms, and the attribute is held for VIEW_ENTER_MS = 350ms
+ *    (js/app/renderer.js:325), so the window is 350ms and the animation inside
+ *    it is 280ms.
+ *  - In the probe run exactly one of the six tests had the attribute at the
+ *    read, and that one failed; the other five read 44.000000 with an empty
+ *    transform chain. `offsetHeight` was 44 in all six, including the failing
+ *    one, so the layout box never changed.
  *  - A fractional ancestor translate alone is NOT sufficient: forcing
- *    `translateY(1.09733px)` and a live 300ms transform animation on a local
- *    runner both read exactly 44.000000 across 40 sampled frames. The
+ *    `translateY(1.09733px)` and running a live 300ms transform animation both
+ *    read exactly 44.000000 on a local runner across 40 sampled frames. The
  *    shortfall has only ever been observed on the CI runner.
  *  - The best explanation is float precision through the composited layer the
- *    animation promotes: the rect loses 2^-17, the layout height does not.
- *    That is an inference from the numbers, not a measured internal, and this
- *    file does not depend on it being right.
+ *    animation promotes: the rect loses 2^-17, the layout height does not. That
+ *    is an inference from the numbers, not a measured internal, and this file
+ *    does not depend on it being right.
  *
- * So the instrument changed rather than the claim: the minimum touch target is
- * measured on the untransformed box (`offsetWidth` / `offsetHeight`), and no
- * geometry is read at all until the entrance window has closed, asserted
- * rather than assumed. The 44 CSS px claim is unchanged.
+ * So the fix is the clock, not the claim: `settleEntrance` (tests/e2e/_geometry.js)
+ * waits for the entrance window to close and asserts that it did, and the
+ * assertion runs on the settled rect. A settled rect is exact - 44.000000 in
+ * every settled read on the probe run and locally - and it holds the claim at
+ * its real value: at `--touch-target: 43.6px` it reads 43.5938 and fails.
+ * `offsetWidth` / `offsetHeight` are printed as evidence rather than asserted
+ * on, because they round to integers and read 44 at 43.6px, so they cannot
+ * distinguish a control a hair under the floor from one on it.
  *
- * The rule this file follows, and the one every other geometry spec should:
- * no geometry assertion inside the `data-view-enter` window. Waiting costs
- * 350ms and takes a clock out of the measurement.
+ * Rule for every geometry spec: no geometry assertion inside the
+ * `data-view-enter` window. The wait costs at most the attribute's 350ms
+ * lifetime, and usually nothing, because boot and `fonts.ready` outlast it.
  */
 import { test, expect } from '@playwright/test';
 
-/**
- * Geometry may only be read once the view entrance has finished: while
- * `#main[data-view-enter]` is set the view carries an animated transform, and a
- * rect read through that composited layer came back 2^-17 short on CI. Waiting
- * is the fix; asserting that we waited is what keeps it from silently becoming
- * a flake again if a future change removes the wait.
- */
-async function settleEntrance(page) {
-  await page.waitForFunction(
-    () => !document.querySelector('#main')?.hasAttribute('data-view-enter'),
-    null,
-    { timeout: 5000 }
-  );
-  const stillEntering = await page.evaluate(
-    () => document.querySelector('#main')?.hasAttribute('data-view-enter') ?? null
-  );
-  expect(stillEntering, 'the view entrance must have finished before geometry is read').toBe(false);
-}
+import { settleEntrance } from './_geometry.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {
@@ -139,8 +127,11 @@ for (const width of [390, 430, 1280]) {
               label: button.getAttribute('aria-label'),
               width: r.width,
               height: r.height,
-              // The claim is a CSS-px property of the layout box; the rect is
-              // kept only for on-screen placement (left/right/separate).
+              // Evidence, not the claim: offsetWidth/offsetHeight round to
+              // integers (44 at --touch-target: 43.6px), so they cannot tell a
+              // control just under the floor from one on it. Printed so a
+              // future failure can separate a layout change from a transform
+              // artefact in one look.
               offsetWidth: button.offsetWidth,
               offsetHeight: button.offsetHeight,
               separate: r.top >= box.bottom - 1 || r.bottom <= box.top + 1,
@@ -158,8 +149,8 @@ for (const width of [390, 430, 1280]) {
       for (const control of measured.controls) {
         const evidence = `${control.label}: ${JSON.stringify(control.scale)}`;
         expect(control.label).toBeTruthy();
-        expect(control.offsetWidth, evidence).toBeGreaterThanOrEqual(44);
-        expect(control.offsetHeight, evidence).toBeGreaterThanOrEqual(44);
+        expect(control.width, evidence).toBeGreaterThanOrEqual(44);
+        expect(control.height, evidence).toBeGreaterThanOrEqual(44);
         expect(control.left).toBeGreaterThanOrEqual(0);
         expect(control.right).toBeLessThanOrEqual(width);
         if (width <= 560) expect(control.separate).toBe(true);

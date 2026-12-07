@@ -232,3 +232,43 @@ export function verdict(defects, testInfo) {
       `Offenders are ignored inside horizontal scroll containers by design.`
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* The view entrance is a clock; geometry reads must wait it out      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * (2026-12-07) `#main[data-view-enter]` runs the `viewIn` entrance
+ * (assets/css/animations.css:20): translateY 6px to 0 over 280ms, with the
+ * attribute held for VIEW_ENTER_MS = 350ms (js/app/renderer.js:325). While it
+ * is set the view carries an animated transform, and a rect read through the
+ * composited layer that promotes came back a hair short of the layout height
+ * on the CI runner: 44 rendered as 43.99999237060547, exactly 2^-17 below,
+ * while `offsetHeight` stayed 44. That fired the gate twice on 2026-12-07
+ * (runs 47784496615 and 47789022715, a different test each time), so the wait
+ * belongs in one place rather than copy-pasted into each spec.
+ *
+ * Rule: no geometry assertion inside the `data-view-enter` window. Wait for it
+ * to close, then measure. The wait costs at most the attribute's 350ms
+ * lifetime and usually nothing, because boot and `fonts.ready` outlast it.
+ *
+ * The wait alone would be a silent guard, so this also asserts the window is
+ * closed when it returns: deleting the wait fails loudly instead of quietly
+ * reacquiring the flake. `_geometry.spec.js` proves that bite by opening the
+ * window on purpose.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+export async function settleEntrance(page) {
+  await page.waitForFunction(
+    () => !document.querySelector('#main')?.hasAttribute('data-view-enter'),
+    null,
+    { timeout: 5000 }
+  );
+  const stillEntering = await page.evaluate(
+    () => document.querySelector('#main')?.hasAttribute('data-view-enter') ?? null
+  );
+  if (stillEntering !== false) {
+    throw new Error('the view entrance must have finished before geometry is read');
+  }
+}
