@@ -305,8 +305,9 @@ for (const language of ['en', 'ar']) {
       });
     // (2026-12-07) Wait for the fit to have COMMITTED, not for a clock. The fit
     // writes --mushaf-fit-scale and stamps wrap.dataset.mushafFit='committed'
-    // (js/app/autoFit.js:152-154; the comment there is explicit that a non-empty
-    // var alone cannot tell a settled fit from a measurement in progress), and
+    // (js/app/autoFit.js:152-156; the attribute itself is written at :156, and the
+    // comment there is explicit that a non-empty var alone cannot tell a settled
+    // fit from a measurement in progress), and
     // the drag clone copies the scale from the original wrap at drag start
     // (js/app/mushafSwipe.js:70-71). A read taken before the commit measures
     // 1.65rem with no scale - 26.4px at the suite's 16px root - while the clone
