@@ -1,4 +1,51 @@
+/**
+ * mushaf-location-header.spec.js — the Mushaf header stays readable and its
+ * controls stay hittable at every width and in both languages.
+ *
+ * The 44px control claim is a CSS-px property of the settled layout. This file
+ * read it off `getBoundingClientRect()` while the view was still entering, and
+ * on 2026-12-07 that went red twice with the same number and a different test
+ * each time: "ar, 430px" once on the gate (run 47784496615) and "ar, 1280px"
+ * once on a probe (run 47789022715), both `Expected: >= 44`,
+ * `Received: 43.99999237060547`.
+ *
+ * What the numbers say:
+ *
+ *  - The shortfall is exactly 2^-17, ratio 0.999999827, and it appears only
+ *    while `#main[data-view-enter]` is set. That attribute gates the `viewIn`
+ *    entrance (assets/css/animations.css:20): the animation is translateY 6px
+ *    to 0 over 280ms, and the attribute is held for VIEW_ENTER_MS = 350ms
+ *    (js/app/renderer.js:325), so the window is 350ms and the animation inside
+ *    it is 280ms.
+ *  - In the probe run exactly one of the six tests had the attribute at the
+ *    read, and that one failed; the other five read 44.000000 with an empty
+ *    transform chain. `offsetHeight` was 44 in all six, including the failing
+ *    one, so the layout box never changed.
+ *  - A fractional ancestor translate alone is NOT sufficient: forcing
+ *    `translateY(1.09733px)` and running a live 300ms transform animation both
+ *    read exactly 44.000000 on a local runner across 40 sampled frames. The
+ *    shortfall has only ever been observed on the CI runner.
+ *  - The best explanation is float precision through the composited layer the
+ *    animation promotes: the rect loses 2^-17, the layout height does not. That
+ *    is an inference from the numbers, not a measured internal, and this file
+ *    does not depend on it being right.
+ *
+ * So the fix is the clock, not the claim: `settleEntrance` (tests/e2e/_geometry.js)
+ * waits for the entrance window to close and asserts that it did, and the
+ * assertion runs on the settled rect. A settled rect is exact - 44.000000 in
+ * every settled read on the probe run and locally - and it holds the claim at
+ * its real value: at `--touch-target: 43.6px` it reads 43.5938 and fails.
+ * `offsetWidth` / `offsetHeight` are printed as evidence rather than asserted
+ * on, because they round to integers and read 44 at 43.6px, so they cannot
+ * distinguish a control a hair under the floor from one on it.
+ *
+ * Rule for every geometry spec: no geometry assertion inside the
+ * `data-view-enter` window. The wait costs at most the attribute's 350ms
+ * lifetime, and usually nothing, because boot and `fonts.ready` outlast it.
+ */
 import { test, expect } from '@playwright/test';
+
+import { settleEntrance } from './_geometry.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {
@@ -16,6 +63,7 @@ for (const width of [390, 430, 1280]) {
       const title = page.locator('.mushaf-topbar__title');
       await expect(title).toBeVisible({ timeout: 20000 });
       await page.evaluate(() => document.fonts.ready);
+      await settleEntrance(page);
       const measured = await title.evaluate((el) => {
         const box = el.getBoundingClientRect();
         const header = el.closest('header').getBoundingClientRect();
@@ -79,6 +127,13 @@ for (const width of [390, 430, 1280]) {
               label: button.getAttribute('aria-label'),
               width: r.width,
               height: r.height,
+              // Evidence, not the claim: offsetWidth/offsetHeight round to
+              // integers (44 at --touch-target: 43.6px), so they cannot tell a
+              // control just under the floor from one on it. Printed so a
+              // future failure can separate a layout change from a transform
+              // artefact in one look.
+              offsetWidth: button.offsetWidth,
+              offsetHeight: button.offsetHeight,
               separate: r.top >= box.bottom - 1 || r.bottom <= box.top + 1,
               left: r.left,
               right: r.right,
