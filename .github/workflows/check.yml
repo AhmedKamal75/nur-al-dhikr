@@ -221,7 +221,13 @@ jobs:
           cat /tmp/qa-server.log >&2
           exit 1
       - name: Sweep against the committed baseline
+        id: sweep
         run: node scripts/qa-sweep.mjs --all --require-baseline
+      - name: Install ImageMagick for the contact sheets
+        if: always()
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
       - name: Contact sheets
         if: always()
         run: |
@@ -230,11 +236,35 @@ jobs:
             montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
               -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png || true
           done
+      # The montage calls stay non-fatal so one bad viewport cannot cost the other
+      # three their sheet. What must not stay invisible is a sheet that was never
+      # produced at all: without this step the job was green for four runs while
+      # montage did not exist on the runner, and the only human-eye artifact in the
+      # visual gate was never uploaded (docs/BACKLOG.md B145).
+      - name: Every viewport has a contact sheet
+        if: always() && steps.sweep.outcome == 'success'
+        run: |
+          missing=0
+          for vp in desktop phone phone-landscape tablet; do
+            f="/tmp/qa-sheets/qa-sweep-$vp.png"
+            if [ -s "$f" ]; then
+              echo "contact sheet present: $f ($(stat -c%s "$f") bytes)"
+            else
+              echo "::error::missing contact sheet for viewport '$vp': $f"
+              missing=1
+            fi
+          done
+          echo "--- /tmp/qa-sheets ---"
+          ls -la /tmp/qa-sheets || true
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: qa-sweep-contact-sheets
           path: /tmp/qa-sheets/
+          if-no-files-found: error
           retention-days: 30
 
   qa-baseline:
