@@ -287,7 +287,18 @@ jobs:
     runs-on: ubuntu-latest
     # 3m06s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
-    timeout-minutes: 20
+    #
+    # (2026-12-07) Raised 20 -> 30 after two runs on the same head stalled in
+    # `playwright install --with-deps` and were killed by this job's own
+    # timeout: run 47883746939 attempt 1 (cancelled 18:11:44Z, 20m16s in) and
+    # attempt 2 (still in the same step 11 minutes in). A cancelled job leaves
+    # the leg with NO verdict - not green, not red - which is worse than a
+    # failure, because it cannot be acted on. Two fixes, and the budget is only
+    # headroom: the step now carries its own timeout so a stall fails in
+    # minutes and by name, and the three engines are cached so the common case
+    # does not re-download them. This job is the only one that installs three
+    # browsers, which is why it is the only one that needs either.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -296,13 +307,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # A restored cache that is missing an engine is fine: `playwright
+      # install` below installs only what is absent, so a stale key costs a
+      # partial download rather than a wrong browser.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      # Its own budget, so a stalled apt mirror fails THIS step by name in
+      # minutes instead of silently eating the job and leaving no verdict.
+      - name: Install browsers and system dependencies
+        timeout-minutes: 10
+        run: npx playwright install --with-deps chromium firefox webkit
       # Firefox/WebKit media fails at the audio output sink when the runner
       # has no sound device (NS_ERROR_DOM_MEDIA_MEDIASINK_ERR on play()); the
       # app's mirror failover then honestly kills the session and chrome
       # assertions lose their bar. Give the job a real (silent) sink instead
       # of weakening any assertion.
       - name: Start a null audio sink for browser media
+        # Same reason as the install step: this is the other apt call in the
+        # job, and a stalled mirror here would also leave the leg verdictless.
+        timeout-minutes: 6
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio
           pulseaudio --start --exit-idle-time=-1
