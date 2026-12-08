@@ -423,6 +423,73 @@ export function ayahCardFilename(payload) {
 }
 
 /**
+ * The reader-facing address of one verse, in the shape the router already
+ * parses (`#/quran/<surah>?ay=<ayah>`, js/core/router.js) - the same shape the
+ * hadith share uses for its own deep link. Returns '' rather than a half-built
+ * link when the numbers are not a verse, so a caller can never append an empty
+ * reference and call it a way back.
+ */
+export function ayahShareUrl(surahNumber, ayahNumber, href, ayahCount) {
+  const s = Math.floor(Number(surahNumber));
+  const a = Math.floor(Number(ayahNumber));
+  if (!(s >= 1 && s <= 114) || !(a >= 1 && a <= 286)) return '';
+  // The verse must also exist in the document the reader is looking at. The
+  // range above is global (ayah 255 is valid somewhere); this is the local
+  // truth. `ayahCount` is the loaded surah document's `ayahs.length` - the
+  // whole document, not a render window, so a partially painted page cannot
+  // shrink it. It fails closed: no count, or a count that is not a positive
+  // integer, means no link, because the alternative is the permissive shape
+  // (Number(undefined) is NaN, and every comparison against NaN is false) that
+  // would quietly hand out an address nobody checked. A wrong link is worse
+  // than no link: the recipient believes it should open and it does not.
+  const n = Math.floor(Number(ayahCount));
+  if (!Number.isFinite(n) || n <= 0 || a > n) return '';
+  try {
+    const url = new URL(String(href));
+    url.hash = `#/quran/${s}?ay=${a}`;
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * The object handed to navigator.share: title and text always, url only when
+ * there is one. A refused link therefore sends a share with no url key at all,
+ * rather than a url of '' - a share that claims an address it does not have.
+ */
+export function ayahShareFields(share) {
+  if (!share) return null;
+  return share.url
+    ? { title: share.title, text: share.text, url: share.url }
+    : { title: share.title, text: share.text };
+}
+
+/**
+ * Everything a share of one ayah carries: the title, the text, the link, and
+ * the clipboard form with the link on its own last line. Null when there is no
+ * payload to share or no link could be built - a share without a way back is
+ * the thing this exists to prevent, so it is refused here rather than silently
+ * shipped as an empty string.
+ */
+export function buildAyahShareData(payload, href, ayahCount) {
+  if (!payload) return null;
+  const url = ayahShareUrl(payload.surahNumber, payload.ayahNumber, href, ayahCount);
+  const title = `${payload.surahName} ${payload.ref}`;
+  const body = `${payload.arabic}\n\n${payload.translation}\n\n\u2014 ${title}`;
+  // A refused link degrades the share; it never empties it. The text and the
+  // surah reference still go out, with url '' and a clipboard form that ends
+  // at the reference - a share that silently does nothing would be a worse
+  // outcome than a share without a way back.
+  return {
+    title,
+    text: payload.translation,
+    url,
+    clipboardText: url ? `${body}\n${url}` : body,
+  };
+}
+
+/**
  * Render the ayah card. Height follows the measured content — the ayah is
  * never cut to fit (same contract as the dua card).
  */

@@ -13,9 +13,14 @@
  *   node scripts/qa-sweep.mjs --viewport desktop [--baseline qa/baseline/v234-desktop.json]
  *   node scripts/qa-sweep.mjs --all --write-baseline
  *
- * Diff mode exits 1 when any state is new, missing or over the hash-distance
- * threshold, so CI can gate on it. Only the changed states need a human look;
- * the contact sheets are attached to the run as an artifact.
+ * Diff mode fails the run only on hard failures: a state that did not render, a
+ * blank frame, a console error, or a missing or empty baseline under
+ * --require-baseline or when CI is set. A new state, a missing state and a state over the
+ * grid-distance threshold are reported as "changed (report only)" and never set
+ * the exit code - see the two-verdicts comment below and B149. The per-state
+ * numbers go to the log and to /tmp/qa-sweep/summary.json, which nothing
+ * uploads; the contact sheets this comment used to promise are not produced on
+ * the runner (B145).
  *
  * Expects a static server; --base sets it (default http://127.0.0.1:8099/).
  */

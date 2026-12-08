@@ -31,6 +31,9 @@ let groupLimits = {};
 let lastQuery = null;
 let activeIdx = 0;
 let rowTotal = 0;
+// (v5.17.246, B146) the row the reader moved onto, and whether they moved it.
+let activeKey = null;
+let readerMoved = false;
 let chromeArmed = false;
 let expansionToken = 0;
 
@@ -130,15 +133,38 @@ export function updatePalette(preserveActive = false) {
   if (!root || !box) return;
   const state = store.getState();
   const query = currentQuery();
-  if (lastQuery !== query) {
+  const queryChanged = lastQuery !== query;
+  if (queryChanged) {
     groupLimits = {};
     expansionToken++;
     lastQuery = query;
   }
+  // (v5.17.246, B146) an async provider can land between the reader moving the
+  // selection and pressing Enter. Each landing re-renders the list, and the
+  // re-render used to put the selection back on row 0 - so Enter picked the
+  // first row instead of the one the reader had chosen. Keep the reader's row
+  // across a landing by identity, not by index: a provider that adds a group
+  // above the reader's row moves the index and must not move the selection.
+  const keepSelection = !queryChanged && preserveActive !== true && readerMoved;
   const { groups, terms } = buildPaletteGroups(collectDeps(query));
   rowTotal = paletteRowCount(groups);
-  activeIdx = preserveActive === true ? Math.min(activeIdx, Math.max(0, rowTotal - 1)) : 0;
   box.innerHTML = paletteGroupsHTML(groups, terms, state.settings.language, activeIdx);
+  if (preserveActive === true) {
+    activeIdx = Math.min(activeIdx, Math.max(0, rowTotal - 1));
+  } else if (keepSelection) {
+    // The reader's row can genuinely disappear when the list changes under
+    // them. Then the selection is DROPPED, not moved: nothing is highlighted
+    // and Enter does nothing until the reader picks a row again. Holding the
+    // highlight on whatever now sits at that position would act on a row the
+    // reader never chose, which is the same wrong pick as landing on row 0.
+    const found = activeKey ? findRowIndex(box, activeKey) : -1;
+    activeIdx = found;
+    if (found < 0) activeKey = null;
+  } else {
+    activeIdx = 0;
+    activeKey = null;
+    readerMoved = false;
+  }
   paintActive();
   announceStatus(groups, query, state.settings.language);
 }
@@ -157,6 +183,22 @@ export function announceStatus(groups, query, lang) {
     tafsir: isTafsirSearchReady(),
   });
   if (status.textContent !== text) status.textContent = text;
+}
+
+/** A palette row's identity, independent of its position in the list. */
+function rowKey(el) {
+  if (!el) return null;
+  const attrs = [...el.attributes]
+    .filter((a) => a.name.startsWith('data-') && a.name !== 'data-idx')
+    .map((a) => `${a.name}=${a.value}`)
+    .sort()
+    .join(' ');
+  const text = el.querySelector?.('.palette__main')?.textContent?.trim() || '';
+  return `${el.tagName.toLowerCase()}|${el.getAttribute('href') || ''}|${attrs}|${text}`;
+}
+
+function findRowIndex(box, key) {
+  return [...box.querySelectorAll('.palette__item')].findIndex((el) => rowKey(el) === key);
 }
 
 function paintActive() {
@@ -189,7 +231,11 @@ function paletteChrome(e) {
     if (!rowTotal) return;
     e.preventDefault();
     const focusedRow = e.target?.closest?.('#palette-results .palette__item');
-    if (focusedRow) activeIdx = Number(focusedRow.dataset.idx) || 0;
+    if (focusedRow) {
+      activeIdx = Number(focusedRow.dataset.idx) || 0;
+      readerMoved = true;
+      activeKey = rowKey(focusedRow);
+    }
     if (e.key === 'Enter') {
       if (focusedRow) {
         focusedRow.click();
@@ -200,6 +246,8 @@ function paletteChrome(e) {
     }
     activeIdx = (activeIdx + (e.key === 'ArrowDown' ? 1 : -1) + rowTotal) % rowTotal;
     paintActive();
+    readerMoved = true;
+    activeKey = rowKey(document.querySelector('#palette-results .palette__item--active'));
     if (focusedRow)
       document
         .querySelector('#palette-results .palette__item--active')
@@ -213,6 +261,8 @@ async function expandGroup(expand) {
   const query = currentQuery();
   const token = ++expansionToken;
   activeIdx = Number(expand.dataset.idx) || 0;
+  readerMoved = true;
+  activeKey = rowKey(expand);
   const box = document.getElementById('palette-results');
   const scroll = box?.scrollTop || 0;
   let shown = Number(expand.dataset.shown);
@@ -224,6 +274,10 @@ async function expandGroup(expand) {
     updatePalette(true);
     if (box) box.scrollTop = scroll;
   }
+  // The expand row is gone now that the group is open, so track the row the
+  // reader is actually looking at: a landing after an expansion must restore
+  // that row, not the one they arrowed to before they opened the group.
+  activeKey = rowKey(document.querySelector('#palette-results .palette__item--active'));
   document.querySelector('#palette-results .palette__item--active')?.focus({ preventScroll: true });
 }
 
@@ -277,6 +331,8 @@ export function openPalette() {
   }
   groupLimits = {};
   lastQuery = null;
+  activeKey = null;
+  readerMoved = false;
   const lang = store.getState().settings.language;
   openModal(paletteShellHTML(lang), { labelledBy: 'palette-title' });
   updatePalette();
