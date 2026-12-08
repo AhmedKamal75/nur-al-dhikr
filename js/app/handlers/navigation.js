@@ -17,7 +17,7 @@ import {
   debounceSearchNavigate,
   debounceSettingsSearchNavigate,
 } from '../inputs.js';
-import { go, replaceGo } from '../../core/router.js';
+import { buildHash, go, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { VIEWS, resolveKidsView } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
@@ -87,6 +87,19 @@ export const clickHandlers = {
       }
     }
     if (kidsScopeGuard(ds.view)) return;
+    // (C49, v5.17.248) A row that names the verse the reader is already on.
+    // `go()` refuses an identical hash on purpose and scrolls to the top so a
+    // repeated nav tap gives visible feedback (v5.2.77, BUG-07) - but for a row
+    // that carries an ayah that feedback is the wrong answer: the reader asked
+    // for a verse, and the top of the surah is not it. The reveal is re-armed
+    // by a NAVIGATE that reaches the reducer (maybeScrollToFocusAyah clears its
+    // settled key on one), so dispatch the navigation the hash would have
+    // produced and let the reveal land it. Rows that name no ayah keep the
+    // scroll-to-top untouched.
+    if (ds.ay && buildHash(ds.view, params) === window.location.hash) {
+      store.dispatch(actions.navigate(ds.view, params));
+      return;
+    }
     go(ds.view, params);
   },
 

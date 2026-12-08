@@ -1,3 +1,9 @@
+## v5.17.248 - A row that names the verse you are on lands on it
+
+- Tapping a row that points at the verse already open now lands on that verse instead of throwing you to the top of the surah - the Memorize link in the study tray is one. A navigation tap that names no verse still returns you to the top of the page, as before.
+  Arabic: الضغط على صفّ يشير إلى الآية المفتوحة نفسها يهبط الآن على تلك الآية بدل أن يرميك إلى أول السورة، ومنه رابط «الحفظ» في لوحة الدراسة. أما الضغط على عنصر تنقّل لا يسمّي آية فيعيدك إلى أعلى الصفحة كما كان.
+  Date: 2026-12-08
+
 ## v5.17.247 - A shared verse carries a link back to it
 
 - Sharing a verse now sends a way back to it: the card share, the text share and the copied text all carry a link that opens the reader on that verse. The link travels beside the image, never inside the artwork.
