@@ -76,7 +76,11 @@ jobs:
     runs-on: ubuntu-latest
     # 8m04s, 13m worst observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
-    timeout-minutes: 40
+    # Budget = install caps 25 + 10, plus this job's slowest observed test run
+    # (13m, the worst green recorded below), plus ~0.5m setup, plus a 5m
+    # margin: 35 + 13 + 0.5 + 5 = 53.5, rounded up to 55. A budget that fires
+    # before a step cap would leave the leg with no verdict.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -85,7 +89,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      # The two halves of `playwright install --with-deps` are separate steps
+      # here for the same reason they are in the cross-engine job: a stall has
+      # to name WHICH half it was. B136 in docs/BACKLOG.md records the same
+      # install running from 48 seconds to more than twenty minutes on the same
+      # runner class, and run 48097516975 finally left a log that put 19m50s of
+      # a 20m06s step inside apt at 20 to 38 kB/s while the browser download
+      # finished seconds later. The caps are diagnosability, not speed: a stall
+      # now fails by name, with its log, instead of being cancelled with no
+      # verdict. Neither cap is a gate on a healthy run - the apt half has been
+      # measured from 0.3m to 19m50s and the download at under a minute, so the
+      # apt cap sits at 25: above every measurement of slow, below anything that
+      # could be a hang. A cap set at the worst observation would fail a good
+      # commit for a slow mirror, which is not what a cap is for.
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       # (v5.17.228) No retries on the gate: a first-attempt failure used to be
       # retried and the job went green, so the suite's real flakes were
       # invisible. A red run here is a flake to diagnose, not a rerun.
@@ -128,9 +150,11 @@ jobs:
     # add it to the branch's required status checks.
     name: 4-viewport evidence matrix + traces
     runs-on: ubuntu-latest
-    # 34m16s observed green on 2026-12-06; bounded well inside GitHub's
-    # six-hour default so a hang fails the job instead of holding the run.
-    timeout-minutes: 75
+    # 34m16s observed green on 2026-12-06, 46.9m on run 48097516975; bounded
+    # well inside GitHub's six-hour default so a hang fails the job instead of
+    # holding the run. Budget = caps 25 + 10, plus the slowest observed matrix
+    # run (46.9m), plus ~0.5m setup, plus a 5m margin: 87.4, rounded up to 90.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -139,7 +163,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       - run: EVIDENCE_MATRIX=1 npm run e2e
         env:
           CI: true
@@ -161,7 +190,10 @@ jobs:
     name: reveal-rerender trace (844x390, tracing on)
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Budget = caps 25 + 10, plus 5 repeats of one spec (~8m assumed; this job
+    # is dispatch-only, so its test time is not in any run on record), plus
+    # ~0.5m setup, plus a 5m margin: 48.5, rounded up to 50.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -170,7 +202,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       # Five attempts: the failure is intermittent, so one run of it proves
       # nothing either way. Retries stay at 0 - this is a measurement, not a gate.
       - run: PW_TRACE=on EVIDENCE_MATRIX=1 npx playwright test tests/e2e/mushaf-reveal-rerender.spec.js --project=phone-landscape --workers=1 --retries=0 --repeat-each=5
@@ -200,7 +237,9 @@ jobs:
     # failure cannot skip the sweep.
     name: visual QA sweep (fingerprint diff)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Budget = caps 25 + 10, plus its own work (~1.9m measured on run
+    # 48110194067), plus ~0.5m setup, plus a 5m margin: 42.4, rounded up to 45.
+    timeout-minutes: 45
     steps:
       # Two commits, not the default one: the merge commit and its parents, so
       # `The tree this job is checking out` can read HEAD^1 and HEAD^2 off the
@@ -257,7 +296,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       - name: Serve the app
         run: |
           python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/qa-server.log 2>&1 &
@@ -366,7 +410,9 @@ jobs:
     name: regenerate qa/baseline fingerprints
     if: github.event_name == 'workflow_dispatch' && inputs.write_baseline
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Budget = caps 25 + 10, plus its own work (~2m, the visual-qa shape), plus
+    # ~0.5m setup, plus a 5m margin: 42.5, rounded up to 45.
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -377,7 +423,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       - run: |
           python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/qa-server.log 2>&1 &
           for i in $(seq 1 20); do
@@ -426,13 +477,19 @@ jobs:
     # red - and nothing to read.
     #
     # Hence two steps instead of one, each with its own cap, so the next stall
-    # names its half: install-deps 20 clears the 13m36s legitimate success with
-    # room, and install 10 is twelve times the 48s cold three-engine download.
-    # This budget is a BACKSTOP above the sum of the step caps (20 + 10 + 10
+    # names its half: install-deps 25 sits above every measurement of slow apt
+    # (the worst on record is 19m50s, run 48097516975) and below anything that
+    # could be a hang, and install 10 is twelve times the 48s cold three-engine
+    # download. This job is the precedent the other browser-installing jobs
+    # copy, so its cap follows the same rule they do - a cap that sits at the
+    # worst observation fails a good commit for a slow mirror.
+    # This budget is a BACKSTOP above the sum of the step caps (25 + 10 + 10
     # plus setup and tests), never a gate: if this budget is what ends a run,
     # the numbers are wrong again and a leg loses its verdict, which is the
-    # failure being removed. No retries on any of these steps - a retried
-    # install would paper over exactly the instability B136 records.
+    # failure being removed. Arithmetic: 45 of caps + 2.6m of its own work
+    # (run 48110194067) + 0.5m setup + 5m margin = 53.1, rounded up to 55.
+    # No retries on any of these steps - a retried install would paper over
+    # exactly the instability B136 records.
     #
     # (Corrected in the commit that re-scoped this job: an earlier version of
     # this comment said attempt 2 was "still in the same step 11 minutes in".
@@ -460,7 +517,7 @@ jobs:
       # The apt half is the one that has actually stalled, so it carries the
       # widest cap, clearing the 13m36s legitimate success with room.
       - name: Install system dependencies for the three engines
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: npx playwright install-deps chromium firefox webkit
       # The download half: 48s measured cold for all three engines, so ten
       # minutes is twelve times the observed success and still names a stall.
@@ -494,7 +551,9 @@ jobs:
     runs-on: ubuntu-latest
     # 1m03s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
-    timeout-minutes: 15
+    # Budget = caps 25 + 10, plus 1.1m of its own work (run 48110194067), plus
+    # ~0.5m setup, plus a 5m margin: 41.6, rounded up to 45.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -504,7 +563,12 @@ jobs:
       - run: npm ci
       - run: node --test tests/a11y-budget.test.js tests/a11yPrefs.test.js
       - run: npm run compress-data
-      - run: npx playwright install --with-deps chromium
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
       - run: npx playwright test tests/e2e/a11y-axe.spec.js --project=chromium
 
   tajweed-rasm-audit:
