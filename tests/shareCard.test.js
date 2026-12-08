@@ -3,7 +3,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wrapText, tint } from '../js/services/shareCard.js';
+import { wrapText, tint, ayahShareUrl, buildAyahShareData } from '../js/services/shareCard.js';
 
 /** Fake measurer: every character is 10px wide. */
 const charMeasure = (s) => s.length * 10;
@@ -107,5 +107,64 @@ test('ayahCardFilename: deterministic and injection-proof', () => {
   assert.equal(
     ayahCardFilename({ surahNumber: '<img>', ayahNumber: {} }),
     'nur-al-dhikr-surah-0-ayah-0.png'
+  );
+});
+
+test('ayahShareUrl: the hash names the surah and the ayah', () => {
+  assert.equal(
+    ayahShareUrl(2, 255, 'https://reader.test/app/'),
+    'https://reader.test/app/#/quran/2?ay=255'
+  );
+  // A hash already in the address is replaced, never appended to.
+  assert.equal(
+    ayahShareUrl(36, 12, 'https://reader.test/app/#/quran/1?ay=7'),
+    'https://reader.test/app/#/quran/36?ay=12'
+  );
+});
+
+test('ayahShareUrl: nothing that is not a verse gets an address', () => {
+  const href = 'https://reader.test/app/';
+  for (const [s, a] of [
+    [0, 1],
+    [115, 1],
+    [2, 0],
+    [2, 287],
+    ['x', 1],
+    [2, 'y'],
+    [null, null],
+  ]) {
+    assert.equal(ayahShareUrl(s, a, href), '', `${s}:${a} must not produce a link`);
+  }
+  assert.equal(ayahShareUrl(2, 255, 'not a url'), '', 'an unparseable base yields no link');
+});
+
+test('buildAyahShareData: carries the link in the payload and as the clipboard last line', () => {
+  const payload = {
+    surahNumber: 2,
+    ayahNumber: 255,
+    surahName: 'Al-Baqarah',
+    ref: '2:255',
+    arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
+    translation: 'Allah - there is no deity except Him.',
+  };
+  const data = buildAyahShareData(payload, 'https://reader.test/app/');
+  assert.equal(data.title, 'Al-Baqarah 2:255');
+  assert.equal(data.text, payload.translation);
+  assert.equal(data.url, 'https://reader.test/app/#/quran/2?ay=255');
+  const lines = data.clipboardText.split('\n');
+  assert.equal(lines.at(-1), data.url, 'the link is the last line, alone');
+  assert.match(lines.at(-2), /— Al-Baqarah 2:255$/, 'and the verse is named above it');
+});
+
+test('buildAyahShareData: no payload and no valid verse mean no share data at all', () => {
+  // The silent-empty-string case: a share built from a missing payload would
+  // carry `#/quran/undefined?ay=undefined`, which looks like a link and is not.
+  assert.equal(buildAyahShareData(null, 'https://reader.test/app/'), null);
+  assert.equal(
+    buildAyahShareData(
+      { surahNumber: 0, ayahNumber: 0, ref: '', arabic: '', translation: '' },
+      'https://reader.test/app/'
+    ),
+    null
   );
 });

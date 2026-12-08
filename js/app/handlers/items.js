@@ -122,8 +122,13 @@ export async function shareAyahCard(surahNum, ayahNum) {
     (e) => e.id === asTranslationEdition(state.settings.quranTranslation)
   );
   // (v4.3) lazy canvas-renderer load — see the import note at the top.
-  const { ayahCardFilename, buildAyahCardPayload, downloadBlob, generateAyahCardBlob } =
-    await import('../../services/shareCard.js');
+  const {
+    ayahCardFilename,
+    buildAyahCardPayload,
+    buildAyahShareData,
+    downloadBlob,
+    generateAyahCardBlob,
+  } = await import('../../services/shareCard.js');
   const payload = buildAyahCardPayload({
     surahNumber: surah.number,
     ayahNumber: ayah.number,
@@ -135,13 +140,19 @@ export async function shareAyahCard(surahNum, ayahNum) {
     editionDir: edition ? edition.dir : 'ltr',
   });
   if (!payload) return false;
-  const title = `${payload.surahName} ${payload.ref}`;
+  // (C48) A shared verse carries a way back to it: the reader-facing address in
+  // the same shape the hadith share uses. Null here means there is nothing to
+  // link to, and a share with no way back is what this change exists to stop,
+  // so nothing is shared rather than an empty reference going out.
+  const share = buildAyahShareData(payload, window.location.href);
+  if (!share) return false;
+  const title = share.title;
   let handled = false;
   try {
     const blob = await generateAyahCardBlob(payload, state);
     const file = new File([blob], ayahCardFilename(payload), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title, text: payload.translation });
+      await navigator.share({ files: [file], title, text: share.text, url: share.url });
       handled = true;
     } else {
       downloadBlob(blob, ayahCardFilename(payload));
@@ -155,15 +166,13 @@ export async function shareAyahCard(surahNum, ayahNum) {
   if (!handled) {
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: payload.translation });
+        await navigator.share({ title, text: share.text, url: share.url });
       } catch {
         /* user cancelled */
       }
     } else {
       try {
-        await navigator.clipboard.writeText(
-          `${payload.arabic}\n\n${payload.translation}\n\n\u2014 ${payload.surahName} ${payload.ref}`
-        );
+        await navigator.clipboard.writeText(share.clipboardText);
         showToast(t('card.copied', lang));
       } catch {
         showToast(t('card.copyFailed', lang));

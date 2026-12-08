@@ -2254,11 +2254,11 @@ job: (v5.17.191, C21) audition a reciter before choosing: one fixed short sample
 
 job: Renders a dua / adhkar as a beautiful shareable image on a <canvas> — the feature people expect from a devotional app: send the words themselves, styled like the app, not a bare screenshot.
 
-- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
+- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `ayahShareUrl` (function), `buildAyahShareData` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
 - emits: —
 - handles: —
 - i18n: `content.reviewPending`
-- routes: —
+- routes: `#/quran`
 
 ### `js/services/sleepTimerController.js`
 
@@ -3774,6 +3774,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahCountPhrase`: `js/core/utils.js`
 - `ayahKey`: `js/services/surahPlayback.js`
 - `ayahMistakes`: `js/domain/hifz.js`
+- `ayahShareUrl`: `js/services/shareCard.js`
 - `ayahTranslit`: `js/domain/wordStudy.js`
 - `backfillTajweedPool`: `js/domain/tajweedPractice.js`
 - `backupContentCount`: `js/views/backupSummary.js`
@@ -3791,6 +3792,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildAnswerKey`: `js/domain/tajweedPractice.js`
 - `buildAyahCardPayload`: `js/services/shareCard.js`
 - `buildAyahQuickSheet`: `js/views/quran.js`
+- `buildAyahShareData`: `js/services/shareCard.js`
 - `buildAyahStudyExtras`: `js/views/tafsirPanel.js`
 - `buildBackupPayload`: `js/services/backup.js`
 - `buildBismillahHTML`: `js/views/tafsirPanel.js`
@@ -5342,6 +5344,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahkey`: `js/services/surahPlayback.js`
 - `ayahmistakes`: `js/domain/hifz.js`
 - `ayahs`: `js/domain/tajweedLessons.js`, `js/services/mushaf.js`, `js/views/palette.js`
+- `ayahshareurl`: `js/services/shareCard.js`
 - `ayahtranslit`: `js/domain/wordStudy.js`
 - `ayat`: `js/app/handlers/journal.js`, `js/views/mutashabihat.js`
 - `azkar`: `js/views/library.js`, `js/views/mushafReader.js`
@@ -5417,6 +5420,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildanswerkey`: `js/domain/tajweedPractice.js`
 - `buildayahcardpayload`: `js/services/shareCard.js`
 - `buildayahquicksheet`: `js/views/quran.js`
+- `buildayahsharedata`: `js/services/shareCard.js`
 - `buildayahstudyextras`: `js/views/tafsirPanel.js`
 - `buildbackuppayload`: `js/services/backup.js`
 - `buildbismillahhtml`: `js/views/tafsirPanel.js`

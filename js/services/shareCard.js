@@ -423,6 +423,45 @@ export function ayahCardFilename(payload) {
 }
 
 /**
+ * The reader-facing address of one verse, in the shape the router already
+ * parses (`#/quran/<surah>?ay=<ayah>`, js/core/router.js) - the same shape the
+ * hadith share uses for its own deep link. Returns '' rather than a half-built
+ * link when the numbers are not a verse, so a caller can never append an empty
+ * reference and call it a way back.
+ */
+export function ayahShareUrl(surahNumber, ayahNumber, href) {
+  const s = Math.floor(Number(surahNumber));
+  const a = Math.floor(Number(ayahNumber));
+  if (!(s >= 1 && s <= 114) || !(a >= 1 && a <= 286)) return '';
+  try {
+    const url = new URL(String(href));
+    url.hash = `#/quran/${s}?ay=${a}`;
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Everything a share of one ayah carries: the title, the text, the link, and
+ * the clipboard form with the link on its own last line. Null when there is no
+ * payload to share or no link could be built - a share without a way back is
+ * the thing this exists to prevent, so it is refused here rather than silently
+ * shipped as an empty string.
+ */
+export function buildAyahShareData(payload, href) {
+  if (!payload) return null;
+  const url = ayahShareUrl(payload.surahNumber, payload.ayahNumber, href);
+  if (!url) return null;
+  return {
+    title: `${payload.surahName} ${payload.ref}`,
+    text: payload.translation,
+    url,
+    clipboardText: `${payload.arabic}\n\n${payload.translation}\n\n\u2014 ${payload.surahName} ${payload.ref}\n${url}`,
+  };
+}
+
+/**
  * Render the ayah card. Height follows the measured content — the ayah is
  * never cut to fit (same contract as the dua card).
  */
