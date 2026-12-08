@@ -142,15 +142,15 @@ export async function shareAyahCard(surahNum, ayahNum) {
   });
   if (!payload) return false;
   // (C48) A shared verse carries a way back to it: the reader-facing address in
-  // the same shape the hadith share uses. A null here still means exactly what
-  // it always meant - there is nothing worth sharing, so nothing goes out. A
-  // link that cannot be trusted is not null: it comes back as an empty url and
-  // the share fires without one, so this guard keeps its single meaning.
-  // The count is the loaded surah document's own ayah list, so a link can only
-  // point at a verse that could have been on screen. When the builder refuses
-  // the link it returns url '' and the share still goes out with the text and
-  // the reference, carrying no link rather than doing nothing.
+  // the same shape the hadith share uses. The count is the loaded surah
+  // document's own ayah list - the whole document, not a render window - so a
+  // link can only point at a verse that could have been on screen. A refused
+  // link is not null: it comes back as an empty url and the share still goes
+  // out with the text and the reference, carrying no link rather than nothing.
   const share = buildAyahShareData(payload, window.location.href, surah.ayahs.length);
+  // Belt-and-braces, and unreachable today: `payload` is non-null here and a
+  // non-null payload always yields share data. Kept so a future caller reading
+  // a null cannot mistake it for a share with no link.
   if (!share) return false;
   const fields = ayahShareFields(share);
   let handled = false;

@@ -233,7 +233,7 @@ test('ayahShareFields: what goes to navigator.share carries a url only when ther
   assert.equal('url' in refused, false, 'no empty url is sent');
 });
 
-test('the count fails closed: no count, or a count that is not a positive integer, means no link', () => {
+test('the count fails closed: no count, or a count below one, means no link', () => {
   const href = 'https://reader.test/app/';
   const payload = {
     surahNumber: 2,
@@ -247,7 +247,20 @@ test('the count fails closed: no count, or a count that is not a positive intege
   // permissive shape is what you get if you are not careful. It is not allowed.
   assert.equal(ayahShareUrl(2, 255, href), '', 'no count');
   assert.equal(buildAyahShareData(payload, href).url, '', 'no count, no link');
-  for (const bad of [0, -7, 'many', null, NaN, 2.5]) {
+  for (const bad of [0, -7, 'many', null, NaN]) {
     assert.equal(ayahShareUrl(2, 255, href, bad), '', `count ${String(bad)} must not link`);
   }
+});
+
+test('a fractional count floors, and the floor is what the guard compares against', () => {
+  const href = 'https://reader.test/app/';
+  // Pinned rather than assumed: Math.floor is what makes 2.5 mean "two ayahs".
+  // If that changes, this fails rather than quietly widening or narrowing the
+  // guard.
+  assert.equal(
+    ayahShareUrl(2, 2, href, 2.5),
+    'https://reader.test/app/#/quran/2?ay=2',
+    'ayah 2 is inside a floor of 2'
+  );
+  assert.equal(ayahShareUrl(2, 3, href, 2.5), '', 'ayah 3 is past it');
 });

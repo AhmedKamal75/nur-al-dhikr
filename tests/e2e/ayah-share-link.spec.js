@@ -147,4 +147,25 @@ test.describe('a shared verse carries a link back to it', () => {
     await page.waitForTimeout(1500);
     expect(await shares(page), 'nothing shared, so nothing to link to').toEqual([]);
   });
+
+  test('the url the share produces opens that verse', async ({ page }) => {
+    // The round trip is the only thing that proves the link lands. A route
+    // change could break every share while every payload assertion above
+    // stayed green, because those prove the address is sent, not that it
+    // resolves. Note that a wrong address is milder than it looks: the old
+    // permissive form #/quran/1?ay=255 lands at the top of the right surah
+    // rather than nowhere, which is exactly why this test navigates.
+    await openReader(page);
+    await arm(page, 'files', false);
+    await tapShare(page);
+    const [sent] = await shares(page);
+    expect(sent.url, 'the payload carries the address').toContain(VERSE_HASH);
+
+    await page.goto(sent.url);
+    await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
+    await expect(page.locator('.ayah-card--focus'), 'exactly one verse is focused').toHaveCount(1, {
+      timeout: 20000,
+    });
+    await expect(page.locator('#ayah-5')).toHaveClass(/ayah-card--focus/);
+  });
 });

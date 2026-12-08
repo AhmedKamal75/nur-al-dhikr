@@ -38,7 +38,7 @@
     "js/app/handlers/editor.js": "0651ebfef0fbe9a7e3c5715079059aec6c46107e4ed85fb69c726b6d26fe6318",
     "js/app/handlers/grammar.js": "5e65bc9cd4764e2ff64264dee70150fa0c6c967f4b09166dc19872dbe5308f0e",
     "js/app/handlers/hifz.js": "5772d1b7a9600d90220b061f0b9294a9078d3d1d38a7fc81c6a1b40d72b10c8a",
-    "js/app/handlers/items.js": "f9d05fcbeba7b1f5a4856f142f1cb5e6b003850a56746ba4121951b8475ce6f6",
+    "js/app/handlers/items.js": "5fc2513d355031a1f2fd0d2da448274d93f4e62f0fd40e07e3107a0c2819c0e5",
     "js/app/handlers/journal.js": "9dc4a38de7ca1109cfc00af93d9d9af9f3928135aef88519d6a583a2434ff8e3",
     "js/app/handlers/location.js": "4632422e61d527ec2627993763b586c0f480317858f5d5fb43ff54e277ab4575",
     "js/app/handlers/navigation.js": "7386b35e67f6393123b31934fb3c93c6ed663f0cb81c8b88e605fe609e604012",
