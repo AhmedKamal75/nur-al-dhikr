@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 348
+- js modules: 276 — data files: 30 — tests: 349
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -524,8 +524,8 @@ job: (no header comment)
 
 - exports: `triggerRipple` (function), `shareAyahCard` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `collection-picker-toggle`, `counter-tap`, `hadith-note-delete`, `modal-close`, `mood-select-toggle`
-- handles: `ambient-mode`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `tasbih-wake-toggle`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
-- i18n: `card.copied`, `card.copyFailed`, `card.imageSaved`, `collections.itemCount`, `collections.namePrompt`, `collections.shareEmpty`, `common.delete`, `common.error`, `common.retry`, `common.save`, `dhikrAudio.failed`, `editor.cancel`, `editor.deleteConfirm`, `favorites.clearConfirm`, `hadith.note`, `hadith.noteDeleted`, `hadith.notePh`, `hadith.noteTitle`, `hadith.speechUnsupported`, `kids.quizWin` (+3 more)
+- handles: `ambient-mode`, `ayah-copy-link`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `tasbih-wake-toggle`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
+- i18n: `card.copied`, `card.copyFailed`, `card.imageSaved`, `collections.itemCount`, `collections.namePrompt`, `collections.shareEmpty`, `common.delete`, `common.error`, `common.retry`, `common.save`, `dhikrAudio.failed`, `editor.cancel`, `editor.deleteConfirm`, `favorites.clearConfirm`, `hadith.note`, `hadith.noteDeleted`, `hadith.notePh`, `hadith.noteTitle`, `hadith.speechUnsupported`, `kids.quizWin` (+4 more)
 - routes: `#/hadith`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.SEARCH`
 
 ### `js/app/handlers/journal.js`
@@ -2492,10 +2492,10 @@ job: Reciters & offline downloads: - searchable catalog of 312 mushafs (mp3quran
 
 job: the per-ayah detail modal: Arabic, translation, play/copy/share/study actions, hifz row, tafsir tab (extracted from views/mushafReader.js, Blueprint E step 2).
 
-- exports: `buildStudyHadithSection` (function), `buildMushafAyahDetail` (function)
-- emits: `ayah-share`, `hifz-ayah-mark`, `hifz-mark`, `hifz-review`, `mushaf-copy-ayah`, `mushaf-open-in-study`, `mushaf-toggle-bookmark`, `navigate`, `play-ayah`, `practice-this-ayah`, `surah-play`
+- exports: `buildStudyHadithSection` (function), `buildAyahLinkDialog` (function), `buildMushafAyahDetail` (function)
+- emits: `ayah-copy-link`, `ayah-share`, `hifz-ayah-mark`, `hifz-mark`, `hifz-review`, `modal-close`, `mushaf-copy-ayah`, `mushaf-open-in-study`, `mushaf-toggle-bookmark`, `navigate`, `play-ayah`, `practice-this-ayah`, `surah-play`
 - handles: —
-- i18n: `audio.reciteFromHere`, `card.copy`, `hifz.markMemorized`, `list.shown`, `mushaf.listen`, `mushaf.openInStudy`, `palette.seeAll`, `practice.thisAyah`, `quran.shareAyah`, `study.hadithNone`, `study.hadithNote`, `study.hadithScope`, `study.hadithTitle`, `study.openHadith`, `study.title`
+- i18n: `audio.reciteFromHere`, `card.copy`, `common.close`, `hifz.markMemorized`, `list.shown`, `mushaf.listen`, `mushaf.openInStudy`, `palette.seeAll`, `practice.thisAyah`, `quran.copyLink`, `quran.linkDialogBody`, `quran.linkDialogTitle`, `quran.linkFieldLabel`, `quran.shareAyah`, `study.hadithNone`, `study.hadithNote`, `study.hadithScope`, `study.hadithTitle`, `study.openHadith`, `study.title`
 - routes: `VIEWS.HADITH`
 
 ### `js/views/backupSummary.js`
@@ -3016,6 +3016,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audio-remove-custom`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-select-moshaf`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-sleep-cycle`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
+- `ayah-copy-link`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/items.js`
 - `ayah-note-delete`: emitted by `js/app/handlers/quran.js`; handled in `js/app/handlers/quran.js`
 - `ayah-note-open`: emitted by `js/views/myNotes.js`, `js/views/studyTray.js`; handled in `js/app/handlers/quran.js`
 - `ayah-share`: emitted by `js/views/ayahStudy.js`, `js/views/quran.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/items.js`
@@ -3171,7 +3172,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `listen-all-toggle-pause`: emitted by `js/views/category.js`; handled in `js/app/handlers/items.js`
 - `location-profile-apply`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `location-profile-save`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
-- `modal-close`: emitted by `js/app/counterReset.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/ui/calendarModals.js`, `js/ui/editorDiscardGuard.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/editor.js`, `js/views/focus.js`, `js/views/home.js`, `js/views/mood.js`, `js/views/mushafBookmarks.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/editor.js`
+- `modal-close`: emitted by `js/app/counterReset.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/handlers/quranAudio.js`, `js/ui/calendarModals.js`, `js/ui/editorDiscardGuard.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/ayahStudy.js`, `js/views/editor.js`, `js/views/focus.js`, `js/views/home.js`, `js/views/mood.js`, `js/views/mushafBookmarks.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/editor.js`
 - `modal-close-overlay`: emitted by `js/ui/modal.js`; handled in `js/app/events.js`
 - `mood-select-all`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `mood-select-cancel`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
@@ -3792,6 +3793,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `boot`: `js/app/boot.js`
 - `buildAnswerKey`: `js/domain/tajweedPractice.js`
 - `buildAyahCardPayload`: `js/services/shareCard.js`
+- `buildAyahLinkDialog`: `js/views/ayahStudy.js`
 - `buildAyahQuickSheet`: `js/views/quran.js`
 - `buildAyahShareData`: `js/services/shareCard.js`
 - `buildAyahStudyExtras`: `js/views/tafsirPanel.js`
@@ -5421,6 +5423,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buffered`: `js/views/playerBar.js`
 - `buildanswerkey`: `js/domain/tajweedPractice.js`
 - `buildayahcardpayload`: `js/services/shareCard.js`
+- `buildayahlinkdialog`: `js/views/ayahStudy.js`
 - `buildayahquicksheet`: `js/views/quran.js`
 - `buildayahsharedata`: `js/services/shareCard.js`
 - `buildayahstudyextras`: `js/views/tafsirPanel.js`
@@ -8341,6 +8344,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/audit-fixes-5.2.77.test.js` — regression pins for the 360° audit wave. Pure reducer/sanitizer/selector checks only (no DOM, no network). (pins: `../js/app/renderer.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/audit-p0-52186.test.js` — Agent-3 (v5.2.86) P0 regression pins, unified in v5.4.0 with the v5.3.0 audit's richer implementations: P0-1: the word-study popup renders four labeled study blocks (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`, `../js/views/tafsirPanel.js`)
 - `tests/auditFixes.test.js` — regression pins for the independent audit round (scheduler guard, journal dates, stats, restore clamps, scroll keys, collection counts). Each test names the defect it guards. (pins: `../js/app/renderer.js`, `../js/core/state/restore.js`, `../js/domain/duaJournal.js`, `../js/domain/statistics.js`, `../js/domain/zakat.js`, `../js/services/notifications.js`, `../js/views/collections.js`)
+- `tests/ayah-copy-link.test.js` — - (C51) "Copy link" in the ayah detail action row. Pure pieces only: the row markup, the fallback dialog, the strings. The handler's clipboard behaviour is driven in a real browser by (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/services/shareCard.js`, `../js/views/ayahStudy.js`)
 - `tests/ayahNotes.test.js` — (v5.17.192, C23) private per-ayah notes: the reducer contract (corpus-ranged keys, blank-deletes, caps), the restore sanitizer boundary, the study-rail affordance, and the My notes list. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`, `../js/views/studyTray.js`)
 - `tests/backlog-consistency.test.js` — the backlog must be true (v5.17.24) The owner asked for the goals, the backlog and the open issues to be durable artefacts rather than something living in one agent's memory. That (pins: —)
 - `tests/backup-device-settings.test.js` — C30c: a backup file never carries this browser's one-time persistence flag. Mutation guard for the test above: parseBackup preserves a flag that IS in the file (the keepDeviceSettings path the on-dev… (pins: `../js/services/backup.js`)

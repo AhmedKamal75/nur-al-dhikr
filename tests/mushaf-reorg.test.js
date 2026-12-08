@@ -396,6 +396,8 @@ describe('mushaf regroup: zero feature loss', () => {
     'study-tray-word',
     // v5.17.102: page-scoped Mushaf find entry point.
     'mushaf-open-page-find',
+    // v5.17.250 (C51): copy the verse link from the ayah detail row.
+    'ayah-copy-link',
   ]);
 
   function currentUnion() {

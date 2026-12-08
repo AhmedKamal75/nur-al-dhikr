@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.250",
+      "title": "Copy a verse's link from Study Mode",
+      "date": "2026-12-08",
+      "en": "Every verse's action row in Study Mode now has a Copy link button beside Share as image. It copies the verse's own address, the same one a shared verse carries, and says Link copied once the copy has gone through. …",
+      "ar": "صار في صف أزرار كل آية في وضع الدراسة زر «نسخ الرابط» بجانب «مشاركة كصورة». ينسخ عنوان الآية نفسه، وهو العنوان الذي تحمله الآية المشاركة، ويقول «تم نسخ الرابط» بعد أن يتم النسخ فعلًا. وإن منع المتصفح النسخ ظهرت نافذة صغيرة فيها الرابط في خانة يمكنك تحديدها ونسخها بنفسك، ولا تقول إنه نُسخ. وزر «نسخ» العادي ما زال ينسخ نص الآية كما كان."
+    },
+    {
       "version": "5.17.249",
       "title": "The resume panel names what it shows",
       "date": "2026-12-08",
@@ -28,13 +35,6 @@
       "date": "2026-12-08",
       "en": "Moving the selection in the search box now holds it while a background search lands: before, the list could jump back to the first row a moment after you arrowed down, and Enter would open that row instead of the one you had chosen.",
       "ar": "اختيار صف في صندوق البحث يبقى في مكانه إذا وصلت نتائج بحث متأخرة بعده، بدل أن يعود المؤشّر إلى الصف الأول ويفتح Enter صفًا غير الذي اخترته."
-    },
-    {
-      "version": "5.17.245",
-      "title": "A verse reference in the search box is a jump",
-      "date": "2026-12-07",
-      "en": "Typing a verse reference into the search box now offers that verse as the first row: 2:255, 2.255, 2 255, or 'surah 2 ayah 255', in Western or Arabic-Indic digits, and picking it opens the verse. …",
-      "ar": "صار كتابة مرجع آية في صندوق البحث تعرض تلك الآية في الصف الأول: 2:255 أو 2.255 أو 2 255 أو «surah 2 ayah 255»، بالأرقام الغربية أو الهندية، واختيارها يفتح الآية. ويسمّي الصف السورة باللغة التي تقرأ بها، واختيار المرجع نفسه مرة ثانية يهبط على الآية من جديد بدل ألا يفعل شيئًا."
     }
   ]
 }
