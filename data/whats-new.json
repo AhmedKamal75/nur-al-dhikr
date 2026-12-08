@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.247",
+      "title": "A shared verse carries a link back to it",
+      "date": "2026-12-08",
+      "en": "Sharing a verse now sends a way back to it: the card share, the text share and the copied text all carry a link that opens the reader on that verse. …",
+      "ar": "صار مشاركة الآية تحمل طريقًا للعودة إليها: مشاركة البطاقة، ومشاركة النص، والنص المنسوخ، كلها تحمل رابطًا يفتح القارئ على تلك الآية. ويأتي الرابط بجانب الصورة لا داخلها."
+    },
+    {
       "version": "5.17.246",
       "title": "The search box keeps the row you chose",
       "date": "2026-12-08",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "A verse link now says which verse it is opening while the chapter loads: one line above the skeleton naming the surah and the verse, or the plain 2:255 form when the chapter list has not loaded yet. …",
       "ar": "صار رابط الآية يقول أي آية يفتح أثناء تحميل السورة: سطر واحد فوق الهيكل يسمّي السورة ورقم الآية، أو الصيغة 2:255 عندما لم تُحمَّل قائمة السور بعد. ويختفي في اللحظة التي يصل فيها النص، فلا يظهر عنوان ثانٍ أبدًا."
-    },
-    {
-      "version": "5.17.242",
-      "title": "The saved-state stamp moves to schema 3",
-      "date": "2026-12-07",
-      "en": "The app now stamps saved state and library documents as schema 3. Nothing you already have is affected: a payload stamped 2 still loads, keeps your notes, and is re-stamped on the next save. …",
-      "ar": "صار التطبيق يختم الحالة المحفوظة ومستندات المكتبة بالإصدار 3 من المخطط. لا يتأثر شيء لديك: ما هو مختوم بالإصدار 2 يُقرأ كما هو ويحتفظ بملاحظاتك ويُعاد ختمه عند الحفظ التالي. الذي تغيّر هو جهة الرفض: البناء من الإصدار 5.17.239 فصاعدًا إذا صادف بيانات مختومة بالإصدار 3 يبقيها ويمتنع عن الكتابة فوقها، بدل أن يقرأها فارغة. وللسبب نفسه، نسخة احتياطية صدّرت من هذا البناء يرفضها الإصدار 5.17.241 وما قبله بدل أن يستعيدها ناقصة."
     }
   ]
 }

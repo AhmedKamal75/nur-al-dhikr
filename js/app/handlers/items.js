@@ -122,8 +122,14 @@ export async function shareAyahCard(surahNum, ayahNum) {
     (e) => e.id === asTranslationEdition(state.settings.quranTranslation)
   );
   // (v4.3) lazy canvas-renderer load — see the import note at the top.
-  const { ayahCardFilename, buildAyahCardPayload, downloadBlob, generateAyahCardBlob } =
-    await import('../../services/shareCard.js');
+  const {
+    ayahCardFilename,
+    buildAyahCardPayload,
+    ayahShareFields,
+    buildAyahShareData,
+    downloadBlob,
+    generateAyahCardBlob,
+  } = await import('../../services/shareCard.js');
   const payload = buildAyahCardPayload({
     surahNumber: surah.number,
     ayahNumber: ayah.number,
@@ -135,13 +141,24 @@ export async function shareAyahCard(surahNum, ayahNum) {
     editionDir: edition ? edition.dir : 'ltr',
   });
   if (!payload) return false;
-  const title = `${payload.surahName} ${payload.ref}`;
+  // (C48) A shared verse carries a way back to it: the reader-facing address in
+  // the same shape the hadith share uses. The count is the loaded surah
+  // document's own ayah list - the whole document, not a render window - so a
+  // link can only point at a verse that could have been on screen. A refused
+  // link is not null: it comes back as an empty url and the share still goes
+  // out with the text and the reference, carrying no link rather than nothing.
+  const share = buildAyahShareData(payload, window.location.href, surah.ayahs.length);
+  // Belt-and-braces, and unreachable today: `payload` is non-null here and a
+  // non-null payload always yields share data. Kept so a future caller reading
+  // a null cannot mistake it for a share with no link.
+  if (!share) return false;
+  const fields = ayahShareFields(share);
   let handled = false;
   try {
     const blob = await generateAyahCardBlob(payload, state);
     const file = new File([blob], ayahCardFilename(payload), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title, text: payload.translation });
+      await navigator.share({ files: [file], ...fields });
       handled = true;
     } else {
       downloadBlob(blob, ayahCardFilename(payload));
@@ -155,15 +172,13 @@ export async function shareAyahCard(surahNum, ayahNum) {
   if (!handled) {
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: payload.translation });
+        await navigator.share(fields);
       } catch {
         /* user cancelled */
       }
     } else {
       try {
-        await navigator.clipboard.writeText(
-          `${payload.arabic}\n\n${payload.translation}\n\n\u2014 ${payload.surahName} ${payload.ref}`
-        );
+        await navigator.clipboard.writeText(share.clipboardText);
         showToast(t('card.copied', lang));
       } catch {
         showToast(t('card.copyFailed', lang));

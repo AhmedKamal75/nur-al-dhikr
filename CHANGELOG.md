@@ -1,3 +1,7 @@
+# v5.17.247 - A shared verse carries a link back to it
+
+- Sharing a verse now sends a way back to it: the card share, the text share and the copied text all carry a link that opens the reader on that verse. The link travels beside the image, never inside the artwork.
+
 # v5.17.246 - The search box keeps the row you chose
 
 - Moving the selection in the search box now holds it while a background search lands: before, the list could jump back to the first row a moment after you arrowed down, and Enter would open that row instead of the one you had chosen.
