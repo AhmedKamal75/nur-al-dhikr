@@ -202,24 +202,56 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # Two commits, not the default one: the merge commit and its parents, so
+      # `The tree this job is checking out` can read HEAD^1 and HEAD^2 off the
+      # clone instead of echoing their names back (see that step).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       # A green that cannot say which tree it covered is the defect this PR exists
       # to fix, one level up: the run object's base sha reports the live base, and
       # the checkout log that would print the merge sha needs admin rights. An
       # annotation is readable without admin - that is how the deleted scratch
-      # branch's four failures were read - so the tree goes there. On a
-      # pull_request run the checkout is the merge commit, so HEAD^1 is the base and
-      # HEAD^2 the head; on a push the parents are whatever the pushed commit has,
-      # which is why the event name is in the line. HEAD^2 can be absent, so it is
-      # computed defensively: a diagnostic must not redden main's build, and it must
-      # still fail loudly when it cannot report the tree rather than being wrapped in
-      # `|| true`.
+      # branch's four failures were read - so the tree goes there.
+      #
+      # Two sources, because one of them already lied. `git rev-parse HEAD^1` is
+      # fail-open: given a revision it cannot resolve it prints the argument back,
+      # so a shallow clone produced the annotation `HEAD^1=HEAD^1` from a green
+      # step. Parents are therefore read with `git log -1 --format=%H`, whose
+      # failure is empty rather than self-referential, checked against the 40-hex
+      # shape, and cross-checked against the event payload, which needs no history
+      # at all: on a pull_request run `base` and `head` are exactly the merge ref's
+      # two parents. Two sources that disagree is a failure, not a tie to break.
+      #
+      # It fails closed on the commit, which is always available, and reports the
+      # parents as unavailable rather than failing when they are not there: a push
+      # to main has no pull_request payload and may have no second parent, and main
+      # going red over a diagnostic would be worse than the diagnostic.
       - name: The tree this job is checking out
         run: |
-          second=$(git rev-parse HEAD^2 2>/dev/null || echo none)
-          echo "GITHUB_SHA=$GITHUB_SHA"
-          echo "GITHUB_REF=$GITHUB_REF"
-          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF HEAD^1=$(git rev-parse HEAD^1) HEAD^2=$second"
+          sha_of() { git log -1 --format=%H "$1" 2>/dev/null | head -1; }
+          shape() { echo "$1" | grep -Eq '^[0-9a-f]{40}$' && echo "$1" || echo unavailable; }
+          base='${{ github.event.pull_request.base.sha }}'
+          head='${{ github.event.pull_request.head.sha }}'
+          base=$(shape "${base:-unavailable}")
+          head=$(shape "${head:-unavailable}")
+          first=$(shape "$(sha_of HEAD^1)")
+          second=$(shape "$(sha_of HEAD^2)")
+          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF BASE=$base HEAD=$head PARENT1=$first PARENT2=$second"
+          rc=0
+          if [ -z "$GITHUB_SHA" ] || [ -z "$GITHUB_REF" ]; then
+            echo "::error::cannot report the tree under test: GITHUB_SHA or GITHUB_REF is empty"
+            rc=1
+          fi
+          if [ "$base" != unavailable ] && [ "$first" != unavailable ] && [ "$base" != "$first" ]; then
+            echo "::error::the event base $base is not the first parent $first of the checked-out commit"
+            rc=1
+          fi
+          if [ "$head" != unavailable ] && [ "$second" != unavailable ] && [ "$head" != "$second" ]; then
+            echo "::error::the event head $head is not the second parent $second of the checked-out commit"
+            rc=1
+          fi
+          exit $rc
       - uses: actions/setup-node@v4
         with:
           node-version: 20
