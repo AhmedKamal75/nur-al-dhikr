@@ -202,7 +202,55 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # Two commits, not the default one: the merge commit and its parents, so
+      # `The tree this job is checking out` can read HEAD^1 and HEAD^2 off the
+      # clone instead of echoing their names back (see that step).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # A green that cannot say which tree it covered is the defect this PR exists
+      # to fix, one level up: the run object's base sha reports the live base, and
+      # the checkout log that would print the merge sha needs admin rights. An
+      # annotation is readable without admin - that is how the deleted scratch
+      # branch's four failures were read - so the tree goes there.
+      #
+      # The clone is the truth about which tree was tested, because it is what was
+      # checked out; the event payload describes an event, which is a moment. Main
+      # can advance and the merge ref be recomputed in between, so a disagreement is
+      # printed as a notice naming both values and is never an error: the annotation
+      # already says what was tested, and a diagnostic must not be able to redden a
+      # good build. The payload is the fallback for parents when the clone is
+      # shallow, and says so, rather than presenting an event value as the checkout.
+      #
+      # Parents are read with `git log -1 --format=%H`, whose failure is empty rather
+      # than self-referential. `git rev-parse HEAD^1` is fail-open: given a revision
+      # it cannot resolve it prints the argument back, which is how a shallow clone
+      # once produced the annotation `HEAD^1=HEAD^1` from a green step.
+      - name: The tree this job is checking out
+        run: |
+          sha_of() { git log -1 --format=%H "$1" 2>/dev/null | head -1; }
+          shape() { echo "$1" | grep -Eq '^[0-9a-f]{40}$' && echo "$1" || echo ''; }
+          base=$(shape '${{ github.event.pull_request.base.sha }}')
+          head=$(shape '${{ github.event.pull_request.head.sha }}')
+          first=$(shape "$(sha_of HEAD^1)")
+          second=$(shape "$(sha_of HEAD^2)")
+          if [ -n "$first" ]; then p1=$first; p1src=clone
+          elif [ -n "$base" ]; then p1=$base; p1src='event, not the clone'
+          else p1=unavailable; p1src=none; fi
+          if [ -n "$second" ]; then p2=$second; p2src=clone
+          elif [ -n "$head" ]; then p2=$head; p2src='event, not the clone'
+          else p2=unavailable; p2src=none; fi
+          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF PARENT1=$p1 ($p1src) PARENT2=$p2 ($p2src) EVENT_BASE=${base:-unavailable} EVENT_HEAD=${head:-unavailable}"
+          if [ -n "$base" ] && [ -n "$first" ] && [ "$base" != "$first" ]; then
+            echo "::notice title=tree-under-test::the event names base $base, the clone's first parent is $first; the clone is what was tested"
+          fi
+          if [ -n "$head" ] && [ -n "$second" ] && [ "$head" != "$second" ]; then
+            echo "::notice title=tree-under-test::the event names head $head, the clone's second parent is $second; the clone is what was tested"
+          fi
+          if [ -z "$GITHUB_SHA" ] || [ -z "$GITHUB_REF" ]; then
+            echo "::error::cannot report the tree under test: GITHUB_SHA or GITHUB_REF is empty"
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -221,20 +269,85 @@ jobs:
           cat /tmp/qa-server.log >&2
           exit 1
       - name: Sweep against the committed baseline
+        id: sweep
         run: node scripts/qa-sweep.mjs --all --require-baseline
+      - name: Install ImageMagick for the contact sheets
+        if: always()
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
+      # An apt failure would otherwise surface two steps later as "missing
+      # contact sheet for viewport X", which is red for the wrong reason and
+      # sends the next person to the montage code. The install is this step's
+      # subject, so gate on the install itself.
+      - name: ImageMagick can build a montage
+        if: always()
+        run: |
+          if ! command -v montage >/dev/null 2>&1; then
+            echo "::error::montage is not on PATH after installing imagemagick - no contact sheet can be produced"
+            exit 1
+          fi
+          montage -version
       - name: Contact sheets
         if: always()
         run: |
           mkdir -p /tmp/qa-sheets
+          rc=0
           for vp in desktop phone phone-landscape tablet; do
-            montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
-              -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png || true
+            # One bad viewport must not cost the other three their sheet, so the
+            # loop keeps going. The accumulator is what stops a failed montage
+            # from leaving a green step behind it: the failure is recorded at its
+            # source instead of only being inferred later from a missing file.
+            if ! montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
+                 -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png; then
+              echo "::error::montage failed for viewport '$vp'"
+              rc=1
+            fi
           done
+          # A half-written PNG passes `test -s`, and `identify` passes it too
+          # because it reads the header rather than the pixels. Decoding the whole
+          # image is the only check that says the file is an image: convert exits
+          # non-zero on a corrupt or truncated PNG, and `null:` throws the decoded
+          # pixels away. `convert`, not `magick`, because the runner has
+          # ImageMagick 6.
+          for f in /tmp/qa-sheets/qa-sweep-*.png; do
+            if [ -e "$f" ] && ! convert "$f" null:; then
+              echo "::error::$f does not decode as a complete image"
+              rc=1
+            fi
+          done
+          exit $rc
+      # The montage loop does not stop at a failed viewport, so one bad viewport
+      # cannot cost the other three their sheet, but the step is red at its source
+      # because the loop accumulates the exit code. What must not stay invisible is
+      # a sheet that was never produced at all: without this step the job was green
+      # for four runs while montage did not exist on the runner, and the only
+      # human-eye artifact in the visual gate was never uploaded (docs/BACKLOG.md
+      # B145).
+      - name: Every viewport has a contact sheet
+        if: always() && steps.sweep.outcome == 'success'
+        run: |
+          missing=0
+          for vp in desktop phone phone-landscape tablet; do
+            f="/tmp/qa-sheets/qa-sweep-$vp.png"
+            if [ -s "$f" ]; then
+              echo "contact sheet present: $f ($(stat -c%s "$f") bytes)"
+            else
+              echo "::error::missing contact sheet for viewport '$vp': $f"
+              missing=1
+            fi
+          done
+          echo "--- /tmp/qa-sheets ---"
+          ls -la /tmp/qa-sheets || true
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: qa-sweep-contact-sheets
           path: /tmp/qa-sheets/
+          if-no-files-found: error
           retention-days: 30
 
   qa-baseline:
