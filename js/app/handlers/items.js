@@ -125,6 +125,7 @@ export async function shareAyahCard(surahNum, ayahNum) {
   const {
     ayahCardFilename,
     buildAyahCardPayload,
+    ayahShareFields,
     buildAyahShareData,
     downloadBlob,
     generateAyahCardBlob,
@@ -141,18 +142,23 @@ export async function shareAyahCard(surahNum, ayahNum) {
   });
   if (!payload) return false;
   // (C48) A shared verse carries a way back to it: the reader-facing address in
-  // the same shape the hadith share uses. Null here means there is nothing to
-  // link to, and a share with no way back is what this change exists to stop,
-  // so nothing is shared rather than an empty reference going out.
-  const share = buildAyahShareData(payload, window.location.href);
+  // the same shape the hadith share uses. A null here still means exactly what
+  // it always meant - there is nothing worth sharing, so nothing goes out. A
+  // link that cannot be trusted is not null: it comes back as an empty url and
+  // the share fires without one, so this guard keeps its single meaning.
+  // The count is the loaded surah document's own ayah list, so a link can only
+  // point at a verse that could have been on screen. When the builder refuses
+  // the link it returns url '' and the share still goes out with the text and
+  // the reference, carrying no link rather than doing nothing.
+  const share = buildAyahShareData(payload, window.location.href, surah.ayahs.length);
   if (!share) return false;
-  const title = share.title;
+  const fields = ayahShareFields(share);
   let handled = false;
   try {
     const blob = await generateAyahCardBlob(payload, state);
     const file = new File([blob], ayahCardFilename(payload), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title, text: share.text, url: share.url });
+      await navigator.share({ files: [file], ...fields });
       handled = true;
     } else {
       downloadBlob(blob, ayahCardFilename(payload));
@@ -166,7 +172,7 @@ export async function shareAyahCard(surahNum, ayahNum) {
   if (!handled) {
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: share.text, url: share.url });
+        await navigator.share(fields);
       } catch {
         /* user cancelled */
       }

@@ -2254,7 +2254,7 @@ job: (v5.17.191, C21) audition a reciter before choosing: one fixed short sample
 
 job: Renders a dua / adhkar as a beautiful shareable image on a <canvas> — the feature people expect from a devotional app: send the words themselves, styled like the app, not a bare screenshot.
 
-- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `ayahShareUrl` (function), `buildAyahShareData` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
+- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `ayahShareUrl` (function), `ayahShareFields` (function), `buildAyahShareData` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
 - emits: —
 - handles: —
 - i18n: `content.reviewPending`
@@ -3774,6 +3774,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahCountPhrase`: `js/core/utils.js`
 - `ayahKey`: `js/services/surahPlayback.js`
 - `ayahMistakes`: `js/domain/hifz.js`
+- `ayahShareFields`: `js/services/shareCard.js`
 - `ayahShareUrl`: `js/services/shareCard.js`
 - `ayahTranslit`: `js/domain/wordStudy.js`
 - `backfillTajweedPool`: `js/domain/tajweedPractice.js`
@@ -5344,6 +5345,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahkey`: `js/services/surahPlayback.js`
 - `ayahmistakes`: `js/domain/hifz.js`
 - `ayahs`: `js/domain/tajweedLessons.js`, `js/services/mushaf.js`, `js/views/palette.js`
+- `ayahsharefields`: `js/services/shareCard.js`
 - `ayahshareurl`: `js/services/shareCard.js`
 - `ayahtranslit`: `js/domain/wordStudy.js`
 - `ayat`: `js/app/handlers/journal.js`, `js/views/mutashabihat.js`

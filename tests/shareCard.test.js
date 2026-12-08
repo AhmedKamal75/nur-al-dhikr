@@ -3,7 +3,13 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wrapText, tint, ayahShareUrl, buildAyahShareData } from '../js/services/shareCard.js';
+import {
+  wrapText,
+  tint,
+  ayahShareUrl,
+  ayahShareFields,
+  buildAyahShareData,
+} from '../js/services/shareCard.js';
 
 /** Fake measurer: every character is 10px wide. */
 const charMeasure = (s) => s.length * 10;
@@ -112,12 +118,12 @@ test('ayahCardFilename: deterministic and injection-proof', () => {
 
 test('ayahShareUrl: the hash names the surah and the ayah', () => {
   assert.equal(
-    ayahShareUrl(2, 255, 'https://reader.test/app/'),
+    ayahShareUrl(2, 255, 'https://reader.test/app/', 286),
     'https://reader.test/app/#/quran/2?ay=255'
   );
   // A hash already in the address is replaced, never appended to.
   assert.equal(
-    ayahShareUrl(36, 12, 'https://reader.test/app/#/quran/1?ay=7'),
+    ayahShareUrl(36, 12, 'https://reader.test/app/#/quran/1?ay=7', 83),
     'https://reader.test/app/#/quran/36?ay=12'
   );
 });
@@ -133,9 +139,9 @@ test('ayahShareUrl: nothing that is not a verse gets an address', () => {
     [2, 'y'],
     [null, null],
   ]) {
-    assert.equal(ayahShareUrl(s, a, href), '', `${s}:${a} must not produce a link`);
+    assert.equal(ayahShareUrl(s, a, href, 286), '', `${s}:${a} must not produce a link`);
   }
-  assert.equal(ayahShareUrl(2, 255, 'not a url'), '', 'an unparseable base yields no link');
+  assert.equal(ayahShareUrl(2, 255, 'not a url', 286), '', 'an unparseable base yields no link');
 });
 
 test('buildAyahShareData: carries the link in the payload and as the clipboard last line', () => {
@@ -147,7 +153,7 @@ test('buildAyahShareData: carries the link in the payload and as the clipboard l
     arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
     translation: 'Allah - there is no deity except Him.',
   };
-  const data = buildAyahShareData(payload, 'https://reader.test/app/');
+  const data = buildAyahShareData(payload, 'https://reader.test/app/', 286);
   assert.equal(data.title, 'Al-Baqarah 2:255');
   assert.equal(data.text, payload.translation);
   assert.equal(data.url, 'https://reader.test/app/#/quran/2?ay=255');
@@ -156,15 +162,92 @@ test('buildAyahShareData: carries the link in the payload and as the clipboard l
   assert.match(lines.at(-2), /— Al-Baqarah 2:255$/, 'and the verse is named above it');
 });
 
-test('buildAyahShareData: no payload and no valid verse mean no share data at all', () => {
+test('buildAyahShareData: no payload means no share data at all', () => {
   // The silent-empty-string case: a share built from a missing payload would
   // carry `#/quran/undefined?ay=undefined`, which looks like a link and is not.
   assert.equal(buildAyahShareData(null, 'https://reader.test/app/'), null);
-  assert.equal(
-    buildAyahShareData(
-      { surahNumber: 0, ayahNumber: 0, ref: '', arabic: '', translation: '' },
-      'https://reader.test/app/'
-    ),
-    null
+});
+
+test('buildAyahShareData: a payload with no verse in it keeps the share, drops the link', () => {
+  // Not null: the share still has text and a reference to send. What it must
+  // never carry is an address built from numbers that are not a verse.
+  const data = buildAyahShareData(
+    { surahNumber: 0, ayahNumber: 0, surahName: '', ref: '0:0', arabic: 'x', translation: 'y' },
+    'https://reader.test/app/'
   );
+  assert.equal(data.url, '');
+  assert.ok(!data.clipboardText.includes('http'));
+});
+
+test('ayahShareUrl: a verse past the surah document it came from gets no address', () => {
+  const href = 'https://reader.test/app/';
+  // Al-Fatiha has seven ayahs in its own document; 1:255 is a valid ayah
+  // number for some surah, which is exactly why the global range is not enough.
+  assert.equal(ayahShareUrl(1, 255, href, 7), '');
+  assert.equal(ayahShareUrl(2, 255, href, 286), 'https://reader.test/app/#/quran/2?ay=255');
+  assert.equal(
+    ayahShareUrl(2, 5, href, 5),
+    'https://reader.test/app/#/quran/2?ay=5',
+    'the last ayah counts'
+  );
+});
+
+test('buildAyahShareData: a refused link degrades the share, it does not empty it', () => {
+  const payload = {
+    surahNumber: 1,
+    ayahNumber: 255,
+    surahName: 'Al-Fatiha',
+    ref: '1:255',
+    arabic: 'بِسْمِ اللَّهِ',
+    translation: 'In the name of Allah.',
+  };
+  const data = buildAyahShareData(payload, 'https://reader.test/app/', 7);
+  assert.equal(data.url, '', 'no link for a verse the document does not contain');
+  assert.equal(data.title, 'Al-Fatiha 1:255', 'the verse is still named');
+  assert.equal(data.text, payload.translation, 'and the text still goes');
+  assert.ok(!data.clipboardText.includes('http'), 'and the copied form carries no link');
+  assert.match(data.clipboardText, /— Al-Fatiha 1:255$/, 'it ends at the reference instead');
+});
+
+test('ayahShareFields: what goes to navigator.share carries a url only when there is one', () => {
+  const linked = ayahShareFields({
+    title: 'Al-Baqarah 2:255',
+    text: 'Allah',
+    url: 'https://reader.test/app/#/quran/2?ay=255',
+  });
+  assert.deepEqual(linked, {
+    title: 'Al-Baqarah 2:255',
+    text: 'Allah',
+    url: 'https://reader.test/app/#/quran/2?ay=255',
+  });
+
+  // The caller-level shape: a share whose link was refused still fires with
+  // the text and the reference, and carries no url key at all - not a url of
+  // '' and not a dead button.
+  const refused = ayahShareFields({
+    title: 'Al-Fatiha 1:255',
+    text: 'In the name of Allah.',
+    url: '',
+  });
+  assert.deepEqual(refused, { title: 'Al-Fatiha 1:255', text: 'In the name of Allah.' });
+  assert.equal('url' in refused, false, 'no empty url is sent');
+});
+
+test('the count fails closed: no count, or a count that is not a positive integer, means no link', () => {
+  const href = 'https://reader.test/app/';
+  const payload = {
+    surahNumber: 2,
+    ayahNumber: 255,
+    surahName: 'Al-Baqarah',
+    ref: '2:255',
+    arabic: 'x',
+    translation: 'y',
+  };
+  // Number(undefined) is NaN and every comparison against NaN is false, so the
+  // permissive shape is what you get if you are not careful. It is not allowed.
+  assert.equal(ayahShareUrl(2, 255, href), '', 'no count');
+  assert.equal(buildAyahShareData(payload, href).url, '', 'no count, no link');
+  for (const bad of [0, -7, 'many', null, NaN, 2.5]) {
+    assert.equal(ayahShareUrl(2, 255, href, bad), '', `count ${String(bad)} must not link`);
+  }
 });

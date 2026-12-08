@@ -9,11 +9,17 @@ import { test, expect } from '@playwright/test';
  * is in the payload on every path that leaves the device, and that nothing is
  * shared when there is no verse to link to.
  *
- * The three surfaces that share a verse - the reader row (quran.js), the word
- * study popup and the ayah study view (tafsirPanel.js, ayahStudy.js) - all
- * render the same `data-action="ayah-share"` with the same dataset, so they
- * reach the same handler and the same payload builder. The reader row is the
- * one driven here; the other two cannot diverge without changing the action.
+ * The three surfaces that share a verse - the reader row, the word study popup
+ * and the ayah study view - all render the same `data-action="ayah-share"` with
+ * the same dataset, so they reach the same handler and the same payload builder.
+ * The reader row is the one driven here; the other two cannot diverge without
+ * changing the action.
+ *
+ * This spec protects two things, not one. The first is that the link is in the
+ * payload on every path that leaves the device. The second is that the handler
+ * still passes the surah document's ayah count to the builder: that count fails
+ * closed, so a caller that forgot it would send no link at all and the first
+ * assertion would fail here rather than in a reader's hands.
  */
 
 const VERSE_HASH = '#/quran/2?ay=5';
