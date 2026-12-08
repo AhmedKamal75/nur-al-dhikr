@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 276 — data files: 30 — tests: 348
-- exhaustive dump: `docs/agent-map-full.md` (654 entries)
+- js modules: 276 — data files: 30 — tests: 349
+- exhaustive dump: `docs/agent-map-full.md` (655 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -82,10 +82,10 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
-- `data-action` values emitted anywhere: **399** — every one resolves to a handler (see the Allowlist section of the dump).
+- `data-action` values emitted anywhere: **400** — every one resolves to a handler (see the Allowlist section of the dump).
 - files that handle at least one click/change/form action: **20** of 276.
-- exported symbols: **1773**.
-- i18n keys touched by js/: **1666** of the two dictionaries.
+- exported symbols: **1774**.
+- i18n keys touched by js/: **1671** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
 

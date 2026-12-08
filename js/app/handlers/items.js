@@ -409,6 +409,43 @@ export const clickHandlers = {
     await shareAyahCard(ds.surah, ds.ayah);
   },
 
+  // (C51) Copy the verse's own address, in the shape the share already uses
+  // (ayahShareUrl: #/quran/<surah>?ay=<ayah>, checked against the loaded surah
+  // document's ayah count, so it fails closed). The toast is raised only after
+  // the clipboard write resolved. A rejected write opens a dialog with the link
+  // in a read-only field and no claim that anything was copied. No link, no
+  // dialog: an unbuildable address is reported as a failed copy.
+  'ayah-copy-link': async (ds) => {
+    const state = store.getState();
+    const lang = state.settings.language;
+    const sn = Math.floor(Number(ds.surah));
+    const ay = Math.floor(Number(ds.ayah));
+    const surah =
+      sn >= 1 && sn <= 114 && Object.hasOwn(state.quran.surahs, String(sn))
+        ? state.quran.surahs[String(sn)]
+        : null;
+    const { ayahShareUrl } = await import('../../services/shareCard.js');
+    const url =
+      surah && Array.isArray(surah.ayahs)
+        ? ayahShareUrl(sn, ay, window.location.href, surah.ayahs.length)
+        : '';
+    if (!url) {
+      showToast(t('card.copyFailed', lang));
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const { buildAyahLinkDialog } = await import('../../views/ayahStudy.js');
+      openModal(buildAyahLinkDialog(lang, url), {
+        labelledBy: 'modal-title-ayah-link',
+        focusSelector: '[data-ayah-link-field]',
+      });
+      return;
+    }
+    showToast(t('quran.linkCopied', lang));
+  },
+
   // ---- Ahadeeth (v3.9) ----
   'hadith-copy': async (ds) => {
     const st = store.getState();

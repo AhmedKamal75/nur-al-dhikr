@@ -1,3 +1,9 @@
+## v5.17.250 - Copy a verse's link from Study Mode
+
+- Every verse's action row in Study Mode now has a Copy link button beside Share as image. It copies the verse's own address, the same one a shared verse carries, and says Link copied once the copy has gone through. If your browser refuses to copy, a small window shows the link in a field you can select and copy yourself, and does not say it was copied. The plain Copy button still copies the verse text as before.
+  Arabic: صار في صف أزرار كل آية في وضع الدراسة زر «نسخ الرابط» بجانب «مشاركة كصورة». ينسخ عنوان الآية نفسه، وهو العنوان الذي تحمله الآية المشاركة، ويقول «تم نسخ الرابط» بعد أن يتم النسخ فعلًا. وإن منع المتصفح النسخ ظهرت نافذة صغيرة فيها الرابط في خانة يمكنك تحديدها ونسخها بنفسك، ولا تقول إنه نُسخ. وزر «نسخ» العادي ما زال ينسخ نص الآية كما كان.
+  Date: 2026-12-08
+
 ## v5.17.249 - The resume panel names what it shows
 
 - The continue-reading card now names the surah you are in instead of printing its number, in the language you read in, and the tajweed lesson and rule rows name the lesson and the rule instead of the ids they store. While the Qur'an's own index has not loaded, or for an entry this build does not know, the number or id still shows, so a row keeps its destination.

@@ -112,6 +112,28 @@ export function buildStudyHadithSection(state, surahNumber, ayahNumber, arabicTe
 }
 
 /**
+ * (C51) The dialog shown when the clipboard refuses a "Copy link". It carries the
+ * verse address in a read-only field the reader can select by hand, and it says
+ * so plainly: nothing here claims the link was copied, because it was not.
+ * `url` is a link the handler already built and checked (ayahShareUrl); an
+ * empty one yields no dialog at all, never a field with nothing in it.
+ */
+export function buildAyahLinkDialog(lang, url) {
+  if (!url) return '';
+  return `
+  <div class="view-sheet ayah-link-dialog">
+    <h2 id="modal-title-ayah-link">${t('quran.linkDialogTitle', lang)}</h2>
+    <p class="view-sheet__intro">${t('quran.linkDialogBody', lang)}</p>
+    <label class="field">${t('quran.linkFieldLabel', lang)}
+      <input class="input" type="text" readonly dir="ltr" data-ayah-link-field value="${escapeHTML(url)}" />
+    </label>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" data-action="modal-close">${t('common.close', lang)}</button>
+    </div>
+  </div>`;
+}
+
+/**
  * Per-ayah detail modal: Arabic (already on hand from the page data),
  * translation (from the classic reader's already-loaded surah data, if
  * available), play/copy actions. `surahDoc` is `state.quran.surahs[surah]`
@@ -208,6 +230,9 @@ export function buildMushafAyahDetail(
       </button>
       <button type="button" class="btn btn--secondary btn--sm" data-action="ayah-share" data-surah="${surahNumber}" data-ayah="${ayahNumber}">
         ${icon('share', { size: 16 })} ${t('quran.shareAyah', lang)}
+      </button>
+      <button type="button" class="btn btn--secondary btn--sm" data-action="ayah-copy-link" data-surah="${surahNumber}" data-ayah="${ayahNumber}">
+        ${icon('copy', { size: 16 })} ${t('quran.copyLink', lang)}
       </button>
       <button type="button" class="btn btn--secondary btn--sm" data-action="mushaf-open-in-study" data-surah="${surahNumber}" data-ayah="${ayahNumber}">
         ${icon('list', { size: 16 })} ${t('mushaf.openInStudy', lang)}

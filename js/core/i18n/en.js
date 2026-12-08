@@ -92,6 +92,12 @@ export const en = {
   'quran.surah': 'Surah',
   'quran.prevSurah': 'Previous Surah',
   'quran.shareAyah': 'Share as image',
+  'quran.copyLink': 'Copy link',
+  'quran.linkCopied': 'Link copied',
+  'quran.linkDialogTitle': 'Copy this link',
+  'quran.linkDialogBody':
+    'Your browser did not let the app copy it. Select the link below and copy it yourself.',
+  'quran.linkFieldLabel': 'Link to this verse',
   'quran.nextSurah': 'Next Surah',
   'quran.notFound': 'Surah not found.',
   'quran.backToList': 'All Surahs',
