@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.248",
+      "title": "A row that names the verse you are on lands on it",
+      "date": "2026-12-08",
+      "en": "Tapping a row that points at the verse already open now lands on that verse instead of throwing you to the top of the surah - the Memorize link in the study tray is one. …",
+      "ar": "الضغط على صفّ يشير إلى الآية المفتوحة نفسها يهبط الآن على تلك الآية بدل أن يرميك إلى أول السورة، ومنه رابط «الحفظ» في لوحة الدراسة. أما الضغط على عنصر تنقّل لا يسمّي آية فيعيدك إلى أعلى الصفحة كما كان."
+    },
+    {
       "version": "5.17.247",
       "title": "A shared verse carries a link back to it",
       "date": "2026-12-08",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. …",
       "ar": "صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل."
-    },
-    {
-      "version": "5.17.243",
-      "title": "The loading screen names the verse you tapped",
-      "date": "2026-12-07",
-      "en": "A verse link now says which verse it is opening while the chapter loads: one line above the skeleton naming the surah and the verse, or the plain 2:255 form when the chapter list has not loaded yet. …",
-      "ar": "صار رابط الآية يقول أي آية يفتح أثناء تحميل السورة: سطر واحد فوق الهيكل يسمّي السورة ورقم الآية، أو الصيغة 2:255 عندما لم تُحمَّل قائمة السور بعد. ويختفي في اللحظة التي يصل فيها النص، فلا يظهر عنوان ثانٍ أبدًا."
     }
   ]
 }
