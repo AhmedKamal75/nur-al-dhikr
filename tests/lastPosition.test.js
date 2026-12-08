@@ -221,7 +221,12 @@ describe('resume cards on home: words+numbers, never pressure', () => {
     ]) {
       assert.ok(html.includes(en[key]), `label ${key}`);
     }
-    for (const num of ['77', 'morning', 'bukhari', '7', 'madd-natural', 'ghunnah']) {
+    // (v5.17.249, CR-82) the two tajweed rows no longer print their stored
+    // ids: the lesson row names the session and the rule row names the rule,
+    // with the id kept only as the unknown-id fallback. The ids moved out of
+    // this list and the names moved in; tests/home-resume-names.test.js owns
+    // the resolution and the fallback.
+    for (const num of ['77', 'morning', 'bukhari', '7', 'Natural madd', 'Ghunnah']) {
       assert.ok(html.includes(num), `position ${num}`);
     }
     for (const word of BANNED) assert.ok(!html.toLowerCase().includes(word), `banned: ${word}`);

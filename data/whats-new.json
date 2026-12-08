@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.249",
+      "title": "The resume panel names what it shows",
+      "date": "2026-12-08",
+      "en": "The continue-reading card now names the surah you are in instead of printing its number, in the language you read in, and the tajweed lesson and rule rows name the lesson and the rule instead of the ids they store. …",
+      "ar": "صارت بطاقة متابعة القراءة تسمّي السورة التي أنت فيها بدل أن تطبع رقمها، باللغة التي تقرأ بها، ويسمّي صفّا الدرس والحكم في التجويد الدرس والحكم بدل المعرّفات التي يخزّنانها. وما دام فهرس القرآن لم يُحمَّل، أو لمدخل لا يعرفه هذا الإصدار، يبقى الرقم أو المعرّف ظاهرًا، فلا يفقد الصفّ وجهته."
+    },
+    {
       "version": "5.17.248",
       "title": "A row that names the verse you are on lands on it",
       "date": "2026-12-08",
@@ -28,13 +35,6 @@
       "date": "2026-12-07",
       "en": "Typing a verse reference into the search box now offers that verse as the first row: 2:255, 2.255, 2 255, or 'surah 2 ayah 255', in Western or Arabic-Indic digits, and picking it opens the verse. …",
       "ar": "صار كتابة مرجع آية في صندوق البحث تعرض تلك الآية في الصف الأول: 2:255 أو 2.255 أو 2 255 أو «surah 2 ayah 255»، بالأرقام الغربية أو الهندية، واختيارها يفتح الآية. ويسمّي الصف السورة باللغة التي تقرأ بها، واختيار المرجع نفسه مرة ثانية يهبط على الآية من جديد بدل ألا يفعل شيئًا."
-    },
-    {
-      "version": "5.17.244",
-      "title": "A verse link lands on the verse",
-      "date": "2026-12-07",
-      "en": "Opening a verse from the search palette now lands on that verse. The link used to scroll once, at a moment when the page could still refuse to move, and never tried again: the reader arrived at the top of the surah. …",
-      "ar": "صار فتح آية من لوحة البحث يهبط على الآية نفسها. كان الرابط يمرّر الصفحة مرة واحدة في لحظة قد ترفض فيها الصفحة الحركة، ثم لا يعيد المحاولة، فيصل القارئ إلى أول السورة. صار الآن يواصل المحاولة حتى تظهر الآية على الشاشة فعلًا، ويتوقف في اللحظة التي تظهر فيها، ولا يعيدك إليها إن كنت قد مرّرت بعيدًا بنفسك. وإن لم تظهر الآية أصلًا فسكت عن المحاولة بهدوء كما كان من قبل."
     }
   ]
 }

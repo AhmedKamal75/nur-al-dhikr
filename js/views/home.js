@@ -112,6 +112,8 @@ import {
 import { isDismissed } from '../domain/completedCards.js';
 import { readLastPositions, readListeningPosition } from '../domain/lastPosition.js';
 import { keyToDate } from '../domain/review.js';
+import { findSession } from '../domain/tajweedCourse.js';
+import { tajweedRule } from '../domain/tajweed.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
 
 /**
@@ -209,6 +211,20 @@ export function resumePanelHTML(state, opts = {}) {
   const lang = state.settings.language;
   const slots = readLastPositions(state);
 
+  // (C50, v5.17.249) The card names the surah, resolved the way the listening
+  // row below resolves its own: the reader's language, from the loaded meta
+  // list. The number stays as the honest fallback while that list is in flight,
+  // and the name is never printed beside it.
+  const quranMeta = slots.quran
+    ? state.quran?.meta?.surahs?.find((s) => String(s.number) === slots.quran.surah)
+    : null;
+  const quranSurahName = quranMeta
+    ? pickLocale(
+        { en: quranMeta.nameTransliteration || quranMeta.nameEn, ar: quranMeta.nameAr },
+        lang
+      )
+    : '';
+
   // The legacy one-shot return-to-recitation, verbatim: shows only while
   // a valid bookmark exists AND this session hasn't resumed it yet.
   const quranCard =
@@ -218,7 +234,11 @@ export function resumePanelHTML(state, opts = {}) {
       <span class="panel--quran-continue__icon">${icon('quran', { size: 22 })}</span>
       <span class="panel--quran-continue__text">
         <span class="panel--quran-continue__label">${t('quran.continueReading', lang)}</span>
-        <span class="panel--quran-continue__sub">${t('quran.surah', lang)} ${escapeHTML(slots.quran.surah)}</span>
+        <span class="panel--quran-continue__sub" dir="auto">${
+          quranSurahName
+            ? escapeHTML(quranSurahName)
+            : `${t('quran.surah', lang)} ${escapeHTML(slots.quran.surah)}`
+        }</span>
       </span>
       ${goIcon(lang, 18)}
     </a>`
@@ -323,24 +343,37 @@ export function resumePanelHTML(state, opts = {}) {
     );
   }
   if (slots.tajweedLesson) {
+    // (CR-82, v5.17.249) The row names the lesson it resumes, resolved from
+    // the course's own sessions. A session id this build does not know keeps
+    // the id as its value rather than inventing a name for it.
+    const session = findSession(slots.tajweedLesson.sessionId);
+    const lessonName = session ? pickLocale(session.title, lang) : '';
     rows.push(
       row({
         view: VIEWS.TAJWEED_COURSE,
         params: {},
         iconName: 'star',
         name: escapeHTML(t('home.resume.tajweed', lang)),
-        value: escapeHTML(`${t('home.resume.lesson', lang)} · ${slots.tajweedLesson.sessionId}`),
+        value: escapeHTML(
+          `${t('home.resume.lesson', lang)} · ${lessonName || slots.tajweedLesson.sessionId}`
+        ),
       })
     );
   }
   if (slots.tajweedRule) {
+    // (CR-82, v5.17.249) Same resolution one row down, from the rule registry
+    // that already carries both languages. Unknown ids fall back to the id.
+    const rule = tajweedRule(slots.tajweedRule.ruleId);
+    const ruleName = rule ? pickLocale(rule.name, lang) : '';
     rows.push(
       row({
         view: VIEWS.TAJWEED_COURSE,
         params: {},
         iconName: 'star',
         name: escapeHTML(t('home.resume.tajweed', lang)),
-        value: escapeHTML(`${t('home.resume.rule', lang)} · ${slots.tajweedRule.ruleId}`),
+        value: escapeHTML(
+          `${t('home.resume.rule', lang)} · ${ruleName || slots.tajweedRule.ruleId}`
+        ),
       })
     );
   }

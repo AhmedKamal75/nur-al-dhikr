@@ -1,3 +1,9 @@
+## v5.17.249 - The resume panel names what it shows
+
+- The continue-reading card now names the surah you are in instead of printing its number, in the language you read in, and the tajweed lesson and rule rows name the lesson and the rule instead of the ids they store. While the Qur'an's own index has not loaded, or for an entry this build does not know, the number or id still shows, so a row keeps its destination.
+  Arabic: صارت بطاقة متابعة القراءة تسمّي السورة التي أنت فيها بدل أن تطبع رقمها، باللغة التي تقرأ بها، ويسمّي صفّا الدرس والحكم في التجويد الدرس والحكم بدل المعرّفات التي يخزّنانها. وما دام فهرس القرآن لم يُحمَّل، أو لمدخل لا يعرفه هذا الإصدار، يبقى الرقم أو المعرّف ظاهرًا، فلا يفقد الصفّ وجهته.
+  Date: 2026-12-08
+
 ## v5.17.248 - A row that names the verse you are on lands on it
 
 - Tapping a row that points at the verse already open now lands on that verse instead of throwing you to the top of the surah - the Memorize link in the study tray is one. A navigation tap that names no verse still returns you to the top of the page, as before.

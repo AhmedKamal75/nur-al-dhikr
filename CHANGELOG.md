@@ -1,3 +1,7 @@
+# v5.17.249 - The resume panel names what it shows
+
+- The continue-reading card now names the surah you are in instead of printing its number, in the language you read in, and the tajweed lesson and rule rows name the lesson and the rule instead of the ids they store. While the Qur'an's own index has not loaded, or for an entry this build does not know, the number or id still shows, so a row keeps its destination.
+
 # v5.17.248 - A row that names the verse you are on lands on it
 
 - Tapping a row that points at the verse already open now lands on that verse instead of throwing you to the top of the surah - the Memorize link in the study tray is one. A navigation tap that names no verse still returns you to the top of the page, as before.
