@@ -214,44 +214,43 @@ jobs:
       # annotation is readable without admin - that is how the deleted scratch
       # branch's four failures were read - so the tree goes there.
       #
-      # Two sources, because one of them already lied. `git rev-parse HEAD^1` is
-      # fail-open: given a revision it cannot resolve it prints the argument back,
-      # so a shallow clone produced the annotation `HEAD^1=HEAD^1` from a green
-      # step. Parents are therefore read with `git log -1 --format=%H`, whose
-      # failure is empty rather than self-referential, checked against the 40-hex
-      # shape, and cross-checked against the event payload, which needs no history
-      # at all: on a pull_request run `base` and `head` are exactly the merge ref's
-      # two parents. Two sources that disagree is a failure, not a tie to break.
+      # The clone is the truth about which tree was tested, because it is what was
+      # checked out; the event payload describes an event, which is a moment. Main
+      # can advance and the merge ref be recomputed in between, so a disagreement is
+      # printed as a notice naming both values and is never an error: the annotation
+      # already says what was tested, and a diagnostic must not be able to redden a
+      # good build. The payload is the fallback for parents when the clone is
+      # shallow, and says so, rather than presenting an event value as the checkout.
       #
-      # It fails closed on the commit, which is always available, and reports the
-      # parents as unavailable rather than failing when they are not there: a push
-      # to main has no pull_request payload and may have no second parent, and main
-      # going red over a diagnostic would be worse than the diagnostic.
+      # Parents are read with `git log -1 --format=%H`, whose failure is empty rather
+      # than self-referential. `git rev-parse HEAD^1` is fail-open: given a revision
+      # it cannot resolve it prints the argument back, which is how a shallow clone
+      # once produced the annotation `HEAD^1=HEAD^1` from a green step.
       - name: The tree this job is checking out
         run: |
           sha_of() { git log -1 --format=%H "$1" 2>/dev/null | head -1; }
-          shape() { echo "$1" | grep -Eq '^[0-9a-f]{40}$' && echo "$1" || echo unavailable; }
-          base='${{ github.event.pull_request.base.sha }}'
-          head='${{ github.event.pull_request.head.sha }}'
-          base=$(shape "${base:-unavailable}")
-          head=$(shape "${head:-unavailable}")
+          shape() { echo "$1" | grep -Eq '^[0-9a-f]{40}$' && echo "$1" || echo ''; }
+          base=$(shape '${{ github.event.pull_request.base.sha }}')
+          head=$(shape '${{ github.event.pull_request.head.sha }}')
           first=$(shape "$(sha_of HEAD^1)")
           second=$(shape "$(sha_of HEAD^2)")
-          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF BASE=$base HEAD=$head PARENT1=$first PARENT2=$second"
-          rc=0
+          if [ -n "$first" ]; then p1=$first; p1src=clone
+          elif [ -n "$base" ]; then p1=$base; p1src='event, not the clone'
+          else p1=unavailable; p1src=none; fi
+          if [ -n "$second" ]; then p2=$second; p2src=clone
+          elif [ -n "$head" ]; then p2=$head; p2src='event, not the clone'
+          else p2=unavailable; p2src=none; fi
+          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF PARENT1=$p1 ($p1src) PARENT2=$p2 ($p2src) EVENT_BASE=${base:-unavailable} EVENT_HEAD=${head:-unavailable}"
+          if [ -n "$base" ] && [ -n "$first" ] && [ "$base" != "$first" ]; then
+            echo "::notice title=tree-under-test::the event names base $base, the clone's first parent is $first; the clone is what was tested"
+          fi
+          if [ -n "$head" ] && [ -n "$second" ] && [ "$head" != "$second" ]; then
+            echo "::notice title=tree-under-test::the event names head $head, the clone's second parent is $second; the clone is what was tested"
+          fi
           if [ -z "$GITHUB_SHA" ] || [ -z "$GITHUB_REF" ]; then
             echo "::error::cannot report the tree under test: GITHUB_SHA or GITHUB_REF is empty"
-            rc=1
+            exit 1
           fi
-          if [ "$base" != unavailable ] && [ "$first" != unavailable ] && [ "$base" != "$first" ]; then
-            echo "::error::the event base $base is not the first parent $first of the checked-out commit"
-            rc=1
-          fi
-          if [ "$head" != unavailable ] && [ "$second" != unavailable ] && [ "$head" != "$second" ]; then
-            echo "::error::the event head $head is not the second parent $second of the checked-out commit"
-            rc=1
-          fi
-          exit $rc
       - uses: actions/setup-node@v4
         with:
           node-version: 20
