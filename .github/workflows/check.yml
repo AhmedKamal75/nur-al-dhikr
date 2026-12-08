@@ -203,6 +203,23 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      # A green that cannot say which tree it covered is the defect this PR exists
+      # to fix, one level up: the run object's base sha reports the live base, and
+      # the checkout log that would print the merge sha needs admin rights. An
+      # annotation is readable without admin - that is how the deleted scratch
+      # branch's four failures were read - so the tree goes there. On a
+      # pull_request run the checkout is the merge commit, so HEAD^1 is the base and
+      # HEAD^2 the head; on a push the parents are whatever the pushed commit has,
+      # which is why the event name is in the line. HEAD^2 can be absent, so it is
+      # computed defensively: a diagnostic must not redden main's build, and it must
+      # still fail loudly when it cannot report the tree rather than being wrapped in
+      # `|| true`.
+      - name: The tree this job is checking out
+        run: |
+          second=$(git rev-parse HEAD^2 2>/dev/null || echo none)
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF HEAD^1=$(git rev-parse HEAD^1) HEAD^2=$second"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -244,15 +261,38 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/qa-sheets
+          rc=0
           for vp in desktop phone phone-landscape tablet; do
-            montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
-              -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png || true
+            # One bad viewport must not cost the other three their sheet, so the
+            # loop keeps going. The accumulator is what stops a failed montage
+            # from leaving a green step behind it: the failure is recorded at its
+            # source instead of only being inferred later from a missing file.
+            if ! montage -label '%t' /tmp/qa-sweep/$vp/*.png -tile 4x -geometry 320x320+6+6 \
+                 -background '#141414' -fill white -pointsize 13 /tmp/qa-sheets/qa-sweep-$vp.png; then
+              echo "::error::montage failed for viewport '$vp'"
+              rc=1
+            fi
           done
-      # The montage calls stay non-fatal so one bad viewport cannot cost the other
-      # three their sheet. What must not stay invisible is a sheet that was never
-      # produced at all: without this step the job was green for four runs while
-      # montage did not exist on the runner, and the only human-eye artifact in the
-      # visual gate was never uploaded (docs/BACKLOG.md B145).
+          # A half-written PNG passes `test -s`, and `identify` passes it too
+          # because it reads the header rather than the pixels. Decoding the whole
+          # image is the only check that says the file is an image: convert exits
+          # non-zero on a corrupt or truncated PNG, and `null:` throws the decoded
+          # pixels away. `convert`, not `magick`, because the runner has
+          # ImageMagick 6.
+          for f in /tmp/qa-sheets/qa-sweep-*.png; do
+            if [ -e "$f" ] && ! convert "$f" null:; then
+              echo "::error::$f does not decode as a complete image"
+              rc=1
+            fi
+          done
+          exit $rc
+      # The montage loop does not stop at a failed viewport, so one bad viewport
+      # cannot cost the other three their sheet, but the step is red at its source
+      # because the loop accumulates the exit code. What must not stay invisible is
+      # a sheet that was never produced at all: without this step the job was green
+      # for four runs while montage did not exist on the runner, and the only
+      # human-eye artifact in the visual gate was never uploaded (docs/BACKLOG.md
+      # B145).
       - name: Every viewport has a contact sheet
         if: always() && steps.sweep.outcome == 'success'
         run: |
