@@ -1,6 +1,6 @@
 ## v5.17.256 - A saved verse card keeps its link
 
-- Saving a verse card now copies the link to the clipboard, so a saved image keeps a way back to the verse.
+- Saving a verse card now copies the link to the clipboard, so a saved image can take you to the verse.
   Arabic: حفظ بطاقة آية ينسخ الآن الرابط إلى الحافظة، فيبقى للصورة المحفوظة طريق للعودة إلى الآية.
   Date: 2026-12-09
 
