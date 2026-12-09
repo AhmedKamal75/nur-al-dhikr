@@ -35,6 +35,8 @@ import { formatBytes } from '../services/audioStore.js';
 import { skeletonReciterRows } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
 import { VIEWS } from '../core/config.js';
+import { buildHash } from '../core/router.js';
+import { readListeningList } from '../domain/lastPosition.js';
 
 function surahName(state, n) {
   const meta = state.quran.meta;
@@ -64,6 +66,44 @@ export function resumeBannerHTML(state, selected, lang) {
           </button>
         </div>
       </div>`;
+}
+
+/** (v5.17.252, C42) how many recent places the audio view lists. */
+const AUDIO_RECENT_MAX = 5;
+
+/**
+ * (v5.17.252, C42) Recently listened: the bounded list of places the reader
+ * stopped at, newest first, each carrying its own saved second. The tap runs
+ * the same surah-play action the Home row uses, so it resumes that surah at
+ * that ayah and second; nothing here starts audio on its own. One reader
+ * (readListeningList) feeds this and the Home head row, so the two surfaces
+ * cannot disagree about what is recent.
+ */
+function recentlyListHTML(state, lang) {
+  const list = readListeningList(state);
+  if (!list.length) return '';
+  const rows = list
+    .slice(0, AUDIO_RECENT_MAX)
+    .map((rec) => {
+      const meta = state.quran?.meta?.surahs?.find((x) => Number(x.number) === rec.surah);
+      const name = meta
+        ? pickLocale({ en: meta.nameTransliteration || meta.nameEn, ar: meta.nameAr }, lang)
+        : `${t('quran.surah', lang)} ${rec.surah}`;
+      const pos = rec.positionSec > 0 ? ` data-position="${rec.positionSec}"` : '';
+      return `
+      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(rec.surah) })}" data-action="surah-play" data-surah="${rec.surah}" data-from="${rec.ayah}"${pos}>
+        <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
+        <span class="worship-row__name">${escapeHTML(name)}</span>
+        <span class="worship-row__value" dir="auto">${escapeHTML(t('audio.recentlyValue', lang, { n: rec.ayah }))}</span>
+        <span class="worship-row__go" aria-hidden="true">${icon('chevronRight', { size: 13 })}</span>
+      </a>`;
+    })
+    .join('');
+  return `
+    <section class="panel panel--recent" aria-labelledby="recent-list-title">
+      <h2 class="panel__title" id="recent-list-title">${escapeHTML(t('audio.recentlyListened', lang))}</h2>
+      <div class="recent-list">${rows}</div>
+    </section>`;
 }
 
 export function renderAudio(state) {
@@ -288,6 +328,7 @@ export function renderAudio(state) {
           ? skeletonReciterRows(lang, 6)
           : ''
     }
+    ${q ? '' : recentlyListHTML(state, lang)}
     ${q ? '' : verseSection}
     ${q ? '' : buildPlaybackDefaults(state, lang)}
     ${pinnedRow ? `<div class="reciter-list reciter-list--selected">${pinnedRow}</div>` : ''}
