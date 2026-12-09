@@ -122,7 +122,7 @@ test.describe('an azkar share carries a link back to the item', () => {
     expect(copied, 'the link, on its own').toMatch(/^https?:\/\/.+#\/focus\/morning\/adh-mor-001$/);
     const toasts = await page.evaluate(() => window.__toasts);
     expect(toasts.join(' | '), 'the toast claims the link was copied').toContain(
-      'Image saved to your downloads, and the link to this item copied.'
+      'Image saved to your downloads, and the link copied.'
     );
     expect(downloads.length, 'the card image was saved').toBeGreaterThan(0);
   });

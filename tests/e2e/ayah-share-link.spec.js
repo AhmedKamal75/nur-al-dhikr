@@ -32,6 +32,15 @@ async function openReader(page) {
     window.__shares = [];
     window.__shareMode = 'files';
     window.__failCanvas = false;
+    window.__toasts = [];
+    // Every toast that ever appeared, by text: opening a sheet clears the live
+    // toast, so a DOM-only read would miss the one the handler raised.
+    new MutationObserver((records) => {
+      for (const r of records)
+        for (const n of r.addedNodes)
+          if (n.nodeType === 1 && n.classList.contains('toast'))
+            window.__toasts.push(n.textContent);
+    }).observe(document, { childList: true, subtree: true });
     const realToBlob = HTMLCanvasElement.prototype.toBlob;
     HTMLCanvasElement.prototype.toBlob = function (cb, ...rest) {
       if (window.__failCanvas) return cb(null);
@@ -140,6 +149,36 @@ test.describe('a shared verse carries a link back to it', () => {
       new RegExp(`${VERSE_HASH.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
     );
     expect(sent.text, 'and the verse is still named above it').toContain('2:5');
+  });
+
+  test('the saved-image path copies the link and says so', async ({ page }) => {
+    // canShare says no and the canvas still works, so this is the branch that
+    // saves the PNG: no share sheet, and the clipboard is what carries the link.
+    const downloads = [];
+    page.on('download', (d) => downloads.push(d.suggestedFilename()));
+    await openReader(page);
+    await arm(page, 'text', false);
+    const button = page
+      .locator('[data-action="ayah-share"][data-surah="2"][data-ayah="5"]')
+      .first();
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    // Wait on the save, not on the clipboard: the clipboard is the claim under
+    // test, so waiting for it would turn a missing write into a timeout in a
+    // helper instead of a failure on the assertion that names it.
+    await expect
+      .poll(() => page.evaluate(() => window.__toasts.length), { timeout: 20000 })
+      .toBeGreaterThan(0);
+    const toasts = await page.evaluate(() => window.__toasts);
+    expect(toasts.join(' | '), 'the toast claims the link was copied').toContain(
+      'Image saved to your downloads, and the link copied.'
+    );
+    const written = await page.evaluate(() =>
+      window.__shares.filter((s) => s.kind === 'clipboard').map((s) => s.text)
+    );
+    expect(written.length, 'the link went to the clipboard once').toBe(1);
+    expect(written[0], 'the link, on its own').toContain(VERSE_HASH);
+    expect(downloads.length, 'the card image was saved').toBeGreaterThan(0);
   });
 
   test('a request that resolves to no verse shares nothing and emits no link', async ({ page }) => {

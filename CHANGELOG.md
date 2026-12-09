@@ -1,3 +1,7 @@
+# v5.17.256 - A saved verse card keeps its link
+
+- Saving a verse card now copies the link to the clipboard, so a saved image keeps a way back to the verse.
+
 # v5.17.255 - A shared verse carries its link in the caption
 
 - Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back.
