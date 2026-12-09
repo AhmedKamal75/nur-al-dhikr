@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 277 — data files: 30 — tests: 351
+- js modules: 277 — data files: 30 — tests: 352
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2264,11 +2264,11 @@ job: (v5.17.191, C21) audition a reciter before choosing: one fixed short sample
 
 job: Renders a dua / adhkar as a beautiful shareable image on a <canvas> — the feature people expect from a devotional app: send the words themselves, styled like the app, not a bare screenshot.
 
-- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `ayahShareUrl` (function), `ayahShareFields` (function), `buildAyahShareData` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
+- exports: `wrapText` (function), `tint` (function), `renderDuaCardCanvas` (function), `cardFilename` (function), `generateCardBlob` (function), `downloadBlob` (function), `buildAyahCardPayload` (function), `ayahCardFilename` (function), `ayahShareUrl` (function), `ayahShareFields` (function), `itemShareUrl` (function), `buildItemShareData` (function), `buildAyahShareData` (function), `renderAyahCardCanvas` (function), `generateAyahCardBlob` (function)
 - emits: —
 - handles: —
 - i18n: `content.reviewPending`
-- routes: `#/quran`
+- routes: `#/focus`, `#/quran`
 
 ### `js/services/sleepTimerController.js`
 
@@ -3836,6 +3836,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildIndex`: `js/domain/search.js`
 - `buildItemForm`: `js/views/editor.js`
 - `buildItemIndex`: `js/app/net.js`
+- `buildItemShareData`: `js/services/shareCard.js`
 - `buildKhatmaPlanForm`: `js/views/khatma.js`, `js/views/mushafReader.js`
 - `buildLibraryForm`: `js/views/editor.js`
 - `buildLibrarySheet`: `js/views/viewSheets.js`
@@ -4359,6 +4360,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isoWeekKey`: `js/domain/duaJournal.js`
 - `itemClipboardText`: `js/app/shared.js`
 - `itemIsCustomized`: `js/domain/contentLens.js`
+- `itemShareUrl`: `js/services/shareCard.js`
 - `itemTargetOf`: `js/services/contentPrefs.js`
 - `itemsForMood`: `js/domain/moods.js`
 - `itikafCount`: `js/domain/ramadanPlanner.js`
@@ -5476,6 +5478,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `building`: `js/app/quizDeck.js`, `js/domain/grammarDrill.js`, `js/domain/prayerExport.js`, `js/domain/tajweedPractice.js`
 - `builditemform`: `js/views/editor.js`
 - `builditemindex`: `js/app/net.js`
+- `builditemsharedata`: `js/services/shareCard.js`
 - `buildkhatmaplanform`: `js/views/khatma.js`, `js/views/mushafReader.js`
 - `buildlibraryform`: `js/views/editor.js`
 - `buildlibrarysheet`: `js/views/viewSheets.js`
@@ -6554,6 +6557,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `itemiscustomized`: `js/domain/contentLens.js`
 - `items`: `js/app/listenAll.js`, `js/core/config/app.js`, `js/core/i18n.js`, `js/domain/homeInvitations.js`, `js/domain/ramadanPlanner.js`, `js/domain/search.js`, `js/domain/sunnah.js`, `js/domain/tasbihMeaning.js`, `js/views/editor.js`
 - `itemsformood`: `js/domain/moods.js`
+- `itemshareurl`: `js/services/shareCard.js`
 - `itemtargetof`: `js/services/contentPrefs.js`
 - `itikafcount`: `js/domain/ramadanPlanner.js`
 - `itself`: `js/domain/ambient.js`, `js/domain/dailyAyah.js`, `js/domain/tajweedLessons.js`, `js/views/editor.js`
@@ -8466,6 +8470,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/idb-boundary.test.js` — B4 regressions: a blocked upgrade settles (never a forever-pending promise), a failed open is retried (never memoized), and a version-changed connection is evicted. (pins: `../js/core/idb/openDB.js`)
 - `tests/install-path.test.js` — the install-path gap pins: 1. deferral memory is pure and hostile-safe (default / sanitize / record / cooldown), with the clock injected; (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/install.js`, `../js/domain/onboarding.js`, `../js/views/about.js`, `../js/views/installRow.js`, `../js/views/onboardingPanel.js`, `../js/views/settings.js`)
 - `tests/installInvite.test.js` — the Home install invitation: one card in the homeInvitations family, shown only to a returning reader (3 distinct active days, never first run), action per (pins: `../js/app/events.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/domain/install.js`, `../js/domain/statistics.js`, `../js/views/home.js`, `../js/views/installRow.js`)
+- `tests/item-share-link.test.js` — - (C54) an azkar share carries a link back to it. Pure pieces only: the address builder and the payload it feeds. The handler's behaviour is driven in a real browser by tests/e2e/item-share-link.spec… (pins: `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/router.js`, `../js/services/focusQueue.js`, `../js/services/shareCard.js`)
 - `tests/journalEdit.test.js` — item 6 (journal edit + pagination) gates: 1. DUA_JOURNAL_EDIT / REFLECTION_EDIT update text in place (order and timestamps untouched; empty or unknown edits no-op; caps hold); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`)
 - `tests/khatma-row-5.2.80.test.js` — UP-05: statistics closes the loop with a khatma % line linking back into the Mushaf. Pure render checks. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/statistics.js`)
 - `tests/khatma.test.js` — pure planner math for the Khatma scheduler (pins: `../js/domain/khatma.js`)

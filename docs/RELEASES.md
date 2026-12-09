@@ -1,3 +1,9 @@
+## v5.17.254 - A shared dhikr carries a link back to it
+
+- Sharing an azkar or dua card now includes a link that opens that item in the app. When the card image is what goes out, the link travels in the caption, so it arrives as text that can be tapped rather than a picture with no way back. On a device that can only save the image, the link is copied to the clipboard and the message says so.
+  Arabic: مشاركة ذكر أو دعاء تحمل الآن رابطًا يفتح هذا العنصر في التطبيق. وعندما تكون صورة البطاقة هي ما يُشارَك، يسير الرابط في نصّها المصاحب، فيصل نصًّا يمكن النقر عليه لا صورةً بلا طريق للعودة. وعلى جهاز لا يستطيع إلا حفظ الصورة، يُنسخ الرابط إلى الحافظة ويقول الإشعار ذلك.
+  Date: 2026-12-09
+
 ## v5.17.253 - The reader says which verses it is showing
 
 - When the reader is showing part of a surah rather than the whole thing, the line under the surah's name now says which verses are on screen, "Verses 245-274 of 286", in place of the plain count. A whole surah still shows just its count, and nothing else on the page moves: it is the same line, saying something more specific.

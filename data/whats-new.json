@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.254",
+      "title": "A shared dhikr carries a link back to it",
+      "date": "2026-12-09",
+      "en": "Sharing an azkar or dua card now includes a link that opens that item in the app. When the card image is what goes out, the link travels in the caption, so it arrives as text that can be tapped rather than a picture with no way back. …",
+      "ar": "مشاركة ذكر أو دعاء تحمل الآن رابطًا يفتح هذا العنصر في التطبيق. وعندما تكون صورة البطاقة هي ما يُشارَك، يسير الرابط في نصّها المصاحب، فيصل نصًّا يمكن النقر عليه لا صورةً بلا طريق للعودة. وعلى جهاز لا يستطيع إلا حفظ الصورة، يُنسخ الرابط إلى الحافظة ويقول الإشعار ذلك."
+    },
+    {
       "version": "5.17.253",
       "title": "The reader says which verses it is showing",
       "date": "2026-12-09",
@@ -28,13 +35,6 @@
       "date": "2026-12-08",
       "en": "Every verse's action row in Study Mode now has a Copy link button beside Share as image. It copies the verse's own address, the same one a shared verse carries, and says Link copied once the copy has gone through. …",
       "ar": "صار في صف أزرار كل آية في وضع الدراسة زر «نسخ الرابط» بجانب «مشاركة كصورة». ينسخ عنوان الآية نفسه، وهو العنوان الذي تحمله الآية المشاركة، ويقول «تم نسخ الرابط» بعد أن يتم النسخ فعلًا. وإن منع المتصفح النسخ ظهرت نافذة صغيرة فيها الرابط في خانة يمكنك تحديدها ونسخها بنفسك، ولا تقول إنه نُسخ. وزر «نسخ» العادي ما زال ينسخ نص الآية كما كان."
-    },
-    {
-      "version": "5.17.249",
-      "title": "The resume panel names what it shows",
-      "date": "2026-12-08",
-      "en": "The continue-reading card now names the surah you are in instead of printing its number, in the language you read in, and the tajweed lesson and rule rows name the lesson and the rule instead of the ids they store. …",
-      "ar": "صارت بطاقة متابعة القراءة تسمّي السورة التي أنت فيها بدل أن تطبع رقمها، باللغة التي تقرأ بها، ويسمّي صفّا الدرس والحكم في التجويد الدرس والحكم بدل المعرّفات التي يخزّنانها. وما دام فهرس القرآن لم يُحمَّل، أو لمدخل لا يعرفه هذا الإصدار، يبقى الرقم أو المعرّف ظاهرًا، فلا يفقد الصفّ وجهته."
     }
   ]
 }
