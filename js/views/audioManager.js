@@ -11,7 +11,7 @@
  * view is a pure template over state + the download registry.
  */
 
-import { t } from '../core/i18n.js';
+import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
 import { QURAN_RECITERS } from '../core/config/quran.js';
@@ -95,7 +95,7 @@ function recentlyListHTML(state, lang) {
         <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
         <span class="worship-row__name">${escapeHTML(name)}</span>
         <span class="worship-row__value" dir="auto">${escapeHTML(t('audio.recentlyValue', lang, { n: rec.ayah }))}</span>
-        <span class="worship-row__go" aria-hidden="true">${icon('chevronRight', { size: 13 })}</span>
+        <span class="worship-row__go" aria-hidden="true">${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 13 })}</span>
       </a>`;
     })
     .join('');
