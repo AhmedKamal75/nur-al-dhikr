@@ -158,7 +158,13 @@ export async function shareAyahCard(surahNum, ayahNum) {
     const blob = await generateAyahCardBlob(payload, state);
     const file = new File([blob], ayahCardFilename(payload), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], ...fields });
+      // (C55) The caption, not a url member. A card image cannot hold a link, so
+      // where the image is what leaves, the link rides on the caption's own last
+      // line: text the target has to carry beside the file, and one link in one
+      // place rather than the same address twice in one message. Same shape the
+      // library item's share uses; the text path below keeps ayahShareFields,
+      // which sends a url member and no caption.
+      await navigator.share({ files: [file], title: share.title, text: share.clipboardText });
       handled = true;
     } else {
       downloadBlob(blob, ayahCardFilename(payload));

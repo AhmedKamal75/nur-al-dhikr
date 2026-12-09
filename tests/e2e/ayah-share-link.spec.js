@@ -6,8 +6,10 @@ import { test, expect } from '@playwright/test';
  * The ayah share used to hand the recipient the card, the translation and
  * nothing else: the hadith share next door appends a deep link, and the Quran,
  * the one the reader most wants to send someone, did not. This proves the link
- * is in the payload on every path that leaves the device, and that nothing is
- * shared when there is no verse to link to.
+ * leaves the device on every path that shares a verse: as a url member on the
+ * text path, and as the caption's own last line where the card image is what
+ * leaves, because an image cannot hold a link (C55). It also proves that
+ * nothing is shared when there is no verse to link to.
  *
  * The three surfaces that share a verse - the reader row, the word study popup
  * and the ayah study view - all render the same `data-action="ayah-share"` with
@@ -50,6 +52,7 @@ async function openReader(page) {
             title: data ? data.title : '',
             text: data ? data.text : '',
             url: data ? data.url : '',
+            hasUrl: !!(data && Object.hasOwn(data, 'url')),
           });
         };
       },
@@ -105,7 +108,16 @@ test.describe('a shared verse carries a link back to it', () => {
     expect(sent.files, 'the card is still attached').toBe(1);
     expect(sent.text.length, 'the translation still travels with it').toBeGreaterThan(0);
     expect(sent.title, 'and the verse is named').toContain('2:5');
-    expect(sent.url, 'the verse address is in the payload').toContain(VERSE_HASH);
+    // (C55) An image cannot hold a link, so where the image is what leaves, the
+    // link is the caption's own last line: the text the target has to carry
+    // beside the file. There is no url member on this path at all, which is the
+    // point - one link in one place, and the same shape the item share uses.
+    const caption = sent.text.split('\n');
+    expect(caption.at(-1), 'the caption ends with the verse address, alone').toMatch(
+      new RegExp(`${VERSE_HASH.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
+    );
+    expect(caption.length, 'and the verse is still named above it').toBeGreaterThan(1);
+    expect(sent.hasUrl, 'no url member rides beside the files').toBe(false);
   });
 
   test('the text-only share carries the link when the card cannot be built', async ({ page }) => {
@@ -159,9 +171,10 @@ test.describe('a shared verse carries a link back to it', () => {
     await arm(page, 'files', false);
     await tapShare(page);
     const [sent] = await shares(page);
-    expect(sent.url, 'the payload carries the address').toContain(VERSE_HASH);
+    const link = sent.text.split('\n').at(-1);
+    expect(link, 'the caption carries the address').toContain(VERSE_HASH);
 
-    await page.goto(sent.url);
+    await page.goto(link);
     await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
     await expect(page.locator('.ayah-card--focus'), 'exactly one verse is focused').toHaveCount(1, {
       timeout: 20000,

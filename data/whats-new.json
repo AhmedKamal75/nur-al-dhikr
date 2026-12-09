@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.255",
+      "title": "A shared verse carries its link in the caption",
+      "date": "2026-12-09",
+      "en": "Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back. …",
+      "ar": "مشاركة آية كبطاقة ترسل الآن الرابط في النصّ المصاحب للصورة، فيصل إلى المستلم عنوانًا يمكن النقر عليه لا صورةً بلا طريق للعودة. ومشاركة النصّ والحافظة تحملان الرابط في سطره الأخير وحده."
+    },
+    {
       "version": "5.17.254",
       "title": "A shared dhikr carries a link back to it",
       "date": "2026-12-09",
@@ -28,13 +35,6 @@
       "date": "2026-12-09",
       "en": "A hadith book you downloaded for offline now offers Remove on its tile and on its own page, and it asks first: the confirmation names the book and the room that comes back. …",
       "ar": "صار في الكتاب الذي نزّلته للقراءة دون اتصال زر «إزالة» في بطاقته وفي صفحته، ويسأل أولًا: النافذة تسمّي الكتاب والمساحة التي تعود. لا يذهب إلا نصّ ذلك الكتاب المنزَّل، وتبقى الكتب الأخرى وفهرس الحديث وملاحظاتك وإشاراتك المرجعية وموضع قراءتك في الكتاب. والصفّ الذي كان يعدّ المجموعة كلها منزَّلة ينقص بمقدار ذلك الملف، فلا يعود «دون اتصال» يقول إن كتابًا موجود وهو ليس كذلك."
-    },
-    {
-      "version": "5.17.250",
-      "title": "Copy a verse's link from Study Mode",
-      "date": "2026-12-08",
-      "en": "Every verse's action row in Study Mode now has a Copy link button beside Share as image. It copies the verse's own address, the same one a shared verse carries, and says Link copied once the copy has gone through. …",
-      "ar": "صار في صف أزرار كل آية في وضع الدراسة زر «نسخ الرابط» بجانب «مشاركة كصورة». ينسخ عنوان الآية نفسه، وهو العنوان الذي تحمله الآية المشاركة، ويقول «تم نسخ الرابط» بعد أن يتم النسخ فعلًا. وإن منع المتصفح النسخ ظهرت نافذة صغيرة فيها الرابط في خانة يمكنك تحديدها ونسخها بنفسك، ولا تقول إنه نُسخ. وزر «نسخ» العادي ما زال ينسخ نص الآية كما كان."
     }
   ]
 }
