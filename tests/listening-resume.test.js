@@ -17,8 +17,10 @@ import { STAMP_THROTTLE_MS } from '../js/app/listeningStamp.js';
 import {
   sanitizeListening,
   readListeningPosition,
+  readListeningList,
   sanitizeLastPosition,
   defaultLastPosition,
+  LISTENING_MAX,
   LISTENING_RECENT_MS,
 } from '../js/domain/lastPosition.js';
 import { resumePanelHTML } from '../js/views/home.js';
@@ -156,17 +158,17 @@ describe('the record is validated and recent', () => {
   });
 
   test('backup restore keeps a valid record and drops a hostile one', () => {
-    assert.deepEqual(sanitizeLastPosition({ listening: rec() }).listening, rec());
-    assert.equal(sanitizeLastPosition({ listening: rec({ surah: 999 }) }).listening, null);
-    assert.equal(defaultLastPosition().listening, null);
-    assert.equal(sanitizeLastPosition(undefined).listening, null);
+    assert.deepEqual(sanitizeLastPosition({ listening: rec() }).listening, [rec()]);
+    assert.deepEqual(sanitizeLastPosition({ listening: rec({ surah: 999 }) }).listening, []);
+    assert.deepEqual(defaultLastPosition().listening, []);
+    assert.deepEqual(sanitizeLastPosition(undefined).listening, []);
   });
 
   test('the reducer refuses a malformed record and no-ops an unchanged one', () => {
     const s0 = initialState();
     assert.equal(reduce(s0, actions.setListeningPosition(rec({ surah: 0 }))), s0);
     const s1 = reduce(s0, actions.setListeningPosition(rec()));
-    assert.deepEqual(s1.lastPosition.listening, rec());
+    assert.deepEqual(s1.lastPosition.listening, [rec()]);
     assert.equal(reduce(s1, actions.setListeningPosition(rec({ updatedAt: NOW }))), s1);
     assert.notEqual(reduce(s1, actions.setListeningPosition(rec({ ayah: 6 }))), s1);
   });
@@ -177,12 +179,12 @@ describe('stamping through the real wiring', () => {
     const { driver, store, advance } = wire();
     start({ from: 3 });
     await tick();
-    assert.equal(store.getState().lastPosition.listening.ayah, 3, 'start stamps the first ayah');
+    assert.equal(store.getState().lastPosition.listening[0].ayah, 3, 'start stamps the first ayah');
     driver.currentTime = 4.7;
     advance(1000);
     surahPlayback.pause();
     await tick();
-    const l = store.getState().lastPosition.listening;
+    const l = store.getState().lastPosition.listening[0];
     assert.equal(l.surah, 2);
     assert.equal(l.ayah, 3);
     assert.equal(l.from, 3);
@@ -197,11 +199,11 @@ describe('stamping through the real wiring', () => {
     await tick();
     driver.end('2:1');
     await tick();
-    assert.equal(store.getState().lastPosition.listening.ayah, 1, 'throttled: ayah 2 waits');
+    assert.equal(store.getState().lastPosition.listening[0].ayah, 1, 'throttled: ayah 2 waits');
     advance(STAMP_THROTTLE_MS + 1);
     driver.end('2:2');
     await tick();
-    assert.equal(store.getState().lastPosition.listening.ayah, 3, 'after the window it lands');
+    assert.equal(store.getState().lastPosition.listening[0].ayah, 3, 'after the window it lands');
     surahPlayback.stop();
   });
 
@@ -212,11 +214,11 @@ describe('stamping through the real wiring', () => {
     advance(1000);
     driver.end('2:1');
     await tick();
-    assert.equal(store.getState().lastPosition.listening.ayah, 1, 'ayah 2 throttled');
+    assert.equal(store.getState().lastPosition.listening[0].ayah, 1, 'ayah 2 throttled');
     advance(500);
     surahPlayback.pause();
     await tick();
-    assert.equal(store.getState().lastPosition.listening.ayah, 2, 'pause is never throttled');
+    assert.equal(store.getState().lastPosition.listening[0].ayah, 2, 'pause is never throttled');
     surahPlayback.stop();
   });
 
@@ -244,12 +246,12 @@ describe('stamping through the real wiring', () => {
     assert.equal(store.flushes, 0, 'a visible change stamps nothing');
     doc.visibilityState = 'hidden';
     doc.dispatchEvent(new Event('visibilitychange'));
-    assert.equal(store.getState().lastPosition.listening.positionSec, 2);
+    assert.equal(store.getState().lastPosition.listening[0].positionSec, 2);
     assert.equal(store.flushes, 1);
     advance(1000);
     driver.currentTime = 6.9;
     win.dispatchEvent(new Event('pagehide'));
-    assert.equal(store.getState().lastPosition.listening.positionSec, 6);
+    assert.equal(store.getState().lastPosition.listening[0].positionSec, 6);
     assert.equal(store.flushes, 2);
     surahPlayback.stop();
   });
@@ -260,13 +262,62 @@ describe('stamping through the real wiring', () => {
     doc.visibilityState = 'hidden';
     doc.dispatchEvent(new Event('visibilitychange'));
     win.dispatchEvent(new Event('pagehide'));
-    assert.equal(store.getState().lastPosition.listening, null);
+    assert.deepEqual(store.getState().lastPosition.listening, []);
     assert.equal(store.flushes, 0);
     assert.equal(driver.played.length, 0, 'wiring never starts playback');
     // a saved record plus a render does not start audio either
     const s = reduce(store.getState(), actions.setListeningPosition(rec()));
     resumePanelHTML(s, { now: NOW });
     assert.equal(driver.played.length, 0);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* C42 (v5.17.252): the slot is a bounded list, newest first           */
+/* ------------------------------------------------------------------ */
+
+describe('C42 the recently-listened list', () => {
+  test('a single record from an older build reads as a one-item list', () => {
+    // the exact shape v5.17.251 and earlier wrote, and what a backup carries
+    const legacy = { listening: rec() };
+    assert.deepEqual(sanitizeLastPosition(legacy).listening, [rec()]);
+    assert.deepEqual(readListeningList({ lastPosition: legacy }, NOW), [rec()]);
+    assert.deepEqual(readListeningPosition({ lastPosition: legacy }, NOW), rec());
+  });
+
+  test('the same surah and ayah is updated in place and moves to the head', () => {
+    const other = rec({ surah: 3, ayah: 7, from: 1, updatedAt: NOW - 5000 });
+    const s0 = {
+      ...initialState(),
+      lastPosition: { ...defaultLastPosition(), listening: [other, rec()] },
+    };
+    const next = rec({ positionSec: 9, updatedAt: NOW });
+    const s1 = reduce(s0, actions.setListeningPosition(next));
+    assert.equal(s1.lastPosition.listening.length, 2, 'no duplicate row for the same place');
+    assert.deepEqual(s1.lastPosition.listening[0], next);
+    assert.deepEqual(s1.lastPosition.listening[1], other, 'the other place keeps its order');
+  });
+
+  test('the list is bounded, and the oldest place is the one that goes', () => {
+    let s = initialState();
+    for (let i = 1; i <= LISTENING_MAX + 2; i += 1) {
+      s = reduce(s, actions.setListeningPosition(rec({ ayah: i, updatedAt: NOW + i * 1000 })));
+    }
+    assert.equal(s.lastPosition.listening.length, LISTENING_MAX);
+    assert.equal(s.lastPosition.listening[0].ayah, LISTENING_MAX + 2, 'newest at the head');
+    const kept = s.lastPosition.listening.map((r) => r.ayah);
+    assert.ok(!kept.includes(1) && !kept.includes(2), 'the two oldest are gone');
+  });
+
+  test('the reader sorts newest first and drops stale and hostile entries only', () => {
+    const fresh = rec({ ayah: 9, updatedAt: NOW - 1000 });
+    const older = rec({ ayah: 4, updatedAt: NOW - 60_000 });
+    const stale = rec({ ayah: 6, updatedAt: NOW - LISTENING_RECENT_MS - 1 });
+    const hostile = { surah: 999, ayah: 1, positionSec: 0, updatedAt: NOW };
+    const state = {
+      lastPosition: { listening: [older, stale, hostile, fresh] },
+    };
+    assert.deepEqual(readListeningList(state, NOW), [fresh, older]);
   });
 });
 

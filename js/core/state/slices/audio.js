@@ -9,7 +9,7 @@
  */
 
 import { isSafeKey } from '../../utils.js';
-import { sanitizeListening } from '../../../domain/lastPosition.js';
+import { sanitizeListening, LISTENING_MAX } from '../../../domain/lastPosition.js';
 
 export function reduceAudio(state, action) {
   switch (action.type) {
@@ -212,23 +212,33 @@ export function reduceAudio(state, action) {
       return { ...state, surahPlayback: { ...state.surahPlayback, ...patch } };
     }
 
-    // (v5.17.220, C37) the listening stamp: one bounded record in the existing
-    // lastPosition slice, validated here so a hostile caller can never store a
-    // malformed place. An unchanged record is a no-op (no persist, no render).
+    // (v5.17.220, C37; v5.17.252, C42) the listening stamp: a bounded list in
+    // the existing lastPosition slice, validated here so a hostile caller can
+    // never store a malformed place. The same surah+ayah is updated in place
+    // and moves to the head; anything else is a new head. An unchanged head is
+    // a no-op (no persist, no render).
     case 'LISTENING_POSITION_SET': {
       const next = sanitizeListening(action.record);
       if (!next) return state;
-      const prev = state.lastPosition?.listening;
+      const list = Array.isArray(state.lastPosition?.listening) ? state.lastPosition.listening : [];
+      const head = list[0];
       if (
-        prev &&
-        prev.surah === next.surah &&
-        prev.from === next.from &&
-        prev.ayah === next.ayah &&
-        prev.positionSec === next.positionSec
+        head &&
+        head.surah === next.surah &&
+        head.from === next.from &&
+        head.ayah === next.ayah &&
+        head.positionSec === next.positionSec
       ) {
         return state;
       }
-      return { ...state, lastPosition: { ...(state.lastPosition || {}), listening: next } };
+      const rest = list.filter((rec) => !(rec?.surah === next.surah && rec?.ayah === next.ayah));
+      return {
+        ...state,
+        lastPosition: {
+          ...(state.lastPosition || {}),
+          listening: [next, ...rest].slice(0, LISTENING_MAX),
+        },
+      };
     }
 
     default:
