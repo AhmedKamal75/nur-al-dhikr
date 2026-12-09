@@ -4,3 +4,8 @@ node_modules/
 test-results/
 playwright-report/
 evidence/
+# docs/BACKLOG.md is kept compact on purpose. Its status table is 46 rows whose longest Detail cell
+# is about 1.9 KB, and prettier pads every cell to its column width, which would set all 46 lines to
+# that width (205,598 -> 298,251 bytes). The file is read and grepped in a terminal far more often
+# than it is rendered, so the padding costs more than the format check is worth on this one file.
+docs/BACKLOG.md
