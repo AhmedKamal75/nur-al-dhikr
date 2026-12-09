@@ -730,31 +730,56 @@ export const clickHandlers = {
     confirmHadithIndexAll();
   },
 
+  // (C54) An item shared out carries a way back to it: its own focus address,
+  // built the same way the ayah share builds a verse's (absolute URL, hash from
+  // the route the router parses) and carried in the same shape - a url member
+  // for the share sheet, the link on its own last line for the clipboard. A
+  // card image cannot hold a link, so where the image is what leaves, the link
+  // is the caption on the share path and the clipboard beside the saved file.
   'share-item': async (ds) => {
     const entry = getItemEntry(ds.itemId);
     if (!entry) return;
     const state = store.getState();
     const lang = state.settings.language;
-    const text = itemClipboardText(entry.item, lang);
-    const title = pickLocale(entry.item.title, lang);
     closeModal();
+
+    // (v4.3) lazy canvas-renderer load — see the import note at the top.
+    const { cardFilename, downloadBlob, generateCardBlob, buildItemShareData, ayahShareFields } =
+      await import('../../services/shareCard.js');
+    const share = buildItemShareData(
+      entry,
+      { title: pickLocale(entry.item.title, lang), text: itemClipboardText(entry.item, lang) },
+      window.location.href
+    );
 
     // v3.0: share as a rendered image card when possible (Web Share with
     // files), fall back to a PNG download, and keep the old text-share path
     // as the last resort so sharing never regresses.
     let handled = false;
     try {
-      // (v4.3) lazy canvas-renderer load — see the import note at the top.
-      const { cardFilename, downloadBlob, generateCardBlob } =
-        await import('../../services/shareCard.js');
       const blob = await generateCardBlob(entry.item, state);
       const file = new File([blob], cardFilename(entry.item), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title, text });
+        // The caption, not a url member: the caption is text the target has to
+        // carry alongside the image, and one link in one place beats the same
+        // link twice in one message.
+        await navigator.share({ files: [file], title: share.title, text: share.clipboardText });
         handled = true;
       } else {
         downloadBlob(blob, cardFilename(entry.item));
-        showToast(t('card.imageSaved', lang));
+        // A saved PNG cannot carry a link, so the link goes to the clipboard
+        // beside it. The toast claims the copy only when the write resolved; a
+        // refused write says the image was saved and nothing more.
+        let linked = false;
+        if (share.url) {
+          try {
+            await navigator.clipboard.writeText(share.url);
+            linked = true;
+          } catch {
+            linked = false;
+          }
+        }
+        showToast(t(linked ? 'card.imageSavedWithLink' : 'card.imageSaved', lang));
         handled = true;
       }
     } catch (err) {
@@ -763,15 +788,19 @@ export const clickHandlers = {
     }
 
     if (!handled) {
+      // ayahShareFields is shape-agnostic on purpose: title and text always,
+      // url only when there is one, so a refused link sends a share with no url
+      // key at all rather than a url of ''.
+      const fields = ayahShareFields(share);
       if (navigator.share) {
         try {
-          await navigator.share({ title, text });
+          await navigator.share(fields);
         } catch {
           /* user cancelled */
         }
       } else {
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(share.clipboardText);
           showToast(t('card.copied', lang));
         } catch {
           showToast(t('card.copyFailed', lang));

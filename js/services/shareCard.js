@@ -466,6 +466,43 @@ export function ayahShareFields(share) {
 }
 
 /**
+ * The reader-facing address of one library item (an azkar or dua card), in the
+ * shape the app already navigates with: `#/focus/<categoryId>/<itemId>`. That
+ * is exactly what buildHash(VIEWS.FOCUS, focusRoute(entry)) produces
+ * (js/core/router.js, js/services/focusQueue.js) and what parseHash reads back
+ * as { id, subId }. Built here rather than pasted together at the call site so
+ * the two encodings cannot drift: encodeURIComponent on each segment is what
+ * buildHash does, and it is what lets an id containing a space or a slash
+ * survive the round trip. Returns '' rather than a half-built link when the
+ * entry is not a { category, item } pair, so a caller can never append an empty
+ * reference and call it a way back.
+ */
+export function itemShareUrl(entry, href) {
+  const categoryId = entry && entry.category ? entry.category.id : '';
+  const itemId = entry && entry.item ? entry.item.id : '';
+  if (!categoryId || !itemId) return '';
+  try {
+    const url = new URL(String(href));
+    url.hash = `#/focus/${encodeURIComponent(categoryId)}/${encodeURIComponent(itemId)}`;
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Everything a share of one library item carries: the title, the text, the
+ * link, and the clipboard form with the link on its own last line - the same
+ * contract buildAyahShareData keeps for a verse, so an item and a verse leave
+ * the app in the same shape. A refused link degrades the share; it never
+ * empties it: the words still go out with no link rather than not at all.
+ */
+export function buildItemShareData(entry, { title = '', text = '' }, href) {
+  const url = itemShareUrl(entry, href);
+  return { title, text, url, clipboardText: url ? `${text}\n${url}` : text };
+}
+
+/**
  * Everything a share of one ayah carries: the title, the text, the link, and
  * the clipboard form with the link on its own last line. Null when there is no
  * payload to share or no link could be built - a share without a way back is

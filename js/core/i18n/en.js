@@ -2191,6 +2191,7 @@ export const en = {
   'plog.logAction': 'Log prayer',
   'plog.allLoggedToast': 'All five prayers logged — barakallahu feek.',
   'card.imageSaved': 'Image saved to your downloads.',
+  'card.imageSavedWithLink': 'Image saved to your downloads, and the link to this item copied.',
   'moods.selection': 'Select duas',
   'moods.selectedCount': '{n} selected',
   'moods.selectAll': 'Select all available',
