@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 350
+- js modules: 277 — data files: 30 — tests: 350
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -392,7 +392,7 @@ job: (no header comment)
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.ABOUT`, `VIEWS.AUDIO`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.ABOUT`, `VIEWS.AUDIO`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/app/surahPlaybackMirror.js`
 
@@ -1791,6 +1791,16 @@ job: Pure read-side helpers that derive views over state.statistics for the UI. 
 job: Sunnah prayer tracker domain — Duha, Witr, Tahajjud, Rawatib, separate from the fard log (prayerLog.js) by design: mixing them would inflate the five-prayer completion UI and every streak built on it.
 
 - exports: `SUNNAH_ITEMS` (const), `sanitizeSunnahLog` (function), `sunnahToday` (function), `sunnahCount` (function), `sunnahWeek` (function), `witrStreak` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
+### `js/domain/surahName.js`
+
+job: (no header comment)
+
+- exports: `surahNameFrom` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5049,6 +5059,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sunnahToday`: `js/domain/sunnah.js`
 - `sunnahWeek`: `js/domain/sunnah.js`
 - `surahName`: `js/views/myNotes.js`
+- `surahNameFrom`: `js/domain/surahName.js`
 - `surahPageCounts`: `js/domain/statistics.js`
 - `surahPageRange`: `js/domain/hifz.js`
 - `surahStartPage`: `js/services/mushaf.js`
@@ -5673,7 +5684,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `comes`: `js/domain/khatma.js`, `js/domain/tasbihMeaning.js`, `js/domain/wordStudy.js`, `js/services/mushaf.js`
 - `comfort`: `js/domain/onboarding.js`
 - `command`: `js/app/palette.js`, `js/views/palette.js`
-- `comment`: `js/app/bulkResources.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/lazyData.js`, `js/app/mushafSwipe.js`, `js/app/practice.js`, `js/app/quranData.js`, `js/app/quranSearch.js`, `js/app/recitationFollow.js`, `js/app/stateSub.js`, `js/app/tafsirSearch.js`, `js/domain/tajweed.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`, `js/views/tafsirPanel.js`
+- `comment`: `js/app/bulkResources.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/lazyData.js`, `js/app/mushafSwipe.js`, `js/app/practice.js`, `js/app/quranData.js`, `js/app/quranSearch.js`, `js/app/recitationFollow.js`, `js/app/stateSub.js`, `js/app/tafsirSearch.js`, `js/domain/surahName.js`, `js/domain/tajweed.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`, `js/views/tafsirPanel.js`
 - `compactprayermethodline`: `js/domain/prayer.js`
 - `companion`: `js/domain/homeInvitations.js`, `js/domain/ramadan.js`, `js/views/ramadan.js`
 - `compare`: `js/domain/translationCompare.js`
@@ -6358,7 +6369,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hawl`: `js/domain/zakat.js`
 - `hawlduefor`: `js/domain/zakat.js`
 - `haystackbuildsfortests`: `js/services/hadith.js`
-- `header`: `js/app/bulkResources.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/lazyData.js`, `js/app/mushafSwipe.js`, `js/app/practice.js`, `js/app/quranData.js`, `js/app/quranSearch.js`, `js/app/recitationFollow.js`, `js/app/stateSub.js`, `js/app/tafsirSearch.js`, `js/domain/tajweed.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`, `js/ui/viewSheet.js`, `js/views/category.js`, `js/views/collection.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/tafsirPanel.js`, `js/views/tasbih.js`
+- `header`: `js/app/bulkResources.js`, `js/app/events.js`, `js/app/forms.js`, `js/app/handlers/items.js`, `js/app/handlers/quran.js`, `js/app/lazyData.js`, `js/app/mushafSwipe.js`, `js/app/practice.js`, `js/app/quranData.js`, `js/app/quranSearch.js`, `js/app/recitationFollow.js`, `js/app/stateSub.js`, `js/app/tafsirSearch.js`, `js/domain/surahName.js`, `js/domain/tajweed.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`, `js/ui/viewSheet.js`, `js/views/category.js`, `js/views/collection.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/tafsirPanel.js`, `js/views/tasbih.js`
 - `heading`: `js/domain/compass.js`, `js/services/moshafAvailability.js`
 - `headless`: `js/services/gapTelemetry.js`
 - `headset`: `js/services/mediaSession.js`
@@ -7976,6 +7987,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `supported`: `js/app/triggers.js`, `js/services/backup.js`
 - `surah`: `js/app/audioEngine.js`, `js/core/config/quran.js`, `js/domain/audioQueue.js`, `js/domain/grammarDrill.js`, `js/domain/hifz.js`, `js/domain/kids.js`, `js/domain/lastPosition.js`, `js/domain/milestones.js`, `js/domain/reminderPresets.js`, `js/domain/sleepTimer.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/moshafAvailability.js`, `js/services/reciterAudition.js`, `js/ui/skeleton.js`, `js/views/kids.js`, `js/views/playerBar.js`, `js/views/quran.js`
 - `surahname`: `js/views/myNotes.js`
+- `surahnamefrom`: `js/domain/surahName.js`
 - `surahnumber`: `js/services/audioStore.js`
 - `surahpagecounts`: `js/domain/statistics.js`
 - `surahpagerange`: `js/domain/hifz.js`
@@ -8471,7 +8483,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/lexicon-field-aware.test.js` — (LEX-01..LEX-05) field-aware lexicon contract. Pins: applicability states (never fabricated), provenance plumbing from dict/root tiers into materialized records, and bilingual renderer labels. (pins: `../js/domain/lexicalProvenance.js`, `../js/domain/wordStudy.js`, `../js/views/tafsirPanel.js`)
 - `tests/library-jump.test.js` — (v5.2.88, P2) library section jump chips: one chip per rendered section, targets matching section ids, EN+AR labels, sticky-row CSS with topbar-offset landings. (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/views/library.js`)
 - `tests/listen-all.test.js` — (v5.17.179, C18) "Listen to all" on the adhkar category view, first slice. What is pinned here: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
-- `tests/listening-resume.test.js` — C37 (v5.17.220): "Continue listening" — listening picks up where you stopped. Drives the REAL engine (fake audio driver), the REAL boot wiring (app/surahPlaybackMirror.js + app/listeningStamp.js), th… (pins: `../js/app/audioMirrors.js`, `../js/app/listeningStamp.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/lastPosition.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`, `../js/views/audioManager.js`, `../js/views/home.js`)
+- `tests/listening-resume.test.js` — C37 (v5.17.220): "Continue listening" — listening picks up where you stopped. Drives the REAL engine (fake audio driver), the REAL boot wiring (app/surahPlaybackMirror.js + app/listeningStamp.js), th… (pins: `../js/app/audioMirrors.js`, `../js/app/listeningStamp.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/lastPosition.js`, `../js/domain/surahName.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`, `../js/views/audioManager.js`, `../js/views/home.js`)
 - `tests/listening-seek.test.js` — C42 (v5.17.252): resuming lands on the saved second inside the saved ayah. Drives the REAL recitation driver over a fake <audio> element, so the seek (pins: `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/main-menu-hierarchy.test.js` — (no header comment) (pins: `../js/core/config/nav.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/manifest.test.js` — (no header comment) (pins: `./helpers/data-manifest.mjs`)

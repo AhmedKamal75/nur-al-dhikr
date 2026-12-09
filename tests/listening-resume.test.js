@@ -25,6 +25,7 @@ import {
 } from '../js/domain/lastPosition.js';
 import { resumePanelHTML } from '../js/views/home.js';
 import { renderAudio, AUDIO_RECENT_MAX } from '../js/views/audioManager.js';
+import { surahNameFrom } from '../js/domain/surahName.js';
 import { sanitizeRestoredPayload, persistedSnapshot } from '../js/core/state/restore.js';
 
 const SURAHS = [
@@ -458,6 +459,69 @@ describe('C42 the Recently listened list on the audio view', () => {
       'the head row alone; the list lives on the audio view'
     );
     assert.match(html, /data-position="4"/, 'the head row still carries its saved second');
+  });
+});
+
+describe('C42 one name for the surah across the panel', () => {
+  // numbers as strings on purpose: the meta list's `number` type is not
+  // guaranteed, and a strict comparison silently fell back to "Surah N".
+  const META = [
+    { number: '1', nameEn: 'Al-Fatiha', nameTransliteration: 'Al-Fātiḥah', nameAr: 'الفاتحة' },
+    { number: '2', nameEn: 'Al-Baqarah', nameTransliteration: 'Al-Baqarah', nameAr: 'البقرة' },
+  ];
+  const stateWith = ({ lang = 'en', meta = META, listening = [], bookmark = null }) => ({
+    ...initialState(),
+    settings: { ...initialState().settings, language: lang },
+    quran: { ...initialState().quran, meta: meta ? { surahs: meta } : null },
+    quranBookmark: bookmark
+      ? { ...initialState().quranBookmark, surah: bookmark, ts: 1 }
+      : initialState().quranBookmark,
+    lastPosition: { ...defaultLastPosition(), listening },
+  });
+
+  test('the listening row names the surah, and the number is only the fallback', () => {
+    const now = Date.now();
+    const named = resumePanelHTML(stateWith({ listening: [rec({ surah: 2, updatedAt: now })] }), {
+      now,
+    });
+    assert.match(named, /Al-Baqarah/);
+    assert.doesNotMatch(named, /Surah 2/);
+    const bare = resumePanelHTML(
+      stateWith({ meta: null, listening: [rec({ surah: 2, updatedAt: now })] }),
+      { now }
+    );
+    assert.match(bare, /Surah 2/, 'the honest fallback while the meta list is in flight');
+  });
+
+  test('the reading card and the listening row name the same surah', () => {
+    const now = Date.now();
+    const html = resumePanelHTML(
+      stateWith({ bookmark: '2', listening: [rec({ surah: 2, updatedAt: now })] }),
+      { now }
+    );
+    assert.equal(
+      [...html.matchAll(/Al-Baqarah/g)].length,
+      2,
+      'one name on the card, the same name on the row'
+    );
+    assert.doesNotMatch(html, /Surah 2/);
+  });
+
+  test('Arabic takes the Arabic name', () => {
+    const now = Date.now();
+    const html = resumePanelHTML(
+      stateWith({ lang: 'ar', listening: [rec({ surah: 2, updatedAt: now })] }),
+      { now }
+    );
+    assert.match(html, /البقرة/);
+  });
+
+  test('surahNameFrom matches the number whatever type it arrives as', () => {
+    assert.equal(surahNameFrom(META, 2, 'en'), 'Al-Baqarah');
+    assert.equal(surahNameFrom([{ ...META[1], number: 2 }], '2', 'en'), 'Al-Baqarah');
+    assert.equal(surahNameFrom(META, 2, 'ar'), 'البقرة');
+    assert.equal(surahNameFrom([], 2, 'en'), '', 'empty list: caller keeps its fallback');
+    assert.equal(surahNameFrom(undefined, 2, 'en'), '');
   });
 });
 

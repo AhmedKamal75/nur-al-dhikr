@@ -37,6 +37,7 @@ import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
 import { VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { readListeningList } from '../domain/lastPosition.js';
+import { surahNameFrom } from '../domain/surahName.js';
 
 function surahName(state, n) {
   const meta = state.quran.meta;
@@ -85,10 +86,9 @@ function recentlyListHTML(state, lang) {
   const rows = list
     .slice(0, AUDIO_RECENT_MAX)
     .map((rec) => {
-      const meta = state.quran?.meta?.surahs?.find((x) => Number(x.number) === rec.surah);
-      const name = meta
-        ? pickLocale({ en: meta.nameTransliteration || meta.nameEn, ar: meta.nameAr }, lang)
-        : `${t('quran.surah', lang)} ${rec.surah}`;
+      const name =
+        surahNameFrom(state.quran?.meta?.surahs, rec.surah, lang) ||
+        `${t('quran.surah', lang)} ${rec.surah}`;
       const pos = rec.positionSec > 0 ? ` data-position="${rec.positionSec}"` : '';
       return `
       <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(rec.surah) })}" data-action="surah-play" data-surah="${rec.surah}" data-from="${rec.ayah}"${pos}>

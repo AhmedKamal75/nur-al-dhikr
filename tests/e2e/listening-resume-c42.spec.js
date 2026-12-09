@@ -84,6 +84,20 @@ test('tapping a listed place on the audio view starts its surah at that ayah', a
     .toBe('3:9');
 });
 
+test('a cold Home names the surah on the listening row, not its number', async ({ page }) => {
+  await page.route(/everyayah|cdn\.islamic|mp3quran|quranicaudio/, (r) => r.abort());
+  await page.addInitScript(seedList(), {
+    records: [{ surah: 2, from: 1, ayah: 5, positionSec: 4 }],
+  });
+  // straight to Home: nothing else in the session has opened the reader, so
+  // the name can only come from the meta this view warms for itself.
+  await page.goto('./#/home');
+  const row = page.locator('.panel--resume [data-action="surah-play"]');
+  await expect(row).toContainText(/Al-Baqarah/, { timeout: 20000 });
+  await expect(row).toContainText(/ayah\u00a05/i);
+  await expect(row).not.toContainText(/Surah 2/);
+});
+
 test('Home keeps the head row alone, however long the list is', async ({ page }) => {
   await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
   await page.addInitScript(seedList(), {

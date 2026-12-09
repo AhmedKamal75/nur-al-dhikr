@@ -163,6 +163,7 @@ const APP_SHELL = [
   'js/domain/kids.js',
   'js/domain/launchIntents.js',
   'js/domain/lastPosition.js',
+  'js/domain/surahName.js',
   'js/domain/localeContent.js',
   'js/domain/locations.js',
   'js/domain/lexicalProvenance.js',
