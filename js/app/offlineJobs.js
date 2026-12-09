@@ -387,6 +387,41 @@ async function openDataCaches() {
   }
 }
 
+/**
+ * How many of the hadith group's book files are in the cache right now.
+ *
+ * The group row's number is read as "N of M files on this device", so it has
+ * to come from the cache rather than from the run that wrote it: a book
+ * downloaded on its own is the same file, and a file the reader removed is
+ * not there any more. Returns null when the catalog is not loaded, in which
+ * case the row is left alone.
+ */
+async function cachedHadithBookCount(books) {
+  const ids = (Array.isArray(books) ? books : [])
+    .map((b) => b?.id)
+    .filter((id) => typeof id === 'string' && hadithBookJob(books, id));
+  if (!ids.length) return null;
+  const cacheList = await openDataCaches();
+  if (!cacheList.length) return null;
+  let present = 0;
+  for (const id of ids) {
+    const url = hadithBookJob(books, id).urls[0];
+    for (const cache of cacheList) {
+      let hit = null;
+      try {
+        hit = await cache.match(url);
+      } catch {
+        hit = null;
+      }
+      if (hit) {
+        present += 1;
+        break;
+      }
+    }
+  }
+  return present;
+}
+
 /** Bytes the browser frees for one cached response; 0 when it cannot say. */
 async function cachedBytes(response) {
   if (!response) return 0;
@@ -439,9 +474,10 @@ export async function hadithBookCachedBytes(bookId) {
  * survive without a "unless" clause.
  *
  * The completion rows are recomputed rather than wiped: the book's own row
- * goes, and a group row that claimed the whole corpus is stepped down by the
- * one file that is now missing, so the Offline screen shows a partial group
- * instead of a row that says "downloaded" about something that is not.
+ * goes, and the hadith group row is recounted from the cache, so the Offline
+ * screen shows how many of the group's files are actually on the device
+ * instead of a row that says "downloaded" about something that is not. A
+ * partial row over-reports in the same way, so it is recounted too.
  *
  * Returns { removed, bytes, deleted, reason }. `reason: 'not-downloaded'` is
  * the no-op case; the caller must not turn it into a dialog. `reason: 'busy'`
@@ -483,10 +519,15 @@ export async function removeHadithBook(bookId) {
   const prev = { ...(state.settings?.offline || {}) };
   const at = Date.now();
   const group = prev.hadith;
-  if (group && Number(group.total) > 0 && Number(group.done) === Number(group.total)) {
-    // The group row counted this book's file as downloaded. One file is gone,
-    // so the row's own accounting says so — done is derived here, not measured.
-    prev.hadith = { ...group, done: Math.max(0, Number(group.total) - 1), at };
+  if (group && Number(group.total) > 0) {
+    // The row is read as "N of M files on this device", so it is recomputed
+    // from the cache instead of decremented: a partial row over-reports too,
+    // and the row does not record which files its count covered.
+    const present = await cachedHadithBookCount(state.hadith?.index?.books);
+    if (present !== null) {
+      const total = Number(group.total) || 0;
+      prev.hadith = { ...group, done: Math.min(total, Math.max(0, present)), at };
+    }
   }
   delete prev[key];
   store.dispatch(actions.updateSettings({ offline: prev }));

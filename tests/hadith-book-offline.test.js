@@ -287,6 +287,17 @@ const downloaded = (id, at = 1) => ({ [`hadith:${id}`]: { done: 1, total: 1, at 
 
 describe('C45 remove one hadith book', () => {
   let cacheStore;
+
+  /** Put the named books' files in the seeded data cache, as a download would. */
+  function seedBookFiles(...ids) {
+    const entries = cacheStore.get(DATA);
+    for (const id of ids) {
+      entries.set(
+        `data/hadith/${id}.json`,
+        new Response('x', { status: 200, headers: { 'content-length': '120' } })
+      );
+    }
+  }
   beforeEach(() => {
     cacheStore = stubCaches({
       [DATA]: {
@@ -332,15 +343,16 @@ describe('C45 remove one hadith book', () => {
     assert.deepEqual(offline(), before);
   });
 
-  test('a group row that claimed the whole corpus is stepped down by the one missing file', async () => {
+  test('a group row that claimed the whole corpus loses exactly the one missing file', async () => {
+    seedBookFiles('tirmidhi', 'abudawud', 'nawawi'); // the stub catalog's five books, all cached
     store.dispatch(
       actions.updateSettings({
-        offline: { hadith: { done: 13, total: 13, at: 1 }, ...downloaded('bukhari') },
+        offline: { hadith: { done: 5, total: 5, at: 1 }, ...downloaded('bukhari') },
       })
     );
     await removeHadithBook('bukhari');
-    assert.equal(offline().hadith.total, 13);
-    assert.equal(offline().hadith.done, 12, 'the group no longer claims the missing file');
+    assert.equal(offline().hadith.total, 5);
+    assert.equal(offline().hadith.done, 4, 'the group no longer claims the missing file');
     assert.equal(offline()['hadith:bukhari'], undefined);
     assert.equal(hadithBookOfflineState(offline(), 'bukhari'), 'none');
     assert.equal(
@@ -350,14 +362,28 @@ describe('C45 remove one hadith book', () => {
     );
   });
 
-  test('a partial group row is left exactly as it was', async () => {
+  test('a partial group row is recounted, not left claiming a file that is gone', async () => {
     store.dispatch(
       actions.updateSettings({
-        offline: { hadith: { done: 5, total: 13, at: 1 }, ...downloaded('bukhari') },
+        offline: { hadith: { done: 2, total: 5, at: 1 }, ...downloaded('bukhari') },
       })
     );
     await removeHadithBook('bukhari');
-    assert.deepEqual(offline().hadith, { done: 5, total: 13, at: 1 });
+    assert.deepEqual(offline().hadith, { done: 1, total: 5, at: offline().hadith.at });
+    assert.ok(offline().hadith.at > 1, 'the row records when it was last true');
+  });
+
+  test('a row that over-claimed is corrected by the measurement, not decremented', async () => {
+    // The row says every file is here, the cache holds two of the five. A
+    // decrement would leave 4; the count says 1 once bukhari goes.
+    store.dispatch(
+      actions.updateSettings({
+        offline: { hadith: { done: 5, total: 5, at: 1 }, ...downloaded('bukhari') },
+      })
+    );
+    await removeHadithBook('bukhari');
+    assert.equal(offline().hadith.done, 1);
+    assert.equal(offline().hadith.total, 5);
   });
 
   test('condition 1: notes, bookmarks and the place in the book all survive', async () => {

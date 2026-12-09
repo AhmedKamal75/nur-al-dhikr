@@ -59,7 +59,7 @@
     "js/app/asyncResource.js": "b093fdc62fb4ce92b0de6da17fa5fcc9f1b0b122c06c6c696831226bce1811ba",
     "js/app/bulkResources.js": "dc04a6d6a39e4e5f1307b69631ab045fe8a4167dbedb115730038c18b21244cc",
     "js/app/net.js": "593f1324896a4532ddf531631892ced1acf53f88143b06646accbe8f7f67e46c",
-    "js/app/offlineJobs.js": "429935c1e954bee92992ba2371f47fc11cc8b20cb6806f1a4b1b30634d9769ef",
+    "js/app/offlineJobs.js": "eb47ab092e5e33b7b24a5d81426a571db747e828b3c812294fe12184af4af644",
     "js/app/persistRequest.js": "5e229fad3ce1d4ba3a3e6231b5a6fcf149ffea6f93e1842a0827c92cb777cdef",
     "js/app/palette.js": "ee1aff4092e5fcdfbdcd0e59a9c913e0dc65617b0d3dbe893fafd3c615705d7b",
     "js/app/updatePrompt.js": "773b6dfd348627318bc3233a358c4e6b62e847d9126afdd2658931b61fbd75b1",
