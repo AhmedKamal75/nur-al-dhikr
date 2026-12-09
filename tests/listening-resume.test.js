@@ -24,6 +24,7 @@ import {
   LISTENING_RECENT_MS,
 } from '../js/domain/lastPosition.js';
 import { resumePanelHTML } from '../js/views/home.js';
+import { sanitizeRestoredPayload, persistedSnapshot } from '../js/core/state/restore.js';
 
 const SURAHS = [
   { number: 1, ayahCount: 7 },
@@ -427,5 +428,43 @@ describe('C42 the Home list below the continue row', () => {
   test('a saved second of zero is left off the row rather than sent as a seek', () => {
     const html = resumePanelHTML(listState(2, 0), { now: NOW });
     assert.doesNotMatch(html, /data-position=/);
+  });
+});
+
+describe('C42 backup and restore keep the list', () => {
+  test('an old-shaped snapshot restores as a one-item list, place intact', () => {
+    const old = {
+      settings: { language: 'en' },
+      lastPosition: { listening: rec({ positionSec: 41 }) },
+    };
+    const restored = sanitizeRestoredPayload(old);
+    assert.deepEqual(restored.lastPosition.listening, [rec({ positionSec: 41 })]);
+    assert.deepEqual(readListeningPosition(restored, NOW), rec({ positionSec: 41 }));
+  });
+
+  test('a full list round-trips through the snapshot, order and seconds intact', () => {
+    const listening = [
+      rec({ ayah: 3, positionSec: 12, updatedAt: NOW - 1000 }),
+      rec({ ayah: 2, positionSec: 0, updatedAt: NOW - 2000 }),
+      rec({ surah: 3, ayah: 9, positionSec: 7, updatedAt: NOW - 3000 }),
+    ];
+    const state = { ...initialState(), lastPosition: { ...defaultLastPosition(), listening } };
+    const restored = sanitizeRestoredPayload(JSON.parse(JSON.stringify(persistedSnapshot(state))));
+    assert.deepEqual(restored.lastPosition.listening, listening);
+  });
+
+  test('a hostile list is trimmed on restore: bad entries dropped, the cap held', () => {
+    const many = [];
+    for (let i = 1; i <= LISTENING_MAX + 3; i += 1) {
+      many.push(rec({ ayah: i, updatedAt: NOW - i }));
+    }
+    many.push({ surah: 999, ayah: 1, positionSec: 0, updatedAt: NOW });
+    many.push('junk');
+    const restored = sanitizeRestoredPayload({ lastPosition: { listening: many } });
+    assert.equal(restored.lastPosition.listening.length, LISTENING_MAX);
+    assert.ok(
+      restored.lastPosition.listening.every((r) => r.surah >= 1 && r.surah <= 114),
+      'no hostile surah survives'
+    );
   });
 });
