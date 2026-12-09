@@ -1,6 +1,6 @@
 # v5.17.255 - A shared verse carries its link in the caption
 
-- Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back. The text share and the clipboard fallback still carry the link on its own last line.
+- Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back.
 
 # v5.17.254 - A shared dhikr carries a link back to it
 
