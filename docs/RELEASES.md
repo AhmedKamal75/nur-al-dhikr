@@ -1,3 +1,9 @@
+## v5.17.253 - The reader says which verses it is showing
+
+- When the reader is showing part of a surah rather than the whole thing, the line under the surah's name now says which verses are on screen, "Verses 245-274 of 286", in place of the plain count. A whole surah still shows just its count, and nothing else on the page moves: it is the same line, saying something more specific.
+  Arabic: عندما يعرض القارئ جزءًا من السورة لا السورة كلها، يقول السطر تحت اسم السورة الآن أي الآيات على الشاشة: «الآيات 245–274 من 286» بدل العدد المجرّد. والسورة كاملة تبقى تعرض عددها فقط، ولا يتحرك شيء آخر في الصفحة: هو السطر نفسه يقول شيئًا أدق.
+  Date: 2026-12-09
+
 ## v5.17.252 - Listening picks up at the second, and keeps your last places
 
 - Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. The audio view lists the last few places you listened from, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. The Continue listening row names the surah instead of only its number. Nothing autoplays.
