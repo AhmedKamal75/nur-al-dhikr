@@ -69,7 +69,7 @@ export function resumeBannerHTML(state, selected, lang) {
 }
 
 /** (v5.17.252, C42) how many recent places the audio view lists. */
-const AUDIO_RECENT_MAX = 5;
+export const AUDIO_RECENT_MAX = 5;
 
 /**
  * (v5.17.252, C42) Recently listened: the bounded list of places the reader

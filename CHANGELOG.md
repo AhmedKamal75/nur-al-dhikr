@@ -1,6 +1,6 @@
 # v5.17.252 - Listening picks up at the second, and keeps your last places
 
-- Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. Home lists up to five recent places below Continue listening, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. Nothing autoplays.
+- Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. The audio view lists the last few places you listened from, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. Nothing autoplays.
 
 # v5.17.251 - One hadith book's download can be removed
 

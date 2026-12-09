@@ -24,6 +24,7 @@ import {
   LISTENING_RECENT_MS,
 } from '../js/domain/lastPosition.js';
 import { resumePanelHTML } from '../js/views/home.js';
+import { renderAudio, AUDIO_RECENT_MAX } from '../js/views/audioManager.js';
 import { sanitizeRestoredPayload, persistedSnapshot } from '../js/core/state/restore.js';
 
 const SURAHS = [
@@ -401,33 +402,62 @@ describe('the Home row', () => {
   });
 });
 
-describe('C42 the Home list below the continue row', () => {
-  const listState = (n, pos = 4) => {
+describe('C42 the Recently listened list on the audio view', () => {
+  // the audio view reads the live clock (it takes no `now`), so these records
+  // are stamped against it; the Home assertion below passes the same instant.
+  const listState = (n, pos = 4, now = Date.now()) => {
     const listening = [];
     for (let i = 1; i <= n; i += 1) {
-      listening.push(rec({ ayah: i, positionSec: pos, updatedAt: NOW - i * 1000 }));
+      listening.push(rec({ ayah: i, positionSec: pos, updatedAt: now - i * 1000 }));
     }
     return { ...initialState(), lastPosition: { ...defaultLastPosition(), listening } };
   };
+  const recentSection = (html) => {
+    const m = html.match(/<section class="panel panel--recent"[\s\S]*?<\/section>/);
+    assert.ok(m, 'the audio view renders the Recently listened section');
+    return m[0];
+  };
 
-  test('one place shows the continue row and nothing else', () => {
-    const html = resumePanelHTML(listState(1), { now: NOW });
-    assert.equal((html.match(/data-action="surah-play"/g) || []).length, 1);
-    assert.match(html, /Continue listening/);
+  test('one place shows one row', () => {
+    const sec = recentSection(renderAudio(listState(1)));
+    assert.match(sec, /Recently listened/);
+    assert.equal((sec.match(/data-action="surah-play"/g) || []).length, 1);
   });
 
   test('the list is bounded, newest first, and every row carries its saved second', () => {
-    const html = resumePanelHTML(listState(7), { now: NOW });
-    const rows = html.match(/data-action="surah-play"/g) || [];
-    assert.equal(rows.length, 6, 'the head row plus five recent places');
-    assert.match(html, /data-surah="2" data-from="1" data-position="4"/);
-    assert.match(html, /data-surah="2" data-from="6" data-position="4"/);
-    assert.doesNotMatch(html, /data-from="7"/, 'the sixth place is outside the bound');
+    const sec = recentSection(renderAudio(listState(7)));
+    assert.equal(
+      (sec.match(/data-action="surah-play"/g) || []).length,
+      AUDIO_RECENT_MAX,
+      'five places, newest first'
+    );
+    assert.match(sec, /data-surah="2" data-from="1" data-position="4"/);
+    assert.match(sec, /data-surah="2" data-from="5" data-position="4"/);
+    assert.doesNotMatch(sec, /data-from="6"/, 'the sixth place is outside the bound');
   });
 
   test('a saved second of zero is left off the row rather than sent as a seek', () => {
-    const html = resumePanelHTML(listState(2, 0), { now: NOW });
-    assert.doesNotMatch(html, /data-position=/);
+    assert.doesNotMatch(recentSection(renderAudio(listState(2, 0))), /data-position=/);
+  });
+
+  test('no section at all when there is nothing recent to show', () => {
+    const empty = {
+      ...initialState(),
+      lastPosition: { ...defaultLastPosition(), listening: [] },
+    };
+    assert.doesNotMatch(renderAudio(empty), /panel--recent/);
+  });
+
+  test('Home keeps only the head row, however long the list is', () => {
+    const now = Date.now();
+    const html = resumePanelHTML(listState(7, 4, now), { now });
+    assert.match(html, /Continue listening/);
+    assert.equal(
+      (html.match(/data-action="surah-play"/g) || []).length,
+      1,
+      'the head row alone; the list lives on the audio view'
+    );
+    assert.match(html, /data-position="4"/, 'the head row still carries its saved second');
   });
 });
 

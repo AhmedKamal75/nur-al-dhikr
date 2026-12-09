@@ -1,7 +1,7 @@
 ## v5.17.252 - Listening picks up at the second, and keeps your last places
 
-- Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. Home lists up to five recent places below Continue listening, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. Nothing autoplays.
-  Arabic: متابعة التلاوة تبدأ الآن من الثانية التي توقفت عندها داخل الآية المحفوظة، لا من أول الآية، ولا تُنقل الآية مرتين. ويعرض الرئيسية حتى خمسة مواضع حديثة تحت «متابعة الاستماع»، الأحدث أولًا: والضغط على أحدها يستأنف تلك السورة عند آيتها وثانيتها. والموضع الذي تعود إليه يُحدَّث في مكانه بدل أن يتكرر، ويحفظ القائمة عشرة مواضع، ولا يظهر موضع أقدم من أسبوع. ولا شيء يبدأ من نفسه.
+- Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. The audio view lists the last few places you listened from, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. Nothing autoplays.
+  Arabic: متابعة التلاوة تبدأ الآن من الثانية التي توقفت عندها داخل الآية المحفوظة، لا من أول الآية، ولا تُنقل الآية مرتين. ويعرض قسم «القراء والصوتيات» آخر المواضع التي استمعت منها، الأحدث أولًا: والضغط على أحدها يستأنف تلك السورة عند آيتها وثانيتها. والموضع الذي تعود إليه يُحدَّث في مكانه بدل أن يتكرر، ويحفظ القائمة عشرة مواضع، ولا يظهر موضع أقدم من أسبوع. ولا شيء يبدأ من نفسه.
   Date: 2026-12-09
 
 ## v5.17.251 - One hadith book's download can be removed

@@ -1,7 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * (v5.17.252, C42) the recently-listened list and the saved second.
+ * (v5.17.253, C42) the recently-listened list and the saved second.
+ *
+ * The list lives on the audio view, where the approved scope put it: a
+ * bounded, newest-first set of the places the reader stopped at, each
+ * carrying its own saved second. Home keeps the single Continue listening
+ * head row and nothing else, so the third test pins that shape down.
  */
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -20,7 +25,7 @@ function seedList() {
   };
 }
 
-test('the recent places list is bounded, newest first, and carries each saved second', async ({
+test('the audio view lists the recent places, newest first, each with its saved second', async ({
   page,
 }) => {
   const pageErrors = [];
@@ -33,10 +38,13 @@ test('the recent places list is bounded, newest first, and carries each saved se
       { surah: 4, from: 1, ayah: 2, positionSec: 0 },
     ],
   });
-  await page.goto('./#/home');
-  const rows = page.locator('.panel--resume [data-action="surah-play"]');
-  await expect(rows).toHaveCount(3, { timeout: 20000 });
-  await expect(rows.nth(0)).toContainText(/Continue listening/i);
+  await page.goto('./#/audio');
+  const panel = page.locator('.panel--recent');
+  await expect(panel).toContainText(/Recently listened/i, { timeout: 20000 });
+  const rows = panel.locator('[data-action="surah-play"]');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toHaveAttribute('data-surah', '2');
+  await expect(rows.nth(0)).toHaveAttribute('data-position', '4');
   await expect(rows.nth(1)).toHaveAttribute('data-surah', '3');
   await expect(rows.nth(1)).toHaveAttribute('data-position', '12');
   await expect(rows.nth(2)).toHaveAttribute('data-surah', '4');
@@ -51,7 +59,7 @@ test('the recent places list is bounded, newest first, and carries each saved se
   expect(pageErrors).toEqual([]);
 });
 
-test('tapping a listed place starts its surah at that ayah', async ({ page }) => {
+test('tapping a listed place on the audio view starts its surah at that ayah', async ({ page }) => {
   await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
   await page.addInitScript(seedList(), {
     records: [
@@ -59,8 +67,8 @@ test('tapping a listed place starts its surah at that ayah', async ({ page }) =>
       { surah: 3, from: 1, ayah: 9, positionSec: 12 },
     ],
   });
-  await page.goto('./#/home');
-  const second = page.locator('.panel--resume [data-action="surah-play"]').nth(1);
+  await page.goto('./#/audio');
+  const second = page.locator('.panel--recent [data-action="surah-play"]').nth(1);
   await expect(second).toHaveAttribute('data-surah', '3', { timeout: 20000 });
   await second.click();
   await expect
@@ -74,4 +82,22 @@ test('tapping a listed place starts its surah at that ayah', async ({ page }) =>
       { timeout: 10000 }
     )
     .toBe('3:9');
+});
+
+test('Home keeps the head row alone, however long the list is', async ({ page }) => {
+  await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
+  await page.addInitScript(seedList(), {
+    records: [
+      { surah: 2, from: 1, ayah: 5, positionSec: 4 },
+      { surah: 3, from: 1, ayah: 9, positionSec: 12 },
+      { surah: 4, from: 1, ayah: 2, positionSec: 0 },
+      { surah: 5, from: 1, ayah: 3, positionSec: 7 },
+    ],
+  });
+  await page.goto('./#/home');
+  const rows = page.locator('.panel--resume [data-action="surah-play"]');
+  await expect(rows).toHaveCount(1, { timeout: 20000 });
+  await expect(rows.nth(0)).toHaveAttribute('data-surah', '2');
+  await expect(rows.nth(0)).toHaveAttribute('data-position', '4');
+  await expect(page.locator('.panel--resume')).not.toContainText(/Recently listened/i);
 });
