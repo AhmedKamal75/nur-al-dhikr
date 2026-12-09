@@ -169,11 +169,22 @@ jobs:
       - name: Install the Chromium browser
         timeout-minutes: 10
         run: npx playwright install chromium
-      - run: EVIDENCE_MATRIX=1 npm run e2e
+      # B155 records that this step swings between 31.5m and 46.9m over twelve
+      # runs with the cause unknown. The reason it stays unknown is that the run
+      # reports nothing but a dot per test, so the job log cannot say which state
+      # paid for the minutes, and the artefact timestamps cannot say it either
+      # (four workers run states in parallel, so a gap between two directories is
+      # the scheduler, not a duration). `--reporter=list` prints one line per
+      # test with its own duration, which is the measurement the row is missing.
+      - run: EVIDENCE_MATRIX=1 npm run e2e -- --reporter=list
         env:
           CI: true
           # Keep the trace of a failed attempt, not all four projects' worth.
           PW_TRACE: retain-on-failure
+          # This leg is a measurement, so it does not retry: a retry records a
+          # state that eventually passed rather than the state as shipped. Same
+          # setting as the browser job above.
+          PW_RETRIES: 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
