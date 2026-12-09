@@ -81,6 +81,11 @@ export function driverSeekNext(sec) {
   pendingSeekSec = Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/** Test seam: what the next audible load will seek to, or null. */
+export function pendingSeekForTests() {
+  return pendingSeekSec;
+}
+
 /** Apply a pending seek once the element knows its duration; clamp inside it. */
 function applyPendingSeek(el) {
   if (pendingSeekSec == null || el !== frontEl) return;
@@ -500,6 +505,9 @@ export function stop() {
   playTickets.mint(); // pending play()/resume() rejections die silently below
   currentAttempt = null;
   lastSwapped = false;
+  // (v5.17.252, C42) a stopped session's resume ask must not ride the next
+  // unrelated load: it belongs to the media that was being started.
+  pendingSeekSec = null;
   if (frontEl) {
     // (v5.2.61) revoke spent Blob URLs (offline verse files) so repeated
     // plays never accumulate object URLs; CDN urls are unaffected.
