@@ -110,7 +110,11 @@ import {
   nextFreshIndex,
 } from '../domain/reflections.js';
 import { isDismissed } from '../domain/completedCards.js';
-import { readLastPositions, readListeningPosition } from '../domain/lastPosition.js';
+import {
+  readLastPositions,
+  readListeningPosition,
+  readListeningList,
+} from '../domain/lastPosition.js';
 import { keyToDate } from '../domain/review.js';
 import { findSession } from '../domain/tajweedCourse.js';
 import { tajweedRule } from '../domain/tajweed.js';
@@ -207,6 +211,9 @@ export function worshipTodayCardHTML(state) {
  * touched, the panel says so and offers al-Fatihah — absence stated,
  * never faked. Pure (state → HTML); exported for tests.
  */
+/** (v5.17.252, C42) how many recent places the Home panel lists below the head row. */
+const HOME_RECENT_MAX = 5;
+
 export function resumePanelHTML(state, opts = {}) {
   const lang = state.settings.language;
   const slots = readLastPositions(state);
@@ -273,6 +280,25 @@ export function resumePanelHTML(state, opts = {}) {
         <span class="worship-row__value" dir="auto">${escapeHTML(t('home.resume.listeningValue', lang, { name: sName, n: listening.ayah }))}</span>
         ${goIcon(lang, 13)}
       </a>`);
+    // (v5.17.252, C42) the rest of the bounded list, newest first: the same
+    // reader, so the row above and these rows cannot disagree about what is
+    // recent. The head row keeps its own label; these are the places behind
+    // it, and none of them autoplays either.
+    const rest = readListeningList(state, opts.now ?? Date.now()).slice(1, 1 + HOME_RECENT_MAX);
+    for (const rec of rest) {
+      const m = state.quran?.meta?.surahs?.find((x) => x.number === rec.surah);
+      const n = m
+        ? pickLocale({ en: m.nameTransliteration || m.nameEn, ar: m.nameAr }, lang)
+        : `${t('quran.surah', lang)} ${rec.surah}`;
+      const pos = rec.positionSec > 0 ? ` data-position="${rec.positionSec}"` : '';
+      rows.push(`
+      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(rec.surah) })}" data-action="surah-play" data-surah="${rec.surah}" data-from="${rec.ayah}"${pos}>
+        <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
+        <span class="worship-row__name">${escapeHTML(n)}</span>
+        <span class="worship-row__value" dir="auto">${escapeHTML(t('home.resume.recentlyValue', lang, { n: rec.ayah }))}</span>
+        ${goIcon(lang, 13)}
+      </a>`);
+    }
   }
   if (slots.mushaf) {
     rows.push(

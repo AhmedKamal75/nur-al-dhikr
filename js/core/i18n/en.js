@@ -696,6 +696,7 @@ export const en = {
   'home.resume.page': 'Page {n}',
   'home.resume.listening': 'Continue listening',
   'home.resume.listeningValue': '{name}, ayah\u00a0{n}',
+  'home.resume.recentlyValue': 'Ayah\u00a0{n}',
   'home.favorites': 'Favorites',
   'home.collections': 'Pinned Collections',
   'home.verseOfTheDay': 'Reflection',

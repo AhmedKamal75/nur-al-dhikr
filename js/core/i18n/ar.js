@@ -651,6 +651,7 @@ export const ar = {
   'home.resume.page': 'الصفحة {n}',
   'home.resume.listening': 'تابع الاستماع',
   'home.resume.listeningValue': '{name}،\u00a0الآية\u00a0{n}',
+  'home.resume.recentlyValue': 'الآية\u00a0{n}',
   'home.favorites': 'المفضلة',
   'home.collections': 'المجموعات المثبتة',
   'home.verseOfTheDay': 'تأمل',
