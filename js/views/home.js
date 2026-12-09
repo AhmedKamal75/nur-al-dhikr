@@ -5,6 +5,7 @@ import { collectionReadableCount } from '../services/focusQueue.js';
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
+import { surahNameFrom } from '../domain/surahName.js';
 import {
   pickLocale,
   categoryDisplayName,
@@ -215,14 +216,8 @@ export function resumePanelHTML(state, opts = {}) {
   // row below resolves its own: the reader's language, from the loaded meta
   // list. The number stays as the honest fallback while that list is in flight,
   // and the name is never printed beside it.
-  const quranMeta = slots.quran
-    ? state.quran?.meta?.surahs?.find((s) => String(s.number) === slots.quran.surah)
-    : null;
-  const quranSurahName = quranMeta
-    ? pickLocale(
-        { en: quranMeta.nameTransliteration || quranMeta.nameEn, ar: quranMeta.nameAr },
-        lang
-      )
+  const quranSurahName = slots.quran
+    ? surahNameFrom(state.quran?.meta?.surahs, slots.quran.surah, lang)
     : '';
 
   // The legacy one-shot return-to-recitation, verbatim: shows only while
@@ -259,12 +254,14 @@ export function resumePanelHTML(state, opts = {}) {
   // the surah's own name only, no pressure copy.
   const listening = readListeningPosition(state, opts.now ?? Date.now());
   if (listening && !state.surahPlayback?.active) {
-    const meta = state.quran?.meta?.surahs?.find((s) => s.number === listening.surah);
-    const sName = meta
-      ? pickLocale({ en: meta.nameTransliteration || meta.nameEn, ar: meta.nameAr }, lang)
-      : `${t('quran.surah', lang)} ${listening.surah}`;
+    const sName =
+      surahNameFrom(state.quran?.meta?.surahs, listening.surah, lang) ||
+      `${t('quran.surah', lang)} ${listening.surah}`;
+    // (v5.17.252, C42) the saved second rides the row, so the tap resumes the
+    // ayah where it stopped; a zero is left off rather than sent as a seek.
+    const posAttr = listening.positionSec > 0 ? ` data-position="${listening.positionSec}"` : '';
     rows.push(`
-      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(listening.surah) })}" data-action="surah-play" data-surah="${listening.surah}" data-from="${listening.ayah}">
+      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(listening.surah) })}" data-action="surah-play" data-surah="${listening.surah}" data-from="${listening.ayah}"${posAttr}>
         <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
         <span class="worship-row__name">${escapeHTML(t('home.resume.listening', lang))}</span>
         <span class="worship-row__value" dir="auto">${escapeHTML(t('home.resume.listeningValue', lang, { name: sName, n: listening.ayah }))}</span>

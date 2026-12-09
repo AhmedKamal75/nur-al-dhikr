@@ -53,7 +53,7 @@ export function defaultLastPosition() {
     hadith: null,
     tajweedLesson: null,
     tajweedRule: null,
-    listening: null,
+    listening: [],
   };
 }
 
@@ -103,6 +103,8 @@ export const LISTENING_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
 const LISTENING_FUTURE_SKEW_MS = 5 * 60 * 1000;
 const MAX_AYAH = 286;
 const MAX_POSITION_SEC = 3600;
+/** (v5.17.252, C42) the recently-listened list is bounded; its head is the Home row. */
+export const LISTENING_MAX = 10;
 
 /**
  * (v5.17.220, C37) where verse-by-verse listening stopped:
@@ -131,13 +133,40 @@ export function sanitizeListening(raw) {
   return { surah, from, ayah, positionSec, updatedAt };
 }
 
+/**
+ * (v5.17.252, C42) the listening slot is a bounded list, newest first.
+ *
+ * A single record written by an older build reads as a one-item list, so an
+ * upgrade keeps the place it saved. Duplicates by surah+ayah collapse to the
+ * newest stamp: the list is a place in the recitation, not a visit log.
+ */
+export function sanitizeListeningList(raw) {
+  const items = Array.isArray(raw) ? raw : raw == null ? [] : [raw];
+  const seen = new Set();
+  const out = [];
+  for (const item of items) {
+    const rec = sanitizeListening(item);
+    if (!rec) continue;
+    const key = `${rec.surah}:${rec.ayah}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(rec);
+  }
+  out.sort((a, b) => b.updatedAt - a.updatedAt);
+  return out.slice(0, LISTENING_MAX);
+}
+
+/** The recent listening places, newest first; the Home row is [0]. */
+export function readListeningList(state, now = Date.now()) {
+  return sanitizeListeningList(state?.lastPosition?.listening).filter((rec) => {
+    const age = now - rec.updatedAt;
+    return age <= LISTENING_RECENT_MS && age >= -LISTENING_FUTURE_SKEW_MS;
+  });
+}
+
 /** The listening record only while it is valid AND recent; otherwise null. */
 export function readListeningPosition(state, now = Date.now()) {
-  const rec = sanitizeListening(state?.lastPosition?.listening);
-  if (!rec) return null;
-  const age = now - rec.updatedAt;
-  if (age > LISTENING_RECENT_MS || age < -LISTENING_FUTURE_SKEW_MS) return null;
-  return rec;
+  return readListeningList(state, now)[0] || null;
 }
 
 /**
@@ -154,7 +183,7 @@ export function sanitizeLastPosition(raw) {
     hadith: sanitizeHadith(raw.hadith),
     tajweedLesson: sanitizeTajweedLesson(raw.tajweedLesson),
     tajweedRule: sanitizeTajweedRule(raw.tajweedRule),
-    listening: sanitizeListening(raw.listening),
+    listening: sanitizeListeningList(raw.listening),
   };
 }
 

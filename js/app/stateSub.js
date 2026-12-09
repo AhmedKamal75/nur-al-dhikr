@@ -385,6 +385,20 @@ export function onStateChange(stateArg, action) {
     if (state.activeView === VIEWS.STATISTICS || state.activeView === VIEWS.CERTIFICATE) {
       ensureMushafMeta();
     }
+    // (v5.17.253, C42) Home names the surah on the Continue listening row and
+    // on the reading card above it, and both names come from quran-meta, which
+    // nothing on Home used to fetch: a cold Home painted "Surah N" on both
+    // rows while the same surah was named everywhere else. Warm it when that
+    // panel actually has something to name; the quran-meta failure flag stops
+    // a retry loop when the fetch cannot land.
+    if (
+      state.activeView === VIEWS.HOME &&
+      (state.lastPosition?.listening?.length || state.lastPosition?.quran) &&
+      !state.quran.meta &&
+      !state.loadErrors?.['quran-meta']
+    ) {
+      void ensureQuranMeta();
+    }
     if (state.activeView === VIEWS.AUDIO) ensureRecitersData(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncVerseStatus(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncBatchResume(state);

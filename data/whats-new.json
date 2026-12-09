@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.252",
+      "title": "Listening picks up at the second, and keeps your last places",
+      "date": "2026-12-09",
+      "en": "Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. …",
+      "ar": "متابعة التلاوة تبدأ الآن من الثانية التي توقفت عندها داخل الآية المحفوظة، لا من أول الآية، ولا تُنقل الآية مرتين. ويعرض قسم «القراء والصوتيات» آخر المواضع التي استمعت منها، الأحدث أولًا: والضغط على أحدها يستأنف تلك السورة عند آيتها وثانيتها. والموضع الذي تعود إليه يُحدَّث في مكانه بدل أن يتكرر، ويحفظ القائمة عشرة مواضع، ولا يظهر موضع أقدم من أسبوع. ولا شيء يبدأ من نفسه. ويعرض صفّ «متابعة الاستماع» اسم السورة بدل رقمها وحده."
+    },
+    {
       "version": "5.17.251",
       "title": "One hadith book's download can be removed",
       "date": "2026-12-09",
@@ -28,13 +35,6 @@
       "date": "2026-12-08",
       "en": "Tapping a row that points at the verse already open now lands on that verse instead of throwing you to the top of the surah - the Memorize link in the study tray is one. …",
       "ar": "الضغط على صفّ يشير إلى الآية المفتوحة نفسها يهبط الآن على تلك الآية بدل أن يرميك إلى أول السورة، ومنه رابط «الحفظ» في لوحة الدراسة. أما الضغط على عنصر تنقّل لا يسمّي آية فيعيدك إلى أعلى الصفحة كما كان."
-    },
-    {
-      "version": "5.17.247",
-      "title": "A shared verse carries a link back to it",
-      "date": "2026-12-08",
-      "en": "Sharing a verse now sends a way back to it: the card share, the text share and the copied text all carry a link that opens the reader on that verse. …",
-      "ar": "صار مشاركة الآية تحمل طريقًا للعودة إليها: مشاركة البطاقة، ومشاركة النص، والنص المنسوخ، كلها تحمل رابطًا يفتح القارئ على تلك الآية. ويأتي الرابط بجانب الصورة لا داخلها."
     }
   ]
 }
