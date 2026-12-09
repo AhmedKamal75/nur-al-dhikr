@@ -2084,7 +2084,7 @@ export const ar = {
   'plog.logAction': 'تسجيل الصلاة',
   'plog.allLoggedToast': 'سجّلت الصلوات الخمس — بارك الله فيك.',
   'card.imageSaved': 'حُفظت الصورة في التنزيلات.',
-  'card.imageSavedWithLink': 'حُفظت الصورة في التنزيلات، ونُسخ رابط هذا العنصر.',
+  'card.imageSavedWithLink': 'حُفظت الصورة في التنزيلات، ونُسخ الرابط.',
   'moods.selection': 'اختيار الأدعية',
   'moods.selectedCount': 'تم اختيار {n}',
   'moods.selectAll': 'اختيار كل المتاح',

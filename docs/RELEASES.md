@@ -1,3 +1,9 @@
+## v5.17.256 - A saved verse card keeps its link
+
+- Saving a verse card now copies the link to the clipboard, so a saved image can take you to the verse.
+  Arabic: حفظ بطاقة آية ينسخ الآن الرابط إلى الحافظة، فيبقى للصورة المحفوظة طريق للعودة إلى الآية.
+  Date: 2026-12-09
+
 ## v5.17.255 - A shared verse carries its link in the caption
 
 - Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back.

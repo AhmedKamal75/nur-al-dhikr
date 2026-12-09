@@ -168,7 +168,20 @@ export async function shareAyahCard(surahNum, ayahNum) {
       handled = true;
     } else {
       downloadBlob(blob, ayahCardFilename(payload));
-      showToast(t('card.imageSaved', lang));
+      // (B157) A saved PNG cannot carry a link, so the link goes to the clipboard
+      // beside it. The toast claims the copy only when the write resolved; a
+      // refused write says the image was saved and nothing more. Same shape and
+      // the same strings as the library item's save path.
+      let linked = false;
+      if (share.url) {
+        try {
+          await navigator.clipboard.writeText(share.url);
+          linked = true;
+        } catch {
+          linked = false;
+        }
+      }
+      showToast(t(linked ? 'card.imageSavedWithLink' : 'card.imageSaved', lang));
       handled = true;
     }
   } catch (err) {
