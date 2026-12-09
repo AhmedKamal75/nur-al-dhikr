@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 276 — data files: 30 — tests: 349
+- js modules: 276 — data files: 30 — tests: 350
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1440,7 +1440,7 @@ job: Kids-mode helpers: the surah list and the surah-name memory quiz. Degamifie
 
 job: the unified "where was I" service (merged-plan item 2). Seven honest slots, one reader: quran ......... state.quranBookmark.surah (classic reader, 1..114)
 
-- exports: `LAST_POSITION_SLOTS` (const), `defaultLastPosition` (function), `LISTENING_RECENT_MS` (const), `sanitizeListening` (function), `readListeningPosition` (function), `sanitizeLastPosition` (function), `readLastPositions` (function), `hasAnyLastPosition` (function)
+- exports: `LAST_POSITION_SLOTS` (const), `defaultLastPosition` (function), `LISTENING_RECENT_MS` (const), `LISTENING_MAX` (const), `sanitizeListening` (function), `sanitizeListeningList` (function), `readListeningList` (function), `readListeningPosition` (function), `sanitizeLastPosition` (function), `readLastPositions` (function), `hasAnyLastPosition` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2234,7 +2234,7 @@ job: A handful of distinct, named alert tones synthesized with the Web Audio API
 
 job: (no header comment)
 
-- exports: `onPreloadSample` (function), `setMuted` (function), `isMuted` (function), `onPlaybackChange` (function), `onPlaybackError` (function), `offPlaybackError` (function), `onPlaybackEnded` (function), `offPlaybackEnded` (function), `lastPlaySwapped` (function), `prunePool` (function), `preload` (function), `play` (function), `stop` (function), `pause` (function), `resume` (function), `currentTimeSec` (function), `hasEnded` (function), `setVolume` (function), `setPlaybackRate` (function), `isPlaying` (function), `currentlyPlayingKey` (function), `configureDriver` (function), `driverPlay` (function), `driverStop` (function), `driverSetVolume` (function), `driverSetRate` (function), `driverPause` (function), `driverResume` (function), `driverPositionSec` (function), `driverHasEnded` (function), `driverOnEnded` (function), `driverOnError` (function), `driverOffEnded` (function), `driverOffError` (function), `driverPreload` (function), `resetRecitationForTests` (function)
+- exports: `driverSeekNext` (function), `pendingSeekForTests` (function), `onPreloadSample` (function), `setMuted` (function), `isMuted` (function), `onPlaybackChange` (function), `onPlaybackError` (function), `offPlaybackError` (function), `onPlaybackEnded` (function), `offPlaybackEnded` (function), `lastPlaySwapped` (function), `prunePool` (function), `preload` (function), `play` (function), `stop` (function), `pause` (function), `resume` (function), `currentTimeSec` (function), `hasEnded` (function), `setVolume` (function), `setPlaybackRate` (function), `isPlaying` (function), `currentlyPlayingKey` (function), `configureDriver` (function), `driverPlay` (function), `driverStop` (function), `driverSetVolume` (function), `driverSetRate` (function), `driverPause` (function), `driverResume` (function), `driverPositionSec` (function), `driverHasEnded` (function), `driverOnEnded` (function), `driverOnError` (function), `driverOffEnded` (function), `driverOffError` (function), `driverPreload` (function), `resetRecitationForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2635,7 +2635,7 @@ job: (header names file only — no job line)
 - exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `syncPrayerRibbonStack` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
 - emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`, `surah-play`
 - handles: —
-- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger` (+99 more)
+- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger` (+100 more)
 - routes: `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/views/installRow.js`
@@ -3534,6 +3534,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `LEGACY_STEP_ORDER`: `js/domain/onboarding.js`
 - `LESSON_EXAMPLE_COUNT`: `js/domain/tajweedLessons.js`
 - `LEXICAL_STATES`: `js/domain/lexicalProvenance.js`
+- `LISTENING_MAX`: `js/domain/lastPosition.js`
 - `LISTENING_RECENT_MS`: `js/domain/lastPosition.js`
 - `LOCATION_PROFILES_CAP`: `js/domain/locations.js`
 - `LOCATION_PROFILES_PRESETS`: `js/domain/locations.js`
@@ -4078,6 +4079,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `driverPositionSec`: `js/services/recitation.js`
 - `driverPreload`: `js/services/recitation.js`
 - `driverResume`: `js/services/recitation.js`
+- `driverSeekNext`: `js/services/recitation.js`
 - `driverSetRate`: `js/services/recitation.js`
 - `driverSetVolume`: `js/services/recitation.js`
 - `driverStop`: `js/services/recitation.js`
@@ -4591,6 +4593,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pendingByPrayer`: `js/domain/qada.js`
 - `pendingHadithReveal`: `js/ui/readingTokens.js`
 - `pendingQada`: `js/domain/qada.js`
+- `pendingSeekForTests`: `js/services/recitation.js`
 - `percentile`: `js/services/gapTelemetry.js`
 - `permissionState`: `js/services/notifications.js`
 - `persistedSnapshot`: `js/core/state/restore.js`, `js/core/state.js`
@@ -4674,6 +4677,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readAutoSnapshot`: `js/services/backup.js`
 - `readFileAsText`: `js/services/backup.js`
 - `readLastPositions`: `js/domain/lastPosition.js`
+- `readListeningList`: `js/domain/lastPosition.js`
 - `readListeningPosition`: `js/domain/lastPosition.js`
 - `readScrollTop`: `js/app/renderer.js`
 - `readWindow`: `js/domain/readerWindow.js`
@@ -4862,6 +4866,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sanitizeInstallDeferral`: `js/domain/install.js`
 - `sanitizeLastPosition`: `js/domain/lastPosition.js`
 - `sanitizeListening`: `js/domain/lastPosition.js`
+- `sanitizeListeningList`: `js/domain/lastPosition.js`
 - `sanitizeLocationProfiles`: `js/domain/locations.js`
 - `sanitizeMemRecords`: `js/domain/hifz.js`
 - `sanitizeMushafPrefs`: `js/core/config/sanitize.js`
@@ -5962,6 +5967,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `driverpositionsec`: `js/services/recitation.js`
 - `driverpreload`: `js/services/recitation.js`
 - `driverresume`: `js/services/recitation.js`
+- `driverseeknext`: `js/services/recitation.js`
 - `driversetrate`: `js/services/recitation.js`
 - `driversetvolume`: `js/services/recitation.js`
 - `driverstop`: `js/services/recitation.js`
@@ -7078,6 +7084,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pendingbyprayer`: `js/domain/qada.js`
 - `pendinghadithreveal`: `js/ui/readingTokens.js`
 - `pendingqada`: `js/domain/qada.js`
+- `pendingseekfortests`: `js/services/recitation.js`
 - `people`: `js/services/dataHealth.js`, `js/services/shareCard.js`
 - `percentile`: `js/services/gapTelemetry.js`
 - `periodicsync`: `js/app/triggers.js`
@@ -7305,6 +7312,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readingsincefortests`: `js/app/readingTimer.js`
 - `readingstreak`: `js/domain/worship.js`
 - `readlastpositions`: `js/domain/lastPosition.js`
+- `readlisteninglist`: `js/domain/lastPosition.js`
 - `readlisteningposition`: `js/domain/lastPosition.js`
 - `reads`: `js/views/tajweedCourseView.js`
 - `readscrolltop`: `js/app/renderer.js`
@@ -7606,6 +7614,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sanitizeinstalldeferral`: `js/domain/install.js`
 - `sanitizelastposition`: `js/domain/lastPosition.js`
 - `sanitizelistening`: `js/domain/lastPosition.js`
+- `sanitizelisteninglist`: `js/domain/lastPosition.js`
 - `sanitizelocationprofiles`: `js/domain/locations.js`
 - `sanitizememrecords`: `js/domain/hifz.js`
 - `sanitizemushafprefs`: `js/core/config/sanitize.js`
@@ -8461,7 +8470,8 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/lexicon-field-aware.test.js` — (LEX-01..LEX-05) field-aware lexicon contract. Pins: applicability states (never fabricated), provenance plumbing from dict/root tiers into materialized records, and bilingual renderer labels. (pins: `../js/domain/lexicalProvenance.js`, `../js/domain/wordStudy.js`, `../js/views/tafsirPanel.js`)
 - `tests/library-jump.test.js` — (v5.2.88, P2) library section jump chips: one chip per rendered section, targets matching section ids, EN+AR labels, sticky-row CSS with topbar-offset landings. (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/views/library.js`)
 - `tests/listen-all.test.js` — (v5.17.179, C18) "Listen to all" on the adhkar category view, first slice. What is pinned here: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
-- `tests/listening-resume.test.js` — C37 (v5.17.220): "Continue listening" — listening picks up where you stopped. Drives the REAL engine (fake audio driver), the REAL boot wiring (app/surahPlaybackMirror.js + app/listeningStamp.js), th… (pins: `../js/app/audioMirrors.js`, `../js/app/listeningStamp.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/lastPosition.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`, `../js/views/home.js`)
+- `tests/listening-resume.test.js` — C37 (v5.17.220): "Continue listening" — listening picks up where you stopped. Drives the REAL engine (fake audio driver), the REAL boot wiring (app/surahPlaybackMirror.js + app/listeningStamp.js), th… (pins: `../js/app/audioMirrors.js`, `../js/app/listeningStamp.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/lastPosition.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`, `../js/views/home.js`)
+- `tests/listening-seek.test.js` — C42 (v5.17.252): resuming lands on the saved second inside the saved ayah. Drives the REAL recitation driver over a fake <audio> element, so the seek (pins: `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/main-menu-hierarchy.test.js` — (no header comment) (pins: `../js/core/config/nav.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/manifest.test.js` — (no header comment) (pins: `./helpers/data-manifest.mjs`)
 - `tests/mediaSession.test.js` — (no header comment) (pins: `../js/services/mediaSession.js`)

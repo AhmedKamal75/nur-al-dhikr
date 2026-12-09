@@ -1,3 +1,7 @@
+# v5.17.252 - Listening picks up at the second, and keeps your last places
+
+- Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. Home lists up to five recent places below Continue listening, newest first: tapping one resumes that surah at its own verse and second. A place you come back to updates in place instead of piling up, the list keeps the ten most recent, and a place older than a week stops showing. Nothing autoplays.
+
 # v5.17.251 - One hadith book's download can be removed
 
 - A hadith book you downloaded for offline now offers Remove on its tile and on its own page, and it asks first: the confirmation names the book and the room that comes back. Only that book's downloaded text goes. The other books, the hadith index, your notes, your bookmarks and your place in the book all stay, and the row that counted the whole collection as downloaded steps down by that one file, so Offline no longer claims a book that is not there.
