@@ -391,6 +391,14 @@ export const en = {
   'offline.clearStudyBody':
     'Frees text-corpus downloads (Qur’an, Hadith, Tafsir, word study). Audio and settings are untouched.',
   'offline.clearStudyDone': 'Study downloads cleared.',
+  'offline.removeBook': 'Remove download',
+  'offline.removeBookAria': 'Remove {book} from offline',
+  'offline.removeBookConfirm':
+    'Remove {book} from offline? This frees about {size}. Your notes, bookmarks and your place in {book} stay on this device, and downloading it again costs the same data.',
+  'offline.removeBookConfirmNoSize':
+    'Remove {book} from offline? Its downloaded text goes. Your notes, bookmarks and your place in {book} stay on this device, and downloading it again costs the same data.',
+  'offline.removeBookDone': '{book} removed from offline. About {size} freed.',
+  'offline.removeBookDoneNoSize': '{book} removed from offline.',
   'offline.audioTitle': 'Reciter voices?',
   'offline.audioBody':
     'Audio stays separate: pick a reciter in Audio and download the full mushaf there (about 1–2 GB).',

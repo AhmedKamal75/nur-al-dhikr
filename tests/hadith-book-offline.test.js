@@ -13,6 +13,7 @@ import { runOfflineBatch } from '../js/app/offlineJobs.js';
 import { renderHadith } from '../js/views/hadith.js';
 import { sanitizeSettings } from '../js/core/config/sanitize.js';
 import { HADITH_BOOK_ROW_RE, hadithBookJob, hadithBookOfflineState } from '../js/domain/offline.js';
+import { hadithBookCachedBytes, removeHadithBook } from '../js/app/offlineJobs.js';
 
 const sanitizeOfflineStatus = (o) => sanitizeSettings({ offline: o }).offline;
 const BOOKS = [
@@ -239,6 +240,209 @@ describe('C38 one hadith book offline', () => {
   test('hadithBookJob rejects ids outside the catalog', () => {
     assert.equal(hadithBookJob(BOOKS, 'zzz'), null);
     assert.deepEqual(hadithBookJob(BOOKS, 'muslim').urls, ['data/hadith/muslim.json']);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* C45 (v5.17.251): remove ONE book, the way it was added              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A CacheStorage stand-in shaped like the real one for the two calls the
+ * removal path makes: keys() then open() per cache, and match/delete per
+ * entry. Seeded as if the download had already written the book.
+ */
+function stubCaches(seed = {}) {
+  const store = new Map();
+  for (const [name, urls] of Object.entries(seed)) {
+    const entries = new Map();
+    for (const [url, size] of Object.entries(urls)) {
+      entries.set(
+        url,
+        new Response('x', { status: 200, headers: { 'content-length': String(size) } })
+      );
+    }
+    store.set(name, entries);
+  }
+  const api = {
+    keys: async () => [...store.keys()],
+    open: async (name) => {
+      if (!store.has(name)) store.set(name, new Map());
+      const entries = store.get(name);
+      return {
+        match: async (url) => entries.get(String(url)),
+        delete: async (url) => entries.delete(String(url)),
+        keys: async () => [...entries.keys()],
+        put: async (url, res) => entries.set(String(url), res),
+      };
+    },
+    delete: async (name) => store.delete(name),
+  };
+  globalThis.caches = api;
+  return store;
+}
+const DATA = 'nur-al-dhikr-v9.9.9-data';
+const has = (store, cache, url) => (store.get(cache) || new Map()).has(url);
+const downloaded = (id, at = 1) => ({ [`hadith:${id}`]: { done: 1, total: 1, at } });
+
+describe('C45 remove one hadith book', () => {
+  let cacheStore;
+
+  /** Put the named books' files in the seeded data cache, as a download would. */
+  function seedBookFiles(...ids) {
+    const entries = cacheStore.get(DATA);
+    for (const id of ids) {
+      entries.set(
+        `data/hadith/${id}.json`,
+        new Response('x', { status: 200, headers: { 'content-length': '120' } })
+      );
+    }
+  }
+  beforeEach(() => {
+    cacheStore = stubCaches({
+      [DATA]: {
+        'data/hadith/index.json': 40,
+        'data/hadith/bukhari.json': 900,
+        'data/hadith/muslim.json': 700,
+      },
+    });
+  });
+
+  test('removes that book entry and row, and leaves the sibling book alone', async () => {
+    store.dispatch(
+      actions.updateSettings({ offline: { ...downloaded('bukhari'), ...downloaded('muslim') } })
+    );
+    const res = await removeHadithBook('bukhari');
+    assert.equal(res.removed, true);
+    assert.equal(res.bytes, 900, 'reports the bytes the entry held');
+    assert.equal(has(cacheStore, DATA, 'data/hadith/bukhari.json'), false);
+    assert.equal(has(cacheStore, DATA, 'data/hadith/muslim.json'), true, 'sibling survives');
+    assert.equal(has(cacheStore, DATA, 'data/hadith/index.json'), true, 'index survives');
+    assert.deepEqual(Object.keys(offline()), ['hadith:muslim']);
+    assert.equal(hadithBookOfflineState(offline(), 'bukhari'), 'none');
+    assert.equal(hadithBookOfflineState(offline(), 'muslim'), 'done');
+  });
+
+  test('a book that is not downloaded is a silent no-op: no rows, no bytes, no deletion', async () => {
+    const before = { ...offline() };
+    const res = await removeHadithBook('muslim');
+    assert.equal(res.removed, false);
+    assert.equal(res.reason, 'not-downloaded');
+    assert.equal(res.bytes, 0);
+    assert.deepEqual(offline(), before);
+    assert.equal(has(cacheStore, DATA, 'data/hadith/muslim.json'), true);
+  });
+
+  test('the click handler on a book that is not downloaded opens nothing and changes nothing', async () => {
+    // The dialog path needs a DOM; if the guard ever stops returning early the
+    // handler throws here instead of quietly opening a confirm for a book that
+    // has nothing to remove. That is the assertion, not the absence of a throw.
+    assert.equal(typeof globalThis.document, 'undefined', 'this test relies on having no DOM');
+    const before = { ...offline() };
+    await clickHandlers['offline-remove-book']({ bookId: 'muslim' });
+    assert.deepEqual(offline(), before);
+  });
+
+  test('a group row that claimed the whole corpus loses exactly the one missing file', async () => {
+    seedBookFiles('tirmidhi', 'abudawud', 'nawawi'); // the stub catalog's five books, all cached
+    store.dispatch(
+      actions.updateSettings({
+        offline: { hadith: { done: 5, total: 5, at: 1 }, ...downloaded('bukhari') },
+      })
+    );
+    await removeHadithBook('bukhari');
+    assert.equal(offline().hadith.total, 5);
+    assert.equal(offline().hadith.done, 4, 'the group no longer claims the missing file');
+    assert.equal(offline()['hadith:bukhari'], undefined);
+    assert.equal(hadithBookOfflineState(offline(), 'bukhari'), 'none');
+    assert.equal(
+      hadithBookOfflineState(offline(), 'muslim'),
+      'none',
+      'a partial group marks no book'
+    );
+  });
+
+  test('a partial group row is recounted, not left claiming a file that is gone', async () => {
+    store.dispatch(
+      actions.updateSettings({
+        offline: { hadith: { done: 2, total: 5, at: 1 }, ...downloaded('bukhari') },
+      })
+    );
+    await removeHadithBook('bukhari');
+    assert.deepEqual(offline().hadith, { done: 1, total: 5, at: offline().hadith.at });
+    assert.ok(offline().hadith.at > 1, 'the row records when it was last true');
+  });
+
+  test('a row that over-claimed is corrected by the measurement, not decremented', async () => {
+    // The row says every file is here, the cache holds two of the five. A
+    // decrement would leave 4; the count says 1 once bukhari goes.
+    store.dispatch(
+      actions.updateSettings({
+        offline: { hadith: { done: 5, total: 5, at: 1 }, ...downloaded('bukhari') },
+      })
+    );
+    await removeHadithBook('bukhari');
+    assert.equal(offline().hadith.done, 1);
+    assert.equal(offline().hadith.total, 5);
+  });
+
+  test('condition 1: notes, bookmarks and the place in the book all survive', async () => {
+    store.dispatch(actions.updateSettings({ offline: downloaded('bukhari') }));
+    store.dispatch(actions.setHadithNote('bukhari:1', 'my note'));
+    store.dispatch(actions.toggleHadithBookmark('bukhari', 2));
+    store.dispatch(actions.setHadithLast('bukhari', 7));
+    const notesBefore = { ...store.getState().hadithNotes };
+    const marksBefore = [...store.getState().hadithBookmarks];
+    const posBefore = { ...store.getState().lastPosition.hadith };
+    assert.ok(Object.keys(notesBefore).length > 0, 'the note was written');
+    assert.ok(marksBefore.length > 0, 'the bookmark was written');
+    await removeHadithBook('bukhari');
+    assert.deepEqual(store.getState().hadithNotes, notesBefore);
+    assert.deepEqual(store.getState().hadithBookmarks, marksBefore);
+    assert.deepEqual(store.getState().lastPosition.hadith, posBefore);
+  });
+
+  test('a batch that starts while the confirmation is open stops the removal', async () => {
+    store.dispatch(actions.updateSettings({ offline: downloaded('bukhari') }));
+    store.dispatch(
+      actions.setOfflineProgress({ running: true, group: null, done: 1, total: 9, failed: 0 })
+    );
+    const res = await removeHadithBook('bukhari');
+    assert.equal(res.removed, false);
+    assert.equal(res.reason, 'busy');
+    assert.equal(has(cacheStore, DATA, 'data/hadith/bukhari.json'), true, 'nothing deleted');
+    assert.deepEqual(Object.keys(offline()), ['hadith:bukhari'], 'row untouched');
+  });
+
+  test('the measured bytes are 0 when the entry is already gone, and the row still goes', async () => {
+    cacheStore.get(DATA).delete('data/hadith/bukhari.json');
+    store.dispatch(actions.updateSettings({ offline: downloaded('bukhari') }));
+    const res = await removeHadithBook('bukhari');
+    assert.equal(res.removed, true);
+    assert.equal(res.bytes, 0);
+    assert.deepEqual(offline(), {});
+  });
+
+  test('the control renders only for a downloaded book, on the tile and on the book page', async () => {
+    clickHandlers['offline-download-book']({ bookId: 'bukhari' });
+    await settle();
+    const grid = renderHadith(gridState());
+    assert.match(grid, /data-action="offline-remove-book" data-book-id="bukhari"/);
+    assert.doesNotMatch(grid, /data-action="offline-remove-book" data-book-id="muslim"/);
+    assert.match(renderHadith(readerState('bukhari')), /data-action="offline-remove-book"/);
+    assert.doesNotMatch(renderHadith(readerState('muslim')), /data-action="offline-remove-book"/);
+    assert.doesNotMatch(renderHadith(readerState('nawawi')), /data-action="offline-remove-book"/);
+  });
+
+  test('the control is disabled while a batch owns the cache', async () => {
+    store.dispatch(actions.updateSettings({ offline: downloaded('bukhari') }));
+    store.dispatch(
+      actions.setOfflineProgress({ running: true, group: null, done: 1, total: 9, failed: 0 })
+    );
+    assert.match(
+      renderHadith(readerState('bukhari')),
+      /data-action="offline-remove-book"[^>]*disabled/
+    );
   });
 });
 

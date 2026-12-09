@@ -1,3 +1,9 @@
+## v5.17.251 - One hadith book's download can be removed
+
+- A hadith book you downloaded for offline now offers Remove on its tile and on its own page, and it asks first: the confirmation names the book and the room that comes back. Only that book's downloaded text goes. The other books, the hadith index, your notes, your bookmarks and your place in the book all stay, and the row that counted the whole collection as downloaded steps down by that one file, so Offline no longer claims a book that is not there.
+  Arabic: صار في الكتاب الذي نزّلته للقراءة دون اتصال زر «إزالة» في بطاقته وفي صفحته، ويسأل أولًا: النافذة تسمّي الكتاب والمساحة التي تعود. لا يذهب إلا نصّ ذلك الكتاب المنزَّل، وتبقى الكتب الأخرى وفهرس الحديث وملاحظاتك وإشاراتك المرجعية وموضع قراءتك في الكتاب. والصفّ الذي كان يعدّ المجموعة كلها منزَّلة ينقص بمقدار ذلك الملف، فلا يعود «دون اتصال» يقول إن كتابًا موجود وهو ليس كذلك.
+  Date: 2026-12-09
+
 ## v5.17.250 - Copy a verse's link from Study Mode
 
 - Every verse's action row in Study Mode now has a Copy link button beside Share as image. It copies the verse's own address, the same one a shared verse carries, and says Link copied once the copy has gone through. If your browser refuses to copy, a small window shows the link in a field you can select and copy yourself, and does not say it was copied. The plain Copy button still copies the verse text as before.

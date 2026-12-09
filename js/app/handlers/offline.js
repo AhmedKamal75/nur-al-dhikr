@@ -13,8 +13,14 @@ import {
   clearTextCache,
   clearStudyData,
   maybeAutoDownloadEssentials,
+  hadithBookCachedBytes,
+  removeHadithBook,
+  ensureOfflineQuota,
 } from '../offlineJobs.js';
-import { OFFLINE_GROUP_IDS, hadithBookJob } from '../../domain/offline.js';
+import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineState } from '../../domain/offline.js';
+import { formatBytes, pickLocale } from '../../core/utils.js';
+import { buildConfirm } from '../../ui/menus.js';
+import { closeModal, openModal } from '../../ui/modal.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
 
 export const clickHandlers = {
@@ -36,6 +42,57 @@ export const clickHandlers = {
 
   'offline-stop': () => {
     stopOfflineBatch();
+  },
+
+  // (v5.17.251, C45) remove ONE hadith book, the way C38 added it. Shown only
+  // for a book that is downloaded. The confirmation names the book and the
+  // room, says what stays, and the action itself deletes only that book's own
+  // cached text — never notes, bookmarks, highlights or the reading position,
+  // which live in the persisted state payload, not in the cache entry.
+  'offline-remove-book': async (ds) => {
+    const state = store.getState();
+    const lang = state.settings.language;
+    const bookId = String(ds.bookId || '');
+    // (condition 3) not downloaded is a no-op with no dialog, not an error.
+    if (hadithBookOfflineState(state.settings?.offline, bookId) !== 'done') return;
+    // A running batch owns the cache and the rows; the control is disabled
+    // while it runs, and this guard keeps a stale tap from racing it.
+    if (state.offlineJobs?.running) return;
+    const book = (state.hadith?.index?.books || []).find((b) => b?.id === bookId);
+    const name = book ? pickLocale(book.name || { en: bookId }, lang) : bookId;
+    const bytes = await hadithBookCachedBytes(bookId);
+    const size = bytes > 0 ? formatBytes(bytes) : null;
+    openModal(
+      buildConfirm({
+        message: t(size ? 'offline.removeBookConfirm' : 'offline.removeBookConfirmNoSize', lang, {
+          book: name,
+          size,
+        }),
+        confirmAction: 'offline-remove-book-confirm',
+        confirmData: { bookId },
+        confirmLabel: t('offline.removeBook', lang),
+        lang,
+      }),
+      { labelledBy: 'modal-title-confirm' }
+    );
+  },
+
+  'offline-remove-book-confirm': async (ds) => {
+    const lang = store.getState().settings.language;
+    const bookId = String(ds.bookId || '');
+    closeModal();
+    const book = (store.getState().hadith?.index?.books || []).find((b) => b?.id === bookId);
+    const name = book ? pickLocale(book.name || { en: bookId }, lang) : bookId;
+    const res = await removeHadithBook(bookId);
+    if (!res.removed) return;
+    const size = res.bytes > 0 ? formatBytes(res.bytes) : null;
+    showToast(
+      t(size ? 'offline.removeBookDone' : 'offline.removeBookDoneNoSize', lang, {
+        book: name,
+        size,
+      })
+    );
+    await ensureOfflineQuota();
   },
 
   // (v5.17.2, audit F-04) explicit "clear downloaded study data" budget:

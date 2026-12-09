@@ -39,14 +39,30 @@ function offlineBadge(book, lang, state = null) {
 }
 
 /**
+ * (v5.17.251, C45) the way back out: one book's download removed on the same
+ * two surfaces that offer it. Shown only when that book is downloaded, and
+ * disabled while a batch owns the cache. It opens a confirmation that names
+ * the book and the room, because the button alone cannot say what stays.
+ */
+function bookRemoveHTML(state, lang, book) {
+  const running = state.offlineJobs?.running === true;
+  const name = pickLocale(book.name || { en: book.id }, lang);
+  // No data-hadith-offline here on purpose: that attribute means "a download
+  // control is present for this book", and a finished book has none.
+  return `<button type="button" class="btn btn--ghost btn--sm" data-action="offline-remove-book" data-book-id="${escapeHTML(book.id)}" ${running ? 'disabled' : ''} aria-label="${escapeHTML(t('offline.removeBookAria', lang, { book: name }))}" title="${escapeHTML(t('offline.removeBook', lang))}">${icon('trash', { size: 14 })} ${escapeHTML(t('offline.removeBook', lang))}</button>`;
+}
+
+/**
  * (v5.17.221, C38) the one-book offline control: a download button (the
  * record count, never an invented size), or the running job's progress and
- * Stop, same shape as the Offline screen. Nothing for a book that is
- * already offline (the badge says so).
+ * Stop, same shape as the Offline screen. (v5.17.251, C45) a book that is
+ * already offline now offers its removal here instead of nothing.
  */
 function bookDownloadHTML(state, lang, book) {
   if (!book || book.bundled) return '';
-  if (hadithBookOfflineState(state.settings?.offline, book.id) === 'done') return '';
+  if (hadithBookOfflineState(state.settings?.offline, book.id) === 'done') {
+    return `<div class="hadith-offline">${bookRemoveHTML(state, lang, book)}</div>`;
+  }
   const key = hadithBookRowKey(book.id);
   const jobs = state.offlineJobs || {};
   const running = jobs.running === true;
@@ -71,7 +87,7 @@ function offlineBookLine(state, lang, book) {
   if (book.bundled) return '';
   const done = hadithBookOfflineState(state.settings?.offline, book.id) === 'done';
   return done
-    ? `<p class="hadith-offline hadith-offline--done">${offlineBadge(book, lang, state)}</p>`
+    ? `<div class="hadith-offline hadith-offline--done">${offlineBadge(book, lang, state)}${bookRemoveHTML(state, lang, book)}</div>`
     : bookDownloadHTML(state, lang, book);
 }
 

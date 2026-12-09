@@ -248,7 +248,7 @@ job: the app's data-fetch layer. Extracted from boot.js in v4.1: boot is the com
 
 job: offline-library batch downloads (v5.3.0). One tap warms the service worker's data cache for every on-demand corpus: each URL goes through fetchJSON (validating, SW-cached) and
 
-- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function)
+- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `offline.lowStorage`, `offline.needOnline`, `offline.started`
@@ -564,8 +564,8 @@ job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs
 
 - exports: `clickHandlers` (object), `changeHandlers` (const)
 - emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
-- handles: `offline-clear-study`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
-- i18n: `offline.clearStudyDone`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`
+- handles: `offline-clear-study`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
+- i18n: `offline.clearStudyDone`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
 - routes: —
 
 ### `js/app/handlers/quiz.js`
@@ -2613,9 +2613,9 @@ job: The Garden — the growth view driven by a lifetime of counted dhikr (see d
 job: The Ahadeeth screens — one module, two faces: • no params.id → the book grid (the library's front door) • params.id set → the book reader: chapter filter, in-book search,
 
 - exports: `renderHadith` (function)
-- emits: `hadith-book-move`, `hadith-delete-book`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-hide-book`, `hadith-index-all`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-unhide-item`, `navigate`, `offline-download-book`, `offline-stop` (+ dynamic `data-action="${...}"`)
+- emits: `hadith-book-move`, `hadith-delete-book`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-hide-book`, `hadith-index-all`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-unhide-item`, `navigate`, `offline-download-book`, `offline-remove-book`, `offline-stop` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenBanners`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll` (+27 more)
+- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenBanners`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll` (+29 more)
 - routes: `VIEWS.HADITH`
 
 ### `js/views/hadithCard.js`
@@ -3215,6 +3215,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `offline-download-all`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-download-book`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/offline.js`
 - `offline-download-group`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
+- `offline-remove-book`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/offline.js`
 - `offline-request-persistence`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-stop`: emitted by `js/views/hadith.js`, `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-toggle-compressed`: emitted by `js/app/handlers/offline.js`, `js/views/offline.js`; handled in `js/app/handlers/offline.js`
@@ -4217,6 +4218,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gradeStateOf`: `js/domain/grades.js`
 - `gradeStep`: `js/domain/hifz.js`
 - `h`: `js/core/utils.js`
+- `hadithBookCachedBytes`: `js/app/offlineJobs.js`
 - `hadithBookJob`: `js/domain/offline.js`
 - `hadithBookName`: `js/views/myNotes.js`
 - `hadithBookOfflineState`: `js/domain/offline.js`
@@ -4710,6 +4712,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `remainingAfter`: `js/domain/audioBatch.js`
 - `remindCategoriesFor`: `js/domain/fasting.js`
 - `reminderFormHTML`: `js/app/forms.js`
+- `removeHadithBook`: `js/app/offlineJobs.js`
 - `removeStaleBanner`: `js/ui/staleBanner.js`
 - `render`: `js/app/renderer.js`
 - `renderAbout`: `js/views/about.js`
@@ -6299,6 +6302,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `guilt`: `js/domain/milestones.js`, `js/domain/nudge.js`
 - `habit`: `js/domain/nudge.js`, `js/domain/prayerLog.js`, `js/services/checklist.js`
 - `hadith`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/domain/hadithSearch.js`, `js/domain/hadithStudy.js`, `js/domain/offline.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/hadithCard.js`, `js/views/palette.js`
+- `hadithbookcachedbytes`: `js/app/offlineJobs.js`
 - `hadithbookjob`: `js/domain/offline.js`
 - `hadithbookname`: `js/views/myNotes.js`
 - `hadithbookofflinestate`: `js/domain/offline.js`
@@ -7373,6 +7377,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reminderformhtml`: `js/app/forms.js`
 - `reminders`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`, `js/services/notifications.js`
 - `remote`: `js/core/config/quran.js`
+- `removehadithbook`: `js/app/offlineJobs.js`
 - `removestalebanner`: `js/ui/staleBanner.js`
 - `rename`: `js/views/collection.js`
 - `renames`: `js/domain/contentLens.js`
