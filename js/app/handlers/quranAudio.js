@@ -29,7 +29,7 @@ import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
  */
 export async function startVerseSurah(
   surah,
-  { from = 1, to = null, surahTo = NaN, loop = 1 } = {}
+  { from = 1, to = null, surahTo = NaN, loop = 1, startSec = null } = {}
 ) {
   if (!Number.isFinite(surah) || surah < 1 || surah > 114) return;
   // Starting playback from a picker modal (multi-surah page, voice list)
@@ -67,6 +67,7 @@ export async function startVerseSurah(
     surahPlayback.start({
       surah,
       from: Math.floor(Number(from)) || 1,
+      startSec: Number.isFinite(Number(startSec)) ? Math.floor(Number(startSec)) : null,
       to: to == null ? null : Math.floor(Number(to)),
       stopAt,
       total: state.quran.meta.surahs.find((x) => Number(x.number) === surah)?.ayahCount,
@@ -117,6 +118,8 @@ export const clickHandlers = {
     }
     await startVerseSurah(surah, {
       from: parseInt(ds.ayah, 10) || parseInt(ds.from, 10) || 1,
+      // (v5.17.252, C42) the saved second inside that ayah, from the Home row
+      startSec: parseInt(ds.position, 10) || null,
       to: ds.to ? parseInt(ds.to, 10) : null,
       surahTo: parseInt(ds.surahTo, 10),
       loop: parseInt(ds.loop, 10) || 1,

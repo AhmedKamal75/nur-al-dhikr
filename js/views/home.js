@@ -263,8 +263,11 @@ export function resumePanelHTML(state, opts = {}) {
     const sName = meta
       ? pickLocale({ en: meta.nameTransliteration || meta.nameEn, ar: meta.nameAr }, lang)
       : `${t('quran.surah', lang)} ${listening.surah}`;
+    // (v5.17.252, C42) the saved second rides the row, so the tap resumes the
+    // ayah where it stopped; a zero is left off rather than sent as a seek.
+    const posAttr = listening.positionSec > 0 ? ` data-position="${listening.positionSec}"` : '';
     rows.push(`
-      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(listening.surah) })}" data-action="surah-play" data-surah="${listening.surah}" data-from="${listening.ayah}">
+      <a class="worship-row" href="${buildHash(VIEWS.QURAN, { id: String(listening.surah) })}" data-action="surah-play" data-surah="${listening.surah}" data-from="${listening.ayah}"${posAttr}>
         <span class="worship-row__icon">${icon('quran', { size: 16 })}</span>
         <span class="worship-row__name">${escapeHTML(t('home.resume.listening', lang))}</span>
         <span class="worship-row__value" dir="auto">${escapeHTML(t('home.resume.listeningValue', lang, { name: sName, n: listening.ayah }))}</span>

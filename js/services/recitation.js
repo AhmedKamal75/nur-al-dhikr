@@ -47,6 +47,10 @@ let mutedFlag = false;
 const MAX_SPARES = 10;
 let currentAttempt = null; // { urls, idx, ticket } — the in-flight URL walk
 let currentKey = null; // e.g. "2:255" — lets a card ask "is *this* ayah playing?"
+// (v5.17.252, C42) a one-shot seek for the next audible load: the resume
+// path asks for the saved second, the element applies it when its media
+// reports a duration, and it is cleared whether or not it landed.
+let pendingSeekSec = null;
 const preloadSampleListeners = new Set();
 // Whether the latest play() promoted a pooled spare (gap controller
 // input). Forced false under test drivers so suites stay deterministic.
@@ -65,11 +69,41 @@ const keyListeners = new Set();
 const errorListeners = new Set();
 const endedListeners = new Set();
 
+/**
+ * (v5.17.252, C42) ask the next audible load to start at `sec`.
+ *
+ * One shot by construction: the ask is cleared as soon as it is applied, and
+ * a null clears it without applying. Nothing here starts or resumes playback;
+ * it only moves the playhead of media the caller is already loading.
+ */
+export function driverSeekNext(sec) {
+  const n = Number(sec);
+  pendingSeekSec = Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Apply a pending seek once the element knows its duration; clamp inside it. */
+function applyPendingSeek(el) {
+  if (pendingSeekSec == null || el !== frontEl) return;
+  const dur = Number(el.duration);
+  if (!Number.isFinite(dur) || dur <= 0) return; // not ready: a later event retries
+  const want = pendingSeekSec;
+  pendingSeekSec = null;
+  const target = Math.min(want, Math.max(0, dur - 0.25));
+  try {
+    el.currentTime = target;
+  } catch {
+    /* unseekable source: play from the start rather than fail */
+  }
+}
+
 function attachListeners(el) {
   el.addEventListener('ended', () => onElementEnded(el));
   el.addEventListener('error', () => onElementError(el));
   el.addEventListener('canplaythrough', () => onElementReady(el));
   el.addEventListener('playing', () => onElementPlaying(el));
+  // (v5.17.252, C42) the earliest moment a duration exists, so a resume seek
+  // lands before the first audible second rather than after it.
+  el.addEventListener('loadedmetadata', () => applyPendingSeek(el));
 }
 
 function getFront() {
@@ -111,6 +145,7 @@ function dropSpare(url) {
  *  average is never polluted by abandoned fetches. Zero extra requests:
  *  the timing rides the preload the player needed anyway. */
 function onElementReady(el) {
+  applyPendingSeek(el);
   if (el === frontEl) return;
   for (const [, entry] of spares) {
     if (entry.el === el && !entry.bad && !entry.reported) {

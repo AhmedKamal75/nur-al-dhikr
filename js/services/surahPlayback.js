@@ -26,6 +26,9 @@ import { createTickets } from '../domain/tickets.js';
 import { ayahAudioUrl, globalAyahNumber } from './mushaf.js';
 import { getVerseAudio } from './audioStore.js';
 
+// (v5.17.252, C42) the saved second a resume asked for, consumed by the
+// session's first play and by no other.
+let sessionStartSec = null;
 let sourceFetcher = getVerseAudio;
 /** Test seam for deterministic source-resolution races. Null restores storage. */
 export function setVerseAudioFetcherForTests(fetcher) {
@@ -39,6 +42,7 @@ import {
 } from '../core/config/quran.js';
 import {
   driverPlay,
+  driverSeekNext,
   driverStop,
   driverOnEnded,
   driverOnError,
@@ -539,6 +543,15 @@ async function playCurrentSeq(afterDispatch) {
   // (v5.10.6) dispatched-play counter: the fast-up rule needs to tell a
   // session's first cold start (expected miss) from mid-session misses.
   session.plays = (session.plays || 0) + 1;
+  // (v5.17.252, C42) the resume seek rides the session's FIRST ayah only: the
+  // ask is handed to the driver here and cleared, so a later ayah can never
+  // inherit it and the same second is never applied twice.
+  if (session.plays === 1 && sessionStartSec != null) {
+    driverSeekNext(sessionStartSec);
+  } else {
+    driverSeekNext(null);
+  }
+  sessionStartSec = null;
   driverPlay(url, ayahKey(session.surah, session.ayah));
   // (v5.10.6) deterministic audio-first: the highlight/store mirror runs
   // only AFTER the play call is dispatched, so no render can ever delay
@@ -850,6 +863,7 @@ export function start({
   surah,
   from = 1,
   to = null,
+  startSec = null,
   total,
   reciterId,
   reciterIdB = null,
@@ -864,6 +878,8 @@ export function start({
   stopAt = null,
 }) {
   stop();
+  const seek = Number(startSec);
+  sessionStartSec = Number.isFinite(seek) && seek > 0 ? Math.floor(seek) : null;
   const s = Math.floor(Number(surah));
   const t = Math.floor(Number(total));
   const f = Math.floor(Number(from));
