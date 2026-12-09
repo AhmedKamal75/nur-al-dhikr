@@ -22,6 +22,17 @@
  * uploads; the contact sheets this comment used to promise are not produced on
  * the runner (B145).
  *
+ * What this sweep does not cover:
+ *   - State that only exists after interaction. It does not drive the app: it
+ *     opens each route and fingerprints the frame it lands on. The home state is
+ *     fresh, so the continue-reading card and anything else that appears only
+ *     after reading or listening is not covered.
+ *   - Transient chrome, hidden before the fingerprint on purpose so a banner that
+ *     comes and goes cannot move a state's grid (see the #toast-root note below).
+ *   - Anything below the fold: one viewport-sized frame per route, not a full-page
+ *     capture, and a change smaller than the grid-distance threshold is reported as
+ *     changed but never fails the run (B149).
+ *
  * Expects a static server; --base sets it (default http://127.0.0.1:8099/).
  */
 import { chromium } from '@playwright/test';
