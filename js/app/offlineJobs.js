@@ -26,6 +26,9 @@ import {
   wordsUrls,
   hadithUrls,
   tafsirUrls,
+  hadithBookJob,
+  hadithBookRowKey,
+  hadithBookOfflineState,
 } from '../domain/offline.js';
 
 const POOL_WIDTH = 3;
@@ -353,4 +356,139 @@ export async function runOfflineBatch(groupIds) {
       { assertive: failed > 0 }
     );
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* C45 (v5.17.251): remove ONE hadith book again, the way it was added */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Every data cache the app has written, found by the same `-data` suffix
+ * the service worker names them with and the reset path already filters on.
+ * Enumerating instead of rebuilding the name keeps this from becoming a
+ * second source of truth for the cache name.
+ */
+async function openDataCaches() {
+  const cacheStore = globalThis.caches;
+  if (
+    !cacheStore ||
+    typeof cacheStore.keys !== 'function' ||
+    typeof cacheStore.open !== 'function'
+  ) {
+    return [];
+  }
+  try {
+    const names = (await cacheStore.keys()).filter(
+      (name) => typeof name === 'string' && name.endsWith('-data')
+    );
+    return await Promise.all(names.map((name) => cacheStore.open(name)));
+  } catch {
+    return [];
+  }
+}
+
+/** Bytes the browser frees for one cached response; 0 when it cannot say. */
+async function cachedBytes(response) {
+  if (!response) return 0;
+  try {
+    const length = Number(response.headers?.get?.('content-length'));
+    if (Number.isFinite(length) && length > 0) return length;
+  } catch {
+    /* header read failed — measure the body instead */
+  }
+  try {
+    const blob = await response.clone().blob();
+    return Number.isFinite(blob?.size) ? blob.size : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * What removing this book would free, measured from the cached responses the
+ * download itself wrote — not estimated from the record count, which is what
+ * the download button shows because a book's byte size is not known until it
+ * has been fetched. Returns 0 when the book is unknown or its entry is gone.
+ */
+export async function hadithBookCachedBytes(bookId) {
+  const job = hadithBookJob(store.getState().hadith?.index?.books, bookId);
+  if (!job) return 0;
+  let bytes = 0;
+  for (const cache of await openDataCaches()) {
+    for (const url of job.urls) {
+      let hit = null;
+      try {
+        hit = await cache.match(url);
+      } catch {
+        hit = null;
+      }
+      if (hit) bytes += await cachedBytes(hit);
+    }
+  }
+  return bytes;
+}
+
+/**
+ * Remove ONE hadith book's downloaded text.
+ *
+ * Deletes that book's own cached entries and nothing else. The hadith index,
+ * every other book, the shell cache and the audio store are separate entries,
+ * and the reader's notes, highlights, bookmarks and place in the book live in
+ * the persisted state payload rather than in this cache entry — so they cannot
+ * be reached by this deletion. That is why the confirmation can promise they
+ * survive without a "unless" clause.
+ *
+ * The completion rows are recomputed rather than wiped: the book's own row
+ * goes, and a group row that claimed the whole corpus is stepped down by the
+ * one file that is now missing, so the Offline screen shows a partial group
+ * instead of a row that says "downloaded" about something that is not.
+ *
+ * Returns { removed, bytes, deleted, reason }. `reason: 'not-downloaded'` is
+ * the no-op case; the caller must not turn it into a dialog. `reason: 'busy'`
+ * means a batch owns the cache right now.
+ */
+export async function removeHadithBook(bookId) {
+  const state = store.getState();
+  const key = hadithBookRowKey(bookId);
+  const job = hadithBookJob(state.hadith?.index?.books, bookId);
+  if (!key || !job) return { removed: false, bytes: 0, deleted: 0, reason: 'unknown-book' };
+  if (hadithBookOfflineState(state.settings?.offline, bookId) !== 'done') {
+    return { removed: false, bytes: 0, deleted: 0, reason: 'not-downloaded' };
+  }
+  // A batch owns the cache and the rows while it runs. The control is
+  // disabled then, but a confirmation opened just before the batch started
+  // can still land here, so the check lives in the removal itself.
+  if (state.offlineJobs?.running) {
+    return { removed: false, bytes: 0, deleted: 0, reason: 'busy' };
+  }
+  let bytes = 0;
+  let deleted = 0;
+  for (const cache of await openDataCaches()) {
+    for (const url of job.urls) {
+      let hit = null;
+      try {
+        hit = await cache.match(url);
+      } catch {
+        hit = null;
+      }
+      if (!hit) continue;
+      bytes += await cachedBytes(hit);
+      try {
+        if (await cache.delete(url)) deleted += 1;
+      } catch {
+        /* a cache that refuses the delete leaves the row honest below */
+      }
+    }
+  }
+  const prev = { ...(state.settings?.offline || {}) };
+  const at = Date.now();
+  const group = prev.hadith;
+  if (group && Number(group.total) > 0 && Number(group.done) === Number(group.total)) {
+    // The group row counted this book's file as downloaded. One file is gone,
+    // so the row's own accounting says so — done is derived here, not measured.
+    prev.hadith = { ...group, done: Math.max(0, Number(group.total) - 1), at };
+  }
+  delete prev[key];
+  store.dispatch(actions.updateSettings({ offline: prev }));
+  return { removed: true, bytes, deleted };
 }

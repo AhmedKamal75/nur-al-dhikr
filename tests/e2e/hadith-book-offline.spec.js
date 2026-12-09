@@ -3,6 +3,8 @@
  * tile: exactly that book's file is requested (no other book, no group
  * job), its tile gets the offline badge and the others do not, the state
  * survives a reload, and the control tells the record count, never MB.
+ * (v5.17.251, C45) and the way back out: one book removed through a
+ * confirmation that names it, with the sibling book untouched.
  */
 import { test, expect } from '@playwright/test';
 
@@ -90,4 +92,112 @@ test('Stop is visible during a single-book download and ends it', async ({ page 
     () => JSON.parse(localStorage.getItem('nurAlDhikr:v2:state'))?.settings?.offline || {}
   );
   expect(rows.hadith).toBeUndefined();
+});
+
+/* ------------------------------------------------------------------ */
+/* C45 (v5.17.251): removing one book, the way it was added            */
+/* ------------------------------------------------------------------ */
+
+/** Seed two downloaded books, so the removal path is what is under test. */
+async function seedTwoBooks(page) {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded-remove')) return;
+    sessionStorage.setItem('seeded-remove', '1');
+    localStorage.setItem(
+      'nurAlDhikr:v2:state',
+      JSON.stringify({
+        settings: {
+          language: 'en',
+          reduceMotion: true,
+          offlineEssentialsAuto: false,
+          offline: {
+            'hadith:bukhari': { done: 1, total: 1, at: 1 },
+            'hadith:muslim': { done: 1, total: 1, at: 1 },
+          },
+        },
+      })
+    );
+  });
+}
+
+test('removing one book names it, frees only its row, and leaves the other offline', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await seedTwoBooks(page);
+  await page.goto('#/hadith');
+
+  const bukhariRemove = page.locator('[data-action="offline-remove-book"][data-book-id="bukhari"]');
+  const muslimRemove = page.locator('[data-action="offline-remove-book"][data-book-id="muslim"]');
+  await expect(bukhariRemove).toBeVisible({ timeout: 20000 });
+  await expect(muslimRemove).toBeVisible();
+
+  await bukhariRemove.click();
+  const confirm = page.locator('[data-action="offline-remove-book-confirm"]');
+  await expect(confirm).toBeVisible();
+  const dialog = page.locator('#modal-root');
+  await expect(dialog).toContainText(/Bukhari/i);
+  await expect(dialog).toContainText(/notes, bookmarks/i);
+  await expect(dialog).toContainText(/stay on this device/i);
+  await confirm.click();
+
+  const rows = () =>
+    page.evaluate(
+      () => JSON.parse(localStorage.getItem('nurAlDhikr:v2:state'))?.settings?.offline || {}
+    );
+  await expect
+    .poll(async () => Object.keys(await rows()), { timeout: 10000 })
+    .toEqual(['hadith:muslim']);
+  await expect(bukhariRemove).toHaveCount(0);
+  await expect(muslimRemove).toBeVisible();
+  const bukhariTile = page.locator('.category-tile-wrap', {
+    has: page.locator('a[data-id="bukhari"]'),
+  });
+  await expect(bukhariTile.locator('.hadith-tile__badge--ondemand')).toHaveCount(1);
+  const muslimTile = page.locator('.category-tile-wrap', {
+    has: page.locator('a[data-id="muslim"]'),
+  });
+  await expect(
+    muslimTile.locator('.hadith-tile__badge:not(.hadith-tile__badge--ondemand)')
+  ).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('removing a book that is not downloaded opens nothing and changes nothing', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded-remove-none')) return;
+    sessionStorage.setItem('seeded-remove-none', '1');
+    localStorage.setItem(
+      'nurAlDhikr:v2:state',
+      JSON.stringify({
+        settings: { language: 'en', reduceMotion: true, offlineEssentialsAuto: false },
+      })
+    );
+  });
+  await page.goto('#/hadith/muslim');
+  await expect(page.locator('[data-action="offline-download-book"]').first()).toBeVisible({
+    timeout: 20000,
+  });
+  await expect(page.locator('[data-action="offline-remove-book"]')).toHaveCount(0);
+
+  // Drive the real delegated handler for a book that has nothing downloaded:
+  // a tap that reached it anyway must not open a dialog or write a row.
+  await page.evaluate(() => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('data-action', 'offline-remove-book');
+    button.setAttribute('data-book-id', 'muslim');
+    button.id = 'probe-remove';
+    document.querySelector('#main')?.appendChild(button);
+    button.click();
+  });
+  await page.waitForTimeout(300);
+  await expect(page.locator('[data-action="offline-remove-book-confirm"]')).toHaveCount(0);
+  const rows = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('nurAlDhikr:v2:state'))?.settings?.offline || {}
+  );
+  expect(rows).toEqual({});
 });
