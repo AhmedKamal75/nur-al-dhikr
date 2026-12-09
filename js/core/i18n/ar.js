@@ -72,6 +72,7 @@ export const ar = {
   'quran.subtitle': 'القرآن الكريم كاملاً، النص العربي مع ترجمة صحيح إنترناشونال الإنجليزية.',
   'quran.searchPlaceholder': 'ابحث باسم السورة أو رقمها…',
   'quran.ayahCount': '{n} آية',
+  'quran.windowRange': 'الآيات {from}\u2013{to} من {total}',
   'quran.showPrevious': 'إظهار {n} آية سابقة',
   'quran.loadingVerseNamed': 'جارٍ تحميل {name}، الآية {n}',
   'quran.loadingVerseRef': 'جارٍ تحميل الآية {ref}',

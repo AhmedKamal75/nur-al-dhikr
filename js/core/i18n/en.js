@@ -83,6 +83,7 @@ export const en = {
   'quran.subtitle': "The complete Qur'an — Arabic text with the Sahih International translation.",
   'quran.searchPlaceholder': 'Search by surah name or number\u2026',
   'quran.ayahCount': '{n} verses',
+  'quran.windowRange': 'Verses {from}\u2013{to} of {total}',
   'quran.showPrevious': 'Show {n} previous verses',
   'quran.showNext': 'Show {n} more verses',
   'quran.loadingVerseNamed': 'Loading {name}, verse {n}',

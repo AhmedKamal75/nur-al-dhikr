@@ -393,6 +393,18 @@ function surahReaderHTML(state, number) {
   // in sync before every QURAN render); defensive clamping keeps the view
   // renderable even with a hand-made state that lacks the slice.
   const win = surah ? readWindow(state.readerWindow, surah.ayahs.length) : null;
+  // (v5.17.253, C53) The header's count line names the slice that is on
+  // screen when the reader has a window rather than the whole surah:
+  // "Verses 245-274 of 286" in place of "286 verses". Same line, same row,
+  // so expanding to the full surah changes the words and moves nothing.
+  // Plain interpolation: verse numbers are Western digits in the reader in
+  // both languages, and the Eastern helper's territory is the mushaf chrome.
+  const windowed = Boolean(surah && win && (win.from > 1 || win.to < surah.ayahs.length));
+  const ayahCountText =
+    windowed && win
+      ? t('quran.windowRange', lang, { from: win.from, to: win.to, total: surah.ayahs.length })
+      : t('quran.ayahCount', lang, { n: surahMeta?.ayahCount ?? 0 });
+
   const prevHidden = win ? win.from - 1 : 0;
   const nextHidden = win ? surah.ayahs.length - win.to : 0;
   const loadUp =
@@ -418,7 +430,7 @@ function surahReaderHTML(state, number) {
       <p class="quran-reader__eyebrow">${t('quran.surah', lang)} ${surahMeta.number}</p>
       <h1 class="quran-reader__name-ar" dir="rtl" lang="ar">${escapeHTML(surahMeta.nameAr)}</h1>
       ${lang !== 'ar' ? `<p class="quran-reader__name-en">${escapeHTML(surahMeta.nameTransliteration)}${escapeHTML(nameEn)}</p>` : ''}
-      <p class="quran-reader__meta">${t('quran.ayahCount', lang, { n: surahMeta.ayahCount })} \u2022 ${t(surahMeta.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</p>
+      <p class="quran-reader__meta">${escapeHTML(ayahCountText)} \u2022 ${t(surahMeta.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</p>
       ${recitationToolbarHTML(state, number, lang)}
       ${hifzToolbarHTML(state, number, lang)}
     </header>`
