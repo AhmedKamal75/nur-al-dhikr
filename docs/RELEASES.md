@@ -1,3 +1,9 @@
+## v5.17.255 - A shared verse carries its link in the caption
+
+- Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back.
+  Arabic: مشاركة آية كبطاقة ترسل الآن الرابط في النصّ المصاحب للصورة، فيصل إلى المستلم عنوانًا يمكن النقر عليه.
+  Date: 2026-12-09
+
 ## v5.17.254 - A shared dhikr carries a link back to it
 
 - Sharing an azkar or dua card now includes a link that opens that item in the app. When the card image is what goes out, the link travels in the caption, so it arrives as text that can be tapped rather than a picture with no way back. On a device that can only save the image, the link is copied to the clipboard and the message says so.

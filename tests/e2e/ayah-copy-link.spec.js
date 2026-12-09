@@ -50,7 +50,12 @@ async function openDetail(page, clipboardMode) {
       configurable: true,
       get() {
         return async (data) => {
-          window.__shared.push({ url: data && data.url, title: data && data.title });
+          window.__shared.push({
+            url: data && data.url,
+            title: data && data.title,
+            text: data && data.text,
+            hasUrl: !!(data && Object.hasOwn(data, 'url')),
+          });
         };
       },
     });
@@ -133,10 +138,16 @@ test.describe('Copy link in the ayah detail row', () => {
     await detail.locator('[data-action="ayah-share"]').click();
     await expect.poll(() => page.evaluate(() => window.__shared.length)).toBeGreaterThan(0);
     const [shared] = await page.evaluate(() => window.__shared);
+    // (C55) The card path carries the address as the caption's own last line,
+    // because an image cannot hold a link, and there is no url member beside
+    // the files. This test's job is that the Share button still reaches the
+    // card path with a way back, so it reads the caption.
+    const caption = String(shared.text || '').split('\n');
     expect(
-      shared.url,
-      'Share still goes out through the card path and carries the verse link (C48)'
+      caption.at(-1),
+      'Share still goes out through the card path and carries the verse link (C55)'
     ).toContain(`#/quran/${surah}?ay=${ayah}`);
+    expect(shared.hasUrl, 'and no url member rides beside the files').toBe(false);
     expect(await writes(page), 'Share wrote nothing extra to the clipboard').toHaveLength(1);
   });
 });
