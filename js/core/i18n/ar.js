@@ -1876,6 +1876,7 @@ export const ar = {
   'nudge.cta.prayers': 'إلى مواقيت الصلاة',
   'nudge.dismiss': 'إخفاء',
   'stats.activeDays': 'أيام النشاط',
+  'stats.readingWeek': 'قراءة هذا الأسبوع',
   'stats.readingToday': 'قراءة اليوم',
   'stats.sheet.shareWeek': 'مشاركة أسبوعي',
   'stats.sheet.exportCsv': 'تصدير CSV',
