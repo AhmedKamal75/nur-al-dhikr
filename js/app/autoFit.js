@@ -35,7 +35,7 @@
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
-import { rememberMushafFit } from '../domain/mushafFit.js';
+import { rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -116,7 +116,7 @@ function measureAt(wrap, textEl, trialScale) {
  */
 const FIT_STEP_DOWN = 0.015;
 
-function fitOneWrap(wrap) {
+function fitOneWrap(wrap, fitKey = '') {
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
   // (v5.6.0) the box is the TEXT's own constrained height
@@ -155,7 +155,7 @@ function fitOneWrap(wrap) {
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress.
   wrap.dataset.mushafFit = 'committed';
-  rememberMushafFit(effective);
+  rememberMushafFit(effective, fitKey);
   return effective;
 }
 
@@ -169,12 +169,13 @@ export function refreshMushafFit() {
   const wraps = pageWrapEls();
   if (!wraps.length) return;
   const prefs = store.getState().settings?.mushafPrefs || {};
+  const fitKey = mushafFitKey(prefs);
   if (prefs.autoFit === false) {
     const manual = Math.min(FIT_MAX, Math.max(FIT_MIN, Number(prefs.fontScale) || 1));
     for (const wrap of wraps) {
       wrap.style.setProperty('--mushaf-fit-scale', String(manual));
       wrap.dataset.mushafFit = 'committed';
-      rememberMushafFit(manual);
+      rememberMushafFit(manual, mushafFitKey(prefs));
     }
     return;
   }
@@ -189,7 +190,7 @@ export function refreshMushafFit() {
         /* a dead node throws on observe — the next pass re-queries */
       }
     }
-    fitOneWrap(wrap);
+    fitOneWrap(wrap, fitKey);
   }
 }
 

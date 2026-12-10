@@ -17,24 +17,40 @@
  * at all, and it is replaced before the frame is committed to.
  */
 
-let lastScale = '';
+let last = { scale: '', key: '' };
 
-/** Called by the auto-fit engine on every commit. */
-export function rememberMushafFit(scale) {
-  lastScale = scale == null || scale === '' ? '' : String(scale);
+/** The decision a fit was measured under. A page turn and a viewport change are
+ *  neighbours of the right answer, so a held scale is a better frame than none;
+ *  the size slider is a DECISION, and a scale measured at another setting is a
+ *  fact about a different thing. The key is what makes that distinction
+ *  enforceable: a held value is only rendered for the setting it was measured
+ *  under, so changing the slider drops it and the rebuild shows the fallback
+ *  size for one frame rather than a scale computed for the old setting. */
+export function mushafFitKey(prefs) {
+  const p = prefs || {};
+  return `${p.autoFit === false ? 'manual' : 'auto'}:${p.fontScale ?? ''}`;
 }
 
-/** The last committed scale, or '' when the engine has never committed one. */
-export function committedFitScale() {
-  return lastScale;
+/** Called by the auto-fit engine on every commit. */
+export function rememberMushafFit(scale, key = '') {
+  last = {
+    scale: scale == null || scale === '' ? '' : String(scale),
+    key: String(key),
+  };
+}
+
+/** The last committed scale for this setting, or '' when there is none. */
+export function committedFitScale(key = '') {
+  return last.scale && last.key === String(key) ? last.scale : '';
 }
 
 /** The style fragment a fullscreen wrap renders so a patch cannot drop it. */
-export function committedFitStyle() {
-  return lastScale ? `--mushaf-fit-scale:${lastScale};` : '';
+export function committedFitStyle(key = '') {
+  const scale = committedFitScale(key);
+  return scale ? `--mushaf-fit-scale:${scale};` : '';
 }
 
 /** Test hook: forget the remembered fit. */
 export function resetMushafFit() {
-  lastScale = '';
+  last = { scale: '', key: '' };
 }
