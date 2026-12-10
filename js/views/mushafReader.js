@@ -77,6 +77,7 @@ import { sleepSnapshot } from '../services/surahPlayback.js';
 export { buildMushafBookmarks } from './mushafBookmarks.js';
 import { BISMILLAH_AR, tajweedPrefsOf } from '../domain/tajweed.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
+import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
 
@@ -401,7 +402,7 @@ export function renderMushaf(state, { preview = false } = {}) {
     return `
   <section class="view view--mushaf view--mushaf-fullscreen" data-mushaf-fs>
     <h1 class="sr-only">${t('mushaf.title', lang)}</h1>
-    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};">
+    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};${committedFitStyle(surfaceFitKey(prefs))}">
       ${bookHTML}
     </div>
     ${buildFullscreenControls(state, rightPage, leftPage, headerChapter, pageSurahs, canPrev, canNext, lang)}

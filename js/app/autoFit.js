@@ -35,6 +35,7 @@
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
+import { rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -115,7 +116,9 @@ function measureAt(wrap, textEl, trialScale) {
  */
 const FIT_STEP_DOWN = 0.015;
 
-function fitOneWrap(wrap) {
+const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
+
+function fitOneWrap(wrap, fitKey = '') {
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
   // (v5.6.0) the box is the TEXT's own constrained height
@@ -154,6 +157,7 @@ function fitOneWrap(wrap) {
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress.
   wrap.dataset.mushafFit = 'committed';
+  rememberMushafFit(effective, fitKey);
   return effective;
 }
 
@@ -172,6 +176,7 @@ export function refreshMushafFit() {
     for (const wrap of wraps) {
       wrap.style.setProperty('--mushaf-fit-scale', String(manual));
       wrap.dataset.mushafFit = 'committed';
+      rememberMushafFit(manual, mushafFitKey(prefs, wrapBox(wrap)));
     }
     return;
   }
@@ -186,7 +191,7 @@ export function refreshMushafFit() {
         /* a dead node throws on observe — the next pass re-queries */
       }
     }
-    fitOneWrap(wrap);
+    fitOneWrap(wrap, mushafFitKey(prefs, wrapBox(wrap)));
   }
 }
 
@@ -232,8 +237,18 @@ export function deactivateMushafAutoFit() {
     clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  const wraps = pageWrapEls();
-  for (const wrap of wraps) {
+  // (v5.17.258, B160) Reaching this function means the fit genuinely ended -
+  // the engine runs only for a loaded page in fullscreen mushaf, so a teardown
+  // is the reader leaving - and clearing here is the right answer for that.
+  // A page turn does not arrive here: counted at the top of this function
+  // across a turn, it is called zero times. The value a turn used to lose was
+  // dropped by the fullscreen RENDER rewriting the wrap's style attribute
+  // without it, and that is fixed where it happened - the view renders the
+  // last committed fit back into its own style attribute, keyed on the box and
+  // the zoom decision it was measured under (domain/mushafFit.js). So a render
+  // cannot strand the sheet at the fallback size, and this clear cannot hide a
+  // live fit.
+  for (const wrap of pageWrapEls()) {
     wrap.style.removeProperty('--mushaf-fit-scale');
     delete wrap.dataset.mushafFit;
   }

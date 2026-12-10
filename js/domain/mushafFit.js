@@ -1,0 +1,71 @@
+/**
+ * domain/mushafFit.js - the last committed fullscreen mushaf fit. (v5.17.258, B160)
+ *
+ * Why this exists at all: the fullscreen page wrap's `style` attribute belongs
+ * to the TEMPLATE (it carries the paper colours), and patchElement rewrites a
+ * live attribute whenever it differs from the template's string. So a
+ * --mushaf-fit-scale the auto-fit engine wrote on the node is wiped by the next
+ * render, and the sheet draws at the fallback size until the engine's next pass
+ * commits a frame later. Measured on a phone page turn: one frame without a
+ * scale, 149ms wide, on the surface where text size is the whole point.
+ *
+ * Rendering the committed value back into the template is what keeps the sheet
+ * scaled across the patch: the old scale stays on screen until the engine's
+ * next pass measures the new page and overwrites it, which is the behaviour a
+ * page turn needs. There is deliberately no page key - a value remembered for
+ * the page you just left is a better scale to draw for one frame than no scale
+ * at all, and it is replaced before the frame is committed to.
+ */
+
+let last = { scale: '', key: '' };
+
+/** The decision a fit was measured under. A page turn and a viewport change are
+ *  neighbours of the right answer, so a held scale is a better frame than none;
+ *  the size slider is a DECISION, and a scale measured at another setting is a
+ *  fact about a different thing. The key is what makes that distinction
+ *  enforceable: a held value is only rendered for the setting it was measured
+ *  under, so changing the slider drops it and the rebuild shows the fallback
+ *  size for one frame rather than a scale computed for the old setting. */
+export function mushafFitKey(prefs, box) {
+  const p = prefs || {};
+  const w = Math.round(Number(box?.w) || 0);
+  const h = Math.round(Number(box?.h) || 0);
+  return `${p.autoFit === false ? 'manual' : 'auto'}:${p.fontScale ?? ''}:${w}x${h}`;
+}
+
+/** The key for the surface on screen right now, read from the wrap itself.
+ *  The wrap's box, not window.innerWidth/innerHeight: the fit is computed
+ *  against the wrap, so its dimensions are the identity that matters, and a
+ *  window number can move for reasons the reader did not cause. The fullscreen
+ *  surface is sized in dvh (quran.css, `.view--mushaf-fullscreen`), so a mobile
+ *  toolbar collapse really does change this box - and then re-measuring is the
+ *  correct answer, not a flicker to live with. */
+export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-wrap') {
+  if (typeof document === 'undefined') return mushafFitKey(prefs, null);
+  const el = document.querySelector(selector);
+  return mushafFitKey(prefs, el ? { w: el.clientWidth, h: el.clientHeight } : null);
+}
+
+/** Called by the auto-fit engine on every commit. */
+export function rememberMushafFit(scale, key = '') {
+  last = {
+    scale: scale == null || scale === '' ? '' : String(scale),
+    key: String(key),
+  };
+}
+
+/** The last committed scale for this setting, or '' when there is none. */
+export function committedFitScale(key = '') {
+  return last.scale && last.key === String(key) ? last.scale : '';
+}
+
+/** The style fragment a fullscreen wrap renders so a patch cannot drop it. */
+export function committedFitStyle(key = '') {
+  const scale = committedFitScale(key);
+  return scale ? `--mushaf-fit-scale:${scale};` : '';
+}
+
+/** Test hook: forget the remembered fit. */
+export function resetMushafFit() {
+  last = { scale: '', key: '' };
+}
