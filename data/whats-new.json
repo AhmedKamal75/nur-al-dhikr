@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.264",
+      "title": "A menu section you open stays open",
+      "date": "2026-12-10",
+      "en": "A menu section you open by hand now stays open when the app redraws. Before, changing the language closed it again.",
+      "ar": "قسم القائمة الذي تفتحه بيدك يبقى مفتوحًا الآن عندما يعيد التطبيق رسم نفسه. كان تغيير اللغة يُغلقه من جديد."
+    },
+    {
       "version": "5.17.263",
       "title": "A restored backup keeps your daily reading record",
       "date": "2026-12-10",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.",
       "ar": "نسخ الآية ينسخ الآن ما تعرضه الشاشة: تأتي الترجمة معه عندما تكون ظاهرة، وتبقى خارجه عندما تكون مخفية."
-    },
-    {
-      "version": "5.17.259",
-      "title": "A settings section stays open when you open it",
-      "date": "2026-12-10",
-      "en": "Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.",
-      "ar": "فتح قسم في الإعدادات لم يعد يُغلقه تحديث الصفحة بعد الآن، فيبقى القسم الذي تفتحه مفتوحًا حتى تغلقه، ويكون آخر قسم فتحته هو المفتوح عند عودتك."
     }
   ]
 }

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 279 — data files: 30 — tests: 355
+- js modules: 280 — data files: 30 — tests: 355
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2364,6 +2364,16 @@ job: The one card template used everywhere an item appears: library lists, searc
 - i18n: `card.completedTimes`, `card.details`, `card.more`, `card.narratedBy`, `card.openFocus`, `card.virtue`, `content.fieldCategory`, `content.fieldGrade`, `content.fieldNotes`, `content.fieldReference`, `content.fieldReferenceNotes`, `content.fieldRepetitions`, `content.fieldReview`, `content.fieldTitle`, `content.fieldTranslation`, `content.fieldTranslit`, `content.reviewPending`, `hifz.again`, `hifz.easy`, `hifz.good` (+5 more)
 - routes: `view:category`
 
+### `js/ui/disclosurePins.js`
+
+job: (B159) session pins for state-owned disclosures. A data-open-controlled <details> is patched from the render on every pass, which is right for a panel whose open state IS state. It is wrong for a p…
+
+- exports: `pinDisclosure` (function), `pinnedDisclosure` (function), `clearDisclosurePins` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
 ### `js/ui/editorDiscardGuard.js`
 
 job: / Named, enabled values only. Reverting edits returns to the clean state.
@@ -3949,6 +3959,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearCelebration`: `js/domain/celebrate.js`
 - `clearCelebrations`: `js/domain/celebrate.js`
 - `clearClassifyMemo`: `js/domain/tajweed.js`
+- `clearDisclosurePins`: `js/ui/disclosurePins.js`
 - `clearDismissed`: `js/domain/completedCards.js`
 - `clearDisplacedSleep`: `js/services/sleepTimerController.js`
 - `clearLazyInFlightFetches`: `js/app/lazyData.js`
@@ -4644,6 +4655,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pickRoundEntries`: `js/domain/tajweedPractice.js`
 - `pickRoundEntry`: `js/domain/tajweedPractice.js`
 - `pickStrict`: `js/core/utils.js`, `js/domain/localeContent.js`
+- `pinDisclosure`: `js/ui/disclosurePins.js`
+- `pinnedDisclosure`: `js/ui/disclosurePins.js`
 - `planCacheEviction`: `js/services/audioStore.js`
 - `planFingerprint`: `js/services/alertTriggers.js`
 - `planStatus`: `js/domain/khatma.js`
@@ -5405,6 +5418,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahtranslit`: `js/domain/wordStudy.js`
 - `ayat`: `js/app/handlers/journal.js`, `js/views/mutashabihat.js`
 - `azkar`: `js/views/library.js`, `js/views/mushafReader.js`
+- `b159`: `js/ui/disclosurePins.js`
 - `b160`: `js/domain/mushafFit.js`
 - `back`: `js/core/router.js`, `js/services/backup.js`, `js/services/speech.js`, `js/views/myNotes.js`
 - `backend`: `js/services/appBadge.js`, `js/services/mediaSession.js`
@@ -5669,6 +5683,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearcelebration`: `js/domain/celebrate.js`
 - `clearcelebrations`: `js/domain/celebrate.js`
 - `clearclassifymemo`: `js/domain/tajweed.js`
+- `cleardisclosurepins`: `js/ui/disclosurePins.js`
 - `cleardismissed`: `js/domain/completedCards.js`
 - `cleardisplacedsleep`: `js/services/sleepTimerController.js`
 - `clearlazyinflightfetches`: `js/app/lazyData.js`
@@ -5786,6 +5801,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `continuous`: `js/app/surahPlaybackMirror.js`, `js/domain/sleepTimer.js`
 - `contract`: `js/domain/localeContent.js`, `js/domain/nudge.js`, `js/domain/review.js`, `js/services/moodSelection.js`
 - `control`: `js/app/boot.js`, `js/services/countUndo.js`, `js/views/studyTray.js`
+- `controlled`: `js/ui/disclosurePins.js`
 - `controller`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/app/paletteTyping.js`, `js/app/staleTab.js`
 - `controls`: `js/app/handlers/offline.js`, `js/services/mediaSession.js`, `js/ui/recitationConsole.js`, `js/views/collection.js`
 - `convention`: `js/domain/ramadanPlanner.js`, `js/views/tajweedConvention.js`
@@ -5939,6 +5955,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `desktop`: `js/ui/shell.js`, `js/views/playerBar.js`
 - `destinations`: `js/views/palette.js`
 - `detail`: `js/ui/calendarModals.js`, `js/views/ayahStudy.js`
+- `details`: `js/ui/disclosurePins.js`
 - `detailshowstranslation`: `js/domain/ayahClipboard.js`
 - `detectdevicehour12`: `js/domain/prayer.js`
 - `detectinstallplatform`: `js/domain/install.js`
@@ -5967,6 +5984,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `discardconfirmed`: `js/app/staleTab.js`
 - `discarded`: `js/core/migration.js`
 - `disclosurehtml`: `js/ui/card.js`
+- `disclosures`: `js/ui/disclosurePins.js`
 - `disk`: `js/domain/contentLens.js`
 - `dismiss`: `js/domain/gestures.js`
 - `dismisscompleted`: `js/domain/completedCards.js`
@@ -7049,7 +7067,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `onstatechange`: `js/app/stateSub.js`
 - `ontrackended`: `js/services/player.js`
 - `opaque`: `js/domain/tickets.js`
-- `open`: `js/app/drawer.js`, `js/core/crossTab.js`, `js/domain/hadithSearch.js`, `js/services/alertTriggers.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/notifications.js`, `js/views/about.js`
+- `open`: `js/app/drawer.js`, `js/core/crossTab.js`, `js/domain/hadithSearch.js`, `js/services/alertTriggers.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/services/notifications.js`, `js/ui/disclosurePins.js`, `js/views/about.js`
 - `openayahstudy`: `js/app/lazyData.js`
 - `opendb`: `js/core/idb/openDB.js`
 - `opened`: `js/views/viewSheets.js`
@@ -7077,6 +7095,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `overlay`: `js/app/palette.js`, `js/views/palette.js`
 - `overlaytranslation`: `js/core/config/quran.js`
 - `override`: `js/domain/contentLens.js`
+- `owned`: `js/ui/disclosurePins.js`
 - `owner`: `js/app/fullscreen.js`
 - `ownership`: `js/app/asyncResource.js`, `js/domain/tickets.js`
 - `ownnoteentries`: `js/views/myNotes.js`
@@ -7106,7 +7125,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `palettes`: `js/core/config/views.js`
 - `paletteshellhtml`: `js/views/palette.js`
 - `palettestatustext`: `js/views/palette.js`
-- `panel`: `js/core/config/sanitize.js`, `js/domain/homePanels.js`, `js/domain/tajweedSources.js`, `js/views/khatma.js`, `js/views/settings.js`, `js/views/studyTray.js`, `js/views/tajweedSettings.js`, `js/views/zakat.js`
+- `panel`: `js/core/config/sanitize.js`, `js/domain/homePanels.js`, `js/domain/tajweedSources.js`, `js/ui/disclosurePins.js`, `js/views/khatma.js`, `js/views/settings.js`, `js/views/studyTray.js`, `js/views/tajweedSettings.js`, `js/views/zakat.js`
 - `panels`: `js/app/handlers/viewMenus.js`
 - `paper`: `js/core/config/views.js`, `js/domain/mushafFit.js`, `js/views/certificate.js`, `js/views/mushafReader.js`
 - `papers`: `js/core/config/views.js`
@@ -7121,11 +7140,12 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `part`: `js/views/mushafPlayer.js`
 - `partial`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/views/backupSummary.js`
 - `partially`: `js/core/migration.js`
+- `pass`: `js/ui/disclosurePins.js`
 - `passages`: `js/domain/mutashabihat.js`
 - `passes`: `js/views/tajweedCourseView.js`
 - `pasted`: `js/ui/recitationConsole.js`
 - `patch`: `js/core/icons.js`
-- `patched`: `js/views/playerBar.js`
+- `patched`: `js/ui/disclosurePins.js`, `js/views/playerBar.js`
 - `patchele`: `js/domain/mushafFit.js`
 - `patchelement`: `js/app/renderer.js`
 - `patches`: `js/ui/staleBanner.js`
@@ -7177,6 +7197,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `picks`: `js/domain/ambient.js`, `js/domain/launchIntents.js`
 - `pickstrict`: `js/core/utils.js`, `js/domain/localeContent.js`
 - `piece`: `js/app/rt.js`
+- `pindisclosure`: `js/ui/disclosurePins.js`
+- `pinneddisclosure`: `js/ui/disclosurePins.js`
+- `pins`: `js/ui/disclosurePins.js`
 - `pipeline`: `js/domain/hadithStudy.js`
 - `pipelines`: `js/domain/tafsirSearch.js`
 - `place`: `js/app/audioMirrors.js`, `js/domain/ayahClipboard.js`, `js/services/contentPrefs.js`, `js/services/tasbih.js`, `js/views/ambient.js`
@@ -7620,7 +7643,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rewayaar`: `js/services/audioCatalog.js`
 - `rewind`: `js/domain/tickets.js`
 - `rides`: `js/app/audioMirrors.js`, `js/views/favorites.js`
-- `right`: `js/app/handlers/viewMenus.js`, `js/domain/adhkarTiming.js`, `js/domain/gestures.js`, `js/domain/playerShortcuts.js`, `js/views/mood.js`
+- `right`: `js/app/handlers/viewMenus.js`, `js/domain/adhkarTiming.js`, `js/domain/gestures.js`, `js/domain/playerShortcuts.js`, `js/ui/disclosurePins.js`, `js/views/mood.js`
 - `rolls`: `js/views/calendar.js`
 - `romanizearabic`: `js/domain/rootAwareSearch.js`
 - `root`: `js/app/boot.js`, `js/app/net.js`, `js/app.js`, `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/domain/rootAwareSearch.js`, `js/domain/roots.js`, `js/domain/wordStudy.js`, `js/ui/modal.js`, `js/ui/toast.js`, `js/views/roots.js`
@@ -7769,7 +7792,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `service`: `js/app/offlineJobs.js`, `js/app/triggers.js`, `js/domain/lastPosition.js`, `js/services/notifications.js`
 - `services`: `js/app/handlers/content.js`, `js/app/listenAll.js`, `js/domain/audioBatch.js`, `js/domain/hadithSearch.js`, `js/services/dhikrAudio.js`, `js/views/backupSummary.js`
 - `serving`: `js/services/audioCatalog.js`
-- `session`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/app/tasbihWakeLock.js`, `js/domain/completedCards.js`, `js/domain/quiz.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/services/mediaSession.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`
+- `session`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/app/tasbihWakeLock.js`, `js/domain/completedCards.js`, `js/domain/quiz.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/services/mediaSession.js`, `js/ui/disclosurePins.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`
 - `sessionflag`: `js/domain/sessionFlags.js`
 - `sessions`: `js/domain/tajweedCourse.js`
 - `sessionsforrule`: `js/domain/tajweedCourse.js`
@@ -8317,6 +8340,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `whit`: `js/ui/calendarModals.js`
 - `white`: `js/domain/fasting.js`
 - `whole`: `js/core/crossTab.js`, `js/domain/duaJournal.js`, `js/domain/zakat.js`, `js/views/hadithCard.js`, `js/views/roots.js`
+- `whose`: `js/ui/disclosurePins.js`
 - `wide`: `js/domain/tafsirSearch.js`
 - `window`: `js/domain/adhkarTiming.js`, `js/domain/ramadan.js`, `js/domain/readerWindow.js`, `js/domain/searchPagination.js`, `js/services/alertTriggers.js`, `js/services/countUndo.js`, `js/services/floatingCounter.js`, `js/services/speech.js`
 - `windowing`: `js/domain/readerWindow.js`
@@ -8373,7 +8397,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `writescrolltop`: `js/app/renderer.js`
 - `writing`: `js/domain/writingExport.js`
 - `written`: `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
-- `wrong`: `js/domain/quiz.js`
+- `wrong`: `js/domain/quiz.js`, `js/ui/disclosurePins.js`
 - `wrote`: `js/core/crossTab.js`
 - `year`: `js/domain/review.js`
 - `yearly`: `js/ui/calendarModals.js`
