@@ -737,6 +737,29 @@ function revealMushafTarget() {
   const target = consumeMushafTarget();
   if (!target) return;
   const sel = `.mushaf-ayah--target[data-surah="${target.surah}"][data-ayah="${target.ayah}"]`;
+  // DIAG (temporary branch diag/reveal-instrumentation-2026-12-10): records the
+  // reveal's own state so a CI failure can be read instead of inferred. Logging
+  // only - no timing, no condition and no pass criterion is changed.
+  const D = (window.__revealDiag = window.__revealDiag || { events: [] });
+  const dlog = (kind, extra) => {
+    if (D.events.length > 400) return;
+    const rec = Object.assign({ at: Math.round(performance.now()), kind }, extra || {});
+    D.events.push(rec);
+    console.log('[reveal-diag] ' + JSON.stringify(rec));
+  };
+  dlog('install', { hash: window.location.hash, ih: window.innerHeight });
+  const dmo = new MutationObserver((recs) => {
+    for (const r of recs) {
+      for (const n of r.removedNodes)
+        if (n.nodeType === 1 && (n.matches?.(sel) || n.querySelector?.(sel)))
+          dlog('target-removed');
+      for (const n of r.addedNodes)
+        if (n.nodeType === 1 && (n.matches?.(sel) || n.querySelector?.(sel))) dlog('target-added');
+    }
+  });
+  dmo.observe(document, { childList: true, subtree: true });
+  let dHash = null;
+  let dCheck = '';
   // The deep link is the state that says whether the reader is still here: while
   // the hash still points at this verse, a missing node means the mushaf is
   // mid-re-render and the target is coming back; a changed hash means they
@@ -744,9 +767,20 @@ function revealMushafTarget() {
   // arrival wait below and the watch after the scroll ask this question.
   const hashStillPointsHere = () => {
     const query = window.location.hash.split('?')[1];
-    if (!query) return false;
+    if (!query) {
+      if (dHash !== 'noquery') {
+        dHash = 'noquery';
+        dlog('hash-check', { ok: false, hash: window.location.hash });
+      }
+      return false;
+    }
     const params = new URLSearchParams(query);
-    return params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
+    const ok = params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
+    if (dHash !== ok) {
+      dHash = ok;
+      dlog('hash-check', { ok, hash: window.location.hash });
+    }
+    return ok;
   };
 
   // The mushaf renders a SKELETON while the page document loads, and the token
@@ -810,6 +844,10 @@ function revealMushafTarget() {
       return;
     }
     stopWaiting();
+    dlog('reveal-scroll', {
+      top: Math.round(el.getBoundingClientRect().top),
+      y: Math.round(window.scrollY),
+    });
     el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     // (v5.17.235) The reveal is ONE scroll, and the mushaf re-renders after it:
     // the page document arrives, then the fit scale commits. A smooth scroll
@@ -861,6 +899,8 @@ function revealMushafTarget() {
     let scheduled = 0;
     let windowTimer = 0;
     let interval = 0;
+    let stopReason = null;
+    dlog('watch-install', { windowMs: REVEAL_WINDOW_MS, maxAttempts: MAX_REVEAL_RESCRolls });
 
     // One exit, one place that cleans up. Every ending goes through stop(): the
     // reader taking over, the window closing, the deep link moving elsewhere. An
@@ -870,6 +910,8 @@ function revealMushafTarget() {
     const stop = () => {
       if (stopped) return;
       stopped = true;
+      dlog('stop', { reason: stopReason || 'unspecified', reScrolls });
+      dmo.disconnect();
       clearTimeout(windowTimer);
       if (scheduled) cancelAnimationFrame(scheduled);
       scheduled = 0;
@@ -884,7 +926,10 @@ function revealMushafTarget() {
     // scroll events too, so scroll is not a signal here - wheel, touch and key
     // are.
     const onReaderScroll = (event) => {
-      if (event.isTrusted) stop();
+      if (event.isTrusted) {
+        stopReason = 'reader';
+        stop();
+      }
     };
 
     // The stop below is not a timer: a slow device can spend longer re-rendering
@@ -901,12 +946,31 @@ function revealMushafTarget() {
       }
       const rect = current.getBoundingClientRect();
       const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      const st = '1|' + (onScreen ? 1 : 0) + '|' + reScrolls;
+      if (st !== dCheck) {
+        dCheck = st;
+        dlog('check', {
+          found: true,
+          top: Math.round(rect.top),
+          ih: window.innerHeight,
+          y: Math.round(window.scrollY),
+          inView: onScreen,
+          reScrolls,
+        });
+      }
       if (onScreen) return;
       if (reScrolls >= MAX_REVEAL_RESCRolls) {
+        stopReason = 'budget';
         stop();
         return;
       }
       reScrolls += 1;
+      dlog('attempt', {
+        n: reScrolls,
+        top: Math.round(rect.top),
+        y: Math.round(window.scrollY),
+        ih: window.innerHeight,
+      });
       current.scrollIntoView({
         behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
         block: 'center',
@@ -926,6 +990,7 @@ function revealMushafTarget() {
     // One final check as the window closes, then nothing.
     windowTimer = setTimeout(() => {
       check();
+      stopReason = 'window';
       stop();
     }, REVEAL_WINDOW_MS);
     try {
