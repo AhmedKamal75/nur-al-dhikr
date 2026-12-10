@@ -237,17 +237,21 @@ export function deactivateMushafAutoFit() {
     clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  // (v5.17.257, B160) The committed scale STAYS on the wrap. A lifecycle flip
-  // is not the same event as the fit ending: a dispatch that will re-commit
-  // (a fullscreen page turn) tears the engine down and rebuilds it a frame
-  // later, and removing the value in between renders the sheet at the
-  // fallback size until the new fit lands - measured on a phone page turn as
-  // one empty frame, 149ms wide. The marker DOES go, because it claims a
-  // commit for what is on screen and after a teardown there is none until the
-  // next pass commits. The value is not stranded by that: the fullscreen wrap
-  // renders it back into its own style attribute (domain/mushafFit.js), so the
-  // patch that follows a teardown writes the old scale rather than dropping it.
-  for (const wrap of pageWrapEls()) delete wrap.dataset.mushafFit;
+  // (v5.17.257, B160) Reaching this function means the fit genuinely ended -
+  // the engine runs only for a loaded page in fullscreen mushaf, so a teardown
+  // is the reader leaving - and clearing here is the right answer for that.
+  // A page turn does not arrive here: counted at the top of this function
+  // across a turn, it is called zero times. The value a turn used to lose was
+  // dropped by the fullscreen RENDER rewriting the wrap's style attribute
+  // without it, and that is fixed where it happened - the view renders the
+  // last committed fit back into its own style attribute, keyed on the box and
+  // the zoom decision it was measured under (domain/mushafFit.js). So a render
+  // cannot strand the sheet at the fallback size, and this clear cannot hide a
+  // live fit.
+  for (const wrap of pageWrapEls()) {
+    wrap.style.removeProperty('--mushaf-fit-scale');
+    delete wrap.dataset.mushafFit;
+  }
 }
 
 /** Store-subscription hook (called per dispatch from app/stateSub.js):

@@ -7,18 +7,31 @@ import { test, expect } from '@playwright/test';
  * The auto-fit engine commits a measured --mushaf-fit-scale on the page wrap,
  * and the stylesheet sizes the page text from it (quran.css, `.mushaf-page__text`
  * -> font-size: calc(1.65rem * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)))).
- * A dispatch that flips the engine's lifecycle calls deactivateMushafAutoFit(),
- * which removes the var and deletes the data-mushaf-fit marker; the next
- * activation re-measures a frame later. On a fullscreen page turn that leaves
- * the sheet rendering at the fallback size until the new fit lands.
+ * The cause, measured 2026-12-10, is not what the first diagnosis said. A
+ * fullscreen page turn never touches the fit engine's lifecycle: counted at the
+ * top of deactivateMushafAutoFit, it is called zero times across a turn, and
+ * updateMushafAutoFitLifecycle answers "run" on every dispatch of it. The value
+ * was dropped by the RENDER - the fullscreen view rewrote the wrap's style
+ * attribute without the scale, and the engine's next commit put it back 166ms
+ * later. Recorded as the wrap's style-write sequence, 1 0 1 1 1: the second
+ * write's previous style attribute carried no scale.
  *
- * Measured on v5.17.256 with a page turn on the phone viewport: the wrap loses
- * its scale and gets it back 58ms later on an idle box, 23-180ms under load.
+ * So this is a JS-written attribute on a template-owned element, and the fix is
+ * that the view renders the fit the engine last committed back into its own
+ * style attribute, keyed on the box and the zoom decision it was measured under
+ * (domain/mushafFit.js). The engine stays the only writer of the value.
  *
- * This spec is the permanent form of that measurement: it samples the current
- * wrap every animation frame across a page turn and asserts the scale is never
- * empty and the node is never replaced. It records the widest empty window it
- * saw so a failure says how bad it was, not just that it happened.
+ * This spec is the permanent form of the symptom measurement (v5.17.256, phone,
+ * one frame with no scale, widest empty window 149ms idle, 23-180ms under load,
+ * wrap never replaced): it samples the current wrap once per painted frame
+ * across a page turn and asserts the scale is never empty and the node is never
+ * replaced, recording the widest empty window it saw.
+ *
+ * Its resolution is the frame rate, so it cannot see a gap shorter than a
+ * frame. The millisecond probe used to close the window - a 1ms timer plus a
+ * MutationObserver on the wrap's style attribute - is what proves the window is
+ * closed rather than merely small: 166ms on the pre-fix tree, zero empty
+ * samples in ~190 ticks on this one.
  */
 
 const KEY = 'nurAlDhikr:v2:state';
