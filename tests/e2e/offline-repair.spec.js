@@ -115,7 +115,12 @@ async function missingQuran(page) {
         const cache = await caches.open(name);
         for (const request of await cache.keys()) present.add(request.url);
       }
-      return urls.filter((path) => !present.has(new URL(path, location.href).href));
+      // A compressed build serves the .gz sibling and the batch caches what it
+      // fetched, so either spelling counts as present - the rule the app uses.
+      return urls.filter((path) => {
+        const href = new URL(path, location.href).href;
+        return !present.has(href) && !present.has(`${href}.gz`);
+      });
     },
     { urls: QURAN }
   );
@@ -133,7 +138,9 @@ async function storedQuranRow(page) {
 /** The data files this page asked the network for, as app-relative paths. */
 async function fetchedPaths(page) {
   return page.evaluate(() =>
-    [...new Set(window.__cr99Fetched)].map((url) => new URL(url).pathname.replace(/^\//, '')).sort()
+    [...new Set(window.__cr99Fetched)]
+      .map((url) => new URL(url).pathname.replace(/^\//, '').replace(/\.gz$/, ''))
+      .sort()
   );
 }
 

@@ -318,7 +318,7 @@ export async function runOfflineBatch(groupIds) {
   // the network. Reading the cache once and skipping what is in it is what
   // makes the Repair action cheap enough to be the reader's first move.
   const presentBefore = await cachedHrefSet();
-  const hrefOf = (url) => new URL(url, location.href).href;
+  const hrefOf = (url) => new URL(url, appBaseHref()).href;
   const alreadyOnDevice = (url) => {
     const href = hrefOf(url);
     return presentBefore.has(href) || presentBefore.has(`${href}.gz`);
@@ -369,7 +369,7 @@ export async function runOfflineBatch(groupIds) {
     // missing.
     const presentAfter = await cachedHrefSetSettled(expectedAfter);
     const survived = (url) => {
-      const href = new URL(url, location.href).href;
+      const href = new URL(url, appBaseHref()).href;
       return presentAfter.has(href) || presentAfter.has(`${href}.gz`);
     };
     for (const l of lists) {
@@ -461,6 +461,14 @@ async function cachedHrefSetSettled(expected, { ceilingMs = 5000, pollMs = 150 }
   return set;
 }
 
+/** The base a relative data path resolves against: this document. */
+function appBaseHref() {
+  const doc = globalThis.document;
+  if (doc && typeof doc.baseURI === 'string' && doc.baseURI) return doc.baseURI;
+  const loc = globalThis.location;
+  return loc && typeof loc.href === 'string' ? loc.href : 'https://offline.invalid/';
+}
+
 async function cachedHrefSet() {
   const list = await openDataCaches();
   const set = new Set();
@@ -475,7 +483,7 @@ async function cachedHrefSet() {
       const url = typeof request === 'string' ? request : request?.url;
       if (!url) continue;
       try {
-        set.add(new URL(url, location.href).href);
+        set.add(new URL(url, appBaseHref()).href);
       } catch {
         /* a key that is not a URL cannot match a file */
       }
