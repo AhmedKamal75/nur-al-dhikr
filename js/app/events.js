@@ -11,6 +11,7 @@ import { VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 
 import { actions, store } from '../core/state.js';
+import { pinDisclosure } from '../ui/disclosurePins.js';
 import { vibrate, clamp, escapeHTML } from '../core/utils.js';
 import { takeoverManualZoom } from './autoFit.js';
 import { mushafRoutePage, setMushafWideLayout } from '../services/mushaf.js';
@@ -955,6 +956,44 @@ export function bindGlobalEvents() {
   // The `toggle` listener that used to live here is gone rather than kept for
   // `e.newState`: with the default action suppressed, these panels no longer
   // emit toggle events at all, and nothing else in the tree listened for them.
+  // (v5.17.264, B159) nav section pins. The nav doors are `data-open-controlled`
+  // and their open state is derived from the active view, so before this the
+  // only open a person could see was one the render agreed with: opening
+  // "Library" by hand and then changing the language patched it shut. The pin
+  // is written here, from the gesture and in the same task as the tap, and read
+  // by renderNav; the default action is suppressed so the pin is the only
+  // writer, exactly as the settings accordions below work.
+  //
+  // One pin per section, shared by the desktop rail and the drawer: both render
+  // the same doors, and a section a person opened means the same thing in
+  // either. The other copy is written in the same task as the tap, because a
+  // person can reach it without any render in between.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      const summary = target?.closest?.('summary');
+      const panel = summary?.closest?.('details[data-pin-key]') ?? null;
+      if (!panel) return;
+      const key = panel.getAttribute('data-pin-key');
+      if (!key) return;
+      e.preventDefault();
+      const open = !panel.open;
+      // Every copy of the section, not only the one tapped. The drawer a person
+      // opens at phone width is the SAME node it was at desktop width - opening
+      // the drawer adds a class and does not re-render the nav - so a pin alone
+      // would leave the untouched copy showing whatever the last render said
+      // until some unrelated render happened. Measured: closing LIBRARY in the
+      // rail at 1440, narrowing to 390 without a reload and opening the drawer
+      // showed it open again.
+      for (const copy of document.querySelectorAll('details[data-pin-key]')) {
+        if (copy.getAttribute('data-pin-key') === key) copy.open = open;
+      }
+      pinDisclosure(key, open);
+    },
+    true
+  );
+
   document.addEventListener(
     'click',
     (e) => {

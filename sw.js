@@ -253,6 +253,7 @@ const APP_SHELL = [
   'js/services/tasbih.js',
   'js/ui/calendarModals.js',
   'js/ui/card.js',
+  'js/ui/disclosurePins.js',
   'js/ui/emptyState.js',
   'js/ui/menus.js',
   'js/ui/missingData.js',
