@@ -4,8 +4,16 @@
  * Since v4.0 this file is intentionally tiny: the composition root lives in
  * app/boot.js, the delegated event system in app/events.js, and every
  * feature controller in app/handlers/. This module exists (at this exact
- * path) because the service-worker precache gate and the entry-module link
- * gate both walk the import graph from js/app.js.
+ * path) because three gates walk the import graph outward from here, and
+ * each one walks it in one direction only:
+ *  - tests/hygiene-gates.test.js F-005 walks it to prove nothing in APP_SHELL
+ *    is unreachable (precached -> reachable);
+ *  - tests/hygiene-gates.test.js F-006 walks it to prove nothing reachable is
+ *    missing from APP_SHELL (reachable -> precached);
+ *  - tests/appEntry.test.js imports it to prove the graph resolves.
+ * Naming the direction matters: F-005 was mistaken for F-006 for several
+ * releases, and v5.17.260's branch dropped a precache entry with every gate
+ * green because only one direction was ever checked.
  */
 import { boot } from './app/boot.js';
 import { renderErrorScreen } from './app/drawer.js';

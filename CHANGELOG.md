@@ -1,3 +1,7 @@
+# v5.17.261 - The build refuses a shell it cannot serve offline
+
+- No visible change. The build now fails if the app imports a module the offline shell does not precache - the one defect that would leave the app unable to open without a network, and the one every existing gate was blind to.
+
 # v5.17.260 - Copy gives you what you are looking at
 
 - Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.
