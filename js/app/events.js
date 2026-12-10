@@ -932,30 +932,58 @@ export function bindGlobalEvents() {
     { passive: true }
   );
 
-  // (v5.2.48) settings accordion memory (persisted) + single-expansion.
-  // The `toggle` event does not bubble, so this listens in capture phase.
-  // Opening a section stores its slug in settings (the next re-render
-  // re-opens exactly it — toggling a switch no longer collapses its
-  // section) and shuts the other eleven; closing the stored section clears
-  // the pin so re-renders keep them shut. The pin is compared before the
-  // siblings close: their own toggle events see open=false and only clear
-  // a pin that names them.
+  // (v5.17.257, B158) settings accordion memory (persisted) + single-expansion.
+  //
+  // The pin is written from the GESTURE, synchronously, in the same task as the
+  // tap, and the gesture's own default action is suppressed so that state is
+  // the only thing that opens or closes these panels. Until v5.17.256 the pin
+  // was written from the asynchronous `toggle` event, and that event reads
+  // `panel.open` when it is DELIVERED, not when the tap happened. A render
+  // landing inside that window (a switch write in the section dispatches; the
+  // renderer patches `open` from the pin, which was still the old value) shut
+  // the panel before the event arrived. The handler then took its `else`
+  // branch, wrote no pin, and the section a person had just opened stayed shut
+  // for good. Measured 3/3 on the tap; the spec for it is
+  // tests/e2e/settings-accordion-pin.spec.js.
+  //
+  // `panel.open` is read here synchronously, inside the click handler and
+  // before the default action, so it is the state the browser itself is about
+  // to flip: this gesture's intent, not a reading of the DOM after something
+  // else may have changed it. Nothing is read after an await, and nothing here
+  // re-opens later: no timer, no frame, no retry.
+  //
+  // The `toggle` listener that used to live here is gone rather than kept for
+  // `e.newState`: with the default action suppressed, these panels no longer
+  // emit toggle events at all, and nothing else in the tree listened for them.
   document.addEventListener(
-    'toggle',
+    'click',
     (e) => {
       const target = e.target instanceof Element ? e.target : null;
-      const panel = target?.closest?.('details.settings-acc') ?? null;
+      const summary = target?.closest?.('summary');
+      const panel = summary?.closest?.('details.settings-acc') ?? null;
       if (!panel || !panel.id) return;
       const slug = settingsSlugForSection(panel.id);
-      if (panel.open) {
-        if (slug && store.getState().settings.settingsSection !== slug) {
-          store.dispatch(actions.updateSettings({ settingsSection: slug }));
-        }
+      if (!slug) return;
+      // The pin decides and the render applies it; letting the native toggle
+      // also run would flip the panel straight back after the render.
+      e.preventDefault();
+      if (!panel.open) {
+        // Open now, and pin now: a render in this same task sees the pin, and a
+        // deep-linked open (#/settings?id=…) has no pin of its own to lean on.
+        panel.open = true;
         for (const other of document.querySelectorAll('details.settings-acc[open]')) {
           if (other !== panel) other.open = false;
         }
-      } else if (slug && store.getState().settings.settingsSection === slug) {
-        store.dispatch(actions.updateSettings({ settingsSection: null }));
+        if (store.getState().settings.settingsSection !== slug) {
+          store.dispatch(actions.updateSettings({ settingsSection: slug }));
+        }
+      } else {
+        // A deep-linked section can be open with no pin naming it, so the
+        // panel is shut here as well as the pin being cleared.
+        panel.open = false;
+        if (store.getState().settings.settingsSection === slug) {
+          store.dispatch(actions.updateSettings({ settingsSection: null }));
+        }
       }
     },
     true
