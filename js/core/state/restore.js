@@ -647,9 +647,9 @@ export function sanitizeRestoredPayload(payload) {
       // only the first: STATISTICS_RECORD (recitations/sessions/itemIds),
       // READING_ADD_SECONDS (readingSec) and MUSHAF_PAGE_VISITED
       // (pages/pagesVisited). Written from the shape comment alone, it dropped
-      // the last two, so a backup round trip lost the day's reading time and
-      // the per-day page dedup — after a restore, a page already read that day
-      // counted again and doubled the day's pages and the streak. readingSec
+      // the last two, so a backup round trip lost the reading time and page
+      // totals recorded for every day and forgot which pages had already
+      // counted, so re-opening one on the same day counted it again. readingSec
       // and pages are set only when the source carries a usable value, so an
       // entry from a backup older than these fields restores unchanged.
       dailyHistory: (() => {

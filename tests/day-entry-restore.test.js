@@ -10,9 +10,9 @@
  * The restore sanitiser is a whitelist, and it was written from the shape
  * comment in initial.js, which still described only the first writer. The two
  * later writers were never added back, so a backup round trip silently dropped
- * readingSec, pages and pagesVisited — the last of which is the per-day
- * idempotency guard, so after a restore a page already read today counted a
- * second time and doubled the day's pages and the streak.
+ * readingSec, pages and pagesVisited — the first two are the reading time and
+ * page totals recorded for every day, the last is the per-day idempotency
+ * guard, so after a restore a page already read that day counted a second time.
  *
  * SCOPE OF THE GUARANTEE: these tests dispatch the three real writer actions
  * and assert that whatever they produce survives the round trip. That covers
@@ -92,15 +92,15 @@ test('a page visited before export does not count again when revisited the same 
   );
 
   const revisited = reduce(restored, { type: 'MUSHAF_PAGE_VISITED', page: PAGE });
+  assert.deepEqual(
+    dayEntry(revisited),
+    dayEntry(restored),
+    'revisiting a page that already counted must leave the day exactly as the restore left it'
+  );
   assert.equal(
     dayEntry(revisited).pages,
     1,
     "re-reading a page already read today must not bump today's page count after a restore"
-  );
-  assert.equal(
-    revisited.statistics.currentStreak,
-    restored.statistics.currentStreak,
-    'and it must not move the streak'
   );
 });
 

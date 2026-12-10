@@ -1,6 +1,6 @@
-# v5.17.263 - A restored backup keeps today's pages and reading time
+# v5.17.263 - A restored backup keeps your daily reading record
 
-- Restoring a backup now keeps the day's reading time and the pages you have already read today. Before, the restore dropped both, so re-opening a page you had already read counted it a second time and inflated today's pages and your streak.
+- Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.
 
 # v5.17.262 - A shared week says it is a week
 
