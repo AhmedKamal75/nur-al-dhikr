@@ -26,9 +26,24 @@ let last = { scale: '', key: '' };
  *  enforceable: a held value is only rendered for the setting it was measured
  *  under, so changing the slider drops it and the rebuild shows the fallback
  *  size for one frame rather than a scale computed for the old setting. */
-export function mushafFitKey(prefs) {
+export function mushafFitKey(prefs, box) {
   const p = prefs || {};
-  return `${p.autoFit === false ? 'manual' : 'auto'}:${p.fontScale ?? ''}`;
+  const w = Math.round(Number(box?.w) || 0);
+  const h = Math.round(Number(box?.h) || 0);
+  return `${p.autoFit === false ? 'manual' : 'auto'}:${p.fontScale ?? ''}:${w}x${h}`;
+}
+
+/** The key for the surface on screen right now, read from the wrap itself.
+ *  The wrap's box, not window.innerWidth/innerHeight: the fit is computed
+ *  against the wrap, so its dimensions are the identity that matters, and a
+ *  window number can move for reasons the reader did not cause. The fullscreen
+ *  surface is sized in dvh (quran.css, `.view--mushaf-fullscreen`), so a mobile
+ *  toolbar collapse really does change this box - and then re-measuring is the
+ *  correct answer, not a flicker to live with. */
+export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-wrap') {
+  if (typeof document === 'undefined') return mushafFitKey(prefs, null);
+  const el = document.querySelector(selector);
+  return mushafFitKey(prefs, el ? { w: el.clientWidth, h: el.clientHeight } : null);
 }
 
 /** Called by the auto-fit engine on every commit. */

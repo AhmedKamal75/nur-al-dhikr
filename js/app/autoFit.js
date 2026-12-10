@@ -116,6 +116,8 @@ function measureAt(wrap, textEl, trialScale) {
  */
 const FIT_STEP_DOWN = 0.015;
 
+const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
+
 function fitOneWrap(wrap, fitKey = '') {
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
@@ -169,13 +171,12 @@ export function refreshMushafFit() {
   const wraps = pageWrapEls();
   if (!wraps.length) return;
   const prefs = store.getState().settings?.mushafPrefs || {};
-  const fitKey = mushafFitKey(prefs);
   if (prefs.autoFit === false) {
     const manual = Math.min(FIT_MAX, Math.max(FIT_MIN, Number(prefs.fontScale) || 1));
     for (const wrap of wraps) {
       wrap.style.setProperty('--mushaf-fit-scale', String(manual));
       wrap.dataset.mushafFit = 'committed';
-      rememberMushafFit(manual, mushafFitKey(prefs));
+      rememberMushafFit(manual, mushafFitKey(prefs, wrapBox(wrap)));
     }
     return;
   }
@@ -190,7 +191,7 @@ export function refreshMushafFit() {
         /* a dead node throws on observe — the next pass re-queries */
       }
     }
-    fitOneWrap(wrap, fitKey);
+    fitOneWrap(wrap, mushafFitKey(prefs, wrapBox(wrap)));
   }
 }
 
