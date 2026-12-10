@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.259",
+      "title": "A settings section stays open when you open it",
+      "date": "2026-12-10",
+      "en": "Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.",
+      "ar": "فتح قسم في الإعدادات لم يعد يُغلقه تحديث الصفحة بعد الآن، فيبقى القسم الذي تفتحه مفتوحًا حتى تغلقه، ويكون آخر قسم فتحته هو المفتوح عند عودتك."
+    },
+    {
       "version": "5.17.258",
       "title": "The fullscreen page keeps its size while it turns",
       "date": "2026-12-10",
@@ -28,13 +35,6 @@
       "date": "2026-12-09",
       "en": "Sharing an azkar or dua card now includes a link that opens that item in the app. When the card image is what goes out, the link travels in the caption, so it arrives as text that can be tapped rather than a picture with no way back. …",
       "ar": "مشاركة ذكر أو دعاء تحمل الآن رابطًا يفتح هذا العنصر في التطبيق. وعندما تكون صورة البطاقة هي ما يُشارَك، يسير الرابط في نصّها المصاحب، فيصل نصًّا يمكن النقر عليه لا صورةً بلا طريق للعودة. وعلى جهاز لا يستطيع إلا حفظ الصورة، يُنسخ الرابط إلى الحافظة ويقول الإشعار ذلك."
-    },
-    {
-      "version": "5.17.253",
-      "title": "The reader says which verses it is showing",
-      "date": "2026-12-09",
-      "en": "When the reader is showing part of a surah rather than the whole thing, the line under the surah's name now says which verses are on screen, \"Verses 245-274 of 286\", in place of the plain count. …",
-      "ar": "عندما يعرض القارئ جزءًا من السورة لا السورة كلها، يقول السطر تحت اسم السورة الآن أي الآيات على الشاشة: «الآيات 245–274 من 286» بدل العدد المجرّد. والسورة كاملة تبقى تعرض عددها فقط، ولا يتحرك شيء آخر في الصفحة: هو السطر نفسه يقول شيئًا أدق."
     }
   ]
 }

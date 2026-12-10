@@ -1,3 +1,7 @@
+# v5.17.259 - A settings section stays open when you open it
+
+- Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.
+
 # v5.17.258 - The fullscreen page keeps its size while it turns
 
 - Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.
