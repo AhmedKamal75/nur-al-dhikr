@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.257",
+      "title": "The fullscreen page keeps its size while it turns",
+      "date": "2026-12-10",
+      "en": "Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.",
+      "ar": "تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد."
+    },
+    {
       "version": "5.17.256",
       "title": "A saved verse card keeps its link",
       "date": "2026-12-09",
@@ -28,13 +35,6 @@
       "date": "2026-12-09",
       "en": "When the reader is showing part of a surah rather than the whole thing, the line under the surah's name now says which verses are on screen, \"Verses 245-274 of 286\", in place of the plain count. …",
       "ar": "عندما يعرض القارئ جزءًا من السورة لا السورة كلها، يقول السطر تحت اسم السورة الآن أي الآيات على الشاشة: «الآيات 245–274 من 286» بدل العدد المجرّد. والسورة كاملة تبقى تعرض عددها فقط، ولا يتحرك شيء آخر في الصفحة: هو السطر نفسه يقول شيئًا أدق."
-    },
-    {
-      "version": "5.17.252",
-      "title": "Listening picks up at the second, and keeps your last places",
-      "date": "2026-12-09",
-      "en": "Resuming a recitation now starts the saved verse at the second you stopped at, not at the beginning of that verse, and the verse is moved only once. …",
-      "ar": "متابعة التلاوة تبدأ الآن من الثانية التي توقفت عندها داخل الآية المحفوظة، لا من أول الآية، ولا تُنقل الآية مرتين. ويعرض قسم «القراء والصوتيات» آخر المواضع التي استمعت منها، الأحدث أولًا: والضغط على أحدها يستأنف تلك السورة عند آيتها وثانيتها. والموضع الذي تعود إليه يُحدَّث في مكانه بدل أن يتكرر، ويحفظ القائمة عشرة مواضع، ولا يظهر موضع أقدم من أسبوع. ولا شيء يبدأ من نفسه. ويعرض صفّ «متابعة الاستماع» اسم السورة بدل رقمها وحده."
     }
   ]
 }

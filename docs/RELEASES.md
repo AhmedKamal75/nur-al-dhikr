@@ -1,3 +1,9 @@
+## v5.17.257 - The fullscreen page keeps its size while it turns
+
+- Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.
+  Arabic: تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد.
+  Date: 2026-12-10
+
 ## v5.17.256 - A saved verse card keeps its link
 
 - Saving a verse card now copies the link to the clipboard, so a saved image can take you to the verse.

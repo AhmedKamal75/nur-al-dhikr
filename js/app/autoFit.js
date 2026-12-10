@@ -35,6 +35,7 @@
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
+import { rememberMushafFit } from '../domain/mushafFit.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -154,6 +155,7 @@ function fitOneWrap(wrap) {
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress.
   wrap.dataset.mushafFit = 'committed';
+  rememberMushafFit(effective);
   return effective;
 }
 
@@ -172,6 +174,7 @@ export function refreshMushafFit() {
     for (const wrap of wraps) {
       wrap.style.setProperty('--mushaf-fit-scale', String(manual));
       wrap.dataset.mushafFit = 'committed';
+      rememberMushafFit(manual);
     }
     return;
   }
@@ -232,11 +235,17 @@ export function deactivateMushafAutoFit() {
     clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  const wraps = pageWrapEls();
-  for (const wrap of wraps) {
-    wrap.style.removeProperty('--mushaf-fit-scale');
-    delete wrap.dataset.mushafFit;
-  }
+  // (v5.17.257, B160) The committed scale STAYS on the wrap. A lifecycle flip
+  // is not the same event as the fit ending: a dispatch that will re-commit
+  // (a fullscreen page turn) tears the engine down and rebuilds it a frame
+  // later, and removing the value in between renders the sheet at the
+  // fallback size until the new fit lands - measured on a phone page turn as
+  // one empty frame, 149ms wide. The marker DOES go, because it claims a
+  // commit for what is on screen and after a teardown there is none until the
+  // next pass commits. The value is not stranded by that: the fullscreen wrap
+  // renders it back into its own style attribute (domain/mushafFit.js), so the
+  // patch that follows a teardown writes the old scale rather than dropping it.
+  for (const wrap of pageWrapEls()) delete wrap.dataset.mushafFit;
 }
 
 /** Store-subscription hook (called per dispatch from app/stateSub.js):
