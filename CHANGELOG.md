@@ -1,3 +1,7 @@
+# v5.17.264 - A menu section you open stays open
+
+- A menu section you open by hand now stays open when the app redraws. Before, changing the language closed it again.
+
 # v5.17.263 - A restored backup keeps your daily reading record
 
 - Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.
