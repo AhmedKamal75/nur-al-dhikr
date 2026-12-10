@@ -1,3 +1,9 @@
+## v5.17.265 - The offline rows say what the device holds
+
+- The Offline library now checks the cache instead of trusting the last download. A row whose files are partly gone says how many are missing and offers Repair, which fetches only those, and a finished download is only called Downloaded when the files are actually there.
+  Arabic: تتحقق مكتبة المحتوى غير المتصل الآن من ذاكرة التخزين بدل الوثوق بآخر تنزيل. الصف الذي نقصت بعض ملفاته يبيّن عدد المفقود ويعرض إصلاح، الذي ينزّل المفقود فقط، ولا يُسمى التنزيل مكتملًا إلا إذا كانت الملفات موجودة فعلًا.
+  Date: 2026-12-11
+
 ## v5.17.263 - A restored backup keeps your daily reading record
 
 - Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.

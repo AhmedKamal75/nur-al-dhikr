@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.265",
+      "title": "The offline rows say what the device holds",
+      "date": "2026-12-11",
+      "en": "The Offline library now checks the cache instead of trusting the last download. A row whose files are partly gone says how many are missing and offers Repair, which fetches only those, and a finished download is only called Downloaded when the files are actually there.",
+      "ar": "تتحقق مكتبة المحتوى غير المتصل الآن من ذاكرة التخزين بدل الوثوق بآخر تنزيل. الصف الذي نقصت بعض ملفاته يبيّن عدد المفقود ويعرض إصلاح، الذي ينزّل المفقود فقط، ولا يُسمى التنزيل مكتملًا إلا إذا كانت الملفات موجودة فعلًا."
+    },
+    {
       "version": "5.17.263",
       "title": "A restored backup keeps your daily reading record",
       "date": "2026-12-10",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.",
       "ar": "نسخ الآية ينسخ الآن ما تعرضه الشاشة: تأتي الترجمة معه عندما تكون ظاهرة، وتبقى خارجه عندما تكون مخفية."
-    },
-    {
-      "version": "5.17.259",
-      "title": "A settings section stays open when you open it",
-      "date": "2026-12-10",
-      "en": "Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.",
-      "ar": "فتح قسم في الإعدادات لم يعد يُغلقه تحديث الصفحة بعد الآن، فيبقى القسم الذي تفتحه مفتوحًا حتى تغلقه، ويكون آخر قسم فتحته هو المفتوح عند عودتك."
     }
   ]
 }
