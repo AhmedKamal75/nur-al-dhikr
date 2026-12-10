@@ -642,6 +642,16 @@ export function sanitizeRestoredPayload(payload) {
       // numbers — `${d.count}` renders straight into the heatmap and week
       // chart. Capped at 731 entries (2 years + today); the oldest are
       // dropped, newest kept (keys sort lexicographically as dates).
+      //
+      // (B165) a day entry has THREE writers, and this whitelist used to know
+      // only the first: STATISTICS_RECORD (recitations/sessions/itemIds),
+      // READING_ADD_SECONDS (readingSec) and MUSHAF_PAGE_VISITED
+      // (pages/pagesVisited). Written from the shape comment alone, it dropped
+      // the last two, so a backup round trip lost the day's reading time and
+      // the per-day page dedup — after a restore, a page already read that day
+      // counted again and doubled the day's pages and the streak. readingSec
+      // and pages are set only when the source carries a usable value, so an
+      // entry from a backup older than these fields restores unchanged.
       dailyHistory: (() => {
         const raw = asObject(stats.dailyHistory);
         const keys = Object.keys(raw)
@@ -652,13 +662,34 @@ export function sanitizeRestoredPayload(payload) {
         for (const k of keys) {
           const d = raw[k];
           if (!d || typeof d !== 'object' || Array.isArray(d)) continue;
-          clean[k] = {
+          const entry = {
             recitations: asCount(d.recitations),
             sessions: asCount(d.sessions),
             itemIds: Array.isArray(d.itemIds)
               ? d.itemIds.filter((x) => typeof x === 'string').slice(0, 200)
               : [],
           };
+          const secs = Number(d.readingSec);
+          if (Number.isFinite(secs) && secs >= 0) entry.readingSec = asCount(secs);
+          const pages = Number(d.pages);
+          if (Number.isFinite(pages) && pages >= 0) entry.pages = asCount(pages);
+          // pagesVisited is the per-day dedup the reader consults before it
+          // counts a page, so it must arrive with the same grammar the
+          // mushafPagesRead map above enforces: page keys 1..604, value true.
+          if (
+            d.pagesVisited &&
+            typeof d.pagesVisited === 'object' &&
+            !Array.isArray(d.pagesVisited)
+          ) {
+            const visited = {};
+            for (const [pk, pv] of Object.entries(d.pagesVisited)) {
+              if (!/^\d{1,3}$/.test(pk)) continue;
+              const n = Number(pk);
+              if (n >= 1 && n <= MUSHAF_PAGE_COUNT && pv === true) visited[String(n)] = true;
+            }
+            if (Object.keys(visited).length) entry.pagesVisited = visited;
+          }
+          clean[k] = entry;
         }
         return clean;
       })(),
