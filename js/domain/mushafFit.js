@@ -1,5 +1,5 @@
 /**
- * domain/mushafFit.js - the last committed fullscreen mushaf fit. (v5.17.257, B160)
+ * domain/mushafFit.js - the last committed fullscreen mushaf fit. (v5.17.258, B160)
  *
  * Why this exists at all: the fullscreen page wrap's `style` attribute belongs
  * to the TEMPLATE (it carries the paper colours), and patchElement rewrites a

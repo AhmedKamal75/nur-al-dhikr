@@ -1508,7 +1508,7 @@ job: "Browse by need" — curated cross-library collections that meet a person w
 
 ### `js/domain/mushafFit.js`
 
-job: - the last committed fullscreen mushaf fit. (v5.17.257, B160) Why this exists at all: the fullscreen page wrap's style attribute belongs to the TEMPLATE (it carries the paper colours), and patchEle…
+job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exists at all: the fullscreen page wrap's style attribute belongs to the TEMPLATE (it carries the paper colours), and patchEle…
 
 - exports: `mushafFitKey` (function), `surfaceFitKey` (function), `rememberMushafFit` (function), `committedFitScale` (function), `committedFitStyle` (function), `resetMushafFit` (function)
 - emits: —

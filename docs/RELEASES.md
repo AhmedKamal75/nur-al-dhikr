@@ -1,4 +1,4 @@
-## v5.17.257 - The fullscreen page keeps its size while it turns
+## v5.17.258 - The fullscreen page keeps its size while it turns
 
 - Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.
   Arabic: تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد.

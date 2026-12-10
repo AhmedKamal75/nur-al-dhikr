@@ -237,7 +237,7 @@ export function deactivateMushafAutoFit() {
     clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  // (v5.17.257, B160) Reaching this function means the fit genuinely ended -
+  // (v5.17.258, B160) Reaching this function means the fit genuinely ended -
   // the engine runs only for a loaded page in fullscreen mushaf, so a teardown
   // is the reader leaving - and clearing here is the right answer for that.
   // A page turn does not arrive here: counted at the top of this function
