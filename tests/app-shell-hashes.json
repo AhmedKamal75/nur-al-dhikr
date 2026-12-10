@@ -115,6 +115,7 @@
     "js/core/utils.js": "69a3ca5cc316adf4900d0cef18bb661d624890677d5dba100f51e354a5957eda",
     "js/domain/adhkarTiming.js": "cd087564d789fe272bd9c58fae7d9aee14174ecee3e38a0524bbaf6b51474769",
     "js/domain/ambient.js": "7f28b04c54c3e6f87ee5d1272d03d00b3f0878b420e8482820516114aa204532",
+    "js/domain/ayahClipboard.js": "165e601e22e91d8d5e6151c4950d949689b404b540595ded192aae3b0e10e782",
     "js/domain/audioQueue.js": "f7fdcfe21afa3faa1d088b5c40592ff527323e548cbccdcfd36a3abf844a33d1",
     "js/domain/audioBatch.js": "bb1286c23e5461f5793edbd5de9b92c68e0abf028a07f0d38db493c930a0cc0b",
     "js/domain/calendar.js": "1b416a77405b96bdc7f68531daa42ac853ec96395cabc6f81c295c2739dd507a",
@@ -312,6 +313,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "a04d9c3b9c554f2fb9f2eaf26e005e11a53f2f18d10340be4ab0d28c0b614062"
+    "sw.js": "faf0d5f09dd59d9202d2d1369d4e954b903a91ac15037f682d24be675ddc6243"
   }
 }

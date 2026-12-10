@@ -138,6 +138,7 @@ const APP_SHELL = [
   'js/core/utils.js',
   'js/domain/adhkarTiming.js',
   'js/domain/ambient.js',
+  'js/domain/ayahClipboard.js',
   'js/domain/audioQueue.js',
   'js/domain/audioBatch.js',
   'js/domain/calendar.js',
