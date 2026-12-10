@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 278 — data files: 30 — tests: 352
+- js modules: 278 — data files: 30 — tests: 353
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1510,7 +1510,7 @@ job: "Browse by need" — curated cross-library collections that meet a person w
 
 job: - the last committed fullscreen mushaf fit. (v5.17.257, B160) Why this exists at all: the fullscreen page wrap's style attribute belongs to the TEMPLATE (it carries the paper colours), and patchEle…
 
-- exports: `rememberMushafFit` (function), `committedFitScale` (function), `committedFitStyle` (function), `resetMushafFit` (function)
+- exports: `mushafFitKey` (function), `surfaceFitKey` (function), `rememberMushafFit` (function), `committedFitScale` (function), `committedFitStyle` (function), `resetMushafFit` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4495,6 +4495,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `moveQuickTile`: `js/domain/quickTiles.js`
 - `mulberry32`: `js/services/hadith.js`
 - `mushafDragStyle`: `js/domain/gestures.js`
+- `mushafFitKey`: `js/domain/mushafFit.js`
 - `mushafRoutePage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafSpreadActive`: `js/services/mushaf.js`
 - `mushafSwipeTurn`: `js/domain/gestures.js`
@@ -5080,6 +5081,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surahPageRange`: `js/domain/hifz.js`
 - `surahStartPage`: `js/services/mushaf.js`
 - `surahUrl`: `js/services/audioCatalog.js`
+- `surfaceFitKey`: `js/domain/mushafFit.js`
 - `swInstallMessageAction`: `js/domain/install.js`
 - `syncAppBadge`: `js/services/appBadge.js`
 - `syncFocusSizeSheet`: `js/views/focus.js`
@@ -6886,6 +6888,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `multiple`: `js/domain/locations.js`, `js/views/quiz.js`
 - `mushaf`: `js/app/autoFit.js`, `js/app/fullscreen.js`, `js/app/readingTimer.js`, `js/app/surahPlaybackMirror.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/state/slices/quran.js`, `js/domain/gestures.js`, `js/domain/khatma.js`, `js/domain/mushafFit.js`, `js/domain/tajweedSources.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/recitationConsole.js`, `js/ui/skeleton.js`, `js/ui/viewSheet.js`, `js/views/mushafBookmarks.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/studyContext.js`
 - `mushafdragstyle`: `js/domain/gestures.js`
+- `mushaffitkey`: `js/domain/mushafFit.js`
 - `mushafreader`: `js/ui/readingTokens.js`, `js/views/ayahStudy.js`, `js/views/khatma.js`, `js/views/mushafBookmarks.js`, `js/views/mushafJump.js`, `js/views/mushafPlayer.js`
 - `mushafroutepage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafs`: `js/services/audioCatalog.js`, `js/views/audioManager.js`
@@ -8024,6 +8027,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surahstartpage`: `js/services/mushaf.js`
 - `surahurl`: `js/services/audioCatalog.js`, `js/services/reciterAudition.js`
 - `surface`: `js/core/config/nav.js`, `js/core/fetch.js`, `js/core/state/reducer.js`, `js/core/state.js`, `js/domain/gestures.js`, `js/ui/emptyState.js`, `js/views/mushafPageFind.js`, `js/views/studyContext.js`
+- `surfacefitkey`: `js/domain/mushafFit.js`
 - `surfaces`: `js/services/countUndo.js`, `js/ui/skeleton.js`, `js/views/mushafPlayer.js`
 - `surfacing`: `js/domain/adhkarTiming.js`
 - `swapped`: `js/domain/mutashabihat.js`
@@ -8534,6 +8538,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-study-rail.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf.test.js` — (no header comment) (pins: `../js/services/mushaf.js`)
 - `tests/mushafBismillah.test.js` — the Bismillah is a header for every surah that opens with one, and that is not every surah. The guard that decides this used to exclude only At-Tawbah, so Al-Fatiha (pins: `../js/domain/tajweed.js`)
+- `tests/mushafFit.test.js` — (no header comment) (pins: `../js/domain/mushafFit.js`)
 - `tests/mushafHizb.test.js` — item 15 (Mushaf parity) gates: 1. hizbStartPage maps 1..60 onto juz halves monotonically, never overtaking the next juz, degrading to null on hostile input; (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/views/mushafReader.js`, `../js/views/search.js`)
 - `tests/mushafMemorize.test.js` — v5.17.186 (C17) memorize mode ON the Mushaf page, first slice: word-level hide in place. 1. hidden words keep the .qword span, data-action="word-tap" and (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/views/mushafReader.js`)
 - `tests/mutashabihat-cache.test.js` — (no header comment) (pins: `../js/domain/mutashabihat.js`)

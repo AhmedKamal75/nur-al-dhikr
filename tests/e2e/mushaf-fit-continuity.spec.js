@@ -77,8 +77,20 @@ test.describe('fullscreen mushaf fit continuity', () => {
 
         const next = document.querySelector('[data-action="mushaf-next"]');
         if (!next) return { error: 'no mushaf-next control' };
+        const started = performance.now();
         next.click();
-        await new Promise((r) => setTimeout(r, 700));
+        // Sample for a span, not a frame count. The turn re-lays out a full page
+        // every frame, so the frame rate here is ~15fps even on an idle box and
+        // lower under a loaded CI worker: waiting for a fixed number of frames
+        // is an unbounded wait, and a fixed 700ms can yield only a handful.
+        // Take the longer of a short span and 8 frames, capped so a starved
+        // worker cannot hang the test.
+        while (
+          performance.now() - started < 800 ||
+          (samples.length < 8 && performance.now() - started < 3000)
+        ) {
+          await new Promise((r) => requestAnimationFrame(() => r()));
+        }
         running = false;
         await new Promise((r) => requestAnimationFrame(() => r()));
 
@@ -108,7 +120,9 @@ test.describe('fullscreen mushaf fit continuity', () => {
     );
 
     expect(run.error, 'the page turn ran').toBeUndefined();
-    expect(run.frames, 'frames were sampled across the turn').toBeGreaterThan(10);
+    // Loose on purpose: this proves sampling happened, it is not the claim.
+    // The claim is zero empty frames, asserted next.
+    expect(run.frames, 'frames were sampled across the turn').toBeGreaterThan(3);
     expect(
       run.replacedFrames,
       'the wrap node is patched in place, not replaced, across a page turn'
