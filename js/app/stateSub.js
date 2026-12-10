@@ -26,6 +26,7 @@ import {
   resetHadithBookFetches,
 } from './hadithData.js';
 import { ensureOfflineQuota } from './offlineJobs.js';
+import { maybeProbeOfflineCache } from './offlineProbe.js';
 import {
   invalidateLazyFetches,
   isQuranMetaFetchInFlight,
@@ -430,7 +431,12 @@ export function onStateChange(stateArg, action) {
         void ensureHadithIndex();
       }
     }
-    if (state.activeView === VIEWS.OFFLINE) ensureOfflineQuota();
+    if (state.activeView === VIEWS.OFFLINE) {
+      ensureOfflineQuota();
+      maybeProbeOfflineCache(state);
+    } else {
+      maybeProbeOfflineCache(state);
+    }
     if (
       state.activeView === VIEWS.ABOUT &&
       state.whatsNew?.releases === null &&

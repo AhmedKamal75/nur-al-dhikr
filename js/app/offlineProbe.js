@@ -36,7 +36,10 @@ import {
   mushafUrls,
   wordsUrls,
 } from '../domain/offline.js';
-import { HADITH_BOOK_URL, TAFSIR_TEXT_URL } from '../core/config.js';
+import { HADITH_BOOK_URL, TAFSIR_TEXT_URL, VIEWS } from '../core/config.js';
+import { store } from '../core/state/store.js';
+import { actions } from '../core/state/actions.js';
+import { rt } from './rt.js';
 
 const ID_RE = /^[a-z0-9-]{1,40}$/;
 const SURAH_NUMBERS = Array.from({ length: 114 }, (_, k) => k + 1);
@@ -168,4 +171,37 @@ export async function probeOfflineGroups({ books, editions, cacheStore } = {}) {
     result[id] = { present, total: urls.length };
   }
   return result;
+}
+
+/**
+ * Run the probe once per Offline view open.
+ *
+ * Same discipline as maybeProbeStorage: the trigger is the view being open,
+ * the guard is a flag on the runtime, and the answer goes into state so the
+ * render reads it rather than calling out from inside a render. A batch in
+ * flight is left alone - its own finally block writes the measured row, and
+ * the repair path re-probes when it finishes.
+ *
+ * A probe that cannot run dispatches nothing, so the rows keep the stored
+ * values they had. A failed check is not a finding.
+ *
+ * @param {object} state
+ */
+export function maybeProbeOfflineCache(state) {
+  if (state.activeView !== VIEWS.OFFLINE) {
+    rt.offlineProbeStarted = false;
+    return;
+  }
+  if (rt.offlineProbeStarted) return;
+  if (state.offlineJobs?.running === true) return;
+  rt.offlineProbeStarted = true;
+  const books = state.hadith?.index?.books;
+  const editions = state.tafsirEditions?.editions;
+  probeOfflineGroups({ books, editions })
+    .then((probe) => {
+      if (probe) store.dispatch(actions.setOfflineProbe(probe));
+    })
+    .catch(() => {
+      /* a probe that cannot run leaves the rows alone */
+    });
 }
