@@ -1,3 +1,9 @@
+## v5.17.262 - A shared week says it is a week
+
+- The week summary you share now says the week - "Reading this week" with the week's total - instead of calling a seven-day figure "Reading today". The Statistics card still says today, and still shows today's.
+  Arabic: ملخّص الأسبوع الذي تشاركه صار يقول الأسبوع - «قراءة هذا الأسبوع» مع مجموع الأسبوع - بدل أن يسمّي مجموع سبعة أيام «قراءة اليوم». وبطاقة الإحصاءات ما زالت تقول اليوم، وتعرض قراءة اليوم.
+  Date: 2026-12-10
+
 ## v5.17.261 - The build refuses a shell it cannot serve offline
 
 - No visible change. The build now fails if the app imports a module the offline shell does not precache - the one defect that would leave the app unable to open without a network, and the one every existing gate was blind to.
@@ -20,6 +26,7 @@
 
 - Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.
   Arabic: تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد.
+  Date: 2026-12-10
 
 ## v5.17.256 - A saved verse card keeps its link
 

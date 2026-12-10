@@ -635,7 +635,7 @@ job: The per-view "⋯" menus: one 'view-menu' entry point that opens the right 
 - exports: `openMonthTimetable` (function), `clickHandlers` (object)
 - emits: —
 - handles: `checklist-reset-day`, `garden-how-it-works`, `hadith-copy-book`, `library-field-toggles`, `library-sheet-reset-hidden`, `prayer-export-ics`, `prayer-month-ics`, `prayer-month-nav`, `prayer-month-open`, `prayer-month-print`, `prayer-open-adhan`, `prayer-open-calc`, `prayer-open-location`, `prayer-open-qada`, `prayer-open-sunnah`, `schedule-open-manager`, `statistics-export-csv`, `statistics-share-csv`, `statistics-share-week`, `view-menu`, `view-sheet-manage`, `view-toggle-traveler`
-- i18n: `card.copied`, `card.copyFailed`, `checklist.sheet.resetDone`, `hadith.bookLinkCopied`, `library.sheet.resetHiddenDone`, `prayer.exportedIcs`, `prayer.locationNeeded`, `stats.activeDays`, `stats.currentStreak`, `stats.exportEmpty`, `stats.exportedCsv`, `stats.readingToday`, `stats.shareTitle`, `stats.totalRecitations`
+- i18n: `card.copied`, `card.copyFailed`, `checklist.sheet.resetDone`, `hadith.bookLinkCopied`, `library.sheet.resetHiddenDone`, `prayer.exportedIcs`, `prayer.locationNeeded`, `stats.activeDays`, `stats.currentStreak`, `stats.exportEmpty`, `stats.exportedCsv`, `stats.readingWeek`, `stats.shareTitle`, `stats.totalRecitations`
 - routes: `#/hadith`
 
 ### `js/app/handlers/worship.js`

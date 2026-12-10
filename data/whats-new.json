@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.262",
+      "title": "A shared week says it is a week",
+      "date": "2026-12-10",
+      "en": "The week summary you share now says the week - \"Reading this week\" with the week's total - instead of calling a seven-day figure \"Reading today\". …",
+      "ar": "ملخّص الأسبوع الذي تشاركه صار يقول الأسبوع - «قراءة هذا الأسبوع» مع مجموع الأسبوع - بدل أن يسمّي مجموع سبعة أيام «قراءة اليوم». وبطاقة الإحصاءات ما زالت تقول اليوم، وتعرض قراءة اليوم."
+    },
+    {
       "version": "5.17.261",
       "title": "The build refuses a shell it cannot serve offline",
       "date": "2026-12-10",
@@ -25,16 +32,9 @@
     {
       "version": "5.17.258",
       "title": "The fullscreen page keeps its size while it turns",
-      "date": null,
+      "date": "2026-12-10",
       "en": "Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.",
       "ar": "تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد."
-    },
-    {
-      "version": "5.17.256",
-      "title": "A saved verse card keeps its link",
-      "date": "2026-12-09",
-      "en": "Saving a verse card now copies the link to the clipboard, so a saved image can take you to the verse.",
-      "ar": "حفظ بطاقة آية ينسخ الآن الرابط إلى الحافظة، فيبقى للصورة المحفوظة طريق للعودة إلى الآية."
     }
   ]
 }
