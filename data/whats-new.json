@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.263",
+      "title": "A restored backup keeps your daily reading record",
+      "date": "2026-12-10",
+      "en": "Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.",
+      "ar": "تحفظ استعادة النسخة الاحتياطية الآن وقت القراءة ومجموع الصفحات في كل يوم. كان الاسترجاع سابقًا يُسقطهما، وينسى الصفحات التي احتُسبت في ذلك اليوم، فتُحتسب الصفحة مرة أخرى عند إعادة فتحها."
+    },
+    {
       "version": "5.17.262",
       "title": "A shared week says it is a week",
       "date": "2026-12-10",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.",
       "ar": "فتح قسم في الإعدادات لم يعد يُغلقه تحديث الصفحة بعد الآن، فيبقى القسم الذي تفتحه مفتوحًا حتى تغلقه، ويكون آخر قسم فتحته هو المفتوح عند عودتك."
-    },
-    {
-      "version": "5.17.258",
-      "title": "The fullscreen page keeps its size while it turns",
-      "date": "2026-12-10",
-      "en": "Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.",
-      "ar": "تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد."
     }
   ]
 }

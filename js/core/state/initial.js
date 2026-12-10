@@ -86,7 +86,12 @@ export function initialState() {
     reminders: [], // [{ id, type, time, section, enabled }]
     calendarNotes: [], // [{ id, title, body, startDate, recurrence, intervalDays, endDate, reminder, reminderTime, createdAt }]
     statistics: {
-      dailyHistory: {}, // { 'YYYY-MM-DD': { recitations, sessions, itemIds:[...] } }
+      // One entry per local day, written by three dispatch paths — keep this
+      // in step with the restore whitelist in restore.js (B165):
+      //   STATISTICS_RECORD   → recitations, sessions, itemIds
+      //   READING_ADD_SECONDS → readingSec
+      //   MUSHAF_PAGE_VISITED → pages, pagesVisited (per-day page dedup)
+      dailyHistory: {}, // { 'YYYY-MM-DD': { recitations, sessions, itemIds:[], readingSec, pages, pagesVisited } }
       totalRecitations: 0,
       totalSessions: 0,
       longestStreak: 0,
