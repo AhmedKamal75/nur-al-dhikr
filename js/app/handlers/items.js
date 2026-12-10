@@ -20,6 +20,7 @@ import {
   scrollToHadithListTop,
 } from '../hadithData.js';
 import { getItemEntry, itemClipboardText, findCategoryEntry } from '../shared.js';
+import { ayahClipboardText, readerShowsTranslation } from '../../domain/ayahClipboard.js';
 import { normalizeHifzGrade } from '../../domain/hifz.js';
 import { claimSpeaker } from '../audioEngine.js';
 import {
@@ -409,7 +410,16 @@ export const clickHandlers = {
     const ayah = surah.ayahs.find((a) => String(a.number) === String(ds.ayah));
     if (!ayah) return;
     const lang = state.settings.language;
-    const text = `${ayah.text}\n\n${ayah.translation}\n\n\u2014 ${t('quran.surah', lang)} ${surah.nameEn} (${surah.number}:${ayah.number})`;
+    // (v5.17.257, C56) the copy produces what the card shows. The translation
+    // rides along only when the reader is rendering one, decided by the same
+    // predicate the render calls (domain/ayahClipboard.js) against the live
+    // settings, so the two cannot drift.
+    const text = ayahClipboardText({
+      arabic: ayah.text,
+      translation: ayah.translation,
+      reference: `\u2014 ${t('quran.surah', lang)} ${surah.nameEn} (${surah.number}:${ayah.number})`,
+      showTranslation: readerShowsTranslation(state, ds.surah),
+    });
     try {
       await navigator.clipboard.writeText(text);
       showToast(t('card.copied', lang));

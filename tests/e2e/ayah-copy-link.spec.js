@@ -128,12 +128,22 @@ test.describe('Copy link in the ayah detail row', () => {
       ayah: el.dataset.ayah,
       text: el.dataset.text,
     }));
+    // (v5.17.257, C56) plain Copy now carries the translation this detail is
+    // showing, between the verse and the reference. Its own four cases live in
+    // ayah-copy-translation.spec.js; this one only proves the payload here did
+    // not go back to Arabic-only.
+    const translation = (
+      await detail
+        .locator('.mushaf-ayah-detail__translation:not(.mushaf-ayah-detail__translation--compare)')
+        .first()
+        .textContent()
+    ).trim();
     await copy.click();
     await expect(page.locator('.toast', { hasText: 'Copied to clipboard' })).toBeVisible({
       timeout: 10000,
     });
-    expect(await writes(page), 'plain Copy still writes verse text + reference').toEqual([
-      `${text}\n\n\u2014 ${surah}:${ayah}`,
+    expect(await writes(page), 'plain Copy writes verse text, translation, reference').toEqual([
+      `${text}\n\n${translation}\n\n\u2014 ${surah}:${ayah}`,
     ]);
     await detail.locator('[data-action="ayah-share"]').click();
     await expect.poll(() => page.evaluate(() => window.__shared.length)).toBeGreaterThan(0);

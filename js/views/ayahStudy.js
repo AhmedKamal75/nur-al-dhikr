@@ -14,6 +14,7 @@ import { hadithCardHTML } from './hadithCard.js';
 import { ayahAudioUrl } from '../services/mushaf.js';
 import { buildAyahStudyExtras, renderAyahWords } from './tafsirPanel.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
+import { detailShowsTranslation } from '../domain/ayahClipboard.js';
 
 /**
  * (v4.5) Feature-parity hifz row for the ayah detail: the SAME spaced-
@@ -164,10 +165,9 @@ export function buildMushafAyahDetail(
   // same resolver as the classic reader, rendered only with the primary
   // translation and only once its overlay has landed.
   // (v5.2.78, UP-06) up to two compare lines (B then C).
-  const cmps =
-    state.settings.showTranslation === true
-      ? resolveCompareTexts(state, TRANSLATION_EDITIONS, surahNumber, ayahNumber)
-      : [];
+  const cmps = detailShowsTranslation(state)
+    ? resolveCompareTexts(state, TRANSLATION_EDITIONS, surahNumber, ayahNumber)
+    : [];
   const cmpHTML = cmps
     .map(
       (cmp) =>
@@ -200,7 +200,7 @@ export function buildMushafAyahDetail(
     <p class="mushaf-ayah-detail__mode">${escapeHTML(t('study.title', lang))}</p>
     <p class="mushaf-ayah-detail__ref" dir="ltr">${surahNumber}:${ayahNumber}${surahDoc ? ` \u2014 ${escapeHTML(pickLocale({ en: surahDoc.nameEn, ar: surahDoc.nameAr }, lang))}` : ''}</p>
     <p class="mushaf-ayah-detail__arabic" dir="rtl" lang="ar">${arabicHTML}</p>
-    ${state.settings.showTranslation === true && ayah?.translation ? `<p class="mushaf-ayah-detail__translation" dir="auto">${escapeHTML(ayah.translation)}</p>` : ''}
+    ${detailShowsTranslation(state) && ayah?.translation ? `<p class="mushaf-ayah-detail__translation" dir="auto">${escapeHTML(ayah.translation)}</p>` : ''}
     ${cmpHTML}
     <div class="mushaf-ayah-detail__actions">
       ${

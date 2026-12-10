@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.260",
+      "title": "Copy gives you what you are looking at",
+      "date": "2026-12-10",
+      "en": "Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.",
+      "ar": "نسخ الآية ينسخ الآن ما تعرضه الشاشة: تأتي الترجمة معه عندما تكون ظاهرة، وتبقى خارجه عندما تكون مخفية."
+    },
+    {
       "version": "5.17.259",
       "title": "A settings section stays open when you open it",
       "date": "2026-12-10",
@@ -11,7 +18,7 @@
     {
       "version": "5.17.258",
       "title": "The fullscreen page keeps its size while it turns",
-      "date": "2026-12-10",
+      "date": null,
       "en": "Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.",
       "ar": "تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد."
     },
@@ -28,13 +35,6 @@
       "date": "2026-12-09",
       "en": "Sharing a verse as a card now sends the link as the caption that travels with the image, so the recipient gets an address they can tap instead of a picture with no way back.",
       "ar": "مشاركة آية كبطاقة ترسل الآن الرابط في النصّ المصاحب للصورة، فيصل إلى المستلم عنوانًا يمكن النقر عليه."
-    },
-    {
-      "version": "5.17.254",
-      "title": "A shared dhikr carries a link back to it",
-      "date": "2026-12-09",
-      "en": "Sharing an azkar or dua card now includes a link that opens that item in the app. When the card image is what goes out, the link travels in the caption, so it arrives as text that can be tapped rather than a picture with no way back. …",
-      "ar": "مشاركة ذكر أو دعاء تحمل الآن رابطًا يفتح هذا العنصر في التطبيق. وعندما تكون صورة البطاقة هي ما يُشارَك، يسير الرابط في نصّها المصاحب، فيصل نصًّا يمكن النقر عليه لا صورةً بلا طريق للعودة. وعلى جهاز لا يستطيع إلا حفظ الصورة، يُنسخ الرابط إلى الحافظة ويقول الإشعار ذلك."
     }
   ]
 }

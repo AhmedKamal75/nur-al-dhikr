@@ -1,3 +1,9 @@
+## v5.17.260 - Copy gives you what you are looking at
+
+- Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.
+  Arabic: نسخ الآية ينسخ الآن ما تعرضه الشاشة: تأتي الترجمة معه عندما تكون ظاهرة، وتبقى خارجه عندما تكون مخفية.
+  Date: 2026-12-10
+
 ## v5.17.259 - A settings section stays open when you open it
 
 - Opening a Settings section no longer shuts it again when the page re-renders, so a section you open stays open until you close it, and the section you opened last is the one that is open when you come back.
@@ -8,7 +14,6 @@
 
 - Turning a page in fullscreen no longer draws the sheet at the fallback size for a moment before the new fit lands: the scale you were reading stays until the new one replaces it.
   Arabic: تقليب الصفحة في وضع ملء الشاشة لم يعد يرسم الصفحة بحجمها الافتراضي لحظةً قبل أن يُثبَّت الحجم الجديد: يبقى الحجم الذي تقرأ به حتى يستبدله الجديد.
-  Date: 2026-12-10
 
 ## v5.17.256 - A saved verse card keeps its link
 

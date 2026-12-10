@@ -13,6 +13,7 @@ import { escapeHTML, highlightMatch } from '../core/utils.js';
 import { VIEWS, TRANSLATION_EDITIONS } from '../core/config.js';
 import { selectors } from '../core/state.js';
 import { ayahTranslit } from '../domain/wordStudy.js';
+import { readerShowsTranslation } from '../domain/ayahClipboard.js';
 import { READER_WINDOW_SIZE, readWindow } from '../domain/readerWindow.js';
 import { ayahAudioUrl } from '../services/mushaf.js';
 import { sleepSnapshot } from '../services/surahPlayback.js';
@@ -520,8 +521,9 @@ function surahReaderHTML(state, number) {
                     lang,
                   }
                 );
-            const showTranslation =
-              hifzActive && hifzSession.level === 'ayah' ? true : state.settings.showTranslation;
+            // (v5.17.257, C56) the same predicate the Copy handler calls, so
+            // what is copied cannot disagree with what is rendered here.
+            const showTranslation = readerShowsTranslation(state, num);
             // (v5.2.0) Translation-compare: the second edition's line under
             // the primary one, with its own direction + edition label. Only
             // when the overlay doc for THIS surah+edition has landed
