@@ -41,6 +41,7 @@ import {
 } from '../../domain/tajweedPractice.js';
 import { setSessionFlag, setSessionValue } from '../../domain/sessionFlags.js';
 import { getWord, dictEntryFor, wordBookmarkKey } from '../../domain/wordStudy.js';
+import { ayahClipboardText, detailShowsTranslation } from '../../domain/ayahClipboard.js';
 import * as speech from '../../services/speech.js';
 import {
   clampPage,
@@ -1291,9 +1292,23 @@ export const clickHandlers = {
   },
 
   'mushaf-copy-ayah': async (ds) => {
-    const lang = store.getState().settings.language;
+    const state = store.getState();
+    const lang = state.settings.language;
+    // (v5.17.257, C56) the same rule as the reader's card: the translation
+    // rides along only when this detail is rendering one. The ayah is read
+    // from the same state.quran doc the detail was built from, so the copy
+    // cannot disagree with the screen about the verse or its translation.
+    const ayah = state.quran.surahs?.[String(ds.surah)]?.ayahs?.find(
+      (a) => String(a.number) === String(ds.ayah)
+    );
+    const text = ayahClipboardText({
+      arabic: ds.text,
+      translation: ayah?.translation,
+      reference: `\u2014 ${ds.surah}:${ds.ayah}`,
+      showTranslation: detailShowsTranslation(state),
+    });
     try {
-      await navigator.clipboard.writeText(`${ds.text}\n\n\u2014 ${ds.surah}:${ds.ayah}`);
+      await navigator.clipboard.writeText(text);
       showToast(t('card.copied', lang));
     } catch {
       showToast(t('card.copyFailed', lang));
