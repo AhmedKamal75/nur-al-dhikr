@@ -318,15 +318,23 @@ export async function runOfflineBatch(groupIds) {
   // the network. Reading the cache once and skipping what is in it is what
   // makes the Repair action cheap enough to be the reader's first move.
   const presentBefore = await cachedHrefSet();
+  const hrefOf = (url) => new URL(url, location.href).href;
   const alreadyOnDevice = (url) => {
-    const href = new URL(url, location.href).href;
+    const href = hrefOf(url);
     return presentBefore.has(href) || presentBefore.has(`${href}.gz`);
   };
+  // Every file this batch expects to be on the device when it ends: the ones
+  // it found there, plus the ones whose fetch resolved. The row's read waits
+  // for these, because "the cache stopped changing" is not the same as "the
+  // worker finished writing" - a write that has not started yet looks exactly
+  // like one that failed.
+  const expectedAfter = new Set();
 
   const worker = async () => {
     while (queue.length && !rt.offlineBatchCancelled) {
       const job = queue.shift();
       if (alreadyOnDevice(job.url)) {
+        expectedAfter.add(hrefOf(job.url));
         done += 1;
         okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
         flush(false, job.group);
@@ -334,6 +342,7 @@ export async function runOfflineBatch(groupIds) {
       }
       try {
         await fetchJSON(job.url);
+        expectedAfter.add(hrefOf(job.url));
         done += 1;
         okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
       } catch {
@@ -358,7 +367,7 @@ export async function runOfflineBatch(groupIds) {
     // third of the cache. So the row is written from a fresh read of the
     // caches, and a resolved fetch whose bytes did not survive counts as
     // missing.
-    const presentAfter = await cachedHrefSet();
+    const presentAfter = await cachedHrefSetSettled(expectedAfter);
     const survived = (url) => {
       const href = new URL(url, location.href).href;
       return presentAfter.has(href) || presentAfter.has(`${href}.gz`);
@@ -420,6 +429,38 @@ export async function runOfflineBatch(groupIds) {
  * thousands of awaits on the phone that can least afford them. A cache that
  * cannot be read contributes nothing rather than failing the batch.
  */
+/**
+ * The set, read until every URL this batch expects to be on the device is
+ * there - or until the ceiling, whichever comes first.
+ *
+ * The worker stores a response's bytes on `event.waitUntil` instead of before
+ * it answers (sw.js staleWhileRevalidate: "Store the fresh copy WITHOUT
+ * delaying the response"), so the cache keeps filling after the last fetch
+ * resolves and a single read taken then reports a finished download as short.
+ * Two identical reads do not settle that either: they only prove nothing moved
+ * between them, and a write that has not started yet looks exactly like one
+ * that failed. So the wait ends on the one condition that means done - every
+ * expected URL present - and the ceiling only bounds how long a genuinely lost
+ * write can hold the row. A write still missing at the ceiling is reported as
+ * missing, which is the honest reading of a bounded check.
+ */
+async function cachedHrefSetSettled(expected, { ceilingMs = 5000, pollMs = 150 } = {}) {
+  const started = Date.now();
+  let set = await cachedHrefSet();
+  const shortOf = () => {
+    let missing = 0;
+    for (const href of expected) {
+      if (!set.has(href) && !set.has(`${href}.gz`)) missing += 1;
+    }
+    return missing;
+  };
+  while (shortOf() > 0 && Date.now() - started < ceilingMs) {
+    await new Promise((resolve) => setTimeout(resolve, pollMs));
+    set = await cachedHrefSet();
+  }
+  return set;
+}
+
 async function cachedHrefSet() {
   const list = await openDataCaches();
   const set = new Set();
