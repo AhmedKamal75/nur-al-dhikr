@@ -1,3 +1,9 @@
+## v5.17.263 - A restored backup keeps today's pages and reading time
+
+- Restoring a backup now keeps the day's reading time and the pages you have already read today. Before, the restore dropped both, so re-opening a page you had already read counted it a second time and inflated today's pages and your streak.
+  Arabic: النسخة الاحتياطية المستعادة تحفظ الآن وقت القراءة لليوم والصفحات التي قرأتها فيه. كان الاسترجاع يُسقط الاثنين، فكانت إعادة فتح صفحة قد قرأتها تُحتسب مرة أخرى وتزيد عدد صفحات اليوم وسلسلة أيامك.
+  Date: 2026-12-10
+
 ## v5.17.262 - A shared week says it is a week
 
 - The week summary you share now says the week - "Reading this week" with the week's total - instead of calling a seven-day figure "Reading today". The Statistics card still says today, and still shows today's.
