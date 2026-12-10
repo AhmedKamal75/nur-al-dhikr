@@ -289,7 +289,7 @@ export const clickHandlers = {
         title: t('stats.shareTitle', lang),
         recitations: t('stats.totalRecitations', lang),
         days: t('stats.activeDays', lang),
-        reading: t('stats.readingToday', lang),
+        reading: t('stats.readingWeek', lang),
         streak: t('stats.currentStreak', lang),
       }
     );

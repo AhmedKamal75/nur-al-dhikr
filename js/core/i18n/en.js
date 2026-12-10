@@ -1971,6 +1971,7 @@ export const en = {
   'nudge.cta.prayers': 'See today\u2019s prayer times',
   'nudge.dismiss': 'Dismiss',
   'stats.activeDays': 'Active Days',
+  'stats.readingWeek': 'Reading this week',
   'stats.readingToday': 'Reading today',
   'stats.sheet.shareWeek': 'Share my week',
   'stats.sheet.exportCsv': 'Export CSV',
