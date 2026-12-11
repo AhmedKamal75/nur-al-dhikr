@@ -364,6 +364,9 @@ export const actions = {
   setAudioBatchResume: (resume) => ({ type: 'AUDIO_BATCH_RESUME', resume }),
   // (v5.3.0) offline-library batch progress (ephemeral; throttled).
   setOfflineProgress: (progress) => ({ type: 'OFFLINE_PROGRESS_SET', progress }),
+  // (CR-99) what the data cache holds, measured when the Offline view opens.
+  // Ephemeral by design: derived truth must never be persisted.
+  setOfflineProbe: (probe) => ({ type: 'OFFLINE_PROBE_SET', probe }),
   setAudioCatalogReady: () => ({ type: 'AUDIO_CATALOG_READY' }),
   // (v5.17.191, C21) reciter audition lifecycle: { id, status } or null.
   setAudioAudition: (audition) => ({ type: 'AUDIO_AUDITION_SET', audition }),

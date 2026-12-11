@@ -359,6 +359,10 @@ export const en = {
   'offline.complete': 'Downloaded',
   'offline.partial': '{done}/{total} files',
   'offline.notDownloaded': 'Not downloaded',
+  // (CR-99) a verified incomplete row leads with the gap, and the row's action
+  // becomes the repair. The date is never shown beside a gap.
+  'offline.missingOfTotal': '{missing} of {total} files missing on this device',
+  'offline.repair': 'Repair',
   'offline.downloadGroup': 'Download',
   'offline.storage': 'Device storage',
   'offline.storageUnknown': 'Storage info unavailable on this device.',

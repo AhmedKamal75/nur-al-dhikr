@@ -17,6 +17,7 @@ import { t } from '../core/i18n.js';
 import { showToast } from '../ui/toast.js';
 import { rt } from './rt.js';
 import { audioCacheUsage } from '../services/audioStore.js';
+import { probeOfflineGroups } from './offlineProbe.js';
 import {
   OFFLINE_GROUPS,
   HADITH_BOOK_ROW_RE,
@@ -311,11 +312,37 @@ export async function runOfflineBatch(groupIds) {
   const queue = [];
   for (const l of lists) for (const url of l.urls) queue.push({ group: l.id, url });
 
+  // (CR-99) Cached-first: a file already on the device is not fetched again.
+  // Before this, re-running a group re-downloaded everything, because the
+  // service worker is stale-while-revalidate and every request went back to
+  // the network. Reading the cache once and skipping what is in it is what
+  // makes the Repair action cheap enough to be the reader's first move.
+  const presentBefore = await cachedHrefSet();
+  const hrefOf = (url) => new URL(url, appBaseHref()).href;
+  const alreadyOnDevice = (url) => {
+    const href = hrefOf(url);
+    return presentBefore.has(href) || presentBefore.has(`${href}.gz`);
+  };
+  // Every file this batch expects to be on the device when it ends: the ones
+  // it found there, plus the ones whose fetch resolved. The row's read waits
+  // for these, because "the cache stopped changing" is not the same as "the
+  // worker finished writing" - a write that has not started yet looks exactly
+  // like one that failed.
+  const expectedAfter = new Set();
+
   const worker = async () => {
     while (queue.length && !rt.offlineBatchCancelled) {
       const job = queue.shift();
+      if (alreadyOnDevice(job.url)) {
+        expectedAfter.add(hrefOf(job.url));
+        done += 1;
+        okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
+        flush(false, job.group);
+        continue;
+      }
       try {
         await fetchJSON(job.url);
+        expectedAfter.add(hrefOf(job.url));
         done += 1;
         okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
       } catch {
@@ -334,9 +361,20 @@ export async function runOfflineBatch(groupIds) {
     const prev = store.getState().settings.offline || {};
     const next = { ...prev };
     const at = Date.now();
+    // (CR-99) Count what is actually in the cache now, not what the requests
+    // said. A fetch that resolves is not proof the file persisted: the
+    // service worker can fail a write, and its quota path evicts the oldest
+    // third of the cache. So the row is written from a fresh read of the
+    // caches, and a resolved fetch whose bytes did not survive counts as
+    // missing.
+    const presentAfter = await cachedHrefSetSettled(expectedAfter);
+    const survived = (url) => {
+      const href = new URL(url, appBaseHref()).href;
+      return presentAfter.has(href) || presentAfter.has(`${href}.gz`);
+    };
     for (const l of lists) {
       const groupTotal = l.urls.length;
-      const ok = okByGroup[l.id] || 0;
+      const ok = l.urls.filter(survived).length;
       if (groupTotal > 0) next[l.id] = { done: ok, total: groupTotal, at };
     }
     store.batch(() => {
@@ -345,6 +383,22 @@ export async function runOfflineBatch(groupIds) {
         actions.setOfflineProgress({ running: false, group: null, done, total, failed })
       );
     });
+    // (CR-99) The row the reader is looking at is redrawn from the same
+    // source that drew it, so a repair that finished updates the gap it just
+    // filled instead of waiting for the next view open.
+    {
+      const now = store.getState();
+      probeOfflineGroups({
+        books: now.hadith?.index?.books,
+        editions: now.tafsirEditions?.editions,
+      })
+        .then((probe) => {
+          if (probe) store.dispatch(actions.setOfflineProbe(probe));
+        })
+        .catch(() => {
+          /* a probe that cannot run leaves the rows alone */
+        });
+    }
     showToast(
       t(
         cancelled ? 'offline.cancelled' : failed ? 'offline.doneWithErrors' : 'offline.done',
@@ -368,6 +422,76 @@ export async function runOfflineBatch(groupIds) {
  * Enumerating instead of rebuilding the name keeps this from becoming a
  * second source of truth for the cache name.
  */
+/**
+ * (CR-99) The absolute URLs present in every data cache right now.
+ *
+ * One read for the whole batch: the alternative, a cache.match per file, is
+ * thousands of awaits on the phone that can least afford them. A cache that
+ * cannot be read contributes nothing rather than failing the batch.
+ */
+/**
+ * The set, read until every URL this batch expects to be on the device is
+ * there - or until the ceiling, whichever comes first.
+ *
+ * The worker stores a response's bytes on `event.waitUntil` instead of before
+ * it answers (sw.js staleWhileRevalidate: "Store the fresh copy WITHOUT
+ * delaying the response"), so the cache keeps filling after the last fetch
+ * resolves and a single read taken then reports a finished download as short.
+ * Two identical reads do not settle that either: they only prove nothing moved
+ * between them, and a write that has not started yet looks exactly like one
+ * that failed. So the wait ends on the one condition that means done - every
+ * expected URL present - and the ceiling only bounds how long a genuinely lost
+ * write can hold the row. A write still missing at the ceiling is reported as
+ * missing, which is the honest reading of a bounded check.
+ */
+async function cachedHrefSetSettled(expected, { ceilingMs = 5000, pollMs = 150 } = {}) {
+  const started = Date.now();
+  let set = await cachedHrefSet();
+  const shortOf = () => {
+    let missing = 0;
+    for (const href of expected) {
+      if (!set.has(href) && !set.has(`${href}.gz`)) missing += 1;
+    }
+    return missing;
+  };
+  while (shortOf() > 0 && Date.now() - started < ceilingMs) {
+    await new Promise((resolve) => setTimeout(resolve, pollMs));
+    set = await cachedHrefSet();
+  }
+  return set;
+}
+
+/** The base a relative data path resolves against: this document. */
+function appBaseHref() {
+  const doc = globalThis.document;
+  if (doc && typeof doc.baseURI === 'string' && doc.baseURI) return doc.baseURI;
+  const loc = globalThis.location;
+  return loc && typeof loc.href === 'string' ? loc.href : 'https://offline.invalid/';
+}
+
+async function cachedHrefSet() {
+  const list = await openDataCaches();
+  const set = new Set();
+  for (const cache of list) {
+    let requests = [];
+    try {
+      requests = await cache.keys();
+    } catch {
+      continue;
+    }
+    for (const request of requests) {
+      const url = typeof request === 'string' ? request : request?.url;
+      if (!url) continue;
+      try {
+        set.add(new URL(url, appBaseHref()).href);
+      } catch {
+        /* a key that is not a URL cannot match a file */
+      }
+    }
+  }
+  return set;
+}
+
 async function openDataCaches() {
   const cacheStore = globalThis.caches;
   if (

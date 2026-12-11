@@ -172,6 +172,14 @@ export function reduceAudio(state, action) {
       return { ...state, audioManager: { ...state.audioManager, batchResume: next } };
     }
 
+    case 'OFFLINE_PROBE_SET': {
+      // (CR-99) derived truth about the data caches, replaced wholesale on
+      // each probe. Ephemeral: it is never written to settings, so it cannot
+      // be restored from a backup and outlive the cache it describes.
+      if (state.offlineProbe === action.probe) return state;
+      return { ...state, offlineProbe: action.probe || null };
+    }
+
     case 'OFFLINE_PROGRESS_SET': {
       // (v5.3.0) offline-library batch progress. Ephemeral; replaces the
       // whole jobs object so throttled dispatches stay cheap. No-ops when

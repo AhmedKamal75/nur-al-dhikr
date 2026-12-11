@@ -18,6 +18,33 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
     const m = new URL(r.url()).pathname.match(/\/data\/hadith\/([a-z0-9-]+)\.json(\.gz)?$/);
     if (m && m[1] !== 'index') hadithFiles.push(m[1]);
   });
+  // (CR-99) This environment blocks service worker registration, so nothing a
+  // fetch returns would reach a cache, and the row - now written from the
+  // cache - would correctly say the book is missing. This fixture stands in
+  // for the worker's cache write: the book starts absent, and the cache entry
+  // appears as the response arrives, so the flow under test is still "download
+  // this book", not "find a book that was already there".
+  await page.addInitScript(() => {
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      const response = await originalFetch(input, init);
+      try {
+        const url =
+          typeof input === 'string' ? new URL(input, location.href).href : input?.url || '';
+        if (
+          response.ok &&
+          /\/data\/hadith\/[a-z0-9-]+\.json(\.gz)?$/.test(url) &&
+          !/\/index\.json/.test(url)
+        ) {
+          const cache = await caches.open('app-v1-data');
+          await cache.put(new Request(url), response.clone());
+        }
+      } catch {
+        /* the fixture is best-effort; the app must not see it fail */
+      }
+      return response;
+    };
+  });
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');

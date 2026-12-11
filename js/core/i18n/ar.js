@@ -337,6 +337,8 @@ export const ar = {
   'offline.complete': 'تم التحميل',
   'offline.partial': '{done}/{total} ملف',
   'offline.notDownloaded': 'غير محمّل',
+  'offline.missingOfTotal': '{missing} من أصل {total} ملفًا غير متوفرة على هذا الجهاز',
+  'offline.repair': 'إصلاح',
   'offline.downloadGroup': 'تحميل',
   'offline.storage': 'تخزين الجهاز',
   'offline.storageUnknown': 'تعذّرت معرفة التخزين على هذا الجهاز.',

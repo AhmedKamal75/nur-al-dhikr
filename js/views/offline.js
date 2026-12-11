@@ -24,7 +24,20 @@ function fmtDate(at, lang) {
   }
 }
 
-function groupStatusHTML(status, group, lang) {
+function groupStatusHTML(status, group, lang, probe) {
+  // (CR-99) What the caches say beats what the last job said. A measured row
+  // leads with the gap and never shows a date beside one; a measured complete
+  // row keeps the date it already had. No probe result means the stored row
+  // stands unchanged.
+  const measured = probe ? probe[group.id] : null;
+  if (measured && measured.total > 0) {
+    const missing = Math.max(0, measured.total - measured.present);
+    if (missing === 0) {
+      const done = status?.[group.id];
+      return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${done?.at ? ` · ${escapeHTML(fmtDate(done.at, lang))}` : ''}</span>`;
+    }
+    return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing, total: measured.total }))}</span>`;
+  }
   const st = status?.[group.id];
   if (st && st.total > 0 && st.done >= st.total) {
     return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${st.at ? ` · ${escapeHTML(fmtDate(st.at, lang))}` : ''}</span>`;
@@ -77,8 +90,11 @@ export function renderOffline(state) {
       </label>
       <p class="panel__subtext">${escapeHTML(t('offline.cacheLimitHint', lang))}</p>`;
 
+  const probe = state.offlineProbe || null;
   const rows = OFFLINE_GROUPS.map((g) => {
     const mb = compressed ? g.gzMB : g.sizeMB;
+    const measured = probe ? probe[g.id] : null;
+    const needsRepair = !!(measured && measured.total > 0 && measured.present < measured.total);
     return `
     <div class="offline-row">
       <span class="offline-row__icon">${icon('book', { size: 18 })}</span>
@@ -87,8 +103,8 @@ export function renderOffline(state) {
         <span class="offline-row__sub" dir="ltr">~${mb} MB</span>
       </span>
       <div class="offline-row__actions">
-        ${groupStatusHTML(status, g, lang)}
-        <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon('download', { size: 14 })} ${escapeHTML(t('offline.downloadGroup', lang))}</button>
+        ${groupStatusHTML(status, g, lang, probe)}
+        <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon(needsRepair ? 'refresh' : 'download', { size: 14 })} ${escapeHTML(t(needsRepair ? 'offline.repair' : 'offline.downloadGroup', lang))}</button>
       </div>
     </div>`;
   }).join('');
