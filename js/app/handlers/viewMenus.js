@@ -31,6 +31,7 @@ import {
 import { openModal, closeModal } from '../../ui/modal.js';
 import { showToast } from '../../ui/toast.js';
 import { dateKey } from '../../core/utils.js';
+import { derivedStreak } from '../../core/state/streak.js';
 
 /** Keep a displayed month and its context/rows on one settings snapshot. */
 export function openMonthTimetable(year, month) {
@@ -283,7 +284,9 @@ export const clickHandlers = {
         recitations: totalInLastDays(stats, 7),
         activeDays: activeDaysInLastDays(stats, 7),
         readingMin: Math.round(readingInLastDays(stats, 7) / 60),
-        streak: stats.currentStreak || 0,
+        // (C58) same derived figure the Statistics card shows, so a shared
+        // number can never disagree with the screen.
+        streak: derivedStreak(stats, state.settings.dailyGoal).currentStreak,
       },
       {
         title: t('stats.shareTitle', lang),

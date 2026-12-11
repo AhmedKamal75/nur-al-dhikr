@@ -22,6 +22,7 @@ import {
   surahPageCounts,
   topSurahsByPages,
 } from '../domain/statistics.js';
+import { derivedStreak } from '../core/state/streak.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
@@ -307,7 +308,11 @@ export function renderStatistics(state) {
   // breakdown derives from the mushaf page log (no new recording), so old
   // histories gain it for free; unknown meta renders #N, never blank.
   const goal = goalProgress(stats, state.settings.dailyGoal);
-  const coach = streakCoaching(stats.currentStreak, stats.longestStreak);
+  // (C58) The streak cards read the run the calendar says is current, derived
+  // from the history at display time, not the stored figure — which is only as
+  // fresh as the last counted action and is copied as-is by a restore.
+  const streak = derivedStreak(stats, state.settings.dailyGoal);
+  const coach = streakCoaching(streak.currentStreak, streak.longestStreak);
   const topSurahs = topSurahsByPages(
     surahPageCounts(state.mushafPagesRead, state.mushaf?.meta?.ayahPages),
     state.quran?.meta?.surahs
@@ -407,7 +412,7 @@ export function renderStatistics(state) {
         <span class="stat-card__label">${t('stats.readingToday', lang)}</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card__value">${stats.currentStreak}</span>
+        <span class="stat-card__value">${streak.currentStreak}</span>
         <span class="stat-card__label">${t('stats.currentStreak', lang)} (${t('stats.days', lang)})</span>
       </div>
       <div class="stat-card">
@@ -433,12 +438,12 @@ export function renderStatistics(state) {
     <details class="statistics-details">
       <summary class="statistics-details__summary">
         <span class="statistics-details__title">${t('stats.detailsTitle', lang)}</span>
-        <span class="statistics-details__meta">${t('stats.longestStreak', lang)}: ${stats.longestStreak}</span>
+        <span class="statistics-details__meta">${t('stats.longestStreak', lang)}: ${streak.longestStreak}</span>
       </summary>
       <div class="statistics-details__body">
         <div class="stat-grid statistics-overview statistics-overview--secondary">
           <div class="stat-card">
-            <span class="stat-card__value">${stats.longestStreak}</span>
+            <span class="stat-card__value">${streak.longestStreak}</span>
             <span class="stat-card__label">${t('stats.longestStreak', lang)}</span>
           </div>
           <div class="stat-card">
