@@ -109,6 +109,32 @@ export function computeStreak(stats, todayKey, goal = 1) {
   return { currentStreak: current, longestStreak: longest };
 }
 
+/**
+ * (C58) The streak as the calendar says it is, read at display time.
+ *
+ * `statistics.currentStreak` is written only when a counted action runs the
+ * reducer, so it stops moving the moment a day passes without one, and a
+ * restored backup carries whatever the old device last wrote. This derives the
+ * number from `dailyHistory` with the same day rule the reducer uses, so the
+ * display changes how fresh the number is, never what counts as a streak day.
+ *
+ * The earned record is kept: history is capped at 731 days by restore, so a
+ * long run can fall out of the history a reader still earned. The longest is
+ * the larger of the stored and the derived figure.
+ *
+ * @param {object} stats  the statistics slice (needs dailyHistory, longestStreak)
+ * @param {number} goal   settings.dailyGoal — the same threshold the reducer used
+ * @param {string} [todayKey]  override for tests; defaults to today
+ */
+export function derivedStreak(stats, goal = 1, todayKey = dateKey(new Date())) {
+  const { currentStreak, longestStreak } = computeStreak(stats, todayKey, goal);
+  const stored = Math.floor(Number(stats?.longestStreak));
+  return {
+    currentStreak,
+    longestStreak: Math.max(Number.isFinite(stored) && stored > 0 ? stored : 0, longestStreak),
+  };
+}
+
 /** The day after a 'YYYY-MM-DD' key, as a key — DST-proof calendar math. */
 function nextDayKey(key) {
   const d = new Date(key + 'T12:00:00'); // noon anchor: never a DST boundary

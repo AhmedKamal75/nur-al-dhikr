@@ -14,7 +14,8 @@
  *   state/actions.js   action creators
  *   state/restore.js   sanitizeRestoredPayload(), dryRunRestore(), persistedSnapshot()
  *   state/selectors.js selectors
- *   state/streak.js    computeStreak() (shared by reducer + restore)
+ *   state/streak.js    computeStreak() (reducer), derivedStreak() (views read
+ *                      the current run from history at display time)
  *
  * Modules never mutate state directly — they dispatch actions and
  * subscribe to changes. Views treat state as read-only.
