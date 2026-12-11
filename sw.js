@@ -83,6 +83,7 @@ const APP_SHELL = [
   'js/app/bulkResources.js',
   'js/app/net.js',
   'js/app/offlineJobs.js',
+  'js/app/offlineProbe.js',
   'js/app/persistRequest.js',
   'js/app/palette.js',
   'js/app/updatePrompt.js',

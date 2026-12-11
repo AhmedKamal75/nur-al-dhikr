@@ -27,8 +27,44 @@ const BOOKS = [
 let fetched = [];
 let failing = new Set();
 const realFetch = globalThis.fetch;
+
+/**
+ * (CR-99) A minimal Cache Storage.
+ *
+ * The batch now writes its row from what the cache holds, not from the request
+ * tally: a fetch that resolves is not proof the file persisted. So the stub
+ * fetch has to put what it fetched where the worker would, or the row would
+ * honestly say nothing is on the device - which is the behaviour this file
+ * exists to rule out.
+ */
+function makeCaches() {
+  const BASE = 'https://offline.invalid/';
+  const abs = (u) => new URL(String(u?.url ?? u), BASE).href;
+  const handles = new Map();
+  return {
+    keys: async () => [...handles.keys()],
+    open: async (name) => {
+      if (!handles.has(name)) {
+        const entries = new Map();
+        handles.set(name, {
+          keys: async () => [...entries.keys()].map((url) => ({ url })),
+          match: async (u) => entries.get(abs(u)),
+          put: async (u, res) => {
+            entries.set(abs(u), res);
+          },
+          delete: async (u) => entries.delete(abs(u)),
+        });
+      }
+      return handles.get(name);
+    },
+    delete: async (name) => handles.delete(name),
+  };
+}
+
 function stubFetch() {
   fetched = [];
+  const cacheStore = makeCaches();
+  globalThis.caches = cacheStore;
   globalThis.fetch = async (url) => {
     const u = String(url);
     fetched.push(u);
@@ -38,7 +74,10 @@ function stubFetch() {
     const body = u.includes('index.json')
       ? { books: BOOKS.map((b) => ({ id: b.id })) }
       : { ok: true };
-    return new Response(JSON.stringify(body), { status: 200, headers });
+    const response = new Response(JSON.stringify(body), { status: 200, headers });
+    const cache = await cacheStore.open('nur-al-dhikr-test-data');
+    await cache.put(u, response.clone());
+    return response;
   };
 }
 const settle = () => new Promise((r) => setTimeout(r, 60));
