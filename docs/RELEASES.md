@@ -1,3 +1,9 @@
+## v5.17.266 - The streak follows the calendar
+
+- The Statistics streak now follows the calendar, not the last time you counted. It reads the days in your history when the screen opens, so a run that ended reads as ended, and a restored backup shows the run its own history proves. Your longest streak keeps whatever you have earned.
+  Arabic: صارت سلسلة الإحصاءات تتبع التقويم لا آخر مرة عددت فيها. تُقرأ أيام سجلك عند فتح الشاشة، فتظهر السلسلة المنقطعة منقطعة، وتعرض النسخة المستعادة السلسلة التي يثبتها سجلها. ويبقى أطول تتابع كما كسبته.
+  Date: 2026-12-11
+
 ## v5.17.265 - The offline rows say what the device holds
 
 - The Offline library now checks the cache instead of trusting the last download. A row whose files are partly gone says how many are missing and offers Repair, which fetches only those, and a finished download is only called Downloaded when the files are actually there.

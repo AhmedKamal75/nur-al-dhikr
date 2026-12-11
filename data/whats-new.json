@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.266",
+      "title": "The streak follows the calendar",
+      "date": "2026-12-11",
+      "en": "The Statistics streak now follows the calendar, not the last time you counted. It reads the days in your history when the screen opens, so a run that ended reads as ended, and a restored backup shows the run its own history proves. …",
+      "ar": "صارت سلسلة الإحصاءات تتبع التقويم لا آخر مرة عددت فيها. تُقرأ أيام سجلك عند فتح الشاشة، فتظهر السلسلة المنقطعة منقطعة، وتعرض النسخة المستعادة السلسلة التي يثبتها سجلها. ويبقى أطول تتابع كما كسبته."
+    },
+    {
       "version": "5.17.265",
       "title": "The offline rows say what the device holds",
       "date": "2026-12-11",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "No visible change. The build now fails if the app imports a module the offline shell does not precache - the one defect that would leave the app unable to open without a network, and the one every existing gate was blind to.",
       "ar": "لا تغيير ظاهر. يفشل البناء الآن إذا استورد التطبيق وحدةً لا تخزّنها قشرة العمل دون اتصال، وهي العلّة التي تمنع التطبيق من الفتح دون شبكة، والتي كانت كل بوابة قائمة عاجزة عن رؤيتها."
-    },
-    {
-      "version": "5.17.260",
-      "title": "Copy gives you what you are looking at",
-      "date": "2026-12-10",
-      "en": "Copy on a verse now copies what the screen shows: the translation comes with it when it is showing, and stays out when it is hidden.",
-      "ar": "نسخ الآية ينسخ الآن ما تعرضه الشاشة: تأتي الترجمة معه عندما تكون ظاهرة، وتبقى خارجه عندما تكون مخفية."
     }
   ]
 }

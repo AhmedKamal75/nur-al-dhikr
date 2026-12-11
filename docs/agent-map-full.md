@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 280 — data files: 30 — tests: 356
+- js modules: 280 — data files: 30 — tests: 357
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1012,7 +1012,7 @@ job: core/state — package root docs live in core/state.js (the facade).
 
 job: shared streak math (reducer + restore). Honest rules (v5.2.45): - A day is a STREAK DAY when it meets the daily dhikr goal
 
-- exports: `validDayKey` (function), `coerceGoal` (function), `isStreakDay` (function), `computeStreak` (function)
+- exports: `validDayKey` (function), `coerceGoal` (function), `isStreakDay` (function), `computeStreak` (function), `derivedStreak` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4092,6 +4092,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `deleteLibrary`: `js/services/editor.js`
 - `deleteMoshafAudio`: `js/services/audioStore.js`
 - `deleteVerseAudio`: `js/services/audioStore.js`
+- `derivedStreak`: `js/core/state/streak.js`
 - `describeBackupSummary`: `js/views/backupSummary.js`
 - `desiredPlayingState`: `js/services/mediaSession.js`
 - `detailShowsTranslation`: `js/domain/ayahClipboard.js`
@@ -5947,6 +5948,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dependency`: `js/core/utils.js`
 - `derive`: `js/core/config/nav.js`, `js/domain/statistics.js`
 - `derived`: `js/domain/hadithStudy.js`, `js/domain/timezone.js`
+- `derivedstreak`: `js/core/state/streak.js`
 - `describebackupsummary`: `js/views/backupSummary.js`
 - `design`: `js/domain/sunnah.js`, `js/services/soundDesign.js`
 - `desiredplayingstate`: `js/services/mediaSession.js`
@@ -8449,6 +8451,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/backupAuto.test.js` — item 10 (backup) gates: 1. autoBackupDue fires for returning users past the interval only; backupStale flags never/old manual exports; (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/backup.js`, `../js/views/settings.js`)
 - `tests/bulk-resource-ownership.test.js` — (no header comment) (pins: `../js/app/bulkResources.js`, `../js/app/lazyData.js`, `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/domain/tafsirSearch.js`)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
+- `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)
