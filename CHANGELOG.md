@@ -1,3 +1,7 @@
+# v5.17.271 - A section you open in the navigation stays open
+
+- A section you open in the navigation stays open. Before, any redraw shut it, even switching language, because nothing remembered your choice. Now the app keeps it for the session, in the rail and in the drawer, and a reload takes you back to the section your page belongs to.
+
 # v5.17.270 - A linked verse stays on screen
 
 - A verse you open from a link stays on screen. On a slow device the reveal could spend its two corrections on its own scrolling animation and then stop watching, so the marked ayah could be left off screen; it now waits for the page to stop moving and for the layout to settle before it counts a correction.

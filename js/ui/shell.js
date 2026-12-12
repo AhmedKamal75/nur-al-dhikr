@@ -23,6 +23,7 @@ import { isRTL, t } from '../core/i18n.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
 import { APP_MENU_ENTRIES, DOORS } from '../core/config/nav.js';
+import { pinnedDisclosure } from './disclosurePins.js';
 
 // (v5.2.65, item 22) kids-mode scope: the chrome offers only the allowlist
 // — the Kids home plus the Tasbih counter — so kids cannot wander by tap.
@@ -166,7 +167,16 @@ function hierarchicalSectionHTML(door, active, lang, { drawer = false } = {}) {
     return navItemHTML({ view: door.view, icon: door.icon, label: door.labelKey }, active, lang, {
       drawer,
     });
-  const isOpen = door.view === active || door.members.some((m) => m.route === activeKey);
+  // (v5.17.264, B159) A section a person opens by hand has to outlive the next
+  // render. `data-open-controlled` makes `open` state-owned, and this render
+  // derives it from the ACTIVE VIEW alone, so a manual open used to be patched
+  // shut by any render whose nav markup changed - the language toggle was
+  // enough. The pin is the standing the derived state cannot give it: written
+  // by the gesture (js/app/events.js), read here, and shared by the desktop
+  // rail and the drawer because one section is one section in both.
+  const derivedOpen = door.view === active || door.members.some((m) => m.route === activeKey);
+  const pin = pinnedDisclosure(`nav:${door.entry}`);
+  const isOpen = pin === undefined ? derivedOpen : pin;
   const label = t(door.labelKey, lang);
   const subId = `nav-sub-${door.entry}${drawer ? '-drawer' : ''}`;
   // (v5.17.137) The section link and the disclosure are SIBLINGS, not
@@ -185,7 +195,7 @@ function hierarchicalSectionHTML(door, active, lang, { drawer = false } = {}) {
         <span class="nav__section-icon" aria-hidden="true">${icon(door.icon, { size: 22 })}</span>
         <span class="nav__label">${label}</span>
       </a>
-      <details class="nav__section-details" data-open-controlled${isOpen ? ' open' : ''}>
+      <details class="nav__section-details" data-open-controlled data-pin-key="nav:${door.entry}"${isOpen ? ' open' : ''}>
         <summary class="nav__section-toggle" title="${t('nav.toggleSection', lang)}" aria-label="${t('nav.toggleSection', lang)}" aria-controls="${subId}">
           <span class="nav__section-chevron${isOpen ? ' nav__section-chevron--open' : ''}" aria-hidden="true">${icon('chevronDown', { size: 16 })}</span>
         </summary>
