@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.269",
+      "title": "My notes can be searched",
+      "date": "2026-12-12",
+      "en": "My notes has a search field. It finds ayah notes and hadith notes by their words or their reference, ignores diacritics and letter variants, and offers a clear control. …",
+      "ar": "صارت «ملاحظاتي» فيها حقل بحث. يجد ملاحظات الآيات وملاحظات الأحاديث بكلماتها أو بمرجعها، ويتجاوز التشكيل واختلاف الحروف، ويعرض زر مسح. والبحث الذي لا يطابق شيئًا يقول ذلك، وهو أمر مختلف عن ألّا تكون هناك ملاحظات. ولا يُحفظ البحث ولا يُوضع في العنوان."
+    },
+    {
       "version": "5.17.268",
       "title": "The rolling week says how long it is",
       "date": "2026-12-12",
@@ -28,13 +35,6 @@
       "date": "2026-12-11",
       "en": "The Offline library now checks the cache instead of trusting the last download. A row whose files are partly gone says how many are missing and offers Repair, which fetches only those, and a finished download is only called Downloaded when the files are actually there.",
       "ar": "تتحقق مكتبة المحتوى غير المتصل الآن من ذاكرة التخزين بدل الوثوق بآخر تنزيل. الصف الذي نقصت بعض ملفاته يبيّن عدد المفقود ويعرض إصلاح، الذي ينزّل المفقود فقط، ولا يُسمى التنزيل مكتملًا إلا إذا كانت الملفات موجودة فعلًا."
-    },
-    {
-      "version": "5.17.263",
-      "title": "A restored backup keeps your daily reading record",
-      "date": "2026-12-10",
-      "en": "Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.",
-      "ar": "تحفظ استعادة النسخة الاحتياطية الآن وقت القراءة ومجموع الصفحات في كل يوم. كان الاسترجاع سابقًا يُسقطهما، وينسى الصفحات التي احتُسبت في ذلك اليوم، فتُحتسب الصفحة مرة أخرى عند إعادة فتحها."
     }
   ]
 }
