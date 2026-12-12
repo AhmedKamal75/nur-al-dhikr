@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 280 — data files: 30 — tests: 360
-- exhaustive dump: `docs/agent-map-full.md` (670 entries)
+- js modules: 281 — data files: 30 — tests: 360
+- exhaustive dump: `docs/agent-map-full.md` (671 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -77,14 +77,14 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | `data/`           | offline-first corpora consumed by domain/app layers.                         | 30      | [open](agent-map-full.md#data)         |
 | `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 82      | [open](agent-map-full.md#domain)       |
 | `js/services`     | side-effect owners: audio, notifications, persistence helpers.               | 32      | [open](agent-map-full.md#services)     |
-| `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 14      | [open](agent-map-full.md#ui)           |
+| `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 15      | [open](agent-map-full.md#ui)           |
 | `js/views`        | pure state→HTML templates + their pure helpers.                              | 54      | [open](agent-map-full.md#views)        |
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
 - `data-action` values emitted anywhere: **402** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **20** of 280.
-- exported symbols: **1806**.
+- files that handle at least one click/change/form action: **20** of 281.
+- exported symbols: **1809**.
 - i18n keys touched by js/: **1682** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
