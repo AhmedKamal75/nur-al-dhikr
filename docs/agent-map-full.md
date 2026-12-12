@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 280 — data files: 30 — tests: 359
+- js modules: 280 — data files: 30 — tests: 360
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -178,7 +178,7 @@ job: the Ahadeeth library data layer: index warm-up, per-book lazy loading with 
 
 job: data-bind routing for debounced search navigation, Zakat live inputs with caret salvage, and font-scale sliders.
 
-- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `debounceJournalSearchNavigate` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
+- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `debounceJournalSearchNavigate` (function), `debounceNotesQuery` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -544,7 +544,7 @@ job: Feature-scoped controller module for the private journal (duas + weekly ref
 
 - exports: `clickHandlers` (object)
 - emits: —
-- handles: `certificate-print`, `dua-edit-save`, `dua-remove`, `dua-save`, `dua-toggle-answered`, `export-writing`, `journal-edit-cancel`, `journal-edit-open`, `journal-export`, `journal-page`, `mutashabihat-next`, `mutashabihat-pick`, `mutashabihat-pool`, `reflection-edit-save`, `reflection-remove`, `reflection-save`
+- handles: `certificate-print`, `dua-edit-save`, `dua-remove`, `dua-save`, `dua-toggle-answered`, `export-writing`, `journal-edit-cancel`, `journal-edit-open`, `journal-export`, `journal-page`, `mutashabihat-next`, `mutashabihat-pick`, `mutashabihat-pool`, `notes-search-clear`, `reflection-edit-save`, `reflection-remove`, `reflection-save`
 - i18n: `journal.duaEmptyInput`, `journal.duaSaved`, `journal.reflectionEmptyInput`, `journal.reflectionSaved`, `writing.exportEmpty`, `writing.exportFailed`
 - routes: `VIEWS.JOURNAL`
 
@@ -2802,10 +2802,10 @@ job: Look-alike (mutashabihat) drill — a hifz practice mode for ayat that rese
 
 job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reader has written from the study rail, in corpus order, each linking back to its ayah in the classic reader. (v5.17.237,
 
-- exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `hadithBookName` (function), `surahName` (function), `renderMyNotes` (function)
-- emits: `ayah-note-open`, `hadith-note-open`, `navigate`
+- exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `hadithBookName` (function), `surahName` (function), `noteMatches` (function), `renderMyNotes` (function)
+- emits: `ayah-note-open`, `hadith-note-open`, `navigate`, `notes-search-clear`
 - handles: —
-- i18n: `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`
+- i18n: `notes.clearSearch`, `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.noMatchHint`, `notes.noMatchTitle`, `notes.searchPh`
 - routes: `VIEWS.HADITH`, `VIEWS.QURAN`
 
 ### `js/views/offline.js`
@@ -3250,6 +3250,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `nav-drawer-close`: emitted by `js/app/drawer.js`, `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
 - `nav-toggle`: emitted by `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
 - `navigate`: emitted by `js/app/handlers/quranAudio.js`, `js/ui/card.js`, `js/ui/emptyState.js`, `js/ui/shell.js`, `js/ui/viewSheet.js`, `js/views/about.js`, `js/views/ambient.js`, `js/views/ayahStudy.js`, `js/views/backupSummary.js`, `js/views/calendar.js`, `js/views/category.js`, `js/views/certificate.js`, `js/views/checklist.js`, `js/views/collection.js`, `js/views/collections.js`, `js/views/favorites.js`, `js/views/focus.js`, `js/views/garden.js`, `js/views/hadith.js`, `js/views/hadithCard.js`, `js/views/home.js`, `js/views/journal.js`, `js/views/kids.js`, `js/views/library.js`, `js/views/mood.js`, `js/views/mushafReader.js`, `js/views/mutashabihat.js`, `js/views/myNotes.js`, `js/views/offline.js`, `js/views/onboardingPanel.js`, `js/views/quran.js`, `js/views/ramadan.js`, `js/views/roots.js`, `js/views/search.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`, `js/views/tajweedCourseView.js`, `js/views/tajweedPracticeView.js`, `js/views/tasbih.js`; handled in `js/app/handlers/navigation.js`
+- `notes-search-clear`: emitted by `js/views/myNotes.js`; handled in `js/app/handlers/journal.js`
 - `nudge-dismiss`: emitted by `js/views/home.js`; handled in `js/app/handlers/worship.js`
 - `offline-clear-study`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-download-all`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
@@ -4066,6 +4067,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `debounceHadithGridQuery`: `js/app/inputs.js`
 - `debounceHadithQuery`: `js/app/inputs.js`
 - `debounceJournalSearchNavigate`: `js/app/inputs.js`
+- `debounceNotesQuery`: `js/app/inputs.js`
 - `debounceQuranSearchNavigate`: `js/app/inputs.js`
 - `debounceRootsSearchNavigate`: `js/app/inputs.js`
 - `debounceSearchNavigate`: `js/app/inputs.js`
@@ -4580,6 +4582,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `noteCompleted`: `js/domain/completedCards.js`
 - `noteFor`: `js/domain/localeContent.js`
 - `noteLongtask`: `js/services/gapTelemetry.js`
+- `noteMatches`: `js/views/myNotes.js`
 - `notePreloadSample`: `js/services/surahPlayback.js`
 - `notesForDate`: `js/services/calendarNotes.js`
 - `nudgeCardHTML`: `js/views/home.js`
@@ -5899,6 +5902,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `debouncehadithgridquery`: `js/app/inputs.js`
 - `debouncehadithquery`: `js/app/inputs.js`
 - `debouncejournalsearchnavigate`: `js/app/inputs.js`
+- `debouncenotesquery`: `js/app/inputs.js`
 - `debouncequransearchnavigate`: `js/app/inputs.js`
 - `debouncerootssearchnavigate`: `js/app/inputs.js`
 - `debouncesearchnavigate`: `js/app/inputs.js`
@@ -7029,6 +7033,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `notecompleted`: `js/domain/completedCards.js`
 - `notefor`: `js/domain/localeContent.js`
 - `notelongtask`: `js/services/gapTelemetry.js`
+- `notematches`: `js/views/myNotes.js`
 - `notepreloadsample`: `js/services/surahPlayback.js`
 - `notes`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`, `js/domain/whatsNew.js`, `js/views/myNotes.js`
 - `notesfordate`: `js/services/calendarNotes.js`
@@ -8466,6 +8471,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
 - `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`)
 - `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
+- `tests/c61-notes-search.test.js` — C61. My notes can be searched, and the search is transient by construction: it lives in ui, which is neither a persisted key nor a URL param, so a query (pins: `../js/app/handlers/journal.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)
