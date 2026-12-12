@@ -180,6 +180,14 @@ export function reduceAudio(state, action) {
       return { ...state, offlineProbe: action.probe || null };
     }
 
+    case 'HADITH_OFFLINE_BOOKS_SET': {
+      // (C59) per-book cache presence for the hadith badges, replaced wholesale
+      // on each read. Ephemeral: never persisted, so a presence answer cannot be
+      // restored from a backup and outlive the cache it describes.
+      if (state.hadithOfflineBooks === action.books) return state;
+      return { ...state, hadithOfflineBooks: action.books || null };
+    }
+
     case 'OFFLINE_PROGRESS_SET': {
       // (v5.3.0) offline-library batch progress. Ephemeral; replaces the
       // whole jobs object so throttled dispatches stay cheap. No-ops when

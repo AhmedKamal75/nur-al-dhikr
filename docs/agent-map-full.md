@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 280 — data files: 30 — tests: 357
+- js modules: 280 — data files: 30 — tests: 358
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -258,11 +258,11 @@ job: offline-library batch downloads (v5.3.0). One tap warms the service worker'
 
 job: (CR-99) what the data cache actually holds. The Offline library's rows were built from settings.offline alone, which records a FINISHED JOB, not a cache. Two things falsify that without
 
-- exports: `groupUrlsFromCatalogs` (function), `probeOfflineGroups` (function), `maybeProbeOfflineCache` (function)
+- exports: `groupUrlsFromCatalogs` (function), `probeOfflineGroups` (function), `probeHadithBooks` (function), `maybeProbeHadithBooks` (function), `refreshHadithOfflineProbe` (function), `maybeProbeOfflineCache` (function)
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.OFFLINE`
+- routes: `VIEWS.HADITH`, `VIEWS.OFFLINE`
 
 ### `js/app/palette.js`
 
@@ -572,7 +572,7 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs.js; progress + completion live in the store so the view renders reactively.
 
-- exports: `clickHandlers` (object), `changeHandlers` (const)
+- exports: `removeBookConfirmMessage` (function), `canRemoveBook` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: `offline-clear-study`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
 - i18n: `offline.clearStudyDone`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
@@ -1560,7 +1560,7 @@ job: the gentle "it's been a while" line (v3.25.0). Pure, DOM-free. The TODO's o
 
 job: offline-library content inventory (v5.3.0). Pure URL builders over core/config: no fetching, no state. The batch engine (app/offlineJobs.js) walks these lists through fetchJSON, which warms
 
-- exports: `OFFLINE_GROUPS` (const), `OFFLINE_GROUP_IDS` (const), `quranUrls` (function), `translationUrls` (function), `mushafUrls` (function), `wordsUrls` (function), `HADITH_BOOK_ROW_RE` (const), `hadithBookRowKey` (function), `isOfflineRowKey` (function), `hadithBookJob` (function), `hadithBookOfflineState` (function), `hadithUrls` (function), `tafsirUrls` (function)
+- exports: `OFFLINE_GROUPS` (const), `OFFLINE_GROUP_IDS` (const), `quranUrls` (function), `translationUrls` (function), `mushafUrls` (function), `wordsUrls` (function), `HADITH_BOOK_ROW_RE` (const), `hadithBookRowKey` (function), `isOfflineRowKey` (function), `hadithBookJob` (function), `hadithBookOfflineStatus` (function), `hadithBookOfflineState` (function), `hadithUrls` (function), `tafsirUrls` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3927,6 +3927,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildZakatSheet`: `js/views/viewSheets.js`
 - `calcPanelHTML`: `js/views/prayer.js`
 - `calculateTimes`: `js/domain/prayer.js`
+- `canRemoveBook`: `js/app/handlers/offline.js`
 - `cancelBulkResources`: `js/app/bulkResources.js`
 - `canonicalWordTokens`: `js/domain/tajweed.js`
 - `cardFilename`: `js/services/shareCard.js`
@@ -4272,6 +4273,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithBookJob`: `js/domain/offline.js`
 - `hadithBookName`: `js/views/myNotes.js`
 - `hadithBookOfflineState`: `js/domain/offline.js`
+- `hadithBookOfflineStatus`: `js/domain/offline.js`
 - `hadithBookRowKey`: `js/domain/offline.js`
 - `hadithCardHTML`: `js/views/hadithCard.js`
 - `hadithIndexStats`: `js/domain/hadithSearch.js`
@@ -4482,6 +4484,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybeAutoDownloadEssentials`: `js/app/offlineJobs.js`
 - `maybeFollowRecitation`: `js/app/recitationFollow.js`
 - `maybeMarkNudgeShown`: `js/app/tickers.js`
+- `maybeProbeHadithBooks`: `js/app/offlineProbe.js`
 - `maybeProbeOfflineCache`: `js/app/offlineProbe.js`
 - `maybeProbeStorage`: `js/app/tickers.js`
 - `maybeScrollToFocusAyah`: `js/app/quranSearch.js`
@@ -4694,6 +4697,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
+- `probeHadithBooks`: `js/app/offlineProbe.js`
 - `probeOfflineGroups`: `js/app/offlineProbe.js`
 - `processDocument`: `js/core/schema.js`
 - `profileMatchesActive`: `js/domain/locations.js`
@@ -4760,6 +4764,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refocusZakatInput`: `js/app/inputs.js`
 - `refreshAppBadge`: `js/services/appBadge.js`
 - `refreshCustomAdhanFlags`: `js/services/prayerSound.js`
+- `refreshHadithOfflineProbe`: `js/app/offlineProbe.js`
 - `refreshLibraryIndex`: `js/app/net.js`
 - `refreshMushafFit`: `js/app/autoFit.js`
 - `refreshStaleBanner`: `js/app/staleTab.js`
@@ -4770,6 +4775,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rememberMushafFit`: `js/domain/mushafFit.js`
 - `remindCategoriesFor`: `js/domain/fasting.js`
 - `reminderFormHTML`: `js/app/forms.js`
+- `removeBookConfirmMessage`: `js/app/handlers/offline.js`
 - `removeHadithBook`: `js/app/offlineJobs.js`
 - `removeStaleBanner`: `js/ui/staleBanner.js`
 - `render`: `js/app/renderer.js`
@@ -5608,6 +5614,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `cancelbulkresources`: `js/app/bulkResources.js`
 - `canonical`: `js/domain/tajweedSites.js`
 - `canonicalwordtokens`: `js/domain/tajweed.js`
+- `canremovebook`: `js/app/handlers/offline.js`
 - `canvas`: `js/services/shareCard.js`
 - `capabilities`: `js/app/fullscreen.js`
 - `capped`: `js/domain/roots.js`
@@ -6385,6 +6392,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithbookjob`: `js/domain/offline.js`
 - `hadithbookname`: `js/views/myNotes.js`
 - `hadithbookofflinestate`: `js/domain/offline.js`
+- `hadithbookofflinestatus`: `js/domain/offline.js`
 - `hadithbookrowkey`: `js/domain/offline.js`
 - `hadithcardhtml`: `js/views/hadithCard.js`
 - `hadithindexstats`: `js/domain/hadithSearch.js`
@@ -6822,6 +6830,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybeautodownloadessentials`: `js/app/offlineJobs.js`
 - `maybefollowrecitation`: `js/app/recitationFollow.js`
 - `maybemarknudgeshown`: `js/app/tickers.js`
+- `maybeprobehadithbooks`: `js/app/offlineProbe.js`
 - `maybeprobeofflinecache`: `js/app/offlineProbe.js`
 - `maybeprobestorage`: `js/app/tickers.js`
 - `maybescrolltofocusayah`: `js/app/quranSearch.js`
@@ -7296,6 +7305,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `privacy`: `js/domain/duaJournal.js`, `js/views/about.js`
 - `private`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/myNotes.js`
 - `probe`: `js/app/tickers.js`
+- `probehadithbooks`: `js/app/offlineProbe.js`
 - `probeofflinegroups`: `js/app/offlineProbe.js`
 - `processdocument`: `js/core/schema.js`
 - `produces`: `js/app/renderer.js`, `js/domain/ayahClipboard.js`
@@ -7440,6 +7450,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refocuszakatinput`: `js/app/inputs.js`
 - `refreshappbadge`: `js/services/appBadge.js`
 - `refreshcustomadhanflags`: `js/services/prayerSound.js`
+- `refreshhadithofflineprobe`: `js/app/offlineProbe.js`
 - `refreshlibraryindex`: `js/app/net.js`
 - `refreshmushaffit`: `js/app/autoFit.js`
 - `refreshstalebanner`: `js/app/staleTab.js`
@@ -7465,6 +7476,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reminderformhtml`: `js/app/forms.js`
 - `reminders`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`, `js/services/notifications.js`
 - `remote`: `js/core/config/quran.js`
+- `removebookconfirmmessage`: `js/app/handlers/offline.js`
 - `removehadithbook`: `js/app/offlineJobs.js`
 - `removestalebanner`: `js/ui/staleBanner.js`
 - `rename`: `js/views/collection.js`
@@ -8452,6 +8464,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/bulk-resource-ownership.test.js` — (no header comment) (pins: `../js/app/bulkResources.js`, `../js/app/lazyData.js`, `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/domain/tafsirSearch.js`)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
 - `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
+- `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)

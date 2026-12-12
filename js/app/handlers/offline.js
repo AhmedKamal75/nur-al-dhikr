@@ -17,11 +17,45 @@ import {
   removeHadithBook,
   ensureOfflineQuota,
 } from '../offlineJobs.js';
-import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineState } from '../../domain/offline.js';
+import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineStatus } from '../../domain/offline.js';
+import { refreshHadithOfflineProbe } from '../offlineProbe.js';
 import { formatBytes, pickLocale } from '../../core/utils.js';
 import { buildConfirm } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
+
+/**
+ * (C59) the confirmation copy for removing one book: priced when the cached
+ * responses carried a length, and unpriced when they did not. Missing length
+ * metadata is not evidence that there is nothing to free, so the unpriced copy
+ * says the downloaded text goes and never names a size.
+ */
+export function removeBookConfirmMessage(bytes, lang, bookName) {
+  const size = bytes > 0 ? formatBytes(bytes) : null;
+  return t(size ? 'offline.removeBookConfirm' : 'offline.removeBookConfirmNoSize', lang, {
+    book: bookName,
+    size,
+  });
+}
+
+/**
+ * (C59) may this book's download be removed? The same decision the badge and
+ * the control use: a book the caches hold is removable even when its stored row
+ * is missing, and a book the cache no longer holds is not offered removal at
+ * all. A batch in flight owns the cache and the rows, so it says no as well.
+ */
+export function canRemoveBook(state, bookId) {
+  const books = state?.hadith?.index?.books || [];
+  const book = books.find((b) => b?.id === bookId);
+  if (!book || book.bundled === true) return false;
+  if (state?.offlineJobs?.running) return false;
+  return (
+    hadithBookOfflineStatus(book, {
+      offline: state?.settings?.offline,
+      probe: state?.hadithOfflineBooks,
+    }) === 'ready'
+  );
+}
 
 export const clickHandlers = {
   'offline-download-all': () => {
@@ -37,7 +71,9 @@ export const clickHandlers = {
   // be in the loaded catalog; anything else starts nothing.
   'offline-download-book': (ds) => {
     const job = hadithBookJob(store.getState().hadith?.index?.books, String(ds.bookId || ''));
-    if (job) void runOfflineBatch([job]);
+    // (C59) the badge follows the cache once the download finishes, without
+    // leaving the page: one re-read, not a poller.
+    if (job) void runOfflineBatch([job]).then(() => refreshHadithOfflineProbe());
   },
 
   'offline-stop': () => {
@@ -53,21 +89,17 @@ export const clickHandlers = {
     const state = store.getState();
     const lang = state.settings.language;
     const bookId = String(ds.bookId || '');
-    // (condition 3) not downloaded is a no-op with no dialog, not an error.
-    if (hadithBookOfflineState(state.settings?.offline, bookId) !== 'done') return;
-    // A running batch owns the cache and the rows; the control is disabled
-    // while it runs, and this guard keeps a stale tap from racing it.
-    if (state.offlineJobs?.running) return;
     const book = (state.hadith?.index?.books || []).find((b) => b?.id === bookId);
+    // (condition 3) a book that is not on the device is a no-op with no dialog,
+    // not an error. (C59) "on the device" is the same decision the badge makes,
+    // so a present book whose stored row is missing is still removable, and a
+    // book the cache no longer holds is not offered removal at all.
+    if (!canRemoveBook(state, bookId)) return;
     const name = book ? pickLocale(book.name || { en: bookId }, lang) : bookId;
     const bytes = await hadithBookCachedBytes(bookId);
-    const size = bytes > 0 ? formatBytes(bytes) : null;
     openModal(
       buildConfirm({
-        message: t(size ? 'offline.removeBookConfirm' : 'offline.removeBookConfirmNoSize', lang, {
-          book: name,
-          size,
-        }),
+        message: removeBookConfirmMessage(bytes, lang, name),
         confirmAction: 'offline-remove-book-confirm',
         confirmData: { bookId },
         confirmLabel: t('offline.removeBook', lang),
@@ -85,6 +117,8 @@ export const clickHandlers = {
     const name = book ? pickLocale(book.name || { en: bookId }, lang) : bookId;
     const res = await removeHadithBook(bookId);
     if (!res.removed) return;
+    // (C59) the badge drops back to on-demand without leaving the page.
+    void refreshHadithOfflineProbe();
     const size = res.bytes > 0 ? formatBytes(res.bytes) : null;
     showToast(
       t(size ? 'offline.removeBookDone' : 'offline.removeBookDoneNoSize', lang, {

@@ -38,6 +38,9 @@ export const rt = {
   hifzParamConsumed: null,
   hadithIndexStarted: null,
   hadithIndexFetch: null,
+  // (C59) one cache read per entry to the Ahadeeth view, for the offline
+  // badges; reset whenever the view is not the active one.
+  hadithOfflineProbeStarted: false,
   hadithSearchFlight: null,
   lastHadithSearchDocs: '',
   hadithBookViewLastId: null,

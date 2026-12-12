@@ -101,6 +101,29 @@ export function hadithBookJob(books, bookId) {
 }
 
 /**
+ * (C59) 'ready' | 'missing' for one book, decided the way the badge must read
+ * it. The stored rows record a FINISHED job, so they can say "offline" about a
+ * file the cache no longer holds. When the view has a cache answer for this
+ * book (`probe`), that answer wins; when the check could not run, the stored
+ * row stands unchanged — a failed check is not a finding.
+ *
+ * A bundled book is service-worker-precached and its badge was always honest,
+ * so it stays ready without a probe.
+ *
+ * @param {{id:string,bundled?:boolean}} book
+ * @param {{offline?:object, probe?:Object<string,boolean>|null}} sources
+ */
+export function hadithBookOfflineStatus(book, { offline, probe } = {}) {
+  const id = book?.id;
+  if (typeof id !== 'string' || !id) return 'missing';
+  if (book.bundled === true) return 'ready';
+  if (probe && typeof probe === 'object' && Object.prototype.hasOwnProperty.call(probe, id)) {
+    return probe[id] ? 'ready' : 'missing';
+  }
+  return hadithBookOfflineState(offline, id) === 'done' ? 'ready' : 'missing';
+}
+
+/**
  * 'done' | 'partial' | 'none' for one book: its own row, or the whole
  * hadith group row when that finished. Strict done === total, like groups.
  */

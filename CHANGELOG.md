@@ -1,3 +1,7 @@
+# v5.17.267 - A book's Offline badge follows the device
+
+- The Offline badge on a hadith book now follows what is actually on the device. A book whose files were evicted stops claiming to be offline and offers Download again, and a book the device still holds is offered for removal even when the old record said otherwise.
+
 # v5.17.266 - The streak follows the calendar
 
 - The Statistics streak now follows the calendar, not the last time you counted. It reads the days in your history when the screen opens, so a run that ended reads as ended, and a restored backup shows the run its own history proves. Your longest streak keeps whatever you have earned.
