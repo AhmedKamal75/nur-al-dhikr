@@ -2718,6 +2718,12 @@ export const en = {
   'notes.placeholder': 'Your reflection, context, or reminder…',
   'notes.saved': 'Note saved',
   'notes.deleted': 'Note deleted',
+  // (C61) the My-notes filter: a transient search, and the two empty states
+  // kept apart - no notes written is not the same fact as none matching.
+  'notes.searchPh': 'Search my notes',
+  'notes.clearSearch': 'Clear search',
+  'notes.noMatchTitle': 'No notes match this search',
+  'notes.noMatchHint': 'Try a shorter word, or clear the search to see every note.',
   'hadith.memorize': 'Memorize this hadith',
   'hadith.memorizeClose': 'Exit memorize mode',
   'byheart.hint':

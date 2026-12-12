@@ -11,6 +11,7 @@ import {
   debounceHadithGridQuery,
   debounceHadithQuery,
   debounceJournalSearchNavigate,
+  debounceNotesQuery,
   debounceQuranSearchNavigate,
   debounceTajweedCourseSearchNavigate,
   debounceRootsSearchNavigate,
@@ -239,6 +240,13 @@ export const inputHandlers = [
     sel: '[data-bind="journal-search"]',
     run: (ds, el) => {
       debounceJournalSearchNavigate(el.value);
+    },
+  },
+  {
+    // (C61) My-notes filter: transient, never a URL param.
+    sel: '[data-bind="notes-search"]',
+    run: (ds, el) => {
+      debounceNotesQuery(el.value);
     },
   },
   {

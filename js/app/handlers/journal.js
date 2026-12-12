@@ -85,6 +85,15 @@ function journalNavParams(extra = {}) {
 }
 
 export const clickHandlers = {
+  // (C61) clear the My-notes filter: back to the full list, focus kept in the
+  // search field so a reader can type again without hunting for it.
+  'notes-search-clear': () => {
+    store.dispatch(actions.setNotesQuery(''));
+    requestAnimationFrame(() => {
+      const input = document.getElementById('notes-search-input');
+      if (input) input.focus();
+    });
+  },
   /* ---------------- Dua journal ---------------- */
 
   'dua-save': () => {

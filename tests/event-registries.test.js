@@ -25,16 +25,17 @@ function fakeEl(sel) {
   };
 }
 
-test('D: every arm survived the move (42 change + 22 input)', () => {
+test('D: every arm survived the move (42 change + 23 input)', () => {
   // 42 = 36 inherited + city-preset change arm + the two storage switches
   // + the tajweed course's guided/open radio + the need-selection checkbox
   // + the adhkar reminder lead-time select (v5.17.188); 22 inputs include
   // gift history and hidden-hadith recovery filters.
   // which moved OFF the click table in v5.17.17 because a click-dispatched
   // checkbox has its native toggle cancelled; 20 = 18 inherited +
-  // verse-volume live input (v5.17.5).
+  // verse-volume live input (v5.17.5); 23 = 22 + the My-notes filter (C61,
+  // dispatch-only: its query is transient and never a URL param).
   assert.equal(changeRegistry.length, 42);
-  assert.equal(inputRegistry.length, 22);
+  assert.equal(inputRegistry.length, 23);
 });
 
 test('D: registry entries are well-formed with unique selectors', () => {

@@ -163,6 +163,15 @@ export function reduceShell(state, action) {
       return base;
     }
 
+    case 'NOTES_QUERY_SET': {
+      // (C61) the My-notes search, transient by construction: it lives in
+      // `ui`, which is not a persisted key and which NAVIGATE rebuilds, so a
+      // query cannot outlive the visit or be restored from a backup.
+      const q = typeof action.q === 'string' ? action.q : '';
+      if ((state.ui?.notesQuery || '') === q) return state;
+      return { ...state, ui: { ...state.ui, notesQuery: q } };
+    }
+
     case 'SETTINGS_UPDATE': {
       const next = { ...state, settings: { ...state.settings, ...action.patch } };
       // (v5.0.0) contentPrefs changed → re-derive the lensed library from

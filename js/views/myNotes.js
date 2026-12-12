@@ -14,7 +14,7 @@
  */
 import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
-import { escapeHTML, pickLocale } from '../core/utils.js';
+import { escapeHTML, pickLocale, normalizeSearch } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
@@ -135,6 +135,47 @@ function hadithNoteRow(state, lang, row) {
   </li>`;
 }
 
+/**
+ * (C61) The app's one matcher, reused: `normalizeSearch` folds diacritics and
+ * alef/ya/ta-marbuta variants, and the compact form lets a spaced query match
+ * a word whose apostrophe normalized to a space - the same trick the palette
+ * uses for "quran" against "Qur'an". Matching a note means its text OR its
+ * reference line (surah name and key, or book name and number), so typing
+ * "baqarah" finds the note and so does typing "2:255".
+ */
+export function noteMatches(haystack, query) {
+  const terms = normalizeSearch(query).split(' ').filter(Boolean);
+  if (!terms.length) return true;
+  const hay = normalizeSearch(haystack);
+  const flat = hay.replace(/ /g, '');
+  return terms.every((term) => hay.includes(term) || flat.includes(term.replace(/ /g, '')));
+}
+
+/** The reference line a note is matched on, without the markup. */
+function ayahNoteRef(state, _lang, [key, s]) {
+  const name = surahName(state, s);
+  return `${name} · ${key}`.replace(/^ · /, '');
+}
+
+function hadithNoteRef(state, lang, row) {
+  return `${hadithBookName(state, row.bookId, lang)} · #${row.n}`;
+}
+
+function searchBarHTML(lang, query) {
+  return `
+    <div class="search-bar${query ? ' search-bar--clearable' : ''}">
+      <span class="search-bar__icon" aria-hidden="true">${icon('search', { size: 18 })}</span>
+      <input type="search" class="search-bar__input" id="notes-search-input"
+        placeholder="${escapeHTML(t('notes.searchPh', lang))}" aria-label="${escapeHTML(t('notes.searchPh', lang))}" value="${escapeHTML(query)}"
+        data-bind="notes-search" autocomplete="off" />
+      ${
+        query
+          ? `<button type="button" class="search-bar__clear" data-action="notes-search-clear" aria-label="${escapeHTML(t('notes.clearSearch', lang))}" title="${escapeHTML(t('notes.clearSearch', lang))}">${icon('close', { size: 16 })}</button>`
+          : ''
+      }
+    </div>`;
+}
+
 export function renderMyNotes(state, { storageFault = null } = {}) {
   const lang = state?.settings?.language || 'en';
   // (v5.17.239, B127) the disk holds notes written by a newer version of the
@@ -143,9 +184,21 @@ export function renderMyNotes(state, { storageFault = null } = {}) {
   // a lie about notes that exist and cannot be read. No add affordance either:
   // nothing typed here could be saved.
   const readOnly = storageFault?.cause === 'future';
-  const rows = readOnly ? [] : myNotesRows(state);
-  const hadithRows = readOnly ? [] : hadithNoteRows(state);
-  const total = rows.length + hadithRows.length;
+  const allAyahRows = readOnly ? [] : myNotesRows(state);
+  const allHadithRows = readOnly ? [] : hadithNoteRows(state);
+  const total = allAyahRows.length + allHadithRows.length;
+  // (C61) the filter is transient view state, and it never becomes a URL param.
+  const query = readOnly ? '' : String(state?.ui?.notesQuery || '');
+  const filtering = query.trim().length > 0;
+  const rows = filtering
+    ? allAyahRows.filter((row) => noteMatches(`${row[3]} ${ayahNoteRef(state, lang, row)}`, query))
+    : allAyahRows;
+  const hadithRows = filtering
+    ? allHadithRows.filter((row) =>
+        noteMatches(`${row.text} ${hadithNoteRef(state, lang, row)}`, query)
+      )
+    : allHadithRows;
+  const shown = rows.length + hadithRows.length;
   return `
   <section class="view view--my-notes">
     <h1 class="view__title">${escapeHTML(t(readOnly ? 'notes.futureTitle' : 'notes.title', lang))}</h1>
@@ -154,10 +207,24 @@ export function renderMyNotes(state, { storageFault = null } = {}) {
       readOnly
         ? ''
         : total
-          ? `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>
-    <ul class="my-notes__list">
+          ? `${searchBarHTML(lang, query)}
+    ${
+      filtering
+        ? `<p class="view__meta" role="status">${escapeHTML(t(shown === 1 ? 'notes.countOne' : 'notes.count', lang, { n: shown }))}</p>`
+        : `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>`
+    }
+    ${
+      filtering && shown === 0
+        ? emptyStateHTML({
+            iconName: 'search',
+            title: t('notes.noMatchTitle', lang),
+            hint: t('notes.noMatchHint', lang),
+          }) +
+          `<div class="my-notes__clear"><button type="button" class="btn btn--secondary btn--sm" data-action="notes-search-clear">${escapeHTML(t('notes.clearSearch', lang))}</button></div>`
+        : `<ul class="my-notes__list">
       ${rows.map((row) => noteRow(state, lang, row)).join('')}${hadithRows.map((row) => hadithNoteRow(state, lang, row)).join('')}
     </ul>`
+    }`
           : emptyStateHTML({
               iconName: 'edit',
               title: t('notes.emptyTitle', lang),

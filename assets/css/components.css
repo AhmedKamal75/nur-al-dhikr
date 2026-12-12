@@ -907,6 +907,25 @@
 .search-bar__input::placeholder {
   color: var(--color-text-muted);
 }
+/* (C61) an explicit clear control inside the pill. The native webkit cancel
+   is hidden only where one is provided, so the field never shows two. */
+.search-bar__clear {
+  position: absolute;
+  inset-inline-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+.search-bar--clearable .search-bar__input {
+  padding-inline-end: calc(var(--space-8) + var(--space-1));
+}
+.search-bar--clearable .search-bar__input::-webkit-search-cancel-button {
+  display: none;
+}
 
 /* ==========================================================================
    5. Modal
