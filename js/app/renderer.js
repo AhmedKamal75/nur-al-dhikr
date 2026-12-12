@@ -856,6 +856,40 @@ function revealMushafTarget() {
     // the top.
     const REVEAL_WINDOW_MS = 3000;
     const MAX_REVEAL_RESCRolls = 2;
+    // (B166) A scroll this code started is still animating. A smooth scroll
+    // takes longer than one 100ms poll on a loaded runner, and a poll that lands
+    // mid-animation sees the target off screen for the honest reason that the
+    // page has not arrived there yet. Counting those polls against the re-scroll
+    // budget spends it on the reveal's own animation, and once it is spent
+    // stop() kills the watch exactly when the re-render that needs it lands.
+    // That is what reddened main (run 48997867898, tablet): three in-flight
+    // polls spent both re-scrolls, the watch stopped, and the marked ayah sat at
+    // 1018px for the whole assertion window.
+    const SCROLL_SETTLE_MS = 200;
+    let scrollInFlight = true; // the reveal's own scroll was just issued
+    let settleTimer = 0;
+    // (B166) The layout can be unsettled for an honest reason of its own: the
+    // page document has not landed yet, or (in fullscreen) the fit has not
+    // committed. A poll in that state says nothing about the contract either, so
+    // it spends nothing and cannot stop the watch.
+    //
+    // The state is BOUNDED. A guard that only ever suppresses is worse than the
+    // defect it fixes: if the layout never reports settled, the watch would stop
+    // spending entirely and silently lose the recovery it exists for. After
+    // UNSETTLED_MAX_MS the watch treats the layout as settled and re-scrolls a
+    // target that is genuinely off screen, which is the behaviour the contract
+    // test asserts from the other side.
+    const UNSETTLED_MAX_MS = 2000;
+    const unsettledDeadline = performance.now() + UNSETTLED_MAX_MS;
+    const layoutUnsettled = () => {
+      if (performance.now() >= unsettledDeadline) return false;
+      if (document.querySelector('.mushaf-page--pending')) return true;
+      if (document.querySelector('[data-mushaf-fs]')) {
+        const wrap = document.querySelector('.mushaf-page-wrap');
+        if (wrap && wrap.dataset.mushafFit !== 'committed') return true;
+      }
+      return false;
+    };
     let reScrolls = 0;
     let stopped = false;
     let scheduled = 0;
@@ -877,6 +911,9 @@ function revealMushafTarget() {
       window.removeEventListener('touchstart', onReaderScroll);
       window.removeEventListener('keydown', onReaderScroll);
       window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', onWatchScroll);
+      clearTimeout(settleTimer);
+      settleTimer = 0;
       clearInterval(interval);
     };
 
@@ -902,11 +939,14 @@ function revealMushafTarget() {
       const rect = current.getBoundingClientRect();
       const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
       if (onScreen) return;
+      if (layoutUnsettled()) return;
+      if (scrollInFlight) return;
       if (reScrolls >= MAX_REVEAL_RESCRolls) {
         stop();
         return;
       }
       reScrolls += 1;
+      markScrolling();
       current.scrollIntoView({
         behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
         block: 'center',
@@ -919,9 +959,29 @@ function revealMushafTarget() {
       scheduled = requestAnimationFrame(check);
     };
 
+    // Start or extend the "our own scroll is still moving the page" state. The
+    // quiet window is refreshed by every scroll event, so a slow animation stays
+    // in flight for its whole length. (scrollend was tried first and removed: a
+    // stepped animation fires it after every step, which ended the state early
+    // and defeated the guard. One mechanism, no engine-specific event.)
+    const markScrolling = () => {
+      scrollInFlight = true;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        settleTimer = 0;
+        scrollInFlight = false;
+        schedule();
+      }, SCROLL_SETTLE_MS);
+    };
+    const onWatchScroll = () => {
+      if (scrollInFlight) markScrolling();
+    };
+    window.addEventListener('scroll', onWatchScroll, { passive: true });
+
     window.addEventListener('wheel', onReaderScroll, { passive: true });
     window.addEventListener('touchstart', onReaderScroll, { passive: true });
     window.addEventListener('keydown', onReaderScroll, { passive: true });
+    markScrolling();
     interval = setInterval(schedule, 100);
     // One final check as the window closes, then nothing.
     windowTimer = setTimeout(() => {
