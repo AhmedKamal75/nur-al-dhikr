@@ -47,16 +47,40 @@ async function seedStoredRow(page, offline) {
  * the paths in `refuse` - the "the fetch resolved but the write did not
  * survive" case the brief's condition 5 is about.
  */
-async function installCacheWritingFixture(page, { refuse = [], slowPath = '', slowMs = 0 } = {}) {
+async function installCacheWritingFixture(
+  page,
+  { refuse = [], slowPath = '', slowMs = 0, emptyHadithCatalog = false } = {}
+) {
   await page.addInitScript(
-    ({ cacheName, refuse, slowPath, slowMs }) => {
+    ({ cacheName, refuse, slowPath, slowMs, emptyHadithCatalog }) => {
       window.__cr99Write = false;
       window.__cr99Fetched = [];
       const originalFetch = window.fetch.bind(window);
       window.fetch = async (input, init) => {
-        const response = await originalFetch(input, init);
         const url =
           typeof input === 'string' ? new URL(input, location.href).href : input?.url || '';
+        // (C61 gate) A controlled catalog, answered through the app's own fetch
+        // before boot: one book that is NOT in the daily pool (HADITH_DAILY_BOOKS
+        // is nawawi and qudsi), so the picker in js/app/hadithData.js has
+        // nothing to prefetch. A real, parsed catalog - the validator refuses an
+        // empty one, so this is not a failure being mistaken for quiet. The
+        // `.gz` variant is explicitly missed so the app takes its plain
+        // fallback rather than us faking compressed bytes. No BOOK url is
+        // intercepted: the tally below still records every data request the page
+        // makes during a repair, so a repair that asks for an unexpected file
+        // still fails the assertion.
+        if (emptyHadithCatalog && /\/data\/hadith\/index\.json\.gz$/.test(url)) {
+          return new Response('', { status: 404 });
+        }
+        if (emptyHadithCatalog && /\/data\/hadith\/index\.json$/.test(url)) {
+          return new Response(
+            JSON.stringify({
+              books: [{ id: 'bukhari', name: { en: 'Sahih al-Bukhari' }, count: 1 }],
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } }
+          );
+        }
+        const response = await originalFetch(input, init);
         const dataFile = /\/data\//.test(url) && !/\/index\.json/.test(url);
         // Only a real file counts: the app asks for the .gz sibling first and
         // this server answers 404, and caching that 404 would make a missing
@@ -87,7 +111,7 @@ async function installCacheWritingFixture(page, { refuse = [], slowPath = '', sl
         return response;
       };
     },
-    { cacheName: CACHE, refuse, slowPath, slowMs }
+    { cacheName: CACHE, refuse, slowPath, slowMs, emptyHadithCatalog }
   );
 }
 
@@ -156,7 +180,7 @@ function quranRow(page) {
 test('repair on an empty cache fetches every file, and the row then says Downloaded', async ({
   page,
 }) => {
-  await installCacheWritingFixture(page);
+  await installCacheWritingFixture(page, { emptyHadithCatalog: true });
   await seedStoredRow(page, {});
   await page.goto('#/home');
   await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
@@ -195,7 +219,10 @@ test('repair on an empty cache fetches every file, and the row then says Downloa
 test('repair fetches only the gaps and the row counts only what survived', async ({ page }) => {
   // data/quran/7.json is fetched and its response is thrown away: the cache
   // write does not survive, so it must not be counted as present.
-  await installCacheWritingFixture(page, { refuse: ['/data/quran/7.json'] });
+  await installCacheWritingFixture(page, {
+    refuse: ['/data/quran/7.json'],
+    emptyHadithCatalog: true,
+  });
   await seedStoredRow(page, { quran: { done: 116, total: 116, at: AT } });
   await page.goto('#/home');
   await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
@@ -277,7 +304,11 @@ test('a cache write that lands after the cache goes quiet is still counted', asy
   // wait that ends on "every expected file is present" gets this right.
   // The last file the batch asks for, so its write is the one that lands after
   // the rest of the cache has already stopped changing.
-  await installCacheWritingFixture(page, { slowPath: '/data/quran/114.json', slowMs: 1500 });
+  await installCacheWritingFixture(page, {
+    slowPath: '/data/quran/114.json',
+    slowMs: 1500,
+    emptyHadithCatalog: true,
+  });
   await seedStoredRow(page, {});
   await page.goto('#/home');
   await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
