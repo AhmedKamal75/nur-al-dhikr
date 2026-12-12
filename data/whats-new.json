@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.268",
+      "title": "The rolling week says how long it is",
+      "date": "2026-12-12",
+      "en": "The week panel and the shared week now say they cover the last seven days, and their recitation and reading lines say so too. …",
+      "ar": "صار لوح الأسبوع والملخّص المشترك يقولان إنهما يغطيان آخر سبعة أيام، وكذلك سطرا التسبيحات والقراءة. وبطاقة الثلاثين يومًا صارت تقول آخر ثلاثين يومًا، فلم تعد تحمل وسم الشهر الميلادي الذي أسفلها."
+    },
+    {
       "version": "5.17.267",
       "title": "A book's Offline badge follows the device",
       "date": "2026-12-12",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "Restoring a backup now keeps the reading time and page totals of every day. Before, a restore discarded them, and it also forgot which pages already counted, so re-opening one counted it again.",
       "ar": "تحفظ استعادة النسخة الاحتياطية الآن وقت القراءة ومجموع الصفحات في كل يوم. كان الاسترجاع سابقًا يُسقطهما، وينسى الصفحات التي احتُسبت في ذلك اليوم، فتُحتسب الصفحة مرة أخرى عند إعادة فتحها."
-    },
-    {
-      "version": "5.17.262",
-      "title": "A shared week says it is a week",
-      "date": "2026-12-10",
-      "en": "The week summary you share now says the week - \"Reading this week\" with the week's total - instead of calling a seven-day figure \"Reading today\". …",
-      "ar": "ملخّص الأسبوع الذي تشاركه صار يقول الأسبوع - «قراءة هذا الأسبوع» مع مجموع الأسبوع - بدل أن يسمّي مجموع سبعة أيام «قراءة اليوم». وبطاقة الإحصاءات ما زالت تقول اليوم، وتعرض قراءة اليوم."
     }
   ]
 }

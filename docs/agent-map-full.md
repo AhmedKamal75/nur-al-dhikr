@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 280 — data files: 30 — tests: 358
+- js modules: 280 — data files: 30 — tests: 359
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -645,7 +645,7 @@ job: The per-view "⋯" menus: one 'view-menu' entry point that opens the right 
 - exports: `openMonthTimetable` (function), `clickHandlers` (object)
 - emits: —
 - handles: `checklist-reset-day`, `garden-how-it-works`, `hadith-copy-book`, `library-field-toggles`, `library-sheet-reset-hidden`, `prayer-export-ics`, `prayer-month-ics`, `prayer-month-nav`, `prayer-month-open`, `prayer-month-print`, `prayer-open-adhan`, `prayer-open-calc`, `prayer-open-location`, `prayer-open-qada`, `prayer-open-sunnah`, `schedule-open-manager`, `statistics-export-csv`, `statistics-share-csv`, `statistics-share-week`, `view-menu`, `view-sheet-manage`, `view-toggle-traveler`
-- i18n: `card.copied`, `card.copyFailed`, `checklist.sheet.resetDone`, `hadith.bookLinkCopied`, `library.sheet.resetHiddenDone`, `prayer.exportedIcs`, `prayer.locationNeeded`, `stats.activeDays`, `stats.currentStreak`, `stats.exportEmpty`, `stats.exportedCsv`, `stats.readingWeek`, `stats.shareTitle`, `stats.totalRecitations`
+- i18n: `card.copied`, `card.copyFailed`, `checklist.sheet.resetDone`, `hadith.bookLinkCopied`, `library.sheet.resetHiddenDone`, `prayer.exportedIcs`, `prayer.locationNeeded`, `stats.activeDays`, `stats.currentStreak`, `stats.exportEmpty`, `stats.exportedCsv`, `stats.shareReading7`, `stats.shareRecitations7`, `stats.shareTitle`, `stats.shareTitleWeek7`
 - routes: `#/hadith`
 
 ### `js/app/handlers/worship.js`
@@ -8465,6 +8465,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
 - `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
 - `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`)
+- `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)
