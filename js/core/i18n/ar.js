@@ -717,7 +717,7 @@ export const ar = {
   'favorites.emptyAction': 'تصفح المكتبة',
   'favorites.sortBy': 'ترتيب حسب',
   'favorites.sortRecent': 'الأخير',
-  'favorites.sortAlpha': 'A–Z',
+  'favorites.sortAlpha': 'أبجديًا',
   'favorites.moveTo': 'نقل إلى مجموعة',
   'favorites.unfavoriteAll': 'إزالة الكل',
   'favorites.clearConfirm': 'إزالة كل المفضلة؟ لا يمكن التراجع عن هذا.',
