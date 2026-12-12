@@ -2590,6 +2590,10 @@ export const ar = {
   'notes.placeholder': 'تأملك أو سياقك أو تذكيرك…',
   'notes.saved': 'حُفظت الملاحظة',
   'notes.deleted': 'حُذفت الملاحظة',
+  'notes.searchPh': 'ابحث في ملاحظاتي',
+  'notes.clearSearch': 'مسح البحث',
+  'notes.noMatchTitle': 'لا ملاحظات تطابق هذا البحث',
+  'notes.noMatchHint': 'جرّب كلمة أقصر، أو امسح البحث لترى كل الملاحظات.',
   'hadith.memorize': 'حفظ هذا الحديث',
   'hadith.memorizeClose': 'الخروج من وضع الحفظ',
   'byheart.hint':

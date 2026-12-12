@@ -1,3 +1,7 @@
+# v5.17.269 - My notes can be searched
+
+- My notes has a search field. It finds ayah notes and hadith notes by their words or their reference, ignores diacritics and letter variants, and offers a clear control. A search that matches nothing says so, which is a different fact from having written no notes. The search is never saved and never put in the address.
+
 # v5.17.268 - The rolling week says how long it is
 
 - The week panel and the shared week now say they cover the last seven days, and their recitation and reading lines say so too. The thirty-day card says last thirty days, so it no longer wears the same label as the calendar month below it.
