@@ -2605,7 +2605,7 @@ job: A single collection: rename + share + delete in the header, bulk import of 
 - exports: `buildCollectionShareText` (function), `renderCollection` (function)
 - emits: `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `delete-collection`, `navigate`, `rename-collection`, `share-collection`
 - handles: —
-- i18n: `collections.addFavorites`, `collections.delete`, `collections.empty`, `collections.itemCount`, `collections.matchedCount`, `collections.rename`, `collections.searchPh`, `collections.sessionBeginning`, `collections.share`, `common.notFoundCollection`, `content.reviewPending`, `nav.collections`, `search.noResults`, `settings.moveDown`, `settings.moveUp`
+- i18n: `collections.addFavorites`, `collections.delete`, `collections.empty`, `collections.itemCount`, `collections.matchedCount`, `collections.rename`, `collections.searchPh`, `collections.sessionBeginning`, `collections.share`, `collections.shareHint`, `common.notFoundCollection`, `content.reviewPending`, `nav.collections`, `search.noResults`, `settings.moveDown`, `settings.moveUp`
 - routes: `VIEWS.COLLECTIONS`
 
 ### `js/views/collections.js`

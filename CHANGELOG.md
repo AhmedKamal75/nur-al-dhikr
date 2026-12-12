@@ -1,3 +1,9 @@
+# v5.17.272 - Labels that say what they do
+
+- The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic.
+
+- Sharing a collection is now called Share collection as text, and with a filter on it says the shared text isn't limited to those results. That was already what happened; now it says so before you tap.
+
 # v5.17.271 - A section you open in the navigation stays open
 
 - A section you open in the navigation stays open. Before, any redraw shut it, even switching language, because nothing remembered your choice. Now the app keeps it for the session, in the rail and in the drawer, and a reload takes you back to the section your page belongs to.
