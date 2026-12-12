@@ -970,8 +970,10 @@ export const en = {
   'missingData.location-missing': 'No location set — prayer times cannot be computed here.',
   'missingData.offline-missing': 'Not downloaded',
   'stats.detailsTitle': 'Detailed activity',
-  'stats.week': 'This week',
-  'stats.month': 'This Month',
+  'stats.week': 'Last 7 days',
+  // (C60) the details card's value is a rolling thirty days, not the calendar
+  // month the heatmap below shows. Two numbers, two labels.
+  'stats.last30Days': 'Last 30 days',
   'stats.totalRecitations': 'Total Recitations',
   'stats.currentStreak': 'Current Streak',
   'stats.longestStreak': 'Longest Streak',
@@ -1975,7 +1977,9 @@ export const en = {
   'nudge.cta.prayers': 'See today\u2019s prayer times',
   'nudge.dismiss': 'Dismiss',
   'stats.activeDays': 'Active Days',
-  'stats.readingWeek': 'Reading this week',
+  // (C60) the week share names its own rolling window; the reading card still
+  // says today.
+  'stats.shareReading7': "Qur'an reading in the last 7 days",
   'stats.readingToday': 'Reading today',
   'stats.sheet.shareWeek': 'Share my week',
   'stats.sheet.exportCsv': 'Export CSV',
@@ -1983,6 +1987,8 @@ export const en = {
   'stats.exportEmpty': 'Nothing to export yet.',
   'stats.exportedCsv': 'Statistics CSV saved to downloads.',
   'stats.shareTitle': 'My week of remembrance',
+  'stats.shareTitleWeek7': 'My last seven days of remembrance',
+  'stats.shareRecitations7': 'Recitations in the last 7 days',
   'settings.dailyAyahTheme': 'Daily Ayah theme',
   'settings.dailyAyahThemeHint':
     'Choose the kind of verse shown on Home. The choice changes the selection, not the reading surface.',
@@ -2075,7 +2081,7 @@ export const en = {
   'stats.streakTop': 'Every milestone cleared — may Allah keep your light firm.',
   'stats.topSurahs': 'Most-read surahs',
   'stats.pagesRead': '{n} pages',
-  'stats.weekTotal': 'This week',
+  'stats.weekTotal': 'Last 7 days',
   'stats.monthTotalLabel': 'Total',
   'stats.monthPrev': 'Previous month',
   'stats.monthNext': 'Next month',
