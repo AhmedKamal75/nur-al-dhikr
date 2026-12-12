@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.270",
+      "title": "A linked verse stays on screen",
+      "date": "2026-12-12",
+      "en": "A verse you open from a link stays on screen. On a slow device the reveal could spend its two corrections on its own scrolling animation and then stop watching, so the marked ayah could be left off screen; it now waits for the page to stop moving and for the layout to settle…",
+      "ar": "تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. على الأجهزة البطيئة، كان التطبيق أحيانًا يستنفد محاولتَي إعادة الآية إلى الشاشة بينما كانت الصفحة لا تزال تتحرك، فتظل الآية خارج الشاشة. الآن ينتظر حتى يتوقف التمرير وتستقر الصفحة قبل أن يحتسب أي محاولة لإعادتها."
+    },
+    {
       "version": "5.17.269",
       "title": "My notes can be searched",
       "date": "2026-12-12",
@@ -28,13 +35,6 @@
       "date": "2026-12-11",
       "en": "The Statistics streak now follows the calendar, not the last time you counted. It reads the days in your history when the screen opens, so a run that ended reads as ended, and a restored backup shows the run its own history proves. …",
       "ar": "صارت سلسلة الإحصاءات تتبع التقويم لا آخر مرة عددت فيها. تُقرأ أيام سجلك عند فتح الشاشة، فتظهر السلسلة المنقطعة منقطعة، وتعرض النسخة المستعادة السلسلة التي يثبتها سجلها. ويبقى أطول تتابع كما كسبته."
-    },
-    {
-      "version": "5.17.265",
-      "title": "The offline rows say what the device holds",
-      "date": "2026-12-11",
-      "en": "The Offline library now checks the cache instead of trusting the last download. A row whose files are partly gone says how many are missing and offers Repair, which fetches only those, and a finished download is only called Downloaded when the files are actually there.",
-      "ar": "تتحقق مكتبة المحتوى غير المتصل الآن من ذاكرة التخزين بدل الوثوق بآخر تنزيل. الصف الذي نقصت بعض ملفاته يبيّن عدد المفقود ويعرض إصلاح، الذي ينزّل المفقود فقط، ولا يُسمى التنزيل مكتملًا إلا إذا كانت الملفات موجودة فعلًا."
     }
   ]
 }

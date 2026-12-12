@@ -200,3 +200,141 @@ test('after the reveal window closes, the app does not drag the reader back', as
     `the app must not move the reader after the window closes, got ${JSON.stringify({ before, after })}`
   ).toBe(before);
 });
+
+/**
+ * (B166) The watch must not spend its re-scroll budget on the reveal's own
+ * animation. A smooth scroll takes longer than one 100ms poll on a loaded
+ * runner, and every poll that lands mid-animation sees the target off screen
+ * for the honest reason that the page has not arrived there yet. Red main
+ * (run 48997867898, tablet) spent both re-scrolls that way, stop('budget')
+ * killed the watch, and the marked ayah sat at 1018px for the whole assertion
+ * window.
+ *
+ * The animation is simulated instead of waited for: runner load is not a test
+ * input. Element.prototype.scrollIntoView is replaced with a stepped 1s
+ * animation, which is what a slow device does to a native smooth scroll.
+ */
+const SLOW_SMOOTH_SCROLL = () => {
+  // The precondition below needs to know when the page has actually stopped
+  // moving: a stepped animation outlives the moment the target becomes visible,
+  // and its remaining steps will carry the target back into view on their own.
+  window.__lastScrollAt = 0;
+  window.addEventListener('scroll', () => (window.__lastScrollAt = performance.now()), {
+    passive: true,
+  });
+  const orig = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (opts) {
+    if (window.__revealAt == null) window.__revealAt = performance.now();
+    if (!opts || opts.behavior !== 'smooth') return orig.call(this, opts);
+    const startY = window.scrollY;
+    const rect = this.getBoundingClientRect();
+    const delta = rect.top + rect.height / 2 - window.innerHeight / 2;
+    const steps = 20;
+    let i = 0;
+    const tick = () => {
+      i += 1;
+      window.scrollTo(0, startY + (delta * i) / steps);
+      if (i < steps) setTimeout(tick, 50);
+    };
+    tick();
+  };
+};
+
+const quietAndInView = (page, timeout = 8000) =>
+  page.waitForFunction(
+    (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const quiet = performance.now() - (window.__lastScrollAt || 0) > 400;
+      return quiet && r.top < window.innerHeight && r.bottom > 0;
+    },
+    TARGET,
+    { timeout }
+  );
+
+test('a slow reveal animation cannot spend the budget the re-render needs', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.addInitScript(SLOW_SMOOTH_SCROLL);
+  await page.goto('./#/mushaf?s=2&ay=255');
+  await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
+    timeout: 20000,
+  });
+  // Precondition, asserted rather than assumed: the page has stopped moving for
+  // 400ms and the target is on screen, so the perturbation below is the only
+  // thing that can move it. Without the quiet part this test passes on an app
+  // whose animation is still running: measured, the residual steps of the
+  // simulated animation alone carried the target back into view under a watch
+  // that could not spend at all.
+  await quietAndInView(page);
+
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    el.replaceWith(el.cloneNode(true));
+    window.scrollTo(0, 0);
+  }, TARGET);
+
+  const before = await box(page);
+  expect(before.found, 'the target must still exist after the re-render').toBe(true);
+  await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
+  // The margin this test leaves: how much of the 3000ms window was still open
+  // when the recovery landed. Measured, not argued.
+  const margin = await page.evaluate(() => {
+    const revealAt = window.__revealAt ?? null;
+    return {
+      msSinceReveal: revealAt == null ? null : Math.round(performance.now() - revealAt),
+      windowMs: 3000,
+    };
+  });
+  test.info().annotations.push({ type: 'reveal-margin', description: JSON.stringify(margin) });
+  console.log('MARGIN', JSON.stringify(margin));
+});
+
+test('once the layout has settled, a target that is genuinely off screen still comes back', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.goto('./#/mushaf?s=2&ay=255');
+  await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
+    timeout: 20000,
+  });
+  await expect.poll(async () => (await box(page)).inView, { timeout: 10000 }).toBe(true);
+
+  // A guard that never spends its budget would pass the test above and lose the
+  // recovery this whole watch exists for, so the positive path is asserted from
+  // the other side: inside the window, a target genuinely off screen comes back.
+  // The verse is not always pushable off screen by scrolling: at 1440x900 the
+  // page is shorter than the viewport and it stays visible from every position.
+  // A shorter window is the honest way to ask the question there - the watch is
+  // asked whether a genuinely off-screen target comes back, not how tall the
+  // reader's window is.
+  const vp = page.viewportSize();
+  await page.setViewportSize({ width: vp.width, height: Math.min(320, vp.height) });
+  await page.waitForTimeout(200);
+  const setup = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const vh = window.innerHeight;
+    const absTop = el.getBoundingClientRect().top + window.scrollY;
+    const furthest = document.documentElement.scrollHeight - vh;
+    // Scroll past the verse if the document allows it, otherwise scroll above
+    // it; the page is not always tall enough to push it off the bottom.
+    const past = absTop + el.getBoundingClientRect().height + 50;
+    const above = absTop - vh - 50;
+    const y = past <= furthest ? past : above >= 0 ? above : 0;
+    window.scrollTo(0, y);
+    const r = el.getBoundingClientRect();
+    return {
+      chosenY: Math.round(y),
+      furthest: Math.round(furthest),
+      absTop: Math.round(absTop),
+      top: Math.round(r.top),
+      inView: r.top < vh && r.bottom > 0,
+    };
+  }, TARGET);
+  expect(
+    setup.inView,
+    `setup: the target must start off screen for this test to mean anything, got ${JSON.stringify(setup)}`
+  ).toBe(false);
+
+  await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
+});
