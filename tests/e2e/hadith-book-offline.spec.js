@@ -125,8 +125,28 @@ test('Stop is visible during a single-book download and ends it', async ({ page 
 /* C45 (v5.17.251): removing one book, the way it was added            */
 /* ------------------------------------------------------------------ */
 
-/** Seed two downloaded books, so the removal path is what is under test. */
+/**
+ * Seed two downloaded books, so the removal path is what is under test.
+ *
+ * (C59) The row is a finished job; the badge now asks the cache. So the seed
+ * also puts each book's own file where the worker would have left it -
+ * otherwise the seed describes exactly the defect C59 fixes (a row that says
+ * done over an empty cache), and there would be nothing to remove.
+ */
 async function seedTwoBooks(page) {
+  await page.addInitScript(async () => {
+    try {
+      const cache = await caches.open('app-v1-data');
+      for (const id of ['bukhari', 'muslim']) {
+        const url = new URL(`data/hadith/${id}.json`, location.href).href;
+        if (!(await cache.match(url))) {
+          await cache.put(new Request(url), new Response('{"id":"' + id + '"}'));
+        }
+      }
+    } catch {
+      /* a browser without the Cache API is the unknown case, not this test */
+    }
+  });
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded-remove')) return;
     sessionStorage.setItem('seeded-remove', '1');

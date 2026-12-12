@@ -367,6 +367,9 @@ export const actions = {
   // (CR-99) what the data cache holds, measured when the Offline view opens.
   // Ephemeral by design: derived truth must never be persisted.
   setOfflineProbe: (probe) => ({ type: 'OFFLINE_PROBE_SET', probe }),
+  // (C59) which hadith books are on the device, read when the Ahadeeth view
+  // opens and re-read after a download or a removal. Ephemeral by design.
+  setHadithOfflineBooks: (books) => ({ type: 'HADITH_OFFLINE_BOOKS_SET', books }),
   setAudioCatalogReady: () => ({ type: 'AUDIO_CATALOG_READY' }),
   // (v5.17.191, C21) reciter audition lifecycle: { id, status } or null.
   setAudioAudition: (audition) => ({ type: 'AUDIO_AUDITION_SET', audition }),

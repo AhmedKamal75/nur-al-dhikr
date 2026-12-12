@@ -174,6 +174,83 @@ export async function probeOfflineGroups({ books, editions, cacheStore } = {}) {
 }
 
 /**
+ * (C59) Which hadith books' own files the data caches hold, in one read.
+ *
+ * A book's offline payload is exactly one URL (HADITH_BOOK_URL), and either
+ * spelling counts - a reader with compressed downloads on holds the `.gz`
+ * sibling - so presence is a two-key test on the same Set the group probe
+ * builds, not a network request and not a match per tile. Bundled books are
+ * service-worker-precached in the shell cache, not here, so they are left out
+ * of the map and their badge keeps the stored row.
+ *
+ * @param {{books?: Array, cacheStore?: object}} options
+ * @returns {Promise<Object<string, boolean>|null>} bookId -> present, or null
+ *   when the check cannot run. A failed check is not a finding.
+ */
+export async function probeHadithBooks({ books, cacheStore } = {}) {
+  const cache = cacheStore || globalThis.caches;
+  if (!cache || typeof cache.keys !== 'function' || typeof cache.open !== 'function') return null;
+  const paths = await cachedPaths(cache);
+  if (!paths) return null;
+  const base = appBase();
+  const result = {};
+  for (const book of Array.isArray(books) ? books : []) {
+    const id = book?.id;
+    if (typeof id !== 'string' || !ID_RE.test(id)) continue;
+    if (book.bundled === true) continue;
+    const href = hrefOf(HADITH_BOOK_URL(id), base);
+    if (!href) continue;
+    result[id] = paths.has(href) || paths.has(`${href}.gz`);
+  }
+  return result;
+}
+
+/**
+ * (C59) Run the hadith presence check once per entry to the Ahadeeth view.
+ *
+ * Both faces of the view - the grid and the book page - are VIEWS.HADITH, so
+ * one trigger covers the tiles and the book page. A batch in flight is left
+ * alone: its own completion re-reads the answer (refreshHadithOfflineProbe),
+ * so the badge is never a snapshot of a half-written cache.
+ */
+export function maybeProbeHadithBooks(state) {
+  if (state.activeView !== VIEWS.HADITH) {
+    rt.hadithOfflineProbeStarted = false;
+    return;
+  }
+  if (rt.hadithOfflineProbeStarted) return;
+  // The catalogue decides which books exist. Before it lands the map would be
+  // empty, every book would fall back to its stored row, and latching then
+  // would leave the row deciding for the whole visit - the very defect this
+  // check exists to fix. So wait, unlatched, for the next state change.
+  const books = state.hadith?.index?.books;
+  if (!Array.isArray(books) || books.length === 0) return;
+  if (state.offlineJobs?.running === true) return;
+  rt.hadithOfflineProbeStarted = true;
+  probeHadithBooks({ books: state.hadith?.index?.books })
+    .then((probe) => store.dispatch(actions.setHadithOfflineBooks(probe)))
+    .catch(() => {
+      /* a check that cannot run leaves the stored rows alone */
+    });
+}
+
+/**
+ * (C59) Re-read the same answer after a download or a removal completes in the
+ * Ahadeeth view, so the badge follows the cache without leaving the page. One
+ * read, no poller, no timer; outside that view it does nothing.
+ */
+export function refreshHadithOfflineProbe() {
+  const state = store.getState();
+  if (state.activeView !== VIEWS.HADITH) return Promise.resolve(null);
+  return probeHadithBooks({ books: state.hadith?.index?.books })
+    .then((probe) => {
+      store.dispatch(actions.setHadithOfflineBooks(probe));
+      return probe;
+    })
+    .catch(() => null);
+}
+
+/**
  * Run the probe once per Offline view open.
  *
  * Same discipline as maybeProbeStorage: the trigger is the view being open,

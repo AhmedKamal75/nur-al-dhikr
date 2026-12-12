@@ -276,6 +276,9 @@ export function initialState() {
     offlineJobs: { running: false, group: null, done: 0, total: 0, failed: 0, quota: null },
     // (CR-99) measured cache contents for the Offline rows; never persisted.
     offlineProbe: null,
+    // (C59) which hadith books' own files the data caches hold, bookId ->
+    // present. Never persisted: a presence answer must not outlive its cache.
+    hadithOfflineBooks: null,
     // Ahadeeth library (v3.9): lazy-loaded like the Qur'an corpus, never
     // persisted — the service worker caches the JSON files themselves, so a
     // fresh session refetches from cache at zero cost. `index` is the book

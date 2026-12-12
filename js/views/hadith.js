@@ -22,17 +22,32 @@ import { hadithIndexStats, searchHadith } from '../domain/hadithSearch.js';
 import { contentPrefsOf } from '../services/contentPrefs.js';
 import { skeletonHadithCard } from '../ui/skeleton.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
-import { hadithBookOfflineState, hadithBookRowKey } from '../domain/offline.js';
+import { hadithBookOfflineStatus, hadithBookRowKey } from '../domain/offline.js';
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */
 
+/**
+ * (C59) is this book on the device? The stored row records a FINISHED job, so
+ * it can say "offline" about a file the cache no longer holds; when the view
+ * has read the caches, that answer decides and the row is only the fallback
+ * for a check that could not run.
+ */
+function bookOfflineReady(book, state) {
+  return (
+    hadithBookOfflineStatus(book, {
+      offline: state?.settings?.offline,
+      probe: state?.hadithOfflineBooks,
+    }) === 'ready'
+  );
+}
+
 function offlineBadge(book, lang, state = null) {
   // (v5.17.221, C38) a book downloaded on its own shows the same badge, for
   // that book only; the group row also counts when the whole group finished.
-  const own = state && hadithBookOfflineState(state.settings?.offline, book.id) === 'done';
-  if (book.bundled || own) {
+  // (C59) and the cache decides first, so an evicted book cannot keep the badge.
+  if (book.bundled || (state && bookOfflineReady(book, state))) {
     return `<span class="hadith-tile__badge">${icon('download', { size: 12 })} ${t('hadith.offlineReady', lang)}</span>`;
   }
   return `<span class="hadith-tile__badge hadith-tile__badge--ondemand">${t('hadith.onDemand', lang)}</span>`;
@@ -60,7 +75,7 @@ function bookRemoveHTML(state, lang, book) {
  */
 function bookDownloadHTML(state, lang, book) {
   if (!book || book.bundled) return '';
-  if (hadithBookOfflineState(state.settings?.offline, book.id) === 'done') {
+  if (bookOfflineReady(book, state)) {
     return `<div class="hadith-offline">${bookRemoveHTML(state, lang, book)}</div>`;
   }
   const key = hadithBookRowKey(book.id);
@@ -85,7 +100,7 @@ function bookDownloadHTML(state, lang, book) {
 /** The book page line: the offline badge when offline, else the control. */
 function offlineBookLine(state, lang, book) {
   if (book.bundled) return '';
-  const done = hadithBookOfflineState(state.settings?.offline, book.id) === 'done';
+  const done = bookOfflineReady(book, state);
   return done
     ? `<div class="hadith-offline hadith-offline--done">${offlineBadge(book, lang, state)}${bookRemoveHTML(state, lang, book)}</div>`
     : bookDownloadHTML(state, lang, book);
