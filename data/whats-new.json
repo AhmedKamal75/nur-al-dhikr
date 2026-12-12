@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.267",
+      "title": "A book's Offline badge follows the device",
+      "date": "2026-12-12",
+      "en": "The Offline badge on a hadith book now follows what is actually on the device. A book whose files were evicted stops claiming to be offline and offers Download again, and a book the device still holds is offered for removal even when the old record said otherwise.",
+      "ar": "صارت شارة «يعمل دون اتصال» على كتاب الحديث تتبع ما هو موجود فعلًا على الجهاز. فالكتاب الذي حُذفت ملفاته يتوقف عن ادعاء العمل دون اتصال ويعرض التنزيل من جديد، والكتاب الموجود على الجهاز يُعرض حذفه حتى لو قال السجل القديم غير ذلك."
+    },
+    {
       "version": "5.17.266",
       "title": "The streak follows the calendar",
       "date": "2026-12-11",
@@ -28,13 +35,6 @@
       "date": "2026-12-10",
       "en": "The week summary you share now says the week - \"Reading this week\" with the week's total - instead of calling a seven-day figure \"Reading today\". …",
       "ar": "ملخّص الأسبوع الذي تشاركه صار يقول الأسبوع - «قراءة هذا الأسبوع» مع مجموع الأسبوع - بدل أن يسمّي مجموع سبعة أيام «قراءة اليوم». وبطاقة الإحصاءات ما زالت تقول اليوم، وتعرض قراءة اليوم."
-    },
-    {
-      "version": "5.17.261",
-      "title": "The build refuses a shell it cannot serve offline",
-      "date": "2026-12-10",
-      "en": "No visible change. The build now fails if the app imports a module the offline shell does not precache - the one defect that would leave the app unable to open without a network, and the one every existing gate was blind to.",
-      "ar": "لا تغيير ظاهر. يفشل البناء الآن إذا استورد التطبيق وحدةً لا تخزّنها قشرة العمل دون اتصال، وهي العلّة التي تمنع التطبيق من الفتح دون شبكة، والتي كانت كل بوابة قائمة عاجزة عن رؤيتها."
     }
   ]
 }
