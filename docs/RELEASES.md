@@ -1,3 +1,9 @@
+## v5.17.270 - A linked verse stays on screen
+
+- A verse you open from a link stays on screen. On a slow device the reveal could spend its two corrections on its own scrolling animation and then stop watching, so the marked ayah could be left off screen; it now waits for the page to stop moving and for the layout to settle before it counts a correction.
+  Arabic: تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. على الأجهزة البطيئة، كان التطبيق أحيانًا يستنفد محاولتَي إعادة الآية إلى الشاشة بينما كانت الصفحة لا تزال تتحرك، فتظل الآية خارج الشاشة. الآن ينتظر حتى يتوقف التمرير وتستقر الصفحة قبل أن يحتسب أي محاولة لإعادتها.
+  Date: 2026-12-12
+
 ## v5.17.269 - My notes can be searched
 
 - My notes has a search field. It finds ayah notes and hadith notes by their words or their reference, ignores diacritics and letter variants, and offers a clear control. A search that matches nothing says so, which is a different fact from having written no notes. The search is never saved and never put in the address.

@@ -276,9 +276,7 @@ test('a slow reveal animation cannot spend the budget the re-render needs', asyn
 
   const before = await box(page);
   expect(before.found, 'the target must still exist after the re-render').toBe(true);
-  await expect
-    .poll(async () => (await box(page)).inView, { timeout: 5000 })
-    .toBe(true);
+  await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
   // The margin this test leaves: how much of the 3000ms window was still open
   // when the recovery landed. Measured, not argued.
   const margin = await page.evaluate(() => {
@@ -338,7 +336,5 @@ test('once the layout has settled, a target that is genuinely off screen still c
     `setup: the target must start off screen for this test to mean anything, got ${JSON.stringify(setup)}`
   ).toBe(false);
 
-  await expect
-    .poll(async () => (await box(page)).inView, { timeout: 5000 })
-    .toBe(true);
+  await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
 });
