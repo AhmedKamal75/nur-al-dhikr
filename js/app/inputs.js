@@ -136,6 +136,25 @@ export const debounceJournalSearchNavigate = (value) => {
 /** In-book hadith search: dispatch-only (no history churn — the book URL
  *  stays put), reset the page, and let the renderer's focus salvage keep
  *  the caret in the search box while the results re-render. */
+/**
+ * (C61) My-notes filter. Dispatch-only, like the in-book hadith search, but the
+ * whole view re-renders, so the caret is put back after the patch - and the
+ * query never touches the URL or history, unlike the journal's `q`.
+ */
+export function debounceNotesQuery(value) {
+  clearTimeout(rt.notesSearchTimer);
+  rt.notesSearchTimer = setTimeout(() => {
+    store.dispatch(actions.setNotesQuery(String(value || '')));
+    requestAnimationFrame(() => {
+      const input = document.getElementById('notes-search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    });
+  }, 180);
+}
+
 export function debounceHadithQuery(value) {
   clearTimeout(rt.hadithQueryTimer);
   rt.hadithQueryTimer = setTimeout(() => {

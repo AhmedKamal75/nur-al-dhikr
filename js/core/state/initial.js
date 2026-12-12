@@ -115,6 +115,11 @@ export function initialState() {
       audioMuted: false,
       tasbihFloat: false,
       tasbihMeaningOpen: false,
+      // (C61) the My-notes search. Ephemeral AND deliberately not in the URL:
+      // a search over private notes can carry sensitive text, so it must not
+      // reach history, storage, a backup or a share. NAVIGATE rebuilds `ui`,
+      // which is what clears it when the reader leaves the page.
+      notesQuery: '',
     },
     tasbih: { activeItemId: null, activePhrase: null },
     // (v5.2.46) user-authored dhikr for the tasbih dial:

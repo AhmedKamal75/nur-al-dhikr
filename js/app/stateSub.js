@@ -247,6 +247,7 @@ export function onStateChange(stateArg, action) {
       clearTimeout(rt.quranSearchDebounceTimer);
       clearTimeout(rt.rootsSearchTimer);
       clearTimeout(rt.hadithQueryTimer);
+      clearTimeout(rt.notesSearchTimer);
       // (v5.2.48) `#/settings/<slug>` deep links persist the open section
       // (Back/forward and reloads keep landing on it); unknown slugs are
       // ignored. Nested dispatch, same discipline as the reader-window
