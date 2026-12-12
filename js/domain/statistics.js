@@ -7,10 +7,16 @@
 
 import { dateKey, addDays } from '../core/utils.js';
 
-/** Build a 7-day window ending today: [{ key, date, count }] */
-export function weekWindow(statistics, days = 7) {
+/**
+ * Build a 7-day window ending today: [{ key, date, count }]
+ *
+ * `now` is a test seam only: production callers pass nothing and get the real
+ * clock, so the window a reader sees is unchanged. It exists so a test can pin
+ * a boundary date instead of hoping the suite runs on a Sunday.
+ */
+export function weekWindow(statistics, days = 7, now = new Date()) {
   const out = [];
-  const today = new Date();
+  const today = now;
   for (let i = days - 1; i >= 0; i -= 1) {
     const d = addDays(today, -i);
     const key = dateKey(d);
@@ -42,9 +48,9 @@ export function monthWindow(statistics, refDate = new Date()) {
 }
 
 /** Sum of recitations in the last N days (rolling window, inclusive of today). */
-export function totalInLastDays(statistics, days) {
+export function totalInLastDays(statistics, days, now = new Date()) {
   let sum = 0;
-  const today = new Date();
+  const today = now;
   for (let i = 0; i < days; i += 1) {
     const key = dateKey(addDays(today, -i));
     sum += statistics.dailyHistory[key]?.recitations || 0;
@@ -53,9 +59,9 @@ export function totalInLastDays(statistics, days) {
 }
 
 /** Reading seconds banked in the last N days (the reading timer's key). */
-export function readingInLastDays(statistics, days) {
+export function readingInLastDays(statistics, days, now = new Date()) {
   let sum = 0;
-  const today = new Date();
+  const today = now;
   for (let i = 0; i < days; i += 1) {
     const key = dateKey(addDays(today, -i));
     sum += statistics.dailyHistory[key]?.readingSec || 0;
@@ -64,9 +70,9 @@ export function readingInLastDays(statistics, days) {
 }
 
 /** Active days (any recitations OR reading) inside the last N days. */
-export function activeDaysInLastDays(statistics, days) {
+export function activeDaysInLastDays(statistics, days, now = new Date()) {
   let n = 0;
-  const today = new Date();
+  const today = now;
   for (let i = 0; i < days; i += 1) {
     const key = dateKey(addDays(today, -i));
     const d = statistics.dailyHistory[key];

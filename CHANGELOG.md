@@ -1,3 +1,7 @@
+# v5.17.268 - The rolling week says how long it is
+
+- The week panel and the shared week now say they cover the last seven days, and their recitation and reading lines say so too. The thirty-day card says last thirty days, so it no longer wears the same label as the calendar month below it.
+
 # v5.17.267 - A book's Offline badge follows the device
 
 - The Offline badge on a hadith book now follows what is actually on the device. A book whose files were evicted stops claiming to be offline and offers Download again, and a book the device still holds is offered for removal even when the old record said otherwise.

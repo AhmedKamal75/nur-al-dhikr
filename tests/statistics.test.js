@@ -142,8 +142,16 @@ test('the week share says week and the today card says today, with the right num
   const { renderStatistics, todayReadingSec, formatReadingMinutes } =
     await import('../js/views/statistics.js');
 
-  assert.notEqual(en['stats.readingWeek'], en['stats.readingToday'], 'en week/today labels differ');
-  assert.notEqual(ar['stats.readingWeek'], ar['stats.readingToday'], 'ar week/today labels differ');
+  assert.notEqual(
+    en['stats.shareReading7'],
+    en['stats.readingToday'],
+    'en week/today labels differ'
+  );
+  assert.notEqual(
+    ar['stats.shareReading7'],
+    ar['stats.readingToday'],
+    'ar week/today labels differ'
+  );
 
   const day = (ago) => {
     const d = new Date();
@@ -216,7 +224,7 @@ test('the week share says week and the today card says today, with the right num
         `${language}: the week share produced text`
       );
       assert.ok(
-        shared.text.includes(`${dict['stats.readingWeek']}: ${weekMin} min`),
+        shared.text.includes(`${dict['stats.shareReading7']}: ${weekMin} min`),
         `${language}: the share labels the seven-day total as the week - got:\n${shared.text}`
       );
       assert.ok(
@@ -237,7 +245,7 @@ test('the week share says week and the today card says today, with the right num
         `${language}: the statistics card pairs ${value} with the today label`
       );
       assert.ok(
-        !html.includes(dict['stats.readingWeek']),
+        !html.includes(dict['stats.shareReading7']),
         `${language}: the today card does not use the week label`
       );
     }

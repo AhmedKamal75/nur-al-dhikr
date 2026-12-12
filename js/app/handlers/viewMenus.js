@@ -289,10 +289,10 @@ export const clickHandlers = {
         streak: derivedStreak(stats, state.settings.dailyGoal).currentStreak,
       },
       {
-        title: t('stats.shareTitle', lang),
-        recitations: t('stats.totalRecitations', lang),
+        title: t('stats.shareTitleWeek7', lang),
+        recitations: t('stats.shareRecitations7', lang),
         days: t('stats.activeDays', lang),
-        reading: t('stats.readingWeek', lang),
+        reading: t('stats.shareReading7', lang),
         streak: t('stats.currentStreak', lang),
       }
     );

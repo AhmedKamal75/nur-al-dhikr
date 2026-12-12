@@ -448,7 +448,7 @@ export function renderStatistics(state) {
           </div>
           <div class="stat-card">
             <span class="stat-card__value">${totalInLastDays(stats, 30)}</span>
-            <span class="stat-card__label">${t('stats.month', lang)}</span>
+            <span class="stat-card__label">${t('stats.last30Days', lang)}</span>
           </div>
           <div class="stat-card">
             <span class="stat-card__value">${averagePerDay(stats, 30)}</span>
