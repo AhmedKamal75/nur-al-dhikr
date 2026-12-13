@@ -167,3 +167,44 @@ test('beginning action is absent for stale bookmarks at first entry and all-inel
     /data-action="collection-session-(?:beginning|start)"/
   );
 });
+
+test('(C65) the primary label says where the tap lands, not whether a bookmark exists', async () => {
+  const { renderCollection } = await import('../js/views/collection.js');
+  const label = (state) => {
+    const html = renderCollection(state);
+    const button = html.match(
+      /<button[^>]*data-action="collection-session-start"[^>]*>([\s\S]*?)<\/button>/
+    );
+    return button
+      ? button[1]
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+      : null;
+  };
+  const view = (sessionItemId, prefs) => {
+    const state = fixture();
+    state.activeParams = { id: 'col' };
+    if (sessionItemId) state.collections[0].sessionItemId = sessionItemId;
+    if (prefs) state.settings.contentPrefs = prefs;
+    return state;
+  };
+
+  assert.equal(label(view()), 'Read collection in Focus', 'no saved item starts the collection');
+  assert.equal(
+    label(view('c')),
+    'Continue collection',
+    'a saved item that is also first still resumes'
+  );
+  assert.equal(label(view('b')), 'Continue collection', 'a saved item later in the queue resumes');
+  assert.equal(
+    label(view('b', { hiddenItems: { b: true } })),
+    'Read collection in Focus',
+    'a saved item the queue cannot resolve is not a resume'
+  );
+  assert.equal(
+    label(view('c', { hiddenCategories: { x: true, y: true } })),
+    null,
+    'no readable entry means no primary action'
+  );
+});
