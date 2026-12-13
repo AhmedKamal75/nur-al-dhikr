@@ -1,10 +1,10 @@
 {
-  "version": "5.17.272",
+  "version": "5.17.273",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "30a2f66ad6dfbb79723b8e398f0de2183230c6922ef9051a2c267341ad623f3b",
+    "manifest.json": "f171305f4f741165b39594bbf7ba92d4497966aa3264430176a652841128c33f",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "2a2778d971493d0fc5a23bbe9b6280c1aca8e47a4c7f8f853bd2c5cec5abd5e8",
@@ -81,7 +81,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "151d274647f824f58bd0b38f770e8fa974eeb89aa8180cfa4ee06318e0d19290",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "1195c478adf27b0667cec38ee8deee19d5dcd496ba5c54fed08c9ed6f871f9db",
+    "js/core/config.js": "fa9c050fece73e552736d27c3e120c24fe4c0925eded5e37300d179a6d1bbe59",
     "js/core/config/app.js": "29327fc76f1bcb6a128371b825823be485644b2eab7bbfcbb7a347621bb3cb73",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -315,6 +315,6 @@
     "assets/fonts/ScheherazadeNew-Bold.woff2": "6b6d12c4d0d9f2ec3ed790cc168ec10af7bd57862a0aaf6be112624b027ae0ef",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
-    "sw.js": "fc0f99a4852c2ecab53c376f9fa7436da27db5284211a89a8b0c18001ec6f844"
+    "sw.js": "d90fb1fc1fdbdea2edc4614be2dd78663b3ee7e2176fc3ceca2bae9c7cc1e41b"
   }
 }

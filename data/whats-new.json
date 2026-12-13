@@ -2,11 +2,18 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.273",
+      "title": "Both label changes",
+      "date": "2026-12-13",
+      "en": "The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.",
+      "ar": "في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل."
+    },
+    {
       "version": "5.17.272",
       "title": "Labels that say what they do",
       "date": "2026-12-13",
-      "en": "The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic.",
-      "ar": "تسميات توضّح ما تفعله الأزرار"
+      "en": "The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic. …",
+      "ar": "في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل."
     },
     {
       "version": "5.17.271",
@@ -28,13 +35,6 @@
       "date": "2026-12-12",
       "en": "My notes has a search field. It finds ayah notes and hadith notes by their words or their reference, ignores diacritics and letter variants, and offers a clear control. …",
       "ar": "صارت «ملاحظاتي» فيها حقل بحث. يجد ملاحظات الآيات وملاحظات الأحاديث بكلماتها أو بمرجعها، ويتجاوز التشكيل واختلاف الحروف، ويعرض زر مسح. والبحث الذي لا يطابق شيئًا يقول ذلك، وهو أمر مختلف عن ألّا تكون هناك ملاحظات. ولا يُحفظ البحث ولا يُوضع في العنوان."
-    },
-    {
-      "version": "5.17.268",
-      "title": "The rolling week says how long it is",
-      "date": "2026-12-12",
-      "en": "The week panel and the shared week now say they cover the last seven days, and their recitation and reading lines say so too. …",
-      "ar": "صار لوح الأسبوع والملخّص المشترك يقولان إنهما يغطيان آخر سبعة أيام، وكذلك سطرا التسبيحات والقراءة. وبطاقة الثلاثين يومًا صارت تقول آخر ثلاثين يومًا، فلم تعد تحمل وسم الشهر الميلادي الذي أسفلها."
     }
   ]
 }

@@ -1,3 +1,7 @@
+# v5.17.273 - Both label changes
+
+- The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.
+
 # v5.17.272 - Labels that say what they do
 
 - The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic.
