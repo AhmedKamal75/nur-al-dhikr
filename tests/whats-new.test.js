@@ -423,3 +423,46 @@ describe('review pins (C40 delta)', () => {
     assert.match(html, /<bdi class="about-whatsnew__date" dir="ltr">2026-12-05<\/bdi>/);
   });
 });
+
+describe('(B168) the audit sees every bullet and every Arabic line', () => {
+  const row = (en, ar) => ({
+    releases: [{ version: '5.20.3', title: 'Newest', date: null, en, ar }],
+  });
+  const TWO_BULLETS = [
+    '## v5.20.3 - Newest',
+    '- First bullet.',
+    '- Second bullet, which the in-app note never shows.',
+    'Arabic: ملخص عربي',
+    '',
+  ].join('\n');
+
+  test('a second bullet the in-app note stops before is a failure, not silence', () => {
+    const problems = auditWhatsNew(TWO_BULLETS, row('First bullet.', 'ملخص عربي'));
+    assert.equal(problems.length, 1, problems.join(' | '));
+    assert.match(problems[0], /stops before the end of its docs\/RELEASES\.md note/);
+  });
+
+  test('the same note with the cut marked passes', () => {
+    assert.deepEqual(auditWhatsNew(TWO_BULLETS, row('First bullet.\u00a0…', 'ملخص عربي')), []);
+  });
+
+  test('a second Arabic line cannot go missing either', () => {
+    const md = [
+      '## v5.20.3 - Newest',
+      '- First bullet.',
+      'Arabic: السطر الأول',
+      'Arabic: السطر الثاني',
+      '',
+    ].join('\n');
+    const problems = auditWhatsNew(md, row('First bullet.', 'السطر الثاني'));
+    assert.equal(problems.length, 2, problems.join(' | '));
+    assert.match(problems.join(' | '), /carries 2 Arabic lines/);
+    assert.match(problems.join(' | '), /no Arabic title field/);
+  });
+
+  test('the parse keeps the whole block while the entry keeps its shape', () => {
+    const [entry] = parseReleases(TWO_BULLETS, 1);
+    assert.equal(entry.en, 'First bullet.', 'the in-app English is still the start of the note');
+    assert.equal(entry.ar, 'ملخص عربي');
+  });
+});

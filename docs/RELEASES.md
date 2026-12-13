@@ -1,3 +1,19 @@
+# Release notes
+
+The app's What's new list is generated from this file by
+`scripts/whats-new.mjs`, and it shows the **beginning** of an entry, marking any
+cut with an ellipsis (`firstSentences` in `js/domain/whatsNew.js`). Three limits
+shape how an entry has to be written:
+
+- The list shows the first bullet of an entry. Further bullets stay in this file
+  for the record but are never shown, so the audit fails when the shown text
+  stops before the end of the whole entry without an ellipsis saying so.
+- The Arabic is a single `Arabic:` line. A second one replaces the first in the
+  generated file, so put the whole Arabic body on one line; the audit fails if
+  an entry carries two.
+- There is no Arabic title field. The title is English and is shown in the
+  English list only: an entry with an Arabic body shows no title in Arabic.
+
 ## v5.17.274 - Knowing where you are
 
 - The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.
