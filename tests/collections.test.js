@@ -239,3 +239,97 @@ describe('collection wiring: handlers, submit, strings', () => {
     }
   });
 });
+
+describe('collection share copy (C64): the action says what it shares', () => {
+  const SHARE_EN = 'Share collection as text';
+  const SHARE_AR = 'مشاركة المجموعة كنص';
+  const HINT_EN = "Shared text isn't limited to these search results.";
+  const HINT_AR = 'لا يقتصر النص المُشارَك على نتائج البحث الحالية.';
+
+  function state(lang, over = {}) {
+    const category = { ...CAT, items: [] };
+    const index = {
+      a: item('a', 'Morning Dua', 'دعاء الصباح'),
+      b: item('b', 'Evening Dua', 'دعاء المساء'),
+    };
+    for (const entry of Object.values(index)) entry.category = category;
+    category.items = Object.values(index).map((e) => e.item);
+    return {
+      settings: { language: lang, showTransliteration: true, showTranslation: true },
+      activeParams: { id: 'col1' },
+      collections: [{ id: 'col1', name: { en: 'My list', ar: 'قائمتي' }, items: ['a', 'b'] }],
+      library: { itemIndex: index },
+      favorites: [],
+      speakingItemId: null,
+      counters: {},
+      ...over,
+    };
+  }
+
+  test('accessible name and tooltip are the new copy in both languages', () => {
+    for (const [lang, label] of [
+      ['en', SHARE_EN],
+      ['ar', SHARE_AR],
+    ]) {
+      const html = renderCollection(state(lang));
+      assert.ok(
+        html.includes(`aria-label="${label}"`),
+        `${lang}: accessible name must be "${label}"`
+      );
+      assert.ok(html.includes(`title="${label}"`), `${lang}: tooltip must be "${label}"`);
+      assert.ok(!html.includes('aria-label="Share"'), `${lang}: the bare "Share" name is gone`);
+    }
+  });
+
+  test('the hint appears only while the filter is active, in both languages', () => {
+    for (const [lang, hint] of [
+      ['en', HINT_EN],
+      ['ar', HINT_AR],
+    ]) {
+      assert.ok(!renderCollection(state(lang)).includes(hint), `${lang}: no hint when unfiltered`);
+      const filtered = renderCollection(
+        state(lang, { activeParams: { id: 'col1', q: 'Morning' } })
+      );
+      assert.ok(filtered.includes(hint), `${lang}: hint shows while filtering`);
+      assert.ok(filtered.includes('collection-share-hint'), `${lang}: hint has its own hook`);
+      // No matches is still a filtered list: the scope sentence still applies.
+      const noMatch = renderCollection(state(lang, { activeParams: { id: 'col1', q: 'zzz' } }));
+      assert.ok(noMatch.includes(hint), `${lang}: hint shows when the filter matches nothing`);
+    }
+  });
+
+  test('filtering narrows the list, never the shared text', () => {
+    const index = state('en').library.itemIndex;
+    const col = state('en').collections[0];
+    const full = buildCollectionShareText(col, index, 'en');
+    assert.deepEqual(full.split('\n'), ['My list', '1. Morning Dua', '2. Evening Dua']);
+
+    const filtered = renderCollection(state('en', { activeParams: { id: 'col1', q: 'Morning' } }));
+    const cards = filtered.match(/data-item-id="[ab]"/g) || [];
+    assert.deepEqual([...new Set(cards)], ['data-item-id="a"'], 'one card while filtering');
+    assert.ok(!filtered.includes('data-item-id="b"'), 'the filtered-out card is gone');
+
+    // The action still hands off the whole collection, in saved order, and the
+    // query itself is not part of it.
+    assert.equal(
+      buildCollectionShareText(col, index, 'en'),
+      full,
+      'payload unchanged by the filter'
+    );
+    assert.ok(!full.includes('Morning Dua\n1.'), 'titles are not reordered');
+    assert.ok(!full.toLowerCase().includes('morning"'), 'the query text is not in the payload');
+  });
+
+  test('a collection with nothing shareable still shares nothing', () => {
+    const col = { id: 'col1', name: { en: 'Empty' }, items: ['ghost'] };
+    assert.equal(buildCollectionShareText(col, {}, 'en'), '');
+    assert.equal(buildCollectionShareText(col, {}, 'ar'), '');
+    const html = renderCollection(
+      state('en', {
+        collections: [col],
+        library: { itemIndex: {} },
+      })
+    );
+    assert.ok(html.includes(`aria-label="${SHARE_EN}"`), 'the action still renders');
+  });
+});
