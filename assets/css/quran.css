@@ -80,6 +80,32 @@
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
+/* (C66) the last-opened mark: a quiet label, not a control - no focus stop.
+   It rides the meta line because the tile's height is fixed; a third line
+   would overflow the tile and be cut by the next one. */
+.surah-tile__meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.surah-tile__meta-row .surah-tile__meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.surah-tile__last-opened {
+  flex: 0 0 auto;
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  border-radius: var(--radius-badge);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .surah-tile__name-ar {
   font-family: var(--font-arabic);
   font-size: var(--fs-md);

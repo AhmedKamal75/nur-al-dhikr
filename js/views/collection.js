@@ -58,6 +58,12 @@ export function renderCollection(state) {
   }
 
   const sessionFirst = collectionSessionStart(state, col);
+  // (C65) The label says where this tap lands, not whether a bookmark exists.
+  // collectionSessionStart returns the saved item only while it is still
+  // readable, and otherwise the first readable entry.
+  const sessionResumes = Boolean(
+    sessionFirst && col.sessionItemId && sessionFirst.item.id === col.sessionItemId
+  );
   const beginning = collectionSessionEntries(state, col)[0];
   const q = String(state.activeParams?.q || '');
   const terms = q ? q.split(/\s+/) : [];
@@ -93,7 +99,7 @@ export function renderCollection(state) {
       </div>
       ${q ? `<p class="collection-share-hint">${t('collections.shareHint', lang)}</p>` : ''}
       <div class="collection-session-actions">
-      ${sessionFirst ? `<button type="button" class="btn btn--secondary" data-action="collection-session-start" data-id="${escapeHTML(col.id)}">${icon('play', { size: 16 })} ${t(col.sessionItemId ? 'collections.sessionContinue' : 'collections.sessionStart', lang)}</button>` : ''}
+      ${sessionFirst ? `<button type="button" class="btn btn--secondary" data-action="collection-session-start" data-id="${escapeHTML(col.id)}">${icon('play', { size: 16 })} ${t(sessionResumes ? 'collections.sessionContinue' : 'collections.sessionStart', lang)}</button>` : ''}
       ${beginning && sessionFirst?.item.id !== beginning.item.id ? `<button type="button" class="btn btn--ghost" data-action="collection-session-beginning" data-id="${escapeHTML(col.id)}">${t('collections.sessionBeginning', lang)}</button>` : ''}
       </div>
       <p class="view__meta">${q ? t('collections.matchedCount', lang, { n: entries.length, total }) : t('collections.itemCount', lang, { n: total })}</p>

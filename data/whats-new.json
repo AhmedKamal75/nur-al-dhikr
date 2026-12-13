@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.274",
+      "title": "Knowing where you are",
+      "date": "2026-12-13",
+      "en": "The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.",
+      "ar": "صار زرّ المجموعة يقول «قراءة المجموعة في وضع التركيز» عندما يفتح أول عنصر متاح، و«متابعة المجموعة» عندما يعود إلى العنصر المحفوظ. وفي قائمة السور، تظهر شارة صغيرة بعنوان «آخر سورة فتحتها» بجانب السورة التي فتحتها آخر مرة. يتذكّر التطبيق السورة فقط، لا موضع القراءة فيها."
+    },
+    {
       "version": "5.17.273",
       "title": "Both label changes",
       "date": "2026-12-13",
@@ -28,13 +35,6 @@
       "date": "2026-12-12",
       "en": "A verse you open from a link stays on screen. On a slow device the reveal could spend its two corrections on its own scrolling animation and then stop watching, so the marked ayah could be left off screen; it now waits for the page to stop moving and for the layout to settle…",
       "ar": "تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. على الأجهزة البطيئة، كان التطبيق أحيانًا يستنفد محاولتَي إعادة الآية إلى الشاشة بينما كانت الصفحة لا تزال تتحرك، فتظل الآية خارج الشاشة. الآن ينتظر حتى يتوقف التمرير وتستقر الصفحة قبل أن يحتسب أي محاولة لإعادتها."
-    },
-    {
-      "version": "5.17.269",
-      "title": "My notes can be searched",
-      "date": "2026-12-12",
-      "en": "My notes has a search field. It finds ayah notes and hadith notes by their words or their reference, ignores diacritics and letter variants, and offers a clear control. …",
-      "ar": "صارت «ملاحظاتي» فيها حقل بحث. يجد ملاحظات الآيات وملاحظات الأحاديث بكلماتها أو بمرجعها، ويتجاوز التشكيل واختلاف الحروف، ويعرض زر مسح. والبحث الذي لا يطابق شيئًا يقول ذلك، وهو أمر مختلف عن ألّا تكون هناك ملاحظات. ولا يُحفظ البحث ولا يُوضع في العنوان."
     }
   ]
 }

@@ -1,3 +1,7 @@
+# v5.17.274 - Knowing where you are
+
+- The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.
+
 # v5.17.273 - Both label changes
 
 - The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.
