@@ -1,14 +1,14 @@
+## v5.17.273 - Both label changes
+
+- The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.
+  Arabic: في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل.
+  Date: 2026-12-13
+
 ## v5.17.272 - Labels that say what they do
 
-- The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic.
-
-- Sharing a collection is now called Share collection as text, and with a filter on it says the shared text isn't limited to those results. That was already what happened; now it says so before you tap.
-  Arabic: تسميات توضّح ما تفعله الأزرار
-
-في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا.
-
-صار زر المشاركة يحمل اسم «مشاركة مجموعة كنص». وإذا صفّيت القائمة بالبحث، يظهر تنبيه بأن النص المُشارَك لا يقتصر على نتائج البحث الحالية. طريقة المشاركة لم تتغيّر؛ الجديد أن التطبيق يوضّح لك ذلك قبل أن تضغط الزر.
-Date: 2026-12-13
+- The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic. Sharing a collection is now called Share collection as text, and with a filter on it says the shared text isn't limited to those results. That was already what happened; now it says so before you tap.
+  Arabic: في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل.
+  Date: 2026-12-13
 
 ## v5.17.271 - A section you open in the navigation stays open
 
