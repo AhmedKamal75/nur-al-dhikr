@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 281 — data files: 30 — tests: 360
+- js modules: 281 — data files: 30 — tests: 361
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2895,7 +2895,7 @@ job: The complete Qur'an: a searchable list of all 114 surahs, and a per-surah r
 - exports: `joinTranslitLine` (function), `hifzToolbarHTML` (function), `hifzHeatmapHTML` (function), `ayahCardMemoStats` (object), `resetAyahCardMemoForTests` (function), `renderQuran` (function), `buildAyahQuickSheet` (function)
 - emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode`, `hifz.memorizedBadge` (+35 more)
+- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode`, `hifz.memorizedBadge` (+36 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/ramadan.js`
@@ -8694,6 +8694,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/quiz-memory-5.2.85.test.js` — UP-08 cross-session weak-item memory. Pure domain + reducer + restore checks (no DOM, no network). (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/quiz.js`)
 - `tests/quiz-mistakes-5.2.80.test.js` — UP-08: missed ids feed a review round. Pure reducer + deck-builder checks (randomness only shuffles; membership assertions stay deterministic). (pins: `../js/app/quizDeck.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/quran-invalid-route.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
+- `tests/quran-last-opened.test.js` — (C66) the surah list marks the last surah that was opened, with a quiet text chip. It reads the bookmark's surah only: no position inside the surah, no number, no extra focus stop, no change to (pins: `../js/core/config.js`, `../js/views/quran.js`)
 - `tests/quran-loading-target.test.js` — (v5.17.243, C46) the loading branch names the verse the reader tapped. A verse link lands on the reader with the skeleton on screen and, before (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quran-window-range.test.js` — (v5.17.253, C53) the reader says which verses it is showing. The header already carries the surah's verse count. When the reader has a (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quranSearch.test.js` — v3.6 — full-text Qur'an search: diacritic-insensitive Arabic matching, translation matching, hostile-input safety, and the bulk reducer. (pins: `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/quranSearch.js`)
