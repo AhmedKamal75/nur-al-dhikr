@@ -254,6 +254,7 @@ function surahListHTML(state) {
   }
 
   const surahs = searchSurahs(meta.surahs, state.activeParams.q || '');
+  const filtering = Boolean(String(state.activeParams.q || '').trim());
 
   const tiles = surahs
     .map((s) => {
@@ -262,6 +263,11 @@ function surahListHTML(state) {
       const sess = selectors.audioSession(state);
       const mine = sess.mode !== 'none' && sess.surah === s.number;
       const sounding = mine && sess.sounding;
+      // (C66) The list marks the last surah that was opened, read from the
+      // bookmark's surah alone: no position inside the surah is stored or
+      // shown, and the mark never appears on a filtered list.
+      const lastOpened =
+        !filtering && String(state.quranBookmark?.surah || '') === String(s.number);
       const labelKey =
         mine && sess.mode === 'verse'
           ? sess.sounding
@@ -277,7 +283,7 @@ function surahListHTML(state) {
         <span class="surah-tile__num">${s.number}</span>
         <span class="surah-tile__text">
           ${lang !== 'ar' ? `<span class="surah-tile__name-en">${highlightMatch(s.nameTransliteration, String(state.activeParams.q || '').split(/\s+/))}</span>` : ''}
-          <span class="surah-tile__meta">${t('quran.ayahCount', lang, { n: s.ayahCount })} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>
+          <span class="surah-tile__meta-row"><span class="surah-tile__meta">${t('quran.ayahCount', lang, { n: s.ayahCount })} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>${lastOpened ? `<span class="surah-tile__last-opened">${t('quran.lastOpened', lang)}</span>` : ''}</span>
         </span>
         <span class="surah-tile__name-ar" dir="rtl" lang="ar">${highlightMatch(s.nameAr, String(state.activeParams.q || '').split(/\s+/))}</span>
       </a>

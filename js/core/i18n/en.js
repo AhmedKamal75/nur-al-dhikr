@@ -82,6 +82,8 @@ export const en = {
   'quran.title': "The Holy Qur'an",
   'quran.subtitle': "The complete Qur'an — Arabic text with the Sahih International translation.",
   'quran.searchPlaceholder': 'Search by surah name or number\u2026',
+  // (C66) the mark on the last surah that was opened; a label, not a control.
+  'quran.lastOpened': 'Last opened',
   'quran.ayahCount': '{n} verses',
   'quran.windowRange': 'Verses {from}\u2013{to} of {total}',
   'quran.showPrevious': 'Show {n} previous verses',
