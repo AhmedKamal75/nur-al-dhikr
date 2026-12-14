@@ -369,6 +369,7 @@ export const actions = {
   setOfflineProbe: (probe) => ({ type: 'OFFLINE_PROBE_SET', probe }),
   // (C61) the My-notes filter, transient: never in the URL, never persisted.
   setNotesQuery: (q) => ({ type: 'NOTES_QUERY_SET', q }),
+  setJournalQuery: (q) => ({ type: 'JOURNAL_QUERY_SET', q }),
   // (C59) which hadith books are on the device, read when the Ahadeeth view
   // opens and re-read after a download or a removal. Ephemeral by design.
   setHadithOfflineBooks: (books) => ({ type: 'HADITH_OFFLINE_BOOKS_SET', books }),

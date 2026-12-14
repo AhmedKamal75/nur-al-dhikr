@@ -289,20 +289,24 @@ describe('journal text filter', () => {
     ...over,
   });
 
-  test('q filters duas and marks matches; empty q shows all', async () => {
+  test('the transient filter narrows duas and marks matches; empty shows all', async () => {
     const { renderJournal } = await import('../js/views/journal.js');
     const all = renderJournal(base());
     assert.ok(all.includes('Heal my mother') && all.includes('Pass the exam'));
-    const filtered = renderJournal(base({ activeParams: { q: 'exam' } }));
+    const filtered = renderJournal(base({ ui: { journalQuery: 'exam' } }));
     assert.ok(!filtered.includes('Heal my mother'));
     assert.ok(filtered.includes('<mark>exam</mark>'));
   });
 
   test('reflections filter matches text; miss shows generic empty state', async () => {
     const { renderJournal } = await import('../js/views/journal.js');
-    const hit = renderJournal(base({ activeParams: { tab: 'reflections', q: 'grateful' } }));
+    const hit = renderJournal(
+      base({ activeParams: { tab: 'reflections' }, ui: { journalQuery: 'grateful' } })
+    );
     assert.ok(hit.includes('<mark>Grateful</mark>') || hit.includes('Grateful'));
-    const miss = renderJournal(base({ activeParams: { tab: 'reflections', q: 'zzz-no-match' } }));
+    const miss = renderJournal(
+      base({ activeParams: { tab: 'reflections' }, ui: { journalQuery: 'zzz-no-match' } })
+    );
     assert.ok(!miss.includes('Grateful'));
   });
 });
@@ -458,8 +462,18 @@ describe('palette round 2: journal + settings providers', () => {
     const j = groups.find((g) => g.key === 'journal');
     assert.ok(j && j.rows.length === 1);
     assert.equal(j.title, 'Journal & notes');
-    assert.equal(j.rows[0].action, 'navigate');
-    assert.ok(j.rows[0].data.q === 'mother' && j.rows[0].href.includes('journal'));
+    // (C70) the row lands on the filtered Journal, but the query is not in the
+    // link and not in the row's data: it waits in a one-use in-memory handoff.
+    assert.equal(j.rows[0].action, 'palette-journal-open');
+    assert.equal(j.rows[0].href.includes('q='), false, 'no query text in the link');
+    assert.equal(j.rows[0].data.q, undefined, 'no query text in the row data');
+    const { takeJournalHandoff } = await import('../js/views/palette.js');
+    assert.equal(takeJournalHandoff(j.rows[0].data.journalKey), 'mother');
+    assert.equal(
+      takeJournalHandoff(j.rows[0].data.journalKey),
+      null,
+      'the handoff is one use only'
+    );
   });
 
   test('settings sections match bilingually and open Settings', async () => {

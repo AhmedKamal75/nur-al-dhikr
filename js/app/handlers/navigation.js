@@ -10,7 +10,7 @@ import {
   debounceFavoritesSearchNavigate,
   debounceHadithGridQuery,
   debounceHadithQuery,
-  debounceJournalSearchNavigate,
+  debounceJournalQuery,
   debounceNotesQuery,
   debounceQuranSearchNavigate,
   debounceTajweedCourseSearchNavigate,
@@ -24,6 +24,7 @@ import { VIEWS, resolveKidsView } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
 import { showToast } from '../../ui/toast.js';
 import { openPalette } from '../palette.js';
+import { takeJournalHandoff } from '../../views/palette.js';
 
 // (v5.2.65, item 22) kids-mode scope: taps outside the allowlist stay in
 // the kids world with an explanatory toast instead of opening the full
@@ -171,6 +172,16 @@ export const clickHandlers = {
     store.dispatch(actions.updateSettings({ language: current === 'ar' ? 'en' : 'ar' }));
   },
 
+  // (C70) A private-writing palette row: land on the Journal with the row's
+  // filter applied, through a one-use in-memory handoff. The link itself holds
+  // no query text, and the handoff is consumed here so a later visit starts
+  // unfiltered.
+  'palette-journal-open': (ds) => {
+    const query = takeJournalHandoff(ds.journalKey);
+    go(VIEWS.JOURNAL, {});
+    if (query) store.dispatch(actions.setJournalQuery(query));
+  },
+
   'open-palette': () => {
     // Also serves the nav-drawer item: shut the drawer first so the
     // overlay opens onto the content, not behind the drawer.
@@ -239,7 +250,7 @@ export const inputHandlers = [
   {
     sel: '[data-bind="journal-search"]',
     run: (ds, el) => {
-      debounceJournalSearchNavigate(el.value);
+      debounceJournalQuery(el.value, el);
     },
   },
   {

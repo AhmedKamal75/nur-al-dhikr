@@ -152,6 +152,12 @@ export function reduceShell(state, action) {
           contentManage: false,
           ...(state.ui?.audioMuted === true ? { audioMuted: true } : {}),
           ...(state.ui?.playerMin === true ? { playerMin: true } : {}),
+          // (C70) the Journal filter is session state: it survives a page turn
+          // or a tab switch inside the Journal, and it ends when the person
+          // leaves the view. It is never written to the address or to storage.
+          ...(view === VIEWS.JOURNAL && state.ui?.journalQuery
+            ? { journalQuery: state.ui.journalQuery }
+            : {}),
         },
       };
       // The onboarding "Personalize" step completes the first time the
@@ -170,6 +176,16 @@ export function reduceShell(state, action) {
       const q = typeof action.q === 'string' ? action.q : '';
       if ((state.ui?.notesQuery || '') === q) return state;
       return { ...state, ui: { ...state.ui, notesQuery: q } };
+    }
+
+    case 'JOURNAL_QUERY_SET': {
+      // (C70) the Journal search, transient like the My-notes one: it lives in
+      // `ui`, which is not a persisted key and which NAVIGATE rebuilds, so a
+      // query cannot reach the address, the history state, a saved payload or
+      // a backup, and it cannot outlive the visit.
+      const q = typeof action.q === 'string' ? action.q : '';
+      if ((state.ui?.journalQuery || '') === q) return state;
+      return { ...state, ui: { ...state.ui, journalQuery: q } };
     }
 
     case 'SETTINGS_UPDATE': {

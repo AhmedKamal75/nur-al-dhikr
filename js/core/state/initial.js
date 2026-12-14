@@ -120,6 +120,7 @@ export function initialState() {
       // reach history, storage, a backup or a share. NAVIGATE rebuilds `ui`,
       // which is what clears it when the reader leaves the page.
       notesQuery: '',
+      journalQuery: '',
     },
     tasbih: { activeItemId: null, activePhrase: null },
     // (v5.2.46) user-authored dhikr for the tasbih dial:

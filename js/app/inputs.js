@@ -118,11 +118,29 @@ export const debounceCollectionSearchNavigate = (value) => {
 
 /** Journal filter: debounced replace-navigation like the other searches,
  *  but preserving the active tab (the generic helper would drop it). */
-export const debounceJournalSearchNavigate = (value) => {
+/**
+ * (C70) The Journal search is transient: it filters the view and never becomes
+ * a URL param, so an address copied out of the reader's bar cannot carry their
+ * search words. Cancelling the timer is part of leaving the view — a pending
+ * debounce must not write into the next visit.
+ */
+export const cancelJournalSearchDebounce = () => {
   clearTimeout(rt.journalSearchTimer);
+  rt.journalSearchTimer = null;
+};
+
+export const debounceJournalQuery = (value, el) => {
+  cancelJournalSearchDebounce();
   rt.journalSearchTimer = setTimeout(() => {
-    const tab = store.getState().activeParams.tab === 'reflections' ? 'reflections' : null;
-    replaceGo(VIEWS.JOURNAL, { ...(tab ? { tab } : {}), ...(value ? { q: value } : {}) });
+    rt.journalSearchTimer = null;
+    // A timer that outlives the visit must not filter the next one: leaving
+    // the Journal cancels the pending search in effect by dropping its write.
+    if (store.getState().activeView !== VIEWS.JOURNAL) return;
+    // A timer scheduled against a Journal the person has since left and
+    // re-entered must not filter the fresh visit: the view re-renders a new
+    // input node, so a detached element means this keystroke is stale.
+    if (el && el.isConnected === false) return;
+    store.dispatch(actions.setJournalQuery(value));
     requestAnimationFrame(() => {
       const input = document.getElementById('journal-search-input');
       if (input) {
