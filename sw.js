@@ -188,6 +188,7 @@ const APP_SHELL = [
   'js/domain/quiz.js',
   'js/domain/quranSearch.js',
   'js/domain/ramadan.js',
+  'js/domain/spokenTime.js',
   'js/domain/ramadanPlanner.js',
   'js/domain/readerWindow.js',
   'js/domain/reflections.js',

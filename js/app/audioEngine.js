@@ -6,6 +6,7 @@
 import { startCompassIfNeeded, stopCompass } from './compassRuntime.js';
 import { rt } from './rt.js';
 import { formatCountdown } from '../domain/ramadan.js';
+import { seekValueText } from '../domain/spokenTime.js';
 
 import { VIEWS } from '../core/config.js';
 import { DEFAULT_RECITER, quranAudioSurahUrl, reciterDisplayName } from '../core/config/quran.js';
@@ -386,6 +387,23 @@ export function wirePlayer() {
     if (durEl) durEl.textContent = fmt(info.duration);
     if (seek && document.activeElement !== seek && info.duration > 0) {
       seek.value = String((info.currentTime / info.duration) * 100);
+    }
+    // (C67) The slider says the elapsed time in words, from the same time and
+    // duration that just positioned the thumb. Unknown, zero or non-finite
+    // duration clears it: a slider must say nothing rather than a stale time.
+    // While the thumb has focus the input handler owns the spoken preview, so
+    // live playback cannot overwrite what the reader is scrubbing to.
+    if (seek && document.activeElement !== seek) {
+      const spoken = seekValueText(
+        info.currentTime,
+        info.duration,
+        store.getState().settings.language
+      );
+      if (spoken === null) {
+        if (seek.hasAttribute('aria-valuetext')) seek.removeAttribute('aria-valuetext');
+      } else if (seek.getAttribute('aria-valuetext') !== spoken) {
+        seek.setAttribute('aria-valuetext', spoken);
+      }
     }
     // FIX (review A6): honest buffering state — shown only when the element
     // wants to play but has no data yet, never as a false "playing".
