@@ -13,6 +13,9 @@ shape how an entry has to be written:
   an entry carries two.
 - There is no Arabic title field. The title is English and is shown in the
   English list only: an entry with an Arabic body shows no title in Arabic.
+- A new entry goes directly under this header, above the previous newest one:
+  the file is newest-first, and anything cutting a release by hand should not
+  assume the first line of the file is the last entry.
 
 ## v5.17.275 - The seek slider says the time
 
