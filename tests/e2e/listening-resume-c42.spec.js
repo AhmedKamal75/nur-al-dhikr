@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { installC42Probe, reportC42Probe, markTap } from './c42-probe.js';
 
 /**
  * (v5.17.253, C42) the recently-listened list and the saved second.
@@ -27,7 +28,8 @@ function seedList() {
 
 test('the audio view lists the recent places, newest first, each with its saved second', async ({
   page,
-}) => {
+}, testInfo) => {
+  await installC42Probe(page);
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(String(e)));
   await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
@@ -57,9 +59,14 @@ test('the audio view lists the recent places, newest first, each with its saved 
     'the list never autoplays'
   ).toBe(false);
   expect(pageErrors).toEqual([]);
+  // B167 probe: prints on green too, so a pass shows the fetch state it passed in.
+  await reportC42Probe(page, testInfo, 'list-rendered');
 });
 
-test('tapping a listed place on the audio view starts its surah at that ayah', async ({ page }) => {
+test('tapping a listed place on the audio view starts its surah at that ayah', async ({
+  page,
+}, testInfo) => {
+  await installC42Probe(page);
   await page.route(/everyayah|cdn\.islamic|verses?\/|mp3quran|quranicaudio/, (r) => r.abort());
   await page.addInitScript(seedList(), {
     records: [
@@ -71,20 +78,30 @@ test('tapping a listed place on the audio view starts its surah at that ayah', a
   const second = page.locator('.panel--recent [data-action="surah-play"]').nth(1);
   await expect(second).toHaveAttribute('data-surah', '3', { timeout: 20000 });
   await second.click();
-  await expect
-    .poll(
-      async () =>
-        page.evaluate(async () => {
-          const { store } = await import('/js/core/state.js');
-          const sp = store.getState().surahPlayback || {};
-          return `${sp.surah}:${sp.ayah}`;
-        }),
-      { timeout: 10000 }
-    )
-    .toBe('3:9');
+  await markTap(page);
+  try {
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(async () => {
+            const { store } = await import('/js/core/state.js');
+            const sp = store.getState().surahPlayback || {};
+            return `${sp.surah}:${sp.ayah}`;
+          }),
+        { timeout: 10000 }
+      )
+      .toBe('3:9');
+  } finally {
+    // The probe speaks on both outcomes: a red names what the stamp was
+    // waiting on, a green shows how much room the tap had.
+    await reportC42Probe(page, testInfo, 'after-tap');
+  }
 });
 
-test('a cold Home names the surah on the listening row, not its number', async ({ page }) => {
+test('a cold Home names the surah on the listening row, not its number', async ({
+  page,
+}, testInfo) => {
+  await installC42Probe(page);
   await page.route(/everyayah|cdn\.islamic|mp3quran|quranicaudio/, (r) => r.abort());
   await page.addInitScript(seedList(), {
     records: [{ surah: 2, from: 1, ayah: 5, positionSec: 4 }],
