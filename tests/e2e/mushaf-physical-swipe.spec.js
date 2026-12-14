@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { installMushafKeyProbe, reportMushafKeyProbe } from './mushaf-swipe-probe.js';
 
 test.setTimeout(60000);
 
@@ -51,6 +52,7 @@ for (const lang of ['en', 'ar']) {
   test(`physical paper follows finger and commits exact adjacent pages (${lang})`, async ({
     page,
   }, testInfo) => {
+    await installMushafKeyProbe(page);
     await page.addInitScript(
       (language) =>
         localStorage.setItem(
@@ -110,7 +112,14 @@ for (const lang of ['en', 'ar']) {
     await page.keyboard.press('ArrowLeft');
     await expect(page).toHaveURL(/page=4/);
     await page.keyboard.press('ArrowRight');
-    await expect(page).toHaveURL(/page=3/);
+    try {
+      await expect(page).toHaveURL(/page=3/);
+    } finally {
+      // The probe answers the question a screenshot cannot: did the key arrive
+      // and the route not move, or did the key never arrive? Prints on green
+      // runs too, so a pass shows the latency the key had.
+      await reportMushafKeyProbe(page, testInfo, `after-arrow-right-${lang}`);
+    }
     await page.locator('.mushaf-nav [data-action="mushaf-next"]').click();
     await expect(page).toHaveURL(/page=4/);
     await page.goto('#/mushaf?page=1');
