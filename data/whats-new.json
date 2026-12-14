@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.279",
+      "title": "The queue buttons say what they remove",
+      "date": "2026-12-14",
+      "en": "In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.",
+      "ar": "عند التنقّل بين الأزرار في قائمة التلاوة بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف القائمة كاملةً وزر إزالة نطاق واحد منها. يذكر الأول اسم القائمة، ويذكر الثاني اسم القائمة والنطاق وترتيبه فيها. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
+    },
+    {
       "version": "5.17.278",
       "title": "Journal searches stay out of the address",
       "date": "2026-12-14",
@@ -28,13 +35,6 @@
       "date": "2026-12-14",
       "en": "The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.",
       "ar": "يقرأ قارئ الشاشة الآن الوقت المنقضي عند استخدام شريط التمرير في المشغّل، مثل «1 دقيقة و30 ثانية». وإذا لم تُعرف مدة التسجيل بعد، فلا يعلن الشريط أي وقت."
-    },
-    {
-      "version": "5.17.274",
-      "title": "Knowing where you are",
-      "date": "2026-12-13",
-      "en": "The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.",
-      "ar": "صار زرّ المجموعة يقول «قراءة المجموعة في وضع التركيز» عندما يفتح أول عنصر متاح، و«متابعة المجموعة» عندما يعود إلى العنصر المحفوظ. وفي قائمة السور، تظهر شارة صغيرة بعنوان «آخر سورة فتحتها» بجانب السورة التي فتحتها آخر مرة. يتذكّر التطبيق السورة فقط، لا موضع القراءة فيها."
     }
   ]
 }

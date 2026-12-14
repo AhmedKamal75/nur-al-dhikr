@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 366
+- js modules: 282 — data files: 30 — tests: 367
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2545,7 +2545,7 @@ job: Reciters & offline downloads: - searchable catalog of 312 mushafs (mp3quran
 - exports: `resumeBannerHTML` (function), `AUDIO_RECENT_MAX` (const), `renderAudio` (function)
 - emits: `audio-audition-toggle`, `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `playlist-create`, `playlist-delete`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `set-setting`, `surah-play` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.allDone`, `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadFile`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce`, `audio.noResultsHint` (+39 more)
+- i18n: `audio.allDone`, `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadFile`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce`, `audio.noResultsHint` (+41 more)
 - routes: `VIEWS.QURAN`
 
 ### `js/views/ayahStudy.js`
@@ -8515,6 +8515,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/audio-tickets.test.js` — (no header comment) (pins: `../js/domain/tickets.js`, `../js/services/player.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/audio.test.js` — pure-logic tests for the v2.6 audio engine: catalog URL building, Arabic-normalized search, custom-server validation, byte formatting, and the downloads/player reducers. (pins: `../js/domain/ramadan.js`, `../js/services/audioCatalog.js`, `../js/services/audioStore.js`)
 - `tests/audioQueue.test.js` — item 23 (unified audio queue) gates: 1. full-surah advance math is shared and pure (repeat one holds, repeat all wraps 114→1, off ends; junk fails closed; the repeat (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/audioQueue.js`, `../js/services/mediaSession.js`)
+- `tests/audioQueueLabels.test.js` — C71: the two removal controls in a recitation queue say what they remove. Before this, both the queue's trash button and each range's remove button (pins: `../js/core/state/initial.js`, `../js/views/audioManager.js`)
 - `tests/audit-fixes-5.2.77.test.js` — regression pins for the 360° audit wave. Pure reducer/sanitizer/selector checks only (no DOM, no network). (pins: `../js/app/renderer.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/audit-p0-52186.test.js` — Agent-3 (v5.2.86) P0 regression pins, unified in v5.4.0 with the v5.3.0 audit's richer implementations: P0-1: the word-study popup renders four labeled study blocks (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`, `../js/views/tafsirPanel.js`)
 - `tests/auditFixes.test.js` — regression pins for the independent audit round (scheduler guard, journal dates, stats, restore clamps, scroll keys, collection counts). Each test names the defect it guards. (pins: `../js/app/renderer.js`, `../js/core/state/restore.js`, `../js/domain/duaJournal.js`, `../js/domain/statistics.js`, `../js/domain/zakat.js`, `../js/services/notifications.js`, `../js/views/collections.js`)
