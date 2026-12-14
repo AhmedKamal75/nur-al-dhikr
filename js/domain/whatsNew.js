@@ -76,12 +76,20 @@ function parseEntries(markdown, limit) {
   const lines = String(markdown || '').split(/\r?\n/);
   const entries = [];
   let cur = null;
-  const finish = () => {
-    if (!cur) return;
-    const body = cur.bullets
-      .join(' ')
+  const clean = (text) =>
+    String(text || '')
       .replace(/`/g, '')
       .replace(/\*\*(.+?)\*\*/g, '$1');
+  const finish = () => {
+    if (!cur) return;
+    // (B168) The in-app entry still carries the first bullet and one Arabic
+    // line, but the entry now also carries the WHOLE block. The audit compares
+    // the generated entry against these, because a check that reads the same
+    // first-bullet-only parse that produced the entry can only ever agree with
+    // itself: a second bullet or a second Arabic line was invisible to it and
+    // could go missing without a word.
+    const body = clean(cur.bullets[0]);
+    const fullBody = clean(cur.bullets.join(' '));
     entries.push({
       version: cur.version,
       title: cur.title,
@@ -89,6 +97,10 @@ function parseEntries(markdown, limit) {
       en: firstSentences(body),
       ar: cur.ar,
       body,
+      fullBody,
+      fullAr: clean(cur.arLines.join(' ')),
+      bulletCount: cur.bullets.length,
+      arabicCount: cur.arLines.length,
     });
   };
   for (const raw of lines) {
@@ -96,7 +108,14 @@ function parseEntries(markdown, limit) {
     if (heading) {
       finish();
       if (entries.length >= limit) return entries;
-      cur = { version: heading[1], title: heading[2], date: null, ar: null, bullets: [] };
+      cur = {
+        version: heading[1],
+        title: heading[2],
+        date: null,
+        ar: null,
+        bullets: [],
+        arLines: [],
+      };
       continue;
     }
     if (!cur) continue;
@@ -107,6 +126,7 @@ function parseEntries(markdown, limit) {
     }
     const ar = ARABIC_RE.exec(raw);
     if (ar) {
+      cur.arLines.push(ar[1]);
       cur.ar = ar[1];
       continue;
     }
@@ -115,9 +135,10 @@ function parseEntries(markdown, limit) {
       cur.date = date[1];
       continue;
     }
-    // The note: the first bullet only (later bullets are detail, never shown).
+    // The note: the first bullet is what the app shows, and every bullet is
+    // kept so the audit can see the ones the app does not show.
     const bullet = /^- (.+)$/.exec(raw);
-    if (bullet && cur.bullets.length === 0) cur.bullets.push(bullet[1]);
+    if (bullet) cur.bullets.push(bullet[1]);
   }
   finish();
   return entries.slice(0, limit);
@@ -163,7 +184,10 @@ export function auditWhatsNew(markdown, doc) {
       );
       continue;
     }
-    const bullet = norm(entry.body);
+    // (B168) Compare against the WHOLE block, not the first bullet: the entry
+    // can only show the beginning, so every bullet and every Arabic line has
+    // to be accounted for here or it can vanish without a word.
+    const bullet = norm(entry.fullBody);
     const en = norm(row.en);
     const shown = en.endsWith('\u2026') ? norm(en.slice(0, -1)) : en;
     if (!bullet.startsWith(shown)) {
@@ -180,11 +204,18 @@ export function auditWhatsNew(markdown, doc) {
           `RELEASES.md note so the part that is shown is what you meant to say. ${GENERATED}`
       );
     }
-    if (norm(entry.ar) !== norm(row.ar)) {
+    if (norm(entry.fullAr) !== norm(row.ar)) {
       problems.push(
         `${row.version}: the in-app Arabic line differs from the one in docs/RELEASES.md. ` +
           `Fix: edit the Arabic line in docs/RELEASES.md and run: npm run whats-new --write. ` +
           `${GENERATED}`
+      );
+    }
+    if (entry.arabicCount > 1) {
+      problems.push(
+        `${row.version}: docs/RELEASES.md carries ${entry.arabicCount} Arabic lines and the in-app ` +
+          `note can show one, so all but the last are lost. There is no Arabic title field: ` +
+          `put the whole Arabic body on a single Arabic: line. ${GENERATED}`
       );
     }
   }

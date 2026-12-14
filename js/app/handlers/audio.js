@@ -22,6 +22,7 @@ import { go } from '../../core/router.js';
 import { t } from '../../core/i18n.js';
 import { actions, store } from '../../core/state.js';
 import { formatCountdown } from '../../domain/ramadan.js';
+import { seekValueText } from '../../domain/spokenTime.js';
 import { cycleRepeatMode } from '../../domain/audioQueue.js';
 import { buildConfirm, buildTextPrompt } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
@@ -793,10 +794,20 @@ export const inputHandlers = [
       const dur = player.duration();
       const bar = document.querySelector('.player-bar');
       const timeEl = bar?.querySelector('[data-player-time]');
-      if (timeEl && dur > 0) {
+      if (dur > 0) {
         const pct = parseFloat(el.value) || 0;
         const n = Math.max(0, Math.floor((pct / 100) * dur));
-        timeEl.textContent = formatCountdown(n * 1000);
+        if (timeEl) timeEl.textContent = formatCountdown(n * 1000);
+        // (C67) Scrubbing speaks where the thumb is going, from the same
+        // preview second as the visible label. The seek still commits on
+        // change, not here.
+        const lang = store.getState().settings.language;
+        const spoken = seekValueText(n, dur, lang);
+        if (spoken === null) {
+          if (el.hasAttribute('aria-valuetext')) el.removeAttribute('aria-valuetext');
+        } else if (el.getAttribute('aria-valuetext') !== spoken) {
+          el.setAttribute('aria-valuetext', spoken);
+        }
       }
     },
   },
