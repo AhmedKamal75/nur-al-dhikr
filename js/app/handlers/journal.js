@@ -78,10 +78,13 @@ function runWritingExport() {
 
 /** Params for a journal replace-navigation: current tab + filter kept. */
 function journalNavParams(extra = {}) {
+  // (C70) Journal navigation carries the tab and the page and nothing else. The
+  // filter is transient view state, so it is never a link or navigation
+  // parameter: it survives paging because the state does, not because it was
+  // copied into the next address.
   const params = store.getState().activeParams || {};
   const tab = params.tab === 'reflections' ? 'reflections' : null;
-  const q = typeof params.q === 'string' && params.q ? params.q : null;
-  return { ...(tab ? { tab } : {}), ...(q ? { q } : {}), ...extra };
+  return { ...(tab ? { tab } : {}), ...extra };
 }
 
 export const clickHandlers = {

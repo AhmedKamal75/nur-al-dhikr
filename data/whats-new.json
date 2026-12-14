@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.278",
+      "title": "Journal searches stay out of the address",
+      "date": "2026-12-14",
+      "en": "Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.",
+      "ar": "عندما تبحث في يومياتك، لا يضيف التطبيق ما تكتبه إلى عنوان الصفحة، فلا تنتقل كلمات بحثك مع الرابط إذا نسخته. وإذا فتحت رابطًا قديمًا يتضمّن كلمات بحث، تظهر اليوميات كالمعتاد من دون تصفية النتائج."
+    },
+    {
       "version": "5.17.277",
       "title": "The delete buttons say what they delete",
       "date": "2026-12-14",
@@ -28,13 +35,6 @@
       "date": "2026-12-13",
       "en": "The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.",
       "ar": "صار زرّ المجموعة يقول «قراءة المجموعة في وضع التركيز» عندما يفتح أول عنصر متاح، و«متابعة المجموعة» عندما يعود إلى العنصر المحفوظ. وفي قائمة السور، تظهر شارة صغيرة بعنوان «آخر سورة فتحتها» بجانب السورة التي فتحتها آخر مرة. يتذكّر التطبيق السورة فقط، لا موضع القراءة فيها."
-    },
-    {
-      "version": "5.17.273",
-      "title": "Both label changes",
-      "date": "2026-12-13",
-      "en": "The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.",
-      "ar": "في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل."
     }
   ]
 }

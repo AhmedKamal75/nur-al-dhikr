@@ -235,6 +235,35 @@ export function parseReference(query, metaSurahs, lang = 'en') {
  *   { query, lang, libraryHits?, surahs?, ayahIndex?: {hits, surahs, meta} | null,
  *     reciters?, customs?, books?, history?, settingsReciter? }
  */
+/**
+ * (C70) A private-writing palette row lands on the filtered Journal, but the
+ * query must not ride in the link: an address copied out of the reader's bar
+ * would then carry the reader's search words. The row carries a key instead,
+ * and the query itself waits here in memory, one use only — takeJournalHandoff
+ * deletes it as it reads, so a later visit cannot replay it.
+ */
+const pending = new Map();
+
+export function setJournalHandoff(key, query) {
+  const k = String(key || '');
+  if (!k) return;
+  pending.set(k, String(query || ''));
+}
+
+/** Reads the query for `key` and forgets it. Returns null when there is none. */
+export function takeJournalHandoff(key) {
+  const k = String(key || '');
+  if (!pending.has(k)) return null;
+  const query = pending.get(k);
+  pending.delete(k);
+  return query;
+}
+
+/** Test seam: drop everything without reading it. */
+export function _resetJournalHandoffForTests() {
+  pending.clear();
+}
+
 export function buildPaletteGroups(deps) {
   const { query = '', lang = 'en' } = deps;
   const q = normalizeSearch(query);
@@ -476,7 +505,7 @@ export function buildPaletteGroups(deps) {
     groups.push({
       key: 'journal',
       title: t('palette.journal', lang),
-      rows: journalHits.map((j) => {
+      rows: journalHits.map((j, i) => {
         const primary = excerptAround(j.text, terms, 100);
         // (v5.17.218, C34) own notes jump to their ayah / hadith.
         if (j.kind === 'ayah')
@@ -501,14 +530,18 @@ export function buildPaletteGroups(deps) {
             action: 'navigate',
             data: { view: VIEWS.HADITH, id: String(j.bookId), n: String(j.n) },
           };
+        // (C70) the link carries no query text; the row carries a key and the
+        // query waits in memory for exactly one activation.
+        const handoffKey = `journal-${i}`;
+        setJournalHandoff(handoffKey, String(j.query || '').slice(0, 60));
         return {
           kind: 'link',
           icon: 'book',
           primary,
           secondary: j.sub || '',
-          href: buildHash(VIEWS.JOURNAL, { q: String(j.query || '').slice(0, 60) }),
-          action: 'navigate',
-          data: { view: VIEWS.JOURNAL, q: String(j.query || '').slice(0, 60) },
+          href: buildHash(VIEWS.JOURNAL, {}),
+          action: 'palette-journal-open',
+          data: { view: VIEWS.JOURNAL, journalKey: handoffKey },
         };
       }),
     });

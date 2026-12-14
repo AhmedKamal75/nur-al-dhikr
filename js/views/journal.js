@@ -42,11 +42,11 @@ function journalPagerHTML({ page, pages, from, to, total, lang, tab, q }) {
   const status = t('journal.pageStatus', lang, { from, to, total, p: page, pages });
   return `
   <div class="journal-pager" dir="ltr">
-    <button type="button" class="btn btn--secondary btn--sm" data-action="journal-page" data-tab="${tab}" data-q="${escapeHTML(q)}" data-page="${page - 1}" ${
+    <button type="button" class="btn btn--secondary btn--sm" data-action="journal-page" data-tab="${tab}" data-page="${page - 1}" ${
       page <= 1 ? 'disabled' : ''
     }>${icon(prevIcon, { size: 14 })} ${t('common.prev', lang)}</button>
     <span class="journal-pager__status">${escapeHTML(status)}</span>
-    <button type="button" class="btn btn--secondary btn--sm" data-action="journal-page" data-tab="${tab}" data-q="${escapeHTML(q)}" data-page="${page + 1}" ${
+    <button type="button" class="btn btn--secondary btn--sm" data-action="journal-page" data-tab="${tab}" data-page="${page + 1}" ${
       page >= pages ? 'disabled' : ''
     }>${t('common.next', lang)} ${icon(nextIcon, { size: 14 })}</button>
   </div>`;
@@ -59,7 +59,9 @@ function promptText(promptId, lang) {
 }
 
 function journalTerms(state) {
-  const q = String(state.activeParams.q || '');
+  // (C70) the filter is transient view state and never a URL param, so it
+  // cannot be copied out of the address or restored from a saved payload.
+  const q = String(state?.ui?.journalQuery || '');
   return { q, terms: q ? q.split(/\s+/) : [], norm: normalizeSearch(q) };
 }
 
@@ -216,7 +218,7 @@ export function renderJournal(state) {
     <div class="search-bar">
       <span class="search-bar__icon" aria-hidden="true">${icon('search', { size: 18 })}</span>
       <input type="search" class="search-bar__input" id="journal-search-input"
-        placeholder="${t('journal.searchPh', lang)}" aria-label="${t('journal.searchPh', lang)}" value="${escapeHTML(state.activeParams.q || '')}"
+        placeholder="${t('journal.searchPh', lang)}" aria-label="${t('journal.searchPh', lang)}" value="${escapeHTML(state?.ui?.journalQuery || '')}"
         data-bind="journal-search" autocomplete="off" />
     </div>
 

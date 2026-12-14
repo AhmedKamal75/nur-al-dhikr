@@ -122,15 +122,17 @@ describe('journal view: pagination replaces the hard slice', () => {
     assert.ok(html.includes('dua 1'), 'clamped page still lists rows');
   });
 
-  test('pager buttons preserve tab + filter', () => {
+  test('pager buttons carry the tab and page, never the filter', () => {
     const html = renderJournal(
       journalState({
         duaJournal: many,
-        activeParams: { q: 'dua', page: '1' },
+        activeParams: { page: '1' },
+        ui: { journalQuery: 'dua' },
       })
     );
-    assert.ok(html.includes('data-q="dua"'), 'filter survives paging');
+    assert.equal(html.includes('data-q="'), false, 'the filter is not a navigation parameter');
     assert.ok(html.includes('data-tab="duas"'), 'tab survives paging');
+    assert.ok(html.includes('<mark>dua</mark>'), 'the filter itself survives paging in state');
     const refl = Array.from({ length: 11 }, (_, i) => ({
       id: `r${i}`,
       ts: 200 + i,

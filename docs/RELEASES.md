@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.278 - Journal searches stay out of the address
+
+- Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.
+  Arabic: عندما تبحث في يومياتك، لا يضيف التطبيق ما تكتبه إلى عنوان الصفحة، فلا تنتقل كلمات بحثك مع الرابط إذا نسخته. وإذا فتحت رابطًا قديمًا يتضمّن كلمات بحث، تظهر اليوميات كالمعتاد من دون تصفية النتائج.
+  Date: 2026-12-14
+
 ## v5.17.277 - The delete buttons say what they delete
 
 - In Mushaf bookmarks, the folder button and each bookmark button now say what they remove, naming the folder or the surah and verse, where before both were announced only as Delete.

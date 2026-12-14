@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 364
+- js modules: 282 — data files: 30 — tests: 365
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -178,7 +178,7 @@ job: the Ahadeeth library data layer: index warm-up, per-book lazy loading with 
 
 job: data-bind routing for debounced search navigation, Zakat live inputs with caret salvage, and font-scale sliders.
 
-- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `debounceJournalSearchNavigate` (function), `debounceNotesQuery` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
+- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `cancelJournalSearchDebounce` (function), `debounceJournalQuery` (function), `debounceNotesQuery` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -564,9 +564,9 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 - exports: `clickHandlers` (object), `inputHandlers` (const)
 - emits: —
-- handles: `calendar-events-more`, `go-back`, `home-recents-more`, `nav-drawer-close`, `nav-drawer-go`, `nav-toggle`, `navigate`, `open-palette`, `quick-language-toggle`, `quick-theme-toggle`, `quick-tile`
+- handles: `calendar-events-more`, `go-back`, `home-recents-more`, `nav-drawer-close`, `nav-drawer-go`, `nav-toggle`, `navigate`, `open-palette`, `palette-journal-open`, `quick-language-toggle`, `quick-theme-toggle`, `quick-tile`
 - i18n: `kids.blocked`
-- routes: `VIEWS.CALENDAR`, `VIEWS.HOME`, `VIEWS.KIDS`, `VIEWS.SEARCH`
+- routes: `VIEWS.CALENDAR`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.SEARCH`
 
 ### `js/app/handlers/offline.js`
 
@@ -986,7 +986,7 @@ job: app-shell slice of the store reducer. Owns navigation, settings, boot/resto
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/core/state/slices/worship.js`
 
@@ -2852,7 +2852,7 @@ job: The first-run wizard on Home — three decisions (language, location-or-off
 
 job: command palette ("search all things", Spotlight-style). One overlay to reach everything: navigation destinations, surahs by name/number, Quran ayahs, adhkar/duas, reciters, hadith books, and a few
 
-- exports: `excerptAround` (function), `parseReference` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
+- exports: `excerptAround` (function), `parseReference` (function), `setJournalHandoff` (function), `takeJournalHandoff` (function), `_resetJournalHandoffForTests` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.countFew`, `palette.countMany`, `palette.countOne`, `palette.countTwo`, `palette.hint`, `palette.journal`, `palette.library`, `palette.listJoin`, `palette.listLast`, `palette.navigate`, `palette.noResults`, `palette.reciter`, `palette.reference`, `palette.referenceGo`, `palette.scopeAzkar` (+12 more)
@@ -3775,6 +3775,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `_resetAudioStoreForTests`: `js/services/audioStore.js`
 - `_resetAvailabilityForTests`: `js/services/moshafAvailability.js`
 - `_resetForTests`: `js/services/soundDesign.js`
+- `_resetJournalHandoffForTests`: `js/views/palette.js`
 - `_resetMediaHandlersForTests`: `js/services/mediaSession.js`
 - `_resetPlayingStateForTests`: `js/services/mediaSession.js`
 - `_sleepTickForTests`: `js/services/player.js`
@@ -3952,6 +3953,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `calculateTimes`: `js/domain/prayer.js`
 - `canRemoveBook`: `js/app/handlers/offline.js`
 - `cancelBulkResources`: `js/app/bulkResources.js`
+- `cancelJournalSearchDebounce`: `js/app/inputs.js`
 - `canonicalWordTokens`: `js/domain/tajweed.js`
 - `cardFilename`: `js/services/shareCard.js`
 - `cardHTML`: `js/ui/card.js`
@@ -4089,7 +4091,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `debounceFavoritesSearchNavigate`: `js/app/inputs.js`
 - `debounceHadithGridQuery`: `js/app/inputs.js`
 - `debounceHadithQuery`: `js/app/inputs.js`
-- `debounceJournalSearchNavigate`: `js/app/inputs.js`
+- `debounceJournalQuery`: `js/app/inputs.js`
 - `debounceNotesQuery`: `js/app/inputs.js`
 - `debounceQuranSearchNavigate`: `js/app/inputs.js`
 - `debounceRootsSearchNavigate`: `js/app/inputs.js`
@@ -5024,6 +5026,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setItemDeleted`: `js/services/contentPrefs.js`
 - `setItemHidden`: `js/services/contentPrefs.js`
 - `setItemTarget`: `js/services/contentPrefs.js`
+- `setJournalHandoff`: `js/views/palette.js`
 - `setLibraryDeleted`: `js/services/contentPrefs.js`
 - `setLibraryFieldToggles`: `js/services/contentPrefs.js`
 - `setLibraryHidden`: `js/services/contentPrefs.js`
@@ -5170,6 +5173,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tajweedMissRecord`: `js/domain/tajweedPractice.js`
 - `tajweedPrefsOf`: `js/domain/tajweed.js`
 - `tajweedRule`: `js/domain/tajweed.js`
+- `takeJournalHandoff`: `js/views/palette.js`
 - `takeoverManualZoom`: `js/app/autoFit.js`
 - `taraweehCount`: `js/domain/ramadanPlanner.js`
 - `tasbihWakeSessionKey`: `js/app/tasbihWakeLock.js`
@@ -5647,6 +5651,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `calls`: `js/domain/prayer.js`, `js/services/tasbih.js`
 - `calm`: `js/views/kids.js`, `js/views/mushafReader.js`, `js/views/settings.js`
 - `cancelbulkresources`: `js/app/bulkResources.js`
+- `canceljournalsearchdebounce`: `js/app/inputs.js`
 - `canonical`: `js/domain/tajweedSites.js`
 - `canonicalwordtokens`: `js/domain/tajweed.js`
 - `canremovebook`: `js/app/handlers/offline.js`
@@ -5935,7 +5940,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `debouncefavoritessearchnavigate`: `js/app/inputs.js`
 - `debouncehadithgridquery`: `js/app/inputs.js`
 - `debouncehadithquery`: `js/app/inputs.js`
-- `debouncejournalsearchnavigate`: `js/app/inputs.js`
+- `debouncejournalquery`: `js/app/inputs.js`
 - `debouncenotesquery`: `js/app/inputs.js`
 - `debouncequransearchnavigate`: `js/app/inputs.js`
 - `debouncerootssearchnavigate`: `js/app/inputs.js`
@@ -7618,6 +7623,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resethadithbookfetches`: `js/app/hadithData.js`
 - `resethadithindex`: `js/domain/hadithSearch.js`
 - `resetidbfortests`: `js/core/idb/openDB.js`
+- `resetjournalhandofffortests`: `js/views/palette.js`
 - `resetlazyviewsfortests`: `js/app/renderer.js`
 - `resetmediahandlersfortests`: `js/services/mediaSession.js`
 - `resetmushaffit`: `js/domain/mushafFit.js`
@@ -7873,6 +7879,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setitemdeleted`: `js/services/contentPrefs.js`
 - `setitemhidden`: `js/services/contentPrefs.js`
 - `setitemtarget`: `js/services/contentPrefs.js`
+- `setjournalhandoff`: `js/views/palette.js`
 - `setlibrarydeleted`: `js/services/contentPrefs.js`
 - `setlibraryfieldtoggles`: `js/services/contentPrefs.js`
 - `setlibraryhidden`: `js/services/contentPrefs.js`
@@ -8175,6 +8182,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tajweedmissrecord`: `js/domain/tajweedPractice.js`
 - `tajweedprefsof`: `js/domain/tajweed.js`
 - `tajweedrule`: `js/domain/tajweed.js`
+- `takejournalhandoff`: `js/views/palette.js`
 - `takeovermanualzoom`: `js/app/autoFit.js`
 - `tanween`: `js/domain/tajweed.js`
 - `tapping`: `js/views/studyTray.js`
@@ -8613,6 +8621,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/installInvite.test.js` — the Home install invitation: one card in the homeInvitations family, shown only to a returning reader (3 distinct active days, never first run), action per (pins: `../js/app/events.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/domain/install.js`, `../js/domain/statistics.js`, `../js/views/home.js`, `../js/views/installRow.js`)
 - `tests/item-share-link.test.js` — - (C54) an azkar share carries a link back to it. Pure pieces only: the address builder and the payload it feeds. The handler's behaviour is driven in a real browser by tests/e2e/item-share-link.spec… (pins: `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/router.js`, `../js/services/focusQueue.js`, `../js/services/shareCard.js`)
 - `tests/journalEdit.test.js` — item 6 (journal edit + pagination) gates: 1. DUA_JOURNAL_EDIT / REFLECTION_EDIT update text in place (order and timestamps untouched; empty or unknown edits no-op; caps hold); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`)
+- `tests/journalQuery.test.js` — C70: the Journal filter lives in the session, not in the address. 1. typing a query filters the list and leaves the link, the saved state and (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`, `../js/views/palette.js`)
 - `tests/khatma-row-5.2.80.test.js` — UP-05: statistics closes the loop with a khatma % line linking back into the Mushaf. Pure render checks. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/statistics.js`)
 - `tests/khatma.test.js` — pure planner math for the Khatma scheduler (pins: `../js/domain/khatma.js`)
 - `tests/kids-degamified.test.js` — (v5.17.58, merged-plan item 11) kids mode degamified, gate kept. Permanent. No-star/level/award pins: the domain exports no level ladder, no week (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/kids.js`, `../js/views/kids.js`)
