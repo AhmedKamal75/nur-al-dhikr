@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.277",
+      "title": "The delete buttons say what they delete",
+      "date": "2026-12-14",
+      "en": "In Mushaf bookmarks, the folder button and each bookmark button now say what they remove, naming the folder or the surah and verse, where before both were announced only as Delete.",
+      "ar": "عند التنقّل بين الأزرار في علامات المصحف بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف المجلد وزر إزالة العلامة. يذكر الأول اسم المجلد، ويذكر الثاني السورة والآية. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
+    },
+    {
       "version": "5.17.276",
       "title": "The button counts what it will download",
       "date": "2026-12-14",
@@ -27,13 +34,6 @@
       "title": "Both label changes",
       "date": "2026-12-13",
       "en": "The Arabic Favorites sort says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic, and sharing a collection is now called Share collection as text, with a line about what a filtered share includes.",
-      "ar": "في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل."
-    },
-    {
-      "version": "5.17.272",
-      "title": "Labels that say what they do",
-      "date": "2026-12-13",
-      "en": "The Arabic Favorites sort now says أبجديًا instead of A–Z, because it was already sorting alphabetically in Arabic. …",
       "ar": "في واجهة المفضلة بالعربية، صار خيار الترتيب يقول «أبجديًا» بدلًا من «A–Z»، لأن القائمة كانت تُرتَّب أبجديًا بالعربية أصلًا. وصار زر المشاركة يحمل اسم «مشاركة المجموعة كنص»، وإذا صفّيت القائمة بالبحث، يوضّح لك التطبيق قبل أن تضغط الزر أن النص المُشارَك لا يقتصر على نتائج البحث الحالي، كما كان من قبل."
     }
   ]

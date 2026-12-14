@@ -254,6 +254,12 @@ export const en = {
   'mushaf.folderNamePh': 'Folder name (e.g. Tafsir study)',
   'mushaf.folderEmpty': 'No bookmarks in this folder yet.',
   'mushaf.notePh': 'Add a note…',
+  // (C69) the two removal controls say what they remove and which one:
+  // one deletes a folder and leaves its bookmarks unfiled, the other
+  // removes a single bookmark immediately.
+  'mushaf.deleteFolderAria': 'Delete folder {name}',
+  'mushaf.removeBookmarkAria': 'Remove bookmark: {name}, verse {ayah}',
+  'mushaf.removeBookmarkRefAria': 'Remove bookmark: {ref}',
   'mushaf.noteLabel': 'Bookmark note',
   'mushaf.folderLabel': 'Folder',
   'nav.audio': 'Reciters & Audio',

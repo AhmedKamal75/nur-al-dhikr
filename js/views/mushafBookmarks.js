@@ -33,6 +33,28 @@ export function buildMushafBookmarks(state) {
       ${extra}${escapeHTML(label)}
     </button>`;
 
+  // (C69) Accessible names for the two removal controls. The numeric tokens are
+  // isolated with Unicode LTR isolate/PDI inside the attribute value rather than
+  // with markup, and a user-chosen folder name is isolated with FSI/PDI so a
+  // mixed-direction name is not forced to one script. Everything is escaped as
+  // attribute text afterwards, so a folder called `a" onmouseover=` cannot
+  // break the button it labels.
+  const LRI = '\u2066';
+  const FSI = '\u2068';
+  const PDI = '\u2069';
+  const isolateRef = (text) => `${LRI}${text}${PDI}`;
+  const isolateName = (text) => `${FSI}${text}${PDI}`;
+  // t() escapes every interpolated value, so the finished label is already
+  // attribute-safe: escaping it again would double-encode the folder name.
+  const deleteFolderLabel = (name) =>
+    t('mushaf.deleteFolderAria', lang, { name: isolateName(String(name || '')) });
+  const removeBookmarkLabel = (name, surah, ayah) =>
+    name
+      ? t('mushaf.removeBookmarkAria', lang, { name, ayah: isolateRef(String(ayah)) })
+      : t('mushaf.removeBookmarkRefAria', lang, {
+          ref: isolateRef(`${String(surah)}:${String(ayah)}`),
+        });
+
   const folderChips = [
     chip('__all__', t('mushaf.allBookmarks', lang)),
     chip('__unfiled__', t('mushaf.unfiled', lang)),
@@ -40,7 +62,7 @@ export function buildMushafBookmarks(state) {
       (f) => `
       <span class="mushaf-folder-chip-wrap">
         ${chip(f.id, f.name, `<span class="chip__count">${state.ayahBookmarks.filter((b) => b.folderId === f.id).length}</span>`)}
-        <button type="button" class="chip__x" data-action="bookmark-delete-folder" data-folder="${escapeHTML(f.id)}" aria-label="${t('common.delete', lang)}">×</button>
+        <button type="button" class="chip__x" data-action="bookmark-delete-folder" data-folder="${escapeHTML(f.id)}" aria-label="${deleteFolderLabel(f.name)}">×</button>
       </span>`
     ),
     `<button type="button" class="chip chip--basis chip--add" data-action="bookmark-new-folder">${icon('plus', { size: 12 })} ${t('mushaf.newFolder', lang)}</button>`,
@@ -95,7 +117,7 @@ export function buildMushafBookmarks(state) {
       <select class="select mushaf-bookmark-row__folder" data-bind="bookmark-folder" data-key="${escapeHTML(b.key)}" aria-label="${t('mushaf.folderLabel', lang)}">
         ${folderOptions(b.folderId)}
       </select>
-      <button type="button" class="icon-btn icon-btn--sm" data-action="mushaf-remove-bookmark" data-key="${escapeHTML(b.key)}" aria-label="${t('common.delete', lang)}">
+      <button type="button" class="icon-btn icon-btn--sm" data-action="mushaf-remove-bookmark" data-key="${escapeHTML(b.key)}" aria-label="${removeBookmarkLabel(name, b.surah, b.ayah)}">
         ${icon('trash', { size: 14 })}
       </button>
     </div>`;

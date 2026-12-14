@@ -1,3 +1,7 @@
+# v5.17.277 - The delete buttons say what they delete
+
+- In Mushaf bookmarks, the folder button and each bookmark button now say what they remove, naming the folder or the surah and verse, where before both were announced only as Delete.
+
 # v5.17.276 - The button counts what it will download
 
 - The reciter download button now says how many files it will actually queue, like Download 3 files, and when nothing is left it says whether everything is downloaded or whether this reciter has no more files to give.

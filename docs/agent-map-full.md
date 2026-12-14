@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 363
+- js modules: 282 — data files: 30 — tests: 364
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2765,7 +2765,7 @@ job: the Mushaf bookmark manager with folders (extracted from views/mushafReader
 - exports: `buildMushafBookmarks` (function)
 - emits: `bookmark-delete-folder`, `bookmark-filter-folder`, `bookmark-new-folder`, `modal-close`, `mushaf-jump-page`, `mushaf-remove-bookmark`
 - handles: —
-- i18n: `common.close`, `common.delete`, `mushaf.allBookmarks`, `mushaf.bookmarks`, `mushaf.folderEmpty`, `mushaf.folderLabel`, `mushaf.newFolder`, `mushaf.noBookmarks`, `mushaf.noBookmarksHint`, `mushaf.noteLabel`, `mushaf.notePh`, `mushaf.pageShort`, `mushaf.unfiled`
+- i18n: `common.close`, `mushaf.allBookmarks`, `mushaf.bookmarks`, `mushaf.deleteFolderAria`, `mushaf.folderEmpty`, `mushaf.folderLabel`, `mushaf.newFolder`, `mushaf.noBookmarks`, `mushaf.noBookmarksHint`, `mushaf.noteLabel`, `mushaf.notePh`, `mushaf.pageShort`, `mushaf.removeBookmarkAria`, `mushaf.removeBookmarkRefAria`, `mushaf.unfiled`
 - routes: —
 
 ### `js/views/mushafJump.js`
@@ -8640,6 +8640,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mood-selection.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/moodSelection.js`, `../js/views/mood.js`)
 - `tests/moods.test.js` — "Browse by need" cross-library matcher (pins: `../js/domain/moods.js`)
 - `tests/motion.test.js` — v3.12 UI/UX Phase B gates. Three layers are pinned here: 1. js/celebrate.js — the transient celebration registry (behavioral). (pins: `../js/app/renderer.js`, `../js/domain/celebrate.js`, `../js/domain/khatma.js`)
+- `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
