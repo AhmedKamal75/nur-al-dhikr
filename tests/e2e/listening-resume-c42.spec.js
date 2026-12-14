@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { installC42Probe, reportC42Probe, markTap } from './c42-probe.js';
+import assert from 'node:assert/strict';
+import {
+  installC42Probe,
+  reportC42Probe,
+  markTap,
+  startStampHistory,
+  stampHistory,
+} from './c42-probe.js';
 
 /**
  * (v5.17.253, C42) the recently-listened list and the saved second.
@@ -77,20 +84,30 @@ test('tapping a listed place on the audio view starts its surah at that ayah', a
   await page.goto('./#/audio');
   const second = page.locator('.panel--recent [data-action="surah-play"]').nth(1);
   await expect(second).toHaveAttribute('data-surah', '3', { timeout: 20000 });
+  // The session this tap starts is torn down within a few hundred milliseconds
+  // because the audio CDN is aborted on purpose above, so asking what the stamp
+  // IS at one instant samples a window that can be missed. Record it from the
+  // moment of the tap and ask what it ever was.
+  await startStampHistory(page);
   await second.click();
   await markTap(page);
+  let history = [];
   try {
     await expect
       .poll(
-        async () =>
-          page.evaluate(async () => {
-            const { store } = await import('/js/core/state.js');
-            const sp = store.getState().surahPlayback || {};
-            return `${sp.surah}:${sp.ayah}`;
-          }),
-        { timeout: 10000 }
+        async () => {
+          history = await stampHistory(page);
+          return history.includes('3:9:true');
+        },
+        { timeout: 10000, intervals: [50, 100, 200] }
       )
-      .toBe('3:9');
+      .toBe(true);
+    // Not "something happened": the recorded history must contain this exact
+    // surah and ayah, which is the tap being accepted and the engine starting.
+    assert.ok(
+      history.includes('3:9:true'),
+      `the tap must start 3:9 with the session live; recorded history was ${JSON.stringify(history)}`
+    );
   } finally {
     // The probe speaks on both outcomes: a red names what the stamp was
     // waiting on, a green shows how much room the tap had.

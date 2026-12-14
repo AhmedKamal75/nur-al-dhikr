@@ -115,3 +115,45 @@ export async function markTap(page) {
     window.__c42TapAt = performance.now();
   });
 }
+
+/**
+ * Start recording the listening stamp, so a test can ask what the stamp ever
+ * was rather than what it happens to be at one instant.
+ *
+ * The session legitimately ends within a few hundred milliseconds of starting
+ * in this spec — the audio CDN is aborted on purpose, and the engine tears the
+ * session down when the source errors — so a snapshot poll can miss the window
+ * entirely. This samples every 40 ms and keeps every distinct value in order.
+ * Call it immediately before the tap.
+ */
+export async function startStampHistory(page, { everyMs = 40, keepMs = 4000 } = {}) {
+  await page.evaluate(
+    async ({ everyMs, keepMs }) => {
+      const { store } = await import('/js/core/state.js');
+      const history = [];
+      const read = () => {
+        const sp = store.getState().surahPlayback || {};
+        // surah:ayah:active — the stamp AND whether the session was live, so a
+        // test can assert both without two passes over the same window.
+        return `${sp.surah}:${sp.ayah}:${sp.active === true}`;
+      };
+      const push = () => {
+        const v = read();
+        if (history[history.length - 1] !== v) history.push(v);
+      };
+      push();
+      const timer = setInterval(push, everyMs);
+      setTimeout(() => clearInterval(timer), keepMs);
+      window.__c42History = history;
+      window.__c42HistoryRead = read;
+    },
+    { everyMs, keepMs }
+  );
+}
+
+/** The recorded stamp values, oldest first. Empty when nothing was recorded. */
+export async function stampHistory(page) {
+  return page.evaluate(() =>
+    Array.isArray(window.__c42History) ? window.__c42History.slice() : []
+  );
+}
