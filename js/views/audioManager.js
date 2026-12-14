@@ -13,7 +13,7 @@
 
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
-import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
+import { escapeHTML, highlightMatch, pickLocale, toEasternArabicNumerals } from '../core/utils.js';
 import { QURAN_RECITERS } from '../core/config/quran.js';
 import {
   queueSignature,
@@ -31,6 +31,7 @@ import {
   translationLabel,
 } from '../services/audioCatalog.js';
 import { isSurahMissing } from '../services/moshafAvailability.js';
+import { batchEligibility, downloadActionKey } from '../domain/audioBatch.js';
 import { formatBytes } from '../services/audioStore.js';
 import { skeletonReciterRows } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
@@ -204,6 +205,27 @@ export function renderAudio(state) {
       </div>`);
     }
 
+    // (C68) The bulk action names how many files the tap would actually queue,
+    // from the same eligibility the handler uses. When nothing is eligible it
+    // is not an action at all, and the two zero states say different things.
+    const batch = batchEligibility({
+      downloads: state.audioDownloads,
+      moshafId: selected.id,
+      isUnavailable: (n) => isSurahMissing(selected.id, n),
+    });
+    const batchCount = batch.eligible.length;
+    const batchKey = downloadActionKey(batchCount);
+    const batchLabel = batchKey
+      ? t(batchKey, lang, {
+          n: lang === 'ar' ? toEasternArabicNumerals(batchCount) : batchCount,
+        })
+      : '';
+    const batchStatus = batchCount
+      ? ''
+      : batch.allDownloaded
+        ? t('audio.allDone', lang)
+        : t('audio.noneAvailable', lang);
+
     grid = `
     <section class="panel panel--dl">
       <div class="panel__header">
@@ -217,9 +239,11 @@ export function renderAudio(state) {
             ? `<button type="button" class="btn btn--danger btn--sm" data-action="audio-batch-stop" data-moshaf="${escapeHTML(selected.id)}">
           ${icon('close', { size: 14 })} ${t('audio.batchStop', lang)}
         </button>`
-            : `<button type="button" class="btn btn--primary btn--sm" data-action="audio-download-all" data-moshaf="${escapeHTML(selected.id)}">
-          ${icon('download', { size: 14 })} ${doneCount >= 114 ? t('audio.downloadMissing', lang) : t('audio.downloadAll', lang)}
+            : batchCount
+              ? `<button type="button" class="btn btn--primary btn--sm" data-action="audio-download-all" data-moshaf="${escapeHTML(selected.id)}">
+          ${icon('download', { size: 14 })} ${escapeHTML(batchLabel)}
         </button>`
+              : `<p class="dl-status" role="status">${escapeHTML(batchStatus)}</p>`
         }
         <button type="button" class="btn btn--secondary btn--sm" data-action="audio-play-moshaf" data-moshaf="${escapeHTML(selected.id)}">
           ${icon('play', { size: 14 })} ${t('audio.playFirst', lang)}

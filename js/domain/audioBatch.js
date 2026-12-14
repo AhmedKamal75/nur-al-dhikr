@@ -42,3 +42,65 @@ export function remainingAfter(queue, finishedSurah) {
 export function hasResumableWork(pending) {
   return Array.isArray(pending) && pending.length > 0;
 }
+
+/** The full-surah batch covers every surah of the mushaf. */
+export const BATCH_SURAHS = 114;
+
+/**
+ * (C68) Who the full-surah batch would actually queue, from the same two
+ * facts the handler uses: no download record for this reciter, and no known
+ * reciter-specific 404. The view and the handler both call this, so the number
+ * on the button and the work the tap does cannot disagree.
+ *
+ * It is a snapshot of records and known 404s, not a disk inventory: a file
+ * whose record says downloaded but whose bytes were evicted still counts as
+ * recorded here, exactly as it does in the handler.
+ */
+export function batchEligibility({ downloads, moshafId, isUnavailable } = {}) {
+  const eligible = [];
+  let downloaded = 0;
+  let unavailable = 0;
+  for (let n = 1; n <= BATCH_SURAHS; n += 1) {
+    const recorded = Boolean(downloads && downloads[`${moshafId}:${n}`]);
+    if (recorded) {
+      downloaded += 1;
+      continue;
+    }
+    if (typeof isUnavailable === 'function' && isUnavailable(n)) {
+      unavailable += 1;
+      continue;
+    }
+    eligible.push(n);
+  }
+  return {
+    eligible,
+    downloaded,
+    unavailable,
+    // The two zero states are different facts: everything recorded, or nothing
+    // left that this reciter can serve. A view must never show one for the other.
+    allDownloaded: downloaded === BATCH_SURAHS,
+  };
+}
+
+/**
+ * (C68) Which of the four counted action labels a batch of `n` files takes.
+ * 1 and 2 are their own forms in both languages; Arabic then splits 3-10 from
+ * 11 and above, where the noun takes the singular after the counted number.
+ */
+export function downloadActionKey(n) {
+  const count = Number(n);
+  if (!Number.isFinite(count) || count <= 0) return null;
+  if (count === 1) return 'audio.downloadOne';
+  if (count === 2) return 'audio.downloadTwo';
+  if (count <= 10) return 'audio.downloadFew';
+  return 'audio.downloadMany';
+}
+
+/**
+ * (C68) The message an empty queue gets. The two ways of being empty are
+ * different facts and must never share a sentence: everything recorded is not
+ * the same news as nothing left to fetch from this reciter.
+ */
+export function emptyBatchKey(allDownloaded) {
+  return allDownloaded ? 'audio.allDone' : 'audio.noneAvailable';
+}

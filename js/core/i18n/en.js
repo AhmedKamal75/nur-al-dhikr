@@ -276,8 +276,13 @@ export const en = {
   'audio.catalogAll': 'Show all',
   'audio.selectedOutside': 'Selected reciter (outside shown results)',
   'audio.noResultsHint': 'Try a different spelling — or add your own reciter below.',
-  'audio.downloadAll': 'Download all (114)',
-  'audio.downloadMissing': 'Download missing',
+  // (C68) the bulk action names how many files it will queue, in the four
+  // counted forms the languages need; the two zero states live below.
+  'audio.downloadOne': 'Download 1 file',
+  'audio.downloadTwo': 'Download 2 files',
+  'audio.downloadFew': 'Download {n} files',
+  'audio.downloadMany': 'Download {n} files',
+  'audio.noneAvailable': 'No more files are available from this reciter.',
   'audio.playFirst': 'Play Al-Fatiha',
   'audio.deleteAll': 'Delete all',
   'audio.downloadFile': 'Download surah',

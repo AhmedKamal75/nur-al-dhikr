@@ -77,11 +77,13 @@ test('audio resume: reload mid-batch offers resume, resume finishes', async ({ p
   // The app's own counter is the final word.
   // The app's own counter is the final word — scoped to the SURAH download
   // panel. The page has two `.panel--dl` sections by design (surah files, then
-  // verse packs), so an unscoped `.chip__count` is ambiguous; the download
-  // panel is the one carrying the batch actions.
+  // verse packs), so an unscoped `.chip__count` is ambiguous. The panel is
+  // found by its play control rather than by the batch action: since C68 the
+  // batch action is replaced by a status once nothing is eligible, which is
+  // exactly the state this test arrives at.
   const dlPanel = page
     .locator('.panel--dl')
-    .filter({ has: page.locator('[data-action="audio-download-all"]') });
+    .filter({ has: page.locator('[data-action="audio-play-moshaf"]') });
   await expect(dlPanel.locator('.chip__count').first()).toHaveText(
     new RegExp(`${surahTotal}\\s*/\\s*${surahTotal}`),
     { timeout: 30000 }
