@@ -339,6 +339,10 @@ const APP_SHELL = [
   'assets/fonts/ScheherazadeNew-Bold.woff2',
   'assets/fonts/ScheherazadeNew-OFL.txt',
   'assets/fonts/OFL.txt',
+  // The one deliberate /data/ entry — see the NOTE below. Every audio tap and
+  // every mushaf open needs these two before it can render anything.
+  'data/quran-meta.json',
+  'data/mushaf-meta.json',
 ];
 // NOTE: assets/audio/adhan/adhan.mp3 (~2.4MB) is intentionally NOT precached —
 // it is cached cache-first on first play (isAdhanRequest below), so install
@@ -347,7 +351,32 @@ const APP_SHELL = [
 // served (and cached) by staleWhileRevalidate into DATA_CACHE at runtime,
 // so precached copies in SHELL_CACHE would be unreachable dead weight
 // (~3.5MB of install bandwidth). First open populates DATA_CACHE instead.
-
+//
+// The two entries above are the one deliberate exception, and they are in
+// SHELL rather than DATA on purpose. Every tap that starts a surah awaits
+// quran-meta and mushaf-meta before the playback engine can build a session
+// (startVerseSurah in js/app/handlers/quranAudio.js, then
+// surahPlayback.start(), which refuses a session without an ayahCount), so
+// on a cold cache those two files stand between a tap and any audio at all.
+// They are tiny — 3.6 KB and 19 KB gzipped, 23 KB together.
+//
+// They cannot live in DATA_CACHE: putWithEviction drops the oldest third of
+// that cache whenever a put hits quota, and DATA_CACHE is exactly where the
+// offline-essentials batch writes ~1,400 corpus files. A copy written at
+// install is the oldest thing in that cache, so the batch evicts precisely
+// the two files it was meant to guarantee — observed on CI as the mushaf
+// failing to open offline after the batch. SHELL_CACHE is never written by a
+// data batch, so the copy survives it; staleWhileRevalidate below falls back
+// to it on a DATA_CACHE miss and seeds DATA_CACHE as it serves. DATA_CACHE
+// still wins whenever it holds the bytes, so a stale shell copy can never
+// shadow a fresh one.
+//
+// Versioning: because these bytes now ship in the shell, a change to either
+// file changes APP_SHELL bytes, and the shell-bytes contract forbids that
+// without a version bump. That is the behaviour we want for a file every
+// audio and mushaf path needs: a corpus change reaches readers as a release,
+// not as a silent mid-session swap.
+//
 self.addEventListener('install', (event) => {
   // No skipWaiting() here, deliberately: on an UPDATE the new worker waits
   // until the person taps "Refresh" (app.js posts SKIP_WAITING below), so a
@@ -983,7 +1012,19 @@ async function cacheFirst(request) {
 
 async function staleWhileRevalidate(request, event) {
   const cache = await caches.open(DATA_CACHE);
-  const cached = await cache.match(request);
+  let cached = await cache.match(request);
+  if (!cached) {
+    // The shell holds the two metadata files the audio and mushaf paths
+    // cannot start without. A DATA_CACHE miss is normal after a big download
+    // batch evicted them, so serve the shell copy and seed DATA_CACHE with it
+    // — the network refresh below still runs and still wins when it lands.
+    const shell = await caches.open(SHELL_CACHE);
+    const fromShell = await shell.match(request);
+    if (fromShell) {
+      cached = fromShell;
+      cache.put(request, fromShell.clone()).catch(() => {});
+    }
+  }
   const networkFetch = fetch(request)
     .then((response) => {
       // Store the fresh copy WITHOUT delaying the response: the refresh

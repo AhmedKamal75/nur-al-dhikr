@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 365
+- js modules: 282 — data files: 30 — tests: 366
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8717,6 +8717,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/prayerLog.test.js` — tri-state five-prayer log (pure module) (pins: `../js/domain/prayerLog.js`)
 - `tests/prayerLogMonth.test.js` — C16 "Prayer log month view" (v5.17.184): 1. prayerMonthCells lays out a Sunday-first month off the dailyChecklist map, with loggedCount/dayComplete semantics; (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/prayerLog.js`, `../js/views/prayer.js`)
 - `tests/prayerTimeline.test.js` — full-day timeline strip math (v5.2.0). (pins: `../js/domain/prayerTimeline.js`)
+- `tests/precache-audio-meta.test.js` — the one /data/ entry, pinned. Every tap that starts a surah awaits quran-meta and mushaf-meta before the playback engine can build a session, and the mushaf cannot render without (pins: —)
 - `tests/product-cycle-85.test.js` — (no header comment) (pins: —)
 - `tests/product-cycle-86.test.js` — (no header comment) (pins: —)
 - `tests/product-cycle-87.test.js` — (no header comment) (pins: `../js/views/tajweedCourseView.js`, `../js/views/tajweedPracticeView.js`)
