@@ -118,10 +118,21 @@ test('the batch runs through the tolerant engine, never install-time addAll', ()
     false,
     'the service worker must not addAll the corpus'
   );
-  assert.equal(
-    /APP_SHELL[\s\S]{0,4000}data\/quran/.test(sw),
-    false,
-    'no corpus path inside the APP_SHELL literal'
+  // The check is on the APP_SHELL literal itself, not on the few thousand
+  // characters of source that follow it: the shell's own precache list is what
+  // an install waits on, and that list must never grow a corpus path.
+  const shellLiteral = /const APP_SHELL = \[([\s\S]*?)\n\];/.exec(sw)?.[1] || '';
+  assert.ok(shellLiteral.length > 0, 'the APP_SHELL literal must be findable');
+  // Two metadata files are the written exception: every audio tap and every
+  // mushaf open needs them before anything can render, and DATA_CACHE is where
+  // the batch below evicts the oldest entries. Everything else stays out of
+  // the install path, which is what this test guards. The exception's shape is
+  // pinned by tests/precache-audio-meta.test.js.
+  const dataEntries = [...shellLiteral.matchAll(/'(data\/[^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(
+    dataEntries,
+    ['data/quran-meta.json', 'data/mushaf-meta.json'],
+    'only the two metadata files may sit inside the APP_SHELL literal'
   );
   const jobs = read('js/app/offlineJobs.js');
   assert.ok(jobs.includes('runOfflineBatch'), 'reuses the counted batch engine');
