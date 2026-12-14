@@ -1,3 +1,7 @@
+# v5.17.275 - The seek slider says the time
+
+- The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.
+
 # v5.17.274 - Knowing where you are
 
 - The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.

@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.275",
+      "title": "The seek slider says the time",
+      "date": "2026-12-14",
+      "en": "The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.",
+      "ar": "يقرأ قارئ الشاشة الآن الوقت المنقضي عند استخدام شريط التمرير في المشغّل، مثل «1 دقيقة و30 ثانية». وإذا لم تُعرف مدة التسجيل بعد، فلا يعلن الشريط أي وقت."
+    },
+    {
       "version": "5.17.274",
       "title": "Knowing where you are",
       "date": "2026-12-13",
@@ -28,13 +35,6 @@
       "date": "2026-12-12",
       "en": "A section you open in the navigation stays open. Before, any redraw shut it, even switching language, because nothing remembered your choice. …",
       "ar": "يبقى القسم الذي تفتحه في قائمة التنقّل مفتوحًا. في السابق، كان القسم يُغلق كلما أعاد التطبيق عرض الواجهة، حتى عند تبديل اللغة. الآن يتذكّر التطبيق القسم الذي فتحته طوال الجلسة، سواء فتحته من الشريط الجانبي أو من القائمة التي تفتحها بزرّ التنقّل. وعند إعادة تحميل الصفحة، يفتح التطبيق القسم الذي تنتمي إليه الصفحة الحالية."
-    },
-    {
-      "version": "5.17.270",
-      "title": "A linked verse stays on screen",
-      "date": "2026-12-12",
-      "en": "A verse you open from a link stays on screen. On a slow device the reveal could spend its two corrections on its own scrolling animation and then stop watching, so the marked ayah could be left off screen; it now waits for the page to stop moving and for the layout to settle…",
-      "ar": "تبقى الآية التي تفتحها من رابط ظاهرة على الشاشة. على الأجهزة البطيئة، كان التطبيق أحيانًا يستنفد محاولتَي إعادة الآية إلى الشاشة بينما كانت الصفحة لا تزال تتحرك، فتظل الآية خارج الشاشة. الآن ينتظر حتى يتوقف التمرير وتستقر الصفحة قبل أن يحتسب أي محاولة لإعادتها."
     }
   ]
 }

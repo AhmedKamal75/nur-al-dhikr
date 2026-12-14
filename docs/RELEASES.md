@@ -14,6 +14,12 @@ shape how an entry has to be written:
 - There is no Arabic title field. The title is English and is shown in the
   English list only: an entry with an Arabic body shows no title in Arabic.
 
+## v5.17.275 - The seek slider says the time
+
+- The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.
+  Arabic: يقرأ قارئ الشاشة الآن الوقت المنقضي عند استخدام شريط التمرير في المشغّل، مثل «1 دقيقة و30 ثانية». وإذا لم تُعرف مدة التسجيل بعد، فلا يعلن الشريط أي وقت.
+  Date: 2026-12-14
+
 ## v5.17.274 - Knowing where you are
 
 - The Collection Focus button now says Read collection in Focus when it will start from the beginning and Continue collection when it will pick up your saved item, and the surah list marks the last surah you opened with a small Last opened chip.
