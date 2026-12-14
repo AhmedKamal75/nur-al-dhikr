@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.279 - The queue buttons say what they remove
+
+- In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.
+  Arabic: عند التنقّل بين الأزرار في قائمة التلاوة بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف القائمة كاملةً وزر إزالة نطاق واحد منها. يذكر الأول اسم القائمة، ويذكر الثاني اسم القائمة والنطاق وترتيبه فيها. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين.
+  Date: 2026-12-14
+
 ## v5.17.278 - Journal searches stay out of the address
 
 - Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.

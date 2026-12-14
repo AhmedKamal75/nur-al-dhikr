@@ -1,3 +1,7 @@
+# v5.17.279 - The queue buttons say what they remove
+
+- In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.
+
 # v5.17.278 - Journal searches stay out of the address
 
 - Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.
