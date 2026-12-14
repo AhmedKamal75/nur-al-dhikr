@@ -2350,6 +2350,9 @@ export const ar = {
   'playlist.noQueues': 'لا قوائم بعد — أنشئ واحدة ثم احفظ النطاقات فيها.',
   'playlist.deleted': 'حُذفت القائمة',
   'playlist.deleteConfirm': 'حذف هذه القائمة وكل نطاقاتها؟',
+  // (C71) انظر التعليق المقابل في en.js.
+  'playlist.deleteQueueAria': 'حذف قائمة التلاوة «{queue}»',
+  'playlist.removeRangeAria': 'إزالة النطاق رقم {position}: {range} من قائمة «{queue}»',
   'playlist.addedRange': 'حُفظ النطاق في القائمة',
   'playlist.saveRange': 'حفظ النطاق في قائمة',
   'playlist.saveRangeBtn': 'حفظ في القائمة',

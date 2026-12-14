@@ -2478,6 +2478,10 @@ export const en = {
   'playlist.noQueues': 'No queues yet — create one, then save ranges into it.',
   'playlist.deleted': 'Queue deleted',
   'playlist.deleteConfirm': 'Delete this queue and all its ranges?',
+  // (C71) the two removal controls say which thing they remove: the queue by
+  // its visible name, the range by its position and the reference the row shows.
+  'playlist.deleteQueueAria': 'Delete queue “{queue}”',
+  'playlist.removeRangeAria': 'Remove range {position}: {range} from “{queue}”',
   'playlist.addedRange': 'Range saved to queue',
   'playlist.saveRange': 'Save range to queue',
   'playlist.saveRangeBtn': 'Save to queue',

@@ -433,6 +433,25 @@ function renderQueuePanel(state, lang) {
     const range = it.to != null && it.to !== it.from ? `:${it.from}–${it.to}` : `:${it.from}`;
     return `${name} ${range}`;
   };
+  // (C71) Accessible names for the two removal controls, which both used to be
+  // announced as "Delete". The numeric position and the range reference are
+  // isolated as LTR runs, and a user-chosen queue name with FSI/PDI so a mixed
+  // direction name is not forced into one script. t() escapes every
+  // interpolated value, so the finished label is already attribute-safe:
+  // escaping it again would double-encode the queue name.
+  const LRI = '\u2066';
+  const FSI = '\u2068';
+  const PDI = '\u2069';
+  const isolateRef = (text) => `${LRI}${text}${PDI}`;
+  const isolateName = (text) => `${FSI}${text}${PDI}`;
+  const deleteQueueLabel = (name) =>
+    t('playlist.deleteQueueAria', lang, { queue: isolateName(String(name || '')) });
+  const removeRangeLabel = (position, range, name) =>
+    t('playlist.removeRangeAria', lang, {
+      position: isolateRef(String(position)),
+      range: isolateRef(String(range)),
+      queue: isolateName(String(name || '')),
+    });
   const rows = lists
     .map(
       (p) => `
@@ -446,28 +465,32 @@ function renderQueuePanel(state, lang) {
         <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-rename" data-id="${escapeHTML(p.id)}" aria-label="${t('playlist.renameTitle', lang)}" title="${t('playlist.renameTitle', lang)}">
           ${icon('edit', { size: 14 })}
         </button>
-        <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-delete" data-id="${escapeHTML(p.id)}" aria-label="${t('common.delete', lang)}">
+        <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-delete" data-id="${escapeHTML(p.id)}" aria-label="${deleteQueueLabel(p.name)}">
           ${icon('trash', { size: 14 })}
         </button>
       </div>
       ${
         p.items.length
           ? `<ol class="queue-row__items">${p.items
-              .map(
-                (it, i) => `
+              .map((it, i) => {
+                // One computation per row, used by both the visible
+                // reference and the accessible name, so the two can never
+                // disagree.
+                const label = itemLabel(it);
+                return `
             <li class="queue-row__item">
-              <span class="queue-row__item-label" dir="auto">${escapeHTML(itemLabel(it))}</span>
+              <span class="queue-row__item-label" dir="auto">${escapeHTML(label)}</span>
               <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-move-item" data-id="${escapeHTML(p.id)}" data-index="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="${t('settings.moveUp', lang)}" title="${t('settings.moveUp', lang)}">
                 ${icon('chevronUp', { size: 13 })}
               </button>
               <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-move-item" data-id="${escapeHTML(p.id)}" data-index="${i}" data-dir="1" ${i === p.items.length - 1 ? 'disabled' : ''} aria-label="${t('settings.moveDown', lang)}" title="${t('settings.moveDown', lang)}">
                 ${icon('chevronDown', { size: 13 })}
               </button>
-              <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-remove-item" data-id="${escapeHTML(p.id)}" data-index="${i}" aria-label="${t('common.delete', lang)}">
+              <button type="button" class="icon-btn icon-btn--sm" data-action="playlist-remove-item" data-id="${escapeHTML(p.id)}" data-index="${i}" aria-label="${removeRangeLabel(i + 1, label, p.name)}">
                 ${icon('close', { size: 13 })}
               </button>
-            </li>`
-              )
+            </li>`;
+              })
               .join('')}</ol>`
           : `<p class="empty-hint">${t('playlist.empty', lang)}</p>`
       }
