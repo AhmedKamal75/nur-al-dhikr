@@ -24,6 +24,7 @@ import { actions, store } from '../../core/state.js';
 import { formatCountdown } from '../../domain/ramadan.js';
 import { seekValueText } from '../../domain/spokenTime.js';
 import { cycleRepeatMode } from '../../domain/audioQueue.js';
+import { batchEligibility, emptyBatchKey } from '../../domain/audioBatch.js';
 import { buildConfirm, buildTextPrompt } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
 import { showToast } from '../../ui/toast.js';
@@ -247,18 +248,22 @@ export const clickHandlers = {
     const state = store.getState();
     const lang = state.settings.language;
     rt.batchCancelled = false;
-    const missing = [];
-    for (let n = 1; n <= 114; n += 1) {
-      if (!state.audioDownloads[`${ds.moshaf}:${n}`] && !isSurahMissing(ds.moshaf, n)) {
-        missing.push(n);
-      }
-    }
+    // (C68) Recomputed at tap time from the same rule the button was labelled
+    // with: the queue can empty between render and tap, and the two ways it can
+    // be empty are different facts. The number on the button is a snapshot, not
+    // a promise, so this is the authority for what actually queues.
+    const batch = batchEligibility({
+      downloads: state.audioDownloads,
+      moshafId: ds.moshaf,
+      isUnavailable: (n) => isSurahMissing(ds.moshaf, n),
+    });
+    const missing = batch.eligible;
     const skippedKnown = missingSurahs(ds.moshaf).filter(
       (n) => !state.audioDownloads[`${ds.moshaf}:${n}`]
     ).length;
     let skippedNew = 0;
     if (!missing.length) {
-      showToast(t('audio.allDone', lang));
+      showToast(t(emptyBatchKey(batch.allDownloaded), lang));
       return;
     }
     // (v4.2) the batch is now CANCELLABLE: the view re-renders with the
