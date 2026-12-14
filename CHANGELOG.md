@@ -1,3 +1,7 @@
+# v5.17.276 - The button counts what it will download
+
+- The reciter download button now says how many files it will actually queue, like Download 3 files, and when nothing is left it says whether everything is downloaded or whether this reciter has no more files to give.
+
 # v5.17.275 - The seek slider says the time
 
 - The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.

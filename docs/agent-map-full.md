@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 362
+- js modules: 282 — data files: 30 — tests: 363
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1230,7 +1230,7 @@ job: Nightstand content picks. The countdown itself stays live math in the view 
 
 job: (NF03-RESUME) pure batch-queue logic. No DOM, no store, no IDB: the persistence edge lives in services/audioStore.js (batchQueue object store) and the orchestration
 
-- exports: `reconcilePending` (function), `remainingAfter` (function), `hasResumableWork` (function)
+- exports: `reconcilePending` (function), `remainingAfter` (function), `hasResumableWork` (function), `BATCH_SURAHS` (const), `batchEligibility` (function), `downloadActionKey` (function), `emptyBatchKey` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2545,7 +2545,7 @@ job: Reciters & offline downloads: - searchable catalog of 312 mushafs (mp3quran
 - exports: `resumeBannerHTML` (function), `AUDIO_RECENT_MAX` (const), `renderAudio` (function)
 - emits: `audio-audition-toggle`, `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `playlist-create`, `playlist-delete`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `set-setting`, `surah-play` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadAll`, `audio.downloadFile`, `audio.downloadMissing`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce` (+39 more)
+- i18n: `audio.allDone`, `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadFile`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce`, `audio.noResultsHint` (+39 more)
 - routes: `VIEWS.QURAN`
 
 ### `js/views/ayahStudy.js`
@@ -3492,6 +3492,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `BACKUP_CONTENT_KEYS`: `js/views/backupSummary.js`
 - `BACKUP_ERRORS`: `js/services/backup.js`
 - `BACKUP_INVITE_MIN_ITEMS`: `js/domain/homeInvitations.js`
+- `BATCH_SURAHS`: `js/domain/audioBatch.js`
 - `BISMILLAH_AR`: `js/domain/tajweed.js`
 - `BISMILLAH_AYAH_REF`: `js/views/tafsirPanel.js`
 - `BISMILLAH_STYLES`: `js/core/config/sanitize.js`
@@ -3850,6 +3851,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `backupStale`: `js/services/backup.js`
 - `backupSummaryHTML`: `js/views/backupSummary.js`
 - `badgeCountFor`: `js/services/appBadge.js`
+- `batchEligibility`: `js/domain/audioBatch.js`
 - `bindGlobalEvents`: `js/app/events.js`
 - `blankCategory`: `js/core/schema.js`
 - `blankItem`: `js/core/schema.js`
@@ -4132,6 +4134,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dispatchSurahDoc`: `js/app/quranData.js`
 - `distanceToKaabaKm`: `js/domain/qibla.js`
 - `docCorpusCount`: `js/views/home.js`
+- `downloadActionKey`: `js/domain/audioBatch.js`
 - `downloadBackup`: `js/services/backup.js`
 - `downloadBlob`: `js/services/shareCard.js`
 - `downloadOne`: `js/app/audioEngine.js`
@@ -4169,6 +4172,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `effectiveAdhanVolume`: `js/services/prayerSound.js`
 - `effectiveRuleColor`: `js/domain/tajweed.js`
 - `elapsedSeconds`: `js/app/readingTimer.js`
+- `emptyBatchKey`: `js/domain/audioBatch.js`
 - `emptyStateHTML`: `js/ui/emptyState.js`
 - `en`: `js/core/i18n/en.js`
 - `endListenAllForListenTap`: `js/app/listenAll.js`
@@ -5478,6 +5482,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `based`: `js/app/autoFit.js`
 - `baseline`: `js/domain/tajweedRules.js`
 - `batch`: `js/app/offlineJobs.js`, `js/domain/audioBatch.js`, `js/domain/offline.js`
+- `batcheligibility`: `js/domain/audioBatch.js`
 - `batchqueue`: `js/domain/audioBatch.js`
 - `beautiful`: `js/services/shareCard.js`
 - `because`: `js/domain/sessionFlags.js`, `js/domain/tajweedSources.js`, `js/views/backupSummary.js`
@@ -6055,6 +6060,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `down`: `js/domain/qada.js`, `js/views/collection.js`
 - `download`: `js/core/state/slices/audio.js`, `js/domain/duaJournal.js`, `js/views/offline.js`
 - `downloadable`: `js/services/backup.js`
+- `downloadactionkey`: `js/domain/audioBatch.js`
 - `downloadbackup`: `js/services/backup.js`
 - `downloadblob`: `js/services/shareCard.js`
 - `downloadone`: `js/app/audioEngine.js`
@@ -6126,6 +6132,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `else`: `js/domain/onboarding.js`, `js/services/floatingCounter.js`
 - `elsewhere`: `js/domain/roots.js`
 - `empty`: `js/app/forms.js`, `js/ui/card.js`, `js/ui/emptyState.js`
+- `emptybatchkey`: `js/domain/audioBatch.js`
 - `emptystate`: `js/ui/missingData.js`
 - `emptystatehtml`: `js/ui/emptyState.js`
 - `emulates`: `js/domain/gestures.js`
@@ -8120,7 +8127,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surahpagecounts`: `js/domain/statistics.js`
 - `surahpagerange`: `js/domain/hifz.js`
 - `surahplayback`: `js/app/audioMirrors.js`, `js/app/surahPlaybackMirror.js`, `js/domain/audioQueue.js`
-- `surahs`: `js/domain/kids.js`, `js/services/moshafAvailability.js`, `js/views/kids.js`, `js/views/palette.js`, `js/views/quran.js`
+- `surahs`: `js/domain/audioBatch.js`, `js/domain/kids.js`, `js/services/moshafAvailability.js`, `js/views/kids.js`, `js/views/palette.js`, `js/views/quran.js`
 - `surahstartpage`: `js/services/mushaf.js`
 - `surahurl`: `js/services/audioCatalog.js`, `js/services/reciterAudition.js`
 - `surface`: `js/core/config/nav.js`, `js/core/fetch.js`, `js/core/state/reducer.js`, `js/core/state.js`, `js/domain/ayahClipboard.js`, `js/domain/gestures.js`, `js/ui/emptyState.js`, `js/views/mushafPageFind.js`, `js/views/studyContext.js`
@@ -8492,6 +8499,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/async-resource.test.js` — (no header comment) (pins: `../js/app/asyncResource.js`)
 - `tests/audio-batch-resume.test.js` — (no header comment) (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/domain/audioBatch.js`, `../js/views/audioManager.js`)
 - `tests/audio-deslopify.test.js` — (no header comment) (pins: —)
+- `tests/audio-download-count.test.js` — (C68) the bulk download names what it will queue, and the two ways of having nothing to queue say different things. The count is a snapshot of download records and known reciter 404s, shared (pins: `../js/domain/audioBatch.js`)
 - `tests/audio-mirrors-590.test.js` — (v5.9.0) ayah-audio mirror chain. One dead CDN file must not kill a recitation session: each ayah resolves to an ordered candidate list (128kbps primary → 64kbps (pins: `../js/core/config.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/audio-picker-timing-badge.test.js` — OPEN-ISSUES #13: voices without per-ayah timings must say so IN the picker, not only after selection. Both moshaf pickers (the in-player buildReciterPick and the Audio view's (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/audio-recovery-and-spacing.test.js` — two fixes that had no test (v5.17.24) A backlog consistency check asked every row marked "fixed" to name a real test, and two rows had none: the recitation Retry action and the widened (pins: `../js/ui/card.js`)
