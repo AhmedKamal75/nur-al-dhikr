@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.281",
+      "title": "Clearing a Favorites search",
+      "date": "2026-12-15",
+      "en": "When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.",
+      "ar": "إذا لم تجد نتائج عند البحث في المفضلة، يظهر الآن خيار «مسح البحث» لتعود إلى القائمة الكاملة دون حذف أي عنصر من مفضّلتك."
+    },
+    {
       "version": "5.17.280",
       "title": "A restore that cannot open the backup says so",
       "date": "2026-12-15",
@@ -28,13 +35,6 @@
       "date": "2026-12-14",
       "en": "In Mushaf bookmarks, the folder button and each bookmark button now say what they remove, naming the folder or the surah and verse, where before both were announced only as Delete.",
       "ar": "عند التنقّل بين الأزرار في علامات المصحف بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف المجلد وزر إزالة العلامة. يذكر الأول اسم المجلد، ويذكر الثاني السورة والآية. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
-    },
-    {
-      "version": "5.17.276",
-      "title": "The button counts what it will download",
-      "date": "2026-12-14",
-      "en": "The reciter download button now says how many files it will actually queue, like Download 3 files, and when nothing is left it says whether everything is downloaded or whether this reciter has no more files to give.",
-      "ar": "صار زر تحميل تسجيلات القارئ يبيّن عدد الملفات التي سيضيفها إلى قائمة التحميل، مثل «تحميل ٣ ملفات». وإذا لم يبقَ شيء للتحميل، يوضّح التطبيق السبب: «كل شيء محمّل بالفعل» أو «لا توجد ملفات أخرى متاحة من هذا القارئ»."
     }
   ]
 }

@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.281 - Clearing a Favorites search
+
+- When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.
+  Arabic: إذا لم تجد نتائج عند البحث في المفضلة، يظهر الآن خيار «مسح البحث» لتعود إلى القائمة الكاملة دون حذف أي عنصر من مفضّلتك.
+  Date: 2026-12-15
+
 ## v5.17.280 - A restore that cannot open the backup says so
 
 - Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.
