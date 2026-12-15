@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.282",
+      "title": "Clearing downloads updates the Offline screen",
+      "date": "2026-12-16",
+      "en": "After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.",
+      "ar": "بعد اختيار «مسح بيانات الدراسة المحمّلة»، تتحقّق «المكتبة دون اتصال» مما بقي على هذا الجهاز بدلًا من عرض الحالة السابقة، وتخبرك إن تعذّر التحقّق."
+    },
+    {
       "version": "5.17.281",
       "title": "Clearing a Favorites search",
       "date": "2026-12-15",
@@ -28,13 +35,6 @@
       "date": "2026-12-14",
       "en": "Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.",
       "ar": "عندما تبحث في يومياتك، لا يضيف التطبيق ما تكتبه إلى عنوان الصفحة، فلا تنتقل كلمات بحثك مع الرابط إذا نسخته. وإذا فتحت رابطًا قديمًا يتضمّن كلمات بحث، تظهر اليوميات كالمعتاد من دون تصفية النتائج."
-    },
-    {
-      "version": "5.17.277",
-      "title": "The delete buttons say what they delete",
-      "date": "2026-12-14",
-      "en": "In Mushaf bookmarks, the folder button and each bookmark button now say what they remove, naming the folder or the surah and verse, where before both were announced only as Delete.",
-      "ar": "عند التنقّل بين الأزرار في علامات المصحف بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف المجلد وزر إزالة العلامة. يذكر الأول اسم المجلد، ويذكر الثاني السورة والآية. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
     }
   ]
 }

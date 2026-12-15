@@ -1,3 +1,7 @@
+# v5.17.282 - Clearing downloads updates the Offline screen
+
+- After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.
+
 # v5.17.281 - Clearing a Favorites search
 
 - When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.
