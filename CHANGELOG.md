@@ -1,3 +1,7 @@
+# v5.17.281 - Clearing a Favorites search
+
+- When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.
+
 # v5.17.280 - A restore that cannot open the backup says so
 
 - Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.
