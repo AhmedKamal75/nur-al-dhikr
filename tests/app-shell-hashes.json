@@ -247,7 +247,7 @@
     "js/ui/viewSheet.js": "3b661fe3254122f5a947355b143e23d4034284f09b8021df2d210eb0bce12806",
     "js/views/about.js": "72527c802a0d0e6a3d37e8450929dd8c6c13bcfa3a096f31d0fdfc7e3aedcfaf",
     "js/views/ambient.js": "e045e06e7197e55acb75481d6f300611977b7c58ec90b8ac4208ed22048b0666",
-    "js/views/audioManager.js": "26d2ee72635489c64ca920728ecb4091dda817f47b8ea490eed0aaa0a9a4bf44",
+    "js/views/audioManager.js": "1feec283283f345c6333b36a243c13557a0925c00ca9e53af2d836180e9aa6dc",
     "js/views/ayahStudy.js": "32ca14378838ea54d31ee58ffab100b5d2d5797658ae650cd6d65f5f18ecb291",
     "js/views/backupSummary.js": "4937c9f50a1eb503c403ab5532d5b400ac4f1873edeb10529e89e9e1f761e96a",
     "js/views/calendar.js": "5805b32692798de756c2fdc02048656f64df4188b5a593d0482011b6b2a49989",
