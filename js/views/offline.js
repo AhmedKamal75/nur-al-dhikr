@@ -24,7 +24,7 @@ function fmtDate(at, lang) {
   }
 }
 
-function groupStatusHTML(status, group, lang, probe) {
+function groupStatusHTML(status, group, lang, probe, unknown = false) {
   // (CR-99) What the caches say beats what the last job said. A measured row
   // leads with the gap and never shows a date beside one; a measured complete
   // row keeps the date it already had. No probe result means the stored row
@@ -37,6 +37,11 @@ function groupStatusHTML(status, group, lang, probe) {
       return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${done?.at ? ` · ${escapeHTML(fmtDate(done.at, lang))}` : ''}</span>`;
     }
     return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing, total: measured.total }))}</span>`;
+  }
+  // (C75) A check that could not run says so, rather than falling through to
+  // the stored row or to "Not downloaded": both of those are confident claims.
+  if (unknown && !measured) {
+    return `<span class="offline-row__status offline-row__status--unknown">${escapeHTML(t('offline.checkUnknown', lang))}</span>`;
   }
   const st = status?.[group.id];
   if (st && st.total > 0 && st.done >= st.total) {
@@ -103,7 +108,7 @@ export function renderOffline(state) {
         <span class="offline-row__sub" dir="ltr">~${mb} MB</span>
       </span>
       <div class="offline-row__actions">
-        ${groupStatusHTML(status, g, lang, probe)}
+        ${groupStatusHTML(status, g, lang, probe, state.offlineProbeUnknown === true)}
         <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon(needsRepair ? 'refresh' : 'download', { size: 14 })} ${escapeHTML(t(needsRepair ? 'offline.repair' : 'offline.downloadGroup', lang))}</button>
       </div>
     </div>`;

@@ -282,6 +282,10 @@ export function initialState() {
     offlineJobs: { running: false, group: null, done: 0, total: 0, failed: 0, quota: null },
     // (CR-99) measured cache contents for the Offline rows; never persisted.
     offlineProbe: null,
+    // (C75) true only when a check actually failed after a cache clear, so the
+    // row says it could not check instead of claiming either state. Never set
+    // on a normal load, so nothing flashes on a healthy screen.
+    offlineProbeUnknown: false,
     // (C59) which hadith books' own files the data caches hold, bookId ->
     // present. Never persisted: a presence answer must not outlive its cache.
     hadithOfflineBooks: null,

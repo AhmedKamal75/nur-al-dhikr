@@ -41,6 +41,10 @@ export const rt = {
   // (C59) one cache read per entry to the Ahadeeth view, for the offline
   // badges; reset whenever the view is not the active one.
   hadithOfflineProbeStarted: false,
+  // (C75) bumped by a cache clear: a probe that started before the bump is
+  // discarded when it lands, so an older measurement cannot write itself back
+  // over the post-clear answer.
+  offlineProbeEpoch: 0,
   hadithSearchFlight: null,
   lastHadithSearchDocs: '',
   hadithBookViewLastId: null,

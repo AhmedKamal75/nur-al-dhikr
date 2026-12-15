@@ -18,7 +18,7 @@ import {
   ensureOfflineQuota,
 } from '../offlineJobs.js';
 import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineStatus } from '../../domain/offline.js';
-import { refreshHadithOfflineProbe } from '../offlineProbe.js';
+import { refreshHadithOfflineProbe, clearConfirmedByProbe } from '../offlineProbe.js';
 import { formatBytes, pickLocale } from '../../core/utils.js';
 import { buildConfirm } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
@@ -133,8 +133,16 @@ export const clickHandlers = {
   // text corpora only — audio and settings survive.
   'offline-clear-study': async () => {
     const lang = store.getState().settings.language;
-    await clearStudyData();
-    showToast(t('offline.clearStudyDone', lang));
+    const { fresh } = await clearStudyData();
+    // (C75) The sentence may only claim the files are gone when the fresh
+    // check actually found nothing present. A check that could not run, or
+    // that still sees files, says so instead of claiming a clean device.
+    showToast(
+      t(
+        clearConfirmedByProbe(fresh) ? 'offline.clearStudyDone' : 'offline.clearStudyUnconfirmed',
+        lang
+      )
+    );
   },
 
   // Request persistent storage when the browser exposes the Storage API.
