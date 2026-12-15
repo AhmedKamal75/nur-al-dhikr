@@ -77,13 +77,24 @@ export function renderFavorites(state) {
   const allEntries = state.favorites.map((id) => state.library.itemIndex[id]).filter(Boolean);
   const entries = sortFavorites(filterEntries(allEntries, q), sort, lang, state.statistics);
 
+  // (CR-104) One checked sort choice, not three tabs: the choice reorders one
+  // list and there is no panel to switch to, so a radio group named by the same
+  // "Sort by" string is what a screen reader should hear. Native radios keep
+  // the keyboard flow the tab buttons had — arrows move and select, RTL-aware,
+  // Space selects — and the group is a single Tab stop instead of three. The
+  // input is visually hidden and the label is the segment; the input carries no
+  // data-action, so the delegated click path cannot fire a second navigation
+  // alongside the change handler.
   const sortControl =
     allEntries.length > 1
       ? `
-    <div class="segmented" role="tablist" aria-label="${t('favorites.sortBy', lang)}">
+    <div class="segmented" role="radiogroup" aria-label="${t('favorites.sortBy', lang)}">
       ${FAVORITE_SORTS.map(
         (s) => `
-      <button type="button" role="tab" aria-selected="${sort === s}" class="segmented__btn${sort === s ? ' segmented__btn--active' : ''}" data-action="favorites-sort" data-sort="${s}" data-q="${escapeHTML(q)}">${t(SORT_LABELS[s], lang)}</button>`
+      <span class="segmented__option">
+        <input type="radio" class="segmented__radio" name="favorites-sort" id="favorites-sort-${s}" value="${s}" data-sort="${s}" data-q="${escapeHTML(q)}"${sort === s ? ' checked' : ''} />
+        <label class="segmented__btn${sort === s ? ' segmented__btn--active' : ''}" for="favorites-sort-${s}">${t(SORT_LABELS[s], lang)}</label>
+      </span>`
       ).join('')}
     </div>`
       : '';

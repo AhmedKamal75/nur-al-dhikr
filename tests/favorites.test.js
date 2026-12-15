@@ -182,7 +182,30 @@ describe('favorites view: sort, move, clear', () => {
       assert.ok(html.includes(`data-sort="${s}"`), `sort option: ${s}`);
     }
     assert.ok(html.includes('data-q="dua"'), 'filter survives sort switches');
-    assert.ok(html.includes('aria-selected="true"'), 'selection marked');
+  });
+
+  // (CR-104) The choice reorders one list and has no panel to switch to, so it
+  // is one checked radio in a group, not three tabs with aria-selected.
+  test('the sort control is one checked choice, not three tabs', () => {
+    const html = renderFavorites(viewState({ activeParams: { sort: 'alpha' } }));
+    assert.ok(html.includes('role="radiogroup"'), 'group is a radiogroup');
+    assert.ok(html.includes('aria-label="Sort by"'), 'group is named by the existing string');
+    assert.ok(!html.includes('role="tablist"'), 'no tablist remains in the sort control');
+    assert.ok(!html.includes('aria-selected'), 'no tab selection state remains');
+    assert.equal((html.match(/name="favorites-sort"/g) || []).length, 3, 'three radios');
+    // Exactly one is checked, and it is the resolved sort.
+    const checked = [...html.matchAll(/<input[^>]*name="favorites-sort"[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((tag) => / checked(\s|\/|>)/.test(tag));
+    assert.equal(checked.length, 1, 'exactly one radio is checked');
+    assert.ok(checked[0].includes('value="alpha"'), 'the resolved sort is the checked one');
+    // Stable ids are what the renderer's focus salvage pins.
+    for (const s of ['recent', 'alpha', 'read']) {
+      assert.ok(html.includes(`id="favorites-sort-${s}"`), `stable id for ${s}`);
+      assert.ok(html.includes(`for="favorites-sort-${s}"`), `label targets ${s}`);
+    }
+    // The visible segment keeps the existing active class so every state rule applies.
+    assert.equal((html.match(/segmented__btn--active/g) || []).length, 1, 'one active segment');
   });
 
   test('unknown sort falls back to recent order', () => {

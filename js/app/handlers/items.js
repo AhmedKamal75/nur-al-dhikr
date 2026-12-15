@@ -209,6 +209,20 @@ export async function shareAyahCard(surahNum, ayahNum) {
   return true;
 }
 
+/**
+ * (CR-104) One place for the Favorites sort navigation, shared by the radio
+ * group's change handler and the legacy click action: replace-navigate with
+ * only the sort kept (plus the filter), so the chosen order survives, the
+ * filter is preserved and no Back step is added.
+ */
+function applyFavoritesSort(ds) {
+  const sort = FAVORITE_SORTS.includes(ds.sort) ? ds.sort : null;
+  replaceGo(VIEWS.FAVORITES, {
+    ...(sort && sort !== 'recent' ? { sort } : {}),
+    ...(ds.q ? { q: ds.q } : {}),
+  });
+}
+
 export const clickHandlers = {
   'mood-select-start': () => store.dispatch({ type: 'MOOD_SELECT_START' }),
   'mood-select-cancel': () => store.dispatch({ type: 'MOOD_SELECT_CLEAR' }),
@@ -978,13 +992,7 @@ export const clickHandlers = {
   // (v5.2.51) favorites bulk management: sort (replaceGo, no history
   // spam), move-to-collection (single destination + unfavorite), and a
   // confirmed unfavorite-all.
-  'favorites-sort': (ds) => {
-    const sort = FAVORITE_SORTS.includes(ds.sort) ? ds.sort : null;
-    replaceGo(VIEWS.FAVORITES, {
-      ...(sort && sort !== 'recent' ? { sort } : {}),
-      ...(ds.q ? { q: ds.q } : {}),
-    });
-  },
+  'favorites-sort': (ds) => applyFavoritesSort(ds),
 
   // (C73) Clear a favorites filter that found nothing. Cancel the pending
   // debounce FIRST, so an older query cannot reapply the filter after the
@@ -1233,6 +1241,17 @@ export const clickHandlers = {
 
 /** change registry (Blueprint D): { sel, run(ds, el, e) }. */
 export const changeHandlers = [
+  // (CR-104) The Favorites sort is a native radio group now. Arrows and Space
+  // fire `change` rather than a delegated click in every engine, so the sort
+  // is dispatched from here; the URL update is the same action the tab buttons
+  // used, so the filter survives and no Back step is added.
+  {
+    sel: 'input[name="favorites-sort"]',
+    run: (ds, el) => {
+      if (!el.checked) return;
+      applyFavoritesSort(ds);
+    },
+  },
   {
     sel: '[data-action="mood-select-toggle"]',
     run: (ds) => store.dispatch({ type: 'MOOD_SELECT_TOGGLE', id: ds.id }),
