@@ -2278,6 +2278,10 @@ export const en = {
   'backup.futureVersion':
     'This backup is from a newer version of Nūr al-Dhikr — update the app to import it.',
   'backup.noData': 'That file does not look like a Nūr al-Dhikr backup.',
+  // (C72) the auto-backup read failed: missing and unreadable are one state
+  // here, so the message never claims the backup was deleted.
+  'backup.autoUnreadable':
+    "Couldn't open the backup on this device. If you saved a backup file, use Import Backup in Settings.",
   'backup.emptyFile': 'That file does not contain any recognizable app data.',
   'storage.persistFailed':
     'Could not save your data — storage is full or unavailable. Changes this session may be lost.',
