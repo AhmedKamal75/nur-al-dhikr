@@ -76,10 +76,20 @@ export const debounceTajweedCourseSearchNavigate = makeSearchDebounce(
   'tajweed-course-search-input'
 );
 
+/**
+ * (C73) Cancel a pending favorites search. Clearing the filter must not race a
+ * query that is still in the debounce, or the older input reapplies the filter
+ * a few hundred milliseconds after the reader cleared it.
+ */
+export const cancelFavoritesSearchDebounce = () => {
+  clearTimeout(rt.favoritesSearchTimer);
+  rt.favoritesSearchTimer = null;
+};
+
 /** Favorites filter: like the journal one, the sort order must survive
  *  typing (the generic helper would drop it back to the default). */
 export const debounceFavoritesSearchNavigate = (value) => {
-  clearTimeout(rt.favoritesSearchTimer);
+  cancelFavoritesSearchDebounce();
   rt.favoritesSearchTimer = setTimeout(() => {
     const sort = store.getState().activeParams.sort;
     replaceGo(VIEWS.FAVORITES, {

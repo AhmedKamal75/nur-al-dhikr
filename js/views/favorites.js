@@ -131,8 +131,14 @@ export function renderFavorites(state) {
         )
         .join('')}
     </div>`
-        : q
-          ? `<p class="empty-hint">${t('search.noResults', lang)}</p>`
+        : q && allEntries.length
+          ? // (C73) a filter that found nothing on a populated list: keep the
+            // no-results line, and offer the same Clear search My Notes uses.
+            // A genuinely empty list falls through to the empty card below,
+            // even when the address still carries an old filter — telling a
+            // reader with nothing saved to clear a search would be a lie.
+            `<p class="empty-hint">${t('search.noResults', lang)}</p>
+        <div class="my-notes__clear"><button type="button" class="btn btn--secondary btn--sm" data-action="favorites-search-clear">${escapeHTML(t('notes.clearSearch', lang))}</button></div>`
           : emptyStateHTML({
               iconName: 'heart',
               title: t('favorites.empty', lang),

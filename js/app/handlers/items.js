@@ -20,6 +20,7 @@ import {
   scrollToHadithListTop,
 } from '../hadithData.js';
 import { getItemEntry, itemClipboardText, findCategoryEntry } from '../shared.js';
+import { cancelFavoritesSearchDebounce } from '../inputs.js';
 import { ayahClipboardText, readerShowsTranslation } from '../../domain/ayahClipboard.js';
 import { normalizeHifzGrade } from '../../domain/hifz.js';
 import { claimSpeaker } from '../audioEngine.js';
@@ -982,6 +983,23 @@ export const clickHandlers = {
     replaceGo(VIEWS.FAVORITES, {
       ...(sort && sort !== 'recent' ? { sort } : {}),
       ...(ds.q ? { q: ds.q } : {}),
+    });
+  },
+
+  // (C73) Clear a favorites filter that found nothing. Cancel the pending
+  // debounce FIRST, so an older query cannot reapply the filter after the
+  // reader cleared it; then replace-navigate with only the sort kept, so the
+  // chosen order survives, no Back step is added, and focus returns to the
+  // search field.
+  'favorites-search-clear': () => {
+    cancelFavoritesSearchDebounce();
+    const sort = store.getState().activeParams?.sort;
+    replaceGo(VIEWS.FAVORITES, {
+      ...(FAVORITE_SORTS.includes(sort) && sort !== 'recent' ? { sort } : {}),
+    });
+    requestAnimationFrame(() => {
+      const input = document.getElementById('favorites-search-input');
+      if (input) input.focus();
     });
   },
 
