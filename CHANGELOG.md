@@ -1,3 +1,7 @@
+# v5.17.280 - A restore that cannot open the backup says so
+
+- Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.
+
 # v5.17.279 - The queue buttons say what they remove
 
 - In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.

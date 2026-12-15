@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.280",
+      "title": "A restore that cannot open the backup says so",
+      "date": "2026-12-15",
+      "en": "Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.",
+      "ar": "في السابق، إذا تعذّر فتح النسخة الاحتياطية على هذا الجهاز، لم يظهر شيء عند الضغط على زر الاستعادة. الآن يخبرك التطبيق بأنه لم يتمكّن من فتحها، وإذا كان لديك ملف نسخة احتياطية، يرشدك إلى خيار «استيراد نسخة احتياطية» في الإعدادات."
+    },
+    {
       "version": "5.17.279",
       "title": "The queue buttons say what they remove",
       "date": "2026-12-14",
@@ -28,13 +35,6 @@
       "date": "2026-12-14",
       "en": "The reciter download button now says how many files it will actually queue, like Download 3 files, and when nothing is left it says whether everything is downloaded or whether this reciter has no more files to give.",
       "ar": "صار زر تحميل تسجيلات القارئ يبيّن عدد الملفات التي سيضيفها إلى قائمة التحميل، مثل «تحميل ٣ ملفات». وإذا لم يبقَ شيء للتحميل، يوضّح التطبيق السبب: «كل شيء محمّل بالفعل» أو «لا توجد ملفات أخرى متاحة من هذا القارئ»."
-    },
-    {
-      "version": "5.17.275",
-      "title": "The seek slider says the time",
-      "date": "2026-12-14",
-      "en": "The player's seek slider now says the elapsed time in words, like 1 minute 30 seconds, and says nothing at all when the length of the recording isn't known yet.",
-      "ar": "يقرأ قارئ الشاشة الآن الوقت المنقضي عند استخدام شريط التمرير في المشغّل، مثل «1 دقيقة و30 ثانية». وإذا لم تُعرف مدة التسجيل بعد، فلا يعلن الشريط أي وقت."
     }
   ]
 }

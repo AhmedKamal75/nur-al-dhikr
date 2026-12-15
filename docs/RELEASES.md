@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.280 - A restore that cannot open the backup says so
+
+- Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.
+  Arabic: في السابق، إذا تعذّر فتح النسخة الاحتياطية على هذا الجهاز، لم يظهر شيء عند الضغط على زر الاستعادة. الآن يخبرك التطبيق بأنه لم يتمكّن من فتحها، وإذا كان لديك ملف نسخة احتياطية، يرشدك إلى خيار «استيراد نسخة احتياطية» في الإعدادات.
+  Date: 2026-12-15
+
 ## v5.17.279 - The queue buttons say what they remove
 
 - In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.
