@@ -64,14 +64,19 @@ test('a query still waiting in the debounce cannot reapply the filter', async ({
   await page.goto('./#/favorites?q=zzzznothing&sort=alpha');
   const clear = page.locator('[data-action="favorites-search-clear"]');
   await expect(clear).toBeVisible({ timeout: 20000 });
-  const input = page.locator('#favorites-search-input');
 
-  // Type a newer query: this starts the 180 ms debounce. The clear below is
-  // dispatched rather than clicked on purpose - the subject here is what the
-  // handler does to a pending timer, and pointer hit-testing is covered by the
-  // click tests above. It is still the app's real delegated click handler.
-  await input.fill('eve');
-  await clear.dispatchEvent('click');
+  // Type the newer query and press Clear in the SAME task, so the 180 ms
+  // debounce is certainly still pending when the handler runs. Two separate
+  // Playwright calls race that timer: 'eve' matches "Ever-Living" in Ayat
+  // al-Kursi, so if the debounce fires first the render legitimately replaces
+  // the Clear button with the matching row and the second call has nothing to
+  // act on. Both events dispatched here are the app's real listeners.
+  await page.evaluate(() => {
+    const input = document.getElementById('favorites-search-input');
+    input.value = 'eve';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('[data-action="favorites-search-clear"]').click();
+  });
   // Wait past the debounce window: the cleared filter must stay cleared.
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => location.hash)).not.toContain('q=');
