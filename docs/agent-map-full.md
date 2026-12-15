@@ -178,7 +178,7 @@ job: the Ahadeeth library data layer: index warm-up, per-book lazy loading with 
 
 job: data-bind routing for debounced search navigation, Zakat live inputs with caret salvage, and font-scale sliders.
 
-- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `cancelJournalSearchDebounce` (function), `debounceJournalQuery` (function), `debounceNotesQuery` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
+- exports: `playFlipSound` (function), `debounceSearchNavigate` (const), `debounceRootsSearchNavigate` (const), `debounceQuranSearchNavigate` (const), `debounceTajweedCourseSearchNavigate` (const), `cancelFavoritesSearchDebounce` (function), `debounceFavoritesSearchNavigate` (function), `debounceSettingsSearchNavigate` (const), `debounceCollectionSearchNavigate` (function), `cancelJournalSearchDebounce` (function), `debounceJournalQuery` (function), `debounceNotesQuery` (function), `debounceHadithQuery` (function), `debounceHadithGridQuery` (function), `clampSliderNum` (function), `refocusZakatInput` (function), `handleZakatInput` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -534,7 +534,7 @@ job: (no header comment)
 
 - exports: `triggerRipple` (function), `shareAyahCard` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `collection-picker-toggle`, `counter-tap`, `hadith-note-delete`, `modal-close`, `mood-select-toggle`
-- handles: `ambient-mode`, `ayah-copy-link`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `tasbih-wake-toggle`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
+- handles: `ambient-mode`, `ayah-copy-link`, `ayah-share`, `byheart-exit`, `byheart-reveal`, `byheart-review`, `byheart-start`, `clear-search-history`, `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `confirm-delete-collection`, `confirm-unfavorite-all`, `copy-ayah`, `copy-item`, `counter-reset-confirm`, `counter-tap`, `create-collection`, `create-collection-inline`, `create-collection-inline-move`, `create-collection-suggested`, `delete-collection`, `favorites-search-clear`, `favorites-sort`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-index-all`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-delete`, `hadith-note-open`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-share`, `hadith-speak`, `kids-quiz-answer`, `kids-quiz-exit`, `kids-quiz-start`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `move-to-collection`, `open-card-menu`, `open-collection-picker`, `open-focus`, `open-move-picker`, `play-dhikr-audio`, `rename-collection`, `run-search`, `search-page`, `session-start`, `share-collection`, `share-item`, `tasbih-wake-toggle`, `toggle-favorite`, `toggle-speech`, `unfavorite-all`, `collection-picker-toggle` (change/input), `mood-select-toggle` (change/input)
 - i18n: `card.copied`, `card.copyFailed`, `collections.itemCount`, `collections.namePrompt`, `collections.shareEmpty`, `common.delete`, `common.error`, `common.retry`, `common.save`, `dhikrAudio.failed`, `editor.cancel`, `editor.deleteConfirm`, `favorites.clearConfirm`, `hadith.note`, `hadith.noteDeleted`, `hadith.notePh`, `hadith.noteTitle`, `hadith.speechUnsupported`, `kids.quizWin`, `moods.selectedCount` (+3 more)
 - routes: `#/hadith`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.SEARCH`
 
@@ -2643,9 +2643,9 @@ job: The content editor: browse/create/edit/delete custom libraries, categories,
 job: The flat favorites list, sortable (recent / alpha / most-read) with per-row move-to-collection and a confirmed unfavorite-all. Sort rides on ?sort= (replaceGo — no history spam, deep-linkable, unkn…
 
 - exports: `FAVORITE_SORTS` (const), `favoriteSortFor` (function), `sortFavorites` (function), `renderFavorites` (function)
-- emits: `favorites-sort`, `navigate`, `open-move-picker`, `unfavorite-all`
+- emits: `favorites-search-clear`, `favorites-sort`, `navigate`, `open-move-picker`, `unfavorite-all`
 - handles: —
-- i18n: `favorites.empty`, `favorites.emptyAction`, `favorites.emptyHint`, `favorites.moveTo`, `favorites.searchPh`, `favorites.sortBy`, `favorites.unfavoriteAll`, `nav.favorites`, `search.noResults`
+- i18n: `favorites.empty`, `favorites.emptyAction`, `favorites.emptyHint`, `favorites.moveTo`, `favorites.searchPh`, `favorites.sortBy`, `favorites.unfavoriteAll`, `nav.favorites`, `notes.clearSearch`, `search.noResults`
 - routes: `VIEWS.LIBRARY`
 
 ### `js/views/focus.js`
@@ -3155,6 +3155,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fasting-cycle-remind-time`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
 - `fasting-toggle-category`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
 - `fasting-toggle-remind`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
+- `favorites-search-clear`: emitted by `js/views/favorites.js`; handled in `js/app/handlers/items.js`
 - `favorites-sort`: emitted by `js/views/favorites.js`; handled in `js/app/handlers/items.js`
 - `focus-adjacent`: emitted by `js/views/focus.js`; handled in `js/app/handlers/items.js`
 - `focus-exit`: emitted by `js/views/focus.js`; handled in `js/app/handlers/items.js`
@@ -3953,6 +3954,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `calculateTimes`: `js/domain/prayer.js`
 - `canRemoveBook`: `js/app/handlers/offline.js`
 - `cancelBulkResources`: `js/app/bulkResources.js`
+- `cancelFavoritesSearchDebounce`: `js/app/inputs.js`
 - `cancelJournalSearchDebounce`: `js/app/inputs.js`
 - `canonicalWordTokens`: `js/domain/tajweed.js`
 - `cardFilename`: `js/services/shareCard.js`
@@ -5651,6 +5653,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `calls`: `js/domain/prayer.js`, `js/services/tasbih.js`
 - `calm`: `js/views/kids.js`, `js/views/mushafReader.js`, `js/views/settings.js`
 - `cancelbulkresources`: `js/app/bulkResources.js`
+- `cancelfavoritessearchdebounce`: `js/app/inputs.js`
 - `canceljournalsearchdebounce`: `js/app/inputs.js`
 - `canonical`: `js/domain/tajweedSites.js`
 - `canonicalwordtokens`: `js/domain/tajweed.js`
