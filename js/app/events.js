@@ -584,6 +584,19 @@ export function bindGlobalEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
+    // (CR-104) The Favorites sort is a native radio group. A browser activates
+    // a radio with Space and with arrows, but not with Enter, and Enter did
+    // work on the tab buttons this replaced — so keep it, scoped to this one
+    // group and with no other keyboard behaviour touched.
+    if (
+      e.key === 'Enter' &&
+      e.target instanceof Element &&
+      e.target.matches('input[name="favorites-sort"]')
+    ) {
+      e.preventDefault();
+      dispatchHandler('favorites-sort', e.target.dataset, e, e.target);
+      return;
+    }
     // FIX (review A4/B5): elements exposed as role="button" (Mushaf ayahs)
     // must actually behave like buttons — Enter/Space activates them through
     // the same delegated path a click takes. Real <button>/<a> elements fire

@@ -2643,7 +2643,7 @@ job: The content editor: browse/create/edit/delete custom libraries, categories,
 job: The flat favorites list, sortable (recent / alpha / most-read) with per-row move-to-collection and a confirmed unfavorite-all. Sort rides on ?sort= (replaceGo — no history spam, deep-linkable, unkn…
 
 - exports: `FAVORITE_SORTS` (const), `favoriteSortFor` (function), `sortFavorites` (function), `renderFavorites` (function)
-- emits: `favorites-search-clear`, `favorites-sort`, `navigate`, `open-move-picker`, `unfavorite-all`
+- emits: `favorites-search-clear`, `navigate`, `open-move-picker`, `unfavorite-all`
 - handles: —
 - i18n: `favorites.empty`, `favorites.emptyAction`, `favorites.emptyHint`, `favorites.moveTo`, `favorites.searchPh`, `favorites.sortBy`, `favorites.unfavoriteAll`, `nav.favorites`, `notes.clearSearch`, `search.noResults`
 - routes: `VIEWS.LIBRARY`
@@ -3156,7 +3156,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fasting-toggle-category`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
 - `fasting-toggle-remind`: emitted by `js/views/calendar.js`; handled in `js/app/handlers/worship.js`
 - `favorites-search-clear`: emitted by `js/views/favorites.js`; handled in `js/app/handlers/items.js`
-- `favorites-sort`: emitted by `js/views/favorites.js`; handled in `js/app/handlers/items.js`
 - `focus-adjacent`: emitted by `js/views/focus.js`; handled in `js/app/handlers/items.js`
 - `focus-exit`: emitted by `js/views/focus.js`; handled in `js/app/handlers/items.js`
 - `focus-reset`: emitted by `js/app/counterReset.js`, `js/views/focus.js`; handled in `js/app/handlers/items.js`

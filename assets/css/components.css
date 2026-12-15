@@ -814,6 +814,39 @@
 .segmented__btn:hover {
   color: var(--color-text);
 }
+/* (CR-104) A single-choice group drawn as the same segments. The radio is
+ * visually hidden but stays the real control: it keeps the group a single Tab
+ * stop, gives arrows and Space their native behaviour, and is what the label
+ * names. `:checked +` mirrors the active segment; `--active` is still emitted
+ * on the label so every existing state rule (including high contrast) applies. */
+.segmented__option {
+  position: relative;
+  display: flex;
+  flex: 1;
+}
+.segmented__option .segmented__btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+.segmented__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.segmented__radio:focus-visible + .segmented__btn {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 .segmented__btn--active {
   background: var(--color-surface);
   color: var(--color-primary-text);

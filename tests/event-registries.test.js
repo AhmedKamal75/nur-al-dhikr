@@ -25,7 +25,7 @@ function fakeEl(sel) {
   };
 }
 
-test('D: every arm survived the move (42 change + 23 input)', () => {
+test('D: every arm survived the move (43 change + 23 input)', () => {
   // 42 = 36 inherited + city-preset change arm + the two storage switches
   // + the tajweed course's guided/open radio + the need-selection checkbox
   // + the adhkar reminder lead-time select (v5.17.188); 22 inputs include
@@ -34,7 +34,9 @@ test('D: every arm survived the move (42 change + 23 input)', () => {
   // checkbox has its native toggle cancelled; 20 = 18 inherited +
   // verse-volume live input (v5.17.5); 23 = 22 + the My-notes filter (C61,
   // dispatch-only: its query is transient and never a URL param).
-  assert.equal(changeRegistry.length, 42);
+  // 43 = 42 + the Favorites sort radio group (CR-104), whose native selection
+  // fires change rather than a delegated click.
+  assert.equal(changeRegistry.length, 43);
   assert.equal(inputRegistry.length, 23);
 });
 
