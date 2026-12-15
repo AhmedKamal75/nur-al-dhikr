@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 368
+- js modules: 282 — data files: 30 — tests: 369
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -252,13 +252,13 @@ job: offline-library batch downloads (v5.3.0). One tap warms the service worker'
 - emits: —
 - handles: —
 - i18n: `common.retry`, `offline.lowStorage`, `offline.needOnline`, `offline.started`
-- routes: —
+- routes: `VIEWS.OFFLINE`
 
 ### `js/app/offlineProbe.js`
 
 job: (CR-99) what the data cache actually holds. The Offline library's rows were built from settings.offline alone, which records a FINISHED JOB, not a cache. Two things falsify that without
 
-- exports: `groupUrlsFromCatalogs` (function), `probeOfflineGroups` (function), `probeHadithBooks` (function), `maybeProbeHadithBooks` (function), `refreshHadithOfflineProbe` (function), `maybeProbeOfflineCache` (function)
+- exports: `groupUrlsFromCatalogs` (function), `probeOfflineGroups` (function), `probeHadithBooks` (function), `maybeProbeHadithBooks` (function), `refreshHadithOfflineProbe` (function), `probeEpochIsCurrent` (function), `clearConfirmedByProbe` (function), `maybeProbeOfflineCache` (function), `invalidateAndReprobeOfflineCache` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -575,7 +575,7 @@ job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs
 - exports: `removeBookConfirmMessage` (function), `canRemoveBook` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: `offline-clear-study`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
-- i18n: `offline.clearStudyDone`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
+- i18n: `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
 - routes: —
 
 ### `js/app/handlers/quiz.js`
@@ -2835,7 +2835,7 @@ job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text
 - exports: `renderOffline` (function)
 - emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCache`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupsTitle`, `offline.lead`, `offline.manageMeta` (+11 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCache`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupsTitle`, `offline.lead` (+12 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3986,6 +3986,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearCelebration`: `js/domain/celebrate.js`
 - `clearCelebrations`: `js/domain/celebrate.js`
 - `clearClassifyMemo`: `js/domain/tajweed.js`
+- `clearConfirmedByProbe`: `js/app/offlineProbe.js`
 - `clearDisclosurePins`: `js/ui/disclosurePins.js`
 - `clearDismissed`: `js/domain/completedCards.js`
 - `clearDisplacedSleep`: `js/services/sleepTimerController.js`
@@ -4365,6 +4366,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `installStepsKey`: `js/domain/install.js`
 - `installStepsSheetHTML`: `js/views/installRow.js`
 - `intensityBucket`: `js/domain/statistics.js`
+- `invalidateAndReprobeOfflineCache`: `js/app/offlineProbe.js`
 - `invalidateLazyFetches`: `js/app/lazyData.js`
 - `inviteDayKey`: `js/domain/homeInvitations.js`
 - `isActive`: `js/services/surahPlayback.js`
@@ -4730,6 +4732,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
+- `probeEpochIsCurrent`: `js/app/offlineProbe.js`
 - `probeHadithBooks`: `js/app/offlineProbe.js`
 - `probeOfflineGroups`: `js/app/offlineProbe.js`
 - `processDocument`: `js/core/schema.js`
@@ -5733,6 +5736,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `clearcelebration`: `js/domain/celebrate.js`
 - `clearcelebrations`: `js/domain/celebrate.js`
 - `clearclassifymemo`: `js/domain/tajweed.js`
+- `clearconfirmedbyprobe`: `js/app/offlineProbe.js`
 - `cleardisclosurepins`: `js/ui/disclosurePins.js`
 - `cleardismissed`: `js/domain/completedCards.js`
 - `cleardisplacedsleep`: `js/services/sleepTimerController.js`
@@ -6596,6 +6600,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `international`: `js/domain/quranSearch.js`, `js/views/quran.js`, `js/views/search.js`
 - `interval`: `js/domain/reminderPresets.js`, `js/services/alertTriggers.js`, `js/services/sleepTimerController.js`
 - `intervals`: `js/domain/hifz.js`
+- `invalidateandreprobeofflinecache`: `js/app/offlineProbe.js`
 - `invalidatelazyfetches`: `js/app/lazyData.js`
 - `invalidations`: `js/domain/tickets.js`
 - `invented`: `js/domain/tajweedLessons.js`
@@ -7362,6 +7367,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `privacy`: `js/domain/duaJournal.js`, `js/views/about.js`
 - `private`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/myNotes.js`
 - `probe`: `js/app/tickers.js`
+- `probeepochiscurrent`: `js/app/offlineProbe.js`
 - `probehadithbooks`: `js/app/offlineProbe.js`
 - `probeofflinegroups`: `js/app/offlineProbe.js`
 - `processdocument`: `js/core/schema.js`
@@ -8535,6 +8541,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`)
 - `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
 - `tests/c61-notes-search.test.js` — C61. My notes can be searched, and the search is transient by construction: it lives in ui, which is neither a persisted key nor a URL param, so a query (pins: `../js/app/handlers/journal.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`)
+- `tests/c75-offline-clear-evidence.test.js` — C75. After Clear downloaded study data, the Offline screen used to keep showing the measurement taken before the clear: a row could say "Downloaded" in the (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/offline.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)

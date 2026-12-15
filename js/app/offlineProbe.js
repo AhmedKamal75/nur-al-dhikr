@@ -264,6 +264,28 @@ export function refreshHadithOfflineProbe() {
  *
  * @param {object} state
  */
+/**
+ * (C75) Is a probe result still current? A cache clear bumps the epoch, so a
+ * check that started before it answers a question nobody is asking any more.
+ */
+export function probeEpochIsCurrent(epoch) {
+  return epoch === rt.offlineProbeEpoch;
+}
+
+/**
+ * (C75) Did a fresh post-clear check actually confirm nothing is present?
+ *
+ * Unknown (a check that could not run) and "something is still there" both
+ * answer false: only a real read that finds every known group empty may be
+ * reported as a confirmed clear, so the toast cannot outrun the evidence.
+ */
+export function clearConfirmedByProbe(probe) {
+  if (!probe || typeof probe !== 'object') return false;
+  const groups = Object.values(probe);
+  if (groups.length === 0) return false;
+  return groups.every((g) => g && Number(g.present) === 0);
+}
+
 export function maybeProbeOfflineCache(state) {
   if (state.activeView !== VIEWS.OFFLINE) {
     rt.offlineProbeStarted = false;
@@ -274,11 +296,49 @@ export function maybeProbeOfflineCache(state) {
   rt.offlineProbeStarted = true;
   const books = state.hadith?.index?.books;
   const editions = state.tafsirEditions?.editions;
+  const epoch = rt.offlineProbeEpoch;
   probeOfflineGroups({ books, editions })
     .then((probe) => {
+      // (C75) a check that started before a cache clear must not write its
+      // pre-clear answer over the post-clear one.
+      if (!probeEpochIsCurrent(epoch)) return;
       if (probe) store.dispatch(actions.setOfflineProbe(probe));
     })
     .catch(() => {
       /* a probe that cannot run leaves the rows alone */
     });
+}
+
+/**
+ * (C75) Invalidate the current measurement and run one fresh local check.
+ *
+ * Called by a cache clear, which is the one moment where the measurement the
+ * screen is showing describes a cache that no longer exists. Bumping the epoch
+ * first means any check already in flight - the latched view-entry one or a
+ * batch-completion one - is discarded when it lands instead of restoring the
+ * pre-clear answer. A fresh check that cannot run sets the unknown flag rather
+ * than resolving into a confident badge in either direction.
+ *
+ * @returns {Promise<Object<string,{present:number,total:number}>|null>}
+ */
+export async function invalidateAndReprobeOfflineCache() {
+  rt.offlineProbeEpoch += 1;
+  rt.offlineProbeStarted = false;
+  store.dispatch(actions.setOfflineProbe(null));
+  store.dispatch(actions.setOfflineProbeUnknown(false));
+  const epoch = rt.offlineProbeEpoch;
+  const state = store.getState();
+  let probe = null;
+  try {
+    probe = await probeOfflineGroups({
+      books: state.hadith?.index?.books,
+      editions: state.tafsirEditions?.editions,
+    });
+  } catch {
+    probe = null;
+  }
+  if (!probeEpochIsCurrent(epoch)) return null;
+  if (probe) store.dispatch(actions.setOfflineProbe(probe));
+  else store.dispatch(actions.setOfflineProbeUnknown(true));
+  return probe;
 }

@@ -367,6 +367,8 @@ export const actions = {
   // (CR-99) what the data cache holds, measured when the Offline view opens.
   // Ephemeral by design: derived truth must never be persisted.
   setOfflineProbe: (probe) => ({ type: 'OFFLINE_PROBE_SET', probe }),
+  // (C75) the post-clear check could not read the caches: unknown, not empty.
+  setOfflineProbeUnknown: (unknown) => ({ type: 'OFFLINE_PROBE_UNKNOWN_SET', unknown }),
   // (C61) the My-notes filter, transient: never in the URL, never persisted.
   setNotesQuery: (q) => ({ type: 'NOTES_QUERY_SET', q }),
   setJournalQuery: (q) => ({ type: 'JOURNAL_QUERY_SET', q }),

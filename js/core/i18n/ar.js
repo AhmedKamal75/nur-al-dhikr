@@ -376,6 +376,8 @@ export const ar = {
   'offline.clearStudyBody':
     'يحرّر تحميلات المتون (القرآن والحديث والتفسير ودراسة الكلمات). الصوت والإعدادات لا تُمس.',
   'offline.clearStudyDone': 'مُسحت تحميلات الدراسة.',
+  'offline.checkUnknown': 'تعذّر التحقّق من التنزيلات على هذا الجهاز',
+  'offline.clearStudyUnconfirmed': 'تمّ مسح التنزيلات، لكن تعذّر التحقّق منها على هذا الجهاز.',
   'offline.removeBook': 'إزالة التحميل',
   'offline.removeBookAria': 'إزالة {book} من وضع عدم الاتصال',
   'offline.removeBookConfirm':

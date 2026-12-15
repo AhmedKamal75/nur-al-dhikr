@@ -409,6 +409,9 @@ export const en = {
   'offline.clearStudyBody':
     'Frees text-corpus downloads (Qur’an, Hadith, Tafsir, word study). Audio and settings are untouched.',
   'offline.clearStudyDone': 'Study downloads cleared.',
+  // (C75) A check that could not run must not resolve into a claim either way.
+  'offline.checkUnknown': 'Could not check this device',
+  'offline.clearStudyUnconfirmed': 'Downloads cleared, but this device could not be checked',
   'offline.removeBook': 'Remove download',
   'offline.removeBookAria': 'Remove {book} from offline',
   'offline.removeBookConfirm':

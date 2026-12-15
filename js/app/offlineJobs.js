@@ -13,11 +13,12 @@
 
 import { fetchJSON } from './net.js';
 import { actions, store } from '../core/state.js';
+import { VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { showToast } from '../ui/toast.js';
 import { rt } from './rt.js';
 import { audioCacheUsage } from '../services/audioStore.js';
-import { probeOfflineGroups } from './offlineProbe.js';
+import { probeOfflineGroups, invalidateAndReprobeOfflineCache } from './offlineProbe.js';
 import {
   OFFLINE_GROUPS,
   HADITH_BOOK_ROW_RE,
@@ -208,7 +209,13 @@ export async function clearStudyData() {
   store.dispatch(actions.updateSettings({ offline: {} }));
   setProgress({ quota: null });
   await ensureOfflineQuota();
-  return { cachesCleared, before };
+  // (C75) The measurement the screen is showing described the cache that was
+  // just removed. Drop it, discard any check still in flight, and re-read the
+  // caches once when the Offline view is the one on screen - the result is what
+  // the toast and the badge are allowed to say.
+  const fresh =
+    store.getState().activeView === VIEWS.OFFLINE ? await invalidateAndReprobeOfflineCache() : null;
+  return { cachesCleared, before, fresh };
 }
 
 /** Refresh the storage meter (called when the Offline view opens). */

@@ -177,7 +177,18 @@ export function reduceAudio(state, action) {
       // each probe. Ephemeral: it is never written to settings, so it cannot
       // be restored from a backup and outlive the cache it describes.
       if (state.offlineProbe === action.probe) return state;
-      return { ...state, offlineProbe: action.probe || null };
+      // A real measurement clears the unknown flag; the flag itself is only
+      // ever set by a failed post-clear check (C75).
+      return {
+        ...state,
+        offlineProbe: action.probe || null,
+        offlineProbeUnknown: action.probe ? false : state.offlineProbeUnknown,
+      };
+    }
+
+    case 'OFFLINE_PROBE_UNKNOWN_SET': {
+      if (state.offlineProbeUnknown === action.unknown) return state;
+      return { ...state, offlineProbeUnknown: action.unknown === true };
     }
 
     case 'HADITH_OFFLINE_BOOKS_SET': {
