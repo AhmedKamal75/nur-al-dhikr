@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 367
+- js modules: 282 — data files: 30 — tests: 368
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8512,6 +8512,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/audio-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/audio-download-count.test.js` — (C68) the bulk download names what it will queue, and the two ways of having nothing to queue say different things. The count is a snapshot of download records and known reciter 404s, shared (pins: `../js/domain/audioBatch.js`)
 - `tests/audio-mirrors-590.test.js` — (v5.9.0) ayah-audio mirror chain. One dead CDN file must not kill a recitation session: each ayah resolves to an ordered candidate list (128kbps primary → 64kbps (pins: `../js/core/config.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
+- `tests/audio-moshaf-selected.test.js` — C74. The full-surah reciter choice used to show the current selection only as the row class reciter-row--active, which no screen reader reports. The choice (pins: `../js/core/state/initial.js`)
 - `tests/audio-picker-timing-badge.test.js` — OPEN-ISSUES #13: voices without per-ayah timings must say so IN the picker, not only after selection. Both moshaf pickers (the in-player buildReciterPick and the Audio view's (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/audio-recovery-and-spacing.test.js` — two fixes that had no test (v5.17.24) A backlog consistency check asked every row marked "fixed" to name a real test, and two rows had none: the recitation Retry action and the widened (pins: `../js/ui/card.js`)
 - `tests/audio-session.test.js` — UX-7: one session from two engines. Verse wins when active; the tile glyph can never claim "paused" while the other engine is sounding. (pins: `../js/core/state.js`)
