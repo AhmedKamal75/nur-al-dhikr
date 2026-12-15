@@ -369,7 +369,15 @@ export const clickHandlers = {
   'restore-auto-backup': () => {
     const lang = store.getState().settings.language;
     const snap = backup.readAutoSnapshot();
-    if (!snap?.backup?.data) return;
+    if (!snap?.backup?.data) {
+      // (C72) A saved timestamp with nothing readable behind it used to be a
+      // silent no-op: the person tapped Restore and nothing happened. The read
+      // cannot tell a missing snapshot from an unreadable one, so the message
+      // says only that it could not be opened, and points at the file path that
+      // still works. It never claims the backup was deleted or that none exists.
+      showToast(t('backup.autoUnreadable', lang));
+      return;
+    }
     const parsed = backup.parseBackup(JSON.stringify(snap.backup));
     if (!parsed.success) {
       showToast(
