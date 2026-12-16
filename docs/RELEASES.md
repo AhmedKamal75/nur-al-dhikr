@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.288 - Downloads and clearing no longer collide
+
+- If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.
+  Arabic: إذا طلبت مسح بيانات الدراسة المحمّلة أثناء جريان التحميل، يخبرك التطبيق بذلك ويترك كل شيء كما كان بدلًا من المسح في منتصفه.
+  Date: 2026-12-16
+
 ## v5.17.287 - Switching storage mode updates the Offline screen
 
 - Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.

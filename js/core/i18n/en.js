@@ -408,6 +408,10 @@ export const en = {
   'offline.clearStudy': 'Clear downloaded study data',
   'offline.clearStudyBody':
     'Frees text-corpus downloads (Qur’an, Hadith, Tafsir, word study). Audio and settings are untouched.',
+  'offline.clearRefusedBatch':
+    'A download is still running, so nothing was cleared. Try again when it finishes.',
+  'offline.batchRefusedClear':
+    'A clear is still running, so the download did not start. Try again when it finishes.',
   'offline.clearStudyDone': 'Study downloads cleared.',
   // (C75) A check that could not run must not resolve into a claim either way.
   'offline.checkUnknown': 'Could not check this device',

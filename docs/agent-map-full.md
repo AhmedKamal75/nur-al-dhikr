@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 283 — data files: 30 — tests: 374
+- js modules: 283 — data files: 30 — tests: 375
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -258,7 +258,7 @@ job: the app's data-fetch layer. Extracted from boot.js in v4.1: boot is the com
 
 job: offline-library batch downloads (v5.3.0). One tap warms the service worker's data cache for every on-demand corpus: each URL goes through fetchJSON (validating, SW-cached) and
 
-- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
+- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `acquireDataCacheClaim` (function), `releaseDataCacheClaim` (function), `dataCacheClaimOwner` (function), `refusalMessageKey` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `offline.lowStorage`, `offline.needOnline`, `offline.started`
@@ -3790,6 +3790,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `_resetPlayingStateForTests`: `js/services/mediaSession.js`
 - `_sleepTickForTests`: `js/services/player.js`
 - `accuracyFor`: `js/domain/tajweedPractice.js`
+- `acquireDataCacheClaim`: `js/app/offlineJobs.js`
 - `actions`: `js/core/state/actions.js`, `js/core/state.js`
 - `activateMushafAutoFit`: `js/app/autoFit.js`
 - `activeDays`: `js/domain/statistics.js`
@@ -4092,6 +4093,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dailyEligibleEntries`: `js/domain/dailyAyah.js`
 - `dailyHadithCardHTML`: `js/views/hadithCard.js`
 - `dailyVerseReminder`: `js/domain/reminderPresets.js`
+- `dataCacheClaimOwner`: `js/app/offlineJobs.js`
 - `dateKey`: `js/core/utils.js`
 - `datesWithNotesInRange`: `js/services/calendarNotes.js`
 - `dayComplete`: `js/domain/prayerLog.js`
@@ -4820,8 +4822,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refreshLibraryIndex`: `js/app/net.js`
 - `refreshMushafFit`: `js/app/autoFit.js`
 - `refreshStaleBanner`: `js/app/staleTab.js`
+- `refusalMessageKey`: `js/app/offlineJobs.js`
 - `registerServiceWorker`: `js/app/triggers.js`
 - `registerSleepAdapter`: `js/services/sleepTimerController.js`
+- `releaseDataCacheClaim`: `js/app/offlineJobs.js`
 - `releaseMushafNativeFullscreen`: `js/app/fullscreen.js`
 - `remainingAfter`: `js/domain/audioBatch.js`
 - `rememberMushafFit`: `js/domain/mushafFit.js`
@@ -5323,6 +5327,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `account`: `js/domain/planExport.js`
 - `accumulate`: `js/app/readingTimer.js`
 - `accuracyfor`: `js/domain/tajweedPractice.js`
+- `acquiredatacacheclaim`: `js/app/offlineJobs.js`
 - `across`: `js/app/shared.js`, `js/domain/hadithSearch.js`, `js/domain/quranSearch.js`, `js/services/focusQueue.js`, `js/views/roots.js`
 - `action`: `js/core/state/reducer.js`, `js/core/state/slices/hadith.js`, `js/domain/quickTiles.js`, `js/services/speech.js`, `js/ui/menus.js`, `js/views/installRow.js`
 - `actions`: `js/app/handlers/content.js`, `js/core/state/actions.js`, `js/core/state.js`, `js/domain/statistics.js`, `js/services/soundDesign.js`, `js/views/ayahStudy.js`
@@ -5946,6 +5951,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dailyhistory`: `js/app/readingTimer.js`
 - `dailyversereminder`: `js/domain/reminderPresets.js`
 - `database`: `js/services/audioStore.js`
+- `datacacheclaimowner`: `js/app/offlineJobs.js`
 - `dataset`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `date`: `js/domain/homeInvitations.js`, `js/domain/prayer.js`, `js/domain/prayerTimeline.js`, `js/domain/qada.js`, `js/domain/timezone.js`, `js/domain/wmm.js`, `js/services/calendarNotes.js`
 - `datekey`: `js/core/utils.js`
@@ -7545,6 +7551,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refreshmushaffit`: `js/app/autoFit.js`
 - `refreshstalebanner`: `js/app/staleTab.js`
 - `refs`: `js/domain/tajweedLessons.js`
+- `refusalmessagekey`: `js/app/offlineJobs.js`
 - `region`: `js/ui/staleBanner.js`
 - `regions`: `js/domain/locations.js`
 - `registerserviceworker`: `js/app/triggers.js`
@@ -7554,6 +7561,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `relative`: `js/domain/prayer.js`, `js/domain/prayerExport.js`, `js/domain/prayerTimeline.js`
 - `release`: `js/domain/whatsNew.js`
 - `released`: `js/domain/wmm-coefs.js`
+- `releasedatacacheclaim`: `js/app/offlineJobs.js`
 - `releasemushafnativefullscreen`: `js/app/fullscreen.js`
 - `releases`: `js/domain/whatsNew.js`
 - `reliability`: `js/app/triggers.js`, `js/services/alertTriggers.js`
@@ -8712,6 +8720,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/notifications-dedup.test.js` — F-007: the persisted day-dedup is shared across tabs. A sibling tab's write must invalidate our cache (storage event) and never be clobbered by ours (merge-on-write). (pins: `../js/services/notifications.js`)
 - `tests/notifications.test.js` — reminder catch-up window (pure helper) (pins: `../js/services/notifications.js`)
 - `tests/nudge.test.js` — v3.25.0, the gentle "it's been a while" line. Three layers, mirroring the feature's shape: 1. pure decision logic (js/nudge.js) against hostile shapes; (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/nudge.js`, `../js/views/home.js`)
+- `tests/offline-data-cache-claim.test.js` — 5.17.288. The clear and the batch both check a flag and then act after an await, so either could start inside the other's window: the clear waits on (pins: `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-data-cache-rule.test.js` — v5.17.285. The probe, the enumeration and the clear each decided what a data cache was, and the clear was the strict one: any cache the probe measured under another (pins: `../js/app/dataCache.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/offline-essentials.test.js` — the "works offline" promise (v5.17.17) The About copy says "Everything lives on your device and works offline". An independent audit found that false for the corpus people (pins: `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/config/sanitize.js`)

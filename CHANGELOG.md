@@ -1,3 +1,7 @@
+# v5.17.288 - Downloads and clearing no longer collide
+
+- If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.
+
 # v5.17.287 - Switching storage mode updates the Offline screen
 
 - Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.

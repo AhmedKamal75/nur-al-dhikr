@@ -195,11 +195,71 @@ export async function clearTextCache() {
 }
 
 /**
+ * (5.17.288) The data-cache claim.
+ *
+ * The clear and the batch are the only two things that write or delete the data
+ * caches, and both used to check `offlineJobs.running` and then act after an
+ * await: the clear waits on `storage.estimate` before deleting, and the batch
+ * waits on the room check and its URL lists before it sets `running`. Either side
+ * could start inside the other's window, which left a batch writing into a cache
+ * the clear had just deleted.
+ *
+ * This is the claim that closes both windows. A token rather than a flag on the
+ * progress row, because that row is presentation and is also written by throttled
+ * flushes. Acquiring is synchronous, so there is no window between deciding and
+ * holding, and a release only frees the claim it actually holds, so a stale
+ * release cannot free someone else's.
+ *
+ * It sits below the handlers on purpose: the storage-mode flip clears through
+ * clearStudyData, so it is covered without knowing this exists.
+ */
+let dataCacheClaim = null;
+
+/** Hold the data caches for `owner` ('batch' | 'clear'), or null if held. */
+export function acquireDataCacheClaim(owner) {
+  if (dataCacheClaim) return null;
+  dataCacheClaim = { owner };
+  return dataCacheClaim;
+}
+
+/** Release a claim this caller still holds. A stale token is ignored. */
+export function releaseDataCacheClaim(token) {
+  if (token && dataCacheClaim === token) dataCacheClaim = null;
+}
+
+/** Who holds the data caches right now: 'batch', 'clear', or null. */
+export function dataCacheClaimOwner() {
+  return dataCacheClaim ? dataCacheClaim.owner : null;
+}
+
+/**
+ * (5.17.288) The sentence a refusal gets, chosen from the reason rather than
+ * written at the call site. Two refusals, two sentences: they describe different
+ * actions, and a shared sentence would have to be vague enough to fit both.
+ * `null` means nothing was refused and nothing should be said.
+ */
+export function refusalMessageKey(owner) {
+  if (owner === 'batch') return 'offline.clearRefusedBatch';
+  if (owner === 'clear') return 'offline.batchRefusedClear';
+  return null;
+}
+
+/**
  * (v5.17.2, audit F-04) explicit study-data budget action: drop text-corpus
  * downloads + measured rows, report the before/after estimate for the
  * storage panel. Audio (IndexedDB) and settings are untouched.
  */
 export async function clearStudyData() {
+  const claim = acquireDataCacheClaim('clear');
+  if (!claim) return { refused: dataCacheClaimOwner() };
+  try {
+    return await clearStudyDataInner();
+  } finally {
+    releaseDataCacheClaim(claim);
+  }
+}
+
+async function clearStudyDataInner() {
   let before = null;
   try {
     before = (await navigator.storage?.estimate?.()) || null;
@@ -251,8 +311,20 @@ export async function ensureOfflineQuota() {
  * under its own row key only; it never writes a group row.
  */
 export async function runOfflineBatch(groupIds) {
-  const lang = store.getState().settings.language;
   if (store.getState().offlineJobs?.running) return;
+  // (5.17.288) A clear owns the caches while it runs: refuse rather than write
+  // into a cache it is about to delete.
+  const claim = acquireDataCacheClaim('batch');
+  if (!claim) return { refused: dataCacheClaimOwner() };
+  try {
+    return await runOfflineBatchInner(groupIds);
+  } finally {
+    releaseDataCacheClaim(claim);
+  }
+}
+
+async function runOfflineBatchInner(groupIds) {
+  const lang = store.getState().settings.language;
   if (typeof navigator !== 'undefined' && 'onLine' in navigator && !navigator.onLine) {
     showToast(t('offline.needOnline', lang), {
       assertive: true,
