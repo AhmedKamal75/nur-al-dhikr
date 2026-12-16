@@ -176,7 +176,13 @@ export function reduceAudio(state, action) {
       // (CR-99) derived truth about the data caches, replaced wholesale on
       // each probe. Ephemeral: it is never written to settings, so it cannot
       // be restored from a backup and outlive the cache it describes.
-      if (state.offlineProbe === action.probe) return state;
+      if (state.offlineProbe === action.probe) {
+        // (C78) A probe that answered clears the flag even when the answer is
+        // the measurement already held: the early return is about re-rendering,
+        // not about what the check found.
+        if (!action.probe || state.offlineProbeUnknown !== true) return state;
+        return { ...state, offlineProbeUnknown: false };
+      }
       // A real measurement clears the unknown flag; the flag itself is only
       // ever set by a failed post-clear check (C75).
       return {

@@ -20,6 +20,7 @@ import {
   downloadedTextPresent,
 } from '../js/app/handlers/offline.js';
 import { renderOffline } from '../js/views/offline.js';
+import { dataCacheName } from './helpers/dataCacheName.mjs';
 
 function stubCaches(map) {
   const deleted = [];
@@ -52,10 +53,10 @@ test('a flip only clears when the mode actually changes', () => {
 });
 
 test('the probe tells present from empty, and says unknown when it cannot look', async () => {
-  stubCaches({ 'nur-al-dhikr-v1-data': ['data/quran/1.json'] });
+  stubCaches({ [dataCacheName()]: ['data/quran/1.json'] });
   assert.equal(await downloadedTextPresent(), true, 'a populated text cache is text to lose');
 
-  stubCaches({ 'nur-al-dhikr-v1-data': [] });
+  stubCaches({ [dataCacheName()]: [] });
   assert.equal(await downloadedTextPresent(), false, 'an empty cache has nothing to lose');
 
   stubCaches({ 'nur-al-dhikr-audio': ['a.mp3'] });
@@ -75,7 +76,7 @@ test('the probe tells present from empty, and says unknown when it cannot look',
 
 test('a confirmed flip writes the mode, drops the text corpus and keeps audio', async () => {
   const deleted = stubCaches({
-    'nur-al-dhikr-v1-data': ['data/quran/1.json'],
+    [dataCacheName()]: ['data/quran/1.json'],
     'nur-al-dhikr-audio': ['a.mp3'],
   });
   store.dispatch(
@@ -84,7 +85,7 @@ test('a confirmed flip writes the mode, drops the text corpus and keeps audio', 
   await applyCompressedMode(false, 'en');
   const settings = store.getState().settings;
   assert.equal(settings.compressedDownloads, false, 'the mode is what the reader chose');
-  assert.deepEqual(deleted, ['nur-al-dhikr-v1-data'], 'only the text corpus cache is dropped');
+  assert.deepEqual(deleted, [dataCacheName()], 'only the text corpus cache is dropped');
   assert.deepEqual(settings.offline, {}, 'the progress rows are reset with the files');
   delete globalThis.caches;
 });
@@ -106,7 +107,7 @@ test('the switch is disabled while a download batch is running', () => {
 });
 
 test('a flip carrying the mode the app is already in does nothing at all', async () => {
-  const deleted = stubCaches({ 'nur-al-dhikr-v1-data': ['data/quran/1.json'] });
+  const deleted = stubCaches({ [dataCacheName()]: ['data/quran/1.json'] });
   store.dispatch(actions.updateSettings({ compressedDownloads: true }));
   const handler = changeHandlers.find((h) => h.sel.includes('offline-toggle-compressed')).run;
   const el = { checked: true };
