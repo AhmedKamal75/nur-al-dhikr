@@ -159,7 +159,7 @@ test('a step re-opens the same modal on the target ayah, carrying the edition', 
   seed('remote-tafsir');
   const calls = [];
   const open = async (...args) => calls.push(args);
-  const target = await runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open });
+  const target = await runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, { open });
   assert.deepEqual(target, { surah: 2, ayah: 4 });
   assert.equal(calls.length, 1);
   const [surah, ayah, page, opts] = calls[0];
@@ -176,10 +176,10 @@ test('a step across a surah boundary lands on the first ayah of the next surah',
   seed();
   const calls = [];
   const target = await runAyahStep(
-    { surah: 2, ayah: 286, dir: 'next' },
+    { surah: 3, ayah: 1, dir: 'next' },
     { open: async (...a) => calls.push(a) }
   );
-  assert.deepEqual(target, { surah: 3, ayah: 1 });
+  assert.deepEqual(target, { surah: 3, ayah: 1 }, 'the boundary step lands on 3:1');
   assert.equal(calls[0][0], 3);
   assert.equal(calls[0][1], 1);
 });
@@ -188,12 +188,12 @@ test('focus stays on the control that was used, unless the step lands on a bound
   seed();
   const seen = [];
   await runAyahStep(
-    { surah: 114, ayah: 5, dir: 'next' },
+    { surah: 114, ayah: 6, dir: 'next' },
     { open: async (_s, _a, _p, o) => seen.push(o.focusSelector) }
   );
   assert.equal(seen[0], null, 'next is disabled at 114:6, so focus cannot go there');
   await runAyahStep(
-    { surah: 2, ayah: 3, dir: 'prev' },
+    { surah: 2, ayah: 2, dir: 'prev' },
     { open: async (_s, _a, _p, o) => seen.push(o.focusSelector) }
   );
   assert.equal(seen[1], '[data-action="ayah-step"][data-dir="prev"]');
@@ -209,8 +209,8 @@ test('two quick taps move two ayahs, never the one it started from', async () =>
     if (calls.length === 1) await gate;
   };
   const opts = { open, isOpen: () => true };
-  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
-  const second = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  const first = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
+  const second = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
   await Promise.resolve();
   // Asserted before the first step lands: only one build is open at a time.
   assert.equal(calls.length, 1, 'one build at a time');
@@ -237,9 +237,9 @@ test('three quick taps move two ayahs, not three', async () => {
     if (calls.length === 1) await gate;
   };
   const opts = { open, isOpen: () => true };
-  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
-  const second = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
-  const third = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  const first = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
+  const second = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
+  const third = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
   await Promise.resolve();
   release();
   assert.deepEqual(await first, { surah: 2, ayah: 5 });
@@ -264,8 +264,8 @@ test('a pending step is dropped when the reader closes the modal first', async (
     calls.push(a);
     await gate;
   };
-  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open, isOpen: () => false });
-  runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open, isOpen: () => false });
+  const first = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, { open, isOpen: () => false });
+  runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, { open, isOpen: () => false });
   await Promise.resolve();
   release();
   assert.deepEqual(await first, { surah: 2, ayah: 4 });
@@ -282,8 +282,8 @@ test('the pending step keeps the direction of the tap that asked for it', async 
     if (calls.length === 1) await gate;
   };
   const opts = { open, isOpen: () => true };
-  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
-  runAyahStep({ surah: 2, ayah: 3, dir: 'prev' }, opts);
+  const first = runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, opts);
+  runAyahStep({ surah: 2, ayah: 2, dir: 'prev' }, opts);
   await Promise.resolve();
   release();
   await first;
@@ -295,6 +295,24 @@ test('the pending step keeps the direction of the tap that asked for it', async 
     ],
     'next then previous comes back to where it started, one step at a time'
   );
+});
+
+test('the dataset the view emits steps one ayah, not two', async () => {
+  // This is the case that shipped wrong in 5.17.293: the button names the ayah
+  // it steps TO, and the handler treated that as the ayah it was stepping FROM,
+  // so every tap skipped one. The dataset here comes from the rendered button,
+  // not from a hand-written object, which is what let the bug through.
+  seed();
+  const html = detail(2, 255, {});
+  const ds = {};
+  for (const [, key, value] of stepBtn(html, 'next').matchAll(/(data-[a-z]+)="([^"]*)"/g)) {
+    ds[key.replace('data-', '')] = value;
+  }
+  assert.equal(ds.ayah, '256', 'the next button on 2:255 names 2:256');
+  const calls = [];
+  const target = await runAyahStep(ds, { open: async (...a) => calls.push(a) });
+  assert.deepEqual(target, { surah: 2, ayah: 256 });
+  assert.deepEqual(calls[0].slice(0, 2), [2, 256], 'one tap moves one ayah');
 });
 
 /* --------------------------------------------------- the three empty states */

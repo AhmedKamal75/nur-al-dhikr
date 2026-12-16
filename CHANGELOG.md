@@ -1,3 +1,7 @@
+# v5.17.294 - The study view steps one ayah at a time
+
+- The previous and next buttons in the study view now move one ayah each time, instead of skipping one.
+
 # v5.17.293 - Step through ayahs in the study view
 
 - The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.

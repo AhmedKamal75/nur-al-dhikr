@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.294 - The study view steps one ayah at a time
+
+- The previous and next buttons in the study view now move one ayah each time, instead of skipping one.
+  Arabic: أصبح زرّا «الآية السابقة» و«الآية التالية» في «وضع الدراسة» ينقلانك آية واحدة في كل ضغطة، بدلًا من تخطّي آية.
+  Date: 2026-12-16
+
 ## v5.17.293 - Step through ayahs in the study view
 
 - The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.
