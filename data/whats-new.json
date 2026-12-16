@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.284",
+      "title": "Switching storage mode asks first",
+      "date": "2026-12-16",
+      "en": "Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.",
+      "ar": "أصبح تبديل «وضع التخزين» يسألك قبل أن يمسح تحميلات الدراسة المحمّلة، والتنزيلات الصوتية لا تتأثر."
+    },
+    {
       "version": "5.17.283",
       "title": "Page turns start from the page on screen",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-15",
       "en": "Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.",
       "ar": "في السابق، إذا تعذّر فتح النسخة الاحتياطية على هذا الجهاز، لم يظهر شيء عند الضغط على زر الاستعادة. الآن يخبرك التطبيق بأنه لم يتمكّن من فتحها، وإذا كان لديك ملف نسخة احتياطية، يرشدك إلى خيار «استيراد نسخة احتياطية» في الإعدادات."
-    },
-    {
-      "version": "5.17.279",
-      "title": "The queue buttons say what they remove",
-      "date": "2026-12-14",
-      "en": "In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.",
-      "ar": "عند التنقّل بين الأزرار في قائمة التلاوة بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف القائمة كاملةً وزر إزالة نطاق واحد منها. يذكر الأول اسم القائمة، ويذكر الثاني اسم القائمة والنطاق وترتيبه فيها. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
     }
   ]
 }
