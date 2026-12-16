@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.293",
+      "title": "Step through ayahs in the study view",
+      "date": "2026-12-16",
+      "en": "The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.",
+      "ar": "أصبح «وضع الدراسة» فيه زرّا «الآية السابقة» و«الآية التالية»، فتنتقل بين الآيات ويبقى مصدر التفسير الذي اخترته."
+    },
+    {
       "version": "5.17.292",
       "title": "The Offline screen says what its size means",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.",
       "ar": "إذا كان هناك تحميل جارٍ عند تبديل «وضع التخزين»، لا يتغيّر الوضع، ويخبرك التطبيق بذلك بدلًا من التبديل دون مسح."
-    },
-    {
-      "version": "5.17.288",
-      "title": "Downloads and clearing no longer collide",
-      "date": "2026-12-16",
-      "en": "If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.",
-      "ar": "إذا طلبت مسح بيانات الدراسة المحمّلة أثناء جريان التحميل، يخبرك التطبيق بذلك ويترك كل شيء كما كان بدلًا من المسح في منتصفه."
     }
   ]
 }

@@ -358,6 +358,9 @@ describe('mushaf regroup: zero feature loss', () => {
     'tajweed-course-drill-rule',
     'tajweed-course-toggle-done',
     'tajweed-course-mode',
+    // v5.17.293 (C79): the study modal's previous/next pair beside the
+    // reference. One action, both directions, so it is added once.
+    'ayah-step',
     'mushaf-open-track',
     'player-sleep-cycle',
     'hifz-ayah-mark',

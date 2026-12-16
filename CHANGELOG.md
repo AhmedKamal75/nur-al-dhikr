@@ -1,3 +1,7 @@
+# v5.17.293 - Step through ayahs in the study view
+
+- The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.
+
 # v5.17.292 - The Offline screen says what its size means
 
 - The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.

@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.293 - Step through ayahs in the study view
+
+- The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.
+  Arabic: أصبح «وضع الدراسة» فيه زرّا «الآية السابقة» و«الآية التالية»، فتنتقل بين الآيات ويبقى مصدر التفسير الذي اخترته.
+  Date: 2026-12-16
+
 ## v5.17.292 - The Offline screen says what its size means
 
 - The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.

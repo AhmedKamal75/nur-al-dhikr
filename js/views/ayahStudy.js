@@ -15,6 +15,7 @@ import { ayahAudioUrl } from '../services/mushaf.js';
 import { buildAyahStudyExtras, renderAyahWords } from './tafsirPanel.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
 import { detailShowsTranslation } from '../domain/ayahClipboard.js';
+import { ayahStepTarget } from '../domain/ayahStep.js';
 
 /**
  * (v4.5) Feature-parity hifz row for the ayah detail: the SAME spaced-
@@ -143,6 +144,20 @@ export function buildAyahLinkDialog(lang, url) {
  * state.mushafSession (v5.2.9).
  */
 
+/**
+ * (C79) Step to the neighbouring ayah, beside the reference. The chevrons
+ * follow mushaf order, not reading order: previous is the RIGHT chevron and
+ * next is the LEFT, the same convention as the recitation console's transport
+ * row (UX-4). Rendered disabled at the ends of the book rather than hidden,
+ * so the pair keeps its place and its meaning.
+ */
+function stepButtonHTML(state, surahNumber, ayahNumber, dir, lang) {
+  const target = ayahStepTarget(state.quran?.meta?.surahs, surahNumber, ayahNumber, dir);
+  const label = t(dir === 'prev' ? 'audio.ayahPrev' : 'audio.ayahNext', lang);
+  const glyph = dir === 'prev' ? 'chevronRight' : 'chevronLeft';
+  return `<button type="button" class="btn btn--ghost btn--sm mushaf-ayah-detail__step" data-action="ayah-step" data-dir="${dir}" data-surah="${target ? target.surah : surahNumber}" data-ayah="${target ? target.ayah : ayahNumber}" aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}"${target ? '' : ' disabled'}>${icon(glyph, { size: 18 })}</button>`;
+}
+
 export function buildMushafAyahDetail(
   arabicText,
   surahDoc,
@@ -198,7 +213,11 @@ export function buildMushafAyahDetail(
   <div class="mushaf-ayah-detail">
     <h2 id="modal-title-mushaf-ayah" class="sr-only">${surahDoc ? escapeHTML(pickLocale({ en: surahDoc.nameEn, ar: surahDoc.nameAr }, lang)) : ''} ${surahNumber}:${ayahNumber}</h2>
     <p class="mushaf-ayah-detail__mode">${escapeHTML(t('study.title', lang))}</p>
-    <p class="mushaf-ayah-detail__ref" dir="ltr">${surahNumber}:${ayahNumber}${surahDoc ? ` \u2014 ${escapeHTML(pickLocale({ en: surahDoc.nameEn, ar: surahDoc.nameAr }, lang))}` : ''}</p>
+    <div class="mushaf-ayah-detail__nav">
+      ${stepButtonHTML(state, surahNumber, ayahNumber, 'prev', lang)}
+      <p class="mushaf-ayah-detail__ref" dir="ltr">${surahNumber}:${ayahNumber}${surahDoc ? ` \u2014 ${escapeHTML(pickLocale({ en: surahDoc.nameEn, ar: surahDoc.nameAr }, lang))}` : ''}</p>
+      ${stepButtonHTML(state, surahNumber, ayahNumber, 'next', lang)}
+    </div>
     <p class="mushaf-ayah-detail__arabic" dir="rtl" lang="ar">${arabicHTML}</p>
     ${detailShowsTranslation(state) && ayah?.translation ? `<p class="mushaf-ayah-detail__translation" dir="auto">${escapeHTML(ayah.translation)}</p>` : ''}
     ${cmpHTML}
