@@ -10,12 +10,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { probeOfflineGroups, groupUrlsFromCatalogs } from '../js/app/offlineProbe.js';
 import { quranUrls, mushafUrls } from '../js/domain/offline.js';
+import { dataCacheName } from './helpers/dataCacheName.mjs';
 
 const BASE = 'https://offline.invalid/';
 const abs = (p) => new URL(p, BASE).href;
 
 /** A CacheStorage stand-in holding exactly the given paths. */
-function fakeCaches(paths, { failKeys = false, failOpen = false, names = ['app-v1-data'] } = {}) {
+function fakeCaches(paths, { failKeys = false, failOpen = false, names = [dataCacheName()] } = {}) {
   return {
     async keys() {
       if (failKeys) throw new Error('keys unavailable');

@@ -40,6 +40,7 @@ import { HADITH_BOOK_URL, TAFSIR_TEXT_URL, VIEWS } from '../core/config.js';
 import { store } from '../core/state/store.js';
 import { actions } from '../core/state/actions.js';
 import { rt } from './rt.js';
+import { isDataCacheName } from './dataCache.js';
 
 const ID_RE = /^[a-z0-9-]{1,40}$/;
 const SURAH_NUMBERS = Array.from({ length: 114 }, (_, k) => k + 1);
@@ -123,9 +124,7 @@ function appBase() {
 async function cachedPaths(cacheStore) {
   let names;
   try {
-    names = (await cacheStore.keys()).filter(
-      (name) => typeof name === 'string' && name.endsWith('-data')
-    );
+    names = (await cacheStore.keys()).filter((name) => isDataCacheName(name));
   } catch {
     return null;
   }
@@ -227,8 +226,15 @@ export function maybeProbeHadithBooks(state) {
   if (!Array.isArray(books) || books.length === 0) return;
   if (state.offlineJobs?.running === true) return;
   rt.hadithOfflineProbeStarted = true;
+  const epoch = rt.offlineProbeEpoch;
   probeHadithBooks({ books: state.hadith?.index?.books })
-    .then((probe) => store.dispatch(actions.setHadithOfflineBooks(probe)))
+    .then((probe) => {
+      // (v5.17.285) Same rule as the group probe: a book read that started
+      // before a cache clear answers a question nobody is asking any more, and
+      // writing it back would claim downloads the clear just deleted.
+      if (!probeEpochIsCurrent(epoch)) return;
+      store.dispatch(actions.setHadithOfflineBooks(probe));
+    })
     .catch(() => {
       /* a check that cannot run leaves the stored rows alone */
     });
@@ -242,28 +248,17 @@ export function maybeProbeHadithBooks(state) {
 export function refreshHadithOfflineProbe() {
   const state = store.getState();
   if (state.activeView !== VIEWS.HADITH) return Promise.resolve(null);
+  const epoch = rt.offlineProbeEpoch;
   return probeHadithBooks({ books: state.hadith?.index?.books })
     .then((probe) => {
+      // (v5.17.285) A batch-completion re-read can also straddle a clear.
+      if (!probeEpochIsCurrent(epoch)) return null;
       store.dispatch(actions.setHadithOfflineBooks(probe));
       return probe;
     })
     .catch(() => null);
 }
 
-/**
- * Run the probe once per Offline view open.
- *
- * Same discipline as maybeProbeStorage: the trigger is the view being open,
- * the guard is a flag on the runtime, and the answer goes into state so the
- * render reads it rather than calling out from inside a render. A batch in
- * flight is left alone - its own finally block writes the measured row, and
- * the repair path re-probes when it finishes.
- *
- * A probe that cannot run dispatches nothing, so the rows keep the stored
- * values they had. A failed check is not a finding.
- *
- * @param {object} state
- */
 /**
  * (C75) Is a probe result still current? A cache clear bumps the epoch, so a
  * check that started before it answers a question nobody is asking any more.
@@ -286,6 +281,20 @@ export function clearConfirmedByProbe(probe) {
   return groups.every((g) => g && Number(g.present) === 0);
 }
 
+/**
+ * Run the probe once per Offline view open.
+ *
+ * Same discipline as maybeProbeStorage: the trigger is the view being open,
+ * the guard is a flag on the runtime, and the answer goes into state so the
+ * render reads it rather than calling out from inside a render. A batch in
+ * flight is left alone - its own finally block writes the measured row, and
+ * the repair path re-probes when it finishes.
+ *
+ * A probe that cannot run dispatches nothing, so the rows keep the stored
+ * values they had. A failed check is not a finding.
+ *
+ * @param {object} state
+ */
 export function maybeProbeOfflineCache(state) {
   if (state.activeView !== VIEWS.OFFLINE) {
     rt.offlineProbeStarted = false;
@@ -324,8 +333,14 @@ export function maybeProbeOfflineCache(state) {
 export async function invalidateAndReprobeOfflineCache() {
   rt.offlineProbeEpoch += 1;
   rt.offlineProbeStarted = false;
+  // (v5.17.285) The Ahadeeth badges read the same caches, so the map measured
+  // before the clear is the same stale answer: drop it and clear the latch, or
+  // the tiles keep claiming downloads the clear deleted until the reader
+  // leaves the view and comes back.
+  rt.hadithOfflineProbeStarted = false;
   store.dispatch(actions.setOfflineProbe(null));
   store.dispatch(actions.setOfflineProbeUnknown(false));
+  store.dispatch(actions.setHadithOfflineBooks(null));
   const epoch = rt.offlineProbeEpoch;
   const state = store.getState();
   let probe = null;
@@ -340,5 +355,17 @@ export async function invalidateAndReprobeOfflineCache() {
   if (!probeEpochIsCurrent(epoch)) return null;
   if (probe) store.dispatch(actions.setOfflineProbe(probe));
   else store.dispatch(actions.setOfflineProbeUnknown(true));
+  // The book badges follow the same clear. A re-read that cannot run leaves the
+  // map dropped: the tiles then fall back to the app's own record of what it
+  // downloaded, which the clear itself reset - a measurement that failed is not
+  // evidence about the device, so it must not overrule that record.
+  try {
+    const books = await probeHadithBooks({ books: state.hadith?.index?.books });
+    if (probeEpochIsCurrent(epoch) && books) {
+      store.dispatch(actions.setHadithOfflineBooks(books));
+    }
+  } catch {
+    /* the map stays dropped */
+  }
   return probe;
 }

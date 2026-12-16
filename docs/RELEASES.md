@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.285 - Ahadeeth book badges update after a clear
+
+- After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.
+  Arabic: بعد مسح بيانات الدراسة المحمّلة، لم تعد بطاقات الكتب في «الأحاديث» تُظهر تنزيلات لم تبقَ على هذا الجهاز.
+  Date: 2026-12-16
+
 ## v5.17.284 - Switching storage mode asks first
 
 - Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.

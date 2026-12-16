@@ -17,6 +17,7 @@ import { VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { showToast } from '../ui/toast.js';
 import { rt } from './rt.js';
+import { isDataCacheName } from './dataCache.js';
 import { audioCacheUsage } from '../services/audioStore.js';
 import { probeOfflineGroups, invalidateAndReprobeOfflineCache } from './offlineProbe.js';
 import {
@@ -185,7 +186,7 @@ export async function clearTextCache() {
     const keys = await caches.keys();
     let n = 0;
     for (const k of keys) {
-      if (/nur-al-dhikr.*-data$/.test(k) && (await caches.delete(k))) n += 1;
+      if (isDataCacheName(k) && (await caches.delete(k))) n += 1;
     }
     return n;
   } catch {
@@ -509,9 +510,7 @@ async function openDataCaches() {
     return [];
   }
   try {
-    const names = (await cacheStore.keys()).filter(
-      (name) => typeof name === 'string' && name.endsWith('-data')
-    );
+    const names = (await cacheStore.keys()).filter((name) => isDataCacheName(name));
     return await Promise.all(names.map((name) => cacheStore.open(name)));
   } catch {
     return [];

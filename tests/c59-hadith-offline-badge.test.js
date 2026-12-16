@@ -24,6 +24,7 @@ import { rt } from '../js/app/rt.js';
 import { VIEWS, HADITH_BOOK_URL } from '../js/core/config.js';
 import { validateHadithDoc } from '../js/services/hadith.js';
 import { t } from '../js/core/i18n.js';
+import { dataCacheName } from './helpers/dataCacheName.mjs';
 import { formatBytes } from '../js/core/utils.js';
 import { en } from '../js/core/i18n/en.js';
 import { ar } from '../js/core/i18n/ar.js';
@@ -56,7 +57,7 @@ function fakeCaches(paths, { failKeys = false, failOpen = false } = {}) {
   return {
     async keys() {
       if (failKeys) throw new Error('keys unavailable');
-      return ['app-v1-data'];
+      return [dataCacheName()];
     },
     async open() {
       if (failOpen) throw new Error('open failed');
@@ -241,7 +242,7 @@ describe('removal pricing', () => {
   test('a present book whose responses carry no length is not priced at nothing', async () => {
     const store_ = {
       async keys() {
-        return ['app-v1-data'];
+        return [dataCacheName()];
       },
       async open() {
         return {
@@ -326,7 +327,7 @@ describe('the answer follows the cache', () => {
     let opens = 0;
     const counting = {
       async keys() {
-        return ['app-v1-data'];
+        return [dataCacheName()];
       },
       async open() {
         opens += 1;
@@ -351,7 +352,7 @@ describe('the answer follows the cache', () => {
     let opens = 0;
     const counting = {
       async keys() {
-        return ['app-v1-data'];
+        return [dataCacheName()];
       },
       async open() {
         opens += 1;

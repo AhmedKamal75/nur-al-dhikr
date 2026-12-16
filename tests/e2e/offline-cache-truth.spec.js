@@ -9,7 +9,12 @@
  */
 import { test, expect } from '@playwright/test';
 
-const CACHE = 'app-v1-data';
+import { readFileSync } from 'node:fs';
+
+// The app's own data-cache name, read out of sw.js rather than typed in: any
+// other name is a cache the app never writes, so a fixture using one would
+// model a cache the clear cannot delete (v5.17.285).
+const CACHE = `${/const VERSION = '([^']+)'/.exec(readFileSync('sw.js', 'utf8'))[1]}-data`;
 const AT = Date.UTC(2026, 11, 4, 10, 0, 0);
 
 test.use({ viewport: { width: 390, height: 844 } });
