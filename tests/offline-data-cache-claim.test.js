@@ -114,9 +114,15 @@ test('a batch cannot slip into the clear while it waits on the estimate', async 
 });
 
 test('each refusal has its own sentence, and both exist in both locales', () => {
-  assert.equal(refusalMessageKey('batch'), 'offline.clearRefusedBatch');
-  assert.equal(refusalMessageKey('clear'), 'offline.batchRefusedClear');
-  assert.equal(refusalMessageKey(null), null, 'nothing refused, nothing said');
+  assert.equal(refusalMessageKey('batch', 'clear'), 'offline.clearRefusedBatch');
+  assert.equal(refusalMessageKey('clear', 'batch'), 'offline.batchRefusedClear');
+  assert.equal(
+    refusalMessageKey('clear', 'clear'),
+    null,
+    'the action already running is the one asked for, so its own sentence speaks'
+  );
+  assert.equal(refusalMessageKey('batch', 'batch'), null, 'unreachable, and silent if reached');
+  assert.equal(refusalMessageKey(null, 'clear'), null, 'nothing refused, nothing said');
 
   // The sentences themselves, pinned in both languages: a missing translation
   // would otherwise fall back to the key and ship as "offline.clearRefusedBatch".

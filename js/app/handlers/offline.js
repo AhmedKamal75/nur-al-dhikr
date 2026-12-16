@@ -8,7 +8,10 @@ import { t } from '../../core/i18n.js';
 import { actions, store } from '../../core/state.js';
 import { showToast } from '../../ui/toast.js';
 import {
+  acquireDataCacheClaim,
+  dataCacheClaimOwner,
   refusalMessageKey,
+  releaseDataCacheClaim,
   runOfflineBatch,
   stopOfflineBatch,
   clearStudyData,
@@ -124,9 +127,25 @@ export async function downloadedTextPresent() {
  * mode's own bookkeeping is in place when the measurement is retaken.
  */
 export async function applyCompressedMode(on, lang) {
-  store.dispatch(actions.updateSettings({ compressedDownloads: on }));
-  await clearStudyData();
-  showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
+  // (5.17.289) Take the claim before writing the mode. The flip is destructive,
+  // and writing the mode first meant a refused clear left the reader in the new
+  // mode with the old-encoding bytes still on disk and a success sentence over
+  // the top. Holding the claim first means the mode and the switch are only ever
+  // changed when the clear that goes with them can actually run.
+  const claim = acquireDataCacheClaim('clear');
+  if (!claim) {
+    const key = refusalMessageKey(dataCacheClaimOwner(), 'clear');
+    if (key) showToast(t(key, lang));
+    return { refused: dataCacheClaimOwner() };
+  }
+  try {
+    store.dispatch(actions.updateSettings({ compressedDownloads: on }));
+    await clearStudyData(claim);
+    showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
+    return { ok: true };
+  } finally {
+    releaseDataCacheClaim(claim);
+  }
 }
 
 /**
@@ -137,7 +156,8 @@ export async function applyCompressedMode(on, lang) {
 function startBatch(groupIds) {
   void runOfflineBatch(groupIds).then((result) => {
     if (result?.refused) {
-      showToast(t(refusalMessageKey(result.refused), store.getState().settings.language));
+      const key = refusalMessageKey(result.refused, 'batch');
+      if (key) showToast(t(key, store.getState().settings.language));
     }
   });
 }
@@ -161,7 +181,9 @@ export const clickHandlers = {
     if (job) {
       void runOfflineBatch([job]).then((result) => {
         if (result?.refused) {
-          showToast(t(refusalMessageKey(result.refused), store.getState().settings.language));
+          showToast(
+            t(refusalMessageKey(result.refused, 'batch'), store.getState().settings.language)
+          );
           return;
         }
         refreshHadithOfflineProbe();
@@ -277,7 +299,10 @@ export const clickHandlers = {
     // (5.17.288) A batch that started between the tap and here holds the caches,
     // so nothing was cleared and the sentence must say that rather than claim it.
     if (result?.refused) {
-      showToast(t(refusalMessageKey(result.refused), lang));
+      // A refusal can be silent: (clear, clear) is the action already running,
+      // and its own sentence is on its way.
+      const key = refusalMessageKey(result.refused, 'clear');
+      if (key) showToast(t(key, lang));
       return;
     }
     const { fresh } = result;
@@ -346,7 +371,10 @@ export const changeHandlers = [
         return;
       }
       if (decision === 'apply') {
-        await applyCompressedMode(on, lang);
+        const result = await applyCompressedMode(on, lang);
+        // (5.17.289) A refused flip changes nothing, so the switch goes back to
+        // the mode the app is actually in rather than showing one it is not.
+        if (result?.refused) el.checked = current;
         return;
       }
       // The change event has already moved the switch; the dialog owns it
