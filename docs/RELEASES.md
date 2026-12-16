@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.283 - Page turns start from the page on screen
+
+- Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.
+  Arabic: كان الضغط مرتين بسرعة على زرّي «الصفحة التالية» و«الصفحة السابقة» قد ينقلك إلى صفحة غير التي تقصدها. الآن يبدأ كل انتقال من الصفحة الظاهرة على الشاشة.
+  Date: 2026-12-16
+
 ## v5.17.282 - Clearing downloads updates the Offline screen
 
 - After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.

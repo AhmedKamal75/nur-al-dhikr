@@ -668,4 +668,38 @@ describe('mushaf deep link: `?s=2&ay=255` opens THAT ayah (v5.17.21 fix)', () =>
       store.dispatch(actions.navigate('home', {}));
     }
   });
+
+  test('a turn resolves from the URL page, not from a state page the router has not caught up with (B167)', async () => {
+    // The live fault this pins: every navigation writes location.hash FIRST and
+    // dispatches NAVIGATE after (router.js go()), so between the two the URL and
+    // state.activeParams disagree and the state page is the older one. A turn
+    // that resolves its origin from state computes the wrong destination from
+    // there, and the post-await staleness guard then abandons it once state
+    // catches up — the reader presses a page-turn key and nothing happens, which
+    // is how mushaf-physical-swipe reddened a main build.
+    const shim = { location: { hash: '' }, scrollTo() {} };
+    globalThis.window = shim;
+    try {
+      const { navigateMushafPage } = await import('../js/app/handlers/quran.js');
+      const { setMushafMeta, setMushafPage, setMushafBookmark, navigate } = actions;
+      store.dispatch(setMushafMeta(meta));
+      for (const n of pages) store.dispatch(setMushafPage(String(n), pageDoc(n)));
+      store.dispatch(setMushafBookmark(BOOKMARK));
+
+      // State says KURSI_PAGE; the URL already says the page after it. This is
+      // the measured divergence (7 of 8 throttled runs, 1 of 8 unthrottled),
+      // not a synthetic one.
+      store.dispatch(navigate('mushaf', { page: String(KURSI_PAGE) }));
+      shim.location.hash = `#/mushaf?page=${KURSI_PAGE + 1}`;
+      assert.equal(await navigateMushafPage('prev'), true, 'the turn happens, it is not abandoned');
+      assert.equal(
+        shim.location.hash,
+        `#/mushaf?page=${KURSI_PAGE}`,
+        'the page before where the URL is, not the page before the stale state page'
+      );
+    } finally {
+      delete globalThis.window;
+      store.dispatch(actions.navigate('home', {}));
+    }
+  });
 });

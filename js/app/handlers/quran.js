@@ -29,7 +29,7 @@ import {
 
 import { MUSHAF_META_URL, VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
-import { go, replaceGo } from '../../core/router.js';
+import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { getVerseAudio } from '../../services/audioStore.js';
 import {
@@ -134,7 +134,19 @@ export async function navigateMushafPage(direction, { animate = true } = {}) {
   // uses it too, or that staleness guard would fire on every turn from an
   // ayah deep link and refuse to turn at all.
   const { mushafRoutePage } = await mushafView();
-  const page = mushafRoutePage(state).page;
+  // (v5.17.83, B167) The page you are turning FROM is resolved from the URL,
+  // not from state.activeParams. Every navigation writes location.hash first
+  // and dispatches NAVIGATE after (router.js go()), so between the two the URL
+  // is ahead of the state by exactly one navigation — and a turn resolved from
+  // the older state page computes the wrong destination (a back-to-back pair
+  // turned 4→2 instead of 4→3) and was then abandoned by the staleness guard
+  // below once state caught up, so the key did nothing at all. Reading the URL
+  // keeps the resolution chain intact: params come from the same parseHash the
+  // router uses, so an ayah deep link (`?s=2&ay=255`, no `page`) still resolves
+  // through ayahPages exactly as mushafRoutePage always has.
+  const urlPage = () =>
+    mushafRoutePage({ ...store.getState(), activeParams: parseHash().params }).page;
+  const page = urlPage();
   const spreadOn = mushafSpreadActive(state.settings.mushafPrefs);
   const right = spreadOn ? spreadRightPage(page) : page;
   const dest =
@@ -166,7 +178,11 @@ export async function navigateMushafPage(direction, { animate = true } = {}) {
   }
 
   const current = store.getState();
-  const currentPage = mushafRoutePage(current).page;
+  // Compare URL to URL: a real navigation that landed during the awaited page
+  // load still abandons this turn (that is what the guard is for), but the
+  // store merely catching up to the URL we turned from no longer counts as
+  // interference.
+  const currentPage = urlPage();
   if (
     rt.mushafNavigationIntent !== intent ||
     current.activeView !== state.activeView ||

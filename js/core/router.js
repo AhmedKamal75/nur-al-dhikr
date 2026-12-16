@@ -26,7 +26,10 @@ export const safeDecode = (s) => {
   }
 };
 
-function parseHash() {
+/** Parse the CURRENT location.hash into { view, params }. Exported so a
+ *  handler that must agree with the URL (rather than with the store, which
+ *  lags it by a dispatch) can read the same parse the router uses. */
+export function parseHash() {
   let hash = window.location.hash || '';
   if (hash.startsWith('#')) hash = hash.slice(1);
   if (hash.startsWith('/')) hash = hash.slice(1);
