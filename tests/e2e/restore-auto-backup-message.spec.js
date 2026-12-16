@@ -17,6 +17,9 @@
  */
 import { test, expect } from '@playwright/test';
 
+/** A real built-in library item id, so the library index keeps it. */
+const SEEDED_FAVORITE = 'adh-mor-001';
+
 const STATE_KEY = 'nurAlDhikr:v2:state';
 const AUTO_KEY = 'nur-al-dhikr-auto-backup';
 
@@ -36,16 +39,16 @@ async function seed(page, { lang, snapshot }) {
       const state = {
         settings: { language, themeMode: 'light', reduceMotion: true },
         backupMeta: { lastAutoBackupAt: Date.now() - 60_000 },
-        // (v5.17.286) `favorites` holds CUSTOM-LIBRARY ITEM IDS, not ayah
-        // references: toggleFavorite is dispatched only from the item handlers
-        // and forms with an itemId, and ayah references live in
-        // `ayahBookmarks`. A seeded ayah id here is dangling by definition, and
-        // the app's own PRUNE_DANGLING_REFS (slices/shell.js) removes it at the
-        // first library index load - which made this spec compare raw storage
-        // across that rewrite and redden for a reason unrelated to the message
-        // it exists to check. Seed nothing; the assertion below is that a
-        // restore changes nothing.
-        favorites: [],
+        // `favorites` holds custom-library ITEM IDS, not ayah references:
+        // toggleFavorite is dispatched only from the item handlers and forms
+        // with an itemId, and ayah references live in `ayahBookmarks`. An ayah
+        // ref seeded here is dangling by definition and PRUNE_DANGLING_REFS
+        // (slices/shell.js) removes it at the first library index load, so this
+        // fixture uses a real built-in item id from data/adhkar.json instead.
+        // The assertion below then has something a wipe would actually remove.
+        // Inlined, not a module constant: seed() runs inside the page, where
+        // module scope does not exist.
+        favorites: ['adh-mor-001'],
       };
       localStorage.setItem(key, JSON.stringify(state));
       // Record every toast the app shows: the pill auto-dismisses after 2.2 s,
@@ -143,9 +146,10 @@ for (const lang of ['en', 'ar']) {
   }) => {
     await seed(page, { lang, snapshot: null });
     const { before } = await tapRestore(page);
-    await expect
-      .poll(() => page.evaluate(() => window.__toasts || []), { timeout: 10000 })
-      .toContain(MESSAGE[lang]);
+    // If this id ever stops being a real library item the prune drops it and the
+    // state comparison below would pass by comparing nothing to nothing, so the
+    // fixture proves itself here.
+    expect(JSON.parse(before)).toEqual([SEEDED_FAVORITE]);
     // The message is what this test exists for, so it is asserted first and a
     // future failure names the message rather than the state.
     await expect
