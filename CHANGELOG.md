@@ -1,3 +1,7 @@
+# v5.17.292 - The Offline screen says what its size means
+
+- The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.
+
 # v5.17.291 - Downloading again after a clear
 
 - After you clear your downloads, downloading again works straight away, and a clear still cannot come back.

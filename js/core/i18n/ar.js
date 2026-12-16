@@ -333,7 +333,8 @@ export const ar = {
   'offline.stop': 'إيقاف',
   'offline.downloading': 'جارٍ التحميل…',
   'offline.manageTitle': 'إدارة التخزين دون اتصال',
-  'offline.manageMeta': '{mb} ميجابايت للمحتوى على الجهاز',
+  'offline.manageMeta': 'يمكن تنزيل {mb} ميجابايت من نصوص الدراسة.',
+  'offline.manageMetaOnDevice': '{done} من {total} من مجموعات المحتوى على هذا الجهاز.',
   'offline.groupsTitle': 'مجموعات المحتوى',
   'offline.group.quran': 'نص القرآن',
   'offline.group.translations': 'الترجمات',
@@ -344,6 +345,9 @@ export const ar = {
   'offline.complete': 'تم التحميل',
   'offline.partial': '{done}/{total} ملف',
   'offline.notDownloaded': 'غير محمّل',
+  // (CR-105, creativity) «ملفًا» is the 11-to-99 form: it is right for every group
+  // today because each holds hundreds of files, and it would be wrong for a group
+  // of 3 to 10 files. Change this string if such a group is ever added.
   'offline.missingOfTotal': '{missing} من أصل {total} ملفًا غير متوفرة على هذا الجهاز',
   'offline.repair': 'إصلاح',
   'offline.downloadGroup': 'تحميل',

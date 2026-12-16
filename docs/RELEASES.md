@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.292 - The Offline screen says what its size means
+
+- The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.
+  Arabic: أصبح سطر الحجم في «المكتبة دون اتصال» يبيّن مقدار ما يمكن تنزيله من نصوص الدراسة، وعدد مجموعات المحتوى الموجودة بالفعل على هذا الجهاز.
+  Date: 2026-12-16
+
 ## v5.17.291 - Downloading again after a clear
 
 - After you clear your downloads, downloading again works straight away, and a clear still cannot come back.
