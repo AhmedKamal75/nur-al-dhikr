@@ -18,10 +18,10 @@ import {
   ensureOfflineQuota,
 } from '../offlineJobs.js';
 import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineStatus } from '../../domain/offline.js';
-import { refreshHadithOfflineProbe, clearConfirmedByProbe } from '../offlineProbe.js';
-import { formatBytes, pickLocale } from '../../core/utils.js';
 import { buildConfirm } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
+import { refreshHadithOfflineProbe, clearConfirmedByProbe } from '../offlineProbe.js';
+import { formatBytes, pickLocale } from '../../core/utils.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
 
 /**
@@ -55,6 +55,46 @@ export function canRemoveBook(state, bookId) {
       probe: state?.hadithOfflineBooks,
     }) === 'ready'
   );
+}
+
+/**
+ * (C76) What a storage-mode flip should do, from three facts: the value the
+ * switch now carries, the value the app is actually in, and whether anything
+ * is downloaded to lose. Pure and exported so the decision table is testable
+ * without a DOM.
+ *   'noop'    - the switch carries the mode the app is already in.
+ *   'apply'   - a real change with nothing on the device to clear.
+ *   'confirm' - a real change that will clear downloaded text, or a probe that
+ *               could not tell. An unavailable check is not evidence that
+ *               nothing is downloaded, so it asks (the C75 rule).
+ */
+export function compressedModeDecision({ on, current, downloaded }) {
+  if (on === current) return 'noop';
+  return downloaded === false ? 'apply' : 'confirm';
+}
+
+/** Is there downloaded study text to lose? true, false, or null when unknown. */
+export async function downloadedTextPresent() {
+  try {
+    if (typeof caches === 'undefined') return null;
+    const keys = await caches.keys();
+    for (const key of keys) {
+      if (!/nur-al-dhikr.*-data$/.test(key)) continue;
+      const cache = await caches.open(key);
+      if ((await cache.keys()).length > 0) return true;
+    }
+    return false;
+  } catch {
+    return null;
+  }
+}
+
+/** The flip itself, unchanged from v5.3.0 apart from being callable twice. */
+export async function applyCompressedMode(on, lang) {
+  store.dispatch(actions.updateSettings({ compressedDownloads: on }));
+  await clearTextCache();
+  store.dispatch(actions.updateSettings({ offline: {} }));
+  showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
 }
 
 export const clickHandlers = {
@@ -131,6 +171,17 @@ export const clickHandlers = {
 
   // (v5.17.2, audit F-04) explicit "clear downloaded study data" budget:
   // text corpora only — audio and settings survive.
+  // (C76) The confirmed half of the storage-mode switch. The dialog's Cancel
+  // and Escape close it through the generic modal path with nothing written,
+  // so the destructive work lives only here.
+  'offline-compressed-confirmed': async (ds) => {
+    const lang = store.getState().settings.language;
+    const on = ds.on === '1';
+    await applyCompressedMode(on, lang);
+    closeModal();
+    syncCompressedSwitch(on);
+  },
+
   'offline-clear-study': async () => {
     const lang = store.getState().settings.language;
     const { fresh } = await clearStudyData();
@@ -186,12 +237,35 @@ export const changeHandlers = [
     // belongs to the change pipeline, which reads el.checked after the fact.
     sel: '[data-action="offline-toggle-compressed"]',
     run: async (ds, el) => {
-      const on = el.checked === true;
       const lang = store.getState().settings.language;
-      store.dispatch(actions.updateSettings({ compressedDownloads: on }));
-      await clearTextCache();
-      store.dispatch(actions.updateSettings({ offline: {} }));
-      showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
+      const current = store.getState().settings.compressedDownloads === true;
+      const on = el.checked === true;
+      // (C76) Ask before destroying downloaded study text. The probe answers
+      // false only when it could actually look, so an unavailable Cache API
+      // still asks rather than assuming there is nothing to lose.
+      const downloaded = await downloadedTextPresent();
+      const decision = compressedModeDecision({ on, current, downloaded });
+      if (decision === 'noop') {
+        el.checked = current;
+        return;
+      }
+      if (decision === 'apply') {
+        await applyCompressedMode(on, lang);
+        return;
+      }
+      // The change event has already moved the switch; the dialog owns it
+      // until it commits, so Cancel or Escape leaves the screen agreeing with
+      // the app instead of showing a mode it is not in.
+      el.checked = current;
+      openModal(
+        buildConfirm({
+          message: t('offline.compressedConfirm', lang),
+          confirmAction: 'offline-compressed-confirmed',
+          confirmData: { on: on ? '1' : '0' },
+          confirmLabel: t('offline.compressedConfirmAction', lang),
+          lang,
+        })
+      );
     },
   },
   {
@@ -229,3 +303,15 @@ export const changeHandlers = [
     },
   },
 ];
+
+/**
+ * (C76) Put the switch where the app actually is. The renderer morphs
+ * attributes rather than rebuilding #main, and a checkbox's live `checked`
+ * property is not an attribute, so the element keeps the position the dialog
+ * restored while the mode moved underneath it. Declared below the handler
+ * tables so the click table stays free of the toggle's own selector.
+ */
+function syncCompressedSwitch(on) {
+  const box = document.querySelector('[data-action="offline-toggle-compressed"]');
+  if (box) box.checked = on === true;
+}

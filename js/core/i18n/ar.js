@@ -398,6 +398,9 @@ export const ar = {
   'offline.cancelled': 'توقف — تم حفظ التقدم.',
   'offline.compressedOn': 'التخزين المضغوط مفعّل — مُسحت التحميلات القديمة.',
   'offline.compressedOff': 'التخزين العادي مفعّل — مُسحت التحميلات القديمة.',
+  'offline.compressedConfirm':
+    'تبديل «وضع التخزين» يمسح تحميلات الدراسة المحمّلة، وقد تحتاج إلى تحميلها مرة أخرى. أمّا التنزيلات الصوتية فلا تتأثر.',
+  'offline.compressedConfirmAction': 'بدّل وامسح',
   // v3.10: التلاوة المتصلة مع المتابعة
   'audio.reciteSurah': 'تلاوة السورة',
   'audio.reciteStop': 'إيقاف التلاوة',

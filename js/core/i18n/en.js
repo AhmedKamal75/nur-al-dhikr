@@ -432,6 +432,9 @@ export const en = {
   'offline.cancelled': 'Stopped — progress is saved.',
   'offline.compressedOn': 'Compressed storage on — cleared old downloads.',
   'offline.compressedOff': 'Standard storage on — cleared old downloads.',
+  'offline.compressedConfirm':
+    'Switching storage mode clears the study text you have downloaded, so you may need to download it again. Your audio downloads are not affected.',
+  'offline.compressedConfirmAction': 'Switch and clear',
   // v3.10: continuous follow-along recitation
   'audio.reciteSurah': 'Recite surah',
   'audio.reciteStop': 'Stop recitation',

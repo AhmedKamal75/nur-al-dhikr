@@ -14,7 +14,7 @@ import { fetchJSON } from '../js/app/net.js';
 import { actions, store } from '../js/core/state.js';
 import { sanitizeSettings } from '../js/core/config.js';
 import { clearTextCache } from '../js/app/offlineJobs.js';
-import { changeHandlers } from '../js/app/handlers/offline.js';
+import { applyCompressedMode, changeHandlers } from '../js/app/handlers/offline.js';
 
 // (v5.17.17) The storage switches are change handlers, not click handlers: a
 // click-dispatched checkbox has its native toggle cancelled by preventDefault,
@@ -162,11 +162,15 @@ test('gzip: toggle flips pref, wipes data caches, resets statuses', async () => 
   };
   prefOff();
   try {
-    await resolve('offline-toggle-compressed')({}, { checked: true });
+    // (C76) The switch asks before it clears anything, so the flip itself is
+    // the confirmed half's work. The ask, the restore and the Cancel/Escape
+    // paths need a real DOM and are pinned in
+    // tests/e2e/offline-compressed-confirm.spec.js.
+    await applyCompressedMode(true, 'en');
     assert.equal(store.getState().settings.compressedDownloads, true);
     assert.deepEqual(deleted, ['nur-al-dhikr-v9-data']);
     assert.deepEqual(store.getState().settings.offline, {});
-    await resolve('offline-toggle-compressed')({}, { checked: false });
+    await applyCompressedMode(false, 'en');
     assert.equal(store.getState().settings.compressedDownloads, false);
   } finally {
     delete globalThis.document;
