@@ -8,6 +8,7 @@ import { t } from '../../core/i18n.js';
 import { actions, store } from '../../core/state.js';
 import { showToast } from '../../ui/toast.js';
 import {
+  refusalMessageKey,
   runOfflineBatch,
   stopOfflineBatch,
   clearStudyData,
@@ -128,14 +129,27 @@ export async function applyCompressedMode(on, lang) {
   showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
 }
 
+/**
+ * (5.17.288) A tapped download that is refused says so. The automatic essentials
+ * batch goes through runOfflineBatch directly and stays silent, because it will
+ * retry on its next eligible boot and the reader never asked for it.
+ */
+function startBatch(groupIds) {
+  void runOfflineBatch(groupIds).then((result) => {
+    if (result?.refused) {
+      showToast(t(refusalMessageKey(result.refused), store.getState().settings.language));
+    }
+  });
+}
+
 export const clickHandlers = {
   'offline-download-all': () => {
-    runOfflineBatch([...OFFLINE_GROUP_IDS]);
+    startBatch([...OFFLINE_GROUP_IDS]);
   },
 
   'offline-download-group': (ds) => {
     const id = String(ds.group || '');
-    if (OFFLINE_GROUP_IDS.includes(id)) runOfflineBatch([id]);
+    if (OFFLINE_GROUP_IDS.includes(id)) startBatch([id]);
   },
 
   // (v5.17.221, C38) one hadith book through the same runner. The id must
@@ -144,7 +158,15 @@ export const clickHandlers = {
     const job = hadithBookJob(store.getState().hadith?.index?.books, String(ds.bookId || ''));
     // (C59) the badge follows the cache once the download finishes, without
     // leaving the page: one re-read, not a poller.
-    if (job) void runOfflineBatch([job]).then(() => refreshHadithOfflineProbe());
+    if (job) {
+      void runOfflineBatch([job]).then((result) => {
+        if (result?.refused) {
+          showToast(t(refusalMessageKey(result.refused), store.getState().settings.language));
+          return;
+        }
+        refreshHadithOfflineProbe();
+      });
+    }
   },
 
   'offline-stop': () => {
@@ -250,8 +272,15 @@ export const clickHandlers = {
       closeModal();
       return;
     }
-    const { fresh } = await clearStudyData();
+    const result = await clearStudyData();
     closeModal();
+    // (5.17.288) A batch that started between the tap and here holds the caches,
+    // so nothing was cleared and the sentence must say that rather than claim it.
+    if (result?.refused) {
+      showToast(t(refusalMessageKey(result.refused), lang));
+      return;
+    }
+    const { fresh } = result;
     // (C75) The sentence may only claim the files are gone when the fresh
     // check actually found nothing present. A check that could not run, or
     // that still sees files, says so instead of claiming a clean device.
