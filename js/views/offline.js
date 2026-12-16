@@ -70,6 +70,18 @@ export function renderOffline(state) {
   const essentialsAuto = state.settings.offlineEssentialsAuto !== false;
   const pct = jobs.total > 0 ? Math.min(100, Math.round((jobs.done / jobs.total) * 100)) : 0;
   const totalMB = OFFLINE_GROUPS.reduce((n, g) => n + (compressed ? g.gzMB : g.sizeMB), 0);
+  // (CR-105) How many groups the probe actually found on the device. Null when
+  // the probe has not run or could not run: the line then shows the catalog size
+  // only, because a count it cannot stand behind is the thing this screen spent
+  // the day removing.
+  const probeNow = state.offlineProbe || null;
+  const groupsOnDevice =
+    probeNow && state.offlineProbeUnknown !== true
+      ? OFFLINE_GROUPS.filter((g) => {
+          const seen = probeNow[g.id];
+          return seen && seen.total > 0 && seen.present >= seen.total;
+        }).length
+      : null;
 
   const quota = jobs.quota;
   const meter =
@@ -156,7 +168,17 @@ export function renderOffline(state) {
     <details class="offline-management-disclosure">
       <summary class="offline-management-disclosure__summary">
         <span class="offline-management-disclosure__title">${t('offline.manageTitle', lang)}</span>
-        <span class="offline-management-disclosure__meta">${escapeHTML(t('offline.manageMeta', lang, { mb: totalMB }))}</span>
+        <span class="offline-management-disclosure__meta">${escapeHTML(t('offline.manageMeta', lang, { mb: totalMB }))}${
+          groupsOnDevice === null
+            ? ''
+            : ' ' +
+              escapeHTML(
+                t('offline.manageMetaOnDevice', lang, {
+                  done: groupsOnDevice,
+                  total: OFFLINE_GROUPS.length,
+                })
+              )
+        }</span>
       </summary>
       <div class="offline-management-disclosure__body">
         <section class="panel">

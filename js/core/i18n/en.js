@@ -361,7 +361,10 @@ export const en = {
   'offline.stop': 'Stop',
   'offline.downloading': 'Downloading…',
   'offline.manageTitle': 'Manage offline storage',
-  'offline.manageMeta': '{mb} MB available for on-device content',
+  // (CR-105) The number is the catalog's size, which is what can be downloaded.
+  // It used to be labelled as content on the device, which it never was.
+  'offline.manageMeta': '{mb} MB of study text can be downloaded.',
+  'offline.manageMetaOnDevice': '{done} of {total} groups are on this device.',
   'offline.groupsTitle': 'Content groups',
   'offline.group.quran': "Qur'an text",
   'offline.group.translations': 'Translations',
