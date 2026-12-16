@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.284 - Switching storage mode asks first
+
+- Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.
+  Arabic: أصبح تبديل «وضع التخزين» يسألك قبل أن يمسح تحميلات الدراسة المحمّلة، والتنزيلات الصوتية لا تتأثر.
+  Date: 2026-12-16
+
 ## v5.17.283 - Page turns start from the page on screen
 
 - Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.

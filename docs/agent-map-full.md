@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 369
+- js modules: 282 — data files: 30 — tests: 370
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -572,10 +572,10 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs.js; progress + completion live in the store so the view renders reactively.
 
-- exports: `removeBookConfirmMessage` (function), `canRemoveBook` (function), `clickHandlers` (object), `changeHandlers` (const)
+- exports: `removeBookConfirmMessage` (function), `canRemoveBook` (function), `compressedModeDecision` (function), `downloadedTextPresent` (function), `applyCompressedMode` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
-- handles: `offline-clear-study`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
-- i18n: `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
+- handles: `offline-clear-study`, `offline-compressed-confirmed`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
+- i18n: `offline.compressedConfirm`, `offline.compressedConfirmAction`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
 - routes: —
 
 ### `js/app/handlers/quiz.js`
@@ -3808,6 +3808,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `appliesToDate`: `js/services/calendarNotes.js`
 - `applyAudioCacheCapFromSettings`: `js/services/audioStore.js`
 - `applyCategoryFields`: `js/services/contentPrefs.js`
+- `applyCompressedMode`: `js/app/handlers/offline.js`
 - `applyItemFields`: `js/services/contentPrefs.js`
 - `applyItemOverrides`: `js/domain/contentLens.js`
 - `applyLibraryFields`: `js/services/contentPrefs.js`
@@ -4027,6 +4028,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `completeOldest`: `js/domain/qada.js`
 - `completedCount`: `js/services/checklist.js`
 - `completenessBucket`: `js/domain/prayerLog.js`
+- `compressedModeDecision`: `js/app/handlers/offline.js`
 - `computeFitScale`: `js/app/autoFit.js`
 - `computeFitr`: `js/domain/zakat.js`
 - `computeNisab`: `js/domain/zakat.js`
@@ -4145,6 +4147,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `downloadPlan`: `js/services/backup.js`
 - `downloadSurah`: `js/services/audioStore.js`
 - `downloadVerseFile`: `js/services/audioStore.js`
+- `downloadedTextPresent`: `js/app/handlers/offline.js`
 - `drawerSectionsHTML`: `js/ui/shell.js`
 - `drillHTML`: `js/views/roots.js`
 - `driverHasEnded`: `js/services/recitation.js`
@@ -5392,6 +5395,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `appliestodate`: `js/services/calendarNotes.js`
 - `applyaudiocachecapfromsettings`: `js/services/audioStore.js`
 - `applycategoryfields`: `js/services/contentPrefs.js`
+- `applycompressedmode`: `js/app/handlers/offline.js`
 - `applyitemfields`: `js/services/contentPrefs.js`
 - `applyitemoverrides`: `js/domain/contentLens.js`
 - `applylibraryfields`: `js/services/contentPrefs.js`
@@ -5810,6 +5814,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `component`: `js/views/library.js`
 - `composer`: `js/views/viewSheets.js`
 - `composition`: `js/app/boot.js`, `js/app/net.js`, `js/app.js`
+- `compressedmodedecision`: `js/app/handlers/offline.js`
 - `computation`: `js/domain/prayerTimeline.js`, `js/views/certificate.js`
 - `computed`: `js/domain/mutashabihat.js`, `js/domain/review.js`, `js/views/mutashabihat.js`
 - `computefitr`: `js/domain/zakat.js`
@@ -6075,6 +6080,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `downloadactionkey`: `js/domain/audioBatch.js`
 - `downloadbackup`: `js/services/backup.js`
 - `downloadblob`: `js/services/shareCard.js`
+- `downloadedtextpresent`: `js/app/handlers/offline.js`
 - `downloadone`: `js/app/audioEngine.js`
 - `downloadplan`: `js/services/backup.js`
 - `downloads`: `js/app/audioEngine.js`, `js/app/offlineJobs.js`, `js/views/audioManager.js`, `js/views/offline.js`
@@ -8544,6 +8550,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
 - `tests/c61-notes-search.test.js` — C61. My notes can be searched, and the search is transient by construction: it lives in ui, which is neither a persisted key nor a URL param, so a query (pins: `../js/app/handlers/journal.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`)
 - `tests/c75-offline-clear-evidence.test.js` — C75. After Clear downloaded study data, the Offline screen used to keep showing the measurement taken before the clear: a row could say "Downloaded" in the (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/offline.js`)
+- `tests/c76-offline-compressed-confirm.test.js` — C76. "Store downloads compressed" used to clear the reader's downloaded study text the instant it was touched, with no confirmation and nothing to undo. (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)

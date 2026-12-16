@@ -1,3 +1,7 @@
+# v5.17.284 - Switching storage mode asks first
+
+- Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.
+
 # v5.17.283 - Page turns start from the page on screen
 
 - Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.
