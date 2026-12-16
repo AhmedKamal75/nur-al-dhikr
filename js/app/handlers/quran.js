@@ -42,6 +42,7 @@ import {
 import { setSessionFlag, setSessionValue } from '../../domain/sessionFlags.js';
 import { getWord, dictEntryFor, wordBookmarkKey } from '../../domain/wordStudy.js';
 import { ayahClipboardText, detailShowsTranslation } from '../../domain/ayahClipboard.js';
+import { ayahStepTarget } from '../../domain/ayahStep.js';
 import * as speech from '../../services/speech.js';
 import {
   clampPage,
@@ -292,7 +293,45 @@ async function openWordStudy(request) {
   openModal(buildWordStudyPanel(store.getState()), { labelledBy: 'modal-title-word-study' });
 }
 
+// (C79) One step at a time. The modal is closed and rebuilt for the target
+// ayah, so a second tap that arrives before the first open lands would race
+// two builds; the flag makes the control inert for that window instead.
+let ayahStepInFlight = false;
+
+/** Step the study modal to the neighbouring ayah.
+ *
+ *  `open` is the seam the tests drive: in the app it is `openAyahStudy`, which
+ *  closes and rebuilds the modal. Deliberately not routed through
+ *  `tafsir-open`, which resets the edition: the session tab rides along and is
+ *  remembered for the target, so a later direct tap on that ayah keeps the
+ *  reader's choice. The reader behind the modal does not move.
+ */
+export async function runAyahStep(ds, { open = openAyahStudy } = {}) {
+  if (ayahStepInFlight) return null;
+  const surahs = store.getState().quran?.meta?.surahs;
+  const target = ayahStepTarget(surahs, ds.surah, ds.ayah, ds.dir);
+  if (!target) return null;
+  const tab = store.getState().mushafSession?.tafsirTab;
+  if (tab) setSessionValue(`study-tab:${target.surah}:${target.ayah}`, tab);
+  ayahStepInFlight = true;
+  try {
+    const page = currentAyahDetailPage(target.surah, target.ayah);
+    // Keep focus on the control that was used, unless the step landed on a
+    // boundary where that control is disabled — then let the modal take its
+    // own focus rather than aim at a button that cannot receive it.
+    const stillUsable = ayahStepTarget(surahs, target.surah, target.ayah, ds.dir);
+    const focusSelector = stillUsable ? `[data-action="ayah-step"][data-dir="${ds.dir}"]` : null;
+    await open(target.surah, target.ayah, page, { focusSelector });
+    return target;
+  } finally {
+    ayahStepInFlight = false;
+  }
+}
+
 export const clickHandlers = {
+  // (C79) the study modal's previous/next pair; see runAyahStep above.
+  'ayah-step': (ds) => runAyahStep(ds),
+
   // (v4.4) TRUE fullscreen Mushaf: the book expands to fill the whole
   // viewport. One handler owns every side effect so the view stays a
   // pure template: the state flag (renderer maps it to
