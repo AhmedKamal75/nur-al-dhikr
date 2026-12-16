@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 283 — data files: 30 — tests: 373
+- js modules: 283 — data files: 30 — tests: 374
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8570,8 +8570,9 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
 - `tests/c61-notes-search.test.js` — C61. My notes can be searched, and the search is transient by construction: it lives in ui, which is neither a persisted key nor a URL param, so a query (pins: `../js/app/handlers/journal.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`)
 - `tests/c75-offline-clear-evidence.test.js` — C75. After Clear downloaded study data, the Offline screen used to keep showing the measurement taken before the clear: a row could say "Downloaded" in the (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/offline.js`)
-- `tests/c76-offline-compressed-confirm.test.js` — C76. "Store downloads compressed" used to clear the reader's downloaded study text the instant it was touched, with no confirmation and nothing to undo. (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
-- `tests/c77-offline-clear-study-confirm.test.js` — C77. "Clear downloaded study data" used to erase on one tap. These pin the decision that guards the tap, and the confirm-time re-check of the running (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
+- `tests/c76-offline-compressed-confirm.test.js` — C76. "Store downloads compressed" used to clear the reader's downloaded study text the instant it was touched, with no confirmation and nothing to undo. (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`, `./helpers/dataCacheName.mjs`)
+- `tests/c77-offline-clear-study-confirm.test.js` — C77. "Clear downloaded study data" used to erase on one tap. These pin the decision that guards the tap, and the confirm-time re-check of the running (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`, `./helpers/dataCacheName.mjs`)
+- `tests/c78-offline-cache-rule.test.js` — C78. Three places decide what counts as a data cache. After 5.17.285 they share one rule in app/dataCache.js, except the function that decides whether to warn the (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)

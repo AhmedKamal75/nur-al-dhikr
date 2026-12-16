@@ -10,7 +10,6 @@ import { showToast } from '../../ui/toast.js';
 import {
   runOfflineBatch,
   stopOfflineBatch,
-  clearTextCache,
   clearStudyData,
   maybeAutoDownloadEssentials,
   hadithBookCachedBytes,
@@ -18,6 +17,7 @@ import {
   ensureOfflineQuota,
 } from '../offlineJobs.js';
 import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineStatus } from '../../domain/offline.js';
+import { isDataCacheName } from '../dataCache.js';
 import { buildConfirm } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
 import { refreshHadithOfflineProbe, clearConfirmedByProbe } from '../offlineProbe.js';
@@ -87,13 +87,21 @@ export function clearStudyDecision({ downloaded, running }) {
   return downloaded === false ? 'noop' : 'confirm';
 }
 
-/** Is there downloaded study text to lose? true, false, or null when unknown. */
+/**
+ * Is there downloaded study text to lose? true, false, or null when unknown.
+ *
+ * (C78) The cache rule comes from app/dataCache.js, the same one the clear and
+ * the enumeration use. This function decides whether to warn before destroying
+ * the reader's files, so it is the last place that should hold a private copy:
+ * its own regex was unanchored, and a name the clear would not delete could have
+ * asked for a confirmation about files the clear could not touch.
+ */
 export async function downloadedTextPresent() {
   try {
     if (typeof caches === 'undefined') return null;
     const keys = await caches.keys();
     for (const key of keys) {
-      if (!/nur-al-dhikr.*-data$/.test(key)) continue;
+      if (!isDataCacheName(key)) continue;
       const cache = await caches.open(key);
       if ((await cache.keys()).length > 0) return true;
     }
@@ -103,11 +111,20 @@ export async function downloadedTextPresent() {
   }
 }
 
-/** The flip itself, unchanged from v5.3.0 apart from being callable twice. */
+/**
+ * The flip itself.
+ *
+ * (C78) It clears the same corpus the clear button clears, so it goes through
+ * clearStudyData rather than repeating half of it: that call drops the cache and
+ * the rows, refreshes the storage meter, and re-reads the caches when the Offline
+ * view is on screen. Doing the first two by hand is what left the screen
+ * describing the cache it had just deleted, with a row still saying "Downloaded"
+ * for files that were gone. The mode is written before the clear so the new
+ * mode's own bookkeeping is in place when the measurement is retaken.
+ */
 export async function applyCompressedMode(on, lang) {
   store.dispatch(actions.updateSettings({ compressedDownloads: on }));
-  await clearTextCache();
-  store.dispatch(actions.updateSettings({ offline: {} }));
+  await clearStudyData();
   showToast(t(on ? 'offline.compressedOn' : 'offline.compressedOff', lang));
 }
 

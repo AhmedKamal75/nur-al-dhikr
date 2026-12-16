@@ -1,3 +1,7 @@
+# v5.17.287 - Switching storage mode updates the Offline screen
+
+- Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.
+
 # v5.17.286 - Clearing all downloads asks first
 
 - Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.

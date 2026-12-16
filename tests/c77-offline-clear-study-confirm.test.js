@@ -13,6 +13,7 @@ import { actions, store } from '../js/core/state.js';
 import { initialState } from '../js/core/state/initial.js';
 import { clearStudyDecision, clickHandlers } from '../js/app/handlers/offline.js';
 import { renderOffline } from '../js/views/offline.js';
+import { dataCacheName } from './helpers/dataCacheName.mjs';
 
 function stubCaches(map) {
   const deleted = [];
@@ -105,7 +106,7 @@ test('the clear button is disabled while a batch is running', () => {
 
 test('a batch that starts while the dialog is open is not cleared', async () => {
   stubDom();
-  const deleted = stubCaches({ 'nur-al-dhikr-v1-data': ['data/quran/1.json'] });
+  const deleted = stubCaches({ [dataCacheName()]: ['data/quran/1.json'] });
   store.dispatch({ type: 'OFFLINE_PROGRESS_SET', progress: { running: true, total: 10 } });
   assert.equal(store.getState().offlineJobs?.running, true, 'the fixture really is mid-batch');
   await clickHandlers['offline-clear-study-confirmed']({});
