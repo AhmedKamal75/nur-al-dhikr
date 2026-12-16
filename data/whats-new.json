@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.286",
+      "title": "Clearing all downloads asks first",
+      "date": "2026-12-16",
+      "en": "Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.",
+      "ar": "أصبح «مسح بيانات الدراسة المحمّلة» يسألك قبل أن يمسح، ولا يفعل شيئًا إن لم يكن هناك شيء محمّل."
+    },
+    {
       "version": "5.17.285",
       "title": "Ahadeeth book badges update after a clear",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.",
       "ar": "بعد اختيار «مسح بيانات الدراسة المحمّلة»، تتحقّق «المكتبة دون اتصال» مما بقي على هذا الجهاز بدلًا من عرض الحالة السابقة، وتخبرك إن تعذّر التحقّق."
-    },
-    {
-      "version": "5.17.281",
-      "title": "Clearing a Favorites search",
-      "date": "2026-12-15",
-      "en": "When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.",
-      "ar": "إذا لم تجد نتائج عند البحث في المفضلة، يظهر الآن خيار «مسح البحث» لتعود إلى القائمة الكاملة دون حذف أي عنصر من مفضّلتك."
     }
   ]
 }

@@ -556,6 +556,9 @@ export function reduceShell(state, action) {
       // the built index (e.g. after the v2.5 data dedupe removed double-
       // entries). Without this, collection counts keep counting dead ids and
       // backups carry them forever. No-ops when nothing dangles.
+      // `favorites` holds custom-library ITEM IDS (toggleFavorite is dispatched
+      // with an itemId); ayah references live in `ayahBookmarks` and are never
+      // pruned here, so a seeded ayah ref in `favorites` dangles by definition.
       const valid = action.validIds;
       const favorites = state.favorites.filter((id) => valid.has(id));
       let collectionsChanged = false;

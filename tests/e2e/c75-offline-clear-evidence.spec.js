@@ -92,6 +92,18 @@ const openClearControl = async (page) => {
   return clear.first();
 };
 
+/**
+ * (C77) The clear now asks first. Every path that reaches the clear goes through
+ * the dialog: with text on the device the probe says so, and with the Cache API
+ * unreadable it says it could not tell, which also asks.
+ */
+const confirmClear = async (page) => {
+  const dialog = page.locator('.confirm-dialog');
+  await expect(dialog).toBeVisible({ timeout: 15000 });
+  await page.locator('[data-action="offline-clear-study-confirmed"]').click();
+  await expect(dialog).toHaveCount(0);
+};
+
 const toasts = (page) =>
   page.evaluate(() =>
     [...document.querySelectorAll('[role="status"], .toast')]
@@ -113,6 +125,7 @@ for (const lang of ['en', 'ar']) {
 
     const clear = await openClearControl(page);
     await clear.click();
+    await confirmClear(page);
 
     // The files are gone from the cache...
     await expect
@@ -155,6 +168,7 @@ for (const lang of ['en', 'ar']) {
 
     const clear = await openClearControl(page);
     await clear.click();
+    await confirmClear(page);
 
     await expect(rowFor(page, lang)).toContainText(STRINGS[lang].unknown, { timeout: 15000 });
     await expect(rowFor(page, lang)).not.toContainText(STRINGS[lang].complete);
