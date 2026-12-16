@@ -176,9 +176,14 @@ export function stopOfflineBatch() {
 
 /**
  * (v5.3.0) wipe the SW data cache (both encodings) + forget measured
- * completion. Used when the storage-mode toggle flips: the old-encoding
- * bytes would otherwise sit beside the new ones, costing MORE storage.
- * Audio (IndexedDB) and the shell precache are untouched.
+ * completion: the old-encoding bytes would otherwise sit beside the new ones,
+ * costing MORE storage. Audio (IndexedDB) and the shell precache are untouched.
+ *
+ * (5.17.289) This is the unclaimed primitive. Anything that clears on the
+ * reader's behalf goes through `clearStudyData`, which takes the data-cache claim
+ * first; calling this directly skips the claim and can delete under a running
+ * batch. It stays exported only because `tests/offline-gzip.test.js` pins its
+ * no-Cache-API behaviour, and that test exercises the primitive deliberately.
  */
 export async function clearTextCache() {
   try {
@@ -233,14 +238,20 @@ export function dataCacheClaimOwner() {
 }
 
 /**
- * (5.17.288) The sentence a refusal gets, chosen from the reason rather than
- * written at the call site. Two refusals, two sentences: they describe different
- * actions, and a shared sentence would have to be vague enough to fit both.
- * `null` means nothing was refused and nothing should be said.
+ * (5.17.288, 5.17.289) The sentence a refusal gets, chosen from who holds the
+ * caches and what was refused. Keying it on the holder alone was wrong: a clear
+ * refused by a clear told the reader a download had not started.
+ *
+ *   (batch, clear)  a download is running, nothing was cleared
+ *   (clear, batch)  a clear is running, the download did not start
+ *   (clear, clear)  nothing said: the action the reader asked for is the one
+ *                   already running, and its own sentence is about to arrive
+ *   (batch, batch)  unreachable - a batch returns before it claims when one is
+ *                   already running - and silent if it ever becomes reachable
  */
-export function refusalMessageKey(owner) {
-  if (owner === 'batch') return 'offline.clearRefusedBatch';
-  if (owner === 'clear') return 'offline.batchRefusedClear';
+export function refusalMessageKey(holder, action) {
+  if (action === 'clear') return holder === 'batch' ? 'offline.clearRefusedBatch' : null;
+  if (action === 'batch') return holder === 'clear' ? 'offline.batchRefusedClear' : null;
   return null;
 }
 
@@ -249,13 +260,14 @@ export function refusalMessageKey(owner) {
  * downloads + measured rows, report the before/after estimate for the
  * storage panel. Audio (IndexedDB) and settings are untouched.
  */
-export async function clearStudyData() {
-  const claim = acquireDataCacheClaim('clear');
+export async function clearStudyData(heldClaim = null) {
+  const claim = heldClaim || acquireDataCacheClaim('clear');
   if (!claim) return { refused: dataCacheClaimOwner() };
   try {
     return await clearStudyDataInner();
   } finally {
-    releaseDataCacheClaim(claim);
+    // A claim handed in belongs to the caller, who releases it.
+    if (!heldClaim) releaseDataCacheClaim(claim);
   }
 }
 

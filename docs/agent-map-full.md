@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 283 — data files: 30 — tests: 375
+- js modules: 283 — data files: 30 — tests: 376
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8581,6 +8581,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c76-offline-compressed-confirm.test.js` — C76. "Store downloads compressed" used to clear the reader's downloaded study text the instant it was touched, with no confirmation and nothing to undo. (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/c77-offline-clear-study-confirm.test.js` — C77. "Clear downloaded study data" used to erase on one tap. These pin the decision that guards the tap, and the confirm-time re-check of the running (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/c78-offline-cache-rule.test.js` — C78. Three places decide what counts as a data cache. After 5.17.285 they share one rule in app/dataCache.js, except the function that decides whether to warn the (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
+- `tests/c79-flip-refusal.test.js` — 5.17.289. The storage-mode flip is destructive: it clears the corpus the clear button clears. It used to write the mode, await the clear, and then toast success (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)

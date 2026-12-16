@@ -1,3 +1,7 @@
+# v5.17.289 - Switching storage mode during a download
+
+- If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.
+
 # v5.17.288 - Downloads and clearing no longer collide
 
 - If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.

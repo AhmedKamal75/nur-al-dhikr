@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.289",
+      "title": "Switching storage mode during a download",
+      "date": "2026-12-16",
+      "en": "If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.",
+      "ar": "إذا كان هناك تحميل جارٍ عند تبديل «وضع التخزين»، لا يتغيّر الوضع، ويخبرك التطبيق بذلك بدلًا من التبديل دون مسح."
+    },
+    {
       "version": "5.17.288",
       "title": "Downloads and clearing no longer collide",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.",
       "ar": "بعد مسح بيانات الدراسة المحمّلة، لم تعد بطاقات الكتب في «الأحاديث» تُظهر تنزيلات لم تبقَ على هذا الجهاز."
-    },
-    {
-      "version": "5.17.284",
-      "title": "Switching storage mode asks first",
-      "date": "2026-12-16",
-      "en": "Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.",
-      "ar": "أصبح تبديل «وضع التخزين» يسألك قبل أن يمسح تحميلات الدراسة المحمّلة، والتنزيلات الصوتية لا تتأثر."
     }
   ]
 }
