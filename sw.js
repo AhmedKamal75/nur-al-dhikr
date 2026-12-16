@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.289';
+const VERSION = 'nur-al-dhikr-v5.17.290';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -446,9 +446,76 @@ async function precacheShell() {
 // The client-side update flow (app.js) asks a waiting worker to take over
 // immediately when the person taps "Refresh" on the update toast. The new
 // worker then claims the page (below) and the app reloads into it.
+
+/* (5.17.290) The page's clear and this worker both write the data caches, and
+ * neither could see the other: a clear that deleted the cache while a
+ * stale-while-revalidate refresh was in flight was re-seeded by that refresh,
+ * and an activate-time migration could copy a reader's cleared files forward
+ * into the new cache. The page now tells this worker when it is clearing, and
+ * the worker pauses its own data writes until the clear is done plus a short
+ * grace period. The marker is in memory for the common case and mirrored into
+ * the shell cache so a restarted worker still honours it; it is deliberately
+ * NOT a per-write cache read, which would cost an I/O per cached file. */
+const CLEAR_GRACE_MS = 30000;
+const CLEAR_MARKER_KEY = '/__data-clear-marker';
+let clearInFlight = 0;
+let clearGraceUntil = 0;
+let clearMarkerRead = false;
+
+async function readClearMarkerOnce() {
+  if (clearMarkerRead) return;
+  clearMarkerRead = true;
+  try {
+    const shell = await caches.open(SHELL_CACHE);
+    const hit = await shell.match(CLEAR_MARKER_KEY);
+    if (!hit) return;
+    const stamp = await hit.json().catch(() => null);
+    const at = Number(stamp?.at) || 0;
+    // A marker written by a clear that never sent its end (the page died, or the
+    // worker was restarted mid-clear) still protects the grace window and then
+    // expires: a worker that refused writes forever would be worse than the race.
+    if (at && Date.now() - at < CLEAR_GRACE_MS) clearGraceUntil = at + CLEAR_GRACE_MS;
+    else await shell.delete(CLEAR_MARKER_KEY).catch(() => {});
+  } catch {
+    /* no marker is the normal case */
+  }
+}
+
+async function writeClearMarker() {
+  try {
+    const shell = await caches.open(SHELL_CACHE);
+    await shell.put(
+      CLEAR_MARKER_KEY,
+      new Response(JSON.stringify({ at: Date.now() }), {
+        headers: { 'content-type': 'application/json' },
+      })
+    );
+  } catch {
+    /* the in-memory flag still holds for this worker's lifetime */
+  }
+}
+
+async function clearMarkerActive() {
+  await readClearMarkerOnce();
+  return clearInFlight > 0 || Date.now() < clearGraceUntil;
+}
+
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
-  else if (event.data && event.data.type === 'GET_VERSION') {
+  else if (event.data && event.data.type === 'DATA_CLEAR_BEGIN') {
+    // The page waits for this ack before it deletes anything: postMessage is
+    // asynchronous, so deleting first would leave the same window, only smaller.
+    clearInFlight += 1;
+    event.waitUntil(
+      writeClearMarker().then(() => {
+        event.ports?.[0]?.postMessage({ type: 'DATA_CLEAR_ACK' });
+      })
+    );
+  } else if (event.data && event.data.type === 'DATA_CLEAR_END') {
+    clearInFlight = Math.max(0, clearInFlight - 1);
+    clearGraceUntil = Date.now() + CLEAR_GRACE_MS;
+    event.waitUntil(writeClearMarker());
+  } else if (event.data && event.data.type === 'GET_VERSION') {
     // (v5.17.224, C40) the update toast names the version this worker carries.
     event.ports?.[0]?.postMessage({ type: 'version', version: VERSION });
   } else if (event.data && event.data.type === 'PRECACHE_RETRY') {
@@ -812,6 +879,9 @@ self.addEventListener('activate', (event) => {
  */
 const MIGRATE_ENTRY_CAP = 3000;
 async function migrateDataCache() {
+  // (5.17.290) A clear owns the data caches while it runs: copying entries
+  // forward here is exactly how a cleared file comes back.
+  if (await clearMarkerActive()) return;
   let keys;
   try {
     keys = await caches.keys();
@@ -1023,7 +1093,9 @@ async function staleWhileRevalidate(request, event) {
     const fromShell = await shell.match(request);
     if (fromShell) {
       cached = fromShell;
-      cache.put(request, fromShell.clone()).catch(() => {});
+      // (5.17.290) Same rule as the refresh below: no data writes while a clear
+      // is in flight, or the clear's work is undone by a seed.
+      if (!(await clearMarkerActive())) cache.put(request, fromShell.clone()).catch(() => {});
     }
   }
   const networkFetch = fetch(request)
@@ -1033,7 +1105,9 @@ async function staleWhileRevalidate(request, event) {
       // promise, so the event is active). If the event has already
       // settled (cache-hit path), the refresh degrades to best-effort.
       const refresh = (async () => {
-        if (response && response.status === 200) {
+        // (5.17.290) A clear in flight owns the data caches. Writing here is
+        // how a file the reader just removed comes back a moment later.
+        if (response && response.status === 200 && !(await clearMarkerActive())) {
           await putWithEviction(cache, request, response.clone()).catch(() => {});
         }
         // (B6) recency AFTER revalidation settles: the old code bumped
