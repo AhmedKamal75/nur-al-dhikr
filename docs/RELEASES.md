@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.286 - Clearing all downloads asks first
+
+- Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.
+  Arabic: أصبح «مسح بيانات الدراسة المحمّلة» يسألك قبل أن يمسح، ولا يفعل شيئًا إن لم يكن هناك شيء محمّل.
+  Date: 2026-12-16
+
 ## v5.17.285 - Ahadeeth book badges update after a clear
 
 - After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.
