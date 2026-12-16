@@ -73,6 +73,20 @@ export function compressedModeDecision({ on, current, downloaded }) {
   return downloaded === false ? 'apply' : 'confirm';
 }
 
+/**
+ * (C77) What a tap on "clear downloaded study data" should do, from two facts:
+ * whether the probe found text to lose, and whether a download batch owns the
+ * cache right now. Pure and exported so the table is testable without a DOM.
+ *   'noop'    - nothing is downloaded, or a batch is running: do nothing and
+ *               make no claim. A probe that found nothing is the only evidence
+ *               that allows that, so an unavailable Cache API is not 'noop'.
+ *   'confirm' - there is text to lose, or the probe could not tell: ask first.
+ */
+export function clearStudyDecision({ downloaded, running }) {
+  if (running === true) return 'noop';
+  return downloaded === false ? 'noop' : 'confirm';
+}
+
 /** Is there downloaded study text to lose? true, false, or null when unknown. */
 export async function downloadedTextPresent() {
   try {
@@ -184,7 +198,43 @@ export const clickHandlers = {
 
   'offline-clear-study': async () => {
     const lang = store.getState().settings.language;
+    // (C77) Ask before clearing. The probe answers false only when it could
+    // actually look, so an unavailable Cache API asks rather than reading as
+    // "nothing to clear", and a tap with nothing downloaded says nothing at
+    // all instead of claiming a clear that did not happen.
+    const downloaded = await downloadedTextPresent();
+    const decision = clearStudyDecision({
+      downloaded,
+      running: store.getState().offlineJobs?.running === true,
+    });
+    if (decision === 'noop') return;
+    openModal(
+      buildConfirm({
+        message: t('offline.clearStudyBody', lang),
+        confirmAction: 'offline-clear-study-confirmed',
+        confirmLabel: t('offline.clearStudy', lang),
+        lang,
+      })
+    );
+  },
+
+  // (C77) The destructive half, reached only from the dialog. Cancel and
+  // Escape close it through the generic modal path with nothing written.
+  'offline-clear-study-confirmed': async () => {
+    const lang = store.getState().settings.language;
+    // The button's disabled state only covers the moment of the tap: the
+    // essentials batch can start on its own 15 seconds after boot, and a batch
+    // owns the cache and the rows. So the check is repeated here, and if a
+    // batch is running the dialog closes with nothing cleared and no claim.
+    // Silent on purpose: the window is one confirm tap wide, the panel is
+    // already showing the batch that owns the cache, and no string covers this
+    // case. It closes rather than claiming a clear that did not happen.
+    if (store.getState().offlineJobs?.running === true) {
+      closeModal();
+      return;
+    }
     const { fresh } = await clearStudyData();
+    closeModal();
     // (C75) The sentence may only claim the files are gone when the fresh
     // check actually found nothing present. A check that could not run, or
     // that still sees files, says so instead of claiming a clean device.
