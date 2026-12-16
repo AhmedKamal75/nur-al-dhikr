@@ -736,7 +736,7 @@ job: Converts legacy or partially-shaped documents into the current unified sche
 
 job: Minimal hash router. URL shape: #/view/seg1/seg2?q=foo The router only ever dispatches NAVIGATE — it holds no state of its own, so the browser back/forward buttons and deep links both work for free.
 
-- exports: `safeDecode` (function), `consumePopNavigation` (function), `initRouter` (function), `buildHash` (function), `go` (function), `replaceGo` (function)
+- exports: `safeDecode` (function), `parseHash` (function), `consumePopNavigation` (function), `initRouter` (function), `buildHash` (function), `go` (function), `replaceGo` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4667,6 +4667,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `paletteShellHTML`: `js/views/palette.js`
 - `paletteStatusText`: `js/views/palette.js`
 - `parseBackup`: `js/services/backup.js`
+- `parseHash`: `js/core/router.js`
 - `parseProtocolLaunch`: `js/domain/launchIntents.js`
 - `parseReference`: `js/views/palette.js`
 - `parseReleases`: `js/domain/whatsNew.js`
@@ -7199,6 +7200,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `params`: `js/domain/launchIntents.js`, `js/views/hadith.js`
 - `parsebackup`: `js/services/backup.js`
 - `parsed`: `js/domain/whatsNew.js`
+- `parsehash`: `js/core/router.js`
 - `parseprotocollaunch`: `js/domain/launchIntents.js`
 - `parsereference`: `js/views/palette.js`
 - `parsereleases`: `js/domain/whatsNew.js`

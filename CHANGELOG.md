@@ -1,3 +1,7 @@
+# v5.17.283 - Page turns start from the page on screen
+
+- Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.
+
 # v5.17.282 - Clearing downloads updates the Offline screen
 
 - After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.

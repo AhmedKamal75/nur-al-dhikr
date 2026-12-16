@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.283",
+      "title": "Page turns start from the page on screen",
+      "date": "2026-12-16",
+      "en": "Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.",
+      "ar": "كان الضغط مرتين بسرعة على زرّي «الصفحة التالية» و«الصفحة السابقة» قد ينقلك إلى صفحة غير التي تقصدها. الآن يبدأ كل انتقال من الصفحة الظاهرة على الشاشة."
+    },
+    {
       "version": "5.17.282",
       "title": "Clearing downloads updates the Offline screen",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-14",
       "en": "In the recitation queue, the button that deletes the whole queue and the button that removes one saved range are now announced differently, naming the queue and, for a range, the range and its position in the queue, where before both were read out as Delete.",
       "ar": "عند التنقّل بين الأزرار في قائمة التلاوة بقارئ الشاشة، يمكنك الآن التمييز بين زر حذف القائمة كاملةً وزر إزالة نطاق واحد منها. يذكر الأول اسم القائمة، ويذكر الثاني اسم القائمة والنطاق وترتيبه فيها. في السابق، كان قارئ الشاشة يقول «حذف» في الحالتين."
-    },
-    {
-      "version": "5.17.278",
-      "title": "Journal searches stay out of the address",
-      "date": "2026-12-14",
-      "en": "Searching your Journal no longer puts your words in the page address, so a link you copy carries none of your search words, and an older link that has a search in it opens the Journal unfiltered.",
-      "ar": "عندما تبحث في يومياتك، لا يضيف التطبيق ما تكتبه إلى عنوان الصفحة، فلا تنتقل كلمات بحثك مع الرابط إذا نسخته. وإذا فتحت رابطًا قديمًا يتضمّن كلمات بحث، تظهر اليوميات كالمعتاد من دون تصفية النتائج."
     }
   ]
 }
