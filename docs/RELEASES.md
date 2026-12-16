@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.282 - Clearing downloads updates the Offline screen
+
+- After you clear downloaded study data, the Offline screen now shows what is actually on the device instead of the state from before the clear.
+  Arabic: بعد اختيار «مسح بيانات الدراسة المحمّلة»، تتحقّق «المكتبة دون اتصال» مما بقي على هذا الجهاز بدلًا من عرض الحالة السابقة، وتخبرك إن تعذّر التحقّق.
+  Date: 2026-12-16
+
 ## v5.17.281 - Clearing a Favorites search
 
 - When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.
