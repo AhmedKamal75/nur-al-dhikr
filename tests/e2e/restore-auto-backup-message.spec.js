@@ -36,7 +36,16 @@ async function seed(page, { lang, snapshot }) {
       const state = {
         settings: { language, themeMode: 'light', reduceMotion: true },
         backupMeta: { lastAutoBackupAt: Date.now() - 60_000 },
-        favorites: [{ surah: 2, ayah: 255 }],
+        // (v5.17.286) `favorites` holds CUSTOM-LIBRARY ITEM IDS, not ayah
+        // references: toggleFavorite is dispatched only from the item handlers
+        // and forms with an itemId, and ayah references live in
+        // `ayahBookmarks`. A seeded ayah id here is dangling by definition, and
+        // the app's own PRUNE_DANGLING_REFS (slices/shell.js) removes it at the
+        // first library index load - which made this spec compare raw storage
+        // across that rewrite and redden for a reason unrelated to the message
+        // it exists to check. Seed nothing; the assertion below is that a
+        // restore changes nothing.
+        favorites: [],
       };
       localStorage.setItem(key, JSON.stringify(state));
       // Record every toast the app shows: the pill auto-dismisses after 2.2 s,
@@ -68,12 +77,27 @@ async function seed(page, { lang, snapshot }) {
   );
 }
 
-/** The saved favorites, as the app itself persisted them. */
+/**
+ * The saved favourites, as the app itself persisted them, read only once the
+ * snapshot has settled. The app rewrites the state key shortly after boot and
+ * again after any dispatch, so a single read can land either side of a write
+ * and compare two different things. Two consecutive equal reads, 250 ms apart,
+ * is the settled value.
+ */
 async function favoritesOf(page) {
-  return page.evaluate((k) => {
-    const raw = localStorage.getItem(k);
-    return JSON.stringify(JSON.parse(raw || '{}').favorites ?? null);
-  }, STATE_KEY);
+  const read = () =>
+    page.evaluate((k) => {
+      const raw = localStorage.getItem(k);
+      return JSON.stringify(JSON.parse(raw || '{}').favorites ?? null);
+    }, STATE_KEY);
+  let previous = await read();
+  for (let attempt = 0; attempt < 20; attempt++) {
+    await page.waitForTimeout(250);
+    const next = await read();
+    if (next === previous) return next;
+    previous = next;
+  }
+  return previous;
 }
 
 /** Open Settings, expand the data panel, click Restore auto-backup. */
@@ -119,6 +143,11 @@ for (const lang of ['en', 'ar']) {
   }) => {
     await seed(page, { lang, snapshot: null });
     const { before } = await tapRestore(page);
+    await expect
+      .poll(() => page.evaluate(() => window.__toasts || []), { timeout: 10000 })
+      .toContain(MESSAGE[lang]);
+    // The message is what this test exists for, so it is asserted first and a
+    // future failure names the message rather than the state.
     await expect
       .poll(() => page.evaluate(() => window.__toasts || []), { timeout: 10000 })
       .toContain(MESSAGE[lang]);
