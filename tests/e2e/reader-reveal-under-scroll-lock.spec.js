@@ -45,6 +45,47 @@ async function boot(page, lang = 'en', { reduceMotion = true } = {}) {
 
 const scrollNow = (page) => page.evaluate(() => Math.round(window.scrollY));
 
+/**
+ * Wait until the page has stopped moving, instead of waiting a fixed 1200 ms
+ * and hoping. A smooth scroll on a loaded runner can still be in flight when a
+ * fixed wait expires, and the assertion then reports a product failure for a
+ * timing assumption — which is how this spec failed at phone-landscape in the
+ * 5.17.293 matrix (the verse was in viewport, then "viewport ratio 0" at the
+ * re-check 1200 ms later).
+ *
+ * Settled means the scroll position has not changed across several animation
+ * frames, or the browser fired `scrollend`, with a hard ceiling so a page that
+ * never settles still fails the assertion rather than hanging here.
+ */
+async function waitForScrollSettle(page, { frames = 8, timeout = 15000 } = {}) {
+  await page.evaluate(
+    ({ frames, timeout }) =>
+      new Promise((resolve) => {
+        const started = performance.now();
+        let last = window.scrollY;
+        let stable = 0;
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          window.removeEventListener('scrollend', finish);
+          resolve();
+        };
+        window.addEventListener('scrollend', finish, { once: true });
+        const tick = () => {
+          if (done) return;
+          const y = window.scrollY;
+          stable = y === last ? stable + 1 : 0;
+          last = y;
+          if (stable >= frames || performance.now() - started > timeout) return finish();
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+    { frames, timeout }
+  );
+}
+
 for (const lang of ['en', 'ar']) {
   test(`a palette pick ends at the verse (${lang})`, async ({ page }) => {
     test.setTimeout(90000);
@@ -78,9 +119,10 @@ for (const reduceMotion of [true, false]) {
     await page.goto(HASH);
     await expect(page.locator(AYAH)).toBeVisible({ timeout: 30000 });
     await expect(page.locator(AYAH)).toBeInViewport({ timeout: 15000 });
-    // Smooth scrolling settles a moment later than the instant jump; the
-    // outcome is the same verse on screen.
-    await page.waitForTimeout(reduceMotion ? 0 : 1200);
+    // Smooth scrolling settles later than the instant jump; wait for the page
+    // to stop moving rather than for a fixed delay. The assertion below is
+    // unchanged: after landing, the verse stays on screen.
+    await waitForScrollSettle(page);
     await expect(page.locator(AYAH)).toBeInViewport();
     const top = await page.evaluate(() =>
       Math.round(document.getElementById('ayah-255').getBoundingClientRect().top)
