@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.291 - Downloading again after a clear
+
+- After you clear your downloads, downloading again works straight away, and a clear still cannot come back.
+  Arabic: بعد أن تمسح التحميلات، يمكنك التحميل من جديد فورًا، ولا يعود ما مُسح.
+  Date: 2026-12-16
+
 ## v5.17.290 - Cleared downloads stay cleared
 
 - Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.

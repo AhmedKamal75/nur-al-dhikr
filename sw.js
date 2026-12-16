@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.290';
+const VERSION = 'nur-al-dhikr-v5.17.291';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -460,11 +460,19 @@ const CLEAR_GRACE_MS = 30000;
 const CLEAR_MARKER_KEY = '/__data-clear-marker';
 let clearInFlight = 0;
 let clearGraceUntil = 0;
-let clearMarkerRead = false;
+let clearMarkerPromise = null;
 
-async function readClearMarkerOnce() {
-  if (clearMarkerRead) return;
-  clearMarkerRead = true;
+/**
+ * (5.17.291) The read is cached as a PROMISE, not a boolean. A boolean set
+ * before the await let a second caller entering during the read return
+ * immediately with the grace still at zero, and write into a cache a clear owns.
+ */
+function readClearMarkerOnce() {
+  if (!clearMarkerPromise) clearMarkerPromise = loadClearMarker();
+  return clearMarkerPromise;
+}
+
+async function loadClearMarker() {
   try {
     const shell = await caches.open(SHELL_CACHE);
     const hit = await shell.match(CLEAR_MARKER_KEY);
@@ -478,6 +486,15 @@ async function readClearMarkerOnce() {
     else await shell.delete(CLEAR_MARKER_KEY).catch(() => {});
   } catch {
     /* no marker is the normal case */
+  }
+}
+
+async function clearClearMarker() {
+  try {
+    const shell = await caches.open(SHELL_CACHE);
+    await shell.delete(CLEAR_MARKER_KEY);
+  } catch {
+    /* the in-memory flags already say writes may resume */
   }
 }
 
@@ -513,8 +530,14 @@ self.addEventListener('message', (event) => {
     );
   } else if (event.data && event.data.type === 'DATA_CLEAR_END') {
     clearInFlight = Math.max(0, clearInFlight - 1);
-    clearGraceUntil = Date.now() + CLEAR_GRACE_MS;
-    event.waitUntil(writeClearMarker());
+    // (5.17.291) No grace on the normal path. The page deletes before it sends
+    // this, so writes are safe again the moment it arrives; leaving a grace here
+    // refused the writes a batch makes straight afterwards, which showed the
+    // reader rows stuck at 0 of N and then a success sentence over the top. The
+    // grace still exists for the crash path: a marker found at startup with no
+    // end message behind it.
+    clearGraceUntil = 0;
+    event.waitUntil(clearClearMarker());
   } else if (event.data && event.data.type === 'GET_VERSION') {
     // (v5.17.224, C40) the update toast names the version this worker carries.
     event.ports?.[0]?.postMessage({ type: 'version', version: VERSION });
@@ -841,7 +864,17 @@ self.addEventListener('activate', (event) => {
         let newShellCount = -1;
         try {
           const shell = await caches.open(SHELL_CACHE);
-          newShellCount = (await shell.keys()).length;
+          // (5.17.291) Count only the app's own shell entries. The clear marker
+          // lives in this cache too, so counting raw keys let a shell missing one
+          // real file pass as complete, and activate then deleted the old caches.
+          // The marker stays here rather than in a cache of its own because the
+          // cleanup below deletes every cache that is not the shell or the data
+          // cache, which is this very code.
+          const wanted = new Set(APP_SHELL);
+          newShellCount = (await shell.keys()).filter((req) => {
+            const path = new URL(req.url).pathname;
+            return wanted.has(path) || wanted.has(path.replace(/^\//, ''));
+          }).length;
         } catch {
           newShellCount = -1;
         }
@@ -985,6 +1018,10 @@ function isAdhanRequest(url) {
  * settles, never concurrently with it.
  */
 async function bumpRecency(cache, request) {
+  // (5.17.291) The delete-and-re-insert below is a write. It runs one line after
+  // the guarded refresh in the same function, so leaving it unguarded put the
+  // entry straight back after a clear: match, clear deletes, put re-inserts.
+  if (await clearMarkerActive()) return;
   const current = await cache.match(request);
   if (!current) return;
   const copy = current.clone();
@@ -1160,7 +1197,11 @@ async function cacheFirstCrossOrigin(request) {
   try {
     const response = await fetch(request);
     if (response && response.status === 200) {
-      await putWithEviction(cache, request, response.clone());
+      // (5.17.291) Same rule as every other data write: a clear in flight owns
+      // the caches, and this path had no guard at all.
+      if (!(await clearMarkerActive())) {
+        await putWithEviction(cache, request, response.clone());
+      }
       return response;
     }
     return response;

@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.291",
+      "title": "Downloading again after a clear",
+      "date": "2026-12-16",
+      "en": "After you clear your downloads, downloading again works straight away, and a clear still cannot come back.",
+      "ar": "بعد أن تمسح التحميلات، يمكنك التحميل من جديد فورًا، ولا يعود ما مُسح."
+    },
+    {
       "version": "5.17.290",
       "title": "Cleared downloads stay cleared",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.",
       "ar": "أصبح تبديل «وضع التخزين» يحدّث «المكتبة دون اتصال» أثناء مسح تحميلات الدراسة المحمّلة، فتعرض المكتبة ما هو على الجهاز فعلًا."
-    },
-    {
-      "version": "5.17.286",
-      "title": "Clearing all downloads asks first",
-      "date": "2026-12-16",
-      "en": "Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.",
-      "ar": "أصبح «مسح بيانات الدراسة المحمّلة» يسألك قبل أن يمسح، ولا يفعل شيئًا إن لم يكن هناك شيء محمّل."
     }
   ]
 }
