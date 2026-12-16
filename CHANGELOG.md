@@ -1,3 +1,7 @@
+# v5.17.291 - Downloading again after a clear
+
+- After you clear your downloads, downloading again works straight away, and a clear still cannot come back.
+
 # v5.17.290 - Cleared downloads stay cleared
 
 - Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.
