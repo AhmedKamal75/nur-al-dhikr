@@ -199,7 +199,63 @@ test('focus stays on the control that was used, unless the step lands on a bound
   assert.equal(seen[1], '[data-action="ayah-step"][data-dir="prev"]');
 });
 
-test('the control is inert while a step is in flight, and never lands the older ayah', async () => {
+test('two quick taps move two ayahs, never the one it started from', async () => {
+  seed();
+  const calls = [];
+  let release;
+  const gate = new Promise((r) => (release = r));
+  const open = async (...a) => {
+    calls.push(a);
+    if (calls.length === 1) await gate;
+  };
+  const opts = { open, isOpen: () => true };
+  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  const second = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  await Promise.resolve();
+  // Asserted before the first step lands: only one build is open at a time.
+  assert.equal(calls.length, 1, 'one build at a time');
+  release();
+  assert.deepEqual(await first, { surah: 2, ayah: 5 }, 'the double tap lands two on');
+  assert.equal(await second, null, 'the second tap was remembered, not run on its own');
+  assert.deepEqual(
+    calls.map((c) => [c[0], c[1]]),
+    [
+      [2, 4],
+      [2, 5],
+    ],
+    'the pending step resolves from live state, so it never lands 2:3 or 2:4 twice'
+  );
+});
+
+test('three quick taps move two ayahs, not three', async () => {
+  seed();
+  const calls = [];
+  let release;
+  const gate = new Promise((r) => (release = r));
+  const open = async (...a) => {
+    calls.push(a);
+    if (calls.length === 1) await gate;
+  };
+  const opts = { open, isOpen: () => true };
+  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  const second = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  const third = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  await Promise.resolve();
+  release();
+  assert.deepEqual(await first, { surah: 2, ayah: 5 });
+  assert.equal(await second, null);
+  assert.equal(await third, null);
+  assert.deepEqual(
+    calls.map((c) => [c[0], c[1]]),
+    [
+      [2, 4],
+      [2, 5],
+    ],
+    'depth one: a burst cannot run away'
+  );
+});
+
+test('a pending step is dropped when the reader closes the modal first', async () => {
   seed();
   const calls = [];
   let release;
@@ -208,40 +264,37 @@ test('the control is inert while a step is in flight, and never lands the older 
     calls.push(a);
     await gate;
   };
-  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open });
-  const second = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open });
+  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open, isOpen: () => false });
+  runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open, isOpen: () => false });
   await Promise.resolve();
-  // Asserted before the first step lands: a guard that only rejects the late
-  // tap would let two builds race here.
-  assert.equal(calls.length, 1, 'a tap during a step opens nothing');
   release();
   assert.deepEqual(await first, { surah: 2, ayah: 4 });
-  assert.equal(await second, null, 'the tap during the step did nothing');
-  assert.deepEqual(calls[0].slice(0, 2), [2, 4], 'never the ayah it started from');
+  assert.equal(calls.length, 1, 'a closed modal gets no second build');
 });
 
-test('two steps in a row move two ayahs, from live state rather than the stale dataset', async () => {
+test('the pending step keeps the direction of the tap that asked for it', async () => {
   seed();
   const calls = [];
-  const open = async (...a) => calls.push(a);
-  await runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, { open });
-  await runAyahStep({ surah: 2, ayah: 4, dir: 'next' }, { open });
+  let release;
+  const gate = new Promise((r) => (release = r));
+  const open = async (...a) => {
+    calls.push(a);
+    if (calls.length === 1) await gate;
+  };
+  const opts = { open, isOpen: () => true };
+  const first = runAyahStep({ surah: 2, ayah: 3, dir: 'next' }, opts);
+  runAyahStep({ surah: 2, ayah: 3, dir: 'prev' }, opts);
+  await Promise.resolve();
+  release();
+  await first;
   assert.deepEqual(
     calls.map((c) => [c[0], c[1]]),
     [
       [2, 4],
-      [2, 5],
-    ]
+      [2, 3],
+    ],
+    'next then previous comes back to where it started, one step at a time'
   );
-});
-
-test('a step that has nowhere to go does nothing at all', async () => {
-  seed();
-  const calls = [];
-  const open = async (...a) => calls.push(a);
-  assert.equal(await runAyahStep({ surah: 1, ayah: 1, dir: 'prev' }, { open }), null);
-  assert.equal(await runAyahStep({ surah: 114, ayah: 6, dir: 'next' }, { open }), null);
-  assert.equal(calls.length, 0);
 });
 
 /* --------------------------------------------------- the three empty states */

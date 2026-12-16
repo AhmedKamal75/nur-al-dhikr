@@ -293,38 +293,63 @@ async function openWordStudy(request) {
   openModal(buildWordStudyPanel(store.getState()), { labelledBy: 'modal-title-word-study' });
 }
 
-// (C79) One step at a time. The modal is closed and rebuilt for the target
-// ayah, so a second tap that arrives before the first open lands would race
-// two builds; the flag makes the control inert for that window instead.
+// (C79) One step at a time, with depth one behind it. The modal is closed and
+// rebuilt for the target ayah, so a second tap that arrived before the first
+// open landed would race two builds. Instead of throwing that tap away (an
+// inert control loses a reader's intent) or queueing every tap (a burst would
+// run away), exactly one pending step is remembered and it runs from live state
+// when the step in flight lands. Two quick taps move two ayahs; three move two.
 let ayahStepInFlight = false;
+let ayahStepPending = null;
 
 /** Step the study modal to the neighbouring ayah.
  *
- *  `open` is the seam the tests drive: in the app it is `openAyahStudy`, which
- *  closes and rebuilds the modal. Deliberately not routed through
- *  `tafsir-open`, which resets the edition: the session tab rides along and is
- *  remembered for the target, so a later direct tap on that ayah keeps the
- *  reader's choice. The reader behind the modal does not move.
+ *  `open` and `isOpen` are the seams the tests drive: in the app they are
+ *  `openAyahStudy`, which closes and rebuilds the modal, and `isModalOpen`.
+ *  Deliberately not routed through `tafsir-open`, which resets the edition:
+ *  the session tab rides along and is remembered for each target, so a later
+ *  direct tap on that ayah keeps the reader's choice. The reader behind the
+ *  modal does not move.
  */
-export async function runAyahStep(ds, { open = openAyahStudy } = {}) {
-  if (ayahStepInFlight) return null;
-  const surahs = store.getState().quran?.meta?.surahs;
-  const target = ayahStepTarget(surahs, ds.surah, ds.ayah, ds.dir);
-  if (!target) return null;
-  const tab = store.getState().mushafSession?.tafsirTab;
-  if (tab) setSessionValue(`study-tab:${target.surah}:${target.ayah}`, tab);
+export async function runAyahStep(ds, { open = openAyahStudy, isOpen = isModalOpen } = {}) {
+  if (ayahStepInFlight) {
+    // Depth one: the most recent tap replaces any earlier pending one.
+    ayahStepPending = { dir: ds.dir };
+    return null;
+  }
   ayahStepInFlight = true;
   try {
-    const page = currentAyahDetailPage(target.surah, target.ayah);
-    // Keep focus on the control that was used, unless the step landed on a
-    // boundary where that control is disabled — then let the modal take its
-    // own focus rather than aim at a button that cannot receive it.
-    const stillUsable = ayahStepTarget(surahs, target.surah, target.ayah, ds.dir);
-    const focusSelector = stillUsable ? `[data-action="ayah-step"][data-dir="${ds.dir}"]` : null;
-    await open(target.surah, target.ayah, page, { focusSelector });
-    return target;
+    let from = { surah: ds.surah, ayah: ds.ayah };
+    let dir = ds.dir;
+    let landed = null;
+    for (;;) {
+      const surahs = store.getState().quran?.meta?.surahs;
+      const target = ayahStepTarget(surahs, from.surah, from.ayah, dir);
+      if (!target) break;
+      const tab = store.getState().mushafSession?.tafsirTab;
+      if (tab) setSessionValue(`study-tab:${target.surah}:${target.ayah}`, tab);
+      const page = currentAyahDetailPage(target.surah, target.ayah);
+      // Keep focus on the control that was used, unless the step landed on a
+      // boundary where that control is disabled — then let the modal take its
+      // own focus rather than aim at a button that cannot receive it.
+      const stillUsable = ayahStepTarget(surahs, target.surah, target.ayah, dir);
+      await open(target.surah, target.ayah, page, {
+        focusSelector: stillUsable ? `[data-action="ayah-step"][data-dir="${dir}"]` : null,
+      });
+      landed = target;
+      from = target;
+      // The pending step resolves its target here, from where the modal
+      // actually is now — never from the ayah it was tapped on. A reader who
+      // closed the modal in the meantime has dropped it.
+      if (!ayahStepPending) break;
+      dir = ayahStepPending.dir;
+      ayahStepPending = null;
+      if (!isOpen()) break;
+    }
+    return landed;
   } finally {
     ayahStepInFlight = false;
+    ayahStepPending = null;
   }
 }
 
