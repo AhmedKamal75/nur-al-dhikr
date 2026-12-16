@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.290",
+      "title": "Cleared downloads stay cleared",
+      "date": "2026-12-16",
+      "en": "Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.",
+      "ar": "يبقى ما تمسحه من التحميلات ممسوحًا حتى لو حدّث التطبيق نفسه في تلك اللحظة، بدلًا من عودة بعضه."
+    },
+    {
       "version": "5.17.289",
       "title": "Switching storage mode during a download",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.",
       "ar": "أصبح «مسح بيانات الدراسة المحمّلة» يسألك قبل أن يمسح، ولا يفعل شيئًا إن لم يكن هناك شيء محمّل."
-    },
-    {
-      "version": "5.17.285",
-      "title": "Ahadeeth book badges update after a clear",
-      "date": "2026-12-16",
-      "en": "After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.",
-      "ar": "بعد مسح بيانات الدراسة المحمّلة، لم تعد بطاقات الكتب في «الأحاديث» تُظهر تنزيلات لم تبقَ على هذا الجهاز."
     }
   ]
 }

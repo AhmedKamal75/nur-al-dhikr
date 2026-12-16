@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.290 - Cleared downloads stay cleared
+
+- Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.
+  Arabic: يبقى ما تمسحه من التحميلات ممسوحًا حتى لو حدّث التطبيق نفسه في تلك اللحظة، بدلًا من عودة بعضه.
+  Date: 2026-12-16
+
 ## v5.17.289 - Switching storage mode during a download
 
 - If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.

@@ -1,3 +1,7 @@
+# v5.17.290 - Cleared downloads stay cleared
+
+- Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.
+
 # v5.17.289 - Switching storage mode during a download
 
 - If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.
