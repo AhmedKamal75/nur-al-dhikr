@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 283 — data files: 30 — tests: 378
+- js modules: 283 — data files: 30 — tests: 379
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2845,7 +2845,7 @@ job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text
 - exports: `renderOffline` (function)
 - emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCache`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupsTitle`, `offline.lead` (+12 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCache`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupsTitle`, `offline.lead` (+13 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -8606,6 +8606,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/counter-flow.test.js` — v5.2.24 counter/accordion/focus wave, permanent. 1. Accordion memory (v5.2.48: persisted settings.settingsSection + #/settings/<slug> deep links): slug helpers round-trip, unknown (pins: `../js/domain/completedCards.js`, `../js/ui/card.js`, `../js/views/focus.js`, `../js/views/settings.js`)
 - `tests/counter-reset.test.js` — (no header comment) (pins: `../js/app/counterReset.js`, `../js/core/state/initial.js`)
 - `tests/counter-rules.test.js` — v5.2.25 counter-standards wave, permanent. Rule 1 (threshold): taps increment 1/3 → 2/3 → 3/3; nothing dismisses before count == target; completion stamps the day and completes. (pins: `../js/core/state.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/domain/reflections.js`, `../js/services/tasbih.js`, `../js/ui/card.js`)
+- `tests/cr105-offline-size-line.test.js` — CR-105. The management disclosure's summary line reported the catalog's full size as content on the device, so an empty device read "150 MB available for on-device (pins: `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`)
 - `tests/cross-tab.test.js` — (v5.17.226, C41) two tabs, one snapshot. The failure this covers is silent: the whole persisted app is one localStorage key, so a second tab's write replaces the first tab's notes, (pins: `../js/app/drawer.js`, `../js/core/crossTab.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/storage.js`, `../js/ui/staleBanner.js`)
 - `tests/cssDesign.test.js` — Phase A (v3.11) design-system gates. These tests make the v3.11 token/contrast/focus/touch-target work permanent policy: (pins: `../js/core/config.js`, `../js/domain/tajweed.js`)
 - `tests/custom-card-reorder.test.js` — OPEN-ISSUES #10 verification: custom library card-level reorder under the shared lens. moveItem pool + visibleCategoryItems reader + category.js buttons (pins: `../js/core/config.js`, `../js/core/schema.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)

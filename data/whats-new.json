@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.292",
+      "title": "The Offline screen says what its size means",
+      "date": "2026-12-16",
+      "en": "The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.",
+      "ar": "أصبح سطر الحجم في «المكتبة دون اتصال» يبيّن مقدار ما يمكن تنزيله من نصوص الدراسة، وعدد مجموعات المحتوى الموجودة بالفعل على هذا الجهاز."
+    },
+    {
       "version": "5.17.291",
       "title": "Downloading again after a clear",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.",
       "ar": "إذا طلبت مسح بيانات الدراسة المحمّلة أثناء جريان التحميل، يخبرك التطبيق بذلك ويترك كل شيء كما كان بدلًا من المسح في منتصفه."
-    },
-    {
-      "version": "5.17.287",
-      "title": "Switching storage mode updates the Offline screen",
-      "date": "2026-12-16",
-      "en": "Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.",
-      "ar": "أصبح تبديل «وضع التخزين» يحدّث «المكتبة دون اتصال» أثناء مسح تحميلات الدراسة المحمّلة، فتعرض المكتبة ما هو على الجهاز فعلًا."
     }
   ]
 }
