@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.285",
+      "title": "Ahadeeth book badges update after a clear",
+      "date": "2026-12-16",
+      "en": "After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.",
+      "ar": "بعد مسح بيانات الدراسة المحمّلة، لم تعد بطاقات الكتب في «الأحاديث» تُظهر تنزيلات لم تبقَ على هذا الجهاز."
+    },
+    {
       "version": "5.17.284",
       "title": "Switching storage mode asks first",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-15",
       "en": "When a search in Favorites finds nothing, the app now offers Clear search, so you can get back to the full list without removing anything from your favorites.",
       "ar": "إذا لم تجد نتائج عند البحث في المفضلة، يظهر الآن خيار «مسح البحث» لتعود إلى القائمة الكاملة دون حذف أي عنصر من مفضّلتك."
-    },
-    {
-      "version": "5.17.280",
-      "title": "A restore that cannot open the backup says so",
-      "date": "2026-12-15",
-      "en": "Restoring from the on-device backup used to do nothing when the backup could not be opened, and it now says so and points you to Import Backup in Settings.",
-      "ar": "في السابق، إذا تعذّر فتح النسخة الاحتياطية على هذا الجهاز، لم يظهر شيء عند الضغط على زر الاستعادة. الآن يخبرك التطبيق بأنه لم يتمكّن من فتحها، وإذا كان لديك ملف نسخة احتياطية، يرشدك إلى خيار «استيراد نسخة احتياطية» في الإعدادات."
     }
   ]
 }

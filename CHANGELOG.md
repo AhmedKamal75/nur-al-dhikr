@@ -1,3 +1,7 @@
+# v5.17.285 - Ahadeeth book badges update after a clear
+
+- After you clear downloaded study data, the books in Ahadeeth stop showing downloads that are no longer on the device.
+
 # v5.17.284 - Switching storage mode asks first
 
 - Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.

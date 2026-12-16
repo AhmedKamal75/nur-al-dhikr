@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 282 — data files: 30 — tests: 370
+- js modules: 283 — data files: 30 — tests: 372
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -92,6 +92,16 @@ job: / Counter reset review. No counter reducer semantics are changed.
 - emits: `counter-reset-confirm`, `focus-reset`, `modal-close`, `tasbih-reset` (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `common.cancel`, `counterReset.confirm`, `counterReset.cycles`, `counterReset.only`, `counterReset.progress`, `counterReset.title`
+- routes: —
+
+### `js/app/dataCache.js`
+
+job: the one rule for what counts as a data cache. Three places decide it: the offline probe that measures what is on the device, the enumeration that reports every data cache, and the clear that
+
+- exports: `isDataCacheName` (function)
+- emits: —
+- handles: —
+- i18n: —
 - routes: —
 
 ### `js/app/drawer.js`
@@ -4379,6 +4389,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isBulkAbortError`: `js/app/net.js`
 - `isCategoryHidden`: `js/services/contentPrefs.js`
 - `isCompletedToday`: `js/domain/reflections.js`
+- `isDataCacheName`: `js/app/dataCache.js`
 - `isDayComplete`: `js/services/checklist.js`
 - `isDismissed`: `js/domain/completedCards.js`
 - `isDrivable`: `js/domain/tajweedCourse.js`
@@ -5647,7 +5658,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buttons`: `js/core/router.js`, `js/domain/ayahClipboard.js`
 - `byte`: `js/app/fileImports.js`, `js/domain/tasbihMeaning.js`
 - `bytes`: `js/services/audioStore.js`, `js/services/backup.js`, `js/views/backupSummary.js`
-- `cache`: `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/services/audioStore.js`
+- `cache`: `js/app/dataCache.js`, `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/services/audioStore.js`
 - `cached`: `js/app/offlineJobs.js`, `js/views/quran.js`
 - `calc`: `js/views/prayer.js`
 - `calcpanelhtml`: `js/views/prayer.js`
@@ -5733,7 +5744,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `cleansadaqahamount`: `js/domain/worship.js`
 - `cleansnapshotbytes`: `js/views/backupSummary.js`
 - `cleanwhatsnew`: `js/domain/whatsNew.js`
-- `clear`: `js/services/gapTelemetry.js`
+- `clear`: `js/app/dataCache.js`, `js/services/gapTelemetry.js`
 - `clearallrecoveries`: `js/core/storage.js`
 - `clearappbadge`: `js/services/appBadge.js`
 - `clearbackuphandle`: `js/services/backup.js`
@@ -5888,6 +5899,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `counters`: `js/core/state/slices/library.js`, `js/domain/completedCards.js`
 - `counting`: `js/services/floatingCounter.js`, `js/services/tasbih.js`, `js/views/focus.js`, `js/views/settings.js`
 - `countmemorized`: `js/domain/hifz.js`
+- `counts`: `js/app/dataCache.js`
 - `course`: `js/domain/tajweedCourse.js`, `js/views/tajweedCourseView.js`
 - `courseprogress`: `js/domain/tajweedCourse.js`
 - `courserules`: `js/domain/tajweedCourse.js`
@@ -5959,6 +5971,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `debouncesearchnavigate`: `js/app/inputs.js`
 - `debouncesettingssearchnavigate`: `js/app/inputs.js`
 - `debouncetajweedcoursesearchnavigate`: `js/app/inputs.js`
+- `decide`: `js/app/dataCache.js`
 - `decides`: `js/domain/ayahClipboard.js`
 - `decimal`: `js/domain/prayerExport.js`
 - `decimalhourstodate`: `js/domain/prayer.js`
@@ -6024,7 +6037,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `detection`: `js/domain/ramadan.js`
 - `detector`: `js/domain/tajweedRules.js`
 - `deterministic`: `js/app/quizDeck.js`, `js/domain/tajweedPractice.js`, `js/services/hadith.js`
-- `device`: `js/domain/duaJournal.js`, `js/domain/timezone.js`, `js/views/journal.js`
+- `device`: `js/app/dataCache.js`, `js/domain/duaJournal.js`, `js/domain/timezone.js`, `js/views/journal.js`
 - `deviceorientationevent`: `js/domain/compass.js`
 - `devices`: `js/services/backup.js`, `js/services/gapTelemetry.js`
 - `devotional`: `js/domain/localeContent.js`, `js/services/shareCard.js`
@@ -6195,6 +6208,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `entries`: `js/core/config/nav.js`, `js/domain/qada.js`, `js/domain/whatsNew.js`
 - `entry`: `js/app/handlers/viewMenus.js`, `js/app/readingTimer.js`, `js/app.js`, `js/domain/launchIntents.js`, `js/views/qibla.js`
 - `entryforlang`: `js/domain/whatsNew.js`
+- `enumeration`: `js/app/dataCache.js`
 - `ephemeral`: `js/core/state/slices/hadith.js`
 - `epoch`: `js/domain/calendar.js`, `js/domain/wmm-coefs.js`
 - `equivalent`: `js/views/calendar.js`
@@ -6623,6 +6637,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isbulkaborterror`: `js/app/net.js`
 - `iscategoryhidden`: `js/services/contentPrefs.js`
 - `iscompletedtoday`: `js/domain/reflections.js`
+- `isdatacachename`: `js/app/dataCache.js`
 - `isdaycomplete`: `js/services/checklist.js`
 - `isdismissed`: `js/domain/completedCards.js`
 - `isdrivable`: `js/domain/tajweedCourse.js`
@@ -6904,6 +6919,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybesyncbatchresume`: `js/app/audioEngine.js`
 - `maybesyncversestatus`: `js/app/audioEngine.js`
 - `meaning`: `js/core/config/quran.js`
+- `measures`: `js/app/dataCache.js`
 - `mecca`: `js/domain/qibla.js`
 - `medallion`: `js/ui/emptyState.js`
 - `media`: `js/services/mediaSession.js`, `js/views/certificate.js`
@@ -7114,7 +7130,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `offerupdate`: `js/app/updatePrompt.js`
 - `official`: `js/domain/wmm-coefs.js`, `js/domain/wmm.js`
 - `offlin`: `js/views/about.js`
-- `offline`: `js/app/audioEngine.js`, `js/app/handlers/offline.js`, `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/core/state/slices/audio.js`, `js/domain/offline.js`, `js/domain/prayer.js`, `js/domain/tajweedSources.js`, `js/domain/wmm.js`, `js/services/audioStore.js`, `js/views/audioManager.js`, `js/views/backupSummary.js`, `js/views/offline.js`
+- `offline`: `js/app/audioEngine.js`, `js/app/dataCache.js`, `js/app/handlers/offline.js`, `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/core/state/slices/audio.js`, `js/domain/offline.js`, `js/domain/prayer.js`, `js/domain/tajweedSources.js`, `js/domain/wmm.js`, `js/services/audioStore.js`, `js/views/audioManager.js`, `js/views/backupSummary.js`, `js/views/offline.js`
 - `offlinejobs`: `js/app/handlers/offline.js`, `js/domain/offline.js`
 - `offplaybackended`: `js/services/recitation.js`
 - `offplaybackerror`: `js/services/recitation.js`
@@ -7279,6 +7295,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pipelines`: `js/domain/tafsirSearch.js`
 - `place`: `js/app/audioMirrors.js`, `js/domain/ayahClipboard.js`, `js/services/contentPrefs.js`, `js/services/tasbih.js`, `js/views/ambient.js`
 - `placeholders`: `js/ui/skeleton.js`
+- `places`: `js/app/dataCache.js`
 - `plain`: `js/domain/duaJournal.js`, `js/domain/khatma.js`, `js/domain/kids.js`, `js/domain/sessionFlags.js`, `js/domain/wordStudy.js`, `js/domain/writingExport.js`, `js/views/journal.js`, `js/views/kids.js`
 - `plan`: `js/domain/homeInvitations.js`, `js/domain/kids.js`, `js/domain/lastPosition.js`, `js/domain/planExport.js`, `js/domain/rootAwareSearch.js`, `js/services/alertTriggers.js`, `js/ui/missingData.js`, `js/views/backupSummary.js`, `js/views/khatma.js`, `js/views/kids.js`, `js/views/studyTray.js`
 - `plancacheeviction`: `js/services/audioStore.js`
@@ -7374,7 +7391,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `printed`: `js/views/mushafReader.js`
 - `privacy`: `js/domain/duaJournal.js`, `js/views/about.js`
 - `private`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/myNotes.js`
-- `probe`: `js/app/tickers.js`
+- `probe`: `js/app/dataCache.js`, `js/app/tickers.js`
 - `probeepochiscurrent`: `js/app/offlineProbe.js`
 - `probehadithbooks`: `js/app/offlineProbe.js`
 - `probeofflinegroups`: `js/app/offlineProbe.js`
@@ -7615,6 +7632,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `replaces`: `js/domain/searchPagination.js`
 - `replacing`: `js/app/autoFit.js`
 - `report`: `js/domain/gestures.js`
+- `reports`: `js/app/dataCache.js`
 - `request`: `js/app/asyncResource.js`, `js/app/persistRequest.js`, `js/views/qibla.js`
 - `requestcounterreset`: `js/app/counterReset.js`
 - `requestmushafnativefullscreen`: `js/app/fullscreen.js`
@@ -7745,7 +7763,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `routeworkerreply`: `js/app/hadithData.js`
 - `routing`: `js/app/inputs.js`
 - `rows`: `js/app/offlineProbe.js`, `js/views/category.js`
-- `rule`: `js/core/config/nav.js`, `js/core/config/quran.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
+- `rule`: `js/app/dataCache.js`, `js/core/config/nav.js`, `js/core/config/quran.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
 - `ruleenabled`: `js/domain/tajweed.js`
 - `ruleinconvention`: `js/domain/tajweed.js`
 - `rules`: `js/core/state/streak.js`, `js/domain/tajweed.js`, `js/domain/tajweedRules.js`, `js/views/tajweedSettings.js`
@@ -8226,7 +8244,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `thin`: `js/app/handlers/offline.js`, `js/domain/compass.js`, `js/services/appBadge.js`, `js/services/mediaSession.js`, `js/services/speech.js`
 - `things`: `js/app/offlineProbe.js`, `js/views/palette.js`
 - `thousand`: `js/domain/search.js`
-- `three`: `js/app/fullscreen.js`, `js/domain/homeInvitations.js`, `js/domain/onboarding.js`, `js/domain/ramadanPlanner.js`, `js/domain/reflections.js`, `js/ui/recitationConsole.js`, `js/views/onboardingPanel.js`
+- `three`: `js/app/dataCache.js`, `js/app/fullscreen.js`, `js/domain/homeInvitations.js`, `js/domain/onboarding.js`, `js/domain/ramadanPlanner.js`, `js/domain/reflections.js`, `js/ui/recitationConsole.js`, `js/views/onboardingPanel.js`
 - `thresholds`: `js/domain/zakat.js`
 - `throttle`: `js/app/listeningStamp.js`, `js/app/triggers.js`, `js/core/utils.js`
 - `through`: `js/app/handlers/content.js`, `js/app/listenAll.js`, `js/app/offlineJobs.js`, `js/core/fetch.js`, `js/domain/offline.js`, `js/domain/statistics.js`, `js/views/focus.js`, `js/views/viewSheets.js`
@@ -8546,7 +8564,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/bulk-resource-ownership.test.js` — (no header comment) (pins: `../js/app/bulkResources.js`, `../js/app/lazyData.js`, `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/domain/tafsirSearch.js`)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
 - `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
-- `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`)
+- `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`, `./helpers/dataCacheName.mjs`)
 - `tests/c60-rolling-labels.test.js` — C60. The Statistics week panel and the shared week are rolling seven-day windows, and the details card is a rolling thirty; the heatmap and the month panel are (pins: `../js/app/handlers/viewMenus.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/statistics.js`, `../js/views/statistics.js`)
 - `tests/c61-notes-search.test.js` — C61. My notes can be searched, and the search is transient by construction: it lives in ui, which is neither a persisted key nor a URL param, so a query (pins: `../js/app/handlers/journal.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/views/myNotes.js`)
 - `tests/c75-offline-clear-evidence.test.js` — C75. After Clear downloaded study data, the Offline screen used to keep showing the measurement taken before the clear: a row could say "Downloaded" in the (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/offline.js`)
@@ -8690,12 +8708,14 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/notifications-dedup.test.js` — F-007: the persisted day-dedup is shared across tabs. A sibling tab's write must invalidate our cache (storage event) and never be clobbered by ours (merge-on-write). (pins: `../js/services/notifications.js`)
 - `tests/notifications.test.js` — reminder catch-up window (pure helper) (pins: `../js/services/notifications.js`)
 - `tests/nudge.test.js` — v3.25.0, the gentle "it's been a while" line. Three layers, mirroring the feature's shape: 1. pure decision logic (js/nudge.js) against hostile shapes; (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/nudge.js`, `../js/views/home.js`)
+- `tests/offline-data-cache-rule.test.js` — v5.17.285. The probe, the enumeration and the clear each decided what a data cache was, and the clear was the strict one: any cache the probe measured under another (pins: `../js/app/dataCache.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/offline-essentials.test.js` — the "works offline" promise (v5.17.17) The About copy says "Everything lives on your device and works offline". An independent audit found that false for the corpus people (pins: `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/config/sanitize.js`)
 - `tests/offline-gzip.test.js` — compressed downloads (v5.3.0): transparent .json.gz fetching with plain fallback, the storage-mode toggle, and the packaging script. (pins: `../js/app/handlers/offline.js`, `../js/app/net.js`, `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
+- `tests/offline-hadith-epoch.test.js` — v5.17.285. C75 gave the group probe an epoch guard so a check that started before a cache clear could not land afterwards and restore the pre-clear answer. The (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-library.test.js` — one-tap offline downloads: inventory shape, progress-slice discipline, sanitizer boundary, and view rendering. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`, `./helpers/seedMode.mjs`)
 - `tests/offline-persistence-131.test.js` — (no header comment) (pins: —)
-- `tests/offline-probe.test.js` — (CR-99) the cache counter behind the Offline rows. The counter is the only thing standing between the reader and a row that says "Downloaded" about files that are gone, so it is tested directly: (pins: `../js/app/offlineProbe.js`, `../js/domain/offline.js`)
+- `tests/offline-probe.test.js` — (CR-99) the cache counter behind the Offline rows. The counter is the only thing standing between the reader and a row that says "Downloaded" about files that are gone, so it is tested directly: (pins: `../js/app/offlineProbe.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/onboarding.test.js` — first-run wizard logic (pure module, v5.17.48: three decisions — language, location-or-offset, reciter — with the other five legacy steps deferred to Settings). (pins: `../js/core/config.js`, `../js/domain/onboarding.js`)
 - `tests/onboardingWizard.test.js` — item 9 (onboarding wizard) gates, v5.17.48 (3-step wizard: language → location-or-offset → reciter): 1. ONBOARDING_STEP_SEEN records only live confirms; legacy confirms (pins: `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/onboardingPanel.js`, `../js/views/settings.js`)
 - `tests/one-voice.test.js` — "one voice at a time" must mean all six voices. THE DEFECT THIS PINS docs/PROJECT-PICTURE.md §3 lists "One voice at a time" as a standing (pins: —)
