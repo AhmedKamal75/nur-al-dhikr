@@ -319,13 +319,15 @@ export async function runAyahStep(ds, { open = openAyahStudy, isOpen = isModalOp
   }
   ayahStepInFlight = true;
   try {
-    let from = { surah: ds.surah, ayah: ds.ayah };
+    // The button names the ayah it steps TO — the view already resolved it and
+    // rendered it disabled when there is nowhere to go. Stepping from
+    // `ds.ayah` here would treat that target as the current ayah and skip one
+    // on every tap (shipped that way in 5.17.293, found in the served check).
+    let target = { surah: Number(ds.surah), ayah: Number(ds.ayah) };
     let dir = ds.dir;
     let landed = null;
     for (;;) {
       const surahs = store.getState().quran?.meta?.surahs;
-      const target = ayahStepTarget(surahs, from.surah, from.ayah, dir);
-      if (!target) break;
       const tab = store.getState().mushafSession?.tafsirTab;
       if (tab) setSessionValue(`study-tab:${target.surah}:${target.ayah}`, tab);
       const page = currentAyahDetailPage(target.surah, target.ayah);
@@ -337,7 +339,6 @@ export async function runAyahStep(ds, { open = openAyahStudy, isOpen = isModalOp
         focusSelector: stillUsable ? `[data-action="ayah-step"][data-dir="${dir}"]` : null,
       });
       landed = target;
-      from = target;
       // The pending step resolves its target here, from where the modal
       // actually is now — never from the ayah it was tapped on. A reader who
       // closed the modal in the meantime has dropped it.
@@ -345,6 +346,14 @@ export async function runAyahStep(ds, { open = openAyahStudy, isOpen = isModalOp
       dir = ayahStepPending.dir;
       ayahStepPending = null;
       if (!isOpen()) break;
+      const nextTarget = ayahStepTarget(
+        store.getState().quran?.meta?.surahs,
+        target.surah,
+        target.ayah,
+        dir
+      );
+      if (!nextTarget) break;
+      target = nextTarget;
     }
     return landed;
   } finally {
