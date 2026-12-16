@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.287 - Switching storage mode updates the Offline screen
+
+- Switching storage mode now updates the Offline screen as it clears your downloaded text, so the downloads it shows match what is on the device.
+  Arabic: أصبح تبديل «وضع التخزين» يحدّث «المكتبة دون اتصال» أثناء مسح تحميلات الدراسة المحمّلة، فتعرض المكتبة ما هو على الجهاز فعلًا.
+  Date: 2026-12-16
+
 ## v5.17.286 - Clearing all downloads asks first
 
 - Clearing all downloaded study text now asks before it clears, and does nothing when there is nothing downloaded.
