@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.289 - Switching storage mode during a download
+
+- If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.
+  Arabic: إذا كان هناك تحميل جارٍ عند تبديل «وضع التخزين»، لا يتغيّر الوضع، ويخبرك التطبيق بذلك بدلًا من التبديل دون مسح.
+  Date: 2026-12-16
+
 ## v5.17.288 - Downloads and clearing no longer collide
 
 - If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.
