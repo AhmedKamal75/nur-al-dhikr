@@ -8,6 +8,12 @@
  */
 import { test, expect } from '@playwright/test';
 
+import { readFileSync } from 'node:fs';
+// The app's own data-cache name, read out of sw.js rather than typed in: any
+// other name is a cache the app never writes, so a fixture using one would
+// model a cache the clear cannot delete (v5.17.285).
+const CACHE = `${/const VERSION = '([^']+)'/.exec(readFileSync('sw.js', 'utf8'))[1]}-data`;
+
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('a single hadith book downloads alone and only its tile turns offline', async ({ page }) => {
@@ -24,7 +30,7 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
   // for the worker's cache write: the book starts absent, and the cache entry
   // appears as the response arrives, so the flow under test is still "download
   // this book", not "find a book that was already there".
-  await page.addInitScript(() => {
+  await page.addInitScript((cacheName) => {
     const originalFetch = window.fetch.bind(window);
     window.fetch = async (input, init) => {
       const response = await originalFetch(input, init);
@@ -36,7 +42,7 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
           /\/data\/hadith\/[a-z0-9-]+\.json(\.gz)?$/.test(url) &&
           !/\/index\.json/.test(url)
         ) {
-          const cache = await caches.open('app-v1-data');
+          const cache = await caches.open(cacheName);
           await cache.put(new Request(url), response.clone());
         }
       } catch {
@@ -44,7 +50,7 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
       }
       return response;
     };
-  });
+  }, CACHE);
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');
@@ -134,9 +140,9 @@ test('Stop is visible during a single-book download and ends it', async ({ page 
  * done over an empty cache), and there would be nothing to remove.
  */
 async function seedTwoBooks(page) {
-  await page.addInitScript(async () => {
+  await page.addInitScript(async (cacheName) => {
     try {
-      const cache = await caches.open('app-v1-data');
+      const cache = await caches.open(cacheName);
       for (const id of ['bukhari', 'muslim']) {
         const url = new URL(`data/hadith/${id}.json`, location.href).href;
         if (!(await cache.match(url))) {
@@ -146,7 +152,7 @@ async function seedTwoBooks(page) {
     } catch {
       /* a browser without the Cache API is the unknown case, not this test */
     }
-  });
+  }, CACHE);
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded-remove')) return;
     sessionStorage.setItem('seeded-remove', '1');
