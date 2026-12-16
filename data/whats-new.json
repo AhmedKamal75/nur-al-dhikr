@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.288",
+      "title": "Downloads and clearing no longer collide",
+      "date": "2026-12-16",
+      "en": "If you clear your downloads while a download is running, the app now tells you and leaves everything as it was instead of clearing halfway.",
+      "ar": "إذا طلبت مسح بيانات الدراسة المحمّلة أثناء جريان التحميل، يخبرك التطبيق بذلك ويترك كل شيء كما كان بدلًا من المسح في منتصفه."
+    },
+    {
       "version": "5.17.287",
       "title": "Switching storage mode updates the Offline screen",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "Switching storage mode now asks before it clears the study text you have downloaded, and your audio downloads are not affected.",
       "ar": "أصبح تبديل «وضع التخزين» يسألك قبل أن يمسح تحميلات الدراسة المحمّلة، والتنزيلات الصوتية لا تتأثر."
-    },
-    {
-      "version": "5.17.283",
-      "title": "Page turns start from the page on screen",
-      "date": "2026-12-16",
-      "en": "Pressing next or previous twice in quick succession could take you to the wrong page, and the turn now starts from the page actually on screen.",
-      "ar": "كان الضغط مرتين بسرعة على زرّي «الصفحة التالية» و«الصفحة السابقة» قد ينقلك إلى صفحة غير التي تقصدها. الآن يبدأ كل انتقال من الصفحة الظاهرة على الشاشة."
     }
   ]
 }
