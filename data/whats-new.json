@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.294",
+      "title": "The study view steps one ayah at a time",
+      "date": "2026-12-16",
+      "en": "The previous and next buttons in the study view now move one ayah each time, instead of skipping one.",
+      "ar": "أصبح زرّا «الآية السابقة» و«الآية التالية» في «وضع الدراسة» ينقلانك آية واحدة في كل ضغطة، بدلًا من تخطّي آية."
+    },
+    {
       "version": "5.17.293",
       "title": "Step through ayahs in the study view",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.",
       "ar": "يبقى ما تمسحه من التحميلات ممسوحًا حتى لو حدّث التطبيق نفسه في تلك اللحظة، بدلًا من عودة بعضه."
-    },
-    {
-      "version": "5.17.289",
-      "title": "Switching storage mode during a download",
-      "date": "2026-12-16",
-      "en": "If a download is running when you switch storage mode, the app now leaves the setting alone and tells you instead of switching without clearing.",
-      "ar": "إذا كان هناك تحميل جارٍ عند تبديل «وضع التخزين»، لا يتغيّر الوضع، ويخبرك التطبيق بذلك بدلًا من التبديل دون مسح."
     }
   ]
 }
