@@ -260,6 +260,54 @@ export function refusalMessageKey(holder, action) {
  * downloads + measured rows, report the before/after estimate for the
  * storage panel. Audio (IndexedDB) and settings are untouched.
  */
+
+/**
+ * (5.17.290) Tell the service worker a clear is starting or finishing, and wait
+ * for its acknowledgement before anything is deleted. postMessage is
+ * asynchronous, so sending "begin" and deleting straight away would leave the
+ * same window the message exists to close, only smaller.
+ *
+ * The wait is bounded: a worker that never answers must not stop a reader from
+ * clearing their own device, and the post-clear probe is what keeps the screen
+ * honest if the worker did miss the message.
+ */
+const CLEAR_ACK_TIMEOUT_MS = 1000;
+
+function tellServiceWorkerClear(phase) {
+  const container = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined;
+  const worker = container && container.controller;
+  if (!worker) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let settled = false;
+    let timer = null;
+    const channel = typeof MessageChannel === 'function' ? new MessageChannel() : null;
+    const done = (acked) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      // Both ports are closed however this ends: a live port keeps a worker (and
+      // a test runner) awake, and nothing else is going to use it.
+      try {
+        channel?.port1.close();
+      } catch {
+        /* already gone */
+      }
+      resolve(acked);
+    };
+    timer = setTimeout(() => done(false), CLEAR_ACK_TIMEOUT_MS);
+    if (!channel) {
+      done(false);
+      return;
+    }
+    try {
+      channel.port1.onmessage = (event) => done(event.data?.type === 'DATA_CLEAR_ACK');
+      worker.postMessage({ type: `DATA_CLEAR_${phase}` }, [channel.port2]);
+    } catch {
+      done(false);
+    }
+  });
+}
+
 export async function clearStudyData(heldClaim = null) {
   const claim = heldClaim || acquireDataCacheClaim('clear');
   if (!claim) return { refused: dataCacheClaimOwner() };
@@ -272,6 +320,19 @@ export async function clearStudyData(heldClaim = null) {
 }
 
 async function clearStudyDataInner() {
+  // (5.17.290) Stop the worker writing into the data caches before the delete.
+  // The ack is awaited, with a bound; a missed ack is not a reason to refuse.
+  await tellServiceWorkerClear('BEGIN');
+  try {
+    return await clearTextCacheAndReport();
+  } finally {
+    // The worker may resume its own writes now, after a grace period. Sent even
+    // when the clear threw, so a failed clear cannot pause caching for good.
+    await tellServiceWorkerClear('END');
+  }
+}
+
+async function clearTextCacheAndReport() {
   let before = null;
   try {
     before = (await navigator.storage?.estimate?.()) || null;
