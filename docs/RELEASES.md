@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.300 - Search stays open while the app loads
+
+- If you open search while the app is still loading, it no longer disappears when loading finishes.
+  Arabic: إذا فتحت البحث قبل أن يكتمل بدء التطبيق، لم يعد يختفي بعده.
+  Date: 2026-12-18
+
 ## v5.17.299 - Sizes in Arabic now read in Arabic digits
 
 - In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.

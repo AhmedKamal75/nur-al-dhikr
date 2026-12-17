@@ -7,7 +7,9 @@
  * every payload (even ones forged through dispatch) as hostile. */
 
 export const actions = {
-  navigate: (view, params) => ({ type: 'NAVIGATE', view, params }),
+  // (v5.17.300) `initial` marks boot's route resolution (see router.applyFromHash):
+  // it is not a reader navigation, so it does not close an open dialog.
+  navigate: (view, params, opts) => ({ type: 'NAVIGATE', view, params, initial: !!opts?.initial }),
   bootComplete: (library) => ({ type: 'BOOT_COMPLETE', library }),
   updateSettings: (patch) => ({ type: 'SETTINGS_UPDATE', patch }),
   updatePrayerSettings: (patch) => ({ type: 'SETTINGS_UPDATE_PRAYER', patch }),

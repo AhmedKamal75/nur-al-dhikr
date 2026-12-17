@@ -219,7 +219,12 @@ export function onStateChange(stateArg, action) {
     // already closeModal() before go(); this is the safety net for the
     // navigation paths that bypass handlers (history, deep links).
     if (action && action.type === 'NAVIGATE') rt.mushafNavigationIntent += 1;
-    if (action && action.type === 'NAVIGATE' && isModalOpen()) closeModal();
+    // (v5.17.300) ...except boot's own route resolution. That NAVIGATE is not
+    // the reader moving between views, so a dialog they opened while the app
+    // was still loading must survive it — before this, quick search opened the
+    // palette during the library download and boot closed it a moment later.
+    if (action && action.type === 'NAVIGATE' && action.initial !== true && isModalOpen())
+      closeModal();
     // (v5.17.179, C18) a "Listen to all" session belongs to the category
     // view that started it: any navigation ends it — engine, highlight
     // and progress bar — the same ownership rule as the modal above.

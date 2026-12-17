@@ -1,3 +1,7 @@
+# v5.17.300 - Search stays open while the app loads
+
+- If you open search while the app is still loading, it no longer disappears when loading finishes.
+
 # v5.17.299 - Sizes in Arabic now read in Arabic digits
 
 - In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.

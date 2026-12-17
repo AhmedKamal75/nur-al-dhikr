@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.300",
+      "title": "Search stays open while the app loads",
+      "date": "2026-12-18",
+      "en": "If you open search while the app is still loading, it no longer disappears when loading finishes.",
+      "ar": "إذا فتحت البحث قبل أن يكتمل بدء التطبيق، لم يعد يختفي بعده."
+    },
+    {
       "version": "5.17.299",
       "title": "Sizes in Arabic now read in Arabic digits",
       "date": "2026-12-17",
@@ -28,13 +35,6 @@
       "date": "2026-12-17",
       "en": "From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.",
       "ar": "من «وضع الدراسة» أصبح زر «افتح في المصحف» ينقلك إلى الآية التي تقرأها في المصحف وهي محدّدة، ويعيدك الرجوع إلى مكانك."
-    },
-    {
-      "version": "5.17.295",
-      "title": "Arrow keys leave an open dialog alone",
-      "date": "2026-12-17",
-      "en": "Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.",
-      "ar": "لم يعد الضغط على أحد مفاتيح الأسهم أثناء فتح نافذة يقلب صفحة المصحف خلفها، فتبقى الآية التي كنت تدرسها في مكانها."
     }
   ]
 }

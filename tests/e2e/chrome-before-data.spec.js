@@ -125,3 +125,29 @@ test('a nav tap before data resolves lands on that view once boot completes', as
   // The tap is deferred, not swallowed: the router resolves the current hash.
   await expect(page.locator('#main')).toContainText(/Prayer|الصلاة/, { timeout: 15000 });
 });
+
+test('a palette opened while the app loads survives boot finishing', async ({ page }) => {
+  test.slow();
+  // Delayed rather than held: the point is what happens when boot COMPLETES
+  // under a dialog the reader opened. A guard that stops time cannot see a
+  // defect that only appears when time moves — and that is exactly how the
+  // first cut of this release shipped: the palette opened, boot's own route
+  // resolution dismissed it, and every other test clicked after boot was over.
+  await page.route('**/data/*.json', async (route) => {
+    await new Promise((r) => setTimeout(r, 2000));
+    await route.continue();
+  });
+  await page.goto('#/home', { waitUntil: 'commit' });
+
+  const search = page.locator('#topbar [data-action="open-palette"]');
+  await expect(search).toBeVisible({ timeout: 15000 });
+  await search.click();
+  await expect(page.locator('#palette-input')).toBeVisible({ timeout: 15000 });
+
+  await page.waitForFunction(() => document.documentElement.dataset.booted === 'true', null, {
+    timeout: 60000,
+  });
+  // Boot's route resolution is not the reader navigating: the dialog stays.
+  await expect(page.locator('#palette-input')).toBeVisible();
+  await expect(page.locator('#palette-status')).toHaveAttribute('role', 'status');
+});
