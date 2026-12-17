@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.298",
+      "title": "Hadith book sizes shown before download",
+      "date": "2026-12-17",
+      "en": "Hadith books now show how large each one is before you download it, so you can decide before it starts.",
+      "ar": "أصبحت كتب الحديث تبيّن حجم كل كتاب قبل تنزيله، فتقرّر قبل أن يبدأ التحميل."
+    },
+    {
       "version": "5.17.297",
       "title": "Faster first load",
       "date": "2026-12-17",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "The previous and next buttons in the study view now move one ayah each time, instead of skipping one.",
       "ar": "أصبح زرّا «الآية السابقة» و«الآية التالية» في «وضع الدراسة» ينقلانك آية واحدة في كل ضغطة، بدلًا من تخطّي آية."
-    },
-    {
-      "version": "5.17.293",
-      "title": "Step through ayahs in the study view",
-      "date": "2026-12-16",
-      "en": "The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.",
-      "ar": "أصبح «وضع الدراسة» فيه زرّا «الآية السابقة» و«الآية التالية»، فتنتقل بين الآيات ويبقى مصدر التفسير الذي اخترته."
     }
   ]
 }
