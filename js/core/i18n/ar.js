@@ -163,8 +163,6 @@ export const ar = {
   'ramadan.enableNotifications': 'تفعيل الإشعارات',
   // v3.18: متتبع الصيام التطوعي
   'fasting.title': 'الصيام التطوعي',
-  'fasting.count': '{n} صياماً مسجلاً',
-  'fasting.countYear': '{n} هذه السنة الهجرية',
   'fasting.on': 'نعم',
   'fasting.off': 'إيقاف',
   'fasting.cat.monThu': 'الاثنين والخميس',
@@ -2809,4 +2807,12 @@ export const ar = {
   'count.result.zero': 'لا نتائج',
   'count.file.zero': 'لا ملفات',
   'count.note.zero': 'لا ملاحظات',
+  'count.fastingDay.one': 'يوم واحد مسجّل',
+  'count.fastingDay.two': 'يومان مسجّلان',
+  'count.fastingDay.few': '{n} أيام مسجّلة',
+  'count.fastingDay.many': '{n} يومًا مسجّلًا',
+  'count.fastingYear.one': 'يوم واحد من هذه السنة الهجرية',
+  'count.fastingYear.two': 'يومان من هذه السنة الهجرية',
+  'count.fastingYear.few': '{n} أيام من هذه السنة الهجرية',
+  'count.fastingYear.many': '{n} يومًا من هذه السنة الهجرية',
 };

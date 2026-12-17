@@ -96,3 +96,7 @@ export const minuteCount = (n, lang) => countedPhrase('minute', n, lang);
 export const questionCount = (n, lang) => countedPhrase('question', n, lang);
 export const cycleCount = (n, lang) => countedPhrase('cycle', n, lang);
 export const bannerCount = (n, lang) => countedPhrase('banner', n, lang);
+// Fasting is counted in DAYS but named with its own adjective, so it is a row of
+// its own rather than the day row: «٣ أيام مسجّلة» is not «٣ أيام».
+export const fastingDayCount = (n, lang) => countedPhrase('fastingDay', n, lang);
+export const fastingYearCount = (n, lang) => countedPhrase('fastingYear', n, lang);

@@ -180,8 +180,6 @@ export const en = {
   'ramadan.enableNotifications': 'Enable notifications',
   // v3.18: voluntary (sunnah) fasting tracker
   'fasting.title': 'Voluntary fasting',
-  'fasting.count': '{n} fasts logged',
-  'fasting.countYear': '{n} this Hijri year',
   'fasting.on': 'On',
   'fasting.off': 'Off',
   'fasting.cat.monThu': 'Mondays & Thursdays',
@@ -2954,4 +2952,12 @@ export const en = {
   'count.result.zero': 'No results',
   'count.file.zero': 'No files',
   'count.note.zero': 'No notes',
+  'count.fastingDay.one': '1 day logged',
+  'count.fastingDay.two': '2 days logged',
+  'count.fastingDay.few': '{n} days logged',
+  'count.fastingDay.many': '{n} days logged',
+  'count.fastingYear.one': '1 day this Hijri year',
+  'count.fastingYear.two': '2 days this Hijri year',
+  'count.fastingYear.few': '{n} days this Hijri year',
+  'count.fastingYear.many': '{n} days this Hijri year',
 };

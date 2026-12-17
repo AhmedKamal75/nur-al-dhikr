@@ -241,10 +241,17 @@ export function formatBytes(n, lang, { kbPrec = 0, nullish = false } = {}) {
   // states an approximation to a tenth of a megabyte, which is a precision the
   // app does not have; «نحو ١٧٨ ميجابايت» is the same estimate without the
   // claim. A value that really has a decimal keeps it.
-  const dec = (text) => text.replace(/\.0+$/, '');
+  // Trailing zeros go, and the decimal point with them; a value that really
+  // carries a digit keeps it. Only a number that HAS a decimal point is
+  // trimmed, so an integer like 100 is never touched.
+  const dec = (text) => (text.includes('.') ? text.replace(/0+$/, '').replace(/\.$/, '') : text);
   if (v < 1024 * 1024) return `${num(dec((v / 1024).toFixed(kbPrec)))} ${units.kb}`;
   if (v < 1024 * 1024 * 1024) return `${num(dec((v / (1024 * 1024)).toFixed(1)))} ${units.mb}`;
-  return `${num(dec((v / (1024 * 1024 * 1024)).toFixed(1)))} ${units.gb}`;
+  // (v5.17.301) The GB tier keeps two decimals, and the trailing-zero rule still
+  // strips: 1064.1 MB is «١٫٠٦ غيغابايت» rather than «١ غيغابايت», because a
+  // quota that rounds up to a whole gigabyte reads as full while the reader
+  // still has room. 45.6 MB stays 45.6 — the MB tier is untouched.
+  return `${num(dec((v / (1024 * 1024 * 1024)).toFixed(2)))} ${units.gb}`;
 }
 
 /**

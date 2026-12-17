@@ -884,7 +884,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function)
+- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2605,7 +2605,7 @@ job: A single navigable Gregorian month grid where every cell shows its Hijri eq
 - exports: `renderCalendar` (function)
 - emits: `calendar-events-more`, `calendar-open-day`, `fasting-cycle-remind-time`, `fasting-toggle-category`, `fasting-toggle-remind`, `navigate`, `ramadan-enable-notifications`, `ramadan-toggle-fast`
 - handles: —
-- i18n: `calendar.ah`, `calendar.estimateNote`, `calendar.events`, `calendar.gregorian`, `calendar.hasNotes`, `calendar.nextMonth`, `calendar.prevMonth`, `calendar.today`, `calendar.whiteDays`, `fasting.count`, `fasting.countYear`, `fasting.fasted`, `fasting.history`, `fasting.markFasted`, `fasting.next`, `fasting.noneUpcoming`, `fasting.off`, `fasting.on`, `fasting.remind`, `fasting.remindTime` (+8 more)
+- i18n: `calendar.ah`, `calendar.estimateNote`, `calendar.events`, `calendar.gregorian`, `calendar.hasNotes`, `calendar.nextMonth`, `calendar.prevMonth`, `calendar.today`, `calendar.whiteDays`, `fasting.fasted`, `fasting.history`, `fasting.markFasted`, `fasting.next`, `fasting.noneUpcoming`, `fasting.off`, `fasting.on`, `fasting.remind`, `fasting.remindTime`, `fasting.sharedLogNote`, `fasting.title` (+6 more)
 - routes: `view:calendar`
 
 ### `js/views/category.js`
@@ -4273,6 +4273,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fastTrackerDays`: `js/domain/ramadan.js`
 - `fastedToday`: `js/domain/worship.js`
 - `fastingCategoriesForDate`: `js/domain/fasting.js`
+- `fastingDayCount`: `js/core/i18n/plural.js`
+- `fastingYearCount`: `js/core/i18n/plural.js`
 - `favoriteSortFor`: `js/views/favorites.js`
 - `fetchDataResponse`: `js/app/net.js`
 - `fetchJSON`: `js/app/net.js`
@@ -6347,6 +6349,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fastedtoday`: `js/domain/worship.js`
 - `fasting`: `js/core/state/slices/worship.js`, `js/domain/fasting.js`, `js/domain/ramadan.js`, `js/views/ramadan.js`
 - `fastingcategoriesfordate`: `js/domain/fasting.js`
+- `fastingdaycount`: `js/core/i18n/plural.js`
+- `fastingyearcount`: `js/core/i18n/plural.js`
 - `fastphase`: `js/domain/ramadan.js`
 - `fasttrackerdays`: `js/domain/ramadan.js`
 - `fault`: `js/core/storage.js`
