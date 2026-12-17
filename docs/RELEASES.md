@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.298 - Hadith book sizes shown before download
+
+- Hadith books now show how large each one is before you download it, so you can decide before it starts.
+  Arabic: أصبحت كتب الحديث تبيّن حجم كل كتاب قبل تنزيله، فتقرّر قبل أن يبدأ التحميل.
+  Date: 2026-12-17
+
 ## v5.17.297 - Faster first load
 
 - The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.

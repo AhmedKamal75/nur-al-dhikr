@@ -14,7 +14,7 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
-import { pickLocale, escapeHTML, normalizeSearch } from '../core/utils.js';
+import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
 import { VIEWS } from '../core/config.js';
 import { hadithCardHTML } from './hadithCard.js';
 import { HADITH_PAGE_SIZE, filterHadiths, clampPage, pageCount } from '../services/hadith.js';
@@ -27,6 +27,40 @@ import { hadithBookOfflineStatus, hadithBookRowKey } from '../domain/offline.js'
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */
+
+/**
+ * (v5.17.298, C83) what this book costs to download, or '' when the reader
+ * must not be told. The number comes from the index, measured from the file by
+ * scripts/build-hadith-sizes.mjs, and formatted with formatBytes so the app
+ * keeps one size convention. Nothing is estimated from the hadith count.
+ *
+ * Empty in three cases, all deliberate: a bundled book (75 KB and 87 KB are
+ * noise), a book already on the device (the reader has paid it), and an index
+ * that carries no size (say nothing rather than invent one).
+ *
+ * The bundled guard and the offline predicate overlap today, because
+ * hadithBookOfflineStatus already treats a bundled book as on the device. Both
+ * stay: the offline one is the rule, and the bundled one says the intent out
+ * loud for whoever changes that status next.
+ */
+function bookSizeText(book, state) {
+  if (!book || book.bundled) return '';
+  if (bookOfflineReady(book, state)) return '';
+  const n = Number(book.size);
+  return Number.isFinite(n) && n > 0 ? formatBytes(n) : '';
+}
+
+/**
+ * One label at both sites: the size is the number the tap spends, and the
+ * record count is in the tile's meta line and in the book page's details
+ * disclosure. If an index ever carries no size (the unit suite forbids it),
+ * the label degrades to the bare phrase rather than a dangling separator.
+ */
+function downloadLabel(state, lang, book) {
+  const size = bookSizeText(book, state);
+  const label = t('hadith.downloadBook', lang, { size });
+  return size ? label : label.replace(/\s*·\s*$/, '');
+}
 
 /**
  * (C59) is this book on the device? The stored row records a FINISHED job, so
@@ -93,11 +127,21 @@ function bookDownloadHTML(state, lang, book) {
   }
   return `
     <div class="hadith-offline" data-hadith-offline="${escapeHTML(book.id)}">
-      <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-book" data-book-id="${escapeHTML(book.id)}" ${running ? 'disabled' : ''}>${icon('download', { size: 14 })} ${escapeHTML(t('hadith.downloadBook', lang, { n: book.count }))}</button>
+      <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-book" data-book-id="${escapeHTML(book.id)}" ${running ? 'disabled' : ''}>${icon('download', { size: 14 })} ${escapeHTML(downloadLabel(state, lang, book))}</button>
     </div>`;
 }
 
 /** The book page line: the offline badge when offline, else the control. */
+/**
+ * (v5.17.298, C83) a book that is loading says which book and what it costs,
+ * instead of a bare shimmer. A bundled book has no size and keeps the shimmer.
+ */
+function bookLoadingHTML(state, lang, book, bookName) {
+  const size = bookSizeText(book, state);
+  if (!size) return skeletonHadithCard(lang);
+  return `<p class="empty-hint">${t('hadith.loadingBook', lang, { book: bookName, size })}</p>`;
+}
+
 function offlineBookLine(state, lang, book) {
   if (book.bundled) return '';
   const done = bookOfflineReady(book, state);
@@ -315,7 +359,7 @@ function renderBookGrid(state, lang) {
               n: book.count,
               c: book.sectionCount,
             }
-          )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}</span>
+          )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}${bookSizeText(book, state) ? ` · ${bookSizeText(book, state)}` : ''}</span>
         </a>
         ${bookDownloadHTML(state, lang, book)}
         ${manageRow}
@@ -465,7 +509,7 @@ function renderBookReader(state, lang) {
           failed
             ? `<p class="empty-hint">${t('hadith.loadFailed', lang)}</p>
         <button type="button" class="btn btn--secondary btn--sm" data-action="hadith-retry" data-id="${escapeHTML(bookId)}">${t('common.retry', lang)}</button>`
-            : skeletonHadithCard(lang)
+            : bookLoadingHTML(state, lang, bookMeta, bookName)
         }
       </div>
     </section>`;

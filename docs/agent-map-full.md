@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 284 — data files: 30 — tests: 381
+- js modules: 284 — data files: 30 — tests: 383
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2695,7 +2695,7 @@ job: The Ahadeeth screens — one module, two faces: • no params.id → the bo
 - exports: `renderHadith` (function)
 - emits: `hadith-book-move`, `hadith-delete-book`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-hide-book`, `hadith-index-all`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-unhide-item`, `navigate`, `offline-download-book`, `offline-remove-book`, `offline-stop` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenBanners`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll` (+29 more)
+- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenBanners`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll` (+30 more)
 - routes: `VIEWS.HADITH`
 
 ### `js/views/hadithCard.js`
@@ -8604,6 +8604,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c78-offline-cache-rule.test.js` — C78. Three places decide what counts as a data cache. After 5.17.285 they share one rule in app/dataCache.js, except the function that decides whether to warn the (pins: `../js/app/handlers/offline.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/c79-ayah-step.test.js` — 5.17.293 (C79). The study modal held exactly one ayah: every entry point re-opened a fixed reference, so reading on meant closing, finding the next ayah and opening (pins: `../js/app/handlers/quran.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/domain/ayahStep.js`, `../js/views/ayahStudy.js`)
 - `tests/c79-flip-refusal.test.js` — 5.17.289. The storage-mode flip is destructive: it clears the corpus the clear button clears. It used to write the mode, await the clear, and then toast success (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
+- `tests/c83-hadith-book-size.test.js` — (v5.17.298, C83) a reader is told what a hadith book costs before the tap that spends it. The size line hangs off bookOfflineReady, so the removal case falls out of (pins: `../js/core/state.js`, `../js/core/utils.js`, `../js/views/hadith.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)
@@ -8663,7 +8664,8 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/grades.test.js` — (no header comment) (pins: `../js/domain/grades.js`)
 - `tests/grammarDrill.test.js` — grammar flashcards: pure deck building (deterministic shuffle, candidate filtering, caps) + the ephemeral session reducer walk. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/grammarDrill.js`)
 - `tests/growth-delights.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/sessionFlags.js`, `../js/views/checklist.js`)
-- `tests/hadith-book-offline.test.js` — C38 (v5.17.221): download ONE hadith book offline through the existing runOfflineBatch runner. Drives the REAL click handler, the real global store and real renderers; (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/sanitize.js`, `../js/core/state.js`, `../js/domain/offline.js`, `../js/views/hadith.js`)
+- `tests/hadith-book-offline.test.js` — C38 (v5.17.221): download ONE hadith book offline through the existing runOfflineBatch runner. Drives the REAL click handler, the real global store and real renderers; (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/sanitize.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/views/hadith.js`)
+- `tests/hadith-index-sizes.test.js` — (v5.17.298, C83) the hadith index must state each book's real download cost, and the app must actually receive it. Two failure modes are covered here, both silent in the app: (pins: `../js/services/hadith.js`)
 - `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
 - `tests/hadith-p1.test.js` — (no header comment) (pins: `../js/views/hadithCard.js`)
 - `tests/hadith-review-card.test.js` — (v5.17.215, C32) the Home due list for memorized hadith. The contract, in one place: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`, `../js/views/home.js`)

@@ -14,10 +14,18 @@ import { renderHadith } from '../js/views/hadith.js';
 import { sanitizeSettings } from '../js/core/config/sanitize.js';
 import { HADITH_BOOK_ROW_RE, hadithBookJob, hadithBookOfflineState } from '../js/domain/offline.js';
 import { hadithBookCachedBytes, removeHadithBook } from '../js/app/offlineJobs.js';
+import { formatBytes } from '../js/core/utils.js';
 
 const sanitizeOfflineStatus = (o) => sanitizeSettings({ offline: o }).offline;
 const BOOKS = [
-  { id: 'bukhari', name: { en: 'Bukhari' }, count: 7580, sectionCount: 97, bundled: false },
+  {
+    id: 'bukhari',
+    name: { en: 'Bukhari' },
+    count: 7580,
+    sectionCount: 97,
+    bundled: false,
+    size: 12966431,
+  },
   { id: 'muslim', name: { en: 'Muslim' }, count: 3033, sectionCount: 56, bundled: false },
   { id: 'tirmidhi', name: { en: 'Tirmidhi' }, count: 3956, sectionCount: 49, bundled: false },
   { id: 'abudawud', name: { en: 'Abu Dawud' }, count: 5274, sectionCount: 43, bundled: false },
@@ -174,10 +182,15 @@ describe('C38 one hadith book offline', () => {
     assert.match(other, /data-action="offline-download-book"[^>]*disabled/);
   });
 
-  test('download label shows the record count, never MB', () => {
+  // (v5.17.298, C83) the rule moved: the label states the MEASURED size from
+  // the index, which is what the tap costs, and never the record count dressed
+  // up as a size. The old rule ("never MB") existed because there was no real
+  // number to show; there is one now, and inventing it is still forbidden.
+  test('download label states the measured size, never the record count', () => {
     const html = renderHadith(readerState('bukhari'));
-    assert.match(html, /7580 hadith|7,580 hadith/);
-    assert.doesNotMatch(html, /\bMB\b/);
+    const size = formatBytes(12966431);
+    assert.match(html, new RegExp(`Download for offline · ${size.replace('.', '\\.')}`));
+    assert.doesNotMatch(html, /Download for offline · 7,?580/);
   });
 
   test('badge: done book shows offline, sibling does not, bundled keeps its own', async () => {

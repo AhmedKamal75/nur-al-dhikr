@@ -1,3 +1,7 @@
+# v5.17.298 - Hadith book sizes shown before download
+
+- Hadith books now show how large each one is before you download it, so you can decide before it starts.
+
 # v5.17.297 - Faster first load
 
 - The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.
