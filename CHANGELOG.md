@@ -1,3 +1,7 @@
+# v5.17.297 - Faster first load
+
+- The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.
+
 # v5.17.296 - Open any ayah in the Mushaf from Study Mode
 
 - From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.

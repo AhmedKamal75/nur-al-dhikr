@@ -7,6 +7,14 @@ on:
         description: 'Regenerate the qa/baseline fingerprints on this runner and commit them'
         type: boolean
         default: false
+      guard_from:
+        description: 'shell-version-guard: compare from this ref (default: this push before, else HEAD^)'
+        type: string
+        required: false
+      guard_to:
+        description: 'shell-version-guard: compare to this ref (default: the pushed commit)'
+        type: string
+        required: false
   push:
     branches: [main]
   pull_request:
@@ -612,12 +620,14 @@ jobs:
   #
   # It runs on push to main only: a branch legitimately changes js/ before the
   # release commit lands, and a check that reds routinely is one people learn
-  # to ignore. This release adds it REPORT-ONLY — it has no dependents, so a
+  # to ignore. A workflow_dispatch can run it with an explicit pair of refs,
+  # which is how the failing path is demonstrated inside CI on a throwaway
+  # branch instead of on main. This release adds it REPORT-ONLY — it has no dependents, so a
   # violation reds the push run and nothing else. 5.17.298 moves Pages onto a
   # workflow deploy that needs this job, which is when it starts blocking.
   shell-version-guard:
     name: shell version guard (report only)
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # Two trees hashed from git blobs; seconds, not minutes.
     timeout-minutes: 10
@@ -631,4 +641,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Every shipped byte must move with the worker version
-        run: node scripts/shell-version-guard.mjs --from "${{ github.event.before }}" --to "${{ github.sha }}"
+        # A dispatch can name the two refs, which is how the failing path is
+        # proven inside CI on a throwaway branch without touching main.
+        run: |
+          node scripts/shell-version-guard.mjs \
+            --from "${{ github.event.inputs.guard_from || github.event.before }}" \
+            --to "${{ github.event.inputs.guard_to || github.sha }}"
