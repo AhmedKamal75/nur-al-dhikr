@@ -101,11 +101,18 @@ test('direction is mushaf order: previous is the right chevron, next is the left
 
 test('the labels are the app’s existing words for this movement, in both locales', () => {
   const en = detail(2, 3, { language: 'en' });
-  assert.match(stepBtn(en, 'prev'), /aria-label="Previous ayah"/);
-  assert.match(stepBtn(en, 'next'), /aria-label="Next ayah"/);
+  // (v5.17.296, UX-4) the chevron cannot explain itself in a non-RTL language,
+  // so the book-order note rides in the accessible name there and only there.
+  // The tooltip stays the short label: a sentence in a tooltip is clutter for
+  // someone who can see the glyph and invisible to a touch reader.
+  const note = 'Pages and ayahs follow mushaf order \u2014 right to left in both languages';
+  assert.ok(stepBtn(en, 'prev').includes(`aria-label="Previous ayah. ${note}"`));
+  assert.ok(stepBtn(en, 'next').includes(`aria-label="Next ayah. ${note}"`));
+  assert.ok(stepBtn(en, 'prev').includes('title="Previous ayah"'), 'title stays short');
   const ar = detail(2, 3, { language: 'ar' });
   assert.match(stepBtn(ar, 'prev'), /aria-label="الآية السابقة"/);
   assert.match(stepBtn(ar, 'next'), /aria-label="الآية التالية"/);
+  assert.ok(!stepBtn(ar, 'prev').includes(note), 'RTL readers need no note');
 });
 
 test('crossing a surah boundary targets the next surah’s first ayah', () => {
