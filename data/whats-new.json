@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.297",
+      "title": "Faster first load",
+      "date": "2026-12-17",
+      "en": "The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.",
+      "ar": "لم يعد التطبيق يبدأ أول فتح بطلب ملفات لم تكن موجودة أصلًا، فتصل الصفحات أسرع على اتصال بطيء."
+    },
+    {
       "version": "5.17.296",
       "title": "Open any ayah in the Mushaf from Study Mode",
       "date": "2026-12-17",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "The study view now has previous and next buttons, so you can move between ayahs and keep the tafsir you picked.",
       "ar": "أصبح «وضع الدراسة» فيه زرّا «الآية السابقة» و«الآية التالية»، فتنتقل بين الآيات ويبقى مصدر التفسير الذي اخترته."
-    },
-    {
-      "version": "5.17.292",
-      "title": "The Offline screen says what its size means",
-      "date": "2026-12-16",
-      "en": "The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.",
-      "ar": "أصبح سطر الحجم في «المكتبة دون اتصال» يبيّن مقدار ما يمكن تنزيله من نصوص الدراسة، وعدد مجموعات المحتوى الموجودة بالفعل على هذا الجهاز."
     }
   ]
 }

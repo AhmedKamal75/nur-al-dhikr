@@ -413,11 +413,17 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // (v5.3.0) Offline-library compression: fetch data JSON as sibling
   // .json.gz (built at packaging) and cache the small bytes. Saves
   // ~120MB disk + transfer at the cost of gunzip CPU per file open.
-  // (PERF-01B, v5.17.8) default ON for fresh installs: the 9 catalog
-  // libraries measure 2.32MB raw vs 425KB gzipped (5.5x), and the fetch
-  // path falls back to plain JSON transparently. Stored prefs are
-  // untouched — an explicit false stays false (sanitize preserves it).
-  compressedDownloads: true,
+  // (PERF-01B, v5.17.8) used to default ON for fresh installs: the 9 catalog
+  // libraries measure 2.32MB raw vs 425KB gzipped (5.5x), and the fetch path
+  // falls back to plain JSON transparently. (v5.17.297) now defaults OFF,
+  // because the sibling files are not in the repo: `.gz` is gitignored, so
+  // the deployed host has none and every data fetch paid a 404 first. Pages
+  // also compresses at transport (content-encoding: gzip on a plain .json,
+  // 186,751 bytes -> 53,117), so the probe bought nothing where it shipped.
+  // Measured on the served v5.17.296: 23 requests, each a 9,379-byte 404,
+  // about 211KB before any real data. Stored prefs are untouched — an
+  // explicit true stays true (sanitize preserves it).
+  compressedDownloads: false,
   // (v5.17.17) See sanitize.js: default-ON so the "works offline" claim in
   // About is true on a first visit, not after the reader finds the Offline
   // screen. Set false to opt out entirely.

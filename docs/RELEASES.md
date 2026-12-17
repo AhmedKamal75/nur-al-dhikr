@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.297 - Faster first load
+
+- The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.
+  Arabic: لم يعد التطبيق يبدأ أول فتح بطلب ملفات لم تكن موجودة أصلًا، فتصل الصفحات أسرع على اتصال بطيء.
+  Date: 2026-12-17
+
 ## v5.17.296 - Open any ayah in the Mushaf from Study Mode
 
 - From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.

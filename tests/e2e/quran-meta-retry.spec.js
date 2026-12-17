@@ -17,8 +17,10 @@ test('blocked quran-meta is requested a handful of times, and Retry recovers', a
   let blocked = true;
   let hits = 0;
   await page.route(/quran-meta/, (route) => {
-    // the loader tries .json.gz first (then .json): count one load per .gz try
-    if (route.request().url().endsWith('.gz')) hits++;
+    // One load is one request to the plain file. Counting the .gz probe would
+    // make the number depend on the compression mode, which is not what this
+    // test is about: it is about how often a blocked meta is re-requested.
+    if (/quran-meta\.json(\?|$)/.test(route.request().url())) hits++;
     return blocked ? route.fulfill({ status: 404, body: 'no' }) : route.continue();
   });
   await page.goto('#/journal');

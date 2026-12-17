@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 284 — data files: 30 — tests: 380
+- js modules: 284 — data files: 30 — tests: 381
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8863,6 +8863,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/shahada-banner.test.js` — Home sacred-text contract. The Shahada is content, not decorative Home chrome. Home must not render it as a banner/footer/separator. (pins: `../js/core/state/initial.js`, `../js/views/home.js`)
 - `tests/shareCard.test.js` — pure pieces of the image-card renderer (pins: `../js/services/shareCard.js`)
 - `tests/shell-chrome.test.js` — static-shell + sheet-host contracts (v5.12.0 hostile review): 1. the skip link exists and the renderer localizes it on boot (H1 — (pins: `../js/ui/viewSheet.js`)
+- `tests/shell-version-guard.test.js` — the rule that a shipped byte cannot move without the worker version moving with it. Pure-function tests only: the git side is exercised by the CI job and by the two historical pairs (pins: —)
 - `tests/sleepTimer.test.js` — sleep timers for both audio engines. Domain math (volume curve, countdown, arm/clear) plus the full-surah player wiring: arm/clear/snapshot, volume ownership, tick subscription. (pins: `../js/domain/sleepTimer.js`)
 - `tests/speech-voice.test.js` — (v5.17.193, C25) Listen honesty + the spoken-voice and speed preference. THE DEFECTS THIS PINS (pins: `../js/app/handlers/speech.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/services/speech.js`, `../js/views/settings.js`)
 - `tests/spoken-time.test.js` — (C67) the seek slider's spoken elapsed time. The slider keeps its native 0-100 range and its commit-on-change; only the value it announces changes, from a bare percentage to the elapsed time in (pins: `../js/domain/spokenTime.js`)
