@@ -51,8 +51,8 @@
     },
     {
       "path": "hadith/index.json",
-      "bytes": 5515,
-      "sha256": "25bb79a6d92f0068f20746f72099a0b4596a43b5c9d0f059026fff7c84a3b085"
+      "bytes": 5633,
+      "sha256": "ee005798f80da9b59526de7f6c634da573b458348fa0d4e115421cdab8cbe29b"
     },
     {
       "path": "hadith/muslim.json",

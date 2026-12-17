@@ -64,9 +64,12 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
   await page.goto('#/hadith');
   const button = page.locator('[data-action="offline-download-book"]').first();
   await expect(button).toBeVisible({ timeout: 20000 });
+  // (v5.17.298, C83) the label now states the MEASURED size, which is what
+  // this tap costs, and never the record count dressed up as a size. The old
+  // rule ("never MB") existed because there was no real number to show.
   const label = (await button.textContent()) || '';
-  expect(label).toMatch(/hadith/);
-  expect(label).not.toMatch(/MB/);
+  expect(label).toMatch(/Download for offline · \d+(\.\d)? MB/);
+  expect(label).not.toMatch(/\d+ hadith/);
   const bookId = await button.getAttribute('data-book-id');
   const before = hadithFiles.length;
   await button.click();

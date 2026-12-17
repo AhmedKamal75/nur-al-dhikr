@@ -105,6 +105,13 @@ export function validateHadithIndex(raw) {
       bundled: b.bundled === true,
       order: Number.isFinite(b.order) ? b.order : 99,
       file: typeof b.file === 'string' && b.file.startsWith('data/hadith/') ? b.file : null,
+      // (v5.17.298, C83) the shipped byte length, measured by
+      // scripts/build-hadith-sizes.mjs. Carried through because this mapper
+      // drops every field it does not name, so a size left out here would be
+      // silently discarded and the tile would show nothing at all. Only a
+      // finite, non-negative number survives; anything else becomes null and
+      // the reader is told no size rather than a wrong one.
+      size: Number.isFinite(b.size) && b.size >= 0 ? b.size : null,
       standing: bookStanding(b.id),
     }))
     .sort((a, b) => a.order - b.order);
