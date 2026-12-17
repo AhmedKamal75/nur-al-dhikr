@@ -22,6 +22,7 @@ import { paginate } from '../domain/searchPagination.js';
 import { cardHTML } from '../ui/card.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
+import { wordCount } from '../core/i18n/plural.js';
 
 /* (SEARCH-01) explicit page-number pagination: page state rides in the
    URL params (qp/tp/lp — shareable, back-button friendly, never
@@ -198,7 +199,12 @@ function rootsSection(expansion, lang) {
   return `<section class="panel roots-search-panel">${head}<div class="chip-row">${expansion.roots
     .map(
       (r) =>
-        `<a class="chip chip--query" href="${buildHash(VIEWS.ROOTS, { id: r.root })}" data-action="navigate" data-view="${VIEWS.ROOTS}" data-id="${escapeHTML(r.root)}">${escapeHTML(r.root)}<span class="chip__sub">${escapeHTML(t('search.rootFamily', lang, { root: r.root, n: r.count }))}</span></a>`
+        `<a class="chip chip--query" href="${buildHash(VIEWS.ROOTS, { id: r.root })}" data-action="navigate" data-view="${VIEWS.ROOTS}" data-id="${escapeHTML(r.root)}">${escapeHTML(r.root)}<span class="chip__sub">${escapeHTML(
+          t('search.rootFamily', lang, {
+            root: r.root,
+            n: wordCount(r.count, lang),
+          })
+        )}</span></a>`
     )
     .join('')}</div></section>`;
 }

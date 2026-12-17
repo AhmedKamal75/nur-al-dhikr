@@ -38,6 +38,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import { SLEEP_TIMER_CHOICES, nextSleepRung } from '../../domain/sleepTimer.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
+import { surahCount, fileCount, minuteCount } from '../../core/i18n/plural.js';
 
 /**
  * (v5.12.0) File-engine sleep setter shared by the cycle chip (which
@@ -61,7 +62,7 @@ function applyFileSleep(next, lang) {
       sleepLabel: armed.label,
     })
   );
-  showToast(t('audio.sleepArmed', lang, { n: next }));
+  showToast(t('audio.sleepArmed', lang, { n: minuteCount(next, lang) }));
 }
 
 let catalogExpansion = 0;
@@ -218,7 +219,13 @@ export const clickHandlers = {
       rt.lastVerseStatusVoice = null;
       store.dispatch(actions.tickerNudge());
     }
-    if (evicted) showToast(t('audio.evictedWarning', lang, { n: evicted }), { assertive: true });
+    if (evicted)
+      showToast(
+        t('audio.evictedWarning', lang, {
+          n: fileCount(evicted, lang, { grammaticalCase: 'gen' }),
+        }),
+        { assertive: true }
+      );
     if (failed && !saved) {
       showToast(t('audio.downloadFailed', lang), {
         assertive: true,
@@ -272,7 +279,11 @@ export const clickHandlers = {
     // nothing ever set — dead code since v3.x, so a mobile-data user
     // starting a 114-file (~1–2GB) batch had NO stop affordance.
     store.dispatch(actions.setAudioBatchRunning(true));
-    showToast(t('audio.batchStarted', lang, { n: missing.length }));
+    showToast(
+      t('audio.batchStarted', lang, {
+        n: surahCount(missing.length, lang, { grammaticalCase: 'gen' }),
+      })
+    );
     // (NF03-RESUME) persist the pending list BEFORE work starts; rewrite
     // it as files land so a reload/crash/quit leaves a resume prompt.
     // A stale prompt from an older batch is cleared first via the empty
@@ -338,19 +349,27 @@ export const clickHandlers = {
       const skipped = skippedKnown + skippedNew;
       showToast(
         cancelled
-          ? t('audio.batchCancelled', lang, { n: ok })
+          ? t('audio.batchCancelled', lang, { n: surahCount(ok, lang, { grammaticalCase: 'gen' }) })
           : skipped > 0
-            ? t('audio.batchDoneSkipped', lang, { n: ok, m: skipped })
-            : t('audio.batchDone', lang, { n: ok })
+            ? t('audio.batchDoneSkipped', lang, {
+                n: surahCount(ok, lang, { grammaticalCase: 'gen' }),
+                m: skipped,
+              })
+            : t('audio.batchDone', lang, { n: surahCount(ok, lang, { grammaticalCase: 'gen' }) })
       );
       if (evictedKeys.length) {
         for (const key of new Set(evictedKeys)) {
           store.dispatch(actions.markAudioDownload(key, 0, true));
         }
         rt.lastVerseStatusVoice = null;
-        showToast(t('audio.evictedWarning', lang, { n: new Set(evictedKeys).size }), {
-          assertive: true,
-        });
+        showToast(
+          t('audio.evictedWarning', lang, {
+            n: fileCount(new Set(evictedKeys).size, lang, { grammaticalCase: 'gen' }),
+          }),
+          {
+            assertive: true,
+          }
+        );
       }
     }
   },
@@ -387,7 +406,7 @@ export const clickHandlers = {
       }
     });
     const lang = store.getState().settings.language;
-    showToast(t('audio.deleted', lang, { n }));
+    showToast(t('audio.deleted', lang, { n: fileCount(n, lang, { grammaticalCase: 'gen' }) }));
   },
 
   'audio-remove-custom': (ds) => {

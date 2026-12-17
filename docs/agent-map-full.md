@@ -884,7 +884,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
+- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2645,7 +2645,7 @@ job: A single collection: rename + share + delete in the header, bulk import of 
 - exports: `buildCollectionShareText` (function), `renderCollection` (function)
 - emits: `collection-add-favorites`, `collection-move`, `collection-session-beginning`, `collection-session-start`, `delete-collection`, `navigate`, `rename-collection`, `share-collection`
 - handles: —
-- i18n: `collections.addFavorites`, `collections.delete`, `collections.empty`, `collections.itemCount`, `collections.matchedCount`, `collections.rename`, `collections.searchPh`, `collections.sessionBeginning`, `collections.share`, `collections.shareHint`, `common.notFoundCollection`, `content.reviewPending`, `nav.collections`, `search.noResults`, `settings.moveDown`, `settings.moveUp`
+- i18n: `collections.addFavorites`, `collections.delete`, `collections.empty`, `collections.matchedCount`, `collections.rename`, `collections.searchPh`, `collections.sessionBeginning`, `collections.share`, `collections.shareHint`, `common.notFoundCollection`, `content.reviewPending`, `nav.collections`, `search.noResults`, `settings.moveDown`, `settings.moveUp`
 - routes: `VIEWS.COLLECTIONS`
 
 ### `js/views/collections.js`
@@ -2705,7 +2705,7 @@ job: The Ahadeeth screens — one module, two faces: • no params.id → the bo
 - exports: `renderHadith` (function)
 - emits: `hadith-book-move`, `hadith-delete-book`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-hide-book`, `hadith-index-all`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-unhide-item`, `navigate`, `offline-download-book`, `offline-remove-book`, `offline-stop` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenBanners`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll` (+30 more)
+- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll`, `hadith.indexAllHint` (+29 more)
 - routes: `VIEWS.HADITH`
 
 ### `js/views/hadithCard.js`
@@ -2775,7 +2775,7 @@ job: the Azkar section (IA-7, v5.17.61). Reading mode IS the adhkar browser move
 - exports: `renderLibrary` (function)
 - emits: `confirm-content-restore-library`, `content-delete-category`, `content-delete-library`, `content-edit-category`, `content-edit-library`, `content-hide-category`, `content-hide-library`, `content-manage-toggle`, `content-move-category`, `content-move-library`, `content-new-category`, `content-restore-library`, `content-schedule`, `content-unhide-category`, `content-unhide-library`, `library-field-toggles`, `library-jump`, `navigate`
 - handles: —
-- i18n: `collections.itemCount`, `content.done`, `content.editBanner`, `content.editSection`, `content.fields`, `content.hiddenBanners`, `content.hiddenSections`, `content.hideBanner`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `content.restoreLibrary`, `editor.delete`, `editor.emptyState`, `editor.newCategory`, `home.browserSub`, `library.jump`, `library.jumpToSection`, `moods.subtitle`, `moods.title` (+3 more)
+- i18n: `collections.itemCount`, `content.done`, `content.editBanner`, `content.editSection`, `content.fields`, `content.hideBanner`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `content.restoreLibrary`, `editor.delete`, `editor.emptyState`, `editor.newCategory`, `home.browserSub`, `library.jump`, `library.jumpToSection`, `moods.subtitle`, `moods.title`, `nav.azkar`, `schedule.short` (+1 more)
 - routes: `VIEWS.CATEGORY`, `VIEWS.MOOD`, `VIEWS.SEARCH`
 
 ### `js/views/mood.js`
@@ -3085,7 +3085,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - exports: `renderZakat` (function)
 - emits: `zakat-clear-inputs`, `zakat-delete-snapshot`, `zakat-save-snapshot`, `zakat-set-basis`, `zakat-toggle-hawl-remind`
 - handles: —
-- i18n: `common.delete`, `zakat.assetsTitle`, `zakat.belowNisab`, `zakat.belowNisabShort`, `zakat.clear`, `zakat.currency`, `zakat.disclaimer`, `zakat.dueLabel`, `zakat.fitrNote`, `zakat.fitrPeople`, `zakat.fitrPerPerson`, `zakat.fitrSummary`, `zakat.fitrTitle`, `zakat.fitrTotal`, `zakat.goldPrice`, `zakat.goldStandard`, `zakat.goldStandardShort`, `zakat.hawlDueSoon`, `zakat.hawlIn`, `zakat.hawlNote` (+28 more)
+- i18n: `common.delete`, `zakat.assetsTitle`, `zakat.belowNisab`, `zakat.belowNisabShort`, `zakat.clear`, `zakat.currency`, `zakat.disclaimer`, `zakat.dueLabel`, `zakat.fitrNote`, `zakat.fitrPeople`, `zakat.fitrPerPerson`, `zakat.fitrSummary`, `zakat.fitrTitle`, `zakat.fitrTotal`, `zakat.goldPrice`, `zakat.goldStandard`, `zakat.goldStandardShort`, `zakat.hawlDueSoon`, `zakat.hawlIn`, `zakat.hawlNote` (+27 more)
 - routes: —
 
 ## Reverse index: action → files
@@ -4385,7 +4385,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hasResumableWork`: `js/domain/audioBatch.js`
 - `hasVerifiedDhikrAudio`: `js/core/schema.js`
 - `hawlDueFor`: `js/domain/zakat.js`
+- `hiddenBannerCount`: `js/core/i18n/plural.js`
 - `hiddenCategoryItems`: `js/services/contentPrefs.js`
+- `hiddenSectionCount`: `js/core/i18n/plural.js`
 - `hideStaleBanner`: `js/app/staleTab.js`
 - `hifzHeatmapHTML`: `js/views/quran.js`
 - `hifzReviewCardHTML`: `js/views/home.js`
@@ -4602,6 +4604,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `moodById`: `js/domain/moods.js`
 - `moodDestinationHTML`: `js/views/mood.js`
 - `moodEntries`: `js/services/moodSelection.js`
+- `moreAyahCount`: `js/core/i18n/plural.js`
+- `moreCopyCount`: `js/core/i18n/plural.js`
 - `mostReadCategories`: `js/domain/statistics.js`
 - `mountShell`: `js/app/renderer.js`
 - `mountStaleBanner`: `js/ui/staleBanner.js`
@@ -4794,6 +4798,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
+- `previousAyahCount`: `js/core/i18n/plural.js`
 - `probeEpochIsCurrent`: `js/app/offlineProbe.js`
 - `probeHadithBooks`: `js/app/offlineProbe.js`
 - `probeOfflineGroups`: `js/app/offlineProbe.js`
@@ -5056,6 +5061,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `saveRecovery`: `js/core/storage.js`
 - `saveState`: `js/core/storage.js`
 - `saveVerseAudio`: `js/services/audioStore.js`
+- `savedAccountCount`: `js/core/i18n/plural.js`
 - `scheduleAutoAdvance`: `js/app/focusRuntime.js`
 - `scheduleExpiry`: `js/services/countUndo.js`
 - `scheduleTriggerArm`: `js/app/triggers.js`
@@ -6604,8 +6610,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `helpers`: `js/core/config/quran.js`, `js/domain/adhkarTiming.js`, `js/domain/homePanels.js`, `js/domain/kids.js`, `js/domain/localeContent.js`, `js/domain/prayerLog.js`, `js/domain/quiz.js`, `js/domain/ramadanPlanner.js`, `js/domain/reflections.js`, `js/domain/statistics.js`, `js/domain/tajweedPractice.js`, `js/domain/translationCompare.js`, `js/domain/wordStudy.js`, `js/services/checklist.js`, `js/services/contentPrefs.js`, `js/services/dataHealth.js`, `js/services/hadith.js`, `js/services/mushaf.js`
 - `here`: `js/app/fullscreen.js`, `js/app/quizDeck.js`, `js/core/config.js`, `js/core/schema.js`, `js/domain/compass.js`, `js/domain/ramadan.js`, `js/services/tasbih.js`, `js/ui/emptyState.js`, `js/views/mutashabihat.js`
 - `hero`: `js/views/prayer.js`
+- `hiddenbannercount`: `js/core/i18n/plural.js`
 - `hiddencategoryitems`: `js/services/contentPrefs.js`
 - `hiddenhome`: `js/domain/homePanels.js`
+- `hiddensectioncount`: `js/core/i18n/plural.js`
 - `hide`: `js/services/contentPrefs.js`, `js/views/category.js`
 - `hides`: `js/views/collection.js`
 - `hidestalebanner`: `js/app/staleTab.js`
@@ -7073,6 +7081,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mooddestinationhtml`: `js/views/mood.js`
 - `moodentries`: `js/services/moodSelection.js`
 - `moods`: `js/domain/moods.js`
+- `moreayahcount`: `js/core/i18n/plural.js`
+- `morecopycount`: `js/core/i18n/plural.js`
 - `morning`: `js/domain/adhkarTiming.js`, `js/services/checklist.js`, `js/views/checklist.js`
 - `morphology`: `js/domain/grammarDrill.js`
 - `moshaf`: `js/services/audioStore.js`, `js/views/playerBar.js`
@@ -7470,6 +7480,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `preview`: `js/domain/roots.js`, `js/services/prayerSound.js`, `js/services/speech.js`
 - `previewalert`: `js/services/prayerSound.js`
 - `previous`: `js/views/focus.js`
+- `previousayahcount`: `js/core/i18n/plural.js`
 - `previously`: `js/services/backup.js`
 - `prevpage`: `js/services/mushaf.js`
 - `prevspreadpage`: `js/services/mushaf.js`
@@ -7917,6 +7928,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `savebackuphandle`: `js/services/backup.js`
 - `savebatchqueue`: `js/services/audioStore.js`
 - `saved`: `js/domain/timezone.js`, `js/ui/toast.js`, `js/views/zakat.js`
+- `savedaccountcount`: `js/core/i18n/plural.js`
 - `savefaultrescue`: `js/core/storage.js`
 - `saveitem`: `js/services/editor.js`
 - `saverecovery`: `js/core/storage.js`

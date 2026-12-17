@@ -23,6 +23,7 @@ import {
   NISAB_SILVER_GRAMS,
 } from '../domain/zakat.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { savedAccountCount } from '../core/i18n/plural.js';
 
 const ASSET_FIELDS = [
   { id: 'cash', label: 'zakat.cash', placeholder: 'zakat.ph.amount' },
@@ -272,7 +273,7 @@ export function renderZakat(state) {
     <details class="zakat-secondary-disclosure">
       <summary class="zakat-secondary-disclosure__summary">
         <span class="zakat-secondary-disclosure__title">${t('zakat.savedTitle', lang)}</span>
-        <span class="zakat-secondary-disclosure__meta">${t('zakat.savedSummary', lang, { n: state.zakatHistory.length })}</span>
+        <span class="zakat-secondary-disclosure__meta">${savedAccountCount(state.zakatHistory.length, lang)}</span>
       </summary>
       <div class="zakat-secondary-disclosure__body">
         ${savedPanel(state, lang)}

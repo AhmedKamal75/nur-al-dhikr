@@ -26,6 +26,7 @@ import {
   contentPrefsOf,
   libraryIsCustomized,
 } from '../services/contentPrefs.js';
+import { hiddenSectionCount, hiddenBannerCount } from '../core/i18n/plural.js';
 
 export function renderLibrary(state) {
   const lang = state.settings.language;
@@ -172,7 +173,7 @@ export function renderLibrary(state) {
         manage && hiddenCats.length
           ? `
       <div class="unhide-bar">
-        <span class="unhide-bar__count">${t('content.hiddenSections', lang, { n: hiddenCats.length })}</span>
+        <span class="unhide-bar__count">${hiddenSectionCount(hiddenCats.length, lang)}</span>
         <div class="unhide-bar__chips">
           ${hiddenCats
             .map(
@@ -248,7 +249,7 @@ export function renderLibrary(state) {
         if (!recoverable.length && !deletedRecoverable.length) return '';
         return `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenBanners', lang, { n: recoverable.length + deletedRecoverable.length })}</span>
+      <span class="unhide-bar__count">${hiddenBannerCount(recoverable.length + deletedRecoverable.length, lang)}</span>
       <div class="unhide-bar__chips">
         ${recoverable
           .map(

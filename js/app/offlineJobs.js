@@ -33,6 +33,7 @@ import {
   hadithBookRowKey,
   hadithBookOfflineState,
 } from '../domain/offline.js';
+import { fileCount } from '../core/i18n/plural.js';
 
 const POOL_WIDTH = 3;
 const PROGRESS_EVERY_FILES = 10;
@@ -442,7 +443,7 @@ async function runOfflineBatchInner(groupIds) {
   // the first throttled flush, and the book page needs the key to show Stop.
   const soloKey = !ids.length && customJobs.length === 1 ? customJobs[0].key : null;
   setProgress({ running: true, group: soloKey, done: 0, total, failed: 0, quota: null });
-  showToast(t('offline.started', lang, { n: total }));
+  showToast(t('offline.started', lang, { n: fileCount(total, lang, { grammaticalCase: 'gen' }) }));
 
   let done = 0;
   let failed = 0;

@@ -27,6 +27,7 @@ import {
 } from '../services/contentPrefs.js';
 import { itemIsCustomized, fieldTogglesFor } from '../domain/contentLens.js';
 import { firstPendingItem, listCompletion } from '../domain/reflections.js';
+import { itemCount } from '../core/i18n/plural.js';
 
 function findCategory(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -194,7 +195,7 @@ export function renderCategory(state) {
   const unhideBar = hiddenItems.length
     ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: hiddenItems.length })}</span>
+      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: itemCount(hiddenItems.length, lang) })}</span>
       <div class="unhide-bar__chips">
         ${hiddenItems
           .map(

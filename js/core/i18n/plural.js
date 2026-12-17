@@ -106,5 +106,11 @@ export const cycleCount = (n, lang, opts) => countedPhrase('cycle', n, lang, opt
 export const bannerCount = (n, lang, opts) => countedPhrase('banner', n, lang, opts);
 // Fasting is counted in DAYS but named with its own adjective, so it is a row of
 // its own rather than the day row: «٣ أيام مسجّلة» is not «٣ أيام».
+export const hiddenSectionCount = (n, lang, opts) => countedPhrase('sectionHidden', n, lang, opts);
+export const hiddenBannerCount = (n, lang, opts) => countedPhrase('bannerHidden', n, lang, opts);
+export const savedAccountCount = (n, lang, opts) => countedPhrase('accountSaved', n, lang, opts);
+export const moreAyahCount = (n, lang, opts) => countedPhrase('ayahOther', n, lang, opts);
+export const previousAyahCount = (n, lang, opts) => countedPhrase('ayahPrevious', n, lang, opts);
+export const moreCopyCount = (n, lang, opts) => countedPhrase('copyOther', n, lang, opts);
 export const fastingDayCount = (n, lang, opts) => countedPhrase('fastingDay', n, lang, opts);
 export const fastingYearCount = (n, lang, opts) => countedPhrase('fastingYear', n, lang, opts);

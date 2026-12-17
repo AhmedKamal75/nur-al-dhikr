@@ -42,6 +42,7 @@ import {
 import { buildAyahStudyExtras, wordSourcesHTML } from './tafsirPanel.js';
 import { missingDataHTML } from '../ui/missingData.js';
 import { skeletonLines } from '../ui/skeleton.js';
+import { timeCount } from '../core/i18n/plural.js';
 
 /**
  * Canonical "surah:ayah" key of the open tray, or null on hostile input.
@@ -128,7 +129,7 @@ function selectedWordDetail(state, lang, surah, ayah) {
     ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.lemma)}</span>`
     : '';
   const rootChip = word.root
-    ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.root)} · ${escapeHTML(t('wordStudy.rootCount', lang, { n: count }))}</span>`
+    ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.root)} · ${escapeHTML(t('wordStudy.rootCount', lang, { n: timeCount(count, lang) }))}</span>`
     : `<span class="chip chip--basis chip--sm">${escapeHTML(t('wordStudy.rootNotApplicable', lang))}</span>`;
   const grammar = wordGrammarSummary(word, lang);
   const grammarChip = grammar

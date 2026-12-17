@@ -24,6 +24,7 @@ import { contentPrefsOf } from '../services/contentPrefs.js';
 import { skeletonHadithCard } from '../ui/skeleton.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { hadithBookOfflineStatus, hadithBookRowKey } from '../domain/offline.js';
+import { itemCount, hiddenBannerCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
@@ -300,7 +301,7 @@ function renderBookGrid(state, lang) {
     manage && recoverableBooks.length
       ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenBanners', lang, { n: recoverableBooks.length })}</span>
+      <span class="unhide-bar__count">${hiddenBannerCount(recoverableBooks.length, lang)}</span>
       <div class="unhide-bar__chips">
         ${recoverableBooks
           .map(
@@ -320,7 +321,7 @@ function renderBookGrid(state, lang) {
       <h1 class="view__title">${t('hadith.title', lang)}</h1>
       ${viewMenuButton('hadith-grid', lang, { labelKey: 'viewMenu.hadith' })}
     </div>
-    <p class="view__subtitle">${t('hadith.subtitle', lang, { n: total })}</p>
+    <p class="view__subtitle">${t('hadith.subtitle', lang, { n: hadithCount(total, lang) })}</p>
 
     ${manageBar}
     ${unhideBar}
@@ -578,7 +579,7 @@ function renderBookReader(state, lang) {
     manage && hiddenInBook.length
       ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: hiddenInBook.length })}</span>
+      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: itemCount(hiddenInBook.length, lang) })}</span>
       <label class="field">${t('list.filterHidden', lang)}<input id="hadith-recovery-filter" type="search" class="input" data-bind="hadith-recovery-filter" value="${escapeHTML(recoveryQuery)}" aria-label="${t('list.filterHidden', lang)}" /></label>
       <span class="unhide-bar__count" data-recovery-count>${t('list.shown', lang, { n: recoveryShown, total: recoveryRows.length })}</span>
       <div class="unhide-bar__chips">

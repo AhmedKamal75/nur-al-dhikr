@@ -20,6 +20,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
+import { minuteCount } from '../../core/i18n/plural.js';
 
 /**
  * (v5.10.5) Start a verse-by-verse session for a surah, ensuring metadata
@@ -441,7 +442,11 @@ export const clickHandlers = {
     }
     surahPlayback.armSleepTimer(next);
     store.dispatch(actions.setSurahPlayback(surahPlayback.snapshot()));
-    showToast(t('audio.sleepArmed', store.getState().settings.language, { n: next }));
+    showToast(
+      t('audio.sleepArmed', store.getState().settings.language, {
+        n: minuteCount(next, store.getState().settings.language),
+      })
+    );
   },
 
   // v3.17 hifz memorize mode — session + cloze reveal actions. Session

@@ -47,6 +47,7 @@ import {
   materializeWordStudy,
   wordBookmarkKey,
 } from '../domain/wordStudy.js';
+import { timeCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* Word-by-word rendering                                              */
@@ -696,7 +697,7 @@ function wordRootBody(state, lang, word, surah, ayah) {
   return `
       <div class="word-study__root-head">
         <span class="word-study__root-text" dir="rtl" lang="ar">${escapeHTML(rootLabel)}</span>
-        ${word.root ? `<span class="word-study__root-count">${t('wordStudy.rootCount', lang, { n: count })}</span>` : ''}
+        ${word.root ? `<span class="word-study__root-count">${t('wordStudy.rootCount', lang, { n: timeCount(count, lang) })}</span>` : ''}
       </div>
       ${meaningHtml}
       ${
