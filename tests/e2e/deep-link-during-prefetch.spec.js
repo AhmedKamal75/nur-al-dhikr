@@ -57,7 +57,10 @@ test('a deep link lands the verse while the corpus prefetch is running', async (
   // the thing that loads the runner.
   let corpusRequests = 0;
   page.on('request', (request) => {
-    if (/\/data\/quran\/\d+\.json\.gz/.test(request.url())) corpusRequests += 1;
+    // Counted either way: the prefetch asks for the sibling .gz only when the
+    // reader has opted into compressed downloads, and this guard is about the
+    // corpus loading, not about which file name carries it.
+    if (/\/data\/quran\/\d+\.json(\.gz)?$/.test(request.url())) corpusRequests += 1;
   });
   for (let i = 0; i < 60 && corpusRequests < 20; i += 1) await page.waitForTimeout(500);
   expect(corpusRequests, 'the corpus prefetch is running').toBeGreaterThan(19);
