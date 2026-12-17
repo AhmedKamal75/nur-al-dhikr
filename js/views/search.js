@@ -6,7 +6,8 @@
  */
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
-import { escapeHTML, highlightMatch, pickLocale, ayahCountPhrase } from '../core/utils.js';
+import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
+import { ayahCountPhrase } from '../core/i18n/plural.js';
 import { selectors } from '../core/state.js';
 import { search as runSearch } from '../domain/search.js';
 import { searchQuranExpanded, isQuranSearchReady } from '../domain/quranSearch.js';

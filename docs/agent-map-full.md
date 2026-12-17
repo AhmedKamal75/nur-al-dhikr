@@ -796,7 +796,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 
 job: Small, pure, dependency-free helper functions. Never imports state, storage, or the DOM directly (except where explicitly a DOM helper).
 
-- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function), `ayahCountPhrase` (function)
+- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -884,7 +884,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function)
+- exports: `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3875,7 +3875,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahCardMemoStats`: `js/views/quran.js`
 - `ayahClipboardText`: `js/domain/ayahClipboard.js`
 - `ayahCount`: `js/core/i18n/plural.js`
-- `ayahCountPhrase`: `js/core/utils.js`
+- `ayahCountPhrase`: `js/core/i18n/plural.js`
 - `ayahKey`: `js/services/surahPlayback.js`
 - `ayahMistakes`: `js/domain/hifz.js`
 - `ayahShareFields`: `js/services/shareCard.js`
@@ -5535,7 +5535,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahcardmemostats`: `js/views/quran.js`
 - `ayahclipboardtext`: `js/domain/ayahClipboard.js`
 - `ayahcount`: `js/core/i18n/plural.js`, `js/domain/ayahStep.js`
-- `ayahcountphrase`: `js/core/utils.js`
+- `ayahcountphrase`: `js/core/i18n/plural.js`
 - `ayahkey`: `js/services/surahPlayback.js`
 - `ayahmistakes`: `js/domain/hifz.js`
 - `ayahs`: `js/domain/tajweedLessons.js`, `js/services/mushaf.js`, `js/views/palette.js`

@@ -26,13 +26,7 @@
  */
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
-import {
-  ayahCountPhrase,
-  clamp,
-  escapeHTML,
-  pickLocale,
-  toEasternArabicNumerals,
-} from '../core/utils.js';
+import { clamp, escapeHTML, pickLocale, toEasternArabicNumerals } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import {
   isFirstPage,
@@ -114,6 +108,7 @@ export { pageChapters, buildMushafPlayPick } from './mushafPlayer.js';
  */
 export { setFlipDirection, setFullscreenAnim } from '../ui/readingTokens.js';
 import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens.js';
+import { ayahCountPhrase } from '../core/i18n/plural.js';
 
 export function renderMushaf(state, { preview = false } = {}) {
   const lang = state.settings.language;

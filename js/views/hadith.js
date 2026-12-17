@@ -12,6 +12,7 @@
  */
 
 import { t, isRTL } from '../core/i18n.js';
+import { hadithCount, chapterCount } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
@@ -353,13 +354,9 @@ function renderBookGrid(state, lang) {
           ${book.standing === 'sahih' ? `<span class="chip chip--grade chip--grade-sahih">${t('hadith.standingSahih', lang)}</span>` : ''}
           <span class="hadith-tile__author">${escapeHTML(pickLocale(book.author, lang))}</span>
           <span class="hadith-tile__blurb">${escapeHTML(pickLocale(book.blurb, lang))}</span>
-          <span class="hadith-tile__count">${t(
-            book.sectionCount === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount',
-            lang,
-            {
-              n: book.count,
-              c: book.sectionCount,
-            }
+          <span class="hadith-tile__count">${hadithCount(book.count, lang)} · ${chapterCount(
+            book.sectionCount,
+            lang
           )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}${bookSizeText(book, state, lang) ? ` · ${bookSizeText(book, state, lang)}` : ''}</span>
         </a>
         ${bookDownloadHTML(state, lang, book)}

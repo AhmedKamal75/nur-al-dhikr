@@ -357,7 +357,10 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
       activeParams: { page: 283 },
       mushaf: { meta: mushafMeta, pages: { 283: kahfPage } },
     });
-    assert.match(html, /mushaf-surah-banner__meta">\s*١١٠ آية</);
+    // (v5.17.301) the 11+ form is the accusative singular with its tanween,
+    // «آيةً», per creativity's four-form table; the banner used to hand-build
+    // «آية» without it.
+    assert.match(html, /mushaf-surah-banner__meta">\s*١١٠ آيةً/);
   });
 
   test('English keeps "110 ayahs" for the same surah head', () => {

@@ -76,6 +76,17 @@ export const wordCount = (n, lang) => countedPhrase('word', n, lang);
 export const copyCount = (n, lang) => countedPhrase('copy', n, lang);
 export const itemCount = (n, lang) => countedPhrase('item', n, lang);
 export const ayahCount = (n, lang) => countedPhrase('ayah', n, lang);
+
+/**
+ * (v5.17.301) The name the mushaf banner and the search meta already use. Kept
+ * here rather than in utils.js because it is one of the counted nouns, and a
+ * second copy of its grammar is what let «١ آية» and «٢ آية» survive.
+ */
+export function ayahCountPhrase(n, lang) {
+  const count = Number(n);
+  if (!Number.isFinite(count)) return String(n ?? '');
+  return countedPhrase('ayah', count, lang);
+}
 export const accountCount = (n, lang) => countedPhrase('account', n, lang);
 export const sectionCount = (n, lang) => countedPhrase('section', n, lang);
 export const rootCount = (n, lang) => countedPhrase('root', n, lang);
