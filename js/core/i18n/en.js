@@ -474,6 +474,8 @@ export const en = {
   'hifz.rehide': 'Hide again',
   'hifz.endSession': 'End',
   'hifz.markMemorized': 'Mark memorized',
+  'hifz.markSurahMemorized': 'Mark surah memorized',
+  'hifz.markAyahMemorized': 'Mark ayah memorized',
   'hifz.memorizedBadge': 'Memorized · available {date}',
   'hifz.recalled': 'Recalled',
   'hifz.struggled': 'Struggled',

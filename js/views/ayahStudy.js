@@ -3,7 +3,7 @@
  * play/copy/share/study actions, hifz row, tafsir tab (extracted from
  * views/mushafReader.js, Blueprint E step 2).
  */
-import { t } from '../core/i18n.js';
+import { isRTL, t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
 import { TRANSLATION_EDITIONS, VIEWS } from '../core/config.js';
@@ -11,7 +11,7 @@ import { buildHash } from '../core/router.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { searchHadith, hadithIndexStats, studyHadithQuery } from '../domain/hadithSearch.js';
 import { hadithCardHTML } from './hadithCard.js';
-import { ayahAudioUrl } from '../services/mushaf.js';
+import { ayahAudioUrl, resolvePage } from '../services/mushaf.js';
 import { buildAyahStudyExtras, renderAyahWords } from './tafsirPanel.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
 import { detailShowsTranslation } from '../domain/ayahClipboard.js';
@@ -47,8 +47,8 @@ function hifzRowFor(state, surahNumber, ayahNumber, lang) {
       ${gradeBtn('good')}
       ${gradeBtn('easy')}`
           : `
-      <button type="button" class="chip" data-action="hifz-mark" data-surah="${num}" title="${t('hifz.markMemorized', lang)}">
-        ${icon('check', { size: 13 })} ${t('hifz.markMemorized', lang)}
+      <button type="button" class="chip" data-action="hifz-mark" data-surah="${num}" title="${t('hifz.markSurahMemorized', lang)}">
+        ${icon('check', { size: 13 })} ${t('hifz.markSurahMemorized', lang)}
       </button>`
       }
       ${
@@ -59,8 +59,8 @@ function hifzRowFor(state, surahNumber, ayahNumber, lang) {
       ${ayahGradeBtn('good')}
       ${ayahGradeBtn('easy')}`
           : `
-      <button type="button" class="chip" data-action="hifz-ayah-mark" data-surah="${num}" data-ayah="${ayah}" title="${t('hifz.markMemorized', lang)}">
-        ${icon('check', { size: 13 })} ${t('hifz.markMemorized', lang)} ${ayah}
+      <button type="button" class="chip" data-action="hifz-ayah-mark" data-surah="${num}" data-ayah="${ayah}" title="${t('hifz.markAyahMemorized', lang)}">
+        ${icon('check', { size: 13 })} ${t('hifz.markAyahMemorized', lang)}
       </button>`
       }
     </div>`;
@@ -154,8 +154,35 @@ export function buildAyahLinkDialog(lang, url) {
 function stepButtonHTML(state, surahNumber, ayahNumber, dir, lang) {
   const target = ayahStepTarget(state.quran?.meta?.surahs, surahNumber, ayahNumber, dir);
   const label = t(dir === 'prev' ? 'audio.ayahPrev' : 'audio.ayahNext', lang);
+  // (UX-4) the chevron keeps mushaf order in both languages, so an English
+  // screen reader hears the rule once in the name rather than reverse-
+  // engineering the glyph. The title stays short: a tooltip carrying a
+  // sentence is clutter for someone who can see the glyph, and a touch reader
+  // never sees a tooltip at all.
+  const orderName = isRTL(lang) ? label : `${label}. ${t('mushaf.bookOrderNote', lang)}`;
   const glyph = dir === 'prev' ? 'chevronRight' : 'chevronLeft';
-  return `<button type="button" class="btn btn--ghost btn--sm mushaf-ayah-detail__step" data-action="ayah-step" data-dir="${dir}" data-surah="${target ? target.surah : surahNumber}" data-ayah="${target ? target.ayah : ayahNumber}" aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}"${target ? '' : ' disabled'}>${icon(glyph, { size: 18 })}</button>`;
+  return `<button type="button" class="btn btn--ghost btn--sm mushaf-ayah-detail__step" data-action="ayah-step" data-dir="${dir}" data-surah="${target ? target.surah : surahNumber}" data-ayah="${target ? target.ayah : ayahNumber}" aria-label="${escapeHTML(orderName)}" title="${escapeHTML(label)}"${target ? '' : ' disabled'}>${icon(glyph, { size: 18 })}</button>`;
+}
+
+const studyMushafLinkClass = 'btn btn--secondary btn--sm mushaf-ayah-detail__open-link';
+const studyMushafLabel = (lang) =>
+  `${icon('book', { size: 16 })} ${t('mushaf.openInMushaf', lang)}`;
+
+export function buildStudyMushafLink(state, surah, ayah) {
+  if (state.activeView === VIEWS.MUSHAF) return '';
+  const page = resolvePage(state.mushaf?.meta?.ayahPages, surah, ayah);
+  if (page === null) return '';
+  const href = buildHash(VIEWS.MUSHAF, { page, s: Number(surah), ay: Number(ayah) });
+  return `<a class="${studyMushafLinkClass}" href="${escapeHTML(href)}" data-action="study-open-in-mushaf" data-surah="${Number(surah)}" data-ayah="${Number(ayah)}">${studyMushafLabel(state.settings.language)}</a>`;
+}
+
+function studyMushafSlot(state, surah, ayah) {
+  if (state.activeView === VIEWS.MUSHAF) return '';
+  // The invisible non-control takes exactly the link's space at any text size.
+  return `<div class="mushaf-ayah-detail__open-slot" data-study-mushaf-slot>
+    <span class="${studyMushafLinkClass} mushaf-ayah-detail__open-sizer" aria-hidden="true" inert>${studyMushafLabel(state.settings.language)}</span>
+    ${buildStudyMushafLink(state, surah, ayah)}
+  </div>`;
 }
 
 export function buildMushafAyahDetail(
@@ -257,6 +284,7 @@ export function buildMushafAyahDetail(
         ${icon('list', { size: 16 })} ${t('mushaf.openInStudy', lang)}
       </button>
     </div>
+    ${studyMushafSlot(state, surahNumber, ayahNumber)}
     ${hifzRowFor(state, surahNumber, ayahNumber, lang)}
     ${buildAyahStudyExtras(state, surahNumber, ayahNumber, state.mushafSession?.tafsirTab ?? null)}
     ${buildStudyHadithSection(state, surahNumber, ayahNumber, arabicText, lang)}

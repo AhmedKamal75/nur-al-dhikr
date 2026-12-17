@@ -520,6 +520,36 @@ describe('mushaf regroup: zero feature loss', () => {
     assert.deepEqual(missing, [], `lost pref toggles: ${missing.join(', ')}`);
   });
 
+  // (v5.17.296, C80) The study modal's "Open in Mushaf" link is deliberately
+  // absent over the Mushaf, and every surface harvested above renders with
+  // activeView 'mushaf' — so the zero-loss gate is blind to it. Pin the
+  // emission, the reserved slot and the handler so a rename on either side
+  // fails loudly instead of orphaning the link.
+  test('the study modal Mushaf link stays emitted off the Mushaf and handled', () => {
+    const html = buildMushafAyahDetail('نص', surah1, 1, 1, baseState({ activeView: 'quran' }), 1);
+    assert.ok(html.includes('data-action="study-open-in-mushaf"'), 'link emitted off the Mushaf');
+    assert.ok(html.includes('href="#/mushaf?page=1&amp;s=1&amp;ay=1"'), 'link names its ayah');
+    assert.ok(html.includes('data-study-mushaf-slot'), 'slot reserved beside the link');
+    assert.equal(
+      typeof mergedClickHandlers['study-open-in-mushaf'],
+      'function',
+      'link action resolves to a handler'
+    );
+    const cold = buildMushafAyahDetail(
+      'نص',
+      surah1,
+      1,
+      1,
+      baseState({ activeView: 'quran', mushaf: { meta: null, pages: {} } }),
+      1
+    );
+    assert.ok(cold.includes('data-study-mushaf-slot'), 'slot stays reserved without the map');
+    assert.ok(!cold.includes('study-open-in-mushaf'), 'no link before the map resolves');
+    const onMushaf = buildMushafAyahDetail('نص', surah1, 1, 1, baseState(), 1);
+    assert.ok(!onMushaf.includes('study-open-in-mushaf'), 'no link over the Mushaf');
+    assert.ok(!onMushaf.includes('data-study-mushaf-slot'), 'no reservation over the Mushaf');
+  });
+
   // (v5.12.0 sweep) the multi-surah branch of the fullscreen play button
   // emits 'mushaf-play-pick', but no rendered surface in currentUnion()
   // reaches that branch — the zero-loss gate is blind to it. Pin the

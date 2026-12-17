@@ -100,6 +100,30 @@
   font-size: var(--fs-caption);
 }
 
+/* Keep the Study Mode ayah reference between its two controls in the UI reading direction. */
+.mushaf-ayah-detail__nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+.mushaf-ayah-detail__nav .mushaf-ayah-detail__ref {
+  margin: 0;
+  text-align: center;
+}
+
+.mushaf-ayah-detail__open-slot {
+  display: grid;
+  justify-items: start;
+  margin-block-start: var(--space-2);
+}
+.mushaf-ayah-detail__open-link {
+  grid-area: 1 / 1;
+}
+.mushaf-ayah-detail__open-sizer {
+  visibility: hidden;
+}
+
 .btn-stack {
   display: flex;
   flex-direction: column;

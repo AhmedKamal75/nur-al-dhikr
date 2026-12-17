@@ -1,0 +1,135 @@
+import { test, expect } from './fixtures.js';
+
+const source = '#/quran/2?ay=255';
+const note = 'The throne verse';
+const metaUrl = '**/data/mushaf-meta.json';
+const dialogSelector = '.mushaf-ayah-detail';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript((note) => {
+    localStorage.setItem(
+      'nurAlDhikr:v2:state',
+      JSON.stringify({
+        settings: { language: 'en', reduceMotion: true, compressedDownloads: false },
+        ayahNotes: { '2:255': note },
+      })
+    );
+  }, note);
+});
+
+async function openStudy(page) {
+  await page.goto(source);
+  await page.locator('#ayah-255 [data-action="tafsir-open"]').first().click();
+  const dialog = page.locator(dialogSelector);
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+test('a cold map fills the reserved slot without moving controls and opens the marked ayah', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90000);
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  await page.route(metaUrl, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const mapRequest = page.waitForRequest((request) => request.url().endsWith('/mushaf-meta.json'));
+  const dialog = await openStudy(page);
+  await mapRequest;
+  const slot = dialog.locator('[data-study-mushaf-slot]');
+  const link = slot.getByRole('link', { name: 'Open in Mushaf' });
+  await expect(link).toHaveCount(0);
+  await expect(slot).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const geometry = () =>
+    dialog.evaluate((el) =>
+      ['.mushaf-ayah-detail__actions', '[data-study-mushaf-slot]', '.mushaf-ayah-detail__hifz'].map(
+        (sel) => {
+          const { x, y, width, height } = el.querySelector(sel).getBoundingClientRect();
+          return [x, y, width, height];
+        }
+      )
+    );
+  await dialog.getByRole('button', { name: 'Copy link' }).focus();
+  if (process.env.C80_SCREENSHOTS)
+    await page.screenshot({ path: testInfo.outputPath('cold-slot.png') });
+  const sizes = await geometry();
+  expect(sizes[1][3]).toBeGreaterThan(0);
+  release();
+  await expect(link).toBeVisible();
+  expect(await geometry()).toEqual(sizes);
+  await expect(dialog.getByRole('button', { name: 'Copy link' })).toBeFocused();
+  await expect(link).toHaveAttribute('href', '#/mushaf?page=42&s=2&ay=255');
+  if (process.env.C80_SCREENSHOTS)
+    await page.screenshot({ path: testInfo.outputPath('filled-slot.png') });
+  const length = await page.evaluate(() => history.length);
+  await link.click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/#\/mushaf\?page=42&s=2&ay=255$/);
+  const target = page.locator('.mushaf-ayah--target[data-surah="2"][data-ayah="255"]');
+  await expect(target).toBeInViewport({ timeout: 15000 });
+  expect(await page.evaluate(() => history.length)).toBe(length + 1);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/quran\/2\?ay=255$/);
+  await expect(dialog).toBeHidden();
+});
+
+test('a failed map leaves the reservation empty and the study controls available', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.route(metaUrl, (route) => route.fulfill({ status: 503, body: 'unavailable' }));
+  const failed = page.waitForResponse(
+    (response) => response.url().endsWith('/mushaf-meta.json') && response.status() === 503
+  );
+  const dialog = await openStudy(page);
+  await failed;
+  await expect(dialog.locator('[data-study-mushaf-slot]')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Open in Mushaf' })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Copy link' })).toBeVisible();
+});
+
+test('Study Mode opened over the Mushaf offers no link or reserved slot', async ({ page }) => {
+  test.setTimeout(90000);
+  // The modal reached from the Mushaf itself, by the route C81's own spec
+  // uses: the ayah tap opens word study, and the ayah detail continues it.
+  // Asserting the guard on the rendered modal is the point; the route that
+  // reaches it has to work at every viewport, which a page-2 marker selector
+  // does not.
+  await page.goto('#/mushaf?page=2');
+  await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  const ayah = page.locator('[data-action="mushaf-ayah-tap"]').first();
+  await expect(ayah).toBeVisible({ timeout: 20000 });
+  await ayah.click();
+  const wordStudy = page.locator('.modal').first();
+  await expect(wordStudy).toBeVisible({ timeout: 20000 });
+  await wordStudy.locator('[data-action="tafsir-open"]').first().click();
+  const dialog = page.locator(dialogSelector);
+  await expect(dialog).toBeVisible({ timeout: 20000 });
+  await expect(dialog.locator('[data-study-mushaf-slot]')).toHaveCount(0);
+  await expect(dialog.getByRole('link', { name: 'Open in Mushaf' })).toHaveCount(0);
+});
+
+test('a modified click on the link is left to the browser, and a plain click still goes', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(90000);
+  const dialog = await openStudy(page);
+  const link = dialog.getByRole('link', { name: 'Open in Mushaf' });
+  await expect(link).toBeVisible();
+  const before = page.url();
+  const popupPromise = context.waitForEvent('page', { timeout: 10000 }).catch(() => null);
+  await link.click({ modifiers: ['Control'] });
+  const popup = await popupPromise;
+  expect(page.url(), 'the reader stays where they were').toBe(before);
+  await expect(dialog, 'the dialog is still open').toBeVisible();
+  expect(popup, 'the browser opened the destination itself').not.toBeNull();
+  expect(popup.url()).toContain('#/mushaf?page=42&s=2&ay=255');
+  await popup.close();
+  await link.click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/#\/mushaf\?page=42&s=2&ay=255$/);
+});

@@ -1,3 +1,7 @@
+# v5.17.296 - Open any ayah in the Mushaf from Study Mode
+
+- From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.
+
 # v5.17.295 - Arrow keys leave an open dialog alone
 
 - Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.
