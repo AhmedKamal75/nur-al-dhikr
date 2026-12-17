@@ -73,6 +73,17 @@ something odd is still there. Use them sparingly and keep the version honest.
 - Transliteration and translation never render in the Arabic UI. Proper nouns
   (surah, reciter names) are the deliberate exception.
 
+## Direction and chevrons
+
+The glyph follows the medium, not the locale. Two named rules, and a control must declare which one it follows.
+
+- **UX-4 — Quranic sequence does not mirror.** Anything that pages the mushaf itself keeps mushaf order in both languages: previous is the right chevron, next is the left. That covers mushaf pages, ayahs, the reciter transport, ambient mode and the Study Mode step row, because the swipe already follows the physical book (domain/gestures.js) and a locale flip would contradict it.
+- **U7 — chrome mirrors with the UI language.** Anything that pages the interface's own sequence follows the document direction: months, list and result pagination, adjacent list items, back links, form steps.
+
+A UX-4 control in a non-RTL language appends `mushaf.bookOrderNote` to its accessible name, in `aria-label` and never in `title`, so a screen-reader user hears the rule once instead of reverse-engineering the glyph. RTL readers need no note. The note is for controls that move the reader somewhere the glyph cannot show them. A control whose destination is already visible in its own order does not carry it, because a sentence announced on every focus makes the interface slower for the person it was meant to help.
+
+Back is not previous: a back link is U7 whatever it sits next to.
+
 ## Data
 
 - `escapeHTML` on every interpolated value, every time. There have been stored
