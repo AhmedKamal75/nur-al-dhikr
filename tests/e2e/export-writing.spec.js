@@ -3,7 +3,7 @@
  * browser: Settings > Data and the journal link hand out the same plain-text
  * file; an empty device says so instead of downloading.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const seed = (page, extra) =>
   page.addInitScript((extra) => {

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 function seed(lang) {
   if (localStorage.getItem('c02-seeded')) return;

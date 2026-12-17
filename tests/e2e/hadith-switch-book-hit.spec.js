@@ -6,7 +6,7 @@
  * state captured before the book-switch reset, so the target card never
  * rendered and the old query sat in the box.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 

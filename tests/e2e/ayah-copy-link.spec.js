@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * ayah-copy-link.spec.js - "Copy link" in the ayah detail action row (C51).

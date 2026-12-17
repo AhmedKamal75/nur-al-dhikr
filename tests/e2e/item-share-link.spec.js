@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * item-share-link.spec.js - (C54) an azkar item shared out carries a link back

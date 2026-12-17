@@ -3,7 +3,7 @@
  * recitation crosses page boundaries (2:5 → 2:6 flips page 2 → 3).
  * Skips drive the engine instantly instead of waiting out real ayahs.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('follow: mushaf flips to the reciting ayahs page', async ({ page }) => {
   // (v5.17.2, matrix) a fixed-sleep multi-step flow (≈10s of sleeps plus

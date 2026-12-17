@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * prayer-times-name-integrity.spec.js — a prayer name never wraps mid-word

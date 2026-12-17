@@ -5,7 +5,7 @@
  * amount+note gift into visible history. Permanent spec (the temporary
  * probe pattern ends at v5.2.21 — these stay).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('recovered: reminder toggles flip, plan buttons present, all persist', async ({ page }) => {
   const consoleErrors = [];

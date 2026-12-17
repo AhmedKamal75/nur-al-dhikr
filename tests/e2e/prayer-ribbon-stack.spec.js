@@ -18,7 +18,7 @@
  *    the paint and fail here, because the reader would see the one-row layout
  *    and then the jump.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 

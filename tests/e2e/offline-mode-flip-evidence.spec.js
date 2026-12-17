@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * (C76 introduced this, C78 fixes it) Flipping "store downloads compressed"

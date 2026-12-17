@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * sw-update.spec.js — the app must be able to TELL the reader it updated.

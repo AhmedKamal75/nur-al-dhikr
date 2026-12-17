@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const language of ['en', 'ar'])
   test(`lazy resources recover and stale study stays closed (${language})`, async ({
     page,
@@ -40,28 +40,8 @@ for (const language of ['en', 'ar'])
     const rootsRetry = page.locator('[data-action="retry-load"][data-key="quran-roots"]');
     await expect(rootsRetry).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-error-${language}.png`) });
-    // Preserve exact cooldown: advance wall clock, do not bypass the adapter.
-    // (v5.17.228) PAUSE at the target time; do not setSystemTime. A fake clock
-    // left RUNNING keeps every due timer firing for the life of the page —
-    // measured: Date.now advancing 31801 -> 33041 with the interval still
-    // ticking, where pauseAt freezes at 31925 — so the page keeps doing timer
-    // work while the test clicks it. The CI run at 81b73ac timed out here at
-    // 90s ("element is not stable", then "element was detached from the DOM");
-    // whether the running clock caused it is not established — that job uploads
-    // no trace, and the failure does not reproduce off CI (workers=4, 8x CPU
-    // throttle, every core saturated). pauseAt moves time to the same instant
-    // and stops there, so the cooldown still elapses - but the jump itself
-    // fires every timer that fell due in it, and the roots tiers' cooldowns
-    // have expired by then, so the tiles can come back with no click at all
-    // (trace of job 146003799515).
-    // (v5.17.231) The paused instant is derived from the cooldowns this page has
-    // actually set, not from a fixed offset: a fixed +31s is only past a 30s
-    // cooldown when the failure is more than a second old. Measured on main
-    // 3f1a3ff this spec failed 6 of 10 runs at :84 - quranMetaFetchStarted never
-    // flipped - because the frozen instant was still inside the cooldown that
-    // js/app/lazyData.js:202 set on the phase-1 failure, and a live cooldown
-    // suppresses the next attempt. The spec must land after the cooldown
-    // expires rather than reset it, which would skip the behaviour under test.
+    // Use the real cooldowns recorded by the failed requests. A fixed jump can
+    // freeze the clock before the last cooldown expires on a slow runner.
     const cooldownTarget = await page.evaluate(async () => {
       const { rt } = await import('/js/app/rt.js');
       const cooldowns = [
@@ -71,25 +51,16 @@ for (const language of ['en', 'ar'])
       ].filter((value) => typeof value === 'number' && value > 0);
       return Math.max(Date.now(), ...cooldowns) + 1000;
     });
-    // (v5.17.231) Jumping the clock also fires the app's own due timers, and
-    // the roots tier re-fetches by itself once its cooldown expires: the CI
-    // trace at job 146003799515 shows both roots tiers returning 200 about
-    // 100ms after the pause, which re-renders the view and detaches the retry
-    // button mid-click ("element was detached from the DOM, retrying" for the
-    // rest of the 90s budget). So the response is allowed BEFORE the jump, so a
-    // timer the jump fires gets the recovered 200 instead of another 404; then
-    // whatever the jump set in motion is allowed to settle before the recovery
-    // assertion below.
     failRoots = false;
     await page.clock.install();
     await page.clock.pauseAt(cooldownTarget);
-    await page.waitForLoadState('networkidle').catch(() => {});
-    // (v5.17.233) No click. After the jump the roots tiers recover on their own
-    // (their cooldowns have expired and the route is healthy), so a click would
-    // not change what this proves: recovery once the cooldown has elapsed. The
-    // Retry button itself is covered by retry-clears-tier-cooldown.spec.js,
-    // which uses no fake clock. The click that used to sit here only papered
-    // over the latch race this version fixes.
+    // Expiry makes a retry eligible; it does not schedule one. Re-enter Roots
+    // to trigger the ordinary lazy load. Do not click Retry: that clears the
+    // cooldown and would skip what this test checks. The old seed silently
+    // re-enabled essentials prefetch, whose progress updates supplied an
+    // unrelated state change that sometimes triggered recovery after the jump.
+    await page.goto('#/home');
+    await page.goto('#/roots');
     await expect(page.locator('.root-tile').first()).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(`roots-recovered-${language}.png`) });
     // Deferred study meta resolves after invalidation and modal generation change.

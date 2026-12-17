@@ -14,7 +14,7 @@
  * every .qword rect before and after the memorize toggle and requires
  * byte-identical geometry (sub-pixel tolerance only).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const TOL = 0.75; // px — absorbs sub-pixel rounding only, never a re-wrap
 

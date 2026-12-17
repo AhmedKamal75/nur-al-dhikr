@@ -14,7 +14,7 @@
  *     device" and the toast says it could not confirm, rather than resolving
  *     into a confident badge in either direction.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 const GROUP_NAME = { en: "Qur'an text", ar: 'نص القرآن' };

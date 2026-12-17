@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * ayah-copy-translation.spec.js - (C56) "the copy produces what the screen shows".

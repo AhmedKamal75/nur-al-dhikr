@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * azkar-fold.spec.js — the dhikr must be the first thing on the AZKAR screen.

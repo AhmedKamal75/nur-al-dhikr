@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * prayer-ribbon-badges.spec.js — a badge must never eat the prayer's name.

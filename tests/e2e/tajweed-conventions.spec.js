@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * (v5.17.234) The settings panel is rebuilt on every convention pick and its

@@ -14,7 +14,7 @@
  * traffic never lands in the cache and "what was on the device when Repair was
  * tapped" is exactly what the test seeded.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { readFileSync } from 'node:fs';
 

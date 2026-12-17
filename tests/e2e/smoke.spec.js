@@ -3,7 +3,7 @@
  * reload: every route renders, the count survives, and the whole pass
  * produces zero console errors and zero uncaught exceptions.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { CITY_PRESETS, CITY_REGIONS } from '../../js/domain/locations.js';
 
 const ROUTES = [

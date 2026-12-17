@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 // (v5.17.45) This spec genuinely exercises the service worker, so it opts
 // back in to the suite-wide block in playwright.config.js. Everything else
 // runs with the worker off, so a test always sees the working tree.

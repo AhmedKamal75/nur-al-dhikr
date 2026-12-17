@@ -3,7 +3,7 @@
  * once the search settles (summed over groups, truncated ones included), and
  * a no-results line that names what was searched. Polite live region.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 

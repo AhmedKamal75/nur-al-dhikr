@@ -15,7 +15,7 @@
  *  3. a valid snapshot still opens the existing confirmation, and nothing
  *     restores before it is accepted.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /** A real built-in library item id, so the library index keeps it. */
 const SEEDED_FAVORITE = 'adh-mor-001';

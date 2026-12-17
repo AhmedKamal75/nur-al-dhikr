@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import assert from 'node:assert/strict';
 import {
   installC42Probe,

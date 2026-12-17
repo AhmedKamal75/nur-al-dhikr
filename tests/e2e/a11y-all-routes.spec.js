@@ -11,7 +11,7 @@
  * hand-copied, so a new view cannot silently escape the gate.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import AxeBuilder from '@axe-core/playwright';
 
 /**

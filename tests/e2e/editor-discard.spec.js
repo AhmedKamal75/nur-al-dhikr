@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const language of ['en', 'ar'])
   for (const kind of ['item', 'category', 'library']) {
     test(`custom ${kind} dirty exit preserves live form (${language})`, async ({

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 const mp3 = readFileSync(new URL('./fixtures/silence-120s.mp3', import.meta.url));
 for (const lang of ['en', 'ar'])
   test(`one sleep timer across voices (${lang})`, async ({ page }, testInfo) => {

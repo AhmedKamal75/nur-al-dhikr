@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * mushaf-deep-link.spec.js — "open the mushaf at 2:255", proven end to end.

@@ -19,7 +19,7 @@
  *     state is hidden", which would pass on a page that never rendered
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const AYAH_NOTE = 'The throne verse, and what I keep returning to in it.';
 const HADITH_NOTE = 'A hadith note that should sit after the ayah rows.';

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * cross-tab-stale.spec.js (v5.17.226, C41) — real tabs, one snapshot.

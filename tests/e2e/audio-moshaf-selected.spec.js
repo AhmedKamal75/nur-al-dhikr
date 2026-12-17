@@ -19,7 +19,7 @@
  *  4. auditioning an unselected reciter leaves the selection pressed and the
  *     auditioned choice unpressed: only the sample control reflects audition.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFileSync } from 'node:fs';
 
 const KEY = 'nurAlDhikr:v2:state';

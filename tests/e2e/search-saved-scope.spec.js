@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * search-saved-scope.spec.js — the Saved chip in global search (C01).

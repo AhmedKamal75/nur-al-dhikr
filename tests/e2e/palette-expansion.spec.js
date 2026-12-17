@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
   test(`See all expands only its group without navigation or actions (${lang})`, async ({
     page,

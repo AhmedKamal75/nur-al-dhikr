@@ -7,7 +7,7 @@
  * underneath it. node:test can assert the chain exists; only the
  * browser proves one press removes one layer.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 // Cold SW precache (246 files) on a loaded box starves actionability
 // checks (visible+enabled+stable) the same way it starves first data

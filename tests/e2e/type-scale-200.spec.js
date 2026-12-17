@@ -7,7 +7,7 @@
  * every core surface still lays out without horizontal overflow and without a
  * console error. A scale nobody can survive is not an accessibility feature.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const ROUTES = [
   'home',

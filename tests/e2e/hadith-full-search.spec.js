@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
   test(`cross-book search reaches match237 without fetching missing books (${lang})`, async ({
     page,

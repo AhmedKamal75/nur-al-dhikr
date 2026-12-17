@@ -9,7 +9,7 @@
  * BOTH branches honestly: where the API exists the window must work, and
  * where it does not the affordance must be absent rather than dead.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('floating counter: opens a second window that follows the count', async ({ page }) => {
   const errors = [];

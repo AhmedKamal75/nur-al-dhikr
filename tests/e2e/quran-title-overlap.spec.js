@@ -5,7 +5,7 @@
  * to zero width, so the title overflowed it and the action buttons were drawn
  * on top (list), and the back link was 0px wide (reader).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const CASES = [
   ['en', 390, '#/quran'],

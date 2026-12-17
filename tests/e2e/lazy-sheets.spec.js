@@ -4,7 +4,7 @@
  * real browser. Unit tests pin the builders; only the browser proves
  * the dynamic import + openModal path they travel.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('sheets: drill from more-sheet through track to plan, plus study', async ({ page }) => {
   // (v5.17.2, matrix) same rationale as follow.spec.js: a long drill with

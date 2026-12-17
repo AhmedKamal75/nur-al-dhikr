@@ -8,7 +8,7 @@
  * saves screenshots to evidence/overhaul-orth/ for human review of
  * Madd collisions / mark stacking (which no DOM assertion can certify).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 

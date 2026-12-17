@@ -43,7 +43,7 @@
  * `data-view-enter` window. The wait costs at most the attribute's 350ms
  * lifetime, and usually nothing, because boot and `fonts.ready` outlast it.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { settleEntrance } from './_geometry.js';
 

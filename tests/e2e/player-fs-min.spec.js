@@ -4,7 +4,7 @@
  * book (exactly one chrome — the rows yield), and restore brings the
  * session console back with audio untouched.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('player fs minimize: pill overlays the book, restore returns', async ({ page }) => {
   // Audio session start dominates the clock (network fetch + engine

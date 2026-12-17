@@ -5,7 +5,7 @@
  * One case per debounced path; the hadith-query path dispatches instead
  * of navigating and is pinned by unit tests.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('typing: debounced search navigates and keeps focus', async ({ page }) => {
   // The roots case allows 60s (cold SW precache + ~1MB index behind a

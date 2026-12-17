@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * nav-door-open-pin.spec.js - (B159) a nav section a person opens stays open.

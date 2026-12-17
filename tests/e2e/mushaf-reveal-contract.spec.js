@@ -13,7 +13,7 @@
  * off-screen, the app must bring it back. It fails on v5.17.234 by construction,
  * because no code path puts it back, and it keeps the fix honest afterwards.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const TARGET = '.mushaf-ayah--target[data-surah="2"][data-ayah="255"]';
 

@@ -8,7 +8,7 @@
  * app-exposed time seam; the scheduler dedup itself is pinned at unit
  * level by tests/ramadan-dedup.test.js (reload simulation included).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 function silenceWav() {
   const samples = 800;

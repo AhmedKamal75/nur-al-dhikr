@@ -11,7 +11,7 @@
  * honors the OS language once. The device locale is therefore the only thing
  * that decides the language here — the same path an Arabic-first reader takes.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { APP_VERSION, SCHEMA_VERSION } from '../../js/core/config.js';
 import { en } from '../../js/core/i18n/en.js';

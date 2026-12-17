@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { en } from '../../js/core/i18n/en.js';
 import { ar } from '../../js/core/i18n/ar.js';
 

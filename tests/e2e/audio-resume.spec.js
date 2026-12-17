@@ -4,7 +4,7 @@
  * mid-batch, and the manager must offer an honest Resume (N left) instead
  * of amnesia. Resuming finishes the batch; the banner clears.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const FAKE_MP3 = Buffer.alloc(1024, 1);
 

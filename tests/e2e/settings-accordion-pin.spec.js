@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * settings-accordion-pin.spec.js - (B158) an accordion a person opens stays open.

@@ -3,7 +3,7 @@
  * (#/hadith/<book>?n=N) lands on its card: centred in the viewport and
  * focused so a screen reader announces it.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
