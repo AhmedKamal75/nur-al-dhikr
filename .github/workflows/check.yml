@@ -602,3 +602,33 @@ jobs:
           name: tajweed-rasm-audit
           path: tajweed-rasm-audit.json
           retention-days: 30
+
+  # (v5.17.297) The silent-update guard. A returning reader only receives new
+  # app bytes when the browser installs a new service worker, and that happens
+  # only when sw.js's own bytes change — so a merge that moves a shipped file
+  # without moving the worker version is a fix nobody in the field ever gets.
+  # The snapshot contract cannot catch it, because the commit that breaks the
+  # rule also re-stamps the snapshot.
+  #
+  # It runs on push to main only: a branch legitimately changes js/ before the
+  # release commit lands, and a check that reds routinely is one people learn
+  # to ignore. This release adds it REPORT-ONLY — it has no dependents, so a
+  # violation reds the push run and nothing else. 5.17.298 moves Pages onto a
+  # workflow deploy that needs this job, which is when it starts blocking.
+  shell-version-guard:
+    name: shell version guard (report only)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Two trees hashed from git blobs; seconds, not minutes.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Every shipped byte must move with the worker version
+        run: node scripts/shell-version-guard.mjs --from "${{ github.event.before }}" --to "${{ github.sha }}"
