@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.295",
+      "title": "Arrow keys leave an open dialog alone",
+      "date": "2026-12-17",
+      "en": "Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.",
+      "ar": "لم يعد الضغط على أحد مفاتيح الأسهم أثناء فتح نافذة يقلب صفحة المصحف خلفها، فتبقى الآية التي كنت تدرسها في مكانها."
+    },
+    {
       "version": "5.17.294",
       "title": "The study view steps one ayah at a time",
       "date": "2026-12-16",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "After you clear your downloads, downloading again works straight away, and a clear still cannot come back.",
       "ar": "بعد أن تمسح التحميلات، يمكنك التحميل من جديد فورًا، ولا يعود ما مُسح."
-    },
-    {
-      "version": "5.17.290",
-      "title": "Cleared downloads stay cleared",
-      "date": "2026-12-16",
-      "en": "Clearing your downloads now stays cleared even if the app updates at the same moment, instead of some of it coming back.",
-      "ar": "يبقى ما تمسحه من التحميلات ممسوحًا حتى لو حدّث التطبيق نفسه في تلك اللحظة، بدلًا من عودة بعضه."
     }
   ]
 }

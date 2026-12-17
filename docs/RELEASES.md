@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.295 - Arrow keys leave an open dialog alone
+
+- Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.
+  Arabic: لم يعد الضغط على أحد مفاتيح الأسهم أثناء فتح نافذة يقلب صفحة المصحف خلفها، فتبقى الآية التي كنت تدرسها في مكانها.
+  Date: 2026-12-17
+
 ## v5.17.294 - The study view steps one ayah at a time
 
 - The previous and next buttons in the study view now move one ayah each time, instead of skipping one.

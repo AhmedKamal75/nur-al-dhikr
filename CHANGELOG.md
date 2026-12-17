@@ -1,3 +1,7 @@
+# v5.17.295 - Arrow keys leave an open dialog alone
+
+- Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.
+
 # v5.17.294 - The study view steps one ayah at a time
 
 - The previous and next buttons in the study view now move one ayah each time, instead of skipping one.
