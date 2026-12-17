@@ -128,20 +128,25 @@ test('gzip: pref off fetches plain once', async () => {
   }
 });
 
-test('gzip: setting sanitizes to boolean, default on (PERF-01B)', () => {
-  assert.equal(sanitizeSettings({}).compressedDownloads, true);
+test('gzip: setting sanitizes to boolean, default off since v5.17.297', () => {
+  // The probe costs a 404 per data file on this deployment, where `.gz` is
+  // gitignored and Pages compresses at transport anyway, so a fresh install
+  // no longer pays it. An explicit choice is still honoured in both
+  // directions: opting in turns the probe on, opting out keeps it off.
+  assert.equal(sanitizeSettings({}).compressedDownloads, false);
   assert.equal(sanitizeSettings({ compressedDownloads: true }).compressedDownloads, true);
-  // Stored explicit opt-outs survive: the default flip must never
-  // re-enable compression for an existing install that turned it off.
   assert.equal(sanitizeSettings({ compressedDownloads: false }).compressedDownloads, false);
-  assert.equal(sanitizeSettings({ compressedDownloads: 'yes' }).compressedDownloads, true);
-  assert.equal(initialState().settings.compressedDownloads, true);
+  // A non-boolean is not a choice, so it falls back to the default, which
+  // is now off. Only an explicit boolean moves the setting.
+  assert.equal(sanitizeSettings({ compressedDownloads: 'yes' }).compressedDownloads, false);
+  assert.equal(initialState().settings.compressedDownloads, false);
 });
 
-test('gzip: every catalog library ships a .json.gz sibling (default-on gate)', () => {
-  // Fresh installs fetch url + '.gz' first: a missing sibling costs a
-  // wasted 404 round-trip per library (the plain fallback still works,
-  // so this is a packaging gate, not a correctness one).
+test('gzip: every catalog library ships a .json.gz sibling (opt-in path gate)', () => {
+  // A reader who opts in fetches url + '.gz' first: a missing sibling costs
+  // a wasted 404 round-trip per library (the plain fallback still works, so
+  // this is a packaging gate, not a correctness one). It gates the opt-in
+  // path only, since v5.17.297 no longer probes by default.
   const root = new URL('..', import.meta.url).pathname;
   const catalog = JSON.parse(readFileSync(join(root, 'data/catalog.json'), 'utf8'));
   const missing = (catalog.libraries || [])

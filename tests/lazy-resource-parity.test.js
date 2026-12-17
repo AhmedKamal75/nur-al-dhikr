@@ -78,6 +78,11 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
     console.error = () => {};
     try {
       reset();
+      // This suite is about dedupe and cooldown, not about the compression
+      // mode, so it pins the shipped default (off since v5.17.297) instead of
+      // inheriting whatever the default happens to be. The .gz probe path has
+      // its own tests in tests/offline-gzip.test.js.
+      store.dispatch(actions.updateSettings({ compressedDownloads: false }));
       const d = deferred();
       globalThis.fetch = async () => {
         calls++;
@@ -99,8 +104,8 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
         return new Response('', { status: 404 });
       };
       const before = calls;
-      // fetchJSON probes .gz then plain JSON on a missing file.
-      const failureCalls = 2;
+      // One request per attempt: with the probe off there is no .gz to try.
+      const failureCalls = 1;
       if (name === 'MushafMeta') await assert.rejects(run());
       else assert.equal(await run(), false);
       assert.equal(store.getState().loadErrors[tier], true);
