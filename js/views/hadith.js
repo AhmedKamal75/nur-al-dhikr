@@ -396,8 +396,9 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
 }
 
 function pagerHTML(page, total, filteredCount, from, to, lang) {
-  // (UX-4) chrome mirrors by UI language (the shell's U7 rule) — the old
-  // hardcoded LTR pair pointed backwards for Arabic readers.
+  // (U7) chrome mirrors by UI language — the old hardcoded LTR pair pointed
+  // backwards for Arabic readers. UX-4 does not apply: this pager walks hadith
+  // results, which are the interface's sequence, not the mushaf's.
   const prevIcon = isRTL(lang) ? 'chevronRight' : 'chevronLeft';
   const nextIcon = isRTL(lang) ? 'chevronLeft' : 'chevronRight';
   return `
