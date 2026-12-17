@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.301 - Counts in Arabic now read correctly
+
+- In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.
+  Arabic: في الواجهة العربية أصبحت الأعداد تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩، وتأتي الكلمة بعدها مطابقة للعدد الذي تعده.
+  Date: 2026-12-18
+
 ## v5.17.300 - Search stays open while the app loads
 
 - If you open search while the app is still loading, it no longer disappears when loading finishes.
