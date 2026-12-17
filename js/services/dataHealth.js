@@ -33,8 +33,8 @@ export function daysSinceBackup(ts, now = new Date()) {
 /** Human byte size: '812 B', '14.2 KB', '3.4 MB' (never a bare number). */
 // (v4.1) display format for the storage-estimate line (one decimal KB,
 // null for unknown) — delegates to the shared formatter in core/utils.js.
-export function formatBytes(n) {
-  return canonicalFormatBytes(n, { kbPrec: 1, nullish: true });
+export function formatBytes(n, lang) {
+  return canonicalFormatBytes(n, lang, { kbPrec: 1, nullish: true });
 }
 
 /**

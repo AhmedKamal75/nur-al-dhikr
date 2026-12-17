@@ -273,9 +273,9 @@ describe('removal pricing', () => {
     const copy = removeBookConfirmMessage(4096, 'en', 'Bukhari');
     assert.equal(
       copy,
-      t('offline.removeBookConfirm', 'en', { book: 'Bukhari', size: formatBytes(4096) })
+      t('offline.removeBookConfirm', 'en', { book: 'Bukhari', size: formatBytes(4096, 'en') })
     );
-    assert.match(copy, /frees about 4 KB/);
+    assert.match(copy, /About 4 KB will be freed/);
   });
 });
 

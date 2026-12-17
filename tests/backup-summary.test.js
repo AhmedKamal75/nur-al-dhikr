@@ -249,7 +249,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
     });
     const off = backupSummaryHTML(s, { variant: 'offline', now: NOW });
     const set = backupSummaryHTML(s, { variant: 'settings', now: NOW });
-    for (const fact of ['Last backup: 2 day(s) ago', '1 day(s) ago', 'Snapshot size: 1.0 KB']) {
+    for (const fact of ['Last backup: 2 day(s) ago', '1 day(s) ago', 'Snapshot size: 1 KB']) {
       assert.ok(off.includes(fact) && set.includes(fact), `shared fact: ${fact}`);
     }
     assert.ok(

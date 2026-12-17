@@ -172,6 +172,14 @@
     transform var(--dur-fast) var(--ease-standard),
     box-shadow var(--dur-base) var(--ease-standard);
 }
+
+/* (v5.17.299) A control painted before it is wired says so. The chrome's
+   language switch is disabled until the render subscription is attached; it
+   must look unavailable rather than look broken when tapped. */
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 /* v4.1: "has bookmarks" indicator on the Mushaf topbar — the class shipped
    in markup with no rule, so the state was invisible. */
 .icon-btn--badged::after {

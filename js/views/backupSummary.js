@@ -131,7 +131,7 @@ export function backupSummaryHTML(state, opts = {}) {
       ? escapeHTML(t('settings.dataAutoNever', lang))
       : escapeHTML(t('settings.dataAutoLine', lang, { n: d.autoDays }));
   if (d.autoDays != null && d.autoBytes != null) {
-    const size = formatBytes(d.autoBytes) ?? String(d.autoBytes);
+    const size = formatBytes(d.autoBytes, lang) ?? String(d.autoBytes);
     autoLine += ` · <span dir="ltr">${escapeHTML(t('backup.summarySize', lang, { size }))}</span>`;
   }
 

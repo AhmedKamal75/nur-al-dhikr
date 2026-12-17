@@ -69,7 +69,18 @@ export function renderOffline(state) {
   // greying it out just makes the screen feel stuck.
   const essentialsAuto = state.settings.offlineEssentialsAuto !== false;
   const pct = jobs.total > 0 ? Math.min(100, Math.round((jobs.done / jobs.total) * 100)) : 0;
-  const totalMB = OFFLINE_GROUPS.reduce((n, g) => n + (compressed ? g.gzMB : g.sizeMB), 0);
+  // One source for every figure on this screen: the button and the explanation
+  // beside it read the same groups, so they cannot disagree. A number typed
+  // into a sentence is a number that goes stale silently.
+  const sumGroupMB = (key) => OFFLINE_GROUPS.reduce((n, g) => n + (Number(g[key]) || 0), 0);
+  // (v5.17.299) What a download COSTS is the file size, on every surface that
+  // says so — the same measure the hadith tiles state and the same number a
+  // removal frees. The compressed figure belongs only to the sentence that
+  // describes the compressed mode, where both numbers appear and each is
+  // labelled with the mode it belongs to. A button quoting the compressed sum
+  // beside a tile quoting one book's file size reads as "everything costs
+  // barely more than Bukhari".
+  const downloadAllMB = sumGroupMB('sizeMB');
   // (CR-105) How many groups the probe actually found on the device. Null when
   // the probe has not run or could not run: the line then shows the catalog size
   // only, because a count it cannot stand behind is the thing this screen spent
@@ -86,7 +97,12 @@ export function renderOffline(state) {
   const quota = jobs.quota;
   const meter =
     quota && quota.quota > 0
-      ? `<p class="panel__subtext" dir="ltr">${escapeHTML(t('offline.storage', lang))}: ${escapeHTML(formatBytes(quota.usage))} / ${escapeHTML(formatBytes(quota.quota))}</p>`
+      ? `<p class="panel__subtext">${escapeHTML(
+          t('offline.storageMeter', lang, {
+            used: formatBytes(quota.usage, lang),
+            quota: formatBytes(quota.quota, lang),
+          })
+        )}</p>`
       : // (v5.17.53, merged-plan item 6) unknown quota keeps its exact words
         // and carries the ONE missing-data frame hook.
         `<p class="panel__subtext missing-data missing-data--offline-missing">${escapeHTML(t('offline.storageUnknown', lang))}</p>`;
@@ -94,7 +110,12 @@ export function renderOffline(state) {
   const ac = jobs.audioCache;
   const audioMeter =
     ac && Number.isFinite(ac.bytes) && Number.isFinite(ac.cap) && ac.cap > 0
-      ? `<p class="panel__subtext" dir="ltr">${escapeHTML(t('offline.audioCache', lang))}: ${escapeHTML(formatBytes(ac.bytes))} / ${escapeHTML(formatBytes(ac.cap))}</p>`
+      ? `<p class="panel__subtext">${escapeHTML(
+          t('offline.audioCacheMeter', lang, {
+            used: formatBytes(ac.bytes, lang),
+            cap: formatBytes(ac.cap, lang),
+          })
+        )}</p>`
       : '';
   // (v5.14.0, V10b) user-set budget slider (50–500 MiB) under the meter.
   const cacheMB = (() => {
@@ -102,7 +123,9 @@ export function renderOffline(state) {
     return Number.isFinite(n) && n >= 50 && n <= 500 ? n : 200;
   })();
   const cacheSlider = `
-      <label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span dir="ltr">${cacheMB} MB</span>
+      <label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span>${escapeHTML(
+        formatBytes(cacheMB * 1024 * 1024, lang)
+      )}</span>
         <input type="range" class="slider" min="50" max="500" step="50" value="${cacheMB}" dir="ltr" data-bind="audio-cache-limit" aria-label="${escapeHTML(t('offline.cacheLimit', lang))}" />
       </label>
       <p class="panel__subtext">${escapeHTML(t('offline.cacheLimitHint', lang))}</p>`;
@@ -117,7 +140,9 @@ export function renderOffline(state) {
       <span class="offline-row__icon">${icon('book', { size: 18 })}</span>
       <span class="offline-row__text">
         <span class="offline-row__name">${escapeHTML(t(`offline.group.${g.id}`, lang))}</span>
-        <span class="offline-row__sub" dir="ltr">~${mb} MB</span>
+        <span class="offline-row__sub">${escapeHTML(
+          t('offline.groupAbout', lang, { size: formatBytes(mb * 1024 * 1024, lang) })
+        )}</span>
       </span>
       <div class="offline-row__actions">
         ${groupStatusHTML(status, g, lang, probe, state.offlineProbeUnknown === true)}
@@ -159,7 +184,7 @@ export function renderOffline(state) {
       <p class="panel__subtext" dir="ltr">${jobs.done} / ${jobs.total}</p>
       <button type="button" class="btn btn--secondary" data-action="offline-stop">${icon('stop', { size: 14 })} ${t('offline.stop', lang)}</button>`
           : `
-      <button type="button" class="btn btn--primary" data-action="offline-download-all">${icon('download', { size: 16 })} ${escapeHTML(t('offline.downloadAll', lang, { mb: totalMB }))}</button>`
+      <button type="button" class="btn btn--primary" data-action="offline-download-all">${icon('download', { size: 16 })} ${escapeHTML(t('offline.downloadAll', lang, { size: formatBytes(downloadAllMB * 1024 * 1024, lang) }))}</button>`
       }
     </section>
 
@@ -168,7 +193,7 @@ export function renderOffline(state) {
     <details class="offline-management-disclosure">
       <summary class="offline-management-disclosure__summary">
         <span class="offline-management-disclosure__title">${t('offline.manageTitle', lang)}</span>
-        <span class="offline-management-disclosure__meta">${escapeHTML(t('offline.manageMeta', lang, { mb: totalMB }))}${
+        <span class="offline-management-disclosure__meta">${escapeHTML(t('offline.manageMeta', lang, { size: formatBytes(downloadAllMB * 1024 * 1024, lang) }))}${
           groupsOnDevice === null
             ? ''
             : ' ' +
@@ -188,7 +213,10 @@ export function renderOffline(state) {
 
         <section class="panel">
           <div class="panel__header"><h2>${t('offline.storageModeTitle', lang)}</h2></div>
-          <p class="panel__subtext">${t('offline.storageModeBody', lang)}</p>
+          <p class="panel__subtext">${t('offline.storageModeBody', lang, {
+            normal: formatBytes(sumGroupMB('sizeMB') * 1024 * 1024, lang),
+            compressed: formatBytes(sumGroupMB('gzMB') * 1024 * 1024, lang),
+          })}</p>
           <p class="panel__subtext">${t('offline.persistenceNote', lang)}</p>
           <button type="button" class="btn btn--secondary btn--sm" data-action="offline-request-persistence">${icon('shield', { size: 14 })} ${escapeHTML(t('offline.persistenceAction', lang))}</button>
           <p class="panel__subtext">${t('offline.clearStudyBody', lang)}</p>

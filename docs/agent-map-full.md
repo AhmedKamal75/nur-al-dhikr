@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 284 — data files: 30 — tests: 383
+- js modules: 284 — data files: 30 — tests: 384
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -118,7 +118,7 @@ job: the mobile "More" drawer: open/close with focus management and Tab containm
 
 job: (no header comment)
 
-- exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindGlobalEvents` (function)
+- exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindClickDelegation` (function), `bindGlobalEvents` (function)
 - emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `practice-tap`, `word-tap`
 - handles: `counter-tap` (events.js special), `kids-exit-hold` (events.js special), `modal-close-overlay` (events.js special)
 - i18n: `common.cancel`, `common.error`, `kids.exitHow`, `kids.gateHint`, `kids.gateTitle`
@@ -368,7 +368,7 @@ job: (no header comment)
 
 job: Treats state as read-only input and produces DOM output. Two render tiers: 1. Shell (topbar + nav) — re-rendered only when settings/activeView change in a way that affects it (cheap either way, but k…
 
-- exports: `LAZY_VIEW_KEYS` (const), `resetLazyViewsForTests` (function), `clearScrollMemory` (function), `readScrollTop` (function), `writeScrollTop` (function), `viewKeyOf` (function), `VIEW_ENTER_MS` (const), `shouldMarkViewEnter` (function), `mountShell` (function), `QURAN_CSS_ROUTES` (const), `ROUTE_CSS` (const), `ensureQuranCss` (function), `nodeKey` (function), `matchChildren` (function), `structuralKey` (function), `matchChildrenDeep` (function), `focusSignature` (function), `patchElement` (function), `patchHTML` (function), `settingsSectionScrollTarget` (function), `render` (function)
+- exports: `LAZY_VIEW_KEYS` (const), `resetLazyViewsForTests` (function), `clearScrollMemory` (function), `readScrollTop` (function), `writeScrollTop` (function), `viewKeyOf` (function), `VIEW_ENTER_MS` (const), `shouldMarkViewEnter` (function), `mountShell` (function), `QURAN_CSS_ROUTES` (const), `ROUTE_CSS` (const), `ensureQuranCss` (function), `nodeKey` (function), `matchChildren` (function), `structuralKey` (function), `matchChildrenDeep` (function), `focusSignature` (function), `patchElement` (function), `patchHTML` (function), `settingsSectionScrollTarget` (function), `paintChrome` (function), `render` (function)
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `a11y.fileImports`, `audio.player`, `common.skipToContent`, `common.unknownRoute`, `title.home`
@@ -796,7 +796,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 
 job: Small, pure, dependency-free helper functions. Never imports state, storage, or the DOM directly (except where explicitly a DOM helper).
 
-- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function), `ayahCountPhrase` (function)
+- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function), `ayahCountPhrase` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2855,7 +2855,7 @@ job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text
 - exports: `renderOffline` (function)
 - emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCache`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupsTitle`, `offline.lead` (+13 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupAbout`, `offline.groupsTitle` (+14 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3878,6 +3878,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `backupSummaryHTML`: `js/views/backupSummary.js`
 - `badgeCountFor`: `js/services/appBadge.js`
 - `batchEligibility`: `js/domain/audioBatch.js`
+- `bindClickDelegation`: `js/app/events.js`
 - `bindGlobalEvents`: `js/app/events.js`
 - `blankCategory`: `js/core/schema.js`
 - `blankItem`: `js/core/schema.js`
@@ -4691,6 +4692,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pageSizeFor`: `js/domain/searchPagination.js`
 - `pagesReadToday`: `js/domain/worship.js`
 - `paginate`: `js/domain/searchPagination.js`
+- `paintChrome`: `js/app/renderer.js`
 - `pairForAyah`: `js/domain/mutashabihat.js`
 - `paletteCountPhrase`: `js/views/palette.js`
 - `paletteGroupsHTML`: `js/views/palette.js`
@@ -5221,6 +5223,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tickSleepForTests`: `js/services/sleepTimerController.js`
 - `timetableCell`: `js/domain/prayerExport.js`
 - `tint`: `js/services/shareCard.js`
+- `toArabicDigits`: `js/core/utils.js`
 - `toEasternArabicNumerals`: `js/core/utils.js`
 - `toGregorian`: `js/domain/calendar.js`
 - `toHijri`: `js/domain/calendar.js`
@@ -5546,6 +5549,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `biased`: `js/domain/dailyAyah.js`
 - `bilingual`: `js/domain/wordStudy.js`
 - `bind`: `js/app/inputs.js`
+- `bindclickdelegation`: `js/app/events.js`
 - `bindglobalevents`: `js/app/events.js`
 - `bindings`: `js/app/rt.js`
 - `bismillah`: `js/core/config/sanitize.js`, `js/domain/tajweed.js`, `js/views/tafsirPanel.js`
@@ -7232,6 +7236,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `paginate`: `js/domain/searchPagination.js`
 - `pagination`: `js/domain/searchPagination.js`, `js/services/hadith.js`
 - `pain`: `js/domain/mutashabihat.js`
+- `paintchrome`: `js/app/renderer.js`
 - `paints`: `js/app/paletteTyping.js`
 - `pair`: `js/services/soundDesign.js`
 - `pairforayah`: `js/domain/mutashabihat.js`
@@ -8303,6 +8308,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tint`: `js/services/shareCard.js`
 - `tiny`: `js/app.js`
 - `title`: `js/ui/emptyState.js`, `js/ui/shell.js`, `js/views/installRow.js`
+- `toarabicdigits`: `js/core/utils.js`
 - `toast`: `js/app/updatePrompt.js`, `js/ui/toast.js`
 - `today`: `js/app/readingTimer.js`, `js/domain/worship.js`
 - `todayreadingsec`: `js/views/statistics.js`
@@ -8655,6 +8661,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/focus-interactions.test.js` — (no header comment) (pins: —)
 - `tests/focus-size.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/focus.js`)
 - `tests/focus-wake-lock.test.js` — (no header comment) (pins: `../js/app/focusWakeLock.js`, `../js/core/state/initial.js`)
+- `tests/format-bytes-language.test.js` — (v5.17.299) the byte-size formatter speaks the reader's language, and cannot be called without one. The defect this replaces was visible, not theoretical: in the Arabic (pins: `../js/core/utils.js`)
 - `tests/future-payload-guard.test.js` — (v5.17.239, B127) the future-payload guard. What these pin, in the order the guard decides them: 1. a payload stamped by a newer shell makes persistence read-only, and the (pins: —)
 - `tests/gap-telemetry.test.js` — (v5.11.0 C) opt-in, local-only follow-gap telemetry: pure math, the disabled-by-default gate, sample lifecycle, hostile storage/sanitize input, and the ring-buffer cap. (pins: `../js/core/config.js`, `../js/services/gapTelemetry.js`)
 - `tests/garden.test.js` — v4.5.2, the Garden. The growth computation (thresholds, spans, achievements) and the view contract: positive framing, both languages, locale-aware numerals, and (pins: `../js/core/config.js`, `../js/domain/garden.js`, `../js/views/garden.js`)

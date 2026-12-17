@@ -188,7 +188,7 @@ describe('C38 one hadith book offline', () => {
   // number to show; there is one now, and inventing it is still forbidden.
   test('download label states the measured size, never the record count', () => {
     const html = renderHadith(readerState('bukhari'));
-    const size = formatBytes(12966431);
+    const size = formatBytes(12966431, 'en');
     assert.match(html, new RegExp(`Download for offline · ${size.replace('.', '\\.')}`));
     assert.doesNotMatch(html, /Download for offline · 7,?580/);
   });
@@ -309,9 +309,18 @@ function stubCaches(seed = {}) {
   for (const [name, urls] of Object.entries(seed)) {
     const entries = new Map();
     for (const [url, size] of Object.entries(urls)) {
+      // (v5.17.299) The body is the size it claims, because that is what a
+      // cache holds: the removal path now measures the stored body rather than
+      // the content-length header, since for a gzip-served file the header is
+      // the compressed transfer length and the cache keeps the decoded bytes.
+      // A one-byte body claiming 900 would be a fixture lying about the thing
+      // under test.
       entries.set(
         url,
-        new Response('x', { status: 200, headers: { 'content-length': String(size) } })
+        new Response('x'.repeat(size), {
+          status: 200,
+          headers: { 'content-length': String(size) },
+        })
       );
     }
     store.set(name, entries);

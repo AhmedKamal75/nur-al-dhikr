@@ -43,11 +43,11 @@ import { hadithBookOfflineStatus, hadithBookRowKey } from '../domain/offline.js'
  * stay: the offline one is the rule, and the bundled one says the intent out
  * loud for whoever changes that status next.
  */
-function bookSizeText(book, state) {
+function bookSizeText(book, state, lang) {
   if (!book || book.bundled) return '';
   if (bookOfflineReady(book, state)) return '';
   const n = Number(book.size);
-  return Number.isFinite(n) && n > 0 ? formatBytes(n) : '';
+  return Number.isFinite(n) && n > 0 ? formatBytes(n, lang) : '';
 }
 
 /**
@@ -57,7 +57,7 @@ function bookSizeText(book, state) {
  * the label degrades to the bare phrase rather than a dangling separator.
  */
 function downloadLabel(state, lang, book) {
-  const size = bookSizeText(book, state);
+  const size = bookSizeText(book, state, lang);
   const label = t('hadith.downloadBook', lang, { size });
   return size ? label : label.replace(/\s*·\s*$/, '');
 }
@@ -102,10 +102,11 @@ function bookRemoveHTML(state, lang, book) {
 }
 
 /**
- * (v5.17.221, C38) the one-book offline control: a download button (the
- * record count, never an invented size), or the running job's progress and
- * Stop, same shape as the Offline screen. (v5.17.251, C45) a book that is
- * already offline now offers its removal here instead of nothing.
+ * (v5.17.221, C38) the one-book offline control: a download button that states
+ * what the tap costs — the book's measured file size, from the index, never a
+ * size invented from the record count — or the running job's progress and Stop,
+ * same shape as the Offline screen. (v5.17.251, C45) a book that is already
+ * offline offers its removal here instead of nothing.
  */
 function bookDownloadHTML(state, lang, book) {
   if (!book || book.bundled) return '';
@@ -137,7 +138,7 @@ function bookDownloadHTML(state, lang, book) {
  * instead of a bare shimmer. A bundled book has no size and keeps the shimmer.
  */
 function bookLoadingHTML(state, lang, book, bookName) {
-  const size = bookSizeText(book, state);
+  const size = bookSizeText(book, state, lang);
   if (!size) return skeletonHadithCard(lang);
   return `<p class="empty-hint">${t('hadith.loadingBook', lang, { book: bookName, size })}</p>`;
 }
@@ -359,7 +360,7 @@ function renderBookGrid(state, lang) {
               n: book.count,
               c: book.sectionCount,
             }
-          )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}${bookSizeText(book, state) ? ` · ${bookSizeText(book, state)}` : ''}</span>
+          )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}${bookSizeText(book, state, lang) ? ` · ${bookSizeText(book, state, lang)}` : ''}</span>
         </a>
         ${bookDownloadHTML(state, lang, book)}
         ${manageRow}

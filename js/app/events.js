@@ -400,6 +400,114 @@ function armAyahLongPress() {
   document.addEventListener('pointercancel', cancelAyahLongPress, { passive: true });
 }
 
+/**
+ * The [data-action] click delegation: one document listener that turns a
+ * tap on any control the app renders into its handler call.
+ *
+ * Exported (v5.17.299) because boot paints the chrome before the library
+ * download. A header a reader can see and tap must answer the tap, so the
+ * delegation is bound BEFORE that paint; bindGlobalEvents() calls it again
+ * at the end of boot and the second call is a no-op, so there is one
+ * registration and one body.
+ */
+function delegatedClick(e) {
+  if (Date.now() < rt.suppressClickUntil) {
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+  // (v4.2) the skip-to-content link must never touch the hash: routing it
+  // through the normal hash pipeline treated '#main' as a view name,
+  // threw the user to Home, and showed a spurious "error" toast — the one
+  // affordance built for keyboard users was a trap. Focus #main directly.
+  const skip = e.target.closest?.('a.skip-link');
+  if (skip) {
+    e.preventDefault();
+    document.getElementById('main')?.focus({ preventScroll: false });
+    return;
+  }
+  // Backdrop-click-to-close: only when the overlay itself is the exact element clicked.
+  // (Handled first and separately so that closest() below never treats an unrelated
+  // descendant — e.g. a modal's submit button — as if it clicked the overlay.)
+  if (e.target.classList?.contains('modal-overlay')) {
+    recitation.stop();
+    closeModal();
+    return;
+  }
+
+  const target = e.target.closest('[data-action]');
+  if (!target) {
+    // In Mushaf fullscreen a tap on the paper itself reveals the reading
+    // chrome. Word/ayah controls are data-action surfaces and therefore
+    // never enter this branch.
+    if (
+      store.getState().mushafFullscreen &&
+      e.target.closest?.('.view--mushaf-fullscreen, .mushaf-page') &&
+      !e.target.closest?.('button, a, input, select, textarea, [data-action]')
+    ) {
+      e.preventDefault();
+      resetFsControlsIdleTimer();
+    }
+    return;
+  }
+  const action = target.dataset.action;
+  // Card bodies are count targets, but native <details>/<summary> is a
+  // nested reading affordance. A summary click must stay a disclosure
+  // action; it must never bubble into the card's counter-tap handler.
+  if (
+    action === 'counter-tap' &&
+    target.matches('.card[data-action=\"counter-tap\"]') &&
+    e.target.closest?.('details')
+  ) {
+    return;
+  }
+  if (action === 'modal-close-overlay') return;
+  // Kids exit has no tap handler on purpose — but repeated taps mean a
+  // grown-up who missed the hint. After 3 taps in 6s, say plainly that
+  // only a 2-second HOLD exits (the hold paints progress meanwhile).
+  if (action === 'kids-exit-hold') trackKidsExitTaps();
+
+  // A real anchor keeps the browser's own behaviour. A modified click or a
+  // non-primary click is the reader asking for a new tab or window, and
+  // preventDefault plus an in-page dispatch takes that away: for the study
+  // modal's "Open in Mushaf" link it also closed the dialog they were in.
+  // Narrow on purpose, only anchors, and only ones that name a destination
+  // (a bare "#" placeholder has nowhere to go, so it still routes through
+  // the table). Every real destination in this app is a hash route, so a
+  // "#/..." href counts as one here.
+  const anchor = target.closest?.('a[href]');
+  const href = anchor?.getAttribute('href') ?? '';
+  if (
+    anchor &&
+    href &&
+    href !== '#' &&
+    (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+  ) {
+    return;
+  }
+
+  const handler = clickHandlers[action];
+  if (handler) {
+    // (v5.17.17) A checkbox/radio's default action IS its state toggle, and
+    // preventDefault() cancels it. Dispatching through the click table with
+    // preventDefault meant the handler read the pre-toggle `checked` and
+    // wrote the same value back — the switch silently did nothing (this is
+    // how the storage-mode toggle shipped broken). Checkboxes belong to the
+    // change pipeline; if one is handled here anyway, let the native toggle
+    // happen so the handler at least sees the post-click value.
+    const isToggle = target.matches?.('input[type="checkbox"], input[type="radio"]');
+    if (!isToggle) e.preventDefault();
+    dispatchHandler(action, target.dataset, e, target);
+  }
+}
+
+let clickDelegationBound = false;
+export function bindClickDelegation() {
+  if (clickDelegationBound) return;
+  clickDelegationBound = true;
+  document.addEventListener('click', delegatedClick);
+}
+
 export function bindGlobalEvents() {
   // (v4.4) TRUE fullscreen Mushaf: browser-exit sync + wake-lock re-arm.
   initFullscreenSync();
@@ -487,96 +595,7 @@ export function bindGlobalEvents() {
   armKidsExitHold();
   // Command palette (Ctrl/⌘K) from anywhere.
   armPaletteShortcut();
-  document.addEventListener('click', (e) => {
-    if (Date.now() < rt.suppressClickUntil) {
-      e.preventDefault();
-      e.stopPropagation();
-      return;
-    }
-    // (v4.2) the skip-to-content link must never touch the hash: routing it
-    // through the normal hash pipeline treated '#main' as a view name,
-    // threw the user to Home, and showed a spurious "error" toast — the one
-    // affordance built for keyboard users was a trap. Focus #main directly.
-    const skip = e.target.closest?.('a.skip-link');
-    if (skip) {
-      e.preventDefault();
-      document.getElementById('main')?.focus({ preventScroll: false });
-      return;
-    }
-    // Backdrop-click-to-close: only when the overlay itself is the exact element clicked.
-    // (Handled first and separately so that closest() below never treats an unrelated
-    // descendant — e.g. a modal's submit button — as if it clicked the overlay.)
-    if (e.target.classList?.contains('modal-overlay')) {
-      recitation.stop();
-      closeModal();
-      return;
-    }
-
-    const target = e.target.closest('[data-action]');
-    if (!target) {
-      // In Mushaf fullscreen a tap on the paper itself reveals the reading
-      // chrome. Word/ayah controls are data-action surfaces and therefore
-      // never enter this branch.
-      if (
-        store.getState().mushafFullscreen &&
-        e.target.closest?.('.view--mushaf-fullscreen, .mushaf-page') &&
-        !e.target.closest?.('button, a, input, select, textarea, [data-action]')
-      ) {
-        e.preventDefault();
-        resetFsControlsIdleTimer();
-      }
-      return;
-    }
-    const action = target.dataset.action;
-    // Card bodies are count targets, but native <details>/<summary> is a
-    // nested reading affordance. A summary click must stay a disclosure
-    // action; it must never bubble into the card's counter-tap handler.
-    if (
-      action === 'counter-tap' &&
-      target.matches('.card[data-action=\"counter-tap\"]') &&
-      e.target.closest?.('details')
-    ) {
-      return;
-    }
-    if (action === 'modal-close-overlay') return;
-    // Kids exit has no tap handler on purpose — but repeated taps mean a
-    // grown-up who missed the hint. After 3 taps in 6s, say plainly that
-    // only a 2-second HOLD exits (the hold paints progress meanwhile).
-    if (action === 'kids-exit-hold') trackKidsExitTaps();
-
-    // A real anchor keeps the browser's own behaviour. A modified click or a
-    // non-primary click is the reader asking for a new tab or window, and
-    // preventDefault plus an in-page dispatch takes that away: for the study
-    // modal's "Open in Mushaf" link it also closed the dialog they were in.
-    // Narrow on purpose, only anchors, and only ones that name a destination
-    // (a bare "#" placeholder has nowhere to go, so it still routes through
-    // the table). Every real destination in this app is a hash route, so a
-    // "#/..." href counts as one here.
-    const anchor = target.closest?.('a[href]');
-    const href = anchor?.getAttribute('href') ?? '';
-    if (
-      anchor &&
-      href &&
-      href !== '#' &&
-      (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-    ) {
-      return;
-    }
-
-    const handler = clickHandlers[action];
-    if (handler) {
-      // (v5.17.17) A checkbox/radio's default action IS its state toggle, and
-      // preventDefault() cancels it. Dispatching through the click table with
-      // preventDefault meant the handler read the pre-toggle `checked` and
-      // wrote the same value back — the switch silently did nothing (this is
-      // how the storage-mode toggle shipped broken). Checkboxes belong to the
-      // change pipeline; if one is handled here anyway, let the native toggle
-      // happen so the handler at least sees the post-click value.
-      const isToggle = target.matches?.('input[type="checkbox"], input[type="radio"]');
-      if (!isToggle) e.preventDefault();
-      dispatchHandler(action, target.dataset, e, target);
-    }
-  });
+  bindClickDelegation();
 
   document.addEventListener('change', (e) => {
     if (dispatchRegistry('change', changeRegistry, e)) return;
