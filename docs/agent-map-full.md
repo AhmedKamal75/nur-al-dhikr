@@ -368,8 +368,8 @@ job: (no header comment)
 
 job: Treats state as read-only input and produces DOM output. Two render tiers: 1. Shell (topbar + nav) — re-rendered only when settings/activeView change in a way that affects it (cheap either way, but k…
 
-- exports: `LAZY_VIEW_KEYS` (const), `resetLazyViewsForTests` (function), `clearScrollMemory` (function), `readScrollTop` (function), `writeScrollTop` (function), `viewKeyOf` (function), `VIEW_ENTER_MS` (const), `shouldMarkViewEnter` (function), `mountShell` (function), `QURAN_CSS_ROUTES` (const), `ROUTE_CSS` (const), `ensureQuranCss` (function), `nodeKey` (function), `matchChildren` (function), `structuralKey` (function), `matchChildrenDeep` (function), `focusSignature` (function), `patchElement` (function), `patchHTML` (function), `settingsSectionScrollTarget` (function), `paintChrome` (function), `render` (function)
-- emits: — (+ dynamic `data-action="${...}"`)
+- exports: `LAZY_VIEW_KEYS` (const), `resetLazyViewsForTests` (function), `clearScrollMemory` (function), `readScrollTop` (function), `writeScrollTop` (function), `viewKeyOf` (function), `VIEW_ENTER_MS` (const), `shouldMarkViewEnter` (function), `mountShell` (function), `QURAN_CSS_ROUTES` (const), `ROUTE_CSS` (const), `ensureQuranCss` (function), `nodeKey` (function), `matchChildren` (function), `structuralKey` (function), `matchChildrenDeep` (function), `focusSignature` (function), `patchElement` (function), `patchHTML` (function), `settingsSectionScrollTarget` (function), `setChromeInteractive` (function), `paintChrome` (function), `render` (function)
+- emits: `quick-language-toggle` (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `a11y.fileImports`, `audio.player`, `common.skipToContent`, `common.unknownRoute`, `title.home`
 - routes: `VIEWS.ABOUT`, `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.GARDEN`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.MY_NOTES`, `VIEWS.OFFLINE`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
@@ -3363,7 +3363,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `qada-clear-prayer`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `qada-complete`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `qibla-enable-compass`: emitted by `js/views/qibla.js`; handled in `js/app/handlers/location.js`
-- `quick-language-toggle`: emitted by `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
+- `quick-language-toggle`: emitted by `js/app/renderer.js`, `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
 - `quick-theme-toggle`: emitted by `js/ui/shell.js`; handled in `js/app/handlers/navigation.js`
 - `quick-tile`: emitted by `js/views/home.js`; handled in `js/app/handlers/navigation.js`
 - `quick-tile-move`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
@@ -5058,6 +5058,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setBaseVolume`: `js/services/surahPlayback.js`
 - `setCategoryDeleted`: `js/services/contentPrefs.js`
 - `setCategoryHidden`: `js/services/contentPrefs.js`
+- `setChromeInteractive`: `js/app/renderer.js`
 - `setCompare`: `js/services/surahPlayback.js`
 - `setContinuous`: `js/services/surahPlayback.js`
 - `setEnabled`: `js/services/gapTelemetry.js`
@@ -7940,6 +7941,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setbasevolume`: `js/services/surahPlayback.js`
 - `setcategorydeleted`: `js/services/contentPrefs.js`
 - `setcategoryhidden`: `js/services/contentPrefs.js`
+- `setchromeinteractive`: `js/app/renderer.js`
 - `setcompare`: `js/services/surahPlayback.js`
 - `setcontinuous`: `js/services/surahPlayback.js`
 - `setenabled`: `js/services/gapTelemetry.js`
