@@ -6,7 +6,7 @@
  * asked. EN and AR. The browser API is stubbed (headless Chromium would
  * decline anyway) and the clock is faked so the idle wait costs nothing.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 

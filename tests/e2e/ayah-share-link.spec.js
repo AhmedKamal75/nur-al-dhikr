@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * ayah-share-link.spec.js — a shared verse carries a way back to it (C48).

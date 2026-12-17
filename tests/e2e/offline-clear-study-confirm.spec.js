@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * C77: "Clear downloaded study data" must ask before it erases, and nothing

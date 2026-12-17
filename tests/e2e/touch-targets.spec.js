@@ -10,7 +10,7 @@
  *   - visual < 44px in an axis: elementFromPoint() just outside the visual
  *     border (inside the ::after apron) must still resolve to the control.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('touch-targets: compact controls catch pointers beyond their visual box', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

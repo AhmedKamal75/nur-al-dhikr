@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * prayer-calc-details.spec.js - (B159) a REGRESSION GUARD, not a bug fix.

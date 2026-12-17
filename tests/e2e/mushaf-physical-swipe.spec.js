@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { installMushafKeyProbe, reportMushafKeyProbe } from './mushaf-swipe-probe.js';
 
 test.setTimeout(60000);

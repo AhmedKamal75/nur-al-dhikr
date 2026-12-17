@@ -5,7 +5,7 @@
  * which clears the card; "dismiss" hides it for today and survives a reload.
  * A reader with nothing saved never sees it. EN and AR at phone width.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
 

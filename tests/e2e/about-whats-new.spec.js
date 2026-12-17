@@ -4,7 +4,7 @@
  * data/whats-new.json, closed until opened, Arabic showing the Arabic line
  * or one plain English-only note. A failed load says so and breaks nothing.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 

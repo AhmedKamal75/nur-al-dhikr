@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * heading-clipping.spec.js — a heading that reads "The …" is not a heading.

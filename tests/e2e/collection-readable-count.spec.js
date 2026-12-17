@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
   test(`readable counts agree and search shows matched of total (${lang})`, async ({
     page,

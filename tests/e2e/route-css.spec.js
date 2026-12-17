@@ -6,7 +6,7 @@
  * first entry to a route that needs it (once per session; the SW
  * precache keeps it offline-capable).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const QURAN_LINK = 'link[data-route-css="quran"]';
 const STATIC_QURAN_LINK = 'link[rel="stylesheet"][href*="quran.css"]:not([data-route-css])';

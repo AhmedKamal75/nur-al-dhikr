@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 for (const lang of ['en', 'ar']) {
   test(`typing 2:255 in the palette lands on that ayah (${lang})`, async ({ page }) => {

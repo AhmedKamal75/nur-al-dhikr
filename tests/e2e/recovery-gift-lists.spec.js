@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
   test(`recovery and gift windows preserve data and filters (${lang})`, async ({
     page,

@@ -9,7 +9,7 @@
  * to 55, assert the native media element, persisted prefs and post-reload
  * slider — so any future render/handler/storage break fails loudly.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('volume regression: file-player slider drives native volume and persists', async ({
   page,

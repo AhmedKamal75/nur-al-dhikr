@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const language of ['en', 'ar'])
   test(`timetable context settings refresh and print (${language})`, async ({
     page,

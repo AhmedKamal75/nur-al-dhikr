@@ -9,7 +9,7 @@
  * ordering in a real engine; it does NOT claim <audio> decoded output
  * (the stub bytes are not decodable audio).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const FAKE_MP3 = Buffer.alloc(2048, 1);
 

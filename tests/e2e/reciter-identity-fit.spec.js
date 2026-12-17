@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {

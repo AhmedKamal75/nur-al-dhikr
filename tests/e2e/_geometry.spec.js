@@ -66,7 +66,7 @@
  * assertion below fails, because `clearedAt` is only ever the harness's own
  * clear at the deadline.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { settleEntrance } from './_geometry.js';
 

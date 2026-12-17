@@ -3,7 +3,7 @@
  * in a real browser: the kids memory quiz (start → answer → result), the
  * nightstand display-mode switcher, and the tajweed lesson modal.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('kids quiz: start, answer, result renders', async ({ page }) => {
   const pageErrors = [];

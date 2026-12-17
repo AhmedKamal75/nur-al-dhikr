@@ -6,7 +6,7 @@
  * (v5.17.251, C45) and the way back out: one book removed through a
  * confirmation that names it, with the sibling book untouched.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { readFileSync } from 'node:fs';
 // The app's own data-cache name, read out of sw.js rather than typed in: any

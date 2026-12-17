@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * onboarding.spec.js (v5.17.48) — the 3-step introduction subset:

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * azkar-arabic-cap.spec.js — a dhikr list is for reading on the move, not

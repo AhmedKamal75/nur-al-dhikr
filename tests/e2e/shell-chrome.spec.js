@@ -3,7 +3,7 @@
  * the skip link speaks the UI language (AR renders Arabic, EN renders
  * English) and the #playerbar landmark exists from first paint.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('shell chrome: skip link localizes, playerbar is a landmark', async ({ page }) => {
   const pageErrors = [];

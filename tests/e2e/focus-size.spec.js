@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
   test(`Focus size sheet preserves session (${lang})`, async ({ page }, testInfo) => {
     test.setTimeout(90000);

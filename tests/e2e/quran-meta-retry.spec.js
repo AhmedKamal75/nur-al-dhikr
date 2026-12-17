@@ -3,7 +3,7 @@
  * not be re-requested on every store notification (it was ~10/second once
  * the journal had been visited first). One backoff, then Retry works.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('blocked quran-meta is requested a handful of times, and Retry recovers', async ({ page }) => {
   await page.addInitScript(() => {

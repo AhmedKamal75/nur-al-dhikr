@@ -7,7 +7,7 @@
  * document. TRUE fullscreen is a different contract (the auto-fit engine
  * owns it) and must be untouched: there the chain still floors at 0.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('windowed mushaf page holds a viewport-relative sheet floor at 390px', async ({ page }) => {
   test.setTimeout(120000);

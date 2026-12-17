@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * mushaf-fit-continuity.spec.js - (B160) a fullscreen page turn never leaves the

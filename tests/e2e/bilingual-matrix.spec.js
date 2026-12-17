@@ -36,7 +36,7 @@
  *
  * The measurement is identical either way; only the verdict differs.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';

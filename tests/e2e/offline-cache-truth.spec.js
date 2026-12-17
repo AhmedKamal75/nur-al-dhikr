@@ -7,7 +7,7 @@
  * is seeded with a known third of the Qur'an files missing, the stored row
  * still claims a finished download, and the Offline view is opened and read.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 import { readFileSync } from 'node:fs';
 

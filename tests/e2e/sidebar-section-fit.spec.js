@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
   test(`all expanded sidebar sections keep full labels and keyboard disclosure (${lang})`, async ({
     page,

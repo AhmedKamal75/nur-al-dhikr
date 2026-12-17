@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 for (const lang of ['en', 'ar']) {
   test(`LPMQ corpus treatment, course and all quiz modes (${lang})`, async ({ page }, testInfo) => {

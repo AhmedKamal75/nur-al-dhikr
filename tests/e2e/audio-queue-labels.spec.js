@@ -10,7 +10,7 @@
  * The case that matters is a queue holding the same range twice: the two
  * removal buttons must be distinguishable there, in both languages.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 

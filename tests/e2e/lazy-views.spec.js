@@ -4,7 +4,7 @@
  * browser with zero console errors. A stuck skeleton here means the
  * dynamic import broke while every unit test stayed green.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('lazy views resolve to real content', async ({ page }) => {
   const consoleErrors = [];

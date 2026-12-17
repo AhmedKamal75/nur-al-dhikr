@@ -5,7 +5,7 @@
  * The fs controls auto-fade, so the spec reveals them with pointer
  * movement before each chrome interaction.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ page }) => {
   test.setTimeout(120000);

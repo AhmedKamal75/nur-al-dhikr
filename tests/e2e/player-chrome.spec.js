@@ -4,7 +4,7 @@
  * fades after 5s idle and returns on activity.
  */
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * A real, decodable silent MP3 keeps this chrome test independent of

@@ -7,7 +7,7 @@
  * the way link arrival does, so the card renders highlighted on its own
  * page and the shared reveal lands on it.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 

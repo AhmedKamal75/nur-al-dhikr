@@ -5,7 +5,7 @@
  * face archived to test-results/ for human review. Unit tests pin the
  * matcher + CSS; this pins the composed page in a real browser.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const FONTS = ['amiriQuran', 'amiri', 'scheherazade', 'system'];
 

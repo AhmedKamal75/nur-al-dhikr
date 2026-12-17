@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
   test.setTimeout(60000);
   test(`catalog expands without changing filter, selection, scroll or playback (${lang})`, async ({

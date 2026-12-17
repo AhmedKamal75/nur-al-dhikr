@@ -9,7 +9,7 @@
  * data/adhkar.json, mood `grateful` from js/domain/moods.js); the bare
  * focus/collection variants intentionally assert the honest empty states.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const ROUTES = [
   'library',

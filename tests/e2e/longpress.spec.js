@@ -4,7 +4,7 @@
  * through its on-demand chunk. The press must land on non-interactive
  * text — the card's own buttons keep their taps by design.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('long-press: hold on ayah text opens the quick sheet', async ({ page }) => {
   const consoleErrors = [];

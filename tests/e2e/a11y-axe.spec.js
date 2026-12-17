@@ -7,7 +7,7 @@
  * means a new fix. Plus keyboard traversal: skip link, player-bar
  * reachability, and focus-into-modal.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import AxeBuilder from '@axe-core/playwright';
 
 const ROUTES = ['#/home', '#/quran?id=112', '#/mushaf?page=2', '#/settings'];

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * deep-links-and-language.spec.js — nothing is a dead end, and you can always

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * boot-marker.spec.js (v5.17.231) — the placement is the contract.

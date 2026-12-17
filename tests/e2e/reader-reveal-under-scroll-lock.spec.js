@@ -18,7 +18,7 @@
  * fails 2/2 with scrollY 0 in both languages; with the retry in place it passes
  * 2/2 with the verse in viewport.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const AYAH = '#ayah-255';
 const HASH = '#/quran/2?ay=255';

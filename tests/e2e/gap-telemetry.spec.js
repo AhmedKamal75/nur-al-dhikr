@@ -3,7 +3,7 @@
  * toggle renders, opt-in persists, and the empty state shows without
  * console errors (no recitation needed — recording itself is unit-pinned).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('gap panel: toggle opts in and persists', async ({ page }) => {
   const pageErrors = [];

@@ -16,7 +16,7 @@
  *  3. genuinely empty Favorites with an old q keeps the library link and shows
  *     no Clear search.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 const CLEAR = { en: 'Clear search', ar: 'مسح البحث' };

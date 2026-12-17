@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 // (v5.17.232) Retry on a failed lazy tier must work at once, not after the 30s
 // failure backoff. No fake clock: the only thing that can make the tiles appear

@@ -12,7 +12,7 @@
  * (mushaf-deep-link.spec.js:61, run 47641627502 attempt 2): every poll sample
  * resolved the node as visible, and every sample measured it out of view.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const inView = async (page) =>
   page.evaluate(() => {

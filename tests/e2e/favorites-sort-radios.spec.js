@@ -20,7 +20,7 @@
  *  5. C73 Clear search keeps the checked sort and adds no Back step;
  *  6. the journal's tablist is still a tablist.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const KEY = 'nurAlDhikr:v2:state';
 const FAVS = ['adh-mor-001', 'adh-mor-003a'];

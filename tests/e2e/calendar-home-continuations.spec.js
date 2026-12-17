@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
   test(`calendar and recent continuation (${lang})`, async ({ page }, testInfo) => {
     await page.clock.install({ time: new Date('2026-01-02T12:00:00+02:00') });

@@ -5,7 +5,7 @@
  * fresh context per language (en/ar): #main must render, zero console
  * errors, zero uncaught exceptions. Writes evidence/overhaul-e2e/route-matrix.json.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 

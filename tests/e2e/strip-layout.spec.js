@@ -24,7 +24,7 @@
  * And, where the chrome is fixed, that the strip is neither under the topbar
  * nor behind the rail.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 const MODES = ['stale', 'failed', 'recovery', 'future', 'parse', 'compact'];
 

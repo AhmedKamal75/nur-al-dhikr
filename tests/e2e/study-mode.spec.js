@@ -4,7 +4,7 @@
  * text-match section (scope line always visible, never a semantic
  * relatedness claim).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 test('study mode: ayah modal names the surface and scopes hadith matches', async ({ page }) => {
   const pageErrors = [];

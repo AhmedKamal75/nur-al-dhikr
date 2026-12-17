@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 /**
  * listening-resume.spec.js (C37) — "Continue listening" on Home.

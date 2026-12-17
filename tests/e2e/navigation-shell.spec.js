@@ -7,7 +7,7 @@
  *   - mobile drawer opens/closes honestly and keeps its trigger state synced;
  *   - the mobile active underline remains a restrained, anchored indicator.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 async function boot(page, width, height) {
   await page.setViewportSize({ width, height });
