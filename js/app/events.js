@@ -544,6 +544,25 @@ export function bindGlobalEvents() {
     // only a 2-second HOLD exits (the hold paints progress meanwhile).
     if (action === 'kids-exit-hold') trackKidsExitTaps();
 
+    // A real anchor keeps the browser's own behaviour. A modified click or a
+    // non-primary click is the reader asking for a new tab or window, and
+    // preventDefault plus an in-page dispatch takes that away: for the study
+    // modal's "Open in Mushaf" link it also closed the dialog they were in.
+    // Narrow on purpose, only anchors, and only ones that name a destination
+    // (a bare "#" placeholder has nowhere to go, so it still routes through
+    // the table). Every real destination in this app is a hash route, so a
+    // "#/..." href counts as one here.
+    const anchor = target.closest?.('a[href]');
+    const href = anchor?.getAttribute('href') ?? '';
+    if (
+      anchor &&
+      href &&
+      href !== '#' &&
+      (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+    ) {
+      return;
+    }
+
     const handler = clickHandlers[action];
     if (handler) {
       // (v5.17.17) A checkbox/radio's default action IS its state toggle, and
