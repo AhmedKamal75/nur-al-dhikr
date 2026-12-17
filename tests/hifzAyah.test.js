@@ -221,6 +221,32 @@ describe('views: four grades, ayah rows, heatmap strip', () => {
     }
   });
 
+  test('study modal names the surah and ayah memorization controls separately', () => {
+    for (const [language, surah, ayah] of [
+      ['en', 'Mark surah memorized', 'Mark ayah memorized'],
+      ['ar', 'أتمم حفظ السورة', 'أتمم حفظ الآية'],
+    ]) {
+      const html = buildMushafAyahDetail('نص', { ayahs: [{ number: 5 }] }, 2, 5, {
+        settings: { language },
+        ayahBookmarks: [],
+        quran: { meta: null, surahs: {} },
+      });
+      for (const [action, label] of [
+        ['hifz-mark', surah],
+        ['hifz-ayah-mark', ayah],
+      ]) {
+        const match = html.match(
+          new RegExp(
+            `<button[^>]*data-action="${action}"[^>]*title="([^"]+)"[^>]*>([\\s\\S]*?)</button>`
+          )
+        );
+        assert.ok(match, action);
+        assert.equal(match[1], label);
+        assert.equal(match[2].replace(/<svg[\s\S]*?<\/svg>/, '').trim(), label);
+      }
+    }
+  });
+
   test('ayah detail marks and reviews single ayahs', () => {
     const base = {
       settings: { language: 'en' },

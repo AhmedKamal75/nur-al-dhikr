@@ -440,6 +440,8 @@ export const ar = {
   'hifz.rehide': 'إخفاء من جديد',
   'hifz.endSession': 'إنهاء',
   'hifz.markMemorized': 'أتمم الحفظ',
+  'hifz.markSurahMemorized': 'أتمم حفظ السورة',
+  'hifz.markAyahMemorized': 'أتمم حفظ الآية',
   'hifz.memorizedBadge': 'محفوظة · متاحة {date}',
   'hifz.recalled': 'أتقنتها',
   'hifz.struggled': 'صعُبت عليّ',

@@ -47,8 +47,8 @@ function hifzRowFor(state, surahNumber, ayahNumber, lang) {
       ${gradeBtn('good')}
       ${gradeBtn('easy')}`
           : `
-      <button type="button" class="chip" data-action="hifz-mark" data-surah="${num}" title="${t('hifz.markMemorized', lang)}">
-        ${icon('check', { size: 13 })} ${t('hifz.markMemorized', lang)}
+      <button type="button" class="chip" data-action="hifz-mark" data-surah="${num}" title="${t('hifz.markSurahMemorized', lang)}">
+        ${icon('check', { size: 13 })} ${t('hifz.markSurahMemorized', lang)}
       </button>`
       }
       ${
@@ -59,8 +59,8 @@ function hifzRowFor(state, surahNumber, ayahNumber, lang) {
       ${ayahGradeBtn('good')}
       ${ayahGradeBtn('easy')}`
           : `
-      <button type="button" class="chip" data-action="hifz-ayah-mark" data-surah="${num}" data-ayah="${ayah}" title="${t('hifz.markMemorized', lang)}">
-        ${icon('check', { size: 13 })} ${t('hifz.markMemorized', lang)} ${ayah}
+      <button type="button" class="chip" data-action="hifz-ayah-mark" data-surah="${num}" data-ayah="${ayah}" title="${t('hifz.markAyahMemorized', lang)}">
+        ${icon('check', { size: 13 })} ${t('hifz.markAyahMemorized', lang)}
       </button>`
       }
     </div>`;
