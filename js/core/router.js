@@ -54,14 +54,20 @@ export function parseHash() {
   return { view, params };
 }
 
-function applyFromHash() {
+function applyFromHash({ initial = false } = {}) {
   const { view, params } = parseHash();
   // (v4.2) '#main' is the skip-to-content in-page anchor, not a route.
   // It used to flow through as view 'main' → unknown-view normalize → Home
   // + a spurious error toast. The click interceptor stops it at the source;
   // this guard covers manual entry / middle-click / saved-URL edge cases.
   if (view === 'main') return;
-  store.dispatch(actions.navigate(view, params));
+  // (v5.17.300) `initial` marks the ONE navigation boot performs to resolve the
+  // route it opened at. It is not a reader action: it must not dismiss a dialog
+  // the reader opened while the library was still loading. The palette is
+  // reachable that early because the chrome is painted and wired before the
+  // download, so on a slow connection a reader could open it and watch boot's
+  // own navigation close it.
+  store.dispatch(actions.navigate(view, params, { initial }));
 }
 
 /* Back/forward traversal flag: popstate always fires BEFORE the accompanying
@@ -102,7 +108,7 @@ export function initRouter() {
     }
     popNavigation = true;
   });
-  applyFromHash();
+  applyFromHash({ initial: true });
 }
 
 /** Build a hash string for a given view/params, for use in href attributes. */
