@@ -44,38 +44,46 @@ export function pluralBucket(count, lang) {
  * Returns '' for a missing noun so a caller renders nothing rather than a
  * stray number, which is the failure mode a fallback would hide.
  */
-export function countedPhrase(noun, n, lang = 'ar') {
+export function countedPhrase(noun, n, lang = 'ar', { grammaticalCase = 'nom' } = {}) {
   const count = Number(n);
   if (!Number.isFinite(count)) return String(n ?? '');
   const digits = lang === 'ar' ? toEasternArabicNumerals(count) : String(count);
   if (count === 0) {
     const zeroKey = `count.${noun}.zero`;
     const zero = t(zeroKey, lang, { n: digits });
-    // A noun with a zero string uses it («لا نتائج»); a noun without one falls
-    // back to the 11+ form, which is right when zero is a real value worth
-    // printing and wrong where it is not — the sites that can reach zero are
-    // listed in the release rather than decided here.
     if (zero !== zeroKey) return zero;
   }
-  return t(`count.${noun}.${pluralBucket(count, lang)}`, lang, { n: digits });
+  // Only 1 and 2 are case-sensitive in Arabic. 3-10 is the genitive plural
+  // whatever precedes it and 11+ the accusative singular, so those two buckets
+  // have one form each and the case argument is ignored for them.
+  const bucket = pluralBucket(count, lang);
+  let key;
+  if (count === 1) key = `count.${noun}.one.${lang === 'ar' ? grammaticalCase : 'nom'}`;
+  else if (count === 2)
+    key =
+      lang === 'ar'
+        ? `count.${noun}.two.${grammaticalCase === 'nom' ? 'nom' : 'obl'}`
+        : `count.${noun}.two.nom`;
+  else key = `count.${noun}.${bucket}`;
+  return t(key, lang, { n: digits });
 }
 
 /* One named helper per counted noun: the name says what agrees with the number,
    so a call site reads as the sentence it produces. */
 
-export const dayCount = (n, lang) => countedPhrase('day', n, lang);
-export const surahCount = (n, lang) => countedPhrase('surah', n, lang);
-export const hadithCount = (n, lang) => countedPhrase('hadith', n, lang);
-export const chapterCount = (n, lang) => countedPhrase('chapter', n, lang);
-export const fileCount = (n, lang) => countedPhrase('file', n, lang);
-export const resultCount = (n, lang) => countedPhrase('result', n, lang);
-export const placeCount = (n, lang) => countedPhrase('place', n, lang);
-export const timeCount = (n, lang) => countedPhrase('time', n, lang);
-export const noteCount = (n, lang) => countedPhrase('note', n, lang);
-export const wordCount = (n, lang) => countedPhrase('word', n, lang);
-export const copyCount = (n, lang) => countedPhrase('copy', n, lang);
-export const itemCount = (n, lang) => countedPhrase('item', n, lang);
-export const ayahCount = (n, lang) => countedPhrase('ayah', n, lang);
+export const dayCount = (n, lang, opts) => countedPhrase('day', n, lang, opts);
+export const surahCount = (n, lang, opts) => countedPhrase('surah', n, lang, opts);
+export const hadithCount = (n, lang, opts) => countedPhrase('hadith', n, lang, opts);
+export const chapterCount = (n, lang, opts) => countedPhrase('chapter', n, lang, opts);
+export const fileCount = (n, lang, opts) => countedPhrase('file', n, lang, opts);
+export const resultCount = (n, lang, opts) => countedPhrase('result', n, lang, opts);
+export const placeCount = (n, lang, opts) => countedPhrase('place', n, lang, opts);
+export const timeCount = (n, lang, opts) => countedPhrase('time', n, lang, opts);
+export const noteCount = (n, lang, opts) => countedPhrase('note', n, lang, opts);
+export const wordCount = (n, lang, opts) => countedPhrase('word', n, lang, opts);
+export const copyCount = (n, lang, opts) => countedPhrase('copy', n, lang, opts);
+export const itemCount = (n, lang, opts) => countedPhrase('item', n, lang, opts);
+export const ayahCount = (n, lang, opts) => countedPhrase('ayah', n, lang, opts);
 
 /**
  * (v5.17.301) The name the mushaf banner and the search meta already use. Kept
@@ -87,16 +95,16 @@ export function ayahCountPhrase(n, lang) {
   if (!Number.isFinite(count)) return String(n ?? '');
   return countedPhrase('ayah', count, lang);
 }
-export const accountCount = (n, lang) => countedPhrase('account', n, lang);
-export const sectionCount = (n, lang) => countedPhrase('section', n, lang);
-export const rootCount = (n, lang) => countedPhrase('root', n, lang);
-export const pageCount = (n, lang) => countedPhrase('page', n, lang);
-export const dhikrCount = (n, lang) => countedPhrase('dhikr', n, lang);
-export const minuteCount = (n, lang) => countedPhrase('minute', n, lang);
-export const questionCount = (n, lang) => countedPhrase('question', n, lang);
-export const cycleCount = (n, lang) => countedPhrase('cycle', n, lang);
-export const bannerCount = (n, lang) => countedPhrase('banner', n, lang);
+export const accountCount = (n, lang, opts) => countedPhrase('account', n, lang, opts);
+export const sectionCount = (n, lang, opts) => countedPhrase('section', n, lang, opts);
+export const rootCount = (n, lang, opts) => countedPhrase('root', n, lang, opts);
+export const pageCount = (n, lang, opts) => countedPhrase('page', n, lang, opts);
+export const dhikrCount = (n, lang, opts) => countedPhrase('dhikr', n, lang, opts);
+export const minuteCount = (n, lang, opts) => countedPhrase('minute', n, lang, opts);
+export const questionCount = (n, lang, opts) => countedPhrase('question', n, lang, opts);
+export const cycleCount = (n, lang, opts) => countedPhrase('cycle', n, lang, opts);
+export const bannerCount = (n, lang, opts) => countedPhrase('banner', n, lang, opts);
 // Fasting is counted in DAYS but named with its own adjective, so it is a row of
 // its own rather than the day row: «٣ أيام مسجّلة» is not «٣ أيام».
-export const fastingDayCount = (n, lang) => countedPhrase('fastingDay', n, lang);
-export const fastingYearCount = (n, lang) => countedPhrase('fastingYear', n, lang);
+export const fastingDayCount = (n, lang, opts) => countedPhrase('fastingDay', n, lang, opts);
+export const fastingYearCount = (n, lang, opts) => countedPhrase('fastingYear', n, lang, opts);

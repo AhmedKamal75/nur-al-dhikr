@@ -37,6 +37,104 @@ const AR = {
   banner: ['٠ بانرًا', 'بانر واحد', 'بانران', '٣ بانرات', '١٠ بانرات', '١١ بانرًا', '١٠٠ بانرًا'],
 };
 
+/**
+ * The one and two forms in all three cases. Only these two buckets are
+ * case-sensitive in Arabic: 3-10 is the genitive plural whatever precedes it and
+ * 11+ the accusative singular, so those are pinned once in AR above.
+ * Order is nominative, accusative, genitive; the dual has one oblique form for
+ * both accusative and genitive.
+ */
+const AR_CASES = {
+  day: {
+    one: ['يوم واحد', 'يومًا واحدًا', 'يومٍ واحدٍ'],
+    two: ['يومان', 'يومين'],
+  },
+  surah: {
+    one: ['سورة واحدة', 'سورةً واحدةً', 'سورةٍ واحدةٍ'],
+    two: ['سورتان', 'سورتين'],
+  },
+  hadith: {
+    one: ['حديث واحد', 'حديثًا واحدًا', 'حديثٍ واحدٍ'],
+    two: ['حديثان', 'حديثين'],
+  },
+  chapter: {
+    one: ['باب واحد', 'بابًا واحدًا', 'بابٍ واحدٍ'],
+    two: ['بابان', 'بابين'],
+  },
+  file: {
+    one: ['ملف واحد', 'ملفًا واحدًا', 'ملفٍ واحدٍ'],
+    two: ['ملفان', 'ملفين'],
+  },
+  result: {
+    one: ['نتيجة واحدة', 'نتيجةً واحدةً', 'نتيجةٍ واحدةٍ'],
+    two: ['نتيجتان', 'نتيجتين'],
+  },
+  place: {
+    one: ['موضع واحد', 'موضعًا واحدًا', 'موضعٍ واحدٍ'],
+    two: ['موضعان', 'موضعين'],
+  },
+  time: {
+    one: ['مرة واحدة', 'مرةً واحدةً', 'مرةٍ واحدةٍ'],
+    two: ['مرتان', 'مرتين'],
+  },
+  note: {
+    one: ['ملاحظة واحدة', 'ملاحظةً واحدةً', 'ملاحظةٍ واحدةٍ'],
+    two: ['ملاحظتان', 'ملاحظتين'],
+  },
+  word: {
+    one: ['كلمة واحدة', 'كلمةً واحدةً', 'كلمةٍ واحدةٍ'],
+    two: ['كلمتان', 'كلمتين'],
+  },
+  copy: {
+    one: ['نسخة واحدة', 'نسخةً واحدةً', 'نسخةٍ واحدةٍ'],
+    two: ['نسختان', 'نسختين'],
+  },
+  item: {
+    one: ['عنصر واحد', 'عنصرًا واحدًا', 'عنصرٍ واحدٍ'],
+    two: ['عنصران', 'عنصرين'],
+  },
+  ayah: {
+    one: ['آية واحدة', 'آيةً واحدةً', 'آيةٍ واحدةٍ'],
+    two: ['آيتان', 'آيتين'],
+  },
+  account: {
+    one: ['حساب واحد', 'حسابًا واحدًا', 'حسابٍ واحدٍ'],
+    two: ['حسابان', 'حسابين'],
+  },
+  section: {
+    one: ['قسم واحد', 'قسمًا واحدًا', 'قسمٍ واحدٍ'],
+    two: ['قسمان', 'قسمين'],
+  },
+  root: {
+    one: ['جذر واحد', 'جذرًا واحدًا', 'جذرٍ واحدٍ'],
+    two: ['جذران', 'جذرين'],
+  },
+  page: {
+    one: ['صفحة واحدة', 'صفحةً واحدةً', 'صفحةٍ واحدةٍ'],
+    two: ['صفحتان', 'صفحتين'],
+  },
+  dhikr: {
+    one: ['ذكر واحد', 'ذكرًا واحدًا', 'ذكرٍ واحدٍ'],
+    two: ['ذكران', 'ذكرين'],
+  },
+  minute: {
+    one: ['دقيقة واحدة', 'دقيقةً واحدةً', 'دقيقةٍ واحدةٍ'],
+    two: ['دقيقتان', 'دقيقتين'],
+  },
+  question: {
+    one: ['سؤال واحد', 'سؤالًا واحدًا', 'سؤالٍ واحدٍ'],
+    two: ['سؤالان', 'سؤالين'],
+  },
+  cycle: {
+    one: ['دور واحد', 'دورًا واحدًا', 'دورٍ واحدٍ'],
+    two: ['دوران', 'دورين'],
+  },
+  banner: {
+    one: ['بانر واحد', 'بانرًا واحدًا', 'بانرٍ واحدٍ'],
+    two: ['بانران', 'بانرين'],
+  },
+};
+
 const EN = {
   day: ['0 days', '1 day', '2 days', '3 days', '10 days', '11 days', '100 days'],
   surah: ['0 surahs', '1 surah', '2 surahs', '3 surahs', '10 surahs', '11 surahs', '100 surahs'],
@@ -96,5 +194,30 @@ describe('the buckets themselves', () => {
   test('a non-number is passed through rather than guessed at', () => {
     assert.equal(countedPhrase('day', undefined, 'ar'), '');
     assert.equal(countedPhrase('day', 'x', 'ar'), 'x');
+  });
+});
+
+describe('one and two in all three cases', () => {
+  for (const [noun, forms] of Object.entries(AR_CASES)) {
+    test(`${noun}: one and two across nominative, accusative and genitive`, () => {
+      const [nom1, acc1, gen1] = forms.one;
+      const [nom2, obl2] = forms.two;
+      assert.equal(countedPhrase(noun, 1, 'ar', { grammaticalCase: 'nom' }), nom1);
+      assert.equal(countedPhrase(noun, 1, 'ar', { grammaticalCase: 'acc' }), acc1);
+      assert.equal(countedPhrase(noun, 1, 'ar', { grammaticalCase: 'gen' }), gen1);
+      assert.equal(countedPhrase(noun, 2, 'ar', { grammaticalCase: 'nom' }), nom2);
+      assert.equal(countedPhrase(noun, 2, 'ar', { grammaticalCase: 'acc' }), obl2);
+      assert.equal(countedPhrase(noun, 2, 'ar', { grammaticalCase: 'gen' }), obl2);
+    });
+  }
+  test('the default is nominative, so a caller that does not care still reads right', () => {
+    assert.equal(countedPhrase('surah', 1, 'ar'), 'سورة واحدة');
+    assert.equal(countedPhrase('surah', 2, 'ar'), 'سورتان');
+  });
+  test('3-10 and 11+ ignore the case, which is the point of the split', () => {
+    for (const c of ['nom', 'acc', 'gen']) {
+      assert.equal(countedPhrase('surah', 3, 'ar', { grammaticalCase: c }), '٣ سور');
+      assert.equal(countedPhrase('surah', 11, 'ar', { grammaticalCase: c }), '١١ سورةً');
+    }
   });
 });
