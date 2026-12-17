@@ -46,6 +46,7 @@ import { ayahStepTarget } from '../../domain/ayahStep.js';
 import * as speech from '../../services/speech.js';
 import {
   clampPage,
+  resolvePage,
   prevPage as mushafPrevPage,
   nextPage as mushafNextPage,
   mushafSpreadActive,
@@ -486,6 +487,17 @@ export const clickHandlers = {
   // (v4.5) Feature parity: from the Mushaf's ayah detail straight into the
   // classic study reader centered on that ayah (deep-link ?ay= machinery
   // re-centers the window and focuses the card).
+  'study-open-in-mushaf': (ds) => {
+    const state = store.getState();
+    if (state.activeView === VIEWS.MUSHAF) return;
+    const surah = Number(ds.surah);
+    const ayah = Number(ds.ayah);
+    const page = resolvePage(state.mushaf?.meta?.ayahPages, surah, ayah);
+    if (page === null) return;
+    closeModal();
+    go(VIEWS.MUSHAF, { page, s: surah, ay: ayah });
+  },
+
   'mushaf-open-in-study': (ds) => {
     closeModal();
     const surah = parseInt(ds.surah, 10);

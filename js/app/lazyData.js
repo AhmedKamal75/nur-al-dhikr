@@ -24,6 +24,7 @@ import {
   TAFSIR_EDITIONS_URL,
   TAFSIR_REMOTE_URL,
   TAFSIR_TEXT_URL,
+  VIEWS,
   TAJWEED_PRACTICE_POOL_URL,
 } from '../core/config.js';
 import { t } from '../core/i18n.js';
@@ -892,6 +893,12 @@ export async function openAyahStudy(surah, ayah, page = null, { focusSelector = 
   const modalGeneration = getModalGeneration();
   const current = () =>
     generation === rt.lazyDataGeneration && modalGeneration === getModalGeneration();
+  const openingState = store.getState();
+  // This optional action must not delay Study Mode or reopen it once visible.
+  const mapRequest =
+    openingState.activeView !== VIEWS.MUSHAF && !openingState.mushaf?.meta
+      ? ensureMushafMeta().catch(() => false)
+      : null;
   // (B9) join the shared meta fetch: never a duplicate request, never a
   // modal on empty Arabic without the load-failed toast behind it.
   await fetchQuranMetaShared({ announce: true });
@@ -956,10 +963,24 @@ export async function openAyahStudy(surah, ayah, page = null, { focusSelector = 
   const arabicText = surahDoc?.ayahs?.find((a) => String(a.number) === String(ayah))?.text || '';
   // (v5.2.18) the study panel loads on demand (static import pulled the
   // whole book view into the boot parse).
-  const { buildMushafAyahDetail } = await import('../views/mushafReader.js');
+  const { buildMushafAyahDetail, buildStudyMushafLink } = await import('../views/ayahStudy.js');
   if (!current()) return;
   openModal(buildMushafAyahDetail(arabicText, surahDoc, surah, ayah, state, page), {
     labelledBy: 'modal-title-mushaf-ayah',
     focusSelector,
+  });
+  if (!mapRequest) return;
+  const openedGeneration = getModalGeneration();
+  const slot = document.querySelector('#modal-root [data-study-mushaf-slot]');
+  void mapRequest.then((loaded) => {
+    if (
+      !loaded ||
+      generation !== rt.lazyDataGeneration ||
+      openedGeneration !== getModalGeneration()
+    )
+      return;
+    if (slot?.isConnected && !slot.querySelector('[data-action="study-open-in-mushaf"]')) {
+      slot.insertAdjacentHTML('beforeend', buildStudyMushafLink(store.getState(), surah, ayah));
+    }
   });
 }

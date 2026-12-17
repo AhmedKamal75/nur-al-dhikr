@@ -112,6 +112,18 @@
   text-align: center;
 }
 
+.mushaf-ayah-detail__open-slot {
+  display: grid;
+  justify-items: start;
+  margin-block-start: var(--space-2);
+}
+.mushaf-ayah-detail__open-link {
+  grid-area: 1 / 1;
+}
+.mushaf-ayah-detail__open-sizer {
+  visibility: hidden;
+}
+
 .btn-stack {
   display: flex;
   flex-direction: column;
