@@ -392,6 +392,10 @@ describe('dict: en/ar parity, no orphan keys', () => {
     // families like prayer.* — the gate still catches fully-dead families
     // (about.forAI*, the ~70 legacy keys pruned in the sweep).
     const DYNAMIC_PREFIXES = [
+      // (v5.17.301) count.<noun>.one|two|few|many|zero — every counted phrase
+      // is built by js/core/i18n/plural.js from the noun and the bucket, so the
+      // whole family is dynamic by construction.
+      'count.',
       'adhkar.remindBody.',
       'ambient.mode',
       'fasting.cat.',

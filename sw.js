@@ -115,6 +115,7 @@ const APP_SHELL = [
   'js/core/i18n.js',
   'js/core/i18n/ar.js',
   'js/core/i18n/en.js',
+  'js/core/i18n/plural.js',
   'js/core/icons.js',
   'js/core/migration.js',
   'js/core/router.js',
