@@ -36,8 +36,15 @@ export const test = base.extend({
         if (key === KEY && typeof value === 'string') {
           try {
             const parsed = JSON.parse(value);
-            parsed.settings = { ...shipped, ...(parsed.settings || {}) };
-            value = JSON.stringify(parsed);
+            // Only this build's own minimal seeds are merged. A payload that
+            // names a schemaVersion or an appVersion is a deliberate historical
+            // or foreign shape, and its exact bytes are usually the subject of
+            // the spec (future-payload-guard, cross-tab-stale), so it is left
+            // byte-identical.
+            if (parsed && parsed.schemaVersion === undefined && parsed.appVersion === undefined) {
+              parsed.settings = { ...shipped, ...(parsed.settings || {}) };
+              value = JSON.stringify(parsed);
+            }
           } catch {
             // A malformed seed is the spec's problem, not this shim's.
           }
