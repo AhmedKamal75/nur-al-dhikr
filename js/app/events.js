@@ -795,9 +795,20 @@ export function bindGlobalEvents() {
     // languages, matching the swipe gesture. Skipped whenever focus sits
     // in a widget that owns its own arrow semantics (roving groups, tab
     // lists, inputs).
+    // (C81) ...but never under an open dialog. The modal's keydown trap owns Tab
+    // and Escape only, so without this an arrow inside the study modal, jump
+    // sheet, page find or drawer fell through to the branch below, turned the
+    // page behind the dialog and pushed a history entry: the reader closed the
+    // dialog onto a different page, and Back walked page history instead of
+    // closing anything. `isModalOpen()` rather than a query for `.modal-overlay`,
+    // because the modal stays "open" through its exit animation and a query for
+    // the overlay misses that leaving ghost. The drawer is matched by the same
+    // class the Tab trap below uses.
+    const dialogOwnsKeys = isModalOpen() || document.body.classList.contains('nav-drawer-open');
     if (
       (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
       store.getState().activeView === VIEWS.MUSHAF &&
+      !dialogOwnsKeys &&
       !(
         e.target instanceof Element &&
         e.target.closest(
