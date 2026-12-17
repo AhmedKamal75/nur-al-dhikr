@@ -108,7 +108,10 @@ test('one GET each for the hadith index and quran meta, even across re-navigatio
 }) => {
   const hits = {};
   page.on('request', (r) => {
-    const u = new URL(r.url()).pathname;
+    // Key by the load, not by the file name: the compressed probe would put a
+    // second request for the same load under a different key, and the count
+    // below would then be measuring the transport.
+    const u = new URL(r.url()).pathname.replace(/\.gz$/, '');
     if (/hadith\/index|quran-meta/.test(u)) hits[u] = (hits[u] || 0) + 1;
   });
   await seed(page, WRITING);

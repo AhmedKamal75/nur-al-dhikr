@@ -82,7 +82,10 @@ for (const language of ['en', 'ar'])
     // rather than the fetch. The network request is the fact, and it is observed
     // from outside the app, so it cannot race. Armed BEFORE the study opens:
     // waitForRequest only sees requests issued after the call.
-    const metaRequest = page.waitForRequest('**/data/quran-meta.json', { timeout: 20000 });
+    // (transport sweep) Match the load, not one file name: the compressed probe
+    // asks for quran-meta.json.gz first when it is on, and a glob for the plain
+    // file would only resolve because the fallback follows the 404.
+    const metaRequest = page.waitForRequest(/\/data\/quran-meta\.json(\.gz)?$/, { timeout: 20000 });
     await page.evaluate(() => {
       window.studyPromise = import('/js/app/lazyData.js').then((m) => m.openAyahStudy(1, 1));
     });

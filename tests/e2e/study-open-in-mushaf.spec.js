@@ -2,7 +2,12 @@ import { test, expect } from './fixtures.js';
 
 const source = '#/quran/2?ay=255';
 const note = 'The throne verse';
-const metaUrl = '**/data/mushaf-meta.json';
+// The matcher admits both transport names on purpose: with the compressed
+// probe on, the first request is mushaf-meta.json.gz, and a route or wait that
+// named only the plain file would intercept nothing and then hang. What the
+// test cares about is the load, not the file name it arrives under.
+const META_REQUEST = /\/data\/mushaf-meta\.json(\.gz)?$/;
+const metaUrl = META_REQUEST;
 const dialogSelector = '.mushaf-ayah-detail';
 
 test.beforeEach(async ({ page }) => {
@@ -35,7 +40,7 @@ test('a cold map fills the reserved slot without moving controls and opens the m
     await gate;
     await route.continue();
   });
-  const mapRequest = page.waitForRequest((request) => request.url().endsWith('/mushaf-meta.json'));
+  const mapRequest = page.waitForRequest((request) => META_REQUEST.test(request.url()));
   const dialog = await openStudy(page);
   await mapRequest;
   const slot = dialog.locator('[data-study-mushaf-slot]');
@@ -82,7 +87,7 @@ test('a failed map leaves the reservation empty and the study controls available
   test.setTimeout(90000);
   await page.route(metaUrl, (route) => route.fulfill({ status: 503, body: 'unavailable' }));
   const failed = page.waitForResponse(
-    (response) => response.url().endsWith('/mushaf-meta.json') && response.status() === 503
+    (response) => META_REQUEST.test(response.url()) && response.status() === 503
   );
   const dialog = await openStudy(page);
   await failed;
