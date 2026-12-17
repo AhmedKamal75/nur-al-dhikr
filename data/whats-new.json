@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.296",
+      "title": "Open any ayah in the Mushaf from Study Mode",
+      "date": "2026-12-17",
+      "en": "From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.",
+      "ar": "من «وضع الدراسة» أصبح زر «افتح في المصحف» ينقلك إلى الآية التي تقرأها في المصحف وهي محدّدة، ويعيدك الرجوع إلى مكانك."
+    },
+    {
       "version": "5.17.295",
       "title": "Arrow keys leave an open dialog alone",
       "date": "2026-12-17",
@@ -28,13 +35,6 @@
       "date": "2026-12-16",
       "en": "The size line on the Offline screen now says how much study text can be downloaded, and how many groups are already on the device.",
       "ar": "أصبح سطر الحجم في «المكتبة دون اتصال» يبيّن مقدار ما يمكن تنزيله من نصوص الدراسة، وعدد مجموعات المحتوى الموجودة بالفعل على هذا الجهاز."
-    },
-    {
-      "version": "5.17.291",
-      "title": "Downloading again after a clear",
-      "date": "2026-12-16",
-      "en": "After you clear your downloads, downloading again works straight away, and a clear still cannot come back.",
-      "ar": "بعد أن تمسح التحميلات، يمكنك التحميل من جديد فورًا، ولا يعود ما مُسح."
     }
   ]
 }

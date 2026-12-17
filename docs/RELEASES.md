@@ -17,6 +17,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.296 - Open any ayah in the Mushaf from Study Mode
+
+- From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.
+  Arabic: من «وضع الدراسة» أصبح زر «افتح في المصحف» ينقلك إلى الآية التي تقرأها في المصحف وهي محدّدة، ويعيدك الرجوع إلى مكانك.
+  Date: 2026-12-17
+
 ## v5.17.295 - Arrow keys leave an open dialog alone
 
 - Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.
