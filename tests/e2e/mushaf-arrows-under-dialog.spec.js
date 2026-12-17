@@ -78,6 +78,13 @@ test('control: with no dialog open the same arrow still turns the page', async (
   test.setTimeout(90000);
   await page.goto('#/mushaf?page=2');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
+  // #main is satisfied by the loading skeleton, which measured 2.4s before the
+  // reader accepted a key on an idle machine and stretches on a loaded runner,
+  // so this gate used to press into a page that was not there yet. Wait for the
+  // content, as the two cases above already do; the assertion is unchanged.
+  await expect(page.locator('[data-action="mushaf-ayah-tap"]').first()).toBeVisible({
+    timeout: 20000,
+  });
   const before = { url: page.url(), length: await page.evaluate(() => history.length) };
   await page.locator('body').click({ position: { x: 5, y: 5 } });
   await page.keyboard.press('ArrowLeft');
