@@ -3,7 +3,7 @@
  * play/copy/share/study actions, hifz row, tafsir tab (extracted from
  * views/mushafReader.js, Blueprint E step 2).
  */
-import { t } from '../core/i18n.js';
+import { isRTL, t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
 import { TRANSLATION_EDITIONS, VIEWS } from '../core/config.js';
@@ -154,8 +154,14 @@ export function buildAyahLinkDialog(lang, url) {
 function stepButtonHTML(state, surahNumber, ayahNumber, dir, lang) {
   const target = ayahStepTarget(state.quran?.meta?.surahs, surahNumber, ayahNumber, dir);
   const label = t(dir === 'prev' ? 'audio.ayahPrev' : 'audio.ayahNext', lang);
+  // (UX-4) the chevron keeps mushaf order in both languages, so an English
+  // screen reader hears the rule once in the name rather than reverse-
+  // engineering the glyph. The title stays short: a tooltip carrying a
+  // sentence is clutter for someone who can see the glyph, and a touch reader
+  // never sees a tooltip at all.
+  const orderName = isRTL(lang) ? label : `${label}. ${t('mushaf.bookOrderNote', lang)}`;
   const glyph = dir === 'prev' ? 'chevronRight' : 'chevronLeft';
-  return `<button type="button" class="btn btn--ghost btn--sm mushaf-ayah-detail__step" data-action="ayah-step" data-dir="${dir}" data-surah="${target ? target.surah : surahNumber}" data-ayah="${target ? target.ayah : ayahNumber}" aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}"${target ? '' : ' disabled'}>${icon(glyph, { size: 18 })}</button>`;
+  return `<button type="button" class="btn btn--ghost btn--sm mushaf-ayah-detail__step" data-action="ayah-step" data-dir="${dir}" data-surah="${target ? target.surah : surahNumber}" data-ayah="${target ? target.ayah : ayahNumber}" aria-label="${escapeHTML(orderName)}" title="${escapeHTML(label)}"${target ? '' : ' disabled'}>${icon(glyph, { size: 18 })}</button>`;
 }
 
 const studyMushafLinkClass = 'btn btn--secondary btn--sm mushaf-ayah-detail__open-link';
