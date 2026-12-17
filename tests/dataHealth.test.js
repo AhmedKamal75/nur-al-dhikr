@@ -40,14 +40,17 @@ test('daysSinceBackup: never/junk -> null; whole days; backwards clock is today'
 });
 
 test('formatBytes: B / KB / MB, junk -> null', () => {
-  assert.equal(formatBytes(0), '0 B');
-  assert.equal(formatBytes(812), '812 B');
-  assert.equal(formatBytes(1024), '1.0 KB');
-  assert.equal(formatBytes(14520), '14.2 KB');
-  assert.equal(formatBytes(3.4 * 1024 * 1024), '3.4 MB');
-  assert.equal(formatBytes(-1), null);
-  assert.equal(formatBytes('x'), null);
-  assert.equal(formatBytes(Infinity), null);
+  assert.equal(formatBytes(0, 'en'), '0 B');
+  assert.equal(formatBytes(812, 'en'), '812 B');
+  assert.equal(formatBytes(1024, 'en'), '1 KB');
+  assert.equal(formatBytes(14520, 'en'), '14.2 KB');
+  assert.equal(formatBytes(3.4 * 1024 * 1024, 'en'), '3.4 MB');
+  assert.equal(formatBytes(-1, 'en'), null);
+  assert.equal(formatBytes('x', 'en'), null);
+  assert.equal(formatBytes(Infinity, 'en'), null);
+  // (v5.17.299) the language is required: a missing one throws rather than
+  // quietly rendering Latin digits into an Arabic screen.
+  assert.throws(() => formatBytes(1024), TypeError);
 });
 
 test('dryRunVerdict: the four honest labels', () => {
@@ -205,7 +208,7 @@ test('Settings panel renders the health lines (EN + AR smoke)', () => {
   const html = renderSettings(base);
   assert.ok(html.includes('data-action="verify-backup"'));
   assert.ok(html.includes('Last backup: 3 day(s) ago'));
-  assert.ok(html.includes('14.0 KB of 1.0 MB'));
+  assert.ok(html.includes('14 KB of 1 MB'), 'whole values carry no decimal');
   assert.ok(html.includes('App version:'));
   assert.ok(!html.includes('undefined'), 'no unformatted fallback leaks');
   const ar = renderSettings({ ...base, settings: { ...base.settings, language: 'ar' } });

@@ -697,28 +697,43 @@ async function cachedHadithBookCount(books) {
   return present;
 }
 
-/** Bytes the browser frees for one cached response; 0 when it cannot say. */
+/**
+ * Bytes the browser frees for one cached response; 0 when it cannot say.
+ *
+ * (v5.17.299) Measured from the STORED BODY, not from content-length. The
+ * Cache API holds the decoded bytes, while a data file served with
+ * `content-encoding: gzip` reports its compressed transfer length in the
+ * header. Reading the header had the app promise 5.2 MB on the tile and free
+ * 1.2 MB on removal for the same book — two numbers for one fact, which is
+ * how a reader learns to distrust every number on the screen. The body is the
+ * same measure the tile and the download control state, so the number that
+ * comes back is the number that went in. The header is a fallback only, for a
+ * response whose body cannot be read.
+ */
 async function cachedBytes(response) {
   if (!response) return 0;
+  try {
+    const blob = await response.clone().blob();
+    if (Number.isFinite(blob?.size) && blob.size > 0) return blob.size;
+  } catch {
+    /* body read failed — fall back to the header */
+  }
   try {
     const length = Number(response.headers?.get?.('content-length'));
     if (Number.isFinite(length) && length > 0) return length;
   } catch {
-    /* header read failed — measure the body instead */
-  }
-  try {
-    const blob = await response.clone().blob();
-    return Number.isFinite(blob?.size) ? blob.size : 0;
-  } catch {
     return 0;
   }
+  return 0;
 }
 
 /**
  * What removing this book would free, measured from the cached responses the
- * download itself wrote — not estimated from the record count, which is what
- * the download button shows because a book's byte size is not known until it
- * has been fetched. Returns 0 when the book is unknown or its entry is gone.
+ * download itself wrote. (v5.17.299) That is the book's file size — the same
+ * number the tile and the download control show — because the cache stores the
+ * decoded bytes. It is never estimated from the record count. Returns 0 when
+ * the book is unknown or its entry is gone, and the dialog then says so rather
+ * than naming a number it does not have.
  */
 export async function hadithBookCachedBytes(bookId) {
   const job = hadithBookJob(store.getState().hadith?.index?.books, bookId);

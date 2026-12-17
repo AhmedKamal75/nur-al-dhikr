@@ -5,6 +5,7 @@
  */
 
 import { closeNavDrawer, openNavDrawer } from '../drawer.js';
+import { applyTheme } from '../../core/theme.js';
 import {
   debounceCollectionSearchNavigate,
   debounceFavoritesSearchNavigate,
@@ -152,6 +153,13 @@ export const clickHandlers = {
   'quick-theme-toggle': () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     store.dispatch(actions.updateSettings({ themeMode: isDark ? 'light' : 'dark' }));
+    // (v5.17.299) Apply it now rather than waiting for the repaint. The chrome
+    // is painted before the library download, and the store's render
+    // subscription is attached after it — so a dispatch alone left this button
+    // visibly dead for the length of the download. applyTheme is the same call
+    // boot makes at startup and the change is purely visual: no half-state, and
+    // the later render confirms it.
+    applyTheme(store.getState().settings);
   },
 
   // (v5.17.20) Flip the interface language from wherever the reader is. The

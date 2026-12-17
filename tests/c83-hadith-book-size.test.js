@@ -39,8 +39,8 @@ const BOOKS = [
   },
 ];
 
-const SIZE = formatBytes(12966431); // "12.4 MB" — the app's one convention
-const BUNDLED_SIZE = formatBytes(75789);
+const SIZE = formatBytes(12966431, 'en'); // "12.4 MB" — the app's one convention
+const BUNDLED_SIZE = formatBytes(75789, 'en');
 
 const state = (over = {}) => ({
   activeParams: {},

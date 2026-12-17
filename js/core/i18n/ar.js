@@ -329,11 +329,12 @@ export const ar = {
   // v5.3.0: offline library (one-tap bulk text downloads)
   'nav.offline': 'المكتبة دون اتصال',
   'offline.lead': 'حمّل كل الكتب مرة واحدة، ثم اقرأ في أي مكان — دون حاجة للاتصال.',
-  'offline.downloadAll': 'تحميل الكل (نحو {mb} م.ب)',
+  'offline.downloadAll': 'تحميل الكل (نحو {size})',
+  'offline.groupAbout': 'نحو {size}',
   'offline.stop': 'إيقاف',
   'offline.downloading': 'جارٍ التحميل…',
   'offline.manageTitle': 'إدارة التخزين دون اتصال',
-  'offline.manageMeta': 'يمكن تنزيل {mb} ميجابايت من نصوص الدراسة.',
+  'offline.manageMeta': 'يمكن تنزيل {size} من نصوص الدراسة.',
   'offline.manageMetaOnDevice': '{done} من {total} من مجموعات المحتوى على هذا الجهاز.',
   'offline.groupsTitle': 'مجموعات المحتوى',
   'offline.group.quran': 'نص القرآن',
@@ -351,16 +352,14 @@ export const ar = {
   'offline.missingOfTotal': '{missing} من أصل {total} ملفًا غير متوفرة على هذا الجهاز',
   'offline.repair': 'إصلاح',
   'offline.downloadGroup': 'تحميل',
-  'offline.storage': 'تخزين الجهاز',
   'offline.storageUnknown': 'تعذّرت معرفة التخزين على هذا الجهاز.',
   // v5.2.75 audio-cache budget line (PERF-02).
-  'offline.audioCache': 'مخبأ الصوت',
   'offline.cacheLimit': 'حد تخزين الصوت',
   'offline.cacheLimitHint':
     'عند الامتلاء تُحذف أقدم التحميلات أولًا. تسجيلات الأذان الخاصة بك لا تُحذف أبدًا.',
   'offline.storageModeTitle': 'وضع التخزين',
   'offline.storageModeBody':
-    'العادي يحفظ ملفات كاملة (فتح سريع، نحو 150 م.ب). المضغوط يحفظ ملفات مضغوطة (نحو 27 م.ب) ويفك ضغطها عند الفتح — أبطأ، وأرحم للتخزين والبيانات. يسري على التحميلات الجديدة؛ التبديل يمسح النصوص المحمّلة.',
+    'العادي يحفظ ملفات كاملة (فتح سريع، نحو {normal}). المضغوط يحفظ ملفات مضغوطة (نحو {compressed}) ويفك ضغطها عند الفتح — أبطأ، وأرحم للتخزين والبيانات. يسري على التحميلات الجديدة؛ التبديل يمسح النصوص المحمّلة.',
   'offline.persistenceNote':
     'قد يعيد بعض المتصفحات استصلاح تخزين المواقع عند ضغط التخزين. يمكنك طلب جعل تخزين نور الذكر مستمرًا عندما يدعم المتصفح ذلك؛ ومع ذلك احتفظ بنسخة احتياطية.',
   'offline.persistenceAction': 'حماية البيانات دون اتصال',
@@ -388,9 +387,9 @@ export const ar = {
   'offline.removeBook': 'إزالة التحميل',
   'offline.removeBookAria': 'إزالة {book} من وضع عدم الاتصال',
   'offline.removeBookConfirm':
-    'إزالة {book} من وضع عدم الاتصال؟ سيُفرَّغ نحو {size}. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز، وإعادة تحميله تكلّف البيانات نفسها.',
+    'إزالة {book} من وضع عدم الاتصال؟ سيُفرَّغ نحو {size}. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز. وإعادة تحميله تحتاج اتصالًا.',
   'offline.removeBookConfirmNoSize':
-    'إزالة {book} من وضع عدم الاتصال؟ سيُحذف نصّه المُحمَّل. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز، وإعادة تحميله تكلّف البيانات نفسها.',
+    'إزالة {book} من وضع عدم الاتصال؟ سيُحذف نصّه المُحمَّل. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز. وإعادة تحميله تحتاج اتصالًا.',
   'offline.removeBookDone': 'أُزيل {book} من وضع عدم الاتصال. أُفرغ نحو {size}.',
   'offline.removeBookDoneNoSize': 'أُزيل {book} من وضع عدم الاتصال.',
   'offline.audioTitle': 'أصوات القرّاء؟',
@@ -1600,7 +1599,9 @@ export const ar = {
   'preset.added': 'تمت الإضافة — يمكنك تغيير وقتها في أي وقت',
   'settings.data': 'إدارة البيانات',
   // v3.26 فحص سلامة البيانات — النسخ الاحتياطية التي لا تُجرّب أُمل لا نسخ
-  'settings.dataStorage': 'التخزين: {used} من {quota} مستخدم على هذا الجهاز',
+  'offline.storageMeter': 'تخزين الجهاز: {used} من أصل {quota}',
+  'offline.audioCacheMeter': 'مخبأ الصوت: {used} من أصل {cap}',
+  'settings.dataStorage': 'التخزين: {used} من أصل {quota} على هذا الجهاز',
   'settings.dataStoragePending': 'التخزين: جارٍ القياس…',
   'settings.dataStorageUnsupported': 'التخزين: هذا المتصفح لا يبلّغ عن المساحة المستخدمة',
   'settings.dataLastBackupNever': 'آخر نسخة احتياطية: أبدًا — النسخ التي لا تُجرّب أُمل لا نسخ',

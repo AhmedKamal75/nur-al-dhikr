@@ -8,10 +8,10 @@ import { rt } from './rt.js';
 import { wirePlayer, startAudioPlay as wireAudioStart } from './audioEngine.js';
 import * as fullSurahPlayer from '../services/player.js';
 import { renderErrorScreen } from './drawer.js';
-import { bindGlobalEvents } from './events.js';
+import { bindClickDelegation, bindGlobalEvents } from './events.js';
 import { warmHadithDaily } from './hadithData.js';
 import { wireInstallPrompt } from './installPrompt.js';
-import { mountShell, render } from './renderer.js';
+import { mountShell, paintChrome, render, setChromeInteractive } from './renderer.js';
 import { onStateChange } from './stateSub.js';
 import { armPrayerTriggers, registerServiceWorker } from './triggers.js';
 import { APP_NAME, VIEWS } from '../core/config.js';
@@ -60,8 +60,15 @@ export async function boot() {
     // before the listener is attached is caught by the baseline comparison
     // (C41); a synthetic StorageEvent a test dispatches into a half-wired app
     // is not, and neither is anything else fired at a page mid-boot. So a spec
-    // waits for a fully wired app rather than for a first-paint element -
-    // #topbar paints from the shell long before loadLibraries() resolves.
+    // waits for a fully wired app rather than for a first-paint element.
+    //
+    // (v5.17.299) This comment used to say "#topbar paints from the shell long
+    // before loadLibraries() resolves". It did not: mountShell() only caches
+    // element references, the topbar in index.html ships empty, and its only
+    // writer was the render() at the end of boot. The claim closed the question
+    // for a long time, so it is corrected here and the paint now happens above,
+    // with the skeleton. The e2e guards are offline-transitions' slow-network
+    // case and tests/e2e/chrome-before-data.spec.js.
     //
     // Do not hoist this line, do not move it after the catch, and re-audit it
     // if boot() gains an early return or a second caller.
@@ -112,10 +119,27 @@ export async function boot() {
     // an unstyled blank page for seconds on a slow first visit. The first
     // real render replaces this skeleton through the patch engine.
     applyTheme(store.getState().settings);
+    // (v5.17.299) Paint the chrome from what boot already knows, before the
+    // library and data load. It needs no response: the language and the route
+    // are hydrated, and the header, the nav and the floating language toggle
+    // are the app's frame rather than its content. Until this release the only
+    // writer of #topbar was the render() near the end of boot, so a reader on a
+    // slow connection saw the skeleton under an empty header for as long as the
+    // connection took. Same function as the real render, so nothing drifts; the
+    // later render still runs and confirms anything that does depend on data.
     // (v4.6.0) the user's tajweed family colors ride the same startup
     // moment as the theme — restored prefs apply before first paint.
     applyTajweedColors(store.getState());
     showBootSkeleton();
+    // (v5.17.299) The chrome above the library download has to be LIVE when it
+    // appears. The click delegation is bound here, before the paint; the rest of
+    // bindGlobalEvents() (keyboard, scroll, fullscreen, install prompt) still
+    // runs at the end of boot, and its own call to this function is a no-op.
+    // Painting first shipped a header that was visible and dead for the whole
+    // download: the browser smoke clicked quick search inside that window and
+    // the palette never opened.
+    bindClickDelegation();
+    paintChrome(store.getState());
 
     // (v4.2) register the SW and wire the pagehide safety net BEFORE the
     // ~2.2MB library download: on a first visit the two biggest network
@@ -285,6 +309,11 @@ export async function boot() {
     // above — a first-visit failure inside that await used to skip it.
 
     store.subscribe(onStateChange);
+    // (v5.17.299) From here a state change repaints, so the chrome painted
+    // above the download can honour its language switch: the next paint (the
+    // real render, below) clears the disabled state that told the reader it was
+    // not ready. Before this line the switch is painted disabled on purpose.
+    setChromeInteractive(true);
     // FIX (review v3.1 A4): persistence failures (e.g. storage quota
     // exceeded) were silent — the app looked like it was saving while every
     // write was lost. One honest toast, once per broken session.

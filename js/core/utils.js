@@ -186,20 +186,65 @@ export const MAX_COMPLETED_CYCLES = 999999;
 export const MAX_TOTAL_RECITATIONS = 1e9;
 
 /**
- * Human-readable byte size — the ONE formatter for both display contexts
- * (v4.1 dedup; the app previously shipped two private copies with
- * divergent semantics). Options pick the context:
- *  - kbPrec: fractional digits for the KB tier (0 for download sizes,
- *    1 for the storage-estimate line). MB is always 1.
+ * Human-readable byte size — the ONE formatter for the whole app (v4.1 dedup;
+ * it previously shipped as two private copies with divergent semantics).
+ *
+ * (v5.17.299) The language is a REQUIRED argument. Until now this had no
+ * language, so every call site rendered Latin digits and a Latin unit — even in
+ * the Arabic interface, where "12.4 MB" becomes "MB 12.4" the moment a space
+ * sits between digits and a left-to-right unit in a right-to-left paragraph.
+ * The fix is not a wrapper and not a bidi control character: it is Arabic-Indic
+ * digits and Arabic unit words, so the value is one right-to-left run and cannot
+ * reorder, and it still reads correctly when copied, spoken or pasted.
+ *
+ * Conventions (creativity, v5.17.299):
+ *  - Arabic-Indic digits ٠١٢٣٤٥٦٧٨٩, decimal separator U+066B «٫», so 12.4 is ١٢٫٤.
+ *  - Unit words spelled out and invariant at every value — no dual, no plural,
+ *    because these are foreign units that Arabic software treats as
+ *    indeclinable. That removes the 3-10 problem instead of solving it thrice.
+ *  - Zero takes a unit word too, so «بايت» joins the others.
+ *  - «نحو» (about) is never added here: it belongs to estimates, and it lives in
+ *    the sentence that makes the estimate, not in the number.
+ *  - Mixed units are correct and are never normalised: «١٠٠ ميجابايت من أصل
+ *    ٤٥٫٦ غيغابايت» is precise, while forcing one unit would round the small
+ *    figure away or print a long decimal.
+ *
+ * Options:
+ *  - kbPrec: fractional digits for the KB tier (0 for download sizes, 1 for the
+ *    storage-estimate line). MB and GB are always 1.
  *  - nullish: return null for non-finite input (the data-health panel's
- *    "unknown" contract) instead of '0 B'.
+ *    "unknown" contract) instead of a zero size.
  */
-export function formatBytes(n, { kbPrec = 0, nullish = false } = {}) {
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const SIZE_UNITS = {
+  en: { b: 'B', kb: 'KB', mb: 'MB', gb: 'GB' },
+  ar: { b: 'بايت', kb: 'كيلوبايت', mb: 'ميجابايت', gb: 'غيغابايت' },
+};
+
+/** Latin digits and a dot to Arabic-Indic digits and the Arabic decimal mark. */
+export function toArabicDigits(text) {
+  return String(text)
+    .replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)])
+    .replace(/\./g, '\u066B');
+}
+
+export function formatBytes(n, lang, { kbPrec = 0, nullish = false } = {}) {
+  if (lang !== 'en' && lang !== 'ar') {
+    throw new TypeError(`formatBytes needs a language (en or ar), got ${String(lang)}`);
+  }
+  const units = SIZE_UNITS[lang];
+  const num = (text) => (lang === 'ar' ? toArabicDigits(text) : text);
   const v = typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null;
-  if (v == null) return nullish ? null : '0 B';
-  if (v < 1024) return `${Math.round(v)} B`;
-  if (v < 1024 * 1024) return `${(v / 1024).toFixed(kbPrec)} KB`;
-  return `${(v / (1024 * 1024)).toFixed(1)} MB`;
+  if (v == null) return nullish ? null : `${num('0')} ${units.b}`;
+  if (v < 1024) return `${num(String(Math.round(v)))} ${units.b}`;
+  // (v5.17.299) One decimal, dropped when it is a zero. «نحو ١٧٨٫٠ ميجابايت»
+  // states an approximation to a tenth of a megabyte, which is a precision the
+  // app does not have; «نحو ١٧٨ ميجابايت» is the same estimate without the
+  // claim. A value that really has a decimal keeps it.
+  const dec = (text) => text.replace(/\.0+$/, '');
+  if (v < 1024 * 1024) return `${num(dec((v / 1024).toFixed(kbPrec)))} ${units.kb}`;
+  if (v < 1024 * 1024 * 1024) return `${num(dec((v / (1024 * 1024)).toFixed(1)))} ${units.mb}`;
+  return `${num(dec((v / (1024 * 1024 * 1024)).toFixed(1)))} ${units.gb}`;
 }
 
 /**

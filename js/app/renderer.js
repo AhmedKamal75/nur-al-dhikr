@@ -1059,6 +1059,58 @@ function scrollToSettingsSection(sectionId) {
 /* Render                                                              */
 /* ------------------------------------------------------------------ */
 
+/**
+ * (v5.17.299) The chrome — topbar, bottom nav, the floating language toggle.
+ *
+ * ONE definition, called from two places: render(), and boot's first paint
+ * beside the skeleton. The chrome needs nothing from the network — the language
+ * and the route are both known once settings hydrate — so it must not wait for
+ * a data response. It did: until this release the only writer of #topbar was
+ * render(), which boot calls once after the library and data load, so on a slow
+ * connection the header stayed empty for as long as the connection took while
+ * the skeleton sat underneath it. The extraction is what makes the early paint
+ * and the real render the same code rather than two copies that drift.
+ */
+/**
+ * (v5.17.299) Whether the painted chrome can honour its own controls yet.
+ *
+ * The chrome is painted before the library download. The quick-search button
+ * and the nav work from that moment (the click delegation is bound first, and a
+ * nav tap is an anchor the router resolves when it initialises), but the
+ * language switch changes lang and dir together and can only be honoured by a
+ * repaint — and the repaint subscription is attached after the download. So
+ * until boot says otherwise the switch is painted DISABLED: a dimmed button
+ * says "not yet", a button that swallows the tap says the app is broken.
+ */
+let chromeInteractive = false;
+
+export function setChromeInteractive(value) {
+  chromeInteractive = value;
+}
+
+export function paintChrome(state) {
+  if (!mainEl) mountShell();
+  patchHTML(topbarEl, renderTopBar(state, { backDepth: rt.navBackStack?.length || 0 }));
+  patchHTML(navEl, renderNav(state));
+  // (v5.17.44) The language switch for chrome-hiding surfaces. It is rendered
+  // unconditionally and CSS decides whether it shows, so adding a fourth
+  // immersive mode later needs a class in ONE list and nothing else.
+  patchHTML(
+    immersiveChromeEl,
+    languageToggleHTML(state.settings.language, 'topbar__lang--floating')
+  );
+  // The one control the painted chrome cannot honour on its own: see
+  // chromeInteractive above. The real render at the end of boot repaints it
+  // enabled, and that repaint is the same paintChrome call as this one.
+  for (const el of [topbarEl, immersiveChromeEl]) {
+    for (const btn of el?.querySelectorAll('[data-action="quick-language-toggle"]') || []) {
+      btn.disabled = !chromeInteractive;
+      if (chromeInteractive) btn.removeAttribute('aria-disabled');
+      else btn.setAttribute('aria-disabled', 'true');
+    }
+  }
+}
+
 export function render(state) {
   if (!mainEl) mountShell();
   // (PERF-02-ARCH) the route-lazy book stylesheet goes in before the
@@ -1098,15 +1150,7 @@ export function render(state) {
     consumePopNavigation();
   }
 
-  patchHTML(topbarEl, renderTopBar(state, { backDepth: rt.navBackStack?.length || 0 }));
-  patchHTML(navEl, renderNav(state));
-  // (v5.17.44) The language switch for chrome-hiding surfaces. It is rendered
-  // unconditionally and CSS decides whether it shows, so adding a fourth
-  // immersive mode later needs a class in ONE list and nothing else.
-  patchHTML(
-    immersiveChromeEl,
-    languageToggleHTML(state.settings.language, 'topbar__lang--floating')
-  );
+  paintChrome(state);
 
   // (v5.12.0 hostile review H1) the static shell's skip link shipped
   // hardcoded English — localize it on every render so AR keyboard and

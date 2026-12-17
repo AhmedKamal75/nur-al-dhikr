@@ -1,3 +1,7 @@
+# v5.17.299 - Sizes in Arabic now read in Arabic digits
+
+- In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.
+
 # v5.17.298 - Hadith book sizes shown before download
 
 - Hadith books now show how large each one is before you download it, so you can decide before it starts.

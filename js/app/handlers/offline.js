@@ -35,7 +35,7 @@ import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../serv
  * says the downloaded text goes and never names a size.
  */
 export function removeBookConfirmMessage(bytes, lang, bookName) {
-  const size = bytes > 0 ? formatBytes(bytes) : null;
+  const size = bytes > 0 ? formatBytes(bytes, lang) : null;
   return t(size ? 'offline.removeBookConfirm' : 'offline.removeBookConfirmNoSize', lang, {
     book: bookName,
     size,
@@ -234,7 +234,7 @@ export const clickHandlers = {
     if (!res.removed) return;
     // (C59) the badge drops back to on-demand without leaving the page.
     void refreshHadithOfflineProbe();
-    const size = res.bytes > 0 ? formatBytes(res.bytes) : null;
+    const size = res.bytes > 0 ? formatBytes(res.bytes, lang) : null;
     showToast(
       t(size ? 'offline.removeBookDone' : 'offline.removeBookDoneNoSize', lang, {
         book: name,

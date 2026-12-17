@@ -874,8 +874,8 @@ function storageLine(state, lang) {
   const s = state.dataHealth?.storage;
   if (!s) return t('settings.dataStoragePending', lang);
   if (s.unsupported) return t('settings.dataStorageUnsupported', lang);
-  const used = formatBytes(s.usage) ?? '—';
-  const quota = formatBytes(s.quota);
+  const used = formatBytes(s.usage, lang) ?? '—';
+  const quota = formatBytes(s.quota, lang);
   return t('settings.dataStorage', lang, {
     used,
     quota: quota ?? '?',

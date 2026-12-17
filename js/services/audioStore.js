@@ -259,9 +259,9 @@ export async function downloadSurah(moshafId, surahNumber, url) {
 /** Human-readable byte size. */
 // (v4.1) display format for download sizes (whole KB) — delegates to the
 // shared formatter; see core/utils.js#formatBytes for the other variant.
-export function formatBytes(bytes) {
+export function formatBytes(bytes, lang) {
   const n = typeof bytes === 'number' && Number.isFinite(bytes) ? bytes : 0;
-  return canonicalFormatBytes(n);
+  return canonicalFormatBytes(n, lang);
 }
 
 /**

@@ -198,7 +198,7 @@ export function renderAudio(state) {
         </button>
         ${
           dl
-            ? `<span class="dl-cell__bytes">${formatBytes(dl.bytes)}</span>
+            ? `<span class="dl-cell__bytes">${formatBytes(dl.bytes, lang)}</span>
         <button type="button" class="dl-cell__delete" data-action="audio-delete-surah" data-moshaf="${escapeHTML(selected.id)}" data-surah="${n}" aria-label="${escapeHTML(`${surahName(state, n)} — ${t('audio.deleteFile', lang)}`)}" title="${escapeHTML(t('audio.deleteFile', lang))}">${icon('trash', { size: 11 })}</button>`
             : ''
         }
@@ -230,7 +230,7 @@ export function renderAudio(state) {
     <section class="panel panel--dl">
       <div class="panel__header">
         <h2>${escapeHTML(lang === 'ar' && selected.nameAr ? selected.nameAr : selected.nameEn)}${selRewaya ? ` — ${escapeHTML(selRewaya)}` : ''}${selTrans ? ` <span class="chip chip--muted">${escapeHTML(selTrans)}</span>` : ''}</h2>
-        <span class="chip__count">${doneCount} / 114 · ${formatBytes(totalBytes)}</span>
+        <span class="chip__count">${doneCount} / 114 · ${formatBytes(totalBytes, lang)}</span>
       </div>
       ${resumeBannerHTML(state, selected, lang)}
       <div class="dl-actions">

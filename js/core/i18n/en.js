@@ -357,13 +357,14 @@ export const en = {
   // v5.3.0: offline library (one-tap bulk text downloads)
   'nav.offline': 'Offline library',
   'offline.lead': 'Download every on-demand book once, then read anywhere — no connection needed.',
-  'offline.downloadAll': 'Download everything (~{mb} MB)',
+  'offline.downloadAll': 'Download everything (~{size})',
+  'offline.groupAbout': '~{size}',
   'offline.stop': 'Stop',
   'offline.downloading': 'Downloading…',
   'offline.manageTitle': 'Manage offline storage',
   // (CR-105) The number is the catalog's size, which is what can be downloaded.
   // It used to be labelled as content on the device, which it never was.
-  'offline.manageMeta': '{mb} MB of study text can be downloaded.',
+  'offline.manageMeta': '{size} of study text can be downloaded.',
   'offline.manageMetaOnDevice': '{done} of {total} groups are on this device.',
   'offline.groupsTitle': 'Content groups',
   'offline.group.quran': "Qur'an text",
@@ -380,16 +381,14 @@ export const en = {
   'offline.missingOfTotal': '{missing} of {total} files missing on this device',
   'offline.repair': 'Repair',
   'offline.downloadGroup': 'Download',
-  'offline.storage': 'Device storage',
   'offline.storageUnknown': 'Storage info unavailable on this device.',
   // v5.2.75 audio-cache budget line (PERF-02).
-  'offline.audioCache': 'Audio cache',
   'offline.cacheLimit': 'Audio storage limit',
   'offline.cacheLimitHint':
     'Oldest downloads are removed first when full. Your own adhan recordings are never removed.',
   'offline.storageModeTitle': 'Storage mode',
   'offline.storageModeBody':
-    'Standard keeps full-size files (fast to open, ~150 MB). Compressed stores zipped files (~27 MB) and unzips on open — slower, kinder to storage and data. Applies to new downloads; switching clears downloaded text.',
+    'Standard keeps full-size files (fast to open, about {normal}). Compressed stores zipped files (about {compressed}) and unzips on open — slower, kinder to storage and data. Applies to new downloads; switching clears downloaded text.',
   'offline.persistenceNote':
     'Some browsers can reclaim website storage under storage pressure. You can ask this browser to treat Nūr al-Dhikr storage as persistent when supported; keep a backup anyway.',
   'offline.persistenceAction': 'Protect offline data',
@@ -422,9 +421,9 @@ export const en = {
   'offline.removeBook': 'Remove download',
   'offline.removeBookAria': 'Remove {book} from offline',
   'offline.removeBookConfirm':
-    'Remove {book} from offline? This frees about {size}. Your notes, bookmarks and your place in {book} stay on this device, and downloading it again costs the same data.',
+    'Remove {book} from offline? About {size} will be freed. Your notes, bookmarks and reading position in {book} stay on this device. Re-downloading it needs a connection.',
   'offline.removeBookConfirmNoSize':
-    'Remove {book} from offline? Its downloaded text goes. Your notes, bookmarks and your place in {book} stay on this device, and downloading it again costs the same data.',
+    'Remove {book} from offline? Its downloaded text goes. Your notes, bookmarks and reading position in {book} stay on this device. Re-downloading it needs a connection.',
   'offline.removeBookDone': '{book} removed from offline. About {size} freed.',
   'offline.removeBookDoneNoSize': '{book} removed from offline.',
   'offline.audioTitle': 'Reciter voices?',
@@ -1689,7 +1688,9 @@ export const en = {
   'preset.added': 'Added — you can change its time anytime',
   'settings.data': 'Data Management',
   // v3.26 data health check — "backups people never test are hopes, not backups"
-  'settings.dataStorage': 'Storage: {used} of {quota} used on this device',
+  'offline.storageMeter': 'Device storage: {used} of {quota}',
+  'offline.audioCacheMeter': 'Audio cache: {used} of {cap}',
+  'settings.dataStorage': 'Storage: {used} of {quota} on this device',
   'settings.dataStoragePending': 'Storage: measuring…',
   'settings.dataStorageUnsupported': 'Storage: this browser does not report usage',
   'settings.dataLastBackupNever':

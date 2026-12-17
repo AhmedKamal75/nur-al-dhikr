@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.299",
+      "title": "Sizes in Arabic now read in Arabic digits",
+      "date": "2026-12-17",
+      "en": "In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.",
+      "ar": "في الواجهة العربية أصبحت الأحجام تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩ وبوحدات عربية، ويعرض الكتاب الحجم نفسه عند تنزيله وعند تحرير مساحته."
+    },
+    {
       "version": "5.17.298",
       "title": "Hadith book sizes shown before download",
       "date": "2026-12-17",
@@ -28,13 +35,6 @@
       "date": "2026-12-17",
       "en": "Pressing an arrow key while a dialog is open no longer turns the page behind it, so the verse you were studying stays put.",
       "ar": "لم يعد الضغط على أحد مفاتيح الأسهم أثناء فتح نافذة يقلب صفحة المصحف خلفها، فتبقى الآية التي كنت تدرسها في مكانها."
-    },
-    {
-      "version": "5.17.294",
-      "title": "The study view steps one ayah at a time",
-      "date": "2026-12-16",
-      "en": "The previous and next buttons in the study view now move one ayah each time, instead of skipping one.",
-      "ar": "أصبح زرّا «الآية السابقة» و«الآية التالية» في «وضع الدراسة» ينقلانك آية واحدة في كل ضغطة، بدلًا من تخطّي آية."
     }
   ]
 }
