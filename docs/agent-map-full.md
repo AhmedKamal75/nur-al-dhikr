@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 386
+- js modules: 285 — data files: 30 — tests: 387
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8737,6 +8737,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/dailyAyah.test.js` — B-4: the restored verse-of-the-day theme bias. Keyword matching is substring on plain text (no network, no curated lists that could drift); hostile shapes degrade, never throw. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/dailyAyah.js`, `../js/views/home.js`, `../js/views/settings.js`)
 - `tests/dataHealth.test.js` — v3.26.0, the Settings data health check. "Backups people never test are hopes, not backups." The dry run's whole contract: the exact bytes an export would produce go through the SAME (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/services/dataHealth.js`, `../js/views/settings.js`)
 - `tests/day-entry-restore.test.js` — B165 A statistics day entry (statistics.dailyHistory['YYYY-MM-DD']) has three writers, not one: (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/core/utils.js`)
+- `tests/decimal-mark-render.test.js` — (v5.17.303) no Arabic render mixes an ASCII separator into Arabic-Indic digits. digits() is toEasternArabicNumerals: it converts 0-9 and nothing else. A (pins: `../js/core/i18n/ar.js`, `../js/views/khatma.js`)
 - `tests/declination.test.js` — v3.26.0, the World Magnetic Model in the app. The gold standard: NOAA/NCEI publishes official WMM2025 test values (scripts/WMM2025COF/WMM2025_TestValues.txt). A qibla needle correction (pins: `../js/core/i18n.js`, `../js/domain/wmm.js`, `../js/views/qibla.js`)
 - `tests/desktop-blowout.test.js` — a grid track may not exceed its container. The desktop contract this pins is now intentionally simple: Home is one editorial column. Historical desktop.css grid rules caused the real browser (pins: —)
 - `tests/deslopify-regressions.test.js` — (no header comment) (pins: —)
