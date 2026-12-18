@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 389
+- js modules: 285 — data files: 30 — tests: 390
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2712,7 +2712,7 @@ job: The Ahadeeth screens — one module, two faces: • no params.id → the bo
 
 job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Home can render its "Hadith of the day" card without statically importing the whole
 
-- exports: `hadithCardHTML` (function), `dailyHadithCardHTML` (function)
+- exports: `sectionLabel` (function), `hadithCardHTML` (function), `dailyHadithCardHTML` (function)
 - emits: `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-hide-item`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-open`, `hadith-share`, `hadith-speak`, `navigate`
 - handles: —
 - i18n: `common.copy`, `content.hideItem`, `hadith.cardListen`, `hadith.cardShare`, `hadith.chapter`, `hadith.collection`, `hadith.dailyShuffle`, `hadith.dailyTitle`, `hadith.details`, `hadith.gradeLabel`, `hadith.narrator`, `hadith.note`, `hadith.openBook`, `hadith.reference`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.memorizedBadge`, `hifz.recalled` (+2 more)
@@ -5088,6 +5088,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `searchSurahs`: `js/domain/search.js`, `js/views/palette.js`
 - `searchTafsir`: `js/domain/tafsirSearch.js`
 - `sectionCount`: `js/core/i18n/plural.js`
+- `sectionLabel`: `js/views/hadithCard.js`
 - `sectionNameFor`: `js/domain/localeContent.js`
 - `seek`: `js/services/player.js`
 - `seekBy`: `js/services/player.js`
@@ -7992,6 +7993,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `seconds`: `js/app/readingTimer.js`, `js/domain/sleepTimer.js`, `js/domain/spokenTime.js`
 - `section`: `js/core/config/nav.js`, `js/core/config/sanitize.js`, `js/ui/shell.js`, `js/views/library.js`
 - `sectioncount`: `js/core/i18n/plural.js`
+- `sectionlabel`: `js/views/hadithCard.js`
 - `sectionnamefor`: `js/domain/localeContent.js`
 - `sections`: `js/ui/shell.js`, `js/views/category.js`, `js/views/settings.js`
 - `seed`: `js/services/surahPlayback.js`, `js/views/garden.js`
@@ -8776,11 +8778,12 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/grammarDrill.test.js` — grammar flashcards: pure deck building (deterministic shuffle, candidate filtering, caps) + the ephemeral session reducer walk. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/grammarDrill.js`)
 - `tests/growth-delights.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/sessionFlags.js`, `../js/views/checklist.js`)
 - `tests/hadith-book-offline.test.js` — C38 (v5.17.221): download ONE hadith book offline through the existing runOfflineBatch runner. Drives the REAL click handler, the real global store and real renderers; (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/sanitize.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/views/hadith.js`)
+- `tests/hadith-chapter-names-ar.test.js` — (v5.17.309) the six books' chapter names carry their Arabic. The 336 names come from open-hadith-data v1.1.0 (books[].name_ar, the text (pins: `../js/core/utils.js`, `../js/domain/hadithSearch.js`, `../js/services/hadith.js`, `../js/views/ayahStudy.js`, `../js/views/hadith.js`, `../js/views/hadithCard.js`)
 - `tests/hadith-index-sizes.test.js` — (v5.17.298, C83) the hadith index must state each book's real download cost, and the app must actually receive it. Two failure modes are covered here, both silent in the app: (pins: `../js/services/hadith.js`)
 - `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
 - `tests/hadith-p1.test.js` — (no header comment) (pins: `../js/views/hadithCard.js`)
 - `tests/hadith-review-card.test.js` — (v5.17.215, C32) the Home due list for memorized hadith. The contract, in one place: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`, `../js/views/home.js`)
-- `tests/hadith-section-arabic-names.test.js` — (v5.17.304) the shortcut that gives two books their Arabic section names, pinned so it cannot spread. The Forty Hadith books have exactly one section, that section's English name (pins: —)
+- `tests/hadith-section-arabic-names.test.js` — (v5.17.304) the shortcut that gives two books their Arabic section names, pinned so it cannot spread. (v5.17.309) The six chaptered books now carry Arabic names of their own, (pins: —)
 - `tests/hadith.test.js` — (no header comment) (pins: `../js/services/hadith.js`, `./helpers/seedMode.mjs`)
 - `tests/hadithBookmarks.test.js` — hadith bookmarks (v5.2.0): the reducer toggle contract + the restore sanitizer boundary for "<bookId>:<n>" keys. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/hadithDeepLink.test.js` — honest not-found states for hadith deep links (audit rank 8, completed v5.2.69): 1. an unknown book id says so (v5.2.32, pinned against regression); (pins: `../js/core/state/initial.js`, `../js/views/hadith.js`)

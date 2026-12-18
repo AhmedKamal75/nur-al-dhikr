@@ -10,7 +10,7 @@ import { TRANSLATION_EDITIONS, VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { searchHadith, hadithIndexStats, studyHadithQuery } from '../domain/hadithSearch.js';
-import { hadithCardHTML } from './hadithCard.js';
+import { hadithCardHTML, sectionLabel } from './hadithCard.js';
 import { ayahAudioUrl, resolvePage } from '../services/mushaf.js';
 import { buildAyahStudyExtras, renderAyahWords } from './tafsirPanel.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
@@ -88,7 +88,7 @@ export function buildStudyHadithSection(state, surahNumber, ayahNumber, arabicTe
       const doc = docs[hit.bookId];
       const h = doc?.hadiths?.find((x) => x && Number(x.n) === Number(hit.n));
       if (!h) return '';
-      const sectionName = doc.sections?.find((s) => s.id === h.b)?.name || '';
+      const sectionName = sectionLabel(doc.sections?.find((s) => s.id === h.b)?.name, lang);
       return hadithCardHTML(h, {
         lang,
         sectionName,

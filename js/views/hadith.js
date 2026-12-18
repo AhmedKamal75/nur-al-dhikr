@@ -24,7 +24,7 @@ import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
 import { VIEWS } from '../core/config.js';
-import { hadithCardHTML } from './hadithCard.js';
+import { hadithCardHTML, sectionLabel } from './hadithCard.js';
 import { HADITH_PAGE_SIZE, filterHadiths, clampPage, pageCount } from '../services/hadith.js';
 import { hadithIndexStats, searchHadith } from '../domain/hadithSearch.js';
 import { contentPrefsOf } from '../services/contentPrefs.js';
@@ -196,7 +196,7 @@ function renderGridSearch(state, lang, q) {
       const h = doc?.hadiths?.find((x) => x && Number(x.n) === Number(hit.n));
       if (!h) return '';
       const meta = books.find((b) => b.id === hit.bookId);
-      const sectionName = doc.sections?.find((s) => s.id === h.b)?.name || '';
+      const sectionName = sectionLabel(doc.sections?.find((s) => s.id === h.b)?.name, lang);
       return `
       <div class="hadith-hit">
         <p class="hadith-hit__meta">
@@ -418,7 +418,7 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
     active === 'bookmarked'
       ? `${t('hadith.bookmarked', lang)}${bookmarkCount ? ` · ${digits(bookmarkCount, lang)}` : ''}`
       : activeSection
-        ? `${escapeHTML(sectionLabel(activeSection, lang))} · ${digits(activeSection.count, lang)}`
+        ? `${escapeHTML(sectionLabel(activeSection.name, lang))} · ${digits(activeSection.count, lang)}`
         : t('hadith.allChapters', lang);
   const buttons = [
     `<button type="button" class="hadith-contents__row${active === 'all' ? ' is-active' : ''}" data-action="hadith-section" data-id="all" aria-pressed="${active === 'all'}">
@@ -430,7 +430,7 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
     ...doc.sections.map(
       (s) => `
       <button type="button" class="hadith-contents__row${active === s.id ? ' is-active' : ''}" data-action="hadith-section" data-id="${escapeHTML(s.id)}" aria-pressed="${active === s.id}">
-        <span>${escapeHTML(sectionLabel(s, lang))}</span><span class="hadith-contents__count">${digits(s.count, lang)}</span>
+        <span>${escapeHTML(sectionLabel(s.name, lang))}</span><span class="hadith-contents__count">${digits(s.count, lang)}</span>
       </button>`
     ),
   ];
@@ -574,7 +574,7 @@ function renderBookReader(state, lang) {
   const pages = pageCount(filtered);
   const from = filtered.length ? (page - 1) * HADITH_PAGE_SIZE + 1 : 0;
   const to = Math.min(page * HADITH_PAGE_SIZE, filtered.length);
-  const sectionNames = new Map(doc.sections.map((s) => [s.id, sectionLabel(s, lang)]));
+  const sectionNames = new Map(doc.sections.map((s) => [s.id, sectionLabel(s.name, lang)]));
 
   const recoveryQuery = String(view.recoveryQuery || '');
   const recoveryTerms = normalizeSearch(recoveryQuery).split(' ').filter(Boolean);
@@ -678,13 +678,6 @@ function renderBookReader(state, lang) {
 /* ------------------------------------------------------------------ */
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
-
-/** (v5.17.304) A section name is a plain string in the six books whose
- *  sections are real chapters, and {en, ar} in the two Forty Hadith books,
- *  whose single section is the book itself and inherits the book's Arabic
- *  name. One reader, so a site can never be half-localized. */
-const sectionLabel = (s, lang) =>
-  typeof s?.name === 'string' ? s.name : pickLocale(s?.name, lang);
 
 export function renderHadith(state) {
   const lang = state.settings.language;
