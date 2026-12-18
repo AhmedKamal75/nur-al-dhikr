@@ -466,7 +466,7 @@ export function renderStatistics(state) {
             <span class="stat-card__label">${t('stats.longestStreak', lang)}</span>
           </div>
           <div class="stat-card">
-            <span class="stat-card__value">${totalInLastDays(stats, 30)}</span>
+            <span class="stat-card__value">${digits(totalInLastDays(stats, 30), lang)}</span>
             <span class="stat-card__label">${t('stats.last30Days', lang)}</span>
           </div>
           <div class="stat-card">
