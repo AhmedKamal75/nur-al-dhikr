@@ -117,6 +117,12 @@ test('Study Mode opened over the Mushaf offers no link or reserved slot', async 
   await expect(dialog.getByRole('link', { name: 'Open in Mushaf' })).toHaveCount(0);
 });
 
+/** (v5.17.303) Windows that survive a loaded runner. The 4-viewport leg runs
+ *  four browsers at once, and this spec failed on two different runners at two
+ *  different points in the same popup handshake. */
+const POPUP_WINDOW = 30000;
+const NO_POPUP_WINDOW = 1500;
+
 test('a modified click on the link is left to the browser, and a plain click still goes', async ({
   page,
   context,
@@ -126,15 +132,30 @@ test('a modified click on the link is left to the browser, and a plain click sti
   const link = dialog.getByRole('link', { name: 'Open in Mushaf' });
   await expect(link).toBeVisible();
   const before = page.url();
-  const popupPromise = context.waitForEvent('page', { timeout: 10000 }).catch(() => null);
+  // (v5.17.303) Wait on the destination, not on the popup's existence.
+  // Both reds on this spec came from reading too early: one run got no popup
+  // inside 10s, the other got a popup still sitting on about:blank, so its URL
+  // did not contain the hash yet. Neither says anything about the app.
+  const popupPromise = context.waitForEvent('page', { timeout: POPUP_WINDOW });
   await link.click({ modifiers: ['Control'] });
   const popup = await popupPromise;
   expect(page.url(), 'the reader stays where they were').toBe(before);
   await expect(dialog, 'the dialog is still open').toBeVisible();
-  expect(popup, 'the browser opened the destination itself').not.toBeNull();
-  expect(popup.url()).toContain('#/mushaf?page=42&s=2&ay=255');
+  await popup.waitForURL(/#\/mushaf\?page=42&s=2&ay=255/, { timeout: POPUP_WINDOW }).catch(() => {
+    throw new Error(`the popup never reached the mushaf destination; it is at ${popup.url()}`);
+  });
   await popup.close();
+  // The plain click stays in the app: no window opens, and the check is a
+  // bounded window rather than an immediate absence.
+  let extraPages = 0;
+  const countPage = () => {
+    extraPages += 1;
+  };
+  context.on('page', countPage);
   await link.click();
   await expect(dialog).toBeHidden();
   await expect(page).toHaveURL(/#\/mushaf\?page=42&s=2&ay=255$/);
+  await page.waitForTimeout(NO_POPUP_WINDOW);
+  context.off('page', countPage);
+  expect(extraPages, 'the plain click opened no window').toBe(0);
 });

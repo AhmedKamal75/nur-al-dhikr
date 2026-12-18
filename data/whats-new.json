@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.303",
+      "title": "Hadith contents and Kids in Arabic digits",
+      "date": "2026-12-18",
+      "en": "The hadith contents list and the Kids screen now write their counts in Arabic digits.",
+      "ar": "أعداد فهرس الحديث وشاشة قرآن الأطفال تُكتب الآن بالأرقام ٠١٢٣٤٥٦٧٨٩."
+    },
+    {
       "version": "5.17.302",
       "title": "Khatma progress in Arabic digits",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-17",
       "en": "In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.",
       "ar": "في الواجهة العربية أصبحت الأحجام تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩ وبوحدات عربية، ويعرض الكتاب الحجم نفسه عند تنزيله وعند تحرير مساحته."
-    },
-    {
-      "version": "5.17.298",
-      "title": "Hadith book sizes shown before download",
-      "date": "2026-12-17",
-      "en": "Hadith books now show how large each one is before you download it, so you can decide before it starts.",
-      "ar": "أصبحت كتب الحديث تبيّن حجم كل كتاب قبل تنزيله، فتقرّر قبل أن يبدأ التحميل."
     }
   ]
 }
