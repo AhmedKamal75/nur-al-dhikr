@@ -15,6 +15,7 @@
  * byte-identical geometry (sub-pixel tolerance only).
  */
 import { test, expect } from './fixtures.js';
+import { waitForSettledLayout } from './_settle.js';
 
 const TOL = 0.75; // px — absorbs sub-pixel rounding only, never a re-wrap
 
@@ -96,6 +97,7 @@ for (const vp of [
     await page.goto('#/mushaf?page=1');
     await expect(page.locator('.mushaf-page .qword').first()).toBeVisible({ timeout: 30000 });
 
+    await waitForSettledLayout(page, '.mushaf-page__text');
     const before = await wordRects(page);
     expect(before.rects.length).toBeGreaterThan(20);
 
@@ -106,7 +108,7 @@ for (const vp of [
     await toggle.click();
     await expect(page.locator('.qword--hifz-hidden').first()).toBeVisible({ timeout: 10000 });
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(300);
+    await waitForSettledLayout(page, '.mushaf-page__text');
 
     // Al-Fatiha's 29 words hide; ayah-end markers stay visible.
     expect(await page.locator('.qword--hifz-hidden').count()).toBe(29);

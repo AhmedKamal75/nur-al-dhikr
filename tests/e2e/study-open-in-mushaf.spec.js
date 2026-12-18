@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures.js';
+import { waitForSettledLayout } from './_settle.js';
 
 const source = '#/quran/2?ay=255';
 const note = 'The throne verse';
@@ -131,6 +132,7 @@ test('a modified click on the link is left to the browser, and a plain click sti
   const dialog = await openStudy(page);
   const link = dialog.getByRole('link', { name: 'Open in Mushaf' });
   await expect(link).toBeVisible();
+  await waitForSettledLayout(page, dialogSelector);
   const before = page.url();
   // (v5.17.303) Wait on the destination, not on the popup's existence.
   // Both reds on this spec came from reading too early: one run got no popup
