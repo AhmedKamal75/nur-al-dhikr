@@ -1,8 +1,21 @@
 import { test, expect } from './fixtures.js';
+
+/** (v5.17.303) Counts here wait on the value, not on a default five seconds.
+ *  The 4-viewport leg runs four browsers at once, and under that contention the
+ *  gift list re-renders slower than a default window allows: the filter had been
+ *  filled, the list had not re-rendered yet, and the assertion read the
+ *  unfiltered count (40) instead of 6. Serial runs were green at every viewport;
+ *  only the parallel leg was red. The runner is fine — the window was short. */
+const WINDOW = 20000;
 for (const lang of ['en', 'ar'])
   test(`recovery and gift windows preserve data and filters (${lang})`, async ({
     page,
   }, testInfo) => {
+    // (v5.17.303) The spec walks a 65-entry list through two viewports and two
+    // screens; on the 4-viewport leg it runs beside three other browsers, and a
+    // 30s budget is the first thing it runs out of there. The work is bounded —
+    // what was missing was room for the runner, not a shorter test.
+    test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(
       (language) =>
@@ -27,18 +40,28 @@ for (const lang of ['en', 'ar'])
       await clickHandlers['sadaqah-open-editor']();
     });
     const gifts = page.locator('[data-gift-list]');
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(20);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(20, {
+      timeout: WINDOW,
+    });
     await page.locator('[name="note"]').fill('Unsaved draft');
     await page.locator('[data-action="sadaqah-history-more"]').click();
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(40);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(40, {
+      timeout: WINDOW,
+    });
     await expect(page.locator('[name="note"]')).toHaveValue('Unsaved draft');
     const filter = page.locator('[data-bind="sadaqah-history-filter"]');
     await filter.fill('code6');
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(6);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(6, {
+      timeout: WINDOW,
+    });
     await filter.fill('zznone');
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(0);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(0, {
+      timeout: WINDOW,
+    });
     await filter.fill('code64');
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(1);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(1, {
+      timeout: WINDOW,
+    });
     await page.screenshot({
       path: testInfo.outputPath(`gifts-phone-${lang}.png`),
       animations: 'disabled',
@@ -49,7 +72,9 @@ for (const lang of ['en', 'ar'])
       animations: 'disabled',
     });
     await gifts.locator('[data-action="sadaqah-remove"]').click();
-    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(0);
+    await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(0, {
+      timeout: WINDOW,
+    });
     await expect(filter).toHaveValue('code64');
     await expect(page.locator('[name="note"]')).toHaveValue('Unsaved draft');
     await page.locator('form[data-form="sadaqah-entry"] [type="submit"]').click();
