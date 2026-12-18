@@ -1,3 +1,8 @@
+# v5.17.310 - Bukhari's hadiths in the right chapters
+
+- Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.
+- The mobile navigation drawer now takes its own taps: while it is open, the page behind it takes no pointer events, so a tap that arrives as the sheet moves lands on the drawer instead of the page or the backdrop. Found by the four-viewport leg, which timed out twice clicking a drawer link that the home prayer ribbon's placeholder intercepted (the ribbon paints `—:—` before prayer times resolve, so the window opens on every cold start).
+
 # v5.17.309 - Hadith chapters in Arabic
 
 - Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.

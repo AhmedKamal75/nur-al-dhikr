@@ -17,6 +17,21 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.310 - Bukhari's hadiths in the right chapters
+
+Date: 2026-12-18
+
+- Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.
+  Arabic: صارت أحاديث البخاري تُعرض في الأبواب التي تنتمي إليها. وقد انتقلت الأحاديث التي جُمعت تحت المقدمة خطأً، وعددها ٣٠٦، إلى أبوابها الحقيقية، ويحتفظ كل حديث برقمه فتبقى الروابط المحفوظة تفتح النص نفسه.
+
+Also in this release, and deliberately not in the note above: the mobile navigation drawer
+takes its own taps. While it is open the page behind it takes no pointer events, so a tap that
+arrives as the sheet moves lands on the drawer instead of the page or the backdrop. Found by the
+four-viewport leg, which timed out twice clicking a drawer link that the home prayer ribbon's
+placeholder intercepted — the ribbon paints `—:—` before prayer times resolve, so that window
+opens on every cold start, on a device as much as in a test. A note says what a reader gets; this
+paragraph says what the gate found.
+
 ## v5.17.309 - Hadith chapters in Arabic
 
 Date: 2026-12-18

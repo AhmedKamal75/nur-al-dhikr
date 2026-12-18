@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.310",
+      "title": "Bukhari's hadiths in the right chapters",
+      "date": "2026-12-18",
+      "en": "Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.",
+      "ar": "صارت أحاديث البخاري تُعرض في الأبواب التي تنتمي إليها. وقد انتقلت الأحاديث التي جُمعت تحت المقدمة خطأً، وعددها ٣٠٦، إلى أبوابها الحقيقية، ويحتفظ كل حديث برقمه فتبقى الروابط المحفوظة تفتح النص نفسه."
+    },
+    {
       "version": "5.17.309",
       "title": "Hadith chapters in Arabic",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.",
       "ar": "في الواجهة العربية تظهر الأربعون النووية والأربعون القدسية باسميهما العربيين."
-    },
-    {
-      "version": "5.17.305",
-      "title": "The gift list filter always applies",
-      "date": "2026-12-18",
-      "en": "Filtering the gift list now always takes effect, instead of sometimes leaving the full list showing.",
-      "ar": "تصفية الصدقات تعمل الآن دائمًا، ولم تعد تُبقي القائمة كاملة ظاهرة."
     }
   ]
 }
