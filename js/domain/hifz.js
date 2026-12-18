@@ -19,6 +19,7 @@
  */
 
 import { escapeHTML, dateKey, addDays, isSafeKey } from '../core/utils.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Growing review intervals, in days. Index = record level. */
 export const HIFZ_INTERVALS = [1, 3, 7, 14, 30, 60, 120];
@@ -493,9 +494,11 @@ export function buildMcqOptions(ayahs, ayahNumber, { count = 4, rng = Math.rando
  * with the ayah still hidden renders a single reveal button (the word count
  * is the only hint); word level renders per-word blanks sized to the word
  * via `--hifz-w` so the page keeps its shape while the letters wait.
- * `labels.reveal` is a pre-localized aria label supplied by the caller.
+ * `labels.reveal` is a pre-localized aria label supplied by the caller; the
+ * word-count hint is the one number this function renders itself, so `lang`
+ * comes in for it (v5.17.303).
  */
-export function clozeAyahHTML({ text, level, ayah, revealed, labels }) {
+export function clozeAyahHTML({ text, level, ayah, revealed, labels, lang }) {
   const n = Math.floor(Number(ayah));
   const safeAyah = Number.isFinite(n) && n >= 1 ? n : 0;
   const words = clozeWords(text);
@@ -507,7 +510,7 @@ export function clozeAyahHTML({ text, level, ayah, revealed, labels }) {
     }
     return `<button type="button" class="hifz-ayah-blank" data-action="hifz-reveal" data-ayah="${safeAyah}" aria-label="${revealLabel}">
       <span class="hifz-ayah-blank__dots" aria-hidden="true">\u2022 \u2022 \u2022</span>
-      <span class="hifz-ayah-blank__hint" dir="ltr">${words.length}</span>
+      <span class="hifz-ayah-blank__hint" dir="ltr">${digits(words.length, lang)}</span>
     </button>`;
   }
 

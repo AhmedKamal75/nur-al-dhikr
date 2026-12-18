@@ -510,6 +510,7 @@ function surahReaderHTML(state, number) {
                   ayah: a.number,
                   revealed: firstwordRevealed,
                   labels: { reveal: t('hifz.reveal', lang) },
+                  lang,
                 })
               : renderAyahWords(
                   a.text,
