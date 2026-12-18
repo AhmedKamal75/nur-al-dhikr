@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.303 - Hadith contents and Kids in Arabic digits
+
+Date: 2026-12-18
+
+- The hadith contents list and the Kids screen now write their counts in Arabic digits.
+  Arabic: أعداد فهرس الحديث وشاشة قرآن الأطفال تُكتب الآن بالأرقام ٠١٢٣٤٥٦٧٨٩.
+
 ## v5.17.302 - Khatma progress in Arabic digits
 
 Date: 2026-12-18

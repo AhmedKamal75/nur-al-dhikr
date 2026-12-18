@@ -1,3 +1,7 @@
+# v5.17.303 - Hadith contents and Kids in Arabic digits
+
+- The hadith contents list and the Kids screen now write their counts in Arabic digits.
+
 # v5.17.302 - Khatma progress in Arabic digits
 
 - The Khatma progress line now writes its numbers in Arabic digits.

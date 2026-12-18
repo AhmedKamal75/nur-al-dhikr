@@ -1,10 +1,10 @@
 {
-  "version": "5.17.302",
+  "version": "5.17.303",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "1b3a281ba903eeda6e0293eb77916090e23f0747e69d945b1ea31ae609616ac1",
+    "manifest.json": "21fbd4e067f300c09d1359457279f1afb4a51ab1cbb0ace485fce0b979fa694b",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "2a2778d971493d0fc5a23bbe9b6280c1aca8e47a4c7f8f853bd2c5cec5abd5e8",
@@ -82,7 +82,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "12a5ccf6111fb27641018ced0c2e5f4bd5ae6b022f3db6a42eb7d4f5e07d84f3",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "983b962b972d398de9fafe22207fbb4b0949d36bf17313e67090851d3ea7742e",
+    "js/core/config.js": "bd72ff3bb49a0b74e24358ccefd347ea62cb7d80be5cb97c1d5d7fbee9245a4a",
     "js/core/config/app.js": "29327fc76f1bcb6a128371b825823be485644b2eab7bbfcbb7a347621bb3cb73",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -263,13 +263,13 @@
     "js/views/garden.js": "ed80c6dea54ebc6da3f1a402a72f515b868a39d6b7582f139225fe088fdbc48f",
     "js/views/favorites.js": "3f509f6767ffd92589bce4d80f75c866469841b59d98407ea7cf2bdad2520073",
     "js/views/focus.js": "95400151746d5fdba75126297d08b6d7210bccb987dd1119e4799457e4180ba4",
-    "js/views/hadith.js": "5170cad6e0afe3ef0fbda043ba8ad9db59f8069f62d925adde7f6a66f7c05665",
+    "js/views/hadith.js": "f91dfe367123276793a3cd262abbcab2c7f2c038b38be6b9cfcddd8fbb2c28fd",
     "js/views/hadithCard.js": "50ace030580ee700f4293ae57ba6a184b972455c0a8a71ba2465c981599d2d59",
     "js/views/home.js": "33d9cd842438656ffbe2ccb760c3ec91ddfc87b36841e9fd4977b69c7cee3a91",
     "js/views/installRow.js": "9c0ead4a20769f302dfe160906afd665b5883defc433eb4500676d719e3ef2ec",
     "js/views/journal.js": "6271873bf467290254774d2f9ae9be785aaa887b3cba1e5b2a28201527b65cf8",
     "js/views/khatma.js": "52c26445f69a61666f4fd3cc29285ed536856d524cf0d87544cd47f959935cf5",
-    "js/views/kids.js": "c33d07e44ad490e643c40013cf3875686dfd825be9fc7108891d0890b8ea573b",
+    "js/views/kids.js": "71d622ca1e9cc0edccde3f2bd98756a7ad07d86b4690bcfbb6585bd452a713ed",
     "js/views/library.js": "0b77438bf4df57c2d37e429720b4e7fac89f10e3d36ffab34f8f7617e0764c3f",
     "js/views/mood.js": "ee2216d4adf10ee0bf725c233027a26a50eace0e3186db5c21c1fb9d8eb9a934",
     "js/views/mushafBookmarks.js": "7d843511fd3644977b6a51955aaf0d6daeb73a4d70f462fd85eb109178e684ad",
@@ -321,6 +321,6 @@
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "9a4e8010df51eaf466bcf80e6305dbaa48921f29845d5ce22a3551328662ab4e",
-    "sw.js": "2fba7f393268ecc22e6adc229989c3bd02a911b206c59112cda12e66e4753b9c"
+    "sw.js": "1339388645ceb94992c75e007b35bffe264722df94731ffe1aceb96631782ba1"
   }
 }
