@@ -582,6 +582,7 @@ export const en = {
   'audio.volumeSleep': 'Sleep timer controls volume',
   'mushaf.title': 'Mushaf — the 604-page book reader',
   'units.h': '{n}h',
+  'units.percent': '%',
   'units.m': '{n}m',
   'common.am': 'AM',
   'common.pm': 'PM',

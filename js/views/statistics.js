@@ -135,10 +135,17 @@ export function memorizationPanel(state, lang) {
     // href still interpolates a clamped number only — never raw state.
     const page = Math.min(604, Math.max(1, Math.floor(Number(state.mushafBookmark?.page)) || 1));
     const href = buildHash(VIEWS.MUSHAF, { page: String(page) });
+    // (v5.17.302) the same sentence the mushaf panel writes: every number in it
+    // is a quantity, and Arabic percentages carry ٪ rather than %.
+    const khatmaLine = t('stats.khatmaLine', lang, {
+      r: digits(khatma.read, lang),
+      t: digits(khatma.total, lang),
+      p: digits(khatma.pct, lang),
+    });
     khatmaRow = `
       <a class="stat-garden-link" href="${href}" data-action="navigate" data-view="${VIEWS.MUSHAF}" data-page="${escapeHTML(String(page))}">
         ${icon('book', { size: 18 })}
-        <span>${t('stats.khatmaProgress', lang)}: ${t('stats.khatmaLine', lang, { r: khatma.read, t: khatma.total, p: khatma.pct })}</span>
+        <span>${t('stats.khatmaProgress', lang)}: ${khatmaLine}</span>
         ${icon('chevronRight', { size: 16 })}
       </a>`;
   }
