@@ -117,7 +117,7 @@ export function buildMushafTrack(state) {
       <div class="progress-bar" role="progressbar" aria-label="${t('mushaf.khatmaProgress', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
       </div>
-      <p class="mushaf-khatma__sub" dir="auto">${readCount} / ${MUSHAF_PAGE_COUNT} · ${pct}%</p>
+      <p class="mushaf-khatma__sub" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${digits(readCount, lang)} / ${digits(MUSHAF_PAGE_COUNT, lang)} · ${digits(pct, lang)}${t('units.percent', lang)}</p>
       ${juzMilestoneRow(state, lang)}
       ${planRows}
       ${planButtons}

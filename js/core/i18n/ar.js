@@ -538,6 +538,7 @@ export const ar = {
   'audio.volumeSleep': 'مؤقت النوم يتحكم في الصوت',
   'mushaf.title': 'المصحف — قارئ الكتاب من ٦٠٤ صفحات',
   'units.h': '{n} س',
+  'units.percent': '٪',
   'units.m': '{n} د',
   'common.am': 'ص',
   'common.pm': 'م',
@@ -1966,7 +1967,7 @@ export const ar = {
   'stats.juzTitle': 'القراءة حسب الأجزاء',
   'stats.juzCell': 'الجزء {n}: {r} من {t} صفحة',
   'stats.khatmaProgress': 'تقدم الختمة',
-  'stats.khatmaLine': '{r} من {t} صفحة · {p}%',
+  'stats.khatmaLine': '{r} من {t} صفحة · {p}٪',
   // v5.2.75 certificate loop closure (UP-12).
   'stats.viewCertificate': 'اعرض شهادتك',
   // (v5.10.1) لوحة الهدف اليومي وتدريب السلسلة والعمق القرائي للسور.

@@ -1,3 +1,7 @@
+# v5.17.302 - Khatma progress in Arabic digits
+
+- The Khatma progress line now writes its numbers in Arabic digits.
+
 # v5.17.301 - Counts in Arabic now read correctly
 
 - In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.

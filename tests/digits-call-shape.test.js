@@ -51,3 +51,19 @@ test('every digits( call passes one expression and the language', () => {
   }
   assert.deepEqual(bad, []);
 });
+
+test('no machine value is rendered through the digits helper', () => {
+  // (v5.17.302) aria-valuenow is parsed as a number by the accessibility API,
+  // so «١» gives a screen reader an unparseable value. The same holds for any
+  // HTML attribute a machine reads. A data-* attribute that carries a label is
+  // human text and is not covered here.
+  const bad = [];
+  const machine = /(aria-valuenow|aria-valuemin|aria-valuemax|value)="[^"]{0,80}digits\(/g;
+  for (const file of walk(ROOT)) {
+    const src = readFileSync(file, 'utf8');
+    for (const m of src.matchAll(machine)) {
+      bad.push(`${file}: ${m[1]} renders digits() at offset ${m.index}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
