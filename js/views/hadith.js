@@ -12,7 +12,14 @@
  */
 
 import { t, isRTL } from '../core/i18n.js';
-import { hadithCount, hadithUnitCount, chapterCount, digits } from '../core/i18n/plural.js';
+import {
+  hadithCount,
+  hadithUnitCount,
+  chapterCount,
+  digits,
+  itemCount,
+  hiddenBannerCount,
+} from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
@@ -24,7 +31,6 @@ import { contentPrefsOf } from '../services/contentPrefs.js';
 import { skeletonHadithCard } from '../ui/skeleton.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { hadithBookOfflineStatus, hadithBookRowKey } from '../domain/offline.js';
-import { itemCount, hiddenBannerCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */

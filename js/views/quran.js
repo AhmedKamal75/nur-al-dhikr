@@ -32,8 +32,7 @@ import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { intensityBucket } from '../domain/statistics.js';
 import { searchSurahs } from '../domain/search.js';
 import { keyToDate } from '../domain/review.js';
-import { previousAyahCount, moreAyahCount } from '../core/i18n/plural.js';
-import { verseCount } from '../core/i18n/plural.js';
+import { previousAyahCount, moreAyahCount, verseCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* (v4.2) Ayah windowing — the reader renders a sliding window, not the  */

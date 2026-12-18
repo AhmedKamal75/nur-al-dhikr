@@ -884,7 +884,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `digits` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
+- exports: `digits` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `prayerCount` (function), `sampleCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4782,6 +4782,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `practiceLevel`: `js/domain/tajweedPractice.js`
 - `prayerBestStreak`: `js/domain/prayerLog.js`
 - `prayerClock`: `js/domain/timezone.js`
+- `prayerCount`: `js/core/i18n/plural.js`
 - `prayerICSFilename`: `js/domain/prayerExport.js`
 - `prayerInsights`: `js/domain/prayerLog.js`
 - `prayerMethodLine`: `js/domain/prayer.js`
@@ -5031,6 +5032,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `safe`: `js/core/utils.js`
 - `safeDecode`: `js/core/router.js`
 - `sameSurfaceWord`: `js/domain/tajweed.js`
+- `sampleCount`: `js/core/i18n/plural.js`
 - `sanitizeAyahRecords`: `js/domain/hifz.js`
 - `sanitizeDuaJournal`: `js/domain/duaJournal.js`
 - `sanitizeFastingPrefs`: `js/domain/fasting.js`
@@ -7448,6 +7450,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayer`: `js/app/handlers/viewMenus.js`, `js/app/tickers.js`, `js/app/triggers.js`, `js/domain/locations.js`, `js/domain/prayer.js`, `js/domain/prayerExport.js`, `js/domain/prayerLog.js`, `js/domain/prayerTimeline.js`, `js/domain/qada.js`, `js/domain/sunnah.js`, `js/domain/timezone.js`, `js/services/alertTriggers.js`, `js/services/prayerSound.js`, `js/views/ambient.js`, `js/views/prayer.js`, `js/views/qibla.js`, `js/views/ramadan.js`
 - `prayerbeststreak`: `js/domain/prayerLog.js`
 - `prayerclock`: `js/domain/timezone.js`
+- `prayercount`: `js/core/i18n/plural.js`
 - `prayericsfilename`: `js/domain/prayerExport.js`
 - `prayerinsights`: `js/domain/prayerLog.js`
 - `prayerlog`: `js/domain/sunnah.js`
@@ -7902,6 +7905,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `same`: `js/app/tasbihWakeLock.js`, `js/domain/adhkarTiming.js`, `js/domain/ambient.js`, `js/domain/khatma.js`, `js/domain/roots.js`, `js/domain/spokenTime.js`, `js/domain/tajweed.js`, `js/domain/tajweedPractice.js`, `js/services/editor.js`, `js/ui/emptyState.js`, `js/ui/recitationConsole.js`, `js/ui/viewSheet.js`, `js/views/certificate.js`, `js/views/library.js`, `js/views/qibla.js`, `js/views/ramadan.js`, `js/views/studyTray.js`
 - `samesurfaceword`: `js/domain/tajweed.js`
 - `sample`: `js/app/audioEngine.js`, `js/domain/roots.js`, `js/services/reciterAudition.js`, `js/views/tajweedSettings.js`
+- `samplecount`: `js/core/i18n/plural.js`
 - `samples`: `js/services/gapTelemetry.js`
 - `sanitization`: `js/core/config/sanitize.js`
 - `sanitizeayahrecords`: `js/domain/hifz.js`

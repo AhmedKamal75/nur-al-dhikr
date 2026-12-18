@@ -52,7 +52,7 @@ import {
   profileMatchesActive,
   nearbyMosqueMapUrl,
 } from '../domain/locations.js';
-import { digits } from '../core/i18n/plural.js';
+import { digits, prayerCount } from '../core/i18n/plural.js';
 
 const PRAYER_ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 export const PRAYER_ICONS = {
@@ -388,7 +388,7 @@ export function renderPrayer(state) {
             : ''
         }
       </div>
-      <p class="panel__subtext" dir="auto">${loggedToday} / ${PRAYER_KEYS.length} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: monthCount })}` : ''}</p>
+      <p class="panel__subtext" dir="auto">${loggedToday} / ${PRAYER_KEYS.length} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: prayerCount(monthCount, lang) })}` : ''}</p>
       <div class="plog-week">${weekCells}</div>
       ${insightsHTML}
       <div class="plog-month">

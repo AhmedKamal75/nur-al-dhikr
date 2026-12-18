@@ -28,7 +28,7 @@ import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
 import { juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
-import { pageCount, digits } from '../core/i18n/plural.js';
+import { pageCount, digits, sampleCount } from '../core/i18n/plural.js';
 
 function findCategoryMeta(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -254,7 +254,7 @@ function gapPanelHTML(state, lang) {
       : `
       <div class="ranked-list">
         <div class="ranked-row">
-          <span class="ranked-row__label">${t('stats.gapSamples', lang, { n: s.count })}</span>
+          <span class="ranked-row__label">${t('stats.gapSamples', lang, { n: sampleCount(s.count, lang) })}</span>
           <span class="ranked-row__value" dir="ltr">p95 ${ms(s.gap.p95)}</span>
         </div>
         <div class="ranked-row">

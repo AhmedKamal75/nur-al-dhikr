@@ -7,7 +7,7 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
-import { ayahCountPhrase } from '../core/i18n/plural.js';
+import { ayahCountPhrase, wordCount, rootCount, passageCount } from '../core/i18n/plural.js';
 import { selectors } from '../core/state.js';
 import { search as runSearch } from '../domain/search.js';
 import { searchQuranExpanded, isQuranSearchReady } from '../domain/quranSearch.js';
@@ -22,8 +22,6 @@ import { paginate } from '../domain/searchPagination.js';
 import { cardHTML } from '../ui/card.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
-import { wordCount } from '../core/i18n/plural.js';
-import { rootCount, passageCount } from '../core/i18n/plural.js';
 
 /* (SEARCH-01) explicit page-number pagination: page state rides in the
    URL params (qp/tp/lp — shareable, back-button friendly, never
