@@ -165,7 +165,7 @@ function renderQuestion(state, lang) {
   <section class="view view--quiz">
     <header class="view-header view-header--row">
       <p class="view__meta">${t('quiz.progress', lang, { current: index + 1, total: deck.length })}</p>
-      <p class="view__meta" dir="ltr">${icon('check', { size: 14 })} ${correctCount}</p>
+      <p class="view__meta" dir="ltr">${icon('check', { size: 14 })} ${digits(correctCount, lang)}</p>
     </header>
     <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${t('quiz.progress', lang, { current: index + 1, total: deck.length })}"><div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div></div>
 
