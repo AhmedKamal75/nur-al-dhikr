@@ -156,14 +156,14 @@ function renderRootsIndex(state, lang) {
       (r) => `
     <a class="root-tile" href="${buildHash(VIEWS.ROOTS, { id: r.root })}" data-action="navigate" data-view="${VIEWS.ROOTS}" data-id="${escapeHTML(r.root)}">
       <span class="root-tile__name" dir="rtl" lang="ar">${highlightMatch(r.root, String(q).split(/\s+/))}</span>
-      <span class="root-tile__meta">${t('roots.statOccurrences', lang, { n: r.count })}</span>
+      <span class="root-tile__meta">${t('roots.statOccurrences', lang, { n: digits(r.count, lang) })}</span>
     </a>`
     )
     .join('');
 
   const totalLine = filtering
     ? t('roots.showing', lang, { n: digits(results.length, lang), total: digits(all.length, lang) })
-    : t('roots.indexStats', lang, { n: roots, m: occurrences });
+    : t('roots.indexStats', lang, { n: digits(roots, lang), m: digits(occurrences, lang) });
 
   const pager =
     pages <= 1
@@ -326,9 +326,9 @@ function renderRootDetail(state, lang, root) {
       : `<p class="empty-hint">${t('roots.confusablesNeedCorpus', lang)} <a class="link-btn" href="${buildHash(VIEWS.SEARCH)}" data-action="navigate" data-view="${VIEWS.SEARCH}">${t('nav.search', lang)}</a></p>`;
 
   const statChips = [
-    t('roots.statOccurrences', lang, { n: stats.count }),
+    t('roots.statOccurrences', lang, { n: digits(stats.count, lang) }),
     t('roots.statForms', lang, { n: digits(stats.forms, lang) }),
-    t('roots.statSurahs', lang, { n: stats.surahs }),
+    t('roots.statSurahs', lang, { n: digits(stats.surahs, lang) }),
   ]
     .map((s) => `<span class="chip chip--basis">${escapeHTML(s)}</span>`)
     .join('');
@@ -349,7 +349,7 @@ function renderRootDetail(state, lang, root) {
       <div class="root-detail__stats">${statChips}</div>
       ${
         partial
-          ? `<p class="roots-partial-hint">${t('roots.sampleHint', lang, { n: occ.length, m: stats.count })}${
+          ? `<p class="roots-partial-hint">${t('roots.sampleHint', lang, { n: digits(occ.length, lang), m: digits(stats.count, lang) })}${
               state.loadErrors?.['quran-roots-full']
                 ? ` <button type="button" class="link-btn link-btn--sm" data-action="retry-load" data-key="quran-roots-full">${escapeHTML(t('common.retry', lang))}</button>`
                 : ''
@@ -359,7 +359,7 @@ function renderRootDetail(state, lang, root) {
     </div>
     <div class="chip-row" role="group" aria-label="${escapeHTML(root)}">
       ${tabBtn('forms', t('roots.tabForms', lang), tab !== 'confusables')}
-      ${tabBtn('confusables', t('roots.tabConfusables', lang, { n: confusables.length }), tab === 'confusables')}
+      ${tabBtn('confusables', t('roots.tabConfusables', lang, { n: digits(confusables.length, lang) }), tab === 'confusables')}
     </div>
     ${
       tab === 'confusables'

@@ -54,7 +54,7 @@ function renderStart(state, lang) {
       hint: attempts > 0 ? t('quiz.bestScore', lang, { best, total: QUIZ_LENGTH }) : '',
       actionHTML: `<button type="button" class="btn btn--primary" data-action="quiz-start">${icon('play', { size: 16 })} ${t('quiz.start', lang)}</button>${
         weakCount > 0
-          ? ` <button type="button" class="btn btn--secondary btn--sm" data-action="quiz-practice-weak">${icon('repeat', { size: 14 })} ${t('quiz.practiceWeak', lang, { n: weakCount })}</button>`
+          ? ` <button type="button" class="btn btn--secondary btn--sm" data-action="quiz-practice-weak">${icon('repeat', { size: 14 })} ${t('quiz.practiceWeak', lang, { n: digits(weakCount, lang) })}</button>`
           : ''
       }`,
     })}

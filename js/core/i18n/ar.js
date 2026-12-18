@@ -1313,7 +1313,7 @@ export const ar = {
   'practice.streakOn': '{n} على التوالي',
   'practice.seeSummary': 'ملخص الجولة',
   'practice.roundDone': 'اكتملت الجولة',
-  'practice.roundScore': '{n} من {total} آيات وجدتَ فيها كل الأحكام.',
+  'practice.roundScore': '{n} من {total} آياتٍ وجدتَ فيها كل الأحكام.',
   'practice.summaryFlawless': 'جولة بلا أخطاء — الأحكام تستقر في القلب.',
   'practice.summaryEncourage':
     'كل خطأ يعلّم العين ما تبحث عنه. راجِعها متى شئت — بلا عجلة ولا درجات.',

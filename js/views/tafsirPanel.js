@@ -719,7 +719,7 @@ function wordRootBody(state, lang, word, surah, ayah) {
       }
       ${
         word.root
-          ? `<button type="button" class="btn btn--secondary btn--sm word-study__root-browse" data-action="roots-open" data-root="${escapeHTML(word.root)}">${t('wordStudy.rootBrowse', lang, { n: count })}</button>`
+          ? `<button type="button" class="btn btn--secondary btn--sm word-study__root-browse" data-action="roots-open" data-root="${escapeHTML(word.root)}">${t('wordStudy.rootBrowse', lang, { n: digits(count, lang) })}</button>`
           : `<p class="word-study__state-hint">${t('wordStudy.stateNotApplicable', lang)}</p>`
       }`;
 }

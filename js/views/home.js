@@ -151,7 +151,7 @@ export function worshipTodayCardHTML(state) {
 
   const valueText = (r) => {
     if (r.id === 'prayers') return `${r.count}/${r.total}`;
-    if (r.id === 'quran') return t('worship.pagesToday', lang, { n: r.count });
+    if (r.id === 'quran') return t('worship.pagesToday', lang, { n: digits(r.count, lang) });
     if (r.id === 'dhikr') return t('worship.countToday', lang, { n: r.count });
     return r.done ? t(`worship.${r.id}Done`, lang, { n: r.count }) : t('worship.notYet', lang);
   };
@@ -974,7 +974,7 @@ export function homeTodayStripHTML(state) {
   if (!prayers || !quran || !dhikr) return '';
   const quranValue =
     quran.count > 0
-      ? t('worship.pagesToday', lang, { n: quran.count })
+      ? t('worship.pagesToday', lang, { n: digits(quran.count, lang) })
       : t('home.notStarted', lang);
   const dhikrValue =
     dhikr.count > 0

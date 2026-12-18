@@ -77,6 +77,7 @@ import {
   focusSizeSheetHTML,
   syncFocusSizeSheet,
 } from '../../views/focus.js';
+import { itemCount } from '../../core/i18n/plural.js';
 
 /** (v5.0.0) The counting ripple: one span, radial bloom at the tap point,
  *  removed on animationend. The CSS (cards.css) honors
@@ -1166,7 +1167,7 @@ export const clickHandlers = {
     );
     if (!fresh.length) return;
     store.dispatch(actions.addItemsToCollection(ds.id, fresh));
-    showToast(t('collections.itemCount', lang, { n: fresh.length }));
+    showToast(itemCount(fresh.length, lang));
   },
 
   'run-search': (ds) => {

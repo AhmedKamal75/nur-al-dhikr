@@ -118,7 +118,7 @@ export function memorizationPanel(state, lang) {
         ${strips
           .map((j) => {
             const cls = j.done ? 'juz-chip--done' : j.read > 0 ? 'juz-chip--started' : '';
-            return `<span class="juz-chip ${cls}" title="${escapeHTML(t('stats.juzCell', lang, { n: j.juz, r: j.read, t: j.total }))}">${j.juz}</span>`;
+            return `<span class="juz-chip ${cls}" title="${escapeHTML(t('stats.juzCell', lang, { n: digits(j.juz, lang), r: digits(j.read, lang), t: digits(j.total, lang) }))}">${j.juz}</span>`;
           })
           .join('')}
       </div>`
@@ -227,7 +227,7 @@ function reviewPanelHTML(state) {
       <p class="panel__subtext">${t('review.subtitle', lang)}</p>
       ${
         since
-          ? `<p class="panel__subtext">${t('review.since', lang, { date: since })} · ${t('review.daysActive', lang, { n: review.windows.all.days })}</p>`
+          ? `<p class="panel__subtext">${t('review.since', lang, { date: since })} · ${t('review.daysActive', lang, { n: digits(review.windows.all.days, lang) })}</p>`
           : ''
       }
       ${reviewWindowBlock(lang, t('review.last90', lang), review.windows.d90, review.fasts.d90, review.sadaqah.d90)}
