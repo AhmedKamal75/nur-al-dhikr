@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.309 - Hadith chapters in Arabic
+
+Date: 2026-12-18
+
+- Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.
+  Arabic: صارت أسماء أبواب الحديث تُقرأ بالعربية في الفهرس، وبطاقات القارئ، ونتائج البحث بين الكتب، وتبويب الحديث في دراسة الآية. ويبقى عنوان واحد بالإنجليزية، هو مقدمة صحيح البخاري، لأنه ليس بابًا في الحقيقة بل أثر من الاستخراج يجمع أحاديث تنتمي إلى أبواب أخرى، ويُصلَح في الإصدار التالي.
+
 ## v5.17.308 - Hadith sources in Arabic
 
 Date: 2026-12-18

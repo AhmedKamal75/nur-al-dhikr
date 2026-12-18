@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.308",
+  "version": "5.17.309",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -36,33 +36,33 @@
     },
     {
       "path": "hadith/abudawud.json",
-      "bytes": 7490307,
-      "sha256": "01690c953bfbf6e70dd2436035ce99f3a3255d7d49149c6c1e67eab9e34003d8"
+      "bytes": 7491989,
+      "sha256": "07509bf16a866e7f61c39ded5ee9192b70e87a82fc8de821319dd36c295a2ce2"
     },
     {
       "path": "hadith/bukhari.json",
-      "bytes": 12966431,
-      "sha256": "10b5a9cb2154da3bafcce3abb4934e1a1833fce0a22580e419eac1c12a0c093c"
+      "bytes": 12970450,
+      "sha256": "385600e31c36c844d8ac050914318aa057f795415663de217d9cdaf1ef9fb0f4"
     },
     {
       "path": "hadith/ibnmajah.json",
-      "bytes": 5403052,
-      "sha256": "0d14cb066fe7a4be289ba4e09224228a7678ac28bf4d68d3f65f388de178dcbe"
+      "bytes": 5404538,
+      "sha256": "ac34ff1197b7dedfbf7175a7dd58459a4f6a8796284c8cde4aff671b728e70bc"
     },
     {
       "path": "hadith/index.json",
       "bytes": 5658,
-      "sha256": "7ba5f71633b1dfbbf34eb383bf2bd7fc497571d4ce8bfbd5dc12435da6cea087"
+      "sha256": "5f6041d29607e9be97ff578b4f35700179c91e2ff3ee6b505c77b5b1a01eb2ed"
     },
     {
       "path": "hadith/muslim.json",
-      "bytes": 10960140,
-      "sha256": "bf636d2dfd6b4b170f4bae8306e73698da188f8628387b7b093559e32c1aa6e9"
+      "bytes": 10962736,
+      "sha256": "997f67c2fe4a7c9b5bf2b542c472de43a0160e594923427c12f8d4d3c4f9284e"
     },
     {
       "path": "hadith/nasai.json",
-      "bytes": 7408421,
-      "sha256": "e442a369f1010ed920769bba1225d1b5c5f3de24e63668c9050e2c9571d5063d"
+      "bytes": 7410510,
+      "sha256": "5b2a05d19440d9b98ff90297e9dab8138054622a294ae008ef71c732e7236b16"
     },
     {
       "path": "hadith/nawawi.json",
@@ -76,8 +76,8 @@
     },
     {
       "path": "hadith/tirmidhi.json",
-      "bytes": 7244548,
-      "sha256": "79b785189fac1c1ee6688d51a8874cb674f3bc6cbbd4713d07fca9cb2b618dea"
+      "bytes": 7249146,
+      "sha256": "2bcd355c377fc4bea404675dd71bf1da70641689ec2d6b1cd004a023d251fed2"
     },
     {
       "path": "lexical-provenance-schema.json",
@@ -11761,8 +11761,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 2598,
-      "sha256": "62b6cdb309717de14f9207d29cc9e0e8f1ef80caf08e600318a3b2ead287ac3a"
+      "bytes": 3058,
+      "sha256": "b4429cb3f36f592fda3c104e3d775a640b875cf8ea2222595f30c523495648bb"
     },
     {
       "path": "zakat-notes.json",
