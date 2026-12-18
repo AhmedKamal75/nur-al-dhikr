@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.305 - The gift list filter always applies
+
+Date: 2026-12-18
+
+- Filtering the gift list now always takes effect, instead of sometimes leaving the full list showing.
+  Arabic: تصفية الصدقات تعمل الآن دائمًا، ولم تعد تُبقي القائمة كاملة ظاهرة.
+
 ## v5.17.303 - Hadith contents and Kids in Arabic digits
 
 Date: 2026-12-18

@@ -1,3 +1,7 @@
+# v5.17.305 - The gift list filter always applies
+
+- Filtering the gift list now always takes effect, instead of sometimes leaving the full list showing.
+
 # v5.17.303 - Hadith contents and Kids in Arabic digits
 
 - The hadith contents list and the Kids screen now write their counts in Arabic digits.
