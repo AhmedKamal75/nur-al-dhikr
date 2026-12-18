@@ -72,6 +72,12 @@ something odd is still there. Use them sparingly and keep the version honest.
   single string.
 - Transliteration and translation never render in the Arabic UI. Proper nouns
   (surah, reciter names) are the deliberate exception.
+- When a screen shows one language, the string layer is not the suspect. Both
+  dictionaries are checked for exact key parity, so a screen rendering one
+  language is either a data field that carries only one — `sections[].name` in
+  the hadith corpus was English-only in all 338 sections — or a literal typed
+  into a view. Look there first: auditing dictionaries for a bug that cannot be
+  there takes time from the file that has it.
 
 ## Direction and chevrons
 
@@ -126,3 +132,25 @@ Approaching a cap is a signal to **extract a module**, not to raise the cap.
 
 None. No framework, no bundler, no runtime package. If a change needs a
 dependency, it is the wrong change. See ADR 0002.
+
+## End-to-end specs
+
+A spec that asserts a position, a rect, a count or an existence must assert
+against something the page determines, not a number someone picked when the
+layout was different — and it must poll when the value arrives late instead of
+reading it once. `tests/e2e/_settle.js` is one instance of that rule; a spec that
+waits for its own precondition is another.
+
+This was audited on 2026-12-18, after four legs in one night reddened on
+measurements rather than on defects. The audit found five instances, all five
+fixed: `mushaf-memorize-layout`, `recovery-gift-lists`, `study-open-in-mushaf`
+and `repeat-nav-ayah`, plus `mushaf-reveal-contract`'s single read after a forced
+re-render. A loose scan (any measurement within eight lines of a state change,
+unguarded) matched 115 lines; a strict one (read assigned and asserted directly)
+matched 9; the shape that actually bit — a read through a local helper, asserted
+immediately — matched 10, of which 8 were locator reads needing no guard.
+
+The conclusion was that a lint-shaped check is not worth its noise: making one
+useful needs an allowlist of helpers that count as measurements, and that list
+rots. The rules above are the durable answer. Re-run the audit as a report, not
+as a gate.
