@@ -133,6 +133,136 @@ Approaching a cap is a signal to **extract a module**, not to raise the cap.
 None. No framework, no bundler, no runtime package. If a change needs a
 dependency, it is the wrong change. See ADR 0002.
 
+## Counts and numbers
+
+Every rule here exists because the other choice shipped once and looked wrong
+on a screen a reader sees first.
+
+**N1 — A quantity is Arabic-Indic; a key stays Latin.** In Arabic, a number
+read as a quantity is written in ٠١٢٣٤٥٦٧٨٩. A number the reader copies out to
+match somewhere else stays Latin: an ayah reference (2:255), a page number in a
+jump input, a hadith number, a book id, a URL. Reason: converting a key breaks a
+reference the moment the reader pastes it into a message, and leaving a quantity
+Latin reads as a foreign number inside an Arabic sentence. The same number can
+take both treatments in one sentence — «يحتوي ٧٥٦٣ حديثًا — أدخل رقمًا حتى 7563» —
+because one answers how many and the other answers what you may type.
+
+**N2 — Convert a number yourself; take a date from the platform, and name its
+numbering system.** A bare number is converted by us, always —
+`toEasternArabicNumerals`, `toArabicDigits` or `digits()` — and never through
+`toLocaleString('ar')`. Reason: the platform's digit output depends on the
+browser's ICU data, so a small-ICU build renders 123 where a full-ICU build
+renders ١٢٣, and one screen ends up with two digit systems.
+
+A date is the exception, because the month names are the platform's and a
+hand-rolled Arabic month table would be worse than the platform. But the
+numbering system is a property of the locale and it has to be named: bare `ar`
+resolves to **latn**, so a date formatted with it prints Latin digits inside an
+Arabic sentence — `toLocaleDateString('ar', { day: 'numeric' })` returns «18»
+and `resolvedOptions().numberingSystem` says `latn` — and no test noticed for as
+long as that spelling has existed. Name it with the extension `ar-u-nu-arab`
+rather than borrowing a country's default like `ar-EG`, because CLDR can move a
+country's default and the extension asks for the thing itself. Naming it is
+still a claim about the engine, so the output also goes through a digits
+conversion that maps 0–9 and touches nothing else — no separator, no dot — and a
+test pins the digits it produces, so a small-ICU build fails the test instead of
+shipping Latin digits inside an Arabic sentence.
+
+Five call sites pass `numberingSystem: 'latn'`, and each one needs a reason
+rather than a shrug, because an exception list nobody can check is worse than
+none. The guard scans for `numberingSystem: 'latn'` rather than for
+`toLocaleDateString`: a latn pin puts Latin digits on an Arabic screen whether it
+formats a date or a distance, and a guard that only saw dates would never see
+qibla.
+
+- `views/calendar.js:74` and `:88` — the fasting rows, where the Gregorian date
+  sits beside a Hijri day interpolated raw, so both numbers in the row are Latin
+  and stay Latin. Deliberate and permanent.
+- `views/qibla.js:56` — a `latn` pin on the distance in km and miles (used at
+  `:114`), not a date at all, pinned to match the bearing, accuracy and countdown
+  on the same screen, which are always Western `String()`. Debt: it clears when
+  that measurement class converts, in the units wave.
+- `views/home.js:1558` and `views/statistics.js:205` — long dates pinned to
+  match Latin neighbours on the same card. Debt of the same shape, and it clears
+  when those neighbours convert, in the units wave.
+
+The line numbers are the call sites, not the option lines: `home.js` carries the
+option at `:1562` and `statistics.js` at `:216`, and a reader who greps the
+option line lands mid-object.
+
+**N3 — The medium decides for a number that is both.** A page number inside the
+mushaf's own display is Arabic-Indic; as a reference outside it — the jump
+input, a copied link, a deep-link target — it is Latin. Reason: it is a quantity
+on the page and a key in the URL, and N1 cannot answer without knowing which one
+the reader is looking at.
+
+**N4 — A count never reaches a string alone.** Use `countedPhrase` or the named
+helper. A bare `{n}` beside a noun in a sentence is a bug waiting for n = 1 or
+n = 2. Reason: the dual. A helper with only 3-10 and 11+ renders «٢ يومًا» where
+Arabic wants «يومان», and two of anything is one of the most visible small
+numbers there is.
+
+**N5 — Four buckets, and only two of them care about case.** 1, 2, 3-10, 11+.
+In every slot 3-10 is the genitive plural and 11+ the accusative singular, so
+the case argument is ignored for both; only the one and two forms vary — one
+takes nominative, accusative and genitive, two takes a nominative and one
+oblique that serves both remaining cases. Reason: passing a case where it cannot
+change anything makes a call site look like it is deciding something it is not,
+and assuming a single form for the one or two bucket is wrong the moment the
+phrase is an object or follows a preposition: «سورة واحدة» becomes «سورةً واحدةً»
+and «سورتان» becomes «سورتين».
+
+**N6 — Tanwīn only where it distinguishes.** The 11+ accusative keeps its
+fatḥatayn, and so do the accusative and genitive one-forms. The nominative
+one-form and the 3-10 genitive plural do not. Reason: a mark that separates two
+readings earns its place; one that repeats what position already says only makes
+the sentence heavier. Either choice is correct Arabic — but one table cannot
+hold both, and the mix is the only version that is wrong.
+
+**N7 — When nothing can agree, label it.** A definite noun, a colon, then the
+number: «صفحات اليوم: {n}», «الجذور: {n} · المواضع: {m}». In a tight row, a
+parenthetical: «عثراتي ({n})». Reason: after a colon nothing agrees with
+anything, so the sentence cannot be wrong, and it keeps the noun — which a bare
+«{n} اليوم» drops, leaving a screen reader with a number and no subject.
+
+**N8 — A masdar frame takes the genitive.** A masdar standing as a label annexes
+its object — «تحميل الملف», «إظهار التفاصيل» — so a counted phrase in that slot is
+مضاف إليه and genitive. It governs an accusative object only when it is annexed
+to something else: «أعجبني إظهارُك آيةً واحدةً». Reason: one construction, one
+case. Accusative in a label puts «إظهار آيةً واحدةً» beside «تحميل سورةً واحدةً» —
+the same shape in two cases, in one release.
+
+**N9 — A decimal takes no phrase, and a bound is not a count.** A rate like 2.5
+pages a day keeps a bare number: no counted form exists for it, and a fixed noun
+breaks the integer case, where «٢٫٥ صفحة» is right and «٣ صفحة» is not. Its
+digits come from `toArabicDigits`, not `digits()`: `digits()` and
+`toEasternArabicNumerals` convert 0–9 only and leave an ASCII dot between
+Arabic-Indic digits, printing «٢.٥» where the reader expects «٢٫٥». A ceiling —
+the highest number a reader may type — is named `{max}` and formatted as a key.
+Reason: an honest divergence beats forced agreement, a phrase must never be
+fillable into a bound, and a decimal is exactly where the digit helper does the
+wrong thing without failing.
+
+**N10 — Zero is a form, not a fallback.** Only a noun with a
+`count.<noun>.zero` string uses it; every other noun falls back to the 11+ form.
+Reason: «٠ صفحات» is not idiomatic where «لا صفحات» is, but zero is sometimes a
+real value worth printing, so the choice belongs to the noun rather than to the
+helper.
+
+**N11 — English needs all of this too.** The default locale is English, and a
+plural noun after `{n}` prints "1 pages" the first time a count is one. Route
+English through the same rows; its buckets are one and many. Reason: Arabic was
+given a mechanism while the default language was left without one, and the
+reader who meets the app first is the one who concludes it is unfinished.
+
+**N12 — A count with no key is invisible.** Every sweep for stray numbers looks
+for keys and call sites, so a count built by direct interpolation escapes all of
+them. Reason: a release shipped one Latin progress line four lines above an
+Arabic-Indic chip, because the line had no key. If a surface genuinely cannot
+take the helper it belongs in the exception list the guard test reads, with the
+proof beside it — that list is what makes this rule enforceable rather than
+aspirational.
+
 ## End-to-end specs
 
 A spec that asserts a position, a rect, a count or an existence must assert

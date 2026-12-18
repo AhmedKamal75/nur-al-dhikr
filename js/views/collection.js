@@ -15,7 +15,7 @@ import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML } from '../core/utils.js';
 import { filterEntries } from '../domain/search.js';
-import { contentTitleFor } from '../domain/localeContent.js';
+import { contentTitleFor, sectionNameFor } from '../domain/localeContent.js';
 import { fieldTogglesFor, hasPendingScholarlyReview } from '../domain/contentLens.js';
 import { selectors } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
@@ -45,7 +45,7 @@ export function buildCollectionShareText(collection, itemIndex, lang = 'en') {
   }
   if (!titles.length) return '';
   const lines = titles.map((title, i) => `${i + 1}. ${title}`);
-  const name = pickLocale(collection?.name, lang);
+  const name = sectionNameFor(collection, lang);
   if (name) lines.unshift(name);
   return lines.join('\n');
 }
@@ -93,7 +93,7 @@ export function renderCollection(state) {
     <header class="view-header">
       <a class="back-link" href="${buildHash(VIEWS.COLLECTIONS)}" data-action="navigate" data-view="${VIEWS.COLLECTIONS}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('nav.collections', lang)}</a>
       <div class="view-header--row">
-        <h1 class="view__title">${escapeHTML(pickLocale(col.name, lang))}</h1>
+        <h1 class="view__title">${escapeHTML(sectionNameFor(col, lang))}</h1>
         <button type="button" class="icon-btn" data-action="rename-collection" data-id="${escapeHTML(col.id)}" aria-label="${t('collections.rename', lang)}" title="${t('collections.rename', lang)}">${icon('edit', { size: 18 })}</button>
         <button type="button" class="icon-btn" data-action="share-collection" data-id="${escapeHTML(col.id)}" aria-label="${t('collections.share', lang)}" title="${t('collections.share', lang)}">${icon('share', { size: 18 })}</button>
         <button type="button" class="icon-btn" data-action="delete-collection" data-id="${escapeHTML(col.id)}" aria-label="${t('collections.delete', lang)}">${icon('trash', { size: 18 })}</button>

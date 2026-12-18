@@ -235,12 +235,18 @@ of proper nouns — no rulings, grades or virtue texts touched):
 السالكين, `my-15-018` الداء والدواء. Each attribution is corroborated by
 the item's own notes field (author named in situ).
 Deliberately NOT backfilled: generic titles that name no unique work
-(`Kitab adh-Dhikr`, `Kitab al-Iman`, `ad-Du'at` ×4), editorial notes
-that are not sources at all (`Scholarly recommendation/practice`, `Fiqh
-consensus`, `Multiple Collections`, the Zaad al-Ma'aad method note), and
-`Sunan Malik` (non-standard naming, possible data error — left honestly
-unmapped rather than guessed). These keep rendering no Arabic source
-line, which is the honest state until scholar-sourced data arrives.
+(`Kitab adh-Dhikr`, `Kitab al-Iman`, `ad-Du'at` ×4) and editorial notes that are
+not sources at all (`Scholarly recommendation/practice`, `Fiqh consensus`,
+`Multiple Collections`, the Zaad al-Ma'aad method note).
+
+Since v5.17.308 neither language renders those ten values as a provenance line:
+English used to print an editorial note in a source slot, which is a false claim,
+while Arabic printed nothing. A source line has to name something a reader can
+check. If the notes are wanted they belong in a field of their own.
+
+`Sunan Malik` is a separate case and was described wrongly here until 2026-12-18:
+it is not backfilled, but the prefix table does map it to «موطأ مالك», so it
+renders Arabic and is not a gap.
 
 
 ## Tajweed corpus-located LPMQ class treatments (v5.17.150)

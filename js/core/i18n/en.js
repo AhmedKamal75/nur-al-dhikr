@@ -2724,6 +2724,9 @@ export const en = {
   'notes.futureHint':
     'The notes on this device were saved by a newer version of the app. Update to read them; nothing will be saved over them in the meantime.',
   'notes.count': '{n}',
+  // (v5.17.308) the generated name a migrated library section gets; label-first,
+  // so the number stays bare and no noun can disagree with it.
+  'library.sectionN': 'Section {n}',
   'notes.emptyTitle': 'No notes yet',
   'notes.emptyHint':
     'Open an ayah in the Qur’an reader, open its ayah study panel, and add your first note from there.',

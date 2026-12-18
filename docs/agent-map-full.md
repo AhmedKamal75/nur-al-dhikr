@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 388
+- js modules: 285 — data files: 30 — tests: 389
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -736,10 +736,10 @@ job: the app's icon system. A small set of hand-drawn (not copied) line icons as
 
 job: Converts legacy or partially-shaped documents into the current unified schema before they reach schema.js normalization. Nothing is ever discarded silently: unknown top-level fields are preserved und…
 
-- exports: `migrate` (function)
+- exports: `generatedSectionName` (function), `migrate` (function)
 - emits: —
 - handles: —
-- i18n: —
+- i18n: `library.sectionN`
 - routes: —
 
 ### `js/core/router.js`
@@ -1520,10 +1520,10 @@ job: (LEX-01) field-aware lexical provenance states. The lexicon must never fabr
 
 job: Strict language-separation helpers for devotional content rendering. Contract (Content & i18n audit): AR (ar): Arabic matn only. Transliteration and translation are NEVER
 
-- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `virtueFor` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceLineFor` (function), `noteFor` (function)
+- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `sectionNameFor` (function), `virtueFor` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceLineFor` (function), `noteFor` (function)
 - emits: —
 - handles: —
-- i18n: —
+- i18n: `library.sectionN`
 - routes: —
 
 ### `js/domain/locations.js`
@@ -4335,6 +4335,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gardenState`: `js/domain/garden.js`
 - `generateAyahCardBlob`: `js/services/shareCard.js`
 - `generateCardBlob`: `js/services/shareCard.js`
+- `generatedSectionName`: `js/core/migration.js`
 - `genericSourceState`: `js/domain/lexicalProvenance.js`
 - `getAdhanAudio`: `js/services/audioStore.js`
 - `getAudio`: `js/services/audioStore.js`
@@ -5086,6 +5087,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `searchSurahs`: `js/domain/search.js`, `js/views/palette.js`
 - `searchTafsir`: `js/domain/tafsirSearch.js`
 - `sectionCount`: `js/core/i18n/plural.js`
+- `sectionNameFor`: `js/domain/localeContent.js`
 - `seek`: `js/services/player.js`
 - `seekBy`: `js/services/player.js`
 - `seekValueText`: `js/domain/spokenTime.js`
@@ -6496,6 +6498,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `generateayahcardblob`: `js/services/shareCard.js`
 - `generatecardblob`: `js/services/shareCard.js`
 - `generated`: `js/domain/wmm-coefs.js`
+- `generatedsectionname`: `js/core/migration.js`
 - `generator`: `js/domain/whatsNew.js`
 - `generic`: `js/ui/menus.js`
 - `genericsourcestate`: `js/domain/lexicalProvenance.js`
@@ -7987,6 +7990,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `seconds`: `js/app/readingTimer.js`, `js/domain/sleepTimer.js`, `js/domain/spokenTime.js`
 - `section`: `js/core/config/nav.js`, `js/core/config/sanitize.js`, `js/ui/shell.js`, `js/views/library.js`
 - `sectioncount`: `js/core/i18n/plural.js`
+- `sectionnamefor`: `js/domain/localeContent.js`
 - `sections`: `js/ui/shell.js`, `js/views/category.js`, `js/views/settings.js`
 - `seed`: `js/services/surahPlayback.js`, `js/views/garden.js`
 - `seeds`: `js/views/garden.js`
@@ -8705,6 +8709,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/c79-ayah-step.test.js` — 5.17.293 (C79). The study modal held exactly one ayah: every entry point re-opened a fixed reference, so reading on meant closing, finding the next ayah and opening (pins: `../js/app/handlers/quran.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/domain/ayahStep.js`, `../js/views/ayahStudy.js`)
 - `tests/c79-flip-refusal.test.js` — 5.17.289. The storage-mode flip is destructive: it clears the corpus the clear button clears. It used to write the mode, await the clear, and then toast success (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/c83-hadith-book-size.test.js` — (v5.17.298, C83) a reader is told what a hadith book costs before the tap that spends it. The size line hangs off bookOfflineReady, so the removal case falls out of (pins: `../js/core/state.js`, `../js/core/utils.js`, `../js/views/hadith.js`)
+- `tests/c86-provenance-parity.test.js` — (v5.17.308) a hadith card shows the same provenance line in both languages, and where there is nothing to name, neither language invents one. (pins: `../js/core/migration.js`, `../js/domain/localeContent.js`)
 - `tests/calendar-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/calendar-home-continuations.test.js` — (no header comment) (pins: `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/calendar.js`, `../js/views/home.js`)
 - `tests/calendarRecurrence.test.js` — item 12 (calendar recurrence) gates: 1. weekly/monthly/yearly match calendar fields (short months skip, Feb 29 keeps leap years), floored at startDate and capped by endDate; (pins: `../js/domain/calendar.js`, `../js/services/calendarNotes.js`, `../js/ui/calendarModals.js`)
