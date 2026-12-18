@@ -150,7 +150,19 @@ export function validateHadithDoc(raw) {
   const sections = Array.isArray(raw.sections)
     ? raw.sections
         .filter((s) => s && typeof s === 'object' && typeof s.id === 'string')
-        .map((s) => ({ id: s.id, name: String(s.name ?? ''), count: Number(s.count) || 0 }))
+        .map((s) => ({
+          id: s.id,
+          // (v5.17.304) A section name is a plain string in the six books whose
+          // sections are real chapters, and {en, ar} in the two Forty Hadith
+          // books, whose single section is the book itself. Stringifying the
+          // object turned it into "[object Object]" on screen; the name keeps
+          // whichever shape the data carries, and the view picks the language.
+          name:
+            s.name && typeof s.name === 'object' && !Array.isArray(s.name)
+              ? { en: String(s.name.en ?? ''), ar: String(s.name.ar ?? s.name.en ?? '') }
+              : String(s.name ?? ''),
+          count: Number(s.count) || 0,
+        }))
     : [];
   return {
     id: raw.id,
