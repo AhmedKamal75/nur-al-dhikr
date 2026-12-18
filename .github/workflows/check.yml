@@ -184,9 +184,16 @@ jobs:
       # (four workers run states in parallel, so a gap between two directories is
       # the scheduler, not a duration). `--reporter=list` prints one line per
       # test with its own duration, which is the measurement the row is missing.
-      - run: EVIDENCE_MATRIX=1 npm run e2e -- --reporter=list
+      # (v5.17.309) The list reporter's durations live only in the log, which
+      # needs admin auth to read, so the same run also writes the JSON reporter's
+      # report and uploads it: a per-test duration table that anyone can download
+      # from the run page. This changes no app byte; it exists so the next
+      # question about this leg - which specs run near their budget, and which
+      # assertions can only fail by arriving early - can be answered from data.
+      - run: EVIDENCE_MATRIX=1 npm run e2e -- --reporter=list,json
         env:
           CI: true
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/durations.json
           # Keep the trace of a failed attempt, not all four projects' worth.
           PW_TRACE: retain-on-failure
           # This leg is a measurement, so it does not retry: a retry records a
@@ -198,6 +205,17 @@ jobs:
         with:
           name: browser-evidence-traces
           path: test-results/
+          retention-days: 30
+      # The durations on their own, so reading them does not mean downloading
+      # the traces. run_attempt for the same reason the other evidence artifacts
+      # carry it: v4 artifacts are immutable, so a re-run that reuses the name
+      # fails its upload step and the re-run's evidence is lost.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence-durations-${{ github.run_attempt }}
+          path: test-results/durations.json
+          if-no-files-found: warn
           retention-days: 30
 
   reveal-trace:

@@ -1,3 +1,7 @@
+# v5.17.309 - Hadith chapters in Arabic
+
+- Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.
+
 # v5.17.308 - Hadith sources in Arabic
 
 - The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. A library imported from the old format now gets its section names in Arabic too, instead of an English placeholder.

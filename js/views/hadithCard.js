@@ -15,6 +15,14 @@ import { pickLocale, escapeHTML, highlightMatch } from '../core/utils.js';
 import { VIEWS } from '../core/config.js';
 import { hadithNarrator } from '../domain/hadithStudy.js';
 
+/** (v5.17.304, extended v5.17.309) A chapter name is a plain string where no
+ *  Arabic has been sourced, and {en, ar} everywhere else. One reader, so a
+ *  site can never be half-localized and an object can never reach the DOM.
+ *  Every surface that prints a chapter — contents list, search hits, the
+ *  ayah-study tab, the card itself — resolves the name through here. */
+export const sectionLabel = (name, lang) =>
+  typeof name === 'string' ? name : pickLocale(name, lang);
+
 /** One hadith card. `n` deep-link targeting highlights it via data attribute.
  *  (v4.6.0) cards carry the same action trio the azkar cards do: copy,
  *  share, listen — the "same treatment as azkar and quran" ask.
@@ -61,6 +69,11 @@ export function hadithCardHTML(
       : showArabic && h.ar
         ? `<p class="hadith-card__arabic" dir="rtl" lang="ar">${highlightMatch(h.ar, hl)}</p>`
         : '';
+  // (v5.17.309) The label is resolved to a string here, at the one place it is
+  // consumed. `sectionName` arrives as a name that may be {en, ar}; the gates
+  // below are truthiness tests, and an object is always truthy — a card with no
+  // chapter would open a chapter row and print "[object Object]" into it.
+  const section = sectionLabel(sectionName, lang);
   const memRow = memorizing
     ? `
     <div class="hadith-card__mem">
@@ -83,7 +96,7 @@ export function hadithCardHTML(
   <article class="hadith-card${isTarget ? ' hadith-card--target' : ''}" ${isTarget ? 'data-hadith-target' : ''} id="hadith-${escapeHTML(num)}" tabindex="-1">
     <div class="hadith-card__meta">
       <span class="hadith-card__number" dir="ltr">#${escapeHTML(num)}</span>
-      ${sectionName ? `<span class="hadith-card__section">${escapeHTML(sectionName)}</span>` : ''}
+      ${section ? `<span class="hadith-card__section">${escapeHTML(section)}</span>` : ''}
       ${gradeChip}
       ${
         manageable
@@ -95,7 +108,7 @@ export function hadithCardHTML(
     ${h.en && showTranslation && lang !== 'ar' ? `<p class="hadith-card__translation" dir="ltr">${highlightMatch(h.en, hl)}</p>` : ''}
     ${
       hasReference ||
-      sectionName ||
+      section ||
       narrator ||
       (typeof h.grade === 'string' && ['sahih', 'hasan', 'daif', 'mawdu'].includes(h.grade)) ||
       hasNote
@@ -105,7 +118,7 @@ export function hadithCardHTML(
       <dl class="disclosure__list">
         ${bookName ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.collection', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(bookName)}</dd></div>` : ''}
         ${hasReference ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.reference', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(bookName ? `${bookName} · #${num}` : `#${num}`)}</dd></div>` : ''}
-        ${sectionName ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.chapter', lang)}</dt><dd class="disclosure__def" dir="auto"${sectionId ? ` data-section-id="${escapeHTML(sectionId)}"` : ''}>${escapeHTML(sectionName)}</dd></div>` : ''}
+        ${section ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.chapter', lang)}</dt><dd class="disclosure__def" dir="auto"${sectionId ? ` data-section-id="${escapeHTML(sectionId)}"` : ''}>${escapeHTML(section)}</dd></div>` : ''}
         ${narrator ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.narrator', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(narrator)}</dd></div>` : ''}
         ${typeof h.grade === 'string' && ['sahih', 'hasan', 'daif', 'mawdu'].includes(h.grade) ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.gradeLabel', lang)}</dt><dd class="disclosure__def">${t(`hadith.grade.${h.grade}`, lang)}</dd></div>` : ''}
         ${hasNote ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.note', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(note)}</dd></div>` : ''}

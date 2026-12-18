@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.309",
+      "title": "Hadith chapters in Arabic",
+      "date": "2026-12-18",
+      "en": "Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.",
+      "ar": "صارت أسماء أبواب الحديث تُقرأ بالعربية في الفهرس، وبطاقات القارئ، ونتائج البحث بين الكتب، وتبويب الحديث في دراسة الآية. ويبقى عنوان واحد بالإنجليزية، هو مقدمة صحيح البخاري، لأنه ليس بابًا في الحقيقة بل أثر من الاستخراج يجمع أحاديث تنتمي إلى أبواب أخرى، ويُصلَح في الإصدار التالي."
+    },
+    {
       "version": "5.17.308",
       "title": "Hadith sources in Arabic",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "Filtering the gift list now always takes effect, instead of sometimes leaving the full list showing.",
       "ar": "تصفية الصدقات تعمل الآن دائمًا، ولم تعد تُبقي القائمة كاملة ظاهرة."
-    },
-    {
-      "version": "5.17.303",
-      "title": "Hadith contents and Kids in Arabic digits",
-      "date": "2026-12-18",
-      "en": "The hadith contents list and the Kids screen now write their counts in Arabic digits.",
-      "ar": "أعداد فهرس الحديث وشاشة قرآن الأطفال تُكتب الآن بالأرقام ٠١٢٣٤٥٦٧٨٩."
     }
   ]
 }

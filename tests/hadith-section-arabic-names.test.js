@@ -2,6 +2,12 @@
  * tests/hadith-section-arabic-names.test.js — (v5.17.304) the shortcut that
  * gives two books their Arabic section names, pinned so it cannot spread.
  *
+ * (v5.17.309) The six chaptered books now carry Arabic names of their own,
+ * sourced and reviewed row by row (tests/hadith-chapter-names-ar.test.js
+ * holds that table). This file keeps its own job: an Arabic name is either
+ * inherited by the one-section equalities below, or it was sourced — never
+ * invented for a book nobody checked.
+ *
  * The Forty Hadith books have exactly one section, that section's English name
  * is character-identical to the book's, and its count is the book's hadith
  * count. In that case the section IS the book, so its Arabic name is inherited
@@ -59,11 +65,23 @@ test('a qualifying book carries its Arabic name, equal to the index', () => {
   );
 });
 
-test('no other book has a section carrying an Arabic name', () => {
+/** The six books whose chapter names were sourced from open-hadith-data
+ *  v1.1.0 and reviewed row by row; their names are not inherited and are
+ *  not this file's subject. */
+const SOURCED = [
+  'bukhari.json',
+  'muslim.json',
+  'abudawud.json',
+  'tirmidhi.json',
+  'nasai.json',
+  'ibnmajah.json',
+];
+
+test('no book outside the sourced six invents an Arabic section name', () => {
   const offenders = [];
   for (const file of files) {
     const doc = read(file);
-    if (qualifies(doc)) continue;
+    if (qualifies(doc) || SOURCED.includes(file)) continue;
     for (const s of doc.sections ?? []) {
       if (typeof s.name === 'object') offenders.push(`${file}: ${JSON.stringify(s.name)}`);
     }
@@ -73,6 +91,9 @@ test('no other book has a section carrying an Arabic name', () => {
     [],
     `sections given an Arabic name without qualifying: ${offenders.join(' | ')}`
   );
+  // and the exclusion is a list, not a hole: a seventh book gaining Arabic
+  // names has to be added here on purpose
+  assert.equal(SOURCED.length, 6, 'the sourced set is the six chaptered books');
 });
 
 test('the two Forty Hadith books keep their one-section shape', () => {

@@ -142,13 +142,42 @@ works in the public domain.
 - The build enforces 1:1 Arabic↔English alignment by hadith number and
   drops sunnah.com's non-hadith book-introduction placeholders (203 rows
   in Muslim, 9 in Bukhari).
-- Chapter (book) headings are shipped in English as published by the
-  source dataset; a bilingual chapter-name overlay is a known follow-up.
+- Chapter (book) headings were shipped in English only until v5.17.309;
+  their Arabic names are sourced and recorded in the section below.
 - Integrity gates: no markup-like payloads, unique numbers, every row
   reachable through its chapter, counts consistent with the index. The
   event-handler check is anchored to tag context — ordinary prose with an
   equals sign (Ibn Majah #1805, "even one = then three sheep") is text,
   not markup.
+
+## Hadith chapter names in Arabic (v5.17.309)
+
+From this release `sections[].name` in the six chaptered books is `{ en, ar }`,
+and every surface that prints a chapter resolves it through one reader
+(`sectionLabel` in `js/views/hadithCard.js`), so a chapter can never read one
+language in one place and the other elsewhere. Bukhari's section 0 is the one
+row with no Arabic: it is a scrape bucket sunnah.com does not name as a
+chapter, so it keeps the plain English string it has always carried rather
+than a name nobody sourced.
+
+Every Arabic name is `books[].name_ar` from **open-hadith-data v1.1.0**,
+licensed CC0 1.0; the text it carries is sunnah.com's. The path into the
+release archive is the same for all six, and each line below names its own
+file inside it:
+
+- `bukhari` — open-hadith-data v1.1.0 · `collections-json.zip → bukhari.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 97 of 98 sections (section 0 has no source).
+- `muslim` — open-hadith-data v1.1.0 · `collections-json.zip → muslim.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 57 of 57 sections.
+- `abudawud` — open-hadith-data v1.1.0 · `collections-json.zip → abudawud.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 43 of 43 sections.
+- `tirmidhi` — open-hadith-data v1.1.0 · `collections-json.zip → tirmidhi.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 49 of 49 sections.
+- `nasai` — open-hadith-data v1.1.0 · `collections-json.zip → nasai.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 51 of 51 sections.
+- `ibnmajah` — open-hadith-data v1.1.0 · `collections-json.zip → ibnmajah.json → books[].name_ar` · CC0 1.0 · sunnah.com text · 38 of 38 sections.
+
+Two things about these names are deliberate and pinned by
+tests/hadith-chapter-names-ar.test.js: the `كتاب` prefix stays on every row
+that carries it (a chapter title is a name, and the inconsistency is in the
+English), and the source's orthography is kept as printed — alif maqsura in
+`الوحى`, and the U+200F that Muslim's rain chapter carries. The English side of
+each name is character-identical to what the app printed before this release.
 
 ## Adhkar rebuild (data/adhkar.json, v5)
 
