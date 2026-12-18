@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.308 - Hadith sources in Arabic
+
+Date: 2026-12-18
+
+- The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. A library imported from the old format now gets its section names in Arabic too, instead of an English placeholder.
+  Arabic: صار سطر المصدر تحت الحديث يُقرأ بالعربية كما بالإنجليزية. وثمانية أعمال كان اسمها بالإنجليزية فقط تُسمّى الآن باللغتين، ولم تعد المدخلات التي كانت ملاحظات تحريرية لا مصادر تُعرض كمصادر في أي من اللغتين. والمكتبة المستوردة من الصيغة القديمة صارت أسماء أقسامها بالعربية أيضًا بدلًا من نص إنجليزي مؤقت.
+
 ## v5.17.307 - Counts agree with their number
 
 Date: 2026-12-18

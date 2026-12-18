@@ -3,6 +3,10 @@ for (const lang of ['en', 'ar']) {
   test(`all expanded sidebar sections keep full labels and keyboard disclosure (${lang})`, async ({
     page,
   }, testInfo) => {
+    // Seven sections, each toggled twice with a keyboard pass between: on the
+    // 4-viewport leg that is a long walk, and 30s is the runner's default, not
+    // the work's budget.
+    test.setTimeout(90000);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.addInitScript(
       (language) =>
@@ -16,14 +20,26 @@ for (const lang of ['en', 'ar']) {
     const sections = page.locator('#bottomnav .nav__scroller .nav__section');
     await expect(sections.first()).toBeVisible({ timeout: 20000 });
     expect(await sections.count()).toBeGreaterThanOrEqual(5);
+    // (v5.17.308) The `open` attribute on a nav door is APP-owned: the render
+    // derives it from the active view, and a gesture writes a session pin that
+    // outranks it (ui/disclosurePins.js). So a section can be open because this
+    // loop pinned it a moment ago, not because the click failed — the spec read
+    // that as a broken disclosure and reddened once on the tablet leg. Drop the
+    // pins before each section so every assertion starts from the derived
+    // state, which is the state the product actually promises on a fresh load.
+    await page.evaluate(async () => {
+      const m = await import('/js/ui/disclosurePins.js');
+      window.__clearNavPins = m.clearDisclosurePins;
+    });
     for (let i = 0; i < (await sections.count()); i++) {
+      await page.evaluate(() => window.__clearNavPins());
       const section = sections.nth(i),
         details = section.locator('details'),
         toggle = section.locator('summary'),
         link = section.locator('.nav__section-link');
       if ((await details.getAttribute('open')) !== null) {
         await toggle.click();
-        await expect(details).not.toHaveAttribute('open', '');
+        await expect.poll(() => details.getAttribute('open'), { timeout: 5000 }).not.toBe('');
       }
       await page.waitForTimeout(100);
       await toggle.focus();

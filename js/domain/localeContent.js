@@ -15,7 +15,9 @@
  * tests/content-i18n-audit.test.js.
  */
 
-import { pickStrict } from '../core/utils.js';
+import { pickLocale, pickStrict } from '../core/utils.js';
+import { digits } from '../core/i18n/plural.js';
+import { t } from '../core/i18n.js';
 
 const ARABIC_SCRIPT_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
@@ -67,6 +69,26 @@ export function contentTitleFor(item, lang) {
   );
 }
 
+/**
+ * (v5.17.308) A library section's name in the reader's language, with a repair
+ * for records migrated before this release.
+ *
+ * Libraries imported by the old migration persisted `{ en: 'Section 1', ar: '' }`
+ * — the Arabic side was simply never generated — so `pickLocale` fell back to the
+ * English side and an Arabic reader saw "Section 3" in the contents list. Rather
+ * than re-migrate or rewrite stored data, the
+ * one reader that renders a section name falls back to the generated name when
+ * the picked side is empty: old records read Arabic today, new ones never need
+ * the fallback, and no stored value is touched.
+ */
+export function sectionNameFor(section, lang) {
+  const picked = pickStrict(section?.name, lang);
+  if (picked && picked.trim()) return picked;
+  const order = Number(section?.order) || 1;
+  const n = digits(order, lang);
+  return t('library.sectionN', lang, { n });
+}
+
 /** Virtue in the active language only — missing side renders nothing. */
 export function virtueFor(item, lang) {
   return pickStrict(item?.virtues, lang);
@@ -93,6 +115,22 @@ const COLLECTION_AR = [
   ["sunan an-nasa'i (al-kubra)", 'سنن النسائي الكبرى'],
   ['sunan an-nasai (al-kubra)', 'سنن النسائي الكبرى'],
   ['muwatta malik', 'موطأ مالك'],
+  // (v5.17.308) Classical works whose Arabic already exists in this repo as
+  // reference.reference_ar.collection, copied from data/duas.json rather than
+  // written here: al-Faraj :14339, Hilyat al-Awliya' :14742/:14785/:15405,
+  // Siyar A'lam an-Nubala' :15705, I'lam al-Muwaqqi'in :15788,
+  // Tarikh Dimashq :17325, Majma' az-Zawa'id :17825, Madarij as-Salikin :20415,
+  // ad-Da' wa ad-Dawa' :20457. The backfill is documented at
+  // data/SOURCES.md:229-236. Items that carry reference_ar already resolved
+  // through it; these entries cover the same work named without it.
+  ["hilyat al-awliya'", 'حلية الأولياء'],
+  ["al-faraj ba'd ash-shiddah", 'الفرج بعد الشدة'],
+  ["siyar a'lam an-nubala'", 'سير أعلام النبلاء'],
+  ["i'lam al-muwaqqi'in", 'إعلام الموقعين'],
+  ['tarikh dimashq', 'تاريخ دمشق'],
+  ["majma' az-zawa'id", 'مجمع الزوائد'],
+  ['madarij as-salikin', 'مدارج السالكين'],
+  ["ad-da' wa ad-dawa'", 'الداء والدواء'],
   ['sunan mālik', 'موطأ مالك'],
   ['musnad ahmad', 'مسند أحمد'],
   ['musnad aḥmad', 'مسند أحمد'],
@@ -199,6 +237,41 @@ function mapSingleCollection(segment) {
   return '';
 }
 
+/**
+ * (v5.17.308) Values that are not sources, and must not be shown as one in
+ * either language.
+ *
+ * Four are generic titles that name no unique work and six are editorial notes
+ * ("Scholarly recommendation", "Fiqh consensus", "Multiple Collections"…).
+ * data/SOURCES.md:237-242 records that they were deliberately left without
+ * Arabic; the consequence was an asymmetry — English printed an editorial note
+ * in a source slot, which is a false claim, and Arabic printed nothing. A
+ * provenance line has to name something a reader can check, so both sides drop
+ * them. If anyone wants the notes back they are content for a field of their
+ * own, not for this one.
+ */
+const NOT_A_SOURCE = new Set([
+  "ad-du'at",
+  "ad-du'at al-kabir",
+  'kitab adh-dhikr',
+  'kitab al-iman',
+  'scholarly recommendation',
+  'scholarly practice',
+  'scholarly practice from sahabah',
+  'fiqh consensus',
+  'multiple collections',
+]);
+
+/** True for the values above, compared on the folded form the table uses. */
+function isNotASource(raw) {
+  const folded = foldCollectionSegment(String(raw || '').trim())
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (NOT_A_SOURCE.has(folded)) return true;
+  return folded.startsWith("method from zaad al-ma'aad");
+}
+
 function mapCollectionPrefix(collection) {
   const raw = String(collection || '').trim();
   if (!raw) return '';
@@ -221,10 +294,13 @@ function mapCollectionPrefix(collection) {
  *  string cannot be localized (caller then omits it instead of leaking).
  *  Real Arabic source data (reference_ar.collection) wins over the mapper. */
 export function collectionFor(item, lang) {
-  const arColl = item?.reference?.reference_ar?.collection;
-  if (lang === 'ar' && typeof arColl === 'string' && arColl.trim()) return arColl.trim();
   const raw = String(item?.reference?.collection || '').trim();
   if (!raw) return '';
+  // (v5.17.308) A value that is not a source is not rendered as one in either
+  // language — the English half used to present an editorial note as a source.
+  if (isNotASource(raw)) return '';
+  const arColl = item?.reference?.reference_ar?.collection;
+  if (lang === 'ar' && typeof arColl === 'string' && arColl.trim()) return arColl.trim();
   if (lang === 'ar') return mapCollectionPrefix(raw);
   return raw;
 }

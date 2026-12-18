@@ -1,3 +1,7 @@
+# v5.17.308 - Hadith sources in Arabic
+
+- The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. A library imported from the old format now gets its section names in Arabic too, instead of an English placeholder.
+
 # v5.17.307 - Counts agree with their number
 
 - English now reads "1 page" rather than "1 pages", and Arabic no longer repeats the noun after a count.
