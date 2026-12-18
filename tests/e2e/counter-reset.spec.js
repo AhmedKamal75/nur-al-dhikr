@@ -66,7 +66,10 @@ for (const lang of ['en', 'ar'])
     await page.locator('[data-action="counter-reset-confirm"]').click();
     expect((await read()).count).toBe(31);
     await expect(page.locator('[data-reset-cancel]')).toBeFocused();
-    await expect(page.locator('[data-counter-reset-review]')).toContainText('31 / 40');
+    // (v5.17.302) the review line is a count pair, so Arabic renders Arabic-Indic
+    await expect(page.locator('[data-counter-reset-review]')).toContainText(
+      lang === 'ar' ? '٣١ / ٤٠' : '31 / 40'
+    );
     const reviewedToken = await page
       .locator('[data-action="counter-reset-confirm"]')
       .getAttribute('data-token');

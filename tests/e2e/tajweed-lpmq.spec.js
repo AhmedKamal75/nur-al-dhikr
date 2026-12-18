@@ -63,7 +63,10 @@ for (const lang of ['en', 'ar']) {
       engine.answerClassify(rt.practiceSession.questions[rt.practiceSession.qIndex].correctAnswer);
       engine.advanceClassifyRound();
     });
-    await expect(page.locator('.practice-summary__score')).toContainText('5/5');
+    // (v5.17.302) the score is a count pair, so Arabic renders Arabic-Indic
+    await expect(page.locator('.practice-summary__score')).toContainText(
+      lang === 'ar' ? '٥/٥' : '5/5'
+    );
     await page.evaluate(async () => (await import('/js/ui/modal.js')).closeModal());
     await page.goto('./#/tajweed-course');
     await expect(

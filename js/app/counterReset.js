@@ -48,7 +48,12 @@ export function counterResetReviewHTML(snapshot, lang, token) {
   return `<div data-counter-reset-review="${token}">
     <h2 id="modal-title-counter-reset">${escapeHTML(t('counterReset.title', lang))}</h2>
     <p class="counter-reset__phrase" dir="auto">${escapeHTML(snapshot.label)}</p>
-    <p>${escapeHTML(t('counterReset.progress', lang, { count: `\u2066${digits(snapshot.count, lang)}`, target: `${snapshot.target}\u2069` }))}</p>
+    <p>${escapeHTML(
+      t('counterReset.progress', lang, {
+        count: digits(snapshot.count, lang),
+        target: digits(snapshot.target, lang),
+      })
+    )}</p>
     <p>${escapeHTML(t('counterReset.cycles', lang, { n: digits(snapshot.cycles, lang) }))}</p>
     <p>${escapeHTML(t('counterReset.only', lang))}</p>
     <div class="editor-form__actions">
