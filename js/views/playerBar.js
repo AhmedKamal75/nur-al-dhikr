@@ -17,6 +17,7 @@ import {
   recitationChipsHTML,
   recitationEchoHTML,
 } from '../ui/recitationConsole.js';
+import { digits } from '../core/i18n/plural.js';
 
 // Speed ladder: the canonical VERSE_RATES (services/surahPlayback.js) —
 // the file bar used to keep its own copy and the two already disagreed.
@@ -181,7 +182,7 @@ function miniBarHTML(state, lang) {
   const toggle = isRecite ? 'recite-pause-toggle' : 'player-toggle';
   const quit = isRecite ? 'recite-stop' : 'player-close';
   const playing = isRecite ? sp.paused !== true : p.playing === true;
-  const label = isRecite ? `${sp.surah}:${sp.ayah} / ${sp.total}` : `#${p.surah}`;
+  const label = isRecite ? `${sp.surah}:${sp.ayah} / ${digits(sp.total, lang)}` : `#${p.surah}`;
   const surah = state.quran.meta?.surahs?.find(
     (x) => String(x.number) === String(isRecite ? sp.surah : p.surah)
   );

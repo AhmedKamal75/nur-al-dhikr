@@ -253,7 +253,7 @@ export function renderPrayer(state) {
   const weekCells = week
     .map(
       (d) => `
-    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long' })}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
+    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long' })}: ${digits(d.count, lang)}/${digits(d.total, lang)}" title="${digits(d.count, lang)}/${digits(d.total, lang)}">
       <span class="plog-week__label" aria-hidden="true">${d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'narrow' })}</span>
       <span class="plog-week__dots" aria-hidden="true">
         ${PRAYER_KEYS.map((k) => `<span class="plog-dot ${d.states[k] ? `plog-dot--${d.states[k]}` : ''}"></span>`).join('')}
@@ -291,7 +291,7 @@ export function renderPrayer(state) {
         day: 'numeric',
       });
       const bucket = completenessBucket(c.count);
-      const countLabel = `${c.count}/${PRAYER_KEYS.length}`;
+      const countLabel = `${digits(c.count, lang)}/${PRAYER_KEYS.length}`;
       return `<span class="heatmap__cell plog-month__cell plog-month__cell--${bucket} ${
         c.key === plogTodayKey ? 'heatmap__cell--today' : ''
       }" role="img" aria-label="${escapeHTML(dayLabel)}: ${countLabel}" title="${escapeHTML(c.key)}: ${countLabel}">${c.date.getDate()}</span>`;
@@ -433,7 +433,7 @@ export function sunnahPanelHTML(state) {
   const sunnahWeekCells = sunnahWeek(state.sunnahLog, now)
     .map(
       (d) => `
-    <div class="plog-week__day ${d.count === SUNNAH_ITEMS.length ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.dateKey}: ${d.count}/${SUNNAH_ITEMS.length}" title="${d.count}/${SUNNAH_ITEMS.length}">
+    <div class="plog-week__day ${d.count === SUNNAH_ITEMS.length ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.dateKey}: ${digits(d.count, lang)}/${SUNNAH_ITEMS.length}" title="${digits(d.count, lang)}/${SUNNAH_ITEMS.length}">
       <span class="plog-week__label" aria-hidden="true">${d.dateKey.slice(8)}</span>
       <span class="plog-week__dots" aria-hidden="true">${SUNNAH_ITEMS.map((i) => `<span class="plog-dot ${d.entry[i.id] ? 'plog-dot--prayed' : ''}"></span>`).join('')}</span>
     </div>`

@@ -34,6 +34,7 @@ import {
   courseProgress,
   searchSessions,
 } from '../domain/tajweedCourse.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Literal i18n keys, not computed ones: a typo then fails the i18n scan
  *  instead of rendering an empty label. */
@@ -210,7 +211,7 @@ export function renderTajweedCourse(state) {
           <header class="taj-course__stage-head">
             <span class="taj-course__stage-order">${escapeHTML(t('tajweedCourse.stage', lang))} ${escapeHTML(String(stage.order))}</span>
             <h2 class="taj-course__stage-title">${escapeHTML(pickLocale(stage.title, lang))}</h2>
-            <span class="taj-course__stage-count">${sp.done} / ${sp.total}</span>
+            <span class="taj-course__stage-count">${sp.done} / ${digits(sp.total, lang)}</span>
           </header>
           <p class="taj-course__stage-why">${escapeHTML(pickLocale(stage.why, lang))}</p>
           <ul class="taj-course__sessions">${stage.sessions.map((s) => sessionRow({ ...s, stageId: stage.id }, state, lang)).join('')}</ul>
@@ -239,7 +240,7 @@ export function renderTajweedCourse(state) {
     <div class="taj-course__head">
       <h1>${escapeHTML(t('tajweedCourse.title', lang))}</h1>
       <div class="taj-course__overall" role="progressbar" aria-valuenow="${Math.round(overall.ratio * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHTML(t('tajweedCourse.progress', lang))}">
-        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${overall.done} / ${overall.total}</span>
+        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${overall.done} / ${digits(overall.total, lang)}</span>
       </div>
     </div>
     <p class="taj-course__intro">${escapeHTML(t('tajweedCourse.intro', lang))}</p>

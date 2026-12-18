@@ -15,6 +15,7 @@ import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
 import { QURAN_RECITERS } from '../core/config.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Short voice label for the console's reciter chip ("Alafasy", "Husary"…). */
 export function reciterShortLabel(reciterId, lang) {
@@ -156,7 +157,7 @@ export function recitationChipsHTML(snap, lang, cls, opts = {}) {
   <div class="rec-console-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${snap.progressPct}" aria-label="${t('audio.sessionProgress', lang)}">
     <span class="rec-console-progress__fill" style="width:${snap.progressPct}%"></span>
   </div>
-  <p class="rec-console-count" dir="ltr">${snap.ayah} / ${snap.total}</p>`;
+  <p class="rec-console-count" dir="ltr">${snap.ayah} / ${digits(snap.total, lang)}</p>`;
   return `
   ${progress}
   <div class="rec-console-transport" role="group" aria-label="${t('audio.transport', lang)}">

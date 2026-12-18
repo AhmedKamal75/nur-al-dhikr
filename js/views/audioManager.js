@@ -234,7 +234,7 @@ export function renderAudio(state) {
     <section class="panel panel--dl">
       <div class="panel__header">
         <h2>${escapeHTML(lang === 'ar' && selected.nameAr ? selected.nameAr : selected.nameEn)}${selRewaya ? ` — ${escapeHTML(selRewaya)}` : ''}${selTrans ? ` <span class="chip chip--muted">${escapeHTML(selTrans)}</span>` : ''}</h2>
-        <span class="chip__count">${doneCount} / 114 · ${formatBytes(totalBytes, lang)}</span>
+        <span class="chip__count">${digits(doneCount, lang)} / 114 · ${formatBytes(totalBytes, lang)}</span>
       </div>
       ${resumeBannerHTML(state, selected, lang)}
       <div class="dl-actions">
@@ -308,12 +308,12 @@ export function renderAudio(state) {
           <span class="dl-cell__num">${label}</span>
           <span class="dl-cell__state">${complete ? icon('check', { size: 13 }) : busy ? `<span class="dl-cell__spinner" role="status" aria-label="${t('common.loading', lang)}"></span>` : icon('download', { size: 13 })}</span>
         </button>
-        ${total > 0 ? `<span class="dl-cell__bytes">${Math.min(done, total)}/${total}</span>` : ''}
+        ${total > 0 ? `<span class="dl-cell__bytes">${Math.min(done, total)}/${digits(total, lang)}</span>` : ''}
       </div>`);
   }
   const versePacks = `
   <details class="panel panel--dl audio-secondary-disclosure">
-    <summary class="audio-secondary-disclosure__summary">${t('audio.versePacks', lang)} <span class="chip__count">${packDone} / ${packTotal}</span></summary>
+    <summary class="audio-secondary-disclosure__summary">${t('audio.versePacks', lang)} <span class="chip__count">${packDone} / ${digits(packTotal, lang)}</span></summary>
     <div class="audio-secondary-disclosure__body">
       <p class="panel__subtext">${t('audio.versePacksHint', lang)}</p>
       <div class="dl-grid">${packCells.join('')}</div>

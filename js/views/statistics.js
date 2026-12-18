@@ -267,7 +267,7 @@ function gapPanelHTML(state, lang) {
         </div>
         <div class="ranked-row">
           <span class="ranked-row__label">${t('stats.gapLongtasks', lang)}</span>
-          <span class="ranked-row__value" dir="ltr">${s.longtasks.count} · ${ms(s.longtasks.totalMs)}</span>
+          <span class="ranked-row__value" dir="ltr">${digits(s.longtasks.count, lang)} · ${ms(s.longtasks.totalMs)}</span>
         </div>
       </div>
       <p><button type="button" class="btn btn--ghost btn--sm" data-action="gap-telemetry-clear">${icon('trash', { size: 14 })} ${t('stats.gapClear', lang)}</button></p>`;
@@ -413,7 +413,7 @@ export function renderStatistics(state) {
         <span class="stat-card__label">${t('stats.readingToday', lang)}</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card__value">${streak.currentStreak}</span>
+        <span class="stat-card__value">${digits(streak.currentStreak, lang)}</span>
         <span class="stat-card__label">${t('stats.currentStreak', lang)} (${t('stats.days', lang)})</span>
       </div>
       <div class="stat-card">
@@ -439,12 +439,12 @@ export function renderStatistics(state) {
     <details class="statistics-details">
       <summary class="statistics-details__summary">
         <span class="statistics-details__title">${t('stats.detailsTitle', lang)}</span>
-        <span class="statistics-details__meta">${t('stats.longestStreak', lang)}: ${streak.longestStreak}</span>
+        <span class="statistics-details__meta">${t('stats.longestStreak', lang)}: ${digits(streak.longestStreak, lang)}</span>
       </summary>
       <div class="statistics-details__body">
         <div class="stat-grid statistics-overview statistics-overview--secondary">
           <div class="stat-card">
-            <span class="stat-card__value">${streak.longestStreak}</span>
+            <span class="stat-card__value">${digits(streak.longestStreak, lang)}</span>
             <span class="stat-card__label">${t('stats.longestStreak', lang)}</span>
           </div>
           <div class="stat-card">
@@ -504,7 +504,7 @@ export function renderStatistics(state) {
     <section class="panel">
       <div class="panel__header">
         <h2>${t('stats.week', lang)}</h2>
-        <span class="panel__header-side" dir="ltr">${t('stats.weekTotal', lang)}: ${weekTotal}</span>
+        <span class="panel__header-side" dir="ltr">${t('stats.weekTotal', lang)}: ${digits(weekTotal, lang)}</span>
       </div>
       <div class="bar-chart bar-chart--lg">${weekBars}</div>
     </section>
@@ -529,12 +529,12 @@ export function renderStatistics(state) {
         <div
           class="heatmap__grid"
           role="img"
-          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}"
+          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}"
         >
           ${heatCells}
         </div>
       </div>
-      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}</p>` : ''}
+      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}</p>` : ''}
     </section>
 
     ${

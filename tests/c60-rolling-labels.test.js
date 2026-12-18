@@ -108,7 +108,8 @@ describe('the panel names its window', () => {
         `${lang}: the header carries the rolling label`
       );
       assert.ok(
-        panel.includes(`${dict['stats.weekTotal']}: 3`),
+        // (v5.17.302) the total is a count: Arabic-Indic digits in Arabic
+        panel.includes(`${dict['stats.weekTotal']}: ${lang === 'ar' ? '٣' : '3'}`),
         `${lang}: the side line labels its number with the rolling window`
       );
       assert.ok(

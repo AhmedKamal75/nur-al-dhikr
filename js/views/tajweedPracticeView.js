@@ -95,8 +95,8 @@ export function buildPracticePicker(state, answerMode = 'find-spans') {
         ? `
     <div class="practice-stats">
       <div class="practice-stats__item"><strong>${overall}%</strong><span>${t('practice.overallAccuracy', lang)}</span></div>
-      <div class="practice-stats__item"><strong>${stats.currentStreak}</strong><span>${t('practice.currentStreak', lang)}</span></div>
-      <div class="practice-stats__item"><strong>${stats.bestStreak}</strong><span>${t('practice.bestStreak', lang)}</span></div>
+      <div class="practice-stats__item"><strong>${digits(stats.currentStreak, lang)}</strong><span>${t('practice.currentStreak', lang)}</span></div>
+      <div class="practice-stats__item"><strong>${digits(stats.bestStreak, lang)}</strong><span>${t('practice.bestStreak', lang)}</span></div>
     </div>`
         : ''
     }
@@ -278,7 +278,7 @@ export function buildPracticeSummary(state, session) {
   <div class="tajweed-practice practice-summary">
     <h2 id="modal-title-practice">${t('practice.roundDone', lang)}</h2>
     <div class="practice-summary__score" role="status" aria-live="polite">
-      <strong dir="ltr">${clean}/${total}</strong>
+      <strong dir="ltr">${clean}/${digits(total, lang)}</strong>
       <span>${t('practice.roundScore', lang, { n: digits(clean, lang), total })}</span>
     </div>
     ${best > 1 ? `<p class="practice-summary__streak">${t('practice.streakOn', lang, { n: digits(best, lang) })}</p>` : ''}

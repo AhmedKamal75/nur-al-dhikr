@@ -167,7 +167,7 @@ function renderLampBlock(state, lang, p, now, cd) {
   const total = Math.floor(Number(sp?.total));
   const pos =
     active && Number.isFinite(ayah) && Number.isFinite(total) && total > 0
-      ? ` · <span dir="ltr">${ayah} / ${total}</span>`
+      ? ` · <span dir="ltr">${ayah} / ${digits(total, lang)}</span>`
       : '';
   // Live verse-engine sleep state (playerBar precedent: ui reads the
   // service snapshot, state only mirrors coarse playback fields).

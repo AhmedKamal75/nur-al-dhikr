@@ -13,6 +13,7 @@ import { buildHash } from '../core/router.js';
 import { selectors } from '../core/state.js';
 import { completedCount, checklistStreak, recentHistory } from '../services/checklist.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { digits } from '../core/i18n/plural.js';
 
 function dayLabel(dateKeyStr, lang) {
   const d = new Date(dateKeyStr + 'T00:00:00');
@@ -45,7 +46,7 @@ export function renderChecklist(state) {
   const historyStrip = history
     .map(
       (d) => `
-    <div class="checklist-history__day ${d.complete ? 'checklist-history__day--complete' : ''}" role="img" aria-label="${dayLabel(d.dateKey, lang)}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
+    <div class="checklist-history__day ${d.complete ? 'checklist-history__day--complete' : ''}" role="img" aria-label="${dayLabel(d.dateKey, lang)}: ${digits(d.count, lang)}/${digits(d.total, lang)}" title="${digits(d.count, lang)}/${digits(d.total, lang)}">
       <span class="checklist-history__dot" style="--fill:${Math.round((d.count / d.total) * 100)}%" aria-hidden="true"></span>
       <span class="checklist-history__label" aria-hidden="true">${dayLabel(d.dateKey, lang)}</span>
     </div>`
@@ -65,8 +66,8 @@ export function renderChecklist(state) {
         <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
       </div>
       <div class="checklist-summary__row">
-        <p class="panel__subtext" dir="ltr">${done} / ${total} ${t('checklist.today', lang)}</p>
-        ${streak > 0 ? `<span class="streak-badge">${icon('flame', { size: 16 })} ${streak} ${t('checklist.dayStreak', lang)}</span>` : ''}
+        <p class="panel__subtext" dir="ltr">${done} / ${digits(total, lang)} ${t('checklist.today', lang)}</p>
+        ${streak > 0 ? `<span class="streak-badge">${icon('flame', { size: 16 })} ${digits(streak, lang)} ${t('checklist.dayStreak', lang)}</span>` : ''}
       </div>
       ${
         done === total && total > 0
@@ -82,7 +83,7 @@ export function renderChecklist(state) {
     <details class="checklist-history-details">
       <summary class="checklist-history-details__summary">
         <span>${t('checklist.historyTitle', lang)}</span>
-        <span class="checklist-history-details__meta">${streak > 0 ? `${streak} ${t('checklist.dayStreak', lang)}` : ''}</span>
+        <span class="checklist-history-details__meta">${streak > 0 ? `${digits(streak, lang)} ${t('checklist.dayStreak', lang)}` : ''}</span>
       </summary>
       <div class="checklist-history-details__body">
         <div class="checklist-history">${historyStrip}</div>

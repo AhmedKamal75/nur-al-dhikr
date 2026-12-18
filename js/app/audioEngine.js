@@ -29,6 +29,7 @@ import { onAdhanStart } from '../services/prayerSound.js';
 import * as recitation from '../services/recitation.js';
 import * as surahPlayback from '../services/surahPlayback.js';
 import { clearDisplacedSleep } from '../services/sleepTimerController.js';
+import { digits } from '../core/i18n/plural.js';
 
 /* Full-surah audio: catalog + player + offline downloads              */
 /* ------------------------------------------------------------------ */

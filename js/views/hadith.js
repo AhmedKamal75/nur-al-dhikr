@@ -416,21 +416,21 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
   const activeSection = doc.sections.find((s) => String(s.id) === String(active));
   const activeLabel =
     active === 'bookmarked'
-      ? `${t('hadith.bookmarked', lang)}${bookmarkCount ? ` · ${bookmarkCount}` : ''}`
+      ? `${t('hadith.bookmarked', lang)}${bookmarkCount ? ` · ${digits(bookmarkCount, lang)}` : ''}`
       : activeSection
-        ? `${activeSection.name} · ${activeSection.count}`
+        ? `${activeSection.name} · ${digits(activeSection.count, lang)}`
         : t('hadith.allChapters', lang);
   const buttons = [
     `<button type="button" class="hadith-contents__row${active === 'all' ? ' is-active' : ''}" data-action="hadith-section" data-id="all" aria-pressed="${active === 'all'}">
       <span>${t('hadith.allChapters', lang)}</span><span class="hadith-contents__count">${doc.hadiths.length}</span>
     </button>`,
     `<button type="button" class="hadith-contents__row${active === 'bookmarked' ? ' is-active' : ''}" data-action="hadith-section" data-id="bookmarked" aria-pressed="${active === 'bookmarked'}">
-      <span>${icon('bookmark', { size: 13 })} ${t('hadith.bookmarked', lang)}</span><span class="hadith-contents__count">${bookmarkCount}</span>
+      <span>${icon('bookmark', { size: 13 })} ${t('hadith.bookmarked', lang)}</span><span class="hadith-contents__count">${digits(bookmarkCount, lang)}</span>
     </button>`,
     ...doc.sections.map(
       (s) => `
       <button type="button" class="hadith-contents__row${active === s.id ? ' is-active' : ''}" data-action="hadith-section" data-id="${escapeHTML(s.id)}" aria-pressed="${active === s.id}">
-        <span>${escapeHTML(s.name)}</span><span class="hadith-contents__count">${s.count}</span>
+        <span>${escapeHTML(s.name)}</span><span class="hadith-contents__count">${digits(s.count, lang)}</span>
       </button>`
     ),
   ];

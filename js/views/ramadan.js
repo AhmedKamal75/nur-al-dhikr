@@ -123,7 +123,7 @@ function trackerPanel(state, lang, hijri, times = null, totalDays = null) {
   <section class="panel panel--fast-tracker">
     <div class="panel__header">
       <h2>${t('ramadan.fastTracker', lang)}</h2>
-      <span class="streak-badge">${icon('check', { size: 14 })} ${kept} / ${total}</span>
+      <span class="streak-badge">${icon('check', { size: 14 })} ${kept} / ${digits(total, lang)}</span>
     </div>
     <div class="fast-dot-grid">${cells}</div>
     <p class="panel__subtext">${t('ramadan.fastTrackerHint', lang)}</p>
@@ -174,23 +174,23 @@ export function plannerPanel(state, lang, hijri, total) {
   <details class="panel ramadan-secondary-disclosure panel--ramadan-planner">
     <summary class="ramadan-secondary-disclosure__summary">
       <span class="ramadan-secondary-disclosure__title">${t('ramadan.plannerTitle', lang)}</span>
-      <span class="ramadan-secondary-disclosure__meta">${t('ramadan.plannerSummary', lang, { taraweeh: `${taraweehKept}/${total}`, itikaf: `${itikafKept}/${total}`, lastTen: `${lastTenKept}/${lastTenTotal}` })}</span>
+      <span class="ramadan-secondary-disclosure__meta">${t('ramadan.plannerSummary', lang, { taraweeh: `${taraweehKept}/${digits(total, lang)}`, itikaf: `${itikafKept}/${digits(total, lang)}`, lastTen: `${lastTenKept}/${digits(lastTenTotal, lang)}` })}</span>
     </summary>
     <div class="ramadan-secondary-disclosure__body">
       <p class="panel__subtext">${t('ramadan.plannerHint', lang)}</p>
       <div class="panel__header panel__header--sub">
         <h3>${t('ramadan.taraweeh', lang)}</h3>
-        <span class="streak-badge">${icon('check', { size: 14 })} ${taraweehKept} / ${total}</span>
+        <span class="streak-badge">${icon('check', { size: 14 })} ${taraweehKept} / ${digits(total, lang)}</span>
       </div>
       <div class="fast-dot-grid">${dots(taraweeh, 'taraweehLog', 'ramadan.taraweehNight')}</div>
       <div class="panel__header panel__header--sub">
         <h3>${t('ramadan.itikaf', lang)}</h3>
-        <span class="streak-badge">${icon('check', { size: 14 })} ${itikafKept} / ${total}</span>
+        <span class="streak-badge">${icon('check', { size: 14 })} ${itikafKept} / ${digits(total, lang)}</span>
       </div>
       <div class="fast-dot-grid">${dots(itikaf, 'itikafLog', 'ramadan.itikafDay')}</div>
       <div class="panel__header panel__header--sub">
         <h3>${t('ramadan.lastTen', lang)}</h3>
-        <span class="streak-badge">${icon('check', { size: 14 })} ${lastTenKept} / ${lastTenTotal}</span>
+        <span class="streak-badge">${icon('check', { size: 14 })} ${lastTenKept} / ${digits(lastTenTotal, lang)}</span>
       </div>
       <div class="fast-dot-grid">${dots(lastTen, 'lastTenLog', 'ramadan.lastTenDay', 21, total)}</div>
     </div>
@@ -369,7 +369,7 @@ export function renderRamadan(state) {
     ${phaseCard(state, lang, times, tomorrowTimes.fajr)}
 
     <div class="ramadan-countdown-row">
-      ${countdownBlock(t('ramadan.dayOf', lang), `${hijri.day} / ${total}`, hijriDateLabel)}
+      ${countdownBlock(t('ramadan.dayOf', lang), `${hijri.day} / ${digits(total, lang)}`, hijriDateLabel)}
       ${countdownBlock(t('ramadan.daysLeft', lang), String(daysLeft), t('ramadan.daysLeftSub', lang))}
     </div>
 

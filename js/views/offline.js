@@ -11,6 +11,7 @@ import { VIEWS } from '../core/config.js';
 import { backupSummaryHTML } from './backupSummary.js';
 import { OFFLINE_GROUPS } from '../domain/offline.js';
 import { formatBytes } from '../services/audioStore.js';
+import { digits } from '../core/i18n/plural.js';
 
 function fmtDate(at, lang) {
   try {
@@ -181,7 +182,7 @@ export function renderOffline(state) {
       <div class="progress-bar" role="progressbar" aria-label="${t('offline.downloading', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
       </div>
-      <p class="panel__subtext" dir="ltr">${jobs.done} / ${jobs.total}</p>
+      <p class="panel__subtext" dir="ltr">${jobs.done} / ${digits(jobs.total, lang)}</p>
       <button type="button" class="btn btn--secondary" data-action="offline-stop">${icon('stop', { size: 14 })} ${t('offline.stop', lang)}</button>`
           : `
       <button type="button" class="btn btn--primary" data-action="offline-download-all">${icon('download', { size: 16 })} ${escapeHTML(t('offline.downloadAll', lang, { size: formatBytes(downloadAllMB * 1024 * 1024, lang) }))}</button>`

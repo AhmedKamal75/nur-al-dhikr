@@ -132,10 +132,10 @@ function resultPanel(state, lang) {
       <div><dt>${t('zakat.nisab', lang)} (${r.nisabBasis === 'gold' ? t('zakat.goldStandardShort', lang) : t('zakat.silverStandardShort', lang)})</dt><dd dir="ltr">${r.priceMissing ? '—' : formatAmount(r.nisab, cur)}</dd></div>
     </dl>
 
-    <div class="progress-bar" role="progressbar" aria-label="${t('zakat.nisabProgress', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" role="progressbar" aria-label="${t('zakat.nisabProgress', lang)}" aria-valuenow="${digits(pct, lang)}" aria-valuemin="0" aria-valuemax="100">
       <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
     </div>
-    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${pct}%</p>
+    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${digits(pct, lang)}%</p>
 
     <div class="zakat-due">
       <span class="zakat-due__label">${t('zakat.dueLabel', lang)} (2.5%)</span>

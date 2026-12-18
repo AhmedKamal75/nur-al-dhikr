@@ -150,7 +150,7 @@ export function worshipTodayCardHTML(state) {
   };
 
   const valueText = (r) => {
-    if (r.id === 'prayers') return `${r.count}/${r.total}`;
+    if (r.id === 'prayers') return `${digits(r.count, lang)}/${digits(r.total, lang)}`;
     if (r.id === 'quran') return t('worship.pagesToday', lang, { n: digits(r.count, lang) });
     if (r.id === 'dhikr') return t('worship.countToday', lang, { n: digits(r.count, lang) });
     return r.done ? t(`worship.${r.id}Done`, lang, { n: r.count }) : t('worship.notYet', lang);
@@ -986,7 +986,7 @@ export function homeTodayStripHTML(state) {
       </a>`;
   return `
   <section class="home-today" aria-label="${escapeHTML(t('worship.title', lang))}">
-    ${cell({ view: VIEWS.PRAYER, iconName: 'prayer-rug', label: t('worship.row.prayers', lang), value: `${prayers.count}/${prayers.total}` })}
+    ${cell({ view: VIEWS.PRAYER, iconName: 'prayer-rug', label: t('worship.row.prayers', lang), value: `${digits(prayers.count, lang)}/${digits(prayers.total, lang)}` })}
     ${cell({ view: VIEWS.MUSHAF, iconName: 'quran', label: t('worship.row.quran', lang), value: escapeHTML(quranValue) })}
     ${cell({ view: VIEWS.TASBIH, iconName: 'bead', label: t('worship.row.dhikr', lang), value: escapeHTML(dhikrValue) })}
   </section>`;

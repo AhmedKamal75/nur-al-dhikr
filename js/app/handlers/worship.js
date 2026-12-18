@@ -404,7 +404,7 @@ export const clickHandlers = {
     ctx.fillText(monthLabel, lang === 'ar' ? W - PAD : PAD, PAD + 22);
     ctx.font = '400 14px system-ui, sans-serif';
     ctx.fillText(
-      `${t('stats.monthTotalLabel', lang)}: ${total}`,
+      `${t('stats.monthTotalLabel', lang)}: ${digits(total, lang)}`,
       lang === 'ar' ? W - PAD : PAD,
       PAD + 44
     );

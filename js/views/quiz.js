@@ -89,7 +89,7 @@ function renderFinished(state, lang) {
     <h1 class="view__title">${t('quiz.done', lang)}</h1>
     <div class="empty-state quiz-result${celebrate ? ' celebrate' : ''}">
       ${icon(correctCount === QUIZ_LENGTH ? 'sparkle' : 'star', { size: 40 })}
-      <p class="quiz-result__score" dir="ltr">${correctCount} / ${QUIZ_LENGTH}</p>
+      <p class="quiz-result__score" dir="ltr">${digits(correctCount, lang)} / ${QUIZ_LENGTH}</p>
       <p class="panel__subtext">${t('quiz.bestScore', lang, { best, total: QUIZ_LENGTH })}</p>
       <div class="btn-stack">
         <button type="button" class="btn btn--primary" data-action="quiz-start">${icon('play', { size: 16 })} ${t('quiz.tryAgain', lang)}</button>
@@ -165,7 +165,7 @@ function renderQuestion(state, lang) {
   <section class="view view--quiz">
     <header class="view-header view-header--row">
       <p class="view__meta">${t('quiz.progress', lang, { current: index + 1, total: deck.length })}</p>
-      <p class="view__meta" dir="ltr">${icon('check', { size: 14 })} ${correctCount}</p>
+      <p class="view__meta" dir="ltr">${icon('check', { size: 14 })} ${digits(correctCount, lang)}</p>
     </header>
     <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${t('quiz.progress', lang, { current: index + 1, total: deck.length })}"><div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div></div>
 
