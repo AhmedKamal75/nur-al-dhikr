@@ -59,7 +59,7 @@ export function resumeBannerHTML(state, selected, lang) {
   if (!Number.isFinite(Number(resume.left)) || Number(resume.left) <= 0) return '';
   return `
       <div class="dl-resume" role="status">
-        <p class="dl-resume__text">${escapeHTML(t('audio.batchResume', lang, { n: resume.left }))}</p>
+        <p class="dl-resume__text">${escapeHTML(t('audio.batchResume', lang, { n: digits(resume.left, lang) }))}</p>
         <div class="dl-resume__actions">
           <button type="button" class="btn btn--primary btn--sm" data-action="audio-download-all" data-moshaf="${escapeHTML(selected.id)}">
             ${icon('download', { size: 14 })} ${escapeHTML(t('audio.batchResumeGo', lang))}
@@ -395,7 +395,7 @@ function buildPlaybackDefaults(state, lang) {
   const sleepMinutes = sleeping ? Number(state.player?.sleepMinutes) : null;
   const sleepLabel =
     sleeping && SLEEP_TIMER_CHOICES.includes(sleepMinutes)
-      ? t('units.m', lang, { n: sleepMinutes })
+      ? t('units.m', lang, { n: digits(sleepMinutes, lang) })
       : '';
   const sleepControlLabel =
     sleeping && sleepLabel

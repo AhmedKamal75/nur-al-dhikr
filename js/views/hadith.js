@@ -12,7 +12,7 @@
  */
 
 import { t, isRTL } from '../core/i18n.js';
-import { hadithCount, hadithUnitCount, chapterCount } from '../core/i18n/plural.js';
+import { hadithCount, hadithUnitCount, chapterCount, digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
@@ -587,7 +587,7 @@ function renderBookReader(state, lang) {
     <div class="unhide-bar">
       <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: itemCount(hiddenInBook.length, lang) })}</span>
       <label class="field">${t('list.filterHidden', lang)}<input id="hadith-recovery-filter" type="search" class="input" data-bind="hadith-recovery-filter" value="${escapeHTML(recoveryQuery)}" aria-label="${t('list.filterHidden', lang)}" /></label>
-      <span class="unhide-bar__count" data-recovery-count>${t('list.shown', lang, { n: recoveryShown, total: recoveryRows.length })}</span>
+      <span class="unhide-bar__count" data-recovery-count>${t('list.shown', lang, { n: digits(recoveryShown, lang), total: digits(recoveryRows.length, lang) })}</span>
       <div class="unhide-bar__chips">
         ${recoveryRows
           .slice(0, recoveryLimit)

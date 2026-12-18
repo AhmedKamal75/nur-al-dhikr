@@ -6,13 +6,13 @@
 import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { MUSHAF_PAGE_COUNT } from '../core/config.js';
-import { digits } from '../core/i18n/plural.js';
 import {
   planStatus,
   justCompletedKhatma,
   juzProgress,
   justCompletedJuz,
 } from '../domain/khatma.js';
+import { digits } from '../core/i18n/plural.js';
 
 export function buildMushafTrack(state) {
   const lang = state.settings.language;
@@ -39,7 +39,7 @@ export function buildMushafTrack(state) {
     }
     if (plan.dailyTarget && status.pace != null) {
       bits.push(
-        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.pace', lang, { n: digits(status.pace, lang) })}</span>`
+        `<span class="mushaf-khatma__bit" dir="auto">${t('khatma.pace', lang, { n: digits(status.pace, lang) })}</span>`
       );
     }
     if (
@@ -48,7 +48,7 @@ export function buildMushafTrack(state) {
       Number.isFinite(status.requiredPerDay)
     ) {
       bits.push(
-        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.neededPerDay', lang, { n: digits(status.requiredPerDay, lang) })}</span>`
+        `<span class="mushaf-khatma__bit" dir="auto">${t('khatma.neededPerDay', lang, { n: digits(status.requiredPerDay, lang) })}</span>`
       );
     }
     if (plan.targetDate) {
@@ -76,7 +76,7 @@ export function buildMushafTrack(state) {
       // silent (see js/celebrate.js for the contract).
       verdictCelebrate = justCompletedKhatma(state);
     } else if (status.behindBy > 0) {
-      verdictText = t('khatma.behind', lang, { n: status.behindBy });
+      verdictText = t('khatma.behind', lang, { n: digits(status.behindBy, lang) });
       verdictCls = '';
     } else if (status.todayEnd && status.read >= status.todayEnd) {
       verdictText = t('khatma.ahead', lang);
@@ -102,7 +102,7 @@ export function buildMushafTrack(state) {
     </div>`;
 
   const historyLine = state.khatmaHistory?.length
-    ? `<p class="mushaf-khatma__history">${icon('star', { size: 13 })} ${t('khatma.history', lang, { n: state.khatmaHistory.length })}${state.khatmaHistory[0]?.days ? ` · ${state.khatmaHistory[0].days === 1 ? t('khatma.lastDaysOne', lang) : t('khatma.lastDays', lang, { n: state.khatmaHistory[0].days })}` : ''}</p>`
+    ? `<p class="mushaf-khatma__history">${icon('star', { size: 13 })} ${t('khatma.history', lang, { n: digits(state.khatmaHistory.length, lang) })}${state.khatmaHistory[0]?.days ? ` · ${state.khatmaHistory[0].days === 1 ? t('khatma.lastDaysOne', lang) : t('khatma.lastDays', lang, { n: digits(state.khatmaHistory[0].days, lang) })}` : ''}</p>`
     : '';
 
   return `

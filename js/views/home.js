@@ -167,7 +167,7 @@ export function worshipTodayCardHTML(state) {
       <span class="worship-row__name">${t(`worship.row.${r.id}`, lang)}</span>
       <span class="worship-row__value ${r.done ? 'worship-row__value--done' : ''}" dir="auto">
         ${r.done ? icon('check', { size: 13 }) : ''} ${valueText(r)}
-        ${r.id === 'quran' && r.streak > 1 ? `<span class="chip chip__count">${t('worship.streak', lang, { n: r.streak })}</span>` : ''}
+        ${r.id === 'quran' && r.streak > 1 ? `<span class="chip chip__count">${t('worship.streak', lang, { n: digits(r.streak, lang) })}</span>` : ''}
       </span>`;
     if (r.id === 'sadaqah') {
       return `
@@ -1325,7 +1325,7 @@ export function renderHome(state) {
       ? `
     <section class="panel" data-home-recents>
       <div class="panel__header"><h2>${t('home.panel.recent', lang)}</h2></div>
-      <p class="panel__subtext">${t('list.shown', lang, { n: recentEntries.length, total: recentCandidates.length })}</p>
+      <p class="panel__subtext">${t('list.shown', lang, { n: digits(recentEntries.length, lang), total: digits(recentCandidates.length, lang) })}</p>
       <div class="card-row">
         ${recentEntries.map((e) => cardHTML(e.item, e.category, { lang, isFavorite: selectors.isFavorite(state, e.item.id), isSpeaking: state.speakingItemId === e.item.id, isPlayingAudio: state.dhikrAudioItemId === e.item.id, counter: selectors.getCounter(state, e.item.id), compact: true, showTranslation: false, fields: fieldTogglesFor(state, e.document?.metadata?.id) })).join('')}
       </div>
@@ -1582,7 +1582,7 @@ export function hadithReviewCardHTML(state) {
     <div class="panel__header">
       <h2>${icon('target', { size: 16 })} ${t('hadith.reviewTitle', lang)}</h2>
     </div>
-    <p class="panel__subtext">${escapeHTML(dueAll.length ? t('hadith.reviewReady', lang, { n: dueAll.length }) : t('hadith.reviewNone', lang))}</p>
+    <p class="panel__subtext">${escapeHTML(dueAll.length ? t('hadith.reviewReady', lang, { n: digits(dueAll.length, lang) }) : t('hadith.reviewNone', lang))}</p>
     ${chips ? `<div class="chip-row chip-row--scroll">${chips}</div>` : ''}
   </section>`;
 }
@@ -1668,7 +1668,7 @@ export function sadaqahHistoryHTML(state, query = '', limit = 20) {
     )
     .join('');
   return `<div data-gift-list data-query="${escapeHTML(query)}" data-limit="${shown}">
-    <p class="panel__subtext" data-gift-count>${t('list.shown', lang, { n: shown, total: filtered.length })} · ${t('list.total', lang, { n: log.length })}</p>
+    <p class="panel__subtext" data-gift-count>${t('list.shown', lang, { n: digits(shown, lang), total: digits(filtered.length, lang) })} · ${t('list.total', lang, { n: digits(log.length, lang) })}</p>
     ${rows || `<p class="empty-hint">${t(log.length ? 'list.noMatches' : 'worship.sadaqahEmpty', lang)}</p>`}
     ${shown < filtered.length ? `<button type="button" class="btn btn--secondary btn--sm" data-action="sadaqah-history-more">${t('list.older', lang)}</button>` : ''}
   </div>`;

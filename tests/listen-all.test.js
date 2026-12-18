@@ -438,7 +438,11 @@ test('running: the inline bar reports progress with pause and stop (EN + AR)', (
     const dict = lang === 'ar' ? AR_STRINGS : EN_STRINGS;
     const html = renderCategory(categoryState({ lang, listenAll: session }));
     assert.match(html, /<div class="listen-all-bar" role="status">/);
-    const want = dict['category.listenAllProgress'].replace('{n}', '2').replace('{total}', '3');
+    // (v5.17.301) the counter is a quantity, so Arabic renders Arabic-Indic digits
+    const eastern = (v) => (lang === 'ar' ? v.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : v);
+    const want = eastern(
+      dict['category.listenAllProgress'].replace('{n}', '2').replace('{total}', '3')
+    );
     assert.ok(html.includes(want), `"${want}" renders (${lang})`);
     assert.match(html, /data-action="listen-all-toggle-pause" aria-pressed="false"/);
     assert.match(html, /data-action="listen-all-stop"/);

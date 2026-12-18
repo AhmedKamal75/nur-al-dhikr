@@ -20,7 +20,8 @@ for (const lang of ['en', 'ar']) {
     assert.equal(count(sadaqahHistoryHTML(state, '', 80)), 65);
     assert.equal(count(sadaqahHistoryHTML(state, 'code64')), 1);
     assert.equal(count(sadaqahHistoryHTML(state, 'zznone')), 0);
-    assert.ok(sadaqahHistoryHTML(state).includes('65'));
+    // (v5.17.301) a count is a quantity: Arabic-Indic digits in Arabic
+    assert.ok(sadaqahHistoryHTML(state).includes(lang === 'ar' ? '٦٥' : '65'));
     assert.equal(
       count(sadaqahHistoryHTML({ ...state, sadaqahLog: state.sadaqahLog.slice(0, 20) })),
       20

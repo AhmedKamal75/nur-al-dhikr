@@ -25,6 +25,7 @@ import { ambientVerse, ambientDhikr } from '../domain/ambient.js';
 import { sleepSnapshot } from '../services/surahPlayback.js';
 import { PRAYER_ICONS } from './prayer.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
+import { digits } from '../core/i18n/plural.js';
 
 export function renderAmbient(state) {
   const lang = state.settings.language;
@@ -138,7 +139,7 @@ function renderCountdownLine(lang, p, now, cd, compact) {
     (cd.h > 0 ? `${cd.h}:` : '') +
     `${String(cd.m).padStart(2, '0')}:${String(cd.totalSec % 60).padStart(2, '0')}`;
   return `
-    <p class="ambient__clock${compact ? ' ambient__clock--compact' : ''}" dir="ltr" role="timer" data-ambient-countdown aria-label="${escapeHTML(`${t('prayer.' + cd.name, lang)} ${t('prayer.in', lang)} ${cd.h} ${t('units.h', lang, { n: cd.h })} ${cd.m} ${t('units.m', lang, { n: cd.m })}`)}">${clock}</p>
+    <p class="ambient__clock${compact ? ' ambient__clock--compact' : ''}" dir="ltr" role="timer" data-ambient-countdown aria-label="${escapeHTML(`${t('prayer.' + cd.name, lang)} ${t('prayer.in', lang)} ${cd.h} ${t('units.h', lang, { n: digits(cd.h, lang) })} ${cd.m} ${t('units.m', lang, { n: digits(cd.m, lang) })}`)}">${clock}</p>
     <p class="ambient__place">${icon('location', { size: 14 })} ${escapeHTML(placeName)}</p>
     <p class="ambient__date">${escapeHTML(now.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>`;
 }

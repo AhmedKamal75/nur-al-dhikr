@@ -403,7 +403,7 @@ export function renderRamadan(state) {
         ${countdownBlock(t('ramadan.untilRamadan', lang), dayCount(nr.daysUntil, lang), fmtDate(nr.startDate))}
         ${countdownBlock(t('ramadan.untilEid', lang), dayCount(eid.daysUntil, lang), fmtDate(eid.startDate))}
       </div>
-      ${lastKept > 0 ? `<p class="ramadan-hero__caption">${t('ramadan.lastKept', lang, { n: lastKept })}</p>` : ''}
+      ${lastKept > 0 ? `<p class="ramadan-hero__caption">${t('ramadan.lastKept', lang, { n: digits(lastKept, lang) })}</p>` : ''}
     </section>
     ${linksPanel(lang)}`;
   }

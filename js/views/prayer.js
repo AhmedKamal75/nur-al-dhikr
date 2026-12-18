@@ -52,6 +52,7 @@ import {
   profileMatchesActive,
   nearbyMosqueMapUrl,
 } from '../domain/locations.js';
+import { digits } from '../core/i18n/plural.js';
 
 const PRAYER_ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 export const PRAYER_ICONS = {
@@ -243,7 +244,7 @@ export function renderPrayer(state) {
         }
         ${
           insights.bestStreak > 0
-            ? `<p class="plog-insights__row">${icon('award', { size: 15 })} ${t('plog.bestStreak', lang, { n: insights.bestStreak })}</p>`
+            ? `<p class="plog-insights__row">${icon('award', { size: 15 })} ${t('plog.bestStreak', lang, { n: digits(insights.bestStreak, lang) })}</p>`
             : ''
         }
       </div>`
@@ -318,7 +319,7 @@ export function renderPrayer(state) {
       <div class="next-prayer-card__main">
         <span class="next-prayer-card__label">${t('prayer.next', lang)}</span>
         <span class="next-prayer-card__name">${icon(PRAYER_ICONS[next.name] || 'sun', { size: 22 })} ${t('prayer.' + next.name, lang)}</span>
-        <span class="next-prayer-card__countdown">${t('prayer.in', lang)} <span data-prayer-countdown dir="ltr">${hrsUntil > 0 ? t('units.h', lang, { n: hrsUntil }) + ' ' : ''}${t('units.m', lang, { n: remMins })}</span></span>
+        <span class="next-prayer-card__countdown">${t('prayer.in', lang)} <span data-prayer-countdown dir="ltr">${hrsUntil > 0 ? t('units.h', lang, { n: digits(hrsUntil, lang) }) + ' ' : ''}${t('units.m', lang, { n: digits(remMins, lang) })}</span></span>
         <span class="next-prayer-card__method">${compactPrayerMethodLine(p, lang)}</span>
       </div>
       <div class="next-prayer-card__place">
@@ -383,11 +384,11 @@ export function renderPrayer(state) {
         <h2>${t('plog.title', lang)}</h2>
         ${
           streak > 0
-            ? `<span class="streak-badge${wasCelebrated('plog-day') ? ' celebrate' : ''}">${icon('flame', { size: 15 })} ${t('plog.streak', lang, { n: streak })}</span>`
+            ? `<span class="streak-badge${wasCelebrated('plog-day') ? ' celebrate' : ''}">${icon('flame', { size: 15 })} ${t('plog.streak', lang, { n: digits(streak, lang) })}</span>`
             : ''
         }
       </div>
-      <p class="panel__subtext" dir="ltr">${loggedToday} / ${PRAYER_KEYS.length} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: monthCount })}` : ''}</p>
+      <p class="panel__subtext" dir="auto">${loggedToday} / ${PRAYER_KEYS.length} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: monthCount })}` : ''}</p>
       <div class="plog-week">${weekCells}</div>
       ${insightsHTML}
       <div class="plog-month">
@@ -443,7 +444,7 @@ export function sunnahPanelHTML(state) {
   <div class="panel panel--sunnah view-panel-modal">
     <div class="panel__header">
       <h2 id="panel-sunnah-title">${t('sunnah.title', lang)}</h2>
-      ${wStr > 0 ? `<span class="streak-badge">${icon('star', { size: 14 })} ${t('sunnah.witrStreak', lang, { n: wStr })}</span>` : ''}
+      ${wStr > 0 ? `<span class="streak-badge">${icon('star', { size: 14 })} ${t('sunnah.witrStreak', lang, { n: digits(wStr, lang) })}</span>` : ''}
     </div>
     <div class="sunnah-row-list">
       ${SUNNAH_ITEMS.map(
@@ -469,7 +470,7 @@ export function qadaPanelHTML(state) {
   <div class="panel panel--qada view-panel-modal">
     <div class="panel__header">
       <h2 id="panel-qada-title">${t('qada.title', lang)}</h2>
-      ${qada.pending ? `<span class="view__meta" dir="ltr">${t('qada.remaining', lang, { n: qada.pending })}</span>` : ''}
+      ${qada.pending ? `<span class="view__meta" dir="ltr">${t('qada.remaining', lang, { n: digits(qada.pending, lang) })}</span>` : ''}
     </div>
     ${qada.pending ? '' : `<p class="panel__subtext">${t(qada.completed ? 'qada.allClear' : 'qada.empty', lang)}</p>`}
     ${PRAYER_KEYS.filter((k) => byPrayer[k] > 0)
@@ -483,7 +484,7 @@ export function qadaPanelHTML(state) {
     </div>`
       )
       .join('')}
-    ${qada.completed ? `<p class="panel__subtext">${t('qada.completedCount', lang, { n: qada.completed })}</p>` : ''}
+    ${qada.completed ? `<p class="panel__subtext">${t('qada.completedCount', lang, { n: digits(qada.completed, lang) })}</p>` : ''}
     <div class="panel__actions">
       <label class="sr-only" for="qada-prayer-select">${t('qada.whichPrayer', lang)}</label>
       <select class="select select--sm" id="qada-prayer-select" data-bind="qada-prayer">

@@ -119,7 +119,7 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
   test('AR offsets use the AR prayer names and the AR minute unit', () => {
     const line = prayerMethodLine(prefs({ offsets: { fajr: 5 } }), 'ar');
     assert.ok(line.includes(ar['prayer.fajr']), 'AR prayer name');
-    assert.ok(line.includes('+5 د'), 'AR minute unit on the signed delta');
+    assert.ok(line.includes('+٥ د'), 'AR minute unit on the signed delta');
   });
 
   test('hostile prefs degrade like the engine — MWL/Standard, offsets dropped', () => {

@@ -16,6 +16,7 @@ import { buildAyahStudyExtras, renderAyahWords } from './tafsirPanel.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
 import { detailShowsTranslation } from '../domain/ayahClipboard.js';
 import { ayahStepTarget } from '../domain/ayahStep.js';
+import { digits } from '../core/i18n/plural.js';
 
 /**
  * (v4.5) Feature-parity hifz row for the ayah detail: the SAME spaced-
@@ -103,8 +104,8 @@ export function buildStudyHadithSection(state, surahNumber, ayahNumber, arabicTe
       <h3 class="mushaf-ayah-detail__study-heading">${escapeHTML(t('study.hadithTitle', lang))}</h3>
       <p class="panel__subtext">${escapeHTML(t('study.hadithScope', lang, { a: stats.books.length, b: totalBooks }))}</p>
       <p class="panel__subtext">${escapeHTML(t('study.hadithNote', lang))}</p>
-      <p class="panel__subtext" data-study-hadith-count>${t('list.shown', lang, { n: Math.min(5, hits.length), total: hits.length })}</p>
-      ${hits.length ? `<a class="btn btn--secondary btn--sm" data-study-hadith-all href="${buildHash(VIEWS.HADITH, { q: query })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-q="${escapeHTML(query)}">${t('palette.seeAll', lang, { n: hits.length })}</a>` : ''}
+      <p class="panel__subtext" data-study-hadith-count>${t('list.shown', lang, { n: digits(Math.min(5, hits.length), lang), total: digits(hits.length, lang) })}</p>
+      ${hits.length ? `<a class="btn btn--secondary btn--sm" data-study-hadith-all href="${buildHash(VIEWS.HADITH, { q: query })}" data-action="navigate" data-view="${VIEWS.HADITH}" data-q="${escapeHTML(query)}">${t('palette.seeAll', lang, { n: digits(hits.length, lang) })}</a>` : ''}
       ${
         cards ||
         `<p class="panel__subtext">${escapeHTML(t('study.hadithNone', lang))}</p>

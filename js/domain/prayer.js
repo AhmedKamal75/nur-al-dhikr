@@ -20,6 +20,7 @@
 
 import { toHijri } from './calendar.js';
 import { t } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 
 const D2R = Math.PI / 180;
 const R2D = 180 / Math.PI;
@@ -511,7 +512,7 @@ export function prayerMethodLine(prefs, lang) {
     const minutes = Math.floor(Number(offsets[name]));
     if (!Number.isFinite(minutes) || minutes === 0 || minutes < -60 || minutes > 60) continue;
     const signed = minutes > 0 ? `+${minutes}` : `${minutes}`;
-    bits.push(`${t(`prayer.${name}`, lang)} ${t('units.m', lang, { n: signed })}`);
+    bits.push(`${t(`prayer.${name}`, lang)} ${t('units.m', lang, { n: digits(signed, lang) })}`);
   }
   const offsetsBit = bits.length
     ? bits.join(lang === 'ar' ? '، ' : ', ')

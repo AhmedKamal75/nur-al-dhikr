@@ -28,7 +28,7 @@ import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
 import { juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
-import { pageCount } from '../core/i18n/plural.js';
+import { pageCount, digits } from '../core/i18n/plural.js';
 
 function findCategoryMeta(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -231,7 +231,7 @@ function reviewPanelHTML(state) {
           : ''
       }
       ${reviewWindowBlock(lang, t('review.last90', lang), review.windows.d90, review.fasts.d90, review.sadaqah.d90)}
-      ${reviewWindowBlock(lang, t('review.hijriYear', lang, { n: review.hijriYear }), review.windows.hijriYear, review.fasts.hijriYear, review.sadaqah.hijriYear)}
+      ${reviewWindowBlock(lang, t('review.hijriYear', lang, { n: digits(review.hijriYear, lang) }), review.windows.hijriYear, review.fasts.hijriYear, review.sadaqah.hijriYear)}
       ${reviewWindowBlock(lang, t('review.allTime', lang), review.windows.all, review.fasts.all, review.sadaqah.all)}
       <h3 class="review-window__title">${t('review.streaks', lang)}</h3>
       ${streakCards}
@@ -463,7 +463,7 @@ export function renderStatistics(state) {
       <div class="stat-goal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${goal.pct}" aria-label="${t('stats.goalTitle', lang)}">
         <span class="stat-goal__bar-fill" style="--fill:${goal.pct}%"></span>
       </div>
-      <p class="panel__subtext">${goal.met ? t('stats.goalMet', lang) : t('stats.goalLeft', lang, { n: goal.remaining })}</p>
+      <p class="panel__subtext">${goal.met ? t('stats.goalMet', lang) : t('stats.goalLeft', lang, { n: digits(goal.remaining, lang) })}</p>
     </section>
 
     <section class="panel">
@@ -472,7 +472,10 @@ export function renderStatistics(state) {
         coach.nextMilestone
           ? coach.toGo === 1
             ? t('stats.streakEve', lang, { m: coach.nextMilestone })
-            : t('stats.streakToGo', lang, { n: coach.toGo, m: coach.nextMilestone })
+            : t('stats.streakToGo', lang, {
+                n: digits(coach.toGo, lang),
+                m: digits(coach.nextMilestone, lang),
+              })
           : t('stats.streakTop', lang)
       }</p>
     </section>

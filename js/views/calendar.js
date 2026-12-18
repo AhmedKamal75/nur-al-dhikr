@@ -24,7 +24,7 @@ import {
   recentVoluntaryFasts,
 } from '../domain/fasting.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
-import { fastingDayCount, fastingYearCount } from '../core/i18n/plural.js';
+import { fastingDayCount, fastingYearCount, digits } from '../core/i18n/plural.js';
 
 /**
  * v3.18 voluntary (sunnah) fasting panel: category toggles + opt-in
@@ -297,7 +297,7 @@ export function renderCalendar(state) {
         ? `
     <section class="panel">
       <div class="panel__header"><h2>${t('calendar.events', lang)}</h2></div>
-      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: events.length, total: allEvents.length })} · ${today.getFullYear()}</p>
+      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: digits(events.length, lang), total: digits(allEvents.length, lang) })} · ${today.getFullYear()}</p>
       <div class="event-list">
         ${events
           .map(

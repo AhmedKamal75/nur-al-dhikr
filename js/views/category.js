@@ -27,7 +27,7 @@ import {
 } from '../services/contentPrefs.js';
 import { itemIsCustomized, fieldTogglesFor } from '../domain/contentLens.js';
 import { firstPendingItem, listCompletion } from '../domain/reflections.js';
-import { itemCount } from '../core/i18n/plural.js';
+import { itemCount, digits } from '../core/i18n/plural.js';
 
 function findCategory(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -147,7 +147,7 @@ export function renderCategory(state) {
     : listenAll
       ? `
       <div class="listen-all-bar" role="status">
-        <span class="listen-all-bar__progress">${icon('volume', { size: 14 })} ${t('category.listenAllProgress', lang, { n: listenAll.index + 1, total: listenAll.itemIds.length })}</span>
+        <span class="listen-all-bar__progress">${icon('volume', { size: 14 })} ${t('category.listenAllProgress', lang, { n: digits(listenAll.index + 1, lang), total: digits(listenAll.itemIds.length, lang) })}</span>
         <button type="button" class="btn btn--secondary btn--sm" data-action="listen-all-toggle-pause" aria-pressed="${listenAll.paused}">
           ${icon(listenAll.paused ? 'play' : 'pause', { size: 15 })} ${t(listenAll.paused ? 'category.listenAllResume' : 'category.listenAllPause', lang)}
         </button>

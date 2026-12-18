@@ -14,6 +14,7 @@ import { wasCelebrated } from '../domain/celebrate.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS, QUIZ_LENGTH, QUIZ_CHOICE_COUNT } from '../core/config.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
+import { digits } from '../core/i18n/plural.js';
 
 const QUIZ_SIZES = [5, 10, 20];
 
@@ -49,7 +50,7 @@ function renderStart(state, lang) {
     <h1 class="view__title">${t('quiz.title', lang)}</h1>
     ${emptyStateHTML({
       iconName: 'star',
-      title: t('quiz.intro', lang, { n: QUIZ_LENGTH }),
+      title: t('quiz.intro', lang, { n: digits(QUIZ_LENGTH, lang) }),
       hint: attempts > 0 ? t('quiz.bestScore', lang, { best, total: QUIZ_LENGTH }) : '',
       actionHTML: `<button type="button" class="btn btn--primary" data-action="quiz-start">${icon('play', { size: 16 })} ${t('quiz.start', lang)}</button>${
         weakCount > 0
@@ -94,7 +95,7 @@ function renderFinished(state, lang) {
         <button type="button" class="btn btn--primary" data-action="quiz-start">${icon('play', { size: 16 })} ${t('quiz.tryAgain', lang)}</button>
         ${
           mistakes > 0
-            ? `<button type="button" class="btn btn--secondary" data-action="quiz-review-mistakes">${icon('repeat', { size: 16 })} ${t('quiz.reviewMistakes', lang, { n: mistakes })}</button>`
+            ? `<button type="button" class="btn btn--secondary" data-action="quiz-review-mistakes">${icon('repeat', { size: 16 })} ${t('quiz.reviewMistakes', lang, { n: digits(mistakes, lang) })}</button>`
             : ''
         }
         <a class="btn btn--ghost" href="${buildHash(VIEWS.LIBRARY)}" data-action="quiz-exit-link">${t('quiz.exit', lang)}</a>

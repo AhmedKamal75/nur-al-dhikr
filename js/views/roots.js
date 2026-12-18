@@ -40,6 +40,7 @@ import {
   splitAyahWord,
 } from '../domain/roots.js';
 import { buildSimilarPairs, confusablePairsFor } from '../domain/mutashabihat.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Index-mode stats line: how many roots and how many occurrences total. */
 function totals(index) {
@@ -161,7 +162,7 @@ function renderRootsIndex(state, lang) {
     .join('');
 
   const totalLine = filtering
-    ? t('roots.showing', lang, { n: results.length, total: all.length })
+    ? t('roots.showing', lang, { n: digits(results.length, lang), total: digits(all.length, lang) })
     : t('roots.indexStats', lang, { n: roots, m: occurrences });
 
   const pager =
@@ -244,13 +245,13 @@ function formGroupHTML(g, lang, ctx) {
     <div class="root-form" data-form-idx="${ctx.groupIdx}">
       <div class="root-form__head">
         <span class="root-form__text" dir="rtl" lang="ar">${escapeHTML(g.form)}</span>
-        <span class="chip chip--basis">${t('roots.timesN', lang, { n: g.count })}</span>
+        <span class="chip chip--basis">${t('roots.timesN', lang, { n: digits(g.count, lang) })}</span>
       </div>
       ${previews.length ? `<div class="root-previews">${previews.join('')}</div>` : ''}
       <div class="root-form__refs">${shown.map(refChip).join('')}<span class="root-form__more" ${extra.length ? 'hidden' : ''}>${extra.map(refChip).join('')}</span></div>
       ${
         extra.length
-          ? `<button type="button" class="btn btn--ghost btn--sm roots-expand" data-action="roots-expand" data-form-idx="${ctx.groupIdx}" aria-expanded="false" data-label-more="${escapeHTML(t('roots.showAll', lang, { n: extra.length }))}" data-label-less="${escapeHTML(t('roots.showLess', lang))}"><span class="roots-expand__label">${escapeHTML(t('roots.showAll', lang, { n: extra.length }))}</span></button>`
+          ? `<button type="button" class="btn btn--ghost btn--sm roots-expand" data-action="roots-expand" data-form-idx="${ctx.groupIdx}" aria-expanded="false" data-label-more="${escapeHTML(t('roots.showAll', lang, { n: digits(extra.length, lang) }))}" data-label-less="${escapeHTML(t('roots.showLess', lang))}"><span class="roots-expand__label">${escapeHTML(t('roots.showAll', lang, { n: digits(extra.length, lang) }))}</span></button>`
           : ''
       }
     </div>`;
@@ -326,7 +327,7 @@ function renderRootDetail(state, lang, root) {
 
   const statChips = [
     t('roots.statOccurrences', lang, { n: stats.count }),
-    t('roots.statForms', lang, { n: stats.forms }),
+    t('roots.statForms', lang, { n: digits(stats.forms, lang) }),
     t('roots.statSurahs', lang, { n: stats.surahs }),
   ]
     .map((s) => `<span class="chip chip--basis">${escapeHTML(s)}</span>`)
