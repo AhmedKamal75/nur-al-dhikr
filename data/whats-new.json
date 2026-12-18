@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.302",
+      "title": "Khatma progress in Arabic digits",
+      "date": "2026-12-18",
+      "en": "The Khatma progress line now writes its numbers in Arabic digits.",
+      "ar": "صارت أعداد سطر تقدم الختمة تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩."
+    },
+    {
       "version": "5.17.301",
       "title": "Counts in Arabic now read correctly",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-17",
       "en": "Hadith books now show how large each one is before you download it, so you can decide before it starts.",
       "ar": "أصبحت كتب الحديث تبيّن حجم كل كتاب قبل تنزيله، فتقرّر قبل أن يبدأ التحميل."
-    },
-    {
-      "version": "5.17.297",
-      "title": "Faster first load",
-      "date": "2026-12-17",
-      "en": "The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.",
-      "ar": "لم يعد التطبيق يبدأ أول فتح بطلب ملفات لم تكن موجودة أصلًا، فتصل الصفحات أسرع على اتصال بطيء."
     }
   ]
 }
