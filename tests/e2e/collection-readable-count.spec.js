@@ -31,19 +31,21 @@ for (const lang of ['en', 'ar']) {
     }, lang);
     await page.goto('./#/home');
     const chip = page.locator('.chip--collection[data-id="count-test"]');
-    await expect(chip.locator('.chip__count')).toHaveText('2', { timeout: 20000 });
+    await expect(chip.locator('.chip__count')).toHaveText(lang === 'en' ? '2' : '٢', {
+      timeout: 20000,
+    });
     await page.goto('./#/collections');
     await expect(
       page.locator('.collection-tile[data-id="count-test"] .collection-tile__count')
-    ).toHaveText(lang === 'en' ? '2 items' : '2 عناصر');
+    ).toHaveText(lang === 'en' ? '2 items' : 'عنصران');
     await page.locator('.collection-tile[data-id="count-test"]').click();
     await expect(page.locator('.view--collection .view__meta')).toHaveText(
-      lang === 'en' ? '2 items' : '2 عناصر'
+      lang === 'en' ? '2 items' : 'عنصران'
     );
     await expect(page.locator('.view--collection .card')).toHaveCount(2);
     await page.locator('#collection-search-input').fill('unmatched-query');
     await expect(page.locator('.view--collection .view__meta')).toHaveText(
-      lang === 'en' ? '0 of 2 items' : '0 من 2 عناصر'
+      lang === 'en' ? '0 of 2 items' : '٠ عنصرًا من ٢'
     );
     const meta = page.locator('.view--collection .view__meta');
     const clipped = await meta.evaluate((el) => {
@@ -62,14 +64,14 @@ for (const lang of ['en', 'ar']) {
       store.dispatch(actions.updateSettings({ contentPrefs: {} }));
     });
     await expect(page.locator('.view--collection .view__meta')).toHaveText(
-      lang === 'en' ? '3 items' : '3 عناصر'
+      lang === 'en' ? '3 items' : '٣ عناصر'
     );
     await expect(page.locator('.view--collection .card')).toHaveCount(3);
     await page.goto('./#/home');
-    await expect(chip.locator('.chip__count')).toHaveText('3');
+    await expect(chip.locator('.chip__count')).toHaveText(lang === 'en' ? '3' : '٣');
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('./#/collection/count-test?q=unmatched-query');
-    await expect(meta).toHaveText(lang === 'en' ? '0 of 3 items' : '0 من 3 عناصر');
+    await expect(meta).toHaveText(lang === 'en' ? '0 of 3 items' : '٠ عنصرًا من ٣');
     await page.screenshot({ path: testInfo.outputPath(`count-desktop-${lang}.png`) });
   });
 }

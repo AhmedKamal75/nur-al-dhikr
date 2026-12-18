@@ -43,7 +43,8 @@ for (const lang of ['en', 'ar']) {
     const input = page.locator('#palette-input');
     await input.fill(lang === 'en' ? 'PaletteTest' : 'اختبار خاص');
     // 125 reciters match, though only a few rows are shown: the count is the group total.
-    const n = lang === 'en' ? /^125 results$/ : /^١٢٥ نتيجة$/;
+    // (v5.17.301) the 11+ form carries its tanwīn from the count table
+    const n = lang === 'en' ? /^125 results$/ : /^١٢٥ نتيجةً$/;
     await expect(status).toHaveText(n, { timeout: 5000 });
     await input.fill('zzqxjvwk');
     await expect(status).toContainText(lang === 'en' ? 'No results. Searched' : 'لا توجد نتائج', {

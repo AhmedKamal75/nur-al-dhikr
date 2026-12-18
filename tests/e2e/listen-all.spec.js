@@ -111,8 +111,12 @@ async function expectedQueue(page) {
 const ttsLog = (page) => page.evaluate(() => window.__ttsLog.slice());
 const bar = (page) => page.locator('.listen-all-bar');
 const startButton = (page) => page.locator('[data-action="listen-all-start"]');
-const progressText = (dict, n, total) =>
-  dict['category.listenAllProgress'].replace('{n}', String(n)).replace('{total}', String(total));
+// (v5.17.301) the progress counter is a quantity, so Arabic renders Arabic-Indic
+const eastern = (v) => String(v).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const progressText = (dict, n, total, lang) => {
+  const conv = lang === 'ar' ? eastern : String;
+  return dict['category.listenAllProgress'].replace('{n}', conv(n)).replace('{total}', conv(total));
+};
 
 for (const language of ['en', 'ar']) {
   test(`Listen to all: order, skip, highlight, pause/stop (${language}, phone)`, async ({
@@ -137,7 +141,7 @@ for (const language of ['en', 'ar']) {
 
     await start.click();
     await expect(bar(page)).toBeVisible();
-    await expect(bar(page)).toContainText(progressText(dict, 1, total));
+    await expect(bar(page)).toContainText(progressText(dict, 1, total, language));
     expect(await ttsLog(page)).toEqual([queue[0].text]);
     // The current card keeps its usual playing highlight.
     const currentCard = page.locator(`article.card[data-item-id="${queue[0].id}"]`);
@@ -150,9 +154,9 @@ for (const language of ['en', 'ar']) {
 
     // Two advances land in list order and the counter follows.
     await page.evaluate(() => window.__ttsEnd());
-    await expect(bar(page)).toContainText(progressText(dict, 2, total));
+    await expect(bar(page)).toContainText(progressText(dict, 2, total, language));
     await page.evaluate(() => window.__ttsEnd());
-    await expect(bar(page)).toContainText(progressText(dict, 3, total));
+    await expect(bar(page)).toContainText(progressText(dict, 3, total, language));
     expect(await ttsLog(page)).toEqual(queue.slice(0, 3).map((it) => it.text));
 
     // Pause, honestly reported; resume continues the same utterance.

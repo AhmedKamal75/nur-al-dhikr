@@ -66,7 +66,9 @@ for (const lang of ['en', 'ar']) {
         const home = renderHome(state),
           tiles = renderCollections(state),
           detail = renderCollection(state);
-        assert.match(home, new RegExp(`chip--collection[^]*?chip__count">${n}</span>`));
+        // (v5.17.301) the chip count is a quantity, so Arabic renders Arabic-Indic
+        const chip = lang === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : n;
+        assert.match(home, new RegExp(`chip--collection[^]*?chip__count">${chip}</span>`));
         // (v5.17.301) The count is a counted phrase now, so the expectation is
         // the phrase: Arabic has no digits at all at 1 and 2 («عنصران»), which a
         // numeral-shaped assertion would read as a regression.
