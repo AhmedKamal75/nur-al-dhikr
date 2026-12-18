@@ -1674,6 +1674,14 @@ export function sadaqahHistoryHTML(state, query = '', limit = 20) {
 
 export function buildSadaqahEditor(state) {
   const lang = state.settings.language;
+  // (v5.17.305) A mount render carries the filter that is on screen. Without
+  // this, re-opening the editor while a filter is typed paints the full list
+  // under a box that still shows the query — the one path where the list is
+  // not re-rendered by a handler and therefore cannot consult the input itself.
+  const liveFilter =
+    typeof document === 'undefined'
+      ? ''
+      : (document.querySelector('[data-bind="sadaqah-history-filter"]')?.value ?? '');
   return `
   <div class="sadaqah-editor">
     <h2 id="modal-title-sadaqah">${t('worship.sadaqahEditor', lang)}</h2>
@@ -1686,7 +1694,7 @@ export function buildSadaqahEditor(state) {
       </div>
     </form>
     <div class="panel__header panel__header--sub"><h3>${t('worship.sadaqahHistory', lang)}</h3></div>
-    <label class="field">${t('list.filterGifts', lang)}<input type="search" class="input" data-bind="sadaqah-history-filter" aria-label="${t('list.filterGifts', lang)}" /></label>
-    ${sadaqahHistoryHTML(state)}
+    <label class="field">${t('list.filterGifts', lang)}<input type="search" class="input" data-bind="sadaqah-history-filter" aria-label="${t('list.filterGifts', lang)}" value="${escapeHTML(liveFilter)}" /></label>
+    ${sadaqahHistoryHTML(state, liveFilter)}
   </div>`;
 }
