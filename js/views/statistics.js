@@ -356,7 +356,7 @@ export function renderStatistics(state) {
       const isBest = i === bestDayIdx && d.count > 0;
       return `
     <div class="bar-chart__col">
-      <span class="bar-chart__value ${d.count ? '' : 'bar-chart__value--zero'}">${escapeHTML(String(d.count || ''))}</span>
+      <span class="bar-chart__value ${d.count ? '' : 'bar-chart__value--zero'}">${digits(d.count || '', lang)}</span>
       <div class="bar-chart__bar ${isBest ? 'bar-chart__bar--best' : ''}" style="--bar-h:${h}px" role="img" aria-label="${escapeHTML(fullDay)}: ${digits(d.count, lang)}" title="${digits(d.count, lang)}"></div>
       <span class="bar-chart__label" aria-hidden="true">${dayLabel}</span>
     </div>`;
