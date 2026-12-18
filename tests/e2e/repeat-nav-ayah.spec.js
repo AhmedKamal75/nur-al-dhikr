@@ -74,10 +74,23 @@ test('a bare repeat nav tap still scrolls to the top', async ({ page }) => {
     .locator('.nav-mobile-bar [data-action="navigate"][data-view="home"]')
     .first();
   await expect(homeNav).toBeVisible({ timeout: 40000 });
+  // The page has to be able to scroll before it is scrolled: on a slow mount
+  // the document is still shorter than the offset, scrollTo is a no-op, and the
+  // read below sees 0. That is a measurement taken before the page exists, not
+  // a scroll that failed — wait for the height, then for the position.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () => document.documentElement.scrollHeight - document.documentElement.clientHeight
+        ),
+      { timeout: 30000 }
+    )
+    .toBeGreaterThan(300);
   await page.evaluate(() => window.scrollTo(0, 1400));
-  await page.waitForTimeout(300);
-  const before = await page.evaluate(() => Math.round(window.scrollY));
-  expect(before).toBeGreaterThan(300);
+  await expect
+    .poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 10000 })
+    .toBeGreaterThan(300);
   await homeNav.click();
   await expect
     .poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 10000 })
