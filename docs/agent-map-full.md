@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 386
+- js modules: 285 — data files: 30 — tests: 387
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8772,6 +8772,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
 - `tests/hadith-p1.test.js` — (no header comment) (pins: `../js/views/hadithCard.js`)
 - `tests/hadith-review-card.test.js` — (v5.17.215, C32) the Home due list for memorized hadith. The contract, in one place: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`, `../js/views/home.js`)
+- `tests/hadith-section-arabic-names.test.js` — (v5.17.304) the shortcut that gives two books their Arabic section names, pinned so it cannot spread. The Forty Hadith books have exactly one section, that section's English name (pins: —)
 - `tests/hadith.test.js` — (no header comment) (pins: `../js/services/hadith.js`, `./helpers/seedMode.mjs`)
 - `tests/hadithBookmarks.test.js` — hadith bookmarks (v5.2.0): the reducer toggle contract + the restore sanitizer boundary for "<bookId>:<n>" keys. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/hadithDeepLink.test.js` — honest not-found states for hadith deep links (audit rank 8, completed v5.2.69): 1. an unknown book id says so (v5.2.32, pinned against regression); (pins: `../js/core/state/initial.js`, `../js/views/hadith.js`)

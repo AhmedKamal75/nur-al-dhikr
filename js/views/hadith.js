@@ -418,7 +418,7 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
     active === 'bookmarked'
       ? `${t('hadith.bookmarked', lang)}${bookmarkCount ? ` · ${digits(bookmarkCount, lang)}` : ''}`
       : activeSection
-        ? `${activeSection.name} · ${digits(activeSection.count, lang)}`
+        ? `${escapeHTML(sectionLabel(activeSection, lang))} · ${digits(activeSection.count, lang)}`
         : t('hadith.allChapters', lang);
   const buttons = [
     `<button type="button" class="hadith-contents__row${active === 'all' ? ' is-active' : ''}" data-action="hadith-section" data-id="all" aria-pressed="${active === 'all'}">
@@ -430,7 +430,7 @@ function sectionChipRow(doc, active, lang, bookmarkCount = 0) {
     ...doc.sections.map(
       (s) => `
       <button type="button" class="hadith-contents__row${active === s.id ? ' is-active' : ''}" data-action="hadith-section" data-id="${escapeHTML(s.id)}" aria-pressed="${active === s.id}">
-        <span>${escapeHTML(s.name)}</span><span class="hadith-contents__count">${digits(s.count, lang)}</span>
+        <span>${escapeHTML(sectionLabel(s, lang))}</span><span class="hadith-contents__count">${digits(s.count, lang)}</span>
       </button>`
     ),
   ];
@@ -574,7 +574,7 @@ function renderBookReader(state, lang) {
   const pages = pageCount(filtered);
   const from = filtered.length ? (page - 1) * HADITH_PAGE_SIZE + 1 : 0;
   const to = Math.min(page * HADITH_PAGE_SIZE, filtered.length);
-  const sectionNames = new Map(doc.sections.map((s) => [s.id, s.name]));
+  const sectionNames = new Map(doc.sections.map((s) => [s.id, sectionLabel(s, lang)]));
 
   const recoveryQuery = String(view.recoveryQuery || '');
   const recoveryTerms = normalizeSearch(recoveryQuery).split(' ').filter(Boolean);
@@ -678,6 +678,13 @@ function renderBookReader(state, lang) {
 /* ------------------------------------------------------------------ */
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
+
+/** (v5.17.304) A section name is a plain string in the six books whose
+ *  sections are real chapters, and {en, ar} in the two Forty Hadith books,
+ *  whose single section is the book itself and inherits the book's Arabic
+ *  name. One reader, so a site can never be half-localized. */
+const sectionLabel = (s, lang) =>
+  typeof s?.name === 'string' ? s.name : pickLocale(s?.name, lang);
 
 export function renderHadith(state) {
   const lang = state.settings.language;
