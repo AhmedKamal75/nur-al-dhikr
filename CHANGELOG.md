@@ -1,3 +1,7 @@
+# v5.17.306 - The two Forty Hadith books read in Arabic
+
+- In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.
+
 # v5.17.305 - The gift list filter always applies
 
 - Filtering the gift list now always takes effect, instead of sometimes leaving the full list showing.
