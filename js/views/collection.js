@@ -113,7 +113,7 @@ export function renderCollection(state) {
       }</p>
       ${
         missingFavorites.length
-          ? `<button type="button" class="btn btn--secondary btn--sm" data-action="collection-add-favorites" data-id="${escapeHTML(col.id)}">${icon('heart', { size: 14 })} ${t('collections.addFavorites', lang)} (${missingFavorites.length})</button>`
+          ? `<button type="button" class="btn btn--secondary btn--sm" data-action="collection-add-favorites" data-id="${escapeHTML(col.id)}">${icon('heart', { size: 14 })} ${t('collections.addFavorites', lang)} (${digits(missingFavorites.length, lang)})</button>`
           : ''
       }
     </header>
