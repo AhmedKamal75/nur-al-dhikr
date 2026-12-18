@@ -24,7 +24,7 @@ import { searchReciters } from '../services/audioCatalog.js';
 import { SETTINGS_SECTIONS, settingsSlugForSection } from './settings.js';
 import { contentTitleFor } from '../domain/localeContent.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
-import { digits } from '../core/i18n/plural.js';
+import { digits, resultCount } from '../core/i18n/plural.js';
 
 /** Navigation destinations searchable from the palette.
  * (IA-7) resolved through the sections in js/core/config/nav.js: HOME is
@@ -645,15 +645,9 @@ export function paletteGroupsHTML(groups, terms, lang, activeIdx = 0) {
  * that was not searched.
  */
 export function paletteCountPhrase(n, lang) {
-  if (lang === 'ar') {
-    if (n === 1) return t('palette.countOne', lang);
-    if (n === 2) return t('palette.countTwo', lang);
-    const num = toEasternArabicNumerals(n);
-    return n >= 3 && n <= 10
-      ? t('palette.countFew', lang, { n: num })
-      : t('palette.countMany', lang, { n: num });
-  }
-  return n === 1 ? t('palette.countOne', lang) : t('palette.countMany', lang, { n });
+  // (v5.17.301) the four forms are the count table's, not a second copy of the
+  // grammar beside it: one, two, 3-10 and 11+ all come from resultCount.
+  return resultCount(n, lang);
 }
 
 export function paletteStatusText(groups, query, lang, scope = {}) {

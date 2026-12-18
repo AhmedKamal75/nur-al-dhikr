@@ -328,10 +328,6 @@ export const en = {
   'palette.seeAll': 'See all {n}',
   'palette.shown': 'Showing {n} of {total}',
   // (v5.17.222, C39) one settled-search status line (count, or what was searched)
-  'palette.countOne': '1 result',
-  'palette.countTwo': '2 results',
-  'palette.countFew': '{n} results',
-  'palette.countMany': '{n} results',
   'palette.noResults': 'No results.',
   'palette.searched': 'Searched {scope}.',
   'palette.scopeQuran': 'Qur\u2019an text',

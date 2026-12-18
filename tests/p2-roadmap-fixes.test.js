@@ -874,7 +874,8 @@ describe('UP-12: journal/statistics/certificate/garden loop', () => {
     const footer = journalMonthFooter({ duaJournal: entries }, 'en');
     assert.match(footer, /2 entries · 1 answered this month/);
     const ar = journalMonthFooter({ duaJournal: entries }, 'ar');
-    assert.match(ar, /2 مدخلات · 1 مُستجاب هذا الشهر/);
+    // (v5.17.301) the counts are quantities and the frame is the labelled form
+    assert.match(ar, /مدخلات: ٢ · مستجابات: ١ هذا الشهر/);
   });
 });
 

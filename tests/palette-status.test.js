@@ -35,8 +35,9 @@ describe('palette status text', () => {
     assert.equal(p(3), '٣ نتائج');
     assert.equal(p(5), '٥ نتائج');
     assert.equal(p(10), '١٠ نتائج');
-    assert.equal(p(11), '١١ نتيجة');
-    assert.equal(p(125), '١٢٥ نتيجة');
+    assert.equal(p(11), '١١ نتيجةً');
+    // (v5.17.301) the 11+ form carries its tanwīn from the count table
+    assert.equal(p(125), '١٢٥ نتيجةً');
   });
   test('no results names only the sources that were searched', () => {
     const both = paletteStatusText([], 'zzz', 'en', { quran: true, tafsir: true });

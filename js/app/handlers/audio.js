@@ -38,7 +38,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import { SLEEP_TIMER_CHOICES, nextSleepRung } from '../../domain/sleepTimer.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
-import { surahCount, fileCount, minuteCount } from '../../core/i18n/plural.js';
+import { surahCount, fileCount, minuteCount, verseCount, digits } from '../../core/i18n/plural.js';
 
 /**
  * (v5.12.0) File-engine sleep setter shared by the cycle chip (which
@@ -234,7 +234,13 @@ export const clickHandlers = {
           void clickHandlers['verse-pack-download'](ds);
         },
       });
-    } else if (failed) showToast(t('audio.versePackDone', lang, { n: done, m: total }));
+    } else if (failed)
+      showToast(
+        t('audio.versePackDone', lang, {
+          n: verseCount(done, lang, { grammaticalCase: 'gen' }),
+          m: digits(total, lang),
+        })
+      );
     else showToast(t('audio.downloadDone', lang));
   },
 

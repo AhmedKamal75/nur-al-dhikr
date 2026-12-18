@@ -45,7 +45,7 @@ export const ar = {
   'garden.harvest': 'ما نبت حتى الآن',
   'garden.seeStatistics': 'انظر الإحصاءات التي يقوم عليها نموّك',
   // v5.2.75 reading grows the garden too (UP-12).
-  'garden.readsCount': 'قرأت {n} من صفحات المصحف',
+  'garden.readsCount': 'قرأت {n} من المصحف',
   'garden.stage.seed': 'بذرة',
   'garden.stage.sprout': 'برعم',
   'garden.stage.sapling': 'شجيرة',
@@ -284,7 +284,7 @@ export const ar = {
   'audio.versePacks': 'حزم الآيات دون اتصال',
   'audio.versePacksHint':
     'آيات كل سورة بالصوت المختار — تُشغَّل دون اتصال في القارئ. تُحدَّث الأعداد عند فتح هذه الشاشة.',
-  'audio.versePackDone': 'نُزّلت {n} من {m} آية.',
+  'audio.versePackDone': 'تم تحميل {n} من أصل {m}.',
   'palette.open': 'بحث سريع (Ctrl+K)',
   'palette.navigate': 'انتقال إلى',
   'palette.surah': 'السور',
@@ -300,10 +300,6 @@ export const ar = {
   'palette.settings': 'الإعدادات',
   'palette.seeAll': 'عرض الكل ({n})',
   'palette.shown': 'عرض {n} من {total}',
-  'palette.countOne': 'نتيجة واحدة',
-  'palette.countTwo': 'نتيجتان',
-  'palette.countFew': '{n} نتائج',
-  'palette.countMany': '{n} نتيجة',
   'palette.noResults': 'لا توجد نتائج.',
   'palette.searched': 'تم البحث في {scope}.',
   'palette.scopeQuran': 'نص القرآن',
@@ -2249,7 +2245,7 @@ export const ar = {
   'journal.markAnswered': 'وسم كمُستجاب',
   'journal.answered': 'مُستجاب',
   // v5.2.75 journal self-stats footer (UP-12).
-  'journal.monthStats': '{n} مدخلات · {m} مُستجاب هذا الشهر',
+  'journal.monthStats': 'مدخلات: {n} · مستجابات: {m} هذا الشهر',
   'journal.export': 'تصدير ما كتبته',
   // (v5.17.194, C26) Export my writing.
   'writing.export': 'تصدير ما كتبته',
@@ -2278,7 +2274,7 @@ export const ar = {
   /* ===== (إكمال v4.4) المتشابهات ===== */
   'mutashabihat.title': 'المتشابهات',
   'mutashabihat.subtitle': 'درّب نفسك على الآيات المتشابهة — أشهر مصدر للخطأ في الحفظ.',
-  'mutashabihat.partial': 'تم تحميل {n} من أصل 114 سورة — يغطي هذا التدريب الجزء المتوفر.',
+  'mutashabihat.partial': 'تم تحميل {n} من أصل ١١٤ سورةً — يغطي هذا التدريب الجزء المتوفر.',
   'mutashabihat.loadingCorpus': 'يجري تحميل نص القرآن…',
   'mutashabihat.drill': 'من أي سورة هذه الآية؟',
   'mutashabihat.drillHint': 'اختر السورة التي تنتمي إليها الآية.',

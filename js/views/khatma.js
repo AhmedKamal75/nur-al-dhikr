@@ -12,7 +12,7 @@ import {
   juzProgress,
   justCompletedJuz,
 } from '../domain/khatma.js';
-import { digits } from '../core/i18n/plural.js';
+import { digits, pageCount } from '../core/i18n/plural.js';
 
 export function buildMushafTrack(state) {
   const lang = state.settings.language;
@@ -48,7 +48,7 @@ export function buildMushafTrack(state) {
       Number.isFinite(status.requiredPerDay)
     ) {
       bits.push(
-        `<span class="mushaf-khatma__bit" dir="auto">${t('khatma.neededPerDay', lang, { n: digits(status.requiredPerDay, lang) })}</span>`
+        `<span class="mushaf-khatma__bit" dir="auto">${t('khatma.neededPerDay', lang, { n: pageCount(status.requiredPerDay, lang) })}</span>`
       );
     }
     if (plan.targetDate) {
@@ -117,7 +117,7 @@ export function buildMushafTrack(state) {
       <div class="progress-bar" role="progressbar" aria-label="${t('mushaf.khatmaProgress', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
       </div>
-      <p class="mushaf-khatma__sub" dir="ltr">${readCount} / ${MUSHAF_PAGE_COUNT} · ${pct}%</p>
+      <p class="mushaf-khatma__sub" dir="auto">${readCount} / ${MUSHAF_PAGE_COUNT} · ${pct}%</p>
       ${juzMilestoneRow(state, lang)}
       ${planRows}
       ${planButtons}
@@ -140,7 +140,7 @@ export function juzMilestoneRow(state, lang) {
   const fresh = new Set(justCompletedJuz(state.khatmaJuzDone));
   const last = done[done.length - 1];
   return `
-      <p class="mushaf-khatma__juz${fresh.has(last) ? ' celebrate' : ''}" dir="ltr">${icon('star', { size: 13 })} ${t('khatma.juzDone', lang, { done: done.length, total })}</p>`;
+      <p class="mushaf-khatma__juz${fresh.has(last) ? ' celebrate' : ''}" dir="auto">${icon('star', { size: 13 })} ${t('khatma.juzDone', lang, { done: done.length, total })}</p>`;
 }
 
 /** Khatma plan editor, opened from the progress panel. Pure template — the
