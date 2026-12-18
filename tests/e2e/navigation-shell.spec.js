@@ -56,8 +56,39 @@ async function settledWidth(page, selector) {
 async function settledDrawer(page) {
   await page.locator('#nav-drawer').evaluate(async (el) => {
     const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
-    await nextFrame();
-    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => null)));
+    const box = () => {
+      const r = el.getBoundingClientRect();
+      return `${r.top},${r.left},${r.width},${r.height}`;
+    };
+
+    // (v5.17.311) Reading getAnimations() once was not a settle. A transition
+    // is created by the style recalc that follows the class change, and under
+    // load that recalc had not happened when this ran: the list came back empty,
+    // the helper returned, and the spec then tried to click a sheet that was
+    // still moving - "element is not stable" twice, then "not visible" while a
+    // retried click landed on the backdrop and closed the drawer.
+    //
+    // So: force the recalc, look for running animations on the drawer and its
+    // subtree, and when there are none, require the box to hold still for a
+    // frame. Both halves are needed - the first catches a transition that has
+    // started, the second catches one that has not started yet.
+    for (let i = 0; i < 3; i += 1) {
+      void getComputedStyle(el).transform;
+      const running = el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running');
+      if (running.length) {
+        await Promise.all(running.map((a) => a.finished.catch(() => null)));
+        break;
+      }
+      await nextFrame();
+    }
+
+    let previous = box();
+    for (let i = 0; i < 10; i += 1) {
+      await nextFrame();
+      const current = box();
+      if (current === previous) return;
+      previous = current;
+    }
   });
 }
 
@@ -263,7 +294,21 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   const drawerLink = drawer.locator('.nav__section-link').first();
   await expectDrawerLinkVisible(page, drawerLink, 'first open, reading the link');
   const drawerHref = await drawerLink.getAttribute('href');
-  await drawerLink.click();
+  // (v5.17.311) If the click cannot land, say who closed the drawer. This red
+  // arrived as "element is not visible" 52 times with no input in the log, and
+  // the close log is the only thing that can answer it.
+  try {
+    await drawerLink.click({ timeout: 10000 });
+  } catch (err) {
+    const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+    throw new Error(
+      `the drawer link could not be clicked and the close log says: ` +
+        (closes.length
+          ? closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+          : 'nothing closed it - the log is empty') +
+        `\n${err.message}`
+    );
+  }
   await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(() => new URL(page.url()).hash).toBe(drawerHref);
