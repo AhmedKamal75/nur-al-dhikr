@@ -278,8 +278,8 @@ export function buildPracticeSummary(state, session) {
   <div class="tajweed-practice practice-summary">
     <h2 id="modal-title-practice">${t('practice.roundDone', lang)}</h2>
     <div class="practice-summary__score" role="status" aria-live="polite">
-      <strong dir="ltr">${clean}/${digits(total, lang)}</strong>
-      <span>${t('practice.roundScore', lang, { n: digits(clean, lang), total })}</span>
+      <strong dir="ltr">${digits(clean, lang)}/${digits(total, lang)}</strong>
+      <span>${t('practice.roundScore', lang, { n: digits(clean, lang), total: digits(total, lang) })}</span>
     </div>
     ${best > 1 ? `<p class="practice-summary__streak">${t('practice.streakOn', lang, { n: digits(best, lang) })}</p>` : ''}
     <p class="panel__subtext">${t(missed ? 'practice.summaryEncourage' : 'practice.summaryFlawless', lang)}</p>
