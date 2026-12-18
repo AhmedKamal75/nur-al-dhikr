@@ -248,10 +248,10 @@ describe('renderRoots', () => {
     const html = renderRoots(baseState());
     assert.match(html, /view--roots/);
     assert.match(html, /roots-search-input/);
-    assert.match(html, /3 roots/);
+    assert.match(html, /Roots: 3/);
     assert.match(html, /data-action="navigate"/);
     assert.match(html, /href="#\/roots\/%D8%B1%D8%AD%D9%85"/);
-    assert.match(html, /5 occurrences/);
+    assert.match(html, /Occurrences: 5/);
     assert.doesNotMatch(html, /undefined/);
   });
 
@@ -274,9 +274,9 @@ describe('renderRoots', () => {
     assert.match(html, /still loading/);
     assert.match(html, /data-action="roots-jump"/);
     // stats come from the entry's true count field even while occ is capped
-    assert.match(html, /5 occurrences/);
+    assert.match(html, /Occurrences: 5/);
     assert.match(html, /2 word forms/);
-    assert.match(html, /2 surahs/);
+    assert.match(html, /Surahs: 2/);
   });
 
   test('detail mode with full index: no partial hint, groups complete', () => {
@@ -285,7 +285,7 @@ describe('renderRoots', () => {
     assert.match(html, /يَرْحَمُ/u);
     assert.match(html, /×2/);
     assert.match(html, /4 word forms/);
-    assert.match(html, /3 surahs/);
+    assert.match(html, /Surahs: 3/);
   });
 
   test('detail mode junk id (markup, latin, proto): sanitizes to index, no injection', () => {

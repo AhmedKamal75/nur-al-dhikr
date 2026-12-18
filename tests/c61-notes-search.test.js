@@ -69,7 +69,7 @@ describe('the filter narrows both note kinds', () => {
     const html = renderMyNotes(stateWith({ query: '', ...NOTES }));
     assert.equal(rowsShown(html), 4);
     assert.equal(html.includes(en['notes.noMatchTitle']), false);
-    assert.ok(html.includes(`${en['notes.count'].replace('{n}', '4')}`), 'the plain count line');
+    assert.ok(html.includes(en['notes.count'].replace('{n}', '4 notes')), 'the plain count line');
   });
 });
 
@@ -98,7 +98,10 @@ describe('the two empty states stay apart', () => {
     const filtered = renderMyNotes(stateWith({ query: 'mercy', ...NOTES }));
     assert.ok(filtered.includes('2 notes'), 'the filtered count while filtering');
     const none = renderMyNotes(stateWith({ query: 'zzzz', ...NOTES }));
-    assert.ok(none.includes('0 notes'), 'a filtered-to-nothing count is honest, not hidden');
+    assert.ok(
+      none.includes(en['count.note.zero']),
+      'a filtered-to-nothing count is honest, not hidden'
+    );
   });
 });
 

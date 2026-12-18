@@ -872,7 +872,7 @@ describe('UP-12: journal/statistics/certificate/garden loop', () => {
     assert.deepEqual(duaMonthStats(entries, now), { total: 2, answered: 1 });
     assert.deepEqual(duaMonthStats(null, now), { total: 0, answered: 0 });
     const footer = journalMonthFooter({ duaJournal: entries }, 'en');
-    assert.match(footer, /2 entries · 1 answered this month/);
+    assert.match(footer, /Entries: 2 · answered: 1 this month/);
     const ar = journalMonthFooter({ duaJournal: entries }, 'ar');
     // (v5.17.301) the counts are quantities and the frame is the labelled form
     assert.match(ar, /مدخلات: ٢ · مستجابات: ١ هذا الشهر/);
