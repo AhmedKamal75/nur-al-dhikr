@@ -84,6 +84,27 @@ A UX-4 control in a non-RTL language appends `mushaf.bookOrderNote` to its acces
 
 Back is not previous: a back link is U7 whatever it sits next to.
 
+## Rendered from what the reader typed
+
+A value the reader typed, and that the app renders from, belongs in the render
+state. Restoring it into the DOM after a patch is not the same as rendering
+from it, and the difference is invisible because the restore makes the control
+look correct.
+
+v5.17.305 exists because of it. The gift-list filter was a one-off DOM patch
+guarded by an awaited import, an `isConnected` check and a captured-value
+re-check; any of the three failing left the list showing its old rows. The
+second path was worse: the editor's own render painted the list with no query,
+and the renderer's focus salvage then restored the focused input's text across
+the patch. A failed run captured the result — the box held «code6» and the list
+under it held forty rows, with `data-query` empty. Neither the console nor the
+reader would have known.
+
+So: if the reader can type into it and something renders from it, every render
+of that something takes the value as an argument, and the control's own value
+comes from the same place. A test that asserts the rendered thing carries the
+query it was rendered with is cheaper than any amount of handler care.
+
 ## Data
 
 - `escapeHTML` on every interpolated value, every time. There have been stored
