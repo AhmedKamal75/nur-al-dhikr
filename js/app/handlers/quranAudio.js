@@ -20,7 +20,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
-import { minuteCount } from '../../core/i18n/plural.js';
+import { minuteCount, verseCount } from '../../core/i18n/plural.js';
 
 /**
  * (v5.10.5) Start a verse-by-verse session for a surah, ensuring metadata
@@ -196,7 +196,7 @@ export const clickHandlers = {
       `
       <form class="editor-form" data-form="quran-range" data-surah="${surah}">
         <h2 id="modal-title-range">${t('audio.rangeTitle', lang)}</h2>
-        <p class="editor-form__note">${escapeHTML(name)}· ${t('quran.ayahCount', lang, { n: count })}</p>
+        <p class="editor-form__note">${escapeHTML(name)}· ${verseCount(count, lang)}</p>
         <label class="field">${t('audio.rangeFrom', lang)}<select class="select" name="from">${options(1, count)}</select></label>
         <label class="field">${t('audio.rangeToSurah', lang)}<select class="select" name="surahTo">${surahOptions}</select></label>
         <label class="field">${t('audio.rangeTo', lang)}<select class="select" name="to">${options(count, 286)}</select></label>

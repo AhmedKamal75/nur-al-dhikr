@@ -33,7 +33,7 @@ import { intensityBucket } from '../domain/statistics.js';
 import { searchSurahs } from '../domain/search.js';
 import { keyToDate } from '../domain/review.js';
 import { previousAyahCount, moreAyahCount } from '../core/i18n/plural.js';
-import { ayahCount } from '../core/i18n/plural.js';
+import { verseCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* (v4.2) Ayah windowing — the reader renders a sliding window, not the  */
@@ -285,7 +285,7 @@ function surahListHTML(state) {
         <span class="surah-tile__num">${s.number}</span>
         <span class="surah-tile__text">
           ${lang !== 'ar' ? `<span class="surah-tile__name-en">${highlightMatch(s.nameTransliteration, String(state.activeParams.q || '').split(/\s+/))}</span>` : ''}
-          <span class="surah-tile__meta-row"><span class="surah-tile__meta">${lang === 'ar' ? ayahCount(s.ayahCount, lang) : t('quran.ayahCount', lang, { n: s.ayahCount })} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>${lastOpened ? `<span class="surah-tile__last-opened">${t('quran.lastOpened', lang)}</span>` : ''}</span>
+          <span class="surah-tile__meta-row"><span class="surah-tile__meta">${verseCount(s.ayahCount, lang)} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>${lastOpened ? `<span class="surah-tile__last-opened">${t('quran.lastOpened', lang)}</span>` : ''}</span>
         </span>
         <span class="surah-tile__name-ar" dir="rtl" lang="ar">${highlightMatch(s.nameAr, String(state.activeParams.q || '').split(/\s+/))}</span>
       </a>
@@ -412,9 +412,7 @@ function surahReaderHTML(state, number) {
   const ayahCountText =
     windowed && win
       ? t('quran.windowRange', lang, { from: win.from, to: win.to, total: surah.ayahs.length })
-      : lang === 'ar'
-        ? ayahCount(surahMeta?.ayahCount ?? 0, lang)
-        : t('quran.ayahCount', lang, { n: surahMeta?.ayahCount ?? 0 });
+      : verseCount(surahMeta?.ayahCount ?? 0, lang);
 
   const prevHidden = win ? win.from - 1 : 0;
   const nextHidden = win ? surah.ayahs.length - win.to : 0;

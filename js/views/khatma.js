@@ -6,6 +6,7 @@
 import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { MUSHAF_PAGE_COUNT } from '../core/config.js';
+import { digits } from '../core/i18n/plural.js';
 import {
   planStatus,
   justCompletedKhatma,
@@ -38,7 +39,7 @@ export function buildMushafTrack(state) {
     }
     if (plan.dailyTarget && status.pace != null) {
       bits.push(
-        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.pace', lang, { n: status.pace })}</span>`
+        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.pace', lang, { n: digits(status.pace, lang) })}</span>`
       );
     }
     if (
@@ -47,7 +48,7 @@ export function buildMushafTrack(state) {
       Number.isFinite(status.requiredPerDay)
     ) {
       bits.push(
-        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.neededPerDay', lang, { n: status.requiredPerDay })}</span>`
+        `<span class="mushaf-khatma__bit" dir="ltr">${t('khatma.neededPerDay', lang, { n: digits(status.requiredPerDay, lang) })}</span>`
       );
     }
     if (plan.targetDate) {

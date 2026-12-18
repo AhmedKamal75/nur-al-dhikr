@@ -31,6 +31,13 @@
 import { t } from '../i18n.js';
 import { toEasternArabicNumerals } from '../utils.js';
 
+/**
+ * A quantity that has no noun to agree with: the digits alone, in the
+ * interface's numerals. One definition, so a bare number in Arabic prose
+ * cannot keep Latin digits while the sentence beside it is Arabic-Indic.
+ */
+export const digits = (n, lang) => (lang === 'ar' ? toEasternArabicNumerals(n) : String(n ?? ''));
+
 /** Arabic: 1, 2, 3-10, 11+. English: 1 and everything else. */
 export function pluralBucket(count, lang) {
   if (lang !== 'ar') return count === 1 ? 'one' : 'many';
@@ -84,6 +91,12 @@ export const wordCount = (n, lang, opts) => countedPhrase('word', n, lang, opts)
 export const copyCount = (n, lang, opts) => countedPhrase('copy', n, lang, opts);
 export const itemCount = (n, lang, opts) => countedPhrase('item', n, lang, opts);
 export const ayahCount = (n, lang, opts) => countedPhrase('ayah', n, lang, opts);
+// Three nouns the app counts in a sentence whose English wording differs from
+// the plain noun (a verse, a passage, a hadith in a book's own line). Same
+// mechanism, own rows: the Arabic maps onto آية, موضع and حديث.
+export const verseCount = (n, lang, opts) => countedPhrase('verse', n, lang, opts);
+export const passageCount = (n, lang, opts) => countedPhrase('passage', n, lang, opts);
+export const hadithUnitCount = (n, lang, opts) => countedPhrase('hadithUnit', n, lang, opts);
 
 /**
  * (v5.17.301) The name the mushaf banner and the search meta already use. Kept

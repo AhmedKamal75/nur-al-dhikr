@@ -32,6 +32,7 @@ import {
 } from '../services/audioCatalog.js';
 import { isSurahMissing } from '../services/moshafAvailability.js';
 import { batchEligibility, downloadActionKey } from '../domain/audioBatch.js';
+import { digits, fileCount } from '../core/i18n/plural.js';
 import { formatBytes } from '../services/audioStore.js';
 import { skeletonReciterRows } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
@@ -217,7 +218,10 @@ export function renderAudio(state) {
     const batchKey = downloadActionKey(batchCount);
     const batchLabel = batchKey
       ? t(batchKey, lang, {
-          n: lang === 'ar' ? toEasternArabicNumerals(batchCount) : batchCount,
+          n:
+            batchKey === 'audio.downloadMany'
+              ? digits(batchCount, lang)
+              : fileCount(batchCount, lang, { grammaticalCase: 'gen' }),
         })
       : '';
     const batchStatus = batchCount

@@ -42,7 +42,7 @@ import {
 import { buildAyahStudyExtras, wordSourcesHTML } from './tafsirPanel.js';
 import { missingDataHTML } from '../ui/missingData.js';
 import { skeletonLines } from '../ui/skeleton.js';
-import { timeCount } from '../core/i18n/plural.js';
+import { timeCount, digits } from '../core/i18n/plural.js';
 
 /**
  * Canonical "surah:ayah" key of the open tray, or null on hostile input.
@@ -139,7 +139,7 @@ function selectedWordDetail(state, lang, surah, ayah) {
   const tags = wordDetailTags(word, lang);
   return `
     <div class="study-tray__word-detail">
-      <div class="study-tray__word-chips" role="group" aria-label="${escapeHTML(t('wordStudy.wordN', lang, { n: i }))}">
+      <div class="study-tray__word-chips" role="group" aria-label="${escapeHTML(t('wordStudy.wordN', lang, { n: digits(i, lang) }))}">
         ${lemmaChip}${rootChip}${grammarChip}
       </div>
       ${dict?.ar ? `<p class="study-tray__word-ar" dir="rtl" lang="ar">${escapeHTML(dict.ar)}</p>` : ''}

@@ -19,6 +19,7 @@ import { mergeStudyContextParams } from './studyContext.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
 import { VIEWS } from '../core/config.js';
 import { tajweedCitation } from '../domain/tajweedSources.js';
+import { digits } from '../core/i18n/plural.js';
 import {
   TAJWEED_RULES,
   TAJWEED_FAMILIES,
@@ -211,8 +212,8 @@ export function buildPracticeRound(state, session) {
       ? `
     <div class="practice-round__hud" aria-live="polite">
       <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, {
-        n: session.qIndex + 1,
-        total: session.questions.length || PRACTICE_ROUND_SIZE,
+        n: digits(session.qIndex + 1, lang),
+        total: digits(session.questions.length || PRACTICE_ROUND_SIZE, lang),
       })}</span>
       ${
         session.roundStreak > 1
@@ -453,7 +454,7 @@ export function renderClassifyRoundHtml(state, session) {
     <div class="tajweed-practice__options" role="group" aria-label="${escapeHTML(t('practice.classifyQuestion', lang))}">${options}</div>
     ${feedback}
     <div class="practice-round__hud" aria-live="polite">
-      <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, { n: session.qIndex + 1, total: session.questions.length })}</span>
+      <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, { n: digits(session.qIndex + 1, lang), total: digits(session.questions.length, lang) })}</span>
       ${session.roundStreak > 1 ? `<span class="practice-round__streak">${t('practice.streakOn', lang, { n: session.roundStreak })}</span>` : ''}
     </div>
     ${

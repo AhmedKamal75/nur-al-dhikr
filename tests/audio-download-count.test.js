@@ -72,11 +72,11 @@ describe('(C68) batch eligibility', () => {
     assert.equal(b.downloaded, 0);
   });
 
-  test('the four counted forms split where the languages split', () => {
-    assert.equal(downloadActionKey(1), 'audio.downloadOne');
-    assert.equal(downloadActionKey(2), 'audio.downloadTwo');
-    assert.equal(downloadActionKey(3), 'audio.downloadFew');
-    assert.equal(downloadActionKey(10), 'audio.downloadFew');
+  test('two labels: the counted action, and the remainder above ten', () => {
+    assert.equal(downloadActionKey(1), 'audio.downloadAction');
+    assert.equal(downloadActionKey(2), 'audio.downloadAction');
+    assert.equal(downloadActionKey(3), 'audio.downloadAction');
+    assert.equal(downloadActionKey(10), 'audio.downloadAction');
     assert.equal(downloadActionKey(11), 'audio.downloadMany');
     assert.equal(downloadActionKey(114), 'audio.downloadMany');
     assert.equal(downloadActionKey(0), null, 'nothing eligible has no action label');

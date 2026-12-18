@@ -330,13 +330,13 @@ describe('v4.2 t(): interpolated vars are HTML-escaped', () => {
   });
 
   test('plain values pass through untouched', () => {
-    assert.equal(t('quran.ayahCount', 'en', { n: 7 }), '7 verses');
+    assert.equal(t('count.verse.many', 'en', { n: 7 }), '7 verses');
   });
 
   test('replacement-pattern sequences ($& $1) are inserted literally', () => {
-    const out = t('quran.ayahCount', 'en', { n: '$&' });
+    const out = t('count.verse.many', 'en', { n: '$&' });
     assert.ok(out.includes('$&'));
-    assert.ok(!out.includes('quran.ayahCount'));
+    assert.ok(!out.includes('count.verse.many'));
   });
 });
 

@@ -116,6 +116,7 @@ import { keyToDate } from '../domain/review.js';
 import { findSession } from '../domain/tajweedCourse.js';
 import { tajweedRule } from '../domain/tajweed.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
+import { digits } from '../core/i18n/plural.js';
 
 /**
  * v3.19 combined "Today in worship" card: prayers, Qur'an reading (pages
@@ -275,7 +276,7 @@ export function resumePanelHTML(state, opts = {}) {
         params: { page: String(slots.mushaf.page) },
         iconName: 'quran',
         name: escapeHTML(t('home.resume.mushaf', lang)),
-        value: escapeHTML(t('home.resume.page', lang, { n: slots.mushaf.page })),
+        value: escapeHTML(t('home.resume.page', lang, { n: digits(slots.mushaf.page, lang) })),
       })
     );
   }
@@ -1077,7 +1078,7 @@ export function homeInvitesHTML(state, today = new Date()) {
           t(inSeason ? 'home.invite.ramadanTitleIn' : 'home.invite.ramadanTitleNear', lang)
         ),
         line: inSeason
-          ? t('home.invite.ramadanBodyIn', lang, { n: st.day })
+          ? t('home.invite.ramadanBodyIn', lang, { n: digits(st.day, lang) })
           : t('home.invite.ramadanBodyNear', lang, { n: st.daysUntil }),
         extra: '',
         cta: ctaLink(VIEWS.RAMADAN, {}, escapeHTML(t('home.invite.ramadanCta', lang))),
@@ -1265,7 +1266,7 @@ export function renderHome(state) {
       <span class="panel--ramadan-banner__icon">${icon('rayah', { size: 22 })}</span>
       <span class="panel--ramadan-banner__text">
         <span class="panel--ramadan-banner__label">${t('ramadan.bannerTitle', lang)}</span>
-        <span class="panel--ramadan-banner__sub">${t('ramadan.bannerSub', lang, { n: hijri.day })}</span>
+        <span class="panel--ramadan-banner__sub">${t('ramadan.bannerSub', lang, { n: digits(hijri.day, lang) })}</span>
       </span>
       ${goIcon(lang, 18)}
     </a>`

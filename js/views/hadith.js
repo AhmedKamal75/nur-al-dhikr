@@ -12,7 +12,7 @@
  */
 
 import { t, isRTL } from '../core/i18n.js';
-import { hadithCount, chapterCount } from '../core/i18n/plural.js';
+import { hadithCount, hadithUnitCount, chapterCount } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
@@ -470,12 +470,7 @@ function renderBookReader(state, lang) {
         ${
           bookMeta
             ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.coverage', lang)}</dt><dd class="disclosure__def">${escapeHTML(
-                lang === 'ar'
-                  ? `${hadithCount(bookMeta.count, lang)} · ${chapterCount(bookMeta.sectionCount, lang)}`
-                  : t(bookMeta.count === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount', lang, {
-                      n: bookMeta.count,
-                      c: bookMeta.sectionCount,
-                    })
+                `${hadithUnitCount(bookMeta.count, lang)} · ${chapterCount(bookMeta.sectionCount, lang)}`
               )}</dd></div>`
             : ''
         }

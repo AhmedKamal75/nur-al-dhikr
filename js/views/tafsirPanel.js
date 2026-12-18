@@ -47,7 +47,7 @@ import {
   materializeWordStudy,
   wordBookmarkKey,
 } from '../domain/wordStudy.js';
-import { timeCount } from '../core/i18n/plural.js';
+import { timeCount, digits } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* Word-by-word rendering                                              */
@@ -447,7 +447,7 @@ function wordStudyHeader(state, lang, surah, ayah, i) {
       <h2 id="modal-title-word-study" class="word-study__title">${t('wordStudy.title', lang)}</h2>
       <div class="word-study__header-meta">
         <span>${escapeHTML(String(surahName || ''))} · ${escapeHTML(String(surah))}:${escapeHTML(String(ayah))}</span>
-        <span>${t('wordStudy.wordN', lang, { n: i })}</span>
+        <span>${t('wordStudy.wordN', lang, { n: digits(i, lang) })}</span>
       </div>
     </header>`;
 }
@@ -520,7 +520,7 @@ export function buildSavedWordsPanel(state) {
       <div class="word-bookmark-row">
         <button type="button" class="word-bookmark-row__main" data-action="word-bookmark-open" data-key="${escapeHTML(key)}" data-surah="${surah}" data-ayah="${ayah}" data-i="${i}" aria-label="${escapeHTML(`${t('wordStudy.open', lang)} ${surah}:${ayah}:${i}`)}">
           <span class="word-bookmark-row__word" dir="rtl" lang="ar">${label}</span>
-          <span class="word-bookmark-row__ref" dir="ltr">${surah}:${ayah} · ${escapeHTML(t('wordStudy.wordN', lang, { n: i }))}</span>
+          <span class="word-bookmark-row__ref" dir="ltr">${surah}:${ayah} · ${escapeHTML(t('wordStudy.wordN', lang, { n: digits(i, lang) }))}</span>
         </button>
         <button type="button" class="icon-btn icon-btn--sm" data-action="word-bookmark-remove" data-key="${escapeHTML(key)}" aria-label="${escapeHTML(`${t('common.delete', lang)} ${surah}:${ayah}:${i}`)}" title="${escapeHTML(t('common.delete', lang))}">${icon('trash', { size: 14 })}</button>
       </div>`;
