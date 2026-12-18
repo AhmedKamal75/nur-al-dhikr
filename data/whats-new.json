@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.308",
+      "title": "Hadith sources in Arabic",
+      "date": "2026-12-18",
+      "en": "The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. …",
+      "ar": "صار سطر المصدر تحت الحديث يُقرأ بالعربية كما بالإنجليزية. وثمانية أعمال كان اسمها بالإنجليزية فقط تُسمّى الآن باللغتين، ولم تعد المدخلات التي كانت ملاحظات تحريرية لا مصادر تُعرض كمصادر في أي من اللغتين. والمكتبة المستوردة من الصيغة القديمة صارت أسماء أقسامها بالعربية أيضًا بدلًا من نص إنجليزي مؤقت."
+    },
+    {
       "version": "5.17.307",
       "title": "Counts agree with their number",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "The hadith contents list and the Kids screen now write their counts in Arabic digits.",
       "ar": "أعداد فهرس الحديث وشاشة قرآن الأطفال تُكتب الآن بالأرقام ٠١٢٣٤٥٦٧٨٩."
-    },
-    {
-      "version": "5.17.302",
-      "title": "Khatma progress in Arabic digits",
-      "date": "2026-12-18",
-      "en": "The Khatma progress line now writes its numbers in Arabic digits.",
-      "ar": "صارت أعداد سطر تقدم الختمة تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩."
     }
   ]
 }

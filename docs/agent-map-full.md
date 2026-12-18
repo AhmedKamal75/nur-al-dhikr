@@ -118,7 +118,7 @@ job: the mobile "More" drawer: open/close with focus management and Tab containm
 
 job: (no header comment)
 
-- exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindClickDelegation` (function), `bindGlobalEvents` (function)
+- exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindInputDelegation` (function), `bindClickDelegation` (function), `bindGlobalEvents` (function)
 - emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `practice-tap`, `word-tap`
 - handles: `counter-tap` (events.js special), `kids-exit-hold` (events.js special), `modal-close-overlay` (events.js special)
 - i18n: `common.cancel`, `common.error`, `kids.exitHow`, `kids.gateHint`, `kids.gateTitle`
@@ -3893,6 +3893,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `batchEligibility`: `js/domain/audioBatch.js`
 - `bindClickDelegation`: `js/app/events.js`
 - `bindGlobalEvents`: `js/app/events.js`
+- `bindInputDelegation`: `js/app/events.js`
 - `blankCategory`: `js/core/schema.js`
 - `blankItem`: `js/core/schema.js`
 - `blankItemTemplate`: `js/services/editor.js`
@@ -5606,6 +5607,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `bindclickdelegation`: `js/app/events.js`
 - `bindglobalevents`: `js/app/events.js`
 - `bindings`: `js/app/rt.js`
+- `bindinputdelegation`: `js/app/events.js`
 - `bismillah`: `js/core/config/sanitize.js`, `js/domain/tajweed.js`, `js/views/tafsirPanel.js`
 - `bitrates`: `js/core/config/quran.js`
 - `blankcategory`: `js/core/schema.js`
