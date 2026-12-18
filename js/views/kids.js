@@ -19,6 +19,7 @@ import { VIEWS } from '../core/config.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
 import { skeletonSurahList } from '../ui/skeleton.js';
 import { KIDS_SURAHS } from '../domain/kids.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Re-exported for existing importers (tests, handlers use domain directly). */
 export { KIDS_SURAHS };
@@ -116,7 +117,7 @@ export function renderKids(state) {
 
     <section class="panel panel--kids-heard" aria-live="polite">
       <div class="kids-heard__text">
-        <span class="kids-heard__total" dir="ltr">${heardTotal}</span>
+        <span class="kids-heard__total" dir="ltr">${digits(heardTotal, lang)}</span>
         <span class="kids-heard__label">${t('kids.heard', lang)}</span>
       </div>
       <p class="panel__subtext">${t('kids.heardHint', lang)}</p>
