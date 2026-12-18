@@ -528,7 +528,7 @@ export function buildSavedWordsPanel(state) {
     .join('');
   return `
   <div class="word-bookmarks">
-    <h2 id="modal-title-word-bookmarks">${t('wordStudy.savedWords', lang)} <span class="chip__count">${entries.length}</span></h2>
+    <h2 id="modal-title-word-bookmarks">${t('wordStudy.savedWords', lang)} <span class="chip__count">${digits(entries.length, lang)}</span></h2>
     <div class="word-bookmark-list">${rows}</div>
   </div>`;
 }
@@ -615,7 +615,7 @@ export function wordSourcesHTML(study, lang) {
   if (!rows.length) return '';
   return `
     <details class="word-study__sources">
-      <summary><span>${t('wordStudy.sources', lang)}</span><span class="word-study__source-count">${rows.length}</span></summary>
+      <summary><span>${t('wordStudy.sources', lang)}</span><span class="word-study__source-count">${digits(rows.length, lang)}</span></summary>
       <ul class="word-study__source-list">${rows.join('')}</ul>
     </details>`;
 }
