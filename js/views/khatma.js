@@ -15,9 +15,9 @@ import {
 import { digits, pageCount } from '../core/i18n/plural.js';
 import { toArabicDigits } from '../core/utils.js';
 
-/** A pace can carry one decimal (2.5 pages a day), and digits() converts 0-9
- *  only, so it would leave an ASCII full stop between Arabic-Indic digits.
- *  toArabicDigits writes the Arabic decimal mark (U+066B) as well. */
+/** A pace can carry one decimal (2.5 pages a day), and the digits helper
+ *  converts 0-9 only, so it would leave an ASCII full stop between Arabic-Indic
+ *  digits. toArabicDigits in core/utils writes the Arabic decimal mark too. */
 const arabicDecimal = (n, lang) => (lang === 'ar' ? toArabicDigits(n) : String(n));
 
 export function buildMushafTrack(state) {
