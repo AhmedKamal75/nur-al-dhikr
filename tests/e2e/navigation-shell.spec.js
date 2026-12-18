@@ -44,6 +44,115 @@ async function settledWidth(page, selector) {
   });
 }
 
+/** Wait for the drawer's own open/close transition to finish.
+ *
+ * (v5.17.310) `toBeVisible()` is not the same question. The drawer animates
+ * over --dur-slow and keeps `visibility: visible` for the whole close too, so a
+ * click issued the instant it is "visible" can land while the sheet is still
+ * moving — at a position the sheet does not occupy yet. That is what reddened
+ * the four-viewport leg: the click was retried against a moving target and the
+ * page behind intercepted it. Wait for every running animation to settle, then
+ * click a box that is where it says it is. */
+async function settledDrawer(page) {
+  await page.locator('#nav-drawer').evaluate(async (el) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    const box = () => {
+      const r = el.getBoundingClientRect();
+      return `${r.top},${r.left},${r.width},${r.height}`;
+    };
+
+    // (v5.17.311) Reading getAnimations() once was not a settle. A transition
+    // is created by the style recalc that follows the class change, and under
+    // load that recalc had not happened when this ran: the list came back empty,
+    // the helper returned, and the spec then tried to click a sheet that was
+    // still moving - "element is not stable" twice, then "not visible" while a
+    // retried click landed on the backdrop and closed the drawer.
+    //
+    // So: force the recalc, look for running animations on the drawer and its
+    // subtree, and when there are none, require the box to hold still for a
+    // frame. Both halves are needed - the first catches a transition that has
+    // started, the second catches one that has not started yet.
+    for (let i = 0; i < 3; i += 1) {
+      void getComputedStyle(el).transform;
+      const running = el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running');
+      if (running.length) {
+        await Promise.all(running.map((a) => a.finished.catch(() => null)));
+        break;
+      }
+      await nextFrame();
+    }
+
+    let previous = box();
+    for (let i = 0; i < 10; i += 1) {
+      await nextFrame();
+      const current = box();
+      if (current === previous) return;
+      previous = current;
+    }
+  });
+}
+
+/**
+ * (v5.17.311) Who closed the drawer?
+ *
+ * `closeNavDrawer` is the only writer of `body.nav-drawer-open`, and it records
+ * every real close in `window.__drawerCloses` with its caller and a timestamp.
+ * Three reds ended with a drawer that was open and then was not, and none of
+ * them could name what closed it. This asserts the buffer is still empty at the
+ * point the drawer is supposed to be open, so the next red names the caller.
+ *
+ * An empty buffer next to a hidden drawer is its own finding: the class was
+ * never removed, so something other than the close path is doing the hiding.
+ */
+async function expectNoDrawerClose(page, where) {
+  const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+  expect(
+    closes,
+    `the drawer was closed while it was supposed to be open (${where})` +
+      (closes.length
+        ? ': ' + closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+        : '')
+  ).toEqual([]);
+}
+
+async function resetDrawerCloseLog(page) {
+  await page.evaluate(() => {
+    // Empty in place: the app resolves the array on every write, so a fresh
+    // array here would also work, but this keeps one array for the whole test.
+    const log = globalThis.__drawerCloses;
+    if (Array.isArray(log)) log.length = 0;
+    else globalThis.__drawerCloses = [];
+  });
+}
+
+/**
+ * The assertion the three reds needed.
+ *
+ * `toBeVisible()` on a drawer link reads `hidden` and says nothing about why.
+ * This polls the same question but reads the close log first, so a drawer that
+ * was closed while it was supposed to be open fails with the caller that closed
+ * it, and only a link that is hidden with an empty log fails as "hidden" - which
+ * would mean the class was never removed and the hiding is coming from
+ * somewhere else entirely.
+ */
+async function expectDrawerLinkVisible(page, link, where) {
+  await expect
+    .poll(
+      async () => {
+        const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+        if (closes.length) {
+          return (
+            `closed while it should have been open (${where}): ` +
+            closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+          );
+        }
+        return (await link.isVisible()) ? 'visible' : 'hidden';
+      },
+      { timeout: 5000 }
+    )
+    .toBe('visible');
+}
+
 test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
   await boot(page, 1440, 900);
 
@@ -174,29 +283,52 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(drawer).toBeHidden();
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
   await expect(drawer).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await settledDrawer(page);
+  await expectNoDrawerClose(page, 'first open, before the link is read');
 
   const drawerLink = drawer.locator('.nav__section-link').first();
-  await expect(drawerLink).toBeVisible();
+  await expectDrawerLinkVisible(page, drawerLink, 'first open, reading the link');
   const drawerHref = await drawerLink.getAttribute('href');
-  await drawerLink.click();
+  // (v5.17.311) If the click cannot land, say who closed the drawer. This red
+  // arrived as "element is not visible" 52 times with no input in the log, and
+  // the close log is the only thing that can answer it.
+  try {
+    await drawerLink.click({ timeout: 10000 });
+  } catch (err) {
+    const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+    throw new Error(
+      `the drawer link could not be clicked and the close log says: ` +
+        (closes.length
+          ? closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+          : 'nothing closed it - the log is empty') +
+        `\n${err.message}`
+    );
+  }
   await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(() => new URL(page.url()).hash).toBe(drawerHref);
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(drawer).toBeVisible();
+  await settledDrawer(page);
+  await expectNoDrawerClose(page, 'second open, before the close button is clicked');
 
   const close = drawer.locator('[data-action="nav-drawer-close"]');
   await close.click();
   await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(drawer).toBeVisible();
+  await settledDrawer(page);
+  await expectNoDrawerClose(page, 'third open, before Escape is pressed');
   await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -221,4 +353,74 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   expect(parseFloat(underline.right)).toBeGreaterThan(0);
   expect(underline.bottom).toBe('2px');
   expect(underline.height).toBe('2px');
+});
+
+/**
+ * (v5.17.310) The contract the drawer red was really about, asserted as a
+ * property instead of raced against a transition.
+ *
+ * A click-based regression test for a hit-testing bug is the same shape as the
+ * bug: it passes whenever the app happens to have got there first. This asks
+ * the document who owns the pixel at the link's centre and what the page
+ * behind is allowed to do, so it fails the moment the interception returns and
+ * it does not care how long the animation takes.
+ */
+test('navigation shell: an open drawer owns input and the page behind takes none', async ({
+  page,
+}) => {
+  await boot(page, 393, 852);
+  const trigger = page.locator('.topbar__menu');
+  const drawer = page.locator('#nav-drawer');
+
+  // #main and #topbar are the two regions a tap meant for the drawer can land
+  // on, so they are the two the contract is about. (#playerbar is empty on this
+  // page and computes pointer-events: none on its own, so it proves nothing.)
+  const readBehind = () =>
+    page.evaluate(() =>
+      ['#main', '#topbar'].map((sel) => ({
+        sel,
+        pointerEvents: getComputedStyle(document.querySelector(sel)).pointerEvents,
+      }))
+    );
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} is interactive while the drawer is closed`
+    ).not.toBe('none');
+  }
+
+  await resetDrawerCloseLog(page);
+  await trigger.click();
+  await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
+  await settledDrawer(page);
+  await expectNoDrawerClose(page, 'open drawer property test');
+
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} takes pointer events while the drawer is open, so it can intercept a tap meant for the drawer`
+    ).toBe('none');
+  }
+
+  // and the pixel at the drawer link's own centre belongs to the drawer
+  const owner = await page
+    .locator('#nav-drawer .nav__section-link')
+    .first()
+    .evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return { owned: !!hit && (hit === el || el.contains(hit)), tag: hit?.tagName ?? null };
+    });
+  expect(owner.owned, `the drawer link's centre is owned by <${owner.tag}>, not the drawer`).toBe(
+    true
+  );
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} is interactive again once the drawer closes`
+    ).not.toBe('none');
+  }
 });

@@ -144,6 +144,15 @@ works in the public domain.
   in Muslim, 9 in Bukhari).
 - Chapter (book) headings were shipped in English only until v5.17.309;
   their Arabic names are sourced and recorded in the section below.
+- (v5.17.310) Section membership comes from sunnah.com's published book ranges
+  (`sunnah.com/bukhari`, all 97 books with their `N to M` spans, read
+  2026-12-18). Six numbers fall between two spans — 1066, 1772, 2286, 2384,
+  2516, 6860 — and sunnah.com renders each of them on the same page as the
+  number before it, under that book; all six pages were read, and each is named
+  with its book in `tests/hadith-bukhari-bucket-repair.test.js`. The 306
+  hadiths that had been filed under a bucket section were reassigned by that
+  rule, and the bucket was deleted. No hadith number, no hadith text and no
+  section name changed.
 - Integrity gates: no markup-like payloads, unique numbers, every row
   reachable through its chapter, counts consistent with the index. The
   event-handler check is anchored to tag context — ordinary prose with an

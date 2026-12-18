@@ -30,21 +30,49 @@ for (const lang of ['en', 'ar']) {
     await page.evaluate(async () => {
       const m = await import('/js/ui/disclosurePins.js');
       window.__clearNavPins = m.clearDisclosurePins;
+      // (v5.17.310) The pin is the fact a failure needs and the trace cannot
+      // carry, so the spec reads it directly: a press that never reached the
+      // summary leaves no pin, a press the render ignored leaves a pin and no
+      // `open`. Those are different defects and the message says which.
+      window.__pinOf = m.pinnedDisclosure;
     });
     for (let i = 0; i < (await sections.count()); i++) {
       await page.evaluate(() => window.__clearNavPins());
       const section = sections.nth(i),
         details = section.locator('details'),
         toggle = section.locator('summary'),
-        link = section.locator('.nav__section-link');
+        link = section.locator('.nav__section-link'),
+        pinKey = await details.getAttribute('data-pin-key');
       if ((await details.getAttribute('open')) !== null) {
         await toggle.click();
         await expect.poll(() => details.getAttribute('open'), { timeout: 5000 }).not.toBe('');
       }
-      await page.waitForTimeout(100);
-      await toggle.focus();
-      await page.keyboard.press('Enter');
-      await expect(details).toHaveAttribute('open', '');
+      // (v5.17.310) This was a fixed 100ms sleep, which is the shape this sweep
+      // is meant to stop shipping. It was there to let the chevron's rotation
+      // settle before the section was measured, so it now waits for that
+      // animation instead of for the clock.
+      await section.evaluate(async (el) => {
+        const nextFrame = () =>
+          new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+        await nextFrame();
+        await Promise.all(
+          el.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => null))
+        );
+      });
+      // (v5.17.310) One call, not two: focus() then keyboard.press() is a pair
+      // with a render allowed in between, so the Enter can land on a summary
+      // that has already been replaced. locator.press re-resolves the element.
+      await toggle.press('Enter');
+      const pin = await page.evaluate((key) => window.__pinOf(key), pinKey);
+      if (pin !== true) {
+        expect.fail(
+          `the press never activated ${pinKey}: pin is ${String(pin)} — the Enter did not reach the summary (delivery), so this is not a render that ignored the gesture`
+        );
+      }
+      await expect(
+        details,
+        `the gesture pinned ${pinKey} open and the render did not follow — an app defect, not a delivery race`
+      ).toHaveAttribute('open', '');
       const fit = await section.evaluate((el) => {
         const link = el.querySelector('.nav__section-link'),
           label = link.querySelector('.nav__label'),

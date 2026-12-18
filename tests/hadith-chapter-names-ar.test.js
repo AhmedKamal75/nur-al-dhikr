@@ -12,6 +12,10 @@
  * on its own: a section name that stays a plain string where Arabic was
  * sourced (English in the Arabic UI), and an {en, ar} object reaching a
  * template that expects a string ("[object Object]" in the UI).
+ *
+ * (v5.17.310) Bukhari's section 0 was the one row here with no Arabic, because
+ * it was a scrape bucket and not a chapter. The repair retired that bucket, so
+ * every chapter in the six books now carries both sides.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,11 +31,8 @@ const DIR = new URL('../data/hadith/', import.meta.url).pathname;
 const read = (name) => JSON.parse(readFileSync(DIR + name, 'utf8'));
 const index = read('index.json');
 
-/** The six books whose chapters are real chapters, and the one row among them
- *  with no Arabic to give: Bukhari's section 0 is a scrape bucket, not a
- *  chapter sunnah.com names, so it stays the plain string it always was. */
+/** The six books whose chapters are real chapters. */
 const BOOKS = ['bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nasai', 'ibnmajah'];
-const NO_ARABIC = new Set(['bukhari:0']);
 
 const ARABIC = /[\u0621-\u064A]/;
 const LATIN = /[A-Za-z]/;
@@ -76,16 +77,6 @@ for (const book of BOOKS) {
     const missing = [];
     for (const s of doc.sections) {
       const key = `${book}:${s.id}`;
-      if (NO_ARABIC.has(key)) {
-        assert.equal(typeof s.name, 'string', `${key}: stays a plain string, as it always was`);
-        assert.equal(s.name, 'Introduction', `${key}: the English string is unchanged`);
-        assert.equal(
-          sectionLabel(s.name, 'ar'),
-          'Introduction',
-          `${key}: no Arabic is invented for a row that has none`
-        );
-        continue;
-      }
       assert.equal(typeof s.name, 'object', `${key}: an Arabic chapter name is {en, ar}`);
       assert.ok(s.name.ar && s.name.ar.trim(), `${key}: the Arabic side is present`);
       assert.match(s.name.ar, ARABIC, `${key}: the Arabic side is Arabic`);
@@ -104,7 +95,6 @@ for (const book of BOOKS) {
     const leakedArabic = [];
     const lostEnglish = [];
     for (const s of doc.sections) {
-      if (typeof s.name === 'string') continue;
       if (!ar.includes(s.name.ar)) stillEnglish.push(`${book}:${s.id} ${s.name.ar}`);
       if (en.includes(s.name.ar)) leakedArabic.push(`${book}:${s.id} ${s.name.ar}`);
       // the reader escapes the name into the markup, so compare the escaped form

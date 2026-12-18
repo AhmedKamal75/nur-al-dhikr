@@ -122,7 +122,17 @@ test('the loader keeps both shapes and the view localizes them', async () => {
   assert.equal(pickLocale(name, 'ar'), 'الأربعون النووية');
   assert.equal(pickLocale(name, 'en'), 'Forty Hadith of an-Nawawi');
 
-  // the other shape is untouched: a chapter name is still a plain string
-  const bukhari = validateHadithDoc(read('bukhari.json'));
-  assert.equal(typeof bukhari.sections[0].name, 'string', 'a chapter name stays a string');
+  // the other shape is untouched: a chapter name that is a plain string stays
+  // one through the loader. (v5.17.310) Bukhari's bucket section was the last
+  // shipped example of that shape and the repair retired it, so the shape is
+  // proven on a document rather than on a book that no longer has one.
+  const plain = validateHadithDoc({
+    id: 'plain',
+    name: { en: 'Plain', ar: 'بسيط' },
+    author: { en: '', ar: '' },
+    blurb: { en: '', ar: '' },
+    sections: [{ id: '1', name: 'Revelation', count: 1 }],
+    hadiths: [{ n: 1, b: '1', ar: 'حديث', en: 'A hadith.' }],
+  });
+  assert.equal(typeof plain.sections[0].name, 'string', 'a chapter name stays a string');
 });

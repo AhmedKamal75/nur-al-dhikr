@@ -241,7 +241,17 @@ export function onStateChange(stateArg, action) {
     }
     // The mobile "More" drawer belongs to its view too: Back-button and
     // deep-link navigations bypass tap handlers, so close it here (idempotent).
-    if (action && action.type === 'NAVIGATE') closeNavDrawer();
+    //
+    // (v5.17.311) ... except boot's own route resolution. `initial` marks the
+    // one navigation boot performs to resolve the route it opened at (see
+    // router.js), and it is not a reader action - the chrome is painted and
+    // wired before the library finishes loading, so a reader can open the
+    // drawer during that window and watch boot close it. That is the same
+    // defect the modal exemption above fixed for the palette, and it cost four
+    // red legs on the drawer's spec before the close instrument named this
+    // line: "closeNavDrawer ... <- at onStateChange (stateSub.js) <- at
+    // store.js", with no input in the trace.
+    if (action && action.type === 'NAVIGATE' && action.initial !== true) closeNavDrawer();
     // (v4.2) a pending search debounce must not outlive its view: typing a
     // query then tapping a bottom-nav item within the 180ms window let the
     // timer fire AFTER navigation and yank the app back to SEARCH (or

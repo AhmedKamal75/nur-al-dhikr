@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 390
+- js modules: 285 — data files: 30 — tests: 391
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8778,6 +8778,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/grammarDrill.test.js` — grammar flashcards: pure deck building (deterministic shuffle, candidate filtering, caps) + the ephemeral session reducer walk. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/grammarDrill.js`)
 - `tests/growth-delights.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/sessionFlags.js`, `../js/views/checklist.js`)
 - `tests/hadith-book-offline.test.js` — C38 (v5.17.221): download ONE hadith book offline through the existing runOfflineBatch runner. Drives the REAL click handler, the real global store and real renderers; (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/sanitize.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/views/hadith.js`)
+- `tests/hadith-bukhari-bucket-repair.test.js` — (v5.17.310) the repair that retires Bukhari's "Introduction" section. Bukhari shipped 306 hadiths filed under section id 0, a scrape bucket: (pins: `../js/core/utils.js`, `../js/domain/hadithSearch.js`, `../js/services/hadith.js`, `../js/views/hadith.js`, `../js/views/hadithCard.js`)
 - `tests/hadith-chapter-names-ar.test.js` — (v5.17.309) the six books' chapter names carry their Arabic. The 336 names come from open-hadith-data v1.1.0 (books[].name_ar, the text (pins: `../js/core/utils.js`, `../js/domain/hadithSearch.js`, `../js/services/hadith.js`, `../js/views/ayahStudy.js`, `../js/views/hadith.js`, `../js/views/hadithCard.js`)
 - `tests/hadith-index-sizes.test.js` — (v5.17.298, C83) the hadith index must state each book's real download cost, and the app must actually receive it. Two failure modes are covered here, both silent in the app: (pins: `../js/services/hadith.js`)
 - `tests/hadith-link-reveal.test.js` — v5.17.201 (C29): the hadith deep-link reveal state. A shared #/hadith/<book>?n=N link reveals its card once; re-renders of the same link, a Back step that restored a scroll offset, and links with no … (pins: `../js/ui/readingTokens.js`)
