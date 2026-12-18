@@ -116,7 +116,7 @@ import { keyToDate } from '../domain/review.js';
 import { findSession } from '../domain/tajweedCourse.js';
 import { tajweedRule } from '../domain/tajweed.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
-import { digits, itemCount } from '../core/i18n/plural.js';
+import { digits, itemCount, dayCount } from '../core/i18n/plural.js';
 
 /**
  * v3.19 combined "Today in worship" card: prayers, Qur'an reading (pages
@@ -1077,7 +1077,7 @@ export function homeInvitesHTML(state, today = new Date()) {
         ),
         line: inSeason
           ? t('home.invite.ramadanBodyIn', lang, { n: digits(st.day, lang) })
-          : t('home.invite.ramadanBodyNear', lang, { n: st.daysUntil }),
+          : t('home.invite.ramadanBodyNear', lang, { n: dayCount(st.daysUntil, lang) }),
         extra: '',
         cta: ctaLink(VIEWS.RAMADAN, {}, escapeHTML(t('home.invite.ramadanCta', lang))),
       });

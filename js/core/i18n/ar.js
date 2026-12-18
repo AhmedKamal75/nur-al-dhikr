@@ -1990,7 +1990,7 @@ export const ar = {
   'stats.gapHint': 'يقيس التأخير بين تقدّم التلاوة والمتابعة على الشاشة في هذا الجهاز.',
   'stats.gapEnable': 'تسجيل عينات فجوة المتابعة',
   'stats.gapEmpty': 'لا عيّنات بعد — رتّل بوضع الآيات مع تفعيل المتابعة.',
-  'stats.gapSamples': '{n} عيّنة',
+  'stats.gapSamples': '{n}',
   'stats.gapHandoff': 'التقدّم ← المتابعة',
   'stats.gapEffect': 'عمل المتابعة',
   'stats.gapLongtasks': 'مهام طويلة',
@@ -2080,7 +2080,7 @@ export const ar = {
   'plog.hint':
     'اضغط الدائرة بجانب الصلاة لتسجيلها — مرة للصلاة، ومرتين للجماعة. سجل خاص لليوم فقط.',
   'plog.streak': 'سلسلة {n}',
-  'plog.monthCount': '{n} صلاة هذا الشهر',
+  'plog.monthCount': '{n} هذا الشهر',
   // (v5.10.1) رؤى سجل 30 يومًا.
   'plog.rate30': '{n}٪ من الصلوات مسجلة في آخر 30 يومًا',
   'plog.jamaahRate': '{n}٪ من الصلوات المسجلة جماعة',
@@ -2126,8 +2126,7 @@ export const ar = {
   'home.invite.ramadanTitleIn': 'رمضان هنا',
   'home.invite.ramadanBodyIn': 'اليوم {n} — رفيق الصيام جاهز متى أردت.',
   'home.invite.ramadanTitleNear': 'رمضان يقترب',
-  'home.invite.ramadanBodyNear':
-    '{n} من الأيام حتى أول رمضان (تقديرًا) — لا استعداد مطلوب، الباب مفتوح.',
+  'home.invite.ramadanBodyNear': '{n} حتى أول رمضان (تقديرًا) — لا استعداد مطلوب، الباب مفتوح.',
   'home.invite.ramadanCta': 'افتح رفيق رمضان',
   'home.invite.installTitle': 'على بُعد نقرة من شاشتك الرئيسية',
   'home.invite.installBody':
@@ -2586,8 +2585,7 @@ export const ar = {
   'notes.futureTitle': 'الملاحظات بانتظار تحديث',
   'notes.futureHint':
     'الملاحظات المحفوظة على هذا الجهاز كُتبت بإصدار أحدث من التطبيق. حدّث التطبيق لقراءتها، ولن يُحفظ شيء فوقها في الأثناء.',
-  'notes.count': '{n} ملاحظات',
-  'notes.countOne': 'ملاحظة واحدة',
+  'notes.count': '{n}',
   'notes.emptyTitle': 'لا ملاحظات بعد',
   'notes.emptyHint': 'افتح آية في القارئ، وافتح لوحة دراسة الآية، وأضف أول ملاحظة من هناك.',
   'notes.trayLabel': 'ملاحظتي',
