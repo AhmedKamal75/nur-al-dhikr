@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 387
+- js modules: 285 — data files: 30 — tests: 388
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2855,7 +2855,7 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 - exports: `myNotesRows` (function), `hadithNoteRows` (function), `ownNoteEntries` (function), `hadithBookName` (function), `surahName` (function), `noteMatches` (function), `renderMyNotes` (function)
 - emits: `ayah-note-open`, `hadith-note-open`, `navigate`, `notes-search-clear`
 - handles: —
-- i18n: `notes.clearSearch`, `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.noMatchHint`, `notes.noMatchTitle`, `notes.searchPh`
+- i18n: `notes.clearSearch`, `notes.count`, `notes.edit`, `notes.emptyHint`, `notes.emptyTitle`, `notes.noMatchHint`, `notes.noMatchTitle`, `notes.searchPh`
 - routes: `VIEWS.HADITH`, `VIEWS.QURAN`
 
 ### `js/views/offline.js`
@@ -8745,6 +8745,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/docs-honesty.test.js` — F-003: docs must never hardcode a passing claim the tree cannot prove. Counts live in ARCHITECTURE/README tables, regenerated from actual runs per the release protocol; the badge and (pins: —)
 - `tests/editor-discard.test.js` — (no header comment) (pins: `../js/ui/editorDiscardGuard.js`, `../js/views/editor.js`)
 - `tests/editorReference.test.js` — audit rank 7 (v5.2.71) gates: 1. the item form carries book/chapter/reference-notes/Arabic-source inputs prefilled from the item (both languages render labels); (pins: `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/localeContent.js`, `../js/views/editor.js`)
+- `tests/en-count-agreement.test.js` — (v5.17.307) counts agree with their number, in both languages. The Arabic interface went through the count table in 5.17.301, so a counted (pins: `../js/core/i18n.js`, `../js/core/i18n/plural.js`)
 - `tests/error-screen-a11y-v130.test.js` — (no header comment) (pins: —)
 - `tests/event-registries.test.js` — Blueprint D gates: the change/input arms moved out of events.js into feature-owned { sel, run } registries. Pins completeness (no arm lost in the move), selector uniqueness (pins: `../js/app/events.js`, `../js/core/state.js`)
 - `tests/fasting.test.js` — (no header comment) (pins: `../js/domain/calendar.js`, `../js/domain/fasting.js`)

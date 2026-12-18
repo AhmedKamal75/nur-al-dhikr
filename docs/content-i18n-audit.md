@@ -1,7 +1,39 @@
 # Content & i18n Audit Report — Matn Verification & Strict Language Separation
 
-Date: 2026-09-12 · App version after this audit: **v5.2.31** (bump + re-stamp per the
-markers-in-lockstep rule) · Status: changes staged in the working tree, **not committed**.
+Date: 2026-12-18 · App version after this audit: **v5.17.307** · Status: the counts below
+are `node scripts/audit-content.mjs`'s own output on that date, pasted, never typed. The
+sections after them are the original 2026-09-12 audit and are kept for their findings,
+not for their numbers.
+
+## Current counts
+
+| dataset                | items | noMatn | htmlMatn | latnMatn | noTrlit | noTrEn | noViEn | noViAr | unkGr | missGr | noRef | noGrd | tashkeel% |
+| ---------------------- | ----- | ------ | -------- | -------- | ------- | ------ | ------ | ------ | ----- | ------ | ----- | ----- | --------- |
+| data/adhkar.json       | 168   | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 26    | 95%       |
+| data/duas.json         | 527   | 0      | 0        | 0        | 0       | 194    | 195    | 195    | 85    | 0      | 0     | 162   | 95%       |
+| data/quranic.json      | 103   | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 0     | 97%       |
+| data/prophet-duas.json | 59    | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 0     | 95%       |
+| data/asma.json         | 99    | 0      | 0        | 0        | 0       | 0      | 0      | 99     | 0     | 0      | 0     | 0     | 83%       |
+| data/reflections.json  | 68    | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 20    | 97%       |
+| data/pdf-duas.json     | 75    | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 61    | 97%       |
+| data/daily-sunnah.json | 69    | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 6     | 94%       |
+| data/special-days.json | 24    | 0      | 0        | 0        | 0       | 0      | 0      | 0      | 0     | 0      | 0     | 0     | 96%       |
+
+## Detail (first 12 ids per gap)
+
+### data/adhkar.json (n=168)
+
+- missingGrading (26): adh-mor-002, adh-mor-007, adh-mor-013, adh-mor-005, adh-mor-006, adh-mor-016, adh-mor-017, adh-mor-004, adh-mor-012, adh-eve-002, adh-eve-007, adh-eve-011 …
+
+### data/duas.json (n=527)
+
+- missingTranslationEn (194): my-01-001, my-01-003, my-01-004, my-01-005, my-01-006, my-01-007, my-01-008, my-02-001, my-02-002, my-02-003, my-02-004, my-02-005 …
+- missingVirtueEn (195): my-01-001, my-01-003, my-01-004, my-01-005, my-01-006, my-01-007, my-01-008, my-02-001, my-02-002, my-02-003, my-02-004, my-02-005 …
+
+Run it yourself: `node scripts/audit-content.mjs` (add `--strict` for a CI gate, `--json`
+for machine-readable output). Regression gates live in `tests/content-i18n-audit.test.js`.
+
+The 2026-09-12 audit follows.
 
 Run the audit yourself: `node scripts/audit-content.mjs` (add `--strict` for a CI gate,
 `--json` for machine-readable output). Regression gates live in

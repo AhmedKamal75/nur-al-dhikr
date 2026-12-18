@@ -206,7 +206,7 @@ export const en = {
   'worship.row.dhikr': 'Dhikr',
   'worship.row.fasting': 'Fasting',
   'worship.row.sadaqah': 'Sadaqah',
-  'worship.pagesToday': '{n} pages today',
+  'worship.pagesToday': 'Pages today: {n}',
   'worship.countToday': '{n} dhikr today',
   'worship.streak': '{n}-day streak',
   'worship.fastingDone': 'Fasted today',
@@ -1463,7 +1463,7 @@ export const en = {
   'wordStudy.root': 'Root',
   'wordStudy.rootCount': '{n} in the Qur’an',
   'wordStudy.rootHint': 'Same root elsewhere in the Qur\u2019an:',
-  'wordStudy.rootBrowse': 'Browse all {n} occurrences',
+  'wordStudy.rootBrowse': 'Browse all occurrences ({n})',
   // (v5.4.0, P0-1) the four study blocks + their honest empty states.
   'wordStudy.definition': 'Definition',
   // (v5.5.0) the syn/ant block carries its own label now — 'Meanings'
@@ -1501,15 +1501,15 @@ export const en = {
   'roots.subtitle':
     'Every occurrence of every root, grouped by the word-forms it takes — a vocabulary builder built from the Qur\u2019an itself.',
   'roots.searchPlaceholder': 'Search a root — e.g. رحم',
-  'roots.indexStats': '{n} roots \u00B7 {m} occurrences',
+  'roots.indexStats': 'Roots: {n} \u00B7 occurrences: {m}',
   'roots.showing': 'Showing {n} of {total} roots',
   'roots.empty': 'No roots match \u201C{q}\u201D — roots are written with bare Arabic letters.',
   'roots.back': 'All roots',
   'roots.notFound':
     'That root doesn\u2019t appear in the index. It may be misspelled — check it in a word\u2019s popover first.',
-  'roots.statOccurrences': '{n} occurrences',
+  'roots.statOccurrences': 'Occurrences: {n}',
   'roots.statForms': '{n} word forms',
-  'roots.statSurahs': '{n} surahs',
+  'roots.statSurahs': 'Surahs: {n}',
   'roots.timesN': '\u00D7{n}',
   'roots.sampleHint': 'Showing the first {n} of {m} occurrences — the full index is still loading.',
   'roots.showAll': 'Show all ({n})',
@@ -2105,7 +2105,7 @@ export const en = {
     'Measures the delay between recitation advances and on-screen follow on this device.',
   'stats.gapEnable': 'Record follow-gap samples',
   'stats.gapEmpty': 'No samples yet — recite in ayah mode with follow on.',
-  'stats.gapSamples': '{n} samples',
+  'stats.gapSamples': '{n}',
   'stats.gapHandoff': 'Advance → follow',
   'stats.gapEffect': 'Follow work',
   'stats.gapLongtasks': 'Long tasks',
@@ -2200,7 +2200,7 @@ export const en = {
   'plog.hint':
     'Tap the circle beside a prayer to log it — once for prayed, twice for in congregation. A private record, today only.',
   'plog.streak': '{n} streak',
-  'plog.monthCount': '{n} prayers this month',
+  'plog.monthCount': '{n} this month',
   // (v5.10.1) 30-day log insights (positive framing, same anti-guilt rule).
   'plog.rate30': '{n}% of prayers logged in the last 30 days',
   'plog.jamaahRate': '{n}% of logged prayers in congregation',
@@ -2251,7 +2251,7 @@ export const en = {
   'home.invite.ramadanBodyIn': 'Day {n} — the fasting companion is ready whenever you are.',
   'home.invite.ramadanTitleNear': 'Ramadan is approaching',
   'home.invite.ramadanBodyNear':
-    '{n} days until 1 Ramadan (estimated) — no preparation needed, the door is open.',
+    '{n} until 1 Ramadan (estimated) — no preparation needed, the door is open.',
   'home.invite.ramadanCta': 'Open the Ramadan companion',
   'home.invite.installTitle': 'One tap from your home screen',
   'home.invite.installBody':
@@ -2372,7 +2372,7 @@ export const en = {
   'journal.markAnswered': 'Mark as answered',
   'journal.answered': 'Answered',
   // v5.2.75 journal self-stats footer (UP-12).
-  'journal.monthStats': '{n} entries · {m} answered this month',
+  'journal.monthStats': 'Entries: {n} · answered: {m} this month',
   'journal.export': 'Export my writing',
   // (v5.17.194, C26) Export my writing.
   'writing.export': 'Export my writing',
@@ -2723,8 +2723,7 @@ export const en = {
   'notes.futureTitle': 'Notes are waiting for an update',
   'notes.futureHint':
     'The notes on this device were saved by a newer version of the app. Update to read them; nothing will be saved over them in the meantime.',
-  'notes.count': '{n} notes',
-  'notes.countOne': '1 note',
+  'notes.count': '{n}',
   'notes.emptyTitle': 'No notes yet',
   'notes.emptyHint':
     'Open an ayah in the Qur’an reader, open its ayah study panel, and add your first note from there.',

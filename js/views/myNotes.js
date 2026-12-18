@@ -16,6 +16,7 @@ import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale, normalizeSearch } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
+import { noteCount } from '../core/i18n/plural.js';
 import { VIEWS } from '../core/config.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 
@@ -210,8 +211,8 @@ export function renderMyNotes(state, { storageFault = null } = {}) {
           ? `${searchBarHTML(lang, query)}
     ${
       filtering
-        ? `<p class="view__meta" role="status">${escapeHTML(t(shown === 1 ? 'notes.countOne' : 'notes.count', lang, { n: shown }))}</p>`
-        : `<p class="view__meta" role="status">${escapeHTML(t(total === 1 ? 'notes.countOne' : 'notes.count', lang, { n: total }))}</p>`
+        ? `<p class="view__meta" role="status">${escapeHTML(t('notes.count', lang, { n: noteCount(shown, lang) }))}</p>`
+        : `<p class="view__meta" role="status">${escapeHTML(t('notes.count', lang, { n: noteCount(total, lang) }))}</p>`
     }
     ${
       filtering && shown === 0

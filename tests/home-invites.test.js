@@ -250,7 +250,7 @@ describe('item 9: invitation cards render per trigger', () => {
     const days = nextRamadan(shaban).daysUntil;
     const nearHtml = homeInvitesHTML(inviteState(), shaban);
     assert.ok(
-      nearHtml.includes(en['home.invite.ramadanBodyNear'].replace('{n}', String(days))),
+      nearHtml.includes(en['home.invite.ramadanBodyNear'].replace('{n}', `${days} days`)),
       `countdown derives from nextRamadan (${days}d), never pinned`
     );
     assert.ok(nearHtml.includes(en['home.invite.ramadanTitleNear']), 'approaching title renders');

@@ -274,8 +274,10 @@ test('a slow reveal animation cannot spend the budget the re-render needs', asyn
     window.scrollTo(0, 0);
   }, TARGET);
 
-  const before = await box(page);
-  expect(before.found, 'the target must still exist after the re-render').toBe(true);
+  // The re-render above is in flight when this line runs: read once, `found` is
+  // false for a frame or two and the test fails on a page that is fine. The
+  // assertion below already polls the same helper — this one has to as well.
+  await expect.poll(async () => (await box(page)).found, { timeout: 5000 }).toBe(true);
   await expect.poll(async () => (await box(page)).inView, { timeout: 5000 }).toBe(true);
   // The margin this test leaves: how much of the 3000ms window was still open
   // when the recovery landed. Measured, not argued.

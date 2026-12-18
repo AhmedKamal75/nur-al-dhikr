@@ -1,3 +1,7 @@
+# v5.17.307 - Counts agree with their number
+
+- English now reads "1 page" rather than "1 pages", and Arabic no longer repeats the noun after a count.
+
 # v5.17.306 - The two Forty Hadith books read in Arabic
 
 - In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.
