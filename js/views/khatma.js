@@ -17,7 +17,14 @@ import { toArabicDigits } from '../core/utils.js';
 
 /** A pace can carry one decimal (2.5 pages a day), and the digits helper
  *  converts 0-9 only, so it would leave an ASCII full stop between Arabic-Indic
- *  digits. toArabicDigits in core/utils writes the Arabic decimal mark too. */
+ *  digits. toArabicDigits in core/utils writes the Arabic decimal mark too.
+ *
+ *  The English branch is String(n), not a locale call: numbers stay in one
+ *  plain form in the English interface, the same rule formatBytes follows, so a
+ *  reader never sees 1,234 here and 1234 two lines below.
+ *
+ *  Local because there is one site. A second caller means moving this beside
+ *  the digits helper in plural.js, never copying it. */
 const arabicDecimal = (n, lang) => (lang === 'ar' ? toArabicDigits(n) : String(n));
 
 export function buildMushafTrack(state) {
