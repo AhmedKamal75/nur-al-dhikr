@@ -16,6 +16,14 @@ import { join } from 'node:path';
 
 const ROOT = new URL('../js/', import.meta.url).pathname;
 
+/** Code without its comments. A doc comment naming a helper is not a call, and
+ *  a guard that fails on prose teaches people to delete the explanation rather
+ *  than fix the guard. Block comments go first, then line comments, so a URL in
+ *  a string is the only thing this can still get wrong. */
+function stripComments(src) {
+  return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+}
+
 function walk(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
@@ -29,7 +37,7 @@ function walk(dir) {
 test('every digits( call passes one expression and the language', () => {
   const bad = [];
   for (const file of walk(ROOT)) {
-    const src = readFileSync(file, 'utf8');
+    const src = stripComments(readFileSync(file, 'utf8'));
     for (let i = src.indexOf('digits('); i !== -1; i = src.indexOf('digits(', i + 1)) {
       let j = i + 'digits('.length;
       let depth = 1;
@@ -60,7 +68,7 @@ test('no machine value is rendered through the digits helper', () => {
   const bad = [];
   const machine = /(aria-valuenow|aria-valuemin|aria-valuemax|value)="[^"]{0,80}digits\(/g;
   for (const file of walk(ROOT)) {
-    const src = readFileSync(file, 'utf8');
+    const src = stripComments(readFileSync(file, 'utf8'));
     for (const m of src.matchAll(machine)) {
       bad.push(`${file}: ${m[1]} renders digits() at offset ${m.index}`);
     }

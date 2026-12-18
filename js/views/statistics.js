@@ -32,10 +32,10 @@ import { pageCount, digits, sampleCount } from '../core/i18n/plural.js';
 
 /** Average dhikr per day, for the card that shows one decimal.
  *
- *  The digits helper converts 0-9 and nothing else, so it would render «٣.5»:
+ *  digits() converts 0-9 and nothing else, so it would render «٣.5»:
  *  Arabic-Indic digits around an ASCII dot. The Arabic decimal mark is ٫
- *  (U+066B), and toArabicDigits in core/utils writes it. Same trap at any
- *  future decimal site, which is why the two helpers are named apart. */
+ *  (U+066B), and toArabicDigits() writes it. Same trap at any future decimal
+ *  site, which is why the two helpers are named apart. */
 function avgPerDayText(stats, lang) {
   const v = averagePerDay(stats, 30);
   return lang === 'ar' ? toArabicDigits(v) : String(v);
