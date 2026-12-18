@@ -377,7 +377,7 @@ export function renderStatistics(state) {
       const isToday = c.key === todayKey;
       return `<span class="heatmap__cell heatmap__cell--${bucket} ${
         isToday ? 'heatmap__cell--today' : ''
-      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${digits(c.count, lang)}" title="${escapeHTML(c.key)}: ${digits(c.count, lang)}">${c.date.getDate()}</span>`;
+      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${escapeHTML(String(c.count))}" title="${escapeHTML(c.key)}: ${escapeHTML(String(c.count))}">${c.date.getDate()}</span>`;
     })
     .join('');
 
@@ -547,12 +547,12 @@ export function renderStatistics(state) {
         <div
           class="heatmap__grid"
           role="img"
-          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}"
+          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}"
         >
           ${heatCells}
         </div>
       </div>
-      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}</p>` : ''}
+      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}</p>` : ''}
     </section>
 
     ${
