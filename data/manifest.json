@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.305",
+  "version": "5.17.306",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -51,8 +51,8 @@
     },
     {
       "path": "hadith/index.json",
-      "bytes": 7039,
-      "sha256": "6ea2c1940cfc4478680d4c273ac91214c40d014ac95cf76cc1f5625bf180004a"
+      "bytes": 5658,
+      "sha256": "7ba5f71633b1dfbbf34eb383bf2bd7fc497571d4ce8bfbd5dc12435da6cea087"
     },
     {
       "path": "hadith/muslim.json",
@@ -66,13 +66,13 @@
     },
     {
       "path": "hadith/nawawi.json",
-      "bytes": 75789,
-      "sha256": "e4618a6b1226eda59a4faf130c8bf26558113c16ae85bd1589c13c094bab3c38"
+      "bytes": 76571,
+      "sha256": "44c4a5539f7b71a15bd207504c8e2f6fc18f2faeca178bcf0d94c032526f380f"
     },
     {
       "path": "hadith/qudsi.json",
-      "bytes": 87564,
-      "sha256": "d0be149f059ec58bd0cc4625b49dbb4918d6e93ffed7d111f9b1871bbc0171fb"
+      "bytes": 88314,
+      "sha256": "c5c898e737983245201fc9b12911a7eb517cc74824d2e625590988c21c2d3c26"
     },
     {
       "path": "hadith/tirmidhi.json",
@@ -11761,8 +11761,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 1954,
-      "sha256": "8fd41b29b8b20a1b86e6466eebbe0a4fbfc9bd194adaf286380d1b0c40b89671"
+      "bytes": 2009,
+      "sha256": "03f25561c963c8fcefeb89a919738737315e5a919e58666d15236a8667ac001d"
     },
     {
       "path": "zakat-notes.json",

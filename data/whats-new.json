@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.306",
+      "title": "The two Forty Hadith books read in Arabic",
+      "date": "2026-12-18",
+      "en": "In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.",
+      "ar": "في الواجهة العربية تظهر الأربعون النووية والأربعون القدسية باسميهما العربيين."
+    },
+    {
       "version": "5.17.305",
       "title": "The gift list filter always applies",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.",
       "ar": "في الواجهة العربية أصبحت الأعداد تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩، وتأتي الكلمة بعدها مطابقة للعدد الذي تعده."
-    },
-    {
-      "version": "5.17.300",
-      "title": "Search stays open while the app loads",
-      "date": "2026-12-18",
-      "en": "If you open search while the app is still loading, it no longer disappears when loading finishes.",
-      "ar": "إذا فتحت البحث قبل أن يكتمل بدء التطبيق، لم يعد يختفي بعده."
     }
   ]
 }
