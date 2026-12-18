@@ -160,7 +160,7 @@ test('echo-pause options mark the saved step, hostile falls to 8s (v5.12.0)', as
   assert.ok(!en.includes('audio.echoPauseOpt'), 'no raw key leaks (EN)');
   const ar = echoPauseOptions(999, 'ar');
   assert.ok(ar.includes('<option value="8000" selected>'), 'hostile falls to 8s');
-  assert.ok(ar.includes('8 ث'), 'AR option text resolves');
+  assert.ok(ar.includes('٨ ث'), 'AR option text resolves, Arabic-Indic');
 });
 
 test('both consoles carry the playback-mode toggle (v5.10.5)', async () => {

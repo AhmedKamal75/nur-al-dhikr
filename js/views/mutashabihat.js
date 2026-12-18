@@ -24,7 +24,7 @@ import {
   filterLapsedPairs,
 } from '../domain/mutashabihat.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
-import { surahCount } from '../core/i18n/plural.js';
+import { surahCount, digits } from '../core/i18n/plural.js';
 
 function surahName(state, n) {
   const meta = state.quran.meta?.surahs?.find((s) => s.number === Number(n));
@@ -67,7 +67,7 @@ function drillBlock(state) {
       <button type="button" class="chip ${pool !== 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="all" aria-pressed="${pool !== 'lapsed'}">${t('mutashabihat.poolAll', lang)}</button>
       ${
         lapsedCount >= 3
-          ? `<button type="button" class="chip ${pool === 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="lapsed" aria-pressed="${pool === 'lapsed'}">${t('mutashabihat.poolLapsed', lang, { n: lapsedCount })}</button>`
+          ? `<button type="button" class="chip ${pool === 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="lapsed" aria-pressed="${pool === 'lapsed'}">${t('mutashabihat.poolLapsed', lang, { n: digits(lapsedCount, lang) })}</button>`
           : ''
       }
     </div>

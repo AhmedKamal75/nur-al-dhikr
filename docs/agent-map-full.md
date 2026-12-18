@@ -2615,7 +2615,7 @@ job: (v4.5.2) The category view now owns its content management: a Manage toggle
 - exports: `renderCategory` (function)
 - emits: `category-top`, `content-delete-category`, `content-delete-item`, `content-duplicate-item`, `content-edit-category`, `content-edit-item`, `content-hide-item`, `content-manage-toggle`, `content-move-item`, `content-new-item`, `content-reset-category`, `content-restore-item`, `content-schedule`, `content-set-target`, `content-target-step`, `content-unhide-item`, `listen-all-start`, `listen-all-stop`, `listen-all-toggle-pause`, `navigate`, `session-start`
 - handles: —
-- i18n: `byheart.hint`, `card.stop`, `category.backToTop`, `category.listenAll`, `category.listenAllProgress`, `category.progressToday`, `category.sessionStart`, `collections.itemCount`, `common.itemList`, `common.notFoundCategory`, `content.done`, `content.editSection`, `content.hiddenCount`, `content.hideItem`, `content.manageHint`, `content.moveDown`, `content.moveUp`, `content.order`, `content.resetProgress`, `content.restoreItem` (+11 more)
+- i18n: `byheart.hint`, `card.stop`, `category.backToTop`, `category.listenAll`, `category.listenAllProgress`, `category.progressToday`, `category.sessionStart`, `common.itemList`, `common.notFoundCategory`, `content.done`, `content.editSection`, `content.hiddenCount`, `content.hideItem`, `content.manageHint`, `content.moveDown`, `content.moveUp`, `content.order`, `content.resetProgress`, `content.restoreItem`, `content.target` (+10 more)
 - routes: `VIEWS.LIBRARY`
 
 ### `js/views/certificate.js`
@@ -2685,7 +2685,7 @@ job: Full-bleed, distraction-free reading/counting mode for one item at a time, 
 - exports: `focusEnterClass` (function), `renderFocus` (function), `focusSizePercent` (function), `focusSizeStep` (function), `focusSizeSheetHTML` (function), `syncFocusSizeSheet` (function)
 - emits: `byheart-reveal`, `byheart-review`, `count-undo`, `counter-tap`, `focus-adjacent`, `focus-exit`, `focus-reset`, `focus-size-open`, `focus-size-step`, `focus-wake-toggle`, `modal-close`, `navigate`, `open-card-menu`, `play-dhikr-audio`, `toggle-favorite`, `toggle-speech`
 - handles: —
-- i18n: `card.completedTimes`, `card.favorite`, `card.more`, `card.narratedBy`, `category.progressToday`, `collections.itemCount`, `common.done`, `common.notFoundItem`, `content.reviewPending`, `focus.exit`, `focus.next`, `focus.pickerHint`, `focus.pickerTitle`, `focus.previous`, `focus.progress`, `focus.reset`, `focus.sessionComplete`, `focus.size.current`, `focus.size.larger`, `focus.size.shared` (+16 more)
+- i18n: `card.completedTimes`, `card.favorite`, `card.more`, `card.narratedBy`, `category.progressToday`, `common.done`, `common.notFoundItem`, `content.reviewPending`, `focus.exit`, `focus.next`, `focus.pickerHint`, `focus.pickerTitle`, `focus.previous`, `focus.progress`, `focus.reset`, `focus.sessionComplete`, `focus.size.current`, `focus.size.larger`, `focus.size.shared`, `focus.size.smaller` (+15 more)
 - routes: `VIEWS.COLLECTION`, `VIEWS.FOCUS`, `VIEWS.LIBRARY`
 
 ### `js/views/garden.js`
@@ -2725,7 +2725,7 @@ job: (header names file only — no job line)
 - exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `syncPrayerRibbonStack` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
 - emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`, `surah-play`
 - handles: —
-- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `collections.itemCount`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger` (+99 more)
+- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint` (+98 more)
 - routes: `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/views/installRow.js`
@@ -2775,7 +2775,7 @@ job: the Azkar section (IA-7, v5.17.61). Reading mode IS the adhkar browser move
 - exports: `renderLibrary` (function)
 - emits: `confirm-content-restore-library`, `content-delete-category`, `content-delete-library`, `content-edit-category`, `content-edit-library`, `content-hide-category`, `content-hide-library`, `content-manage-toggle`, `content-move-category`, `content-move-library`, `content-new-category`, `content-restore-library`, `content-schedule`, `content-unhide-category`, `content-unhide-library`, `library-field-toggles`, `library-jump`, `navigate`
 - handles: —
-- i18n: `collections.itemCount`, `content.done`, `content.editBanner`, `content.editSection`, `content.fields`, `content.hideBanner`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `content.restoreLibrary`, `editor.delete`, `editor.emptyState`, `editor.newCategory`, `home.browserSub`, `library.jump`, `library.jumpToSection`, `moods.subtitle`, `moods.title`, `nav.azkar`, `schedule.short` (+1 more)
+- i18n: `content.done`, `content.editBanner`, `content.editSection`, `content.fields`, `content.hideBanner`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `content.restoreLibrary`, `editor.delete`, `editor.emptyState`, `editor.newCategory`, `home.browserSub`, `library.jump`, `library.jumpToSection`, `moods.subtitle`, `moods.title`, `nav.azkar`, `schedule.short`, `search.placeholder`
 - routes: `VIEWS.CATEGORY`, `VIEWS.MOOD`, `VIEWS.SEARCH`
 
 ### `js/views/mood.js`

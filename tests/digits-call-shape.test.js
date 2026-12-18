@@ -43,7 +43,8 @@ test('every digits( call passes one expression and the language', () => {
         continue;
       }
       const body = src.slice(i + 'digits('.length, j - 1);
-      if (!/,\s*lang$/.test(body.replace(/\s+/g, ' ').trimEnd())) {
+      // the last argument is a language, by any of the names the code uses
+      if (!/,\s*\w*[Ll]ang(uage)?$/.test(body.replace(/\s+/g, ' ').trimEnd())) {
         bad.push(`${file}: digits(${body.slice(0, 60)}) — the language must be the last argument`);
       }
     }

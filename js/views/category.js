@@ -218,7 +218,7 @@ export function renderCategory(state) {
         ${viewMenuButton('category', lang, { labelKey: 'viewMenu.category' })}
       </div>
       ${cat.description?.[lang] ? `<p class="view__subtitle">${escapeHTML(pickLocale(cat.description, lang))}</p>` : ''}
-      <p class="view__meta">${t('collections.itemCount', lang, { n: visibleItems.length })} \u2022 ${escapeHTML(pickLocale(doc.metadata.name, lang))}</p>
+      <p class="view__meta">${itemCount(visibleItems.length, lang)} \u2022 ${escapeHTML(pickLocale(doc.metadata.name, lang))}</p>
       ${categoryProgressHTML(state, visibleItems, lang)}
       ${sessionButton}
       ${listenAllControl}

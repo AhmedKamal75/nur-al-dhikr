@@ -87,8 +87,12 @@ export function drillHTML(state, lang) {
   const total = d.cards.length;
   const progress =
     d.index >= total
-      ? t('grammar.done', lang, { r: d.right, n: total })
-      : t('grammar.progress', lang, { i: Math.min(d.index + 1, total), n: total, r: d.right });
+      ? t('grammar.done', lang, { r: digits(d.right, lang), n: digits(total, lang) })
+      : t('grammar.progress', lang, {
+          i: digits(Math.min(d.index + 1, total), lang),
+          n: digits(total, lang),
+          r: digits(d.right, lang),
+        });
   let body = '';
   if (!card) {
     body = `

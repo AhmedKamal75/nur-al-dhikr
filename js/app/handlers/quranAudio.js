@@ -20,7 +20,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
-import { minuteCount, verseCount } from '../../core/i18n/plural.js';
+import { minuteCount, verseCount, digits } from '../../core/i18n/plural.js';
 
 /**
  * (v5.10.5) Start a verse-by-verse session for a surah, ensuring metadata
@@ -104,7 +104,7 @@ export function echoPauseOptions(savedMs, lang) {
     : surahPlayback.ECHO_PAUSE_DEFAULT_MS;
   return surahPlayback.ECHO_PAUSE_CHOICES.map(
     (ms) =>
-      `<option value="${ms}"${ms === cur ? ' selected' : ''}>${escapeHTML(t('audio.echoPauseOpt', lang, { n: ms / 1000 }))}</option>`
+      `<option value="${ms}"${ms === cur ? ' selected' : ''}>${escapeHTML(t('audio.echoPauseOpt', lang, { n: digits(ms / 1000, lang) }))}</option>`
   ).join('');
 }
 
@@ -545,7 +545,7 @@ export function buildReciterPick(state) {
         ${
           hits.length
             ? `<div class="reciter-list" data-voice="moshaf">${moshafRows}</div>
-        <p class="empty-hint">${t('audio.moshafShown', lang, { x: shown.length, n: hits.length })}</p>`
+        <p class="empty-hint">${t('audio.moshafShown', lang, { x: digits(shown.length, lang), n: digits(hits.length, lang) })}</p>`
             : `<p class="empty-hint">${t('search.noResults', lang)}</p>`
         }
         <a class="link-btn" href="#/audio" data-action="navigate" data-view="audio">${t('audio.browseAllMoshafs', lang)}</a>

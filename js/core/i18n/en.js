@@ -788,7 +788,6 @@ export const en = {
     'Group ayahs, hadith and adhkar the way you actually use them — start from the suggestions below.',
   'collections.create': 'Create Collection',
   'collections.namePrompt': 'Collection name',
-  'collections.itemCount': '{n} items',
   'category.progressToday': '{done} of {total} done today · {pct}%',
   // v5.2.89 floating back-to-top on long card lists (P2).
   'category.backToTop': 'Back to top',

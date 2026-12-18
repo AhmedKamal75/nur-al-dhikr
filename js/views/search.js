@@ -7,7 +7,13 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
-import { ayahCountPhrase, wordCount, rootCount, passageCount } from '../core/i18n/plural.js';
+import {
+  ayahCountPhrase,
+  wordCount,
+  rootCount,
+  passageCount,
+  digits,
+} from '../core/i18n/plural.js';
 import { selectors } from '../core/state.js';
 import { search as runSearch } from '../domain/search.js';
 import { searchQuranExpanded, isQuranSearchReady } from '../domain/quranSearch.js';
@@ -36,13 +42,13 @@ import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
  */
 function pageHTML(lang, scope, page, pageCount, shown, total) {
   if (!total) return '';
-  const counter = `<p class="empty-hint" role="status">${t('search.pageOf', lang, { x: page, n: Math.max(pageCount, 1) })} · ${t('search.showingOf', lang, { x: shown, n: total })}</p>`;
+  const counter = `<p class="empty-hint" role="status">${t('search.pageOf', lang, { x: digits(page, lang), n: digits(Math.max(pageCount, 1), lang) })} · ${t('search.showingOf', lang, { x: digits(shown, lang), n: digits(total, lang) })}</p>`;
   if (pageCount <= 1) return `<div class="search-more">${counter}</div>`;
   const prevDisabled = page <= 1 ? ' disabled aria-disabled="true"' : '';
   const nextDisabled = page >= pageCount ? ' disabled aria-disabled="true"' : '';
   return `<div class="search-more">
     ${counter}
-    <nav class="search-pager" aria-label="${t('search.pageOf', lang, { x: page, n: pageCount })}">
+    <nav class="search-pager" aria-label="${t('search.pageOf', lang, { x: digits(page, lang), n: digits(pageCount, lang) })}">
       <button type="button" class="btn btn--secondary btn--sm" data-action="search-page" data-scope="${scope}" data-page="${page - 1}"${prevDisabled}>${t('search.previous', lang)}</button>
       <button type="button" class="btn btn--secondary btn--sm" data-action="search-page" data-scope="${scope}" data-page="${page + 1}"${nextDisabled}>${t('search.next', lang)}</button>
     </nav>

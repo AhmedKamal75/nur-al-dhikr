@@ -21,7 +21,7 @@ import { wasJustCompleted } from '../services/tasbih.js';
 import { visibleCategoryItems, itemTargetOf } from '../services/contentPrefs.js';
 import { resolveFocusQueue } from '../services/focusQueue.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
-import { digits } from '../core/i18n/plural.js';
+import { digits, itemCount } from '../core/i18n/plural.js';
 
 /**
  * (v5.2.24) Item-change transition memory, view-local on purpose. The
@@ -73,7 +73,7 @@ function focusPickerHTML(state, lang) {
       rows.push(`<li class="focus-picker__row">
         <a class="focus-picker__link" href="${buildHash(VIEWS.FOCUS, { id: cat.id, subId: first.id })}" data-action="navigate" data-view="${VIEWS.FOCUS}" data-id="${escapeHTML(cat.id)}" data-sub-id="${escapeHTML(first.id)}">
           <span class="focus-picker__name">${escapeHTML(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? cat.title || cat.id : t(`cat.${cat.id}`, lang))}</span>
-          <span class="focus-picker__count">${escapeHTML(t('collections.itemCount', lang, { n: items.length }))}</span>
+          <span class="focus-picker__count">${escapeHTML(itemCount(items.length, lang))}</span>
         </a>
       </li>`);
     }

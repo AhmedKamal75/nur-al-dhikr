@@ -408,12 +408,12 @@ export function renderPrayer(state) {
           <div
             class="heatmap__grid"
             role="group"
-            aria-label="${escapeHTML(plogMonthLabel)} · ${escapeHTML(t('plog.monthCount', lang, { n: plogFocusCount }))}"
+            aria-label="${escapeHTML(plogMonthLabel)} · ${escapeHTML(t('plog.monthCount', lang, { n: prayerCount(plogFocusCount, lang) }))}"
           >
             ${plogGridCells}
           </div>
         </div>
-        ${plogFocusCount ? `<p class="panel__subtext" dir="auto">${escapeHTML(plogMonthLabel)} · ${escapeHTML(t('plog.monthCount', lang, { n: plogFocusCount }))}</p>` : ''}
+        ${plogFocusCount ? `<p class="panel__subtext" dir="auto">${escapeHTML(plogMonthLabel)} · ${escapeHTML(t('plog.monthCount', lang, { n: prayerCount(plogFocusCount, lang) }))}</p>` : ''}
       </div>
       <p class="panel__subtext">${t('plog.hint', lang)}</p>
     </section>
@@ -634,7 +634,7 @@ export function monthTimetableContext(p, year, month, lang) {
   );
   const offsets = PRAYER_EXPORT_ORDER.filter((n) => normalized[n] !== 0).map((n) => {
     const minutes = Math.round(normalized[n] * 60);
-    return `${t(`prayer.${n}`, lang)} ${t('units.m', lang, { n: minutes > 0 ? `+${minutes}` : String(minutes) })}`;
+    return `${t(`prayer.${n}`, lang)} ${t('units.m', lang, { n: minutes > 0 ? `+${digits(minutes, lang)}` : digits(minutes, lang) })}`;
   });
   return {
     place,

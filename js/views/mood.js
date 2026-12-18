@@ -129,7 +129,7 @@ export function moodDestinationHTML(state) {
             .map((c) => {
               const n = ids.filter((id) => !c.items.includes(id)).length;
               return `<div class="picker-row"><span>${escapeHTML(pickLocale(c.name, lang))}</span>
-        <button class="btn btn--secondary" data-action="mood-selection-add" data-id="${escapeHTML(c.id)}" ${ids.length ? '' : 'disabled'}>${escapeHTML(t('moods.appendCount', lang, { n }))}</button></div>`;
+        <button class="btn btn--secondary" data-action="mood-selection-add" data-id="${escapeHTML(c.id)}" ${ids.length ? '' : 'disabled'}>${escapeHTML(t('moods.appendCount', lang, { n: digits(n, lang) }))}</button></div>`;
             })
             .join('')
         : `<p>${t('collections.empty', lang)}</p>`

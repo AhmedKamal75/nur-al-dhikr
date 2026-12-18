@@ -731,7 +731,6 @@ export const ar = {
     'اجمع الآيات والأحاديث والأذكار كما تستعملها فعلًا — ابدأ من الاقتراحات بالأسفل.',
   'collections.create': 'إنشاء مجموعة',
   'collections.namePrompt': 'اسم المجموعة',
-  'collections.itemCount': '{n} عناصر',
   'category.progressToday': 'أُنجز {done} من {total} اليوم · {pct}٪',
   // v5.2.89 floating back-to-top on long card lists (P2) — parity with en.
   'category.backToTop': 'العودة إلى الأعلى',

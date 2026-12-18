@@ -77,7 +77,7 @@ import {
   focusSizeSheetHTML,
   syncFocusSizeSheet,
 } from '../../views/focus.js';
-import { itemCount } from '../../core/i18n/plural.js';
+import { itemCount, digits } from '../../core/i18n/plural.js';
 
 /** (v5.0.0) The counting ripple: one span, radial bloom at the tap point,
  *  removed on animationend. The CSS (cards.css) honors
@@ -240,7 +240,7 @@ export const clickHandlers = {
     const lang = state.settings.language;
     openModal(
       buildTextPrompt({
-        title: `${t('collections.namePrompt', lang)} · ${t('moods.selectedCount', lang, { n })}`,
+        title: `${t('collections.namePrompt', lang)} · ${t('moods.selectedCount', lang, { n: digits(n, lang) })}`,
         confirmAction: 'submit-mood-collection',
         lang,
       })

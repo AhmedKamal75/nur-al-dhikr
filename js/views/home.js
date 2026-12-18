@@ -116,7 +116,7 @@ import { keyToDate } from '../domain/review.js';
 import { findSession } from '../domain/tajweedCourse.js';
 import { tajweedRule } from '../domain/tajweed.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
-import { digits } from '../core/i18n/plural.js';
+import { digits, itemCount } from '../core/i18n/plural.js';
 
 /**
  * v3.19 combined "Today in worship" card: prayers, Qur'an reading (pages
@@ -152,7 +152,7 @@ export function worshipTodayCardHTML(state) {
   const valueText = (r) => {
     if (r.id === 'prayers') return `${r.count}/${r.total}`;
     if (r.id === 'quran') return t('worship.pagesToday', lang, { n: digits(r.count, lang) });
-    if (r.id === 'dhikr') return t('worship.countToday', lang, { n: r.count });
+    if (r.id === 'dhikr') return t('worship.countToday', lang, { n: digits(r.count, lang) });
     return r.done ? t(`worship.${r.id}Done`, lang, { n: r.count }) : t('worship.notYet', lang);
   };
 
@@ -871,11 +871,11 @@ function browserTileHTML(state, cat, lang) {
   const featured = cat.id === 'morning' || cat.id === 'evening';
   return `
       <div class="category-tile-wrap${featured ? ' category-tile-wrap--featured' : ''}">
-        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${t('collections.itemCount', lang, { n: items.length })}`)}">
+        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${itemCount(items.length, lang)}`)}">
           <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
           <span class="category-tile__text">
             <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
-            <span class="category-tile__count">${t('collections.itemCount', lang, { n: items.length })}</span>
+            <span class="category-tile__count">${itemCount(items.length, lang)}</span>
             ${progress}
           </span>
           <span class="category-tile__arrow" aria-hidden="true">${goIcon(lang, 14)}</span>
@@ -893,10 +893,10 @@ function browserMoodRowHTML(state, lang) {
   const chips = MOODS.map((mood) => {
     const count = itemsForMood(mood, index).length;
     return `
-      <a class="chip" href="${buildHash(VIEWS.MOOD, { id: mood.id })}" data-action="navigate" data-view="${VIEWS.MOOD}" data-id="${mood.id}" aria-label="${escapeHTML(`${t(`mood.${mood.id}`, lang)} — ${t('collections.itemCount', lang, { n: count })}`)}">
+      <a class="chip" href="${buildHash(VIEWS.MOOD, { id: mood.id })}" data-action="navigate" data-view="${VIEWS.MOOD}" data-id="${mood.id}" aria-label="${escapeHTML(`${t(`mood.${mood.id}`, lang)} — ${itemCount(count, lang)}`)}">
         ${icon(mood.icon, { size: 15 })}
         <span>${escapeHTML(t(`mood.${mood.id}`, lang))}</span>
-        <span class="chip__count">${t('collections.itemCount', lang, { n: count })}</span>
+        <span class="chip__count">${itemCount(count, lang)}</span>
       </a>`;
   }).join('');
   return `
@@ -928,9 +928,7 @@ function browserReferenceHTML(state, lang) {
         id: cat.id,
         iconName: cat.icon || 'star',
         name: categoryDisplayName(cat, lang),
-        value: escapeHTML(
-          t('collections.itemCount', lang, { n: visibleCategoryItems(state, cat).length })
-        ),
+        value: escapeHTML(itemCount(visibleCategoryItems(state, cat).length, lang)),
       })
     ),
     row({ view: VIEWS.ZAKAT, iconName: 'calculator', name: t('zakat.title', lang), value: '' }),
@@ -978,7 +976,7 @@ export function homeTodayStripHTML(state) {
       : t('home.notStarted', lang);
   const dhikrValue =
     dhikr.count > 0
-      ? t('worship.countToday', lang, { n: dhikr.count })
+      ? t('worship.countToday', lang, { n: digits(dhikr.count, lang) })
       : t('home.notStarted', lang);
   const cell = ({ view, iconName, label, value }) => `
       <a class="home-today__cell" href="${buildHash(view)}" data-action="navigate" data-view="${view}">
