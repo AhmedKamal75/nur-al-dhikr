@@ -61,6 +61,67 @@ async function settledDrawer(page) {
   });
 }
 
+/**
+ * (v5.17.311) Who closed the drawer?
+ *
+ * `closeNavDrawer` is the only writer of `body.nav-drawer-open`, and it records
+ * every real close in `window.__drawerCloses` with its caller and a timestamp.
+ * Three reds ended with a drawer that was open and then was not, and none of
+ * them could name what closed it. This asserts the buffer is still empty at the
+ * point the drawer is supposed to be open, so the next red names the caller.
+ *
+ * An empty buffer next to a hidden drawer is its own finding: the class was
+ * never removed, so something other than the close path is doing the hiding.
+ */
+async function expectNoDrawerClose(page, where) {
+  const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+  expect(
+    closes,
+    `the drawer was closed while it was supposed to be open (${where})` +
+      (closes.length
+        ? ': ' + closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+        : '')
+  ).toEqual([]);
+}
+
+async function resetDrawerCloseLog(page) {
+  await page.evaluate(() => {
+    // Empty in place: the app resolves the array on every write, so a fresh
+    // array here would also work, but this keeps one array for the whole test.
+    const log = globalThis.__drawerCloses;
+    if (Array.isArray(log)) log.length = 0;
+    else globalThis.__drawerCloses = [];
+  });
+}
+
+/**
+ * The assertion the three reds needed.
+ *
+ * `toBeVisible()` on a drawer link reads `hidden` and says nothing about why.
+ * This polls the same question but reads the close log first, so a drawer that
+ * was closed while it was supposed to be open fails with the caller that closed
+ * it, and only a link that is hidden with an empty log fails as "hidden" - which
+ * would mean the class was never removed and the hiding is coming from
+ * somewhere else entirely.
+ */
+async function expectDrawerLinkVisible(page, link, where) {
+  await expect
+    .poll(
+      async () => {
+        const closes = await page.evaluate(() => (globalThis.__drawerCloses || []).slice());
+        if (closes.length) {
+          return (
+            `closed while it should have been open (${where}): ` +
+            closes.map((c) => `${c.reason} at ${c.at}ms via ${c.stack}`).join(' | ')
+          );
+        }
+        return (await link.isVisible()) ? 'visible' : 'hidden';
+      },
+      { timeout: 5000 }
+    )
+    .toBe('visible');
+}
+
 test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
   await boot(page, 1440, 900);
 
@@ -191,32 +252,38 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(drawer).toBeHidden();
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
   await expect(drawer).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await settledDrawer(page);
+  await expectNoDrawerClose(page, 'first open, before the link is read');
 
   const drawerLink = drawer.locator('.nav__section-link').first();
-  await expect(drawerLink).toBeVisible();
+  await expectDrawerLinkVisible(page, drawerLink, 'first open, reading the link');
   const drawerHref = await drawerLink.getAttribute('href');
   await drawerLink.click();
   await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(() => new URL(page.url()).hash).toBe(drawerHref);
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(drawer).toBeVisible();
   await settledDrawer(page);
+  await expectNoDrawerClose(page, 'second open, before the close button is clicked');
 
   const close = drawer.locator('[data-action="nav-drawer-close"]');
   await close.click();
   await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(drawer).toBeVisible();
   await settledDrawer(page);
+  await expectNoDrawerClose(page, 'third open, before Escape is pressed');
   await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -277,9 +344,11 @@ test('navigation shell: an open drawer owns input and the page behind takes none
     ).not.toBe('none');
   }
 
+  await resetDrawerCloseLog(page);
   await trigger.click();
   await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
   await settledDrawer(page);
+  await expectNoDrawerClose(page, 'open drawer property test');
 
   for (const region of await readBehind()) {
     expect(

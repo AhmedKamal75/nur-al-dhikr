@@ -31,6 +31,41 @@ function syncNavTrigger(open) {
   if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
+/* (v5.17.311) Close instrument.
+
+   Three reds have now ended the same way: the drawer was open, the test asserted
+   it, and a moment later the sheet was gone. None of them could say who closed
+   it - the failing assertion reads `hidden` seconds later and the trace shows no
+   input in between.
+
+   `closeNavDrawer` is the only writer of the body class, so every real close is
+   recorded here with its caller and a timestamp, and the drawer's e2e spec
+   asserts the buffer is still empty at the point it asserts the drawer is open.
+   A red then names the caller instead of the symptom.
+
+   It answers the other half too: if the drawer is ever hidden with an empty
+   buffer, the class was never removed and something else is doing the hiding,
+   which is a different bug and worth knowing. */
+function recordDrawerClose(reason) {
+  try {
+    // Resolved on every call, not captured once: a test that clears the log
+    // replaces or empties the array, and a captured reference would then be
+    // writing somewhere nobody reads.
+    const log = (globalThis.__drawerCloses = Array.isArray(globalThis.__drawerCloses)
+      ? globalThis.__drawerCloses
+      : []);
+    const stack = String(new Error().stack || '')
+      .split('\n')
+      .slice(2, 5)
+      .map((line) => line.trim())
+      .join(' <- ');
+    log.push({ at: Math.round(performance.now()), reason, stack });
+    if (log.length > 20) log.shift();
+  } catch {
+    /* an instrument must never be the thing that breaks the drawer */
+  }
+}
+
 export function openNavDrawer() {
   const active = document.activeElement;
   rt.navDrawerOpener = active && typeof active.focus === 'function' ? active : null;
@@ -46,6 +81,7 @@ export function openNavDrawer() {
 
 export function closeNavDrawer() {
   if (!document.body.classList.contains('nav-drawer-open')) return;
+  recordDrawerClose('closeNavDrawer');
   document.body.classList.remove('nav-drawer-open');
   syncNavTrigger(false);
   rt.navDrawerOpener?.focus();

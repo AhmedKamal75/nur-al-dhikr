@@ -15,6 +15,20 @@ on:
         description: 'shell-version-guard: compare to this ref (default: the pushed commit)'
         type: string
         required: false
+      # (v5.17.311) A targeted reproduction dispatch. This failure has only ever
+      # reproduced on the CI runner - local repeats of the drawer spec come back
+      # green - so the way to see it again is to run that spec there, not to
+      # re-gate a release and hope. When e2e_grep is set, the run exists to
+      # reproduce one spec and every other job skips: minutes instead of an hour,
+      # on the same runner class the gate uses.
+      e2e_grep:
+        description: 'browser smoke: run only the tests matching this grep (empty = the whole suite)'
+        type: string
+        required: false
+      e2e_repeat:
+        description: 'browser smoke: repeat each matching test N times (default 1)'
+        type: string
+        required: false
   push:
     branches: [main]
   pull_request:
@@ -33,6 +47,7 @@ jobs:
   check:
     name: lint + format + unit tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # 1m17s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     timeout-minutes: 15
@@ -125,9 +140,23 @@ jobs:
       # below with short retention. It cannot turn a green job red:
       # if: failure() never runs on success, and a failure inside the upload
       # happens on a job that is already red.
-      - run: set -o pipefail; npm run e2e 2>&1 | tee e2e-output.log
+      # (v5.17.311) A dispatch can narrow this leg to one spec and repeat it.
+      # The drawer's close race has only ever reproduced here, so the cheap way
+      # to see it again is e2e_grep + e2e_repeat on this job rather than a full
+      # gate. The values arrive through env, never interpolated into the shell,
+      # so a grep pattern stays data and never becomes a command.
+      - name: Browser suite (targeted when dispatched with a grep)
+        run: |
+          set -o pipefail
+          args=()
+          if [ -n "$E2E_GREP" ]; then args+=(--grep "$E2E_GREP"); fi
+          if [ -n "$E2E_REPEAT" ]; then args+=(--repeat-each "$E2E_REPEAT"); fi
+          if [ ${#args[@]} -gt 0 ]; then echo "targeted: npm run e2e -- ${args[*]}"; fi
+          npm run e2e -- "${args[@]}" 2>&1 | tee e2e-output.log
         env:
           PW_RETRIES: 0
+          E2E_GREP: ${{ inputs.e2e_grep }}
+          E2E_REPEAT: ${{ inputs.e2e_repeat }}
       # (v5.17.230) The artifact name carries the run attempt: v4 artifacts are
       # immutable, so a re-run of the same job that tries to upload the same
       # name fails the upload step and the evidence for the re-run is lost.
@@ -158,6 +187,7 @@ jobs:
     # add it to the branch's required status checks.
     name: 4-viewport evidence matrix + traces
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # 34m16s observed green on 2026-12-06, 46.9m on run 48097516975; bounded
     # well inside GitHub's six-hour default so a hang fails the job instead of
     # holding the run. Budget = caps 25 + 10, plus the slowest observed matrix
@@ -225,7 +255,7 @@ jobs:
     # produces a few megabytes of exactly the attempt in question, and it exists
     # to be dispatched while a flake is being read, not to gate anything.
     name: reveal-rerender trace (844x390, tracing on)
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !inputs.e2e_grep
     runs-on: ubuntu-latest
     # Budget = caps 25 + 10, plus 5 repeats of one spec (~8m assumed; this job
     # is dispatch-only, so its test time is not in any run on record), plus
@@ -274,6 +304,7 @@ jobs:
     # failure cannot skip the sweep.
     name: visual QA sweep (fingerprint diff)
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # Budget = caps 25 + 10, plus its own work (~1.9m measured on run
     # 48110194067), plus ~0.5m setup, plus a 5m margin: 42.4, rounded up to 45.
     timeout-minutes: 45
@@ -445,7 +476,7 @@ jobs:
     # states as changed forever, and a gate whose reference is machine-specific is
     # worse than no gate.
     name: regenerate qa/baseline fingerprints
-    if: github.event_name == 'workflow_dispatch' && inputs.write_baseline
+    if: github.event_name == 'workflow_dispatch' && inputs.write_baseline && !inputs.e2e_grep
     runs-on: ubuntu-latest
     # Budget = caps 25 + 10, plus its own work (~2m, the visual-qa shape), plus
     # ~0.5m setup, plus a 5m margin: 42.5, rounded up to 45.
@@ -486,6 +517,7 @@ jobs:
   cross-engine:
     name: cross-engine release matrix (smoke/audio/a11y)
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # 3m06s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     #
@@ -586,6 +618,7 @@ jobs:
   accessibility:
     name: accessibility static gates
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # 1m03s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     # Budget = caps 25 + 10, plus 1.1m of its own work (run 48110194067), plus
@@ -611,6 +644,7 @@ jobs:
   tajweed-rasm-audit:
     name: full-corpus cross-rasm Tajweed diagnostic
     runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
     # 18s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     timeout-minutes: 10
@@ -645,7 +679,7 @@ jobs:
   # workflow deploy that needs this job, which is when it starts blocking.
   shell-version-guard:
     name: shell version guard (report only)
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.e2e_grep
     runs-on: ubuntu-latest
     # Two trees hashed from git blobs; seconds, not minutes.
     timeout-minutes: 10
