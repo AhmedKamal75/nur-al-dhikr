@@ -107,13 +107,8 @@ export const clickHandlers = {
   'sadaqah-history-more': async () => {
     const list = document.querySelector('[data-gift-list]');
     if (!list) return;
-    const { sadaqahHistoryHTML } = await import('../../views/home.js');
     const scroll = document.querySelector('.modal__body')?.scrollTop || 0;
-    list.outerHTML = sadaqahHistoryHTML(
-      store.getState(),
-      list.dataset.query,
-      Number(list.dataset.limit) + 20
-    );
+    await repaintGiftList(Number(list.dataset.limit) + 20);
     const body = document.querySelector('.modal__body');
     if (body) body.scrollTop = scroll;
   },
@@ -121,16 +116,7 @@ export const clickHandlers = {
   'sadaqah-remove': async (ds) => {
     if (!ds.id) return;
     store.dispatch(actions.removeSadaqah(ds.id));
-    if (isModalOpen()) {
-      const { sadaqahHistoryHTML } = await import('../../views/home.js');
-      const list = document.querySelector('[data-gift-list]');
-      if (list)
-        list.outerHTML = sadaqahHistoryHTML(
-          store.getState(),
-          list.dataset.query,
-          Number(list.dataset.limit)
-        );
-    }
+    if (isModalOpen()) await repaintGiftList();
   },
 
   // v3.25 gentle nudge — dismissal hides the card for the session and
@@ -907,15 +893,32 @@ export const changeHandlers = [
   },
 ];
 
+/**
+ * (v5.17.305) The one place the gift list is re-rendered, and it always carries
+ * the filter the reader can see.
+ *
+ * The filter used to be a one-off patch inside the input handler, guarded by an
+ * awaited dynamic import, an `isConnected` check and a captured-value re-check.
+ * When any of those failed the list silently kept its old rows while the input
+ * showed a query — a reader saw a filter that did nothing, and nothing logged.
+ * Reading the live input and the live list here means a re-render cannot
+ * disagree with the box, whichever path asked for it.
+ */
+async function repaintGiftList(limit) {
+  const { sadaqahHistoryHTML } = await import('../../views/home.js');
+  const list = document.querySelector('[data-gift-list]');
+  if (!list) return;
+  const input = document.querySelector('[data-bind="sadaqah-history-filter"]');
+  const query = input ? input.value : (list.dataset.query ?? '');
+  const next = Number(limit ?? list.dataset.limit ?? 20) || 20;
+  list.outerHTML = sadaqahHistoryHTML(store.getState(), query, next);
+}
+
 export const inputHandlers = [
   {
     sel: '[data-bind="sadaqah-history-filter"]',
-    run: async (ds, el) => {
-      const query = el.value;
-      const { sadaqahHistoryHTML } = await import('../../views/home.js');
-      const list = document.querySelector('[data-gift-list]');
-      if (list && el.isConnected && el.value === query)
-        list.outerHTML = sadaqahHistoryHTML(store.getState(), query, 20);
-    },
+    // (v5.17.305) No captured value and no isConnected guard: the render reads
+    // the live input, so the list cannot end up showing rows the box excludes.
+    run: async () => repaintGiftList(20),
   },
 ];

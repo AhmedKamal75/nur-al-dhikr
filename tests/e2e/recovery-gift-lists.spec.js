@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures.js';
+import { waitForSettledLayout } from './_settle.js';
 
 /** (v5.17.303) Counts here wait on the value, not on a default five seconds.
  *  The 4-viewport leg runs four browsers at once, and under that contention the
@@ -50,7 +51,13 @@ for (const lang of ['en', 'ar'])
     });
     await expect(page.locator('[name="note"]')).toHaveValue('Unsaved draft');
     const filter = page.locator('[data-bind="sadaqah-history-filter"]');
+    await waitForSettledLayout(page, '[data-gift-list]');
     await filter.fill('code6');
+    // (v5.17.305) This comes first on purpose. If a run fails here, the render
+    // never happened and the filter handler never ran; if it passes and the
+    // count below still fails, the list was re-rendered from a different query.
+    // The two are different bugs and the failure message has to say which.
+    await expect(gifts).toHaveAttribute('data-query', 'code6', { timeout: WINDOW });
     await expect(gifts.locator('[data-action="sadaqah-remove"]')).toHaveCount(6, {
       timeout: WINDOW,
     });
