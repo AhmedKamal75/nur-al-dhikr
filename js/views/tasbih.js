@@ -13,6 +13,7 @@ import {
 } from '../services/floatingCounter.js';
 import * as countUndo from '../services/countUndo.js';
 import { resolveMeaning, MORE_CATEGORY_ID } from '../domain/tasbihMeaning.js';
+import { digits } from '../core/i18n/plural.js';
 
 const PRESETS = [
   {
@@ -182,7 +183,7 @@ export function renderTasbih(state) {
         <div class="target-stepper">
           <span>${t('tasbih.target', lang)}</span>
           <button type="button" class="icon-btn" data-action="tasbih-target-step" data-phrase-id="${escapeHTML(active.id)}" data-delta="-1" aria-label="${t('tasbih.targetDown', lang)}">−</button>
-          <span class="target-stepper__value" aria-live="polite">${escapeHTML(String(counter.target))}</span>
+          <span class="target-stepper__value" aria-live="polite">${digits(counter.target, lang)}</span>
           <button type="button" class="icon-btn" data-action="tasbih-target-step" data-phrase-id="${escapeHTML(active.id)}" data-delta="1" aria-label="${t('tasbih.targetUp', lang)}">+</button>
         </div>
         <div class="chip-row target-presets" role="group" aria-label="${t('tasbih.targetPresets', lang)}">
