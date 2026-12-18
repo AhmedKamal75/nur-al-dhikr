@@ -103,7 +103,14 @@ export function renderCollection(state) {
       ${sessionFirst ? `<button type="button" class="btn btn--secondary" data-action="collection-session-start" data-id="${escapeHTML(col.id)}">${icon('play', { size: 16 })} ${t(sessionResumes ? 'collections.sessionContinue' : 'collections.sessionStart', lang)}</button>` : ''}
       ${beginning && sessionFirst?.item.id !== beginning.item.id ? `<button type="button" class="btn btn--ghost" data-action="collection-session-beginning" data-id="${escapeHTML(col.id)}">${t('collections.sessionBeginning', lang)}</button>` : ''}
       </div>
-      <p class="view__meta">${q ? t('collections.matchedCount', lang, { n: itemCount(entries.length, lang), total }) : itemCount(total, lang)}</p>
+      <p class="view__meta">${
+        q
+          ? t('collections.matchedCount', lang, {
+              n: lang === 'ar' ? itemCount(entries.length, lang) : entries.length,
+              total,
+            })
+          : itemCount(total, lang)
+      }</p>
       ${
         missingFavorites.length
           ? `<button type="button" class="btn btn--secondary btn--sm" data-action="collection-add-favorites" data-id="${escapeHTML(col.id)}">${icon('heart', { size: 14 })} ${t('collections.addFavorites', lang)} (${missingFavorites.length})</button>`

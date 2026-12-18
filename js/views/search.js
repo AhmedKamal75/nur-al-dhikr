@@ -23,6 +23,7 @@ import { cardHTML } from '../ui/card.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
 import { wordCount } from '../core/i18n/plural.js';
+import { rootCount, placeCount } from '../core/i18n/plural.js';
 
 /* (SEARCH-01) explicit page-number pagination: page state rides in the
    URL params (qp/tp/lp — shareable, back-button friendly, never
@@ -168,7 +169,7 @@ function tafsirSection(state, query, lang, all) {
   <section class="panel quran-search-panel">
     <div class="panel__header">
       <h2>${t('search.tafsirResults', lang)}</h2>
-      <span class="view__meta">${t('search.tafsirCount', lang, { n: total })}</span>
+      <span class="view__meta">${lang === 'ar' ? placeCount(total, lang) : t('search.tafsirCount', lang, { n: total })}</span>
     </div>
     ${
       hits.length
@@ -194,7 +195,7 @@ const SUGGESTIONS = {
  *  matched; an honest named empty when the tier ran with no family. */
 function rootsSection(expansion, lang) {
   if (!expansion) return '';
-  const head = `<div class="panel__header"><h2>${t('search.rootsResults', lang)}</h2><span class="view__meta">${t('search.rootsCount', lang, { n: expansion.roots.length })}</span></div>`;
+  const head = `<div class="panel__header"><h2>${t('search.rootsResults', lang)}</h2><span class="view__meta">${rootCount(expansion.roots.length, lang)}</span></div>`;
   if (!expansion.matched) return '';
   return `<section class="panel roots-search-panel">${head}<div class="chip-row">${expansion.roots
     .map(

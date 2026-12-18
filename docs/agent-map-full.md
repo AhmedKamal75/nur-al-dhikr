@@ -2625,7 +2625,7 @@ job: Printable/exportable memorization certificate. Rendered from the SAME miles
 - exports: `renderCertificate` (function)
 - emits: `certificate-print`, `navigate`
 - handles: —
-- i18n: `certificate.back`, `certificate.goRead`, `certificate.juz`, `certificate.line2`, `certificate.nothingYet`, `certificate.nothingYetHint`, `certificate.presentedTo`, `certificate.print`, `certificate.printHint`, `certificate.surahCount`, `certificate.title`, `certificate.unnamed`, `certificate.wholeQuran`
+- i18n: `certificate.back`, `certificate.goRead`, `certificate.juz`, `certificate.line2`, `certificate.nothingYet`, `certificate.nothingYetHint`, `certificate.presentedTo`, `certificate.print`, `certificate.printHint`, `certificate.title`, `certificate.unnamed`, `certificate.wholeQuran`
 - routes: `VIEWS.MUSHAF`
 
 ### `js/views/checklist.js`
@@ -2655,7 +2655,7 @@ job: (header names file only — no job line)
 - exports: `liveCollectionCount` (re-export), `renderCollections` (function)
 - emits: `create-collection`, `create-collection-suggested`, `navigate`
 - handles: —
-- i18n: `collections.create`, `collections.empty`, `collections.emptyHint`, `collections.itemCount`, `collections.suggestions`, `nav.collections`
+- i18n: `collections.create`, `collections.empty`, `collections.emptyHint`, `collections.suggestions`, `nav.collections`
 - routes: `VIEWS.COLLECTION`
 
 ### `js/views/editor.js`
@@ -2785,7 +2785,7 @@ job: "Browse by need" — a curated, cross-library list of duas and adhkar for h
 - exports: `renderMood` (function), `moodDestinationHTML` (function)
 - emits: `modal-close`, `mood-select-all`, `mood-select-cancel`, `mood-select-start`, `mood-select-toggle`, `mood-selection-add`, `mood-selection-create`, `mood-selection-destination`, `navigate`
 - handles: —
-- i18n: `collections.empty`, `collections.itemCount`, `collections.new`, `common.cancel`, `editor.emptyState`, `moods.addExisting`, `moods.appendCount`, `moods.notFound`, `moods.pickerHint`, `moods.select`, `moods.selectAll`, `moods.selectItem`, `moods.selectedCount`, `moods.selection`, `moods.subtitle`, `moods.title`, `nav.azkar`
+- i18n: `collections.empty`, `collections.new`, `common.cancel`, `editor.emptyState`, `moods.addExisting`, `moods.appendCount`, `moods.notFound`, `moods.pickerHint`, `moods.select`, `moods.selectAll`, `moods.selectItem`, `moods.selectedCount`, `moods.selection`, `moods.subtitle`, `moods.title`, `nav.azkar`
 - routes: `VIEWS.LIBRARY`, `VIEWS.MOOD`
 
 ### `js/views/mushafBookmarks.js`
@@ -2935,7 +2935,7 @@ job: The complete Qur'an: a searchable list of all 114 surahs, and a per-surah r
 - exports: `joinTranslitLine` (function), `hifzToolbarHTML` (function), `hifzHeatmapHTML` (function), `ayahCardMemoStats` (object), `resetAyahCardMemoForTests` (function), `renderQuran` (function), `buildAyahQuickSheet` (function)
 - emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode`, `hifz.memorizedBadge` (+36 more)
+- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode`, `hifz.memorizedBadge` (+34 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/ramadan.js`
@@ -2945,7 +2945,7 @@ job: The Ramadan & Fasting companion: a live Suhoor–Iftar countdown driven by 
 - exports: `plannerPanel` (function), `khatmPanel` (function), `renderRamadan` (function)
 - emits: `navigate`, `prayer-manual-location`, `prayer-request-location`, `ramadan-enable-notifications`, `ramadan-planner-toggle`, `ramadan-toggle-fast`, `toggle-ramadan-alert`
 - handles: —
-- i18n: `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.daysUnit`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert` (+22 more)
+- i18n: `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert`, `ramadan.itikaf` (+21 more)
 - routes: `#/zakat`, `VIEWS.CATEGORY`, `VIEWS.FOCUS`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.ZAKAT`
 
 ### `js/views/roots.js`
@@ -2965,7 +2965,7 @@ job: Global search: the Adhkar/Duas/Names library index (search.js) plus, since 
 - exports: `renderSearch` (function)
 - emits: `clear-search-history`, `navigate`, `run-search`, `search-page`, `set-setting`
 - handles: —
-- i18n: `mushaf.openInMushaf`, `mushaf.pageLabel`, `nav.search`, `search.breakdown`, `search.clearHistory`, `search.emptyHint`, `search.emptyNamed`, `search.emptySaved`, `search.emptySavedHint`, `search.loadingCorpus`, `search.mushafPage`, `search.next`, `search.noResults`, `search.noResultsHint`, `search.pageOf`, `search.placeholder`, `search.previous`, `search.quranResults`, `search.recent`, `search.relatedRoot` (+14 more)
+- i18n: `mushaf.openInMushaf`, `mushaf.pageLabel`, `nav.search`, `search.breakdown`, `search.clearHistory`, `search.emptyHint`, `search.emptyNamed`, `search.emptySaved`, `search.emptySavedHint`, `search.loadingCorpus`, `search.mushafPage`, `search.next`, `search.noResults`, `search.noResultsHint`, `search.pageOf`, `search.placeholder`, `search.previous`, `search.quranResults`, `search.recent`, `search.relatedRoot` (+13 more)
 - routes: `VIEWS.HADITH`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
 ### `js/views/settings.js`
@@ -2985,7 +2985,7 @@ job: (header names file only — no job line)
 - exports: `todayReadingSec` (function), `formatReadingMinutes` (function), `memorizationPanel` (function), `renderStatistics` (function)
 - emits: `gap-telemetry-clear`, `navigate`, `stats-heatmap-export`, `stats-heatmap-shift`, `toggle-setting`
 - handles: —
-- i18n: `garden.invite`, `nav.home`, `nav.statistics`, `nav.tasbih`, `quiz.start`, `review.allTime`, `review.daysActive`, `review.empty`, `review.hijriYear`, `review.kept`, `review.last90`, `review.since`, `review.streaks`, `review.subtitle`, `review.title`, `stats.activeDays`, `stats.avgPerDay`, `stats.currentStreak`, `stats.days`, `stats.detailsTitle` (+41 more)
+- i18n: `garden.invite`, `nav.home`, `nav.statistics`, `nav.tasbih`, `quiz.start`, `review.allTime`, `review.daysActive`, `review.empty`, `review.hijriYear`, `review.kept`, `review.last90`, `review.since`, `review.streaks`, `review.subtitle`, `review.title`, `stats.activeDays`, `stats.avgPerDay`, `stats.currentStreak`, `stats.days`, `stats.detailsTitle` (+40 more)
 - routes: `VIEWS.CERTIFICATE`, `VIEWS.GARDEN`, `VIEWS.HOME`, `VIEWS.MUSHAF`, `VIEWS.QUIZ`, `VIEWS.QURAN`
 
 ### `js/views/studyContext.js`
@@ -8702,7 +8702,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/checklist.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/utils.js`, `../js/services/checklist.js`)
 - `tests/city-presets.test.js` — the offline city directory: unique ids, sane coordinates, known regions, both languages named. A wrong coordinate is a wrong Fajr; this gate keeps the directory honest. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/locations.js`)
 - `tests/clock-format.test.js` — C31 (v5.17.211): the 12/24-hour clock setting ('device' '12h' '24h'), read at the prayer view, the Home ribbon, the Ramadan panels, the month timetable and (B74) the reminder (pins: `../js/core/config/sanitize.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/domain/prayerExport.js`, `../js/views/home.js`, `../js/views/prayer.js`, `../js/views/settings.js`)
-- `tests/collection-readable-count.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/services/focusQueue.js`, `../js/views/collection.js`, `../js/views/collections.js`, `../js/views/home.js`)
+- `tests/collection-readable-count.test.js` — (no header comment) (pins: `../js/core/i18n/plural.js`, `../js/core/state/initial.js`, `../js/services/focusQueue.js`, `../js/views/collection.js`, `../js/views/collections.js`, `../js/views/home.js`)
 - `tests/collection-session.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/focusQueue.js`)
 - `tests/collections.test.js` — item 7 (collections) gates: 1. COLLECTION_MOVE_ITEM swaps neighbors; edges, unknown ids and hostile dirs no-op; (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/collection.js`)
 - `tests/compare-c-5.2.78.test.js` — UP-06 second compare slot. Pure reducer/sanitizer/domain checks only (no DOM, no network). (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/translationCompare.js`)

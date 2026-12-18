@@ -16,6 +16,7 @@ import { MOODS, moodById } from '../domain/moods.js';
 import { notFoundStateHTML } from '../ui/emptyState.js';
 import { fieldTogglesFor } from '../domain/contentLens.js';
 import { moodEntries, selectedMoodIds } from '../services/moodSelection.js';
+import { itemCount } from '../core/i18n/plural.js';
 
 function moodPickerHTML(state, lang) {
   const index = state.library?.itemIndex;
@@ -28,7 +29,7 @@ function moodPickerHTML(state, lang) {
       <span class="mood-tile__icon">${icon(m.icon, { size: 18 })}</span>
       <span class="mood-tile__text">
         <span class="mood-tile__name">${escapeHTML(t(`mood.${m.id}`, lang))}</span>
-        ${count ? `<span class="mood-tile__count">${escapeHTML(t('collections.itemCount', lang, { n: count }))}</span>` : ''}
+        ${count ? `<span class="mood-tile__count">${escapeHTML(itemCount(count, lang))}</span>` : ''}
       </span>
     </a></li>`;
   });
@@ -70,7 +71,7 @@ export function renderMood(state) {
       <a class="back-link" href="${buildHash(VIEWS.LIBRARY)}" data-action="navigate" data-view="${VIEWS.LIBRARY}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('nav.azkar', lang)}</a>
       <h1 class="view__title">${icon(mood.icon, { size: 22 })} ${t(`mood.${mood.id}`, lang)}</h1>
       <p class="view__subtitle">${t('moods.subtitle', lang)}</p>
-      <p class="view__meta">${t('collections.itemCount', lang, { n: entries.length })}</p>
+      <p class="view__meta">${itemCount(entries.length, lang)}</p>
     </header>
 
     <div class="mood-selection" aria-label="${escapeHTML(t('moods.selection', lang))}">

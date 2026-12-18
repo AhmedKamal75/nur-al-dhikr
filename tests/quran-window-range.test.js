@@ -99,7 +99,12 @@ test('Arabic uses the Arabic sentence, with Western digits', () => {
     settings: { ...initialState().settings, language: 'ar' },
   });
   assert.ok(out.includes('الآيات 226\u2013255 من 286'), 'the Arabic sentence');
-  assert.ok(!/[\u0660-\u0669]/.test(out), 'no Eastern digits anywhere in the reader');
+  // (v5.17.301) The range is a reference and stays Western, but the counted
+  // controls beside it are Arabic-Indic now, so the assertion is about the
+  // sentence rather than the whole reader: a blanket no-Eastern-digits rule
+  // would forbid the release's own fix.
+  const sentence = out.slice(out.indexOf('الآيات'), out.indexOf('الآيات') + 40);
+  assert.ok(!/[\u0660-\u0669]/.test(sentence), 'the range sentence stays Western');
 });
 
 test('the range is the reader window, not the deep link', () => {

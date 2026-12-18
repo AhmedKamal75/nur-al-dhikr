@@ -258,7 +258,7 @@ describe('Data panel: stale nudge, auto line, gated buttons', () => {
         backupMeta: { lastBackupAt: Date.now() - 40 * DAY_MS, lastAutoBackupAt: null },
       })
     );
-    assert.ok(html.includes('last export 40 day(s) ago'), 'stale line names the gap');
+    assert.ok(html.includes('last export 40 days ago'), 'stale line names the gap');
     assert.ok(html.includes('data-action="export-backup"'), 'nudge carries its CTA');
   });
 
@@ -284,7 +284,7 @@ describe('Data panel: stale nudge, auto line, gated buttons', () => {
         backupMeta: { lastBackupAt: null, lastAutoBackupAt: Date.now() - 2 * DAY_MS },
       })
     );
-    assert.ok(some.includes('2 day(s) ago'), 'auto age renders');
+    assert.ok(some.includes('2 days ago'), 'auto age renders');
     assert.ok(some.includes('data-action="restore-auto-backup"'), 'restore offered');
     assert.ok(some.includes('no export yet'), 'auto snapshot never quiets the manual nudge');
   });

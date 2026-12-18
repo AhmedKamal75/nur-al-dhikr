@@ -385,7 +385,7 @@ describe('the banner copy, in both languages', () => {
     assert.match(en, /data-stale-action="discard"/);
     assert.match(en, /not saved here/i);
     const more = staleBannerHTML({ mode: 'recovery', lang: 'en', more: 2 });
-    assert.match(more, /2 more from another tab/);
+    assert.match(more, /2 more copies from another tab/);
     const ar = staleBannerHTML({ mode: 'recovery', lang: 'ar' });
     assert.match(ar, /استعادة/);
     assert.match(ar, /تجاهل/);

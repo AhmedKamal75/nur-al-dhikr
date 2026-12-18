@@ -38,6 +38,7 @@ import {
   ramadanKhatmPlan,
 } from '../domain/ramadanPlanner.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { dayCount } from '../core/i18n/plural.js';
 
 /**
  * Resolve the iftar/suhoor dua item id against the live library index —
@@ -399,8 +400,8 @@ export function renderRamadan(state) {
         </div>
       </div>
       <div class="ramadan-countdown-row ramadan-countdown-row--stacked">
-        ${countdownBlock(t('ramadan.untilRamadan', lang), t('ramadan.daysUnit', lang, { n: nr.daysUntil }), fmtDate(nr.startDate))}
-        ${countdownBlock(t('ramadan.untilEid', lang), t('ramadan.daysUnit', lang, { n: eid.daysUntil }), fmtDate(eid.startDate))}
+        ${countdownBlock(t('ramadan.untilRamadan', lang), dayCount(nr.daysUntil, lang), fmtDate(nr.startDate))}
+        ${countdownBlock(t('ramadan.untilEid', lang), dayCount(eid.daysUntil, lang), fmtDate(eid.startDate))}
       </div>
       ${lastKept > 0 ? `<p class="ramadan-hero__caption">${t('ramadan.lastKept', lang, { n: lastKept })}</p>` : ''}
     </section>

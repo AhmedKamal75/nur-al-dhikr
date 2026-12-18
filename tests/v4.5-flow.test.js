@@ -91,7 +91,7 @@ describe('I6: card body counts (tap-anywhere in normal mode)', () => {
       counter: { count: 0, target: 33, completedCycles: 4 },
     });
     const article = html.slice(0, html.indexOf('>') + 1);
-    assert.match(article, /title="Completed 4 times"/);
+    assert.match(article, /title="4 times"/);
   });
 });
 

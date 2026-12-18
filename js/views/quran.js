@@ -32,6 +32,8 @@ import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { intensityBucket } from '../domain/statistics.js';
 import { searchSurahs } from '../domain/search.js';
 import { keyToDate } from '../domain/review.js';
+import { previousAyahCount, moreAyahCount } from '../core/i18n/plural.js';
+import { ayahCount } from '../core/i18n/plural.js';
 
 /* ------------------------------------------------------------------ */
 /* (v4.2) Ayah windowing — the reader renders a sliding window, not the  */
@@ -283,7 +285,7 @@ function surahListHTML(state) {
         <span class="surah-tile__num">${s.number}</span>
         <span class="surah-tile__text">
           ${lang !== 'ar' ? `<span class="surah-tile__name-en">${highlightMatch(s.nameTransliteration, String(state.activeParams.q || '').split(/\s+/))}</span>` : ''}
-          <span class="surah-tile__meta-row"><span class="surah-tile__meta">${t('quran.ayahCount', lang, { n: s.ayahCount })} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>${lastOpened ? `<span class="surah-tile__last-opened">${t('quran.lastOpened', lang)}</span>` : ''}</span>
+          <span class="surah-tile__meta-row"><span class="surah-tile__meta">${lang === 'ar' ? ayahCount(s.ayahCount, lang) : t('quran.ayahCount', lang, { n: s.ayahCount })} \u2022 ${t(s.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</span>${lastOpened ? `<span class="surah-tile__last-opened">${t('quran.lastOpened', lang)}</span>` : ''}</span>
         </span>
         <span class="surah-tile__name-ar" dir="rtl" lang="ar">${highlightMatch(s.nameAr, String(state.activeParams.q || '').split(/\s+/))}</span>
       </a>
@@ -410,17 +412,19 @@ function surahReaderHTML(state, number) {
   const ayahCountText =
     windowed && win
       ? t('quran.windowRange', lang, { from: win.from, to: win.to, total: surah.ayahs.length })
-      : t('quran.ayahCount', lang, { n: surahMeta?.ayahCount ?? 0 });
+      : lang === 'ar'
+        ? ayahCount(surahMeta?.ayahCount ?? 0, lang)
+        : t('quran.ayahCount', lang, { n: surahMeta?.ayahCount ?? 0 });
 
   const prevHidden = win ? win.from - 1 : 0;
   const nextHidden = win ? surah.ayahs.length - win.to : 0;
   const loadUp =
     prevHidden > 0
-      ? `<button type="button" class="btn btn--secondary btn--sm quran-window-load" data-action="quran-window-expand" data-dir="up">${icon('chevronUp', { size: 14 })} ${t('quran.showPrevious', lang, { n: Math.min(prevHidden, READER_WINDOW_SIZE) })}</button>`
+      ? `<button type="button" class="btn btn--secondary btn--sm quran-window-load" data-action="quran-window-expand" data-dir="up">${icon('chevronUp', { size: 14 })} ${previousAyahCount(Math.min(prevHidden, READER_WINDOW_SIZE), lang, { grammaticalCase: 'gen' })}</button>`
       : '';
   const loadDown =
     nextHidden > 0
-      ? `<button type="button" class="btn btn--secondary btn--sm quran-window-load" data-action="quran-window-expand" data-dir="down">${t('quran.showNext', lang, { n: Math.min(nextHidden, READER_WINDOW_SIZE) })} ${icon('chevronDown', { size: 14 })}</button>`
+      ? `<button type="button" class="btn btn--secondary btn--sm quran-window-load" data-action="quran-window-expand" data-dir="down">${moreAyahCount(Math.min(nextHidden, READER_WINDOW_SIZE), lang, { grammaticalCase: 'gen' })} ${icon('chevronDown', { size: 14 })}</button>`
       : '';
 
   // The transliteration and the English name are often identical

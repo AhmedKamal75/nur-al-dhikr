@@ -467,7 +467,18 @@ function renderBookReader(state, lang) {
       <dl class="disclosure__list">
         ${bookAuthor ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.author', lang)}</dt><dd class="disclosure__def">${escapeHTML(pickLocale(bookAuthor, lang))}</dd></div>` : ''}
         ${bookBlurb ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.aboutBook', lang)}</dt><dd class="disclosure__def">${escapeHTML(pickLocale(bookBlurb, lang))}</dd></div>` : ''}
-        ${bookMeta ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.coverage', lang)}</dt><dd class="disclosure__def">${escapeHTML(t(bookMeta.count === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount', lang, { n: bookMeta.count, c: bookMeta.sectionCount }))}</dd></div>` : ''}
+        ${
+          bookMeta
+            ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.coverage', lang)}</dt><dd class="disclosure__def">${escapeHTML(
+                lang === 'ar'
+                  ? `${hadithCount(bookMeta.count, lang)} · ${chapterCount(bookMeta.sectionCount, lang)}`
+                  : t(bookMeta.count === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount', lang, {
+                      n: bookMeta.count,
+                      c: bookMeta.sectionCount,
+                    })
+              )}</dd></div>`
+            : ''
+        }
         <div class="disclosure__row"><dt class="disclosure__term">${t('hadith.sourceLabel', lang)}</dt><dd class="disclosure__def">${escapeHTML(t('hadith.sourceProvenance', lang))}</dd></div>
         ${bookMeta ? gradeGuideRowsHTML(bookMeta.standing === 'sahih', lang) : ''}
       </dl>

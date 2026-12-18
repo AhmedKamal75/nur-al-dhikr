@@ -9,6 +9,7 @@ import {
 import { renderCollection } from '../js/views/collection.js';
 import { renderCollections } from '../js/views/collections.js';
 import { renderHome } from '../js/views/home.js';
+import { itemCount } from '../js/core/i18n/plural.js';
 
 function fixture(lang = 'en') {
   const state = initialState();
@@ -66,22 +67,34 @@ for (const lang of ['en', 'ar']) {
           tiles = renderCollections(state),
           detail = renderCollection(state);
         assert.match(home, new RegExp(`chip--collection[^]*?chip__count">${n}</span>`));
-        assert.match(tiles, new RegExp(`collection-tile__count">${n} `));
-        assert.match(detail, new RegExp(`view__meta">${n} `));
+        // (v5.17.301) The count is a counted phrase now, so the expectation is
+        // the phrase: Arabic has no digits at all at 1 and 2 («عنصران»), which a
+        // numeral-shaped assertion would read as a regression.
+        const label = itemCount(n, lang).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        assert.match(tiles, new RegExp(`collection-tile__count">${label}<`));
+        assert.match(detail, new RegExp(`view__meta">${label}<`));
         assert.deepEqual(col.items, original);
       };
       pin(2);
       state.settings.contentPrefs = { [key]: { [id]: true } };
       pin(1);
       state.activeParams.q = 'Alpha';
-      assert.match(renderCollection(state), lang === 'en' ? /0 of 1 items/ : /0 من 1 عناصر/);
+      // (v5.17.301) the Arabic count is a counted phrase and there are no digits
+      // at 1 and 2, so the expectation is the phrase rather than a numeral.
+      assert.match(
+        renderCollection(state),
+        new RegExp(lang === 'en' ? '0 of 1 items' : `لا نتائج من 1|٠ عنصرًا من 1`)
+      );
       delete state.activeParams.q;
       state.settings.contentPrefs.hiddenItems = { a: true, b: true };
       pin(0);
       state.settings.contentPrefs = {};
       pin(2);
       state.activeParams.q = 'Alpha';
-      assert.match(renderCollection(state), lang === 'en' ? /1 of 2 items/ : /1 من 2 عناصر/);
+      assert.match(
+        renderCollection(state),
+        new RegExp(lang === 'en' ? '1 of 2 items' : `عنصر واحد من 2|عنصران من 2`)
+      );
       assert.equal(collectionReadableCount(state, col), 2);
       assert.deepEqual(col.items, original);
     });

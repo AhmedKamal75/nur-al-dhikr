@@ -14,6 +14,7 @@ import { toHijri } from '../domain/calendar.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
+import { surahCount } from '../core/i18n/plural.js';
 
 const HIJRI_MONTHS_EN = [
   'Muharram',
@@ -78,7 +79,7 @@ export function renderCertificate(state) {
     data.juzList.length === 30
       ? t('certificate.wholeQuran', lang)
       : data.juzList.map((j) => `${t('certificate.juz', lang)} ${j}`).join(' · ');
-  const surahLabel = t('certificate.surahCount', lang, { n: data.surahCount });
+  const surahLabel = surahCount(data.surahCount, lang);
 
   return `
   <section class="view view--certificate">

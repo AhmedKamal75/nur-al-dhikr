@@ -68,9 +68,9 @@ test('Zakat saved history is progressive and absent when empty', () => {
 
 test('Zakat secondary disclosure copy exists in both languages', () => {
   assert.equal(typeof en['zakat.fitrSummary'], 'string');
-  assert.equal(typeof en['zakat.savedSummary'], 'string');
+  assert.equal(typeof en['count.accountSaved.many'], 'string');
   assert.equal(typeof ar['zakat.fitrSummary'], 'string');
-  assert.equal(typeof ar['zakat.savedSummary'], 'string');
+  assert.equal(typeof ar['count.accountSaved.many'], 'string');
 });
 
 for (const [language, dict] of [

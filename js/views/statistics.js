@@ -28,6 +28,7 @@ import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
 import { juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
+import { pageCount } from '../core/i18n/plural.js';
 
 function findCategoryMeta(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -487,7 +488,7 @@ export function renderStatistics(state) {
       <div class="ranked-row">
         <span class="ranked-row__label" dir="rtl" lang="ar">${escapeHTML(s.nameAr)}</span>
         ${s.nameEn && lang !== 'ar' ? `<span class="ranked-row__sub">${escapeHTML(s.nameEn)}</span>` : ''}
-        <span class="ranked-row__value" dir="ltr">${t('stats.pagesRead', lang, { n: s.pages })}</span>
+        <span class="ranked-row__value" dir="ltr">${pageCount(s.pages, lang)}</span>
       </div>`
         )
         .join('')}</div>
