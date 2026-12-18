@@ -8,7 +8,7 @@ import { rt } from './rt.js';
 import { wirePlayer, startAudioPlay as wireAudioStart } from './audioEngine.js';
 import * as fullSurahPlayer from '../services/player.js';
 import { renderErrorScreen } from './drawer.js';
-import { bindClickDelegation, bindGlobalEvents } from './events.js';
+import { bindClickDelegation, bindGlobalEvents, bindInputDelegation } from './events.js';
 import { warmHadithDaily } from './hadithData.js';
 import { wireInstallPrompt } from './installPrompt.js';
 import { mountShell, paintChrome, render, setChromeInteractive } from './renderer.js';
@@ -139,6 +139,9 @@ export async function boot() {
     // download: the browser smoke clicked quick search inside that window and
     // the palette never opened.
     bindClickDelegation();
+    // (v5.17.308) and the input delegation, for the same reason: a field the
+    // reader can reach before boot finishes must hear what they type into it.
+    bindInputDelegation();
     paintChrome(store.getState());
 
     // (v4.2) register the SW and wire the pagehide safety net BEFORE the

@@ -502,6 +502,33 @@ function delegatedClick(e) {
 }
 
 let clickDelegationBound = false;
+let inputDelegationBound = false;
+
+/**
+ * (v5.17.308) The input delegation, bound before the first paint for the same
+ * reason the click delegation is.
+ *
+ * bindGlobalEvents() runs at the END of boot, after the library download. A
+ * field painted before that — the gift-list filter in an editor opened from the
+ * first screen — took keystrokes nobody heard: the input event fired, no handler
+ * was listening, and the list stayed unfiltered while the box showed the query.
+ * That is the v5.17.299 fast-tap bug one event type over. The spec that exposed
+ * it is tests/e2e/recovery-gift-lists.spec.js: it waits for the painted chrome,
+ * opens the editor, fills the filter, and read `data-query=""` for twenty
+ * seconds — a fill nobody heard. Do not move this call back below the paint for
+ * tidiness: the field is on screen before boot finishes, so the delegation has
+ * to be too.
+ *
+ * Idempotent, so bindGlobalEvents() calling it again is a no-op.
+ */
+export function bindInputDelegation() {
+  if (inputDelegationBound) return;
+  inputDelegationBound = true;
+  document.addEventListener('input', (e) => {
+    dispatchRegistry('input', inputRegistry, e);
+  });
+}
+
 export function bindClickDelegation() {
   if (clickDelegationBound) return;
   clickDelegationBound = true;
@@ -617,9 +644,7 @@ export function bindGlobalEvents() {
     }
   });
 
-  document.addEventListener('input', (e) => {
-    dispatchRegistry('input', inputRegistry, e);
-  });
+  bindInputDelegation();
 
   document.addEventListener('keydown', (e) => {
     // (CR-104) The Favorites sort is a native radio group. A browser activates
