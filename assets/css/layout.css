@@ -508,6 +508,27 @@ body.nav-drawer-open .nav-drawer {
   transition: transform var(--dur-slow) var(--ease-spring);
 }
 
+/* (v5.17.310) While the drawer is open, the page behind it takes no pointer
+   events. The drawer slides up over --dur-slow and `visibility` lingers for
+   the same duration on the way out, so there is a window in which the drawer
+   is on screen but a tap at a link's position lands on the page behind it —
+   and a tap that lands on the backdrop closes the drawer, which is how a
+   reader who taps a link as the sheet moves ends up with the sheet gone.
+   The evidence is a real red: the four-viewport leg timed out twice clicking
+   a drawer link that `#main`'s prayer ribbon intercepted (its `—:—`
+   placeholder is what repaints in that window, and it repaints on every cold
+   start before prayer times resolve, so the window exists on a device too).
+   Nothing behind an open modal takes input; this says so in the one place
+   that cannot be raced. */
+/* The drawer and its overlay are rendered INSIDE #bottomnav (see
+   renderNav in js/ui/shell.js), so #bottomnav itself must keep taking
+   pointer events or the drawer goes with it. */
+body.nav-drawer-open #main,
+body.nav-drawer-open #topbar,
+body.nav-drawer-open #playerbar {
+  pointer-events: none;
+}
+
 /* The hamburger next to the brand gets a slightly larger glyph so its
    optical weight matches the 30px brand mark (both sit on the same
    44px centerline — the alignment the hostile review flagged). */

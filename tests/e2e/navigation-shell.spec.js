@@ -44,6 +44,23 @@ async function settledWidth(page, selector) {
   });
 }
 
+/** Wait for the drawer's own open/close transition to finish.
+ *
+ * (v5.17.310) `toBeVisible()` is not the same question. The drawer animates
+ * over --dur-slow and keeps `visibility: visible` for the whole close too, so a
+ * click issued the instant it is "visible" can land while the sheet is still
+ * moving — at a position the sheet does not occupy yet. That is what reddened
+ * the four-viewport leg: the click was retried against a moving target and the
+ * page behind intercepted it. Wait for every running animation to settle, then
+ * click a box that is where it says it is. */
+async function settledDrawer(page) {
+  await page.locator('#nav-drawer').evaluate(async (el) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    await nextFrame();
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => null)));
+  });
+}
+
 test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
   await boot(page, 1440, 900);
 
@@ -178,6 +195,7 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
   await expect(drawer).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await settledDrawer(page);
 
   const drawerLink = drawer.locator('.nav__section-link').first();
   await expect(drawerLink).toBeVisible();
@@ -189,6 +207,7 @@ test('navigation shell: mobile drawer and active underline remain honest', async
 
   await trigger.click();
   await expect(drawer).toBeVisible();
+  await settledDrawer(page);
 
   const close = drawer.locator('[data-action="nav-drawer-close"]');
   await close.click();
@@ -197,6 +216,7 @@ test('navigation shell: mobile drawer and active underline remain honest', async
 
   await trigger.click();
   await expect(drawer).toBeVisible();
+  await settledDrawer(page);
   await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -221,4 +241,72 @@ test('navigation shell: mobile drawer and active underline remain honest', async
   expect(parseFloat(underline.right)).toBeGreaterThan(0);
   expect(underline.bottom).toBe('2px');
   expect(underline.height).toBe('2px');
+});
+
+/**
+ * (v5.17.310) The contract the drawer red was really about, asserted as a
+ * property instead of raced against a transition.
+ *
+ * A click-based regression test for a hit-testing bug is the same shape as the
+ * bug: it passes whenever the app happens to have got there first. This asks
+ * the document who owns the pixel at the link's centre and what the page
+ * behind is allowed to do, so it fails the moment the interception returns and
+ * it does not care how long the animation takes.
+ */
+test('navigation shell: an open drawer owns input and the page behind takes none', async ({
+  page,
+}) => {
+  await boot(page, 393, 852);
+  const trigger = page.locator('.topbar__menu');
+  const drawer = page.locator('#nav-drawer');
+
+  // #main and #topbar are the two regions a tap meant for the drawer can land
+  // on, so they are the two the contract is about. (#playerbar is empty on this
+  // page and computes pointer-events: none on its own, so it proves nothing.)
+  const readBehind = () =>
+    page.evaluate(() =>
+      ['#main', '#topbar'].map((sel) => ({
+        sel,
+        pointerEvents: getComputedStyle(document.querySelector(sel)).pointerEvents,
+      }))
+    );
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} is interactive while the drawer is closed`
+    ).not.toBe('none');
+  }
+
+  await trigger.click();
+  await expect(page.locator('body')).toHaveClass(/nav-drawer-open/);
+  await settledDrawer(page);
+
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} takes pointer events while the drawer is open, so it can intercept a tap meant for the drawer`
+    ).toBe('none');
+  }
+
+  // and the pixel at the drawer link's own centre belongs to the drawer
+  const owner = await page
+    .locator('#nav-drawer .nav__section-link')
+    .first()
+    .evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return { owned: !!hit && (hit === el || el.contains(hit)), tag: hit?.tagName ?? null };
+    });
+  expect(owner.owned, `the drawer link's centre is owned by <${owner.tag}>, not the drawer`).toBe(
+    true
+  );
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
+  for (const region of await readBehind()) {
+    expect(
+      region.pointerEvents,
+      `${region.sel} is interactive again once the drawer closes`
+    ).not.toBe('none');
+  }
 });
