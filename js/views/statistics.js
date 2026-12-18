@@ -4,7 +4,7 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
-import { dateKey, escapeHTML, categoryDisplayName } from '../core/utils.js';
+import { dateKey, escapeHTML, categoryDisplayName, toArabicDigits } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
 import { worshipReview, reviewIsEmpty, keyToDate } from '../domain/review.js';
@@ -29,6 +29,17 @@ import { planStatus } from '../domain/khatma.js';
 import { juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
 import { pageCount, digits, sampleCount } from '../core/i18n/plural.js';
+
+/** Average dhikr per day, for the card that shows one decimal.
+ *
+ *  digits() converts 0-9 and nothing else, so it would render «٣.5»: Arabic-Indic
+ *  digits around an ASCII dot. The Arabic decimal mark is ٫ (U+066B), and
+ *  toArabicDigits() is the helper that writes it. Same trap at any future
+ *  decimal site, which is why the two helpers are named apart. */
+function avgPerDayText(stats, lang) {
+  const v = averagePerDay(stats, 30);
+  return lang === 'ar' ? toArabicDigits(v) : String(v);
+}
 
 function findCategoryMeta(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -346,7 +357,7 @@ export function renderStatistics(state) {
       return `
     <div class="bar-chart__col">
       <span class="bar-chart__value ${d.count ? '' : 'bar-chart__value--zero'}">${escapeHTML(String(d.count || ''))}</span>
-      <div class="bar-chart__bar ${isBest ? 'bar-chart__bar--best' : ''}" style="--bar-h:${h}px" role="img" aria-label="${escapeHTML(fullDay)}: ${escapeHTML(String(d.count))}" title="${escapeHTML(String(d.count))}"></div>
+      <div class="bar-chart__bar ${isBest ? 'bar-chart__bar--best' : ''}" style="--bar-h:${h}px" role="img" aria-label="${escapeHTML(fullDay)}: ${digits(d.count, lang)}" title="${digits(d.count, lang)}"></div>
       <span class="bar-chart__label" aria-hidden="true">${dayLabel}</span>
     </div>`;
     })
@@ -366,7 +377,7 @@ export function renderStatistics(state) {
       const isToday = c.key === todayKey;
       return `<span class="heatmap__cell heatmap__cell--${bucket} ${
         isToday ? 'heatmap__cell--today' : ''
-      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${escapeHTML(String(c.count))}" title="${escapeHTML(c.key)}: ${escapeHTML(String(c.count))}">${c.date.getDate()}</span>`;
+      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${digits(c.count, lang)}" title="${escapeHTML(c.key)}: ${digits(c.count, lang)}">${c.date.getDate()}</span>`;
     })
     .join('');
 
@@ -385,7 +396,7 @@ export function renderStatistics(state) {
       <div class="ranked-row">
         <span class="ranked-row__icon ranked-row__icon--emerald">${icon('tasbih', { size: 16 })}</span>
         <span class="ranked-row__label">${t('nav.tasbih', lang)}</span>
-        <span class="ranked-row__value">${escapeHTML(String(count))}</span>
+        <span class="ranked-row__value">${digits(count, lang)}</span>
       </div>`;
       }
       const cat = findCategoryMeta(state, categoryId);
@@ -393,7 +404,7 @@ export function renderStatistics(state) {
     <div class="ranked-row">
       <span class="ranked-row__icon ranked-row__icon--${escapeHTML(cat?.color || 'slate')}">${icon(cat?.icon || 'book', { size: 16 })}</span>
       <span class="ranked-row__label">${escapeHTML(cat ? categoryDisplayName(cat, lang) : categoryId)}</span>
-      <span class="ranked-row__value">${escapeHTML(String(count))}</span>
+      <span class="ranked-row__value">${digits(count, lang)}</span>
     </div>`;
     })
     .join('');
@@ -424,7 +435,7 @@ export function renderStatistics(state) {
         <span class="stat-card__label">${t('stats.currentStreak', lang)} (${t('stats.days', lang)})</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card__value">${activeDays(stats)}</span>
+        <span class="stat-card__value">${digits(activeDays(stats), lang)}</span>
         <span class="stat-card__label">${t('stats.activeDays', lang)}</span>
       </div>
     </div>
@@ -459,7 +470,7 @@ export function renderStatistics(state) {
             <span class="stat-card__label">${t('stats.last30Days', lang)}</span>
           </div>
           <div class="stat-card">
-            <span class="stat-card__value">${averagePerDay(stats, 30)}</span>
+            <span class="stat-card__value">${avgPerDayText(stats, lang)}</span>
             <span class="stat-card__label">${t('stats.avgPerDay', lang)}</span>
           </div>
         </div>
@@ -511,7 +522,7 @@ export function renderStatistics(state) {
     <section class="panel">
       <div class="panel__header">
         <h2>${t('stats.week', lang)}</h2>
-        <span class="panel__header-side" dir="ltr">${t('stats.weekTotal', lang)}: ${weekTotal}</span>
+        <span class="panel__header-side" dir="ltr">${t('stats.weekTotal', lang)}: ${digits(weekTotal, lang)}</span>
       </div>
       <div class="bar-chart bar-chart--lg">${weekBars}</div>
     </section>
@@ -536,12 +547,12 @@ export function renderStatistics(state) {
         <div
           class="heatmap__grid"
           role="img"
-          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}"
+          aria-label="${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}"
         >
           ${heatCells}
         </div>
       </div>
-      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${focusTotal}</p>` : ''}
+      ${focusTotal ? `<p class="panel__subtext" dir="ltr">${escapeHTML(monthLabel)} — ${t('stats.monthTotalLabel', lang)}: ${digits(focusTotal, lang)}</p>` : ''}
     </section>
 
     ${
