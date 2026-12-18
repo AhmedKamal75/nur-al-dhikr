@@ -14,7 +14,7 @@ import { toHijri } from '../domain/calendar.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
-import { surahCount } from '../core/i18n/plural.js';
+import { digits, surahCount } from '../core/i18n/plural.js';
 
 const HIJRI_MONTHS_EN = [
   'Muharram',
@@ -98,7 +98,7 @@ export function renderCertificate(state) {
           ${juzLabel ? `<span class="cert__chip">${escapeHTML(juzLabel)}</span>` : ''}
           ${data.surahCount > 0 ? `<span class="cert__chip">${escapeHTML(surahLabel)}</span>` : ''}
         </p>
-        <p>${t('certificate.line2', lang, { n: data.pagesRead })}</p>
+        <p>${t('certificate.line2', lang, { n: digits(data.pagesRead, lang) })}</p>
       </div>
       <footer class="cert__foot">
         <span>${escapeHTML(hijriTodayLabel(lang, toHijri))}</span>
