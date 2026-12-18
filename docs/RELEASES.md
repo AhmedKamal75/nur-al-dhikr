@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.307 - Counts agree with their number
+
+Date: 2026-12-18
+
+- English now reads "1 page" rather than "1 pages", and Arabic no longer repeats the noun after a count.
+  Arabic: في الواجهة الإنجليزية صار العدد واحد يُقرأ "1 page" لا "1 pages"، ولم يعد الاسم يتكرر بعد العدد في العربية.
+
 ## v5.17.306 - The two Forty Hadith books read in Arabic
 
 Date: 2026-12-18

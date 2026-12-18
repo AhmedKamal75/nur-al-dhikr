@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.307",
+      "title": "Counts agree with their number",
+      "date": "2026-12-18",
+      "en": "English now reads \"1 page\" rather than \"1 pages\", and Arabic no longer repeats the noun after a count.",
+      "ar": "في الواجهة الإنجليزية صار العدد واحد يُقرأ \"1 page\" لا \"1 pages\"، ولم يعد الاسم يتكرر بعد العدد في العربية."
+    },
+    {
       "version": "5.17.306",
       "title": "The two Forty Hadith books read in Arabic",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "The Khatma progress line now writes its numbers in Arabic digits.",
       "ar": "صارت أعداد سطر تقدم الختمة تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩."
-    },
-    {
-      "version": "5.17.301",
-      "title": "Counts in Arabic now read correctly",
-      "date": "2026-12-18",
-      "en": "In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.",
-      "ar": "في الواجهة العربية أصبحت الأعداد تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩، وتأتي الكلمة بعدها مطابقة للعدد الذي تعده."
     }
   ]
 }
