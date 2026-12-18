@@ -462,7 +462,7 @@ function buildRangeSaveRow(state, lang) {
   if (!lists.length) return '';
   return `
         <label class="field">${t('playlist.saveRange', lang)}<select class="select" name="playlist">
-          ${lists.map((p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (${p.items.length})</option>`).join('')}
+          ${lists.map((p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (${digits(p.items.length, lang)})</option>`).join('')}
         </select></label>
         <div class="editor-form__actions">
           <button type="button" class="btn btn--secondary btn--sm" data-action="playlist-save-range">${t('playlist.saveRangeBtn', lang)}</button>

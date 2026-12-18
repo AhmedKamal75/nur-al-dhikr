@@ -462,7 +462,7 @@ function renderQueuePanel(state, lang) {
     <div class="queue-row">
       <div class="queue-row__head">
         <span class="queue-row__name">${escapeHTML(p.name)}</span>
-        <span class="chip__count">${p.items.length}</span>
+        <span class="chip__count">${digits(p.items.length, lang)}</span>
         <button type="button" class="btn ${playingId === p.id ? 'btn--primary' : 'btn--secondary'} btn--sm" data-action="playlist-play" data-id="${escapeHTML(p.id)}">
           ${icon(playingId === p.id ? 'stop' : 'play', { size: 14 })} ${t(playingId === p.id ? 'audio.reciteStop' : 'playlist.playQueue', lang)}
         </button>
