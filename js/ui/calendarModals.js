@@ -12,6 +12,7 @@
 import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
+import { digits } from '../core/i18n/plural.js';
 // Layer rule (ui imports core + ui only): recurrence ids are mirrored from
 // services/calendarNotes.js RECURRENCE_TYPES (app layer resolves notes via
 // notesForDate and passes them in — see buildDayDetail). Keep in sync.
@@ -113,7 +114,7 @@ function recurrenceSummary(note, lang) {
       ? `${t('calendar.recurDaily', lang)} \u2192 ${note.endDate}`
       : t('calendar.recurDaily', lang);
   if (note.recurrence === 'interval')
-    return t('calendar.recurIntervalSummary', lang, { n: note.intervalDays || 1 });
+    return t('calendar.recurIntervalSummary', lang, { n: digits(note.intervalDays || 1, lang) });
   if (note.recurrence === 'range') return `${note.startDate} \u2192 ${note.endDate}`;
   if (BOUNDED_RECURRENCE.includes(note.recurrence)) {
     const label = t(RECURRENCE_LABEL_KEY[note.recurrence], lang);

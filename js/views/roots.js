@@ -40,6 +40,7 @@ import {
   splitAyahWord,
 } from '../domain/roots.js';
 import { buildSimilarPairs, confusablePairsFor } from '../domain/mutashabihat.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Index-mode stats line: how many roots and how many occurrences total. */
 function totals(index) {
@@ -86,8 +87,12 @@ export function drillHTML(state, lang) {
   const total = d.cards.length;
   const progress =
     d.index >= total
-      ? t('grammar.done', lang, { r: d.right, n: total })
-      : t('grammar.progress', lang, { i: Math.min(d.index + 1, total), n: total, r: d.right });
+      ? t('grammar.done', lang, { r: digits(d.right, lang), n: digits(total, lang) })
+      : t('grammar.progress', lang, {
+          i: digits(Math.min(d.index + 1, total), lang),
+          n: digits(total, lang),
+          r: digits(d.right, lang),
+        });
   let body = '';
   if (!card) {
     body = `
@@ -155,14 +160,14 @@ function renderRootsIndex(state, lang) {
       (r) => `
     <a class="root-tile" href="${buildHash(VIEWS.ROOTS, { id: r.root })}" data-action="navigate" data-view="${VIEWS.ROOTS}" data-id="${escapeHTML(r.root)}">
       <span class="root-tile__name" dir="rtl" lang="ar">${highlightMatch(r.root, String(q).split(/\s+/))}</span>
-      <span class="root-tile__meta">${t('roots.statOccurrences', lang, { n: r.count })}</span>
+      <span class="root-tile__meta">${t('roots.statOccurrences', lang, { n: digits(r.count, lang) })}</span>
     </a>`
     )
     .join('');
 
   const totalLine = filtering
-    ? t('roots.showing', lang, { n: results.length, total: all.length })
-    : t('roots.indexStats', lang, { n: roots, m: occurrences });
+    ? t('roots.showing', lang, { n: digits(results.length, lang), total: digits(all.length, lang) })
+    : t('roots.indexStats', lang, { n: digits(roots, lang), m: digits(occurrences, lang) });
 
   const pager =
     pages <= 1
@@ -244,13 +249,13 @@ function formGroupHTML(g, lang, ctx) {
     <div class="root-form" data-form-idx="${ctx.groupIdx}">
       <div class="root-form__head">
         <span class="root-form__text" dir="rtl" lang="ar">${escapeHTML(g.form)}</span>
-        <span class="chip chip--basis">${t('roots.timesN', lang, { n: g.count })}</span>
+        <span class="chip chip--basis">${t('roots.timesN', lang, { n: digits(g.count, lang) })}</span>
       </div>
       ${previews.length ? `<div class="root-previews">${previews.join('')}</div>` : ''}
       <div class="root-form__refs">${shown.map(refChip).join('')}<span class="root-form__more" ${extra.length ? 'hidden' : ''}>${extra.map(refChip).join('')}</span></div>
       ${
         extra.length
-          ? `<button type="button" class="btn btn--ghost btn--sm roots-expand" data-action="roots-expand" data-form-idx="${ctx.groupIdx}" aria-expanded="false" data-label-more="${escapeHTML(t('roots.showAll', lang, { n: extra.length }))}" data-label-less="${escapeHTML(t('roots.showLess', lang))}"><span class="roots-expand__label">${escapeHTML(t('roots.showAll', lang, { n: extra.length }))}</span></button>`
+          ? `<button type="button" class="btn btn--ghost btn--sm roots-expand" data-action="roots-expand" data-form-idx="${ctx.groupIdx}" aria-expanded="false" data-label-more="${escapeHTML(t('roots.showAll', lang, { n: digits(extra.length, lang) }))}" data-label-less="${escapeHTML(t('roots.showLess', lang))}"><span class="roots-expand__label">${escapeHTML(t('roots.showAll', lang, { n: digits(extra.length, lang) }))}</span></button>`
           : ''
       }
     </div>`;
@@ -325,9 +330,9 @@ function renderRootDetail(state, lang, root) {
       : `<p class="empty-hint">${t('roots.confusablesNeedCorpus', lang)} <a class="link-btn" href="${buildHash(VIEWS.SEARCH)}" data-action="navigate" data-view="${VIEWS.SEARCH}">${t('nav.search', lang)}</a></p>`;
 
   const statChips = [
-    t('roots.statOccurrences', lang, { n: stats.count }),
-    t('roots.statForms', lang, { n: stats.forms }),
-    t('roots.statSurahs', lang, { n: stats.surahs }),
+    t('roots.statOccurrences', lang, { n: digits(stats.count, lang) }),
+    t('roots.statForms', lang, { n: digits(stats.forms, lang) }),
+    t('roots.statSurahs', lang, { n: digits(stats.surahs, lang) }),
   ]
     .map((s) => `<span class="chip chip--basis">${escapeHTML(s)}</span>`)
     .join('');
@@ -348,7 +353,7 @@ function renderRootDetail(state, lang, root) {
       <div class="root-detail__stats">${statChips}</div>
       ${
         partial
-          ? `<p class="roots-partial-hint">${t('roots.sampleHint', lang, { n: occ.length, m: stats.count })}${
+          ? `<p class="roots-partial-hint">${t('roots.sampleHint', lang, { n: digits(occ.length, lang), m: digits(stats.count, lang) })}${
               state.loadErrors?.['quran-roots-full']
                 ? ` <button type="button" class="link-btn link-btn--sm" data-action="retry-load" data-key="quran-roots-full">${escapeHTML(t('common.retry', lang))}</button>`
                 : ''
@@ -358,7 +363,7 @@ function renderRootDetail(state, lang, root) {
     </div>
     <div class="chip-row" role="group" aria-label="${escapeHTML(root)}">
       ${tabBtn('forms', t('roots.tabForms', lang), tab !== 'confusables')}
-      ${tabBtn('confusables', t('roots.tabConfusables', lang, { n: confusables.length }), tab === 'confusables')}
+      ${tabBtn('confusables', t('roots.tabConfusables', lang, { n: digits(confusables.length, lang) }), tab === 'confusables')}
     </div>
     ${
       tab === 'confusables'

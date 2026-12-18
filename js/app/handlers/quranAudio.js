@@ -20,6 +20,7 @@ import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
+import { minuteCount, verseCount, digits } from '../../core/i18n/plural.js';
 
 /**
  * (v5.10.5) Start a verse-by-verse session for a surah, ensuring metadata
@@ -103,7 +104,7 @@ export function echoPauseOptions(savedMs, lang) {
     : surahPlayback.ECHO_PAUSE_DEFAULT_MS;
   return surahPlayback.ECHO_PAUSE_CHOICES.map(
     (ms) =>
-      `<option value="${ms}"${ms === cur ? ' selected' : ''}>${escapeHTML(t('audio.echoPauseOpt', lang, { n: ms / 1000 }))}</option>`
+      `<option value="${ms}"${ms === cur ? ' selected' : ''}>${escapeHTML(t('audio.echoPauseOpt', lang, { n: digits(ms / 1000, lang) }))}</option>`
   ).join('');
 }
 
@@ -195,7 +196,7 @@ export const clickHandlers = {
       `
       <form class="editor-form" data-form="quran-range" data-surah="${surah}">
         <h2 id="modal-title-range">${t('audio.rangeTitle', lang)}</h2>
-        <p class="editor-form__note">${escapeHTML(name)}· ${t('quran.ayahCount', lang, { n: count })}</p>
+        <p class="editor-form__note">${escapeHTML(name)}· ${verseCount(count, lang)}</p>
         <label class="field">${t('audio.rangeFrom', lang)}<select class="select" name="from">${options(1, count)}</select></label>
         <label class="field">${t('audio.rangeToSurah', lang)}<select class="select" name="surahTo">${surahOptions}</select></label>
         <label class="field">${t('audio.rangeTo', lang)}<select class="select" name="to">${options(count, 286)}</select></label>
@@ -441,7 +442,11 @@ export const clickHandlers = {
     }
     surahPlayback.armSleepTimer(next);
     store.dispatch(actions.setSurahPlayback(surahPlayback.snapshot()));
-    showToast(t('audio.sleepArmed', store.getState().settings.language, { n: next }));
+    showToast(
+      t('audio.sleepArmed', store.getState().settings.language, {
+        n: minuteCount(next, store.getState().settings.language),
+      })
+    );
   },
 
   // v3.17 hifz memorize mode — session + cloze reveal actions. Session
@@ -540,7 +545,7 @@ export function buildReciterPick(state) {
         ${
           hits.length
             ? `<div class="reciter-list" data-voice="moshaf">${moshafRows}</div>
-        <p class="empty-hint">${t('audio.moshafShown', lang, { x: shown.length, n: hits.length })}</p>`
+        <p class="empty-hint">${t('audio.moshafShown', lang, { x: digits(shown.length, lang), n: digits(hits.length, lang) })}</p>`
             : `<p class="empty-hint">${t('search.noResults', lang)}</p>`
         }
         <a class="link-btn" href="#/audio" data-action="navigate" data-view="audio">${t('audio.browseAllMoshafs', lang)}</a>

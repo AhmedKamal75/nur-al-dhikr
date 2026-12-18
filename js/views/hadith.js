@@ -12,6 +12,14 @@
  */
 
 import { t, isRTL } from '../core/i18n.js';
+import {
+  hadithCount,
+  hadithUnitCount,
+  chapterCount,
+  digits,
+  itemCount,
+  hiddenBannerCount,
+} from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
@@ -299,7 +307,7 @@ function renderBookGrid(state, lang) {
     manage && recoverableBooks.length
       ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenBanners', lang, { n: recoverableBooks.length })}</span>
+      <span class="unhide-bar__count">${hiddenBannerCount(recoverableBooks.length, lang)}</span>
       <div class="unhide-bar__chips">
         ${recoverableBooks
           .map(
@@ -319,7 +327,7 @@ function renderBookGrid(state, lang) {
       <h1 class="view__title">${t('hadith.title', lang)}</h1>
       ${viewMenuButton('hadith-grid', lang, { labelKey: 'viewMenu.hadith' })}
     </div>
-    <p class="view__subtitle">${t('hadith.subtitle', lang, { n: total })}</p>
+    <p class="view__subtitle">${t('hadith.subtitle', lang, { n: hadithCount(total, lang) })}</p>
 
     ${manageBar}
     ${unhideBar}
@@ -353,13 +361,9 @@ function renderBookGrid(state, lang) {
           ${book.standing === 'sahih' ? `<span class="chip chip--grade chip--grade-sahih">${t('hadith.standingSahih', lang)}</span>` : ''}
           <span class="hadith-tile__author">${escapeHTML(pickLocale(book.author, lang))}</span>
           <span class="hadith-tile__blurb">${escapeHTML(pickLocale(book.blurb, lang))}</span>
-          <span class="hadith-tile__count">${t(
-            book.sectionCount === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount',
-            lang,
-            {
-              n: book.count,
-              c: book.sectionCount,
-            }
+          <span class="hadith-tile__count">${hadithCount(book.count, lang)} · ${chapterCount(
+            book.sectionCount,
+            lang
           )}${loaded ? ` · ${t('hadith.loaded', lang)}` : ''}${bookSizeText(book, state, lang) ? ` · ${bookSizeText(book, state, lang)}` : ''}</span>
         </a>
         ${bookDownloadHTML(state, lang, book)}
@@ -469,7 +473,13 @@ function renderBookReader(state, lang) {
       <dl class="disclosure__list">
         ${bookAuthor ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.author', lang)}</dt><dd class="disclosure__def">${escapeHTML(pickLocale(bookAuthor, lang))}</dd></div>` : ''}
         ${bookBlurb ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.aboutBook', lang)}</dt><dd class="disclosure__def">${escapeHTML(pickLocale(bookBlurb, lang))}</dd></div>` : ''}
-        ${bookMeta ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.coverage', lang)}</dt><dd class="disclosure__def">${escapeHTML(t(bookMeta.count === 1 ? 'hadith.bookCountOne' : 'hadith.bookCount', lang, { n: bookMeta.count, c: bookMeta.sectionCount }))}</dd></div>` : ''}
+        ${
+          bookMeta
+            ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.coverage', lang)}</dt><dd class="disclosure__def">${escapeHTML(
+                `${hadithUnitCount(bookMeta.count, lang)} · ${chapterCount(bookMeta.sectionCount, lang)}`
+              )}</dd></div>`
+            : ''
+        }
         <div class="disclosure__row"><dt class="disclosure__term">${t('hadith.sourceLabel', lang)}</dt><dd class="disclosure__def">${escapeHTML(t('hadith.sourceProvenance', lang))}</dd></div>
         ${bookMeta ? gradeGuideRowsHTML(bookMeta.standing === 'sahih', lang) : ''}
       </dl>
@@ -581,9 +591,9 @@ function renderBookReader(state, lang) {
     manage && hiddenInBook.length
       ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: hiddenInBook.length })}</span>
+      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: itemCount(hiddenInBook.length, lang) })}</span>
       <label class="field">${t('list.filterHidden', lang)}<input id="hadith-recovery-filter" type="search" class="input" data-bind="hadith-recovery-filter" value="${escapeHTML(recoveryQuery)}" aria-label="${t('list.filterHidden', lang)}" /></label>
-      <span class="unhide-bar__count" data-recovery-count>${t('list.shown', lang, { n: recoveryShown, total: recoveryRows.length })}</span>
+      <span class="unhide-bar__count" data-recovery-count>${t('list.shown', lang, { n: digits(recoveryShown, lang), total: digits(recoveryRows.length, lang) })}</span>
       <div class="unhide-bar__chips">
         ${recoveryRows
           .slice(0, recoveryLimit)

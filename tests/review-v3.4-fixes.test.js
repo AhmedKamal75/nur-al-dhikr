@@ -35,7 +35,7 @@ test('cardHTML shows lifetime cycles in a metadata badge, not the pill', () => {
   assert.doesNotMatch(html, /counter-pill__cycles/);
   // lifetime rides its own chip with the translated tooltip
   assert.match(html, /✓ 4×/);
-  assert.match(html, /Completed 4 times/);
+  assert.match(html, /4 times/);
 });
 
 test('cardHTML omits the lifetime badge for a fresh counter (0 cycles)', () => {

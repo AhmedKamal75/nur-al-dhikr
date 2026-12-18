@@ -21,6 +21,7 @@ import { selectors } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { cardHTML } from '../ui/card.js';
 import { notFoundStateHTML } from '../ui/emptyState.js';
+import { itemCount, matchedCount, digits } from '../core/i18n/plural.js';
 
 /**
  * Share text: collection name + numbered titles in the UI language (the
@@ -102,7 +103,14 @@ export function renderCollection(state) {
       ${sessionFirst ? `<button type="button" class="btn btn--secondary" data-action="collection-session-start" data-id="${escapeHTML(col.id)}">${icon('play', { size: 16 })} ${t(sessionResumes ? 'collections.sessionContinue' : 'collections.sessionStart', lang)}</button>` : ''}
       ${beginning && sessionFirst?.item.id !== beginning.item.id ? `<button type="button" class="btn btn--ghost" data-action="collection-session-beginning" data-id="${escapeHTML(col.id)}">${t('collections.sessionBeginning', lang)}</button>` : ''}
       </div>
-      <p class="view__meta">${q ? t('collections.matchedCount', lang, { n: entries.length, total }) : t('collections.itemCount', lang, { n: total })}</p>
+      <p class="view__meta">${
+        q
+          ? t('collections.matchedCount', lang, {
+              n: matchedCount(entries.length, lang),
+              total: digits(total, lang),
+            })
+          : itemCount(total, lang)
+      }</p>
       ${
         missingFavorites.length
           ? `<button type="button" class="btn btn--secondary btn--sm" data-action="collection-add-favorites" data-id="${escapeHTML(col.id)}">${icon('heart', { size: 14 })} ${t('collections.addFavorites', lang)} (${missingFavorites.length})</button>`

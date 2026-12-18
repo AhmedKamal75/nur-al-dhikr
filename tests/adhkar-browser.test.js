@@ -101,7 +101,7 @@ describe('Phase 3: named tiles with live counts + one action per tile', () => {
     // Live count, not a hard-coded number: the morning section's real size.
     const morning = adhkarDoc.categories.find((c) => c.id === 'morning');
     assert.ok(
-      html.includes(en['collections.itemCount'].replace('{n}', String(morning.items.length))),
+      html.includes(en['count.item.many'].replace('{n}', String(morning.items.length))),
       'morning tile carries its live item count'
     );
   });

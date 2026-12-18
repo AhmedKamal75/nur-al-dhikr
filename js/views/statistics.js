@@ -28,6 +28,7 @@ import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
 import { juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
+import { pageCount, digits, sampleCount } from '../core/i18n/plural.js';
 
 function findCategoryMeta(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -117,7 +118,7 @@ export function memorizationPanel(state, lang) {
         ${strips
           .map((j) => {
             const cls = j.done ? 'juz-chip--done' : j.read > 0 ? 'juz-chip--started' : '';
-            return `<span class="juz-chip ${cls}" title="${escapeHTML(t('stats.juzCell', lang, { n: j.juz, r: j.read, t: j.total }))}">${j.juz}</span>`;
+            return `<span class="juz-chip ${cls}" title="${escapeHTML(t('stats.juzCell', lang, { n: digits(j.juz, lang), r: digits(j.read, lang), t: digits(j.total, lang) }))}">${j.juz}</span>`;
           })
           .join('')}
       </div>`
@@ -226,11 +227,11 @@ function reviewPanelHTML(state) {
       <p class="panel__subtext">${t('review.subtitle', lang)}</p>
       ${
         since
-          ? `<p class="panel__subtext">${t('review.since', lang, { date: since })} · ${t('review.daysActive', lang, { n: review.windows.all.days })}</p>`
+          ? `<p class="panel__subtext">${t('review.since', lang, { date: since })} · ${t('review.daysActive', lang, { n: digits(review.windows.all.days, lang) })}</p>`
           : ''
       }
       ${reviewWindowBlock(lang, t('review.last90', lang), review.windows.d90, review.fasts.d90, review.sadaqah.d90)}
-      ${reviewWindowBlock(lang, t('review.hijriYear', lang, { n: review.hijriYear }), review.windows.hijriYear, review.fasts.hijriYear, review.sadaqah.hijriYear)}
+      ${reviewWindowBlock(lang, t('review.hijriYear', lang, { n: digits(review.hijriYear, lang) }), review.windows.hijriYear, review.fasts.hijriYear, review.sadaqah.hijriYear)}
       ${reviewWindowBlock(lang, t('review.allTime', lang), review.windows.all, review.fasts.all, review.sadaqah.all)}
       <h3 class="review-window__title">${t('review.streaks', lang)}</h3>
       ${streakCards}
@@ -253,7 +254,7 @@ function gapPanelHTML(state, lang) {
       : `
       <div class="ranked-list">
         <div class="ranked-row">
-          <span class="ranked-row__label">${t('stats.gapSamples', lang, { n: s.count })}</span>
+          <span class="ranked-row__label">${t('stats.gapSamples', lang, { n: sampleCount(s.count, lang) })}</span>
           <span class="ranked-row__value" dir="ltr">p95 ${ms(s.gap.p95)}</span>
         </div>
         <div class="ranked-row">
@@ -462,7 +463,7 @@ export function renderStatistics(state) {
       <div class="stat-goal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${goal.pct}" aria-label="${t('stats.goalTitle', lang)}">
         <span class="stat-goal__bar-fill" style="--fill:${goal.pct}%"></span>
       </div>
-      <p class="panel__subtext">${goal.met ? t('stats.goalMet', lang) : t('stats.goalLeft', lang, { n: goal.remaining })}</p>
+      <p class="panel__subtext">${goal.met ? t('stats.goalMet', lang) : t('stats.goalLeft', lang, { n: digits(goal.remaining, lang) })}</p>
     </section>
 
     <section class="panel">
@@ -471,7 +472,10 @@ export function renderStatistics(state) {
         coach.nextMilestone
           ? coach.toGo === 1
             ? t('stats.streakEve', lang, { m: coach.nextMilestone })
-            : t('stats.streakToGo', lang, { n: coach.toGo, m: coach.nextMilestone })
+            : t('stats.streakToGo', lang, {
+                n: digits(coach.toGo, lang),
+                m: digits(coach.nextMilestone, lang),
+              })
           : t('stats.streakTop', lang)
       }</p>
     </section>
@@ -487,7 +491,7 @@ export function renderStatistics(state) {
       <div class="ranked-row">
         <span class="ranked-row__label" dir="rtl" lang="ar">${escapeHTML(s.nameAr)}</span>
         ${s.nameEn && lang !== 'ar' ? `<span class="ranked-row__sub">${escapeHTML(s.nameEn)}</span>` : ''}
-        <span class="ranked-row__value" dir="ltr">${t('stats.pagesRead', lang, { n: s.pages })}</span>
+        <span class="ranked-row__value" dir="ltr">${pageCount(s.pages, lang)}</span>
       </div>`
         )
         .join('')}</div>

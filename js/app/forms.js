@@ -25,6 +25,7 @@ import {
   addCategoryToLibrary,
   findCategoryById,
 } from '../services/contentPrefs.js';
+import { hadithCount } from '../core/i18n/plural.js';
 
 export function reminderFormHTML(lang) {
   return `
@@ -118,7 +119,12 @@ export const formHandlers = {
       doc?.hadiths?.length ??
       store.getState().hadith.index?.books?.find((b) => b.id === bookId)?.count;
     if (count && raw > count) {
-      showToast(t('hadith.jumpOutOfRange', lang, { n: count }));
+      showToast(
+        t('hadith.jumpOutOfRange', lang, {
+          n: hadithCount(count, lang, { grammaticalCase: 'acc' }),
+          max: count,
+        })
+      );
       return;
     }
     input.value = '';

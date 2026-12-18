@@ -32,6 +32,7 @@ import {
 } from '../services/audioCatalog.js';
 import { isSurahMissing } from '../services/moshafAvailability.js';
 import { batchEligibility, downloadActionKey } from '../domain/audioBatch.js';
+import { digits, fileCount } from '../core/i18n/plural.js';
 import { formatBytes } from '../services/audioStore.js';
 import { skeletonReciterRows } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
@@ -58,7 +59,7 @@ export function resumeBannerHTML(state, selected, lang) {
   if (!Number.isFinite(Number(resume.left)) || Number(resume.left) <= 0) return '';
   return `
       <div class="dl-resume" role="status">
-        <p class="dl-resume__text">${escapeHTML(t('audio.batchResume', lang, { n: resume.left }))}</p>
+        <p class="dl-resume__text">${escapeHTML(t('audio.batchResume', lang, { n: digits(resume.left, lang) }))}</p>
         <div class="dl-resume__actions">
           <button type="button" class="btn btn--primary btn--sm" data-action="audio-download-all" data-moshaf="${escapeHTML(selected.id)}">
             ${icon('download', { size: 14 })} ${escapeHTML(t('audio.batchResumeGo', lang))}
@@ -217,7 +218,10 @@ export function renderAudio(state) {
     const batchKey = downloadActionKey(batchCount);
     const batchLabel = batchKey
       ? t(batchKey, lang, {
-          n: lang === 'ar' ? toEasternArabicNumerals(batchCount) : batchCount,
+          n:
+            batchKey === 'audio.downloadMany'
+              ? digits(batchCount, lang)
+              : fileCount(batchCount, lang, { grammaticalCase: 'gen' }),
         })
       : '';
     const batchStatus = batchCount
@@ -391,7 +395,7 @@ function buildPlaybackDefaults(state, lang) {
   const sleepMinutes = sleeping ? Number(state.player?.sleepMinutes) : null;
   const sleepLabel =
     sleeping && SLEEP_TIMER_CHOICES.includes(sleepMinutes)
-      ? t('units.m', lang, { n: sleepMinutes })
+      ? t('units.m', lang, { n: digits(sleepMinutes, lang) })
       : '';
   const sleepControlLabel =
     sleeping && sleepLabel

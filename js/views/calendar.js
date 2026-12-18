@@ -24,6 +24,7 @@ import {
   recentVoluntaryFasts,
 } from '../domain/fasting.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { fastingDayCount, fastingYearCount, digits } from '../core/i18n/plural.js';
 
 /**
  * v3.18 voluntary (sunnah) fasting panel: category toggles + opt-in
@@ -93,8 +94,8 @@ function fastingPanelHTML(state, lang, today) {
 
   const todaySummary = todayFasted ? t('fasting.fasted', lang) : t('fasting.markFasted', lang);
   const countSummary = counts.thisHijriYear
-    ? t('fasting.countYear', lang, { n: counts.thisHijriYear })
-    : t('fasting.count', lang, { n: counts.total });
+    ? fastingYearCount(counts.thisHijriYear, lang)
+    : fastingDayCount(counts.total, lang);
 
   return `
     <details class="calendar-secondary-disclosure" id="calendar-fasting">
@@ -106,7 +107,7 @@ function fastingPanelHTML(state, lang, today) {
         <section class="panel panel--fasting">
           <div class="panel__header"><h2>${icon('sun', { size: 16 })} ${t('fasting.title', lang)}</h2></div>
           <p class="panel__subtext">
-            ${t('fasting.count', lang, { n: counts.total })}${counts.thisHijriYear ? ` · ${t('fasting.countYear', lang, { n: counts.thisHijriYear })}` : ''}
+            ${fastingDayCount(counts.total, lang)}${counts.thisHijriYear ? ` · ${fastingYearCount(counts.thisHijriYear, lang)}` : ''}
           </p>
           ${catRows}
           <div class="fast-row fast-row--time">
@@ -296,7 +297,7 @@ export function renderCalendar(state) {
         ? `
     <section class="panel">
       <div class="panel__header"><h2>${t('calendar.events', lang)}</h2></div>
-      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: events.length, total: allEvents.length })} · ${today.getFullYear()}</p>
+      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: digits(events.length, lang), total: digits(allEvents.length, lang) })} · ${today.getFullYear()}</p>
       <div class="event-list">
         ${events
           .map(

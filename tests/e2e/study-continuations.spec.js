@@ -74,7 +74,10 @@ for (const lang of ['en', 'ar'])
       buildHadithIndex({ test: s.hadith.docs.test });
       openModal(buildStudyHadithSection(s, 1, 1, text, s.settings.language));
     });
-    await expect(page.locator('[data-study-hadith-count]')).toContainText('17');
+    // (v5.17.301) the shown-of total is a quantity, so Arabic is Arabic-Indic
+    await expect(page.locator('[data-study-hadith-count]')).toContainText(
+      lang === 'en' ? '17' : '١٧'
+    );
     await page.locator('[data-study-hadith-all]').scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath(`study-${lang}.png`),

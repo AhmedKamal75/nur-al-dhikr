@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.301",
+      "title": "Counts in Arabic now read correctly",
+      "date": "2026-12-18",
+      "en": "In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.",
+      "ar": "في الواجهة العربية أصبحت الأعداد تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩، وتأتي الكلمة بعدها مطابقة للعدد الذي تعده."
+    },
+    {
       "version": "5.17.300",
       "title": "Search stays open while the app loads",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-17",
       "en": "The app no longer spends the start of every first load asking for files that were never there, so pages arrive sooner on a slow connection.",
       "ar": "لم يعد التطبيق يبدأ أول فتح بطلب ملفات لم تكن موجودة أصلًا، فتصل الصفحات أسرع على اتصال بطيء."
-    },
-    {
-      "version": "5.17.296",
-      "title": "Open any ayah in the Mushaf from Study Mode",
-      "date": "2026-12-17",
-      "en": "From Study Mode you can now open the ayah you are reading in the Mushaf, with the verse marked, and Back returns you to where you were.",
-      "ar": "من «وضع الدراسة» أصبح زر «افتح في المصحف» ينقلك إلى الآية التي تقرأها في المصحف وهي محدّدة، ويعيدك الرجوع إلى مكانك."
     }
   ]
 }

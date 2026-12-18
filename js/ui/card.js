@@ -39,6 +39,7 @@ import { gradeChipHTML, gradeStateOf } from '../domain/grades.js';
 import { buildHash } from '../core/router.js';
 // eslint-disable-next-line no-restricted-imports -- sanctioned (see above)
 import { isDismissed, wasCompletedRecently } from '../domain/completedCards.js';
+import { timeCount } from '../core/i18n/plural.js';
 
 /**
  * (v5.17.52) Progressive disclosure — the one collapsed block shared by the
@@ -251,7 +252,7 @@ export function cardHTML(item, category, opts = {}) {
   const progressPct = Math.min(100, Math.round((count / Math.max(1, target)) * 100));
   const lifetimeBadge =
     cycles > 0
-      ? `<span class="chip chip--muted" title="${escapeHTML(t('card.completedTimes', lang, { n: cycles }))}">✓ ${escapeHTML(String(cycles))}×</span>`
+      ? `<span class="chip chip--muted" title="${escapeHTML(t('card.completedTimes', lang, { n: timeCount(cycles, lang) }))}">✓ ${escapeHTML(String(cycles))}×</span>`
       : '';
 
   const categoryChip = category
@@ -282,7 +283,7 @@ export function cardHTML(item, category, opts = {}) {
     : dhikrAudioLabel;
 
   return `
-  <article class="card ${compact ? 'card--compact' : ''}${readingMode ? ' card--reading' : ''}${exitingClass}" data-item-id="${escapeHTML(item.id)}" data-category-id="${escapeHTML(category?.id || item.category_id || '')}" data-action="counter-tap" data-target="${escapeHTML(String(target))}" ${cycles > 0 ? `title="${escapeHTML(t('card.completedTimes', lang, { n: cycles }))}"` : ''}>
+  <article class="card ${compact ? 'card--compact' : ''}${readingMode ? ' card--reading' : ''}${exitingClass}" data-item-id="${escapeHTML(item.id)}" data-category-id="${escapeHTML(category?.id || item.category_id || '')}" data-action="counter-tap" data-target="${escapeHTML(String(target))}" ${cycles > 0 ? `title="${escapeHTML(t('card.completedTimes', lang, { n: timeCount(cycles, lang) }))}"` : ''}>
     <header class="card__top">
       ${
         readingMode

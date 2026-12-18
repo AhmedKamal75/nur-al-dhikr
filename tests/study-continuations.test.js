@@ -39,7 +39,8 @@ for (const lang of ['en', 'ar'])
     buildHadithIndex(state.hadith.docs);
     const section = buildStudyHadithSection(state, 1, 1, text, lang);
     assert.match(section, /data-study-hadith-all/);
-    assert.ok(section.includes('17'));
+    // (v5.17.301) a count is a quantity: Arabic-Indic digits in Arabic
+    assert.ok(section.includes(lang === 'ar' ? '١٧' : '17'));
     assert.ok(section.includes(`data-q="${studyHadithQuery(text)}"`));
     assert.equal((section.match(/<article class="hadith-card/g) || []).length, 5);
     resetHadithIndex();

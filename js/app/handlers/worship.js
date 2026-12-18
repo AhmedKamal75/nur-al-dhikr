@@ -46,6 +46,7 @@ import { clear as clearGapSamples } from '../../services/gapTelemetry.js';
 import { buildRamadanSheet } from '../../views/viewSheets.js';
 
 import * as notifications from '../../services/notifications.js';
+import { digits } from '../../core/i18n/plural.js';
 const { requestPermission } = notifications;
 
 /** (v4.3) Hijri info for a dateKey, computed here in the app layer so
@@ -280,7 +281,8 @@ export const clickHandlers = {
         actionLabel: t('qada.offerAdd', lang),
         onAction: () => {
           store.dispatch(actions.qadaAdd(ds.prayer, 1));
-          showToast(t('qada.added', store.getState().settings.language, { n: 1 }));
+          const uiLang = store.getState().settings.language;
+          showToast(t('qada.added', uiLang, { n: digits(1, uiLang) }));
         },
       });
     }
@@ -710,7 +712,7 @@ export const clickHandlers = {
     if (!prayer) return;
     store.dispatch(actions.qadaAdd(prayer, n));
     const lang = store.getState().settings.language;
-    showToast(t('qada.added', lang, { n }));
+    showToast(t('qada.added', lang, { n: digits(n, lang) }));
     if (countInput) countInput.value = '1';
   },
 

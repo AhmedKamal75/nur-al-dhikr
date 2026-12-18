@@ -16,6 +16,7 @@ import { MOODS, moodById } from '../domain/moods.js';
 import { notFoundStateHTML } from '../ui/emptyState.js';
 import { fieldTogglesFor } from '../domain/contentLens.js';
 import { moodEntries, selectedMoodIds } from '../services/moodSelection.js';
+import { itemCount, digits } from '../core/i18n/plural.js';
 
 function moodPickerHTML(state, lang) {
   const index = state.library?.itemIndex;
@@ -28,7 +29,7 @@ function moodPickerHTML(state, lang) {
       <span class="mood-tile__icon">${icon(m.icon, { size: 18 })}</span>
       <span class="mood-tile__text">
         <span class="mood-tile__name">${escapeHTML(t(`mood.${m.id}`, lang))}</span>
-        ${count ? `<span class="mood-tile__count">${escapeHTML(t('collections.itemCount', lang, { n: count }))}</span>` : ''}
+        ${count ? `<span class="mood-tile__count">${escapeHTML(itemCount(count, lang))}</span>` : ''}
       </span>
     </a></li>`;
   });
@@ -70,14 +71,14 @@ export function renderMood(state) {
       <a class="back-link" href="${buildHash(VIEWS.LIBRARY)}" data-action="navigate" data-view="${VIEWS.LIBRARY}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('nav.azkar', lang)}</a>
       <h1 class="view__title">${icon(mood.icon, { size: 22 })} ${t(`mood.${mood.id}`, lang)}</h1>
       <p class="view__subtitle">${t('moods.subtitle', lang)}</p>
-      <p class="view__meta">${t('collections.itemCount', lang, { n: entries.length })}</p>
+      <p class="view__meta">${itemCount(entries.length, lang)}</p>
     </header>
 
     <div class="mood-selection" aria-label="${escapeHTML(t('moods.selection', lang))}">
       ${
         selecting
           ? `
-        <p role="status" aria-live="polite">${escapeHTML(t('moods.selectedCount', lang, { n: selected.length }))}</p>
+        <p role="status" aria-live="polite">${escapeHTML(t('moods.selectedCount', lang, { n: digits(selected.length, lang) }))}</p>
         <div class="mood-selection__actions">
           <button class="btn btn--secondary" data-action="mood-select-all">${t('moods.selectAll', lang)}</button>
           <button class="btn btn--ghost" data-action="mood-select-cancel">${t('common.cancel', lang)}</button>
@@ -121,14 +122,14 @@ export function moodDestinationHTML(state) {
   const lang = state.settings.language;
   const ids = selectedMoodIds(state);
   return `<h2 id="modal-title-mood">${t('moods.addExisting', lang)}</h2>
-    <p>${escapeHTML(t('moods.selectedCount', lang, { n: ids.length }))}</p>
+    <p>${escapeHTML(t('moods.selectedCount', lang, { n: digits(ids.length, lang) }))}</p>
     ${
       state.collections.length
         ? state.collections
             .map((c) => {
               const n = ids.filter((id) => !c.items.includes(id)).length;
               return `<div class="picker-row"><span>${escapeHTML(pickLocale(c.name, lang))}</span>
-        <button class="btn btn--secondary" data-action="mood-selection-add" data-id="${escapeHTML(c.id)}" ${ids.length ? '' : 'disabled'}>${escapeHTML(t('moods.appendCount', lang, { n }))}</button></div>`;
+        <button class="btn btn--secondary" data-action="mood-selection-add" data-id="${escapeHTML(c.id)}" ${ids.length ? '' : 'disabled'}>${escapeHTML(t('moods.appendCount', lang, { n: digits(n, lang) }))}</button></div>`;
             })
             .join('')
         : `<p>${t('collections.empty', lang)}</p>`

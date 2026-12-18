@@ -37,7 +37,8 @@ for (const lang of ['en', 'ar'])
     const query = lang === 'en' ? 'PaletteTest' : 'اختبار خاص';
     await input.fill(query);
     const expand = page.locator('[data-palette-group="reciter"]');
-    await expect(expand).toContainText('125');
+    // (v5.17.301) a count in Arabic prose is Arabic-Indic
+    await expect(expand).toContainText(lang === 'en' ? '125' : '١٢٥');
     const before = await page.evaluate(async () => {
       const { store } = await import('/js/core/state.js');
       const s = store.getState();
@@ -91,7 +92,7 @@ for (const lang of ['en', 'ar'])
     await expect(page.locator('#palette-results .palette__item')).toHaveCount(0);
     await expect(page.locator('[data-palette-group]')).toHaveCount(0);
     await input.fill(query);
-    await expect(expand).toContainText(lang === 'en' ? 'Showing 4 of 125' : 'عرض 4 من 125');
+    await expect(expand).toContainText(lang === 'en' ? 'Showing 4 of 125' : 'عرض ٤ من ١٢٥');
     await page.waitForTimeout(400);
     await page.screenshot({
       path: testInfo.outputPath(`palette-${lang}.png`),

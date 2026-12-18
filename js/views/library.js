@@ -26,6 +26,7 @@ import {
   contentPrefsOf,
   libraryIsCustomized,
 } from '../services/contentPrefs.js';
+import { hiddenSectionCount, hiddenBannerCount, itemCount } from '../core/i18n/plural.js';
 
 export function renderLibrary(state) {
   const lang = state.settings.language;
@@ -92,7 +93,7 @@ export function renderLibrary(state) {
         <span class="mood-tile__icon">${icon(mood.icon, { size: 18 })}</span>
         <span class="mood-tile__text">
           <span class="mood-tile__name">${t(`mood.${mood.id}`, lang)}</span>
-          <span class="mood-tile__count">${t('collections.itemCount', lang, { n: count })}</span>
+          <span class="mood-tile__count">${itemCount(count, lang)}</span>
         </span>
       </a>`;
         }).join('')
@@ -139,7 +140,7 @@ export function renderLibrary(state) {
         <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
         <span class="category-tile__text">
           <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
-          <span class="category-tile__count">${t('collections.itemCount', lang, { n: count })}</span>
+          <span class="category-tile__count">${itemCount(count, lang)}</span>
         </span>
       </a>
       ${
@@ -172,7 +173,7 @@ export function renderLibrary(state) {
         manage && hiddenCats.length
           ? `
       <div class="unhide-bar">
-        <span class="unhide-bar__count">${t('content.hiddenSections', lang, { n: hiddenCats.length })}</span>
+        <span class="unhide-bar__count">${hiddenSectionCount(hiddenCats.length, lang)}</span>
         <div class="unhide-bar__chips">
           ${hiddenCats
             .map(
@@ -248,7 +249,7 @@ export function renderLibrary(state) {
         if (!recoverable.length && !deletedRecoverable.length) return '';
         return `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenBanners', lang, { n: recoverable.length + deletedRecoverable.length })}</span>
+      <span class="unhide-bar__count">${hiddenBannerCount(recoverable.length + deletedRecoverable.length, lang)}</span>
       <div class="unhide-bar__chips">
         ${recoverable
           .map(

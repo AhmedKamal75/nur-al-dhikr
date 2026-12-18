@@ -207,7 +207,7 @@ test('three tabs: each stale tab keeps its own copy, and discarding one keeps th
   const errorsD = await boot(tabD);
   const banner = tabD.locator('#stale-banner');
   await expect(banner).toContainText(/not saved here/i, { timeout: 10000 });
-  await expect(banner).toContainText(/1 more from another tab/i);
+  await expect(banner).toContainText(/1 more copy from another tab/i);
 
   // Discarding deletes the only copy of that work, so it is confirmed first.
   // Order matters: opening the question must not delete anything. Both copies

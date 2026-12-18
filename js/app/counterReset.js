@@ -8,6 +8,7 @@ import { resolveFocusQueue } from '../services/focusQueue.js';
 import * as tasbih from '../services/tasbih.js';
 import { openModal, closeModal, isModalOpen } from '../ui/modal.js';
 import { rt } from './rt.js';
+import { digits } from '../core/i18n/plural.js';
 
 let review = null;
 let serial = 0;
@@ -48,7 +49,7 @@ export function counterResetReviewHTML(snapshot, lang, token) {
     <h2 id="modal-title-counter-reset">${escapeHTML(t('counterReset.title', lang))}</h2>
     <p class="counter-reset__phrase" dir="auto">${escapeHTML(snapshot.label)}</p>
     <p>${escapeHTML(t('counterReset.progress', lang, { count: `\u2066${snapshot.count}`, target: `${snapshot.target}\u2069` }))}</p>
-    <p>${escapeHTML(t('counterReset.cycles', lang, { n: snapshot.cycles }))}</p>
+    <p>${escapeHTML(t('counterReset.cycles', lang, { n: digits(snapshot.cycles, lang) }))}</p>
     <p>${escapeHTML(t('counterReset.only', lang))}</p>
     <div class="editor-form__actions">
       <button type="button" class="btn btn--ghost" data-action="modal-close" data-reset-cancel>${t('common.cancel', lang)}</button>

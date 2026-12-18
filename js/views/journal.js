@@ -14,6 +14,7 @@ import {
   duaMonthStats,
   REFLECTION_PROMPTS,
 } from '../domain/duaJournal.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Entries per journal page (was: hard .slice(0, 50) with no way to see more). */
 export const JOURNAL_PAGE_SIZE = 10;
@@ -71,7 +72,7 @@ function journalTerms(state) {
  */
 export function journalMonthFooter(state, lang) {
   const { total, answered } = duaMonthStats(state.duaJournal);
-  return `<p class="panel__subtext">${t('journal.monthStats', lang, { n: total, m: answered })}</p>`;
+  return `<p class="panel__subtext">${t('journal.monthStats', lang, { n: digits(total, lang), m: digits(answered, lang) })}</p>`;
 }
 
 function duaRows(state) {

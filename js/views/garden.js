@@ -20,6 +20,7 @@ import { gardenState, gardenAchievements, GARDEN_STAGES } from '../domain/garden
 import { VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { pageCount } from '../core/i18n/plural.js';
 
 const numFor = (lang, n) => (lang === 'ar' ? toEasternArabicNumerals(n) : String(n));
 
@@ -214,7 +215,7 @@ export function renderGarden(state) {
           <strong dir="ltr">${numFor(lang, garden.planted)}</strong>
           <span>${t('garden.seedsPlanted', lang)}</span>
         </p>
-        ${garden.reads > 0 ? `<p class="garden-hero__reads">${t('garden.readsCount', lang, { n: numFor(lang, garden.reads) })}</p>` : ''}
+        ${garden.reads > 0 ? `<p class="garden-hero__reads">${t('garden.readsCount', lang, { n: pageCount(garden.reads, lang, { grammaticalCase: 'acc' }) })}</p>` : ''}
         ${
           garden.next
             ? `

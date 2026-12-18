@@ -8,6 +8,7 @@ import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML } from '../core/utils.js';
 import { VIEWS, COLLECTION_SUGGESTIONS } from '../core/config.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
+import { itemCount } from '../core/i18n/plural.js';
 
 /** Compatibility export for callers of the former live-index count. */
 export { collectionReadableCount as liveCollectionCount } from '../services/focusQueue.js';
@@ -37,7 +38,7 @@ export function renderCollections(state) {
         <a class="collection-tile" href="${buildHash(VIEWS.COLLECTION, { id: c.id })}" data-action="navigate" data-view="${VIEWS.COLLECTION}" data-id="${escapeHTML(c.id)}">
           <span class="collection-tile__icon">${icon('bookmark', { size: 22 })}</span>
           <span class="collection-tile__name">${escapeHTML(pickLocale(c.name, lang))}</span>
-          <span class="collection-tile__count">${t('collections.itemCount', lang, { n: collectionReadableCount(state, c) })}</span>
+          <span class="collection-tile__count">${itemCount(collectionReadableCount(state, c), lang)}</span>
         </a>`
         )
         .join('')}

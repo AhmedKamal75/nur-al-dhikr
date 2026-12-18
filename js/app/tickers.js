@@ -13,6 +13,7 @@ import { calculateTimes, nextPrayer } from '../domain/prayer.js';
 import { nextPrayerCountdown } from '../domain/prayerTimeline.js';
 import { prayerClock } from '../domain/timezone.js';
 import { fastPhase, formatCountdown } from '../domain/ramadan.js';
+import { digits } from '../core/i18n/plural.js';
 
 /* Ramadan: live Suhoor/Iftar countdown                                */
 /* ------------------------------------------------------------------ */
@@ -216,8 +217,8 @@ export function prayerTick() {
   const { countdown, lang } = live;
   el.textContent =
     countdown.h > 0
-      ? `${t('units.h', lang, { n: countdown.h })} ${t('units.m', lang, { n: countdown.m })}`
-      : t('units.m', lang, { n: countdown.m });
+      ? `${t('units.h', lang, { n: digits(countdown.h, lang) })} ${t('units.m', lang, { n: digits(countdown.m, lang) })}`
+      : t('units.m', lang, { n: digits(countdown.m, lang) });
   if (rt.prayerTickerTarget !== countdown.name) {
     rt.prayerTickerTarget = countdown.name;
     if (countdown.totalSec > 1) store.dispatch(actions.tickerNudge());
@@ -235,7 +236,7 @@ export function ambientTick() {
   if (el.textContent !== clock) el.textContent = clock;
   el.setAttribute(
     'aria-label',
-    `${t('prayer.' + countdown.name, lang)} ${t('prayer.in', lang)} ${countdown.h} ${t('units.h', lang, { n: countdown.h })} ${countdown.m} ${t('units.m', lang, { n: countdown.m })}`
+    `${t('prayer.' + countdown.name, lang)} ${t('prayer.in', lang)} ${countdown.h} ${t('units.h', lang, { n: digits(countdown.h, lang) })} ${countdown.m} ${t('units.m', lang, { n: digits(countdown.m, lang) })}`
   );
 }
 

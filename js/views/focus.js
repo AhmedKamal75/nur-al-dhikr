@@ -21,6 +21,7 @@ import { wasJustCompleted } from '../services/tasbih.js';
 import { visibleCategoryItems, itemTargetOf } from '../services/contentPrefs.js';
 import { resolveFocusQueue } from '../services/focusQueue.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
+import { digits, itemCount } from '../core/i18n/plural.js';
 
 /**
  * (v5.2.24) Item-change transition memory, view-local on purpose. The
@@ -72,7 +73,7 @@ function focusPickerHTML(state, lang) {
       rows.push(`<li class="focus-picker__row">
         <a class="focus-picker__link" href="${buildHash(VIEWS.FOCUS, { id: cat.id, subId: first.id })}" data-action="navigate" data-view="${VIEWS.FOCUS}" data-id="${escapeHTML(cat.id)}" data-sub-id="${escapeHTML(first.id)}">
           <span class="focus-picker__name">${escapeHTML(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? cat.title || cat.id : t(`cat.${cat.id}`, lang))}</span>
-          <span class="focus-picker__count">${escapeHTML(t('collections.itemCount', lang, { n: items.length }))}</span>
+          <span class="focus-picker__count">${escapeHTML(itemCount(items.length, lang))}</span>
         </a>
       </li>`);
     }
@@ -299,7 +300,7 @@ export function renderFocus(state) {
         ? `<p class="focus__undo"><button type="button" class="link-btn" data-action="count-undo">${t('tasbih.undoLastTap', lang)}</button></p>`
         : ''
     }
-    ${lifetimeCycles > 0 ? `<p class="focus__lifetime" title="${escapeHTML(t('card.completedTimes', lang, { n: lifetimeCycles }))}">✓ ${escapeHTML(String(lifetimeCycles))}×</p>` : ''}
+    ${lifetimeCycles > 0 ? `<p class="focus__lifetime" title="${escapeHTML(t('card.completedTimes', lang, { n: digits(lifetimeCycles, lang) }))}">✓ ${escapeHTML(String(lifetimeCycles))}×</p>` : ''}
     <footer class="focus__bar">
       <button type="button" class="icon-btn" data-action="focus-reset" data-item-id="${escapeHTML(item.id)}" data-target="${escapeHTML(String(counter.target))}" aria-label="${t('focus.reset', lang)}" title="${t('focus.reset', lang)}">
         ${icon('refresh', { size: 20 })}

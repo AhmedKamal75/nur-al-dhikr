@@ -21,6 +21,7 @@ import { qiblaBearing, distanceToKaabaKm, cardinalLabel, angleDelta } from '../d
 import * as compass from '../domain/compass.js';
 import { declinationCached, declinationLabel } from '../domain/wmm.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { digits } from '../core/i18n/plural.js';
 
 export function renderQibla(state) {
   const lang = state.settings.language;
@@ -187,7 +188,7 @@ export function updateQiblaCompassDOM(bearing, heading, source, lang, declinatio
   const errorValue = document.getElementById('qibla-error-value');
   if (errorRow && errorValue) {
     const delta = angleDelta(effectiveHeading, bearing);
-    const errorText = `${t('qibla.offBy', lang, { n: Math.round(Math.abs(delta)) })} ${delta >= 0 ? '\u21BB' : '\u21BA'}`;
+    const errorText = `${t('qibla.offBy', lang, { n: digits(Math.round(Math.abs(delta)), lang) })} ${delta >= 0 ? '\u21BB' : '\u21BA'}`;
     if (errorRow.hidden) errorRow.hidden = false;
     if (errorValue.textContent !== errorText) errorValue.textContent = errorText;
   }

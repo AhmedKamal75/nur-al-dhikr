@@ -38,6 +38,7 @@ import {
   ramadanKhatmPlan,
 } from '../domain/ramadanPlanner.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
+import { dayCount, digits } from '../core/i18n/plural.js';
 
 /**
  * Resolve the iftar/suhoor dua item id against the live library index —
@@ -113,8 +114,8 @@ function trackerPanel(state, lang, hijri, times = null, totalDays = null) {
       (d) => `
     <button type="button" class="fast-dot ${d.kept ? 'fast-dot--kept' : ''} ${d.isToday ? 'fast-dot--today' : ''}"
       data-action="ramadan-toggle-fast" data-day="${d.day}" data-log-key="${ramadanLogKey(hijri.year)}"
-      aria-pressed="${d.kept}" aria-label="${t('ramadan.fastDay', lang, { n: d.day })}"
-      ${loggable(d) ? '' : 'disabled'} title="${t('ramadan.fastDay', lang, { n: d.day })}"></button>`
+      aria-pressed="${d.kept}" aria-label="${t('ramadan.fastDay', lang, { n: digits(d.day, lang) })}"
+      ${loggable(d) ? '' : 'disabled'} title="${t('ramadan.fastDay', lang, { n: digits(d.day, lang) })}"></button>`
     )
     .join('');
 
@@ -131,7 +132,7 @@ function trackerPanel(state, lang, hijri, times = null, totalDays = null) {
         ? `
     <div class="qadr-banner ${qadr.isLikelyQadrNight ? 'qadr-banner--odd' : ''}">
       ${icon('sparkle', { size: 16 })}
-      <span>${qadr.isLikelyQadrNight ? t('ramadan.qadrTonight', lang) : t('ramadan.lastTenNights', lang, { n: nightDay })}</span>
+      <span>${qadr.isLikelyQadrNight ? t('ramadan.qadrTonight', lang) : t('ramadan.lastTenNights', lang, { n: digits(nightDay, lang) })}</span>
     </div>`
         : ''
     }
@@ -399,10 +400,10 @@ export function renderRamadan(state) {
         </div>
       </div>
       <div class="ramadan-countdown-row ramadan-countdown-row--stacked">
-        ${countdownBlock(t('ramadan.untilRamadan', lang), t('ramadan.daysUnit', lang, { n: nr.daysUntil }), fmtDate(nr.startDate))}
-        ${countdownBlock(t('ramadan.untilEid', lang), t('ramadan.daysUnit', lang, { n: eid.daysUntil }), fmtDate(eid.startDate))}
+        ${countdownBlock(t('ramadan.untilRamadan', lang), dayCount(nr.daysUntil, lang), fmtDate(nr.startDate))}
+        ${countdownBlock(t('ramadan.untilEid', lang), dayCount(eid.daysUntil, lang), fmtDate(eid.startDate))}
       </div>
-      ${lastKept > 0 ? `<p class="ramadan-hero__caption">${t('ramadan.lastKept', lang, { n: lastKept })}</p>` : ''}
+      ${lastKept > 0 ? `<p class="ramadan-hero__caption">${t('ramadan.lastKept', lang, { n: digits(lastKept, lang) })}</p>` : ''}
     </section>
     ${linksPanel(lang)}`;
   }

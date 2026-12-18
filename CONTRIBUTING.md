@@ -12,6 +12,7 @@ python3 -m http.server 8080   # serve (file:// won't work: ES modules + SW)
 npm install        # dev-only: eslint + prettier (+ playwright for e2e)
 npm run check      # lint + format:check + unit tests — must be green
 npm run e2e        # browser smoke + race specs (needs: npx playwright install chromium)
+npm run check:prepush  # everything above, in one go — run this before a push, not after
 ```
 
 The repo root **is** the deployable site (GitHub Pages). `node_modules/`

@@ -309,7 +309,8 @@ describe('renderRoots', () => {
       baseState({ quranRootsFull: FULL, settings: { language: 'ar' }, activeParams: { id: 'رحم' } })
     );
     assert.match(html, /كل الجذور/);
-    assert.match(html, /المواضع: 5/);
+    // (v5.17.301) the chip count is a quantity, so Arabic renders Arabic-Indic
+    assert.match(html, /المواضع: ٥/);
     assert.doesNotMatch(html, /undefined/);
   });
 });

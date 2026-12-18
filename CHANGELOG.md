@@ -1,3 +1,7 @@
+# v5.17.301 - Counts in Arabic now read correctly
+
+- In the Arabic interface, counts use Arabic digits and are worded for the number they count, whether that is one, two, a few or many.
+
 # v5.17.300 - Search stays open while the app loads
 
 - If you open search while the app is still loading, it no longer disappears when loading finishes.

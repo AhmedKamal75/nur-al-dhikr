@@ -116,6 +116,7 @@ import { keyToDate } from '../domain/review.js';
 import { findSession } from '../domain/tajweedCourse.js';
 import { tajweedRule } from '../domain/tajweed.js';
 import { PRESETS as TASBIH_PRESETS } from './tasbih.js';
+import { digits, itemCount } from '../core/i18n/plural.js';
 
 /**
  * v3.19 combined "Today in worship" card: prayers, Qur'an reading (pages
@@ -150,8 +151,8 @@ export function worshipTodayCardHTML(state) {
 
   const valueText = (r) => {
     if (r.id === 'prayers') return `${r.count}/${r.total}`;
-    if (r.id === 'quran') return t('worship.pagesToday', lang, { n: r.count });
-    if (r.id === 'dhikr') return t('worship.countToday', lang, { n: r.count });
+    if (r.id === 'quran') return t('worship.pagesToday', lang, { n: digits(r.count, lang) });
+    if (r.id === 'dhikr') return t('worship.countToday', lang, { n: digits(r.count, lang) });
     return r.done ? t(`worship.${r.id}Done`, lang, { n: r.count }) : t('worship.notYet', lang);
   };
 
@@ -166,7 +167,7 @@ export function worshipTodayCardHTML(state) {
       <span class="worship-row__name">${t(`worship.row.${r.id}`, lang)}</span>
       <span class="worship-row__value ${r.done ? 'worship-row__value--done' : ''}" dir="auto">
         ${r.done ? icon('check', { size: 13 }) : ''} ${valueText(r)}
-        ${r.id === 'quran' && r.streak > 1 ? `<span class="chip chip__count">${t('worship.streak', lang, { n: r.streak })}</span>` : ''}
+        ${r.id === 'quran' && r.streak > 1 ? `<span class="chip chip__count">${t('worship.streak', lang, { n: digits(r.streak, lang) })}</span>` : ''}
       </span>`;
     if (r.id === 'sadaqah') {
       return `
@@ -275,7 +276,7 @@ export function resumePanelHTML(state, opts = {}) {
         params: { page: String(slots.mushaf.page) },
         iconName: 'quran',
         name: escapeHTML(t('home.resume.mushaf', lang)),
-        value: escapeHTML(t('home.resume.page', lang, { n: slots.mushaf.page })),
+        value: escapeHTML(t('home.resume.page', lang, { n: digits(slots.mushaf.page, lang) })),
       })
     );
   }
@@ -870,11 +871,11 @@ function browserTileHTML(state, cat, lang) {
   const featured = cat.id === 'morning' || cat.id === 'evening';
   return `
       <div class="category-tile-wrap${featured ? ' category-tile-wrap--featured' : ''}">
-        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${t('collections.itemCount', lang, { n: items.length })}`)}">
+        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${itemCount(items.length, lang)}`)}">
           <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
           <span class="category-tile__text">
             <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
-            <span class="category-tile__count">${t('collections.itemCount', lang, { n: items.length })}</span>
+            <span class="category-tile__count">${itemCount(items.length, lang)}</span>
             ${progress}
           </span>
           <span class="category-tile__arrow" aria-hidden="true">${goIcon(lang, 14)}</span>
@@ -892,10 +893,10 @@ function browserMoodRowHTML(state, lang) {
   const chips = MOODS.map((mood) => {
     const count = itemsForMood(mood, index).length;
     return `
-      <a class="chip" href="${buildHash(VIEWS.MOOD, { id: mood.id })}" data-action="navigate" data-view="${VIEWS.MOOD}" data-id="${mood.id}" aria-label="${escapeHTML(`${t(`mood.${mood.id}`, lang)} — ${t('collections.itemCount', lang, { n: count })}`)}">
+      <a class="chip" href="${buildHash(VIEWS.MOOD, { id: mood.id })}" data-action="navigate" data-view="${VIEWS.MOOD}" data-id="${mood.id}" aria-label="${escapeHTML(`${t(`mood.${mood.id}`, lang)} — ${itemCount(count, lang)}`)}">
         ${icon(mood.icon, { size: 15 })}
         <span>${escapeHTML(t(`mood.${mood.id}`, lang))}</span>
-        <span class="chip__count">${t('collections.itemCount', lang, { n: count })}</span>
+        <span class="chip__count">${itemCount(count, lang)}</span>
       </a>`;
   }).join('');
   return `
@@ -927,9 +928,7 @@ function browserReferenceHTML(state, lang) {
         id: cat.id,
         iconName: cat.icon || 'star',
         name: categoryDisplayName(cat, lang),
-        value: escapeHTML(
-          t('collections.itemCount', lang, { n: visibleCategoryItems(state, cat).length })
-        ),
+        value: escapeHTML(itemCount(visibleCategoryItems(state, cat).length, lang)),
       })
     ),
     row({ view: VIEWS.ZAKAT, iconName: 'calculator', name: t('zakat.title', lang), value: '' }),
@@ -973,11 +972,11 @@ export function homeTodayStripHTML(state) {
   if (!prayers || !quran || !dhikr) return '';
   const quranValue =
     quran.count > 0
-      ? t('worship.pagesToday', lang, { n: quran.count })
+      ? t('worship.pagesToday', lang, { n: digits(quran.count, lang) })
       : t('home.notStarted', lang);
   const dhikrValue =
     dhikr.count > 0
-      ? t('worship.countToday', lang, { n: dhikr.count })
+      ? t('worship.countToday', lang, { n: digits(dhikr.count, lang) })
       : t('home.notStarted', lang);
   const cell = ({ view, iconName, label, value }) => `
       <a class="home-today__cell" href="${buildHash(view)}" data-action="navigate" data-view="${view}">
@@ -1077,7 +1076,7 @@ export function homeInvitesHTML(state, today = new Date()) {
           t(inSeason ? 'home.invite.ramadanTitleIn' : 'home.invite.ramadanTitleNear', lang)
         ),
         line: inSeason
-          ? t('home.invite.ramadanBodyIn', lang, { n: st.day })
+          ? t('home.invite.ramadanBodyIn', lang, { n: digits(st.day, lang) })
           : t('home.invite.ramadanBodyNear', lang, { n: st.daysUntil }),
         extra: '',
         cta: ctaLink(VIEWS.RAMADAN, {}, escapeHTML(t('home.invite.ramadanCta', lang))),
@@ -1265,7 +1264,7 @@ export function renderHome(state) {
       <span class="panel--ramadan-banner__icon">${icon('rayah', { size: 22 })}</span>
       <span class="panel--ramadan-banner__text">
         <span class="panel--ramadan-banner__label">${t('ramadan.bannerTitle', lang)}</span>
-        <span class="panel--ramadan-banner__sub">${t('ramadan.bannerSub', lang, { n: hijri.day })}</span>
+        <span class="panel--ramadan-banner__sub">${t('ramadan.bannerSub', lang, { n: digits(hijri.day, lang) })}</span>
       </span>
       ${goIcon(lang, 18)}
     </a>`
@@ -1324,7 +1323,7 @@ export function renderHome(state) {
       ? `
     <section class="panel" data-home-recents>
       <div class="panel__header"><h2>${t('home.panel.recent', lang)}</h2></div>
-      <p class="panel__subtext">${t('list.shown', lang, { n: recentEntries.length, total: recentCandidates.length })}</p>
+      <p class="panel__subtext">${t('list.shown', lang, { n: digits(recentEntries.length, lang), total: digits(recentCandidates.length, lang) })}</p>
       <div class="card-row">
         ${recentEntries.map((e) => cardHTML(e.item, e.category, { lang, isFavorite: selectors.isFavorite(state, e.item.id), isSpeaking: state.speakingItemId === e.item.id, isPlayingAudio: state.dhikrAudioItemId === e.item.id, counter: selectors.getCounter(state, e.item.id), compact: true, showTranslation: false, fields: fieldTogglesFor(state, e.document?.metadata?.id) })).join('')}
       </div>
@@ -1356,7 +1355,7 @@ export function renderHome(state) {
         <a href="${buildHash(VIEWS.COLLECTIONS)}" data-action="navigate" data-view="${VIEWS.COLLECTIONS}" aria-label="${t('home.viewAll.collections', lang)}">${goIcon(lang, 16)}</a>
       </div>
       <div class="chip-row">
-        ${pinnedCollections.map((c) => `<a class="chip chip--collection" href="${buildHash(VIEWS.COLLECTION, { id: c.id })}" data-action="navigate" data-view="${VIEWS.COLLECTION}" data-id="${escapeHTML(c.id)}">${escapeHTML(pickLocale(c.name, lang))} <span class="chip__count">${collectionReadableCount(state, c)}</span></a>`).join('')}
+        ${pinnedCollections.map((c) => `<a class="chip chip--collection" href="${buildHash(VIEWS.COLLECTION, { id: c.id })}" data-action="navigate" data-view="${VIEWS.COLLECTION}" data-id="${escapeHTML(c.id)}">${escapeHTML(pickLocale(c.name, lang))} <span class="chip__count">${digits(collectionReadableCount(state, c), lang)}</span></a>`).join('')}
       </div>
     </section>`
       : '',
@@ -1581,7 +1580,7 @@ export function hadithReviewCardHTML(state) {
     <div class="panel__header">
       <h2>${icon('target', { size: 16 })} ${t('hadith.reviewTitle', lang)}</h2>
     </div>
-    <p class="panel__subtext">${escapeHTML(dueAll.length ? t('hadith.reviewReady', lang, { n: dueAll.length }) : t('hadith.reviewNone', lang))}</p>
+    <p class="panel__subtext">${escapeHTML(dueAll.length ? t('hadith.reviewReady', lang, { n: digits(dueAll.length, lang) }) : t('hadith.reviewNone', lang))}</p>
     ${chips ? `<div class="chip-row chip-row--scroll">${chips}</div>` : ''}
   </section>`;
 }
@@ -1667,7 +1666,7 @@ export function sadaqahHistoryHTML(state, query = '', limit = 20) {
     )
     .join('');
   return `<div data-gift-list data-query="${escapeHTML(query)}" data-limit="${shown}">
-    <p class="panel__subtext" data-gift-count>${t('list.shown', lang, { n: shown, total: filtered.length })} · ${t('list.total', lang, { n: log.length })}</p>
+    <p class="panel__subtext" data-gift-count>${t('list.shown', lang, { n: digits(shown, lang), total: digits(filtered.length, lang) })} · ${t('list.total', lang, { n: digits(log.length, lang) })}</p>
     ${rows || `<p class="empty-hint">${t(log.length ? 'list.noMatches' : 'worship.sadaqahEmpty', lang)}</p>`}
     ${shown < filtered.length ? `<button type="button" class="btn btn--secondary btn--sm" data-action="sadaqah-history-more">${t('list.older', lang)}</button>` : ''}
   </div>`;

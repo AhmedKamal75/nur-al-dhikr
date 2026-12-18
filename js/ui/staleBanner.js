@@ -29,6 +29,7 @@
 import { isRTL, t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
+import { moreCopyCount } from '../core/i18n/plural.js';
 
 export const STALE_BANNER_ID = 'stale-banner';
 
@@ -41,7 +42,7 @@ export function staleBannerHTML({ mode = 'stale', lang = 'en', more = 0, copyKep
   const moreLine =
     Number(more) > 0
       ? `<p class="stale-banner__text stale-banner__more">${escapeHTML(
-          t('stale.more', lang, { n: more })
+          t('stale.more', lang, { n: moreCopyCount(more, lang) })
         )}</p>`
       : '';
 

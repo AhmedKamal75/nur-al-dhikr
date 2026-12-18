@@ -207,7 +207,7 @@ test('Settings panel renders the health lines (EN + AR smoke)', () => {
   };
   const html = renderSettings(base);
   assert.ok(html.includes('data-action="verify-backup"'));
-  assert.ok(html.includes('Last backup: 3 day(s) ago'));
+  assert.ok(html.includes('Last backup: 3 days ago'));
   assert.ok(html.includes('14 KB of 1 MB'), 'whole values carry no decimal');
   assert.ok(html.includes('App version:'));
   assert.ok(!html.includes('undefined'), 'no unformatted fallback leaks');

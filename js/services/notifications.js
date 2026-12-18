@@ -16,6 +16,7 @@ import { ramadanAlertTimes } from '../domain/ramadan.js';
 import { daysUntilHawl } from '../domain/zakat.js';
 import { remindCategoriesFor, FASTING_CATEGORIES } from '../domain/fasting.js';
 import { adhkarReminderState } from '../domain/adhkarTiming.js';
+import { digits } from '../core/i18n/plural.js';
 
 let checkTimer = null;
 const firedToday = new Set();
@@ -357,7 +358,7 @@ function tick(
           notify(
             t('ramadan.alertSuhoorTitle', lang),
             t('ramadan.alertSuhoorBody', lang, {
-              n: rAlerts.suhoorOffset || 30,
+              n: digits(rAlerts.suhoorOffset || 30, lang),
               fajr:
                 // (v5.17.212, C31b) honor the 12/24-hour clock setting and
                 // the language's own AM/PM markers; scheduling above still

@@ -162,8 +162,8 @@ describe('card render per state, both surfaces', () => {
       backupSummaryHTML(s, { variant: 'offline', now: NOW }),
       backupSummaryHTML(s, { variant: 'settings', now: NOW }),
     ]) {
-      assert.ok(html.includes('Last backup: 2 day(s) ago'), 'export age stated');
-      assert.ok(html.includes('Auto-backup on this device: 1 day(s) ago'), 'snapshot age stated');
+      assert.ok(html.includes('Last backup: 2 days ago'), 'export age stated');
+      assert.ok(html.includes('Auto-backup on this device: 1 day ago'), 'snapshot age stated');
       assert.ok(html.includes('Snapshot size: 14.2 KB'), 'snapshot size stated');
       assert.ok(!html.includes('last export'), 'fresh exports stay quiet');
       // (v5.17.241, B134) as above: the entry belongs to the offline variant.
@@ -183,7 +183,7 @@ describe('card render per state, both surfaces', () => {
       backupSummaryHTML(s, { variant: 'offline', now: NOW }),
       backupSummaryHTML(s, { variant: 'settings', now: NOW }),
     ]) {
-      assert.ok(html.includes('last export 40 day(s) ago'), 'stale line names the gap');
+      assert.ok(html.includes('last export 40 days ago'), 'stale line names the gap');
       assert.ok(html.includes('data-action="export-backup"'), 'nudge carries its CTA');
     }
   });
@@ -193,7 +193,7 @@ describe('card render per state, both surfaces', () => {
       backupMeta: { lastBackupAt: null, lastAutoBackupAt: NOW - DAY_MS, lastAutoBackupBytes: null },
     });
     const html = backupSummaryHTML(s, { variant: 'offline', now: NOW });
-    assert.ok(html.includes('1 day(s) ago'), 'snapshot age stated');
+    assert.ok(html.includes('1 day ago'), 'snapshot age stated');
     assert.ok(html.includes('data-action="restore-auto-backup"'), 'stamp still offers restore');
     assert.ok(!html.includes('Snapshot size:'), 'unknown size never claimed');
   });
@@ -249,7 +249,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
     });
     const off = backupSummaryHTML(s, { variant: 'offline', now: NOW });
     const set = backupSummaryHTML(s, { variant: 'settings', now: NOW });
-    for (const fact of ['Last backup: 2 day(s) ago', '1 day(s) ago', 'Snapshot size: 1 KB']) {
+    for (const fact of ['Last backup: 2 days ago', '1 day ago', 'Snapshot size: 1 KB']) {
       assert.ok(off.includes(fact) && set.includes(fact), `shared fact: ${fact}`);
     }
     assert.ok(

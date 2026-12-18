@@ -83,17 +83,18 @@ export function batchEligibility({ downloads, moshafId, isUnavailable } = {}) {
 }
 
 /**
- * (C68) Which of the four counted action labels a batch of `n` files takes.
- * 1 and 2 are their own forms in both languages; Arabic then splits 3-10 from
- * 11 and above, where the noun takes the singular after the counted number.
+ * (C68, v5.17.301) Which action label a batch of `n` files takes. Only two
+ * remain, because only two are different sentences: up to ten files the label
+ * is the action plus the counted phrase («تحميل ٣ ملفات»), and above ten it
+ * names the remainder («تحميل الملفات المتبقية (١١)»). Agreement inside the
+ * phrase is the count table's job now, not this function's — a second
+ * one/two/few split here would be a second grammar to keep in step.
  */
 export function downloadActionKey(n) {
   const count = Number(n);
   if (!Number.isFinite(count) || count <= 0) return null;
-  if (count === 1) return 'audio.downloadOne';
-  if (count === 2) return 'audio.downloadTwo';
-  if (count <= 10) return 'audio.downloadFew';
-  return 'audio.downloadMany';
+  if (count > 10) return 'audio.downloadMany';
+  return 'audio.downloadAction';
 }
 
 /**

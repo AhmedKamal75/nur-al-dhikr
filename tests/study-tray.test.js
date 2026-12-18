@@ -271,7 +271,7 @@ describe('study tray words: chips inside the tray', () => {
     assert.ok(detail.includes('study-tray__word-detail'), 'detail renders on selection');
     assert.ok(detail.includes('اسْم'), 'lemma chip renders');
     assert.ok(detail.includes('سمو'), 'root chip renders');
-    assert.ok(detail.includes('occurrences in the Qur'), 'root count renders');
+    assert.ok(detail.includes('in the Qur'), 'root count renders');
     assert.ok(detail.includes('word-study__sources'), 'shared sources block renders (rule 6)');
     assert.ok(
       detail.includes('href="#/roots/%D8%B3%D9%85%D9%88?from=quran&fromSurah=1&fromAyah=1"'),

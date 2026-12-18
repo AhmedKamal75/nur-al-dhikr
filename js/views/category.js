@@ -27,6 +27,7 @@ import {
 } from '../services/contentPrefs.js';
 import { itemIsCustomized, fieldTogglesFor } from '../domain/contentLens.js';
 import { firstPendingItem, listCompletion } from '../domain/reflections.js';
+import { itemCount, digits } from '../core/i18n/plural.js';
 
 function findCategory(state, categoryId) {
   const docs = [...Object.values(state.library.documents), ...Object.values(state.customContent)];
@@ -146,7 +147,7 @@ export function renderCategory(state) {
     : listenAll
       ? `
       <div class="listen-all-bar" role="status">
-        <span class="listen-all-bar__progress">${icon('volume', { size: 14 })} ${t('category.listenAllProgress', lang, { n: listenAll.index + 1, total: listenAll.itemIds.length })}</span>
+        <span class="listen-all-bar__progress">${icon('volume', { size: 14 })} ${t('category.listenAllProgress', lang, { n: digits(listenAll.index + 1, lang), total: digits(listenAll.itemIds.length, lang) })}</span>
         <button type="button" class="btn btn--secondary btn--sm" data-action="listen-all-toggle-pause" aria-pressed="${listenAll.paused}">
           ${icon(listenAll.paused ? 'play' : 'pause', { size: 15 })} ${t(listenAll.paused ? 'category.listenAllResume' : 'category.listenAllPause', lang)}
         </button>
@@ -194,7 +195,7 @@ export function renderCategory(state) {
   const unhideBar = hiddenItems.length
     ? `
     <div class="unhide-bar">
-      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: hiddenItems.length })}</span>
+      <span class="unhide-bar__count">${t('content.hiddenCount', lang, { n: itemCount(hiddenItems.length, lang) })}</span>
       <div class="unhide-bar__chips">
         ${hiddenItems
           .map(
@@ -217,7 +218,7 @@ export function renderCategory(state) {
         ${viewMenuButton('category', lang, { labelKey: 'viewMenu.category' })}
       </div>
       ${cat.description?.[lang] ? `<p class="view__subtitle">${escapeHTML(pickLocale(cat.description, lang))}</p>` : ''}
-      <p class="view__meta">${t('collections.itemCount', lang, { n: visibleItems.length })} \u2022 ${escapeHTML(pickLocale(doc.metadata.name, lang))}</p>
+      <p class="view__meta">${itemCount(visibleItems.length, lang)} \u2022 ${escapeHTML(pickLocale(doc.metadata.name, lang))}</p>
       ${categoryProgressHTML(state, visibleItems, lang)}
       ${sessionButton}
       ${listenAllControl}

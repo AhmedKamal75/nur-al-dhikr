@@ -24,6 +24,7 @@ import { searchReciters } from '../services/audioCatalog.js';
 import { SETTINGS_SECTIONS, settingsSlugForSection } from './settings.js';
 import { contentTitleFor } from '../domain/localeContent.js';
 import { hasPendingScholarlyReview } from '../domain/contentLens.js';
+import { digits, resultCount } from '../core/i18n/plural.js';
 
 /** Navigation destinations searchable from the palette.
  * (IA-7) resolved through the sections in js/core/config/nav.js: HOME is
@@ -631,7 +632,7 @@ export function paletteGroupsHTML(groups, terms, lang, activeIdx = 0) {
         return html;
       })
       .join('')}
-    ${g.total > g.rows.length ? paletteRowHTML({ kind: 'button', icon: 'plus', primary: t('palette.seeAll', lang, { n: g.total }), secondary: t('palette.shown', lang, { n: g.rows.length, total: g.total }), data: { 'palette-group': g.key, shown: g.rows.length, total: g.total } }, [], idx++, activeIdx) : ''}`
+    ${g.total > g.rows.length ? paletteRowHTML({ kind: 'button', icon: 'plus', primary: t('palette.seeAll', lang, { n: digits(g.total, lang) }), secondary: t('palette.shown', lang, { n: digits(g.rows.length, lang), total: digits(g.total, lang) }), data: { 'palette-group': g.key, shown: g.rows.length, total: g.total } }, [], idx++, activeIdx) : ''}`
     )
     .join('');
 }
@@ -644,15 +645,9 @@ export function paletteGroupsHTML(groups, terms, lang, activeIdx = 0) {
  * that was not searched.
  */
 export function paletteCountPhrase(n, lang) {
-  if (lang === 'ar') {
-    if (n === 1) return t('palette.countOne', lang);
-    if (n === 2) return t('palette.countTwo', lang);
-    const num = toEasternArabicNumerals(n);
-    return n >= 3 && n <= 10
-      ? t('palette.countFew', lang, { n: num })
-      : t('palette.countMany', lang, { n: num });
-  }
-  return n === 1 ? t('palette.countOne', lang) : t('palette.countMany', lang, { n });
+  // (v5.17.301) the four forms are the count table's, not a second copy of the
+  // grammar beside it: one, two, 3-10 and 11+ all come from resultCount.
+  return resultCount(n, lang);
 }
 
 export function paletteStatusText(groups, query, lang, scope = {}) {

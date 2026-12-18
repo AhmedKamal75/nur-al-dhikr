@@ -24,6 +24,7 @@ import {
   filterLapsedPairs,
 } from '../domain/mutashabihat.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
+import { surahCount, digits } from '../core/i18n/plural.js';
 
 function surahName(state, n) {
   const meta = state.quran.meta?.surahs?.find((s) => s.number === Number(n));
@@ -66,7 +67,7 @@ function drillBlock(state) {
       <button type="button" class="chip ${pool !== 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="all" aria-pressed="${pool !== 'lapsed'}">${t('mutashabihat.poolAll', lang)}</button>
       ${
         lapsedCount >= 3
-          ? `<button type="button" class="chip ${pool === 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="lapsed" aria-pressed="${pool === 'lapsed'}">${t('mutashabihat.poolLapsed', lang, { n: lapsedCount })}</button>`
+          ? `<button type="button" class="chip ${pool === 'lapsed' ? 'chip--active' : ''}" data-action="mutashabihat-pool" data-pool="lapsed" aria-pressed="${pool === 'lapsed'}">${t('mutashabihat.poolLapsed', lang, { n: digits(lapsedCount, lang) })}</button>`
           : ''
       }
     </div>
@@ -164,7 +165,7 @@ export function renderMutashabihat(state) {
     <h1 class="view__title">${t('mutashabihat.title', lang)}</h1>
     ${
       loadedCount < 114
-        ? `<p class="panel__subtext">${t('mutashabihat.partial', lang, { n: loadedCount })}</p>`
+        ? `<p class="panel__subtext">${t('mutashabihat.partial', lang, { n: surahCount(loadedCount, lang, { grammaticalCase: 'gen' }) })}</p>`
         : ''
     }
     <p class="view__subtitle">${t('mutashabihat.subtitle', lang)}</p>

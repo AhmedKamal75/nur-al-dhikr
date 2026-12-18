@@ -29,6 +29,7 @@ import { escapeHTML } from '../core/utils.js';
 import { daysSinceBackup, formatBytes } from '../services/dataHealth.js';
 import { backupStale } from '../services/backup.js';
 import { isReturningUser } from '../domain/onboarding.js';
+import { dayCount } from '../core/i18n/plural.js';
 
 /** Upper bound for a believable snapshot byte count (1 GiB); beyond it the value is junk. */
 export const MAX_SNAPSHOT_BYTES = 1073741824;
@@ -124,12 +125,20 @@ export function backupSummaryHTML(state, opts = {}) {
   const exportLine =
     d.exportDays == null
       ? escapeHTML(t('settings.dataLastBackupNever', lang))
-      : escapeHTML(t('settings.dataLastBackupDays', lang, { n: d.exportDays }));
+      : escapeHTML(
+          t('settings.dataLastBackupDays', lang, {
+            n: dayCount(d.exportDays, lang, { grammaticalCase: 'gen' }),
+          })
+        );
 
   let autoLine =
     d.autoDays == null
       ? escapeHTML(t('settings.dataAutoNever', lang))
-      : escapeHTML(t('settings.dataAutoLine', lang, { n: d.autoDays }));
+      : escapeHTML(
+          t('settings.dataAutoLine', lang, {
+            n: dayCount(d.autoDays, lang, { grammaticalCase: 'gen' }),
+          })
+        );
   if (d.autoDays != null && d.autoBytes != null) {
     const size = formatBytes(d.autoBytes, lang) ?? String(d.autoBytes);
     autoLine += ` · <span dir="ltr">${escapeHTML(t('backup.summarySize', lang, { size }))}</span>`;
@@ -140,7 +149,9 @@ export function backupSummaryHTML(state, opts = {}) {
     const line =
       d.exportDays == null
         ? t('settings.dataBackupNever', lang)
-        : t('settings.dataBackupStale', lang, { n: d.exportDays });
+        : t('settings.dataBackupStale', lang, {
+            n: dayCount(d.exportDays, lang, { grammaticalCase: 'gen' }),
+          });
     nudge = `<p class="panel__subtext">${icon('shield', { size: 13 })} ${escapeHTML(line)} <button type="button" class="link-btn link-btn--sm" data-action="export-backup">${escapeHTML(t('settings.exportBackup', lang))}</button></p>`;
   }
 

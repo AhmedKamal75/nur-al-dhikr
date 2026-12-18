@@ -39,6 +39,7 @@ import {
   weakTajweedRules,
   PRACTICE_ROUND_SIZE,
 } from '../domain/tajweedPractice.js';
+import { digits } from '../core/i18n/plural.js';
 
 const LEVEL_I18N = { 1: 'practice.level1', 2: 'practice.level2', 3: 'practice.level3' };
 
@@ -67,7 +68,7 @@ export function buildPracticePicker(state, answerMode = 'find-spans') {
         <span class="practice-rule__swatch"${color ? ` style="background:${color}"` : ' style="border-style:dashed"'} title="${on ? '' : escapeHTML(t('tajweed.disabledNote', lang))}"></span>
         <span class="practice-rule__text">
           <span class="practice-rule__name">${escapeHTML(pickLocale(rule.name, lang))}</span>
-          <span class="practice-rule__acc">${acc == null ? t('practice.notYet', lang) : t('practice.accuracy', lang, { n: acc })}</span>
+          <span class="practice-rule__acc">${acc == null ? t('practice.notYet', lang) : t('practice.accuracy', lang, { n: digits(acc, lang) })}</span>
         </span>
         <span class="practice-rule__level practice-rule__level--${level}">${t(LEVEL_I18N[level], lang)}</span>
         ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 16, className: 'practice-rule__chevron' })}
@@ -211,12 +212,12 @@ export function buildPracticeRound(state, session) {
       ? `
     <div class="practice-round__hud" aria-live="polite">
       <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, {
-        n: session.qIndex + 1,
-        total: session.questions.length || PRACTICE_ROUND_SIZE,
+        n: digits(session.qIndex + 1, lang),
+        total: digits(session.questions.length || PRACTICE_ROUND_SIZE, lang),
       })}</span>
       ${
         session.roundStreak > 1
-          ? `<span class="practice-round__streak">${t('practice.streakOn', lang, { n: session.roundStreak })}</span>`
+          ? `<span class="practice-round__streak">${t('practice.streakOn', lang, { n: digits(session.roundStreak, lang) })}</span>`
           : ''
       }
     </div>`
@@ -278,9 +279,9 @@ export function buildPracticeSummary(state, session) {
     <h2 id="modal-title-practice">${t('practice.roundDone', lang)}</h2>
     <div class="practice-summary__score" role="status" aria-live="polite">
       <strong dir="ltr">${clean}/${total}</strong>
-      <span>${t('practice.roundScore', lang, { n: clean, total })}</span>
+      <span>${t('practice.roundScore', lang, { n: digits(clean, lang), total })}</span>
     </div>
-    ${best > 1 ? `<p class="practice-summary__streak">${t('practice.streakOn', lang, { n: best })}</p>` : ''}
+    ${best > 1 ? `<p class="practice-summary__streak">${t('practice.streakOn', lang, { n: digits(best, lang) })}</p>` : ''}
     <p class="panel__subtext">${t(missed ? 'practice.summaryEncourage' : 'practice.summaryFlawless', lang)}</p>
     <div class="practice-summary__actions">
       <button type="button" class="btn btn--primary" data-action="practice-start" data-rule="${againRule}" data-mode="${mode}">${t('practice.again', lang)}</button>
@@ -453,8 +454,8 @@ export function renderClassifyRoundHtml(state, session) {
     <div class="tajweed-practice__options" role="group" aria-label="${escapeHTML(t('practice.classifyQuestion', lang))}">${options}</div>
     ${feedback}
     <div class="practice-round__hud" aria-live="polite">
-      <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, { n: session.qIndex + 1, total: session.questions.length })}</span>
-      ${session.roundStreak > 1 ? `<span class="practice-round__streak">${t('practice.streakOn', lang, { n: session.roundStreak })}</span>` : ''}
+      <span class="practice-round__progress" dir="ltr">${t('practice.questionOf', lang, { n: digits(session.qIndex + 1, lang), total: digits(session.questions.length, lang) })}</span>
+      ${session.roundStreak > 1 ? `<span class="practice-round__streak">${t('practice.streakOn', lang, { n: digits(session.roundStreak, lang) })}</span>` : ''}
     </div>
     ${
       session.checked
