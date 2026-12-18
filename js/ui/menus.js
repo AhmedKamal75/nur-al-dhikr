@@ -7,6 +7,7 @@
 import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** camelCase -> kebab-case, so JS object keys survive the round trip through
  *  HTML data-* attributes and back out via element.dataset (which only
@@ -53,7 +54,7 @@ export function buildCollectionPicker(item, state) {
     <label class="picker-row">
       <input type="checkbox" data-action="collection-picker-toggle" data-collection-id="${escapeHTML(c.id)}" data-item-id="${escapeHTML(item.id)}" ${has ? 'checked' : ''} />
       <span>${escapeHTML(pickLocale(c.name, lang))}</span>
-      <span class="picker-row__count">${c.items.length}</span>
+      <span class="picker-row__count">${digits(c.items.length, lang)}</span>
     </label>`;
     })
     .join('');
@@ -82,7 +83,7 @@ export function buildMovePicker(item, state) {
       return `
     <div class="picker-row">
       <span>${escapeHTML(pickLocale(c.name, lang))}</span>
-      <span class="picker-row__count">${c.items.length}</span>
+      <span class="picker-row__count">${digits(c.items.length, lang)}</span>
       <button type="button" class="btn btn--secondary btn--sm" data-action="move-to-collection" data-collection-id="${escapeHTML(c.id)}" data-item-id="${escapeHTML(item.id)}" ${has ? 'disabled' : ''}>
         ${t('favorites.moveTo', lang)}
       </button>
