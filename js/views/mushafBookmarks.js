@@ -8,6 +8,7 @@ import { t } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
+import { digits } from '../core/i18n/plural.js';
 
 /** Saved per-ayah bookmarks list, opened from the Mushaf topbar.
  *  Bookmarks can be filed into user-made folders and carry a short note.
@@ -61,7 +62,7 @@ export function buildMushafBookmarks(state) {
     ...folders.map(
       (f) => `
       <span class="mushaf-folder-chip-wrap">
-        ${chip(f.id, f.name, `<span class="chip__count">${state.ayahBookmarks.filter((b) => b.folderId === f.id).length}</span>`)}
+        ${chip(f.id, f.name, `<span class="chip__count">${digits(state.ayahBookmarks.filter((b) => b.folderId === f.id).length, lang)}</span>`)}
         <button type="button" class="chip__x" data-action="bookmark-delete-folder" data-folder="${escapeHTML(f.id)}" aria-label="${deleteFolderLabel(f.name)}">×</button>
       </span>`
     ),
@@ -126,7 +127,7 @@ export function buildMushafBookmarks(state) {
 
   return `
   <div class="mushaf-bookmarks">
-    <h2 id="modal-title-mushaf-bookmarks">${t('mushaf.bookmarks', lang)} <span class="chip__count">${state.ayahBookmarks.length}</span></h2>
+    <h2 id="modal-title-mushaf-bookmarks">${t('mushaf.bookmarks', lang)} <span class="chip__count">${digits(state.ayahBookmarks.length, lang)}</span></h2>
     <div class="mushaf-folder-chips">${folderChips}</div>
     ${visible.length ? rows : `<p class="empty-hint">${t('mushaf.folderEmpty', lang)}</p>`}
   </div>`;
