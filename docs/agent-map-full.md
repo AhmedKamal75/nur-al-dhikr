@@ -2755,7 +2755,7 @@ job: the Khatma (Qur'an completion) tracker: progress panel, plan editor, histor
 - exports: `buildMushafTrack` (function), `juzMilestoneRow` (function), `buildKhatmaPlanForm` (function)
 - emits: `khatma-clear-plan`, `khatma-open-plan`, `khatma-ramadan-preset`, `mushaf-reset-progress`
 - handles: —
-- i18n: `khatma.ahead`, `khatma.behind`, `khatma.behindSchedule`, `khatma.clearPlan`, `khatma.completeBanner`, `khatma.dailyLabel`, `khatma.deadline`, `khatma.history`, `khatma.juzDone`, `khatma.lastDays`, `khatma.lastDaysOne`, `khatma.neededPerDay`, `khatma.onTrack`, `khatma.pace`, `khatma.planHint`, `khatma.planTitle`, `khatma.projected`, `khatma.ramadanPreset`, `khatma.ramadanPresetHint`, `khatma.save` (+7 more)
+- i18n: `khatma.ahead`, `khatma.behind`, `khatma.behindSchedule`, `khatma.clearPlan`, `khatma.completeBanner`, `khatma.dailyLabel`, `khatma.deadline`, `khatma.history`, `khatma.juzDone`, `khatma.lastDays`, `khatma.lastDaysOne`, `khatma.neededPerDay`, `khatma.onTrack`, `khatma.pace`, `khatma.planHint`, `khatma.planTitle`, `khatma.projected`, `khatma.ramadanPreset`, `khatma.ramadanPresetHint`, `khatma.save` (+8 more)
 - routes: —
 
 ### `js/views/kids.js`
