@@ -1,3 +1,7 @@
+# v5.17.304 - The two Forty Hadith books read in Arabic
+
+- In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.
+
 # v5.17.303 - Hadith contents and Kids in Arabic digits
 
 - The hadith contents list and the Kids screen now write their counts in Arabic digits.

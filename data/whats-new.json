@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.304",
+      "title": "The two Forty Hadith books read in Arabic",
+      "date": "2026-12-18",
+      "en": "In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.",
+      "ar": "في الواجهة العربية تظهر الأربعون النووية والأربعون القدسية باسميهما العربيين."
+    },
+    {
       "version": "5.17.303",
       "title": "Hadith contents and Kids in Arabic digits",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "If you open search while the app is still loading, it no longer disappears when loading finishes.",
       "ar": "إذا فتحت البحث قبل أن يكتمل بدء التطبيق، لم يعد يختفي بعده."
-    },
-    {
-      "version": "5.17.299",
-      "title": "Sizes in Arabic now read in Arabic digits",
-      "date": "2026-12-17",
-      "en": "In the Arabic interface, sizes use Arabic digits and Arabic unit names, and a book shows the same size when you download it and when you free the space back.",
-      "ar": "في الواجهة العربية أصبحت الأحجام تُكتب بالأرقام ٠١٢٣٤٥٦٧٨٩ وبوحدات عربية، ويعرض الكتاب الحجم نفسه عند تنزيله وعند تحرير مساحته."
     }
   ]
 }

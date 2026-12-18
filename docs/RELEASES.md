@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.304 - The two Forty Hadith books read in Arabic
+
+Date: 2026-12-18
+
+- In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.
+  Arabic: في الواجهة العربية تظهر الأربعون النووية والأربعون القدسية باسميهما العربيين.
+
 ## v5.17.303 - Hadith contents and Kids in Arabic digits
 
 Date: 2026-12-18
