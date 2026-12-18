@@ -21,7 +21,7 @@ import { selectors } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { cardHTML } from '../ui/card.js';
 import { notFoundStateHTML } from '../ui/emptyState.js';
-import { itemCount } from '../core/i18n/plural.js';
+import { itemCount, matchedCount, digits } from '../core/i18n/plural.js';
 
 /**
  * Share text: collection name + numbered titles in the UI language (the
@@ -106,8 +106,8 @@ export function renderCollection(state) {
       <p class="view__meta">${
         q
           ? t('collections.matchedCount', lang, {
-              n: lang === 'ar' ? itemCount(entries.length, lang) : entries.length,
-              total,
+              n: matchedCount(entries.length, lang),
+              total: digits(total, lang),
             })
           : itemCount(total, lang)
       }</p>

@@ -884,7 +884,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `digits` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `prayerCount` (function), `sampleCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
+- exports: `digits` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `prayerCount` (function), `sampleCount` (function), `matchedCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4569,6 +4569,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `matchChildrenDeep`: `js/app/renderer.js`
 - `matchRegistry`: `js/app/events.js`
 - `matchSettingsSection`: `js/views/settings.js`
+- `matchedCount`: `js/core/i18n/plural.js`
 - `matchesAccentWord`: `js/domain/tajweed.js`
 - `matchesTheme`: `js/domain/dailyAyah.js`
 - `materializeWordStudy`: `js/domain/wordStudy.js`
@@ -6994,6 +6995,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `matchchildren`: `js/app/renderer.js`
 - `matchchildrendeep`: `js/app/renderer.js`
 - `matched`: `js/domain/rootAwareSearch.js`
+- `matchedcount`: `js/core/i18n/plural.js`
 - `matches`: `js/domain/moods.js`
 - `matchesaccentword`: `js/domain/tajweed.js`
 - `matchestheme`: `js/domain/dailyAyah.js`

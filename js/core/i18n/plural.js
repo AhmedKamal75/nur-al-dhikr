@@ -99,6 +99,7 @@ export const passageCount = (n, lang, opts) => countedPhrase('passage', n, lang,
 export const hadithUnitCount = (n, lang, opts) => countedPhrase('hadithUnit', n, lang, opts);
 export const prayerCount = (n, lang, opts) => countedPhrase('prayer', n, lang, opts);
 export const sampleCount = (n, lang, opts) => countedPhrase('sample', n, lang, opts);
+export const matchedCount = (n, lang, opts) => countedPhrase('matched', n, lang, opts);
 
 /**
  * (v5.17.301) The name the mushaf banner and the search meta already use. Kept

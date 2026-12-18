@@ -83,7 +83,7 @@ for (const lang of ['en', 'ar']) {
       // at 1 and 2, so the expectation is the phrase rather than a numeral.
       assert.match(
         renderCollection(state),
-        new RegExp(lang === 'en' ? '0 of 1 items' : `لا نتائج من 1|٠ عنصرًا من 1`)
+        new RegExp(lang === 'en' ? '0 of 1 items' : `٠ عنصرًا من ١`)
       );
       delete state.activeParams.q;
       state.settings.contentPrefs.hiddenItems = { a: true, b: true };
@@ -93,7 +93,7 @@ for (const lang of ['en', 'ar']) {
       state.activeParams.q = 'Alpha';
       assert.match(
         renderCollection(state),
-        new RegExp(lang === 'en' ? '1 of 2 items' : `عنصر واحد من 2|عنصران من 2`)
+        new RegExp(lang === 'en' ? '1 of 2 items' : `عنصر واحد من ٢|عنصران من ٢`)
       );
       assert.equal(collectionReadableCount(state, col), 2);
       assert.deepEqual(col.items, original);

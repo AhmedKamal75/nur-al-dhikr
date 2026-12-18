@@ -2754,6 +2754,16 @@ export const ar = {
   'count.sample.two.obl': 'عيّنتين',
   'count.sample.few': '{n} عيّنات',
   'count.sample.many': '{n} عيّنةً',
+  // English does not name this noun; the Arabic does. "3 of 12" is the right
+  // English for a filtered list, and putting the noun back into it to match a
+  // helper's shape would be choosing worse copy for the reader's language.
+  'count.matched.one.nom': 'عنصر واحد',
+  'count.matched.one.acc': 'عنصرًا واحدًا',
+  'count.matched.one.gen': 'عنصرٍ واحدٍ',
+  'count.matched.two.nom': 'عنصران',
+  'count.matched.two.obl': 'عنصرين',
+  'count.matched.few': '{n} عناصر',
+  'count.matched.many': '{n} عنصرًا',
   'count.ayah.few': '{n} آيات',
   'count.ayah.many': '{n} آيةً',
   'count.account.few': '{n} حسابات',
