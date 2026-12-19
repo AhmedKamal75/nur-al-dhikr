@@ -108,8 +108,8 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
       prefs({ offsets: { fajr: 5, maghrib: -3, dhuhr: 0, sunrise: 61, isha: 'x' } }),
       'en'
     );
-    assert.ok(line.includes(`${en['prayer.fajr']} +5m`), 'Fajr +5 with the minute unit');
-    assert.ok(line.includes(`${en['prayer.maghrib']} -3m`), 'Maghrib −3');
+    assert.ok(line.includes(`${en['prayer.fajr']} +5 m`), 'Fajr +5 with the minute unit');
+    assert.ok(line.includes(`${en['prayer.maghrib']} -3 m`), 'Maghrib −3');
     assert.ok(!line.includes(en['prayer.offsetsNone']), 'absence label gone when offsets exist');
     assert.ok(!line.includes(en['prayer.dhuhr']), 'zero offset never listed');
     assert.ok(!line.includes(en['prayer.isha']), 'non-numeric offset ignored');
@@ -119,7 +119,7 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
   test('AR offsets use the AR prayer names and the AR minute unit', () => {
     const line = prayerMethodLine(prefs({ offsets: { fajr: 5 } }), 'ar');
     assert.ok(line.includes(ar['prayer.fajr']), 'AR prayer name');
-    assert.ok(line.includes('+٥ د'), 'AR minute unit on the signed delta');
+    assert.ok(line.includes('+٥ د'), 'AR minute unit on the signed delta');
   });
 
   test('hostile prefs degrade like the engine — MWL/Standard, offsets dropped', () => {
@@ -176,7 +176,7 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(html.includes(en['prayer.method.Karachi']), 'method named on the hero');
     assert.ok(html.includes(en['prayer.asr.Hanafi']), 'Asr convention on the hero');
     assert.ok(
-      !html.includes(`${en['prayer.fajr']} +5m`),
+      !html.includes(`${en['prayer.fajr']} +5 m`),
       'offset detail stays out of the focal hero'
     );
     assert.ok(html.includes('Source (unverified):'), 'the focal line keeps provenance honest');

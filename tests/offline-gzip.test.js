@@ -198,7 +198,7 @@ test('gzip: view shows the storage-mode section with live state', () => {
   // (v5.17.299) the compressed figure is generated from the groups and
   // formatted in the reader's language, so it is not a number typed into a
   // sentence and cannot disagree with the button beside it.
-  assert.ok(html.includes('about 30 MB'));
+  assert.ok(html.includes('about 30 MB'));
 });
 
 test('gzip: compress-data script only zips JSON, recursively', async (t) => {

@@ -164,7 +164,7 @@ describe('card render per state, both surfaces', () => {
     ]) {
       assert.ok(html.includes('Last backup: 2 days ago'), 'export age stated');
       assert.ok(html.includes('Auto-backup on this device: 1 day ago'), 'snapshot age stated');
-      assert.ok(html.includes('Snapshot size: 14.2 KB'), 'snapshot size stated');
+      assert.ok(html.includes('Snapshot size: 14.2 KB'), 'snapshot size stated');
       assert.ok(!html.includes('last export'), 'fresh exports stay quiet');
       // (v5.17.241, B134) as above: the entry belongs to the offline variant.
       assert.equal(
@@ -249,7 +249,7 @@ describe('link wiring: Offline ↔ Settings restore entry', () => {
     });
     const off = backupSummaryHTML(s, { variant: 'offline', now: NOW });
     const set = backupSummaryHTML(s, { variant: 'settings', now: NOW });
-    for (const fact of ['Last backup: 2 days ago', '1 day ago', 'Snapshot size: 1 KB']) {
+    for (const fact of ['Last backup: 2 days ago', '1 day ago', 'Snapshot size: 1 KB']) {
       assert.ok(off.includes(fact) && set.includes(fact), `shared fact: ${fact}`);
     }
     assert.ok(

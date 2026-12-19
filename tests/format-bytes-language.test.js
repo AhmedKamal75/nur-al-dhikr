@@ -16,22 +16,22 @@ import { formatBytes, toArabicDigits } from '../js/core/utils.js';
 
 describe('formatBytes in the reader language', () => {
   test('English keeps its units and Latin digits', () => {
-    assert.equal(formatBytes(12966431, 'en'), '12.4 MB');
-    assert.equal(formatBytes(178 * 1024 * 1024, 'en'), '178 MB', 'a whole value keeps no decimal');
-    assert.equal(formatBytes(75789, 'en'), '74 KB');
-    assert.equal(formatBytes(900, 'en'), '900 B');
-    assert.equal(formatBytes(0, 'en'), '0 B');
+    assert.equal(formatBytes(12966431, 'en'), '12.4 MB');
+    assert.equal(formatBytes(178 * 1024 * 1024, 'en'), '178 MB', 'a whole value keeps no decimal');
+    assert.equal(formatBytes(75789, 'en'), '74 KB');
+    assert.equal(formatBytes(900, 'en'), '900 B');
+    assert.equal(formatBytes(0, 'en'), '0 B');
   });
 
   test('Arabic uses Arabic-Indic digits and a spelled-out unit', () => {
-    assert.equal(formatBytes(12966431, 'ar'), '١٢٫٤ ميجابايت');
-    assert.equal(formatBytes(75789, 'ar'), '٧٤ كيلوبايت');
-    assert.equal(formatBytes(900, 'ar'), '٩٠٠ بايت');
-    assert.equal(formatBytes(0, 'ar'), '٠ بايت');
-    assert.equal(formatBytes(1610612736, 'ar'), '١٫٥ غيغابايت');
+    assert.equal(formatBytes(12966431, 'ar'), '١٢٫٤ ميجابايت');
+    assert.equal(formatBytes(75789, 'ar'), '٧٤ كيلوبايت');
+    assert.equal(formatBytes(900, 'ar'), '٩٠٠ بايت');
+    assert.equal(formatBytes(0, 'ar'), '٠ بايت');
+    assert.equal(formatBytes(1610612736, 'ar'), '١٫٥ غيغابايت');
     assert.equal(
       formatBytes(178 * 1024 * 1024, 'ar'),
-      '١٧٨ ميجابايت',
+      '١٧٨ ميجابايت',
       'a whole value keeps no decimal'
     );
   });
