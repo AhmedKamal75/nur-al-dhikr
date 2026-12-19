@@ -253,9 +253,22 @@ export function languageProbe(opts) {
     consider('text', el, node.nodeValue || '');
   }
 
+  // A form control's value and placeholder are machine-facing: the reader
+  // types digits and the app parses them, so the field shows what the keyboard
+  // produced. aria-valuenow, min and max are the same kind of thing on a
+  // range or a progress element.
+  const isFormValue = (el, attr) => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      return attr === 'placeholder' || attr === 'value';
+    }
+    return attr === 'aria-valuenow' || attr === 'min' || attr === 'max';
+  };
+
   for (const el of document.querySelectorAll('[title], [aria-label], [alt], [placeholder]')) {
     if (!visible(el)) continue;
     for (const attr of ['title', 'aria-label', 'alt', 'placeholder']) {
+      if (isFormValue(el, attr)) continue;
       const v = el.getAttribute(attr);
       if (v) consider(attr, el, v);
     }

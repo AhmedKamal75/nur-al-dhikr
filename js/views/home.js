@@ -12,6 +12,7 @@ import {
   dateKey,
   escapeHTML,
   normalizeSearch,
+  titleDigits,
 } from '../core/utils.js';
 import { selectors } from '../core/state.js';
 import { sessionFlag } from '../domain/sessionFlags.js';
@@ -874,7 +875,7 @@ function browserTileHTML(state, cat, lang) {
         <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${itemCount(items.length, lang)}`)}">
           <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
           <span class="category-tile__text">
-            <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
+            <span class="category-tile__name">${escapeHTML(titleDigits(categoryDisplayName(cat, lang), lang))}</span>
             <span class="category-tile__count">${itemCount(items.length, lang)}</span>
             ${progress}
           </span>

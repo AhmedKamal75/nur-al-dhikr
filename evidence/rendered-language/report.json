@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "c05ba372",
-    "measuredPathsDirtyCount": 2
+    "head": "8560c657",
+    "measuredPathsDirtyCount": 4
   },
-  "generatedAt": "2026-12-19T14:11:13.397Z",
+  "generatedAt": "2026-12-19T14:12:13.786Z",
   "enforcing": false,
   "routes": 37,
   "cells": [
@@ -16,7 +16,7 @@
     {
       "route": "library",
       "path": "#/library",
-      "findings": 4,
+      "findings": 3,
       "exempted": 0
     },
     {
@@ -34,7 +34,7 @@
     {
       "route": "focus",
       "path": "#/focus",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -112,7 +112,7 @@
     {
       "route": "zakat",
       "path": "#/zakat",
-      "findings": 9,
+      "findings": 6,
       "exempted": 0
     },
     {
@@ -230,7 +230,7 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 110,
+  "totalFindings": 105,
   "totalExempted": 1,
   "findings": [
     {
@@ -239,14 +239,6 @@
       "kind": "text",
       "where": "section.view.view--library > section.home-browser > section#home-section-pdf-duas > p.library-section__desc",
       "text": "أدعية صحيحة من: جوامع دعاء النبي، 100 دعاء للمنجد، من يدعوني للميمان، مناجاة المحسنين للمقدم، الرقية للقحطاني",
-      "latin": "100"
-    },
-    {
-      "route": "library",
-      "path": "#/library",
-      "kind": "text",
-      "where": "div.category-tile-wrap > a.category-tile > span.category-tile__text > span.category-tile__name",
-      "text": "100 دعاء من الكتاب والسنة (المنجد)",
       "latin": "100"
     },
     {
@@ -263,14 +255,6 @@
       "kind": "aria-label",
       "where": "section#home-section-pdf-duas > div.category-grid > div.category-tile-wrap > a.category-tile",
       "text": "100 دعاء من الكتاب والسنة (المنجد) — ١٠ عناصر",
-      "latin": "100"
-    },
-    {
-      "route": "focus",
-      "path": "#/focus",
-      "kind": "text",
-      "where": "ul.focus-picker > li.focus-picker__row > a.focus-picker__link > span.focus-picker__name",
-      "text": "100 دعاء من الكتاب والسنة (المنجد)",
       "latin": "100"
     },
     {
@@ -864,30 +848,6 @@
       "where": "details.zakat-secondary-disclosure > div.zakat-secondary-disclosure__body > section.panel > p.panel__subtext",
       "text": "تُؤدى قبل صلاة العيد، صاعًا (نحو 2.5–3 كغ) من قوت البلد عن كل فرد.",
       "latin": "3"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-goldGrams",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-silverGrams",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-price-row > label.field > input.input",
-      "text": "0",
-      "latin": "0"
     },
     {
       "route": "roots",

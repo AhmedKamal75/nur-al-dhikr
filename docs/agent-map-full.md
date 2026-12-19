@@ -796,7 +796,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 
 job: Small, pure, dependency-free helper functions. Never imports state, storage, or the DOM directly (except where explicitly a DOM helper).
 
-- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function)
+- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `titleDigits` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5274,6 +5274,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `timeCount`: `js/core/i18n/plural.js`
 - `timetableCell`: `js/domain/prayerExport.js`
 - `tint`: `js/services/shareCard.js`
+- `titleDigits`: `js/core/utils.js`
 - `toArabicDigits`: `js/core/utils.js`
 - `toEasternArabicNumerals`: `js/core/utils.js`
 - `toGregorian`: `js/domain/calendar.js`
@@ -8406,6 +8407,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `tint`: `js/services/shareCard.js`
 - `tiny`: `js/app.js`
 - `title`: `js/ui/emptyState.js`, `js/ui/shell.js`, `js/views/installRow.js`
+- `titledigits`: `js/core/utils.js`
 - `toarabicdigits`: `js/core/utils.js`
 - `toast`: `js/app/updatePrompt.js`, `js/ui/toast.js`
 - `today`: `js/app/readingTimer.js`, `js/domain/worship.js`
