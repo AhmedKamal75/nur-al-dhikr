@@ -29,9 +29,12 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
+import { TRANSLATION_EDITIONS } from '../../js/core/config/quran.js';
 import {
   ALLOW,
   ALLOW_LITERALS,
+  reciterLiterals,
+  editionLiterals,
   EXEMPTIONS,
   ENFORCING,
   languageProbe,
@@ -51,12 +54,21 @@ const EXTRA_ROUTES = [
   { view: 'prayer', path: '#/prayer' },
 ];
 
+const reciters = JSON.parse(readFileSync(path.join(process.cwd(), 'data/reciters.json'), 'utf8'));
+
 const census = JSON.parse(
   readFileSync(path.join(process.cwd(), 'evidence/overhaul-e2e/route-census.json'), 'utf8')
 );
 const ROUTES = [...census.routes, ...EXTRA_ROUTES];
 
 const REPORT_DIR = path.join(process.cwd(), 'evidence/rendered-language');
+
+/** The literal list is the hand-kept one plus the corpus's reciter names. */
+const LITERALS = [
+  ...ALLOW_LITERALS,
+  ...reciterLiterals(reciters.reciters || []),
+  ...editionLiterals(TRANSLATION_EDITIONS),
+];
 
 /** Record what tree this report measured, so the file cannot drift silently. */
 function provenance() {
@@ -123,9 +135,10 @@ test.describe('rendered language', () => {
       const result = await page.evaluate(languageProbe, {
         allow: ALLOW.map(({ name, pattern }) => ({
           name,
-          pattern: pattern.source + pattern.flags,
+          source: pattern.source,
+          flags: pattern.flags,
         })),
-        literals: ALLOW_LITERALS,
+        literals: LITERALS,
         exemptions: EXEMPTIONS.map(({ selector, reason, clearsWhen }) => ({
           selector,
           reason,
@@ -168,7 +181,7 @@ test.describe('rendered language', () => {
       exempted,
       allowList: {
         patterns: ALLOW.map((r) => ({ name: r.name, pattern: r.pattern.source })),
-        literals: ALLOW_LITERALS,
+        literals: LITERALS,
         exemptions: EXEMPTIONS,
       },
     };

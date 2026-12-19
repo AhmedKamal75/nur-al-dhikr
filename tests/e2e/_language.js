@@ -63,7 +63,12 @@ export const ALLOW = [
     // have. This is why it is its own category rather than folded into
     // version strings: the reason is different, and the next reader needs the
     // real one.
-    pattern: /\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\+(?:[A-Z]|F\d{1,2})\b/g,
+    pattern: /\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\+[A-Z0-9]\b|\b(?:Enter|Esc|Space|Tab)\b/g,
+  },
+  {
+    name: 'filename',
+    // A backup file, a CSV export, a shared PDF: a file name, not a sentence.
+    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|ics|html)\b/gi,
   },
 ];
 
@@ -75,6 +80,45 @@ export const ALLOW_LITERALS = [
 ];
 
 /**
+ * Reciter names, built from the corpus rather than typed out: the styleguide's
+ * transliteration exception names them explicitly, and a hand-kept list of 300
+ * names is a list that goes stale the next time a reciter is added. Longest
+ * first, so "Abdullah Ali Jabir" is stripped before "Abdullah" leaves the rest
+ * of the name behind as a finding.
+ */
+export function editionLiterals(editions) {
+  const seen = new Set();
+  const out = [];
+  for (const e of editions) {
+    for (const text of [e.native, e.author]) {
+      const t = (text || '').trim();
+      if (!t || seen.has(t)) continue;
+      seen.add(t);
+      out.push({
+        text: t,
+        reason: 'a translation edition’s own name or its translator — proper nouns (§i18n)',
+      });
+    }
+  }
+  return out.sort((a, b) => b.text.length - a.text.length);
+}
+
+export function reciterLiterals(reciters) {
+  const seen = new Set();
+  const out = [];
+  for (const r of reciters) {
+    const name = (r.nameEn || '').trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    out.push({
+      text: name,
+      reason: 'reciter name — the transliteration exception the styleguide names (§i18n)',
+    });
+  }
+  return out.sort((a, b) => b.text.length - a.text.length);
+}
+
+/**
  * Named temporary exemptions: Latin that is real, known, and not this
  * release's to fix. Each names what clears it. An exemption with a named
  * clearer is debt; one without is a hiding place.
@@ -84,7 +128,7 @@ export const EXEMPTIONS = [
     selector: '.home-hero__hijri',
     reason: 'the Hijri date renders Latin digits (9 رجب 1448 هـ)',
     clearsWhen:
-      'the dates batch — 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
+      'C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
   },
 ];
 
@@ -101,7 +145,9 @@ export function languageProbe(opts) {
 
   const strip = (s) => {
     let out = s;
-    for (const rule of allow) out = out.replace(new RegExp(rule.pattern), ' ');
+    // source and flags travel separately: concatenating them builds a pattern
+    // whose tail is the flag letters, which silently stops matching.
+    for (const rule of allow) out = out.replace(new RegExp(rule.source, rule.flags), ' ');
     for (const lit of literals) out = out.split(lit.text).join(' ');
     return out;
   };
@@ -133,10 +179,31 @@ export function languageProbe(opts) {
     return null;
   };
 
+  /**
+   * A bare number that IS a navigation target is a key, not a count: the
+   * reader clicks it to go somewhere, and the number is what they would have
+   * to match against the destination. Decided by structure, not by a list of
+   * numbers: the number must appear in the destination the element navigates
+   * to. A number with no destination behind it — "0/5", "0 / 6236" — is a
+   * count, which is what this sweep exists to catch.
+   */
+  const isNavigationKey = (el, raw) => {
+    const text = raw.trim();
+    if (!/^\d{1,4}$/.test(text)) return false;
+    const target = el.closest('a[href], button, [role="button"], [data-route], [data-href]');
+    if (!target) return false;
+    const haystack = [target.getAttribute('href') || ''];
+    for (const attr of target.getAttributeNames()) {
+      if (attr !== 'href') haystack.push(target.getAttribute(attr) || '');
+    }
+    return haystack.some((v) => new RegExp('(^|[^0-9])' + text + '([^0-9]|$)').test(v));
+  };
+
   const found = [];
   const exempted = [];
 
   const consider = (kind, el, raw) => {
+    if (kind === 'text' && isNavigationKey(el, raw)) return;
     const rest = strip(raw);
     const letters = rest.match(letterRun) || [];
     const digits = rest.match(digitRun) || [];

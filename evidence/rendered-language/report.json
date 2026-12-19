@@ -1,190 +1,190 @@
 {
   "provenance": {
-    "head": "c65b96c6",
+    "head": "276830f6",
     "measuredPathsDirtyCount": 0
   },
-  "generatedAt": "2026-12-19T10:52:21.373Z",
+  "generatedAt": "2026-12-19T10:55:19.000Z",
   "enforcing": false,
   "routes": 37,
   "cells": [
     {
       "route": "home",
       "path": "#/home",
-      "findings": 3,
+      "findings": 1,
       "exempted": 1
     },
     {
       "route": "library",
       "path": "#/library",
-      "findings": 6,
+      "findings": 4,
       "exempted": 0
     },
     {
       "route": "category",
       "path": "#/category",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "mood",
       "path": "#/mood",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "focus",
       "path": "#/focus",
-      "findings": 83,
+      "findings": 81,
       "exempted": 0
     },
     {
       "route": "search",
       "path": "#/search",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "favorites",
       "path": "#/favorites",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "collections",
       "path": "#/collections",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "collection",
       "path": "#/collection",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "statistics",
       "path": "#/statistics",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "tasbih",
       "path": "#/tasbih",
-      "findings": 12,
+      "findings": 5,
       "exempted": 0
     },
     {
       "route": "prayer",
       "path": "#/prayer",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "qibla",
       "path": "#/qibla",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "checklist",
       "path": "#/checklist",
-      "findings": 17,
+      "findings": 15,
       "exempted": 0
     },
     {
       "route": "quiz",
       "path": "#/quiz",
-      "findings": 5,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "calendar",
       "path": "#/calendar",
-      "findings": 102,
+      "findings": 67,
       "exempted": 0
     },
     {
       "route": "ramadan",
       "path": "#/ramadan",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "zakat",
       "path": "#/zakat",
-      "findings": 22,
+      "findings": 9,
       "exempted": 0
     },
     {
       "route": "audio",
       "path": "#/audio",
-      "findings": 457,
+      "findings": 393,
       "exempted": 0
     },
     {
       "route": "quran",
       "path": "#/quran",
-      "findings": 116,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "roots",
       "path": "#/roots",
-      "findings": 3,
+      "findings": 1,
       "exempted": 0
     },
     {
       "route": "hadith",
       "path": "#/hadith",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "mushaf",
       "path": "#/mushaf",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "settings",
       "path": "#/settings",
-      "findings": 37,
+      "findings": 7,
       "exempted": 0
     },
     {
       "route": "about",
       "path": "#/about",
-      "findings": 18,
+      "findings": 10,
       "exempted": 0
     },
     {
       "route": "editor",
       "path": "#/editor",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "mutashabihat",
       "path": "#/mutashabihat",
-      "findings": 4,
+      "findings": 2,
       "exempted": 0
     },
     {
       "route": "journal",
       "path": "#/journal",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "certificate",
       "path": "#/certificate",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "garden",
       "path": "#/garden",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -196,41 +196,41 @@
     {
       "route": "kids",
       "path": "#/kids",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "offline",
       "path": "#/offline",
-      "findings": 9,
+      "findings": 7,
       "exempted": 0
     },
     {
       "route": "tajweed-course",
       "path": "#/tajweed-course",
-      "findings": 84,
+      "findings": 82,
       "exempted": 0
     },
     {
       "route": "my-notes",
       "path": "#/my-notes",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "hadith",
       "path": "#/hadith",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "prayer",
       "path": "#/prayer",
-      "findings": 2,
+      "findings": 0,
       "exempted": 0
     }
   ],
-  "totalFindings": 1018,
+  "totalFindings": 684,
   "totalExempted": 1,
   "findings": [
     {
@@ -240,22 +240,6 @@
       "where": "section.home-section.home-section--today > section.home-today > a.home-today__cell > span.home-today__value",
       "text": "0/5",
       "latin": "0"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "library",
@@ -284,58 +268,10 @@
     {
       "route": "library",
       "path": "#/library",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "library",
-      "path": "#/library",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "library",
-      "path": "#/library",
       "kind": "aria-label",
       "where": "section#home-section-pdf-duas > div.category-grid > div.category-tile-wrap > a.category-tile",
       "text": "100 دعاء من الكتاب والسنة (المنجد) — ١٠ عناصر",
       "latin": "100"
-    },
-    {
-      "route": "category",
-      "path": "#/category",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "category",
-      "path": "#/category",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "mood",
-      "path": "#/mood",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "mood",
-      "path": "#/mood",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "focus",
@@ -986,110 +922,6 @@
       "latin": "eid"
     },
     {
-      "route": "focus",
-      "path": "#/focus",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "focus",
-      "path": "#/focus",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "search",
-      "path": "#/search",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "search",
-      "path": "#/search",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "favorites",
-      "path": "#/favorites",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "favorites",
-      "path": "#/favorites",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "collections",
-      "path": "#/collections",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "collections",
-      "path": "#/collections",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "collection",
-      "path": "#/collection",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "collection",
-      "path": "#/collection",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "statistics",
-      "path": "#/statistics",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "statistics",
-      "path": "#/statistics",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "section.view.view--tasbih > div.tasbih-stage > button.tasbih-dial > span.tasbih-dial__count",
-      "text": "0",
-      "latin": "0"
-    },
-    {
       "route": "tasbih",
       "path": "#/tasbih",
       "kind": "text",
@@ -1117,57 +949,9 @@
       "route": "tasbih",
       "path": "#/tasbih",
       "kind": "text",
-      "where": "details.panel.tasbih-options > div.tasbih-options__body > div.chip-row.target-presets > button.chip.chip--active",
-      "text": "33",
-      "latin": "33"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "details.panel.tasbih-options > div.tasbih-options__body > div.chip-row.target-presets > button.chip",
-      "text": "100",
-      "latin": "100"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "details.panel.tasbih-options > div.tasbih-options__body > div.chip-row.target-presets > button.chip",
-      "text": "500",
-      "latin": "500"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "details.panel.tasbih-options > div.tasbih-options__body > div.chip-row.target-presets > button.chip",
-      "text": "1000",
-      "latin": "1000"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
       "where": "div#app > main#main > section.view.view--tasbih > p.tasbih-lifetime",
       "text": "العدد الإجمالي: 0",
       "latin": "0"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "tasbih",
@@ -1178,60 +962,12 @@
       "latin": "0"
     },
     {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "qibla",
-      "path": "#/qibla",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "qibla",
-      "path": "#/qibla",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
       "route": "checklist",
       "path": "#/checklist",
       "kind": "text",
       "where": "section.view.view--checklist > section.panel.panel--checklist-summary > div.checklist-summary__row > p.panel__subtext",
       "text": "0 / 8 اليوم",
       "latin": "0"
-    },
-    {
-      "route": "checklist",
-      "path": "#/checklist",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "checklist",
-      "path": "#/checklist",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "checklist",
@@ -1346,46 +1082,6 @@
       "latin": "0"
     },
     {
-      "route": "quiz",
-      "path": "#/quiz",
-      "kind": "text",
-      "where": "section.view.view--quiz > div.panel > div.chip-row > button.chip",
-      "text": "5",
-      "latin": "5"
-    },
-    {
-      "route": "quiz",
-      "path": "#/quiz",
-      "kind": "text",
-      "where": "section.view.view--quiz > div.panel > div.chip-row > button.chip.chip--active",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "quiz",
-      "path": "#/quiz",
-      "kind": "text",
-      "where": "section.view.view--quiz > div.panel > div.chip-row > button.chip",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "quiz",
-      "path": "#/quiz",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "quiz",
-      "path": "#/quiz",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
@@ -1429,14 +1125,6 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "1",
-      "latin": "1"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "20",
       "latin": "20"
@@ -1445,25 +1133,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "2",
-      "latin": "2"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "21",
       "latin": "21"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "3",
-      "latin": "3"
     },
     {
       "route": "calendar",
@@ -1477,25 +1149,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "4",
-      "latin": "4"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "23",
       "latin": "23"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "5",
-      "latin": "5"
     },
     {
       "route": "calendar",
@@ -1509,25 +1165,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "6",
-      "latin": "6"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "25",
       "latin": "25"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "7",
-      "latin": "7"
     },
     {
       "route": "calendar",
@@ -1541,25 +1181,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "8",
-      "latin": "8"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "27",
       "latin": "27"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "9",
-      "latin": "9"
     },
     {
       "route": "calendar",
@@ -1573,25 +1197,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "29",
       "latin": "29"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "11",
-      "latin": "11"
     },
     {
       "route": "calendar",
@@ -1605,25 +1213,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "12",
-      "latin": "12"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "2",
       "latin": "2"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "13",
-      "latin": "13"
     },
     {
       "route": "calendar",
@@ -1637,25 +1229,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "14",
-      "latin": "14"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "4",
       "latin": "4"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "15",
-      "latin": "15"
     },
     {
       "route": "calendar",
@@ -1669,25 +1245,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "16",
-      "latin": "16"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "6",
       "latin": "6"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "17",
-      "latin": "17"
     },
     {
       "route": "calendar",
@@ -1701,25 +1261,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "18",
-      "latin": "18"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "8",
       "latin": "8"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "19",
-      "latin": "19"
     },
     {
       "route": "calendar",
@@ -1733,25 +1277,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "10",
       "latin": "10"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "21",
-      "latin": "21"
     },
     {
       "route": "calendar",
@@ -1765,41 +1293,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "22",
-      "latin": "22"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "12",
-      "latin": "12"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "23",
-      "latin": "23"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "13",
       "latin": "13"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "24",
-      "latin": "24"
     },
     {
       "route": "calendar",
@@ -1813,25 +1309,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "25",
-      "latin": "25"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "15",
       "latin": "15"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "26",
-      "latin": "26"
     },
     {
       "route": "calendar",
@@ -1845,25 +1325,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "27",
-      "latin": "27"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "17",
       "latin": "17"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "28",
-      "latin": "28"
     },
     {
       "route": "calendar",
@@ -1877,25 +1341,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "29",
-      "latin": "29"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "19",
       "latin": "19"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "30",
-      "latin": "30"
     },
     {
       "route": "calendar",
@@ -1909,25 +1357,9 @@
       "route": "calendar",
       "path": "#/calendar",
       "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__g",
-      "text": "31",
-      "latin": "31"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
       "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
       "text": "21",
       "latin": "21"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "div.calendar-secondary-disclosure__body > section.panel.panel--fasting > div.fast-row.fast-row--time > button.chip",
-      "text": "18:00",
-      "latin": "18"
     },
     {
       "route": "calendar",
@@ -1936,22 +1368,6 @@
       "where": "section.panel.panel--fasting-days > div.fast-row > span.fast-row__text > span.fast-row__name",
       "text": "اليوم — 9 رجب",
       "latin": "9"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "calendar",
@@ -2202,22 +1618,6 @@
       "latin": "31"
     },
     {
-      "route": "ramadan",
-      "path": "#/ramadan",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "ramadan",
-      "path": "#/ramadan",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
       "route": "zakat",
       "path": "#/zakat",
       "kind": "text",
@@ -2253,14 +1653,6 @@
       "route": "zakat",
       "path": "#/zakat",
       "kind": "text",
-      "where": "section.view.view--zakat > section.panel.zakat-result > div.zakat-due > span.zakat-due__label",
-      "text": "الزكاة الواجبة (2.5%)",
-      "latin": "2"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
       "where": "div.zakat-secondary-disclosure__body > section.panel > div.zakat-due.zakat-due--fitr > span.zakat-due__amount",
       "text": "0",
       "latin": "0"
@@ -2271,55 +1663,7 @@
       "kind": "text",
       "where": "details.zakat-secondary-disclosure > div.zakat-secondary-disclosure__body > section.panel > p.panel__subtext",
       "text": "تُؤدى قبل صلاة العيد، صاعًا (نحو 2.5–3 كغ) من قوت البلد عن كل فرد.",
-      "latin": "2"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "div#app > main#main > section.view.view--zakat > p.view__meta",
-      "text": "تقديرات وفق المشهور الحنفي (2.5٪ وحولان الحول القمري). يُرجى مراجعة عالم مؤهل لوضعك الخاص.",
-      "latin": "2"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-price-row > label.field > input.input",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-price-row > label.field > input.input",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-cash",
-      "text": "0.00",
-      "latin": "0"
+      "latin": "3"
     },
     {
       "route": "zakat",
@@ -2341,54 +1685,6 @@
       "route": "zakat",
       "path": "#/zakat",
       "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-investments",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-businessGoods",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-receivables",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field > input#zakat-input-otherAssets",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-inputs-grid > div.field.zakat-field--liability > input#zakat-input-liabilities",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
-      "where": "section.panel > div.zakat-price-row > div.field > input#zakat-fitr-per",
-      "text": "0.00",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "placeholder",
       "where": "section.panel > div.zakat-price-row > label.field > input.input",
       "text": "0",
       "latin": "0"
@@ -2397,497 +1693,9 @@
       "route": "audio",
       "path": "#/audio",
       "kind": "text",
-      "where": "div#app > main#main > section.view.view--audio > p.view__subtitle",
-      "text": "٣١٢ مصحفًا كاملًا من mp3quran.net وquranicaudio.com — استمع لأي سورة مباشرة أو حمّل السور أو المصاحف كاملة للاستماع دون ",
-      "latin": "quran, 3"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
       "where": "div#app > main#main > section.view.view--audio > p.audio-catalog-count",
       "text": "عرض 60 من 312",
       "latin": "60"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdallah Abdal",
-      "latin": "Abdallah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdelbari Al-Toubayti — حفص عن عاصم - مرتل",
-      "latin": "Abdelbari"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdelmoujib Benkirane — ورش عن نافع - مرتل",
-      "latin": "Abdelmoujib"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdul Aziz Al-Ahmad — حفص عن عاصم - مرتل",
-      "latin": "Abdul"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdul Rahman bin Abdul Razzaq Al Badr — حفص عن عاصم - مرتل",
-      "latin": "Abdul"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdul-Mun'im Abdul-Mubdi'",
-      "latin": "Abdul"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulAzeez al-Ahmad",
-      "latin": "AbdulAzeez"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulaziz Alturki — حفص عن عاصم - مرتل",
-      "latin": "Abdulaziz"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulaziz Az-Zahrani — حفص عن عاصم - مرتل",
-      "latin": "Abdulaziz"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulaziz bin Saleh al-Zahrani",
-      "latin": "Abdulaziz"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulbadi Ghailan — حفص عن عاصم - مرتل",
-      "latin": "Abdulbadi"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBari ath-Thubaity",
-      "latin": "AbdulBari"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulbari Mohammad — حفص عن عاصم - مرتل",
-      "latin": "Abdulbari"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBaset AbdulSamad [Mujawwad]",
-      "latin": "AbdulBaset"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBaset AbdulSamad [Murattal]",
-      "latin": "AbdulBaset"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBaset AbdulSamad [Warsh]",
-      "latin": "AbdulBaset"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBaset AbdulSamad with Ibrahim Walk [Saheeh Intl Translation] — ترجمة صحيح الدولية",
-      "latin": "AbdulBaset"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulBaset AbdulSamad with Naeem Sultan [Pickthall Translation] — ترجمة بيكثال",
-      "latin": "AbdulBaset"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulbasit Abdulsamad — حفص عن عاصم - مرتل",
-      "latin": "Abdulbasit"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulbasit Abdulsamad — ورش عن نافع - مرتل",
-      "latin": "Abdulbasit"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulbasit Abdulsamad — المصحف المجود",
-      "latin": "Abdulbasit"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulelah bin Aoun — حفص عن عاصم - مرتل",
-      "latin": "Abdulelah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulhadi Kanakeri — حفص عن عاصم - مرتل",
-      "latin": "Abdulhadi"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulKareem Al Hazmi",
-      "latin": "AbdulKareem"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulkareem Alhazmi — حفص عن عاصم - مرتل",
-      "latin": "Abdulkareem"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Abdal — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Al-Johany — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Al-Kandari — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Al-Khalaf — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Al-Mattrod — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Al-Mousa — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Albuajan — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Ali Jabir",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Ali Jabir [Taraweeh]",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Alqarafi — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Awad al-Juhani",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Basfar",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Basfar with Ibrahim Walk [Saheeh Intl Translation] — ترجمة صحيح الدولية",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Basfer — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Kamel — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Khayat",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Khayyat — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Matroud",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdullah Qaulan — حفص عن عاصم - مرتل",
-      "latin": "Abdullah"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulmohsen Al-Qasim — حفص عن عاصم - مرتل",
-      "latin": "Abdulmohsen"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulmohsin Al-Harthy — حفص عن عاصم - مرتل",
-      "latin": "Abdulmohsin"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulmohsin Al-Obaikan — حفص عن عاصم - مرتل",
-      "latin": "Abdulmohsin"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulMuhsin al-Qasim",
-      "latin": "AbdulMuhsin"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrahman Al-Majed — حفص عن عاصم - مرتل",
-      "latin": "Abdulrahman"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrahman al-Shahat",
-      "latin": "Abdulrahman"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrahman Aloosi — حفص عن عاصم - مرتل",
-      "latin": "Abdulrahman"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrahman Alshahhat — حفص عن عاصم - مرتل",
-      "latin": "Abdulrahman"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrahman Alsudaes — حفص عن عاصم - مرتل",
-      "latin": "Abdulrahman"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrasheed Soufi — حفص عن عاصم - مرتل",
-      "latin": "Abdulrasheed"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrasheed Soufi — السوسي عن أبي عمرو - مرتل",
-      "latin": "Abdulrasheed"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulrasheed Soufi — خلف عن حمزة - مرتل",
-      "latin": "Abdulrasheed"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulwadood Haneef — حفص عن عاصم - مرتل",
-      "latin": "Abdulwadood"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "AbdulWadud Haneef",
-      "latin": "AbdulWadud"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdulwali Al-Arkani — حفص عن عاصم - مرتل",
-      "latin": "Abdulwali"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "text",
-      "where": "div.reciter-list > div.reciter-row > button.reciter-row__main > span.reciter-row__sub",
-      "text": "Abdur-Rahman as-Sudais",
-      "latin": "Abdur"
     },
     {
       "route": "audio",
@@ -4740,30 +3548,6 @@
     {
       "route": "audio",
       "path": "#/audio",
-      "kind": "text",
-      "where": "div#app > main#main > section.view.view--audio > p.view__meta",
-      "text": "يأتي البث والتحميل مباشرة من mp3quran.net / quranicaudio.com إلى جهازك دون وسيط، ولا يعمل شيء إلا بضغطة منك. الملفات الم",
-      "latin": "quran, 3"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "audio",
-      "path": "#/audio",
       "kind": "title",
       "where": "div.audio-secondary-disclosure__body > div.dl-grid > div.dl-cell > button.dl-cell__btn",
       "text": "Al-Baqarah · البقرة",
@@ -6047,935 +4831,7 @@
       "kind": "placeholder",
       "where": "div.audio-secondary-disclosure__body > form.editor-form > label.field > input.input",
       "text": "https://example.com/quran/",
-      "latin": "https"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "1",
-      "latin": "1"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "2",
-      "latin": "2"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "3",
-      "latin": "3"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "4",
-      "latin": "4"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "5",
-      "latin": "5"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "6",
-      "latin": "6"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "7",
-      "latin": "7"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "8",
-      "latin": "8"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "9",
-      "latin": "9"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "11",
-      "latin": "11"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "12",
-      "latin": "12"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "13",
-      "latin": "13"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "14",
-      "latin": "14"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "15",
-      "latin": "15"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "16",
-      "latin": "16"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "17",
-      "latin": "17"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "18",
-      "latin": "18"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "19",
-      "latin": "19"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "21",
-      "latin": "21"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "22",
-      "latin": "22"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "23",
-      "latin": "23"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "24",
-      "latin": "24"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "25",
-      "latin": "25"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "26",
-      "latin": "26"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "27",
-      "latin": "27"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "28",
-      "latin": "28"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "29",
-      "latin": "29"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "30",
-      "latin": "30"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "31",
-      "latin": "31"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "32",
-      "latin": "32"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "33",
-      "latin": "33"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "34",
-      "latin": "34"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "35",
-      "latin": "35"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "36",
-      "latin": "36"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "37",
-      "latin": "37"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "38",
-      "latin": "38"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "39",
-      "latin": "39"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "40",
-      "latin": "40"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "41",
-      "latin": "41"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "42",
-      "latin": "42"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "43",
-      "latin": "43"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "44",
-      "latin": "44"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "45",
-      "latin": "45"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "46",
-      "latin": "46"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "47",
-      "latin": "47"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "48",
-      "latin": "48"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "49",
-      "latin": "49"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "50",
-      "latin": "50"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "51",
-      "latin": "51"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "52",
-      "latin": "52"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "53",
-      "latin": "53"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "54",
-      "latin": "54"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "55",
-      "latin": "55"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "56",
-      "latin": "56"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "57",
-      "latin": "57"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "58",
-      "latin": "58"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "59",
-      "latin": "59"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "60",
-      "latin": "60"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "61",
-      "latin": "61"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "62",
-      "latin": "62"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "63",
-      "latin": "63"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "64",
-      "latin": "64"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "65",
-      "latin": "65"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "66",
-      "latin": "66"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "67",
-      "latin": "67"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "68",
-      "latin": "68"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "69",
-      "latin": "69"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "70",
-      "latin": "70"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "71",
-      "latin": "71"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "72",
-      "latin": "72"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "73",
-      "latin": "73"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "74",
-      "latin": "74"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "75",
-      "latin": "75"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "76",
-      "latin": "76"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "77",
-      "latin": "77"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "78",
-      "latin": "78"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "79",
-      "latin": "79"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "80",
-      "latin": "80"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "81",
-      "latin": "81"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "82",
-      "latin": "82"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "83",
-      "latin": "83"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "84",
-      "latin": "84"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "85",
-      "latin": "85"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "86",
-      "latin": "86"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "87",
-      "latin": "87"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "88",
-      "latin": "88"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "89",
-      "latin": "89"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "90",
-      "latin": "90"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "91",
-      "latin": "91"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "92",
-      "latin": "92"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "93",
-      "latin": "93"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "94",
-      "latin": "94"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "95",
-      "latin": "95"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "96",
-      "latin": "96"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "97",
-      "latin": "97"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "98",
-      "latin": "98"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "99",
-      "latin": "99"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "100",
-      "latin": "100"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "101",
-      "latin": "101"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "102",
-      "latin": "102"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "103",
-      "latin": "103"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "104",
-      "latin": "104"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "105",
-      "latin": "105"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "106",
-      "latin": "106"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "107",
-      "latin": "107"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "108",
-      "latin": "108"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "109",
-      "latin": "109"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "110",
-      "latin": "110"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "111",
-      "latin": "111"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "112",
-      "latin": "112"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "113",
-      "latin": "113"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "text",
-      "where": "div.surah-grid > div.surah-tile-wrap > a.surah-tile > span.surah-tile__num",
-      "text": "114",
-      "latin": "114"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "quran",
-      "path": "#/quran",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
+      "latin": "quran"
     },
     {
       "route": "roots",
@@ -6984,62 +4840,6 @@
       "where": "main#main > section.view.view--roots > div.roots-pager > span.roots-pager__status",
       "text": "1–60 من 1651 · صفحة 1/28",
       "latin": "1"
-    },
-    {
-      "route": "roots",
-      "path": "#/roots",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "roots",
-      "path": "#/roots",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "hadith",
-      "path": "#/hadith",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "hadith",
-      "path": "#/hadith",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "mushaf",
-      "path": "#/mushaf",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "mushaf",
-      "path": "#/mushaf",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-display > details#settings-sec-language > div.segmented > button.segmented__btn",
-      "text": "English",
-      "latin": "English"
     },
     {
       "route": "settings",
@@ -7069,214 +4869,6 @@
       "route": "settings",
       "path": "#/settings",
       "kind": "text",
-      "where": "details#settings-sec-translation > div.reciter-list > button.reciter-row.reciter-row--active > span.reciter-row__name",
-      "text": "English",
-      "latin": "English"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row.reciter-row--active > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Sahih International",
-      "latin": "Sahih"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Fateh Muhammad Jalandhry",
-      "latin": "Fateh"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-translation > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Français",
-      "latin": "Fran"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Muhammad Hamidullah",
-      "latin": "Muhammad"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Diyanet İşleri Başkanlığı",
-      "latin": "Diyanet"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-translation > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Bahasa Indonesia",
-      "latin": "Bahasa"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Indonesian Islamic Affairs Ministry (Kemenag)",
-      "latin": "Indonesian"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Fateh Muhammad Jalandhry",
-      "latin": "Fateh"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-compare > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Français",
-      "latin": "Fran"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Muhammad Hamidullah",
-      "latin": "Muhammad"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Diyanet İşleri Başkanlığı",
-      "latin": "Diyanet"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-compare > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Bahasa Indonesia",
-      "latin": "Bahasa"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Indonesian Islamic Affairs Ministry (Kemenag)",
-      "latin": "Indonesian"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Fateh Muhammad Jalandhry",
-      "latin": "Fateh"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-compare > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Français",
-      "latin": "Fran"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Muhammad Hamidullah",
-      "latin": "Muhammad"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Diyanet İşleri Başkanlığı",
-      "latin": "Diyanet"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-compare > div.reciter-list > button.reciter-row > span.reciter-row__name",
-      "text": "Bahasa Indonesia",
-      "latin": "Bahasa"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "div.reciter-list > button.reciter-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— Indonesian Islamic Affairs Ministry (Kemenag)",
-      "latin": "Indonesian"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-audio > details#settings-sec-feedback > div.chip-row > button.chip",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-audio > details#settings-sec-feedback > div.chip-row > button.chip",
-      "text": "25",
-      "latin": "25"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-audio > details#settings-sec-feedback > div.chip-row > button.chip",
-      "text": "33",
-      "latin": "33"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-audio > details#settings-sec-feedback > div.chip-row > button.chip",
-      "text": "50",
-      "latin": "50"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-audio > details#settings-sec-feedback > div.chip-row > button.chip",
-      "text": "100",
-      "latin": "100"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-voice > button.reciter-row.settings-voice-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— 0.85×",
-      "latin": "0"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
       "where": "section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row > span.toggle-row__label",
       "text": "تذكير زكاة الفطر (28 رمضان)",
       "latin": "28"
@@ -7288,30 +4880,6 @@
       "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > p.panel__subtext",
       "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
       "latin": "28"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-backup > details#settings-sec-data > div.data-health > p.panel__subtext",
-      "text": "إصدار التطبيق: 5.17.312",
-      "latin": "5"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "settings",
@@ -7333,17 +4901,9 @@
       "route": "about",
       "path": "#/about",
       "kind": "text",
-      "where": "main#main > section.view.view--about > div.about-hero > p.about-version",
-      "text": "الإصدار: 5.17.312",
-      "latin": "5"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > strong",
-      "text": "الإصدار 5.17.312",
-      "latin": "5"
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-19",
+      "latin": "2026"
     },
     {
       "route": "about",
@@ -7357,30 +4917,6 @@
       "route": "about",
       "path": "#/about",
       "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > strong",
-      "text": "الإصدار 5.17.311",
-      "latin": "5"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-19",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > strong",
-      "text": "الإصدار 5.17.310",
-      "latin": "5"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
       "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
       "text": "2026-12-18",
       "latin": "2026"
@@ -7389,25 +4925,9 @@
       "route": "about",
       "path": "#/about",
       "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > strong",
-      "text": "الإصدار 5.17.309",
-      "latin": "5"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
       "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
       "text": "2026-12-18",
       "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > strong",
-      "text": "الإصدار 5.17.308",
-      "latin": "5"
     },
     {
       "route": "about",
@@ -7458,38 +4978,6 @@
       "latin": "HTML"
     },
     {
-      "route": "about",
-      "path": "#/about",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "editor",
-      "path": "#/editor",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "editor",
-      "path": "#/editor",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
       "route": "mutashabihat",
       "path": "#/mutashabihat",
       "kind": "text",
@@ -7504,86 +4992,6 @@
       "where": "main#main > section.view.view--mutashabihat > section.panel.panel--drill > p.drill__translation",
       "text": "And We sent not before you [as messengers] except men to whom We revealed from among the people of cities. So have they ",
       "latin": "And"
-    },
-    {
-      "route": "mutashabihat",
-      "path": "#/mutashabihat",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "mutashabihat",
-      "path": "#/mutashabihat",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "journal",
-      "path": "#/journal",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "journal",
-      "path": "#/journal",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "certificate",
-      "path": "#/certificate",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "certificate",
-      "path": "#/certificate",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "garden",
-      "path": "#/garden",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "garden",
-      "path": "#/garden",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "kids",
-      "path": "#/kids",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "kids",
-      "path": "#/kids",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "offline",
@@ -7640,22 +5048,6 @@
       "where": "details.offline-management-disclosure > div.offline-management-disclosure__body > section.panel > p.panel__subtext",
       "text": "الصوت منفصل: اختر قارئًا في الصوت وحمّل المصحف كاملًا هناك (نحو 1-2 غيغابايت).",
       "latin": "1"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     },
     {
       "route": "tajweed-course",
@@ -8312,70 +5704,6 @@
       "where": "section.taj-course__stage > ul.taj-course__sessions > li.taj-course__session.taj-course__session--locked > p.taj-course__session-src",
       "text": "المصدر: المقدمة الجزرية 9-19",
       "latin": "9"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "my-notes",
-      "path": "#/my-notes",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "my-notes",
-      "path": "#/my-notes",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "hadith",
-      "path": "#/hadith",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "hadith",
-      "path": "#/hadith",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "aria-label",
-      "where": "header#topbar > div.topbar__inner > div.topbar__actions > button.icon-btn",
-      "text": "بحث سريع (Ctrl+K)",
-      "latin": "Ctrl"
     }
   ],
   "exempted": [
@@ -8387,7 +5715,7 @@
       "text": "9 رجب 1448 هـ",
       "latin": "9",
       "exemption": ".home-hero__hijri",
-      "clearsWhen": "the dates batch — 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+      "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
     }
   ],
   "allowList": {
@@ -8406,7 +5734,11 @@
       },
       {
         "name": "keyboard-shortcut",
-        "pattern": "\\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\\+(?:[A-Z]|F\\d{1,2})\\b"
+        "pattern": "\\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\\+[A-Z0-9]\\b|\\b(?:Enter|Esc|Space|Tab)\\b"
+      },
+      {
+        "name": "filename",
+        "pattern": "\\b[\\w-]+\\.(?:json|csv|txt|zip|pdf|ics|html)\\b"
       }
     ],
     "literals": [
@@ -8421,13 +5753,1181 @@
       {
         "text": "Unlicense",
         "reason": "a licence identifier the reader may want to look up"
+      },
+      {
+        "text": "Mishari ibn Rashid al-`Afasy with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari ibn Rashid al-`Afasy with Saabir [Muhsin Khan Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad with Naeem Sultan [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym with Naeem Sultan [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfar with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyub with Mikaal Waters [Muhsin Khan Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym with Aslam Athar [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shakir Qasami with Aslam Athar [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Abi al-Haarith an al-Kasaa'ee]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Razaq bin Abtan al-Dulaimi [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary (with Children)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [ad-Doori an Abi Amr]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Siddiq al-Minshawi [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul Rahman bin Abdul Razzaq Al Badr",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Al-Hussayni Al-'Azazy (with Children)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym [older recitation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym [Urdu Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sa`ud ash-Shuraym [older recitation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Shu'bah an Asim]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary (Muallam)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Mehysni - Taraweeh 1435",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Noreen Siddiq [ad-Doori an Abi Amr]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari al-`Afasy - Taraweeh 1430",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Murattal]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khalil Al-Husary [Doori]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz bin Saleh al-Zahrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Warsh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Ali Jabir [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abu Bakr al-Shatri [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tawfeeq ibn Sa`id as-Sawa'igh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Abdur-Rahman al-Huthaify",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher al-Muaiqly [1422-1423]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mal-Allah Abdulrhman Aljaber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Ismaeel Al-Muqaddim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Dr. Shawqy Hamed [Murattal]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Farid - Taraweeh 1432",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Siddiq Al-Minshawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Siddiq al-Minshawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Khalaf]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyoob [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Jibreel (Partial)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul-Mun'im Abdul-Mubdi'",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Soosi]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khalil Al-Hussary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Masjid Quba Taraweeh 1434",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Rashad Alshareef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Addokali Mohammad Alalim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Issa Al Maasaraawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali al-Huthaify [Qaloon]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari Rashid al-`Afasy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Saleh Alim Shah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shaik Abu Bakr Al Shatri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Awad al-Juhani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Khalil Al-Qari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Amin Qeniwa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Sulaiman Patel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Wadee Hammadi Al Yamani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBari ath-Thubaity",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsin Al-Obaikan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rahman as-Sudais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Noreen Mohammad Siddiq",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Peshawa Qadir al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Raad Mohammad al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tareq Abdulgani daawob",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdelbari Al-Toubayti",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdelmoujib Benkirane",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbasit Abdulsamad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsin Al-Harthy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman al-Shahat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Alshahhat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed ibn Ali al-Ajmy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alzain Mohammad Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Jamal Shaker Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Madinah Taraweeh 1419",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Abdul-Kareem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Peshawa Qadr Al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yousef Bin Noah Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz Az-Zahrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulKareem Al Hazmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsen Al-Qasim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulMuhsin al-Qasim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Al-Majed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Alsudaes",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Junaid Adam Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Ali  Albanna",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Makkah Taraweeh 1426",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Abdullkarem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Tablaway",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Lohaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Luhaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa raad Alazawy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul Aziz Al-Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulAzeez al-Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulkareem Alhazmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Kandari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Mattrod",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulwali Al-Arkani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Hajjaj Alsouasi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Fareed Alwaer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Issa Omar Sanankoua",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood Ali Al-Bana",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Abdul Hakam",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Tablawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Muhasny",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Zubaidi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Osman Khan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Abu Sneina",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Mehysni",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sayed Ahmad Hashemi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbari Mohammad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulelah bin Aoun",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulhadi Kanakeri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Johany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Khalaf",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Ali Jabir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Aloosi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrasheed Soufi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulwadood Haneef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abu Bakr al-Shatri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Jibreen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Albukheet",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Mazroyee",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz Alturki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbadi Ghailan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Mousa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Albuajan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Alqarafi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulWadud Haneef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad al-Huthaify",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Al-trabulsi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Haitham Aldukhain",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hassan Aldaghriri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al Akhdar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Jibrin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Imad Zuhair Hafez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khaled Al-Qahtani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid al-Qahtani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalifa Altunaiji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher Shakhashero",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mansour Al-Salemi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Al Faqih",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa al-`Azawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa Al-Lahoni",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sa`ud ash-Shuraym",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tawfeeq As-Sayegh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser ad-Dussary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Qurashi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Khayyat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Matroud",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Al-Khalbany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al-Hawashi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Al-Swailem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alfateh Alzubair",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Aloyoon Al-Koshi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Asim Abdul Aleem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Asim Al-Luhaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hashim Abu Dalal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Akdar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Asiri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Aldosari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Abdulkafi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Al Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Al-Jileel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Mohammadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood Al rifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood AlSheimy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Harfoush",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Jibreel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muftah Alsaltany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Burhaji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Jibreel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Khaleel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Al Qatami",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Neamah Al-Hassan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alquraishi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alshamrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Wadeea Al-Yamani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Dosari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Khayat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Qaulan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al Nufais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Al-Qaria Yassen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Faisal Al-Hajry",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Fouad Alkhamery",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Aljormy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Kshidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Jamaan Alosaimi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Almohana",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Alziyadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalifah Taniji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher Al Meaqli",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishary Alafasi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Moeedh Alharthi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Saayed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mostafa Ismaeel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyoob",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Hassan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Alqatami",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nathier Almalki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Omar Al Darweez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Omar Al-Qazabri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saber Abdulhakm",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Al-Habdan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salman Alsadeiq",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saud Al-Shuraim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yousef Alshoaey",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yusuf ALaidroos",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Zaki Daghistani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdallah Abdal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Abdal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Kamel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Akram Alalaqmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Alhuthaifi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bandar Baleela",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bandar Balilah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Farman Shawani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Majed Al-Zamil",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Ayyub",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mukhtar Al-Haj",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa Ismail",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nabil Al Rifay",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nabil ar-Rifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Almajed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Alosfor",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Rachid Belalya",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad Al-Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad al-Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Albudair",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Alhashim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Bukhatir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh al Taleb",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alsahood",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sayeed Ramadan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shirazad Taher",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Slaah Bukhatir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Waleed Alnaehi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Salamah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al-Ajmy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Shaheen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bader Alturki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Badr Al Turki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Marwan Alakri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Okasha Kameny",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Raad Al Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Kalbani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Nauina",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Tahoun",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Anas Alemadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Dawood Hamza",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hani Arrifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Walk",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Idrees Abkar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Rami Aldeais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad Almqren",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sadaqat `Ali",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Deban",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Saber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alijon Qari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alijon Qori",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Fares Abbad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hamad Sinan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hasan Saleh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Farid",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Idrees Abkr",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mousa Bilal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sahl Yassin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yahya Hawwa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Ryyan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Amer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Aziz Alili",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Emad Hafez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sahl Yasin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Jaber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Indonesian Islamic Affairs Ministry (Kemenag)",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Diyanet İşleri Başkanlığı",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Fateh Muhammad Jalandhry",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Sahih International",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Muhammad Hamidullah",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Bahasa Indonesia",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Français",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "English",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Türkçe",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "اردو",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
       }
     ],
     "exemptions": [
       {
         "selector": ".home-hero__hijri",
         "reason": "the Hijri date renders Latin digits (9 رجب 1448 هـ)",
-        "clearsWhen": "the dates batch — 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+        "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
       }
     ]
   }
