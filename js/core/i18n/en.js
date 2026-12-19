@@ -2018,6 +2018,10 @@ export const en = {
   'home.panel.hadith': 'Daily hadith',
   'home.panel.hifz': 'Hifz review',
   'home.panel.hadithreview': 'Hadith review',
+  // The row's name, not the card's status: the card is absent when nothing
+  // is due, the row is always there, and the label is also the switch's
+  // aria-label. home.reviewTitle ('Available review') is the status.
+  'home.panel.review': 'Due for review',
   'home.panel.worship': 'Worship today',
   'home.panel.recent': 'Recently read',
   'home.panel.favorites': 'Favorites',

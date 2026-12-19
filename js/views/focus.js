@@ -72,7 +72,7 @@ function focusPickerHTML(state, lang) {
       const first = items[0];
       rows.push(`<li class="focus-picker__row">
         <a class="focus-picker__link" href="${buildHash(VIEWS.FOCUS, { id: cat.id, subId: first.id })}" data-action="navigate" data-view="${VIEWS.FOCUS}" data-id="${escapeHTML(cat.id)}" data-sub-id="${escapeHTML(first.id)}">
-          <span class="focus-picker__name">${escapeHTML(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? cat.title || cat.id : t(`cat.${cat.id}`, lang))}</span>
+          <span class="focus-picker__name">${escapeHTML(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? categoryDisplayName(cat, lang) : t(`cat.${cat.id}`, lang))}</span>
           <span class="focus-picker__count">${escapeHTML(itemCount(items.length, lang))}</span>
         </a>
       </li>`);

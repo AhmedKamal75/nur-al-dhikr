@@ -1909,6 +1909,7 @@ export const ar = {
   'home.panel.hadith': 'حديث اليوم',
   'home.panel.hifz': 'مراجعة الحفظ',
   'home.panel.hadithreview': 'مراجعة الأحاديث',
+  'home.panel.review': 'المستحق للمراجعة',
   'home.panel.worship': 'عبادة اليوم',
   'home.panel.recent': 'قُرئ مؤخرًا',
   'home.panel.favorites': 'المفضلة',
