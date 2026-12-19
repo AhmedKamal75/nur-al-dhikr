@@ -21,6 +21,7 @@ import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { studyContextHTML } from './studyContext.js';
 import { t, isRTL } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 import { VIEWS } from '../core/config.js';
 import { TAJWEED_RULES, TAJWEED_FAMILIES } from '../domain/tajweed.js';
 import { TAJWEED_WORKS, TAJWEED_SOURCES, tajweedCitation } from '../domain/tajweedSources.js';
@@ -150,7 +151,7 @@ function sessionRow(session, state, lang) {
 
   return `<li class="taj-course__session${done ? ' taj-course__session--done' : ''}${isNext ? ' taj-course__session--next' : ''}${open ? '' : ' taj-course__session--locked'}">
     <div class="taj-course__session-head">
-      <span class="taj-course__session-order">${escapeHTML(String(session.order))}</span>
+      <span class="taj-course__session-order">${escapeHTML(digits(session.order, lang))}</span>
       <span class="taj-course__session-title">${escapeHTML(pickLocale(session.title, lang))}</span>
       ${badges.join('')}
     </div>
@@ -208,9 +209,9 @@ export function renderTajweedCourse(state) {
         const sp = stageProgress(stage.id, progress);
         return `<section class="taj-course__stage">
           <header class="taj-course__stage-head">
-            <span class="taj-course__stage-order">${escapeHTML(t('tajweedCourse.stage', lang))} ${escapeHTML(String(stage.order))}</span>
+            <span class="taj-course__stage-order">${escapeHTML(t('tajweedCourse.stage', lang))} ${escapeHTML(digits(stage.order, lang))}</span>
             <h2 class="taj-course__stage-title">${escapeHTML(pickLocale(stage.title, lang))}</h2>
-            <span class="taj-course__stage-count">${sp.done} / ${sp.total}</span>
+            <span class="taj-course__stage-count">${digits(sp.done, lang)} / ${digits(sp.total, lang)}</span>
           </header>
           <p class="taj-course__stage-why">${escapeHTML(pickLocale(stage.why, lang))}</p>
           <ul class="taj-course__sessions">${stage.sessions.map((s) => sessionRow({ ...s, stageId: stage.id }, state, lang)).join('')}</ul>
