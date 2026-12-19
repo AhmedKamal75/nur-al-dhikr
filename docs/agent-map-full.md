@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 393
+- js modules: 285 — data files: 30 — tests: 394
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1950,7 +1950,7 @@ job: / Corpus-located annotations. Canonical data: data/tajweed-sites.json.
 
 job: runtime mirror of data/tajweed-sources.json (v5.17.18) A JS module, not a fetch, because the mushaf legend and the Settings panel both need the citation synchronously and offline. The JSON file is
 
-- exports: `TAJWEED_WORKS` (const), `TAJWEED_SOURCES` (const), `tajweedCitation` (function), `uncitedTajweedRules` (function)
+- exports: `TAJWEED_WORKS` (const), `TAJWEED_SOURCES` (const), `localizeCitationLocator` (function), `tajweedCitation` (function), `uncitedTajweedRules` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4547,6 +4547,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadStateRaw`: `js/core/storage.js`
 - `loadSurahDoc`: `js/app/quranData.js`
 - `localDayKey`: `js/domain/duaJournal.js`
+- `localizeCitationLocator`: `js/domain/tajweedSources.js`
 - `locationPermissionGuidanceHTML`: `js/app/forms.js`
 - `logAyahReview`: `js/domain/hifz.js`
 - `logReview`: `js/domain/hifz.js`
@@ -6943,6 +6944,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadsurahdoc`: `js/app/quranData.js`
 - `local`: `js/services/appBadge.js`, `js/services/gapTelemetry.js`, `js/services/mediaSession.js`, `js/services/notifications.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`
 - `localdaykey`: `js/domain/duaJournal.js`
+- `localizecitationlocator`: `js/domain/tajweedSources.js`
 - `localized`: `js/core/i18n.js`
 - `localstorage`: `js/core/crossTab.js`, `js/core/storage.js`
 - `located`: `js/domain/tajweedSites.js`
@@ -8952,6 +8954,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/reminder-settings.test.js` — B-2: the first-class clock settings (Jumu'ah, daily verse, Zakat al-Fitr) persisted since v4.4 now fire through the scheduler. Firing is observed two ways: captured (pins: `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/services/notifications.js`)
 - `tests/reminderPresets.test.js` — Jumu'ah + daily-verse presets (v5.2.0). Date math, recurrence shape, dedupe, and null-safety. Pure domain. (pins: `../js/domain/reminderPresets.js`, `../js/services/calendarNotes.js`)
 - `tests/renderPatch.test.js` — (no header comment) (pins: `../js/app/renderer.js`)
+- `tests/rendered-language-allowlist.test.js` — (no header comment) (pins: —)
 - `tests/rendered-text-integrity.test.js` — nothing renders as source code (v5.17.22) A hostile review found two things reaching the screen as literal markup: (pins: —)
 - `tests/repo-root.test.js` — the root of the repository is a surface no other gate can see. Twice now a blanket git add -A during a rebase has swept a scratch file (pins: —)
 - `tests/review-v3.21-fixes.test.js` — adversarial pass over v3.17–v3.20 (the 4-feature hostile review). Every test here pins a real finding: stored XSS via the quran bookmark, a mirror-drift the marker-grep test (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/domain/fasting.js`, `../js/services/alertTriggers.js`, `../js/services/notifications.js`, `../js/views/home.js`)

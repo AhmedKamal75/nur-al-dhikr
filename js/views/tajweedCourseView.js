@@ -24,7 +24,12 @@ import { t, isRTL } from '../core/i18n.js';
 import { digits } from '../core/i18n/plural.js';
 import { VIEWS } from '../core/config.js';
 import { TAJWEED_RULES, TAJWEED_FAMILIES } from '../domain/tajweed.js';
-import { TAJWEED_WORKS, TAJWEED_SOURCES, tajweedCitation } from '../domain/tajweedSources.js';
+import {
+  TAJWEED_WORKS,
+  TAJWEED_SOURCES,
+  tajweedCitation,
+  localizeCitationLocator,
+} from '../domain/tajweedSources.js';
 import {
   COURSE_STAGES,
   allSessions,
@@ -99,7 +104,7 @@ function sessionRow(session, state, lang) {
   const isNext = !done && open;
   const cite = session.citation;
   const citeText = cite
-    ? `${pickLocale(tajweedWorkTitle(cite.work, lang), lang)} ${cite.lines}`
+    ? `${pickLocale(tajweedWorkTitle(cite.work, lang), lang)} ${localizeCitationLocator(cite.lines, lang)}`
     : '';
   // A spread session shows the disagreement, not rule chips: every focus id
   // is a contested position rendered with its own citation and caveat.

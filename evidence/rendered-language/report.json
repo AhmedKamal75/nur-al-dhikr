@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "head": "1ef5baab",
-    "measuredPathsDirtyCount": 4
+    "head": "bf9522b1",
+    "measuredPathsDirtyCount": 8
   },
-  "generatedAt": "2026-12-19T14:16:26.560Z",
-  "enforcing": false,
+  "generatedAt": "2026-12-19T16:15:41.802Z",
+  "enforcing": true,
   "routes": 37,
   "cells": [
     {
@@ -16,8 +16,8 @@
     {
       "route": "library",
       "path": "#/library",
-      "findings": 3,
-      "exempted": 0
+      "findings": 0,
+      "exempted": 1
     },
     {
       "route": "category",
@@ -70,7 +70,7 @@
     {
       "route": "tasbih",
       "path": "#/tasbih",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -100,8 +100,8 @@
     {
       "route": "calendar",
       "path": "#/calendar",
-      "findings": 67,
-      "exempted": 0
+      "findings": 0,
+      "exempted": 67
     },
     {
       "route": "ramadan",
@@ -112,7 +112,7 @@
     {
       "route": "zakat",
       "path": "#/zakat",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -130,7 +130,7 @@
     {
       "route": "roots",
       "path": "#/roots",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -148,14 +148,14 @@
     {
       "route": "settings",
       "path": "#/settings",
-      "findings": 3,
-      "exempted": 0
+      "findings": 0,
+      "exempted": 3
     },
     {
       "route": "about",
       "path": "#/about",
-      "findings": 9,
-      "exempted": 0
+      "findings": 0,
+      "exempted": 5
     },
     {
       "route": "editor",
@@ -166,7 +166,7 @@
     {
       "route": "mutashabihat",
       "path": "#/mutashabihat",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -202,13 +202,13 @@
     {
       "route": "offline",
       "path": "#/offline",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "tajweed-course",
       "path": "#/tajweed-course",
-      "findings": 10,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -230,786 +230,9 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 97,
-  "totalExempted": 1,
-  "findings": [
-    {
-      "route": "library",
-      "path": "#/library",
-      "kind": "text",
-      "where": "section.view.view--library > section.home-browser > section#home-section-pdf-duas > p.library-section__desc",
-      "text": "أدعية صحيحة من: جوامع دعاء النبي، 100 دعاء للمنجد، من يدعوني للميمان، مناجاة المحسنين للمقدم، الرقية للقحطاني",
-      "latin": "100"
-    },
-    {
-      "route": "library",
-      "path": "#/library",
-      "kind": "text",
-      "where": "div.home-invites > aside.panel.panel--nudge > div.panel--nudge__text > p.panel--nudge__line",
-      "text": "9 رجب 1448 هـ · بداية رمضان في 8 فبراير",
-      "latin": "9"
-    },
-    {
-      "route": "library",
-      "path": "#/library",
-      "kind": "aria-label",
-      "where": "section#home-section-pdf-duas > div.category-grid > div.category-tile-wrap > a.category-tile",
-      "text": "100 دعاء من الكتاب والسنة (المنجد) — ١٠ عناصر",
-      "latin": "100"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "section.view.view--tasbih > div.tasbih-stage > button.tasbih-dial > span.tasbih-dial__count",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__day",
-      "text": "9",
-      "latin": "9"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__month",
-      "text": "رجب 1448 هـ",
-      "latin": "1448"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__gregorian",
-      "text": "السبت، 19 ديسمبر 2026",
-      "latin": "19"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-nav > div.cal-nav__label > strong",
-      "text": "ديسمبر 2026",
-      "latin": "2026"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-nav > div.cal-nav__label > span.cal-nav__hijri",
-      "text": "جمادى الآخرة – رجب 1448 هـ",
-      "latin": "1448"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "21",
-      "latin": "21"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "22",
-      "latin": "22"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "23",
-      "latin": "23"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "24",
-      "latin": "24"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "25",
-      "latin": "25"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "26",
-      "latin": "26"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "27",
-      "latin": "27"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "28",
-      "latin": "28"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "29",
-      "latin": "29"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "1",
-      "latin": "1"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "2",
-      "latin": "2"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "3",
-      "latin": "3"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "4",
-      "latin": "4"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "5",
-      "latin": "5"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "6",
-      "latin": "6"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "7",
-      "latin": "7"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "8",
-      "latin": "8"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "9",
-      "latin": "9"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "11",
-      "latin": "11"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "13",
-      "latin": "13"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "14",
-      "latin": "14"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "15",
-      "latin": "15"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "16",
-      "latin": "16"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "17",
-      "latin": "17"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "18",
-      "latin": "18"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "19",
-      "latin": "19"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
-      "text": "21",
-      "latin": "21"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "section.panel.panel--fasting-days > div.fast-row > span.fast-row__text > span.fast-row__name",
-      "text": "اليوم — 9 رجب",
-      "latin": "9"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الثلاثاء، 1 ديسمبر 2026",
-      "latin": "1"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأربعاء، 2 ديسمبر 2026",
-      "latin": "2"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الخميس، 3 ديسمبر 2026",
-      "latin": "3"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الجمعة، 4 ديسمبر 2026",
-      "latin": "4"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "السبت، 5 ديسمبر 2026",
-      "latin": "5"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأحد، 6 ديسمبر 2026",
-      "latin": "6"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الاثنين، 7 ديسمبر 2026",
-      "latin": "7"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الثلاثاء، 8 ديسمبر 2026",
-      "latin": "8"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأربعاء، 9 ديسمبر 2026",
-      "latin": "9"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الخميس، 10 ديسمبر 2026",
-      "latin": "10"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الجمعة، 11 ديسمبر 2026",
-      "latin": "11"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "السبت، 12 ديسمبر 2026",
-      "latin": "12"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأحد، 13 ديسمبر 2026",
-      "latin": "13"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الاثنين، 14 ديسمبر 2026",
-      "latin": "14"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الثلاثاء، 15 ديسمبر 2026",
-      "latin": "15"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأربعاء، 16 ديسمبر 2026",
-      "latin": "16"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الخميس، 17 ديسمبر 2026",
-      "latin": "17"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الجمعة، 18 ديسمبر 2026",
-      "latin": "18"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "السبت، 19 ديسمبر 2026",
-      "latin": "19"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأحد، 20 ديسمبر 2026",
-      "latin": "20"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الاثنين، 21 ديسمبر 2026",
-      "latin": "21"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الثلاثاء، 22 ديسمبر 2026",
-      "latin": "22"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأربعاء، 23 ديسمبر 2026",
-      "latin": "23"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الخميس، 24 ديسمبر 2026",
-      "latin": "24"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الجمعة، 25 ديسمبر 2026",
-      "latin": "25"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "السبت، 26 ديسمبر 2026",
-      "latin": "26"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأحد، 27 ديسمبر 2026",
-      "latin": "27"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الاثنين، 28 ديسمبر 2026",
-      "latin": "28"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الثلاثاء، 29 ديسمبر 2026",
-      "latin": "29"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الأربعاء، 30 ديسمبر 2026",
-      "latin": "30"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "aria-label",
-      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
-      "text": "الخميس، 31 ديسمبر 2026",
-      "latin": "31"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "details.zakat-secondary-disclosure > div.zakat-secondary-disclosure__body > section.panel > p.panel__subtext",
-      "text": "تُؤدى قبل صلاة العيد، صاعًا (نحو 2.5–3 كغ) من قوت البلد عن كل فرد.",
-      "latin": "3"
-    },
-    {
-      "route": "roots",
-      "path": "#/roots",
-      "kind": "text",
-      "where": "main#main > section.view.view--roots > div.roots-pager > span.roots-pager__status",
-      "text": "1–60 من 1651 · صفحة 1/28",
-      "latin": "1"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row > span.toggle-row__label",
-      "text": "تذكير زكاة الفطر (28 رمضان)",
-      "latin": "28"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > p.panel__subtext",
-      "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
-      "latin": "28"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "aria-label",
-      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row",
-      "text": "تذكير زكاة الفطر (28 رمضان)",
-      "latin": "28"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-19",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-19",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-18",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-18",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
-      "text": "2026-12-18",
-      "latin": "2026"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "details.panel.about-disclosure > div.about-disclosure__body > ul.source-list > li",
-      "text": "أسماء الله الحسنى — القرآن والسنة (السرد: الترمذي 3507، وهو حديث غريب)",
-      "latin": "3507"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "section.view.view--about > details.panel.about-disclosure > div.about-disclosure__body > p.panel__subtext",
-      "text": "مكتبة الأحاديث: الكتب الستة (الصحيحان والأربع السنن) والأربعون النووية والأربعون قدسية — 34,239 حديثاً في الملك العام، ع",
-      "latin": "hadith, 34"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "section.view.view--about > details.panel.about-disclosure > div.about-disclosure__body > p.panel__subtext",
-      "text": "النطاق: تتبع هذه المكتبة المجموعات السنية المعتمدة؛ والمجموعات الشيعية خارج النطاق في v5.x.",
-      "latin": "5"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
-      "where": "div#app > main#main > section.view.view--about > p.about-builtwith",
-      "text": "بُني باستخدام HTML و CSS و JavaScript الأصلية — بلا أطر عمل، بلا اعتماديات، بلا تتبع.",
-      "latin": "HTML"
-    },
-    {
-      "route": "mutashabihat",
-      "path": "#/mutashabihat",
-      "kind": "text",
-      "where": "section.view.view--mutashabihat > section.panel.panel--drill > div.panel__header > span.view__meta",
-      "text": "0 / 0",
-      "latin": "0"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.view.view--offline > details.offline-management-disclosure > summary.offline-management-disclosure__summary > span.offline-management-disclosure__meta",
-      "text": "يمكن تنزيل ١٧٨ ميجابايت من نصوص الدراسة. 0 من 6 من مجموعات المحتوى على هذا الجهاز.",
-      "latin": "0"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__rule > div.taj-course__rule-main > button.taj-course__rule-btn > span.taj-course__rule-src",
-      "text": "المصدر: تحفة الأطفال 54",
-      "latin": "54"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__rule > div.taj-course__rule-main > button.taj-course__rule-btn > span.taj-course__rule-src",
-      "text": "المصدر: تحفة الأطفال 46",
-      "latin": "46"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "section.taj-course__stage > ul.taj-course__sessions > li.taj-course__session.taj-course__session--locked > p.taj-course__session-src",
-      "text": "المصدر: المقدمة الجزرية 23, 37-39",
-      "latin": "23"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__rule > div.taj-course__rule-main > button.taj-course__rule-btn > span.taj-course__rule-src",
-      "text": "المصدر: المقدمة الجزرية 23, 37-39",
-      "latin": "23"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "div.taj-course > div.taj-course__body > section.taj-course__stage > p.taj-course__stage-why",
-      "text": "م شيئان مختلفان يضعهما كلٌّ من بنية Arabic101 والمتون المتأخرة: لام الشمس، والهمزتان حيث يختلف الخط عن النطق.",
-      "latin": "Arabic, 101"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "section.taj-course__stage > ul.taj-course__sessions > li.taj-course__session.taj-course__session--locked > p.taj-course__session-src",
-      "text": "المصدر: التمهيد في علم التجويد ch. 8",
-      "latin": "8"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__session.taj-course__session--locked > ul.taj-course__spread > li.taj-course__spread-row > p.taj-course__spread-src",
-      "text": "المصدر: التمهيد في علم التجويد الفصل 8",
-      "latin": "8"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__session.taj-course__session--locked > ul.taj-course__spread > li.taj-course__spread-row > p.taj-course__spread-src",
-      "text": "المصدر: التمهيد في علم التجويد الفصل 8",
-      "latin": "8"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "li.taj-course__session.taj-course__session--locked > ul.taj-course__spread > li.taj-course__spread-row > p.taj-course__spread-src",
-      "text": "المصدر: التمهيد في علم التجويد الفصل 8",
-      "latin": "8"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "section.taj-course__stage > ul.taj-course__sessions > li.taj-course__session.taj-course__session--locked > p.taj-course__session-src",
-      "text": "المصدر: المقدمة الجزرية 19",
-      "latin": "19"
-    }
-  ],
+  "totalFindings": 0,
+  "totalExempted": 77,
+  "findings": [],
   "exempted": [
     {
       "route": "home",
@@ -1020,6 +243,766 @@
       "latin": "9",
       "exemption": ".home-hero__hijri",
       "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+    },
+    {
+      "route": "library",
+      "path": "#/library",
+      "kind": "text",
+      "where": "div.home-invites > aside.panel.panel--nudge > div.panel--nudge__text > p.panel--nudge__line",
+      "text": "9 رجب 1448 هـ · بداية رمضان في 8 فبراير",
+      "latin": "9",
+      "exemption": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__day",
+      "text": "9",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__month",
+      "text": "رجب 1448 هـ",
+      "latin": "1448",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__gregorian",
+      "text": "السبت، 19 ديسمبر 2026",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-nav > div.cal-nav__label > strong",
+      "text": "ديسمبر 2026",
+      "latin": "2026",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-nav > div.cal-nav__label > span.cal-nav__hijri",
+      "text": "جمادى الآخرة – رجب 1448 هـ",
+      "latin": "1448",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "20",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "21",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "22",
+      "latin": "22",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "23",
+      "latin": "23",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "24",
+      "latin": "24",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "25",
+      "latin": "25",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "26",
+      "latin": "26",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "27",
+      "latin": "27",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "28",
+      "latin": "28",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "29",
+      "latin": "29",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "1",
+      "latin": "1",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "2",
+      "latin": "2",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "3",
+      "latin": "3",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "4",
+      "latin": "4",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "5",
+      "latin": "5",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "6",
+      "latin": "6",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "7",
+      "latin": "7",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "8",
+      "latin": "8",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "9",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "10",
+      "latin": "10",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "11",
+      "latin": "11",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "13",
+      "latin": "13",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "14",
+      "latin": "14",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "15",
+      "latin": "15",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "16",
+      "latin": "16",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "17",
+      "latin": "17",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "18",
+      "latin": "18",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "19",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "20",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "21",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel.panel--fasting-days > div.fast-row > span.fast-row__text > span.fast-row__name",
+      "text": "اليوم — 9 رجب",
+      "latin": "9",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 1 ديسمبر 2026",
+      "latin": "1",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 2 ديسمبر 2026",
+      "latin": "2",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 3 ديسمبر 2026",
+      "latin": "3",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 4 ديسمبر 2026",
+      "latin": "4",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 5 ديسمبر 2026",
+      "latin": "5",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 6 ديسمبر 2026",
+      "latin": "6",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 7 ديسمبر 2026",
+      "latin": "7",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 8 ديسمبر 2026",
+      "latin": "8",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 9 ديسمبر 2026",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 10 ديسمبر 2026",
+      "latin": "10",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 11 ديسمبر 2026",
+      "latin": "11",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 12 ديسمبر 2026",
+      "latin": "12",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 13 ديسمبر 2026",
+      "latin": "13",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 14 ديسمبر 2026",
+      "latin": "14",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 15 ديسمبر 2026",
+      "latin": "15",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 16 ديسمبر 2026",
+      "latin": "16",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 17 ديسمبر 2026",
+      "latin": "17",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 18 ديسمبر 2026",
+      "latin": "18",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 19 ديسمبر 2026",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 20 ديسمبر 2026",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 21 ديسمبر 2026",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 22 ديسمبر 2026",
+      "latin": "22",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 23 ديسمبر 2026",
+      "latin": "23",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 24 ديسمبر 2026",
+      "latin": "24",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 25 ديسمبر 2026",
+      "latin": "25",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 26 ديسمبر 2026",
+      "latin": "26",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 27 ديسمبر 2026",
+      "latin": "27",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 28 ديسمبر 2026",
+      "latin": "28",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 29 ديسمبر 2026",
+      "latin": "29",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 30 ديسمبر 2026",
+      "latin": "30",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 31 ديسمبر 2026",
+      "latin": "31",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "text",
+      "where": "section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row > span.toggle-row__label",
+      "text": "تذكير زكاة الفطر (28 رمضان)",
+      "latin": "28",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "text",
+      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > p.panel__subtext",
+      "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
+      "latin": "28",
+      "exemption": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "aria-label",
+      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row",
+      "text": "تذكير زكاة الفطر (28 رمضان)",
+      "latin": "28",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-19",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-19",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
     }
   ],
   "allowList": {
@@ -1038,7 +1021,7 @@
       },
       {
         "name": "version",
-        "pattern": "\\bv\\d+\\.\\d+\\.\\d+\\b"
+        "pattern": "\\bv\\d+(?:\\.(?:\\d+|x))*\\b"
       },
       {
         "name": "keyboard-shortcut",
@@ -1046,7 +1029,7 @@
       },
       {
         "name": "filename",
-        "pattern": "\\b[\\w-]+\\.(?:json|csv|txt|zip|pdf|html|mp3)\\b|\\.ics\\b"
+        "pattern": "\\b(?:[\\w-]+\\/)*[\\w-]+\\.(?:json|csv|txt|zip|pdf|html|mp3|md)\\b|\\.ics\\b"
       }
     ],
     "literals": [
@@ -1061,6 +1044,26 @@
       {
         "text": "Unlicense",
         "reason": "a licence identifier the reader may want to look up"
+      },
+      {
+        "text": "Arabic101",
+        "reason": "an organisation’s own name, printed in Latin by its owner"
+      },
+      {
+        "text": "HTML",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "CSS",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "JavaScript",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "hadith-api",
+        "reason": "a dataset’s own name, cited in the provenance"
       },
       {
         "text": "Mishari ibn Rashid al-`Afasy with Ibrahim Walk [Saheeh Intl Translation]",
@@ -2233,6 +2236,14 @@
     ],
     "allowSelectors": [
       {
+        "selector": ".source-list li, .source-list",
+        "reason": "a provenance entry: it cites works and hadith numbers the reader matches elsewhere, which are keys and stay Latin."
+      },
+      {
+        "selector": ".taj-course__rule-src, .taj-course__session-src, .taj-course__spread-src",
+        "reason": "a citation: a matn line or chapter number the reader matches against the printed page. The work’s own numbering stays Latin for the same reason an ayah reference does."
+      },
+      {
         "selector": ".drill__translation",
         "reason": "a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic."
       }
@@ -2242,6 +2253,26 @@
         "selector": ".home-hero__hijri",
         "reason": "the Hijri date renders Latin digits (9 رجب 1448 هـ)",
         "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+      },
+      {
+        "selector": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+        "reason": "the calendar renders Hijri and Gregorian dates with Latin digits",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".toggle-row__label, .toggle-row, .fast-row__name",
+        "reason": "the Ramadan reminder names its Hijri day (28 رمضان)",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+        "reason": "the library nudge names a Hijri date and a Gregorian month",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".about-whatsnew__date",
+        "reason": "the what’s-new list shows each release date as an ISO string — a machine format where a reader should see a date",
+        "clearsWhen": "C84, the dates batch"
       }
     ]
   }

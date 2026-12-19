@@ -17,17 +17,19 @@
  * carries its reason beside it: an entry without a reason is a place to put
  * things you did not want to fix.
  *
- * REPORT MODE. Like the geometry sweep, this ships measuring and printing but
- * not failing. Flip it with:
+ * ENFORCING. It shipped in report mode for the first releases, measured 1018
+ * findings on 37 routes, and they were triaged before the verdict was turned
+ * on: counts converted, two key leaks fixed, the allow-list widened where the
+ * Latin was right, and the dates named as a temporary exemption with C84 as
+ * their clearer. What is left finding-free is the exemption alone.
  *
- *     LANGUAGE_ENFORCE=1 npx playwright test rendered-language --project=chromium
+ * Report mode is still one flag away, and the measurement is identical either
+ * way — only the verdict differs:
  *
- * A gate switched on before its findings are triaged blocks everyone with a
- * backlog nobody has read. The measurement is identical either way; only the
- * verdict differs.
+ *     LANGUAGE_ENFORCE=0 npx playwright test rendered-language --project=chromium
  */
 
-export const ENFORCING = process.env.LANGUAGE_ENFORCE === '1';
+export const ENFORCING = process.env.LANGUAGE_ENFORCE !== '0';
 
 /** Latin letters and Latin digits, the two scripts the assertion owns. */
 const LETTER_RUN = /[A-Za-z]{3,}/g;
@@ -63,7 +65,7 @@ export const ALLOW = [
   {
     name: 'version',
     // A version is a key: v5.17.312 identifies the build and has no Arabic.
-    pattern: /\bv\d+\.\d+\.\d+\b/gi,
+    pattern: /\bv\d+(?:\.(?:\d+|x))*\b/gi,
   },
   {
     name: 'keyboard-shortcut',
@@ -77,7 +79,7 @@ export const ALLOW = [
   {
     name: 'filename',
     // A backup file, a CSV export, a shared PDF: a file name, not a sentence.
-    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|html|mp3)\b|\.ics\b/gi,
+    pattern: /\b(?:[\w-]+\/)*[\w-]+\.(?:json|csv|txt|zip|pdf|html|mp3|md)\b|\.ics\b/gi,
   },
 ];
 
@@ -86,6 +88,11 @@ export const ALLOW_LITERALS = [
   { text: 'Nūr al-Dhikr', reason: 'the app’s own name, exempt as a proper noun (§i18n)' },
   { text: 'CC0', reason: 'a licence identifier the reader may want to look up' },
   { text: 'Unlicense', reason: 'a licence identifier the reader may want to look up' },
+  { text: 'Arabic101', reason: 'an organisation’s own name, printed in Latin by its owner' },
+  { text: 'HTML', reason: 'a technology’s own name' },
+  { text: 'CSS', reason: 'a technology’s own name' },
+  { text: 'JavaScript', reason: 'a technology’s own name' },
+  { text: 'hadith-api', reason: 'a dataset’s own name, cited in the provenance' },
 ];
 
 /**
@@ -134,6 +141,16 @@ export function reciterLiterals(reciters) {
  */
 export const ALLOW_SELECTORS = [
   {
+    selector: '.source-list li, .source-list',
+    reason:
+      'a provenance entry: it cites works and hadith numbers the reader matches elsewhere, which are keys and stay Latin.',
+  },
+  {
+    selector: '.taj-course__rule-src, .taj-course__session-src, .taj-course__spread-src',
+    reason:
+      'a citation: a matn line or chapter number the reader matches against the printed page. The work’s own numbering stays Latin for the same reason an ayah reference does.',
+  },
+  {
     selector: '.drill__translation',
     reason:
       'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic.',
@@ -151,6 +168,27 @@ export const EXEMPTIONS = [
     reason: 'the Hijri date renders Latin digits (9 رجب 1448 هـ)',
     clearsWhen:
       'C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
+  },
+  {
+    selector: '.hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h',
+    reason: 'the calendar renders Hijri and Gregorian dates with Latin digits',
+    clearsWhen: 'C84, the dates batch',
+  },
+  {
+    selector: '.toggle-row__label, .toggle-row, .fast-row__name',
+    reason: 'the Ramadan reminder names its Hijri day (28 رمضان)',
+    clearsWhen: 'C84, the dates batch',
+  },
+  {
+    selector: '.panel--nudge__line, #settings-sec-notifications .panel__subtext',
+    reason: 'the library nudge names a Hijri date and a Gregorian month',
+    clearsWhen: 'C84, the dates batch',
+  },
+  {
+    selector: '.about-whatsnew__date',
+    reason:
+      'the what’s-new list shows each release date as an ISO string — a machine format where a reader should see a date',
+    clearsWhen: 'C84, the dates batch',
   },
 ];
 

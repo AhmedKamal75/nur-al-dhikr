@@ -137,7 +137,7 @@ export function renderTasbih(state) {
         <!-- No aria-live here: every tap is announced once by the global
              #counter-announcer (services/tasbih.js) — a second live region
              on the count made each tap double-announced. -->
-        <span class="tasbih-dial__count" aria-hidden="true">${escapeHTML(String(counter.count))}</span>
+        <span class="tasbih-dial__count" aria-hidden="true">${escapeHTML(digits(counter.count, lang))}</span>
         <span class="tasbih-dial__target" aria-hidden="true">/ ${escapeHTML(digits(counter.target, lang))}</span>
       </button>
       <p class="tasbih-stage__cycles">${t('tasbih.cyclesCompleted', lang)}: ${escapeHTML(digits(counter.completedCycles, lang))}</p>

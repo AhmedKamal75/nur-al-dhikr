@@ -200,8 +200,8 @@ export function renderOffline(state) {
             : ' ' +
               escapeHTML(
                 t('offline.manageMetaOnDevice', lang, {
-                  done: groupsOnDevice,
-                  total: OFFLINE_GROUPS.length,
+                  done: digits(groupsOnDevice, lang),
+                  total: digits(OFFLINE_GROUPS.length, lang),
                 })
               )
         }</span>
