@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
-  test(`readable counts agree and search shows matched of total (${lang})`, async ({
+  test(`readable counts agree and search shows matched of total (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });

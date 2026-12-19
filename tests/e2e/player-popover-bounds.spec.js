@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 
 for (const language of ['en', 'ar']) {
-  test(`file More settings stays inside narrow viewport (${language})`, async ({
+  test(`file More settings stays inside narrow viewport (${language}) @geometry`, async ({
     page,
   }, testInfo) => {
     test.slow();
@@ -63,7 +63,7 @@ for (const language of ['en', 'ar']) {
 }
 
 for (const language of ['en', 'ar']) {
-  test(`file More settings scrolls within short landscape (${language})`, async ({
+  test(`file More settings scrolls within short landscape (${language}) @geometry`, async ({
     page,
   }, testInfo) => {
     test.slow();

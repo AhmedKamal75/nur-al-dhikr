@@ -2,7 +2,7 @@ import { test, expect } from './fixtures.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {
-    test(`Home prayer ribbon ink fits each cell (${lang}, ${width}px)`, async ({
+    test(`Home prayer ribbon ink fits each cell (${lang}, ${width}px) @geometry`, async ({
       page,
     }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });

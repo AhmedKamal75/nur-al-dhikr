@@ -1,0 +1,139 @@
+/**
+ * tests/e2e-tiering.test.js - the coverage assertion for the viewport tiering.
+ *
+ * The tiering moves tests off projects, which is the one thing that can narrow
+ * coverage silently: a test that stops running somewhere fails nothing, it just
+ * stops. So the tags are checked against what each test actually does, and the
+ * project configuration is checked against the rule the tags encode.
+ *
+ * The scan is deliberately the same one that produced the tags - a test is
+ * pinned when it calls setViewportSize or a local helper that does. If the two
+ * ever disagree, this test is the one that is right: a tagged test that no
+ * longer pins anything would be running on one project for no reason, and an
+ * untagged test that pins is on all four, which costs runs but loses nothing.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const E2E = path.join(ROOT, 'tests/e2e');
+const GEOM =
+  /getBoundingClientRect|boundingBox|toHaveCSS|scrollWidth|clientWidth|offsetWidth|getComputedStyle|elementFromPoint|probeLayout|innerWidth|getClientRects|toHaveScreenshot/;
+
+/** Local helpers whose body pins a viewport, so a call to one pins the test. */
+function pinningHelpers(src) {
+  const names = new Set();
+  const patterns = [
+    /(?:async\s+)?function\s+(\w+)\s*\([^)]*\)\s*\{/g,
+    /(?:const|let)\s+(\w+)\s*=\s*async\s*\([^)]*\)\s*=>\s*\{/g,
+  ];
+  for (const re of patterns) {
+    for (const m of src.matchAll(re)) {
+      let depth = 1;
+      let i = m.index + m[0].length;
+      const start = i;
+      while (i < src.length && depth > 0) {
+        if (src[i] === '{') depth += 1;
+        else if (src[i] === '}') depth -= 1;
+        i += 1;
+      }
+      if (src.slice(start, i).includes('setViewportSize')) names.add(m[1]);
+    }
+  }
+  return names;
+}
+
+function scan() {
+  const files = readdirSync(E2E)
+    .filter((f) => f.endsWith('.spec.js'))
+    .sort();
+  const rows = [];
+  for (const file of files) {
+    const src = readFileSync(path.join(E2E, file), 'utf8');
+    const helpers = pinningHelpers(src);
+    const titleRe = /\btest\s*(?:\.\w+\s*)?\(\s*([`'"])((?:[^`'"\\]|\\.){0,200}?)\1/g;
+    for (const m of src.matchAll(titleRe)) {
+      const title = m[2];
+      const start = m.index;
+      const rest = src.slice(m.index + m[0].length);
+      const next = rest.search(/\n\s*(?:test|test\.describe)\s*[(`]/);
+      const body = src.slice(start, next === -1 ? src.length : m.index + m[0].length + next);
+      const pinned =
+        body.includes('setViewportSize') ||
+        [...helpers].some((h) => new RegExp(`\\b${h}\\s*\\(`).test(body));
+      rows.push({ file, title, pinned, geometry: GEOM.test(body), body });
+    }
+  }
+  return rows;
+}
+
+test('every tagged test pins a viewport, and every pinned test is tagged', () => {
+  const rows = scan();
+  assert.ok(
+    rows.length > 300,
+    `scanned ${rows.length} tests - the scan itself must find the suite`
+  );
+
+  // Pinned and judged too thin to classify: they stay untagged on purpose and
+  // run everywhere. Listed so a new one cannot join them silently.
+  const UNTAGGED_BY_DESIGN = new Set([
+    'audio-ticket-races.spec.js',
+    'mushaf-memorize-layout.spec.js',
+    'shared-sleep-timer.spec.js',
+  ]);
+
+  const problems = [];
+  for (const row of rows) {
+    const tagged = /@geometry|@state/.test(row.title);
+    if (tagged && !row.pinned) {
+      problems.push(`${row.file}: tagged but pins nothing - "${row.title}"`);
+    }
+    if (row.pinned && !tagged && !UNTAGGED_BY_DESIGN.has(row.file)) {
+      problems.push(`${row.file}: pins a viewport and carries no tier tag - "${row.title}"`);
+    }
+    if (/@state/.test(row.title) && row.geometry) {
+      problems.push(`${row.file}: tagged @state but asserts geometry - "${row.title}"`);
+    }
+  }
+  assert.deepEqual(problems, [], `tiering disagreements:\n${problems.join('\n')}`);
+});
+
+test('the tiering keeps the coverage it claims', () => {
+  const config = readFileSync(path.join(ROOT, 'playwright.config.js'), 'utf8');
+
+  // Every project except desktop excludes @state: a state-only pinned test runs
+  // once, on desktop.
+  assert.match(
+    config,
+    /name: 'phone',\s*grepInvert: \/@state\//,
+    'phone must exclude @state so a state-only test runs on desktop alone'
+  );
+  // The two narrow viewports exclude both tiers, so they run exactly the
+  // unpinned tests - the 274 that measure nothing they pinned.
+  for (const project of ['phone-landscape', 'tablet']) {
+    assert.match(
+      config,
+      new RegExp(`name: '${project}',\\s*grepInvert: /@state\\|@geometry/`),
+      `${project} must exclude both tiers so it runs only unpinned tests`
+    );
+  }
+  // No include-grep anywhere: exclusion-only is what makes "untagged runs
+  // everywhere" true by construction rather than by inspection.
+  const includes = config.match(/\bgrep:\s*\//g) ?? [];
+  assert.equal(includes.length, 0, 'no project may use an include-grep');
+});
+
+test('the tag counts are the ones the commit message reports', () => {
+  const rows = scan();
+  const state = rows.filter((r) => /@state/.test(r.title)).length;
+  const geometry = rows.filter((r) => /@geometry/.test(r.title)).length;
+  const untagged = rows.length - state - geometry;
+  // Reported in the release commit: 41 state, 46 geometry, 3 pinned-but-thin,
+  // and the rest unpinned. A change here is a change to the tiering, and the
+  // commit message that says otherwise would be wrong.
+  assert.equal(state, 41, `@state count moved to ${state}`);
+  assert.equal(geometry, 46, `@geometry count moved to ${geometry}`);
+  assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
+});

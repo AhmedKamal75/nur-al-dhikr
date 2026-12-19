@@ -1,20 +1,13 @@
 {
-  "generatedAt": "2026-10-02T04:42:27.891Z",
+  "generatedAt": "2026-12-19T00:27:41.727Z",
   "project": "tablet",
   "viewport": 1024,
   "provenance": {
-    "head": "37a4ea1",
-    "measuredPathsDirty": [
-      "M assets/css/accessibility.css",
-      " M assets/css/components.css",
-      " M assets/css/layout.css",
-      " M assets/css/quran.css",
-      " M assets/css/variables.css",
-      " M js/core/config.js"
-    ],
-    "measuredPathsDirtyCount": 6
+    "head": "a95c0726",
+    "measuredPathsDirty": [],
+    "measuredPathsDirtyCount": 0
   },
-  "enforced": false,
+  "enforced": true,
   "regions": [
     "#topbar",
     "#bottomnav",
@@ -22,7 +15,7 @@
     "#immersive-chrome"
   ],
   "matrix": {
-    "routes": 36,
+    "routes": 38,
     "langs": [
       "en",
       "ar"
@@ -31,53 +24,15 @@
       1,
       2
     ],
-    "cells": 144
+    "cells": 152
   },
   "totals": {
     "slackCells": 0,
-    "overflowOffenders": 128,
+    "overflowOffenders": 0,
     "hardClipOffenders": 0,
-    "softClipCells": 20
+    "softClipCells": 4
   },
-  "defects": [
-    "en @1 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=1280 (125% of viewport) ×4 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @1 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=1244 (121% of viewport) ×4 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @1 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=1212 (118% of viewport) ×4 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @1 #/audio: overflow span.chip chip--muted \"Saheeh Intl Translation\" right=1026 (100% of viewport) ×4 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @1 #/audio:   (elided, allowed) span.reciter-row__name \"AbdulBaset AbdulSamad with Ibrahim Walk [Sah\"",
-    "en @1 #/audio:   (elided, allowed) span.reciter-row__name \"AbdulBaset AbdulSamad with Naeem Sultan [Pic\"",
-    "en @1 #/audio:   (elided, allowed) span.reciter-row__name \"Abdullah Basfar with Ibrahim Walk [Saheeh In\"",
-    "en @1 #/settings: overflow span.reciter-row__meta \"— Larger text, roomy buttons and stronger co\" right=1461 (143% of viewport) ×1 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @1 #/settings:   (elided, allowed) span.reciter-row__name \"Comfortable to read? — Larger text, roomy bu\"",
-    "en @2 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=2217 (217% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=2144 (209% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=2079 (203% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Saheeh Intl Translation\" right=1735 (169% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Pickthall Translation\" right=1662 (162% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Saheeh Intl Translation\" right=1597 (156% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=1410 (138% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio: overflow span.chip chip--muted \"Whole surah — no ayah timings\" right=1365 (133% of viewport) ×60 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/audio:   (elided, allowed) span.reciter-row__name \"Abdallah Abdal Whole surah — no ayah timings\"",
-    "en @2 #/audio:   (elided, allowed) span.reciter-row__name \"Abdelbari Al-Toubayti Whole surah — no ayah \"",
-    "en @2 #/audio:   (elided, allowed) span.reciter-row__name \"Abdelmoujib Benkirane Whole surah — no ayah \"",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"البقرة\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"النساء\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"الأنعام\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"الأنفال\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"يونس\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"يوسف\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"إبراهيم\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/quran: overflow span.surah-tile__name-ar \"النحل\" right=1062 (104% of viewport) ×57 — CUT by ancestor section.view view--quran (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Larger text, roomy buttons and stronger co\" right=2585 (252% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Indonesian Islamic Affairs Ministry (Kemen\" right=1367 (133% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Indonesian Islamic Affairs Ministry (Kemen\" right=1367 (133% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Indonesian Islamic Affairs Ministry (Kemen\" right=1367 (133% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Morning or evening remembrance\" right=1274 (124% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings: overflow span.reciter-row__meta \"— Get prayer-time alerts on this device.\" right=1181 (115% of viewport) ×6 — CUT by ancestor span.reciter-row__name (overflow-x:hidden; document slack stays 0)",
-    "en @2 #/settings:   (elided, allowed) span.reciter-row__name \"Comfortable to read? — Larger text, roomy bu\"",
-    "en @2 #/settings:   (elided, allowed) span.reciter-row__name \"Prayer alerts — Get prayer-time alerts on th\"",
-    "en @2 #/settings:   (elided, allowed) span.reciter-row__name \"Calculation method — Method and Asr\""
-  ],
+  "defects": [],
   "cells": [
     {
       "lang": "en",
@@ -88,7 +43,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 2
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -284,9 +239,9 @@
       "path": "#/audio",
       "viewport": 1024,
       "slack": 0,
-      "overflowCount": 4,
+      "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 3
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -339,9 +294,9 @@
       "path": "#/settings",
       "viewport": 1024,
       "slack": 0,
-      "overflowCount": 1,
+      "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 1
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -456,6 +411,28 @@
     {
       "lang": "en",
       "fontScale": 1,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 1,
+      "route": "tajweed-course",
+      "path": "#/tajweed-course",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 1,
       "route": "search",
       "path": "#/search?q=Allah",
       "viewport": 1024,
@@ -473,7 +450,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 29
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -484,7 +461,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 2
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -680,9 +657,9 @@
       "path": "#/audio",
       "viewport": 1024,
       "slack": 0,
-      "overflowCount": 60,
+      "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 64
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -691,7 +668,7 @@
       "path": "#/quran",
       "viewport": 1024,
       "slack": 0,
-      "overflowCount": 57,
+      "overflowCount": 0,
       "hardClipCount": 0,
       "softClipCount": 0
     },
@@ -735,9 +712,9 @@
       "path": "#/settings",
       "viewport": 1024,
       "slack": 0,
-      "overflowCount": 6,
+      "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 7
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -852,6 +829,28 @@
     {
       "lang": "en",
       "fontScale": 2,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 2,
+      "route": "tajweed-course",
+      "path": "#/tajweed-course",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 2,
       "route": "search",
       "path": "#/search?q=Allah",
       "viewport": 1024,
@@ -869,7 +868,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 29
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -880,7 +879,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 1
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1078,7 +1077,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 3
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1133,7 +1132,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 1
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1248,6 +1247,28 @@
     {
       "lang": "ar",
       "fontScale": 1,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 1,
+      "route": "tajweed-course",
+      "path": "#/tajweed-course",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 1,
       "route": "search",
       "path": "#/search?q=Allah",
       "viewport": 1024,
@@ -1265,7 +1286,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 29
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1276,7 +1297,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 3
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1474,7 +1495,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 10
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1529,7 +1550,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 5
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1644,6 +1665,28 @@
     {
       "lang": "ar",
       "fontScale": 2,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 2,
+      "route": "tajweed-course",
+      "path": "#/tajweed-course",
+      "viewport": 1024,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 2,
       "route": "search",
       "path": "#/search?q=Allah",
       "viewport": 1024,
@@ -1661,7 +1704,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 29
+      "softClipCount": 0
     }
   ]
 }

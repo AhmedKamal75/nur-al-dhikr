@@ -25,7 +25,17 @@
   font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.2;
-  white-space: nowrap;
+  /* (v5.17.311) A label wraps instead of pushing its button off the screen.
+     At 200% text the four longest labels in the app - "Download for offline ·
+     12.4 MB", "Restore ALL content to defaults", "Show the introduction
+     again" - were wider than the viewport on phone, chromium and tablet, and
+     `nowrap` is what made that a clip instead of a second line. The bilingual
+     sweep's own report named them: overflow button.btn ... CUT by ancestor
+     section.view (overflow-x:hidden). A button is a box with a minimum height,
+     not a single line of text. */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition:
     background-color var(--dur-base) var(--ease-standard),
@@ -247,7 +257,14 @@
   font-size: var(--fs-sm);
   font-weight: 500;
   line-height: 1.2;
-  white-space: nowrap;
+  /* (v5.17.311) Same class as .btn above: a chip's label wraps rather than
+     pushing the chip past the viewport. The quiz's "Duas from Islamic
+     Literature" chip and the three search chips that carry a `chip__sub`
+     second line were the phone records; at 200% text a pill cannot stay one
+     line and still fit, and clipping the end of a word is worse than a second
+     line. */
+  max-width: 100%;
+  white-space: normal;
   cursor: pointer;
   /* Rapid-tap safety: no double-tap zoom, no text-selection callout, no
      gray tap flash on the filter chips people tap repeatedly. */

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 391
+- js modules: 285 — data files: 30 — tests: 392
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8752,6 +8752,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/dhikr-audio.test.js` — per-dhikr recitation INFRA ONLY (v5.17.30, OPEN-ISSUES #15 + #37). Zero real clips ship and none are fetched here: every case uses fixture (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/schema.js`, `../js/services/dhikrAudio.js`, `../js/ui/card.js`, `../js/views/focus.js`)
 - `tests/digits-call-shape.test.js` — (v5.17.301) every digits( call is well-formed. A mechanical pass over call sites (wrapping n: in the helper) stopped at (pins: —)
 - `tests/docs-honesty.test.js` — F-003: docs must never hardcode a passing claim the tree cannot prove. Counts live in ARCHITECTURE/README tables, regenerated from actual runs per the release protocol; the badge and (pins: —)
+- `tests/e2e-tiering.test.js` — - the coverage assertion for the viewport tiering. The tiering moves tests off projects, which is the one thing that can narrow coverage silently: a test that stops running somewhere fails nothing, i… (pins: —)
 - `tests/editor-discard.test.js` — (no header comment) (pins: `../js/ui/editorDiscardGuard.js`, `../js/views/editor.js`)
 - `tests/editorReference.test.js` — audit rank 7 (v5.2.71) gates: 1. the item form carries book/chapter/reference-notes/Arabic-source inputs prefilled from the item (both languages render labels); (pins: `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/localeContent.js`, `../js/views/editor.js`)
 - `tests/en-count-agreement.test.js` — (v5.17.307) counts agree with their number, in both languages. The Arabic interface went through the count table in 5.17.301, so a counted (pins: `../js/core/i18n.js`, `../js/core/i18n/plural.js`)

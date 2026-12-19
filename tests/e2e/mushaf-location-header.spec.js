@@ -49,7 +49,7 @@ import { settleEntrance } from './_geometry.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {
-    test(`Mushaf location and controls stay readable (${lang}, ${width}px)`, async ({
+    test(`Mushaf location and controls stay readable (${lang}, ${width}px) @geometry`, async ({
       page,
     }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });

@@ -72,7 +72,7 @@ test('route css: cold home ships no book stylesheet; book routes pull it once', 
   expect(pageErrors).toEqual([]);
 });
 
-test('route css: desktop layer is media-gated off small screens', async ({ page }) => {
+test('route css: desktop layer is media-gated off small screens @state', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('#/home');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });

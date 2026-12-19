@@ -1,3 +1,9 @@
+# v5.17.311 - Large text fits the screen
+
+- At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.
+- The bilingual layout sweep now fails the build instead of only reporting. Five viewports, 152 cells each, zero defects: the five controls behind the last sixteen records were a `white-space: nowrap` that gave a label nowhere to go at double size.
+- Six of the phone records that disappeared with that change had been classified "(elided, allowed)". They were being cut short because they could not wrap, not because their container was genuinely too small, which is the difference between an instrument that reports what it sees and one that knows what it is looking at.
+
 # v5.17.310 - Bukhari's hadiths in the right chapters
 
 - Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.

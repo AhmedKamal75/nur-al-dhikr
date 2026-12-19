@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.310",
+  "version": "5.17.311",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -11761,8 +11761,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 3427,
-      "sha256": "6163081f0c559073abda0b8d6f1b28b43bdc7614d88173a77aeadde0271e96a9"
+      "bytes": 3658,
+      "sha256": "6152496fb70ba12d79416e62706a0171ba1d5ec758eceaa824ff63be70005e1a"
     },
     {
       "path": "zakat-notes.json",

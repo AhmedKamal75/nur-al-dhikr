@@ -52,7 +52,7 @@ test('routes-extended: all 16 remaining views render with zero errors', async ({
   expect(consoleErrors, `console errors: ${consoleErrors.join('\n')}`).toEqual([]);
 });
 
-test('routes-extended: 390px viewport has no horizontal overflow on chrome routes', async ({
+test('routes-extended: 390px viewport has no horizontal overflow on chrome routes @geometry', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -87,7 +87,9 @@ test('routes-extended: views expose a heading for screen readers', async ({ page
   }
 });
 
-test('routes-extended: BIF-01 tablet 1024x768 RTL has no horizontal overflow', async ({ page }) => {
+test('routes-extended: BIF-01 tablet 1024x768 RTL has no horizontal overflow @geometry', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('#/settings');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });

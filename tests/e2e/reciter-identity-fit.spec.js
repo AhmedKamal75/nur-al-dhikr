@@ -2,7 +2,7 @@ import { test, expect } from './fixtures.js';
 
 for (const width of [390, 430, 1280]) {
   for (const lang of ['en', 'ar']) {
-    test(`Reciter identities wrap without hiding selection or delete (${lang}, ${width}px)`, async ({
+    test(`Reciter identities wrap without hiding selection or delete (${lang}, ${width}px) @geometry`, async ({
       page,
     }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
@@ -81,7 +81,7 @@ for (const width of [390, 430, 1280]) {
 }
 
 for (const lang of ['en', 'ar']) {
-  test(`search marks retain inline name flow (${lang})`, async ({ page }, testInfo) => {
+  test(`search marks retain inline name flow (${lang}) @geometry`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(
       (language) =>

@@ -29,7 +29,7 @@ async function openCalcSheet(page) {
 }
 
 test.describe('the calculation sheet keeps the disclosure the person left it in', () => {
-  test('a manual close survives a settings write in the same sheet', async ({ page }) => {
+  test('a manual close survives a settings write in the same sheet @state', async ({ page }) => {
     const details = await openCalcSheet(page);
     await expect(details, 'the sheet opens with the details shown').toHaveJSProperty('open', true);
 
@@ -45,7 +45,7 @@ test.describe('the calculation sheet keeps the disclosure the person left it in'
     ).not.toHaveJSProperty('open', true);
   });
 
-  test('a manual close survives a chrome re-render', async ({ page }) => {
+  test('a manual close survives a chrome re-render @state', async ({ page }) => {
     const details = await openCalcSheet(page);
     await details.locator('summary').click();
     await expect(details).not.toHaveJSProperty('open', true);

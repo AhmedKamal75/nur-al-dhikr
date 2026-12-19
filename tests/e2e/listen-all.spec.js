@@ -119,7 +119,7 @@ const progressText = (dict, n, total, lang) => {
 };
 
 for (const language of ['en', 'ar']) {
-  test(`Listen to all: order, skip, highlight, pause/stop (${language}, phone)`, async ({
+  test(`Listen to all: order, skip, highlight, pause/stop (${language}, phone) @geometry`, async ({
     page,
   }, testInfo) => {
     // Boots the full category and drives a ~30-item chain; under parallel
@@ -204,7 +204,7 @@ for (const language of ['en', 'ar']) {
   });
 }
 
-test('another Listen tap ends the session (current item stops, another item goes solo)', async ({
+test('another Listen tap ends the session (current item stops, another item goes solo) @state', async ({
   page,
 }) => {
   await page.setViewportSize(PHONE);
@@ -253,7 +253,7 @@ test('another Listen tap ends the session (current item stops, another item goes
   expect(await page.evaluate(() => window.speechSynthesis.speaking)).toBe(false);
 });
 
-test('pause then Stop / navigate / another Listen never strands a paused engine', async ({
+test('pause then Stop / navigate / another Listen never strands a paused engine @state', async ({
   page,
 }) => {
   // Planner HOLD on PR #84: per the Web Speech spec cancel() keeps the
@@ -302,7 +302,7 @@ test('pause then Stop / navigate / another Listen never strands a paused engine'
   expect((await ttsLog(page)).at(-1)).toBe(queue[0].text);
 });
 
-test('route change stops the session', async ({ page }) => {
+test('route change stops the session @state', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await seed(page, 'en');
   await page.goto('./#/category/morning');

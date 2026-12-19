@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`Focus size sheet preserves session (${lang})`, async ({ page }, testInfo) => {
+  test(`Focus size sheet preserves session (${lang}) @geometry`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 360, height: 800 });
     await page.addInitScript(

@@ -60,7 +60,7 @@ async function openFullscreenMushaf(page) {
 }
 
 test.describe('fullscreen mushaf fit continuity', () => {
-  test('a page turn never leaves the sheet without a scale, and never replaces the wrap', async ({
+  test('a page turn never leaves the sheet without a scale, and never replaces the wrap @state', async ({
     page,
   }) => {
     test.setTimeout(120000);
@@ -148,7 +148,7 @@ test.describe('fullscreen mushaf fit continuity', () => {
     expect(run.lastFit, 'a scale after the turn').not.toBe('');
   });
 
-  test('leaving fullscreen leaves no fit scale behind on a live wrap', async ({ page }) => {
+  test('leaving fullscreen leaves no fit scale behind on a live wrap @state', async ({ page }) => {
     test.setTimeout(120000);
     await openFullscreenMushaf(page);
 

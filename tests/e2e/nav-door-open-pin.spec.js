@@ -36,7 +36,7 @@ async function renderChrome(page) {
 }
 
 test.describe('a nav section survives a render that does not name it', () => {
-  test('the rail: the section a person opens by hand is still open after the chrome re-renders', async ({
+  test('the rail: the section a person opens by hand is still open after the chrome re-renders @state', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -79,7 +79,7 @@ test.describe('a nav section survives a render that does not name it', () => {
     ).toHaveJSProperty('open', true);
   });
 
-  test('the drawer: opening it there is reflected in the rail on the next render', async ({
+  test('the drawer: opening it there is reflected in the rail on the next render @state', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -106,7 +106,9 @@ test.describe('a nav section survives a render that does not name it', () => {
     );
   });
 
-  test('a manual close in the rail closes the drawer copy on the next render', async ({ page }) => {
+  test('a manual close in the rail closes the drawer copy on the next render @state', async ({
+    page,
+  }) => {
     // The meaningful close case: the section the active view is inside is open
     // in BOTH copies by derivation, so closing it in the rail has to beat the
     // derived answer in the drawer rather than agreeing with a default.
@@ -134,7 +136,7 @@ test.describe('a nav section survives a render that does not name it', () => {
     await expect(panel, 'and the rail copy stays closed').not.toHaveJSProperty('open', true);
   });
 
-  test('closing it by hand keeps it closed across the same render', async ({ page }) => {
+  test('closing it by hand keeps it closed across the same render @state', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('#/home');
     await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
@@ -155,7 +157,7 @@ test.describe('a nav section survives a render that does not name it', () => {
     );
   });
 
-  test('a section the active view is inside still opens by itself', async ({ page }) => {
+  test('a section the active view is inside still opens by itself @state', async ({ page }) => {
     // The derived behaviour is not traded away for the pin: landing on a view
     // inside a section opens that section with no gesture at all.
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -169,7 +171,7 @@ test.describe('a nav section survives a render that does not name it', () => {
   });
 });
 
-test.describe('the same page, resized: the drawer a person reaches', () => {
+test.describe('the same page, resized: the drawer a person reaches @state', () => {
   /**
    * The reachable case: one page load, a rail gesture at desktop width, then the
    * window narrowed to 390 without a reload, then the drawer opened. This is
@@ -184,7 +186,9 @@ test.describe('the same page, resized: the drawer a person reaches', () => {
     });
   }
 
-  test('a manual open in the rail is open in the drawer a person then opens', async ({ page }) => {
+  test('a manual open in the rail is open in the drawer a person then opens @state', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('#/home');
     await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
@@ -202,7 +206,7 @@ test.describe('the same page, resized: the drawer a person reaches', () => {
     ).toHaveJSProperty('open', true);
   });
 
-  test('a manual close in the rail is closed in the drawer a person then opens', async ({
+  test('a manual close in the rail is closed in the drawer a person then opens @state', async ({
     page,
   }) => {
     // The close has to beat a derived OPEN, so start where the active view is

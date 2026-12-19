@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 
 for (const lang of ['en', 'ar']) {
-  test(`typing 2:255 in the palette lands on that ayah (${lang})`, async ({ page }) => {
+  test(`typing 2:255 in the palette lands on that ayah (${lang}) @state`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((language) => {
       localStorage.setItem(
@@ -30,7 +30,7 @@ for (const lang of ['en', 'ar']) {
 }
 
 for (const lang of ['en', 'ar']) {
-  test(`picking the same reference twice lands both times (${lang})`, async ({ page }) => {
+  test(`picking the same reference twice lands both times (${lang}) @state`, async ({ page }) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((language) => {

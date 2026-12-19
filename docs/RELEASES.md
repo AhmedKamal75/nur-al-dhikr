@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.311 - Large text fits the screen
+
+Date: 2026-12-19
+
+- At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.
+  Arabic: عند أكبر حجم للخط صارت التسميات تنزل إلى سطر ثانٍ بدل أن تخرج عن حدّ الشاشة. وتحتفظ الأزرار والشرائح بنصّها عند ضعف الحجم، والتسمية التي كانت تُقصّ تأخذ الآن سطرها الثاني.
+
 ## v5.17.310 - Bukhari's hadiths in the right chapters
 
 Date: 2026-12-18

@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
   test.setTimeout(60000);
-  test(`catalog expands without changing filter, selection, scroll or playback (${lang})`, async ({
+  test(`catalog expands without changing filter, selection, scroll or playback (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });

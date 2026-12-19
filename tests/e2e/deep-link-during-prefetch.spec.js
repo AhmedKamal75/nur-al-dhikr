@@ -23,7 +23,9 @@ const AYAH = '#ayah-255';
 const HASH = '#/quran/2?ay=255';
 const NOTE = { '2:255': 'the throne verse' };
 
-test('a deep link lands the verse while the corpus prefetch is running', async ({ page }) => {
+test('a deep link lands the verse while the corpus prefetch is running @geometry', async ({
+  page,
+}) => {
   test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
   const cdp = await page.context().newCDPSession(page);

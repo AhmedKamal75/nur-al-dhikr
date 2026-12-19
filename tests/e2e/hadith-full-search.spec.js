@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`cross-book search reaches match237 without fetching missing books (${lang})`, async ({
+  test(`cross-book search reaches match237 without fetching missing books (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });

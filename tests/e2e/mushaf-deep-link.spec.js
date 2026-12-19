@@ -174,7 +174,9 @@ test.describe('mushaf Basmala', () => {
     expect(surahs).not.toContain(1);
   });
 
-  test('a page document that lands after the frame budget is still revealed', async ({ page }) => {
+  test('a page document that lands after the frame budget is still revealed @geometry', async ({
+    page,
+  }) => {
     // (v5.17.236) The reveal polled for the marked ayah across 40 frames and then
     // gave up. Frames are not time: during boot the thread is starved, so 40
     // frames can span seconds, and on a cold load in CI they elapse on the

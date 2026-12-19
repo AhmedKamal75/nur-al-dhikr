@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
 const mp3 = readFileSync(new URL('./fixtures/silence-120s.mp3', import.meta.url));
 for (const language of ['en', 'ar']) {
-  test(`pending verse pause and fresh resume stay owned (${language})`, async ({
+  test(`pending verse pause and fresh resume stay owned (${language}) @state`, async ({
     page,
   }, testInfo) => {
     test.setTimeout(90000);
