@@ -31,7 +31,7 @@ for (const lang of ['en', 'ar']) {
     await expect(filter).toBeVisible({ timeout: 20000 });
     await filter.fill(lang === 'en' ? 'AAA Catalog' : 'احمد تجريبي خاص');
     const count = page.locator('.audio-catalog-count');
-    await expect(count).toHaveText(lang === 'en' ? 'Showing 60 of 125' : 'عرض 60 من 125');
+    await expect(count).toHaveText(lang === 'en' ? 'Showing 60 of 125' : 'عرض ٦٠ من ١٢٥');
     await expect(page.locator('.reciter-list--selected .reciter-row--active')).toHaveCount(1);
     await expect(
       page.locator('[data-action="audio-select-moshaf"][data-id="catalog-124"]')
@@ -51,19 +51,19 @@ for (const lang of ['en', 'ar']) {
     });
     const y = await page.evaluate(() => scrollY);
     await more.click();
-    await expect(count).toHaveText(lang === 'en' ? 'Showing 120 of 125' : 'عرض 120 من 125');
+    await expect(count).toHaveText(lang === 'en' ? 'Showing 120 of 125' : 'عرض ١٢٠ من ١٢٥');
     expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(3);
     expect(await state()).toEqual(before);
     await expect(filter).toHaveValue(lang === 'en' ? 'AAA Catalog' : 'احمد تجريبي خاص');
     await page.locator('[data-action="audio-catalog-all"]').click();
-    await expect(count).toHaveText(lang === 'en' ? 'Showing 125 of 125' : 'عرض 125 من 125');
+    await expect(count).toHaveText(lang === 'en' ? 'Showing 125 of 125' : 'عرض ١٢٥ من ١٢٥');
     await expect(page.locator('.reciter-list--selected')).toHaveCount(0);
     await expect(
       page.locator('[data-action="audio-select-moshaf"][data-id="catalog-124"]')
     ).toHaveCount(1);
     expect(await state()).toEqual(before);
     await filter.fill('zzzz-no-voice');
-    await expect(count).toHaveText(lang === 'en' ? 'Showing 0 of 0' : 'عرض 0 من 0');
+    await expect(count).toHaveText(lang === 'en' ? 'Showing 0 of 0' : 'عرض ٠ من ٠');
     await expect(more).toHaveCount(0);
     await expect(page.locator('.reciter-list--selected')).toHaveCount(1);
     await page.screenshot({
@@ -71,7 +71,7 @@ for (const lang of ['en', 'ar']) {
       animations: 'disabled',
     });
     await filter.fill(lang === 'en' ? 'AAA Catalog' : 'احمد تجريبي خاص');
-    await expect(count).toHaveText(lang === 'en' ? 'Showing 60 of 125' : 'عرض 60 من 125');
+    await expect(count).toHaveText(lang === 'en' ? 'Showing 60 of 125' : 'عرض ٦٠ من ١٢٥');
     await page.screenshot({
       path: testInfo.outputPath(`catalog-phone-${lang}.png`),
       animations: 'disabled',
