@@ -17,6 +17,16 @@ for (const lang of ['en', 'ar']) {
       lang
     );
     await page.goto('#/journal');
+    // (v5.17.311) Wait for the app to be WIRED, not for a first-paint element.
+    // The nav paints from the shell before boot finishes, so the sections were
+    // visible while `#main` still read "Loading…" and the loop below pressed
+    // Enter into a tree that was about to be re-rendered. `data-booted="true"`
+    // is the documented "every listener and surface is wired" signal
+    // (js/app/boot.js:55); this spec is about keyboard disclosure, so it has to
+    // start from a wired app or it is measuring the boot sequence.
+    await page.waitForFunction(() => document.documentElement.dataset.booted === 'true', null, {
+      timeout: 30000,
+    });
     const sections = page.locator('#bottomnav .nav__scroller .nav__section');
     await expect(sections.first()).toBeVisible({ timeout: 20000 });
     expect(await sections.count()).toBeGreaterThanOrEqual(5);
@@ -64,11 +74,17 @@ for (const lang of ['en', 'ar']) {
       // that has already been replaced. locator.press re-resolves the element.
       await toggle.press('Enter');
       const pin = await page.evaluate((key) => window.__pinOf(key), pinKey);
-      if (pin !== true) {
-        expect.fail(
-          `the press never activated ${pinKey}: pin is ${String(pin)} — the Enter did not reach the summary (delivery), so this is not a render that ignored the gesture`
-        );
-      }
+      // (v5.17.311) `expect.fail` is Jest's API, not Playwright's: when this
+      // branch was first reached, on the 4-viewport leg at phone-landscape, it
+      // threw "TypeError: expect.fail is not a function" and the message that
+      // was the whole point of the instrument never printed. A failure path
+      // that cannot fail is worse than no failure path, because it looks like
+      // one. Asserting on the value carries the same sentence and actually
+      // stops the test.
+      expect(
+        pin,
+        `the press never activated ${pinKey}: pin is ${String(pin)} — the Enter did not reach the summary (delivery), so this is not a render that ignored the gesture`
+      ).toBe(true);
       await expect(
         details,
         `the gesture pinned ${pinKey} open and the render did not follow — an app defect, not a delivery race`
