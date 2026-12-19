@@ -6,7 +6,13 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { hasVerifiedDhikrAudio } from '../core/schema.js';
-import { escapeHTML, dateKey, categoryDisplayName, pickLocale } from '../core/utils.js';
+import {
+  escapeHTML,
+  dateKey,
+  categoryDisplayName,
+  pickLocale,
+  titleDigits,
+} from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { referenceLineFor, noteFor } from '../domain/localeContent.js';
 import { selectors } from '../core/state.js';
@@ -72,7 +78,7 @@ function focusPickerHTML(state, lang) {
       const first = items[0];
       rows.push(`<li class="focus-picker__row">
         <a class="focus-picker__link" href="${buildHash(VIEWS.FOCUS, { id: cat.id, subId: first.id })}" data-action="navigate" data-view="${VIEWS.FOCUS}" data-id="${escapeHTML(cat.id)}" data-sub-id="${escapeHTML(first.id)}">
-          <span class="focus-picker__name">${escapeHTML(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? cat.title || cat.id : t(`cat.${cat.id}`, lang))}</span>
+          <span class="focus-picker__name">${escapeHTML(titleDigits(t(`cat.${cat.id}`, lang) === `cat.${cat.id}` ? categoryDisplayName(cat, lang) : t(`cat.${cat.id}`, lang), lang))}</span>
           <span class="focus-picker__count">${escapeHTML(itemCount(items.length, lang))}</span>
         </a>
       </li>`);
@@ -280,7 +286,7 @@ export function renderFocus(state) {
         </div>`
             : ''
         }
-        ${session.total ? `<p class="focus__session">${escapeHTML(t('category.progressToday', lang, { done: session.done, total: session.total, pct: session.pct }))}</p>` : ''}
+        ${session.total ? `<p class="focus__session">${escapeHTML(t('category.progressToday', lang, { done: digits(session.done, lang), total: digits(session.total, lang), pct: digits(session.pct, lang) }))}</p>` : ''}
         ${sessionDone ? `<p class="focus__complete">${escapeHTML(t('focus.sessionComplete', lang))}</p>` : ''}
         ${refLine ? `<p class="focus__reference">${icon('book', { size: 14 })} ${escapeHTML(refLine)}</p>` : ''}
         ${refNotes ? `<p class="focus__reference-note">${escapeHTML(refNotes)}</p>` : ''}

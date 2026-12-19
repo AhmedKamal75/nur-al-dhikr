@@ -41,10 +41,12 @@ import { buildHash } from '../core/router.js';
 import { readListeningList } from '../domain/lastPosition.js';
 import { surahNameFrom } from '../domain/surahName.js';
 
-function surahName(state, n) {
-  const meta = state.quran.meta;
-  const s = meta?.surahs?.find((x) => String(x.number) === String(n));
-  return s ? `${s.nameTransliteration} · ${s.nameAr}` : `#${n}`;
+function surahName(state, n, lang) {
+  // One language at a time, like every other name in the app: Arabic reads
+  // «البقرة», English reads "Al-Baqarah". The transliteration beside the
+  // Arabic was the only place a reader met the same name twice, and the only
+  // place a screen reader in Arabic read a Latin name aloud.
+  return surahNameFrom(state.quran.meta?.surahs, n, lang) || `#${n}`;
 }
 
 /**
@@ -182,7 +184,7 @@ export function renderAudio(state) {
       // frame hook (audio-missing); the reciter-specific reason stays in the
       // title/aria-label because "not from THIS reciter" is load-bearing.
       const unavailable = !dl && isSurahMissing(selected.id, n);
-      const label = lang === 'ar' ? t('quran.surah', lang) + ' ' + n : String(n);
+      const label = lang === 'ar' ? t('quran.surah', lang) + ' ' + digits(n, lang) : String(n);
       // (v5.10.2) one-button cells: a downloaded surah PLAYS on tap (the
       // unified quran-play-surah toggle — pause/resume in place, offline
       // blob aware), with delete kept as the small trailing button; an
@@ -192,15 +194,15 @@ export function renderAudio(state) {
       <div class="dl-cell ${dl ? 'dl-cell--done' : ''}${busy ? ' dl-cell--busy' : ''}${unavailable ? ' dl-cell--missing missing-data missing-data--audio-missing' : ''}">
         <button type="button" class="dl-cell__btn" data-action="${cellAction}" data-moshaf="${escapeHTML(selected.id)}" data-surah="${n}"
           ${unavailable ? 'disabled aria-disabled="true"' : ''}
-          title="${escapeHTML(unavailable ? t('audio.surahUnavailable', lang) : surahName(state, n))}"
-          aria-label="${escapeHTML(unavailable ? `${surahName(state, n)} — ${t('audio.surahUnavailable', lang)}` : `${surahName(state, n)} — ${dl ? t('audio.play', lang) : t('audio.downloadFile', lang)}`)}">
+          title="${escapeHTML(unavailable ? t('audio.surahUnavailable', lang) : surahName(state, n, lang))}"
+          aria-label="${escapeHTML(unavailable ? `${surahName(state, n, lang)} — ${t('audio.surahUnavailable', lang)}` : `${surahName(state, n, lang)} — ${dl ? t('audio.play', lang) : t('audio.downloadFile', lang)}`)}">
           <span class="dl-cell__num">${label}</span>
           <span class="dl-cell__state">${dl ? icon('play', { size: 13 }) : busy ? `<span class="dl-cell__spinner" role="status" aria-label="${t('common.loading', lang)}"></span>` : unavailable ? icon('close', { size: 13 }) : icon('download', { size: 13 })}</span>
         </button>
         ${
           dl
             ? `<span class="dl-cell__bytes">${formatBytes(dl.bytes, lang)}</span>
-        <button type="button" class="dl-cell__delete" data-action="audio-delete-surah" data-moshaf="${escapeHTML(selected.id)}" data-surah="${n}" aria-label="${escapeHTML(`${surahName(state, n)} — ${t('audio.deleteFile', lang)}`)}" title="${escapeHTML(t('audio.deleteFile', lang))}">${icon('trash', { size: 11 })}</button>`
+        <button type="button" class="dl-cell__delete" data-action="audio-delete-surah" data-moshaf="${escapeHTML(selected.id)}" data-surah="${n}" aria-label="${escapeHTML(`${surahName(state, n, lang)} — ${t('audio.deleteFile', lang)}`)}" title="${escapeHTML(t('audio.deleteFile', lang))}">${icon('trash', { size: 11 })}</button>`
             : ''
         }
       </div>`);
@@ -234,7 +236,7 @@ export function renderAudio(state) {
     <section class="panel panel--dl">
       <div class="panel__header">
         <h2>${escapeHTML(lang === 'ar' && selected.nameAr ? selected.nameAr : selected.nameEn)}${selRewaya ? ` — ${escapeHTML(selRewaya)}` : ''}${selTrans ? ` <span class="chip chip--muted">${escapeHTML(selTrans)}</span>` : ''}</h2>
-        <span class="chip__count">${doneCount} / 114 · ${formatBytes(totalBytes, lang)}</span>
+        <span class="chip__count">${digits(doneCount, lang)} / ${digits(114, lang)} · ${formatBytes(totalBytes, lang)}</span>
       </div>
       ${resumeBannerHTML(state, selected, lang)}
       <div class="dl-actions">
@@ -298,22 +300,22 @@ export function renderAudio(state) {
     const key = `verse:${voice}:${n}`;
     const busy = !!(state.audioDownloading && state.audioDownloading[key]);
     const complete = total > 0 && done >= total;
-    const label = lang === 'ar' ? t('quran.surah', lang) + ' ' + n : String(n);
+    const label = lang === 'ar' ? t('quran.surah', lang) + ' ' + digits(n, lang) : String(n);
     const cellAction = complete ? 'verse-pack-delete' : 'verse-pack-download';
     packCells.push(`
       <div class="dl-cell ${complete ? 'dl-cell--done' : ''}${busy ? ' dl-cell--busy' : ''}">
         <button type="button" class="dl-cell__btn" data-action="${cellAction}" data-voice="${escapeHTML(voice)}" data-surah="${n}"
-          title="${escapeHTML(surahName(state, n))}"
-          aria-label="${escapeHTML(surahName(state, n))} — ${complete ? t('audio.deleteFile', lang) : t('audio.downloadFile', lang)}">
+          title="${escapeHTML(surahName(state, n, lang))}"
+          aria-label="${escapeHTML(surahName(state, n, lang))} — ${complete ? t('audio.deleteFile', lang) : t('audio.downloadFile', lang)}">
           <span class="dl-cell__num">${label}</span>
           <span class="dl-cell__state">${complete ? icon('check', { size: 13 }) : busy ? `<span class="dl-cell__spinner" role="status" aria-label="${t('common.loading', lang)}"></span>` : icon('download', { size: 13 })}</span>
         </button>
-        ${total > 0 ? `<span class="dl-cell__bytes">${Math.min(done, total)}/${total}</span>` : ''}
+        ${total > 0 ? `<span class="dl-cell__bytes">${digits(Math.min(done, total), lang)}/${digits(total, lang)}</span>` : ''}
       </div>`);
   }
   const versePacks = `
   <details class="panel panel--dl audio-secondary-disclosure">
-    <summary class="audio-secondary-disclosure__summary">${t('audio.versePacks', lang)} <span class="chip__count">${packDone} / ${packTotal}</span></summary>
+    <summary class="audio-secondary-disclosure__summary">${t('audio.versePacks', lang)} <span class="chip__count">${digits(packDone, lang)} / ${digits(packTotal, lang)}</span></summary>
     <div class="audio-secondary-disclosure__body">
       <p class="panel__subtext">${t('audio.versePacksHint', lang)}</p>
       <div class="dl-grid">${packCells.join('')}</div>
@@ -360,9 +362,9 @@ export function renderAudio(state) {
     ${q ? '' : verseSection}
     ${q ? '' : buildPlaybackDefaults(state, lang)}
     ${pinnedRow ? `<div class="reciter-list reciter-list--selected">${pinnedRow}</div>` : ''}
-    <p class="audio-catalog-count" role="status">${t('audio.catalogCount', lang, { x: catalogPage.shown, y: catalogPage.total })}</p>
+    <p class="audio-catalog-count" role="status">${t('audio.catalogCount', lang, { x: digits(catalogPage.shown, lang), y: digits(catalogPage.total, lang) })}</p>
     ${rows ? `<div class="reciter-list">${rows}</div>` : state.audioManager?.catalogReady && !hits.length ? emptyStateHTML({ iconName: 'volume', title: t('search.noResults', lang), hint: t('audio.noResultsHint', lang) }) : ''}
-    ${catalogPage.shown < catalogPage.total ? `<div class="audio-catalog-actions"><button type="button" class="btn btn--secondary" data-action="audio-catalog-more">${t('audio.catalogNext', lang)}</button><button type="button" class="btn btn--ghost" data-action="audio-catalog-all">${t('audio.catalogAll', lang)}</button></div>` : ''}
+    ${catalogPage.shown < catalogPage.total ? `<div class="audio-catalog-actions"><button type="button" class="btn btn--secondary" data-action="audio-catalog-more">${t('audio.catalogNext', lang, { n: digits(catalogPage.pageSize, lang) })}</button><button type="button" class="btn btn--ghost" data-action="audio-catalog-all">${t('audio.catalogAll', lang)}</button></div>` : ''}
 
     ${grid}
     ${q ? '' : versePacks}
@@ -433,7 +435,7 @@ function renderQueuePanel(state, lang) {
       ? queueIdOf(state)
       : null;
   const itemLabel = (it) => {
-    const name = surahName(state, it.surah);
+    const name = surahName(state, it.surah, lang);
     const range = it.to != null && it.to !== it.from ? `:${it.from}–${it.to}` : `:${it.from}`;
     return `${name} ${range}`;
   };
@@ -462,7 +464,7 @@ function renderQueuePanel(state, lang) {
     <div class="queue-row">
       <div class="queue-row__head">
         <span class="queue-row__name">${escapeHTML(p.name)}</span>
-        <span class="chip__count">${p.items.length}</span>
+        <span class="chip__count">${digits(p.items.length, lang)}</span>
         <button type="button" class="btn ${playingId === p.id ? 'btn--primary' : 'btn--secondary'} btn--sm" data-action="playlist-play" data-id="${escapeHTML(p.id)}">
           ${icon(playingId === p.id ? 'stop' : 'play', { size: 14 })} ${t(playingId === p.id ? 'audio.reciteStop' : 'playlist.playQueue', lang)}
         </button>

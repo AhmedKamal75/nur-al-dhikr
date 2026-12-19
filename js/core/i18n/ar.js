@@ -247,7 +247,7 @@ export const ar = {
     '٣١٢ مصحفًا كاملًا من mp3quran.net وquranicaudio.com — استمع لأي سورة مباشرة أو حمّل السور أو المصاحف كاملة للاستماع دون اتصال.',
   'audio.searchPh': 'ابحث عن قارئ بالعربية أو الإنجليزية…',
   'audio.catalogCount': 'عرض {x} من {y}',
-  'audio.catalogNext': 'عرض الـ 60 التالية',
+  'audio.catalogNext': 'عرض الـ {n} التالية',
   'audio.catalogAll': 'عرض الكل',
   'audio.selectedOutside': 'القارئ المحدد (خارج النتائج المعروضة)',
   'audio.noResultsHint': 'جرّب كتابة مختلفة — أو أضف قارئك الخاص بالأسفل.',
@@ -621,11 +621,11 @@ export const ar = {
   'zakat.fitrPerPerson': 'مقدار الفرد (صاع من قوت البلد)',
   'zakat.fitrPeople': 'عدد أفراد الأسرة',
   'zakat.fitrTotal': 'إجمالي الفطر',
-  'zakat.fitrNote': 'تُؤدى قبل صلاة العيد، صاعًا (نحو 2.5–3 كغ) من قوت البلد عن كل فرد.',
+  'zakat.fitrNote': 'تُؤدى قبل صلاة العيد، صاعًا (نحو ٢٫٥–٣ كغ) من قوت البلد عن كل فرد.',
   'zakat.fitrReminderTitle': 'زكاة الفطر — تُؤدى قبل العيد',
   'zakat.fitrReminderBody': 'أدِّ صاعًا من قوت البلد عن كل فرد قبل صلاة العيد.',
   'zakat.disclaimer':
-    'تقديرات وفق المشهور الحنفي (2.5٪ وحولان الحول القمري). يُرجى مراجعة عالم مؤهل لوضعك الخاص.',
+    'تقديرات وفق المشهور الحنفي (٢٫٥٪ وحولان الحول القمري). يُرجى مراجعة عالم مؤهل لوضعك الخاص.',
   'mushaf.bookmarks': 'علامات الآيات',
   'mushaf.noBookmarks': 'لا علامات على الآيات بعد.',
   'mushaf.noBookmarksHint': 'اضغط أي آية في الصفحة ثم اختر «علامة».',
@@ -1631,8 +1631,8 @@ export const ar = {
   'settings.themeMode.auto': 'تلقائي',
   'settings.clockFormat': 'تنسيق الساعة',
   'settings.clockFormat.device': 'حسب الجهاز',
-  'settings.clockFormat.12h': '12 ساعة',
-  'settings.clockFormat.24h': '24 ساعة',
+  'settings.clockFormat.12h': '١٢ ساعة',
+  'settings.clockFormat.24h': '٢٤ ساعة',
   'about.title': 'عن نور الذكر',
   'about.whatItIs': 'ما هذا؟',
   'about.whatItIsBody':
@@ -1834,7 +1834,7 @@ export const ar = {
   'hadith.sourceNote':
     'النصوص من الكتب الستة — صحيح البخاري وصحيح مسلم وسنن أبي داود وجامع الترمذي وسنن النسائي وسنن ابن ماجه — والأربعون النووية والأربعون قدسية؛ مجموعات كلاسيكية في الملك العام (انظر «حول → المصادر»). عناوين الأبواب معروضة بالإنجليزية كما وردت في مجموعة البيانات المصدر.',
   'about.hadithSources':
-    'مكتبة الأحاديث: الكتب الستة (الصحيحان والأربع السنن) والأربعون النووية والأربعون قدسية — 34,239 حديثاً في الملك العام، عبر مجموعة hadith-api المخصصة للملك العام (التفاصيل الكاملة في data/SOURCES.md).',
+    'مكتبة الأحاديث: الكتب الستة (الصحيحان والأربع السنن) والأربعون النووية والأربعون قدسية — ٣٤٬٢٣٩ حديثاً في الملك العام، عبر مجموعة hadith-api المخصصة للملك العام (التفاصيل الكاملة في data/SOURCES.md).',
   'about.scopeSunni':
     'النطاق: تتبع هذه المكتبة المجموعات السنية المعتمدة؛ والمجموعات الشيعية خارج النطاق في v5.x.',
   'common.error': 'حدث خطأ ما.',
@@ -1909,6 +1909,7 @@ export const ar = {
   'home.panel.hadith': 'حديث اليوم',
   'home.panel.hifz': 'مراجعة الحفظ',
   'home.panel.hadithreview': 'مراجعة الأحاديث',
+  'home.panel.review': 'المستحق للمراجعة',
   'home.panel.worship': 'عبادة اليوم',
   'home.panel.recent': 'قُرئ مؤخرًا',
   'home.panel.favorites': 'المفضلة',

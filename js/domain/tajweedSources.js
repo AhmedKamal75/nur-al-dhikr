@@ -494,7 +494,7 @@ export const TAJWEED_SOURCES = Object.freeze({
 /** Present a locator in the reader's language without mutating its
  * canonical registry form. Most locators are numeric matn/line ranges and
  * stay language-neutral; only the registry's prose labels need translation. */
-function localizeCitationLocator(locator, lang) {
+export function localizeCitationLocator(locator, lang) {
   const value = String(locator || '').trim();
   if (value === 'الباب الثاني، القسم أ، ص ٦' && lang !== 'ar')
     return 'Chapter II A.a, p.6 (PDF p.15)';

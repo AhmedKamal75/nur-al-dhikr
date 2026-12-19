@@ -198,5 +198,7 @@ export function reciterCatalogPage(hits, selected, limit = 60) {
   const unique = [...new Map(hits.map((entry) => [entry.id, entry])).values()];
   const rows = unique.slice(0, safe);
   const pinned = selected && !rows.some((entry) => entry.id === selected.id) ? selected : null;
-  return { rows, pinned, shown: rows.length, total: unique.length };
+  // The page size travels back with the page: the "show next N" button says N,
+  // and a number typed into a string is a number that disagrees with the code.
+  return { rows, pinned, shown: rows.length, total: unique.length, pageSize: safe };
 }

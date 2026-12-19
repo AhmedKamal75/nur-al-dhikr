@@ -1,3 +1,10 @@
+# v5.17.313 - Numbers read in Arabic
+
+- The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.
+- A new gate measures the words, not the layout: every route is rendered in Arabic and walked for Latin letters and Latin digits in visible text and in title, aria-label, alt and placeholder. It shipped in report mode, found 1018 findings on 37 routes, and every one was triaged before the check was turned on — 0 findings now, with 77 exemptions that all name the dates batch as their clearer.
+- The findings it produced that no code sweep had: the focus picker listed its categories as raw adhkar ids ("morning", "post-prayer"), the settings row for the review panel showed "home.panel.review", and the audio grid showed every surah's name twice, Latin beside Arabic. The last one is now one language at a time, like every other name in the app.
+- `npm run verify` runs what the gates run, in one command: compress-data, then check, then the browser suite.
+
 # v5.17.312 - Every hadith card in both languages
 
 - Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language. The four rows are the last of the corpus: all eight books now carry Arabic and English on every record.

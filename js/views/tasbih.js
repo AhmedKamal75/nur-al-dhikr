@@ -2,6 +2,7 @@
  * views/tasbih.js
  */
 import { t } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
@@ -123,7 +124,7 @@ export function renderTasbih(state) {
          azkar card bodies. -->
     <div class="tasbih-stage" data-action="tasbih-tap" data-phrase-id="${escapeHTML(active.id)}" data-target="${escapeHTML(String(counter.target))}">
       <p class="tasbih-stage__arabic" ${stageAttrs}>${escapeHTML(stageText)}</p>
-      <button type="button" class="tasbih-dial" dir="ltr" data-action="tasbih-tap" data-phrase-id="${escapeHTML(active.id)}" data-target="${escapeHTML(String(counter.target))}" aria-label="${t('focus.tapToCount', lang)} — ${t('focus.progress', lang, { count: counter.count, target: counter.target })}">
+      <button type="button" class="tasbih-dial" dir="ltr" data-action="tasbih-tap" data-phrase-id="${escapeHTML(active.id)}" data-target="${escapeHTML(String(counter.target))}" aria-label="${t('focus.tapToCount', lang)} — ${t('focus.progress', lang, { count: digits(counter.count, lang), target: digits(counter.target, lang) })}">
         <!-- (v5.17.15) The ring is drawn at 200-unit scale and scaled to the
              dial by CSS, so the geometry lives in ONE place: change
              --tasbih-dial-size and the ring, the bloom and the numeral all
@@ -136,10 +137,10 @@ export function renderTasbih(state) {
         <!-- No aria-live here: every tap is announced once by the global
              #counter-announcer (services/tasbih.js) — a second live region
              on the count made each tap double-announced. -->
-        <span class="tasbih-dial__count" aria-hidden="true">${escapeHTML(String(counter.count))}</span>
-        <span class="tasbih-dial__target" aria-hidden="true">/ ${escapeHTML(String(counter.target))}</span>
+        <span class="tasbih-dial__count" aria-hidden="true">${escapeHTML(digits(counter.count, lang))}</span>
+        <span class="tasbih-dial__target" aria-hidden="true">/ ${escapeHTML(digits(counter.target, lang))}</span>
       </button>
-      <p class="tasbih-stage__cycles">${t('tasbih.cyclesCompleted', lang)}: ${escapeHTML(String(counter.completedCycles))}</p>
+      <p class="tasbih-stage__cycles">${t('tasbih.cyclesCompleted', lang)}: ${escapeHTML(digits(counter.completedCycles, lang))}</p>
     </div>
 
     <div class="tasbih-controls">
@@ -182,7 +183,7 @@ export function renderTasbih(state) {
         <div class="target-stepper">
           <span>${t('tasbih.target', lang)}</span>
           <button type="button" class="icon-btn" data-action="tasbih-target-step" data-phrase-id="${escapeHTML(active.id)}" data-delta="-1" aria-label="${t('tasbih.targetDown', lang)}">−</button>
-          <span class="target-stepper__value" aria-live="polite">${escapeHTML(String(counter.target))}</span>
+          <span class="target-stepper__value" aria-live="polite">${escapeHTML(digits(counter.target, lang))}</span>
           <button type="button" class="icon-btn" data-action="tasbih-target-step" data-phrase-id="${escapeHTML(active.id)}" data-delta="1" aria-label="${t('tasbih.targetUp', lang)}">+</button>
         </div>
         <div class="chip-row target-presets" role="group" aria-label="${t('tasbih.targetPresets', lang)}">
@@ -206,7 +207,7 @@ export function renderTasbih(state) {
       </div>
     </details>
 
-    <p class="tasbih-lifetime">${icon('stats', { size: 14 })} ${t('tasbih.lifetime', lang)}: ${lifetime}</p>
+    <p class="tasbih-lifetime">${icon('stats', { size: 14 })} ${t('tasbih.lifetime', lang)}: ${digits(lifetime, lang)}</p>
   </section>`;
 }
 

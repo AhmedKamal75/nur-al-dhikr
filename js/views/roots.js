@@ -177,7 +177,7 @@ function renderRootsIndex(state, lang) {
       <button type="button" class="btn btn--secondary btn--sm" data-action="roots-page" data-page="${page - 1}" data-q="${escapeHTML(String(q))}" ${
         page <= 1 ? 'disabled' : ''
       }>${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 14 })} ${t('common.prev', lang)}</button>
-      <span class="roots-pager__status">${t('journal.pageStatus', lang, { from, to, total: all.length, p: page, pages })}</span>
+      <span class="roots-pager__status">${t('journal.pageStatus', lang, { from: digits(from, lang), to: digits(to, lang), total: digits(all.length, lang), p: digits(page, lang), pages: digits(pages, lang) })}</span>
       <button type="button" class="btn btn--secondary btn--sm" data-action="roots-page" data-page="${page + 1}" data-q="${escapeHTML(String(q))}" ${
         page >= pages ? 'disabled' : ''
       }>${t('common.next', lang)} ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 14 })}</button>

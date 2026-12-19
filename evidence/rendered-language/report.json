@@ -1,0 +1,2279 @@
+{
+  "provenance": {
+    "head": "bf9522b1",
+    "measuredPathsDirtyCount": 8
+  },
+  "generatedAt": "2026-12-19T16:15:41.802Z",
+  "enforcing": true,
+  "routes": 37,
+  "cells": [
+    {
+      "route": "home",
+      "path": "#/home",
+      "findings": 0,
+      "exempted": 1
+    },
+    {
+      "route": "library",
+      "path": "#/library",
+      "findings": 0,
+      "exempted": 1
+    },
+    {
+      "route": "category",
+      "path": "#/category",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "mood",
+      "path": "#/mood",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "focus",
+      "path": "#/focus",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "search",
+      "path": "#/search",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "favorites",
+      "path": "#/favorites",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "collections",
+      "path": "#/collections",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "collection",
+      "path": "#/collection",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "statistics",
+      "path": "#/statistics",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "tasbih",
+      "path": "#/tasbih",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "prayer",
+      "path": "#/prayer",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "qibla",
+      "path": "#/qibla",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "checklist",
+      "path": "#/checklist",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "quiz",
+      "path": "#/quiz",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "findings": 0,
+      "exempted": 67
+    },
+    {
+      "route": "ramadan",
+      "path": "#/ramadan",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "zakat",
+      "path": "#/zakat",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "audio",
+      "path": "#/audio",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "quran",
+      "path": "#/quran",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "roots",
+      "path": "#/roots",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "hadith",
+      "path": "#/hadith",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "mushaf",
+      "path": "#/mushaf",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "findings": 0,
+      "exempted": 3
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "findings": 0,
+      "exempted": 5
+    },
+    {
+      "route": "editor",
+      "path": "#/editor",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "mutashabihat",
+      "path": "#/mutashabihat",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "journal",
+      "path": "#/journal",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "certificate",
+      "path": "#/certificate",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "garden",
+      "path": "#/garden",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "ambient",
+      "path": "#/ambient",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "kids",
+      "path": "#/kids",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "offline",
+      "path": "#/offline",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "tajweed-course",
+      "path": "#/tajweed-course",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "hadith",
+      "path": "#/hadith",
+      "findings": 0,
+      "exempted": 0
+    },
+    {
+      "route": "prayer",
+      "path": "#/prayer",
+      "findings": 0,
+      "exempted": 0
+    }
+  ],
+  "totalFindings": 0,
+  "totalExempted": 77,
+  "findings": [],
+  "exempted": [
+    {
+      "route": "home",
+      "path": "#/home",
+      "kind": "text",
+      "where": "section.view.view--home > div.home-hero.home-hero--line > p.home-hero__greeting > span.home-hero__hijri",
+      "text": "9 رجب 1448 هـ",
+      "latin": "9",
+      "exemption": ".home-hero__hijri",
+      "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+    },
+    {
+      "route": "library",
+      "path": "#/library",
+      "kind": "text",
+      "where": "div.home-invites > aside.panel.panel--nudge > div.panel--nudge__text > p.panel--nudge__line",
+      "text": "9 رجب 1448 هـ · بداية رمضان في 8 فبراير",
+      "latin": "9",
+      "exemption": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__day",
+      "text": "9",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__month",
+      "text": "رجب 1448 هـ",
+      "latin": "1448",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "main#main > section.view.view--calendar > div.hijri-today > span.hijri-today__gregorian",
+      "text": "السبت، 19 ديسمبر 2026",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-nav > div.cal-nav__label > strong",
+      "text": "ديسمبر 2026",
+      "latin": "2026",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-nav > div.cal-nav__label > span.cal-nav__hijri",
+      "text": "جمادى الآخرة – رجب 1448 هـ",
+      "latin": "1448",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "20",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "21",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "22",
+      "latin": "22",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "23",
+      "latin": "23",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "24",
+      "latin": "24",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "25",
+      "latin": "25",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "26",
+      "latin": "26",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "27",
+      "latin": "27",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "28",
+      "latin": "28",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "29",
+      "latin": "29",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "1",
+      "latin": "1",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "2",
+      "latin": "2",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "3",
+      "latin": "3",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "4",
+      "latin": "4",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "5",
+      "latin": "5",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "6",
+      "latin": "6",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "7",
+      "latin": "7",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "8",
+      "latin": "8",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "9",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "10",
+      "latin": "10",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "11",
+      "latin": "11",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "13",
+      "latin": "13",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "14",
+      "latin": "14",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "15",
+      "latin": "15",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "16",
+      "latin": "16",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "17",
+      "latin": "17",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "18",
+      "latin": "18",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "19",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "20",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual > span.cal-cell__h",
+      "text": "21",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "text",
+      "where": "section.panel.panel--fasting-days > div.fast-row > span.fast-row__text > span.fast-row__name",
+      "text": "اليوم — 9 رجب",
+      "latin": "9",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 1 ديسمبر 2026",
+      "latin": "1",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 2 ديسمبر 2026",
+      "latin": "2",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 3 ديسمبر 2026",
+      "latin": "3",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 4 ديسمبر 2026",
+      "latin": "4",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 5 ديسمبر 2026",
+      "latin": "5",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 6 ديسمبر 2026",
+      "latin": "6",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 7 ديسمبر 2026",
+      "latin": "7",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 8 ديسمبر 2026",
+      "latin": "8",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 9 ديسمبر 2026",
+      "latin": "9",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 10 ديسمبر 2026",
+      "latin": "10",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 11 ديسمبر 2026",
+      "latin": "11",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 12 ديسمبر 2026",
+      "latin": "12",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 13 ديسمبر 2026",
+      "latin": "13",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 14 ديسمبر 2026",
+      "latin": "14",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 15 ديسمبر 2026",
+      "latin": "15",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 16 ديسمبر 2026",
+      "latin": "16",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 17 ديسمبر 2026",
+      "latin": "17",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 18 ديسمبر 2026",
+      "latin": "18",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 19 ديسمبر 2026",
+      "latin": "19",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 20 ديسمبر 2026",
+      "latin": "20",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 21 ديسمبر 2026",
+      "latin": "21",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 22 ديسمبر 2026",
+      "latin": "22",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 23 ديسمبر 2026",
+      "latin": "23",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 24 ديسمبر 2026",
+      "latin": "24",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الجمعة، 25 ديسمبر 2026",
+      "latin": "25",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "السبت، 26 ديسمبر 2026",
+      "latin": "26",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأحد، 27 ديسمبر 2026",
+      "latin": "27",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الاثنين، 28 ديسمبر 2026",
+      "latin": "28",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الثلاثاء، 29 ديسمبر 2026",
+      "latin": "29",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الأربعاء، 30 ديسمبر 2026",
+      "latin": "30",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "calendar",
+      "path": "#/calendar",
+      "kind": "aria-label",
+      "where": "section.view.view--calendar > section.panel > div.cal-grid.cal-grid--dual > button.cal-cell.cal-cell--dual",
+      "text": "الخميس، 31 ديسمبر 2026",
+      "latin": "31",
+      "exemption": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "text",
+      "where": "section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row > span.toggle-row__label",
+      "text": "تذكير زكاة الفطر (28 رمضان)",
+      "latin": "28",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "text",
+      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > p.panel__subtext",
+      "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
+      "latin": "28",
+      "exemption": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "settings",
+      "path": "#/settings",
+      "kind": "aria-label",
+      "where": "section.view.view--settings > section#settings-group-prayer > details#settings-sec-notifications > button.toggle-row",
+      "text": "تذكير زكاة الفطر (28 رمضان)",
+      "latin": "28",
+      "exemption": ".toggle-row__label, .toggle-row, .fast-row__name",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-19",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-19",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    },
+    {
+      "route": "about",
+      "path": "#/about",
+      "kind": "text",
+      "where": "ul.about-whatsnew > li.about-whatsnew__item > p.about-whatsnew__head > bdi.about-whatsnew__date",
+      "text": "2026-12-18",
+      "latin": "2026",
+      "exemption": ".about-whatsnew__date",
+      "clearsWhen": "C84, the dates batch"
+    }
+  ],
+  "allowList": {
+    "patterns": [
+      {
+        "name": "reference",
+        "pattern": "\\b\\d{1,3}[:.]\\d{1,3}(?:\\.\\d{1,3})?\\b"
+      },
+      {
+        "name": "url",
+        "pattern": "(?:[a-z][a-z0-9+.-]*:\\/\\/\\S*|www\\.\\S*|\\b[a-z0-9-]+\\.(?:com|org|net|io|dev)\\b)"
+      },
+      {
+        "name": "range",
+        "pattern": "(?<![\\d-])\\d{1,3}[\\u2013-]\\d{1,3}(?![\\d-])(?!\\s*(?:من|of)\\s)"
+      },
+      {
+        "name": "version",
+        "pattern": "\\bv\\d+(?:\\.(?:\\d+|x))*\\b"
+      },
+      {
+        "name": "keyboard-shortcut",
+        "pattern": "\\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\\+[A-Z0-9]\\b|\\b(?:Enter|Esc|Space|Tab)\\b"
+      },
+      {
+        "name": "filename",
+        "pattern": "\\b(?:[\\w-]+\\/)*[\\w-]+\\.(?:json|csv|txt|zip|pdf|html|mp3|md)\\b|\\.ics\\b"
+      }
+    ],
+    "literals": [
+      {
+        "text": "Nūr al-Dhikr",
+        "reason": "the app’s own name, exempt as a proper noun (§i18n)"
+      },
+      {
+        "text": "CC0",
+        "reason": "a licence identifier the reader may want to look up"
+      },
+      {
+        "text": "Unlicense",
+        "reason": "a licence identifier the reader may want to look up"
+      },
+      {
+        "text": "Arabic101",
+        "reason": "an organisation’s own name, printed in Latin by its owner"
+      },
+      {
+        "text": "HTML",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "CSS",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "JavaScript",
+        "reason": "a technology’s own name"
+      },
+      {
+        "text": "hadith-api",
+        "reason": "a dataset’s own name, cited in the provenance"
+      },
+      {
+        "text": "Mishari ibn Rashid al-`Afasy with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari ibn Rashid al-`Afasy with Saabir [Muhsin Khan Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad with Naeem Sultan [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym with Naeem Sultan [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfar with Ibrahim Walk [Saheeh Intl Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyub with Mikaal Waters [Muhsin Khan Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym with Aslam Athar [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shakir Qasami with Aslam Athar [Pickthall Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Abi al-Haarith an al-Kasaa'ee]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Razaq bin Abtan al-Dulaimi [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary (with Children)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [ad-Doori an Abi Amr]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Siddiq al-Minshawi [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul Rahman bin Abdul Razzaq Al Badr",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Al-Hussayni Al-'Azazy (with Children)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym [older recitation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym [Urdu Translation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sa`ud ash-Shuraym [older recitation]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Shu'bah an Asim]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary (Muallam)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Mehysni - Taraweeh 1435",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Noreen Siddiq [ad-Doori an Abi Amr]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari al-`Afasy - Taraweeh 1430",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Mujawwad]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Murattal]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khalil Al-Husary [Doori]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz bin Saleh al-Zahrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBaset AbdulSamad [Warsh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Ali Jabir [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abu Bakr al-Shatri [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tawfeeq ibn Sa`id as-Sawa'igh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Abdur-Rahman al-Huthaify",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher al-Muaiqly [1422-1423]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mal-Allah Abdulrhman Aljaber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Ismaeel Al-Muqaddim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Dr. Shawqy Hamed [Murattal]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Farid - Taraweeh 1432",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Siddiq Al-Minshawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Siddiq al-Minshawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Khalaf]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyoob [Taraweeh]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Jibreel (Partial)",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul-Mun'im Abdul-Mubdi'",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi [Soosi]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khaleel Al-Husary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Khalil Al-Hussary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Masjid Quba Taraweeh 1434",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Rashad Alshareef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Addokali Mohammad Alalim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Issa Al Maasaraawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali al-Huthaify [Qaloon]",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishari Rashid al-`Afasy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Saleh Alim Shah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shaik Abu Bakr Al Shatri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Awad al-Juhani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Khalil Al-Qari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Amin Qeniwa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Sulaiman Patel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Wadee Hammadi Al Yamani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulBari ath-Thubaity",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsin Al-Obaikan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rahman as-Sudais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Noreen Mohammad Siddiq",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Peshawa Qadir al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Raad Mohammad al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tareq Abdulgani daawob",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdelbari Al-Toubayti",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdelmoujib Benkirane",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbasit Abdulsamad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsin Al-Harthy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman al-Shahat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Alshahhat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed ibn Ali al-Ajmy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alzain Mohammad Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Jamal Shaker Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Madinah Taraweeh 1419",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Abdul-Kareem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Peshawa Qadr Al-Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yousef Bin Noah Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz Az-Zahrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulKareem Al Hazmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulmohsen Al-Qasim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulMuhsin al-Qasim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Al-Majed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Alsudaes",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Junaid Adam Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Ali  Albanna",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Makkah Taraweeh 1426",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Abdullkarem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Abdullah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Tablaway",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Lohaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Luhaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa raad Alazawy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdul Aziz Al-Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulAzeez al-Ahmad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulkareem Alhazmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Kandari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Mattrod",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulwali Al-Arkani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Hajjaj Alsouasi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Fareed Alwaer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Issa Omar Sanankoua",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood Ali Al-Bana",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Abdul Hakam",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Al-Tablawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Muhasny",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Al-Zubaidi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Osman Khan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Abu Sneina",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad al-Mehysni",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sayed Ahmad Hashemi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbari Mohammad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulelah bin Aoun",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulhadi Kanakeri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Johany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Khalaf",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Ali Jabir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrahman Aloosi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulrasheed Soufi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulwadood Haneef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abu Bakr al-Shatri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Jibreen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Albukheet",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sudais and Shuraym",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Mazroyee",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulaziz Alturki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdulbadi Ghailan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Al-Mousa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Albuajan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Alqarafi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "AbdulWadud Haneef",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdur-Rashid Sufi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad al-Huthaify",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Al-trabulsi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Haitham Aldukhain",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hassan Aldaghriri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al Akhdar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Jibrin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Imad Zuhair Hafez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khaled Al-Qahtani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid al-Qahtani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalifa Altunaiji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher Shakhashero",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mansour Al-Salemi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Al Faqih",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa al-`Azawi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa Al-Lahoni",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sa`ud ash-Shuraym",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Tawfeeq As-Sayegh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser ad-Dussary",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Qurashi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Khayyat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Matroud",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Al-Khalbany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al-Hawashi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Al-Swailem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alfateh Alzubair",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Aloyoon Al-Koshi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Asim Abdul Aleem",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Asim Al-Luhaidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hashim Abu Dalal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Akdar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Al-Asiri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Aldosari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Abdulkafi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Al Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Al-Jileel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Mohammadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood Al rifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmood AlSheimy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mahmoud Harfoush",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Jibreel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muftah Alsaltany",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Burhaji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Jibreel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Khaleel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Al Qatami",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Neamah Al-Hassan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alquraishi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alshamrani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Wadeea Al-Yamani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Al-Dosari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Basfer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Khayat",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Qaulan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al Nufais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Al-Qaria Yassen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Faisal Al-Hajry",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Fouad Alkhamery",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Aljormy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Kshidan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Jamaan Alosaimi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Almohana",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalid Alziyadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Khalifah Taniji",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Maher Al Meaqli",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mishary Alafasi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Moeedh Alharthi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammad Saayed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mostafa Ismaeel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Ayyoob",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Muhammad Hassan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Alqatami",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nathier Almalki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Omar Al Darweez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Omar Al-Qazabri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saber Abdulhakm",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Al-Habdan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salman Alsadeiq",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saud Al-Shuraim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yousef Alshoaey",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yusuf ALaidroos",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Zaki Daghistani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdallah Abdal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Abdal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Abdullah Kamel",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Akram Alalaqmi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Alhuthaifi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bandar Baleela",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bandar Balilah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Farman Shawani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Majed Al-Zamil",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mohammed Ayyub",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mukhtar Al-Haj",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mustafa Ismail",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nabil Al Rifay",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nabil ar-Rifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Almajed",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Nasser Alosfor",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Rachid Belalya",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad Al-Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad al-Ghamdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Albudair",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Alhashim",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Salah Bukhatir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh al Taleb",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saleh Alsahood",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sayeed Ramadan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Shirazad Taher",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Slaah Bukhatir",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Waleed Alnaehi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yasser Salamah",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Al-Ajmy",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Shaheen",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Bader Alturki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Badr Al Turki",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Marwan Alakri",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Okasha Kameny",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Raad Al Kurdi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Kalbani",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Nauina",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Tahoun",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Anas Alemadi",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Dawood Hamza",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hani Arrifai",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ibrahim Walk",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Idrees Abkar",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Rami Aldeais",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Saad Almqren",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sadaqat `Ali",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Deban",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmad Saber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alijon Qari",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Alijon Qori",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Fares Abbad",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hamad Sinan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hasan Saleh",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Hatem Farid",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Idrees Abkr",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Mousa Bilal",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sahl Yassin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Yahya Hawwa",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Adel Ryyan",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ahmed Amer",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Aziz Alili",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Emad Hafez",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Sahl Yasin",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Ali Jaber",
+        "reason": "reciter name — the transliteration exception the styleguide names (§i18n)"
+      },
+      {
+        "text": "Indonesian Islamic Affairs Ministry (Kemenag)",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Diyanet İşleri Başkanlığı",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Fateh Muhammad Jalandhry",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Sahih International",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Muhammad Hamidullah",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Bahasa Indonesia",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Français",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "English",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "Türkçe",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      },
+      {
+        "text": "اردو",
+        "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      }
+    ],
+    "allowSelectors": [
+      {
+        "selector": ".source-list li, .source-list",
+        "reason": "a provenance entry: it cites works and hadith numbers the reader matches elsewhere, which are keys and stay Latin."
+      },
+      {
+        "selector": ".taj-course__rule-src, .taj-course__session-src, .taj-course__spread-src",
+        "reason": "a citation: a matn line or chapter number the reader matches against the printed page. The work’s own numbering stays Latin for the same reason an ayah reference does."
+      },
+      {
+        "selector": ".drill__translation",
+        "reason": "a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic."
+      }
+    ],
+    "exemptions": [
+      {
+        "selector": ".home-hero__hijri",
+        "reason": "the Hijri date renders Latin digits (9 رجب 1448 هـ)",
+        "clearsWhen": "C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries"
+      },
+      {
+        "selector": ".hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h",
+        "reason": "the calendar renders Hijri and Gregorian dates with Latin digits",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".toggle-row__label, .toggle-row, .fast-row__name",
+        "reason": "the Ramadan reminder names its Hijri day (28 رمضان)",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".panel--nudge__line, #settings-sec-notifications .panel__subtext",
+        "reason": "the library nudge names a Hijri date and a Gregorian month",
+        "clearsWhen": "C84, the dates batch"
+      },
+      {
+        "selector": ".about-whatsnew__date",
+        "reason": "the what’s-new list shows each release date as an ISO string — a machine format where a reader should see a date",
+        "clearsWhen": "C84, the dates batch"
+      }
+    ]
+  }
+}

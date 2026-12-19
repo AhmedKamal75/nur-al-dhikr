@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.313 - Numbers read in Arabic
+
+Date: 2026-12-19
+
+- The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.
+  Arabic: الأرقام التي يكتبها التطبيق بنفسه صارت تُقرأ بالأرقام العربية بدل اللاتينية: العدّ والإجماليات والتقدّم. وموضعان كانا يعرضان رموزًا داخلية مكان الأسماء صارا يعرضان الأسماء.
+
 ## v5.17.312 - Every hadith card in both languages
 
 Date: 2026-12-19
