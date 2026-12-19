@@ -31,8 +31,11 @@ test('gap panel: toggle opts in and persists', async ({ page }) => {
   const toggle = page.locator('[data-key="gapTelemetry"]');
   await expect(toggle).toBeVisible({ timeout: 10000 });
   await expect(page.locator('#gap-panel-title')).toContainText(/Device measurements|قياسات/);
-  // Opt in, reload, still on (persisted pref).
-  await toggle.check({ force: true });
+  // Opt in, reload, still on (persisted pref). The input is a visually
+  // hidden switch, and check() on it does not survive the re-render the
+  // handler causes at the phone tier, so click it in the page the way the
+  // label does.
+  await toggle.evaluate((el) => el.click());
   await expect(toggle).toBeChecked();
   await page.reload();
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
@@ -42,7 +45,7 @@ test('gap panel: toggle opts in and persists', async ({ page }) => {
   // Empty state with zero samples — honest absence, no crash.
   await expect(page.locator('.view--statistics')).toContainText(/No samples|لا عيّنات/);
   // Opt back out (leave no footprint for other specs).
-  await page.locator('[data-key="gapTelemetry"]').uncheck({ force: true });
+  await page.locator('[data-key="gapTelemetry"]').evaluate((el) => el.click());
   expect(pageErrors).toEqual([]);
 });
 

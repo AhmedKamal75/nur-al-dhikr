@@ -304,8 +304,8 @@ export function renderMushaf(state, { preview = false } = {}) {
       <a class="icon-btn" href="${buildHash(VIEWS.HOME)}" data-action="navigate" data-view="${VIEWS.HOME}" aria-label="${t('nav.home', lang)}">
         ${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 20 })}
       </a>
-      <span class="mushaf-topbar__title" aria-label="${escapeHTML(headerName)} \u00B7 ${juzLabel}">
-        ${escapeHTML(headerName)} \u00B7 ${juzLabel}
+      <span class="mushaf-topbar__title" aria-label="${escapeHTML(headerName)}${juzLabel ? ` \u00B7 ${juzLabel}` : ''}">
+        ${escapeHTML(headerName)}${juzLabel ? ` \u00B7 ${juzLabel}` : ''}
       </span>
       <button type="button" class="icon-btn" data-action="mushaf-open-jump" aria-label="${t('mushaf.jumpTo', lang)}" title="${t('mushaf.jumpTo', lang)}">
         ${icon('grid', { size: 18 })}
@@ -332,7 +332,9 @@ export function renderMushaf(state, { preview = false } = {}) {
   // (v5.4.0, P0-3) the auto-fit engine reads this hook; CSS may target the
   // active typeface per page wrap (orthography per typeface, P0-2a).
   const fontAttr = ` data-mushaf-font="${font.id}"`;
-  const pageArticle = (pageNum, doc) => `
+  const pageArticle = (pageNum, doc) => {
+    const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
+    return `
       <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
         <div class="mushaf-page__frame" aria-hidden="true">
           <span class="mushaf-page__lattice" aria-hidden="true"></span>
@@ -342,7 +344,7 @@ export function renderMushaf(state, { preview = false } = {}) {
           <span class="mushaf-page__corner mushaf-page__corner--br"></span>
         </div>
         <header class="mushaf-page__head" aria-hidden="true">
-          <span class="mushaf-page__juz-medallion">${icon('rosette', { size: 11, className: 'mushaf-page__juz-rosette' })}${juzLabelFor(meta, pageNum, doc?.juz, lang)}</span>
+          ${juzLabel ? `<span class="mushaf-page__juz-medallion">${icon('rosette', { size: 11, className: 'mushaf-page__juz-rosette' })}${juzLabel}</span>` : ''}
           <span class="mushaf-page__surah-cartouche">${escapeHTML(doc?.chapters?.[0]?.titleAr ?? '')}${surahCartoucheCount(state, doc)}</span>
         </header>
         <div class="mushaf-page__text">${doc ? chaptersOf(doc, { n: 0 }) : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])}</div>
@@ -350,6 +352,7 @@ export function renderMushaf(state, { preview = false } = {}) {
           <span class="mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
         </footer>
       </article>`;
+  };
 
   const bookHTML = `
     <div data-mushaf-page="${rightPage}" class="mushaf-book ${spread ? 'mushaf-book--spread' : ''}">
@@ -439,15 +442,20 @@ export function renderMushaf(state, { preview = false } = {}) {
  * the hizb-quarter rhythm the printed mushaf carries in its margins.
  * Per page, because a spread's two pages can sit in different juz.
  */
-function juzLabelFor(meta, page, juz, lang) {
-  const eighth = juzEighth(meta?.juzFirstPage, page, juz);
+export function juzLabelFor(meta, page, juz, lang) {
+  const j = Number(juz);
+  const eighth = juzEighth(meta?.juzFirstPage, page, j);
+  // (v5.17.314) A pending page has no juz; this used to print "undefined".
+  // Absence is not a value: return empty, render nothing (null/'' coerce to 0).
+  if (juz == null || juz === '' || !Number.isFinite(j) || j < 1) return '';
+  if (!Number.isFinite(Number(eighth))) return '';
   // (v5.17.21) The eighth is derived by dividing the juz's page span, not read
   // from a margin. Printing it as "1/8" in the page header gave an
   // approximation the visual authority of printed data — while the hizb
   // drawer, one screen away, carried an honest note saying positions are
   // approximate. One convention, applied twice: the fraction is marked as
   // estimated here too, and the raw number stays available on hover/tap.
-  return `${t('mushaf.juz', lang)} ${numFor(lang, juz)} \u00B7 ${numFor(lang, eighth)}/${numFor(lang, 8)}${t('mushaf.approxMark', lang)}`;
+  return `${t('mushaf.juz', lang)} ${numFor(lang, j)} \u00B7 ${numFor(lang, eighth)}/${numFor(lang, 8)}${t('mushaf.approxMark', lang)}`;
 }
 
 /**

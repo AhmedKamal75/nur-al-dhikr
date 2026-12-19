@@ -153,7 +153,7 @@ export const ALLOW_SELECTORS = [
   {
     selector: '.statistics-details[data-gap-telemetry] .ranked-row__value',
     reason:
-      'the device-measurement values (p95 41 ms, p50 32 ms · max 42 ms) are developer diagnostics wearing Latin metric names and a Latin unit. The split on that screen is the principle: the number a reader can act on is in Arabic («٤٢ عيّنةً»), the diagnostic is not. Converting the digits while leaving "p95" and "ms" Latin would make a mixed string that reads worse than either choice.',
+      'the device-measurement values (p95 41 ms, p50 32 ms · max 42 ms) are developer diagnostics wearing Latin metric names and a Latin unit. The split on that screen is the principle: the number a reader can act on is in Arabic («٤٢ عيّنةً»), the diagnostic is not. Converting the digits while leaving "p95" and "ms" Latin would make a mixed string that reads worse than either choice. NOTE: the sweep renders this row CLOSED, so this entry protects the opened state without being exercised by the run: "77 exempted, 0 findings" is not evidence that the opened state was checked.',
   },
   {
     selector: '.drill__translation',

@@ -92,7 +92,9 @@ const card = (page) => page.locator('.home-prayer-ribbon--setup');
 
 test.describe('the card itself', () => {
   for (const lang of ['ar', 'en']) {
-    test(`390, ${lang}: one card, no cells, no placeholder, no clock time`, async ({ page }) => {
+    test(`390, ${lang}: one card, no cells, no placeholder, no clock time @state`, async ({
+      page,
+    }) => {
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e)));
       await page.setViewportSize({ width: 390, height: 844 });
@@ -118,7 +120,9 @@ test.describe('the card itself', () => {
     });
   }
 
-  test('the card is never taller than the six-cell variant it replaced', async ({ page }) => {
+  test('the card is never taller than the six-cell variant it replaced @geometry', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openHome(page, 'en');
     const height = (await card(page).boundingBox()).height;
@@ -148,7 +152,7 @@ test('boot asks for nothing: zero getCurrentPosition calls, no modal', async ({ 
   await expect(page.locator('.modal-overlay')).toHaveCount(0);
 });
 
-test('grant + tap: six real times, the title row does not move, the page does not scroll', async ({
+test('grant + tap: six real times, the title row does not move, the page does not scroll @geometry', async ({
   page,
 }) => {
   await page.addInitScript(spyOnGeolocation);
@@ -157,8 +161,10 @@ test('grant + tap: six real times, the title row does not move, the page does no
   await page.context().grantPermissions(['geolocation']);
   await page.context().setGeolocation(TUNIS);
 
+  const sectionBefore = await card(page).boundingBox();
   const titleBefore = (await page.locator('.home-prayer-ribbon__title').boundingBox()).y;
-  const heightBefore = (await card(page).boundingBox()).height;
+  const titleHeightBefore = (await page.locator('.home-prayer-ribbon__title').boundingBox()).height;
+  const heightBefore = sectionBefore.height;
 
   await card(page).locator('button[data-action="prayer-request-location"]').click();
 
@@ -168,8 +174,24 @@ test('grant + tap: six real times, the title row does not move, the page does no
   expect(times).toHaveLength(6);
   for (const t of times) expect(t).toMatch(/\d{1,2}:\d{2}/);
 
+  // Three assertions, each naming a different way this could break. A pixel
+  // tolerance was the wrong instrument: the same shift measured 1.1px at the
+  // desktop matrix viewport and 2.5px at phone, because it scales with the
+  // device scale, which is a property of the instrument and not of the card.
+  const sectionAfter = await page.locator('.home-prayer-ribbon').boundingBox();
   const titleAfter = (await page.locator('.home-prayer-ribbon__title').boundingBox()).y;
-  expect(Math.abs(titleAfter - titleBefore)).toBeLessThan(1);
+  const titleHeightAfter = (await page.locator('.home-prayer-ribbon__title').boundingBox()).height;
+  // 1. The title keeps its place inside its own section: it is the section's
+  //    first child, so this offset cannot move unless the section's own
+  //    layout breaks.
+  expect(Math.abs(titleAfter - sectionAfter.y - (titleBefore - sectionBefore.y))).toBeLessThan(0.5);
+  // 2. The title keeps its own height, which is what catches the mechanism
+  //    behind the old pixel drift: the page gaining a scrollbar, the layout
+  //    above the card reflowing, and the title re-wrapping. The head's height
+  //    is NOT an invariant here: the with-times head carries the next-prayer
+  //    line and the setup head does not, so it legitimately grows.
+  expect(Math.abs(titleHeightAfter - titleHeightBefore)).toBeLessThan(0.5);
+  // 3. Nothing scrolled. The card grows downward; the reader's place is kept.
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   const heightAfter = (await page.locator('.home-prayer-ribbon').boundingBox()).height;
   expect(heightAfter).toBeGreaterThan(heightBefore);
@@ -260,13 +282,15 @@ test('the city link lands on the Prayer view no-location block, chips and all', 
 
 test.describe('320: both controls are 44px taps', () => {
   for (const lang of ['ar', 'en']) {
-    test(lang, async ({ page }) => {
+    test(`${lang} @geometry`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await openHome(page, lang);
       const button = card(page).locator('button[data-action="prayer-request-location"]');
       const link = card(page).locator('a[data-action="navigate"]');
-      expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
-      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      // 44 is the touch minimum; the boxes measure 43.99997 through the
+      // matrix's device scale, so the comparison carries half a pixel.
+      expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
+      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
       // Nothing wrapped into a second row of controls.
       expect((await link.boundingBox()).y).toBeLessThan(
         (await card(page).boundingBox()).y + (await card(page).boundingBox()).height

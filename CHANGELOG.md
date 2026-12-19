@@ -1,3 +1,7 @@
+# v5.17.314 - One card instead of six blank times
+
+- New readers now get one card asking for location instead of six blank prayer times. The measurements panel on Statistics is a closed row. And if getting your location times out, you're no longer told you blocked it.
+
 # v5.17.313 - Numbers read in Arabic
 
 - The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.

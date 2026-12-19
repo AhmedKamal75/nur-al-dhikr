@@ -102,7 +102,10 @@ describe('ribbon render: six prayers, current/next highlighted, tap → prayer t
     const cells = [...html.matchAll(/home-prayer-ribbon__cell(?:\s|")/g)].length;
     assert.equal(cells, 6, `six cells, saw ${cells}`);
     assert.ok(html.includes('12:00 PM'), 'dhuhr renders its clock time, not a placeholder');
-    assert.ok(!html.includes('—:—'), 'no placeholder anywhere (the placeholder is gone from the app)');
+    assert.ok(
+      !html.includes('—:—'),
+      'no placeholder anywhere (the placeholder is gone from the app)'
+    );
   });
 
   test('current cell carries aria-current + Now badge; next cell carries the Next badge', () => {
@@ -156,7 +159,7 @@ describe('ribbon render: the first-run card (C90a)', () => {
     assert.ok(!/\d{1,2}:\d{2}/.test(html), 'NEVER faked: no clock time anywhere');
   });
 
-  test('the line is the app\'s existing no-location sentence, in both languages', () => {
+  test("the line is the app's existing no-location sentence, in both languages", () => {
     assert.ok(card('en').includes(en['prayer.locationNeeded']), 'EN line');
     assert.ok(card('ar').includes(ar['prayer.locationNeeded']), 'AR line');
     assert.ok(card('ar').includes(ar['home.prayerRibbon']), 'AR title kept');
@@ -176,7 +179,10 @@ describe('ribbon render: the first-run card (C90a)', () => {
   test('secondary link routes to the Prayer view where the city chips live', () => {
     const html = card('en');
     const link = html.slice(html.indexOf('link-btn'));
-    assert.ok(link.includes(en['home.chooseCity']), 'the way out for a reader who will not share GPS');
+    assert.ok(
+      link.includes(en['home.chooseCity']),
+      'the way out for a reader who will not share GPS'
+    );
     assert.ok(link.includes(`href="${buildHash(VIEWS.PRAYER)}"`), 'lands on the Prayer view');
     assert.ok(link.includes('data-action="navigate"'), 'navigate, not a new action');
     assert.equal(buildHash(VIEWS.PRAYER), '#/prayer', 'deep-link hash unchanged');

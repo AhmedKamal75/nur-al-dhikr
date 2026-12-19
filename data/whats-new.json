@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.314",
+      "title": "One card instead of six blank times",
+      "date": "2026-12-20",
+      "en": "New readers now get one card asking for location instead of six blank prayer times. The measurements panel on Statistics is a closed row. …",
+      "ar": "قبل أن يعرف التطبيق موقعك، كانت الرئيسية تعرض ست بطاقات للمواقيت، في كل بطاقة اسم الصلاة وتحته شرطة مكان الوقت. صارت بطاقة واحدة تقول إن المواقيت تحتاج موقعك، وإن الموقع لا يغادر جهازك، وتعرض طريقين: استخدام موقعي أو اختيار مدينة؛ فإذا عُرف الموقع حلت المواقيت الست مكانها. وصار لوح «قياس فجوة المتابعة» في الإحصائيات صفًّا مغلقًا باسم «قياسات الجهاز» يقول إن قياساته لا تُرفع، ولا تظهر أرقامه إلا إذا شغّلت التسجيل وفتحته. وإن تأخّر تحديد الموقع، لم يعد يقول إنك منعت الإذن، بل يقول إنه لم يستطع تحديده ويعرض المحاولة مرة أخرى أو اختيار مدينة."
+    },
+    {
       "version": "5.17.313",
       "title": "Numbers read in Arabic",
       "date": "2026-12-19",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.",
       "ar": "صارت أحاديث البخاري تُعرض في الأبواب التي تنتمي إليها. وقد انتقلت الأحاديث التي جُمعت تحت المقدمة خطأً، وعددها ٣٠٦، إلى أبوابها الحقيقية، ويحتفظ كل حديث برقمه فتبقى الروابط المحفوظة تفتح النص نفسه."
-    },
-    {
-      "version": "5.17.309",
-      "title": "Hadith chapters in Arabic",
-      "date": "2026-12-18",
-      "en": "Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.",
-      "ar": "صارت أسماء أبواب الحديث تُقرأ بالعربية في الفهرس، وبطاقات القارئ، ونتائج البحث بين الكتب، وتبويب الحديث في دراسة الآية. ويبقى عنوان واحد بالإنجليزية، هو مقدمة صحيح البخاري، لأنه ليس بابًا في الحقيقة بل أثر من الاستخراج يجمع أحاديث تنتمي إلى أبواب أخرى، ويُصلَح في الإصدار التالي."
     }
   ]
 }

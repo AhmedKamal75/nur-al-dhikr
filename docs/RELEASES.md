@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.314 - One card instead of six blank times
+
+Date: 2026-12-20
+
+- New readers now get one card asking for location instead of six blank prayer times. The measurements panel on Statistics is a closed row. And if getting your location times out, you're no longer told you blocked it.
+  Arabic: قبل أن يعرف التطبيق موقعك، كانت الرئيسية تعرض ست بطاقات للمواقيت، في كل بطاقة اسم الصلاة وتحته شرطة مكان الوقت. صارت بطاقة واحدة تقول إن المواقيت تحتاج موقعك، وإن الموقع لا يغادر جهازك، وتعرض طريقين: استخدام موقعي أو اختيار مدينة؛ فإذا عُرف الموقع حلت المواقيت الست مكانها. وصار لوح «قياس فجوة المتابعة» في الإحصائيات صفًّا مغلقًا باسم «قياسات الجهاز» يقول إن قياساته لا تُرفع، ولا تظهر أرقامه إلا إذا شغّلت التسجيل وفتحته. وإن تأخّر تحديد الموقع، لم يعد يقول إنك منعت الإذن، بل يقول إنه لم يستطع تحديده ويعرض المحاولة مرة أخرى أو اختيار مدينة.
+
 ## v5.17.313 - Numbers read in Arabic
 
 Date: 2026-12-19
