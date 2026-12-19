@@ -29,6 +29,15 @@ for (const lang of ['en', 'ar']) {
   test(`collection queue keeps context through auto/arrow/key/exit/reload (${lang})`, async ({
     page,
   }, testInfo) => {
+    // (v5.17.311) A budget, because this test has one of the longest walks in
+    // the suite: auto-advance, arrows, keyboard, exit and a reload, with four
+    // full-page screenshots. On the 4-viewport leg - four projects in parallel
+    // on one runner - it measured 35.3s against the 30s default and the run
+    // died inside `page.screenshot` after "fonts loaded", which reads as a
+    // hang and is really a budget. The other specs near that edge in the same
+    // run (audio-resume 35.2s, deep-link-during-prefetch 34.2s,
+    // overhaul-orthography 33.0s) already carry their own; this one did not.
+    test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
