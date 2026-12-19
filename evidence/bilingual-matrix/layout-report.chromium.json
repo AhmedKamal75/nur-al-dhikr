@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-10-12T18:09:12.779Z",
+  "generatedAt": "2026-12-19T00:29:37.942Z",
   "project": "chromium",
   "viewport": 1280,
   "provenance": {
-    "head": "7dbbd95",
+    "head": "a95c0726",
     "measuredPathsDirty": [],
     "measuredPathsDirtyCount": 0
   },
-  "enforced": false,
+  "enforced": true,
   "regions": [
     "#topbar",
     "#bottomnav",
@@ -15,7 +15,7 @@
     "#immersive-chrome"
   ],
   "matrix": {
-    "routes": 37,
+    "routes": 38,
     "langs": [
       "en",
       "ar"
@@ -24,13 +24,13 @@
       1,
       2
     ],
-    "cells": 148
+    "cells": 152
   },
   "totals": {
     "slackCells": 0,
     "overflowOffenders": 0,
     "hardClipOffenders": 0,
-    "softClipCells": 6
+    "softClipCells": 4
   },
   "defects": [],
   "cells": [
@@ -411,6 +411,17 @@
     {
       "lang": "en",
       "fontScale": 1,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1280,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 1,
       "route": "tajweed-course",
       "path": "#/tajweed-course",
       "viewport": 1280,
@@ -648,7 +659,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 4
+      "softClipCount": 0
     },
     {
       "lang": "en",
@@ -809,6 +820,17 @@
       "fontScale": 2,
       "route": "tajweed-course",
       "path": "#/tajweed-course",
+      "viewport": 1280,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "en",
+      "fontScale": 2,
+      "route": "my-notes",
+      "path": "#/my-notes",
       "viewport": 1280,
       "slack": 0,
       "overflowCount": 0,
@@ -1225,6 +1247,17 @@
     {
       "lang": "ar",
       "fontScale": 1,
+      "route": "my-notes",
+      "path": "#/my-notes",
+      "viewport": 1280,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 1,
       "route": "tajweed-course",
       "path": "#/tajweed-course",
       "viewport": 1280,
@@ -1462,7 +1495,7 @@
       "slack": 0,
       "overflowCount": 0,
       "hardClipCount": 0,
-      "softClipCount": 4
+      "softClipCount": 0
     },
     {
       "lang": "ar",
@@ -1623,6 +1656,17 @@
       "fontScale": 2,
       "route": "tajweed-course",
       "path": "#/tajweed-course",
+      "viewport": 1280,
+      "slack": 0,
+      "overflowCount": 0,
+      "hardClipCount": 0,
+      "softClipCount": 0
+    },
+    {
+      "lang": "ar",
+      "fontScale": 2,
+      "route": "my-notes",
+      "path": "#/my-notes",
       "viewport": 1280,
       "slack": 0,
       "overflowCount": 0,
