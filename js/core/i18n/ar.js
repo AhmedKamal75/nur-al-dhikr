@@ -1631,8 +1631,8 @@ export const ar = {
   'settings.themeMode.auto': 'تلقائي',
   'settings.clockFormat': 'تنسيق الساعة',
   'settings.clockFormat.device': 'حسب الجهاز',
-  'settings.clockFormat.12h': '12 ساعة',
-  'settings.clockFormat.24h': '24 ساعة',
+  'settings.clockFormat.12h': '١٢ ساعة',
+  'settings.clockFormat.24h': '٢٤ ساعة',
   'about.title': 'عن نور الذكر',
   'about.whatItIs': 'ما هذا؟',
   'about.whatItIsBody':

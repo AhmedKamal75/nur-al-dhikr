@@ -129,7 +129,7 @@ export function computeFitr(perPersonValue, people) {
  * every caller interpolates the result directly into HTML — so the symbol
  * is escaped HERE, once, at the boundary. (FIX review v3.3 B2: a crafted
  * `zakat.prefs.currency` used to inject markup into the result panel.) */
-export function formatAmount(value, symbol = '') {
+export function formatAmount(value, symbol = '', lang = 'en') {
   const n = Number.isFinite(value) ? value : 0;
   const rounded = Math.round(n * 100) / 100;
   const [intPart, decPart] = rounded.toFixed(2).split('.');
@@ -142,7 +142,16 @@ export function formatAmount(value, symbol = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-  return safeSymbol ? `${trimmed} ${safeSymbol}`.trim() : trimmed;
+  // (v5.17.313) A money figure is a count with a unit, so it follows the same
+  // rule as every other one: Arabic reads «١٬٠٠٠٫٥» rather than "1,000.5".
+  const localized =
+    lang === 'ar'
+      ? trimmed
+          .replace(/,/g, '\u066C')
+          .replace(/\./g, '\u066B')
+          .replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])
+      : trimmed;
+  return safeSymbol ? `${localized} ${safeSymbol}`.trim() : localized;
 }
 
 /** Length of a lunar (hijri) year in days — the FALLBACK hawl length.

@@ -240,7 +240,7 @@ export function renderTajweedCourse(state) {
     <div class="taj-course__head">
       <h1>${escapeHTML(t('tajweedCourse.title', lang))}</h1>
       <div class="taj-course__overall" role="progressbar" aria-valuenow="${Math.round(overall.ratio * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHTML(t('tajweedCourse.progress', lang))}">
-        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${overall.done} / ${overall.total}</span>
+        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${digits(overall.done, lang)} / ${digits(overall.total, lang)}</span>
       </div>
     </div>
     <p class="taj-course__intro">${escapeHTML(t('tajweedCourse.intro', lang))}</p>

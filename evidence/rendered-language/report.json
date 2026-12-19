@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "8560c657",
+    "head": "1ef5baab",
     "measuredPathsDirtyCount": 4
   },
-  "generatedAt": "2026-12-19T14:12:13.786Z",
+  "generatedAt": "2026-12-19T14:16:26.560Z",
   "enforcing": false,
   "routes": 37,
   "cells": [
@@ -112,7 +112,7 @@
     {
       "route": "zakat",
       "path": "#/zakat",
-      "findings": 6,
+      "findings": 1,
       "exempted": 0
     },
     {
@@ -148,7 +148,7 @@
     {
       "route": "settings",
       "path": "#/settings",
-      "findings": 5,
+      "findings": 3,
       "exempted": 0
     },
     {
@@ -208,7 +208,7 @@
     {
       "route": "tajweed-course",
       "path": "#/tajweed-course",
-      "findings": 11,
+      "findings": 10,
       "exempted": 0
     },
     {
@@ -230,7 +230,7 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 105,
+  "totalFindings": 97,
   "totalExempted": 1,
   "findings": [
     {
@@ -805,46 +805,6 @@
       "route": "zakat",
       "path": "#/zakat",
       "kind": "text",
-      "where": "section.view.view--zakat > section.panel > p.panel__subtext > b",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "section.panel.zakat-result > dl.zakat-breakdown > div > dd",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "section.panel.zakat-result > dl.zakat-breakdown > div > dd",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "main#main > section.view.view--zakat > section.panel.zakat-result > p.panel__subtext",
-      "text": "نسبة بلوغ النصاب: 0%",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "div.zakat-secondary-disclosure__body > section.panel > div.zakat-due.zakat-due--fitr > span.zakat-due__amount",
-      "text": "0",
-      "latin": "0"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
       "where": "details.zakat-secondary-disclosure > div.zakat-secondary-disclosure__body > section.panel > p.panel__subtext",
       "text": "تُؤدى قبل صلاة العيد، صاعًا (نحو 2.5–3 كغ) من قوت البلد عن كل فرد.",
       "latin": "3"
@@ -856,22 +816,6 @@
       "where": "main#main > section.view.view--roots > div.roots-pager > span.roots-pager__status",
       "text": "1–60 من 1651 · صفحة 1/28",
       "latin": "1"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-display > details#settings-sec-appearance > div.segmented > button.segmented__btn",
-      "text": "12 ساعة",
-      "latin": "12"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "section#settings-group-display > details#settings-sec-appearance > div.segmented > button.segmented__btn",
-      "text": "24 ساعة",
-      "latin": "24"
     },
     {
       "route": "settings",
@@ -983,14 +927,6 @@
       "kind": "text",
       "where": "section.view.view--offline > details.offline-management-disclosure > summary.offline-management-disclosure__summary > span.offline-management-disclosure__meta",
       "text": "يمكن تنزيل ١٧٨ ميجابايت من نصوص الدراسة. 0 من 6 من مجموعات المحتوى على هذا الجهاز.",
-      "latin": "0"
-    },
-    {
-      "route": "tajweed-course",
-      "path": "#/tajweed-course",
-      "kind": "text",
-      "where": "div.taj-course > div.taj-course__head > div.taj-course__overall > span",
-      "text": "تقدّم الدورة: 0 / 17",
       "latin": "0"
     },
     {
