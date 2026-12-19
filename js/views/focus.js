@@ -286,7 +286,7 @@ export function renderFocus(state) {
         </div>`
             : ''
         }
-        ${session.total ? `<p class="focus__session">${escapeHTML(t('category.progressToday', lang, { done: session.done, total: session.total, pct: session.pct }))}</p>` : ''}
+        ${session.total ? `<p class="focus__session">${escapeHTML(t('category.progressToday', lang, { done: digits(session.done, lang), total: digits(session.total, lang), pct: digits(session.pct, lang) }))}</p>` : ''}
         ${sessionDone ? `<p class="focus__complete">${escapeHTML(t('focus.sessionComplete', lang))}</p>` : ''}
         ${refLine ? `<p class="focus__reference">${icon('book', { size: 14 })} ${escapeHTML(refLine)}</p>` : ''}
         ${refNotes ? `<p class="focus__reference-note">${escapeHTML(refNotes)}</p>` : ''}

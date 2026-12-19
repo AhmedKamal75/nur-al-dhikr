@@ -255,7 +255,7 @@ test('focus: AR session line is Arabic, with no leaked English rows', () => {
   const html = renderFocus(focusState({ lang: 'ar' }));
   assert.ok(!html.includes('Subhanallah.'), 'no transliteration in AR focus');
   assert.ok(!html.includes('Glory be to Allah.'), 'no English translation in AR focus');
-  assert.ok(html.includes('أُنجز 0 من 2 اليوم'), 'session progress in Arabic');
+  assert.ok(html.includes('أُنجز ٠ من ٢ اليوم'), 'session progress in Arabic, in Arabic digits');
 });
 
 test('focus: a finished pass states completion plainly — no celebration', () => {
