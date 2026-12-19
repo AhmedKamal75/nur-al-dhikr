@@ -1,0 +1,194 @@
+/**
+ * tests/e2e/_language.js — the rendered-language probe the sweep shares.
+ *
+ * One copy, in one module, for the same reason `_geometry.js` exists: a probe
+ * that lives inside a single spec gets called from a single spec. The
+ * bilingual sweep measures Arabic layout and this one measures Arabic words,
+ * and both are rules that are cheap to run only while they live in one place.
+ *
+ * WHAT IS A DEFECT. In the Arabic interface, a rendered string is the app
+ * writing Arabic. Latin letters inside it, or Latin digits where the reader
+ * expects Arabic-Indic ones, mean the app wrote that string in the wrong
+ * language. The hadith section names sat on a screen for months this way and
+ * no gate could see them, because a count with no key is invisible to a
+ * key-parity test and a title attribute is invisible to a body-text sweep.
+ *
+ * WHAT IS NOT. The allow-list below, and only the allow-list. Every entry
+ * carries its reason beside it: an entry without a reason is a place to put
+ * things you did not want to fix.
+ *
+ * REPORT MODE. Like the geometry sweep, this ships measuring and printing but
+ * not failing. Flip it with:
+ *
+ *     LANGUAGE_ENFORCE=1 npx playwright test rendered-language --project=chromium
+ *
+ * A gate switched on before its findings are triaged blocks everyone with a
+ * backlog nobody has read. The measurement is identical either way; only the
+ * verdict differs.
+ */
+
+export const ENFORCING = process.env.LANGUAGE_ENFORCE === '1';
+
+/** Latin letters and Latin digits, the two scripts the assertion owns. */
+const LETTER_RUN = /[A-Za-z]{3,}/g;
+const DIGIT_RUN = /[0-9]+/g;
+
+/**
+ * The allow-list: three patterns and one literal list, rather than a growing
+ * set of strings. Each pattern is anchored to a shape, so a new instance of
+ * the shape needs no edit here and a new *kind* of Latin does.
+ */
+export const ALLOW = [
+  {
+    name: 'reference',
+    // An ayah reference (2:255), a hadith number (2855.2), a page number in a
+    // jump input: a key the reader copies out to match somewhere else stays
+    // Latin, and the app is right to render it that way in Arabic.
+    pattern: /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g,
+  },
+  {
+    name: 'url',
+    // A reader who wants to check the provenance needs the Latin form.
+    pattern: /(?:[a-z][a-z0-9+.-]*:\/\/|www\.|\b[a-z0-9-]+\.(?:com|org|net|io|dev)\b)/gi,
+  },
+  {
+    name: 'version',
+    // A version is a key: v5.17.312 identifies the build and has no Arabic.
+    pattern: /\bv\d+\.\d+\.\d+\b/gi,
+  },
+  {
+    name: 'keyboard-shortcut',
+    // A key name is what is printed on the keyboard. «Ctrl+K» translated into
+    // Arabic would tell the reader to press something their machine does not
+    // have. This is why it is its own category rather than folded into
+    // version strings: the reason is different, and the next reader needs the
+    // real one.
+    pattern: /\b(?:Ctrl|Alt|Shift|Cmd|Meta|Option)\+(?:[A-Z]|F\d{1,2})\b/g,
+  },
+];
+
+/** Literal proper nouns and licence names, each with the reason it is here. */
+export const ALLOW_LITERALS = [
+  { text: 'Nūr al-Dhikr', reason: 'the app’s own name, exempt as a proper noun (§i18n)' },
+  { text: 'CC0', reason: 'a licence identifier the reader may want to look up' },
+  { text: 'Unlicense', reason: 'a licence identifier the reader may want to look up' },
+];
+
+/**
+ * Named temporary exemptions: Latin that is real, known, and not this
+ * release's to fix. Each names what clears it. An exemption with a named
+ * clearer is debt; one without is a hiding place.
+ */
+export const EXEMPTIONS = [
+  {
+    selector: '.home-hero__hijri',
+    reason: 'the Hijri date renders Latin digits (9 رجب 1448 هـ)',
+    clearsWhen:
+      'the dates batch — 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
+  },
+];
+
+/**
+ * The probe. Runs inside the page; self-contained, because Playwright
+ * serialises it to source and anything it needs must arrive as an argument.
+ */
+export function languageProbe(opts) {
+  const allow = opts.allow;
+  const literals = opts.literals;
+  const exemptions = opts.exemptions;
+  const letterRun = new RegExp(opts.letterRun);
+  const digitRun = new RegExp(opts.digitRun);
+
+  const strip = (s) => {
+    let out = s;
+    for (const rule of allow) out = out.replace(new RegExp(rule.pattern), ' ');
+    for (const lit of literals) out = out.split(lit.text).join(' ');
+    return out;
+  };
+
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+
+  const where = (el) => {
+    const parts = [];
+    let n = el;
+    for (let i = 0; i < 4 && n && n.nodeType === 1; i++) {
+      let s = n.tagName.toLowerCase();
+      if (n.id) s += '#' + n.id;
+      else if (typeof n.className === 'string' && n.className.trim())
+        s += '.' + n.className.trim().split(/\s+/).slice(0, 2).join('.');
+      parts.unshift(s);
+      n = n.parentElement;
+    }
+    return parts.join(' > ');
+  };
+
+  const exemptFor = (el) => {
+    for (const ex of exemptions) if (el.closest(ex.selector)) return ex;
+    return null;
+  };
+
+  const found = [];
+  const exempted = [];
+
+  const consider = (kind, el, raw) => {
+    const rest = strip(raw);
+    const letters = rest.match(letterRun) || [];
+    const digits = rest.match(digitRun) || [];
+    if (!letters.length && !digits.length) return;
+    const record = {
+      kind,
+      where: where(el),
+      text: raw.trim().replace(/\s+/g, ' ').slice(0, 120),
+      latin: [...letters, ...digits].join(', '),
+    };
+    const ex = exemptFor(el);
+    if (ex) exempted.push({ ...record, exemption: ex.selector, clearsWhen: ex.clearsWhen });
+    else found.push(record);
+  };
+
+  const seen = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const el = node.parentElement;
+    if (!el || seen.has(el) || !visible(el)) continue;
+    seen.add(el);
+    consider('text', el, node.nodeValue || '');
+  }
+
+  for (const el of document.querySelectorAll('[title], [aria-label], [alt], [placeholder]')) {
+    if (!visible(el)) continue;
+    for (const attr of ['title', 'aria-label', 'alt', 'placeholder']) {
+      const v = el.getAttribute(attr);
+      if (v) consider(attr, el, v);
+    }
+  }
+
+  return { findings: found, exempted };
+}
+
+/** One line per finding, for the runner log. */
+export function formatFindings(findings) {
+  return findings
+    .map((f) => `  ${f.kind.padEnd(11)} ${f.where}\n    “${f.text}”  →  ${f.latin}`)
+    .join('\n');
+}
+
+/**
+ * The verdict. Report mode always passes and prints; enforcing mode fails on
+ * any non-exempt finding. Exempted findings never fail, and are printed
+ * separately so the debt stays visible instead of silently tolerated.
+ */
+export function verdict(findings, { route, lang }) {
+  if (!findings.length) return { ok: true, message: '' };
+  const message =
+    `rendered-language: ${findings.length} finding(s) on ${route} in ${lang}\n` +
+    formatFindings(findings);
+  return { ok: !ENFORCING, message };
+}

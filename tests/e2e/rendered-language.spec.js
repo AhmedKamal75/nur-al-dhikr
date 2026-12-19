@@ -1,0 +1,188 @@
+/**
+ * e2e/rendered-language.spec.js — Arabic that is actually Arabic.
+ *
+ * AGENTS.md rule 9 says no slop ships in either language. The bilingual sweep
+ * enforces the GEOMETRY half of that: Arabic wraps and does not overflow. It
+ * says nothing about the words, so a screen can pass it while printing «0/5»
+ * in Latin on an Arabic home page — which it did, on every release since the
+ * worship row landed.
+ *
+ * Two ways a string escapes a key-parity test, and both are in the wild here:
+ *
+ *   - a count with no key: `0/5` interpolated straight into the template. The
+ *     i18n parity test compares KEYS, and there is no key to compare.
+ *   - an attribute: `title` and `aria-label` are invisible text. A body-text
+ *     sweep cannot see them, and a screen reader is the only reader who does.
+ *
+ * So this sweep walks both: visible text nodes, and title / aria-label / alt /
+ * placeholder. It flags Latin letters (three or more in a run) and Latin
+ * digits, minus the allow-list in `_language.js`.
+ *
+ * REPORT MODE, like the geometry sweep and for the same reason: a gate
+ * switched on before its findings are triaged blocks everyone with a backlog
+ * nobody has read. The committed report is the triage. Flip it with:
+ *
+ *     LANGUAGE_ENFORCE=1 npx playwright test rendered-language --project=chromium
+ */
+import { test, expect } from './fixtures.js';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { STORAGE_KEY } from '../../js/core/config/app.js';
+import {
+  ALLOW,
+  ALLOW_LITERALS,
+  EXEMPTIONS,
+  ENFORCING,
+  languageProbe,
+  formatFindings,
+  verdict,
+} from './_language.js';
+
+/**
+ * The routes that render counts and attributes: the census the geometry sweep
+ * already walks, plus two anchors. `#/hadith` and `#/prayer` scanned clean
+ * when this instrument was written and are pinned here so they stay that way
+ * — a clean route that is not in the fixture list is a route that will drift
+ * back to Latin with nothing watching.
+ */
+const EXTRA_ROUTES = [
+  { view: 'hadith', path: '#/hadith' },
+  { view: 'prayer', path: '#/prayer' },
+];
+
+const census = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'evidence/overhaul-e2e/route-census.json'), 'utf8')
+);
+const ROUTES = [...census.routes, ...EXTRA_ROUTES];
+
+const REPORT_DIR = path.join(process.cwd(), 'evidence/rendered-language');
+
+/** Record what tree this report measured, so the file cannot drift silently. */
+function provenance() {
+  const git = (...args) => {
+    try {
+      return execFileSync('git', args, { cwd: process.cwd(), encoding: 'utf8' }).trim();
+    } catch {
+      return null;
+    }
+  };
+  const dirty = (git('status', '--porcelain', 'js') || '').split('\n').filter(Boolean);
+  return { head: git('rev-parse', '--short', 'HEAD'), measuredPathsDirtyCount: dirty.length };
+}
+
+/** Seed the language before any app code runs, from the app's own key. */
+async function seedArabic(page) {
+  await page.addInitScript(
+    ([key, language]) => {
+      const seedState = () => {
+        try {
+          const raw = window.localStorage.getItem(key);
+          const state = raw ? JSON.parse(raw) : {};
+          state.settings = { ...(state.settings || {}), language, fontScale: 1 };
+          window.localStorage.setItem(key, JSON.stringify(state));
+        } catch {
+          /* the app seeds its own state; the probe is best-effort */
+        }
+      };
+      seedState();
+      window.addEventListener('DOMContentLoaded', seedState);
+    },
+    [STORAGE_KEY, 'ar']
+  );
+}
+
+test.describe('rendered language', () => {
+  test('Arabic routes: no Latin letters or Latin digits outside the allow-list', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(900000); // one render per route; the sweep is not cheap by design
+
+    await seedArabic(page);
+    await page.goto('#/home');
+    await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+
+    // Prove the seed took. A probe that silently measures English would report
+    // a clean Arabic sweep, which is worse than no sweep at all.
+    const applied = await page.evaluate(() => ({
+      lang: document.documentElement.getAttribute('lang'),
+      dir: document.documentElement.getAttribute('dir'),
+    }));
+    expect(applied.lang, 'seed failed: the sweep is not rendering Arabic').toBe('ar');
+    expect(applied.dir).toBe('rtl');
+
+    const cells = [];
+    const findings = [];
+    const exempted = [];
+
+    for (const route of ROUTES) {
+      await page.goto(route.path);
+      await expect(page.locator('#main'), route.path).not.toBeEmpty({ timeout: 30000 });
+      await page.waitForTimeout(200); // let the patch layer settle
+
+      const result = await page.evaluate(languageProbe, {
+        allow: ALLOW.map(({ name, pattern }) => ({
+          name,
+          pattern: pattern.source + pattern.flags,
+        })),
+        literals: ALLOW_LITERALS,
+        exemptions: EXEMPTIONS.map(({ selector, reason, clearsWhen }) => ({
+          selector,
+          reason,
+          clearsWhen,
+        })),
+        letterRun: '[A-Za-z]{3,}',
+        digitRun: '[0-9]+',
+      });
+
+      const v = verdict(result.findings, { route: route.path, lang: 'ar' });
+      cells.push({
+        route: route.view,
+        path: route.path,
+        findings: result.findings.length,
+        exempted: result.exempted.length,
+      });
+      for (const f of result.findings) findings.push({ route: route.view, path: route.path, ...f });
+      for (const f of result.exempted) exempted.push({ route: route.view, path: route.path, ...f });
+
+      if (result.findings.length) {
+        testInfo.annotations.push({
+          type: 'rendered-language',
+          description: `${route.path}: ${result.findings.length} finding(s)`,
+        });
+        console.log(`\n[rendered-language] ${route.path}\n${formatFindings(result.findings)}`);
+      }
+      if (!v.ok) expect(v.ok, v.message).toBe(true);
+    }
+
+    mkdirSync(REPORT_DIR, { recursive: true });
+    const report = {
+      provenance: provenance(),
+      generatedAt: new Date().toISOString(),
+      enforcing: ENFORCING,
+      routes: ROUTES.length,
+      cells,
+      totalFindings: findings.length,
+      totalExempted: exempted.length,
+      findings,
+      exempted,
+      allowList: {
+        patterns: ALLOW.map((r) => ({ name: r.name, pattern: r.pattern.source })),
+        literals: ALLOW_LITERALS,
+        exemptions: EXEMPTIONS,
+      },
+    };
+    writeFileSync(path.join(REPORT_DIR, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+
+    // The summary a reader gets from the run itself, not from opening the file.
+    const byRoute = cells.filter((c) => c.findings).map((c) => `${c.path} (${c.findings})`);
+    console.log(
+      `\n[rendered-language] ${findings.length} finding(s) across ${ROUTES.length} routes; ` +
+        `${exempted.length} exempted.\n` +
+        (byRoute.length
+          ? `routes with findings: ${byRoute.join(', ')}\n`
+          : 'no route has a finding.\n') +
+        `report: evidence/rendered-language/report.json`
+    );
+  });
+});
