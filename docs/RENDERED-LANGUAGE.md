@@ -90,6 +90,17 @@ nobody "fixes" a translation later.
 **Export artefacts.** Backup filenames, CSV headers, a share filename. These are
 file names, not sentences.
 
+**Device diagnostics.** The measurement values in Statistics
+(`.statistics-details[data-gap-telemetry] .ranked-row__value`: `p95 41 ms`,
+`p50 32 ms · max 42 ms`, `3 · 724 ms`) stay Latin in the Arabic interface. These
+are developer diagnostics wearing Latin metric names and a Latin unit;
+converting the digits while leaving `p95` and `ms` Latin would produce a mixed
+string that reads worse than either choice. The split that is actually happening
+on that screen is the principle, and it is worth naming: **the number a reader
+can act on is in Arabic, the diagnostic is not.** The sample count beside them
+is already Arabic (`٤٢ عيّنةً`), because a count is a thing the reader can act
+on. This is a permanent allow-list entry, not an exemption with a clearer.
+
 ## Named temporary exemptions
 
 An exemption is not an allow-list entry. An allow-list entry says the Latin form

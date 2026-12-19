@@ -151,6 +151,11 @@ export const ALLOW_SELECTORS = [
       'a citation: a matn line or chapter number the reader matches against the printed page. The work’s own numbering stays Latin for the same reason an ayah reference does.',
   },
   {
+    selector: '.statistics-details[data-gap-telemetry] .ranked-row__value',
+    reason:
+      'the device-measurement values (p95 41 ms, p50 32 ms · max 42 ms) are developer diagnostics wearing Latin metric names and a Latin unit. The split on that screen is the principle: the number a reader can act on is in Arabic («٤٢ عيّنةً»), the diagnostic is not. Converting the digits while leaving "p95" and "ms" Latin would make a mixed string that reads worse than either choice.',
+  },
+  {
     selector: '.drill__translation',
     reason:
       'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic.',

@@ -1563,6 +1563,28 @@ html[dir='rtl'] .view--home .home-hero__greeting {
   font-weight: 780;
 }
 
+/* (C90b) Below 340 the two-column row cannot hold "Device measurements" and
+   "Never uploaded" together: both wrap mid-phrase and the row reads as an
+   accident rather than a decision. Measured at 320/340/360/380/390: English
+   wraps at 320 and 340 (78px) and holds at 360 and up (58px); Arabic holds
+   everywhere. So the stack is scoped to the width where it is needed and costs
+   nothing above it: title on one line, meta beneath, chevron still at the end
+   of the title's line. Only this disclosure, not the practice one. */
+@media (max-width: 340px) {
+  .statistics-details[data-gap-telemetry] .statistics-details__summary {
+    flex-wrap: wrap;
+  }
+  .statistics-details[data-gap-telemetry] .statistics-details__title {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .statistics-details[data-gap-telemetry] .statistics-details__meta {
+    flex: 1 1 100%;
+    white-space: nowrap;
+    text-align: start;
+  }
+}
+
 .view--statistics .statistics-details__meta {
   color: var(--color-text-muted);
   font-size: 0.86rem;
