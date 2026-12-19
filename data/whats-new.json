@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.311",
+      "title": "Large text fits the screen",
+      "date": "2026-12-19",
+      "en": "At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.",
+      "ar": "عند أكبر حجم للخط صارت التسميات تنزل إلى سطر ثانٍ بدل أن تخرج عن حدّ الشاشة. وتحتفظ الأزرار والشرائح بنصّها عند ضعف الحجم، والتسمية التي كانت تُقصّ تأخذ الآن سطرها الثاني."
+    },
+    {
       "version": "5.17.310",
       "title": "Bukhari's hadiths in the right chapters",
       "date": "2026-12-18",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "English now reads \"1 page\" rather than \"1 pages\", and Arabic no longer repeats the noun after a count.",
       "ar": "في الواجهة الإنجليزية صار العدد واحد يُقرأ \"1 page\" لا \"1 pages\"، ولم يعد الاسم يتكرر بعد العدد في العربية."
-    },
-    {
-      "version": "5.17.306",
-      "title": "The two Forty Hadith books read in Arabic",
-      "date": "2026-12-18",
-      "en": "In the Arabic interface, the Forty Hadith of an-Nawawi and the Forty Hadith Qudsi now show their Arabic names.",
-      "ar": "في الواجهة العربية تظهر الأربعون النووية والأربعون القدسية باسميهما العربيين."
     }
   ]
 }
