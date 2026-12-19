@@ -114,9 +114,17 @@ function asEnum(v, legal, fallback) {
 function asShortStr(v, fallback, maxLen = 40) {
   return typeof v === 'string' && v.length <= maxLen ? v : fallback;
 }
-function asCoords(v, fallback) {
+/**
+ * (C90a) The bound is per-axis. Longitude really does run to ±180; latitude
+ * stops at ±90, and accepting 120 here let a hand-edited or imported state
+ * keep a latitude that cannot exist. It survived sanitizing and the prayer
+ * engine happily produced six confident-looking times from it: a reader
+ * prays at the wrong time and nothing on screen looks wrong. Null is the
+ * honest answer, and null renders the no-location card.
+ */
+function asCoords(v, fallback, max = 180) {
   const n = Number(v);
-  return Number.isFinite(n) && Math.abs(n) <= 180 ? n : fallback;
+  return Number.isFinite(n) && Math.abs(n) <= max ? n : fallback;
 }
 
 export function sanitizeMushafPrefs(raw) {
@@ -188,7 +196,7 @@ function sanitizePrayer(raw) {
   return {
     method: asShortStr(p.method, d.method, 24),
     asr: asShortStr(p.asr, d.asr, 24),
-    latitude: p.latitude == null ? null : asCoords(p.latitude, null),
+    latitude: p.latitude == null ? null : asCoords(p.latitude, null, 90),
     longitude: p.longitude == null ? null : asCoords(p.longitude, null),
     timezone: asShortStr(p.timezone, d.timezone, 64),
     locationName: asShortStr(p.locationName, d.locationName, 80),

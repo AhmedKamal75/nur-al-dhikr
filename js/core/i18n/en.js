@@ -1955,8 +1955,10 @@ export const en = {
     'Offline files could not be downloaded — the app works online for now. Retry when your connection allows.',
   'update.refresh': 'Refresh',
   'home.nextPrayer': 'Next prayer',
-  'home.setLocation': 'Set your location to see today’s prayer times',
-  'home.setLocationAction': 'Set location',
+  'home.useMyLocation': 'Use my location',
+  'home.chooseCity': 'Or choose a city',
+  'home.locating': 'Locating…',
+  'home.locationFailed': 'Couldn’t get your location. Try again or choose a city.',
   // (v5.17.50, merged-plan item 3) the six-prayer ribbon + the visible
   // adhkar-window label. No streak/shame vocabulary, no digits.
   'home.prayerRibbon': 'Today’s prayers',

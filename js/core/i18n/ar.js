@@ -1854,8 +1854,10 @@ export const ar = {
     'تعذّر تنزيل ملفات العمل دون اتصال — سيعمل التطبيق متصلًا بالإنترنت في الوقت الحالي. أعد المحاولة عند تحسّن الاتصال.',
   'update.refresh': 'تحديث الآن',
   'home.nextPrayer': 'الصلاة القادمة',
-  'home.setLocation': 'حدّد موقعك لعرض مواقيت الصلاة اليوم',
-  'home.setLocationAction': 'تحديد الموقع',
+  'home.useMyLocation': 'استخدم موقعي',
+  'home.chooseCity': 'أو اختر مدينة',
+  'home.locating': 'جارٍ التحديد…',
+  'home.locationFailed': 'تعذّر تحديد موقعك. جرّب مرة أخرى أو اختر مدينة.',
   // (v5.17.50, merged-plan item 3) — انظر المقابل الإنجليزي.
   'home.prayerRibbon': 'صلوات اليوم',
   'home.nextBadge': 'القادمة',

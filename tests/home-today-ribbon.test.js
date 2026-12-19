@@ -3,10 +3,11 @@
  *
  * The Home hero grows from a next-only strip into a six-prayer ribbon
  * (every prayer taps into the Prayer view; current/next highlighted),
- * with an honest no-location variant (—:— placeholders beside an inline
- * setup action — times are never faked), plus a visible time-window
- * label on the adhkar browser surfacing the ranking nowWindow already
- * applies (rankBrowserDocuments).
+ * with a first-run card in place of the six empty cells it used to show
+ * (C90a: the one true sentence, a "use my location" button that fires the
+ * browser's own prompt, and the city route beside it — times are never
+ * faked), plus a visible time-window label on the adhkar browser surfacing
+ * the ranking nowWindow already applies (rankBrowserDocuments).
  *
  * What it pins:
  *  1. currentPrayer (domain/prayer.js): most-recent time at/before now,
@@ -14,8 +15,9 @@
  *  2. Ribbon render: all 6 prayers, current (aria-current + Now badge)
  *     and next (Next badge) highlighted, every cell navigate-only into
  *     the unchanged #/prayer deep link.
- *  3. No-location variant: six —:— cells, setup copy, an inline action
- *     into the Prayer view — and no clock time anywhere.
+ *  3. No-location card: no cells, no placeholder, the existing
+ *     no-location sentence, a location button and a city link into the
+ *     Prayer view — and no clock time anywhere.
  *  4. Window label mapping (morning/evening/none × EN/AR) rendered
  *     visibly on the browser.
  *
@@ -31,6 +33,7 @@ import { join } from 'node:path';
 import { initialState } from '../js/core/state/initial.js';
 import { processDocument } from '../js/core/schema.js';
 import { VIEWS } from '../js/core/config.js';
+import { sanitizeSettings } from '../js/core/config/sanitize.js';
 import { buildHash } from '../js/core/router.js';
 import { currentPrayer, nextPrayer, PRAYER_ORDER } from '../js/domain/prayer.js';
 import {
@@ -99,7 +102,7 @@ describe('ribbon render: six prayers, current/next highlighted, tap → prayer t
     const cells = [...html.matchAll(/home-prayer-ribbon__cell(?:\s|")/g)].length;
     assert.equal(cells, 6, `six cells, saw ${cells}`);
     assert.ok(html.includes('12:00 PM'), 'dhuhr renders its clock time, not a placeholder');
-    assert.ok(!html.includes('—:—'), 'no placeholder when real times exist');
+    assert.ok(!html.includes('—:—'), 'no placeholder anywhere (the placeholder is gone from the app)');
   });
 
   test('current cell carries aria-current + Now badge; next cell carries the Next badge', () => {
@@ -140,22 +143,84 @@ describe('ribbon render: six prayers, current/next highlighted, tap → prayer t
   });
 });
 
-describe('ribbon render: the honest no-location variant', () => {
-  test('six —:— cells, setup copy, inline action — and not one clock time', () => {
-    const html = prayerRibbonHTML(ribbonState({ lat: null, lng: null }), 'en', null, at(10));
-    const placeholders = html.split('—:—').length - 1;
-    assert.equal(placeholders, 6, `every prayer honestly empty (saw ${placeholders} placeholders)`);
-    assert.ok(html.includes(en['home.setLocation']), 'setup line states what is missing');
-    assert.ok(html.includes(en['home.setLocationAction']), 'inline setup action renders');
-    assert.ok(html.includes('#/prayer'), 'the action lands where city presets + offsets live');
-    assert.ok(!/\d{1,2}:\d{2}/.test(html), 'NEVER faked: no clock time anywhere in the variant');
-    assert.deepEqual([...actionsOf(html)], ['navigate'], 'no new data-action');
+describe('ribbon render: the first-run card (C90a)', () => {
+  const card = (lang, state = ribbonState({ lat: null, lng: null })) =>
+    prayerRibbonHTML(state, lang, null, at(10));
+
+  test('one card: no cells, no placeholder, and not one clock time', () => {
+    const html = card('en');
+    assert.ok(html.includes('home-prayer-ribbon--setup'), 'still the setup variant of the section');
+    assert.ok(!html.includes('—:—'), 'the six em-dash cells are gone');
+    assert.ok(!html.includes('home-prayer-ribbon__cell'), 'no cell markup at all');
+    assert.ok(!html.includes('home-prayer-ribbon__cells'), 'no cell row either');
+    assert.ok(!/\d{1,2}:\d{2}/.test(html), 'NEVER faked: no clock time anywhere');
   });
 
-  test('null times with a location set degrades the same honest way', () => {
+  test('the line is the app\'s existing no-location sentence, in both languages', () => {
+    assert.ok(card('en').includes(en['prayer.locationNeeded']), 'EN line');
+    assert.ok(card('ar').includes(ar['prayer.locationNeeded']), 'AR line');
+    assert.ok(card('ar').includes(ar['home.prayerRibbon']), 'AR title kept');
+  });
+
+  test('primary button fires the existing location action, labelled with what happens', () => {
+    const html = card('en');
+    assert.ok(
+      html.includes(
+        `<button type="button" class="btn btn--primary btn--sm" data-action="prayer-request-location">${en['home.useMyLocation']}</button>`
+      ),
+      'one button, existing action name, no new surface'
+    );
+    assert.ok(!html.includes('home.setLocation'), 'the retired setup copy is gone');
+  });
+
+  test('secondary link routes to the Prayer view where the city chips live', () => {
+    const html = card('en');
+    const link = html.slice(html.indexOf('link-btn'));
+    assert.ok(link.includes(en['home.chooseCity']), 'the way out for a reader who will not share GPS');
+    assert.ok(link.includes(`href="${buildHash(VIEWS.PRAYER)}"`), 'lands on the Prayer view');
+    assert.ok(link.includes('data-action="navigate"'), 'navigate, not a new action');
+    assert.equal(buildHash(VIEWS.PRAYER), '#/prayer', 'deep-link hash unchanged');
+  });
+
+  test('the section and its title row come first, so the card sits where the ribbon sat', () => {
+    const html = card('en');
+    const section = html.indexOf('<section class="home-prayer-ribbon home-prayer-ribbon--setup"');
+    const head = html.indexOf('home-prayer-ribbon__head');
+    // the section's aria-label also carries the title, so look past the head
+    const title = html.indexOf(en['home.prayerRibbon'], head);
+    const line = html.indexOf(en['prayer.locationNeeded']);
+    const actions = html.indexOf('home-prayer-ribbon__actions');
+    assert.ok(section >= 0 && head > section, 'section, then the head');
+    assert.ok(title > head && line > title, 'title first, line under it');
+    assert.ok(actions > line, 'actions under the line');
+    assert.ok(
+      html.includes(`aria-label="${en['home.prayerRibbon']}"`),
+      'the section keeps its accessible name'
+    );
+  });
+
+  test('null times with a location set degrades to the same card', () => {
     const html = prayerRibbonHTML(ribbonState(), 'en', null, at(10));
-    assert.equal(html.split('—:—').length - 1, 6, 'missing engine output is absence, not zeros');
+    assert.ok(!html.includes('—:—'), 'missing engine output is absence, not zeros');
+    assert.ok(html.includes(en['prayer.locationNeeded']), 'same honest card');
     assert.ok(!/\d{1,2}:\d{2}/.test(html), 'still no clock time');
+  });
+
+  test('a latitude the sanitizer rejects renders the card, never six confident times', () => {
+    // (C90a) 120 is not a latitude. It used to survive sanitizing (the bound
+    // was ±180 for both axes) and the engine turned it into six real-looking
+    // times: a reader prays at the wrong hour and nothing looks wrong.
+    const sanitized = sanitizeSettings({ prayer: { latitude: 120, longitude: 10 } });
+    assert.equal(sanitized.prayer.latitude, null, 'latitude 120 is not a coordinate');
+    assert.equal(sanitized.prayer.longitude, 10, 'longitude keeps its own ±180 bound');
+    const html = prayerRibbonHTML(
+      { ...ribbonState(), settings: { ...ribbonState().settings, prayer: sanitized.prayer } },
+      'en',
+      null,
+      at(10)
+    );
+    assert.ok(html.includes(en['prayer.locationNeeded']), 'the card, not six times');
+    assert.ok(!/\d{1,2}:\d{2}/.test(html), 'no clock time anywhere');
   });
 });
 
@@ -260,7 +325,8 @@ describe('item-3 contracts that must not move', () => {
     assert.ok(html.includes('home-prayer-ribbon'), 'ribbon rides the home view');
     assert.ok(html.includes('data-home-countdown'), 'ticker hook rides the home view');
     const bare = renderHome(ribbonState({ lat: null, lng: null }));
-    assert.ok(bare.includes('—:—'), 'no-location home never fakes a time');
+    assert.ok(bare.includes('home-prayer-ribbon__actions'), 'no-location home shows the card');
+    assert.ok(!bare.includes('—:—'), 'no-location home never fakes a time');
   });
 
   test('the window label rides the Azkar browser (the moved grid)', async () => {

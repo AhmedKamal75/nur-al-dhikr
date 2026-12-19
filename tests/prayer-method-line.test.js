@@ -192,14 +192,16 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
   });
 
   test('the no-location ribbon states no method — and still fakes no time', () => {
-    // With no computed times on screen a method would dangle beside
-    // placeholders (and cost first-run fold budget — see tests/e2e/
-    // home-fold.spec.js). The setup action leads exactly where the method
+    // With no computed times on screen a method would dangle beside the
+    // card (and cost first-run fold budget — see tests/e2e/home-fold.spec.js).
+    // The location button and the city link lead exactly where the method
     // and offsets live, and the line appears the moment times do.
+    // (C90a) the six —:— cells are gone; the card replaced them.
     const state = viewState({ prayer: { latitude: null, longitude: null } });
     const html = prayerRibbonHTML(state, 'en', null, at(10));
-    assert.ok(!html.includes('home-prayer-ribbon__method'), 'no dangling method beside —:—');
-    assert.equal(html.split('—:—').length - 1, 6, 'six honest placeholders kept');
+    assert.ok(!html.includes('home-prayer-ribbon__method'), 'no dangling method on the card');
+    assert.ok(!html.includes('—:—'), 'no placeholder cells');
+    assert.ok(html.includes(en['prayer.locationNeeded']), 'the card states what is missing');
     assert.ok(!/\d{1,2}:\d{2}/.test(html), 'STILL no clock time in the variant');
   });
 

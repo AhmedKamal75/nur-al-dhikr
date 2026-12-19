@@ -1095,8 +1095,22 @@ a.home-today__cell:hover {
     white-space: normal;
   }
 }
-.home-prayer-ribbon__cta {
-  font-weight: 700;
+/* (C90a) the first-run card. The base .home-prayer-ribbon__setup above is a
+   nowrap, ellipsised, flex:1 inline element built to sit BESIDE the title
+   inside the head; in the card it is a block line UNDER the title, so it has
+   to wrap and align to the start. The modifier leaves the with-times head
+   exactly as it is. */
+.home-prayer-ribbon__setup--card {
+  flex: 0 0 auto;
+  white-space: normal;
+  text-align: start;
+  line-height: 1.5;
+}
+.home-prayer-ribbon__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 /* Six cells, always all six visible.
    This was `display:flex; overflow-x:auto` with `flex: 1 0 auto` cells, which

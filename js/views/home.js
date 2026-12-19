@@ -543,15 +543,19 @@ export function resolveBrowserWindow(state) {
  * data-home-countdown hook the app ticker patches directly, so the
  * ticking still never touches the store.
  *
- * No location, no times: all six cells read —:— beside an inline setup
- * action into the Prayer view, where the city presets and manual offsets
- * already live. Times are never faked — an honest placeholder beats a
- * plausible-looking clock. The active-method line stays off this variant:
- * with no computed times on screen a method would dangle beside
- * placeholders (and cost first-run fold budget); the setup action leads
- * exactly where the method and offsets live. The order derives from domain/prayer.js
- * PRAYER_ORDER (rule 6), never a pinned copy here. Pure
- * (state/lang/times/now → HTML); exported for tests.
+ * (C90a) No location, no times: one card, not six empty cells. Six
+ * «—:—» columns told a first-time reader that six things were broken;
+ * the card says the one true thing (the times need a location, and the
+ * location stays on the device), offers the browser's own location prompt
+ * as a button, and keeps the city route visible beside it for anyone who
+ * would rather not share GPS. It is never taller than the placeholder
+ * variant it replaced, and the title row is still the section's first
+ * child, so the card sits at the same y and everything above it never
+ * moves. Times are never faked. The active-method line stays off this
+ * variant: with no computed times on screen a method would dangle. The
+ * order derives from domain/prayer.js PRAYER_ORDER (rule 6), never a
+ * pinned copy here. Pure (state/lang/times/now → HTML); exported for
+ * tests.
  */
 export function prayerRibbonHTML(state, lang, times, now = new Date()) {
   const p = state.settings.prayer;
@@ -562,23 +566,20 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
   const title = `<h2 class="home-prayer-ribbon__title">${icon('sunrise', { size: 18 })} ${t('home.prayerRibbon', lang)}</h2>`;
 
   if (!hasLocation || !times) {
-    const cells = PRAYER_ORDER.map(
-      (name) => `
-      <a class="home-prayer-ribbon__cell home-prayer-ribbon__cell--empty" ${navAttrs}>
-        <span class="home-prayer-ribbon__topline"><span class="home-prayer-ribbon__name">${t('prayer.' + name, lang)}</span></span>
-        <span class="home-prayer-ribbon__time" dir="ltr">—:—</span>
-      </a>`
-    ).join('');
+    // (C90a) the first-run card. The button fires the browser's own
+    // location prompt, so it names what will happen ("Use my location")
+    // rather than a route; the line is the app's existing no-location
+    // sentence, which is also the one that says the coordinate stays on
+    // the device, and it is worth saying before a prompt asks for it.
     return `
   <section class="home-prayer-ribbon home-prayer-ribbon--setup" aria-label="${escapeHTML(t('home.prayerRibbon', lang))}">
     <div class="home-prayer-ribbon__head">
       ${title}
-      <p class="home-prayer-ribbon__setup">
-        <span>${t('home.setLocation', lang)}</span>
-        <a class="home-prayer-ribbon__cta" ${navAttrs}>${t('home.setLocationAction', lang)} ${goIcon(lang, 14)}</a>
-      </p>
     </div>
-    <div class="home-prayer-ribbon__cells" dir="ltr">${cells}
+    <p class="home-prayer-ribbon__setup home-prayer-ribbon__setup--card">${t('prayer.locationNeeded', lang)}</p>
+    <div class="home-prayer-ribbon__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-action="prayer-request-location">${t('home.useMyLocation', lang)}</button>
+      <a class="link-btn link-btn--sm" ${navAttrs}>${t('home.chooseCity', lang)}</a>
     </div>
   </section>`;
   }
