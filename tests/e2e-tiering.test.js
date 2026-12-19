@@ -19,7 +19,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const E2E = path.join(ROOT, 'tests/e2e');
-const GEOM = /getBoundingClientRect|boundingBox|toHaveCSS|scrollWidth|clientWidth|offsetWidth|getComputedStyle|elementFromPoint|probeLayout|innerWidth|getClientRects|toHaveScreenshot/;
+const GEOM =
+  /getBoundingClientRect|boundingBox|toHaveCSS|scrollWidth|clientWidth|offsetWidth|getComputedStyle|elementFromPoint|probeLayout|innerWidth|getClientRects|toHaveScreenshot/;
 
 /** Local helpers whose body pins a viewport, so a call to one pins the test. */
 function pinningHelpers(src) {
@@ -70,7 +71,10 @@ function scan() {
 
 test('every tagged test pins a viewport, and every pinned test is tagged', () => {
   const rows = scan();
-  assert.ok(rows.length > 300, `scanned ${rows.length} tests - the scan itself must find the suite`);
+  assert.ok(
+    rows.length > 300,
+    `scanned ${rows.length} tests - the scan itself must find the suite`
+  );
 
   // Pinned and judged too thin to classify: they stay untagged on purpose and
   // run everywhere. Listed so a new one cannot join them silently.
