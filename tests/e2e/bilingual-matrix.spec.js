@@ -321,10 +321,20 @@ test.describe('bilingual layout integrity', () => {
       await page.goto(target.path);
       await expect(page.locator('#main'), target.path).not.toBeEmpty({ timeout: 30000 });
       if (target.openDetails) {
-        await page
+        // (v5.17.311) Open the accordion the way a reader does - a click on its
+        // summary. Setting the `open` attribute directly worked locally and
+        // failed on the 4-viewport leg at three viewports: these details are
+        // `data-open-controlled`, the app owns the attribute, and its next
+        // render put it back. A test that writes state the app owns is testing
+        // its own write.
+        const host = page
           .locator('#main details')
-          .evaluateAll((nodes) => nodes.forEach((d) => d.setAttribute('open', '')));
-        await page.waitForTimeout(200);
+          .filter({ has: page.locator(target.selector, { hasText: target.text }) })
+          .first();
+        if ((await host.count()) && (await host.getAttribute('open')) === null) {
+          await host.locator('summary').first().click();
+          await expect(host).toHaveAttribute('open', '', { timeout: 5000 });
+        }
       }
       const control = page.locator(target.selector, { hasText: target.text }).first();
       await expect(control, `${target.text} on ${target.path}`).toBeVisible({ timeout: 15000 });
