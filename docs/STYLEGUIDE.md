@@ -263,6 +263,102 @@ take the helper it belongs in the exception list the guard test reads, with the
 proof beside it — that list is what makes this rule enforceable rather than
 aspirational.
 
+## Units and measurements
+
+**U1 — A unit is Arabic, or it is a neutral symbol.** A unit made of Latin
+letters cannot follow an Arabic-Indic number in an RTL paragraph without an
+isolation wrapper: the number is an Arabic-number run and the Latin unit is a
+strong-LTR run, so the unit renders on the wrong side of the number. ° and ٪ are
+neutral characters and are safe; `km`, `mi`, `ms`, `min` and `s` are not. This
+is why `units.h` and `units.m` are «س» and «د», and why a hard-coded «min» in an
+Arabic sentence was wrong.
+
+**U2 — The slot decides the register, not the unit.** A value in a card, chip or
+detail row takes the number plus an abbreviation — «١٢ د»، «١ س ٥ د»، «٤٥ كم» —
+because an abbreviation does not inflect: «١ كم»، «٣ كم» and «١١ كم» are one
+shape, where the spelled-out noun would need four counted forms and a case for
+two of them. A sentence takes the counted phrase the table already supplies:
+«قرأت ١٢ دقيقة»، «القبلة على بعد ٤٧ درجة». A clock keeps `units.h` and `units.m`.
+A diagnostics panel keeps its Latin value isolated, with the reason in the
+exception list.
+
+**U3 — The number comes first, in both languages.** Arabic puts the number and
+then its unit, as English does, so no string reorders. What changes is the
+digits and the unit's own language.
+
+**U4 — A decimal takes no phrase, and its digits come from `toArabicDigits`.**
+A rate like 2.5 pages a day keeps a bare number: no counted form exists for it,
+and a fixed noun breaks the integer case, where «٢٫٥ صفحة» is right and «٣ صفحة»
+is not. `digits()` and `toEasternArabicNumerals` convert 0–9 only and leave an
+ASCII dot between Arabic-Indic digits, printing «٢.٥» where the reader expects
+«٢٫٥».
+
+**U5 — A bound is not a count.** A ceiling — the highest number a reader may
+type — is named `{max}` and formatted as a key.
+
+**U6 — The row exists so the shape is decided once.** `units.h`, `units.m`,
+`units.percent`, `units.deg`, `units.km`, `units.metre`, and the duration set
+`units.durationS` / `durationM` / `durationHM`. `formatBytes` is the model for
+the whole family: per-locale unit words, `toArabicDigits` for the digits, and a
+decimal dropped when it is a zero. The duration set is separate from `units.h`
+and `units.m` because English writes "12 min" for a duration and "12m" for a
+clock, while Arabic uses «د» for both.
+
+## Release notes
+
+Every rule here exists because a note shipped wrong first. The note is the only
+part of a release most readers ever see, it is written at the end of a long day
+by whoever shipped, and five of the notes in one week were wrong in five
+different ways before they were right.
+
+**R1 — The facts that must survive go in the first two sentences.** The in-app
+list takes sentence one, adds sentence two only if sentence one is under ninety
+characters, then cuts at 280 and marks the cut with an ellipsis. So a long
+opening silently deletes the tail, and the tail is usually the exception. 280 is
+where the container cuts, not a length to write to. Know which of your facts is
+the exception, because that is the one truncation eats.
+
+**R2 — Arabic is not capped; English is.** The Arabic line renders whole, so it
+can carry every fact. The English cannot. Write the Arabic for the full claim
+and make the English's first two sentences carry what must survive — not the
+same words, the same facts.
+
+**R3 — A note is checked against the served build, not against the branch.** A
+note is a claim about what a reader will meet, so it is verified the way any
+other claim about a screen is verified: on the served app. A note reasoned from
+the migration describes the change; a note reasoned from the screen describes
+what the reader gets, and those are not always the same sentence.
+
+**R4 — Scope goes in the sentence, not in a list of screens.** «في الواجهة
+الإنجليزية», «أحاديث البخاري», «عند أكبر حجم للخط» — from the first words. A
+screen list is a promise to update it whenever a surface is added, and a claim
+wider than its list has to be rebuilt: one note said «على كل الشاشات» and the
+served sweep found fifty-three places still Latin.
+
+**R5 — Carry only what the screen cannot show.** A number the reader can already
+see is a claim that has to stay true, and the screen states it better than a
+sentence can. The note's job is what the screen cannot say: that something was
+misfiled, that it moved, that nothing else about it changed.
+
+**R6 — No number the reader cannot see.** "200 percent" was the sweep's unit;
+the control is a slider with no readout, and what a reader does is push it to
+the end. Say it the way the reader meets it — and when the Arabic shows the
+English is quoting a measurement rather than a setting, change the English too.
+
+**R7 — A word with a job is not free to reuse.** «المصدر» means the collection
+being cited, so a sentence about provenance cannot borrow it without implying
+the printed edition. «العناوين» has meant hadith chapter titles since the
+chapter release, so it cannot also mean a chip's label. Check what the last few
+releases taught the reader before giving a word a second job.
+
+**R8 — Both locales claim the same things.** No fact in one that the other
+lacks, no number in one that the other omits. Where the container forces a
+difference, R1 and R2 decide what the English keeps.
+
+**R9 — Tell them what changed, not how it worked.** A reader whose label stopped
+mid-thought does not need to be told the ellipsis did it. A note describes the
+difference the reader meets.
+
 ## End-to-end specs
 
 A spec that asserts a position, a rect, a count or an existence must assert
