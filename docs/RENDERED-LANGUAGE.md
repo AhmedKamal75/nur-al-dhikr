@@ -60,6 +60,15 @@ are used: «٠/٨» inside `dir="ltr"` is still correct and the wrapper is still
 doing its job. Converting the digits does not make the wrapper redundant, and
 removing it to "fix" the direction would reverse the fraction.
 
+**Form field values.** A value inside an input, above all a `type="number"`:
+the gold and silver price fields (`js/views/zakat.js:68,71`), a jump-to-page
+box, an amount. The control's value is machine-facing — the reader types digits
+and the app parses them back — so it stays Latin and `dir="ltr"` while the
+label beside it is Arabic. Converting what a control displays risks the field
+for nothing. This is also why a release note cannot claim that prices read in
+Arabic digits: the field is exactly where a reader would go to check, and they
+would find Latin there.
+
 **Version and build identifiers.** `v5.17.310`, and anything shown in About that
 identifies the build. A version is a key.
 
