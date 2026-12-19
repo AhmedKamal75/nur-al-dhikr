@@ -188,6 +188,25 @@ English), and the source's orthography is kept as printed — alif maqsura in
 `الوحى`, and the U+200F that Muslim's rain chapter carries. The English side of
 each name is character-identical to what the app printed before this release.
 
+## Hadith Arabic for four narrations that had none (v5.17.312)
+
+Four rows carried an English text and an empty `ar`. Each is a second narration
+of the hadith before it ("another chain, similar in meaning"), so the Arabic
+belongs to that report and not to a different one. One line per row:
+
+- `tirmidhi` 2787.2 — Jaguar16/open-hadith-data v1.1.0 (CC0 1.0) · `tirmidhi.json` → `books[name_en='Chapters on Manners'].hadiths[record after hadith_number=2787]`, labelled `2887b` · adjacent to the base record, because the number alone does not identify it.
+- `tirmidhi` 2855.2 — Jaguar16/open-hadith-data v1.1.0 (CC0 1.0) · `tirmidhi.json` → `books[name_en='Chapters on Manners'].hadiths[record after hadith_number=2855]`, labelled `3093` · adjacent to the base record; that release carries two different records numbered 3093, so the number alone does not identify it.
+- `ibnmajah` 1928 — Jaguar16/open-hadith-data v1.1.0 (CC0 1.0) · `ibnmajah.json` → `hadith_number=1928` · exact English match on the number.
+- `ibnmajah` 1929 — AhmedBaset/hadith-json · `ibnmajah.json` → `id=31496`, `idInBook=1663` · single-sourced: this is the only file that carries it, matched on the exact English plus adjacency to 1928.
+
+Three things about this fill are deliberate. The Arabic is applied verbatim:
+no normalisation, no trimming, diacritics as printed. `ibnmajah` 1929 keeps the
+newline its source carries inside the quoted sentence — the card's text node
+collapses whitespace on render, so the stored byte never reaches the reader, and
+the byte is what the source carries. And `tirmidhi` 2855.2 deliberately does not
+come from AhmedBaset's file, where four records carry that exact English and
+none of them is this narration.
+
 ## Adhkar rebuild (data/adhkar.json, v5)
 
 - **Texts** retained verbatim from the vetted Hisn-al-Muslim core records;
