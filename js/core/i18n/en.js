@@ -2106,7 +2106,8 @@ export const en = {
   'stats.heatmapExport': 'Save heatmap as image',
   'stats.heatmapSaved': 'Heatmap image saved',
   // (v5.11.0 C) opt-in, local-only follow-gap telemetry.
-  'stats.gapTitle': 'Follow-gap telemetry',
+  'stats.gapTitle': 'Device measurements',
+  'stats.gapMeta': 'Never uploaded',
   'stats.gapHint':
     'Measures the delay between recitation advances and on-screen follow on this device.',
   'stats.gapEnable': 'Record follow-gap samples',

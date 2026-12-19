@@ -247,9 +247,24 @@ function reviewPanelHTML(state) {
     </section>`;
 }
 
-/** (v5.11.0 C) opt-in, local-only follow-gap telemetry panel: the toggle
- *  rides the shared toggle-setting change arm (no new handler), the
- *  samples render from the service (node-safe: memory only). */
+/**
+ * (v5.11.0 C) opt-in, local-only follow-gap measurements: the toggle rides the
+ * shared toggle-setting change arm (no new handler), the samples render from
+ * the service (node-safe: memory only).
+ *
+ * (C90b) A closed disclosure in every state, not an open panel. This is the
+ * only region on the screen that measures the device rather than the reader's
+ * worship, so the reader's own practice leads and a diagnostic waits one tap
+ * away. The title says "Device measurements" instead of "follow-gap
+ * telemetry" because "telemetry" means transmission and this module's whole
+ * contract is that nothing is transmitted: a word that claims the opposite of
+ * the sentence three lines under it has no business on a reader's screen.
+ *
+ * The row's meta line is stateless on purpose. It used to say "Off, never
+ * uploaded", which was false the moment the toggle went on, because the row is
+ * closed in every state and the text is static. A status line that lies about
+ * the state of a privacy control is worse than none.
+ */
 function gapPanelHTML(state, lang) {
   const on = state.settings.gapTelemetry === true;
   const s = gapStats();
@@ -279,20 +294,25 @@ function gapPanelHTML(state, lang) {
       </div>
       <p><button type="button" class="btn btn--ghost btn--sm" data-action="gap-telemetry-clear">${icon('trash', { size: 14 })} ${t('stats.gapClear', lang)}</button></p>`;
   return `
-    <section class="panel" aria-labelledby="gap-panel-title">
-      <div class="panel__header"><h2 id="gap-panel-title">${t('stats.gapTitle', lang)}</h2></div>
-      <p class="panel__subtext">${t('stats.gapHint', lang)}</p>
-      <p class="panel__subtext">${t('stats.gapLocalOnly', lang)}</p>
-      <label class="toggle-row">
-        <span class="toggle-row__label">${escapeHTML(t('stats.gapEnable', lang))}</span>
-        <span class="switch">
-          <input type="checkbox" data-action="toggle-setting" data-key="gapTelemetry" ${on ? 'checked' : ''} />
-          <span class="switch__track"></span>
-        </span>
-      </label>
-      ${on && s.unsupported ? `<p class="panel__subtext">${t('stats.gapUnsupported', lang)}</p>` : ''}
-      ${body}
-    </section>`;
+    <details class="statistics-details" data-gap-telemetry>
+      <summary class="statistics-details__summary">
+        <span class="statistics-details__title" id="gap-panel-title">${t('stats.gapTitle', lang)}</span>
+        <span class="statistics-details__meta">${t('stats.gapMeta', lang)}</span>
+      </summary>
+      <div class="statistics-details__body">
+        <p class="panel__subtext">${t('stats.gapHint', lang)}</p>
+        <p class="panel__subtext">${t('stats.gapLocalOnly', lang)}</p>
+        <label class="toggle-row">
+          <span class="toggle-row__label">${escapeHTML(t('stats.gapEnable', lang))}</span>
+          <span class="switch">
+            <input type="checkbox" data-action="toggle-setting" data-key="gapTelemetry" ${on ? 'checked' : ''} />
+            <span class="switch__track"></span>
+          </span>
+        </label>
+        ${on && s.unsupported ? `<p class="panel__subtext">${t('stats.gapUnsupported', lang)}</p>` : ''}
+        ${body}
+      </div>
+    </details>`;
 }
 
 export function renderStatistics(state) {

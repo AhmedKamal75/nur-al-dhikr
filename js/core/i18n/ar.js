@@ -1989,7 +1989,8 @@ export const ar = {
   'stats.heatmapExport': 'حفظ الخريطة كصورة',
   'stats.heatmapSaved': 'حُفظت صورة الخريطة',
   // (v5.11.0 C) opt-in, local-only follow-gap telemetry.
-  'stats.gapTitle': 'قياس فجوة المتابعة',
+  'stats.gapTitle': 'قياسات الجهاز',
+  'stats.gapMeta': 'اختياري، ولا يُرفع شيء',
   'stats.gapHint': 'يقيس التأخير بين تقدّم التلاوة والمتابعة على الشاشة في هذا الجهاز.',
   'stats.gapEnable': 'تسجيل عينات فجوة المتابعة',
   'stats.gapEmpty': 'لا عيّنات بعد — رتّل بوضع الآيات مع تفعيل المتابعة.',
