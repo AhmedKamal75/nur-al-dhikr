@@ -46,6 +46,14 @@ const CROSS_ENGINE = process.env.CROSS_ENGINE === '1';
  */
 const E2E_PORT = Number(process.env.E2E_PORT ?? 8123);
 
+/**
+ * WHAT THIS STAGE NEEDS. `npm run verify` ends here: 511 tests, chromium only
+ * by default. That is about 8.5s per test serially, so roughly an hour of
+ * continuous execution on one vCPU (measured 2026-12-20). A run interrupted in
+ * this stage means THIS MACHINE, not this code: one core, a sleep, or a 115s
+ * shell limit. The gate runs the same suite on every pull request on CI;
+ * locally, run the specs you changed instead.
+ */
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.js',
