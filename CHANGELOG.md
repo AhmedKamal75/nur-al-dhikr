@@ -1,3 +1,9 @@
+# v5.17.312 - Every hadith card in both languages
+
+- Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language. The four rows are the last of the corpus: all eight books now carry Arabic and English on every record.
+- Numbers now keep their unit on the same line wherever the app prints one, so the offline label reads "Download for offline · 12.4 MB" on two lines instead of breaking between "12.4" and "MB". The rule lives in the formatter and in the hour/minute units, not in the one button.
+- `docs/STYLEGUIDE.md` gains the release-note rules (R1-R9) and the units rules (U1-U6). Documentation only, no app byte.
+
 # v5.17.311 - Large text fits the screen
 
 - At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.

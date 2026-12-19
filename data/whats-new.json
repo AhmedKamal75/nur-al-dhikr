@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.312",
+      "title": "Every hadith card in both languages",
+      "date": "2026-12-19",
+      "en": "Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language.",
+      "ar": "أربعة أحاديث في الترمذي وابن ماجه كانت تظهر بالإنجليزية وحدها. وقد صارت تُقرأ بالعربية أيضًا، فلم تبقَ بطاقة حديث في التطبيق بلغة واحدة."
+    },
+    {
       "version": "5.17.311",
       "title": "Large text fits the screen",
       "date": "2026-12-19",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. …",
       "ar": "صار سطر المصدر تحت الحديث يُقرأ بالعربية كما بالإنجليزية. وثمانية أعمال كان اسمها بالإنجليزية فقط تُسمّى الآن باللغتين، ولم تعد المدخلات التي كانت ملاحظات تحريرية لا مصادر تُعرض كمصادر في أي من اللغتين. والمكتبة المستوردة من الصيغة القديمة صارت أسماء أقسامها بالعربية أيضًا بدلًا من نص إنجليزي مؤقت."
-    },
-    {
-      "version": "5.17.307",
-      "title": "Counts agree with their number",
-      "date": "2026-12-18",
-      "en": "English now reads \"1 page\" rather than \"1 pages\", and Arabic no longer repeats the noun after a count.",
-      "ar": "في الواجهة الإنجليزية صار العدد واحد يُقرأ \"1 page\" لا \"1 pages\"، ولم يعد الاسم يتكرر بعد العدد في العربية."
     }
   ]
 }
