@@ -95,7 +95,7 @@ function manageRowHTML(item, { categoryId, lang, canUp, canDown, target, customi
 function categoryProgressHTML(state, items, lang) {
   const { done, total, pct } = listCompletion(items, state.counters, dateKey(new Date()));
   if (!total) return '';
-  return `<p class="view__meta${pct === 100 ? ' view__meta--done' : ''}">${icon(pct === 100 ? 'check' : 'target', { size: 13 })} ${escapeHTML(t('category.progressToday', lang, { done, total, pct }))}</p>`;
+  return `<p class="view__meta${pct === 100 ? ' view__meta--done' : ''}">${icon(pct === 100 ? 'check' : 'target', { size: 13 })} ${escapeHTML(t('category.progressToday', lang, { done: digits(done, lang), total: digits(total, lang), pct: digits(pct, lang) }))}</p>`;
 }
 
 export function renderCategory(state) {

@@ -74,7 +74,7 @@ function nisabPanel(state, lang) {
         <input class="input" type="text" dir="ltr" data-bind="zakat-currency" data-ref="currency" value="${cur}" placeholder="${t('zakat.ph.currency', lang)}" />
       </label>
     </div>
-    <p class="panel__subtext">${t('zakat.nisabThreshold', lang)}: <b dir="ltr">${formatAmount(threshold, rawCur)}</b></p>
+    <p class="panel__subtext">${t('zakat.nisabThreshold', lang)}: <b dir="ltr">${formatAmount(threshold, rawCur, lang)}</b></p>
   </section>`;
 }
 
@@ -126,20 +126,20 @@ function resultPanel(state, lang) {
     </div>
 
     <dl class="zakat-breakdown">
-      <div><dt>${t('zakat.totalAssets', lang)}</dt><dd dir="ltr">${formatAmount(r.totalAssets, cur)}</dd></div>
-      ${r.liabilities > 0 ? `<div><dt>${t('zakat.liabilitiesDeducted', lang)}</dt><dd dir="ltr">− ${formatAmount(r.liabilities, cur)}</dd></div>` : ''}
-      <div><dt>${t('zakat.netWealth', lang)}</dt><dd dir="ltr">${formatAmount(r.netWealth, cur)}</dd></div>
-      <div><dt>${t('zakat.nisab', lang)} (${r.nisabBasis === 'gold' ? t('zakat.goldStandardShort', lang) : t('zakat.silverStandardShort', lang)})</dt><dd dir="ltr">${r.priceMissing ? '—' : formatAmount(r.nisab, cur)}</dd></div>
+      <div><dt>${t('zakat.totalAssets', lang)}</dt><dd dir="ltr">${formatAmount(r.totalAssets, cur, lang)}</dd></div>
+      ${r.liabilities > 0 ? `<div><dt>${t('zakat.liabilitiesDeducted', lang)}</dt><dd dir="ltr">− ${formatAmount(r.liabilities, cur, lang)}</dd></div>` : ''}
+      <div><dt>${t('zakat.netWealth', lang)}</dt><dd dir="ltr">${formatAmount(r.netWealth, cur, lang)}</dd></div>
+      <div><dt>${t('zakat.nisab', lang)} (${r.nisabBasis === 'gold' ? t('zakat.goldStandardShort', lang) : t('zakat.silverStandardShort', lang)})</dt><dd dir="ltr">${r.priceMissing ? '—' : formatAmount(r.nisab, cur, lang)}</dd></div>
     </dl>
 
     <div class="progress-bar" role="progressbar" aria-label="${t('zakat.nisabProgress', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
       <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
     </div>
-    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${pct}%</p>
+    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${digits(pct, lang)}%</p>
 
     <div class="zakat-due">
       <span class="zakat-due__label">${t('zakat.dueLabel', lang)} (2.5%)</span>
-      <span class="zakat-due__amount" dir="ltr">${r.priceMissing ? '—' : formatAmount(r.due, cur)}</span>
+      <span class="zakat-due__amount" dir="ltr">${r.priceMissing ? '—' : formatAmount(r.due, cur, lang)}</span>
     </div>
     ${
       r.priceMissing
@@ -177,7 +177,7 @@ function fitrPanel(state, lang) {
     </div>
     <div class="zakat-due zakat-due--fitr">
       <span class="zakat-due__label">${t('zakat.fitrTotal', lang)}</span>
-      <span class="zakat-due__amount" dir="ltr">${formatAmount(f.total, cur)}</span>
+      <span class="zakat-due__amount" dir="ltr">${formatAmount(f.total, cur, lang)}</span>
     </div>
     <p class="panel__subtext">${t('zakat.fitrNote', lang)}</p>
   </section>`;
@@ -223,7 +223,7 @@ function savedPanel(state, lang) {
     <div class="zakat-history-row">
       <div class="zakat-history-row__main">
         <span class="zakat-history-row__date" dir="ltr">${fmt(hawlTs)}</span>
-        <span class="zakat-history-row__amount" dir="ltr">${formatAmount(s.due, s.currency || cur)} · ${s.nisabMet ? t('zakat.nisabMetShort', lang) : t('zakat.belowNisabShort', lang)}</span>
+        <span class="zakat-history-row__amount" dir="ltr">${formatAmount(s.due, s.currency || cur, lang)} · ${s.nisabMet ? t('zakat.nisabMetShort', lang) : t('zakat.belowNisabShort', lang)}</span>
       </div>
       <span class="zakat-history-row__meta ${dueSoon && !passed ? 'zakat-hawl--due' : ''} ${passed ? 'zakat-hawl--passed' : ''}">${status}</span>
       <button type="button" class="icon-btn icon-btn--sm ${s.remind !== false ? 'icon-btn--active-bell' : ''}" data-action="zakat-toggle-hawl-remind" data-id="${escapeHTML(s.id)}" aria-pressed="${s.remind !== false}" aria-label="${t('zakat.hawlRemind', lang)}">

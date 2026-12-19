@@ -54,7 +54,7 @@ function drillBlock(state) {
   const round = buildDrillRound(pairs, { seed, surahNames: names, pool, lapseKeys });
   if (!round) return '';
   const { picked, reveal } = state.mutashabihat;
-  const score = `${state.mutashabihat.right} / ${state.mutashabihat.right + state.mutashabihat.wrong}`;
+  const score = `${digits(state.mutashabihat.right, lang)} / ${digits(state.mutashabihat.right + state.mutashabihat.wrong, lang)}`;
 
   return `
   <section class="panel panel--drill">

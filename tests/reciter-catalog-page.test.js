@@ -10,7 +10,13 @@ const entries = Array.from({ length: 121 }, (_, i) => ({
   source: 'custom',
 }));
 test('catalog pages cover zero, exact boundary, next batch and deduped active row', () => {
-  assert.deepEqual(reciterCatalogPage([], null), { rows: [], pinned: null, shown: 0, total: 0 });
+  assert.deepEqual(reciterCatalogPage([], null), {
+    rows: [],
+    pinned: null,
+    shown: 0,
+    total: 0,
+    pageSize: 60,
+  });
   assert.equal(reciterCatalogPage(entries.slice(0, 60), entries[0]).pinned, null);
   const first = reciterCatalogPage(entries, entries[120]);
   assert.equal(first.shown, 60);

@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.313",
+      "title": "Numbers read in Arabic",
+      "date": "2026-12-19",
+      "en": "The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.",
+      "ar": "الأرقام التي يكتبها التطبيق بنفسه صارت تُقرأ بالأرقام العربية بدل اللاتينية: العدّ والإجماليات والتقدّم. وموضعان كانا يعرضان رموزًا داخلية مكان الأسماء صارا يعرضان الأسماء."
+    },
+    {
       "version": "5.17.312",
       "title": "Every hadith card in both languages",
       "date": "2026-12-19",
@@ -28,13 +35,6 @@
       "date": "2026-12-18",
       "en": "Hadith chapters now read in Arabic: contents list, reader cards, search, ayah-study. Bukhari's Introduction is the exception: it is not a chapter and it is being repaired next.",
       "ar": "صارت أسماء أبواب الحديث تُقرأ بالعربية في الفهرس، وبطاقات القارئ، ونتائج البحث بين الكتب، وتبويب الحديث في دراسة الآية. ويبقى عنوان واحد بالإنجليزية، هو مقدمة صحيح البخاري، لأنه ليس بابًا في الحقيقة بل أثر من الاستخراج يجمع أحاديث تنتمي إلى أبواب أخرى، ويُصلَح في الإصدار التالي."
-    },
-    {
-      "version": "5.17.308",
-      "title": "Hadith sources in Arabic",
-      "date": "2026-12-18",
-      "en": "The source line under a hadith now reads in Arabic as well as English. Eight works that only had an English name are named in both, and the entries that were editorial notes rather than sources are no longer shown as sources in either language. …",
-      "ar": "صار سطر المصدر تحت الحديث يُقرأ بالعربية كما بالإنجليزية. وثمانية أعمال كان اسمها بالإنجليزية فقط تُسمّى الآن باللغتين، ولم تعد المدخلات التي كانت ملاحظات تحريرية لا مصادر تُعرض كمصادر في أي من اللغتين. والمكتبة المستوردة من الصيغة القديمة صارت أسماء أقسامها بالعربية أيضًا بدلًا من نص إنجليزي مؤقت."
     }
   ]
 }

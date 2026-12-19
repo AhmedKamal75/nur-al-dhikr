@@ -12,6 +12,7 @@ import {
   dateKey,
   escapeHTML,
   normalizeSearch,
+  titleDigits,
 } from '../core/utils.js';
 import { selectors } from '../core/state.js';
 import { sessionFlag } from '../domain/sessionFlags.js';
@@ -150,7 +151,7 @@ export function worshipTodayCardHTML(state) {
   };
 
   const valueText = (r) => {
-    if (r.id === 'prayers') return `${r.count}/${r.total}`;
+    if (r.id === 'prayers') return `${digits(r.count, lang)}/${digits(r.total, lang)}`;
     if (r.id === 'quran') return t('worship.pagesToday', lang, { n: digits(r.count, lang) });
     if (r.id === 'dhikr') return t('worship.countToday', lang, { n: digits(r.count, lang) });
     return r.done ? t(`worship.${r.id}Done`, lang, { n: r.count }) : t('worship.notYet', lang);
@@ -866,15 +867,15 @@ function browserTileHTML(state, cat, lang) {
   const { done, total, pct } = listCompletion(items, state.counters, dateKey(new Date()));
   const progress =
     done > 0
-      ? `<span class="category-tile__count">${escapeHTML(t('category.progressToday', lang, { done, total, pct }))}</span>`
+      ? `<span class="category-tile__count">${escapeHTML(t('category.progressToday', lang, { done: digits(done, lang), total: digits(total, lang), pct: digits(pct, lang) }))}</span>`
       : '';
   const featured = cat.id === 'morning' || cat.id === 'evening';
   return `
       <div class="category-tile-wrap${featured ? ' category-tile-wrap--featured' : ''}">
-        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${categoryDisplayName(cat, lang)} — ${itemCount(items.length, lang)}`)}">
+        <a class="category-tile" ${navAttrs}${featured ? ' data-featured="true"' : ''} aria-label="${escapeHTML(`${titleDigits(categoryDisplayName(cat, lang), lang)} — ${itemCount(items.length, lang)}`)}">
           <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
           <span class="category-tile__text">
-            <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
+            <span class="category-tile__name">${escapeHTML(titleDigits(categoryDisplayName(cat, lang), lang))}</span>
             <span class="category-tile__count">${itemCount(items.length, lang)}</span>
             ${progress}
           </span>
@@ -986,7 +987,7 @@ export function homeTodayStripHTML(state) {
       </a>`;
   return `
   <section class="home-today" aria-label="${escapeHTML(t('worship.title', lang))}">
-    ${cell({ view: VIEWS.PRAYER, iconName: 'prayer-rug', label: t('worship.row.prayers', lang), value: `${prayers.count}/${prayers.total}` })}
+    ${cell({ view: VIEWS.PRAYER, iconName: 'prayer-rug', label: t('worship.row.prayers', lang), value: `${digits(prayers.count, lang)}/${digits(prayers.total, lang)}` })}
     ${cell({ view: VIEWS.MUSHAF, iconName: 'quran', label: t('worship.row.quran', lang), value: escapeHTML(quranValue) })}
     ${cell({ view: VIEWS.TASBIH, iconName: 'bead', label: t('worship.row.dhikr', lang), value: escapeHTML(dhikrValue) })}
   </section>`;
@@ -1170,7 +1171,7 @@ export function adhkarBrowserHTML(state, nowWindow = null) {
       return `
     <section class="library-section" id="home-section-${escapeHTML(doc.metadata.id)}">
       <h2 class="library-section__title">${escapeHTML(pickLocale(doc.metadata.name, lang))}</h2>
-      ${doc.metadata.description?.[lang] ? `<p class="library-section__desc">${escapeHTML(pickLocale(doc.metadata.description, lang))}</p>` : ''}
+      ${doc.metadata.description?.[lang] ? `<p class="library-section__desc">${escapeHTML(titleDigits(pickLocale(doc.metadata.description, lang), lang))}</p>` : ''}
       <div class="category-grid">${cats.map((cat) => browserTileHTML(state, cat, lang)).join('')}</div>
     </section>`;
     })

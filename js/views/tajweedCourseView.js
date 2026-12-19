@@ -21,9 +21,15 @@ import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { studyContextHTML } from './studyContext.js';
 import { t, isRTL } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 import { VIEWS } from '../core/config.js';
 import { TAJWEED_RULES, TAJWEED_FAMILIES } from '../domain/tajweed.js';
-import { TAJWEED_WORKS, TAJWEED_SOURCES, tajweedCitation } from '../domain/tajweedSources.js';
+import {
+  TAJWEED_WORKS,
+  TAJWEED_SOURCES,
+  tajweedCitation,
+  localizeCitationLocator,
+} from '../domain/tajweedSources.js';
 import {
   COURSE_STAGES,
   allSessions,
@@ -98,7 +104,7 @@ function sessionRow(session, state, lang) {
   const isNext = !done && open;
   const cite = session.citation;
   const citeText = cite
-    ? `${pickLocale(tajweedWorkTitle(cite.work, lang), lang)} ${cite.lines}`
+    ? `${pickLocale(tajweedWorkTitle(cite.work, lang), lang)} ${localizeCitationLocator(cite.lines, lang)}`
     : '';
   // A spread session shows the disagreement, not rule chips: every focus id
   // is a contested position rendered with its own citation and caveat.
@@ -150,7 +156,7 @@ function sessionRow(session, state, lang) {
 
   return `<li class="taj-course__session${done ? ' taj-course__session--done' : ''}${isNext ? ' taj-course__session--next' : ''}${open ? '' : ' taj-course__session--locked'}">
     <div class="taj-course__session-head">
-      <span class="taj-course__session-order">${escapeHTML(String(session.order))}</span>
+      <span class="taj-course__session-order">${escapeHTML(digits(session.order, lang))}</span>
       <span class="taj-course__session-title">${escapeHTML(pickLocale(session.title, lang))}</span>
       ${badges.join('')}
     </div>
@@ -208,9 +214,9 @@ export function renderTajweedCourse(state) {
         const sp = stageProgress(stage.id, progress);
         return `<section class="taj-course__stage">
           <header class="taj-course__stage-head">
-            <span class="taj-course__stage-order">${escapeHTML(t('tajweedCourse.stage', lang))} ${escapeHTML(String(stage.order))}</span>
+            <span class="taj-course__stage-order">${escapeHTML(t('tajweedCourse.stage', lang))} ${escapeHTML(digits(stage.order, lang))}</span>
             <h2 class="taj-course__stage-title">${escapeHTML(pickLocale(stage.title, lang))}</h2>
-            <span class="taj-course__stage-count">${sp.done} / ${sp.total}</span>
+            <span class="taj-course__stage-count">${digits(sp.done, lang)} / ${digits(sp.total, lang)}</span>
           </header>
           <p class="taj-course__stage-why">${escapeHTML(pickLocale(stage.why, lang))}</p>
           <ul class="taj-course__sessions">${stage.sessions.map((s) => sessionRow({ ...s, stageId: stage.id }, state, lang)).join('')}</ul>
@@ -239,7 +245,7 @@ export function renderTajweedCourse(state) {
     <div class="taj-course__head">
       <h1>${escapeHTML(t('tajweedCourse.title', lang))}</h1>
       <div class="taj-course__overall" role="progressbar" aria-valuenow="${Math.round(overall.ratio * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHTML(t('tajweedCourse.progress', lang))}">
-        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${overall.done} / ${overall.total}</span>
+        <span>${escapeHTML(t('tajweedCourse.progress', lang))}: ${digits(overall.done, lang)} / ${digits(overall.total, lang)}</span>
       </div>
     </div>
     <p class="taj-course__intro">${escapeHTML(t('tajweedCourse.intro', lang))}</p>

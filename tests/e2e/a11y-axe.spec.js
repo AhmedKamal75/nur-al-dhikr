@@ -97,13 +97,29 @@ test('keyboard: skip link, player controls and modal focus', async ({ page }) =>
   await page.waitForTimeout(1500);
   await page.locator('#main [data-action="mushaf-more"]').first().click();
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });
+  // Two questions, asked separately, because one answer was hiding the other.
+  //
+  // A dismissed sheet restores focus to its opener, so "activeElement is not
+  // in the modal" is true both when the trap failed AND when the sheet the
+  // trap was for no longer exists. That is what a 2026-12-19 red turned out
+  // to be: the sheet opened, lived ~120ms, and the app dismissed it, leaving
+  // focus on the button that opened it — and the old poll reported it as
+  // "focus must move inside the opened sheet", which was the wrong fault.
+  //
+  // So: first that the sheet is still open, then that focus is inside it.
+  // Whichever fails says which of the two happened.
+  await expect
+    .poll(() => page.evaluate(() => !!document.querySelector('#modal-root.is-open .modal')), {
+      timeout: 8000,
+      message: 'the app dismissed the sheet before focus could be checked',
+    })
+    .toBe(true);
   // The focus trap lands a frame AFTER the sheet paints, so this must be
-  // polled, not sampled. Reading activeElement the instant .modal__body
-  // exists races the trap and was the suite's intermittent red under load.
+  // polled, not sampled.
   await expect
     .poll(() => page.evaluate(() => !!document.activeElement?.closest?.('.modal')), {
       timeout: 8000,
-      message: 'focus must move inside the opened sheet',
+      message: 'the sheet is open but focus never moved inside it',
     })
     .toBe(true);
 

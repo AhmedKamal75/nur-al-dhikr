@@ -272,7 +272,7 @@ export const en = {
     '312 full mushafs from mp3quran.net and quranicaudio.com — stream any surah, or download surahs or whole mushafs for fully offline listening.',
   'audio.searchPh': 'Search reciters (English or Arabic)…',
   'audio.catalogCount': 'Showing {x} of {y}',
-  'audio.catalogNext': 'Show next 60',
+  'audio.catalogNext': 'Show next {n}',
   'audio.catalogAll': 'Show all',
   'audio.selectedOutside': 'Selected reciter (outside shown results)',
   'audio.noResultsHint': 'Try a different spelling — or add your own reciter below.',
@@ -2018,6 +2018,10 @@ export const en = {
   'home.panel.hadith': 'Daily hadith',
   'home.panel.hifz': 'Hifz review',
   'home.panel.hadithreview': 'Hadith review',
+  // The row's name, not the card's status: the card is absent when nothing
+  // is due, the row is always there, and the label is also the switch's
+  // aria-label. home.reviewTitle ('Available review') is the status.
+  'home.panel.review': 'Due for review',
   'home.panel.worship': 'Worship today',
   'home.panel.recent': 'Recently read',
   'home.panel.favorites': 'Favorites',

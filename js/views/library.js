@@ -14,7 +14,7 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
-import { pickLocale, categoryDisplayName, escapeHTML } from '../core/utils.js';
+import { pickLocale, categoryDisplayName, escapeHTML, titleDigits } from '../core/utils.js';
 import { VIEWS } from '../core/config.js';
 import { adhkarBrowserHTML, resolveBrowserWindow } from './home.js';
 import { MOODS, itemsForMood } from '../domain/moods.js';
@@ -139,7 +139,7 @@ export function renderLibrary(state) {
       <a class="category-tile" href="${buildHash(VIEWS.CATEGORY, { id: cat.id })}" data-action="navigate" data-view="${VIEWS.CATEGORY}" data-id="${escapeHTML(cat.id)}">
         <span class="category-tile__icon category-tile__icon--${escapeHTML(cat.color || 'slate')}">${icon(cat.icon || 'book', { size: 22 })}</span>
         <span class="category-tile__text">
-          <span class="category-tile__name">${escapeHTML(categoryDisplayName(cat, lang))}</span>
+          <span class="category-tile__name">${escapeHTML(titleDigits(categoryDisplayName(cat, lang), lang))}</span>
           <span class="category-tile__count">${itemCount(count, lang)}</span>
         </span>
       </a>

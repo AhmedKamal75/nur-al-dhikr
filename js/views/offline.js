@@ -4,6 +4,7 @@
  * a pointer to reciter-audio downloads (which stay per-reciter in Audio).
  */
 import { t, isRTL } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { escapeHTML } from '../core/utils.js';
@@ -36,7 +37,7 @@ function groupStatusHTML(status, group, lang, probe, unknown = false) {
       const done = status?.[group.id];
       return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${done?.at ? ` · ${escapeHTML(fmtDate(done.at, lang))}` : ''}</span>`;
     }
-    return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing, total: measured.total }))}</span>`;
+    return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing: digits(missing, lang), total: digits(measured.total, lang) }))}</span>`;
   }
   // (C75) A check that could not run says so, rather than falling through to
   // the stored row or to "Not downloaded": both of those are confident claims.
@@ -48,7 +49,7 @@ function groupStatusHTML(status, group, lang, probe, unknown = false) {
     return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${st.at ? ` · ${escapeHTML(fmtDate(st.at, lang))}` : ''}</span>`;
   }
   if (st && st.total > 0) {
-    return `<span class="offline-row__status">${escapeHTML(t('offline.partial', lang, { done: st.done, total: st.total }))}</span>`;
+    return `<span class="offline-row__status">${escapeHTML(t('offline.partial', lang, { done: digits(st.done, lang), total: digits(st.total, lang) }))}</span>`;
   }
   // (v5.17.53, merged-plan item 6) not-downloaded rows carry the ONE
   // missing-data frame hook; the short row words stay (block contexts use
@@ -199,8 +200,8 @@ export function renderOffline(state) {
             : ' ' +
               escapeHTML(
                 t('offline.manageMetaOnDevice', lang, {
-                  done: groupsOnDevice,
-                  total: OFFLINE_GROUPS.length,
+                  done: digits(groupsOnDevice, lang),
+                  total: digits(OFFLINE_GROUPS.length, lang),
                 })
               )
         }</span>

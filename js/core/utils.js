@@ -129,6 +129,20 @@ export function pickStrict(field, lang = 'en') {
  * data gate in tests/adhkar-gates.test.js pins the real names; this is
  * the belt to that suspenders.
  */
+/**
+ * (v5.17.313) Our own titles render their quantities in the reader's digits.
+ *
+ * "100 دعاء من الكتاب والسنة" is our copy and the 100 is a quantity — how many
+ * duas the collection holds — so an Arabic reader should read «١٠٠ دعاء», the
+ * same sentence in their numerals. This is a render-time transform, not a pass
+ * over the data: a title that carries a KEY rather than a quantity (an edition
+ * number, a volume in a citation) must not be converted, and the way to keep
+ * that possible is to convert at the surface that knows it is showing a title.
+ */
+export function titleDigits(text, lang) {
+  return lang === 'ar' ? toEasternArabicNumerals(text) : text;
+}
+
 export function categoryDisplayName(cat, lang = 'en') {
   const name = pickLocale(cat?.name, lang);
   if (name) return name;

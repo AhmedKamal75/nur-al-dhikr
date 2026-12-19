@@ -7,6 +7,7 @@
  * recitation-based streak in Statistics (see js/checklist.js for why).
  */
 import { t } from '../core/i18n.js';
+import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { CHECKLIST_ITEMS, VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
@@ -45,7 +46,7 @@ export function renderChecklist(state) {
   const historyStrip = history
     .map(
       (d) => `
-    <div class="checklist-history__day ${d.complete ? 'checklist-history__day--complete' : ''}" role="img" aria-label="${dayLabel(d.dateKey, lang)}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
+    <div class="checklist-history__day ${d.complete ? 'checklist-history__day--complete' : ''}" role="img" aria-label="${dayLabel(d.dateKey, lang)}: ${digits(d.count, lang)}/${digits(d.total, lang)}" title="${digits(d.count, lang)}/${digits(d.total, lang)}">
       <span class="checklist-history__dot" style="--fill:${Math.round((d.count / d.total) * 100)}%" aria-hidden="true"></span>
       <span class="checklist-history__label" aria-hidden="true">${dayLabel(d.dateKey, lang)}</span>
     </div>`
@@ -65,8 +66,8 @@ export function renderChecklist(state) {
         <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
       </div>
       <div class="checklist-summary__row">
-        <p class="panel__subtext" dir="ltr">${done} / ${total} ${t('checklist.today', lang)}</p>
-        ${streak > 0 ? `<span class="streak-badge">${icon('flame', { size: 16 })} ${streak} ${t('checklist.dayStreak', lang)}</span>` : ''}
+        <p class="panel__subtext" dir="ltr">${digits(done, lang)} / ${digits(total, lang)} ${t('checklist.today', lang)}</p>
+        ${streak > 0 ? `<span class="streak-badge">${icon('flame', { size: 16 })} ${digits(streak, lang)} ${t('checklist.dayStreak', lang)}</span>` : ''}
       </div>
       ${
         done === total && total > 0
