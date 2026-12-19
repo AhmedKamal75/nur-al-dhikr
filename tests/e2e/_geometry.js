@@ -202,13 +202,22 @@ export function formatDefects(label, result) {
 }
 
 /**
- * Enforcement is opt-in for one release (owner ruling 2026-10-02): the sweep
- * ships as an INSTRUMENT first, so the findings get triaged and attributed
- * before they can block anyone. Flipping GEOMETRY_ENFORCE=1 turns the same
- * probes into hard assertions with no code change — the measurement was
- * always real, only the verdict was deferred.
+ * Enforcement is ON as of v5.17.311 (owner ruling 2026-10-02 deferred it by one
+ * release; this is that release).
+ *
+ * The deferral was never about the measurement - the probes were always real -
+ * it was about a gate whose findings nobody had triaged blocking everyone with
+ * a backlog. That backlog is closed: the last five elements behind the fourteen
+ * remaining records are fixed, and all five viewports now measure zero defects
+ * across 152 cells each. The reports committed beside this change were produced
+ * by this same instrument with enforcement on, so `enforced: true` in them is
+ * the flag this code actually ran with, not a claim about it.
+ *
+ * GEOMETRY_ENFORCE=0 remains as the diagnostic escape hatch: the same sweep,
+ * the same report, the findings printed instead of thrown. Use it to triage a
+ * new defect without blocking a release, never to make a release green.
  */
-export const ENFORCING = process.env.GEOMETRY_ENFORCE === '1';
+export const ENFORCING = process.env.GEOMETRY_ENFORCE !== '0';
 
 /**
  * Apply the verdict. Returns the defect lines either way so the run always

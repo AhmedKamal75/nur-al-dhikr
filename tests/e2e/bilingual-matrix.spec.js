@@ -257,4 +257,144 @@ test.describe('bilingual layout integrity', () => {
 
     verdict(defects, testInfo);
   });
+
+  /**
+   * (v5.17.311) The five controls the 200% sweep found, asserted as properties.
+   *
+   * The sweep's own records named them and nothing else: the hadith "Download
+   * for offline · N MB" button on phone, chromium and tablet, settings' "Restore
+   * ALL content to defaults" and "Show the introduction again", the quiz's
+   * "Duas from Islamic Literature" chip, and the three search chips' `chip__sub`
+   * lines. Each was wider than the viewport and cut by its section's
+   * `overflow-x: hidden`, so the page did not scroll sideways and nothing looked
+   * broken until a reader lost the end of the sentence.
+   *
+   * These assertions are properties, not pixel positions: the control fits the
+   * viewport, and its own text fits the control. A font change, a padding change
+   * or a re-worded label moves every number here and none of the verdicts - the
+   * failure this guards against is a label that overflows its box, which no
+   * amount of re-measuring makes acceptable.
+   */
+  test('the five controls the sweep found fit their box and their viewport at 200%', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(120000);
+    const targets = [
+      { path: '#/hadith', selector: 'button.btn', text: 'Download for offline' },
+      // Both settings buttons live inside collapsed accordions. A reader opens
+      // one to reach them, so the test opens them too - measuring a button
+      // nobody can see would prove nothing either way.
+      {
+        path: '#/settings',
+        selector: 'button.btn',
+        text: 'Restore ALL content to defaults',
+        openDetails: true,
+      },
+      {
+        path: '#/settings',
+        selector: 'button.btn',
+        text: 'Show the introduction again',
+        openDetails: true,
+      },
+      { path: '#/quiz', selector: 'button.chip', text: 'Duas from Islamic Literature' },
+      // The roots tier renders only once the roots index has loaded, and the
+      // index loads when a reader visits Roots. Without that prelude the chips
+      // are absent and this target would fail as "not found" rather than as a
+      // geometry defect - a false red is as bad as a false green.
+      {
+        path: '#/search?q=Allah',
+        prelude: '#/roots',
+        selector: 'span.chip__sub',
+        text: 'family',
+      },
+    ];
+    await seed(page, { lang: 'en', scale: 2 });
+    const seen = [];
+    const findings = [];
+
+    for (const target of targets) {
+      if (target.prelude) {
+        await page.goto(target.prelude);
+        await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+        await page.waitForTimeout(2500); // let the roots index land
+      }
+      await page.goto(target.path);
+      await expect(page.locator('#main'), target.path).not.toBeEmpty({ timeout: 30000 });
+      if (target.openDetails) {
+        await page
+          .locator('#main details')
+          .evaluateAll((nodes) => nodes.forEach((d) => d.setAttribute('open', '')));
+        await page.waitForTimeout(200);
+      }
+      const control = page.locator(target.selector, { hasText: target.text }).first();
+      await expect(control, `${target.text} on ${target.path}`).toBeVisible({ timeout: 15000 });
+
+      const measured = await control.evaluate((el) => {
+        // A chip's sub-line lives inside the chip, so the chip is the box that
+        // has to fit the viewport; the sub-line only has to fit the chip.
+        const box = el.closest('.chip, .btn') ?? el;
+        const rect = box.getBoundingClientRect();
+        const cs = getComputedStyle(box);
+        // Where the text actually ends, and where the nearest ancestor that
+        // clips it stops. Comparing those two is the difference between "the
+        // label ran off the screen" and "the label ran into its own padding",
+        // which is empty space and costs a reader nothing.
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const textRight = range.getBoundingClientRect().right;
+        let cut = null;
+        for (let p = box.parentElement; p; p = p.parentElement) {
+          const ox = getComputedStyle(p).overflowX;
+          if (ox === 'hidden' || ox === 'clip') {
+            cut = Math.round(p.getBoundingClientRect().right);
+            break;
+          }
+        }
+        return {
+          right: Math.round(Math.max(rect.right, textRight)),
+          textRight: Math.round(textRight),
+          cut,
+          viewport: document.documentElement.clientWidth,
+          whiteSpace: cs.whiteSpace,
+          lines: Math.round(rect.height / parseFloat(cs.lineHeight || '1')),
+        };
+      });
+      seen.push({ target: target.text, ...measured });
+
+      // Collected rather than thrown one at a time, so GEOMETRY_ENFORCE=0 can
+      // print every finding and let the run through. An escape hatch that only
+      // covers the sweep and not the assertions beside it is a comment, not a
+      // hatch - measured, not assumed: with the .btn fix reverted and
+      // GEOMETRY_ENFORCE=0, the sweep passed with `enforced: false` and THIS
+      // test still reddened.
+      if (measured.right > measured.viewport + 1) {
+        findings.push(
+          `${target.text} on ${target.path} reaches ${measured.right}px, past the ` +
+            `${measured.viewport}px viewport (white-space: ${measured.whiteSpace})`
+        );
+      }
+      if (measured.whiteSpace === 'nowrap') {
+        findings.push(
+          `${target.text} on ${target.path} is nowrap: a label that may not wrap has ` +
+            `nowhere to go but off the screen at double size`
+        );
+      }
+      if (measured.cut !== null && measured.textRight > measured.cut + 1) {
+        findings.push(
+          `${target.text} on ${target.path} ends at ${measured.textRight}px inside a ` +
+            `clipping ancestor that stops at ${measured.cut}px - the label is cut`
+        );
+      }
+    }
+
+    // Non-vacuity: five controls were measured, not fewer because a selector
+    // stopped matching. A gate that quietly measures nothing is the failure
+    // this file exists to prevent.
+    expect(seen.length, 'all five controls were measured').toBe(targets.length);
+    testInfo.attach('wrapping-controls', {
+      body: JSON.stringify(seen, null, 1),
+      contentType: 'application/json',
+    });
+    verdict(findings, testInfo);
+  });
 });
