@@ -16,7 +16,9 @@ async function openTrayOn(page, ayah) {
   await page.waitForTimeout(500);
 }
 
-test('a row that names the verse already in the URL lands on that verse @geometry', async ({ page }) => {
+test('a row that names the verse already in the URL lands on that verse @geometry', async ({
+  page,
+}) => {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {

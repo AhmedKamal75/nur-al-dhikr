@@ -73,7 +73,9 @@ for (const vp of [
   { width: 320, height: 700 },
   { width: 195, height: 700 },
 ]) {
-  test(`memorize hide leaves every word rect unchanged at ${vp.width}px @state`, async ({ page }) => {
+  test(`memorize hide leaves every word rect unchanged at ${vp.width}px @state`, async ({
+    page,
+  }) => {
     test.setTimeout(120000);
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(String(err)));

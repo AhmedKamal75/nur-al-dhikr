@@ -55,7 +55,9 @@ async function openWithQuery(page, query) {
   return input;
 }
 
-test('a provider landing keeps the reader’s row, and Enter acts on it (en) @state', async ({ page }) => {
+test('a provider landing keeps the reader’s row, and Enter acts on it (en) @state', async ({
+  page,
+}) => {
   await seed(page);
 
   // Hold every data response from the moment the palette opens; the test

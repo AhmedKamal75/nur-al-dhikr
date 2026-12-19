@@ -87,7 +87,9 @@ test('routes-extended: views expose a heading for screen readers', async ({ page
   }
 });
 
-test('routes-extended: BIF-01 tablet 1024x768 RTL has no horizontal overflow @geometry', async ({ page }) => {
+test('routes-extended: BIF-01 tablet 1024x768 RTL has no horizontal overflow @geometry', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('#/settings');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });

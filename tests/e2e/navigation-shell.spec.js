@@ -153,7 +153,9 @@ async function expectDrawerLinkVisible(page, link, where) {
     .toBe('visible');
 }
 
-test('navigation shell: desktop rail collapse and expand are reachable @geometry', async ({ page }) => {
+test('navigation shell: desktop rail collapse and expand are reachable @geometry', async ({
+  page,
+}) => {
   await boot(page, 1440, 900);
 
   const toggle = page.locator('.topbar__menu');
@@ -245,7 +247,9 @@ test('navigation shell: parent section names navigate and summaries only disclos
   await expect(closed).not.toHaveAttribute('open', '');
 });
 
-test('navigation shell: desktop child and application-tail links all route @state', async ({ page }) => {
+test('navigation shell: desktop child and application-tail links all route @state', async ({
+  page,
+}) => {
   await boot(page, 1440, 900);
 
   const hrefs = await page
@@ -274,7 +278,9 @@ test('navigation shell: desktop child and application-tail links all route @stat
   }
 });
 
-test('navigation shell: mobile drawer and active underline remain honest @geometry', async ({ page }) => {
+test('navigation shell: mobile drawer and active underline remain honest @geometry', async ({
+  page,
+}) => {
   await boot(page, 393, 852);
 
   const trigger = page.locator('.topbar__menu');

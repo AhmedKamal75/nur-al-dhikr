@@ -106,7 +106,9 @@ test.describe('a nav section survives a render that does not name it', () => {
     );
   });
 
-  test('a manual close in the rail closes the drawer copy on the next render @state', async ({ page }) => {
+  test('a manual close in the rail closes the drawer copy on the next render @state', async ({
+    page,
+  }) => {
     // The meaningful close case: the section the active view is inside is open
     // in BOTH copies by derivation, so closing it in the rail has to beat the
     // derived answer in the drawer rather than agreeing with a default.
@@ -184,7 +186,9 @@ test.describe('the same page, resized: the drawer a person reaches @state', () =
     });
   }
 
-  test('a manual open in the rail is open in the drawer a person then opens @state', async ({ page }) => {
+  test('a manual open in the rail is open in the drawer a person then opens @state', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('#/home');
     await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });

@@ -9,7 +9,9 @@
  */
 import { test, expect } from './fixtures.js';
 
-test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geometry', async ({ page }) => {
+test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geometry', async ({
+  page,
+}) => {
   test.setTimeout(120000);
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(String(err)));
@@ -57,7 +59,9 @@ test('desktop spread: both facing sheets share the sheet height @geometry', asyn
   expect(pageErrors).toEqual([]);
 });
 
-test('fullscreen keeps its own geometry: the windowed floor does not leak in @geometry', async ({ page }) => {
+test('fullscreen keeps its own geometry: the windowed floor does not leak in @geometry', async ({
+  page,
+}) => {
   test.setTimeout(120000);
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(String(err)));

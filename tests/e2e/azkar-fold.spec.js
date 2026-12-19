@@ -47,7 +47,9 @@ async function settled(page) {
 }
 
 test.describe('the azkar section fold', () => {
-  test('the dhikr grid is on the first screen, not below a screen of chrome @geometry', async ({ page }) => {
+  test('the dhikr grid is on the first screen, not below a screen of chrome @geometry', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(AZKAR);
     await expect(page.locator('.home-browser')).toBeVisible({ timeout: 25000 });
@@ -64,7 +66,9 @@ test.describe('the azkar section fold', () => {
     ).toBeLessThan(450);
   });
 
-  test('the grid uses the full width, so the right half is not empty @geometry', async ({ page }) => {
+  test('the grid uses the full width, so the right half is not empty @geometry', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(AZKAR);
     await expect(page.locator('.home-browser')).toBeVisible({ timeout: 25000 });
@@ -122,7 +126,9 @@ test.describe('the azkar section fold', () => {
     expect(r.overflow, 'the azkar page must not scroll sideways').toBe(0);
   });
 
-  test('every category still carries a live count and is directly openable @state', async ({ page }) => {
+  test('every category still carries a live count and is directly openable @state', async ({
+    page,
+  }) => {
     // The one thing a worship reader must never see is a category that cannot
     // be opened or cannot be sized. Both were there before; this pins that the
     // reordering did not cost either.

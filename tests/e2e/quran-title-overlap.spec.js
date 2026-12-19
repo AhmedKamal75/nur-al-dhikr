@@ -23,7 +23,9 @@ const hit = (a, b) =>
   Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1;
 
 for (const [lang, width, hash] of CASES) {
-  test(`topbar head is visible and uncovered (${lang} ${width}px ${hash}) @geometry`, async ({ page }) => {
+  test(`topbar head is visible and uncovered (${lang} ${width}px ${hash}) @geometry`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.addInitScript((l) => {
       localStorage.setItem(
