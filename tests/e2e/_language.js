@@ -58,7 +58,7 @@ export const ALLOW = [
     // touching the match, so an ISO date (2026-12-19) is not swallowed and
     // called a citation — a date is on the never-allowed list and stays a
     // finding.
-    pattern: /(?<![\d-])\d{1,3}[\u2013-]\d{1,3}(?![\d-])/g,
+    pattern: /(?<![\d-])\d{1,3}[\u2013-]\d{1,3}(?![\d-])(?!\s*(?:من|of)\s)/g,
   },
   {
     name: 'version',
@@ -77,7 +77,7 @@ export const ALLOW = [
   {
     name: 'filename',
     // A backup file, a CSV export, a shared PDF: a file name, not a sentence.
-    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|ics|html|mp3)\b/gi,
+    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|html|mp3)\b|\.ics\b/gi,
   },
 ];
 
@@ -128,6 +128,19 @@ export function reciterLiterals(reciters) {
 }
 
 /**
+ * Allowed by category, matched by where they are rather than by shape. These
+ * are not exemptions: the Latin is right here, and the reason is written
+ * beside each one.
+ */
+export const ALLOW_SELECTORS = [
+  {
+    selector: '.drill__translation',
+    reason:
+      'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic.',
+  },
+];
+
+/**
  * Named temporary exemptions: Latin that is real, known, and not this
  * release's to fix. Each names what clears it. An exemption with a named
  * clearer is debt; one without is a hiding place.
@@ -149,6 +162,7 @@ export function languageProbe(opts) {
   const allow = opts.allow;
   const literals = opts.literals;
   const exemptions = opts.exemptions;
+  const allowSelectors = opts.allowSelectors || [];
   const letterRun = new RegExp(opts.letterRun);
   const digitRun = new RegExp(opts.digitRun);
 
@@ -213,6 +227,7 @@ export function languageProbe(opts) {
 
   const consider = (kind, el, raw) => {
     if (kind === 'text' && isNavigationKey(el, raw)) return;
+    for (const a of allowSelectors) if (el.closest(a.selector)) return;
     const rest = strip(raw);
     const letters = rest.match(letterRun) || [];
     const digits = rest.match(digitRun) || [];

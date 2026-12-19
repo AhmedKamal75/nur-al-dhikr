@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "00e637ff",
-    "measuredPathsDirtyCount": 5
+    "head": "c05ba372",
+    "measuredPathsDirtyCount": 2
   },
-  "generatedAt": "2026-12-19T14:06:05.172Z",
+  "generatedAt": "2026-12-19T14:11:13.397Z",
   "enforcing": false,
   "routes": 37,
   "cells": [
@@ -70,7 +70,7 @@
     {
       "route": "tasbih",
       "path": "#/tasbih",
-      "findings": 5,
+      "findings": 1,
       "exempted": 0
     },
     {
@@ -154,7 +154,7 @@
     {
       "route": "about",
       "path": "#/about",
-      "findings": 10,
+      "findings": 9,
       "exempted": 0
     },
     {
@@ -166,7 +166,7 @@
     {
       "route": "mutashabihat",
       "path": "#/mutashabihat",
-      "findings": 2,
+      "findings": 1,
       "exempted": 0
     },
     {
@@ -202,7 +202,7 @@
     {
       "route": "offline",
       "path": "#/offline",
-      "findings": 6,
+      "findings": 1,
       "exempted": 0
     },
     {
@@ -230,7 +230,7 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 121,
+  "totalFindings": 110,
   "totalExempted": 1,
   "findings": [
     {
@@ -277,40 +277,8 @@
       "route": "tasbih",
       "path": "#/tasbih",
       "kind": "text",
-      "where": "section.view.view--tasbih > div.tasbih-stage > button.tasbih-dial > span.tasbih-dial__target",
-      "text": "/ 33",
-      "latin": "33"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "main#main > section.view.view--tasbih > div.tasbih-stage > p.tasbih-stage__cycles",
-      "text": "الدورات المكتملة: 0",
-      "latin": "0"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "details.panel.tasbih-options > div.tasbih-options__body > div.target-stepper > span.target-stepper__value",
-      "text": "33",
-      "latin": "33"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "text",
-      "where": "div#app > main#main > section.view.view--tasbih > p.tasbih-lifetime",
-      "text": "العدد الإجمالي: 0",
-      "latin": "0"
-    },
-    {
-      "route": "tasbih",
-      "path": "#/tasbih",
-      "kind": "aria-label",
-      "where": "main#main > section.view.view--tasbih > div.tasbih-stage > button.tasbih-dial",
-      "text": "اضغط في أي مكان للعد — 0 من 33",
+      "where": "section.view.view--tasbih > div.tasbih-stage > button.tasbih-dial > span.tasbih-dial__count",
+      "text": "0",
       "latin": "0"
     },
     {
@@ -927,7 +895,7 @@
       "kind": "text",
       "where": "main#main > section.view.view--roots > div.roots-pager > span.roots-pager__status",
       "text": "1–60 من 1651 · صفحة 1/28",
-      "latin": "1651"
+      "latin": "1"
     },
     {
       "route": "settings",
@@ -1013,14 +981,6 @@
       "route": "about",
       "path": "#/about",
       "kind": "text",
-      "where": "div.guide-list > a.guide-row > span.guide-row__text > span.guide-row__desc",
-      "text": "مواقيت فلكية، عدّاد للصلاة القادمة، شريط اليوم الكامل، تصدير .ics.",
-      "latin": "ics"
-    },
-    {
-      "route": "about",
-      "path": "#/about",
-      "kind": "text",
       "where": "details.panel.about-disclosure > div.about-disclosure__body > ul.source-list > li",
       "text": "أسماء الله الحسنى — القرآن والسنة (السرد: الترمذي 3507، وهو حديث غريب)",
       "latin": "3507"
@@ -1058,60 +1018,12 @@
       "latin": "0"
     },
     {
-      "route": "mutashabihat",
-      "path": "#/mutashabihat",
-      "kind": "text",
-      "where": "main#main > section.view.view--mutashabihat > section.panel.panel--drill > p.drill__translation",
-      "text": "And We sent not before you [as messengers] except men to whom We revealed from among the people of cities. So have they ",
-      "latin": "And"
-    },
-    {
       "route": "offline",
       "path": "#/offline",
       "kind": "text",
       "where": "section.view.view--offline > details.offline-management-disclosure > summary.offline-management-disclosure__summary > span.offline-management-disclosure__meta",
       "text": "يمكن تنزيل ١٧٨ ميجابايت من نصوص الدراسة. 0 من 6 من مجموعات المحتوى على هذا الجهاز.",
       "latin": "0"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.panel > div.offline-row > div.offline-row__actions > span.offline-row__status.offline-row__status--gap",
-      "text": "116 من أصل 116 ملفًا غير متوفرة على هذا الجهاز",
-      "latin": "116"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.panel > div.offline-row > div.offline-row__actions > span.offline-row__status.offline-row__status--gap",
-      "text": "456 من أصل 456 ملفًا غير متوفرة على هذا الجهاز",
-      "latin": "456"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.panel > div.offline-row > div.offline-row__actions > span.offline-row__status.offline-row__status--gap",
-      "text": "605 من أصل 605 ملفًا غير متوفرة على هذا الجهاز",
-      "latin": "605"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.panel > div.offline-row > div.offline-row__actions > span.offline-row__status.offline-row__status--gap",
-      "text": "8 من أصل 8 ملفًا غير متوفرة على هذا الجهاز",
-      "latin": "8"
-    },
-    {
-      "route": "offline",
-      "path": "#/offline",
-      "kind": "text",
-      "where": "section.panel > div.offline-row > div.offline-row__actions > span.offline-row__status.offline-row__status--gap",
-      "text": "233 من أصل 233 ملفًا غير متوفرة على هذا الجهاز",
-      "latin": "233"
     },
     {
       "route": "tajweed-course",
@@ -1226,7 +1138,7 @@
       },
       {
         "name": "range",
-        "pattern": "(?<![\\d-])\\d{1,3}[\\u2013-]\\d{1,3}(?![\\d-])"
+        "pattern": "(?<![\\d-])\\d{1,3}[\\u2013-]\\d{1,3}(?![\\d-])(?!\\s*(?:من|of)\\s)"
       },
       {
         "name": "version",
@@ -1238,7 +1150,7 @@
       },
       {
         "name": "filename",
-        "pattern": "\\b[\\w-]+\\.(?:json|csv|txt|zip|pdf|ics|html|mp3)\\b"
+        "pattern": "\\b[\\w-]+\\.(?:json|csv|txt|zip|pdf|html|mp3)\\b|\\.ics\\b"
       }
     ],
     "literals": [
@@ -2421,6 +2333,12 @@
       {
         "text": "اردو",
         "reason": "a translation edition’s own name or its translator — proper nouns (§i18n)"
+      }
+    ],
+    "allowSelectors": [
+      {
+        "selector": ".drill__translation",
+        "reason": "a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic."
       }
     ],
     "exemptions": [

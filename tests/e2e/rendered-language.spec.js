@@ -36,6 +36,7 @@ import {
   reciterLiterals,
   editionLiterals,
   EXEMPTIONS,
+  ALLOW_SELECTORS,
   ENFORCING,
   languageProbe,
   formatFindings,
@@ -139,6 +140,7 @@ test.describe('rendered language', () => {
           flags: pattern.flags,
         })),
         literals: LITERALS,
+        allowSelectors: ALLOW_SELECTORS,
         exemptions: EXEMPTIONS.map(({ selector, reason, clearsWhen }) => ({
           selector,
           reason,
@@ -182,7 +184,9 @@ test.describe('rendered language', () => {
       allowList: {
         patterns: ALLOW.map((r) => ({ name: r.name, pattern: r.pattern.source })),
         literals: LITERALS,
+        allowSelectors: ALLOW_SELECTORS,
         exemptions: EXEMPTIONS,
+        allowSelectors: ALLOW_SELECTORS,
       },
     };
     writeFileSync(path.join(REPORT_DIR, 'report.json'), JSON.stringify(report, null, 2) + '\n');
