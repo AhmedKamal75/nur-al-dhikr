@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.311",
+  "version": "5.17.312",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -46,13 +46,13 @@
     },
     {
       "path": "hadith/ibnmajah.json",
-      "bytes": 5404538,
-      "sha256": "ac34ff1197b7dedfbf7175a7dd58459a4f6a8796284c8cde4aff671b728e70bc"
+      "bytes": 5405710,
+      "sha256": "985d186cbab161249a412bd2ca2378681f272466b2e398f52146262e547cba7b"
     },
     {
       "path": "hadith/index.json",
       "bytes": 5658,
-      "sha256": "ea6752b7a7ea09f5f50723acd4fc4442df7d574347cb45ef2de184783945c010"
+      "sha256": "fc0df1e5b54860f0b3420b424865925c1b8d6e4087cc2c8632a5fc5ff8b4c531"
     },
     {
       "path": "hadith/muslim.json",
@@ -76,8 +76,8 @@
     },
     {
       "path": "hadith/tirmidhi.json",
-      "bytes": 7249146,
-      "sha256": "2bcd355c377fc4bea404675dd71bf1da70641689ec2d6b1cd004a023d251fed2"
+      "bytes": 7250274,
+      "sha256": "e8a6fa1c0eaca5f809cd8737ee1b6f71be26230ee78df9a7ee7f71ee2b60eac9"
     },
     {
       "path": "lexical-provenance-schema.json",

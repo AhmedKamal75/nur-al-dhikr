@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 392
+- js modules: 285 — data files: 30 — tests: 393
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9033,6 +9033,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/translationCompare.test.js` — translation-compare view helpers (v5.2.0): overlay reduction + visibility rules. Pure domain, no store. (pins: `../js/domain/translationCompare.js`)
 - `tests/translations.test.js` — v3.15 "More Qur'an translations" gates: - config: TRANSLATION_EDITIONS allowlist, asTranslationEdition sanitize (garbage/prototype-ish/unknown → en-sahih), TRANSLATION_URL shape (pins: `../js/core/config.js`, `./helpers/seedMode.mjs`)
 - `tests/trigger-plan.test.js` — B10 regression: one channel per arm must not leak an entangled port with a live handler. First worker reply wins; later duplicates are ignored. (pins: `../js/app/rt.js`, `../js/app/triggers.js`)
+- `tests/units-join-nbsp.test.js` — a number and its unit do not break apart. The served 311 build showed the English download label as "Download for offline · 12.4" / "MB": the button wraps its label now, which (pins: `../js/core/i18n.js`, `../js/core/utils.js`)
 - `tests/utils.test.js` — (no header comment) (pins: `../js/core/utils.js`)
 - `tests/v4.2-fixes.test.js` — Second improvement wave (v4.2) gates — one test per shipped fix, written against the exact regression it prevents: 1. restore.js allowlist + per-value sanitizers (the stored-XSS class: (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/domain/readerWindow.js`, `../js/services/hadith.js`)
 - `tests/v4.3-fixes.test.js` — third improvement wave (v4.3) gates, one test per shipped fix, each written against the exact regression it prevents: 1. longestDayStreak DST double-count (review.js key-based walk) (pins: `../js/app/events.js`, `../js/app/hadithData.js`, `../js/app/net.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/domain/calendar.js`, `../js/domain/fasting.js`, `../js/domain/ramadan.js`, `../js/domain/readerWindow.js`, `../js/domain/review.js`)
