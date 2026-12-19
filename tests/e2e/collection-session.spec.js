@@ -26,7 +26,7 @@ function seed(lang) {
 }
 
 for (const lang of ['en', 'ar']) {
-  test(`collection queue keeps context through auto/arrow/key/exit/reload (${lang})`, async ({
+  test(`collection queue keeps context through auto/arrow/key/exit/reload (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     // (v5.17.311) A budget, because this test has one of the longest walks in
@@ -116,7 +116,7 @@ for (const lang of ['en', 'ar']) {
 }
 
 for (const lang of ['en', 'ar']) {
-  test(`beginning preserves progress, live eligibility and queue while searching (${lang})`, async ({
+  test(`beginning preserves progress, live eligibility and queue while searching (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });

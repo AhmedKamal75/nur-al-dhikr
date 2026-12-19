@@ -78,7 +78,7 @@ test('elder mode Arabic boost composes with the phone cap', async ({ browser }) 
   await phone.close();
 });
 
-test('quran reader ayah cards keep the full Arabic range on a phone', async ({ page }) => {
+test('quran reader ayah cards keep the full Arabic range on a phone @geometry', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(seed(), 1.6);
   await page.goto('./#/quran/2/255');

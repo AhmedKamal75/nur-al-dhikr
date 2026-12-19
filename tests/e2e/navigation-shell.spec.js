@@ -153,7 +153,7 @@ async function expectDrawerLinkVisible(page, link, where) {
     .toBe('visible');
 }
 
-test('navigation shell: desktop rail collapse and expand are reachable', async ({ page }) => {
+test('navigation shell: desktop rail collapse and expand are reachable @geometry', async ({ page }) => {
   await boot(page, 1440, 900);
 
   const toggle = page.locator('.topbar__menu');
@@ -186,7 +186,7 @@ test('navigation shell: desktop rail collapse and expand are reachable', async (
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 });
 
-test('navigation shell: parent section names navigate and summaries only disclose', async ({
+test('navigation shell: parent section names navigate and summaries only disclose @state', async ({
   page,
 }) => {
   await boot(page, 1440, 900);
@@ -245,7 +245,7 @@ test('navigation shell: parent section names navigate and summaries only disclos
   await expect(closed).not.toHaveAttribute('open', '');
 });
 
-test('navigation shell: desktop child and application-tail links all route', async ({ page }) => {
+test('navigation shell: desktop child and application-tail links all route @state', async ({ page }) => {
   await boot(page, 1440, 900);
 
   const hrefs = await page
@@ -274,7 +274,7 @@ test('navigation shell: desktop child and application-tail links all route', asy
   }
 });
 
-test('navigation shell: mobile drawer and active underline remain honest', async ({ page }) => {
+test('navigation shell: mobile drawer and active underline remain honest @geometry', async ({ page }) => {
   await boot(page, 393, 852);
 
   const trigger = page.locator('.topbar__menu');
@@ -365,7 +365,7 @@ test('navigation shell: mobile drawer and active underline remain honest', async
  * behind is allowed to do, so it fails the moment the interception returns and
  * it does not care how long the animation takes.
  */
-test('navigation shell: an open drawer owns input and the page behind takes none', async ({
+test('navigation shell: an open drawer owns input and the page behind takes none @geometry', async ({
   page,
 }) => {
   await boot(page, 393, 852);

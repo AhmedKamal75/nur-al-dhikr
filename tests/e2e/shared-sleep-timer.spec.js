@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
 const mp3 = readFileSync(new URL('./fixtures/silence-120s.mp3', import.meta.url));
 for (const lang of ['en', 'ar'])
-  test(`one sleep timer across voices (${lang})`, async ({ page }, testInfo) => {
+  test(`one sleep timer across voices (${lang}) @state`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(

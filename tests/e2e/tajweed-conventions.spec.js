@@ -115,7 +115,7 @@ test.afterEach(async ({ page }, testInfo) => {
 });
 
 for (const lang of ['en', 'ar']) {
-  test(`convention selection persists without losing overrides (${lang})`, async ({
+  test(`convention selection persists without losing overrides (${lang}) @state`, async ({
     page,
   }, testInfo) => {
     test.setTimeout(60000);

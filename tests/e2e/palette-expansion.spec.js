@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`See all expands only its group without navigation or actions (${lang})`, async ({
+  test(`See all expands only its group without navigation or actions (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });

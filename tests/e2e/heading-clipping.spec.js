@@ -66,7 +66,7 @@ test.describe('headings are not clipped on a phone', () => {
     expect(out, `skipped heading levels:\n  ${out.join('\n  ')}`).toEqual([]);
   });
 
-  test('no visible heading is truncated at 390px', async ({ page }) => {
+  test('no visible heading is truncated at 390px @geometry', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const offenders = [];
     for (const route of ROUTES) {

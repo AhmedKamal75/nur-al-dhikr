@@ -133,10 +133,38 @@ export default defineConfig({
       ]
     : EVIDENCE_MATRIX
       ? [
+          // (v5.17.311) Viewport tiering. A test that pins its own width with
+          // setViewportSize measures the SAME width on every project, so the
+          // matrix was running it four times for one reading: 87 of 364 tests
+          // did that, and it is a quarter of the leg's cost paid to the runner
+          // rather than to the test.
+          //
+          // The tier is a tag on the test title, not a path list, so the next
+          // person meets the choice at the spec they are writing:
+          //   @state    - asserts state, text, storage or navigation, never a
+          //               pixel: desktop alone.
+          //   @geometry - asserts pixels or boxes: desktop and phone, because
+          //               DPR 2.75 is what moves a subpixel measurement.
+          //   no tag    - unpinned, or pinned and unsure: runs on all four.
+          //               Uncertainty resolves this way on purpose - a few
+          //               wasted runs cost less than coverage that quietly
+          //               narrowed.
+          //
+          // No project has an include-grep, only an exclude, so every untagged
+          // test is on every project by construction. tests/e2e-tiering.test.js
+          // asserts that, and that the tags agree with what each test does.
           { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
-          { name: 'phone', use: { ...devices['Pixel 5'] } },
-          { name: 'phone-landscape', use: { viewport: { width: 844, height: 390 } } },
-          { name: 'tablet', use: { viewport: { width: 1024, height: 768 } } },
+          { name: 'phone', grepInvert: /@state/, use: { ...devices['Pixel 5'] } },
+          {
+            name: 'phone-landscape',
+            grepInvert: /@state|@geometry/,
+            use: { viewport: { width: 844, height: 390 } },
+          },
+          {
+            name: 'tablet',
+            grepInvert: /@state|@geometry/,
+            use: { viewport: { width: 1024, height: 768 } },
+          },
         ]
       : [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {

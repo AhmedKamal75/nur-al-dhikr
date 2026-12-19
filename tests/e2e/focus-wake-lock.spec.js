@@ -39,7 +39,7 @@ function setup(language) {
   };
 }
 for (const lang of ['en', 'ar']) {
-  test(`Focus wake lock truthful state and late grant lifecycle (${lang})`, async ({
+  test(`Focus wake lock truthful state and late grant lifecycle (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     test.setTimeout(60000);

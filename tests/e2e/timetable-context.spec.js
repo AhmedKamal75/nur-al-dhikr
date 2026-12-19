@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const language of ['en', 'ar'])
-  test(`timetable context settings refresh and print (${language})`, async ({
+  test(`timetable context settings refresh and print (${language}) @geometry`, async ({
     page,
     browserName,
   }, testInfo) => {

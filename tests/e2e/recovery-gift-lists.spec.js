@@ -9,7 +9,7 @@ import { waitForSettledLayout } from './_settle.js';
  *  only the parallel leg was red. The runner is fine — the window was short. */
 const WINDOW = 20000;
 for (const lang of ['en', 'ar'])
-  test(`recovery and gift windows preserve data and filters (${lang})`, async ({
+  test(`recovery and gift windows preserve data and filters (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     // (v5.17.303) The spec walks a 65-entry list through two viewports and two

@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`calendar and recent continuation (${lang})`, async ({ page }, testInfo) => {
+  test(`calendar and recent continuation (${lang}) @geometry`, async ({ page }, testInfo) => {
     await page.clock.install({ time: new Date('2026-01-02T12:00:00+02:00') });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(

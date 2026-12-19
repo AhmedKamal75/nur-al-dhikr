@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 for (const language of ['en', 'ar'])
   for (const kind of ['item', 'category', 'library']) {
-    test(`custom ${kind} dirty exit preserves live form (${language})`, async ({
+    test(`custom ${kind} dirty exit preserves live form (${language}) @state`, async ({
       page,
     }, testInfo) => {
       test.setTimeout(90000);

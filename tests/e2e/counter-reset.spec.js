@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`counter reset review (${lang})`, async ({ page }, testInfo) => {
+  test(`counter reset review (${lang}) @geometry`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(
@@ -177,7 +177,7 @@ for (const lang of ['en', 'ar'])
  * would have done. Both checks are the non-vacuity half of a test whose verdict
  * is "nothing happened".
  */
-test('a pending auto-advance does not navigate while the reset dialog is open', async ({
+test('a pending auto-advance does not navigate while the reset dialog is open @state', async ({
   page,
 }) => {
   test.setTimeout(90000);

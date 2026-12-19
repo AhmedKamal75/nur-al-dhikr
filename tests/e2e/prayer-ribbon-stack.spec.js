@@ -125,7 +125,7 @@ for (const [width, fontScale, lang] of [
   [320, 1.35, 'ar'],
   [360, 1.0, 'en'],
 ]) {
-  test(`ribbon stacks to two rows of three when a name does not fit (${lang}, ${width}px @${fontScale})`, async ({
+  test(`ribbon stacks to two rows of three when a name does not fit (${lang}, ${width}px @${fontScale}) @state`, async ({
     page,
   }) => {
     await boot(page, { width, fontScale, lang });
@@ -145,7 +145,7 @@ for (const [width, fontScale, lang] of [
   });
 }
 
-test('ribbon keeps one row of six when every name fits (ar, 390px @1.35)', async ({ page }) => {
+test('ribbon keeps one row of six when every name fits (ar, 390px @1.35) @state', async ({ page }) => {
   await boot(page, { width: 390, fontScale: 1.35, lang: 'ar' });
   const out = await measure(page);
   expect(out.stacked, 'nothing is cramped, so the row stays single').toBe(false);

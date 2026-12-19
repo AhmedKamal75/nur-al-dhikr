@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar']) {
-  test(`all expanded sidebar sections keep full labels and keyboard disclosure (${lang})`, async ({
+  test(`all expanded sidebar sections keep full labels and keyboard disclosure (${lang}) @geometry`, async ({
     page,
   }, testInfo) => {
     // Seven sections, each toggled twice with a keyboard pass between: on the

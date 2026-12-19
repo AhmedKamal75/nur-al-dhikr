@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`root pages and study continuation (${lang})`, async ({ page }, testInfo) => {
+  test(`root pages and study continuation (${lang}) @geometry`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(
       (language) =>

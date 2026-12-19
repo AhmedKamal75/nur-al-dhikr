@@ -47,7 +47,7 @@ async function settled(page) {
 }
 
 test.describe('the azkar section fold', () => {
-  test('the dhikr grid is on the first screen, not below a screen of chrome', async ({ page }) => {
+  test('the dhikr grid is on the first screen, not below a screen of chrome @geometry', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(AZKAR);
     await expect(page.locator('.home-browser')).toBeVisible({ timeout: 25000 });
@@ -64,7 +64,7 @@ test.describe('the azkar section fold', () => {
     ).toBeLessThan(450);
   });
 
-  test('the grid uses the full width, so the right half is not empty', async ({ page }) => {
+  test('the grid uses the full width, so the right half is not empty @geometry', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(AZKAR);
     await expect(page.locator('.home-browser')).toBeVisible({ timeout: 25000 });
@@ -83,7 +83,7 @@ test.describe('the azkar section fold', () => {
     ).toBeGreaterThan(0.9);
   });
 
-  test('every category tile is one visual action, not a tile-plus-button sandwich', async ({
+  test('every category tile is one visual action, not a tile-plus-button sandwich @state', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -104,7 +104,7 @@ test.describe('the azkar section fold', () => {
     expect(result.detachedButtons).toBe(0);
   });
 
-  test('no tile is cut off, and the page does not scroll sideways', async ({ page }) => {
+  test('no tile is cut off, and the page does not scroll sideways @geometry', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(AZKAR);
     await expect(page.locator('.home-browser')).toBeVisible({ timeout: 25000 });
@@ -122,7 +122,7 @@ test.describe('the azkar section fold', () => {
     expect(r.overflow, 'the azkar page must not scroll sideways').toBe(0);
   });
 
-  test('every category still carries a live count and is directly openable', async ({ page }) => {
+  test('every category still carries a live count and is directly openable @state', async ({ page }) => {
     // The one thing a worship reader must never see is a category that cannot
     // be opened or cannot be sized. Both were there before; this pins that the
     // reordering did not cost either.
@@ -153,7 +153,7 @@ test.describe('home is home, not a full azkar (IA-7)', () => {
   // This is the decision the six red tests above were left behind by, written
   // down so it cannot be undone quietly. Before IA-7 the grid rendered on Home
   // and this file could not have existed: Home WAS the grid.
-  test('home renders its Today surface, not the adhkar grid', async ({ page }) => {
+  test('home renders its Today surface, not the adhkar grid @state', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(HOME);
     await expect(page.locator('#main h1')).toBeVisible({ timeout: 25000 });
@@ -187,7 +187,7 @@ test.describe('home is home, not a full azkar (IA-7)', () => {
     expect(r.tiles, 'no category tiles on Home').toBe(0);
   });
 
-  test('the azkar grid is one tap from home, not a scroll away', async ({ page }) => {
+  test('the azkar grid is one tap from home, not a scroll away @state', async ({ page }) => {
     // Home is allowed to be a landing only if the thing it replaced is still
     // cheap to reach. "One tap" is the whole claim: a reader who wants the grid
     // must not have to know it is called Azkar or that it lives at #/library.
@@ -212,7 +212,7 @@ test.describe('home is home, not a full azkar (IA-7)', () => {
 });
 
 test.describe('Azkar reading surface and counter separation', () => {
-  test('Details is independent from counting and contains the supplementary content', async ({
+  test('Details is independent from counting and contains the supplementary content @state', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 393, height: 852 });
@@ -266,7 +266,7 @@ test.describe('Azkar reading surface and counter separation', () => {
     );
   });
 
-  test('Details keyboard activation also never increments the counter', async ({ page }) => {
+  test('Details keyboard activation also never increments the counter @state', async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.goto('./#/category/morning');
     await expect(page.locator('.card').first()).toBeVisible({ timeout: 25000 });

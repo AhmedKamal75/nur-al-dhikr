@@ -42,7 +42,7 @@ async function bootAt200(page) {
   await page.setViewportSize({ width: 390, height: 844 });
 }
 
-test('200% type: no horizontal overflow and no errors on the core surfaces', async ({ page }) => {
+test('200% type: no horizontal overflow and no errors on the core surfaces @geometry', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => {
@@ -91,7 +91,7 @@ test('200% type: no horizontal overflow and no errors on the core surfaces', asy
   expect(errors).toEqual([]);
 });
 
-test('200% type: the settings slider can actually be pushed to 200%', async ({ page }) => {
+test('200% type: the settings slider can actually be pushed to 200% @geometry', async ({ page }) => {
   await bootAt200(page);
   await page.goto('#/settings');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });

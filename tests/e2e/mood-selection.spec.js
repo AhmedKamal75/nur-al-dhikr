@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 for (const lang of ['en', 'ar'])
-  test(`need selection to collections (${lang})`, async ({ page }, testInfo) => {
+  test(`need selection to collections (${lang}) @geometry`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(

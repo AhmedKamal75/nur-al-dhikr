@@ -58,7 +58,7 @@ test('an arrow under the study modal turns no page and adds no history', async (
   expect(await page.evaluate(() => history.length)).toBe(before.length);
 });
 
-test('an arrow under the nav drawer turns no page', async ({ page }) => {
+test('an arrow under the nav drawer turns no page @state', async ({ page }) => {
   test.setTimeout(90000);
   // The drawer sheet is the mobile presentation (the desktop rail collapses
   // instead), so this case runs at a phone width.

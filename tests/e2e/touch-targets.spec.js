@@ -12,7 +12,7 @@
  */
 import { test, expect } from './fixtures.js';
 
-test('touch-targets: compact controls catch pointers beyond their visual box', async ({ page }) => {
+test('touch-targets: compact controls catch pointers beyond their visual box @geometry', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('#/home');
   await expect(page.locator('#main .view--home')).toBeVisible({ timeout: 20000 });

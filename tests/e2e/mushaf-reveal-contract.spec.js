@@ -292,7 +292,7 @@ test('a slow reveal animation cannot spend the budget the re-render needs', asyn
   console.log('MARGIN', JSON.stringify(margin));
 });
 
-test('once the layout has settled, a target that is genuinely off screen still comes back', async ({
+test('once the layout has settled, a target that is genuinely off screen still comes back @geometry', async ({
   page,
 }) => {
   test.setTimeout(60000);

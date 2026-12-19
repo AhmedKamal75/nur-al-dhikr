@@ -4,7 +4,7 @@ import { ar } from '../../js/core/i18n/ar.js';
 
 for (const language of ['en', 'ar'])
   for (const fontScale of [1, 2]) {
-    test(`Zakat inline notes visible and associated (${language}, ${fontScale * 100}% text)`, async ({
+    test(`Zakat inline notes visible and associated (${language}, ${fontScale * 100}% text) @geometry`, async ({
       page,
     }, testInfo) => {
       await page.setViewportSize({ width: 320, height: 844 });

@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 
 for (const lang of ['en', 'ar']) {
-  test(`LPMQ corpus treatment, course and all quiz modes (${lang})`, async ({ page }, testInfo) => {
+  test(`LPMQ corpus treatment, course and all quiz modes (${lang}) @geometry`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((language) => {

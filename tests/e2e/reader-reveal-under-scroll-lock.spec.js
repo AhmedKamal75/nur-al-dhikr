@@ -87,7 +87,7 @@ async function waitForScrollSettle(page, { frames = 8, timeout = 15000 } = {}) {
 }
 
 for (const lang of ['en', 'ar']) {
-  test(`a palette pick ends at the verse (${lang})`, async ({ page }) => {
+  test(`a palette pick ends at the verse (${lang}) @geometry`, async ({ page }) => {
     test.setTimeout(90000);
     await boot(page, lang);
     await page.locator('[data-action="open-palette"]').click();
@@ -132,7 +132,7 @@ for (const reduceMotion of [true, false]) {
   });
 }
 
-test('a state change after landing does not drag the reader back', async ({ page }) => {
+test('a state change after landing does not drag the reader back @state', async ({ page }) => {
   test.setTimeout(90000);
   await boot(page);
   await page.goto(HASH);
@@ -149,7 +149,7 @@ test('a state change after landing does not drag the reader back', async ({ page
   await expect(page.locator(AYAH)).not.toBeInViewport();
 });
 
-test('a NAVIGATE for the reference already in the URL lands again', async ({ page }) => {
+test('a NAVIGATE for the reference already in the URL lands again @state', async ({ page }) => {
   test.setTimeout(90000);
   await boot(page);
   await page.goto(HASH);

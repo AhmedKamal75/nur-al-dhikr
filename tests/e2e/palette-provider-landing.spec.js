@@ -55,7 +55,7 @@ async function openWithQuery(page, query) {
   return input;
 }
 
-test('a provider landing keeps the reader’s row, and Enter acts on it (en)', async ({ page }) => {
+test('a provider landing keeps the reader’s row, and Enter acts on it (en) @state', async ({ page }) => {
   await seed(page);
 
   // Hold every data response from the moment the palette opens; the test
@@ -116,7 +116,7 @@ test('a provider landing keeps the reader’s row, and Enter acts on it (en)', a
   await expect(page.locator('#palette-results [data-action="audio-pick-moshaf"]')).toHaveCount(125);
 });
 
-test('a row that disappears takes the selection with it, and Enter does nothing', async ({
+test('a row that disappears takes the selection with it, and Enter does nothing @state', async ({
   page,
 }) => {
   await seed(page);
@@ -156,7 +156,7 @@ test('a row that disappears takes the selection with it, and Enter does nothing'
   await expect(page.locator('#palette-results .palette__item--active')).toHaveCount(1);
 });
 
-test('a landing that inserts a row above keeps the selection on the row, not the position (ar)', async ({
+test('a landing that inserts a row above keeps the selection on the row, not the position (ar) @state', async ({
   page,
 }) => {
   await seed(page, 'ar');
