@@ -49,7 +49,16 @@ export const ALLOW = [
   {
     name: 'url',
     // A reader who wants to check the provenance needs the Latin form.
-    pattern: /(?:[a-z][a-z0-9+.-]*:\/\/|www\.|\b[a-z0-9-]+\.(?:com|org|net|io|dev)\b)/gi,
+    pattern: /(?:[a-z][a-z0-9+.-]*:\/\/\S*|www\.\S*|\b[a-z0-9-]+\.(?:com|org|net|io|dev)\b)/gi,
+  },
+  {
+    name: 'range',
+    // A citation range the reader matches against the printed page: «تحفة
+    // الأطفال 35-41». Short parts on both sides and no digit or hyphen
+    // touching the match, so an ISO date (2026-12-19) is not swallowed and
+    // called a citation — a date is on the never-allowed list and stays a
+    // finding.
+    pattern: /(?<![\d-])\d{1,3}[\u2013-]\d{1,3}(?![\d-])/g,
   },
   {
     name: 'version',
@@ -68,7 +77,7 @@ export const ALLOW = [
   {
     name: 'filename',
     // A backup file, a CSV export, a shared PDF: a file name, not a sentence.
-    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|ics|html)\b/gi,
+    pattern: /\b[\w-]+\.(?:json|csv|txt|zip|pdf|ics|html|mp3)\b/gi,
   },
 ];
 
