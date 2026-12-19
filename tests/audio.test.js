@@ -226,10 +226,10 @@ test('searchReciters matches Arabic names diacritic-insensitively (after catalog
 
 test('audioKey + formatBytes', () => {
   assert.equal(audioKey('mp3-1-1', 36), 'mp3-1-1:36');
-  assert.equal(formatBytes(500, 'en'), '500 B');
-  assert.equal(formatBytes(2048, 'en'), '2 KB');
-  assert.equal(formatBytes(5 * 1024 * 1024 + 300 * 1024, 'en'), '5.3 MB');
-  assert.equal(formatBytes(0, 'en'), '0 B');
+  assert.equal(formatBytes(500, 'en'), '500 B');
+  assert.equal(formatBytes(2048, 'en'), '2 KB');
+  assert.equal(formatBytes(5 * 1024 * 1024 + 300 * 1024, 'en'), '5.3 MB');
+  assert.equal(formatBytes(0, 'en'), '0 B');
 });
 
 test('player bar clock math sanity (reuse of countdown formatter)', () => {

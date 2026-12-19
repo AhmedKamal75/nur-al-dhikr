@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.312 - Every hadith card in both languages
+
+Date: 2026-12-19
+
+- Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language.
+  Arabic: أربعة أحاديث في الترمذي وابن ماجه كانت تظهر بالإنجليزية وحدها. وقد صارت تُقرأ بالعربية أيضًا، فلم تبقَ بطاقة حديث في التطبيق بلغة واحدة.
+
 ## v5.17.311 - Large text fits the screen
 
 Date: 2026-12-19

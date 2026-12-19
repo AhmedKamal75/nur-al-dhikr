@@ -68,7 +68,10 @@ test('a single hadith book downloads alone and only its tile turns offline', asy
   // this tap costs, and never the record count dressed up as a size. The old
   // rule ("never MB") existed because there was no real number to show.
   const label = (await button.textContent()) || '';
-  expect(label).toMatch(/Download for offline · \d+(\.\d)? MB/);
+  // (v5.17.312) the number and its unit are joined by U+00A0, so the label
+  // never breaks between "12.4" and "MB". The spec holds that join, not a
+  // plain space: \s would pass on the old bytes too.
+  expect(label).toMatch(/Download for offline · \d+(\.\d)?\u00a0MB/);
   expect(label).not.toMatch(/\d+ hadith/);
   const bookId = await button.getAttribute('data-book-id');
   const before = hadithFiles.length;
