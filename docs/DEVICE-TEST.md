@@ -11,8 +11,8 @@ viewport tiers run in the matrix leg. Three engine behaviours are recorded
 here because no headless spec can measure them, and the next person should
 start from the evidence rather than from an afternoon on the modal runtime:
 
-- **Firefox and WebKit leave native fullscreen on a tap inside the page** —
-  their own escape hatch. Proven three ways on 2026-12-20: the app never calls
+- **Firefox leaves native fullscreen on a tap inside the page** — its own escape
+  hatch. Proven three ways on 2026-12-20, all on Firefox: the app never calls
   `document.exitFullscreen`; wiping `#modal-root` by hand leaves fullscreen up;
   and a tap near the top of the page still exits fullscreen with the close
   button's `data-action` removed, so `closeModal` never runs. The tap that
@@ -23,6 +23,11 @@ start from the evidence rather than from an afternoon on the modal runtime:
   its contract needs sits inside the surface the browser is leaving. On Firefox
   the cost is one extra tap: the tap the escape hatch consumes is the one aimed
   at the sheet, so the sheet takes two taps to close while fullscreen is up.
+  This bullet read "Firefox and WebKit" until 2026-12-20. Only Firefox was ever
+  measured; WebKit was inferred from a red that both engines shared. That is not
+  a measurement — the same red on two engines can be two different causes. What
+  WebKit does at the fullscreen controls is its own open question, and the note
+  should not answer it until something has measured it.
 - **`env(safe-area-inset-*)` resolves to 0 on every headless runner**, in both
   engines, and the harness has no inset emulation. A WebKit spec for the insets
   would always pass, which is worse than a gap: check them here, on a phone.
