@@ -540,6 +540,7 @@ export const ar = {
   'units.h': '{n} س',
   'units.percent': '٪',
   'units.m': '{n} د',
+  'units.s': '{n} ث',
   'units.km': '{n} كم',
   'units.mi': '{n} ميل',
   'common.am': 'ص',

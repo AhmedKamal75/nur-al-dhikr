@@ -71,6 +71,11 @@ const NOT_A_PLURAL = new Set([
   'remains',
   'seconds',
   'minutes',
+  // (v5.17.318) A unit abbreviation, not a plural word: `units.s` is "{n} s"
+  // beside "units.h" and "units.m", and the guard's own rule is the `s` at the
+  // end, so the one abbreviation that ends in s has to be named. The token is
+  // exact, so no frame that writes an actual plural after {n} is exempted here.
+  's',
 ]);
 
 /** A plural word straight after {n}: "pages", "entries", "surahs". */

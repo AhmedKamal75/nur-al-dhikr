@@ -155,17 +155,18 @@ export function homeTick() {
   // it is assembled here, in the ticker, with unit letters typed into a
   // template — so no `t()` call site existed to find, and the sweep read the
   // DOM before the first tick and saw the "—" placeholder. It reads in the
-  // reader's numerals and the reader's units now. Over an hour it borrows the
-  // prayer card's own units (units.h/units.m); under an hour it is a stopwatch
-  // reading, which is digits and a colon in both languages — there is no
-  // seconds unit in either table, and inventing one here would put an Arabic
-  // letter in code rather than in the dictionary.
+  // reader's numerals and the reader's units now, from the same three keys the
+  // prayer card reads. The seconds key is an abbreviation on purpose: a noun
+  // would force number agreement on a value that changes every second, and the
+  // abbreviation is the ordinary third of the same set as the hour and minute
+  // keys rather than an invention. The full noun belongs to running prose; this
+  // key is not the one to reuse there.
   const lang = state.settings.language;
   const pad2 = (n) => digits(String(n).padStart(2, '0'), lang);
   el.textContent =
     h > 0
       ? `${t('units.h', lang, { n: digits(h, lang) })} ${t('units.m', lang, { n: digits(m, lang) })}`
-      : `${digits(m, lang)}:${pad2(s)}`;
+      : `${t('units.m', lang, { n: digits(m, lang) })} ${t('units.s', lang, { n: pad2(s) })}`;
 
   // Prayer rollover: the name/clock-time next to the countdown is now stale.
   // Nudge a cheap re-render the same way the Ramadan ticker does.
