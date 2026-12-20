@@ -54,6 +54,14 @@ import {
 const EXTRA_ROUTES = [
   { view: 'hadith', path: '#/hadith' },
   { view: 'prayer', path: '#/prayer' },
+  // (B170) the census paths are bare, so the index state of each of these was
+  // measured and the state a reader reaches in one tap was not. Ids are the
+  // corpus's own.
+  { view: 'quran-surah', path: '#/quran/36' },
+  { view: 'hadith-book', path: '#/hadith/bukhari' },
+  { view: 'mushaf-page', path: '#/mushaf?page=100' },
+  { view: 'tajweed-lesson', path: '#/tajweed-course/madd' },
+  { view: 'kids-surah', path: '#/kids/112' },
 ];
 
 const reciters = JSON.parse(readFileSync(path.join(process.cwd(), 'data/reciters.json'), 'utf8'));

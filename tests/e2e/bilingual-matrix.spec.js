@@ -87,6 +87,16 @@ const EXTRA_ROUTES = [
   { view: 'tajweed-course', path: '#/tajweed-course' },
   { view: 'search', path: '#/search?q=Allah' },
   { view: 'category', path: '#/category/morning' },
+  // (B170) The census paths are BARE, so each of these views was measured in
+  // its index state and never in the state a reader reaches in one tap: the
+  // surah reader with text, a book of hadith cards, a real mushaf page, a
+  // lesson, a kids surah. The ids are the corpus's own (data/hadith/index.json
+  // for the book, js/domain/tajweedCourse.js for the stage), not invented.
+  { view: 'quran', path: '#/quran/36' },
+  { view: 'hadith-book', path: '#/hadith/bukhari' },
+  { view: 'mushaf-page', path: '#/mushaf?page=100' },
+  { view: 'tajweed-lesson', path: '#/tajweed-course/madd' },
+  { view: 'kids-surah', path: '#/kids/112' },
 ];
 
 const ROUTES = [...census.routes, ...EXTRA_ROUTES];
