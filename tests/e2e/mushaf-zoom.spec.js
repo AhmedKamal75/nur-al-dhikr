@@ -49,7 +49,16 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ 
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  await page.keyboard.press('Escape');
+  // Close the sheet with its own control, not with Escape. Firefox and WebKit
+  // exit native fullscreen on Esc at the browser-chrome level, where page code
+  // cannot cancel it, so Escape here measured the browser rather than the app:
+  // on Firefox the sheet stayed open and the fullscreen wrapper was gone, which
+  // read as "manual zoom never engaged". A phone has no Escape key either, so
+  // the button is both the portable path and the one a reader takes.
+  await page
+    .locator('.modal-overlay [data-action="modal-close"]')
+    .first()
+    .click({ timeout: 15000 });
   await page.waitForTimeout(800);
   m = await fitOf();
   expect(m.manual).toBe(true);
