@@ -55,7 +55,14 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
 import { locatedPrayer, emptyStateWords, locatedStateProbe } from './_seed.js';
-import { probeLayout, formatDefects, verdict, ENFORCING, CHROME_SELECTORS } from './_geometry.js';
+import {
+  probeLayout,
+  formatDefects,
+  verdict,
+  ENFORCING,
+  CHROME_SELECTORS,
+  settleEntrance,
+} from './_geometry.js';
 
 /**
  * Record exactly which tree produced this report.
@@ -220,7 +227,18 @@ test.describe('bilingual layout integrity', () => {
         // state's own sentence, or a clock the located state computed.
         await page.goto('#/prayer');
         await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
-        const located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        // (v5.17.318) A non-empty #main is not a rendered view: the boot screen
+        // ("Nur al-Dhikr Loading…") is non-empty too, and on the gate's second
+        // run this proof sampled it and called a good seed failed — twice, on
+        // two legs, for two languages. Wait on the app's own settled marker,
+        // then poll the probe rather than deciding on one reading.
+        await settleEntrance(page).catch(() => {});
+        let located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        const seedDeadline = Date.now() + 15000;
+        while (Date.now() < seedDeadline && (located.emptyState || !located.hasClock)) {
+          await page.waitForTimeout(150);
+          located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        }
         expect(
           located.emptyState,
           `location seed failed at ${lang}: #/prayer still renders the "needs your location" ` +
@@ -236,6 +254,10 @@ test.describe('bilingual layout integrity', () => {
           await expect(page.locator('#main'), `${lang} ${route.path}`).not.toBeEmpty({
             timeout: 30000,
           });
+          // (v5.17.318) The same rule as the seed proof: measure a settled view,
+          // never the entrance frame or the boot screen, both of which are laid
+          // out and would report clean.
+          await settleEntrance(page).catch(() => {});
           await page.waitForTimeout(150); // let the patch layer settle before measuring
 
           const result = await probeLayout(page);
