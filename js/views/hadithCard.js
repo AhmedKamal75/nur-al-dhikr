@@ -117,9 +117,9 @@ export function hadithCardHTML(
       <summary class="disclosure__summary">${t('hadith.details', lang)}</summary>
       <dl class="disclosure__list">
         ${bookName ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.collection', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(bookName)}</dd></div>` : ''}
-        ${hasReference ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.reference', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(bookName ? `${bookName} · #${num}` : `#${num}`)}</dd></div>` : ''}
+        ${hasReference ? `<div class="disclosure__row hadith-reference-row"><dt class="disclosure__term">${t('hadith.reference', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(bookName ? `${bookName} · #${num}` : `#${num}`)}</dd></div>` : ''}
         ${section ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.chapter', lang)}</dt><dd class="disclosure__def" dir="auto"${sectionId ? ` data-section-id="${escapeHTML(sectionId)}"` : ''}>${escapeHTML(section)}</dd></div>` : ''}
-        ${narrator ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.narrator', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(narrator)}</dd></div>` : ''}
+        ${narrator ? `<div class="disclosure__row hadith-narrator-row"><dt class="disclosure__term">${t('hadith.narrator', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(narrator)}</dd></div>` : ''}
         ${typeof h.grade === 'string' && ['sahih', 'hasan', 'daif', 'mawdu'].includes(h.grade) ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.gradeLabel', lang)}</dt><dd class="disclosure__def">${t(`hadith.grade.${h.grade}`, lang)}</dd></div>` : ''}
         ${hasNote ? `<div class="disclosure__row"><dt class="disclosure__term">${t('hadith.note', lang)}</dt><dd class="disclosure__def" dir="auto">${escapeHTML(note)}</dd></div>` : ''}
       </dl>

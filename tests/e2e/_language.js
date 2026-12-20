@@ -167,13 +167,18 @@ export function reciterLiterals(reciters) {
 // its own reason rather than relying on this note.
 export const ALLOW_SELECTORS = [
   {
+    selector: '.hadith-narrator-row .disclosure__def',
+    reason:
+      'the narrator\u2019s name, which the dataset carries only in transliteration (\u2018Aisha, Said bin Jubair, Abu Hurayrah). The Arabic name is a corpus change, not a formatter, and it is with the owner; when the data lands this mask goes in the same release that adds the names. Masked at the row rather than the panel, so the hadith reference beside it stays a finding under its own rule.',
+  },
+  {
     selector: '.ayah-card__translation',
     reason:
       'the reader\u2019s chosen translation edition, rendered verse by verse. It is corpus content with no Arabic in the data: an English translation on an Arabic page is the edition the reader picked, not chrome that failed to translate. The selector is the element that holds the edition and nothing else, so the mask blinds the sweep to exactly the thing it should not read.',
   },
   {
     selector:
-      '.ayah-card__badge, .quran-reader__eyebrow, .quran-reader__meta, .hadith-card__number',
+      '.ayah-card__badge, .quran-reader__eyebrow, .quran-reader__meta, .hadith-card__number, .hadith-reference-row .disclosure__def',
     reason:
       'a reference number: the ayah number, the surah number, the verse window and the hadith number. The app\u2019s own policy is that the work\u2019s numbering stays Latin in the reader in both languages (js/views/quran.js:409 says so in the render that produces it), for the same reason the two citation selectors below do \u2014 it is a number the reader matches against a printed page or the mushaf, not a count the app formatted.',
   },

@@ -15,11 +15,23 @@
  * So Arabic overflow could not fail this build, which is exactly why the slop
  * the owner kept seeing kept landing: nothing was red, so nothing stopped it.
  *
- * This spec closes the axes that were missing, on top of the 33×2 sweep that
+ * This spec closes the axes that were missing, on top of the sweep that
  * already existed:
  *
- *   routes   × {en, ar} × {fontScale 1, 2}   (4 contexts, 132 probes)
+ *   routes   × {en, ar} × {fontScale 1, 2}   (4 contexts, 172 probes)
  *   regions  #main + #topbar + #bottomnav + #playerbar + #immersive-chrome
+ *
+ * (B170) 43 routes: the census's 35 plus the eight in EXTRA_ROUTES. Those
+ * numbers are derived, not remembered — the census grew to 35 while this
+ * header still said 33 and 132, and a count nobody re-derives is read as a
+ * measurement. The same pass fixed the width: the contexts below were built
+ * with `browser.newContext()` and no viewport, so this sweep — the one built
+ * to catch Arabic overflow at 200% — was measuring Playwright's default
+ * 1280×720, a desktop width, while the phone, landscape and tablet tiers live
+ * under EVIDENCE_MATRIX, which the gate does not enter. It now measures the
+ * phone tier's own device (Pixel 5), because that is the width where Arabic at
+ * 200% actually overflows and the only width the gate ever sees. The other
+ * three tiers stay the evidence job's business.
  *
  * The 200% axis is not decoration: Arabic glyphs are taller and wider than
  * Latin at the same nominal size, so a layout that survives EN at 200% is not
@@ -37,6 +49,7 @@
  * The measurement is identical either way; only the verdict differs.
  */
 import { test, expect } from './fixtures.js';
+import { devices } from '@playwright/test';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -156,7 +169,8 @@ test.describe('bilingual layout integrity', () => {
 
     for (const lang of LANGS) {
       for (const fontScale of SCALES) {
-        const context = await browser.newContext();
+        // (B170) the phone tier's device, not Playwright's 1280×720 default.
+        const context = await browser.newContext({ ...devices['Pixel 5'] });
         const page = await context.newPage();
         await seed(page, { lang, scale: fontScale });
 
