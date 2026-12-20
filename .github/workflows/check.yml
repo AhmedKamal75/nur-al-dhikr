@@ -640,6 +640,16 @@ jobs:
       # narrows. A probe file created outside this list cost one dispatch that
       # reported nothing at all. Add the file here, or put the test in one of
       # these files.
+      # (C94, 2026-12-20) `offline-essentials.spec.js` is NOT in this list, and
+      # the reason is measured rather than assumed. On WebKit the spec's
+      # `context.setOffline(true)` makes the app render its own "Couldn't load
+      # this" state, while the same read with this origin's server closed and
+      # its connections dropped (a self-fetch confirming ECONNREFUSED) renders
+      # 19 word-tap nodes with no error, the same result chromium and firefox
+      # give in both arms. WebKit serves the cached corpus perfectly; the
+      # emulation is what it does not honour. So the spec on WebKit was
+      # measuring Playwright, not the app. It still runs on chromium in the
+      # browser smoke leg, where setOffline works.
       - run: >-
           CROSS_ENGINE=1 npx playwright test tests/e2e/smoke.spec.js
           tests/e2e/player-chrome.spec.js tests/e2e/volume-regression.spec.js
@@ -647,7 +657,7 @@ jobs:
           tests/e2e/cross-tab-stale.spec.js tests/e2e/future-payload-guard.spec.js
           tests/e2e/my-notes.spec.js tests/e2e/storage-refusal.spec.js
           tests/e2e/mushaf-zoom.spec.js tests/e2e/mushaf-sheet.spec.js
-          tests/e2e/language-switch-everywhere.spec.js tests/e2e/offline-essentials.spec.js
+          tests/e2e/language-switch-everywhere.spec.js
           tests/e2e/install-path.spec.js
           ${ENGINE_GREP:+--grep "$ENGINE_GREP"}
           ${ENGINE_REPEAT:+--repeat-each "$ENGINE_REPEAT"}

@@ -28,6 +28,17 @@ start from the evidence rather than from an afternoon on the modal runtime:
   a measurement — the same red on two engines can be two different causes. What
   WebKit does at the fullscreen controls is its own open question, and the note
   should not answer it until something has measured it.
+- **`context.setOffline(true)` is not "the network is gone" on WebKit** — measured
+  2026-12-20 with a server the probe owned on an ephemeral port. WebKit, corpus
+  warm: with `setOffline` the Qur'an route renders the app's own "Couldn't load
+  this. Check your connection" state, 0 word-tap nodes. Same page, same corpus,
+  with that server closed, its connections dropped and a self-fetch confirming
+  ECONNREFUSED: 19 word-tap nodes, no error, exactly what chromium and firefox
+  give in both arms. So WebKit serves the cached corpus and does not honour the
+  emulation. Any offline claim measured on WebKit through `setOffline` is a
+  claim about Playwright. (Firefox leaked 4 requests to the server during the
+  emulated arm and still rendered from cache, so the count is worth taking on
+  every engine, not only the one that fails.)
 - **`env(safe-area-inset-*)` resolves to 0 on every headless runner**, in both
   engines, and the harness has no inset emulation. A WebKit spec for the insets
   would always pass, which is worse than a gap: check them here, on a phone.

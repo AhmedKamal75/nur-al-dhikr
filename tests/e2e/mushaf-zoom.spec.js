@@ -147,37 +147,59 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   expect(pageErrors).toEqual([]);
 });
 
-// (C94 probe, temporary - removed once it has answered.) The rewritten spec
-// cannot click the settings control on WebKit: the control resolves and then
-// never becomes visible. This samples the fullscreen state and the control over
-// three seconds so the answer is a timeline. Reports only.
-test('c94-probe: fullscreen controls', async ({ page, browserName }) => {
+// (C94 probe, temporary - removed once it has answered.) The controls fade
+// after three idle seconds and any pointer activity is supposed to bring them
+// back. The rewritten spec cannot click them on WebKit, so this asks the one
+// question that separates a spec problem from a product one: after the fade,
+// does a real mouse move, a synthetic pointermove, and a real tap each bring
+// the bar back? Reports only.
+test('c94-probe: fs reveal', async ({ page, browserName }) => {
   test.setTimeout(180_000);
+  const vis = () =>
+    page.evaluate(() => {
+      const c = document.querySelector('.mushaf-fs-controls');
+      const cs = c ? getComputedStyle(c) : null;
+      return {
+        idle: document.body.classList.contains('mushaf-fs-idle'),
+        fs: document.body.classList.contains('is-mushaf-fullscreen'),
+        native: !!document.fullscreenElement,
+        visibility: cs?.visibility ?? null,
+        opacity: cs?.opacity ?? null,
+      };
+    });
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
   await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
-  for (let i = 0; i < 7; i += 1) {
-    const state = await page.evaluate(() => {
-      const ctrls = document.querySelector('.mushaf-fs-controls');
-      const btn = document.querySelector(
-        '.mushaf-fs-controls [data-action="mushaf-open-settings"]'
-      );
-      const cs = ctrls ? getComputedStyle(ctrls) : null;
-      const rect = btn?.getBoundingClientRect();
-      return {
-        fs: document.body.classList.contains('is-mushaf-fullscreen'),
-        native: !!document.fullscreenElement,
-        ctrls: !!ctrls,
-        display: cs?.display ?? null,
-        opacity: cs?.opacity ?? null,
-        visibility: cs?.visibility ?? null,
-        btnW: rect ? Math.round(rect.width) : null,
-        btnH: rect ? Math.round(rect.height) : null,
-      };
-    });
-    console.log(
-      '[c94-probe] fs engine=' + browserName + ' t=' + i * 500 + 'ms ' + JSON.stringify(state)
-    );
-    await page.waitForTimeout(500);
-  }
+  await page
+    .waitForFunction(() => document.body.classList.contains('mushaf-fs-idle'), null, {
+      timeout: 12000,
+    })
+    .catch(() => {});
+  console.log('[c94-probe] reveal engine=' + browserName + ' faded ' + JSON.stringify(await vis()));
+  await page.mouse.move(195, 400);
+  await page.waitForTimeout(200);
+  console.log(
+    '[c94-probe] reveal engine=' + browserName + ' after-mouse-move ' + JSON.stringify(await vis())
+  );
+  await page.evaluate(() =>
+    document.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }))
+  );
+  await page.waitForTimeout(200);
+  console.log(
+    '[c94-probe] reveal engine=' + browserName + ' after-synthetic ' + JSON.stringify(await vis())
+  );
+  await page.waitForTimeout(4000);
+  console.log(
+    '[c94-probe] reveal engine=' + browserName + ' faded-again ' + JSON.stringify(await vis())
+  );
+  await page.mouse.click(195, 300);
+  await page.waitForTimeout(250);
+  console.log(
+    '[c94-probe] reveal engine=' + browserName + ' after-tap ' + JSON.stringify(await vis())
+  );
+  await page.mouse.move(200, 320);
+  await page.waitForTimeout(250);
+  console.log(
+    '[c94-probe] reveal engine=' + browserName + ' after-move-again ' + JSON.stringify(await vis())
+  );
 });
