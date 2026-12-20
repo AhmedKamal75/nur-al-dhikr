@@ -59,9 +59,21 @@ these says why it is pinned, in the code as well as here.
 2. **`js/views/calendar.js:88`** — the recurrence row on the same card, same
    `dir="ltr"` run and same reason.
 3. **`js/views/statistics.js:216`** — the review window's "since" date. The
-   streak and total cards beside it print Western `String()` numerals in both
-   languages (v5.12.1 UX audit S11), so this date matches its neighbours rather
-   than its language.
+   streak and total cards beside it still print Western numerals in both
+   languages: `reviewStatCard` renders `${Number(n) || 0}`, a raw JS number that
+   never went through the count formatter 5.17.313 introduced. So this date
+   matches its neighbours, and the pin's reason still holds as written.
+
+   Re-checked from the tree rather than from the S11 decision record, because
+   5.17.313 converted the app's own counts and the sweep came back clean. Both
+   are true at once, and this is why: the review block only renders when there
+   is review data, and the sweep walks a fresh profile, so it has never seen
+   those cards. The result is a real inconsistency that is invisible to the
+   gate: on a device with practice data, an Arabic reader sees «٢٠ ديسمبر ٢٠٢٦»
+   as the window's start and Latin streak numbers in the cards beside it.
+   Converting `reviewStatCard` is a counts change, not a date change, so it is
+   recorded here rather than folded into this batch.
+
 4. **`js/views/home.js:1564`** — the hadith review chip's due date, pinned for
    the same reason as the statistics date it sits beside (B82).
 
