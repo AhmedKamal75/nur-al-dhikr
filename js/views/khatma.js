@@ -3,7 +3,7 @@
  * panel, plan editor, history (extracted from views/mushafReader.js,
  * Blueprint E step 2). Pure string templates over domain/khatma.js status.
  */
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { MUSHAF_PAGE_COUNT } from '../core/config.js';
 import {
@@ -23,7 +23,7 @@ export function buildMushafTrack(state) {
   const status = planStatus({ pagesRead: state.mushafPagesRead, plan: state.khatmaPlan });
   const plan = state.khatmaPlan;
   const fmtDate = (iso) =>
-    new Date(`${iso}T00:00:00`).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+    new Date(`${iso}T00:00:00`).toLocaleDateString(dateLocale(lang, 'en-US'), {
       month: 'short',
       day: 'numeric',
       year: 'numeric',

@@ -6,7 +6,7 @@
  * reads that cache and renders whatever is currently available, showing a
  * loading state while a fetch is in flight.
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { escapeHTML, highlightMatch } from '../core/utils.js';
@@ -118,7 +118,7 @@ export function hifzToolbarHTML(state, number, lang) {
   const rec = state.hifzRecords?.[String(number)];
   const num = String(parseInt(number, 10) || 0);
   const dueLabel = rec?.due
-    ? keyToDate(rec.due)?.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+    ? keyToDate(rec.due)?.toLocaleDateString(dateLocale(lang, 'en-US'), {
         day: 'numeric',
         month: 'short',
         year: 'numeric',

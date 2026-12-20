@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 395
+- js modules: 285 — data files: 30 — tests: 396
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -716,7 +716,7 @@ job: transport primitive: every runtime fetch in the app goes through fetchWithT
 
 job: UI chrome translation dictionary (not content — content items are already localized). Usage: import { t } from './i18n.js'; t('nav.home', state.settings.language)
 
-- exports: `t` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
+- exports: `t` (function), `dateLocale` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2401,7 +2401,7 @@ job: Modal content builders for the calendar's day-detail view and the add/edit 
 - exports: `BOUNDED_RECURRENCE` (const), `buildDayDetail` (function), `buildNoteForm` (function)
 - emits: `calendar-delete-note`, `calendar-edit-note`, `calendar-new-note`, `modal-close`
 - handles: —
-- i18n: `calendar.addNote`, `calendar.everyNDays`, `calendar.noNotes`, `calendar.noteBody`, `calendar.noteTitle`, `calendar.recurDaily`, `calendar.recurIntervalSummary`, `calendar.recurOnce`, `calendar.recurrence`, `calendar.setReminder`, `calendar.untilDate`, `calendar.untilDateOptional`, `common.delete`, `editor.cancel`, `editor.edit`, `editor.save`, `reminder.time`
+- i18n: `calendar.addNote`, `calendar.ah`, `calendar.everyNDays`, `calendar.noNotes`, `calendar.noteBody`, `calendar.noteTitle`, `calendar.recurDaily`, `calendar.recurIntervalSummary`, `calendar.recurOnce`, `calendar.recurrence`, `calendar.setReminder`, `calendar.untilDate`, `calendar.untilDateOptional`, `common.delete`, `editor.cancel`, `editor.edit`, `editor.save`, `reminder.time`
 - routes: —
 
 ### `js/ui/card.js`
@@ -2945,7 +2945,7 @@ job: The Ramadan & Fasting companion: a live Suhoor–Iftar countdown driven by 
 - exports: `plannerPanel` (function), `khatmPanel` (function), `renderRamadan` (function)
 - emits: `navigate`, `prayer-manual-location`, `prayer-request-location`, `ramadan-enable-notifications`, `ramadan-planner-toggle`, `ramadan-toggle-fast`, `toggle-ramadan-alert`
 - handles: —
-- i18n: `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert`, `ramadan.itikaf` (+21 more)
+- i18n: `calendar.ah`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert` (+22 more)
 - routes: `#/zakat`, `VIEWS.CATEGORY`, `VIEWS.FOCUS`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.ZAKAT`
 
 ### `js/views/roots.js`
@@ -4128,6 +4128,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dailyVerseReminder`: `js/domain/reminderPresets.js`
 - `dataCacheClaimOwner`: `js/app/offlineJobs.js`
 - `dateKey`: `js/core/utils.js`
+- `dateLocale`: `js/core/i18n.js`
 - `datesWithNotesInRange`: `js/services/calendarNotes.js`
 - `dayComplete`: `js/domain/prayerLog.js`
 - `dayCount`: `js/core/i18n/plural.js`
@@ -6041,6 +6042,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dataset`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `date`: `js/domain/homeInvitations.js`, `js/domain/prayer.js`, `js/domain/prayerTimeline.js`, `js/domain/qada.js`, `js/domain/timezone.js`, `js/domain/wmm.js`, `js/services/calendarNotes.js`
 - `datekey`: `js/core/utils.js`
+- `datelocale`: `js/core/i18n.js`
 - `dates`: `js/domain/prayerExport.js`
 - `dateswithnotesinrange`: `js/services/calendarNotes.js`
 - `daycomplete`: `js/domain/prayerLog.js`
@@ -8751,6 +8753,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/custom-card-reorder.test.js` — OPEN-ISSUES #10 verification: custom library card-level reorder under the shared lens. moveItem pool + visibleCategoryItems reader + category.js buttons (pins: `../js/core/config.js`, `../js/core/schema.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
 - `tests/dailyAyah.test.js` — B-4: the restored verse-of-the-day theme bias. Keyword matching is substring on plain text (no network, no curated lists that could drift); hostile shapes degrade, never throw. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/dailyAyah.js`, `../js/views/home.js`, `../js/views/settings.js`)
 - `tests/dataHealth.test.js` — v3.26.0, the Settings data health check. "Backups people never test are hopes, not backups." The dry run's whole contract: the exact bytes an export would produce go through the SAME (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/services/dataHealth.js`, `../js/views/settings.js`)
+- `tests/dates-era-label.test.js` — (C84) the era suffix is a word, not a constant. Two places wrote "AH" into a template by hand: the Ramadan header and the calendar event dialog. An Arabic reader expects «هـ» after a Hijri year and a (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/day-entry-restore.test.js` — B165 A statistics day entry (statistics.dailyHistory['YYYY-MM-DD']) has three writers, not one: (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/core/utils.js`)
 - `tests/declination.test.js` — v3.26.0, the World Magnetic Model in the app. The gold standard: NOAA/NCEI publishes official WMM2025 test values (scripts/WMM2025COF/WMM2025_TestValues.txt). A qibla needle correction (pins: `../js/core/i18n.js`, `../js/domain/wmm.js`, `../js/views/qibla.js`)
 - `tests/desktop-blowout.test.js` — a grid track may not exceed its container. The desktop contract this pins is now intentionally simple: Home is one editorial column. Historical desktop.css grid rules caused the real browser (pins: —)

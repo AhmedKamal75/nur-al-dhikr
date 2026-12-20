@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.315",
+      "title": "Dates read in Arabic",
+      "date": "2026-12-20",
+      "en": "Dates in the Arabic interface now use Arabic digits. The Hijri year ends in هـ instead of AH, and the numbers on your review cards read in Arabic too.",
+      "ar": "صارت التواريخ في الواجهة العربية تُقرأ بالأرقام العربية، مثل «الأحد، ٢٠ ديسمبر ٢٠٢٦»، وأسماء الأيام والشهور كما هي. وصارت السنة الهجرية تنتهي بـ«هـ» بدل «AH»، في التقويم وفي رمضان. وصارت أرقام بطاقات مراجعتك في الإحصائيات عربية أيضًا: التتابعات والأرقام التي تحتها، بعد أن كان القارئ يرى تاريخًا بالأرقام العربية وأرقامًا لاتينية إلى جانبه على الشاشة نفسها."
+    },
+    {
       "version": "5.17.314",
       "title": "One card instead of six blank times",
       "date": "2026-12-20",
@@ -28,13 +35,6 @@
       "date": "2026-12-19",
       "en": "At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.",
       "ar": "عند أكبر حجم للخط صارت التسميات تنزل إلى سطر ثانٍ بدل أن تخرج عن حدّ الشاشة. وتحتفظ الأزرار والشرائح بنصّها عند ضعف الحجم، والتسمية التي كانت تُقصّ تأخذ الآن سطرها الثاني."
-    },
-    {
-      "version": "5.17.310",
-      "title": "Bukhari's hadiths in the right chapters",
-      "date": "2026-12-18",
-      "en": "Bukhari's hadiths now sit in the chapters they belong to. The 306 that were collected under Introduction by mistake have moved to their real chapters, and every hadith keeps its number so saved links still open the same text.",
-      "ar": "صارت أحاديث البخاري تُعرض في الأبواب التي تنتمي إليها. وقد انتقلت الأحاديث التي جُمعت تحت المقدمة خطأً، وعددها ٣٠٦، إلى أبوابها الحقيقية، ويحتفظ كل حديث برقمه فتبقى الروابط المحفوظة تفتح النص نفسه."
     }
   ]
 }

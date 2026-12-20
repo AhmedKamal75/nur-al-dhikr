@@ -9,7 +9,7 @@
  * re-render — the same trick the search box uses to survive re-renders.
  */
 
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
 import {
@@ -194,7 +194,7 @@ function savedPanel(state, lang) {
   if (!state.zakatHistory.length) return '';
   const cur = state.zakat.prefs.currency || '';
   const fmt = (ts) =>
-    new Date(ts).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-GB', {
+    new Date(ts).toLocaleDateString(dateLocale(lang, 'en-GB'), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

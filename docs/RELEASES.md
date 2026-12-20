@@ -17,6 +17,13 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.315 - Dates read in Arabic
+
+Date: 2026-12-20
+
+- Dates in the Arabic interface now use Arabic digits. The Hijri year ends in هـ instead of AH, and the numbers on your review cards read in Arabic too.
+  Arabic: صارت التواريخ في الواجهة العربية تُقرأ بالأرقام العربية، مثل «الأحد، ٢٠ ديسمبر ٢٠٢٦»، وأسماء الأيام والشهور كما هي. وصارت السنة الهجرية تنتهي بـ«هـ» بدل «AH»، في التقويم وفي رمضان. وصارت أرقام بطاقات مراجعتك في الإحصائيات عربية أيضًا: التتابعات والأرقام التي تحتها، بعد أن كان القارئ يرى تاريخًا بالأرقام العربية وأرقامًا لاتينية إلى جانبه على الشاشة نفسها.
+
 ## v5.17.314 - One card instead of six blank times
 
 Date: 2026-12-20

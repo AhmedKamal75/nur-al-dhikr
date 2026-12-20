@@ -1,7 +1,7 @@
 /**
  * views/statistics.js
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 import { dateKey, escapeHTML, categoryDisplayName } from '../core/utils.js';
@@ -170,7 +170,7 @@ export function memorizationPanel(state, lang) {
 function reviewStatCard(lang, labelKey, n) {
   return `
       <div class="stat-card">
-        <span class="stat-card__value">${Number(n) || 0}</span>
+        <span class="stat-card__value">${digits(Number(n) || 0, lang)}</span>
         <span class="stat-card__label">${t(labelKey, lang)}</span>
       </div>`;
 }
@@ -207,13 +207,14 @@ function reviewPanelHTML(state) {
     </section>`;
   }
   const since = review.sinceKey
-    ? // (v5.12.1 UX audit S11) pin Latin digits: the surrounding streak/cards
-      // numerals are Western String() on both UI languages.
-      keyToDate(review.sinceKey).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+    ? // (C84) The S11 pin here matched the streak cards beside it, and those
+      // cards were a miss rather than a decision: they rendered a raw number
+      // and never went through the count formatter 5.17.313 introduced. Now
+      // that they read in Arabic, this date reads with them.
+      keyToDate(review.sinceKey).toLocaleDateString(dateLocale(lang, 'en-US'), {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
-        numberingSystem: 'latn',
       })
     : null;
   const streakCards = `
@@ -356,10 +357,10 @@ export function renderStatistics(state) {
   const weekBars = week
     .map((d, i) => {
       const h = Math.max(4, Math.round((d.count / maxWeek) * 104));
-      const dayLabel = d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = d.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'narrow',
       });
-      const fullDay = d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const fullDay = d.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
       });
       const isBest = i === bestDayIdx && d.count > 0;
@@ -379,7 +380,7 @@ export function renderStatistics(state) {
     .map((c) => {
       if (!c) return `<span class="heatmap__cell heatmap__cell--empty"></span>`;
       const bucket = intensityBucket(c.count, maxMonth);
-      const dayLabel = c.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = c.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
         day: 'numeric',
       });
@@ -390,7 +391,7 @@ export function renderStatistics(state) {
     })
     .join('');
 
-  const monthLabel = focusDate.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const monthLabel = focusDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
     month: 'long',
     year: 'numeric',
   });
@@ -432,7 +433,7 @@ export function renderStatistics(state) {
         ? `
     <div class="stat-grid statistics-overview">
       <div class="stat-card">
-        <span class="stat-card__value">${stats.totalRecitations}</span>
+        <span class="stat-card__value">${digits(stats.totalRecitations, lang)}</span>
         <span class="stat-card__label">${t('stats.totalRecitations', lang)}</span>
       </div>
       <div class="stat-card">
@@ -440,11 +441,11 @@ export function renderStatistics(state) {
         <span class="stat-card__label">${t('stats.readingToday', lang)}</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card__value">${streak.currentStreak}</span>
+        <span class="stat-card__value">${digits(streak.currentStreak, lang)}</span>
         <span class="stat-card__label">${t('stats.currentStreak', lang)} (${t('stats.days', lang)})</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card__value">${activeDays(stats)}</span>
+        <span class="stat-card__value">${digits(activeDays(stats), lang)}</span>
         <span class="stat-card__label">${t('stats.activeDays', lang)}</span>
       </div>
     </div>
@@ -471,7 +472,7 @@ export function renderStatistics(state) {
       <div class="statistics-details__body">
         <div class="stat-grid statistics-overview statistics-overview--secondary">
           <div class="stat-card">
-            <span class="stat-card__value">${streak.longestStreak}</span>
+            <span class="stat-card__value">${digits(streak.longestStreak, lang)}</span>
             <span class="stat-card__label">${t('stats.longestStreak', lang)}</span>
           </div>
           <div class="stat-card">

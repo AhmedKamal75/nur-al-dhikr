@@ -36,6 +36,18 @@ export function t(key, lang = 'en', vars = null) {
   return str;
 }
 
+/**
+ * (C84) The locale for a formatted DATE.
+ *
+ * Arabic asks for Arabic-Indic digits explicitly. Bare 'ar' leaves the
+ * numbering system to the platform's ICU data, and that has been Latin on some
+ * builds: a date is not the place to discover which one the browser picked.
+ * The Latin side keeps whatever English locale the call site already used,
+ * because en-US and en-GB order the day and month differently and that is the
+ * caller's business, not this helper's.
+ */
+export const dateLocale = (lang, latin = 'en-US') => (lang === 'ar' ? 'ar-u-nu-arab' : latin);
+
 export function availableLanguages() {
   return Object.keys(dict);
 }

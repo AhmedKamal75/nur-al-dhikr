@@ -13,7 +13,7 @@
  * template; countdown math is the tested nextPrayerCountdown() in
  * domain/prayerTimeline.js, slide picks in domain/ambient.js.
  */
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { escapeHTML } from '../core/utils.js';
@@ -141,7 +141,7 @@ function renderCountdownLine(lang, p, now, cd, compact) {
   return `
     <p class="ambient__clock${compact ? ' ambient__clock--compact' : ''}" dir="ltr" role="timer" data-ambient-countdown aria-label="${escapeHTML(`${t('prayer.' + cd.name, lang)} ${t('prayer.in', lang)} ${cd.h} ${t('units.h', lang, { n: digits(cd.h, lang) })} ${cd.m} ${t('units.m', lang, { n: digits(cd.m, lang) })}`)}">${clock}</p>
     <p class="ambient__place">${icon('location', { size: 14 })} ${escapeHTML(placeName)}</p>
-    <p class="ambient__date">${escapeHTML(now.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>`;
+    <p class="ambient__date">${escapeHTML(now.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>`;
 }
 
 /**

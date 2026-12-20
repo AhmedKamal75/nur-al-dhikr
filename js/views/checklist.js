@@ -6,7 +6,7 @@
  * praying on time, and it never feeds — or is fed by — the app's existing
  * recitation-based streak in Statistics (see js/checklist.js for why).
  */
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { CHECKLIST_ITEMS, VIEWS } from '../core/config.js';
@@ -17,7 +17,7 @@ import { viewMenuButton } from '../ui/viewSheet.js';
 
 function dayLabel(dateKeyStr, lang) {
   const d = new Date(dateKeyStr + 'T00:00:00');
-  return d.toLocaleDateString(lang === 'ar' ? 'ar' : 'en', { weekday: 'narrow' });
+  return d.toLocaleDateString(dateLocale(lang, 'en'), { weekday: 'narrow' });
 }
 
 export function renderChecklist(state) {

@@ -9,7 +9,7 @@
  * forbids. The Hijri conversion now happens in the caller (app layer, which
  * may import domain) and arrives as `hijri`.
  */
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
 import { digits } from '../core/i18n/plural.js';
@@ -95,14 +95,14 @@ function localNotesForDate(notes, dateKeyStr) {
 
 function formatDateLabel(dateKeyStr, lang, hijri = null) {
   const d = new Date(dateKeyStr + 'T00:00:00');
-  const g = d.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const g = d.toLocaleDateString(dateLocale(lang, 'en-US'), {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   });
   const hLabel = hijri
-    ? `${hijri.day} ${hijri.monthName[lang] || hijri.monthName.en} ${hijri.year} AH`
+    ? `${hijri.day} ${hijri.monthName[lang] || hijri.monthName.en} ${hijri.year} ${t('calendar.ah', lang)}`
     : '';
   return { g, hLabel };
 }
