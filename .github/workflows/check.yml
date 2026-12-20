@@ -608,10 +608,25 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=ci_sink
           pactl set-default-sink ci_sink
+      # (C94) The engine leg's first real subset: the surfaces where an engine
+      # is a set of behaviours rather than a size. Storage (the whole persisted
+      # app is one localStorage key), dvh, the language switch that has to
+      # survive the shells that hide it, and the offline/install promise. Nine
+      # specs, 39 tests, about 7 minutes added by the plan's own arithmetic
+      # against a 55-minute budget. The tag rule that governs viewports does NOT
+      # apply here: an engine is behaviours, so @state specs are the point rather
+      # than the exclusion. Safe-area insets get no spec at all — env() is 0 on
+      # every headless runner, so a WebKit spec for them would always pass, and a
+      # spec that always passes is worse than a gap.
       - run: >-
           CROSS_ENGINE=1 npx playwright test tests/e2e/smoke.spec.js
           tests/e2e/player-chrome.spec.js tests/e2e/volume-regression.spec.js
           tests/e2e/a11y-axe.spec.js tests/e2e/routes-extended.spec.js
+          tests/e2e/cross-tab-stale.spec.js tests/e2e/future-payload-guard.spec.js
+          tests/e2e/my-notes.spec.js tests/e2e/storage-refusal.spec.js
+          tests/e2e/mushaf-zoom.spec.js tests/e2e/mushaf-sheet.spec.js
+          tests/e2e/language-switch-everywhere.spec.js tests/e2e/offline-essentials.spec.js
+          tests/e2e/install-path.spec.js
         env:
           CI: true
           # (B169 branch, 2026-12-20) The config's retries are CI ? 2 : 0, and
