@@ -15,6 +15,18 @@ on:
         description: 'shell-version-guard: compare to this ref (default: the pushed commit)'
         type: string
         required: false
+      # (C94) Reproducing one engine failure on demand. The gate has had
+      # `e2e_grep`/`e2e_repeat` since v5.17.311 and the engine leg never got
+      # them, so every WebKit or Firefox hypothesis cost a fifty-minute run.
+      # Both are inert when absent: a normal PR runs exactly what it runs today.
+      engine_grep:
+        description: 'cross-engine only: run just the specs matching this grep (blank = the whole subset)'
+        type: string
+        required: false
+      engine_repeat:
+        description: 'cross-engine only: repeat each selected spec this many times (blank = 1)'
+        type: string
+        required: false
       # (v5.17.311) A targeted reproduction dispatch. This failure has only ever
       # reproduced on the CI runner - local repeats of the drawer spec come back
       # green - so the way to see it again is to run that spec there, not to
@@ -618,6 +630,9 @@ jobs:
       # than the exclusion. Safe-area insets get no spec at all — env() is 0 on
       # every headless runner, so a WebKit spec for them would always pass, and a
       # spec that always passes is worse than a gap.
+      # `engine_grep` narrows the run to the specs a failure names, and
+      # `engine_repeat` repeats them — the two inputs that turn a fifty-minute
+      # gate into a reproduction. Both empty on every pull request.
       - run: >-
           CROSS_ENGINE=1 npx playwright test tests/e2e/smoke.spec.js
           tests/e2e/player-chrome.spec.js tests/e2e/volume-regression.spec.js
@@ -627,6 +642,8 @@ jobs:
           tests/e2e/mushaf-zoom.spec.js tests/e2e/mushaf-sheet.spec.js
           tests/e2e/language-switch-everywhere.spec.js tests/e2e/offline-essentials.spec.js
           tests/e2e/install-path.spec.js
+          ${{ inputs.engine_grep && format('--grep {0}', inputs.engine_grep) || '' }}
+          ${{ inputs.engine_repeat && format('--repeat-each {0}', inputs.engine_repeat) || '' }}
         env:
           CI: true
           # (B169 branch, 2026-12-20) The config's retries are CI ? 2 : 0, and

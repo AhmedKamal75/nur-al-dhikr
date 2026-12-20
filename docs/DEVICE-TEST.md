@@ -20,7 +20,9 @@ start from the evidence rather than from an afternoon on the modal runtime:
   needs one more tap. The reader's way back — the fullscreen toggle, present
   and hit-testable after the exit — is asserted in
   `tests/e2e/mushaf-zoom.spec.js`, which skips on Firefox because every control
-  its contract needs sits inside the surface the browser is leaving.
+  its contract needs sits inside the surface the browser is leaving. On Firefox
+  the cost is one extra tap: the tap the escape hatch consumes is the one aimed
+  at the sheet, so the sheet takes two taps to close while fullscreen is up.
 - **`env(safe-area-inset-*)` resolves to 0 on every headless runner**, in both
   engines, and the harness has no inset emulation. A WebKit spec for the insets
   would always pass, which is worse than a gap: check them here, on a phone.

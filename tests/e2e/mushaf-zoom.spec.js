@@ -18,6 +18,11 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   // needs lives inside the fullscreen surface, so on Firefox the spec would be
   // measuring the browser. The way back is asserted below and is exercised on
   // chromium and webkit; the device note records the behaviour.
+  // The skip covers the zoom half only. The way back into fullscreen — the
+  // sheet's close still working, the toggle present, hit-testable and able to
+  // re-enter — is asserted below, and it runs wherever the engine lets the
+  // surface survive; on Firefox the whole spec is skipped because that half
+  // cannot be reached without the browser leaving first.
   test.skip(browserName === 'firefox', 'Firefox exits fullscreen on a tap inside the page');
   test.setTimeout(120000);
   const pageErrors = [];
