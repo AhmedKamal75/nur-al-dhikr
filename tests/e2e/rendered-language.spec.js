@@ -131,7 +131,21 @@ test.describe('rendered language', () => {
     for (const route of ROUTES) {
       await page.goto(route.path);
       await expect(page.locator('#main'), route.path).not.toBeEmpty({ timeout: 30000 });
-      await page.waitForTimeout(200); // let the patch layer settle
+      // (C94) `#main` being non-empty is not "the render finished": the label
+      // loop that localizes the hidden file inputs (renderer.js:1295) runs
+      // later in the same render, after the view HTML is in place. A fixed
+      // 200ms of hope was enough locally and not enough on a loaded runner —
+      // the phone tier read three English aria-labels on #/home on 2026-12-20
+      // while the same tree passed the desktop tier. The app already marks when
+      // a view has settled; wait for that instead of for a duration.
+      await page
+        .waitForFunction(
+          () => !document.querySelector('#main')?.hasAttribute('data-view-enter'),
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {});
+      await page.waitForTimeout(120); // let the patch layer settle
 
       const result = await page.evaluate(languageProbe, {
         allow: ALLOW.map(({ name, pattern }) => ({
