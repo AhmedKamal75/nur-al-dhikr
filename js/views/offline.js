@@ -3,7 +3,7 @@
  * of every on-demand text corpus, per-group status, a storage meter, and
  * a pointer to reciter-audio downloads (which stay per-reciter in Audio).
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
@@ -15,7 +15,7 @@ import { formatBytes } from '../services/audioStore.js';
 
 function fmtDate(at, lang) {
   try {
-    return new Date(at).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+    return new Date(at).toLocaleDateString(dateLocale(lang, 'en-US'), {
       month: 'short',
       day: 'numeric',
       year: 'numeric',

@@ -716,7 +716,7 @@ job: transport primitive: every runtime fetch in the app goes through fetchWithT
 
 job: UI chrome translation dictionary (not content — content items are already localized). Usage: import { t } from './i18n.js'; t('nav.home', state.settings.language)
 
-- exports: `t` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
+- exports: `t` (function), `dateLocale` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2401,7 +2401,7 @@ job: Modal content builders for the calendar's day-detail view and the add/edit 
 - exports: `BOUNDED_RECURRENCE` (const), `buildDayDetail` (function), `buildNoteForm` (function)
 - emits: `calendar-delete-note`, `calendar-edit-note`, `calendar-new-note`, `modal-close`
 - handles: —
-- i18n: `calendar.addNote`, `calendar.everyNDays`, `calendar.noNotes`, `calendar.noteBody`, `calendar.noteTitle`, `calendar.recurDaily`, `calendar.recurIntervalSummary`, `calendar.recurOnce`, `calendar.recurrence`, `calendar.setReminder`, `calendar.untilDate`, `calendar.untilDateOptional`, `common.delete`, `editor.cancel`, `editor.edit`, `editor.save`, `reminder.time`
+- i18n: `calendar.addNote`, `calendar.ah`, `calendar.everyNDays`, `calendar.noNotes`, `calendar.noteBody`, `calendar.noteTitle`, `calendar.recurDaily`, `calendar.recurIntervalSummary`, `calendar.recurOnce`, `calendar.recurrence`, `calendar.setReminder`, `calendar.untilDate`, `calendar.untilDateOptional`, `common.delete`, `editor.cancel`, `editor.edit`, `editor.save`, `reminder.time`
 - routes: —
 
 ### `js/ui/card.js`
@@ -2945,7 +2945,7 @@ job: The Ramadan & Fasting companion: a live Suhoor–Iftar countdown driven by 
 - exports: `plannerPanel` (function), `khatmPanel` (function), `renderRamadan` (function)
 - emits: `navigate`, `prayer-manual-location`, `prayer-request-location`, `ramadan-enable-notifications`, `ramadan-planner-toggle`, `ramadan-toggle-fast`, `toggle-ramadan-alert`
 - handles: —
-- i18n: `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert`, `ramadan.itikaf` (+21 more)
+- i18n: `calendar.ah`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert` (+22 more)
 - routes: `#/zakat`, `VIEWS.CATEGORY`, `VIEWS.FOCUS`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.ZAKAT`
 
 ### `js/views/roots.js`
@@ -4128,6 +4128,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dailyVerseReminder`: `js/domain/reminderPresets.js`
 - `dataCacheClaimOwner`: `js/app/offlineJobs.js`
 - `dateKey`: `js/core/utils.js`
+- `dateLocale`: `js/core/i18n.js`
 - `datesWithNotesInRange`: `js/services/calendarNotes.js`
 - `dayComplete`: `js/domain/prayerLog.js`
 - `dayCount`: `js/core/i18n/plural.js`
@@ -6041,6 +6042,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dataset`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `date`: `js/domain/homeInvitations.js`, `js/domain/prayer.js`, `js/domain/prayerTimeline.js`, `js/domain/qada.js`, `js/domain/timezone.js`, `js/domain/wmm.js`, `js/services/calendarNotes.js`
 - `datekey`: `js/core/utils.js`
+- `datelocale`: `js/core/i18n.js`
 - `dates`: `js/domain/prayerExport.js`
 - `dateswithnotesinrange`: `js/services/calendarNotes.js`
 - `daycomplete`: `js/domain/prayerLog.js`

@@ -1,7 +1,7 @@
 /**
  * views/statistics.js
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 import { dateKey, escapeHTML, categoryDisplayName } from '../core/utils.js';
@@ -209,7 +209,7 @@ function reviewPanelHTML(state) {
   const since = review.sinceKey
     ? // (v5.12.1 UX audit S11) pin Latin digits: the surrounding streak/cards
       // numerals are Western String() on both UI languages.
-      keyToDate(review.sinceKey).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      keyToDate(review.sinceKey).toLocaleDateString(dateLocale(lang, 'en-US'), {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -356,10 +356,10 @@ export function renderStatistics(state) {
   const weekBars = week
     .map((d, i) => {
       const h = Math.max(4, Math.round((d.count / maxWeek) * 104));
-      const dayLabel = d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = d.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'narrow',
       });
-      const fullDay = d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const fullDay = d.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
       });
       const isBest = i === bestDayIdx && d.count > 0;
@@ -379,7 +379,7 @@ export function renderStatistics(state) {
     .map((c) => {
       if (!c) return `<span class="heatmap__cell heatmap__cell--empty"></span>`;
       const bucket = intensityBucket(c.count, maxMonth);
-      const dayLabel = c.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = c.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
         day: 'numeric',
       });
@@ -390,7 +390,7 @@ export function renderStatistics(state) {
     })
     .join('');
 
-  const monthLabel = focusDate.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const monthLabel = focusDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
     month: 'long',
     year: 'numeric',
   });

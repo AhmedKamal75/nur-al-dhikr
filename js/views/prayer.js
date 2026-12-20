@@ -7,7 +7,7 @@
  * (views/viewSheets.js + handlers/viewMenus.js), each opening one of the
  * panel builders exported here. Same data, same handlers, one clean page.
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
@@ -253,8 +253,8 @@ export function renderPrayer(state) {
   const weekCells = week
     .map(
       (d) => `
-    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long' })}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
-      <span class="plog-week__label" aria-hidden="true">${d.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'narrow' })}</span>
+    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long' })}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
+      <span class="plog-week__label" aria-hidden="true">${d.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'narrow' })}</span>
       <span class="plog-week__dots" aria-hidden="true">
         ${PRAYER_KEYS.map((k) => `<span class="plog-dot ${d.states[k] ? `plog-dot--${d.states[k]}` : ''}"></span>`).join('')}
       </span>
@@ -272,7 +272,7 @@ export function renderPrayer(state) {
   const plogFocusDate = new Date(plogY, plogM - 1, 1);
   const plogCells = prayerMonthCells(state.dailyChecklist, plogFocusDate);
   const plogFocusCount = prayerMonthCount(state.dailyChecklist, plogFocusDate);
-  const plogMonthLabel = plogFocusDate.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const plogMonthLabel = plogFocusDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
     month: 'long',
     year: 'numeric',
   });
@@ -286,7 +286,7 @@ export function renderPrayer(state) {
   const plogGridCells = plogCells
     .map((c) => {
       if (!c) return `<span class="heatmap__cell heatmap__cell--empty"></span>`;
-      const dayLabel = c.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = c.date.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
         day: 'numeric',
       });
@@ -302,7 +302,7 @@ export function renderPrayer(state) {
   // the language it was picked in: the settings carry the preset id and the
   // name resolves live. Free-text / GPS locations keep their stored name.
   const placeName = escapeHTML(prayerPlaceName(p, lang));
-  const dateLabel = now.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const dateLabel = now.toLocaleDateString(dateLocale(lang, 'en-US'), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -664,7 +664,7 @@ export function buildMonthModal(state, year, month) {
   if (!table) return '';
   const context = monthTimetableContext(p, table.year, table.month, lang);
   const monthName = new Date(year, month - 1, 1).toLocaleDateString(
-    lang === 'ar' ? 'ar' : 'en-US',
+    dateLocale(lang, 'en-US'),
     {
       month: 'long',
       year: 'numeric',

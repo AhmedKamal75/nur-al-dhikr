@@ -11,7 +11,7 @@
  * directly each tick, the same way the Qibla compass patches its dial.
  */
 
-import { t } from '../core/i18n.js';
+import { t, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { emptyStateHTML } from '../ui/emptyState.js';
 import { pickLocale } from '../core/utils.js';
@@ -322,7 +322,9 @@ export function renderRamadan(state) {
   const hasLocation = p.latitude != null && p.longitude != null;
 
   const { inRamadan, hijri } = ramadanInfo(new Date());
-  const hijriDateLabel = `${hijri.day} ${pickLocale(hijri.monthName, lang)} ${hijri.year} AH`;
+  // (C84) the era is a word, not a constant: «هـ» in Arabic, "AH" in English,
+  // from the same key the calendar and the home hero already use.
+  const hijriDateLabel = `${hijri.day} ${pickLocale(hijri.monthName, lang)} ${hijri.year} ${t('calendar.ah', lang)}`;
 
   let main;
 
@@ -384,7 +386,7 @@ export function renderRamadan(state) {
     const lastKept = keptFastCount(state.ramadanLog, hijri.year - (hijri.month >= 10 ? 0 : 1));
 
     const fmtDate = (d) =>
-      d.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-GB', {
+      d.toLocaleDateString(dateLocale(lang, 'en-GB'), {
         day: 'numeric',
         month: 'long',
         year: 'numeric',

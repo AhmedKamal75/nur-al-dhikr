@@ -7,7 +7,7 @@
 import { rt } from '../../app/rt.js';
 import { render } from '../renderer.js';
 import { armPrayerTriggers } from '../triggers.js';
-import { t } from '../../core/i18n.js';
+import { t, dateLocale } from '../../core/i18n.js';
 
 import { actions, store } from '../../core/state.js';
 import { dateKey, scrollBehavior, vibrate } from '../../core/utils.js';
@@ -380,7 +380,7 @@ export const clickHandlers = {
     }
     ctx.fillStyle = appBg;
     ctx.fillRect(0, 0, W, H);
-    const monthLabel = focusDate.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+    const monthLabel = focusDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
       month: 'long',
       year: 'numeric',
     });

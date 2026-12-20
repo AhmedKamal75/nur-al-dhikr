@@ -9,7 +9,7 @@
  * date windows). Cells with a custom note get a small indicator dot and
  * are tappable to view/add notes for that day.
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, dateKey } from '../core/utils.js';
 import { toHijri, islamicEventsForYear, EVENT_LABELS, isWhiteDay } from '../domain/calendar.js';
@@ -71,7 +71,10 @@ function fastingPanelHTML(state, lang, today) {
             .join('');
           return `
         <div class="event-row">
-          <span class="event-row__date" dir="ltr">${u.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric', numberingSystem: 'latn' })}</span>
+          {/* (C84) pinned Latin: this date sits inside a dir="ltr" run with the
+              event's clock time, and Arabic-Indic digits inside that run would
+              put the digits one way and their separators the other. */}
+          <span class="event-row__date" dir="ltr">${u.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'short', month: 'short', day: 'numeric', numberingSystem: 'latn' })}</span>
           <span class="event-row__label">${escapeHTML(u.hijri.day + ' ' + (u.hijri.monthName[lang] || u.hijri.monthName.en))} ${cats}</span>
         </div>`;
         })
@@ -85,7 +88,7 @@ function fastingPanelHTML(state, lang, today) {
           .map(
             (r) => `
         <button type="button" class="chip" data-action="ramadan-toggle-fast" data-log-key="${r.logKey}" data-day="${r.day}" title="${t('fasting.undoHint', lang)}" aria-label="${t('fasting.undoHint', lang)}">
-          ${r.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { month: 'short', day: 'numeric', numberingSystem: 'latn' })}
+          ${r.date.toLocaleDateString(dateLocale(lang, 'en-US'), { month: 'short', day: 'numeric', numberingSystem: 'latn' })}
         </button>`
           )
           .join('')}
@@ -224,7 +227,7 @@ export function renderCalendar(state) {
       // the raw ISO key ("2026-02-14", Latin digits, en format) even in the
       // Arabic UI, and the note dot was invisible to screen readers.
       const g = new Date(c.key + 'T12:00:00');
-      const dayLabel = g.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const dayLabel = g.toLocaleDateString(dateLocale(lang, 'en-US'), {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -240,7 +243,7 @@ export function renderCalendar(state) {
     })
     .join('');
 
-  const monthLabel = firstOfMonth.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+  const monthLabel = firstOfMonth.toLocaleDateString(dateLocale(lang, 'en-US'), {
     month: 'long',
     year: 'numeric',
   });
@@ -268,7 +271,7 @@ export function renderCalendar(state) {
     <div class="hijri-today">
       <span class="hijri-today__day">${hToday.day}</span>
       <span class="hijri-today__month">${escapeHTML(hToday.monthName[lang] || hToday.monthName.en)} ${hToday.year} ${t('calendar.ah', lang)}</span>
-      <span class="hijri-today__gregorian">${today.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      <span class="hijri-today__gregorian">${today.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
     </div>
 
     <section class="panel">
@@ -303,7 +306,7 @@ export function renderCalendar(state) {
           .map(
             (e) => `
         <div class="event-row">
-          <span class="event-row__date">${e.date.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', { month: 'short', day: 'numeric' })}</span>
+          <span class="event-row__date">${e.date.toLocaleDateString(dateLocale(lang, 'en-US'), { month: 'short', day: 'numeric' })}</span>
           <span class="event-row__label">${escapeHTML(EVENT_LABELS[e.key][lang] || EVENT_LABELS[e.key].en)}</span>
         </div>`
           )

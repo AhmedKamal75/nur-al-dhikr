@@ -2,7 +2,7 @@
  * views/home.js
  */
 import { collectionReadableCount } from '../services/focusQueue.js';
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { surahNameFrom } from '../domain/surahName.js';
@@ -1037,7 +1037,7 @@ export function homeInvitesHTML(state, today = new Date()) {
       if (!st.eventKey || !st.eventDate) return '';
       const hijriDate = `${st.hijri.day} ${pickLocale(st.hijri.monthName, lang)} ${st.hijri.year} ${t('home.hijriOn', lang)}`;
       const eventLabel = EVENT_LABELS[st.eventKey]?.[lang] || EVENT_LABELS[st.eventKey]?.en;
-      const gdate = st.eventDate.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      const gdate = st.eventDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
         month: 'short',
         day: 'numeric',
       });
@@ -1557,7 +1557,7 @@ export function hadithReviewCardHTML(state) {
   const fmtDue = (iso) => {
     const dt = keyToDate(iso);
     return dt
-      ? dt.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-US', {
+      ? dt.toLocaleDateString(dateLocale(lang, 'en-US'), {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -1641,7 +1641,7 @@ export function sadaqahHistoryHTML(state, query = '', limit = 20) {
   const log = Array.isArray(state.sadaqahLog) ? state.sadaqahLog : [];
   const fmtDay = (ts) => {
     try {
-      return new Date(ts).toLocaleDateString(lang === 'ar' ? 'ar' : 'en-GB', {
+      return new Date(ts).toLocaleDateString(dateLocale(lang, 'en-GB'), {
         day: 'numeric',
         month: 'short',
       });
