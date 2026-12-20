@@ -633,6 +633,13 @@ jobs:
       # `engine_grep` narrows the run to the specs a failure names, and
       # `engine_repeat` repeats them — the two inputs that turn a fifty-minute
       # gate into a reproduction. Both empty on every pull request.
+      # (C94, 2026-12-20) This list is the whole selection. `engine_grep`
+      # above only filters tests INSIDE the files named here, so a new spec
+      # that is not in this list does not run on any engine and `--grep` will
+      # not find it either: a filter that looks like it selects and only
+      # narrows. A probe file created outside this list cost one dispatch that
+      # reported nothing at all. Add the file here, or put the test in one of
+      # these files.
       - run: >-
           CROSS_ENGINE=1 npx playwright test tests/e2e/smoke.spec.js
           tests/e2e/player-chrome.spec.js tests/e2e/volume-regression.spec.js
