@@ -41,12 +41,26 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
         scrollable: text ? text.scrollHeight - text.clientHeight : null,
       };
     });
+  // The bar fades after three idle seconds and any pointer activity brings it
+  // back, measured on all three engines on 2026-12-20: faded with
+  // body.mushaf-fs-idle, visible again on a real mouse move, faded again after
+  // the next three seconds of quiet. So each attempt re-reveals from a fresh
+  // point (a move to where the pointer already is is not a move) and gives the
+  // click its own short budget. One move and a 15s click was enough on
+  // chromium by luck of timing and never enough on WebKit, where the reveal's
+  // opacity transition outlasted the click's stability wait and the fade
+  // landed first.
   const openSettings = async () => {
-    await page.mouse.move(195, 400);
-    await page
-      .locator('.mushaf-fs-controls [data-action="mushaf-open-settings"]')
-      .first()
-      .click({ timeout: 15000 });
+    const btn = page.locator('.mushaf-fs-controls [data-action="mushaf-open-settings"]').first();
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      await page.mouse.move(195 + attempt * 4, 400 + attempt);
+      try {
+        await btn.click({ timeout: 2500 });
+        break;
+      } catch (err) {
+        if (attempt === 5) throw err;
+      }
+    }
     await expect(page.locator('[data-bind="mushaf-font-scale"]').first()).toBeVisible({
       timeout: 15000,
     });
@@ -145,61 +159,4 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   m = await fitOf();
   expect(m.manual).toBe(false);
   expect(pageErrors).toEqual([]);
-});
-
-// (C94 probe, temporary - removed once it has answered.) The controls fade
-// after three idle seconds and any pointer activity is supposed to bring them
-// back. The rewritten spec cannot click them on WebKit, so this asks the one
-// question that separates a spec problem from a product one: after the fade,
-// does a real mouse move, a synthetic pointermove, and a real tap each bring
-// the bar back? Reports only.
-test('c94-probe: fs reveal', async ({ page, browserName }) => {
-  test.setTimeout(180_000);
-  const vis = () =>
-    page.evaluate(() => {
-      const c = document.querySelector('.mushaf-fs-controls');
-      const cs = c ? getComputedStyle(c) : null;
-      return {
-        idle: document.body.classList.contains('mushaf-fs-idle'),
-        fs: document.body.classList.contains('is-mushaf-fullscreen'),
-        native: !!document.fullscreenElement,
-        visibility: cs?.visibility ?? null,
-        opacity: cs?.opacity ?? null,
-      };
-    });
-  await page.goto('#/mushaf?page=1');
-  await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
-  await page
-    .waitForFunction(() => document.body.classList.contains('mushaf-fs-idle'), null, {
-      timeout: 12000,
-    })
-    .catch(() => {});
-  console.log('[c94-probe] reveal engine=' + browserName + ' faded ' + JSON.stringify(await vis()));
-  await page.mouse.move(195, 400);
-  await page.waitForTimeout(200);
-  console.log(
-    '[c94-probe] reveal engine=' + browserName + ' after-mouse-move ' + JSON.stringify(await vis())
-  );
-  await page.evaluate(() =>
-    document.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }))
-  );
-  await page.waitForTimeout(200);
-  console.log(
-    '[c94-probe] reveal engine=' + browserName + ' after-synthetic ' + JSON.stringify(await vis())
-  );
-  await page.waitForTimeout(4000);
-  console.log(
-    '[c94-probe] reveal engine=' + browserName + ' faded-again ' + JSON.stringify(await vis())
-  );
-  await page.mouse.click(195, 300);
-  await page.waitForTimeout(250);
-  console.log(
-    '[c94-probe] reveal engine=' + browserName + ' after-tap ' + JSON.stringify(await vis())
-  );
-  await page.mouse.move(200, 320);
-  await page.waitForTimeout(250);
-  console.log(
-    '[c94-probe] reveal engine=' + browserName + ' after-move-again ' + JSON.stringify(await vis())
-  );
 });
