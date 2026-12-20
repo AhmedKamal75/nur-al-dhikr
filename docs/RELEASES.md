@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.317 - Labels arrive with the page
+
+Date: 2026-12-20
+
+- Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say "Import Backup" for up to two seconds.
+
+Arabic: من يستخدم قارئ الشاشة على صفحة عربية كان يسمع «Import Backup» بالإنجليزية عند أزرار الاستيراد الثلاثة، ثم يسمع التسمية نفسها بالعربية بعد نحو ثانيتين. صارت التسميات تصل مع الصفحة نفسها وبلغتها، لأنها تُضبط في النداء نفسه الذي يضبط لغة الصفحة واتجاهها. والعربية كانت موجودة صحيحة طوال الوقت، لكنها كانت تصل متأخرة.
+
 ## v5.17.316 - The calendar reads in Arabic
 
 Date: 2026-12-20
