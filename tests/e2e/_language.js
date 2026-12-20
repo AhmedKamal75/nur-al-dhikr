@@ -99,6 +99,11 @@ export const ALLOW_LITERALS = [
       'static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in.',
   },
   {
+    text: 'بدل 2026-12-20',
+    reason:
+      "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears when this note leaves the What's new list, which the generator does at five releases.",
+  },
+  {
     text: 'يُطلق مرة صباح 28 رمضان من كل عام.',
     reason:
       'the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy.',
@@ -149,6 +154,12 @@ export function reciterLiterals(reciters) {
  * are not exemptions: the Latin is right here, and the reason is written
  * beside each one.
  */
+// (C84) Some entries here protect a state the sweep never renders: a row behind a
+// closed disclosure, a panel behind a toggle. Those entries are still correct and
+// still needed, because the alternative is a red the moment a fixture opens the
+// lid, but they are not exercised by the run. So "0 findings, 0 exempted" is not
+// evidence that the state behind them was checked, and each such entry says so in
+// its own reason rather than relying on this note.
 export const ALLOW_SELECTORS = [
   {
     selector: '.source-list li, .source-list',
@@ -168,7 +179,7 @@ export const ALLOW_SELECTORS = [
   {
     selector: '.drill__translation',
     reason:
-      'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic.',
+      'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic. NOTE: the sweep walks a fresh profile with translation off, so it does not render this state either; the entry protects the reader who turns it on without being exercised by the run.',
   },
 ];
 

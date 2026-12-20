@@ -1,3 +1,7 @@
+# v5.17.316 - The calendar reads in Arabic
+
+- The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.
+
 # v5.17.315 - Dates read in Arabic
 
 - Dates in the Arabic interface now use Arabic digits. The Hijri year ends in هـ instead of AH, and the numbers on your review cards read in Arabic too.

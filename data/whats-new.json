@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.316",
+      "title": "The calendar reads in Arabic",
+      "date": "2026-12-20",
+      "en": "The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.",
+      "ar": "صارت أرقام التقويم عربية كلها: رأس التاريخ الهجري، وسطر الشهر تحته، والتاريخ الهجري في نافذة اليوم، وصفي الشبكة، أيام الميلادي والأيام الهجرية تحتها. فبعد أن كان أعلى الشاشة يقرأ بالأرقام العربية وما تحته باللاتينية، صارت الشاشة تُقرأ بأرقام عربية من أعلاها إلى أسفلها. وصارت تواريخ الإصدارات في «حول التطبيق» تُكتب بالحروف: «٥ ديسمبر ٢٠٢٦» بدل 2026-12-20."
+    },
+    {
       "version": "5.17.315",
       "title": "Dates read in Arabic",
       "date": "2026-12-20",
@@ -28,13 +35,6 @@
       "date": "2026-12-19",
       "en": "Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language.",
       "ar": "أربعة أحاديث في الترمذي وابن ماجه كانت تظهر بالإنجليزية وحدها. وقد صارت تُقرأ بالعربية أيضًا، فلم تبقَ بطاقة حديث في التطبيق بلغة واحدة."
-    },
-    {
-      "version": "5.17.311",
-      "title": "Large text fits the screen",
-      "date": "2026-12-19",
-      "en": "At the largest text size, labels now wrap instead of running off the screen. Buttons and chips hold their text at double size, and a label that used to be cut short now gets its second line.",
-      "ar": "عند أكبر حجم للخط صارت التسميات تنزل إلى سطر ثانٍ بدل أن تخرج عن حدّ الشاشة. وتحتفظ الأزرار والشرائح بنصّها عند ضعف الحجم، والتسمية التي كانت تُقصّ تأخذ الآن سطرها الثاني."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "9d0e5b4e",
-    "measuredPathsDirtyCount": 5
+    "head": "4c1edb4b",
+    "measuredPathsDirtyCount": 0
   },
-  "generatedAt": "2026-12-20T03:11:13.272Z",
+  "generatedAt": "2026-12-20T03:34:28.466Z",
   "enforcing": true,
   "routes": 37,
   "cells": [
@@ -297,6 +297,10 @@
       {
         "text": "تذكير زكاة الفطر (28 رمضان)",
         "reason": "static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in."
+      },
+      {
+        "text": "بدل 2026-12-20",
+        "reason": "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears when this note leaves the What's new list, which the generator does at five releases."
       },
       {
         "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
@@ -1486,7 +1490,7 @@
       },
       {
         "selector": ".drill__translation",
-        "reason": "a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic."
+        "reason": "a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic. NOTE: the sweep walks a fresh profile with translation off, so it does not render this state either; the entry protects the reader who turns it on without being exercised by the run."
       }
     ],
     "exemptions": []
