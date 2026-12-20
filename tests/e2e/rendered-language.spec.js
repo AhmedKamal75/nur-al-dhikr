@@ -165,6 +165,18 @@ test.describe('rendered language', () => {
     for (const route of ROUTES) {
       await page.goto(route.path);
       await expect(page.locator('#main'), route.path).not.toBeEmpty({ timeout: 30000 });
+      // (B170) a non-empty #main is not a rendered route. A module that fails
+      // to load leaves the app's own failure screen, which is non-empty and has
+      // no text to flag: on 2026-12-20 a duplicate import in js/views/hadith.js
+      // made this sweep report 0 findings across 42 routes while the hadith
+      // page was showing an error. A sweep that goes green because the page
+      // never rendered is the failure mode this instrument exists to prevent.
+      await expect(
+        page.locator('#main'),
+        `${route.path} rendered the app's failure state, so this route measured nothing`
+      ).not.toContainText(/couldn['\u2019]?t load|check your connection|something went wrong/i, {
+        timeout: 5000,
+      });
       // (C94) `#main` being non-empty is not "the render finished": the label
       // loop that localizes the hidden file inputs (renderer.js:1295) runs
       // later in the same render, after the view HTML is in place. A fixed

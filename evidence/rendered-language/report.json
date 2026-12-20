@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "7caefbf3",
+    "head": "bfa9c54b",
     "measuredPathsDirtyCount": 1
   },
-  "generatedAt": "2026-12-20T18:37:49.653Z",
+  "generatedAt": "2026-12-20T19:30:54.143Z",
   "enforcing": false,
   "routes": 42,
   "cells": [
@@ -232,13 +232,13 @@
     {
       "route": "quran-surah",
       "path": "#/quran/36",
-      "findings": 62,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
-      "findings": 59,
+      "findings": 38,
       "exempted": 0
     },
     {
@@ -260,513 +260,9 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 121,
+  "totalFindings": 38,
   "totalExempted": 0,
   "findings": [
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "main#main > section.view.view--quran > header.quran-reader__header > p.quran-reader__eyebrow",
-      "text": "سورة 36",
-      "latin": "36"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "main#main > section.view.view--quran > header.quran-reader__header > p.quran-reader__meta",
-      "text": "الآيات 1–30 من 83 • مكية",
-      "latin": "1"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-1 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "1",
-      "latin": "1"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-1 > p.ayah-card__translation",
-      "text": "Ya, Seen",
-      "latin": "Seen"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-2 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "2",
-      "latin": "2"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-2 > p.ayah-card__translation",
-      "text": "By the wise Qur'an",
-      "latin": "the"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-3 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "3",
-      "latin": "3"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-3 > p.ayah-card__translation",
-      "text": "Indeed you, [O Muhammad], are from among the messengers",
-      "latin": "Indeed"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-4 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "4",
-      "latin": "4"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-4 > p.ayah-card__translation",
-      "text": "On a straight path",
-      "latin": "straight"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-5 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "5",
-      "latin": "5"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-5 > p.ayah-card__translation",
-      "text": "[This is] a revelation of the Exalted in Might, the Merciful",
-      "latin": "This"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-6 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "6",
-      "latin": "6"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-6 > p.ayah-card__translation",
-      "text": "That you may warn a people whose forefathers were not warned, so they are unaware",
-      "latin": "That"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-7 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "7",
-      "latin": "7"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-7 > p.ayah-card__translation",
-      "text": "Already the word has come into effect upon most of them, so they do not believe",
-      "latin": "Already"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-8 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "8",
-      "latin": "8"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-8 > p.ayah-card__translation",
-      "text": "Indeed, We have put shackles on their necks, and they are to their chins, so they are with heads [kept] aloft",
-      "latin": "Indeed"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-9 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "9",
-      "latin": "9"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-9 > p.ayah-card__translation",
-      "text": "And We have put before them a barrier and behind them a barrier and covered them, so they do not see",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-10 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "10",
-      "latin": "10"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-10 > p.ayah-card__translation",
-      "text": "And it is all the same for them whether you warn them or do not warn them - they will not believe",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-11 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "11",
-      "latin": "11"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-11 > p.ayah-card__translation",
-      "text": "You can only warn one who follows the message and fears the Most Merciful unseen. So give him good tidings of forgivenes",
-      "latin": "You"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-12 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "12",
-      "latin": "12"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-12 > p.ayah-card__translation",
-      "text": "Indeed, it is We who bring the dead to life and record what they have put forth and what they left behind, and all thing",
-      "latin": "Indeed"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-13 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "13",
-      "latin": "13"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-13 > p.ayah-card__translation",
-      "text": "And present to them an example: the people of the city, when the messengers came to it",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-14 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "14",
-      "latin": "14"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-14 > p.ayah-card__translation",
-      "text": "When We sent to them two but they denied them, so We strengthened them with a third, and they said, \"Indeed, we are mess",
-      "latin": "When"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-15 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "15",
-      "latin": "15"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-15 > p.ayah-card__translation",
-      "text": "They said, \"You are not but human beings like us, and the Most Merciful has not revealed a thing. You are only telling l",
-      "latin": "They"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-16 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "16",
-      "latin": "16"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-16 > p.ayah-card__translation",
-      "text": "They said, \"Our Lord knows that we are messengers to you",
-      "latin": "They"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-17 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "17",
-      "latin": "17"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-17 > p.ayah-card__translation",
-      "text": "And we are not responsible except for clear notification",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-18 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "18",
-      "latin": "18"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-18 > p.ayah-card__translation",
-      "text": "They said, \"Indeed, we consider you a bad omen. If you do not desist, we will surely stone you, and there will surely to",
-      "latin": "They"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-19 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "19",
-      "latin": "19"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-19 > p.ayah-card__translation",
-      "text": "They said, \"Your omen is with yourselves. Is it because you were reminded? Rather, you are a transgressing people",
-      "latin": "They"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-20 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "20",
-      "latin": "20"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-20 > p.ayah-card__translation",
-      "text": "And there came from the farthest end of the city a man, running. He said, \"O my people, follow the messengers",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-21 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "21",
-      "latin": "21"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-21 > p.ayah-card__translation",
-      "text": "Follow those who do not ask of you [any] payment, and they are [rightly] guided",
-      "latin": "Follow"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-22 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "22",
-      "latin": "22"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-22 > p.ayah-card__translation",
-      "text": "And why should I not worship He who created me and to whom you will be returned",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-23 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "23",
-      "latin": "23"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-23 > p.ayah-card__translation",
-      "text": "Should I take other than Him [false] deities [while], if the Most Merciful intends for me some adversity, their interces",
-      "latin": "Should"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-24 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "24",
-      "latin": "24"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-24 > p.ayah-card__translation",
-      "text": "Indeed, I would then be in manifest error",
-      "latin": "Indeed"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-25 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "25",
-      "latin": "25"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-25 > p.ayah-card__translation",
-      "text": "Indeed, I have believed in your Lord, so listen to me",
-      "latin": "Indeed"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-26 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "26",
-      "latin": "26"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-26 > p.ayah-card__translation",
-      "text": "It was said, \"Enter Paradise.\" He said, \"I wish my people could know",
-      "latin": "was"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-27 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "27",
-      "latin": "27"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-27 > p.ayah-card__translation",
-      "text": "Of how my Lord has forgiven me and placed me among the honored",
-      "latin": "how"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-28 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "28",
-      "latin": "28"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-28 > p.ayah-card__translation",
-      "text": "And We did not send down upon his people after him any soldiers from the heaven, nor would We have done so",
-      "latin": "And"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-29 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "29",
-      "latin": "29"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-29 > p.ayah-card__translation",
-      "text": "It was not but one shout, and immediately they were extinguished",
-      "latin": "was"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "div.ayah-list > div#ayah-30 > div.ayah-card__top > span.ayah-card__badge",
-      "text": "30",
-      "latin": "30"
-    },
-    {
-      "route": "quran-surah",
-      "path": "#/quran/36",
-      "kind": "text",
-      "where": "section.view.view--quran > div.ayah-list > div#ayah-30 > p.ayah-card__translation",
-      "text": "How regretful for the servants. There did not come to them any messenger except that they used to ridicule him",
-      "latin": "How"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-1 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#1",
-      "latin": "1"
-    },
     {
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
@@ -774,14 +270,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #1",
       "latin": "1"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-2 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#2",
-      "latin": "2"
     },
     {
       "route": "hadith-book",
@@ -803,14 +291,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-3 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#3",
-      "latin": "3"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #3",
       "latin": "3"
@@ -827,25 +307,9 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-4 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#4",
-      "latin": "4"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #4",
       "latin": "4"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-5 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#5",
-      "latin": "5"
     },
     {
       "route": "hadith-book",
@@ -867,14 +331,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-6 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#6",
-      "latin": "6"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #6",
       "latin": "6"
@@ -886,14 +342,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "Ibn 'Abbas",
       "latin": "Ibn"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-7 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#7",
-      "latin": "7"
     },
     {
       "route": "hadith-book",
@@ -915,14 +363,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-8 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#8",
-      "latin": "8"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #8",
       "latin": "8"
@@ -934,14 +374,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "Ibn 'Umar",
       "latin": "Ibn"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-9 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#9",
-      "latin": "9"
     },
     {
       "route": "hadith-book",
@@ -963,14 +395,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-10 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#10",
-      "latin": "10"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #10",
       "latin": "10"
@@ -982,14 +406,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "'Abdullah bin 'Amr",
       "latin": "Abdullah"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-11 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#11",
-      "latin": "11"
     },
     {
       "route": "hadith-book",
@@ -1011,14 +427,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-12 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#12",
-      "latin": "12"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #12",
       "latin": "12"
@@ -1030,14 +438,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "'Abdullah bin 'Amr",
       "latin": "Abdullah"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-13 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#13",
-      "latin": "13"
     },
     {
       "route": "hadith-book",
@@ -1059,14 +459,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-14 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#14",
-      "latin": "14"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #14",
       "latin": "14"
@@ -1078,14 +470,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "Abu Huraira",
       "latin": "Abu"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-15 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#15",
-      "latin": "15"
     },
     {
       "route": "hadith-book",
@@ -1107,14 +491,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-16 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#16",
-      "latin": "16"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #16",
       "latin": "16"
@@ -1126,14 +502,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "Anas",
       "latin": "Anas"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-17 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#17",
-      "latin": "17"
     },
     {
       "route": "hadith-book",
@@ -1155,14 +523,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-18 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#18",
-      "latin": "18"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #18",
       "latin": "18"
@@ -1174,14 +534,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "'Ubada bin As-Samit",
       "latin": "Ubada"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-19 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#19",
-      "latin": "19"
     },
     {
       "route": "hadith-book",
@@ -1203,14 +555,6 @@
       "route": "hadith-book",
       "path": "#/hadith/bukhari",
       "kind": "text",
-      "where": "div.card-list.hadith-list > article#hadith-20 > div.hadith-card__meta > span.hadith-card__number",
-      "text": "#20",
-      "latin": "20"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "صحيح البخاري · #20",
       "latin": "20"
@@ -1222,14 +566,6 @@
       "where": "details.disclosure.card__disclosure > dl.disclosure__list > div.disclosure__row > dd.disclosure__def",
       "text": "'Aisha",
       "latin": "Aisha"
-    },
-    {
-      "route": "hadith-book",
-      "path": "#/hadith/bukhari",
-      "kind": "text",
-      "where": "main#main > section.view.view--hadith-book > div.hadith-pager > span.hadith-pager__status",
-      "text": "1–20 من 7580 · صفحة 1/379",
-      "latin": "1"
     }
   ],
   "exempted": [],
@@ -2479,6 +1815,14 @@
       }
     ],
     "allowSelectors": [
+      {
+        "selector": ".ayah-card__translation",
+        "reason": "the reader’s chosen translation edition, rendered verse by verse. It is corpus content with no Arabic in the data: an English translation on an Arabic page is the edition the reader picked, not chrome that failed to translate. The selector is the element that holds the edition and nothing else, so the mask blinds the sweep to exactly the thing it should not read."
+      },
+      {
+        "selector": ".ayah-card__badge, .quran-reader__eyebrow, .quran-reader__meta, .hadith-card__number",
+        "reason": "a reference number: the ayah number, the surah number, the verse window and the hadith number. The app’s own policy is that the work’s numbering stays Latin in the reader in both languages (js/views/quran.js:409 says so in the render that produces it), for the same reason the two citation selectors below do — it is a number the reader matches against a printed page or the mushaf, not a count the app formatted."
+      },
       {
         "selector": ".source-list li, .source-list",
         "reason": "a provenance entry: it cites works and hadith numbers the reader matches elsewhere, which are keys and stay Latin."
