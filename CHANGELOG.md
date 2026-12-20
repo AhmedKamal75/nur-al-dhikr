@@ -1,3 +1,7 @@
+# v5.17.317 - Labels arrive with the page
+
+- Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say "Import Backup" for up to two seconds.
+
 # v5.17.316 - The calendar reads in Arabic
 
 - The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.

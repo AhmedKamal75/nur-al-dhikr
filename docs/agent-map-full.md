@@ -371,7 +371,7 @@ job: Treats state as read-only input and produces DOM output. Two render tiers: 
 - exports: `LAZY_VIEW_KEYS` (const), `resetLazyViewsForTests` (function), `clearScrollMemory` (function), `readScrollTop` (function), `writeScrollTop` (function), `viewKeyOf` (function), `VIEW_ENTER_MS` (const), `shouldMarkViewEnter` (function), `mountShell` (function), `QURAN_CSS_ROUTES` (const), `ROUTE_CSS` (const), `ensureQuranCss` (function), `nodeKey` (function), `matchChildren` (function), `structuralKey` (function), `matchChildrenDeep` (function), `focusSignature` (function), `patchElement` (function), `patchHTML` (function), `settingsSectionScrollTarget` (function), `setChromeInteractive` (function), `paintChrome` (function), `render` (function)
 - emits: `quick-language-toggle` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `a11y.fileImports`, `audio.player`, `common.skipToContent`, `common.unknownRoute`, `title.home`
+- i18n: `audio.player`, `common.skipToContent`, `common.unknownRoute`, `title.home`
 - routes: `VIEWS.ABOUT`, `VIEWS.AMBIENT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.EDITOR`, `VIEWS.FAVORITES`, `VIEWS.FOCUS`, `VIEWS.GARDEN`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.MY_NOTES`, `VIEWS.OFFLINE`, `VIEWS.PRAYER`, `VIEWS.QIBLA`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/app/rt.js`
@@ -789,7 +789,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 - exports: `applyTheme` (function), `watchSystemTheme` (function)
 - emits: —
 - handles: —
-- i18n: `a11y.mainNav`, `common.skipToContent`
+- i18n: `a11y.fileImports`, `a11y.mainNav`, `common.skipToContent`
 - routes: —
 
 ### `js/core/utils.js`

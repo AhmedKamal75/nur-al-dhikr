@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.317",
+      "title": "Labels arrive with the page",
+      "date": "2026-12-20",
+      "en": "Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say \"Import Backup\" for up to two seconds.",
+      "ar": "من يستخدم قارئ الشاشة على صفحة عربية كان يسمع «Import Backup» بالإنجليزية عند أزرار الاستيراد الثلاثة، ثم يسمع التسمية نفسها بالعربية بعد نحو ثانيتين. صارت التسميات تصل مع الصفحة نفسها وبلغتها، لأنها تُضبط في النداء نفسه الذي يضبط لغة الصفحة واتجاهها. والعربية كانت موجودة صحيحة طوال الوقت، لكنها كانت تصل متأخرة."
+    },
+    {
       "version": "5.17.316",
       "title": "The calendar reads in Arabic",
       "date": "2026-12-20",
@@ -28,13 +35,6 @@
       "date": "2026-12-19",
       "en": "The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.",
       "ar": "الأرقام التي يكتبها التطبيق بنفسه صارت تُقرأ بالأرقام العربية بدل اللاتينية: العدّ والإجماليات والتقدّم. وموضعان كانا يعرضان رموزًا داخلية مكان الأسماء صارا يعرضان الأسماء."
-    },
-    {
-      "version": "5.17.312",
-      "title": "Every hadith card in both languages",
-      "date": "2026-12-19",
-      "en": "Four hadiths in Tirmidhi and Ibn Majah were showing only their English. They now read in Arabic too, so no hadith card in the app is left in one language.",
-      "ar": "أربعة أحاديث في الترمذي وابن ماجه كانت تظهر بالإنجليزية وحدها. وقد صارت تُقرأ بالعربية أيضًا، فلم تبقَ بطاقة حديث في التطبيق بلغة واحدة."
     }
   ]
 }

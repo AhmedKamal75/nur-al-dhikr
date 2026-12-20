@@ -1290,20 +1290,10 @@ export function render(state) {
     !!(state.player?.moshafId || state.surahPlayback?.active)
   );
 
-  // (v5.17.3, axe) the programmatic file inputs carry the same labels as
-  // the buttons that drive them; the shell ships English fallbacks and
-  // every render re-localizes (Arabic chrome must not announce English).
-  const fileInputLabels = {
-    'backup-file-input': 'settings.importBackup',
-    'plan-file-input': 'settings.importPlan',
-    'adhan-file-input': 'prayer.adhanImport',
-  };
-  for (const [id, key] of Object.entries(fileInputLabels)) {
-    document.getElementById(id)?.setAttribute('aria-label', t(key, state.settings.language));
-  }
-  document
-    .getElementById('file-imports')
-    ?.setAttribute('aria-label', t('a11y.fileImports', state.settings.language));
+  // (v5.17.317) the programmatic file inputs and the #file-imports region are
+  // labelled by applyTheme() instead — same reason the skip link is: they are
+  // static shell chrome, and a label set at the end of a render lags the
+  // language the document already announces.
 
   if (viewChanging) {
     const nextKey = viewKeyOf(state.activeView, state.activeParams);

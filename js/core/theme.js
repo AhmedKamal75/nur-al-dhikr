@@ -59,6 +59,26 @@ export function applyTheme(settings) {
   const nav = document.getElementById('bottomnav');
   if (nav) nav.setAttribute('aria-label', t('a11y.mainNav', settings.language));
 
+  // (v5.17.317) the three programmatic file inputs are static English in
+  // index.html, and their localization used to live at the END of a render
+  // (renderer.js), so on a cold start in Arabic the document announced ar
+  // while the hidden inputs still announced English. Measured on 2026-12-20:
+  // lang=ar at 2.2s and the labels at 4.0s under load, and the
+  // rendered-language sweep read the three English labels on a loaded runner.
+  // They follow the language here, in the same call that sets it, so the
+  // announcement can never lag the document it belongs to.
+  const fileInputLabels = {
+    'backup-file-input': 'settings.importBackup',
+    'plan-file-input': 'settings.importPlan',
+    'adhan-file-input': 'prayer.adhanImport',
+  };
+  for (const [id, key] of Object.entries(fileInputLabels)) {
+    document.getElementById(id)?.setAttribute('aria-label', t(key, settings.language));
+  }
+  document
+    .getElementById('file-imports')
+    ?.setAttribute('aria-label', t('a11y.fileImports', settings.language));
+
   root.style.setProperty('--font-scale', settings.fontScale ?? 1);
   root.style.setProperty('--arabic-font-scale', settings.arabicFontScale ?? 1);
 

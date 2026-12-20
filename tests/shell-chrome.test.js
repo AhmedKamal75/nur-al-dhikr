@@ -37,6 +37,28 @@ describe('static shell landmarks (index.html)', () => {
       'boot render replaces the static fallback with the UI language'
     );
   });
+
+  test('the shell’s programmatic inputs follow the language with the document', () => {
+    // These are static English in index.html, like the skip link. They used to
+    // be localized at the END of a render, which lags the language <html>
+    // already announces: measured 2026-12-20, lang=ar at 2.2s and the labels at
+    // 4.0s on a loaded box. applyTheme is the pass that sets the language, so
+    // it is the pass that must set the labels too — and only it, or the second
+    // copy drifts back.
+    const theme = read('js/core/theme.js');
+    for (const key of [
+      'settings.importBackup',
+      'settings.importPlan',
+      'prayer.adhanImport',
+      'a11y.fileImports',
+    ]) {
+      assert.ok(theme.includes(key), `applyTheme localizes ${key}`);
+    }
+    assert.ok(
+      !read('js/app/renderer.js').includes("'backup-file-input': 'settings.importBackup'"),
+      'the renderer keeps no second copy that would lag the language'
+    );
+  });
 });
 
 describe('viewSheet host contract (M4)', () => {
