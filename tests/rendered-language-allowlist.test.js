@@ -51,7 +51,11 @@ test('the range pattern does not swallow a date', () => {
 });
 
 test('every exemption names the thing that clears it', () => {
-  assert.ok(EXEMPTIONS.length > 0);
+  // (v5.17.316, C84) The list is empty on purpose: every entry named the dates
+  // batch as its clearer and the batch has shipped. The rule below still holds
+  // for the next entry, which is why the assertion is over the entries rather
+  // than over the list's length.
+  assert.ok(Array.isArray(EXEMPTIONS));
   for (const ex of EXEMPTIONS) {
     assert.ok(ex.selector, 'an exemption must name where it applies');
     assert.ok(ex.reason, `exemption ${ex.selector} has no reason`);

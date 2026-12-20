@@ -93,6 +93,16 @@ export const ALLOW_LITERALS = [
   { text: 'CSS', reason: 'a technology’s own name' },
   { text: 'JavaScript', reason: 'a technology’s own name' },
   { text: 'hadith-api', reason: 'a dataset’s own name, cited in the provenance' },
+  {
+    text: 'تذكير زكاة الفطر (28 رمضان)',
+    reason:
+      'static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in.',
+  },
+  {
+    text: 'يُطلق مرة صباح 28 رمضان من كل عام.',
+    reason:
+      'the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy.',
+  },
 ];
 
 /**
@@ -168,33 +178,11 @@ export const ALLOW_SELECTORS = [
  * clearer is debt; one without is a hiding place.
  */
 export const EXEMPTIONS = [
-  {
-    selector: '.home-hero__hijri',
-    reason: 'the Hijri date renders Latin digits (9 رجب 1448 هـ)',
-    clearsWhen:
-      'C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
-  },
-  {
-    selector: '.hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h',
-    reason: 'the calendar renders Hijri and Gregorian dates with Latin digits',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.toggle-row__label, .toggle-row, .fast-row__name',
-    reason: 'the Ramadan reminder names its Hijri day (28 رمضان)',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.panel--nudge__line, #settings-sec-notifications .panel__subtext',
-    reason: 'the library nudge names a Hijri date and a Gregorian month',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.about-whatsnew__date',
-    reason:
-      'the what’s-new list shows each release date as an ISO string — a machine format where a reader should see a date',
-    clearsWhen: 'C84, the dates batch',
-  },
+  // (v5.17.316, C84) Empty on purpose. Every entry here named the dates batch
+  // as its clearer, and the dates batch has shipped, so the surfaces are back
+  // under the rule: if one of them still renders Latin digits, that is a
+  // finding now, not an exemption. A new entry needs a reason and a clearer in
+  // the same breath - one without either is indistinguishable from a miss.
 ];
 
 /**

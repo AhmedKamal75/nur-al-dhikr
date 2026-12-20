@@ -102,7 +102,7 @@ function formatDateLabel(dateKeyStr, lang, hijri = null) {
     day: 'numeric',
   });
   const hLabel = hijri
-    ? `${hijri.day} ${hijri.monthName[lang] || hijri.monthName.en} ${hijri.year} ${t('calendar.ah', lang)}`
+    ? `${digits(hijri.day, lang)} ${hijri.monthName[lang] || hijri.monthName.en} ${digits(hijri.year, lang)} ${t('calendar.ah', lang)}`
     : '';
   return { g, hLabel };
 }

@@ -699,7 +699,7 @@ export function adhkarWindowLabel(nowWindow, lang) {
 function hijriChipHTML(lang) {
   const h = toHijri(new Date());
   const monthName = pickLocale(h.monthName, lang);
-  return `<span class="home-hero__hijri" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${escapeHTML(`${h.day} ${monthName} ${h.year}`)} ${t('home.hijriOn', lang)}</span>`;
+  return `<span class="home-hero__hijri" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${escapeHTML(`${digits(h.day, lang)} ${monthName} ${digits(h.year, lang)}`)} ${t('home.hijriOn', lang)}</span>`;
 }
 
 /** (v4.3) Cold-start offline: the library tier failed at boot — say so
@@ -1035,7 +1035,7 @@ export function homeInvitesHTML(state, today = new Date()) {
       if (!shouldShowInvite('hijri', today, dismissed)) return '';
       const st = hijriInviteState(today);
       if (!st.eventKey || !st.eventDate) return '';
-      const hijriDate = `${st.hijri.day} ${pickLocale(st.hijri.monthName, lang)} ${st.hijri.year} ${t('home.hijriOn', lang)}`;
+      const hijriDate = `${digits(st.hijri.day, lang)} ${pickLocale(st.hijri.monthName, lang)} ${digits(st.hijri.year, lang)} ${t('home.hijriOn', lang)}`;
       const eventLabel = EVENT_LABELS[st.eventKey]?.[lang] || EVENT_LABELS[st.eventKey]?.en;
       const gdate = st.eventDate.toLocaleDateString(dateLocale(lang, 'en-US'), {
         month: 'short',
