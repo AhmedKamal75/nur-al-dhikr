@@ -101,7 +101,7 @@ export const ALLOW_LITERALS = [
   {
     text: 'بدل 2026-12-20',
     reason:
-      "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears when this note leaves the What's new list, which the generator does at five releases.",
+      'the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears at v5.17.320: the generator keeps five releases, so 5.17.316 is the sixth once three more ship after it and this note stops being generated. At that point the mask matches nothing and can be deleted; a stale literal is harmless, which is why this one can expire on its own.',
   },
   {
     text: 'يُطلق مرة صباح 28 رمضان من كل عام.',

@@ -614,6 +614,13 @@ jobs:
           tests/e2e/a11y-axe.spec.js tests/e2e/routes-extended.spec.js
         env:
           CI: true
+          # (B169 branch, 2026-12-20) The config's retries are CI ? 2 : 0, and
+          # this job was the only gate leg that left it at 2 — so the one leg
+          # verifying Firefox and WebKit was the one leg allowed to report green
+          # on a retried pass. The gate (:157) and the evidence job (:232) both
+          # set 0; v5.17.228 removed the same hiding place from the gate. A flake
+          # number read off this leg meant nothing until this line existed.
+          PW_RETRIES: 0
 
   accessibility:
     name: accessibility static gates
