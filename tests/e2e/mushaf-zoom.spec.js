@@ -49,28 +49,52 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ 
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  // Close the sheet with its own control, not with Escape. Firefox and WebKit
-  // exit native fullscreen on Esc at the browser-chrome level, where page code
-  // cannot cancel it, so Escape here measured the browser rather than the app:
-  // on Firefox the sheet stayed open and the fullscreen wrapper was gone, which
-  // read as "manual zoom never engaged". A phone has no Escape key either, so
-  // the button is both the portable path and the one a reader takes.
+  // Measured with the sheet still open, on purpose. On Firefox a click near
+  // the top of the page while native fullscreen is up makes the browser leave
+  // fullscreen — its own escape hatch, not the app's doing. Proven on
+  // 2026-12-20: with the close button's data-action removed so closeModal never
+  // ran, the same click still dropped fullscreen, while wiping the modal root
+  // by hand did not. The app's fullscreenchange listener then takes the
+  // fullscreen state down with it, by design. So this contract is measured
+  // where the reader can see it, before the browser gets a chance to interfere.
+  // The slider dispatches a state change, so the re-render that commits the new
+  // scale is a frame away: poll for it rather than sampling the moment after.
+  await expect
+    .poll(async () => parseFloat((await fitOf()).fit), { timeout: 5000 })
+    .toBeCloseTo(2.0, 1);
+  m = await fitOf();
+  expect(m.manual).toBe(true);
+  expect(m.scrollable).toBeGreaterThan(0);
+
+  // Closing the sheet with its own button, not Escape: Escape is handled by
+  // browser chrome in fullscreen and a phone has no Escape key. On Firefox this
+  // click also leaves native fullscreen (above), which is why the zoom contract
+  // above is measured before it happens.
   await page
     .locator('.modal-overlay [data-action="modal-close"]')
     .first()
     .click({ timeout: 15000 });
   await page.waitForTimeout(800);
-  m = await fitOf();
-  expect(m.manual).toBe(true);
-  expect(parseFloat(m.fit)).toBeCloseTo(2.0, 1);
-  expect(m.scrollable).toBeGreaterThan(0);
 
-  // The toggle refills: back to fitted, zero overflow.
+  // The toggle refills: back to fitted, zero overflow. Firefox may have left
+  // fullscreen on the close click, so re-enter it when the page is no longer in
+  // it — the toggle is in the page chrome either way, which is the reader's own
+  // path back into the surface.
+  const stillFullscreen = await page.evaluate(() =>
+    document.body.classList.contains('is-mushaf-fullscreen')
+  );
+  if (!stillFullscreen) {
+    await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+    await page.waitForTimeout(700);
+  }
   await openSettings();
   const tgl = page.locator('[data-action="toggle-mushaf-pref"][data-key="autoFit"]');
   await expect(tgl).toBeAttached({ timeout: 15000 });
   await tgl.check({ force: true });
-  await page.keyboard.press('Escape');
+  await page
+    .locator('.modal-overlay [data-action="modal-close"]')
+    .first()
+    .click({ timeout: 15000 });
   await page.waitForTimeout(800);
   m = await fitOf();
   expect(m.manual).toBe(false);
