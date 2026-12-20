@@ -419,6 +419,16 @@ the whole file); optional out-of-boundary deps are dynamic-imported and
 skipped loudly. New modules need unit tests; new data needs integrity
 tests. Numbers you quote must come from actual runs.
 
+**What the gate actually verifies (C94c):** the required `check` workflow
+runs the Chromium suite on desktop viewports. The four-viewport tiers
+(phone 390x844, phone-landscape, tablet, desktop at DPR 2.75) and the
+cross-engine legs (Firefox, WebKit) are opt-in: the matrix runs in the
+release gate as `4-viewport evidence matrix + traces`, the engines run as
+`cross-engine release matrix`, and the matrix also runs nightly in
+`evidence-matrix-nightly.yml`. Nothing in a release note may claim
+behaviour on a device no leg measured, and this paragraph is the list of
+legs that count as measured.
+
 **Contract gates (v4.3, `tests/contracts.test.js`):** release protocols
 that previously lived only in reviewer memory are now executable —
 en↔ar dictionary parity (key sets AND placeholder sets) plus every `t()`

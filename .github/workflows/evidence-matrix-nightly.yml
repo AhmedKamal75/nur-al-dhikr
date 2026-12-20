@@ -1,0 +1,63 @@
+name: evidence matrix (nightly)
+
+# (C94a) The four-viewport evidence matrix only ran when a release gate ran it
+# or when somebody dispatched it by hand, which meant the phone and tablet
+# tiers were exercised on release nights and nowhere else — on an app whose
+# readers are all on phones. This runs the same leg on a schedule instead.
+#
+# It is a separate workflow on purpose, not a schedule on `check`: a red from a
+# nightly must never be readable as a release red, and the only way to make
+# that a fact rather than a label someone has to remember at 2am is for the two
+# to be different runs with different names. Nothing here is a required check,
+# nothing here blocks a merge, and nothing here is wired into the release path:
+# the Chromium suite has load-flakiness, and a leg that can redden on its own
+# schedule must not be able to hold a release.
+on:
+  schedule:
+    # 03:17 UTC daily — off the hour, so it does not queue behind the
+    # midnight-scheduled jobs that every other repository in the world uses.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-matrix:
+    name: 4-viewport evidence matrix + traces (nightly)
+    runs-on: ubuntu-latest
+    # Same budget as the release leg: the slowest observed matrix run was
+    # 46.9m, plus setup and a 5m margin. A hang fails the job instead of
+    # holding it for GitHub's six-hour default.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      # --reporter=list because this leg is a measurement: a dot per test
+      # cannot say which state paid for the minutes, and the list reporter
+      # prints one line per test with its own duration. The JSON report goes up
+      # as an artefact so the durations are readable without admin auth.
+      - run: EVIDENCE_MATRIX=1 npm run e2e -- --reporter=list,json
+        env:
+          CI: true
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/durations.json
+          PW_TRACE: retain-on-failure
+          PW_RETRIES: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-matrix-nightly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
