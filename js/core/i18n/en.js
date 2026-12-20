@@ -584,6 +584,8 @@ export const en = {
   'units.h': '{n} h',
   'units.percent': '%',
   'units.m': '{n} m',
+  'units.km': '{n} km',
+  'units.mi': '{n} mi',
   'common.am': 'AM',
   'common.pm': 'PM',
   'home.reflectionHeading': 'For reflection',

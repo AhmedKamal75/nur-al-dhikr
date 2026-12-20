@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "head": "4c1edb4b",
-    "measuredPathsDirtyCount": 0
+    "head": "755f8799",
+    "measuredPathsDirtyCount": 6
   },
-  "generatedAt": "2026-12-20T03:34:28.466Z",
-  "enforcing": true,
+  "generatedAt": "2026-12-20T18:32:39.992Z",
+  "enforcing": false,
   "routes": 37,
   "cells": [
     {
@@ -82,7 +82,7 @@
     {
       "route": "qibla",
       "path": "#/qibla",
-      "findings": 0,
+      "findings": 2,
       "exempted": 0
     },
     {
@@ -230,9 +230,26 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 0,
+  "totalFindings": 2,
   "totalExempted": 0,
-  "findings": [],
+  "findings": [
+    {
+      "route": "qibla",
+      "path": "#/qibla",
+      "kind": "text",
+      "where": "section.view.view--qibla > details.panel.qibla-details > div.qibla-details__body > p.view__meta",
+      "text": "النموذج المغناطيسي العالمي 2025 — صالح حتى 2030",
+      "latin": "2025"
+    },
+    {
+      "route": "qibla",
+      "path": "#/qibla",
+      "kind": "text",
+      "where": "section.view.view--qibla > details.panel.qibla-calibrate > ol.qibla-calibrate__steps > li",
+      "text": "أمله بحركة رقم 8، ثلاث مرات.",
+      "latin": "8"
+    }
+  ],
   "exempted": [],
   "allowList": {
     "patterns": [
@@ -300,7 +317,11 @@
       },
       {
         "text": "بدل 2026-12-20",
-        "reason": "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears when this note leaves the What's new list, which the generator does at five releases."
+        "reason": "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears at v5.17.320: the generator keeps five releases, so 5.17.316 is the sixth once three more ship after it and this note stops being generated. At that point the mask matches nothing and can be deleted; a stale literal is harmless, which is why this one can expire on its own."
+      },
+      {
+        "text": "«Import Backup»",
+        "reason": "the release note for v5.17.317 quotes the English label a screen reader used to read on an Arabic page, and the sentence is a before/after pair: the quoted before cannot be Arabicised without deleting the contrast it exists for. Masked as the quoted phrase rather than as the bare word, so the allowance cannot cover an English label appearing in a note for any other reason. Clears at v5.17.321: the generator keeps five releases, so 5.17.317 is the sixth once three more ship after it. At that point the mask matches nothing and can be deleted; a stale literal is harmless, which is why this one can expire on its own."
       },
       {
         "text": "يُطلق مرة صباح 28 رمضان من كل عام.",

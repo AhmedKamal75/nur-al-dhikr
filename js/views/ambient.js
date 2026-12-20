@@ -135,11 +135,13 @@ function renderCountdownBlock(lang, p, now, cd) {
 /** Clock + place + date lines; `compact` shrinks them under a slide. */
 function renderCountdownLine(lang, p, now, cd, compact) {
   const placeName = p.locationName || `${p.latitude.toFixed(2)}, ${p.longitude.toFixed(2)}`;
+  // (B170) the reader's own numerals here too: this clock is the one thing on
+  // the nightstand screen a reader reads from across a dark room.
   const clock =
-    (cd.h > 0 ? `${cd.h}:` : '') +
-    `${String(cd.m).padStart(2, '0')}:${String(cd.totalSec % 60).padStart(2, '0')}`;
+    (cd.h > 0 ? `${digits(cd.h, lang)}:` : '') +
+    `${digits(String(cd.m).padStart(2, '0'), lang)}:${digits(String(cd.totalSec % 60).padStart(2, '0'), lang)}`;
   return `
-    <p class="ambient__clock${compact ? ' ambient__clock--compact' : ''}" dir="ltr" role="timer" data-ambient-countdown aria-label="${escapeHTML(`${t('prayer.' + cd.name, lang)} ${t('prayer.in', lang)} ${cd.h} ${t('units.h', lang, { n: digits(cd.h, lang) })} ${cd.m} ${t('units.m', lang, { n: digits(cd.m, lang) })}`)}">${clock}</p>
+    <p class="ambient__clock${compact ? ' ambient__clock--compact' : ''}" dir="ltr" role="timer" data-ambient-countdown aria-label="${escapeHTML(`${t('prayer.' + cd.name, lang)} ${t('prayer.in', lang)} ${t('units.h', lang, { n: digits(cd.h, lang) })} ${t('units.m', lang, { n: digits(cd.m, lang) })}`)}">${clock}</p>
     <p class="ambient__place">${icon('location', { size: 14 })} ${escapeHTML(placeName)}</p>
     <p class="ambient__date">${escapeHTML(now.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>`;
 }

@@ -41,6 +41,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
+import { locatedPrayer, emptyStateWords, locatedStateProbe } from './_seed.js';
 import { probeLayout, formatDefects, verdict, ENFORCING, CHROME_SELECTORS } from './_geometry.js';
 
 /**
@@ -108,12 +109,20 @@ const REPORT_DIR = path.join(process.cwd(), 'evidence/bilingual-matrix');
  */
 async function seed(page, { lang, scale }) {
   await page.addInitScript(
-    ([key, language, fontScale]) => {
+    ([key, language, fontScale, prayer]) => {
       const seedState = () => {
         try {
           const raw = window.localStorage.getItem(key);
           const state = raw ? JSON.parse(raw) : {};
-          state.settings = { ...(state.settings || {}), language, fontScale };
+          state.settings = {
+            ...(state.settings || {}),
+            language,
+            fontScale,
+            // (B170) without a location every prayer surface renders its
+            // "needs your location" half, so the numbers a reader looks at
+            // five times a day were the one thing this sweep never saw.
+            prayer: { ...(state.settings?.prayer || {}), ...prayer },
+          };
           window.localStorage.setItem(key, JSON.stringify(state));
         } catch {
           /* the app seeds its own state; the probe is best-effort */
@@ -122,7 +131,7 @@ async function seed(page, { lang, scale }) {
       seedState();
       window.addEventListener('DOMContentLoaded', seedState);
     },
-    [STORAGE_KEY, lang, scale]
+    [STORAGE_KEY, lang, scale, locatedPrayer(lang)]
   );
 }
 
@@ -170,6 +179,23 @@ test.describe('bilingual layout integrity', () => {
             `measures the wrong language is worse than no sweep.`
         ).toBe(lang);
         expect(applied.dir).toBe(lang === 'ar' ? 'rtl' : 'ltr');
+
+        // (B170) The location seed has to be proven the same way: a seed that
+        // silently does not take would sweep the empty state again and report
+        // clean on it. #/prayer is where the fact is unambiguous — the empty
+        // state's own sentence, or a clock the located state computed.
+        await page.goto('#/prayer');
+        await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+        const located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        expect(
+          located.emptyState,
+          `location seed failed at ${lang}: #/prayer still renders the "needs your location" ` +
+            `state, so the prayer surfaces would be swept empty. Saw: ${located.sample}`
+        ).toBe(false);
+        expect(
+          located.hasClock,
+          `location seed failed at ${lang}: #/prayer shows no prayer time. Saw: ${located.sample}`
+        ).toBe(true);
 
         for (const route of ROUTES) {
           await page.goto(route.path);

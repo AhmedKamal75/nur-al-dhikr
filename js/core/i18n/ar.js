@@ -540,6 +540,8 @@ export const ar = {
   'units.h': '{n} س',
   'units.percent': '٪',
   'units.m': '{n} د',
+  'units.km': '{n} كم',
+  'units.mi': '{n} ميل',
   'common.am': 'ص',
   'common.pm': 'م',
   'home.reflectionHeading': 'للتأمل',

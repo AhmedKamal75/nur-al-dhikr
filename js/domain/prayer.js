@@ -480,12 +480,11 @@ export function compactPrayerMethodLine(prefs, lang) {
   const asrId = typeof p.asr === 'string' && Object.hasOwn(ASR_FACTORS, p.asr) ? p.asr : 'Standard';
   const methodKey = `prayer.method.${methodId}`;
   const methodName = t(methodKey, lang) === methodKey ? METHODS[methodId].name : t(methodKey, lang);
-  const sourceBody =
-    METHODS[methodId]?.source &&
-    typeof METHODS[methodId].source.body === 'string' &&
-    METHODS[methodId].source.body
-      ? METHODS[methodId].source.body
-      : '';
+  // (B170) the citation read the English `source.body` while the dictionary has
+  // carried the institution's Arabic name all along (prayer.method.<id>). The
+  // card cited its own source in the wrong language; it reads the same key the
+  // method name does, so there is one name per institution, not two.
+  const sourceBody = t(methodKey, lang) === methodKey ? '' : methodName;
   const sourceBit = sourceBody ? t('prayer.methodSource', lang, { body: sourceBody }) : '';
   return [
     `${methodName} · ${t('prayer.asrMethod', lang)}: ${t(`prayer.asr.${asrId}`, lang)}`,
@@ -493,6 +492,27 @@ export function compactPrayerMethodLine(prefs, lang) {
   ]
     .filter(Boolean)
     .join(' · ');
+}
+
+/**
+ * (B170) The next-prayer card printed the raw IANA id ("Africa/Cairo") on an
+ * Arabic screen. Intl already knows what to call that zone in the reader's
+ * language, so this needs no table and no translation round; an unknown or
+ * malformed zone falls back to the id rather than throwing inside a render.
+ */
+export function prayerZoneName(zone, lang) {
+  const id = typeof zone === 'string' ? zone.trim() : '';
+  if (!id) return '';
+  try {
+    const parts = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en-US', {
+      timeZone: id,
+      timeZoneName: 'long',
+    }).formatToParts(new Date());
+    const named = parts.find((part) => part.type === 'timeZoneName')?.value;
+    return named || id;
+  } catch {
+    return id;
+  }
 }
 
 export function prayerMethodLine(prefs, lang) {
@@ -517,8 +537,16 @@ export function prayerMethodLine(prefs, lang) {
   const offsetsBit = bits.length
     ? bits.join(lang === 'ar' ? '، ' : ', ')
     : t('prayer.offsetsNone', lang);
-  const segments = [methodName, region, `${t('prayer.asrMethod', lang)}: ${asrId}`, offsetsBit];
-  const body = m.source && typeof m.source.body === 'string' && m.source.body ? m.source.body : '';
+  // (B170) the Asr juristic method printed the raw enum ("Standard") inside an
+  // Arabic sentence, two lines below a method name that is translated. The
+  // dictionary has carried prayer.asr.Standard and prayer.asr.Hanafi all along.
+  const asrKey = `prayer.asr.${asrId}`;
+  const asrNamed = t(asrKey, lang);
+  const asrName = asrNamed === asrKey ? asrId : asrNamed;
+  const segments = [methodName, region, `${t('prayer.asrMethod', lang)}: ${asrName}`, offsetsBit];
+  // (B170) same defect as compactPrayerMethodLine: the body is the English
+  // institution name. Reuse the resolved, localized name.
+  const body = named === nameKey ? '' : named;
   if (body) segments.push(t('prayer.methodSource', lang, { body }));
   return segments.join(' · ');
 }

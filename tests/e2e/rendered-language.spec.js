@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
+import { locatedPrayer, emptyStateWords, locatedStateProbe } from './_seed.js';
 import { TRANSLATION_EDITIONS } from '../../js/core/config/quran.js';
 import {
   ALLOW,
@@ -87,12 +88,21 @@ function provenance() {
 /** Seed the language before any app code runs, from the app's own key. */
 async function seedArabic(page) {
   await page.addInitScript(
-    ([key, language]) => {
+    ([key, language, prayer]) => {
       const seedState = () => {
         try {
           const raw = window.localStorage.getItem(key);
           const state = raw ? JSON.parse(raw) : {};
-          state.settings = { ...(state.settings || {}), language, fontScale: 1 };
+          state.settings = {
+            ...(state.settings || {}),
+            language,
+            fontScale: 1,
+            // (B170) without a location the prayer surfaces render their
+            // "needs your location" half in both languages, so the numbers a
+            // reader looks at five times a day were never in front of this
+            // sweep either.
+            prayer: { ...(state.settings?.prayer || {}), ...prayer },
+          };
           window.localStorage.setItem(key, JSON.stringify(state));
         } catch {
           /* the app seeds its own state; the probe is best-effort */
@@ -101,7 +111,7 @@ async function seedArabic(page) {
       seedState();
       window.addEventListener('DOMContentLoaded', seedState);
     },
-    [STORAGE_KEY, 'ar']
+    [STORAGE_KEY, 'ar', locatedPrayer('ar')]
   );
 }
 
@@ -123,6 +133,22 @@ test.describe('rendered language', () => {
     }));
     expect(applied.lang, 'seed failed: the sweep is not rendering Arabic').toBe('ar');
     expect(applied.dir).toBe('rtl');
+
+    // (B170) Prove the location seed took, on the surface where the fact is
+    // unambiguous: the empty state's own sentence absent, a clock present. A
+    // seed that silently fails would sweep the empty prayer state and report a
+    // clean Arabic page for it.
+    await page.goto('#/prayer');
+    await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+    const located = await page.evaluate(locatedStateProbe, emptyStateWords('ar'));
+    expect(
+      located.emptyState,
+      `location seed failed: #/prayer still renders the "needs your location" state. Saw: ${located.sample}`
+    ).toBe(false);
+    expect(
+      located.hasClock,
+      `location seed failed: #/prayer shows no prayer time. Saw: ${located.sample}`
+    ).toBe(true);
 
     const cells = [];
     const findings = [];

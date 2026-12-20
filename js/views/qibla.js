@@ -49,11 +49,13 @@ export function renderQibla(state) {
   const distanceKm = distanceToKaabaKm(p.latitude, p.longitude);
   const distanceMi = distanceKm * 0.621371;
   const cardinal = cardinalLabel(bearing, lang);
-  const locale = lang === 'ar' ? 'ar' : 'en-US';
-  // (v5.12.1 UX audit S11) pin Latin digits: bare toLocaleString('ar') is
-  // engine-dependent (small-ICU → 123, full-ICU → ١٢٣) while the bearing,
-  // accuracy and countdown on this same screen are always Western String().
-  const digitOpt = { numberingSystem: 'latn' };
+  // (B170) every number on this screen goes through the digits helper in the reader's
+  // language. v5.12.1 pinned Latin here with toLocaleString(..., 'latn')
+  // because bare toLocaleString('ar') is engine-dependent while the bearing
+  // and accuracy beside it were raw String() — the pin kept the screen
+  // internally consistent, at the cost of an Arabic page printing Latin
+  // numerals. With every value on the same helper there is nothing left to be
+  // consistent with, and the reader's numerals win.
 
   const sensorSupported = compass.isSupported();
   const needsPermission = compass.needsPermission();
@@ -89,7 +91,7 @@ export function renderQibla(state) {
       </svg>
       <!-- The dial itself is aria-hidden (purely visual); the bearing is
            announced as text instead of a spinning SVG. -->
-      <p class="sr-only">${t('qibla.bearingSentence', lang, { deg: Math.round(bearing) })} ${cardinal}.</p>
+      <p class="sr-only">${t('qibla.bearingSentence', lang, { deg: digits(Math.round(bearing), lang) })} ${cardinal}.</p>
       <p class="qibla-compass__hint" id="qibla-heading-text" role="status" aria-live="polite">
         ${sensorSupported ? t('qibla.holdFlat', lang) : t('qibla.noSensor', lang)}
       </p>
@@ -107,11 +109,11 @@ export function renderQibla(state) {
     <section class="panel qibla-facts">
       <div class="qibla-fact">
         <span class="qibla-fact__label">${t('qibla.bearing', lang)}</span>
-        <span class="qibla-fact__value" dir="ltr">${Math.round(bearing)}\u00B0 ${cardinal}</span>
+        <span class="qibla-fact__value" dir="ltr">${digits(Math.round(bearing), lang)}\u00B0 ${cardinal}</span>
       </div>
       <div class="qibla-fact">
         <span class="qibla-fact__label">${t('qibla.distance', lang)}</span>
-        <span class="qibla-fact__value" dir="ltr">${Math.round(distanceKm).toLocaleString(locale, digitOpt)} km <span class="qibla-fact__value-sub">(${Math.round(distanceMi).toLocaleString(locale, digitOpt)} mi)</span></span>
+        <span class="qibla-fact__value" dir="ltr">${t('units.km', lang, { n: digits(Math.round(distanceKm), lang) })} <span class="qibla-fact__value-sub">(${t('units.mi', lang, { n: digits(Math.round(distanceMi), lang) })})</span></span>
       </div>
       <div class="qibla-fact" id="qibla-error-row" hidden>
         <span class="qibla-fact__label">${t('qibla.headingError', lang)}</span>
@@ -124,7 +126,7 @@ export function renderQibla(state) {
       <div class="qibla-details__body">
         ${
           Number.isFinite(Number(p.locationAccuracy)) && Number(p.locationAccuracy) >= 0
-            ? `<div class="qibla-detail-row"><span>${t('qibla.accuracy', lang, { m: Math.round(Number(p.locationAccuracy)) })}</span><strong dir="ltr">±${Math.round(Number(p.locationAccuracy))} m</strong></div>`
+            ? `<div class="qibla-detail-row"><span>${t('qibla.accuracy', lang, { m: digits(Math.round(Number(p.locationAccuracy)), lang) })}</span><strong dir="ltr">±${t('units.m', lang, { n: digits(Math.round(Number(p.locationAccuracy)), lang) })}</strong></div>`
             : ''
         }
         ${

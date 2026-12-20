@@ -1630,7 +1630,7 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
 - i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
@@ -2915,7 +2915,7 @@ job: Finds the direction to the Kaaba from the person's location. Reuses the sam
 - exports: `renderQibla` (function), `updateQiblaCompassDOM` (function)
 - emits: `prayer-manual-location`, `prayer-request-location`, `qibla-enable-compass`
 - handles: —
-- i18n: `nav.qibla`, `prayer.enableLocation`, `prayer.locationNeeded`, `prayer.manualLocation`, `qibla.accuracy`, `qibla.bearing`, `qibla.bearingSentence`, `qibla.calibrate`, `qibla.calibrate1`, `qibla.calibrate2`, `qibla.calibrate3`, `qibla.calibrateTitle`, `qibla.cardinal.e`, `qibla.cardinal.n`, `qibla.cardinal.s`, `qibla.cardinal.w`, `qibla.declination`, `qibla.declinationModel`, `qibla.declinationNote`, `qibla.detailsTitle` (+12 more)
+- i18n: `nav.qibla`, `prayer.enableLocation`, `prayer.locationNeeded`, `prayer.manualLocation`, `qibla.accuracy`, `qibla.bearing`, `qibla.bearingSentence`, `qibla.calibrate`, `qibla.calibrate1`, `qibla.calibrate2`, `qibla.calibrate3`, `qibla.calibrateTitle`, `qibla.cardinal.e`, `qibla.cardinal.n`, `qibla.cardinal.s`, `qibla.cardinal.w`, `qibla.declination`, `qibla.declinationModel`, `qibla.declinationNote`, `qibla.detailsTitle` (+15 more)
 - routes: —
 
 ### `js/views/quiz.js`
@@ -4801,6 +4801,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayerStreak`: `js/domain/prayerLog.js`
 - `prayerTick`: `js/app/tickers.js`
 - `prayerWeek`: `js/domain/prayerLog.js`
+- `prayerZoneName`: `js/domain/prayer.js`
 - `prayersLoggedToday`: `js/domain/worship.js`
 - `prefetchTrack`: `js/services/player.js`
 - `prefsOf`: `js/domain/contentLens.js`
@@ -7483,6 +7484,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayertick`: `js/app/tickers.js`
 - `prayertimeline`: `js/domain/ambient.js`
 - `prayerweek`: `js/domain/prayerLog.js`
+- `prayerzonename`: `js/domain/prayer.js`
 - `precision`: `js/domain/prayer.js`
 - `precomputed`: `js/domain/search.js`
 - `predates`: `js/domain/dailyAyah.js`
