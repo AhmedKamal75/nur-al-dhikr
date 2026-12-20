@@ -2020,7 +2020,7 @@ job: GENERATED from the official NOAA World Magnetic Model 2025-2030 coefficient
 
 job: the World Magnetic Model (WMM2025), pure and offline. Computes the magnetic declination D (the angle between true north and magnetic north) at a geodetic position and date, using the official
 
-- exports: `decimalYear` (function), `declinationAt` (function), `declinationLabel` (function), `declinationCached` (function)
+- exports: `decimalYear` (function), `declinationAt` (function), `declinationLabel` (function), `declinationParts` (function), `declinationCached` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2945,7 +2945,7 @@ job: The Ramadan & Fasting companion: a live Suhoor–Iftar countdown driven by 
 - exports: `plannerPanel` (function), `khatmPanel` (function), `renderRamadan` (function)
 - emits: `navigate`, `prayer-manual-location`, `prayer-request-location`, `ramadan-enable-notifications`, `ramadan-planner-toggle`, `ramadan-toggle-fast`, `toggle-ramadan-alert`
 - handles: —
-- i18n: `calendar.ah`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert` (+22 more)
+- i18n: `calendar.ah`, `common.am`, `common.pm`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint` (+24 more)
 - routes: `#/zakat`, `VIEWS.CATEGORY`, `VIEWS.FOCUS`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.ZAKAT`
 
 ### `js/views/roots.js`
@@ -4155,6 +4155,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `declinationAt`: `js/domain/wmm.js`
 - `declinationCached`: `js/domain/wmm.js`
 - `declinationLabel`: `js/domain/wmm.js`
+- `declinationParts`: `js/domain/wmm.js`
 - `dedupeEntries`: `js/domain/reflections.js`
 - `defaultBackupStorage`: `js/services/backup.js`
 - `defaultFastingPrefs`: `js/domain/fasting.js`
@@ -6081,6 +6082,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `declinationat`: `js/domain/wmm.js`
 - `declinationcached`: `js/domain/wmm.js`
 - `declinationlabel`: `js/domain/wmm.js`
+- `declinationparts`: `js/domain/wmm.js`
 - `dedicated`: `js/services/audioStore.js`, `js/views/roots.js`
 - `dedup`: `js/services/notifications.js`
 - `dedupeentries`: `js/domain/reflections.js`

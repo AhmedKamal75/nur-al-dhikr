@@ -175,6 +175,19 @@ export function declinationLabel(dDeg) {
   return `${Math.abs(dDeg).toFixed(1)}\u00B0 ${dDeg >= 0 ? 'E' : 'W'}`;
 }
 
+/**
+ * (B170) The same value, split so the caller can localize it: the magnitude
+ * as a plain decimal string and the direction as a one-letter code. The
+ * rendered `declinationLabel` above stays as it was for tests and for any
+ * non-localized reader; the qibla view needs the parts because a declination
+ * is a value a reader acts on, and it was the last Latin numeral on that page
+ * while the bearing beside it already read Arabic-Indic.
+ */
+export function declinationParts(dDeg) {
+  if (!Number.isFinite(dDeg)) return null;
+  return { value: Math.abs(dDeg).toFixed(1), dir: dDeg >= 0 ? 'E' : 'W' };
+}
+
 /** Cache keyed by (lat, lon, day) — secular variation moves <0.02°/day. */
 const cache = new Map();
 

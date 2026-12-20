@@ -389,14 +389,20 @@ export function formatClockHHMM(timeStr, hour12 = true, amPm = null) {
  * of the localized string table, passed in by the caller as 'am'/'pm'.
  * Day-relative inputs (negative or >= 24) are normalized for display.
  */
-export function formatClock(decimalHours, hour12 = true, amPm = null) {
+export function formatClock(decimalHours, hour12 = true, amPm = null, lang = null) {
   const { h, m } = hoursToClock(decimalHours);
   const mm = String(m).padStart(2, '0');
-  if (!hour12) return `${String(h).padStart(2, '0')}:${mm}`;
+  // (B170) a prayer time is a value a reader acts on, so it reads in the
+  // reader's numerals: «٥:٢٠ ص». `lang` is optional on purpose — the alert
+  // scheduler formats a clock to COMPARE it with a stored string, and a
+  // comparison key must not change script, so a caller that passes no
+  // language keeps Western digits and every display surface passes one.
+  const num = (text) => (lang ? digits(text, lang) : text);
+  if (!hour12) return `${num(String(h).padStart(2, '0'))}:${num(mm)}`;
   const isPM = h >= 12;
   const period = amPm ? (isPM ? amPm.pm : amPm.am) : isPM ? 'PM' : 'AM';
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}:${mm} ${period}`;
+  return `${num(String(h12))}:${num(mm)} ${period}`;
 }
 
 /**

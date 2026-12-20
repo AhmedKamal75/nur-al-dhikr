@@ -598,7 +598,7 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
     return `
       <a class="home-prayer-ribbon__cell${isCurrent ? ' home-prayer-ribbon__cell--current' : ''}${isNext ? ' home-prayer-ribbon__cell--next' : ''}" ${navAttrs}${isCurrent ? ' aria-current="true"' : ''}>
         <span class="home-prayer-ribbon__topline"><span class="home-prayer-ribbon__name">${t('prayer.' + name, lang)}</span>${badge}</span>
-        <span class="home-prayer-ribbon__time" dir="ltr">${formatClock(times[name], hour12, amPm)}</span>
+        <span class="home-prayer-ribbon__time" dir="ltr">${formatClock(times[name], hour12, amPm, lang)}</span>
       </a>`;
   }).join('');
 
@@ -607,8 +607,8 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
     <div class="home-prayer-ribbon__head">
       ${title}
       <p class="home-prayer-ribbon__next">
-        <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span dir="ltr">${formatClock(next.hours, hour12, amPm)}</span></span>
-        <span class="home-prayer-strip__countdown" dir="ltr" data-home-countdown>—</span>
+        <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span dir="ltr">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
+        <span class="home-prayer-strip__countdown" dir="auto" data-home-countdown>—</span>
       </p>
     </div>
     <p class="home-prayer-ribbon__method">${prayerMethodLine(p, lang)}</p>

@@ -138,7 +138,7 @@ function resultPanel(state, lang) {
     <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${digits(pct, lang)}%</p>
 
     <div class="zakat-due">
-      <span class="zakat-due__label">${t('zakat.dueLabel', lang)} (2.5%)</span>
+      <span class="zakat-due__label">${t('zakat.dueLabel', lang)} (${digits('2.5', lang)}%)</span>
       <span class="zakat-due__amount" dir="ltr">${r.priceMissing ? '—' : formatAmount(r.due, cur, lang)}</span>
     </div>
     ${

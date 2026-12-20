@@ -117,7 +117,7 @@ function fastingPanelHTML(state, lang, today) {
             <span class="fast-row__text">
               <span class="fast-row__name">${t('fasting.remindTime', lang)}</span>
             </span>
-            <button type="button" class="chip" data-action="fasting-cycle-remind-time" dir="ltr" aria-label="${t('fasting.remindTime', lang)}">${prefs.remindTime}</button>
+            <button type="button" class="chip" data-action="fasting-cycle-remind-time" dir="auto" aria-label="${t('fasting.remindTime', lang)}">${digits(prefs.remindTime, lang)}</button>
           </div>
           ${
             anyRemind && perm !== 'granted'

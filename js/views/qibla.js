@@ -19,9 +19,21 @@ import { emptyStateHTML } from '../ui/emptyState.js';
 import { escapeHTML } from '../core/utils.js';
 import { qiblaBearing, distanceToKaabaKm, cardinalLabel, angleDelta } from '../domain/qibla.js';
 import * as compass from '../domain/compass.js';
-import { declinationCached, declinationLabel } from '../domain/wmm.js';
+import { declinationCached, declinationParts } from '../domain/wmm.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { digits } from '../core/i18n/plural.js';
+
+/**
+ * (B170) The local magnetic declination, in the reader's numerals and with the
+ * direction named in the reader's language. One definition for both places the
+ * page prints it (the detail row and the needle's explanation), so the two
+ * cannot drift apart — the bearing beside them already read Arabic-Indic.
+ */
+function declinationText(dDeg, lang) {
+  const parts = declinationParts(dDeg);
+  if (!parts) return null;
+  return `${digits(parts.value, lang)}\u00B0 ${t(`qibla.cardinal.${parts.dir.toLowerCase()}`, lang)}`;
+}
 
 export function renderQibla(state) {
   const lang = state.settings.language;
@@ -65,7 +77,7 @@ export function renderQibla(state) {
   // it by exactly this amount here. No fabrication: the model is NOAA's
   // own, embedded offline, and test-pinned against NOAA's published values.
   const declinationDeg = declinationCached(p.latitude, p.longitude);
-  const declLabel = declinationLabel(declinationDeg);
+  const declLabel = declinationText(declinationDeg, lang);
 
   return `
   <section class="view view--qibla">
@@ -203,7 +215,7 @@ export function updateQiblaCompassDOM(bearing, heading, source, lang, declinatio
     } else if (source === 'magnetic' && Number.isFinite(declinationDeg)) {
       next = t(aligned ? 'qibla.aligned' : 'qibla.turnToAlign', lang);
       title = t('qibla.needleCorrected', lang, {
-        d: declinationLabel(declinationDeg) ?? '',
+        d: declinationText(declinationDeg, lang) ?? '',
       });
     } else if (source === 'true') {
       next = t(aligned ? 'qibla.aligned' : 'qibla.turnToAlign', lang);

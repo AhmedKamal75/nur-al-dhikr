@@ -1,16 +1,16 @@
 {
   "provenance": {
-    "head": "eaa742ad",
-    "measuredPathsDirtyCount": 0
+    "head": "3fa48df2",
+    "measuredPathsDirtyCount": 9
   },
-  "generatedAt": "2026-12-20T19:39:22.087Z",
+  "generatedAt": "2026-12-20T20:25:43.913Z",
   "enforcing": false,
   "routes": 42,
   "cells": [
     {
       "route": "home",
       "path": "#/home",
-      "findings": 7,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -76,13 +76,13 @@
     {
       "route": "prayer",
       "path": "#/prayer",
-      "findings": 12,
+      "findings": 0,
       "exempted": 0
     },
     {
       "route": "qibla",
       "path": "#/qibla",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -100,7 +100,7 @@
     {
       "route": "calendar",
       "path": "#/calendar",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -112,7 +112,7 @@
     {
       "route": "zakat",
       "path": "#/zakat",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -148,7 +148,7 @@
     {
       "route": "settings",
       "path": "#/settings",
-      "findings": 1,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -226,7 +226,7 @@
     {
       "route": "prayer",
       "path": "#/prayer",
-      "findings": 12,
+      "findings": 0,
       "exempted": 0
     },
     {
@@ -260,290 +260,9 @@
       "exempted": 0
     }
   ],
-  "totalFindings": 35,
+  "totalFindings": 0,
   "totalExempted": 0,
-  "findings": [
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "div.home-prayer-ribbon__head > p.home-prayer-ribbon__next > span > span",
-      "text": "5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell.home-prayer-ribbon__cell--next > span.home-prayer-ribbon__time",
-      "text": "5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell > span.home-prayer-ribbon__time",
-      "text": "6:46 ص",
-      "latin": "6"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell > span.home-prayer-ribbon__time",
-      "text": "11:53 ص",
-      "latin": "11"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell > span.home-prayer-ribbon__time",
-      "text": "2:40 م",
-      "latin": "2"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell > span.home-prayer-ribbon__time",
-      "text": "4:59 م",
-      "latin": "4"
-    },
-    {
-      "route": "home",
-      "path": "#/home",
-      "kind": "text",
-      "where": "section.home-prayer-ribbon > div.home-prayer-ribbon__cells > a.home-prayer-ribbon__cell.home-prayer-ribbon__cell--current > span.home-prayer-ribbon__time",
-      "text": "6:19 م",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row.prayer-row--active > span.prayer-row__time",
-      "text": "5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "6:46 ص",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "11:53 ص",
-      "latin": "11"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "2:40 م",
-      "latin": "2"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "4:59 م",
-      "latin": "4"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "6:19 م",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot.prayer-timeline__dot--next",
-      "text": "الفجر · 5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "الشروق · 6:46 ص",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "الظهر · 11:53 ص",
-      "latin": "11"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "العصر · 2:40 م",
-      "latin": "2"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "المغرب · 4:59 م",
-      "latin": "4"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "العشاء · 6:19 م",
-      "latin": "6"
-    },
-    {
-      "route": "qibla",
-      "path": "#/qibla",
-      "kind": "text",
-      "where": "details.panel.qibla-details > div.qibla-details__body > div.qibla-detail-row > strong",
-      "text": "4.8° E",
-      "latin": "4"
-    },
-    {
-      "route": "calendar",
-      "path": "#/calendar",
-      "kind": "text",
-      "where": "div.calendar-secondary-disclosure__body > section.panel.panel--fasting > div.fast-row.fast-row--time > button.chip",
-      "text": "18:00",
-      "latin": "18"
-    },
-    {
-      "route": "zakat",
-      "path": "#/zakat",
-      "kind": "text",
-      "where": "section.view.view--zakat > section.panel.zakat-result > div.zakat-due > span.zakat-due__label",
-      "text": "الزكاة الواجبة (2.5%)",
-      "latin": "2"
-    },
-    {
-      "route": "settings",
-      "path": "#/settings",
-      "kind": "text",
-      "where": "details#settings-sec-voice > button.reciter-row.settings-voice-row > span.reciter-row__name > span.reciter-row__meta",
-      "text": "— 0.85×",
-      "latin": "0"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row.prayer-row--active > span.prayer-row__time",
-      "text": "5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "6:46 ص",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "11:53 ص",
-      "latin": "11"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "2:40 م",
-      "latin": "2"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "4:59 م",
-      "latin": "4"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "text",
-      "where": "section.panel.panel--times > div.prayer-list > div.prayer-row > span.prayer-row__time",
-      "text": "6:19 م",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot.prayer-timeline__dot--next",
-      "text": "الفجر · 5:20 ص",
-      "latin": "5"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "الشروق · 6:46 ص",
-      "latin": "6"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "الظهر · 11:53 ص",
-      "latin": "11"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "العصر · 2:40 م",
-      "latin": "2"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "المغرب · 4:59 م",
-      "latin": "4"
-    },
-    {
-      "route": "prayer",
-      "path": "#/prayer",
-      "kind": "title",
-      "where": "section.view.view--prayer > section.panel.panel--times > div.prayer-timeline > span.prayer-timeline__dot",
-      "text": "العشاء · 6:19 م",
-      "latin": "6"
-    }
-  ],
+  "findings": [],
   "exempted": [],
   "allowList": {
     "patterns": [

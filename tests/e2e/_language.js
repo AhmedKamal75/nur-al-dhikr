@@ -42,7 +42,12 @@ const DIGIT_RUN = /[0-9]+/g;
  */
 export const ALLOW = [
   {
-    name: 'version',
+    // (B170) Named for the shape it matches, not for the idea: a bare
+    // dot-separated version ("5.17.313") is a build key with no Arabic form,
+    // and it is a different shape from the `v`-prefixed one below. Two rules
+    // called `version` meant the allow-list test checked only the first and
+    // reported the second as missing — the instrument's own test caught it.
+    name: 'version-bare',
     // (B170, 2026-12-20) VERSIONS ONLY. This entry used to be named
     // `reference` and read /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g, which
     // strips any `d:dd` or `d.d` shape before the digit check runs. That

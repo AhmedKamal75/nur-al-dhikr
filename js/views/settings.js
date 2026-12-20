@@ -38,6 +38,7 @@ import { resolveHour12, formatClockHHMM } from '../domain/prayer.js';
 import * as speech from '../services/speech.js';
 import { installRowHTML } from './installRow.js';
 import { backupSummaryHTML } from './backupSummary.js';
+import { digits } from '../core/i18n/plural.js';
 
 /**
  * (v5.2.48) Accordion memory, persisted. The open section used to live in
@@ -439,7 +440,7 @@ function spokenVoiceRow(state, lang) {
   return `
   <button type="button" class="reciter-row settings-voice-row" data-action="speech-voice-open" aria-haspopup="dialog">
     <span class="reciter-row__name">${escapeHTML(value)}<span class="reciter-row__meta"> — ${escapeHTML(
-      `${rate}\u00d7`
+      `${digits(rate, lang)}\u00d7`
     )}</span></span>
     ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 16 })}
   </button>`;

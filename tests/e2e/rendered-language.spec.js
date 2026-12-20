@@ -191,6 +191,28 @@ test.describe('rendered language', () => {
           { timeout: 5000 }
         )
         .catch(() => {});
+      // (B170) The live countdowns are not in the view's HTML: a ticker patches
+      // them into the DOM on its own clock, so a sweep that reads at render time
+      // reads the "—" placeholder and measures nothing. On 2026-12-20 the home
+      // ribbon's countdown was still "6h 54m" in the Arabic interface while this
+      // sweep reported 0 findings across 42 routes, because it never saw the
+      // element after the ticker wrote it. The placeholder leaving is the app's
+      // own marker that the live layer has painted.
+      await page
+        .waitForFunction(
+          () => {
+            const hooks = document.querySelectorAll(
+              '[data-home-countdown],[data-prayer-countdown],[data-ramadan-countdown],[data-ambient-countdown]'
+            );
+            return [...hooks].every((el) => {
+              const text = (el.textContent || '').trim();
+              return text && text !== '\u2014' && text !== '-';
+            });
+          },
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {});
       await page.waitForTimeout(120); // let the patch layer settle
 
       const result = await page.evaluate(languageProbe, {

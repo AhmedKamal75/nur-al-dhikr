@@ -151,8 +151,21 @@ export function homeTick() {
   const h = Math.floor(totalSec / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;
+  // (B170) This countdown is the one surface the language sweep could not see:
+  // it is assembled here, in the ticker, with unit letters typed into a
+  // template — so no `t()` call site existed to find, and the sweep read the
+  // DOM before the first tick and saw the "—" placeholder. It reads in the
+  // reader's numerals and the reader's units now. Over an hour it borrows the
+  // prayer card's own units (units.h/units.m); under an hour it is a stopwatch
+  // reading, which is digits and a colon in both languages — there is no
+  // seconds unit in either table, and inventing one here would put an Arabic
+  // letter in code rather than in the dictionary.
+  const lang = state.settings.language;
+  const pad2 = (n) => digits(String(n).padStart(2, '0'), lang);
   el.textContent =
-    h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(s).padStart(2, '0')}s`;
+    h > 0
+      ? `${t('units.h', lang, { n: digits(h, lang) })} ${t('units.m', lang, { n: digits(m, lang) })}`
+      : `${digits(m, lang)}:${pad2(s)}`;
 
   // Prayer rollover: the name/clock-time next to the countdown is now stale.
   // Nudge a cheap re-render the same way the Ramadan ticker does.

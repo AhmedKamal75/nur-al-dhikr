@@ -200,7 +200,7 @@ export function renderPrayer(state) {
     const iq = isFard ? Math.floor(Number(iqama[name])) || 0 : 0;
     const iqamaLine =
       iq > 0 && Number.isFinite(Number(times[name]))
-        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }) })}</span>`
+        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang) })}</span>`
         : '';
     const logBtn = !isFard
       ? ''
@@ -212,7 +212,7 @@ export function renderPrayer(state) {
     <div class="prayer-row ${isNext ? 'prayer-row--active' : ''} ${isFallback ? 'prayer-row--fallback' : ''}">
       <span class="prayer-row__icon">${icon(PRAYER_ICONS[name], { size: 18 })}</span>
       <span class="prayer-row__name">${t('prayer.' + name, lang)}${isFallback ? ' <span class="prayer-row__fallback-mark" aria-hidden="true">*</span>' : ''}</span>
-      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}</span>
+      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}</span>
       ${iqamaLine}
       ${logBtn}
       <button type="button" class="icon-btn icon-btn--sm ${alertOn ? 'icon-btn--active-bell' : ''}" data-action="toggle-prayer-alert" data-prayer="${name}" aria-pressed="${alertOn}" aria-label="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}" title="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}">
@@ -346,7 +346,7 @@ export function renderPrayer(state) {
         const dots = tl.markers
           .map(
             (m) =>
-              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}`)}"></span>`
+              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}`)}"></span>`
           )
           .join('');
         return `
