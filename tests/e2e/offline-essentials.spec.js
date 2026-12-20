@@ -174,21 +174,18 @@ test('probe: route-abort versus setOffline', async ({ page, context }) => {
       () => {
         const raw = localStorage.getItem('nurAlDhikr:v2:state');
         if (!raw) return false;
-        try {
-          const s = JSON.parse(raw);
-          const auto = s?.settings?.offlineEssentialsAuto;
-          const rows = document.querySelectorAll('[data-offline-row]');
-          const done = document.body.innerText.match(/done|مكتمل|stored|محفوظ/gi) || [];
-          return auto === true && (rows.length > 0 || done.length > 0);
-        } catch {
-          return false;
-        }
+        const s = JSON.parse(raw);
+        const off = s?.settings?.offline || {};
+        const q = off.quran;
+        const m = off.mushaf;
+        return q && m && Number(q.total) > 0 && q.done === q.total && m.done === m.total;
       },
       null,
-      { timeout: 300_000 }
+      { timeout: 300000, polling: 1000 }
     )
     .then(() => true)
     .catch(() => false);
+  console.log('[offline-probe] stored=' + stored);
 
   // A. Network dead at the page, worker alive: every request aborted.
   await context.route('**/*', (route) => route.abort());
