@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "head": "3fa48df2",
-    "measuredPathsDirtyCount": 9
+    "head": "cd0e38d2",
+    "measuredPathsDirtyCount": 2
   },
-  "generatedAt": "2026-12-20T20:25:43.913Z",
-  "enforcing": false,
+  "generatedAt": "2026-12-20T21:30:40.918Z",
+  "enforcing": true,
   "routes": 42,
   "cells": [
     {
@@ -267,8 +267,12 @@
   "allowList": {
     "patterns": [
       {
-        "name": "version",
+        "name": "version-bare",
         "pattern": "\\b\\d+(?:\\.\\d+){2,}\\b"
+      },
+      {
+        "name": "timezone",
+        "pattern": "\\b[A-Z][A-Za-z]+\\/[A-Z][A-Za-z_+-]+\\b"
       },
       {
         "name": "url",

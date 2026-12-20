@@ -64,6 +64,14 @@ export const ALLOW = [
     pattern: /\b\d+(?:\.\d+){2,}\b/g,
   },
   {
+    name: 'timezone',
+    // (v5.17.318) An IANA zone id ("Africa/Cairo", "America/New_York") is a
+    // key: the reader matches it against the zone their own device shows, and
+    // it has no Arabic form. The prayer card and its clock-difference note
+    // print the same id, and both are correct to.
+    pattern: /\b[A-Z][A-Za-z]+\/[A-Z][A-Za-z_+-]+\b/g,
+  },
+  {
     name: 'url',
     // A reader who wants to check the provenance needs the Latin form.
     pattern: /(?:[a-z][a-z0-9+.-]*:\/\/\S*|www\.\S*|\b[a-z0-9-]+\.(?:com|org|net|io|dev)\b)/gi,

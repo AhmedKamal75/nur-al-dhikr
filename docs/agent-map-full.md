@@ -451,7 +451,7 @@ job: the live tickers (next-prayer + Ramadan countdowns), nudge shown-marking, a
 - exports: `ramadanTick` (function), `updateRamadanLifecycle` (function), `homeTick` (function), `updateHomeTickerLifecycle` (function), `prayerTick` (function), `ambientTick` (function), `updatePrayerTickerLifecycle` (function), `updateAmbientTickerLifecycle` (function), `maybeMarkNudgeShown` (function), `maybeProbeStorage` (function)
 - emits: —
 - handles: —
-- i18n: `prayer.`, `prayer.in`, `units.h`, `units.m`
+- i18n: `prayer.`, `prayer.in`, `units.h`, `units.m`, `units.s`
 - routes: `VIEWS.AMBIENT`, `VIEWS.HOME`, `VIEWS.PRAYER`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`
 
 ### `js/app/triggers.js`

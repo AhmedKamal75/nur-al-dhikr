@@ -501,24 +501,20 @@ export function compactPrayerMethodLine(prefs, lang) {
 }
 
 /**
- * (B170) The next-prayer card printed the raw IANA id ("Africa/Cairo") on an
- * Arabic screen. Intl already knows what to call that zone in the reader's
- * language, so this needs no table and no translation round; an unknown or
- * malformed zone falls back to the id rather than throwing inside a render.
+ * (B170) The zone beside the place, and in the mismatch note, is the IANA id
+ * itself ("Africa/Cairo"). It is a KEY, not prose: the reader matches it
+ * against the zone their own device or system settings show, and it has no
+ * Arabic form. An earlier version of this function asked Intl for the zone's
+ * long name in the reader's language, which reads better in isolation and was
+ * wrong twice: the name changes with daylight saving ("Central European
+ * Standard Time" in December, "...Summer Time" in July), so the same zone
+ * printed two different labels across the year, and the note beside it still
+ * carried the id, so one card named one zone two ways. The function stays as
+ * the single place that decides this, and it still guards a malformed zone
+ * rather than throwing inside a render.
  */
-export function prayerZoneName(zone, lang) {
-  const id = typeof zone === 'string' ? zone.trim() : '';
-  if (!id) return '';
-  try {
-    const parts = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en-US', {
-      timeZone: id,
-      timeZoneName: 'long',
-    }).formatToParts(new Date());
-    const named = parts.find((part) => part.type === 'timeZoneName')?.value;
-    return named || id;
-  } catch {
-    return id;
-  }
+export function prayerZoneName(zone) {
+  return typeof zone === 'string' ? zone.trim() : '';
 }
 
 export function prayerMethodLine(prefs, lang) {

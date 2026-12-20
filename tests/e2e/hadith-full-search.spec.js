@@ -46,7 +46,11 @@ for (const lang of ['en', 'ar'])
     const query = lang === 'en' ? 'needle fixture' : 'اختبار خاص';
     await page.locator('#hadith-grid-search-input').fill(query);
     await expect(page.locator('.hadith-hit')).toHaveCount(10);
-    await expect(page.locator('.hadith-pager__status')).toContainText('237');
+    // (v5.17.318) The pager's totals are counts, so they read in the reader's
+    // numerals; the hit's own "#237" below is a reference and stays Western.
+    const count = (n) =>
+      lang === 'ar' ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+    await expect(page.locator('.hadith-pager__status')).toContainText(count(237));
     await page.evaluate((q) => {
       location.hash = `#/hadith?q=${encodeURIComponent(q)}&page=24`;
     }, query);
@@ -55,7 +59,7 @@ for (const lang of ['en', 'ar'])
     await expect(page.locator('.hadith-hit__meta').last()).toContainText('#237');
     await page.locator('[data-action="hadith-grid-prev"]').click();
     await expect(page.locator('.hadith-hit')).toHaveCount(10);
-    await expect(page.locator('.hadith-pager__status')).toContainText('23/24');
+    await expect(page.locator('.hadith-pager__status')).toContainText(`${count(23)}/${count(24)}`);
     expect(fetched).toEqual([]);
     const pagerGeometry = await page.locator('.hadith-pager').evaluate((el) => {
       const r = el.getBoundingClientRect();
