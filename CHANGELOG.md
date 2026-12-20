@@ -1,3 +1,7 @@
+# v5.17.315 - Dates read in Arabic
+
+- Dates in the Arabic interface now use Arabic digits. The Hijri year ends in هـ instead of AH, and the numbers on your review cards read in Arabic too.
+
 # v5.17.314 - One card instead of six blank times
 
 - New readers now get one card asking for location instead of six blank prayer times. The measurements panel on Statistics is a closed row. And if getting your location times out, you're no longer told you blocked it.

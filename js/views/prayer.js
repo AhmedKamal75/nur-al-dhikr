@@ -663,13 +663,10 @@ export function buildMonthModal(state, year, month) {
   });
   if (!table) return '';
   const context = monthTimetableContext(p, table.year, table.month, lang);
-  const monthName = new Date(year, month - 1, 1).toLocaleDateString(
-    dateLocale(lang, 'en-US'),
-    {
-      month: 'long',
-      year: 'numeric',
-    }
-  );
+  const monthName = new Date(year, month - 1, 1).toLocaleDateString(dateLocale(lang, 'en-US'), {
+    month: 'long',
+    year: 'numeric',
+  });
   const prev = month === 1 ? { y: year - 1, m: 12 } : { y: year, m: month - 1 };
   const next = month === 12 ? { y: year + 1, m: 1 } : { y: year, m: month + 1 };
   const headCells = PRAYER_EXPORT_ORDER.map(
