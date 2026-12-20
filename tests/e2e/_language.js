@@ -42,11 +42,21 @@ const DIGIT_RUN = /[0-9]+/g;
  */
 export const ALLOW = [
   {
-    name: 'reference',
-    // An ayah reference (2:255), a hadith number (2855.2), a page number in a
-    // jump input: a key the reader copies out to match somewhere else stays
-    // Latin, and the app is right to render it that way in Arabic.
-    pattern: /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g,
+    name: 'version',
+    // (B170, 2026-12-20) VERSIONS ONLY. This entry used to be named
+    // `reference` and read /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g, which
+    // strips any `d:dd` or `d.d` shape before the digit check runs. That
+    // swallowed every clock in the app — the prayer page's "5:20", the
+    // Ramadan iftar time, the qibla countdown — so no time on any route had
+    // ever been visible to this sweep, and a measurement with a decimal point
+    // ("12.4 MB") was never checked either. It was written to let an ayah
+    // reference (2:255) and a hadith number (2855.2) stay Latin, which is a
+    // real policy; what it cost was every clock and every decimal in the
+    // product, silently, for the life of the rule. A bare `d:dd` is a time,
+    // not a reference, and a single decimal is a measurement, not a key.
+    // Only the version shape stays: three or more dot-separated numbers is a
+    // version, and Latin digits there are correct in both languages.
+    pattern: /\b\d+(?:\.\d+){2,}\b/g,
   },
   {
     name: 'url',
