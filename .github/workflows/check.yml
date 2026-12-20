@@ -642,10 +642,16 @@ jobs:
           tests/e2e/mushaf-zoom.spec.js tests/e2e/mushaf-sheet.spec.js
           tests/e2e/language-switch-everywhere.spec.js tests/e2e/offline-essentials.spec.js
           tests/e2e/install-path.spec.js
-          ${{ inputs.engine_grep && format('--grep {0}', inputs.engine_grep) || '' }}
-          ${{ inputs.engine_repeat && format('--repeat-each {0}', inputs.engine_repeat) || '' }}
+          ${ENGINE_GREP:+--grep "$ENGINE_GREP"}
+          ${ENGINE_REPEAT:+--repeat-each "$ENGINE_REPEAT"}
         env:
           CI: true
+          # Passed through the environment, not interpolated into the command:
+          # a grep is a pattern, and `a|b` interpolated bare is a shell pipe.
+          # The first dispatch of this input failed with EPIPE and exit 127 for
+          # exactly that reason.
+          ENGINE_GREP: ${{ inputs.engine_grep }}
+          ENGINE_REPEAT: ${{ inputs.engine_repeat }}
           # (B169 branch, 2026-12-20) The config's retries are CI ? 2 : 0, and
           # this job was the only gate leg that left it at 2 — so the one leg
           # verifying Firefox and WebKit was the one leg allowed to report green
