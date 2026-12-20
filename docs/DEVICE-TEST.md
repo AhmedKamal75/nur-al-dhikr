@@ -4,6 +4,30 @@ These behaviors have no headless equivalent — a simulator cannot produce
 touch gestures, sensors, haptics, or OS audio policy. Run this pass on one
 physical phone before any release claim. Check off with date + device.
 
+## What the headless gate can and cannot see (C94, 2026-12-20)
+
+The engine leg runs chromium, firefox and webkit in `check.yml`; the four
+viewport tiers run in the matrix leg. Three engine behaviours are recorded
+here because no headless spec can measure them, and the next person should
+start from the evidence rather than from an afternoon on the modal runtime:
+
+- **Firefox and WebKit leave native fullscreen on a tap inside the page** —
+  their own escape hatch. Proven three ways on 2026-12-20: the app never calls
+  `document.exitFullscreen`; wiping `#modal-root` by hand leaves fullscreen up;
+  and a tap near the top of the page still exits fullscreen with the close
+  button's `data-action` removed, so `closeModal` never runs. The tap that
+  leaves fullscreen is consumed, so the sheet it was aimed at stays open and
+  needs one more tap. The reader's way back — the fullscreen toggle, present
+  and hit-testable after the exit — is asserted in
+  `tests/e2e/mushaf-zoom.spec.js`, which skips on Firefox because every control
+  its contract needs sits inside the surface the browser is leaving.
+- **`env(safe-area-inset-*)` resolves to 0 on every headless runner**, in both
+  engines, and the harness has no inset emulation. A WebKit spec for the insets
+  would always pass, which is worse than a gap: check them here, on a phone.
+- **`@font-face` prefers `local('Amiri')`**, so a machine with the font
+  installed measures differently from CI, where both engines load the same
+  woff2. A metric difference on a developer's machine is not an engine defect.
+
 ## Setup
 
 - [ ] Serve over HTTP on LAN (`python3 -m http.server 8080`), open on the

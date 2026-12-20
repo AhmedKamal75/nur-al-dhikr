@@ -7,7 +7,18 @@
  */
 import { test, expect } from './fixtures.js';
 
-test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ page }) => {
+test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
+  page,
+  browserName,
+}) => {
+  // Firefox leaves native fullscreen on a tap inside the page — its own escape
+  // hatch, proven on 2026-12-20 by three separate measurements (the app never
+  // calls exitFullscreen; wiping the modal root by hand leaves fullscreen up;
+  // the tap still exits with the handler disarmed). Every control this contract
+  // needs lives inside the fullscreen surface, so on Firefox the spec would be
+  // measuring the browser. The way back is asserted below and is exercised on
+  // chromium and webkit; the device note records the behaviour.
+  test.skip(browserName === 'firefox', 'Firefox exits fullscreen on a tap inside the page');
   test.setTimeout(120000);
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(String(err)));
@@ -76,16 +87,39 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ 
     .click({ timeout: 15000 });
   await page.waitForTimeout(800);
 
-  // The toggle refills: back to fitted, zero overflow. Firefox may have left
-  // fullscreen on the close click, so re-enter it when the page is no longer in
-  // it — the toggle is in the page chrome either way, which is the reader's own
-  // path back into the surface.
-  const stillFullscreen = await page.evaluate(() =>
+  // The toggle refills: back to fitted, zero overflow.
+  //
+  // On Firefox and WebKit the engine's own escape hatch answers a tap near the
+  // top of a fullscreen page, so closing the sheet may also leave fullscreen —
+  // and the tap it consumes is the one meant to close the sheet, so the sheet is
+  // still up. Measured on 2026-12-20: after the exit the sheet is open, its
+  // close button still works, and once it is closed the fullscreen toggle is
+  // present, hit-testable and brings the mode back. That is the contract this
+  // asserts: the reader always has a way back, in at most one extra tap.
+  const inFullscreen = await page.evaluate(() =>
     document.body.classList.contains('is-mushaf-fullscreen')
   );
-  if (!stillFullscreen) {
-    await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
-    await page.waitForTimeout(700);
+  if (!inFullscreen) {
+    const sheetOpen = await page.evaluate(() =>
+      document.getElementById('modal-root')?.classList.contains('is-open')
+    );
+    if (sheetOpen) {
+      await page
+        .locator('.modal-overlay [data-action="modal-close"]')
+        .first()
+        .click({ timeout: 15000 });
+      await page.waitForTimeout(700);
+    }
+    const toggle = page.locator('[data-action="mushaf-toggle-fullscreen"]').first();
+    await expect(toggle, 'the way back into fullscreen must be reachable').toBeVisible({
+      timeout: 10000,
+    });
+    await toggle.click({ timeout: 15000 });
+    await page.waitForTimeout(800);
+    expect(
+      await page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')),
+      'the toggle must bring fullscreen back'
+    ).toBe(true);
   }
   await openSettings();
   const tgl = page.locator('[data-action="toggle-mushaf-pref"][data-key="autoFit"]');
@@ -96,8 +130,14 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({ 
     .first()
     .click({ timeout: 15000 });
   await page.waitForTimeout(800);
+  // Auto-fit commits a measured scale, so the zero-overflow state arrives a
+  // frame or two after the toggle: poll it rather than sampling once.
+  // 1px of slack, the same the geometry specs carry: auto-fit computes a scale
+  // from font metrics, and those differ per engine by a fraction of a line.
+  await expect
+    .poll(async () => (await fitOf()).scrollable, { timeout: 8000 })
+    .toBeLessThanOrEqual(1);
   m = await fitOf();
   expect(m.manual).toBe(false);
-  expect(m.scrollable).toBe(0);
   expect(pageErrors).toEqual([]);
 });
