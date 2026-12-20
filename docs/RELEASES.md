@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.316 - The calendar reads in Arabic
+
+Date: 2026-12-20
+
+- The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.
+
+Arabic: صارت أرقام التقويم عربية كلها: رأس التاريخ الهجري، وسطر الشهر تحته، والتاريخ الهجري في نافذة اليوم، وصفي الشبكة، أيام الميلادي والأيام الهجرية تحتها. فبعد أن كان أعلى الشاشة يقرأ بالأرقام العربية وما تحته باللاتينية، صارت الشاشة تُقرأ بأرقام عربية من أعلاها إلى أسفلها. وصارت تواريخ الإصدارات في «حول التطبيق» تُكتب بالحروف: «٥ ديسمبر ٢٠٢٦» بدل 2026-12-20.
+
 ## v5.17.315 - Dates read in Arabic
 
 Date: 2026-12-20

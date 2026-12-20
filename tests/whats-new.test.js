@@ -213,7 +213,10 @@ describe('About section', () => {
     assert.doesNotMatch(html, /in English for now/);
     assert.match(html, /Version 2\.0\.0/);
     assert.match(html, /T2\.0\.0/);
-    assert.match(html, /2026-12-05/);
+    // (v5.17.316, C84) the date is rendered as a date a reader reads, not an
+    // ISO string; the slice still carries the ISO form.
+    assert.match(html, /5 December 2026/);
+    assert.doesNotMatch(html, /2026-12-05/);
     assert.match(html, /English 2\.0\.0\./);
     assert.doesNotMatch(html, /عربي/, 'EN reader sees the English note');
   });
@@ -420,7 +423,9 @@ describe('review pins (C40 delta)', () => {
       'ar'
     );
     assert.match(html, /<bdi dir="ltr">T2\.0\.0<\/bdi>/);
-    assert.match(html, /<bdi class="about-whatsnew__date" dir="ltr">2026-12-05<\/bdi>/);
+    // The bdi keeps the date in one run; the run is now a formatted date, and
+    // in Arabic that means Arabic-Indic digits.
+    assert.match(html, /<bdi class="about-whatsnew__date">٥ ديسمبر ٢٠٢٦<\/bdi>/);
   });
 });
 

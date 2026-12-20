@@ -131,7 +131,7 @@ function fastingPanelHTML(state, lang, today) {
           <div class="panel__header"><h2>${t('fasting.todayTitle', lang)}</h2></div>
           <div class="fast-row">
             <span class="fast-row__text">
-              <span class="fast-row__name">${t('calendar.today', lang)} — ${hToday.day} ${escapeHTML(hToday.monthName[lang] || hToday.monthName.en)}</span>
+              <span class="fast-row__name">${t('calendar.today', lang)} — ${digits(hToday.day, lang)} ${escapeHTML(hToday.monthName[lang] || hToday.monthName.en)}</span>
               ${todayCats.length ? `<span class="fast-row__hint">${todayCats.map((c) => t(`fasting.cat.${c}`, lang)).join(' · ')}</span>` : ''}
             </span>
             <button type="button" class="chip ${todayFasted ? 'chip--active' : ''}" data-action="ramadan-toggle-fast" data-log-key="${todayLogKey}" data-day="${hToday.day}" aria-pressed="${todayFasted}">
@@ -168,9 +168,9 @@ function hijriRangeLabel(dayCellsData, lang) {
   const ah = t('calendar.ah', lang);
   const name = (c) => escapeHTML(c.hMonthName[lang] || c.hMonthName.en);
   if (first.hYear === last.hYear) {
-    return `${name(first)} \u2013 ${name(last)} ${first.hYear} ${ah}`;
+    return `${name(first)} \u2013 ${name(last)} ${digits(first.hYear, lang)} ${ah}`;
   }
-  return `${name(first)} ${first.hYear} \u2013 ${name(last)} ${last.hYear} ${ah}`;
+  return `${name(first)} ${digits(first.hYear, lang)} \u2013 ${name(last)} ${digits(last.hYear, lang)} ${ah}`;
 }
 
 function monthParamFor(date) {
@@ -236,8 +236,8 @@ export function renderCalendar(state) {
       const hasNote = notedDates.has(c.key);
       return `
     <button type="button" class="cal-cell cal-cell--dual ${c.isToday ? 'cal-cell--today' : ''} ${c.isWhite ? 'cal-cell--white' : ''}" data-action="calendar-open-day" data-date="${c.key}" aria-label="${escapeHTML(dayLabel)}${hasNote ? ` · ${t('calendar.hasNotes', lang)}` : ''}">
-      <span class="cal-cell__g">${c.gDay}</span>
-      <span class="cal-cell__h">${c.hDay}</span>
+      <span class="cal-cell__g">${digits(c.gDay, lang)}</span>
+      <span class="cal-cell__h">${digits(c.hDay, lang)}</span>
       ${hasNote ? '<span class="cal-cell__dot" aria-hidden="true"></span>' : ''}
     </button>`;
     })
@@ -269,8 +269,8 @@ export function renderCalendar(state) {
     </div>
 
     <div class="hijri-today">
-      <span class="hijri-today__day">${hToday.day}</span>
-      <span class="hijri-today__month">${escapeHTML(hToday.monthName[lang] || hToday.monthName.en)} ${hToday.year} ${t('calendar.ah', lang)}</span>
+      <span class="hijri-today__day">${digits(hToday.day, lang)}</span>
+      <span class="hijri-today__month">${escapeHTML(hToday.monthName[lang] || hToday.monthName.en)} ${digits(hToday.year, lang)} ${t('calendar.ah', lang)}</span>
       <span class="hijri-today__gregorian">${today.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
     </div>
 

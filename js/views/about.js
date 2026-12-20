@@ -6,13 +6,14 @@
  * install / backup). The "For AI assistants" section is retired — this
  * page speaks to the person holding the device.
  */
-import { t, isRTL } from '../core/i18n.js';
+import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, pickLocale } from '../core/utils.js';
 import { APP_VERSION, VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { installRowHTML } from './installRow.js';
 import { entryForLang } from '../domain/whatsNew.js';
+import { keyToDate } from '../domain/review.js';
 
 /** A "what you can do" row — icon + plain sentence. */
 function capabilityRow(iconName, textKey, lang) {
@@ -93,7 +94,7 @@ export function whatsNewHTML(state, lang) {
       .map(({ r, v }, i) => {
         const title = v.title ? ` \u2014 <bdi dir="ltr">${escapeHTML(v.title)}</bdi>` : '';
         const date = r.date
-          ? ` <bdi class="about-whatsnew__date" dir="ltr">${escapeHTML(r.date)}</bdi>`
+          ? ` <bdi class="about-whatsnew__date">${escapeHTML(releaseDateLabel(r.date, lang))}</bdi>`
           : '';
         const dir = lang === 'ar' && !v.english ? 'rtl' : v.english ? 'ltr' : undefined;
         const note =
@@ -113,6 +114,22 @@ export function whatsNewHTML(state, lang) {
       <summary class="about-disclosure__summary">${t('about.whatsNew', lang)}</summary>
       <div class="about-disclosure__body">${body}</div>
     </details>`;
+}
+
+/**
+ * (v5.17.316, C84) The what's-new date, as a date rather than an ISO string.
+ *
+ * "2026-12-20" is a format a machine parses and a person decodes. The list is
+ * read, so it uses the same formatter as every other date in the app.
+ */
+function releaseDateLabel(iso, lang) {
+  const d = keyToDate(String(iso));
+  if (!d) return String(iso);
+  return d.toLocaleDateString(dateLocale(lang, 'en-GB'), {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 }
 
 export function renderAbout(state, flags = {}) {

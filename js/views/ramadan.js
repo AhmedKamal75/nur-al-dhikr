@@ -324,7 +324,7 @@ export function renderRamadan(state) {
   const { inRamadan, hijri } = ramadanInfo(new Date());
   // (C84) the era is a word, not a constant: «هـ» in Arabic, "AH" in English,
   // from the same key the calendar and the home hero already use.
-  const hijriDateLabel = `${hijri.day} ${pickLocale(hijri.monthName, lang)} ${hijri.year} ${t('calendar.ah', lang)}`;
+  const hijriDateLabel = `${digits(hijri.day, lang)} ${pickLocale(hijri.monthName, lang)} ${digits(hijri.year, lang)} ${t('calendar.ah', lang)}`;
 
   let main;
 

@@ -93,6 +93,21 @@ export const ALLOW_LITERALS = [
   { text: 'CSS', reason: 'a technology’s own name' },
   { text: 'JavaScript', reason: 'a technology’s own name' },
   { text: 'hadith-api', reason: 'a dataset’s own name, cited in the provenance' },
+  {
+    text: 'تذكير زكاة الفطر (28 رمضان)',
+    reason:
+      'static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in.',
+  },
+  {
+    text: 'بدل 2026-12-20',
+    reason:
+      "the release note for v5.17.316 quotes the old ISO form beside the new written-out one, which is the whole point of the sentence: a before/after pair. The quoted before cannot be Arabicised without deleting the contrast. Masked as the phrase rather than as the bare date so the allowance cannot cover an ISO date that appears in a note for any other reason. Clears when this note leaves the What's new list, which the generator does at five releases.",
+  },
+  {
+    text: 'يُطلق مرة صباح 28 رمضان من كل عام.',
+    reason:
+      'the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy.',
+  },
 ];
 
 /**
@@ -139,6 +154,12 @@ export function reciterLiterals(reciters) {
  * are not exemptions: the Latin is right here, and the reason is written
  * beside each one.
  */
+// (C84) Some entries here protect a state the sweep never renders: a row behind a
+// closed disclosure, a panel behind a toggle. Those entries are still correct and
+// still needed, because the alternative is a red the moment a fixture opens the
+// lid, but they are not exercised by the run. So "0 findings, 0 exempted" is not
+// evidence that the state behind them was checked, and each such entry says so in
+// its own reason rather than relying on this note.
 export const ALLOW_SELECTORS = [
   {
     selector: '.source-list li, .source-list',
@@ -158,7 +179,7 @@ export const ALLOW_SELECTORS = [
   {
     selector: '.drill__translation',
     reason:
-      'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic.',
+      'a verse translation the reader turned on — the allow-list’s “content the reader asked for in another language”. The Arabic verse is rendered beside it; this is not a verse missing its Arabic. NOTE: the sweep walks a fresh profile with translation off, so it does not render this state either; the entry protects the reader who turns it on without being exercised by the run.',
   },
 ];
 
@@ -168,33 +189,11 @@ export const ALLOW_SELECTORS = [
  * clearer is debt; one without is a hiding place.
  */
 export const EXEMPTIONS = [
-  {
-    selector: '.home-hero__hijri',
-    reason: 'the Hijri date renders Latin digits (9 رجب 1448 هـ)',
-    clearsWhen:
-      'C84, the dates batch: 29 platform calls, 25 changing, 4 pinned, and the ar-u-nu-arab rule the counts styleguide carries',
-  },
-  {
-    selector: '.hijri-today, .cal-nav__label, .cal-month, .calendar-grid, .cal-cell, .cal-cell__h',
-    reason: 'the calendar renders Hijri and Gregorian dates with Latin digits',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.toggle-row__label, .toggle-row, .fast-row__name',
-    reason: 'the Ramadan reminder names its Hijri day (28 رمضان)',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.panel--nudge__line, #settings-sec-notifications .panel__subtext',
-    reason: 'the library nudge names a Hijri date and a Gregorian month',
-    clearsWhen: 'C84, the dates batch',
-  },
-  {
-    selector: '.about-whatsnew__date',
-    reason:
-      'the what’s-new list shows each release date as an ISO string — a machine format where a reader should see a date',
-    clearsWhen: 'C84, the dates batch',
-  },
+  // (v5.17.316, C84) Empty on purpose. Every entry here named the dates batch
+  // as its clearer, and the dates batch has shipped, so the surfaces are back
+  // under the rule: if one of them still renders Latin digits, that is a
+  // finding now, not an exemption. A new entry needs a reason and a clearer in
+  // the same breath - one without either is indistinguishable from a miss.
 ];
 
 /**
