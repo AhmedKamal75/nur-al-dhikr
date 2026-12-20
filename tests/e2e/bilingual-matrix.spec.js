@@ -166,6 +166,16 @@ test.describe('bilingual layout integrity', () => {
 
     const cells = [];
     const defects = [];
+    // (B170) What is behind a closed disclosure. Every geometry cell above
+    // measures the page as the reader first meets it, so a `<details>` that
+    // starts closed has never been measured at all — the qibla page's
+    // declination row, the About page's secondary material, the hadith
+    // narrator panel. These findings are RECORDED and not enforced: a closed
+    // panel is a place this sweep cannot see, so a fix for one belongs in its
+    // own branch with its own measurement, not folded into the branch that
+    // built the instrument (AGENTS.md: an instrument branch does not fix what
+    // its instrument finds).
+    const disclosures = [];
 
     for (const lang of LANGS) {
       for (const fontScale of SCALES) {
@@ -245,6 +255,51 @@ test.describe('bilingual layout integrity', () => {
           if (result.slack > 1 || result.overflowCount > 0 || result.hardClipCount > 0) {
             defects.push(...formatDefects(label, result));
           }
+
+          // One disclosure at a time, opened, measured, closed. Worst cell only
+          // (Arabic at 200%): the widest text in the direction that reflows,
+          // and 43 extra passes rather than 172 so the sweep stays affordable.
+          if (lang === 'ar' && fontScale === SCALES[SCALES.length - 1]) {
+            const count = await page.locator('#main details').count();
+            cells[cells.length - 1].disclosures = count;
+            for (let i = 0; i < count; i++) {
+              const opened = await page.evaluate((idx) => {
+                const el = document.querySelectorAll('#main details')[idx];
+                if (!el) return false;
+                el.open = true;
+                return true;
+              }, i);
+              if (!opened) break;
+              await page.waitForTimeout(80);
+              const inside = await probeLayout(page);
+              if (
+                inside.slack > 1 ||
+                inside.overflowCount > 0 ||
+                inside.hardClipCount > 0 ||
+                inside.softClipCount > 0
+              ) {
+                disclosures.push({
+                  lang,
+                  fontScale,
+                  route: route.view,
+                  path: route.path,
+                  disclosure: i,
+                  slack: inside.slack,
+                  overflowCount: inside.overflowCount,
+                  hardClipCount: inside.hardClipCount,
+                  softClipCount: inside.softClipCount,
+                  defects: formatDefects(
+                    `${lang} @${fontScale} ${route.path} details#${i}`,
+                    inside
+                  ),
+                });
+              }
+              await page.evaluate((idx) => {
+                const el = document.querySelectorAll('#main details')[idx];
+                if (el) el.open = false;
+              }, i);
+            }
+          }
         }
 
         await context.close();
@@ -293,12 +348,29 @@ test.describe('bilingual layout integrity', () => {
             softClipCells: cells.filter((c) => c.softClipCount > 0).length,
           },
           defects,
+          disclosures,
           cells,
         },
         null,
         2
       )}\n`
     );
+
+    // The disclosure pass speaks even when it is clean, because a pass that
+    // only prints when it finds something is indistinguishable from a pass
+    // that did not run.
+    const disclosureLines = disclosures.flatMap((d) => d.defects);
+    console.log(
+      `\n[geometry] closed disclosures: ${disclosures.length} finding(s) across ` +
+        `${cells.filter((c) => c.disclosures).length} route(s) at ar@${SCALES[SCALES.length - 1]}` +
+        (disclosureLines.length ? `\n${disclosureLines.join('\n')}` : '')
+    );
+    testInfo.attach('closed-disclosures', {
+      body: disclosureLines.length
+        ? disclosureLines.join('\n')
+        : 'no findings inside closed disclosures',
+      contentType: 'text/plain',
+    });
 
     testInfo.attach('geometry-summary', {
       body: defects.length ? defects.join('\n') : 'no defects found',
