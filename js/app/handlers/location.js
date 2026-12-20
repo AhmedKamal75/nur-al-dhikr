@@ -13,15 +13,66 @@ import { showToast } from '../../ui/toast.js';
 import * as compass from '../../domain/compass.js';
 import { CITY_PRESETS } from '../../domain/locations.js';
 
+/**
+ * (C90a) one fix in flight at a time. The action is shared by five surfaces
+ * (Home's card, the Prayer view, onboarding, Qibla, Ramadan, the view
+ * sheet), none of which had a busy state, so a double tap fired two
+ * getCurrentPosition calls and let the second fix overwrite the first.
+ */
+let locating = false;
+
 export const clickHandlers = {
-  'prayer-request-location': () => {
+  'prayer-request-location': async (_ds, _event, element) => {
     const lang = store.getState().settings.language;
     if (!navigator.geolocation) {
       showToast(t('prayer.locationUnavailable', lang));
       return;
     }
+    if (locating) return;
+    locating = true;
+
+    // Busy: disable and relabel in place. The label is captured rather than
+    // assumed, because this button says three different things depending on
+    // where it is rendered ("Enable Location" on the Prayer view, Qibla,
+    // Ramadan and the view sheet; "Use my location" on Home's card). It is
+    // innerHTML, not textContent, so the location icon those buttons carry
+    // survives the round trip.
+    const button = element && element.tagName === 'BUTTON' ? element : null;
+    const label = button ? button.innerHTML : '';
+    if (button) {
+      button.disabled = true;
+      button.textContent = t('home.locating', lang);
+    }
+    const restore = () => {
+      locating = false;
+      if (!button) return;
+      button.disabled = false;
+      button.innerHTML = label;
+    };
+
+    // A refused permission cannot be granted by asking again: the browser
+    // fails the call immediately and the reader gets nothing but a prompt
+    // that will not appear. Read the answer the browser already holds (no
+    // new storage key, nothing sent anywhere) and answer a refusal with the
+    // unblock steps instead of a doomed call. No Permissions API, or a
+    // browser that refuses this query, proceeds exactly as before.
+    let permission = null;
+    try {
+      permission = await navigator.permissions?.query({ name: 'geolocation' });
+    } catch {
+      permission = null;
+    }
+    if (permission?.state === 'denied') {
+      restore();
+      openModal(locationPermissionGuidanceHTML(lang), {
+        labelledBy: 'modal-title-location-help',
+      });
+      return;
+    }
+
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        restore();
         store.dispatch(
           actions.updatePrayerSettings({
             latitude: pos.coords.latitude,
@@ -39,10 +90,20 @@ export const clickHandlers = {
           })
         );
       },
-      () => {
-        openModal(locationPermissionGuidanceHTML(lang), {
-          labelledBy: 'modal-title-location-help',
-        });
+      (err) => {
+        restore();
+        // (C90a) Branch on WHY. Code 1 (PERMISSION_DENIED) is the only
+        // failure the unblock steps answer. A timeout (3) or an unavailable
+        // position (2) is not a permission problem, and showing "Location
+        // access was blocked" with four steps to unblock it sent the reader
+        // to fix something that was never broken.
+        if (err && err.code === 1) {
+          openModal(locationPermissionGuidanceHTML(lang), {
+            labelledBy: 'modal-title-location-help',
+          });
+        } else {
+          showToast(t('home.locationFailed', lang));
+        }
       },
       { enableHighAccuracy: false, timeout: 10000 }
     );

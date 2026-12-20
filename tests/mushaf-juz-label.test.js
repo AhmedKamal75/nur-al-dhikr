@@ -1,0 +1,59 @@
+/**
+ * tests/mushaf-juz-label.test.js — (v5.17.314) a medallion with nothing to name.
+ *
+ * The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the
+ * mushaf page's juz medallion on the tablet matrix. A facing page whose
+ * document has not arrived yet renders as pending paper, and the label
+ * formatted that absent juz straight into the string, so a reader
+ * mid-recitation saw the word "undefined" printed into the page margin.
+ *
+ * The rule this pins: absence is not a value. With no juz to name, the label
+ * is empty and the caller renders no medallion at all — not an empty box, not
+ * a dash where a number belongs.
+ */
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import { juzLabelFor } from '../js/views/mushafReader.js';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const src = (p) => readFileSync(`${ROOT}${p}`, 'utf8');
+
+const META = { juzFirstPage: [1, 22, 42] };
+
+describe('juzLabelFor: a label only when there is something to name', () => {
+  test('no juz at all renders nothing, in both languages', () => {
+    for (const lang of ['ar', 'en']) {
+      assert.equal(juzLabelFor(META, 3, undefined, lang), '', `${lang}: undefined juz`);
+      assert.equal(juzLabelFor(META, 3, null, lang), '', `${lang}: null juz`);
+      assert.equal(juzLabelFor(META, 3, NaN, lang), '', `${lang}: NaN juz`);
+      assert.equal(juzLabelFor(META, 3, 'not a number', lang), '', `${lang}: junk juz`);
+    }
+  });
+
+  test('a real juz still names itself, and never the word undefined', () => {
+    const en = juzLabelFor(META, 23, 2, 'en');
+    assert.match(en, /2/);
+    assert.match(en, /\//);
+    assert.ok(!en.includes('undefined'), `label leaked "undefined": ${en}`);
+    const ar = juzLabelFor(META, 23, 2, 'ar');
+    assert.ok(!ar.includes('undefined'), `Arabic label leaked "undefined": ${ar}`);
+    assert.match(ar, /[٠-٩]/, 'Arabic label uses Arabic-Indic digits');
+  });
+
+  test('the page article renders the medallion only when the label exists', () => {
+    const source = src('js/views/mushafReader.js');
+    // The pending-page branch must not interpolate the label into a span
+    // unconditionally: that is the exact shape that printed "undefined".
+    assert.ok(
+      !/<span class="mushaf-page__juz-medallion">\$\{icon\([^)]*\)\}\$\{juzLabelFor\(/.test(source),
+      'the medallion is rendered unconditionally again'
+    );
+    assert.match(
+      source,
+      /juzLabel \? `<span class="mushaf-page__juz-medallion">/,
+      'guarded render'
+    );
+  });
+});

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 394
+- js modules: 285 — data files: 30 — tests: 395
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -565,7 +565,7 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 - exports: `clickHandlers` (object), `changeHandlers` (const)
 - emits: —
 - handles: `prayer-manual-location`, `prayer-request-location`, `prayer-use-city`, `qibla-enable-compass`
-- i18n: `prayer.locationSet`, `prayer.locationUnavailable`, `qibla.permissionDenied`
+- i18n: `home.locating`, `home.locationFailed`, `prayer.locationSet`, `prayer.locationUnavailable`, `qibla.permissionDenied`
 - routes: —
 
 ### `js/app/handlers/navigation.js`
@@ -2723,9 +2723,9 @@ job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Ho
 job: (header names file only — no job line)
 
 - exports: `quickTilesHTML` (function), `worshipTodayCardHTML` (function), `resumePanelHTML` (function), `nudgeCardHTML` (function), `resolveBrowserWindow` (function), `prayerRibbonHTML` (function), `syncPrayerRibbonStack` (function), `adhkarWindowLabel` (function), `rankBrowserDocuments` (function), `docCorpusCount` (function), `rankBrowserCategories` (function), `homeTodayStripHTML` (function), `homeInvitesHTML` (function), `adhkarBrowserHTML` (function), `renderHome` (function), `hifzReviewCardHTML` (function), `hadithReviewCardHTML` (function), `reviewDigestCardHTML` (function), `sadaqahHistoryHTML` (function), `buildSadaqahEditor` (function)
-- emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`, `surah-play`
+- emits: `export-backup`, `home-invite-dismiss`, `home-invite-install`, `home-invite-install-later`, `home-recents-more`, `modal-close`, `mushaf-open-at-surah`, `navigate`, `nudge-dismiss`, `practice-start`, `prayer-request-location`, `quick-tile`, `sadaqah-history-more`, `sadaqah-log`, `sadaqah-open-editor`, `sadaqah-remove`, `surah-play`
 - handles: —
-- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint` (+98 more)
+- i18n: `app.name`, `app.tagline`, `calendar.estimateNote`, `category.progressToday`, `certificate.title`, `checklist.today`, `common.am`, `common.delete`, `common.pm`, `editor.cancel`, `editor.save`, `hadith.reviewBadge`, `hadith.reviewNone`, `hadith.reviewReady`, `hadith.reviewTitle`, `hifz.availableHint`, `hifz.cardTitle`, `hifz.memorizedBadge`, `hifz.openLedger`, `hifz.suggestHint` (+99 more)
 - routes: `VIEWS.CALENDAR`, `VIEWS.CATEGORY`, `VIEWS.CERTIFICATE`, `VIEWS.CHECKLIST`, `VIEWS.COLLECTION`, `VIEWS.COLLECTIONS`, `VIEWS.FAVORITES`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.LIBRARY`, `VIEWS.MOOD`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.QUIZ`, `VIEWS.QURAN`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`, `VIEWS.TASBIH`, `VIEWS.ZAKAT`
 
 ### `js/views/installRow.js`
@@ -2832,7 +2832,7 @@ job: (v5.12.0, Blueprint E part) the Mushaf's player surfaces: start-from-page m
 
 job: The 604-page Madani Mushaf, rendered the way a REAL printed mushaf looks (v4.4 "paper mushaf" redesign, modeled on the calm green/gold language of the popular Azkar/Freezikr family of apps):
 
-- exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `renderMushaf` (function), `fsRecitationState` (function), `buildMushafSheet` (function), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
+- exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `renderMushaf` (function), `juzLabelFor` (function), `fsRecitationState` (function), `buildMushafSheet` (function), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
 - emits: `mushaf-ayah-tap`, `mushaf-more`, `mushaf-next`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-toggle-fullscreen`, `navigate`, `study-tray-toggle`, `surah-play`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `audio.reciteStop`, `audio.reciteSurah`, `mushaf.approxMark`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.fullscreenExit`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.sajda`, `mushaf.sectionDisplay`, `mushaf.sectionGo`, `mushaf.sectionListen`, `mushaf.sectionStudy`, `mushaf.sectionTrack`, `mushaf.settingsTitle` (+7 more)
@@ -2985,7 +2985,7 @@ job: (header names file only — no job line)
 - exports: `todayReadingSec` (function), `formatReadingMinutes` (function), `memorizationPanel` (function), `renderStatistics` (function)
 - emits: `gap-telemetry-clear`, `navigate`, `stats-heatmap-export`, `stats-heatmap-shift`, `toggle-setting`
 - handles: —
-- i18n: `garden.invite`, `nav.home`, `nav.statistics`, `nav.tasbih`, `quiz.start`, `review.allTime`, `review.daysActive`, `review.empty`, `review.hijriYear`, `review.kept`, `review.last90`, `review.since`, `review.streaks`, `review.subtitle`, `review.title`, `stats.activeDays`, `stats.avgPerDay`, `stats.currentStreak`, `stats.days`, `stats.detailsTitle` (+40 more)
+- i18n: `garden.invite`, `nav.home`, `nav.statistics`, `nav.tasbih`, `quiz.start`, `review.allTime`, `review.daysActive`, `review.empty`, `review.hijriYear`, `review.kept`, `review.last90`, `review.since`, `review.streaks`, `review.subtitle`, `review.title`, `stats.activeDays`, `stats.avgPerDay`, `stats.currentStreak`, `stats.days`, `stats.detailsTitle` (+41 more)
 - routes: `VIEWS.CERTIFICATE`, `VIEWS.GARDEN`, `VIEWS.HOME`, `VIEWS.MUSHAF`, `VIEWS.QUIZ`, `VIEWS.QURAN`
 
 ### `js/views/studyContext.js`
@@ -3362,7 +3362,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayer-month-ics`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/viewMenus.js`
 - `prayer-month-nav`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/viewMenus.js`
 - `prayer-month-print`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/viewMenus.js`
-- `prayer-request-location`: emitted by `js/views/onboardingPanel.js`, `js/views/prayer.js`, `js/views/qibla.js`, `js/views/ramadan.js`; handled in `js/app/handlers/location.js`
+- `prayer-request-location`: emitted by `js/views/home.js`, `js/views/onboardingPanel.js`, `js/views/prayer.js`, `js/views/qibla.js`, `js/views/ramadan.js`; handled in `js/app/handlers/location.js`
 - `prayer-set-alert-mode`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `prayer-test-sound`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `prayer-use-city`: emitted by `js/views/prayer.js`; handled in `js/app/handlers/location.js`
@@ -4503,6 +4503,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `justCompletedJuz`: `js/domain/khatma.js`
 - `justCompletedKhatma`: `js/domain/khatma.js`
 - `juzEighth`: `js/services/mushaf.js`
+- `juzLabelFor`: `js/views/mushafReader.js`
 - `juzMilestoneRow`: `js/views/khatma.js`
 - `juzPageRanges`: `js/domain/milestones.js`, `js/services/mushaf.js`
 - `juzProgress`: `js/domain/khatma.js`
@@ -6825,6 +6826,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `justcompletedjuz`: `js/domain/khatma.js`
 - `justcompletedkhatma`: `js/domain/khatma.js`
 - `juzeighth`: `js/services/mushaf.js`
+- `juzlabelfor`: `js/views/mushafReader.js`
 - `juzmilestonerow`: `js/views/khatma.js`
 - `juzpageranges`: `js/domain/milestones.js`, `js/services/mushaf.js`
 - `juzprogress`: `js/domain/khatma.js`
@@ -8805,7 +8807,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/home-design-c4.test.js` — C4 home design pass (HANDOFF §5d, B2.4). The review correction stands: home is 9 sections / 80 category tiles, not 560 items — so this pass ranks sections and tiles instead of (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/onboardingPanel.js`)
 - `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
 - `tests/home-resume-names.test.js` — (C50 + CR-82, v5.17.249) the resume panel names what it shows. C50: the continue-reading card names the surah in the reader's language, (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/sessionFlags.js`, `../js/views/home.js`)
-- `tests/home-today-ribbon.test.js` — merged-plan item 3: time-aware Today. The Home hero grows from a next-only strip into a six-prayer ribbon (every prayer taps into the Prayer view; current/next highlighted), (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`)
+- `tests/home-today-ribbon.test.js` — merged-plan item 3: time-aware Today. The Home hero grows from a next-only strip into a six-prayer ribbon (every prayer taps into the Prayer view; current/next highlighted), (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`)
 - `tests/homePanels.test.js` — home panel order + visibility: pure resolve/ move helpers and the settings sanitizer boundary. (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`)
 - `tests/hostile-import-boundary.test.js` — Hostile review: untrusted local-file import boundaries. Guards against memory-pressure / parse-DoS from arbitrarily large JSON files and reserved object keys entering family-plan counter maps. (pins: `../js/domain/planExport.js`, `../js/services/backup.js`)
 - `tests/hostile-provenance.test.js` — (no header comment) (pins: —)
@@ -8848,6 +8850,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/motion.test.js` — v3.12 UI/UX Phase B gates. Three layers are pinned here: 1. js/celebrate.js — the transient celebration registry (behavioral). (pins: `../js/app/renderer.js`, `../js/domain/celebrate.js`, `../js/domain/khatma.js`)
 - `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
+- `tests/mushaf-juz-label.test.js` — (v5.17.314) a medallion with nothing to name. The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the mushaf page's juz medallion on the tablet matrix. A facing page whose (pins: `../js/views/mushafReader.js`)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)
