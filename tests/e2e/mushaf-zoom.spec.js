@@ -146,3 +146,38 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   expect(m.manual).toBe(false);
   expect(pageErrors).toEqual([]);
 });
+
+// (C94 probe, temporary - removed once it has answered.) The rewritten spec
+// cannot click the settings control on WebKit: the control resolves and then
+// never becomes visible. This samples the fullscreen state and the control over
+// three seconds so the answer is a timeline. Reports only.
+test('c94-probe: fullscreen controls', async ({ page, browserName }) => {
+  test.setTimeout(180_000);
+  await page.goto('#/mushaf?page=1');
+  await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
+  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  for (let i = 0; i < 7; i += 1) {
+    const state = await page.evaluate(() => {
+      const ctrls = document.querySelector('.mushaf-fs-controls');
+      const btn = document.querySelector(
+        '.mushaf-fs-controls [data-action="mushaf-open-settings"]'
+      );
+      const cs = ctrls ? getComputedStyle(ctrls) : null;
+      const rect = btn?.getBoundingClientRect();
+      return {
+        fs: document.body.classList.contains('is-mushaf-fullscreen'),
+        native: !!document.fullscreenElement,
+        ctrls: !!ctrls,
+        display: cs?.display ?? null,
+        opacity: cs?.opacity ?? null,
+        visibility: cs?.visibility ?? null,
+        btnW: rect ? Math.round(rect.width) : null,
+        btnH: rect ? Math.round(rect.height) : null,
+      };
+    });
+    console.log(
+      '[c94-probe] fs engine=' + browserName + ' t=' + i * 500 + 'ms ' + JSON.stringify(state)
+    );
+    await page.waitForTimeout(500);
+  }
+});
