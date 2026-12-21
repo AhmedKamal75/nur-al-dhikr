@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.321",
+      "title": "The verse still comes back",
+      "date": "2026-12-21",
+      "en": "Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself. …",
+      "ar": "كان التطبيق أحيانًا يتوقف عن البحث عن آيتك قبل أن تصل إلى الشاشة. صار يواصل حتى تكون الآية هناك، أو حتى تبدأ بالتمرير بنفسك."
+    },
+    {
       "version": "5.17.320",
       "title": "Isha corrected on the Umm al-Qura method",
       "date": "2026-12-21",
@@ -28,13 +35,6 @@
       "date": "2026-12-20",
       "en": "Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say \"Import Backup\" for up to two seconds.",
       "ar": "من يستخدم قارئ الشاشة على صفحة عربية كان يسمع «Import Backup» بالإنجليزية عند أزرار الاستيراد الثلاثة، ثم يسمع التسمية نفسها بالعربية بعد نحو ثانيتين. صارت التسميات تصل مع الصفحة نفسها وبلغتها، لأنها تُضبط في النداء نفسه الذي يضبط لغة الصفحة واتجاهها. والعربية كانت موجودة صحيحة طوال الوقت، لكنها كانت تصل متأخرة."
-    },
-    {
-      "version": "5.17.316",
-      "title": "The calendar reads in Arabic",
-      "date": "2026-12-20",
-      "en": "The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.",
-      "ar": "صارت أرقام التقويم عربية كلها: رأس التاريخ الهجري، وسطر الشهر تحته، والتاريخ الهجري في نافذة اليوم، وصفي الشبكة، أيام الميلادي والأيام الهجرية تحتها. فبعد أن كان أعلى الشاشة يقرأ بالأرقام العربية وما تحته باللاتينية، صارت الشاشة تُقرأ بأرقام عربية من أعلاها إلى أسفلها. وصارت تواريخ الإصدارات في «حول التطبيق» تُكتب بالحروف: «٥ ديسمبر ٢٠٢٦» بدل 2026-12-20."
     }
   ]
 }

@@ -854,7 +854,9 @@ function revealMushafTarget() {
     //   2. the reader's own gesture;
     //   3. the route no longer pointing at this verse;
     //   4. a provable refusal - a re-scroll that moved neither the page nor the
-    //      target, which is a fact about the scroller rather than a count.
+    //      target, which is a fact about the scroller rather than a count, and
+    //      which is forgotten the moment an attempt works (v5.17.321), because
+    //      the geometry it names can come back for reasons of its own.
     // The one backstop is the 15s deadline below, and it is rescoped: it no
     // longer means "the reader might be reading", it means "the page never
     // stopped moving". A page still animating at 15s is broken and stopping is
@@ -960,7 +962,24 @@ function revealMushafTarget() {
       // after the fit commits and a page that moves the verse off screen a
       // moment later is the same failure this watch exists for. What ends it is
       // the reader, the route, a refusal or the backstop — never a quiet page.
-      if (onScreen) return;
+      //
+      // (v5.17.321) Arrival also CLEARS the refusal ledger, because a refusal is
+      // a fact about one attempt and this was a different attempt that worked.
+      // Without the reset the ledger outlives the episode it describes: a later
+      // re-render that puts the page back at the top reproduces exactly the
+      // geometry the previous re-scroll was issued at, so `key === lastAttempt`
+      // reads "nothing moved" from a re-scroll that moved perfectly well, and
+      // stop() kills the watch with the verse off screen — the failure the watch
+      // exists to prevent, decided deliberately. Measured on 8c0e2e24 at 844x390:
+      // after one recovery, a second perturbation to the same geometry left the
+      // verse at top 506 with no scroll issued for 6.1s, three runs of three.
+      // A refusal that is real still ends the watch, because it is decided on an
+      // attempt that was issued, settled, and moved nothing — and now it can only
+      // be read from that attempt.
+      if (onScreen) {
+        lastAttempt = null;
+        return;
+      }
       if (layoutUnsettled()) return;
       if (scrollInFlight) return;
       // A re-scroll that moved neither the page nor the target: the scroller
