@@ -1,3 +1,11 @@
+# v5.17.319 - The verse you tapped stays in view
+
+- Opening a verse in the mushaf no longer gives up on a slow phone. It waits until the verse is on screen and the page has settled, and it stops as soon as you start scrolling yourself.
+
+- The reveal used to keep the verse on screen for three seconds and re-scroll at most twice. Both were guesses about how fast a device is, and the measured margin between the page arriving and the window closing was one second. The window and the cap are gone; what ends the reveal now is the reader's own gesture, the route changing, a re-scroll that moved nothing, or a page still moving after fifteen seconds.
+
+- The hadith reveal had the same shape in a different unit: forty frames to wait for a book document, which is 667ms on a fast display and several seconds on a loaded phone. It waits on a time now, the same fifteen seconds the mushaf has used since v5.17.236.
+
 # v5.17.318 - Times read in Arabic too
 
 - Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.

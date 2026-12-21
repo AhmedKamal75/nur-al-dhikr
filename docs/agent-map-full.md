@@ -2478,7 +2478,7 @@ job: A single reusable modal/dialog host mounted once in index.html (#modal-root
 
 job: one-shot reading-animation tokens. (v5.2.16) The neutral home for the single-use transients that used to live as module state in views/mushafReader.js: the page-flip direction
 
-- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `trackHadithReveal` (function), `pendingHadithReveal` (function), `spendHadithRevealFrame` (function), `hadithRevealBlock` (function), `completeHadithReveal` (function), `resetReadingTokensForTests` (function)
+- exports: `setFlipDirection` (function), `consumeFlipDirection` (function), `setFullscreenAnim` (function), `consumeFullscreenAnim` (function), `consumeMushafTarget` (function), `setMushafTarget` (function), `clearMushafTarget` (function), `trackHadithReveal` (function), `pendingHadithReveal` (function), `hadithRevealMayContinue` (function), `hadithRevealBlock` (function), `completeHadithReveal` (function), `resetReadingTokensForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4372,6 +4372,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithNarratorFromEn`: `js/domain/hadithStudy.js`
 - `hadithNoteRows`: `js/views/myNotes.js`
 - `hadithRevealBlock`: `js/ui/readingTokens.js`
+- `hadithRevealMayContinue`: `js/ui/readingTokens.js`
 - `hadithReviewCardHTML`: `js/views/home.js`
 - `hadithUnitCount`: `js/core/i18n/plural.js`
 - `hadithUrls`: `js/domain/offline.js`
@@ -5186,7 +5187,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `spanBetween`: `js/domain/prayerTimeline.js`
 - `speakItem`: `js/services/speech.js`
 - `speakPreview`: `js/services/speech.js`
-- `spendHadithRevealFrame`: `js/ui/readingTokens.js`
 - `splitAyahWord`: `js/domain/roots.js`
 - `splitEditions`: `js/domain/wordStudy.js`
 - `spokenTime`: `js/domain/spokenTime.js`
@@ -6584,6 +6584,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithnarratorfromen`: `js/domain/hadithStudy.js`
 - `hadithnoterows`: `js/views/myNotes.js`
 - `hadithrevealblock`: `js/ui/readingTokens.js`
+- `hadithrevealmaycontinue`: `js/ui/readingTokens.js`
 - `hadithreviewcardhtml`: `js/views/home.js`
 - `hadithunitcount`: `js/core/i18n/plural.js`
 - `hadithurls`: `js/domain/offline.js`
@@ -8200,7 +8201,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `speech`: `js/app/listenAll.js`, `js/core/config/views.js`, `js/core/state/slices/library.js`, `js/services/speech.js`
 - `speechsynthesis`: `js/services/speech.js`
 - `speed`: `js/app/handlers/speech.js`, `js/ui/recitationConsole.js`
-- `spendhadithrevealframe`: `js/ui/readingTokens.js`
 - `spin`: `js/services/audioContext.js`
 - `spine`: `js/domain/tajweedCourse.js`, `js/views/tajweedCourseView.js`
 - `split`: `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/state.js`

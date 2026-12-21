@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.319 - The verse you tapped stays in view
+
+Date: 2026-12-21
+
+- Opening a verse in the mushaf no longer gives up on a slow phone. It waits until the verse is on screen and the page has settled, and it stops as soon as you start scrolling yourself.
+
+Arabic: لم يعد فتح آية في المصحف يستسلم على هاتف بطيء. كان التطبيق ينتظرها زمنًا محدودًا، ويحاول عددًا محدودًا من المرات، ثم يتوقف، فيبقى القارئ في أعلى الصفحة والآية محدَّدة في مكان ما تحته، ولا شيء يقول له إنها هناك. صار ينتظر حتى تكون الآية على الشاشة وتستقرّ الصفحة، ويتوقف في اللحظة التي يبدأ فيها القارئ بالتمرير بنفسه، لأن تصحيح من بدأ يقرأ أسوأ من الخطأ الذي كان يحاول منعه.
+
 ## v5.17.318 - Times read in Arabic too
 
 Date: 2026-12-20
