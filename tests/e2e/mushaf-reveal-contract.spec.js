@@ -324,6 +324,15 @@ test('a reader gesture ends the watch, so the same perturbation is not corrected
   // yet been given.
   await page.waitForTimeout(150);
 
+  // The same viewport problem the armed test documents: at 1440x900 the mushaf
+  // page can be shorter than the window, so scrolling to the top leaves the
+  // verse on screen and the assertion below would pass or fail for a reason
+  // that has nothing to do with the watch. A short window is the honest way to
+  // ask whether an off-screen target stays off screen.
+  const vp = page.viewportSize();
+  await page.setViewportSize({ width: vp.width, height: Math.min(320, vp.height) });
+  await page.waitForTimeout(150);
+
   // The SAME perturbation the armed test below uses: the verse is taken off
   // screen by a re-render, not by the reader. Armed, the app brings it back;
   // disarmed, it must leave the page alone, because correcting a reader who has
