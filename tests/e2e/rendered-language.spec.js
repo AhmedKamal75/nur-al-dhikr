@@ -148,7 +148,7 @@ test.describe('rendered language', () => {
     // clean Arabic page for it.
     await page.goto('#/prayer');
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
-    // (v5.17.322) A READ, NOT A WAIT, until now - and on a loaded runner the read
+    // (2026-12-21, the evidence-matrix leg fix) A READ, NOT A WAIT, until now - and on a loaded runner the read
     // landed on the app's own loading line: run 50780208807, phone, "location seed
     // failed: #/prayer shows no prayer time. Saw: ۞ Nūr al-Dhikr جارٍ التحميل…". The
     // guard's own lesson, two lines up, is that a non-empty #main is not a rendered

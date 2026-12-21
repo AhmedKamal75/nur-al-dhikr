@@ -71,7 +71,7 @@ export default defineConfig({
   // alone cannot finish booting when six browsers queue behind the same
   // server. Four is the honest point. `PW_WORKERS` overrides for CI.
   fullyParallel: true,
-  // (v5.17.322) `?? 4` let an EMPTY PW_WORKERS through as Number('') = 0, which
+  // (2026-12-21, the evidence-matrix leg fix) `?? 4` let an EMPTY PW_WORKERS through as Number('') = 0, which
   // Playwright reads as "no limit" rather than "the default". The matrix leg now
   // takes PW_WORKERS from a dispatch input, and an unset input arrives as an
   // empty string, so the fallback has to be on the empty case too.

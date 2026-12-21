@@ -104,17 +104,31 @@ export const METHODS = Object.freeze({
       verified: false,
     },
   },
-  // The real Moonsighting Committee method uses latitude-dependent angles;
-  // this approximation (18°/18°) is what most published tables reduce it
-  // to. Labeled honestly so nobody mistakes it for the full rule.
+  // (v5.17.322, C98) The real rule, not the 18/18 approximation it was labelled
+  // as. Khalid Shaukat's method (moonsighting.com/how-we.html) computes the 18°
+  // time AND a seasonal value, and takes the later for Fajr and the earlier for
+  // Isha below 55° of latitude; between 55° and 60° the comparison partner is
+  // one seventh of the night; above 60° the same comparison holds, measured
+  // against the authority's own table at 62° and 65°. `shafaq` picks which
+  // seasonal curve Isha uses - General is the default and the only one exposed
+  // to a reader today; Abyad and Ahmer are implemented because the authority
+  // publishes all three and a fixture asserts them.
   MoonsightingCommittee: {
-    name: 'Moonsighting Committee (18°/18° approx.)',
+    name: 'Moonsighting Committee',
     fajr: 18,
     isha: 18,
+    moonsighting: true,
+    shafaq: 'general',
+    // how-we.html: Maghrib is sunset plus three minutes (refraction, terrain,
+    // city radius) and Dhuhr is transit plus five (a safety margin past zawaal).
+    dhuhrMinutes: 5,
+    maghribMinutes: 3,
     source: {
-      body: 'Moonsighting Committee',
-      document: 'Simplified 18°/18° approximation of the full latitude-dependent method',
-      verified: false,
+      body: 'Moonsighting Committee, Khalid Shaukat',
+      document:
+        'Fajr 18° and Isha 18° compared against a latitude- and season-dependent value: later Fajr, earlier Isha; one seventh of the night between 55° and 60°; Maghrib +3, Dhuhr +5. Rule: moonsighting.com/how-we.html. Values: moonsighting.com/praytable.php',
+      url: 'https://www.moonsighting.com/how-we.html',
+      verified: true,
     },
   },
 });
@@ -240,6 +254,55 @@ function isRamadanDate(date) {
 }
 
 /**
+ * (v5.17.322, C98) The Moonsighting Committee's seasonal term, in minutes.
+ *
+ * The authority describes this only as "a function of latitude and seasons" and
+ * publishes no table. The coefficients below are adhan-js's, and they are not a
+ * guess at the function: they reproduce the authority's own published
+ * observations to the minute at both ends of its stated range - the equator at
+ * 75 minutes in all seasons, and Blackburn's Subh-Sadiq at 94 to 122 minutes -
+ * and its own timetable at fourteen points across five latitudes (see
+ * tests/prayer-moonsighting.test.js, whose expected values are read from
+ * moonsighting.com/praytable.php). The authority could change them without
+ * telling anyone, which is why the fixture is the guard rather than this file.
+ *
+ * @param {number} latitude degrees, signed
+ * @param {Date} date
+ * @param {'fajr'|'general'|'abyad'|'ahmer'} quantity
+ * @returns {number} whole minutes before sunrise (Fajr) or after sunset (Isha)
+ */
+export function seasonalMinutes(latitude, date, quantity = 'general') {
+  const L = Math.abs(latitude) / 55;
+  const anchors = {
+    fajr: [75 + 28.65 * L, 75 + 19.44 * L, 75 + 32.74 * L, 75 + 48.1 * L],
+    general: [75 + 25.6 * L, 75 + 2.05 * L, 75 - 9.21 * L, 75 + 6.14 * L],
+    abyad: [75 + 25.6 * L, 75 + 7.16 * L, 75 + 36.84 * L, 75 + 81.84 * L],
+    ahmer: [62 + 17.4 * L, 62 - 7.16 * L, 62 + 5.12 * L, 62 + 19.44 * L],
+  };
+  const [a, b, c, d] = anchors[quantity] || anchors.general;
+  const year = date.getFullYear();
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const daysInYear = leap ? 366 : 365;
+  const start = Date.UTC(year, 0, 1);
+  const dayOfYear =
+    Math.floor((Date.UTC(year, date.getMonth(), date.getDate()) - start) / (24 * 60 * 60 * 1000)) +
+    1;
+  let north = dayOfYear + 10;
+  if (north >= daysInYear) north -= daysInYear;
+  let south = dayOfYear - (leap ? 173 : 172);
+  if (south < 0) south += daysInYear;
+  const dyy = latitude >= 0 ? north : south;
+  let minutes;
+  if (dyy < 91) minutes = a + ((b - a) / 91) * dyy;
+  else if (dyy < 137) minutes = b + ((c - b) / 46) * (dyy - 91);
+  else if (dyy < 183) minutes = c + ((d - c) / 46) * (dyy - 137);
+  else if (dyy < 229) minutes = d + ((c - d) / 46) * (dyy - 183);
+  else if (dyy < 275) minutes = c + ((b - c) / 46) * (dyy - 229);
+  else minutes = b + ((a - b) / 91) * (dyy - 275);
+  return Math.round(minutes);
+}
+
+/**
  * Compute prayer times for a given date/location/settings.
  *
  * @returns {{fajr,sunrise,dhuhr,asr,maghrib,isha,unreachable}}
@@ -257,6 +320,11 @@ export function calculateTimes({
   method = 'MWL',
   asr = 'Standard',
   offsets = null,
+  // (v5.17.322, C98) Only the Moonsighting Committee reads this, and only the
+  // General curve is exposed to a reader today. It is a parameter rather than a
+  // constant because the authority publishes three variants and the fixture
+  // asserts all three; a picker is a separate row.
+  shafaq = null,
 }) {
   if (latitude == null || longitude == null) return null;
   const jd =
@@ -273,9 +341,18 @@ export function calculateTimes({
 
   const fajrR = sunAngleTime(cfg.fajr, jd, lat, -1, transit);
   const sunriseR = sunAngleTime(0.833, jd, lat, -1, transit);
-  const dhuhr = transit + 1 / 120; // small correction, conventional
+  // (v5.17.322, C98) how-we.html states a five-minute margin past zawaal for
+  // this method; every other method keeps the half-minute convention.
+  const dhuhr = transit + (cfg.dhuhrMinutes != null ? cfg.dhuhrMinutes / 60 : 1 / 120);
   const asrT = asrTime(ASR_FACTORS[asr] ?? 1, jd, lat, transit);
-  const maghribR = sunAngleTime(cfg.maghribAngle ?? 0.833, jd, lat, 1, transit);
+  const maghribBase = sunAngleTime(cfg.maghribAngle ?? 0.833, jd, lat, 1, transit);
+  // (v5.17.322, C98) how-we.html adds three minutes to sunset for refraction,
+  // terrain and city radius, so every downstream surface - timetable, countdown,
+  // Ramadan panels - inherits one Maghrib.
+  const maghribR =
+    cfg.maghribMinutes != null
+      ? { time: maghribBase.time + cfg.maghribMinutes / 60, unreachable: maghribBase.unreachable }
+      : maghribBase;
 
   let ishaMinutes = cfg.ishaMinutesAfterMaghrib;
   if (cfg.ishaMinutesAfterMaghribRamadan != null && isRamadanDate(date)) {
@@ -296,10 +373,40 @@ export function calculateTimes({
   // (v4.3) nightLength is derived from the RAW day-relative span, so a
   // Maghrib past midnight (>= 24h) yields the true night length instead of a
   // wrapped-negative garbage value; clamped at 0 for the polar day.
-  const nightLength = Math.max(0, 24 - (maghribR.time - sunriseR.time));
+  const nightLength = Math.max(0, 24 - (maghribBase.time - sunriseR.time));
   const seventh = nightLength / 7;
-  const fajr = fajrR.unreachable ? sunriseR.time - seventh : fajrR.time;
-  const isha = ishaR.unreachable ? maghribR.time + seventh : ishaR.time;
+  let fajr = fajrR.unreachable ? sunriseR.time - seventh : fajrR.time;
+  let isha = ishaR.unreachable ? maghribR.time + seventh : ishaR.time;
+
+  // (v5.17.322, C98) The Moonsighting Committee's rule, in the three bands the
+  // authority states. Below 55° the 18° time is compared with the seasonal
+  // value - later for Fajr, earlier for Isha. Between 55° and 60° the comparison
+  // partner is one seventh of the night. Above 60° the text says to slide the
+  // latitude to 60°, and the authority's own table at 62° and 65° in June is
+  // reproduced by the one-seventh comparison computed at the REAL latitude, so
+  // that is what this does; the slide is a no-op in every case measured.
+  //
+  // Where the angle is unreachable there is nothing to compare: the authority's
+  // table returns the seasonal value alone, which is what the infinities below
+  // make max() and min() do.
+  if (cfg.moonsighting === true) {
+    const seasonalFajr = seasonalMinutes(lat, date, 'fajr') / 60;
+    const seasonalIsha = seasonalMinutes(lat, date, shafaq || cfg.shafaq || 'general') / 60;
+    const absLat = Math.abs(lat);
+    const fajrAngle = fajrR.unreachable ? -Infinity : fajrR.time;
+    const ishaAngle = ishaR.unreachable ? Infinity : ishaR.time;
+    // The seasonal Isha is minutes after SUNSET, not after the adjusted
+    // Maghrib: the authority's +3 applies to the printed Maghrib, and adding it
+    // here as well put every seasonal Isha three minutes late (measured against
+    // praytable.php: London in June 22:45 for a table that prints 22:42).
+    if (absLat < 55) {
+      fajr = Math.max(fajrAngle, sunriseR.time - seasonalFajr);
+      isha = Math.min(ishaAngle, maghribBase.time + seasonalIsha);
+    } else {
+      fajr = Math.max(sunriseR.time - seasonalFajr, sunriseR.time - seventh);
+      isha = Math.min(maghribBase.time + seasonalIsha, maghribBase.time + seventh);
+    }
+  }
 
   // (v5.2.75, UP-06) manual minute offsets land here — the single choke
   // point, so the timetable, notifications, triggers, fasting and Ramadan

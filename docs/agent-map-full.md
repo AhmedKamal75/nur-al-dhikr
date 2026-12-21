@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 397
+- js modules: 285 — data files: 30 — tests: 399
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1630,7 +1630,7 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
 - i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
@@ -5093,6 +5093,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `searchSessions`: `js/domain/tajweedCourse.js`
 - `searchSurahs`: `js/domain/search.js`, `js/views/palette.js`
 - `searchTafsir`: `js/domain/tafsirSearch.js`
+- `seasonalMinutes`: `js/domain/prayer.js`
 - `sectionCount`: `js/core/i18n/plural.js`
 - `sectionLabel`: `js/views/hadithCard.js`
 - `sectionNameFor`: `js/domain/localeContent.js`
@@ -8001,6 +8002,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `searchsessions`: `js/domain/tajweedCourse.js`
 - `searchsurahs`: `js/domain/search.js`, `js/views/palette.js`
 - `searchtafsir`: `js/domain/tafsirSearch.js`
+- `seasonalminutes`: `js/domain/prayer.js`
 - `second`: `js/domain/translationCompare.js`, `js/views/mushafPageFind.js`
 - `seconds`: `js/app/readingTimer.js`, `js/domain/sleepTimer.js`, `js/domain/spokenTime.js`
 - `section`: `js/core/config/nav.js`, `js/core/config/sanitize.js`, `js/ui/shell.js`, `js/views/library.js`
@@ -8918,7 +8920,9 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/playlists.test.js` — recitation queues: the reducer contract (create/rename/delete/add/remove with hostile-shape guards) + the restore sanitizer boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/practice-retry-action.test.js` — (no header comment) (pins: —)
 - `tests/prayer-method-line.test.js` — merged-plan item 4: the active prayer method in plain text. The method lived only in the calc sheet and onboarding; the prayer hero (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`, `../js/views/prayer.js`)
+- `tests/prayer-methods-unchanged.test.js` — (v5.17.322, C98) the other six methods did not move. C98 replaced the Moonsighting Committee's 18/18 approximation with the rule (pins: `../js/domain/prayer.js`)
 - `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/domain/prayer.js`)
+- `tests/prayer-moonsighting.test.js` — (v5.17.322, C98) the Moonsighting Committee method, asserted against the method's own authority. Every expected value below was read from moonsighting.com/praytable.php, the (pins: `../js/domain/prayer.js`)
 - `tests/prayer-umm-al-qura-external.test.js` — (v5.17.320, C97a) the one prayer expectation in this repository that comes from outside it. Every other prayer test either computes an interval with the app and asserts (pins: `../js/domain/prayer.js`)
 - `tests/prayer.test.js` — the prayer-time engine's first direct test file (v4.3). The engine had ZERO tests through v4.2 despite being the app's daily-critical computation, which is exactly how the wrapped-midnight (pins: `../js/domain/adhkarTiming.js`, `../js/domain/prayer.js`, `../js/domain/ramadan.js`)
 - `tests/prayerAlert.test.js` — v3.8 real-Adhan alert logic: the pure source-resolution matrix, user-file validation, and the sanitized adhanMode setting. Playback itself (HTMLAudio/AudioContext) (pins: `../js/core/config.js`, `../js/services/audioStore.js`, `../js/services/prayerSound.js`)

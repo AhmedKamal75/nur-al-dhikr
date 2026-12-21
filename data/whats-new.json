@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.322",
+      "title": "Moonsighting times are now the real method",
+      "date": "2026-12-21",
+      "en": "The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable. …",
+      "ar": "كانت طريقة لجنة رؤية الهلال تقريبًا للقاعدة المنشورة، وصارت تتبع القاعدة نفسها، فتتغيّر المواقيت في العروض العالية بما يصل إلى ساعة في منتصف الصيف ومنتصف الشتاء، وتطابق الآن جدول الجهة نفسها."
+    },
+    {
       "version": "5.17.321",
       "title": "The verse still comes back",
       "date": "2026-12-21",
@@ -28,13 +35,6 @@
       "date": "2026-12-20",
       "en": "Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.",
       "ar": "صارت مواقيت الصلاة تُقرأ بالأرقام العربية، وكذلك سجلّ الصلاة وصفحتَي القرآن والأحاديث. وصارت القياسات الصغيرة عربية أيضًا: اتجاه القبلة والمسافة إلى الكعبة، ونسبة الزكاة، وسرعة التشغيل."
-    },
-    {
-      "version": "5.17.317",
-      "title": "Labels arrive with the page",
-      "date": "2026-12-20",
-      "en": "Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say \"Import Backup\" for up to two seconds.",
-      "ar": "من يستخدم قارئ الشاشة على صفحة عربية كان يسمع «Import Backup» بالإنجليزية عند أزرار الاستيراد الثلاثة، ثم يسمع التسمية نفسها بالعربية بعد نحو ثانيتين. صارت التسميات تصل مع الصفحة نفسها وبلغتها، لأنها تُضبط في النداء نفسه الذي يضبط لغة الصفحة واتجاهها. والعربية كانت موجودة صحيحة طوال الوقت، لكنها كانت تصل متأخرة."
     }
   ]
 }
