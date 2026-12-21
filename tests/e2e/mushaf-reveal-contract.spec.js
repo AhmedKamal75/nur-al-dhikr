@@ -292,6 +292,66 @@ test('a slow reveal animation cannot spend the budget the re-render needs', asyn
   console.log('MARGIN', JSON.stringify(margin));
 });
 
+/**
+ * (C119) The other half of the rule, and the half that catches an over-eager
+ * fix: once the reader takes over, the reveal is over and the page stays where
+ * they left it. Without this, "no window" could be satisfied by a watch that
+ * never disarms, which would drag a reader back to a verse while they are
+ * reading it — worse than the miss the watch exists to prevent.
+ *
+ * The pair matters. The test below drives the armed side (a perturbation with
+ * no gesture comes back), and this one drives the disarmed side (the same
+ * perturbation after a trusted gesture does not). A green on one of them alone
+ * says nothing about the mechanism.
+ */
+test('a reader gesture ends the watch, so the same perturbation is not corrected @geometry', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.goto('./#/mushaf?s=2&ay=255');
+  await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
+    timeout: 20000,
+  });
+  await expect.poll(async () => (await box(page)).inView, { timeout: 10000 }).toBe(true);
+
+  // A real gesture, trusted by the engine: the watch ignores synthetic scrolls
+  // on purpose, so a dispatched event would prove nothing. The key is enough —
+  // the reader has taken over whether or not this engine scrolls on PageDown.
+  await page.keyboard.press('PageDown');
+  // Sequencing, not a measurement: the gesture is delivered and handled before
+  // the re-render below happens. Measured without it, the perturbation ran in
+  // the same task as the key and the app corrected a page the reader had not
+  // yet been given.
+  await page.waitForTimeout(150);
+
+  // The same viewport problem the armed test documents: at 1440x900 the mushaf
+  // page can be shorter than the window, so scrolling to the top leaves the
+  // verse on screen and the assertion below would pass or fail for a reason
+  // that has nothing to do with the watch. A short window is the honest way to
+  // ask whether an off-screen target stays off screen.
+  const vp = page.viewportSize();
+  await page.setViewportSize({ width: vp.width, height: Math.min(320, vp.height) });
+  await page.waitForTimeout(150);
+
+  // The SAME perturbation the armed test below uses: the verse is taken off
+  // screen by a re-render, not by the reader. Armed, the app brings it back;
+  // disarmed, it must leave the page alone, because correcting a reader who has
+  // started reading is worse than the miss this watch exists to prevent.
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    el.replaceWith(el.cloneNode(true));
+    window.scrollTo(0, 0);
+  }, TARGET);
+
+  await page.waitForTimeout(900); // several poll cycles and the quiet window
+  const after = await box(page);
+  expect(after.found, 'the target must still exist after the re-render').toBe(true);
+  expect(
+    after.inView,
+    `the app brought the verse back after the reader had taken over: ${JSON.stringify(after)}`
+  ).toBe(false);
+});
+
 test('once the layout has settled, a target that is genuinely off screen still comes back @geometry', async ({
   page,
 }) => {

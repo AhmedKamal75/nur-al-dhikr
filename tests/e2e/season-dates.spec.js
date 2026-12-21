@@ -37,6 +37,7 @@ test.describe('seasonal surfaces', () => {
     test.setTimeout(300_000);
     const cells = [];
     const defects = [];
+    const elided = [];
 
     for (const date of DATES) {
       for (const lang of LANGS) {
@@ -100,9 +101,21 @@ test.describe('seasonal surfaces', () => {
             cells.push({ where, defects: -1 });
             continue;
           }
+          // (v5.17.319) The same split the four-viewport matrix makes: a soft
+          // clip is a line the app elides on purpose and `formatDefects` prints
+          // it as "(elided, allowed)". Counting those lines as defects made this
+          // spec fail on the topbar's brand text at 200% — a finding the
+          // instrument itself marks as allowed. Only slack, overflow and hard
+          // clips fail; elisions are printed as information.
           const found = formatDefects(where, result);
-          cells.push({ where, defects: found.length });
-          defects.push(...found);
+          const real = result.slack > 1 || result.overflowCount > 0 || result.hardClipCount > 0;
+          if (real) {
+            cells.push({ where, defects: found.length });
+            defects.push(...found);
+          } else {
+            cells.push({ where, defects: 0 });
+            if (result.softClipCount > 0) elided.push(...found);
+          }
         }
         await context.close();
       }
@@ -111,7 +124,13 @@ test.describe('seasonal surfaces', () => {
     console.log(
       `\n[season-dates] ${cells.length} cells\n${cells.map((c) => `  ${c.where}: ${c.defects}`).join('\n')}`
     );
-    if (defects.length) console.log(`\n[season-dates] findings\n  ${formatDefects(defects)}`);
+    // `defects` already holds formatted lines; handing the array to
+    // formatDefects(label, result) put an array where a result belongs and the
+    // reporter crashed on the first run that actually found something — a
+    // reporting bug that only fires when there is a finding to report.
+    if (elided.length)
+      console.log(`\n[season-dates] elided on purpose, not defects\n  ${elided.join('\n  ')}`);
+    if (defects.length) console.log(`\n[season-dates] findings\n  ${defects.join('\n  ')}`);
     verdict(defects, testInfo);
   });
 });

@@ -62,7 +62,7 @@ import {
   hadithRevealBlock,
   pendingHadithReveal,
   setMushafTarget,
-  spendHadithRevealFrame,
+  hadithRevealMayContinue,
   trackHadithReveal,
 } from '../ui/readingTokens.js';
 import { VIEWS, APP_NAME } from '../core/config.js';
@@ -842,20 +842,26 @@ function revealMushafTarget() {
     // read a future performance question off this harness without a page that is
     // actually re-laying-out.
     //
-    // The window is measured from the reveal itself: the document can land a few
-    // hundred ms after the first render and the fit commit follows the fonts,
-    // which on a slow device is seconds rather than milliseconds - a 1500ms
-    // window closed before the commit on a loaded machine and the contract test
-    // caught it. 3s covers both triggers with room to spare and still ends well
-    // before a reader has settled into reading. The sharper version of this would
-    // key off the fit-commit marker (v5.17.230) instead of a clock, and that is
-    // the better long-term shape; it is not wired here because the marker is
-    // fullscreen-only today (B119). After the window closes nothing re-scrolls,
-    // and a trusted scroll from the reader stops it early - an app that yanks you
-    // back to a verse while you are reading is worse than one that leaves you at
-    // the top.
-    const REVEAL_WINDOW_MS = 3000;
-    const MAX_REVEAL_RESCRolls = 2;
+    // (C119) There is no window and no re-scroll cap. Both were patience limits
+    // for a device, and the app cannot know how slow the device is: B166's
+    // measurement left a one-second margin between the page document landing and
+    // the window closing, and that margin was the entire mechanism. A reader on a
+    // slower phone met the same failure the window was written to prevent.
+    //
+    // The reveal now ends on facts instead:
+    //   1. arrival and stillness - the verse is in the viewport and the page has
+    //      not moved for the quiet window;
+    //   2. the reader's own gesture;
+    //   3. the route no longer pointing at this verse;
+    //   4. a provable refusal - a re-scroll that moved neither the page nor the
+    //      target, which is a fact about the scroller rather than a count.
+    // The one backstop is the 15s deadline below, and it is rescoped: it no
+    // longer means "the reader might be reading", it means "the page never
+    // stopped moving". A page still animating at 15s is broken and stopping is
+    // honest; a slow phone is not broken, which is the whole distinction here.
+    //
+    // Centring is best-effort and is not part of the end condition: it depends on
+    // the scroller and on the page growing afterwards.
     // (B166) A scroll this code started is still animating. A smooth scroll
     // takes longer than one 100ms poll on a loaded runner, and a poll that lands
     // mid-animation sees the target off screen for the honest reason that the
@@ -893,7 +899,6 @@ function revealMushafTarget() {
     let reScrolls = 0;
     let stopped = false;
     let scheduled = 0;
-    let windowTimer = 0;
     let interval = 0;
 
     // One exit, one place that cleans up. Every ending goes through stop(): the
@@ -904,7 +909,6 @@ function revealMushafTarget() {
     const stop = () => {
       if (stopped) return;
       stopped = true;
-      clearTimeout(windowTimer);
       if (scheduled) cancelAnimationFrame(scheduled);
       scheduled = 0;
       window.removeEventListener('wheel', onReaderScroll);
@@ -928,9 +932,21 @@ function revealMushafTarget() {
     // than any timer we would pick, and a timer gives up exactly when the fix is
     // needed. It keys off the deep link instead, through hashStillPointsHere.
 
+    // (C119) The geometry this watch decides on, as one comparable value: where
+    // the page is and where the target is. It is how a refusal is proved — a
+    // re-scroll that leaves this value identical moved nothing — and it is why
+    // the watch needs no count of attempts.
+    const geometryKey = (rect) => `${window.scrollY}:${Math.round(rect.top)}`;
+    let lastAttempt = null;
+
     const check = () => {
       scheduled = 0;
       if (stopped) return;
+      // The one backstop, and it is about the page rather than the reader.
+      if (performance.now() >= arrivalDeadline) {
+        stop();
+        return;
+      }
       const current = document.querySelector(sel);
       if (!current) {
         if (!hashStillPointsHere()) stop();
@@ -938,14 +954,23 @@ function revealMushafTarget() {
       }
       const rect = current.getBoundingClientRect();
       const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      const key = geometryKey(rect);
+      // Arrival: the promise is kept, and the watch stops spending. It stays
+      // armed as a guard rather than dying here, because the mushaf re-renders
+      // after the fit commits and a page that moves the verse off screen a
+      // moment later is the same failure this watch exists for. What ends it is
+      // the reader, the route, a refusal or the backstop — never a quiet page.
       if (onScreen) return;
       if (layoutUnsettled()) return;
       if (scrollInFlight) return;
-      if (reScrolls >= MAX_REVEAL_RESCRolls) {
+      // A re-scroll that moved neither the page nor the target: the scroller
+      // will not move, so there is nothing left to try. Facts, not a count.
+      if (lastAttempt !== null && key === lastAttempt) {
         stop();
         return;
       }
       reScrolls += 1;
+      lastAttempt = key;
       markScrolling();
       current.scrollIntoView({
         behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
@@ -982,12 +1007,10 @@ function revealMushafTarget() {
     window.addEventListener('touchstart', onReaderScroll, { passive: true });
     window.addEventListener('keydown', onReaderScroll, { passive: true });
     markScrolling();
+    // Polls until an end condition is met: arrival and stillness, the reader, the
+    // route, a refusal, or the 15s backstop. There is no timer that ends the
+    // watch on its own, so nothing has to be cleared when one of those fires.
     interval = setInterval(schedule, 100);
-    // One final check as the window closes, then nothing.
-    windowTimer = setTimeout(() => {
-      check();
-      stop();
-    }, REVEAL_WINDOW_MS);
     try {
       // focus({preventScroll}) is a no-op without a tab stop, and in
       // word-study mode the ayah body deliberately has none (the marker
@@ -1008,7 +1031,8 @@ function revealMushafTarget() {
  * asked for: centre the highlighted card and focus it (preventScroll, the
  * card carries tabindex -1) so a screen reader announces it. The book renders
  * a skeleton while its document loads and the pager page is resolved a render
- * later, so wait for the card across a bounded number of frames; the pending
+ * later, so wait for the card until a deadline (C119: a time, not a frame
+ * count — the same correction the mushaf's arrival wait made in v5.17.236); the pending
  * key survives later renders until the card exists, then completes once.
  */
 let hadithRevealLoop = false;
@@ -1033,7 +1057,7 @@ function revealHadithTarget() {
       }
       return;
     }
-    if (pendingHadithReveal() === key && spendHadithRevealFrame()) {
+    if (pendingHadithReveal() === key && hadithRevealMayContinue()) {
       requestAnimationFrame(attempt);
       return;
     }

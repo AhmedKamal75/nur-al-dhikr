@@ -12,7 +12,7 @@ import {
   hadithRevealBlock,
   pendingHadithReveal,
   resetReadingTokensForTests,
-  spendHadithRevealFrame,
+  hadithRevealMayContinue,
   trackHadithReveal,
 } from '../js/ui/readingTokens.js';
 
@@ -57,13 +57,22 @@ test('a Back step that restored a saved offset wins over the reveal', () => {
   assert.equal(pendingHadithReveal(), null);
 });
 
-test('the wait for the skeleton is bounded', () => {
+test('the wait for the skeleton is bounded by a time, not a frame count', () => {
+  // (v5.17.319, C119) Forty frames was a budget the mushaf rejected for the
+  // same job in v5.17.236, because frames are not time: 667ms on a 60Hz display,
+  // several seconds on a starved thread. The bound is now the same 15s, and it
+  // is asserted from both sides so a wait that never ends cannot pass.
   resetReadingTokensForTests();
   trackHadithReveal('qudsi:3');
-  let frames = 0;
-  while (spendHadithRevealFrame()) frames += 1;
-  assert.equal(frames, 40);
-  assert.equal(spendHadithRevealFrame(), false);
+  const armedAt = performance.now();
+  assert.equal(hadithRevealMayContinue(armedAt), true, 'a fresh reveal may wait');
+  assert.equal(
+    hadithRevealMayContinue(armedAt + 60000),
+    false,
+    'the wait must end, or a card that never arrives polls for the life of the page'
+  );
+  completeHadithReveal('qudsi:3');
+  assert.equal(hadithRevealMayContinue(armedAt), false, 'a completed reveal waits for nothing');
 });
 
 test('the renderer wires the reveal after render and focuses with preventScroll', () => {

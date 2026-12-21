@@ -97,8 +97,16 @@ export function clearMushafTarget() {
  * Hadith view or dropping ?n= clears it so re-opening the link reveals again.
  * `frames` is the bounded wait budget for the book's skeleton to give way.
  */
-const HADITH_REVEAL_FRAMES = 40;
-let hadithReveal = { key: null, done: true, frames: 0 };
+//
+// (v5.17.319, C119) The budget is a time, not a frame count. Frames are not
+// time: forty of them elapse in 667ms on a 60Hz display and in several seconds
+// on a thread starved by boot, and this wait is for a DOCUMENT to arrive - the
+// same job the mushaf's arrival wait had until v5.17.236 replaced its 40-frame
+// budget with this same 15s for exactly this reason. Forty frames was already
+// too short for a cold book load on a slow phone, and a reader with a shared
+// link met a card that never came into view.
+const HADITH_REVEAL_TIMEOUT_MS = 15000;
+let hadithReveal = { key: null, done: true, deadline: 0 };
 
 /**
  * Track the route's link key. `restored` is true when this render restored a
@@ -110,7 +118,7 @@ export function trackHadithReveal(key, restored = false) {
     return;
   }
   if (hadithReveal.key === key) return;
-  hadithReveal = { key, done: !!restored, frames: HADITH_REVEAL_FRAMES };
+  hadithReveal = { key, done: !!restored, deadline: performance.now() + HADITH_REVEAL_TIMEOUT_MS };
 }
 
 /** The pending link key, or null when nothing is waiting to be revealed. */
@@ -118,11 +126,13 @@ export function pendingHadithReveal() {
   return hadithReveal.key != null && !hadithReveal.done ? hadithReveal.key : null;
 }
 
-/** Spend one frame of the wait budget; false once it is used up. */
-export function spendHadithRevealFrame() {
-  if (hadithReveal.frames <= 0) return false;
-  hadithReveal.frames -= 1;
-  return true;
+/**
+ * Whether the wait may continue: true while a reveal is pending and its
+ * deadline has not passed. `now` is a parameter so the bound can be tested
+ * without a clock.
+ */
+export function hadithRevealMayContinue(now = performance.now()) {
+  return hadithReveal.key != null && !hadithReveal.done && now < hadithReveal.deadline;
 }
 
 /**
@@ -146,5 +156,5 @@ export function resetReadingTokensForTests() {
   flipDirection = null;
   fullscreenAnim = null;
   mushafTarget = null;
-  hadithReveal = { key: null, done: true, frames: 0 };
+  hadithReveal = { key: null, done: true, deadline: 0 };
 }
