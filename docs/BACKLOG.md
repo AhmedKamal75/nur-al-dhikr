@@ -352,6 +352,39 @@ it is a key the reader matches against their own device, it has no Arabic form, 
 Intl offers changes with daylight saving. A design question for a branch that can look at the card,
 not a fix under a red leg.
 
+**v5.17.319 — the hadith reveal has no watch, and nobody has measured whether it needs one.** The
+mushaf reveal needed a watch because the page re-renders after the fit commits and can move the
+verse off screen. The hadith reveal has no watch at all: one scroll, then nothing. Whether the card
+can move after it has arrived, on a slow phone, while the reader is looking at it (fonts landing, the
+pager re-rendering) is unmeasured. The prior is that it can — same component, same job, same class of
+phone — and the prior is not proof, which is why this row starts with a measurement rather than a
+guard. If it cannot move, the row closes as not reproducible with the evidence kept, the way B169 did.
+If it can, the mushaf's pattern applies unchanged: wait until it is on screen and settled, end on the
+reader, stop the moment they scroll. A guard for a failure nobody has measured is a guess with a timer
+in it, and v5.17.319 removed the last two of those from the mushaf.
+
+**v5.17.319 — the prayer card's zone line: measure both paths before touching the card.** The card
+prints the IANA id beside the place, and it is the last Latin string on an Arabic card. It is there
+because the location is a stored setting the reader picks rather than a reading of the phone's
+position, so a reader in London who chose Cairo sees Cairo's times and the line names a place they are
+not in. That makes the line earn its place and the id the wrong form for it. Two paths to measure: the
+reader picked a city (the picker had a name in front of them, so the card should print that name in
+Arabic — first question is whether the name is in the stored setting or needs a schema change to keep
+it), and the reader used "use my location" (no name, only coordinates, so the honest options are the
+nearest city from the same picker list or nothing at all; a guessed reverse geocode is worse than no
+name). The deciding case is Cairo picked while standing in London: the line must read as a place and
+not a machine key. If the two paths cannot share one honest form, that is a product decision, not a
+row's.
+
+**v5.17.319 — the accessibility gate cannot install its own dependencies.** On attempt 4 the leg died
+at `npx playwright install-deps chromium`: `packages.microsoft.com` answered 403 for the runner's
+Ubuntu release and apt refused the repository as unsigned, so no test in that leg ran. Attempt 5 got
+through, which is exactly why the row is worth having before it is not transient: a gate that fails for
+a reason unrelated to the release teaches everyone to ignore a red. If it recurs, the fix is to stop
+depending on that apt repository at gate time — a browser image with the dependencies already in it, or
+a pinned source — rather than to add the leg to a list of known-flaky jobs. There is no such list and
+there should not be.
+
 ## 5. The standing ledger
 
 Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 96 rows. Its
