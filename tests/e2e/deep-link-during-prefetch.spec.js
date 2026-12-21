@@ -70,9 +70,45 @@ test('a deep link lands the verse while the corpus prefetch is running @geometry
   await page.goto(HASH);
   await expect(page.locator(AYAH)).toBeVisible({ timeout: 30000 });
   await expect(page.locator(AYAH)).toBeInViewport({ timeout: 15000 });
-  const top = await page.evaluate(() =>
-    Math.round(document.getElementById('ayah-255').getBoundingClientRect().top)
-  );
-  expect(top, 'the verse card sits near the top of the viewport').toBeLessThan(200);
+  // (v5.17.323) The promise is that the verse is ON SCREEN, and the app CENTRES
+  // it: js/app/quranSearch.js:219, scrollIntoView({ block: 'center' }). A centred
+  // card's top is (viewport - card height) / 2, which measured 406 on the desktop
+  // project and 267 on the phone's taller card - the same 406 at four workers and
+  // at one, which is what made it a measurement rather than a race.
+  //
+  // This asserted `top < 200` until now. Nobody justified that number: it is what
+  // the card happened to measure on a run where the smooth reveal had not run
+  // yet, which is why the spec passed four times and then failed twice at 406. A
+  // spec that passes by measuring a state the app is about to leave reports the
+  // wrong thing confidently, so this waits for the reveal to settle and then
+  // asserts the placement the app promises, with the tolerance in the assertion
+  // and the numbers in the failure message.
+  const CENTRE_TOLERANCE_PX = 80;
+  const geometry = () =>
+    page.evaluate(() => {
+      const el = document.getElementById('ayah-255');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        top: Math.round(r.top),
+        height: Math.round(r.height),
+        viewport: window.innerHeight,
+        centredTop: Math.round((window.innerHeight - r.height) / 2),
+      };
+    });
+  await expect
+    .poll(
+      async () => {
+        const g = await geometry();
+        return g ? Math.abs(g.top - g.centredTop) : 10000;
+      },
+      { timeout: 15000, message: 'the reveal must settle with the verse centred' }
+    )
+    .toBeLessThanOrEqual(CENTRE_TOLERANCE_PX);
+  const settled = await geometry();
+  expect(
+    settled.top,
+    `the verse card settles centred: top ${settled.top}, centred is ${settled.centredTop} in a ${settled.viewport}px viewport (tolerance ${CENTRE_TOLERANCE_PX})`
+  ).toBeLessThanOrEqual(settled.centredTop + CENTRE_TOLERANCE_PX);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
 });
