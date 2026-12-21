@@ -62,7 +62,7 @@ import {
   hadithRevealBlock,
   pendingHadithReveal,
   setMushafTarget,
-  spendHadithRevealFrame,
+  hadithRevealMayContinue,
   trackHadithReveal,
 } from '../ui/readingTokens.js';
 import { VIEWS, APP_NAME } from '../core/config.js';
@@ -1031,7 +1031,8 @@ function revealMushafTarget() {
  * asked for: centre the highlighted card and focus it (preventScroll, the
  * card carries tabindex -1) so a screen reader announces it. The book renders
  * a skeleton while its document loads and the pager page is resolved a render
- * later, so wait for the card across a bounded number of frames; the pending
+ * later, so wait for the card until a deadline (C119: a time, not a frame
+ * count — the same correction the mushaf's arrival wait made in v5.17.236); the pending
  * key survives later renders until the card exists, then completes once.
  */
 let hadithRevealLoop = false;
@@ -1056,7 +1057,7 @@ function revealHadithTarget() {
       }
       return;
     }
-    if (pendingHadithReveal() === key && spendHadithRevealFrame()) {
+    if (pendingHadithReveal() === key && hadithRevealMayContinue()) {
       requestAnimationFrame(attempt);
       return;
     }
