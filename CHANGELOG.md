@@ -1,3 +1,13 @@
+# v5.17.321 - The verse still comes back
+
+- Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself.
+
+- The reveal watch ends on a "provable refusal": a re-scroll that moved neither the page nor the target. `lastAttempt` held the geometry of the previous re-scroll and was never cleared, so a later re-render that put the page back at the top reproduced that geometry and the watch read "nothing moved" from a re-scroll that had moved perfectly well. Arrival now clears the ledger.
+
+- The refusal itself is unchanged and still ends the watch: it is still decided on an attempt that was issued, settled, and moved nothing. What changed is that it can no longer be inherited by a later state that happens to share its geometry.
+
+- Measured at 844x390, three runs of three perturbations to the same geometry: 3 of 3 runs died before the fix, none after it.
+
 # v5.17.320 - Isha corrected on the Umm al-Qura method
 
 - Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan.

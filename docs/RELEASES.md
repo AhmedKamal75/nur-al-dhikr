@@ -17,6 +17,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.321 - The verse still comes back
+
+Date: 2026-12-21
+
+- Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself. What it was: the watch ends on a "provable refusal" - a re-scroll that moved neither the page nor the target. The evidence for that refusal was the geometry captured when the previous re-scroll was issued, and it was never cleared, so a later re-render that put the page back at the top reproduced that geometry exactly and the watch read "nothing moved" from a re-scroll that had moved perfectly well. Arrival clears it now: a refusal is a fact about one attempt, and an attempt that worked is not evidence about the next one.
+
+Arabic: كان التطبيق أحيانًا يتوقف عن البحث عن آيتك قبل أن تصل إلى الشاشة. صار يواصل حتى تكون الآية هناك، أو حتى تبدأ بالتمرير بنفسك.
+
+- Measured at 844x390 with the app's own probe, three runs of three perturbations to the same geometry: before the fix every run ended with the verse at top 506 and no scroll issued for 6.1 seconds; after it, three of three recovered from all three, in 421/410/415ms for the first and 105-108ms for the rest.
+
+- The gate found it rather than a reader: run 50757146362 on 8c0e2e24, the evidence matrix, phone-landscape only. The same spec passed on the same app bytes fifty minutes earlier, which was not evidence of a flake - it was evidence that the window was narrow. The particular ordering inside that run is inferred from the mechanism; the mechanism itself is reproduced.
+
 ## v5.17.320 - Isha corrected on the Umm al-Qura method
 
 Date: 2026-12-21

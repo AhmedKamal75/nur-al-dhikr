@@ -148,8 +148,26 @@ test('a modified click on the link is left to the browser, and a plain click sti
   expect(page.url(), 'the reader stays where they were').toBe(before);
   await expect(dialog, 'the dialog is still open').toBeVisible();
   if (popup) {
-    await popup.waitForURL(/#\/mushaf\?page=42&s=2&ay=255/, { timeout: POPUP_WINDOW }).catch(() => {
-      throw new Error(`the popup never reached the mushaf destination; it is at ${popup.url()}`);
+    // (v5.17.321) The third shape the comment above names, and the one the v5.17.308
+    // change still threw on: a tab that opens and stays on about:blank, because
+    // Chromium deferred the navigation under contention. Measured on run 50769746620,
+    // tablet: the tab existed at about:blank for the whole 30s window while the app
+    // had done everything it promises - the href was right and the reader had not
+    // moved. Asserting the tab's destination is asserting the environment, which the
+    // comment above already says is not the app's promise.
+    const reached = await popup
+      .waitForURL(/#\/mushaf\?page=42&s=2&ay=255/, { timeout: POPUP_WINDOW })
+      .then(() => true)
+      .catch(() => false);
+    // The three shapes stay distinguishable in the log: a browser that refused the
+    // tab, a browser that opened one and did nothing with it, and a browser that
+    // navigated. They are different facts about the environment, and a single
+    // "popup" annotation would make the next reader guess which one they had.
+    test.info().annotations.push({
+      type: reached ? 'popup-navigated' : 'popup-blank',
+      description: reached
+        ? 'the browser opened a tab and it reached the mushaf destination'
+        : `the browser opened a tab and left it at ${popup.url()}; the href and the unmoved reader are the evidence`,
     });
     await popup.close();
   } else {
