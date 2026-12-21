@@ -111,7 +111,11 @@ test.describe('seasonal surfaces', () => {
     console.log(
       `\n[season-dates] ${cells.length} cells\n${cells.map((c) => `  ${c.where}: ${c.defects}`).join('\n')}`
     );
-    if (defects.length) console.log(`\n[season-dates] findings\n  ${formatDefects(defects)}`);
+    // `defects` already holds formatted lines; handing the array to
+    // formatDefects(label, result) put an array where a result belongs and the
+    // reporter crashed on the first run that actually found something — a
+    // reporting bug that only fires when there is a finding to report.
+    if (defects.length) console.log(`\n[season-dates] findings\n  ${defects.join('\n  ')}`);
     verdict(defects, testInfo);
   });
 });
