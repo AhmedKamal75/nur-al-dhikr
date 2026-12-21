@@ -740,7 +740,15 @@ export function calcPanelHTML(state) {
   if (Number.isFinite(m.fajr)) angleBits.push(`${t('prayer.fajr', lang)} ${m.fajr}°`);
   if (Number.isFinite(m.isha)) angleBits.push(`${t('prayer.isha', lang)} ${m.isha}°`);
   else if (m.ishaMinutesAfterMaghrib)
-    angleBits.push(`${t('prayer.isha', lang)} +${m.ishaMinutesAfterMaghrib} min`);
+    // (v5.17.320, C97) The interval reads in the reader's numerals and the
+    // app's own minute unit. It printed "+120 min" on an Arabic page — a Latin
+    // numeral and a Latin unit, on the same screen the 318 release made
+    // Arabic-Indic everywhere else, and the language sweep walked past it. The
+    // plus sign stays: it is notation, the same way the degree sign beside a
+    // qibla bearing is, and the number beside it is what localizes.
+    angleBits.push(
+      `${t('prayer.isha', lang)} +${t('units.m', lang, { n: digits(m.ishaMinutesAfterMaghrib, lang) })}`
+    );
   if (m.maghribAngle) angleBits.push(`${t('prayer.maghrib', lang)} ${m.maghribAngle}°`);
   // (v5.17.40) provenance: the source body rides the domain METHODS entry
   // (mirroring data/prayer-methods.json), rendered through the bilingual

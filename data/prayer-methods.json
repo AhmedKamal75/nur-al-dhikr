@@ -62,18 +62,18 @@
       "angles": {
         "fajr": 18.5,
         "isha": null,
-        "ishaMinutesAfterMaghrib": 120,
-        "ishaMinutesAfterMaghribRamadan": 90
+        "ishaMinutesAfterMaghrib": 90,
+        "ishaMinutesAfterMaghribRamadan": 120
       },
       "source": {
         "body": "Umm al-Qura Calendar, Makkah",
-        "document": "Fajr 18.5°; Isha 120 minutes after Maghrib (90 in Ramadan)",
+        "document": "Fajr 18.5°; Isha 90 minutes after Maghrib (120 in Ramadan)",
         "verified": false
       },
       "region": { "en": "Saudi Arabia", "ar": "السعودية" },
       "note": {
-        "en": "Isha follows Maghrib by minutes (120, or 90 in Ramadan), not degrees.",
-        "ar": "العشاء بعد المغرب بالدقائق (120، أو 90 في رمضان) لا بالدرجات."
+        "en": "Isha follows Maghrib by minutes (90, or 120 in Ramadan), not degrees.",
+        "ar": "العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات."
       }
     },
     {

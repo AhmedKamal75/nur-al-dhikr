@@ -69,19 +69,25 @@ export const METHODS = Object.freeze({
       verified: false,
     },
   },
-  // (v4.3) Umm al-Qura's published convention is Isha 90 minutes after
-  // Maghrib during Ramadan and 120 minutes otherwise — a flat 90 left Isha
-  // roughly half an hour early ~11 months a year for the method named after
-  // the official Makkah calendar.
+  // (v5.17.320, C97) Isha is 90 minutes after Maghrib, and 120 during Ramadan.
+  // v4.3 had these two the other way round, and the comment that stood here
+  // defended the inversion as the fix — so the code, the release note of that
+  // version, and the test that exercised the Ramadan branch all said the same
+  // wrong thing, and none of them traced to a source. Eight published tables
+  // were checked in December 2026 and every one of them says 90 outside Ramadan
+  // and 120 inside it. KACST, the calendar's own authority, publishes no
+  // methodology document at all — no angles, no intervals — only a prayer
+  // service that returns times, which is how a number with no provenance
+  // survived here for eight releases.
   UmmAlQura: {
     name: 'Umm al-Qura, Makkah',
     fajr: 18.5,
     isha: null,
-    ishaMinutesAfterMaghrib: 120,
-    ishaMinutesAfterMaghribRamadan: 90,
+    ishaMinutesAfterMaghrib: 90,
+    ishaMinutesAfterMaghribRamadan: 120,
     source: {
       body: 'Umm al-Qura Calendar, Makkah',
-      document: 'Fajr 18.5°; Isha 120 minutes after Maghrib (90 in Ramadan)',
+      document: 'Fajr 18.5°; Isha 90 minutes after Maghrib (120 in Ramadan)',
       verified: false,
     },
   },

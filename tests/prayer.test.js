@@ -179,7 +179,13 @@ test('Hanafi Asr is meaningfully later than Standard Asr (shadow factor 2 vs 1)'
   assert.equal(ASR_FACTORS.Hanafi, 2);
 });
 
-test('Umm al-Qura Isha: 90 min after Maghrib in Ramadan, 120 otherwise (v4.3)', () => {
+// (v5.17.320, C97) The rule, from the published tables rather than from this
+// app: Isha is 90 minutes after Maghrib, and 120 during Ramadan. v4.3 had it
+// inverted and this test asserted the inversion, so the gate agreed with the
+// defect instead of catching it. The numbers here are the rule written down;
+// the proof that they match an external source is the fixture beside this one,
+// not this assertion — an interval this app computes cannot confirm itself.
+test('Umm al-Qura Isha: 120 min after Maghrib in Ramadan, 90 otherwise (v5.17.320)', () => {
   const mecca = (date) =>
     calculateTimes({
       date,
@@ -191,8 +197,12 @@ test('Umm al-Qura Isha: 90 min after Maghrib in Ramadan, 120 otherwise (v4.3)', 
   // 2025-03-05 is inside Ramadan 1446; 2025-12-21 is not.
   const ramadan = mecca(new Date(2025, 2, 5));
   const december = mecca(new Date(2025, 11, 21));
-  assert.equal((ramadan.isha - ramadan.maghrib).toFixed(2), '1.50');
-  assert.equal((december.isha - december.maghrib).toFixed(2), '2.00');
+  assert.equal((ramadan.isha - ramadan.maghrib).toFixed(2), '2.00', 'Ramadan: 120 minutes');
+  assert.equal(
+    (december.isha - december.maghrib).toFixed(2),
+    '1.50',
+    'outside Ramadan: 90 minutes'
+  );
 });
 
 test('Tehran Maghrib uses its 4.5° convention, not the generic sunset', () => {

@@ -1054,7 +1054,7 @@ export const ar = {
   'prayer.methodNote.ISNA': 'شفق الدرجة الخامسة عشرة، مضبوط لخطوط العرض العالية.',
   'prayer.methodNote.Egyptian': 'فجر 19.5° — أبكر فجر بين الطرق القياسية.',
   'prayer.methodNote.Karachi': 'زوج متماثل 18° مستخدم في جنوب آسيا.',
-  'prayer.methodNote.UmmAlQura': 'العشاء بعد المغرب بالدقائق (120، أو 90 في رمضان) لا بالدرجات.',
+  'prayer.methodNote.UmmAlQura': 'العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات.',
   'prayer.methodNote.Tehran': 'المغرب عند 4.5° تحت الأفق حسب العرف الإيراني.',
   'prayer.methodNote.MoonsightingCommittee': 'تقريب مبسّط 18°/18° للطريقة الكاملة.',
   // v5.17.40 prayer-method provenance: label for the source body carried
