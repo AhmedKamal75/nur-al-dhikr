@@ -148,7 +148,22 @@ test.describe('rendered language', () => {
     // clean Arabic page for it.
     await page.goto('#/prayer');
     await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
-    const located = await page.evaluate(locatedStateProbe, emptyStateWords('ar'));
+    // (v5.17.322) A READ, NOT A WAIT, until now - and on a loaded runner the read
+    // landed on the app's own loading line: run 50780208807, phone, "location seed
+    // failed: #/prayer shows no prayer time. Saw: ۞ Nūr al-Dhikr جارٍ التحميل…". The
+    // guard's own lesson, two lines up, is that a non-empty #main is not a rendered
+    // view; the guard was reading once, immediately after asserting exactly that.
+    // It polls for the state it wants now, and still fails with the sample it saw.
+    let located = await page.evaluate(locatedStateProbe, emptyStateWords('ar'));
+    await expect
+      .poll(
+        async () => {
+          located = await page.evaluate(locatedStateProbe, emptyStateWords('ar'));
+          return located.hasClock && !located.emptyState;
+        },
+        { timeout: 30000, message: 'the location seed must render a prayer time' }
+      )
+      .toBe(true);
     expect(
       located.emptyState,
       `location seed failed: #/prayer still renders the "needs your location" state. Saw: ${located.sample}`
