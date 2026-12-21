@@ -332,6 +332,26 @@ row is masked by class (`.hadith-narrator-row`, `.hadith-reference-row`) rather 
 keeps the hadith number inside the same panel a live finding. The mask clears when the data lands,
 and the Arabic name is the owner's call.
 
+**v5.17.318 — the prayer log's insights still print Latin digits, and only a reader with
+history ever sees it.** Found by the served pass the morning after the release, on a build whose
+`APP_VERSION` was read off the served file rather than trusted: «٨٤٪ من الصلوات مسجلة في آخر 30 يومًا»
+carries Latin digits twice. The 84 is formatted with `Math.round(insights.rate * 100)` and never
+goes through `digits`; the 30 is a Latin numeral written into the Arabic string itself. The row
+beneath it reads «٤٨٪» correctly, so the two disagree inside one panel. The language sweep cannot
+see either, because the insights only render when there is history and every sweep that has ever
+run seeds an empty log. This is C96's argument with evidence attached: a surface that exists only
+with data behind it is a surface no instrument has measured. C96 seeds the reader's history; the
+fix and the seed that would have caught it belong there.
+
+**v5.17.318 — does the prayer card need to name the timezone at all?** The card already names the
+place, and the times are computed from coordinates rather than from the device zone, so a raw IANA
+id beside a city name may be a piece of the machine showing through on a surface a reader opens
+five times a day. If the answer is that it does not need to be there, the Latin string goes and the
+allow-list entry for a zone id goes with it. If it does need to be there, the id is the right form:
+it is a key the reader matches against their own device, it has no Arabic form, and the long name
+Intl offers changes with daylight saving. A design question for a branch that can look at the card,
+not a fix under a red leg.
+
 ## 5. The standing ledger
 
 Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 96 rows. Its
