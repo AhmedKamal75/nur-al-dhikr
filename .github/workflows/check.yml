@@ -41,6 +41,16 @@ on:
         description: 'browser smoke: repeat each matching test N times (default 1)'
         type: string
         required: false
+      # (v5.17.322) A diagnostic for the evidence matrix, and the permanent way to
+      # ask it. That leg runs four viewport projects at once; four gate runs on
+      # 2026-12-21 reddened it on four different tests while the same leg on the
+      # same commit went green as the nightly job. Asking "is this the leg's
+      # concurrency" used to mean editing this file, which is a temporary edit
+      # answering a permanent question. Blank keeps the config default (4).
+      matrix_workers:
+        description: 'evidence matrix only: Playwright workers (blank = the config default, 4)'
+        type: string
+        required: false
   push:
     branches: [main]
   pull_request:
@@ -235,6 +245,7 @@ jobs:
       - run: EVIDENCE_MATRIX=1 npm run e2e -- --reporter=list,json
         env:
           CI: true
+          PW_WORKERS: ${{ inputs.matrix_workers }}
           PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/durations.json
           # Keep the trace of a failed attempt, not all four projects' worth.
           PW_TRACE: retain-on-failure

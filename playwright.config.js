@@ -71,7 +71,11 @@ export default defineConfig({
   // alone cannot finish booting when six browsers queue behind the same
   // server. Four is the honest point. `PW_WORKERS` overrides for CI.
   fullyParallel: true,
-  workers: Number(process.env.PW_WORKERS ?? 4),
+  // (v5.17.322) `?? 4` let an EMPTY PW_WORKERS through as Number('') = 0, which
+  // Playwright reads as "no limit" rather than "the default". The matrix leg now
+  // takes PW_WORKERS from a dispatch input, and an unset input arrives as an
+  // empty string, so the fallback has to be on the empty case too.
+  workers: Number(process.env.PW_WORKERS || 4),
   // (v5.17.228) RETRIES ARE VISIBLE, NOT ABSORBED.
   //
   // This was `process.env.CI ? 2 : 0`, so on CI a first-attempt failure was
