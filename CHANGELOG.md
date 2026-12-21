@@ -1,3 +1,17 @@
+# v5.17.320 - Isha corrected on the Umm al-Qura method
+
+- Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan.
+
+- The constants, both document strings, the data file and the note in all three places it lives now state the same rule, and a test asserts that the three notes agree so the copies cannot drift apart again.
+
+- The v4.3 comment beside the constant is corrected rather than deleted: it explained why the code looked the way it did, and that explanation was wrong, so it is a false statement about the code's own history and the next reader needs to know that.
+
+- The interval test is re-derived rather than relaxed, and the "methods differ" assertion stops pinning a thirty-minute gap that only existed because of the wrong number: it asserts that Umm al-Qura's Isha is exactly its documented interval after its own Maghrib, which is true by construction.
+
+- The explainer under the prayer times printed a Latin numeral and a Latin unit on an Arabic page, straight from the constant, on a screen the 318 release made Arabic-Indic everywhere else. It reads in the reader's numerals now.
+
+- New: `tests/prayer-umm-al-qura-external.test.js` compares the interval against a published Makkah table on a date outside Ramadan and one inside it, with both sources named. Every other prayer test computes with the app and asserts what it computed, which is why none of them could disagree with it.
+
 # v5.17.319 - The verse you tapped stays in view
 
 - Opening a verse in the mushaf no longer gives up on a slow phone. It waits until the verse is on screen and the page has settled, and it stops as soon as you start scrolling yourself.

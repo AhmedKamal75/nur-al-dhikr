@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.320",
+      "title": "Isha corrected on the Umm al-Qura method",
+      "date": "2026-12-21",
+      "en": "Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan. …",
+      "ar": "كان وقت العشاء يتأخر نصف ساعة في معظم السنة، ويتقدّم نصف ساعة في رمضان، على طريقة أم القرى. كان الفاصلان مقلوبين، وصارا ٩٠ دقيقة بعد المغرب، و١٢٠ في رمضان."
+    },
+    {
       "version": "5.17.319",
       "title": "The verse you tapped stays in view",
       "date": "2026-12-21",
@@ -28,13 +35,6 @@
       "date": "2026-12-20",
       "en": "The calendar's Hijri dates and day numbers now use Arabic digits. Release dates on About are written out instead of as 2026-12-20.",
       "ar": "صارت أرقام التقويم عربية كلها: رأس التاريخ الهجري، وسطر الشهر تحته، والتاريخ الهجري في نافذة اليوم، وصفي الشبكة، أيام الميلادي والأيام الهجرية تحتها. فبعد أن كان أعلى الشاشة يقرأ بالأرقام العربية وما تحته باللاتينية، صارت الشاشة تُقرأ بأرقام عربية من أعلاها إلى أسفلها. وصارت تواريخ الإصدارات في «حول التطبيق» تُكتب بالحروف: «٥ ديسمبر ٢٠٢٦» بدل 2026-12-20."
-    },
-    {
-      "version": "5.17.315",
-      "title": "Dates read in Arabic",
-      "date": "2026-12-20",
-      "en": "Dates in the Arabic interface now use Arabic digits. The Hijri year ends in هـ instead of AH, and the numbers on your review cards read in Arabic too.",
-      "ar": "صارت التواريخ في الواجهة العربية تُقرأ بالأرقام العربية، مثل «الأحد، ٢٠ ديسمبر ٢٠٢٦»، وأسماء الأيام والشهور كما هي. وصارت السنة الهجرية تنتهي بـ«هـ» بدل «AH»، في التقويم وفي رمضان. وصارت أرقام بطاقات مراجعتك في الإحصائيات عربية أيضًا: التتابعات والأرقام التي تحتها، بعد أن كان القارئ يرى تاريخًا بالأرقام العربية وأرقامًا لاتينية إلى جانبه على الشاشة نفسها."
     }
   ]
 }
