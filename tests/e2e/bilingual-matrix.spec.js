@@ -15,11 +15,23 @@
  * So Arabic overflow could not fail this build, which is exactly why the slop
  * the owner kept seeing kept landing: nothing was red, so nothing stopped it.
  *
- * This spec closes the axes that were missing, on top of the 33×2 sweep that
+ * This spec closes the axes that were missing, on top of the sweep that
  * already existed:
  *
- *   routes   × {en, ar} × {fontScale 1, 2}   (4 contexts, 132 probes)
+ *   routes   × {en, ar} × {fontScale 1, 2}   (4 contexts, 172 probes)
  *   regions  #main + #topbar + #bottomnav + #playerbar + #immersive-chrome
+ *
+ * (B170) 43 routes: the census's 35 plus the eight in EXTRA_ROUTES. Those
+ * numbers are derived, not remembered — the census grew to 35 while this
+ * header still said 33 and 132, and a count nobody re-derives is read as a
+ * measurement. The same pass fixed the width: the contexts below were built
+ * with `browser.newContext()` and no viewport, so this sweep — the one built
+ * to catch Arabic overflow at 200% — was measuring Playwright's default
+ * 1280×720, a desktop width, while the phone, landscape and tablet tiers live
+ * under EVIDENCE_MATRIX, which the gate does not enter. It now measures the
+ * phone tier's own device (Pixel 5), because that is the width where Arabic at
+ * 200% actually overflows and the only width the gate ever sees. The other
+ * three tiers stay the evidence job's business.
  *
  * The 200% axis is not decoration: Arabic glyphs are taller and wider than
  * Latin at the same nominal size, so a layout that survives EN at 200% is not
@@ -37,11 +49,20 @@
  * The measurement is identical either way; only the verdict differs.
  */
 import { test, expect } from './fixtures.js';
+import { devices } from '@playwright/test';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
-import { probeLayout, formatDefects, verdict, ENFORCING, CHROME_SELECTORS } from './_geometry.js';
+import { locatedPrayer, emptyStateWords, locatedStateProbe } from './_seed.js';
+import {
+  probeLayout,
+  formatDefects,
+  verdict,
+  ENFORCING,
+  CHROME_SELECTORS,
+  settleEntrance,
+} from './_geometry.js';
 
 /**
  * Record exactly which tree produced this report.
@@ -86,6 +107,16 @@ const EXTRA_ROUTES = [
   { view: 'tajweed-course', path: '#/tajweed-course' },
   { view: 'search', path: '#/search?q=Allah' },
   { view: 'category', path: '#/category/morning' },
+  // (B170) The census paths are BARE, so each of these views was measured in
+  // its index state and never in the state a reader reaches in one tap: the
+  // surah reader with text, a book of hadith cards, a real mushaf page, a
+  // lesson, a kids surah. The ids are the corpus's own (data/hadith/index.json
+  // for the book, js/domain/tajweedCourse.js for the stage), not invented.
+  { view: 'quran', path: '#/quran/36' },
+  { view: 'hadith-book', path: '#/hadith/bukhari' },
+  { view: 'mushaf-page', path: '#/mushaf?page=100' },
+  { view: 'tajweed-lesson', path: '#/tajweed-course/madd' },
+  { view: 'kids-surah', path: '#/kids/112' },
 ];
 
 const ROUTES = [...census.routes, ...EXTRA_ROUTES];
@@ -108,12 +139,20 @@ const REPORT_DIR = path.join(process.cwd(), 'evidence/bilingual-matrix');
  */
 async function seed(page, { lang, scale }) {
   await page.addInitScript(
-    ([key, language, fontScale]) => {
+    ([key, language, fontScale, prayer]) => {
       const seedState = () => {
         try {
           const raw = window.localStorage.getItem(key);
           const state = raw ? JSON.parse(raw) : {};
-          state.settings = { ...(state.settings || {}), language, fontScale };
+          state.settings = {
+            ...(state.settings || {}),
+            language,
+            fontScale,
+            // (B170) without a location every prayer surface renders its
+            // "needs your location" half, so the numbers a reader looks at
+            // five times a day were the one thing this sweep never saw.
+            prayer: { ...(state.settings?.prayer || {}), ...prayer },
+          };
           window.localStorage.setItem(key, JSON.stringify(state));
         } catch {
           /* the app seeds its own state; the probe is best-effort */
@@ -122,7 +161,7 @@ async function seed(page, { lang, scale }) {
       seedState();
       window.addEventListener('DOMContentLoaded', seedState);
     },
-    [STORAGE_KEY, lang, scale]
+    [STORAGE_KEY, lang, scale, locatedPrayer(lang)]
   );
 }
 
@@ -134,10 +173,21 @@ test.describe('bilingual layout integrity', () => {
 
     const cells = [];
     const defects = [];
+    // (B170) What is behind a closed disclosure. Every geometry cell above
+    // measures the page as the reader first meets it, so a `<details>` that
+    // starts closed has never been measured at all — the qibla page's
+    // declination row, the About page's secondary material, the hadith
+    // narrator panel. These findings are RECORDED and not enforced: a closed
+    // panel is a place this sweep cannot see, so a fix for one belongs in its
+    // own branch with its own measurement, not folded into the branch that
+    // built the instrument (AGENTS.md: an instrument branch does not fix what
+    // its instrument finds).
+    const disclosures = [];
 
     for (const lang of LANGS) {
       for (const fontScale of SCALES) {
-        const context = await browser.newContext();
+        // (B170) the phone tier's device, not Playwright's 1280×720 default.
+        const context = await browser.newContext({ ...devices['Pixel 5'] });
         const page = await context.newPage();
         await seed(page, { lang, scale: fontScale });
 
@@ -171,11 +221,43 @@ test.describe('bilingual layout integrity', () => {
         ).toBe(lang);
         expect(applied.dir).toBe(lang === 'ar' ? 'rtl' : 'ltr');
 
+        // (B170) The location seed has to be proven the same way: a seed that
+        // silently does not take would sweep the empty state again and report
+        // clean on it. #/prayer is where the fact is unambiguous — the empty
+        // state's own sentence, or a clock the located state computed.
+        await page.goto('#/prayer');
+        await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+        // (v5.17.318) A non-empty #main is not a rendered view: the boot screen
+        // ("Nur al-Dhikr Loading…") is non-empty too, and on the gate's second
+        // run this proof sampled it and called a good seed failed — twice, on
+        // two legs, for two languages. Wait on the app's own settled marker,
+        // then poll the probe rather than deciding on one reading.
+        await settleEntrance(page).catch(() => {});
+        let located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        const seedDeadline = Date.now() + 15000;
+        while (Date.now() < seedDeadline && (located.emptyState || !located.hasClock)) {
+          await page.waitForTimeout(150);
+          located = await page.evaluate(locatedStateProbe, emptyStateWords(lang));
+        }
+        expect(
+          located.emptyState,
+          `location seed failed at ${lang}: #/prayer still renders the "needs your location" ` +
+            `state, so the prayer surfaces would be swept empty. Saw: ${located.sample}`
+        ).toBe(false);
+        expect(
+          located.hasClock,
+          `location seed failed at ${lang}: #/prayer shows no prayer time. Saw: ${located.sample}`
+        ).toBe(true);
+
         for (const route of ROUTES) {
           await page.goto(route.path);
           await expect(page.locator('#main'), `${lang} ${route.path}`).not.toBeEmpty({
             timeout: 30000,
           });
+          // (v5.17.318) The same rule as the seed proof: measure a settled view,
+          // never the entrance frame or the boot screen, both of which are laid
+          // out and would report clean.
+          await settleEntrance(page).catch(() => {});
           await page.waitForTimeout(150); // let the patch layer settle before measuring
 
           const result = await probeLayout(page);
@@ -194,6 +276,51 @@ test.describe('bilingual layout integrity', () => {
 
           if (result.slack > 1 || result.overflowCount > 0 || result.hardClipCount > 0) {
             defects.push(...formatDefects(label, result));
+          }
+
+          // One disclosure at a time, opened, measured, closed. Worst cell only
+          // (Arabic at 200%): the widest text in the direction that reflows,
+          // and 43 extra passes rather than 172 so the sweep stays affordable.
+          if (lang === 'ar' && fontScale === SCALES[SCALES.length - 1]) {
+            const count = await page.locator('#main details').count();
+            cells[cells.length - 1].disclosures = count;
+            for (let i = 0; i < count; i++) {
+              const opened = await page.evaluate((idx) => {
+                const el = document.querySelectorAll('#main details')[idx];
+                if (!el) return false;
+                el.open = true;
+                return true;
+              }, i);
+              if (!opened) break;
+              await page.waitForTimeout(80);
+              const inside = await probeLayout(page);
+              if (
+                inside.slack > 1 ||
+                inside.overflowCount > 0 ||
+                inside.hardClipCount > 0 ||
+                inside.softClipCount > 0
+              ) {
+                disclosures.push({
+                  lang,
+                  fontScale,
+                  route: route.view,
+                  path: route.path,
+                  disclosure: i,
+                  slack: inside.slack,
+                  overflowCount: inside.overflowCount,
+                  hardClipCount: inside.hardClipCount,
+                  softClipCount: inside.softClipCount,
+                  defects: formatDefects(
+                    `${lang} @${fontScale} ${route.path} details#${i}`,
+                    inside
+                  ),
+                });
+              }
+              await page.evaluate((idx) => {
+                const el = document.querySelectorAll('#main details')[idx];
+                if (el) el.open = false;
+              }, i);
+            }
           }
         }
 
@@ -243,12 +370,29 @@ test.describe('bilingual layout integrity', () => {
             softClipCells: cells.filter((c) => c.softClipCount > 0).length,
           },
           defects,
+          disclosures,
           cells,
         },
         null,
         2
       )}\n`
     );
+
+    // The disclosure pass speaks even when it is clean, because a pass that
+    // only prints when it finds something is indistinguishable from a pass
+    // that did not run.
+    const disclosureLines = disclosures.flatMap((d) => d.defects);
+    console.log(
+      `\n[geometry] closed disclosures: ${disclosures.length} finding(s) across ` +
+        `${cells.filter((c) => c.disclosures).length} route(s) at ar@${SCALES[SCALES.length - 1]}` +
+        (disclosureLines.length ? `\n${disclosureLines.join('\n')}` : '')
+    );
+    testInfo.attach('closed-disclosures', {
+      body: disclosureLines.length
+        ? disclosureLines.join('\n')
+        : 'no findings inside closed disclosures',
+      contentType: 'text/plain',
+    });
 
     testInfo.attach('geometry-summary', {
       body: defects.length ? defects.join('\n') : 'no defects found',

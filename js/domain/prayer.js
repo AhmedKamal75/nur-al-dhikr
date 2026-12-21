@@ -389,14 +389,20 @@ export function formatClockHHMM(timeStr, hour12 = true, amPm = null) {
  * of the localized string table, passed in by the caller as 'am'/'pm'.
  * Day-relative inputs (negative or >= 24) are normalized for display.
  */
-export function formatClock(decimalHours, hour12 = true, amPm = null) {
+export function formatClock(decimalHours, hour12 = true, amPm = null, lang = null) {
   const { h, m } = hoursToClock(decimalHours);
   const mm = String(m).padStart(2, '0');
-  if (!hour12) return `${String(h).padStart(2, '0')}:${mm}`;
+  // (B170) a prayer time is a value a reader acts on, so it reads in the
+  // reader's numerals: «٥:٢٠ ص». `lang` is optional on purpose — the alert
+  // scheduler formats a clock to COMPARE it with a stored string, and a
+  // comparison key must not change script, so a caller that passes no
+  // language keeps Western digits and every display surface passes one.
+  const num = (text) => (lang ? digits(text, lang) : text);
+  if (!hour12) return `${num(String(h).padStart(2, '0'))}:${num(mm)}`;
   const isPM = h >= 12;
   const period = amPm ? (isPM ? amPm.pm : amPm.am) : isPM ? 'PM' : 'AM';
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}:${mm} ${period}`;
+  return `${num(String(h12))}:${num(mm)} ${period}`;
 }
 
 /**
@@ -480,12 +486,11 @@ export function compactPrayerMethodLine(prefs, lang) {
   const asrId = typeof p.asr === 'string' && Object.hasOwn(ASR_FACTORS, p.asr) ? p.asr : 'Standard';
   const methodKey = `prayer.method.${methodId}`;
   const methodName = t(methodKey, lang) === methodKey ? METHODS[methodId].name : t(methodKey, lang);
-  const sourceBody =
-    METHODS[methodId]?.source &&
-    typeof METHODS[methodId].source.body === 'string' &&
-    METHODS[methodId].source.body
-      ? METHODS[methodId].source.body
-      : '';
+  // (B170) the citation read the English `source.body` while the dictionary has
+  // carried the institution's Arabic name all along (prayer.method.<id>). The
+  // card cited its own source in the wrong language; it reads the same key the
+  // method name does, so there is one name per institution, not two.
+  const sourceBody = t(methodKey, lang) === methodKey ? '' : methodName;
   const sourceBit = sourceBody ? t('prayer.methodSource', lang, { body: sourceBody }) : '';
   return [
     `${methodName} · ${t('prayer.asrMethod', lang)}: ${t(`prayer.asr.${asrId}`, lang)}`,
@@ -493,6 +498,23 @@ export function compactPrayerMethodLine(prefs, lang) {
   ]
     .filter(Boolean)
     .join(' · ');
+}
+
+/**
+ * (B170) The zone beside the place, and in the mismatch note, is the IANA id
+ * itself ("Africa/Cairo"). It is a KEY, not prose: the reader matches it
+ * against the zone their own device or system settings show, and it has no
+ * Arabic form. An earlier version of this function asked Intl for the zone's
+ * long name in the reader's language, which reads better in isolation and was
+ * wrong twice: the name changes with daylight saving ("Central European
+ * Standard Time" in December, "...Summer Time" in July), so the same zone
+ * printed two different labels across the year, and the note beside it still
+ * carried the id, so one card named one zone two ways. The function stays as
+ * the single place that decides this, and it still guards a malformed zone
+ * rather than throwing inside a render.
+ */
+export function prayerZoneName(zone) {
+  return typeof zone === 'string' ? zone.trim() : '';
 }
 
 export function prayerMethodLine(prefs, lang) {
@@ -517,8 +539,16 @@ export function prayerMethodLine(prefs, lang) {
   const offsetsBit = bits.length
     ? bits.join(lang === 'ar' ? '، ' : ', ')
     : t('prayer.offsetsNone', lang);
-  const segments = [methodName, region, `${t('prayer.asrMethod', lang)}: ${asrId}`, offsetsBit];
-  const body = m.source && typeof m.source.body === 'string' && m.source.body ? m.source.body : '';
+  // (B170) the Asr juristic method printed the raw enum ("Standard") inside an
+  // Arabic sentence, two lines below a method name that is translated. The
+  // dictionary has carried prayer.asr.Standard and prayer.asr.Hanafi all along.
+  const asrKey = `prayer.asr.${asrId}`;
+  const asrNamed = t(asrKey, lang);
+  const asrName = asrNamed === asrKey ? asrId : asrNamed;
+  const segments = [methodName, region, `${t('prayer.asrMethod', lang)}: ${asrName}`, offsetsBit];
+  // (B170) same defect as compactPrayerMethodLine: the body is the English
+  // institution name. Reuse the resolved, localized name.
+  const body = named === nameKey ? '' : named;
   if (body) segments.push(t('prayer.methodSource', lang, { body }));
   return segments.join(' · ');
 }

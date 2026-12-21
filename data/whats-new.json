@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.318",
+      "title": "Times read in Arabic too",
+      "date": "2026-12-20",
+      "en": "Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.",
+      "ar": "صارت مواقيت الصلاة تُقرأ بالأرقام العربية، وكذلك سجلّ الصلاة وصفحتَي القرآن والأحاديث. وصارت القياسات الصغيرة عربية أيضًا: اتجاه القبلة والمسافة إلى الكعبة، ونسبة الزكاة، وسرعة التشغيل."
+    },
+    {
       "version": "5.17.317",
       "title": "Labels arrive with the page",
       "date": "2026-12-20",
@@ -28,13 +35,6 @@
       "date": "2026-12-20",
       "en": "New readers now get one card asking for location instead of six blank prayer times. The measurements panel on Statistics is a closed row. …",
       "ar": "قبل أن يعرف التطبيق موقعك، كانت الرئيسية تعرض ست بطاقات للمواقيت، في كل بطاقة اسم الصلاة وتحته شرطة مكان الوقت. صارت بطاقة واحدة تقول إن المواقيت تحتاج موقعك، وإن الموقع لا يغادر جهازك، وتعرض طريقين: استخدام موقعي أو اختيار مدينة؛ فإذا عُرف الموقع حلت المواقيت الست مكانها. وصار لوح «قياس فجوة المتابعة» في الإحصائيات صفًّا مغلقًا باسم «قياسات الجهاز» يقول إن قياساته لا تُرفع، ولا تظهر أرقامه إلا إذا شغّلت التسجيل وفتحته. وإن تأخّر تحديد الموقع، لم يعد يقول إنك منعت الإذن، بل يقول إنه لم يستطع تحديده ويعرض المحاولة مرة أخرى أو اختيار مدينة."
-    },
-    {
-      "version": "5.17.313",
-      "title": "Numbers read in Arabic",
-      "date": "2026-12-19",
-      "en": "The app's own numbers now read in Arabic digits: counts, totals, progress. Two places that were showing internal ids where names belong now show names.",
-      "ar": "الأرقام التي يكتبها التطبيق بنفسه صارت تُقرأ بالأرقام العربية بدل اللاتينية: العدّ والإجماليات والتقدّم. وموضعان كانا يعرضان رموزًا داخلية مكان الأسماء صارا يعرضان الأسماء."
     }
   ]
 }

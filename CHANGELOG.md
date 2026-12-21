@@ -1,3 +1,11 @@
+# v5.17.318 - Times read in Arabic too
+
+- Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.
+
+- The home screen's countdown to the next prayer was assembled inside its own ticker, so it had never been checked: an Arabic home page read «٦ س ٥٤ د» with Latin letters beside a ribbon reading «٥:٢٠ ص». It reads in Arabic too now, and the language sweep waits for the ticker to paint instead of reading its placeholder.
+
+- The check that was meant to catch all of this had been swallowing every clock since it was written: its allow-list stripped any `5:20` shape before looking for Latin digits, so no time on any screen had ever been checked. It also named two rules the same thing, which is how its own test stopped seeing one of them.
+
 # v5.17.317 - Labels arrive with the page
 
 - Screen-reader labels on the import buttons now arrive with the page, in your language. On an Arabic page, a screen reader used to say "Import Backup" for up to two seconds.

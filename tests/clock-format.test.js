@@ -121,7 +121,13 @@ describe('Home ribbon follows the setting', () => {
       TIMES,
       at(10)
     );
-    assert.ok(h12ar.includes('6:00 م'), 'Arabic marker, not the English one');
+    // (B170) A time is a value, not a key: the reader's numerals, on every
+    // surface at once. This assertion used to pin '6:00 م' — Latin digits in
+    // the Arabic ribbon — which is exactly the defect the sweep found on 30
+    // surfaces and the formatClock change fixes. The marker assertion stays,
+    // and the Latin form is now asserted absent so the two cannot drift apart.
+    assert.ok(h12ar.includes('٦:٠٠ م'), 'Arabic numerals and the Arabic marker');
+    assert.ok(!h12ar.includes('6:00'), 'no Latin digits in the Arabic ribbon');
   });
 });
 

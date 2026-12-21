@@ -231,11 +231,11 @@ function renderGridSearch(state, lang, q) {
       : '';
   const pager =
     pages <= 1
-      ? `<p class="hadith-pager__status">${t('hadith.pageStatus', lang, { from, to, total: all.length, p: page, pages })}</p>`
+      ? `<p class="hadith-pager__status">${t('hadith.pageStatus', lang, { from: digits(from, lang), to: digits(to, lang), total: digits(all.length, lang), p: digits(page, lang), pages: digits(pages, lang) })}</p>`
       : `
     <div class="hadith-pager" dir="ltr">
       <button type="button" class="btn btn--secondary btn--sm" data-action="hadith-grid-prev" data-page="${Math.max(1, page - 1)}" ${page <= 1 ? 'disabled' : ''}>${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 14 })} ${t('common.prev', lang)}</button>
-      <span class="hadith-pager__status">${t('hadith.pageStatus', lang, { from, to, total: all.length, p: page, pages })}</span>
+      <span class="hadith-pager__status">${t('hadith.pageStatus', lang, { from: digits(from, lang), to: digits(to, lang), total: digits(all.length, lang), p: digits(page, lang), pages: digits(pages, lang) })}</span>
       <button type="button" class="btn btn--secondary btn--sm" data-action="hadith-grid-next" data-page="${Math.min(pages, page + 1)}" ${page >= pages ? 'disabled' : ''}>${t('common.next', lang)} ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 14 })}</button>
     </div>`;
 
@@ -453,7 +453,7 @@ function pagerHTML(page, total, filteredCount, from, to, lang) {
   return `
   <div class="hadith-pager" dir="ltr">
     <button type="button" class="btn btn--secondary btn--sm" data-action="hadith-page-prev" ${page <= 1 ? 'disabled' : ''}>${icon(prevIcon, { size: 14 })} ${t('common.prev', lang)}</button>
-    <span class="hadith-pager__status">${t('hadith.pageStatus', lang, { from, to, total: filteredCount, p: page, pages: total })}</span>
+    <span class="hadith-pager__status">${t('hadith.pageStatus', lang, { from: digits(from, lang), to: digits(to, lang), total: digits(filteredCount, lang), p: digits(page, lang), pages: digits(total, lang) })}</span>
     <button type="button" class="btn btn--secondary btn--sm" data-action="hadith-page-next" ${page >= total ? 'disabled' : ''}>${t('common.next', lang)} ${icon(nextIcon, { size: 14 })}</button>
   </div>`;
 }

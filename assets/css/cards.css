@@ -1929,12 +1929,23 @@ body.is-ambient #main {
    room-readable Arabic scale; the compact clock keeps ticking beneath. */
 .ambient__modes {
   display: inline-flex;
+  /* (v5.17.318) At 200% on a 390px phone the three modes ran 438px wide and
+     the last one was cut by the view's `overflow-x: hidden` — measured by the
+     geometry sweep once it started measuring a phone instead of 1280×720.
+     The control wraps rather than overflowing, and its buttons are allowed to
+     shrink, so a long label in either language stays inside the pill. */
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: var(--space-1);
   padding: var(--space-1);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
 }
 .ambient__mode {
+  /* Never shrink: a shrunk button keeps its background but loses the room for
+     its label, which cut the active pill's rounded corner against the group's
+     border. Each button keeps its own width and the group wraps instead. */
+  flex: 0 0 auto;
   border: none;
   background: transparent;
   color: var(--color-text-muted);

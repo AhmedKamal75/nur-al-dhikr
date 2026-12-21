@@ -451,7 +451,7 @@ job: the live tickers (next-prayer + Ramadan countdowns), nudge shown-marking, a
 - exports: `ramadanTick` (function), `updateRamadanLifecycle` (function), `homeTick` (function), `updateHomeTickerLifecycle` (function), `prayerTick` (function), `ambientTick` (function), `updatePrayerTickerLifecycle` (function), `updateAmbientTickerLifecycle` (function), `maybeMarkNudgeShown` (function), `maybeProbeStorage` (function)
 - emits: —
 - handles: —
-- i18n: `prayer.`, `prayer.in`, `units.h`, `units.m`
+- i18n: `prayer.`, `prayer.in`, `units.h`, `units.m`, `units.s`
 - routes: `VIEWS.AMBIENT`, `VIEWS.HOME`, `VIEWS.PRAYER`, `VIEWS.RAMADAN`, `VIEWS.SETTINGS`
 
 ### `js/app/triggers.js`
@@ -1630,7 +1630,7 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
 - i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
@@ -2020,7 +2020,7 @@ job: GENERATED from the official NOAA World Magnetic Model 2025-2030 coefficient
 
 job: the World Magnetic Model (WMM2025), pure and offline. Computes the magnetic declination D (the angle between true north and magnetic north) at a geodetic position and date, using the official
 
-- exports: `decimalYear` (function), `declinationAt` (function), `declinationLabel` (function), `declinationCached` (function)
+- exports: `decimalYear` (function), `declinationAt` (function), `declinationLabel` (function), `declinationParts` (function), `declinationCached` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2915,7 +2915,7 @@ job: Finds the direction to the Kaaba from the person's location. Reuses the sam
 - exports: `renderQibla` (function), `updateQiblaCompassDOM` (function)
 - emits: `prayer-manual-location`, `prayer-request-location`, `qibla-enable-compass`
 - handles: —
-- i18n: `nav.qibla`, `prayer.enableLocation`, `prayer.locationNeeded`, `prayer.manualLocation`, `qibla.accuracy`, `qibla.bearing`, `qibla.bearingSentence`, `qibla.calibrate`, `qibla.calibrate1`, `qibla.calibrate2`, `qibla.calibrate3`, `qibla.calibrateTitle`, `qibla.cardinal.e`, `qibla.cardinal.n`, `qibla.cardinal.s`, `qibla.cardinal.w`, `qibla.declination`, `qibla.declinationModel`, `qibla.declinationNote`, `qibla.detailsTitle` (+12 more)
+- i18n: `nav.qibla`, `prayer.enableLocation`, `prayer.locationNeeded`, `prayer.manualLocation`, `qibla.accuracy`, `qibla.bearing`, `qibla.bearingSentence`, `qibla.calibrate`, `qibla.calibrate1`, `qibla.calibrate2`, `qibla.calibrate3`, `qibla.calibrateTitle`, `qibla.cardinal.e`, `qibla.cardinal.n`, `qibla.cardinal.s`, `qibla.cardinal.w`, `qibla.declination`, `qibla.declinationModel`, `qibla.declinationNote`, `qibla.detailsTitle` (+15 more)
 - routes: —
 
 ### `js/views/quiz.js`
@@ -2945,7 +2945,7 @@ job: The Ramadan & Fasting companion: a live Suhoor–Iftar countdown driven by 
 - exports: `plannerPanel` (function), `khatmPanel` (function), `renderRamadan` (function)
 - emits: `navigate`, `prayer-manual-location`, `prayer-request-location`, `ramadan-enable-notifications`, `ramadan-planner-toggle`, `ramadan-toggle-fast`, `toggle-ramadan-alert`
 - handles: —
-- i18n: `calendar.ah`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint`, `ramadan.hijriNote`, `ramadan.iftarAlert` (+22 more)
+- i18n: `calendar.ah`, `common.am`, `common.pm`, `nav.prayer`, `nav.zakat`, `prayer.enableLocation`, `prayer.manualLocation`, `ramadan.alertsDenied`, `ramadan.alertsNeedPermission`, `ramadan.alertsNote`, `ramadan.alertsSummary`, `ramadan.alertsTitle`, `ramadan.dayOf`, `ramadan.daysLeft`, `ramadan.daysLeftSub`, `ramadan.enableNotifications`, `ramadan.explore`, `ramadan.fastDay`, `ramadan.fastTracker`, `ramadan.fastTrackerHint` (+24 more)
 - routes: `#/zakat`, `VIEWS.CATEGORY`, `VIEWS.FOCUS`, `VIEWS.MUSHAF`, `VIEWS.PRAYER`, `VIEWS.ZAKAT`
 
 ### `js/views/roots.js`
@@ -4155,6 +4155,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `declinationAt`: `js/domain/wmm.js`
 - `declinationCached`: `js/domain/wmm.js`
 - `declinationLabel`: `js/domain/wmm.js`
+- `declinationParts`: `js/domain/wmm.js`
 - `dedupeEntries`: `js/domain/reflections.js`
 - `defaultBackupStorage`: `js/services/backup.js`
 - `defaultFastingPrefs`: `js/domain/fasting.js`
@@ -4801,6 +4802,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayerStreak`: `js/domain/prayerLog.js`
 - `prayerTick`: `js/app/tickers.js`
 - `prayerWeek`: `js/domain/prayerLog.js`
+- `prayerZoneName`: `js/domain/prayer.js`
 - `prayersLoggedToday`: `js/domain/worship.js`
 - `prefetchTrack`: `js/services/player.js`
 - `prefsOf`: `js/domain/contentLens.js`
@@ -6080,6 +6082,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `declinationat`: `js/domain/wmm.js`
 - `declinationcached`: `js/domain/wmm.js`
 - `declinationlabel`: `js/domain/wmm.js`
+- `declinationparts`: `js/domain/wmm.js`
 - `dedicated`: `js/services/audioStore.js`, `js/views/roots.js`
 - `dedup`: `js/services/notifications.js`
 - `dedupeentries`: `js/domain/reflections.js`
@@ -7483,6 +7486,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prayertick`: `js/app/tickers.js`
 - `prayertimeline`: `js/domain/ambient.js`
 - `prayerweek`: `js/domain/prayerLog.js`
+- `prayerzonename`: `js/domain/prayer.js`
 - `precision`: `js/domain/prayer.js`
 - `precomputed`: `js/domain/search.js`
 - `predates`: `js/domain/dailyAyah.js`

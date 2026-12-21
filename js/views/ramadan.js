@@ -68,7 +68,15 @@ function phaseCard(state, lang, times, tomorrowFajr) {
   const isFasting = phase.phase === 'fasting';
   // (v5.17.211, C31) 12/24-hour display preference.
   const hour12 = resolveHour12(state.settings?.clockFormat);
-  const targetClock = formatClock(phase.targetHours, hour12);
+  const targetClock = formatClock(
+    phase.targetHours,
+    hour12,
+    {
+      am: t('common.am', lang),
+      pm: t('common.pm', lang),
+    },
+    lang
+  );
 
   const duaId = isFasting
     ? resolveDuaId(state.library.itemIndex, IFTAR_PREFERENCE, /iftar|breaking fast|fasting person/)
@@ -262,7 +270,7 @@ function alertsPanel(state, lang, times) {
       <div class="prayer-row">
         <span class="prayer-row__icon">${icon('utensils', { size: 18 })}</span>
         <span class="prayer-row__name">${t('ramadan.suhoorAlert', lang)}</span>
-        <span class="prayer-row__time" dir="ltr">${formatClock(Math.max(0, times.fajr - (ra.suhoorOffset || 30) / 60), hour12)}</span>
+        <span class="prayer-row__time" dir="ltr">${formatClock(Math.max(0, times.fajr - (ra.suhoorOffset || 30) / 60), hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}</span>
         <button type="button" class="icon-btn icon-btn--sm ${ra.suhoor ? 'icon-btn--active-bell' : ''}" data-action="toggle-ramadan-alert" data-alert="suhoor" aria-pressed="${ra.suhoor}" aria-label="${t('ramadan.suhoorAlert', lang)}">
           ${icon('bell', { size: 15 })}
         </button>
@@ -270,7 +278,7 @@ function alertsPanel(state, lang, times) {
       <div class="prayer-row">
         <span class="prayer-row__icon">${icon('sunset', { size: 18 })}</span>
         <span class="prayer-row__name">${t('ramadan.iftarAlert', lang)}</span>
-        <span class="prayer-row__time" dir="ltr">${formatClock(times.maghrib, hour12)}</span>
+        <span class="prayer-row__time" dir="ltr">${formatClock(times.maghrib, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}</span>
         <button type="button" class="icon-btn icon-btn--sm ${ra.iftar ? 'icon-btn--active-bell' : ''}" data-action="toggle-ramadan-alert" data-alert="iftar" aria-pressed="${ra.iftar}" aria-label="${t('ramadan.iftarAlert', lang)}">
           ${icon('bell', { size: 15 })}
         </button>

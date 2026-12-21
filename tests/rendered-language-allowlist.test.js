@@ -29,6 +29,8 @@ const EXEMPLARS = {
   range: '35-41',
   url: 'https://example.com/quran/',
   version: 'v5.17.313',
+  'version-bare': '5.17.313',
+  timezone: 'Africa/Cairo',
   'keyboard-shortcut': 'Ctrl+K',
   filename: 'data/SOURCES.md',
 };

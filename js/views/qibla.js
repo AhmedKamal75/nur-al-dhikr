@@ -19,9 +19,21 @@ import { emptyStateHTML } from '../ui/emptyState.js';
 import { escapeHTML } from '../core/utils.js';
 import { qiblaBearing, distanceToKaabaKm, cardinalLabel, angleDelta } from '../domain/qibla.js';
 import * as compass from '../domain/compass.js';
-import { declinationCached, declinationLabel } from '../domain/wmm.js';
+import { declinationCached, declinationParts } from '../domain/wmm.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { digits } from '../core/i18n/plural.js';
+
+/**
+ * (B170) The local magnetic declination, in the reader's numerals and with the
+ * direction named in the reader's language. One definition for both places the
+ * page prints it (the detail row and the needle's explanation), so the two
+ * cannot drift apart — the bearing beside them already read Arabic-Indic.
+ */
+function declinationText(dDeg, lang) {
+  const parts = declinationParts(dDeg);
+  if (!parts) return null;
+  return `${digits(parts.value, lang)}\u00B0 ${t(`qibla.cardinal.${parts.dir.toLowerCase()}`, lang)}`;
+}
 
 export function renderQibla(state) {
   const lang = state.settings.language;
@@ -49,11 +61,13 @@ export function renderQibla(state) {
   const distanceKm = distanceToKaabaKm(p.latitude, p.longitude);
   const distanceMi = distanceKm * 0.621371;
   const cardinal = cardinalLabel(bearing, lang);
-  const locale = lang === 'ar' ? 'ar' : 'en-US';
-  // (v5.12.1 UX audit S11) pin Latin digits: bare toLocaleString('ar') is
-  // engine-dependent (small-ICU → 123, full-ICU → ١٢٣) while the bearing,
-  // accuracy and countdown on this same screen are always Western String().
-  const digitOpt = { numberingSystem: 'latn' };
+  // (B170) every number on this screen goes through the digits helper in the reader's
+  // language. v5.12.1 pinned Latin here with toLocaleString(..., 'latn')
+  // because bare toLocaleString('ar') is engine-dependent while the bearing
+  // and accuracy beside it were raw String() — the pin kept the screen
+  // internally consistent, at the cost of an Arabic page printing Latin
+  // numerals. With every value on the same helper there is nothing left to be
+  // consistent with, and the reader's numerals win.
 
   const sensorSupported = compass.isSupported();
   const needsPermission = compass.needsPermission();
@@ -63,7 +77,7 @@ export function renderQibla(state) {
   // it by exactly this amount here. No fabrication: the model is NOAA's
   // own, embedded offline, and test-pinned against NOAA's published values.
   const declinationDeg = declinationCached(p.latitude, p.longitude);
-  const declLabel = declinationLabel(declinationDeg);
+  const declLabel = declinationText(declinationDeg, lang);
 
   return `
   <section class="view view--qibla">
@@ -89,7 +103,7 @@ export function renderQibla(state) {
       </svg>
       <!-- The dial itself is aria-hidden (purely visual); the bearing is
            announced as text instead of a spinning SVG. -->
-      <p class="sr-only">${t('qibla.bearingSentence', lang, { deg: Math.round(bearing) })} ${cardinal}.</p>
+      <p class="sr-only">${t('qibla.bearingSentence', lang, { deg: digits(Math.round(bearing), lang) })} ${cardinal}.</p>
       <p class="qibla-compass__hint" id="qibla-heading-text" role="status" aria-live="polite">
         ${sensorSupported ? t('qibla.holdFlat', lang) : t('qibla.noSensor', lang)}
       </p>
@@ -107,11 +121,11 @@ export function renderQibla(state) {
     <section class="panel qibla-facts">
       <div class="qibla-fact">
         <span class="qibla-fact__label">${t('qibla.bearing', lang)}</span>
-        <span class="qibla-fact__value" dir="ltr">${Math.round(bearing)}\u00B0 ${cardinal}</span>
+        <span class="qibla-fact__value" dir="ltr">${digits(Math.round(bearing), lang)}\u00B0 ${cardinal}</span>
       </div>
       <div class="qibla-fact">
         <span class="qibla-fact__label">${t('qibla.distance', lang)}</span>
-        <span class="qibla-fact__value" dir="ltr">${Math.round(distanceKm).toLocaleString(locale, digitOpt)} km <span class="qibla-fact__value-sub">(${Math.round(distanceMi).toLocaleString(locale, digitOpt)} mi)</span></span>
+        <span class="qibla-fact__value" dir="ltr">${t('units.km', lang, { n: digits(Math.round(distanceKm), lang) })} <span class="qibla-fact__value-sub">(${t('units.mi', lang, { n: digits(Math.round(distanceMi), lang) })})</span></span>
       </div>
       <div class="qibla-fact" id="qibla-error-row" hidden>
         <span class="qibla-fact__label">${t('qibla.headingError', lang)}</span>
@@ -124,7 +138,7 @@ export function renderQibla(state) {
       <div class="qibla-details__body">
         ${
           Number.isFinite(Number(p.locationAccuracy)) && Number(p.locationAccuracy) >= 0
-            ? `<div class="qibla-detail-row"><span>${t('qibla.accuracy', lang, { m: Math.round(Number(p.locationAccuracy)) })}</span><strong dir="ltr">±${Math.round(Number(p.locationAccuracy))} m</strong></div>`
+            ? `<div class="qibla-detail-row"><span>${t('qibla.accuracy', lang, { m: digits(Math.round(Number(p.locationAccuracy)), lang) })}</span><strong dir="ltr">±${t('units.m', lang, { n: digits(Math.round(Number(p.locationAccuracy)), lang) })}</strong></div>`
             : ''
         }
         ${
@@ -201,7 +215,7 @@ export function updateQiblaCompassDOM(bearing, heading, source, lang, declinatio
     } else if (source === 'magnetic' && Number.isFinite(declinationDeg)) {
       next = t(aligned ? 'qibla.aligned' : 'qibla.turnToAlign', lang);
       title = t('qibla.needleCorrected', lang, {
-        d: declinationLabel(declinationDeg) ?? '',
+        d: declinationText(declinationDeg, lang) ?? '',
       });
     } else if (source === 'true') {
       next = t(aligned ? 'qibla.aligned' : 'qibla.turnToAlign', lang);

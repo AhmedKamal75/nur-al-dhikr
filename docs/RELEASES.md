@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.318 - Times read in Arabic too
+
+Date: 2026-12-20
+
+- Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.
+
+Arabic: صارت مواقيت الصلاة تُقرأ بالأرقام العربية، وكذلك سجلّ الصلاة وصفحتَي القرآن والأحاديث. وصارت القياسات الصغيرة عربية أيضًا: اتجاه القبلة والمسافة إلى الكعبة، ونسبة الزكاة، وسرعة التشغيل.
+
 ## v5.17.317 - Labels arrive with the page
 
 Date: 2026-12-20

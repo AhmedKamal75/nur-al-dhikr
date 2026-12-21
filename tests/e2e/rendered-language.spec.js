@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { STORAGE_KEY } from '../../js/core/config/app.js';
+import { locatedPrayer, emptyStateWords, locatedStateProbe } from './_seed.js';
 import { TRANSLATION_EDITIONS } from '../../js/core/config/quran.js';
 import {
   ALLOW,
@@ -53,6 +54,14 @@ import {
 const EXTRA_ROUTES = [
   { view: 'hadith', path: '#/hadith' },
   { view: 'prayer', path: '#/prayer' },
+  // (B170) the census paths are bare, so the index state of each of these was
+  // measured and the state a reader reaches in one tap was not. Ids are the
+  // corpus's own.
+  { view: 'quran-surah', path: '#/quran/36' },
+  { view: 'hadith-book', path: '#/hadith/bukhari' },
+  { view: 'mushaf-page', path: '#/mushaf?page=100' },
+  { view: 'tajweed-lesson', path: '#/tajweed-course/madd' },
+  { view: 'kids-surah', path: '#/kids/112' },
 ];
 
 const reciters = JSON.parse(readFileSync(path.join(process.cwd(), 'data/reciters.json'), 'utf8'));
@@ -87,12 +96,21 @@ function provenance() {
 /** Seed the language before any app code runs, from the app's own key. */
 async function seedArabic(page) {
   await page.addInitScript(
-    ([key, language]) => {
+    ([key, language, prayer]) => {
       const seedState = () => {
         try {
           const raw = window.localStorage.getItem(key);
           const state = raw ? JSON.parse(raw) : {};
-          state.settings = { ...(state.settings || {}), language, fontScale: 1 };
+          state.settings = {
+            ...(state.settings || {}),
+            language,
+            fontScale: 1,
+            // (B170) without a location the prayer surfaces render their
+            // "needs your location" half in both languages, so the numbers a
+            // reader looks at five times a day were never in front of this
+            // sweep either.
+            prayer: { ...(state.settings?.prayer || {}), ...prayer },
+          };
           window.localStorage.setItem(key, JSON.stringify(state));
         } catch {
           /* the app seeds its own state; the probe is best-effort */
@@ -101,7 +119,7 @@ async function seedArabic(page) {
       seedState();
       window.addEventListener('DOMContentLoaded', seedState);
     },
-    [STORAGE_KEY, 'ar']
+    [STORAGE_KEY, 'ar', locatedPrayer('ar')]
   );
 }
 
@@ -124,6 +142,22 @@ test.describe('rendered language', () => {
     expect(applied.lang, 'seed failed: the sweep is not rendering Arabic').toBe('ar');
     expect(applied.dir).toBe('rtl');
 
+    // (B170) Prove the location seed took, on the surface where the fact is
+    // unambiguous: the empty state's own sentence absent, a clock present. A
+    // seed that silently fails would sweep the empty prayer state and report a
+    // clean Arabic page for it.
+    await page.goto('#/prayer');
+    await expect(page.locator('#main')).not.toBeEmpty({ timeout: 30000 });
+    const located = await page.evaluate(locatedStateProbe, emptyStateWords('ar'));
+    expect(
+      located.emptyState,
+      `location seed failed: #/prayer still renders the "needs your location" state. Saw: ${located.sample}`
+    ).toBe(false);
+    expect(
+      located.hasClock,
+      `location seed failed: #/prayer shows no prayer time. Saw: ${located.sample}`
+    ).toBe(true);
+
     const cells = [];
     const findings = [];
     const exempted = [];
@@ -131,6 +165,18 @@ test.describe('rendered language', () => {
     for (const route of ROUTES) {
       await page.goto(route.path);
       await expect(page.locator('#main'), route.path).not.toBeEmpty({ timeout: 30000 });
+      // (B170) a non-empty #main is not a rendered route. A module that fails
+      // to load leaves the app's own failure screen, which is non-empty and has
+      // no text to flag: on 2026-12-20 a duplicate import in js/views/hadith.js
+      // made this sweep report 0 findings across 42 routes while the hadith
+      // page was showing an error. A sweep that goes green because the page
+      // never rendered is the failure mode this instrument exists to prevent.
+      await expect(
+        page.locator('#main'),
+        `${route.path} rendered the app's failure state, so this route measured nothing`
+      ).not.toContainText(/couldn['\u2019]?t load|check your connection|something went wrong/i, {
+        timeout: 5000,
+      });
       // (C94) `#main` being non-empty is not "the render finished": the label
       // loop that localizes the hidden file inputs (renderer.js:1295) runs
       // later in the same render, after the view HTML is in place. A fixed
@@ -141,6 +187,28 @@ test.describe('rendered language', () => {
       await page
         .waitForFunction(
           () => !document.querySelector('#main')?.hasAttribute('data-view-enter'),
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {});
+      // (B170) The live countdowns are not in the view's HTML: a ticker patches
+      // them into the DOM on its own clock, so a sweep that reads at render time
+      // reads the "—" placeholder and measures nothing. On 2026-12-20 the home
+      // ribbon's countdown was still "6h 54m" in the Arabic interface while this
+      // sweep reported 0 findings across 42 routes, because it never saw the
+      // element after the ticker wrote it. The placeholder leaving is the app's
+      // own marker that the live layer has painted.
+      await page
+        .waitForFunction(
+          () => {
+            const hooks = document.querySelectorAll(
+              '[data-home-countdown],[data-prayer-countdown],[data-ramadan-countdown],[data-ambient-countdown]'
+            );
+            return [...hooks].every((el) => {
+              const text = (el.textContent || '').trim();
+              return text && text !== '\u2014' && text !== '-';
+            });
+          },
           null,
           { timeout: 5000 }
         )

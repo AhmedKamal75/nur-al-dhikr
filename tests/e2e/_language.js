@@ -42,11 +42,34 @@ const DIGIT_RUN = /[0-9]+/g;
  */
 export const ALLOW = [
   {
-    name: 'reference',
-    // An ayah reference (2:255), a hadith number (2855.2), a page number in a
-    // jump input: a key the reader copies out to match somewhere else stays
-    // Latin, and the app is right to render it that way in Arabic.
-    pattern: /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g,
+    // (B170) Named for the shape it matches, not for the idea: a bare
+    // dot-separated version ("5.17.313") is a build key with no Arabic form,
+    // and it is a different shape from the `v`-prefixed one below. Two rules
+    // called `version` meant the allow-list test checked only the first and
+    // reported the second as missing — the instrument's own test caught it.
+    name: 'version-bare',
+    // (B170, 2026-12-20) VERSIONS ONLY. This entry used to be named
+    // `reference` and read /\b\d{1,3}[:.]\d{1,3}(?:\.\d{1,3})?\b/g, which
+    // strips any `d:dd` or `d.d` shape before the digit check runs. That
+    // swallowed every clock in the app — the prayer page's "5:20", the
+    // Ramadan iftar time, the qibla countdown — so no time on any route had
+    // ever been visible to this sweep, and a measurement with a decimal point
+    // ("12.4 MB") was never checked either. It was written to let an ayah
+    // reference (2:255) and a hadith number (2855.2) stay Latin, which is a
+    // real policy; what it cost was every clock and every decimal in the
+    // product, silently, for the life of the rule. A bare `d:dd` is a time,
+    // not a reference, and a single decimal is a measurement, not a key.
+    // Only the version shape stays: three or more dot-separated numbers is a
+    // version, and Latin digits there are correct in both languages.
+    pattern: /\b\d+(?:\.\d+){2,}\b/g,
+  },
+  {
+    name: 'timezone',
+    // (v5.17.318) An IANA zone id ("Africa/Cairo", "America/New_York") is a
+    // key: the reader matches it against the zone their own device shows, and
+    // it has no Arabic form. The prayer card and its clock-difference note
+    // print the same id, and both are correct to.
+    pattern: /\b[A-Z][A-Za-z]+\/[A-Z][A-Za-z_+-]+\b/g,
   },
   {
     name: 'url',
@@ -166,6 +189,22 @@ export function reciterLiterals(reciters) {
 // evidence that the state behind them was checked, and each such entry says so in
 // its own reason rather than relying on this note.
 export const ALLOW_SELECTORS = [
+  {
+    selector: '.hadith-narrator-row .disclosure__def',
+    reason:
+      'the narrator\u2019s name, which the dataset carries only in transliteration (\u2018Aisha, Said bin Jubair, Abu Hurayrah). The Arabic name is a corpus change, not a formatter, and it is with the owner; when the data lands this mask goes in the same release that adds the names. Masked at the row rather than the panel, so the hadith reference beside it stays a finding under its own rule.',
+  },
+  {
+    selector: '.ayah-card__translation',
+    reason:
+      'the reader\u2019s chosen translation edition, rendered verse by verse. It is corpus content with no Arabic in the data: an English translation on an Arabic page is the edition the reader picked, not chrome that failed to translate. The selector is the element that holds the edition and nothing else, so the mask blinds the sweep to exactly the thing it should not read.',
+  },
+  {
+    selector:
+      '.ayah-card__badge, .quran-reader__eyebrow, .quran-reader__meta, .hadith-card__number, .hadith-reference-row .disclosure__def',
+    reason:
+      'a reference number: the ayah number, the surah number, the verse window and the hadith number. The app\u2019s own policy is that the work\u2019s numbering stays Latin in the reader in both languages (js/views/quran.js:409 says so in the render that produces it), for the same reason the two citation selectors below do \u2014 it is a number the reader matches against a printed page or the mushaf, not a count the app formatted.',
+  },
   {
     selector: '.source-list li, .source-list',
     reason:

@@ -21,6 +21,7 @@ import {
   resolveHour12,
   nextPrayer,
   prayerMethodLine,
+  prayerZoneName,
   compactPrayerMethodLine,
   METHODS,
   ASR_FACTORS,
@@ -199,7 +200,7 @@ export function renderPrayer(state) {
     const iq = isFard ? Math.floor(Number(iqama[name])) || 0 : 0;
     const iqamaLine =
       iq > 0 && Number.isFinite(Number(times[name]))
-        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }) })}</span>`
+        ? `<span class="prayer-row__iqama">${t('prayer.iqamaAt', lang, { time: formatClock(Number(times[name]) + iq / 60, hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang) })}</span>`
         : '';
     const logBtn = !isFard
       ? ''
@@ -211,7 +212,7 @@ export function renderPrayer(state) {
     <div class="prayer-row ${isNext ? 'prayer-row--active' : ''} ${isFallback ? 'prayer-row--fallback' : ''}">
       <span class="prayer-row__icon">${icon(PRAYER_ICONS[name], { size: 18 })}</span>
       <span class="prayer-row__name">${t('prayer.' + name, lang)}${isFallback ? ' <span class="prayer-row__fallback-mark" aria-hidden="true">*</span>' : ''}</span>
-      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}</span>
+      <span class="prayer-row__time" dir="ltr"${isFallback ? ` title="${t('prayer.fallbackNote', lang)}" aria-describedby="prayer-fallback-note"` : ''}>${formatClock(times[name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}</span>
       ${iqamaLine}
       ${logBtn}
       <button type="button" class="icon-btn icon-btn--sm ${alertOn ? 'icon-btn--active-bell' : ''}" data-action="toggle-prayer-alert" data-prayer="${name}" aria-pressed="${alertOn}" aria-label="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}" title="${t(alertOn ? 'prayer.alertOn' : 'prayer.alertOff', lang)}">
@@ -253,7 +254,7 @@ export function renderPrayer(state) {
   const weekCells = week
     .map(
       (d) => `
-    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long' })}: ${d.count}/${d.total}" title="${d.count}/${d.total}">
+    <div class="plog-week__day ${d.complete ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'long' })}: ${digits(d.count, lang)}/${digits(d.total, lang)}" title="${digits(d.count, lang)}/${digits(d.total, lang)}">
       <span class="plog-week__label" aria-hidden="true">${d.date.toLocaleDateString(dateLocale(lang, 'en-US'), { weekday: 'narrow' })}</span>
       <span class="plog-week__dots" aria-hidden="true">
         ${PRAYER_KEYS.map((k) => `<span class="plog-dot ${d.states[k] ? `plog-dot--${d.states[k]}` : ''}"></span>`).join('')}
@@ -291,10 +292,10 @@ export function renderPrayer(state) {
         day: 'numeric',
       });
       const bucket = completenessBucket(c.count);
-      const countLabel = `${c.count}/${PRAYER_KEYS.length}`;
+      const countLabel = `${digits(c.count, lang)}/${digits(PRAYER_KEYS.length, lang)}`;
       return `<span class="heatmap__cell plog-month__cell plog-month__cell--${bucket} ${
         c.key === plogTodayKey ? 'heatmap__cell--today' : ''
-      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${countLabel}" title="${escapeHTML(c.key)}: ${countLabel}">${c.date.getDate()}</span>`;
+      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${countLabel}" title="${escapeHTML(dayLabel)}: ${countLabel}">${digits(c.date.getDate(), lang)}</span>`;
     })
     .join('');
 
@@ -324,7 +325,7 @@ export function renderPrayer(state) {
       </div>
       <div class="next-prayer-card__place">
         ${icon('location', { size: 13 })}
-        <span>${placeName}</span>${clock.timeZone ? ` <span class="next-prayer-card__tz" dir="ltr">${escapeHTML(clock.timeZone)}</span>` : ''}
+        <span>${placeName}</span>${clock.timeZone ? ` <span class="next-prayer-card__tz">${escapeHTML(prayerZoneName(clock.timeZone))}</span>` : ''}
         <button type="button" class="link-btn link-btn--sm next-prayer-card__change" data-action="prayer-manual-location">${t('prayer.changeLocation', lang)}</button>
       </div>
     </div>
@@ -345,7 +346,7 @@ export function renderPrayer(state) {
         const dots = tl.markers
           .map(
             (m) =>
-              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) })}`)}"></span>`
+              `<span class="prayer-timeline__dot${next.name === m.name ? ' prayer-timeline__dot--next' : ''}" style="inset-inline-start:${(m.at * 100).toFixed(2)}%" title="${escapeHTML(`${t('prayer.' + m.name, lang)} · ${formatClock(times[m.name], hour12, { am: t('common.am', lang), pm: t('common.pm', lang) }, lang)}`)}"></span>`
           )
           .join('');
         return `
@@ -388,7 +389,7 @@ export function renderPrayer(state) {
             : ''
         }
       </div>
-      <p class="panel__subtext" dir="auto">${loggedToday} / ${PRAYER_KEYS.length} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: prayerCount(monthCount, lang) })}` : ''}</p>
+      <p class="panel__subtext" dir="auto">${digits(loggedToday, lang)} / ${digits(PRAYER_KEYS.length, lang)} ${t('checklist.today', lang)}${monthCount ? ` · ${t('plog.monthCount', lang, { n: prayerCount(monthCount, lang) })}` : ''}</p>
       <div class="plog-week">${weekCells}</div>
       ${insightsHTML}
       <div class="plog-month">
@@ -433,7 +434,7 @@ export function sunnahPanelHTML(state) {
   const sunnahWeekCells = sunnahWeek(state.sunnahLog, now)
     .map(
       (d) => `
-    <div class="plog-week__day ${d.count === SUNNAH_ITEMS.length ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.dateKey}: ${d.count}/${SUNNAH_ITEMS.length}" title="${d.count}/${SUNNAH_ITEMS.length}">
+    <div class="plog-week__day ${d.count === SUNNAH_ITEMS.length ? 'plog-week__day--complete' : ''}" role="img" aria-label="${d.dateKey}: ${digits(d.count, lang)}/${digits(SUNNAH_ITEMS.length, lang)}" title="${digits(d.count, lang)}/${digits(SUNNAH_ITEMS.length, lang)}">
       <span class="plog-week__label" aria-hidden="true">${d.dateKey.slice(8)}</span>
       <span class="plog-week__dots" aria-hidden="true">${SUNNAH_ITEMS.map((i) => `<span class="plog-dot ${d.entry[i.id] ? 'plog-dot--prayed' : ''}"></span>`).join('')}</span>
     </div>`

@@ -9,7 +9,7 @@
 > is the short version, and `tests/backlog-consistency.test.js` fails if the
 > two disagree.
 >
-> Current version: **v5.17.317**. The v5.17.83 full-corpus gates were green; the
+> Current version: **v5.17.318**. The v5.17.83 full-corpus gates were green; the
 > v5.17.84 targeted source/contracts bundle is green, while the full check and
 > Chromium matrix for v5.17.84 still need to be run on the authoritative local machine. The v5.17.77 handoff archive
 > itself failed this tree's own gates (format and version markers), which is
@@ -301,6 +301,36 @@ plus a scholar sign-off, at which point it gains a `source` entry with
 | 20  | Additional Asr twilight conventions beyond Standard and Hanafi                            | UNVERIFIED — no official publication to standard |
 
 ---
+
+**B170 — a countdown is assembled in a ticker, so no `t()` call site existed.** The home
+ribbon's next-prayer countdown was built inside `js/app/tickers.js` with its unit letters typed into
+a template, and the language sweep read the DOM before the first tick and saw the "—" placeholder.
+It reads in the reader's numerals and the reader's units now, and the sweep waits for the live layer
+to paint. Under an hour it renders `M:SS` because **neither dictionary has a seconds unit**; an
+Arabic `ث` is creativity's to write, so the stopwatch form stands until that string exists.
+
+**B170 — the home ribbon time wraps its marker onto a second line.** At 390px the first three cells
+render "٥:٢٠" and "ص" on separate lines while the last three do not, and English wraps all six at the
+same width. Found while reading the rendered pixels to verify the digit change; not fixed here,
+because this branch is the instrument and a fix belongs in its own branch with its own measurement.
+
+**B170 — what is behind a closed disclosure was never measured.** The geometry sweep measured 172
+cells of the page as a reader first meets it, and a `<details>` that starts closed hides its own
+content from every probe (the qibla declination row, About's secondary material, Settings' fourteen
+disclosures). The sweep now opens them one at a time, measures, and closes, at **ar @200% on the
+phone viewport only**: 43 extra passes rather than 172, because the sweep is already 132 renders.
+First pass: 22 disclosures across 5 routes, **0 findings**. Still unmeasured: en @100%, the other
+scales, and any disclosure outside `#main`. Findings are recorded and not enforced, so a fix cannot
+ride in on the branch that built the instrument.
+
+**B170 — surfaces behind a sensor.** The qibla needle's states and `qibla.calibrate` exist only with
+a live compass, so a headless sweep cannot reach them: the map records them as unmeasured rather
+than measured-clean. Recorded as a category, not a defect.
+
+**B170 — the hadith narrator row shows a Latin name.** The corpus has no Arabic name for it, so the
+row is masked by class (`.hadith-narrator-row`, `.hadith-reference-row`) rather than the panel, which
+keeps the hadith number inside the same panel a live finding. The mask clears when the data lands,
+and the Arabic name is the owner's call.
 
 ## 5. The standing ledger
 
