@@ -17,6 +17,20 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.322 - Moonsighting times are now the real method
+
+Date: 2026-12-21
+
+- The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable. What the rule is, from moonsighting.com/how-we.html: Fajr and Isha are each computed twice, once at 18° and once from a latitude- and season-dependent value, and the later Fajr and the earlier Isha win. Between 55° and 60° the comparison partner is one seventh of the night; above 60° the same comparison holds, which is what the authority's own table shows at 62° and 65° in June. Maghrib is sunset plus three minutes and Dhuhr is transit plus five.
+
+Arabic: كانت طريقة لجنة رؤية الهلال تقريبًا للقاعدة المنشورة، وصارت تتبع القاعدة نفسها، فتتغيّر المواقيت في العروض العالية بما يصل إلى ساعة في منتصف الصيف ومنتصف الشتاء، وتطابق الآن جدول الجهة نفسها.
+
+- Where the numbers came from, because it is two different kinds of source: the RULE and the three latitude bands are the authority's, stated in how-we.html; the seasonal coefficients are adhan-js's, because the authority publishes no table and describes the term only as "a function of latitude and seasons". They are not a guess at it - they reproduce the authority's own timetable at fourteen points across five latitudes and all three shafaq variants, to within a minute, and they hit the two observations the authority does publish: 75 minutes at the equator in every season, and Blackburn's Subh-Sadiq at 94 to 122 minutes.
+
+- Isha's shafaq is now a parameter with General as the default, and Abyad and Ahmer are implemented and asserted against the authority. Only General is exposed to a reader; a picker is its own row.
+
+- The other six methods are unchanged, and a test says so rather than the diff: 72 cases - six methods, six places, two solstices - captured from the tree before this change and asserted exactly. That is the assertion that would have caught the Umm al-Qura inversion, and it exists now.
+
 ## v5.17.321 - The verse still comes back
 
 Date: 2026-12-21

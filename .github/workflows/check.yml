@@ -41,7 +41,7 @@ on:
         description: 'browser smoke: repeat each matching test N times (default 1)'
         type: string
         required: false
-      # (v5.17.322) A diagnostic for the evidence matrix, and the permanent way to
+      # (2026-12-21, the evidence-matrix leg fix) A diagnostic for the evidence matrix, and the permanent way to
       # ask it. That leg runs four viewport projects at once; four gate runs on
       # 2026-12-21 reddened it on four different tests while the same leg on the
       # same commit went green as the nightly job. Asking "is this the leg's

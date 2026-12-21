@@ -94,14 +94,15 @@
       "id": "MoonsightingCommittee",
       "angles": { "fajr": 18, "isha": 18 },
       "source": {
-        "body": "Moonsighting Committee",
-        "document": "Simplified 18°/18° approximation of the full latitude-dependent method",
-        "verified": false
+        "body": "Moonsighting Committee, Khalid Shaukat",
+        "document": "Fajr 18° and Isha 18° compared against a latitude- and season-dependent value: later Fajr, earlier Isha; one seventh of the night between 55° and 60°; Maghrib +3, Dhuhr +5. Rule: moonsighting.com/how-we.html. Values: moonsighting.com/praytable.php",
+        "url": "https://www.moonsighting.com/how-we.html",
+        "verified": true
       },
-      "region": { "en": "North America, simplified", "ar": "أمريكا الشمالية، مبسّط" },
+      "region": { "en": "North America, and wherever the method is used", "ar": "أمريكا الشمالية، وحيث تُستخدم الطريقة" },
       "note": {
-        "en": "Simplified 18°/18° approximation of the full method.",
-        "ar": "تقريب مبسّط 18°/18° للطريقة الكاملة."
+        "en": "The full rule, not an approximation: the 18° time compared with a latitude- and season-dependent value.",
+        "ar": "الطريقة الكاملة لا تقريب لها: وقت ١٨° يُقارَن بقيمة تعتمد على خط العرض والفصل."
       }
     }
   ]

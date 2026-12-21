@@ -1042,21 +1042,22 @@ export const ar = {
   'prayer.method.Karachi': 'جامعة العلوم الإسلامية كراتشي',
   'prayer.method.UmmAlQura': 'أم القرى، مكة',
   'prayer.method.Tehran': 'معهد الجيوفيزياء طهران',
-  'prayer.method.MoonsightingCommittee': 'لجنة رؤية الهلال (تقريبي)',
+  'prayer.method.MoonsightingCommittee': 'لجنة رؤية الهلال',
   'prayer.methodRegion.MWL': 'الافتراضي العالمي',
   'prayer.methodRegion.ISNA': 'أمريكا الشمالية',
   'prayer.methodRegion.Egyptian': 'مصر والشام',
   'prayer.methodRegion.Karachi': 'جنوب آسيا',
   'prayer.methodRegion.UmmAlQura': 'السعودية',
   'prayer.methodRegion.Tehran': 'إيران',
-  'prayer.methodRegion.MoonsightingCommittee': 'أمريكا الشمالية، مبسّط',
+  'prayer.methodRegion.MoonsightingCommittee': 'أمريكا الشمالية، وحيث تُستخدم الطريقة',
   'prayer.methodNote.MWL': 'فجر 18° وعشاء 17° — الافتراضي العالمي.',
   'prayer.methodNote.ISNA': 'شفق الدرجة الخامسة عشرة، مضبوط لخطوط العرض العالية.',
   'prayer.methodNote.Egyptian': 'فجر 19.5° — أبكر فجر بين الطرق القياسية.',
   'prayer.methodNote.Karachi': 'زوج متماثل 18° مستخدم في جنوب آسيا.',
   'prayer.methodNote.UmmAlQura': 'العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات.',
   'prayer.methodNote.Tehran': 'المغرب عند 4.5° تحت الأفق حسب العرف الإيراني.',
-  'prayer.methodNote.MoonsightingCommittee': 'تقريب مبسّط 18°/18° للطريقة الكاملة.',
+  'prayer.methodNote.MoonsightingCommittee':
+    'الطريقة الكاملة لا تقريب لها: وقت ١٨° يُقارَن بقيمة تعتمد على خط العرض والفصل.',
   // v5.17.40 prayer-method provenance: label for the source body carried
   // per method in data/prayer-methods.json (verified:false throughout).
   // (v5.17.41) the unverified qualifier rides the label itself — see en.js.

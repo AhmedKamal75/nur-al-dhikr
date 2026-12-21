@@ -1114,14 +1114,14 @@ export const en = {
   'prayer.method.Karachi': 'Univ. of Islamic Sciences, Karachi',
   'prayer.method.UmmAlQura': 'Umm al-Qura, Makkah',
   'prayer.method.Tehran': 'Institute of Geophysics, Tehran',
-  'prayer.method.MoonsightingCommittee': 'Moonsighting Committee (approx.)',
+  'prayer.method.MoonsightingCommittee': 'Moonsighting Committee',
   'prayer.methodRegion.MWL': 'Worldwide default',
   'prayer.methodRegion.ISNA': 'North America',
   'prayer.methodRegion.Egyptian': 'Egypt and the Levant',
   'prayer.methodRegion.Karachi': 'South Asia',
   'prayer.methodRegion.UmmAlQura': 'Saudi Arabia',
   'prayer.methodRegion.Tehran': 'Iran',
-  'prayer.methodRegion.MoonsightingCommittee': 'North America, simplified',
+  'prayer.methodRegion.MoonsightingCommittee': 'North America, and wherever the method is used',
   'prayer.methodNote.MWL': 'Fajr 18°, Isha 17° — the worldwide default.',
   'prayer.methodNote.ISNA': 'Fifteen-degree twilight, tuned for higher latitudes.',
   'prayer.methodNote.Egyptian': 'Fajr 19.5° — the earliest Fajr of the standard methods.',
@@ -1129,7 +1129,8 @@ export const en = {
   'prayer.methodNote.UmmAlQura':
     'Isha follows Maghrib by minutes (90, or 120 in Ramadan), not degrees.',
   'prayer.methodNote.Tehran': 'Maghrib at 4.5° below the horizon, per Iranian convention.',
-  'prayer.methodNote.MoonsightingCommittee': 'Simplified 18°/18° approximation of the full method.',
+  'prayer.methodNote.MoonsightingCommittee':
+    'The full rule, not an approximation: the 18° time compared with a latitude- and season-dependent value.',
   // v5.17.40 prayer-method provenance: label for the source body carried
   // per method in data/prayer-methods.json (verified:false throughout).
   // (v5.17.41) the unverified qualifier rides the label itself, so an

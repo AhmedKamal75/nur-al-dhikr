@@ -1,3 +1,15 @@
+# v5.17.322 - Moonsighting times are now the real method
+
+- The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable.
+
+- `seasonalMinutes` implements the four seasonal anchors, each linear in |latitude|/55, interpolated over days-since-solstice, for all three shafaq curves. The rule is applied in the three bands the authority states, with Maghrib +3 and Dhuhr +5 for this method only.
+
+- The seasonal Isha is minutes after sunset, not after the adjusted Maghrib: adding the +3 to both put every seasonal Isha three minutes late against a table that prints 22:42.
+
+- `tests/prayer-moonsighting.test.js` asserts against moonsighting.com/praytable.php's own numbers on five cities and two seasons, an eight-latitude Fajr sweep, and all three shafaq variants, within two minutes. Two assertions need no network: the seasonal value at the equator is 75 minutes all year, and Oslo in December is about an hour from plain 18/18.
+
+- `tests/prayer-methods-unchanged.test.js` pins the other six methods to values captured before this change, 72 cases, so "did anything else move" is answered by a test rather than by reading the diff.
+
 # v5.17.321 - The verse still comes back
 
 - Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself.

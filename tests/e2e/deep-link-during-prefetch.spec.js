@@ -70,7 +70,7 @@ test('a deep link lands the verse while the corpus prefetch is running @geometry
   await page.goto(HASH);
   await expect(page.locator(AYAH)).toBeVisible({ timeout: 30000 });
   await expect(page.locator(AYAH)).toBeInViewport({ timeout: 15000 });
-  // (v5.17.323) The promise is that the verse is ON SCREEN, and the app CENTRES
+  // (2026-12-21, the evidence-matrix leg fix) The promise is that the verse is ON SCREEN, and the app CENTRES
   // it: js/app/quranSearch.js:219, scrollIntoView({ block: 'center' }). A centred
   // card's top is (viewport - card height) / 2, which measured 406 on the desktop
   // project and 267 on the phone's taller card - the same 406 at four workers and
