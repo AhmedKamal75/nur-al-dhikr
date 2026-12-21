@@ -304,7 +304,7 @@ test('a slow reveal animation cannot spend the budget the re-render needs', asyn
  * perturbation after a trusted gesture does not). A green on one of them alone
  * says nothing about the mechanism.
  */
-test('a reader gesture ends the watch, so the same perturbation is not corrected', async ({
+test('a reader gesture ends the watch, so the same perturbation is not corrected @geometry', async ({
   page,
 }) => {
   test.setTimeout(60000);

@@ -130,12 +130,15 @@ test('the tag counts are the ones the commit message reports', () => {
   const state = rows.filter((r) => /@state/.test(r.title)).length;
   const geometry = rows.filter((r) => /@geometry/.test(r.title)).length;
   const untagged = rows.length - state - geometry;
-  // Reported in the release commit: 42 state, 49 geometry, 3 pinned-but-thin,
+  // Reported in the release commit: 42 state, 50 geometry, 3 pinned-but-thin,
   // and the rest unpinned. A change here is a change to the tiering, and the
   // commit message that says otherwise would be wrong. (v5.17.314) the
   // first-run card's viewport-pinning tests joined the tiers: one @state,
   // three @geometry.
   assert.equal(state, 42, `@state count moved to ${state}`);
-  assert.equal(geometry, 49, `@geometry count moved to ${geometry}`);
+  // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
+  // viewport to ask whether an off-screen target stays off screen, so it joins
+  // the geometry tier. 49 -> 50.
+  assert.equal(geometry, 50, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
