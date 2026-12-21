@@ -1127,7 +1127,7 @@ export const en = {
   'prayer.methodNote.Egyptian': 'Fajr 19.5° — the earliest Fajr of the standard methods.',
   'prayer.methodNote.Karachi': 'Matched 18° pair used across South Asia.',
   'prayer.methodNote.UmmAlQura':
-    'Isha follows Maghrib by minutes (120, or 90 in Ramadan), not degrees.',
+    'Isha follows Maghrib by minutes (90, or 120 in Ramadan), not degrees.',
   'prayer.methodNote.Tehran': 'Maghrib at 4.5° below the horizon, per Iranian convention.',
   'prayer.methodNote.MoonsightingCommittee': 'Simplified 18°/18° approximation of the full method.',
   // v5.17.40 prayer-method provenance: label for the source body carried

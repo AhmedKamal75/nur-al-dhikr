@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 285 — data files: 30 — tests: 396
+- js modules: 285 — data files: 30 — tests: 397
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8918,7 +8918,8 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/playlists.test.js` — recitation queues: the reducer contract (create/rename/delete/add/remove with hostile-shape guards) + the restore sanitizer boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/practice-retry-action.test.js` — (no header comment) (pins: —)
 - `tests/prayer-method-line.test.js` — merged-plan item 4: the active prayer method in plain text. The method lived only in the calc sheet and onboarding; the prayer hero (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`, `../js/views/prayer.js`)
-- `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/domain/prayer.js`)
+- `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/domain/prayer.js`)
+- `tests/prayer-umm-al-qura-external.test.js` — (v5.17.320, C97a) the one prayer expectation in this repository that comes from outside it. Every other prayer test either computes an interval with the app and asserts (pins: `../js/domain/prayer.js`)
 - `tests/prayer.test.js` — the prayer-time engine's first direct test file (v4.3). The engine had ZERO tests through v4.2 despite being the app's daily-critical computation, which is exactly how the wrapped-midnight (pins: `../js/domain/adhkarTiming.js`, `../js/domain/prayer.js`, `../js/domain/ramadan.js`)
 - `tests/prayerAlert.test.js` — v3.8 real-Adhan alert logic: the pure source-resolution matrix, user-file validation, and the sanitized adhanMode setting. Playback itself (HTMLAudio/AudioContext) (pins: `../js/core/config.js`, `../js/services/audioStore.js`, `../js/services/prayerSound.js`)
 - `tests/prayerAlerts.test.js` — item 17 (prayer alerts, honest path) gates: 1. every ICS event carries an at-time VALARM (both builders, one shared definition — the calendar fallback must actually alert); (pins: `../js/domain/prayerExport.js`, `../js/views/prayer.js`)

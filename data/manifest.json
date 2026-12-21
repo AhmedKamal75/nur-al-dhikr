@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.319",
+  "version": "5.17.320",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -3121,8 +3121,8 @@
     },
     {
       "path": "prayer-methods.json",
-      "bytes": 4438,
-      "sha256": "fa394bb85ae041dce526f54ee34db1b4fa52dde593e415c3c3658c9455b87c83"
+      "bytes": 4443,
+      "sha256": "744c78f48f8041b310d5d93f8e7a2d7d5742a279793429fdababbb1ce876ab53"
     },
     {
       "path": "prophet-duas.json",
@@ -11761,8 +11761,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4463,
-      "sha256": "ce10117bc778750b7000fb159b5edf9bbc62b3cc1c184e81b6f2db70d9ec7769"
+      "bytes": 4101,
+      "sha256": "10f76477c3bd0d2a777d4873fba258338068417a2cb836b5468b6be8f8f3bb74"
     },
     {
       "path": "zakat-notes.json",

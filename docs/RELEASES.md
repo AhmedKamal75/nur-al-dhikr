@@ -17,6 +17,22 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.320 - Isha corrected on the Umm al-Qura method
+
+Date: 2026-12-21
+
+- Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan. The residual, in one sentence: on the two nights a year where this app's own calendar and the announced Umm al-Qura calendar disagree, Isha can still be half an hour out, and the Ramadan panels share that uncertainty. The announced table is not in this build, because which calendar this app follows is the owner's decision and not a code change.
+
+Arabic: كان وقت العشاء يتأخر نصف ساعة في معظم السنة، ويتقدّم نصف ساعة في رمضان، على طريقة أم القرى. كان الفاصلان مقلوبين، وصارا ٩٠ دقيقة بعد المغرب، و١٢٠ في رمضان.
+
+- The four records that agreed with the wrong rule, kept here so a later reader can see how it lasted: the v4.3 release note called it official, the comment beside the constant defended it, the data file repeated it, and the one test that exercises the Ramadan branch asserted the inversion. None of the four traced to a source.
+
+- The gate that looked like it checked them: the data-versus-domain test compares Fajr and Isha angles, and Umm al-Qura's Isha is a number of minutes after Maghrib rather than an angle, so the pair is null on both sides and was never compared.
+
+- And the line that makes the new fixture worth more than the old gate: nothing in this repository had ever been compared to an outside table. The interval is now asserted against a published Makkah timetable on a date outside Ramadan and a date inside it, with both sources named and read, because an interval the app computes can only ever agree with the app.
+
+- The explainer under the prayer times printed the interval as a Latin numeral and a Latin unit on an Arabic page, straight from the constant. It reads in the reader's own numerals now, from the same unit key the home screen uses, with the plus sign kept as notation.
+
 ## v5.17.319 - The verse you tapped stays in view
 
 Date: 2026-12-21

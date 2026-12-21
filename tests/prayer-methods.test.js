@@ -27,6 +27,7 @@ import {
   calculateTimes,
 } from '../js/domain/prayer.js';
 import { sanitizeSettings } from '../js/core/config/sanitize.js';
+import { t } from '../js/core/i18n.js';
 
 const ROOT = join(import.meta.dirname, '..');
 const CAIRO = { latitude: 30.0444, longitude: 31.2357, timezoneOffsetHours: 2 };
@@ -63,14 +64,60 @@ describe('calculation method: 7 published conventions, data agrees with code', (
     }
   });
 
+  test('the note exists in three places and all three say the same thing', () => {
+    // (v5.17.320, C97) Umm al-Qura's note lives in the data file and in both
+    // language tables. Nothing reads the data copy at runtime, so a drift there
+    // would be invisible — and this note was wrong in all three places at once
+    // for eight releases, which is why the copy is now checked rather than
+    // trusted. A reader who meets a stale sentence on a stale path would be the
+    // cruellest version of the defect this release fixes.
+    const data = JSON.parse(readFileSync(join(ROOT, 'data/prayer-methods.json'), 'utf8'));
+    const documented = data.methods.find((m) => m.id === 'UmmAlQura');
+    assert.ok(documented, 'Umm al-Qura is documented in the data file');
+    assert.equal(
+      documented.note.en,
+      t('prayer.methodNote.UmmAlQura', 'en'),
+      'English: data and table agree'
+    );
+    assert.equal(
+      documented.note.ar,
+      t('prayer.methodNote.UmmAlQura', 'ar'),
+      'Arabic: data and table agree'
+    );
+    // And the sentence carries the rule the constants carry, so a future edit to
+    // one without the other is caught here rather than by a reader.
+    const interval = String(METHODS.UmmAlQura.ishaMinutesAfterMaghrib);
+    const ramadan = String(METHODS.UmmAlQura.ishaMinutesAfterMaghribRamadan);
+    assert.ok(
+      documented.note.en.includes(`(${interval}, or ${ramadan} in Ramadan)`),
+      documented.note.en
+    );
+  });
+
   test('different methods genuinely produce different times', () => {
     const mwl = times({ method: 'MWL' });
     const uaq = times({ method: 'UmmAlQura' });
     assert.notEqual(mwl.fajr.toFixed(3), uaq.fajr.toFixed(3), 'fajr differs');
-    // Umm al-Qura's Isha is 120 minutes after Maghrib; MWL is a 17° twilight.
-    assert.ok(
-      Math.abs(uaq.isha - mwl.isha) > 0.5,
-      `Isha should differ by more than 30 minutes (${mwl.isha} vs ${uaq.isha})`
+    // (v5.17.320, C97) The gap between these two Isha times is not a fixed
+    // thirty minutes and asserting that it was pinned a coincidence: MWL answers
+    // Isha with a 17° twilight and Umm al-Qura answers it with an interval after
+    // Maghrib, so what separates them depends on the date and the latitude. When
+    // the interval was corrected from 120 to 90 the gap fell to fifteen minutes
+    // and this assertion failed for the right reason — it was testing the
+    // coincidence, not the methods.
+    //
+    // What is true by construction is that the two methods answer Isha by
+    // different rules, so the times differ; and that Umm al-Qura's Isha is
+    // exactly the interval it documents after its own Maghrib.
+    assert.notEqual(
+      uaq.isha.toFixed(3),
+      mwl.isha.toFixed(3),
+      `the two methods answer Isha by different rules (${mwl.isha} vs ${uaq.isha})`
+    );
+    assert.equal(
+      ((uaq.isha - uaq.maghrib) * 60).toFixed(0),
+      String(METHODS.UmmAlQura.ishaMinutesAfterMaghrib),
+      'Umm al-Qura Isha is exactly its documented interval after its own Maghrib'
     );
   });
 
