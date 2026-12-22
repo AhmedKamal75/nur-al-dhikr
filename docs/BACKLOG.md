@@ -393,7 +393,7 @@ there should not be.
 
 ## 5. The standing ledger
 
-Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 102 rows. Its
+Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 104 rows. Its
 header, its summary table and its rows are cross-checked by
 `tests/open-issues-ledger.test.js`, so the document cannot quietly disagree
 with itself.
