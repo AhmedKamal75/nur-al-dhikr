@@ -132,6 +132,52 @@ for (const reduceMotion of [true, false]) {
   });
 }
 
+test('the notice goes when the reader finds the verse, and does not come back @state', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await page.goto(HASH);
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
+  await waitForScrollSettle(page);
+  // A failure leaves them away from the verse. The top of the surah is the
+  // clearest case: the verse is far below, and the reader has to scroll to it.
+  await page.keyboard.press('Home');
+  await waitForScrollSettle(page);
+  await expect(page.locator(AYAH)).not.toBeInViewport();
+  await page.evaluate(async () => {
+    const m = await import('/js/ui/readerNotice.js');
+    m.noteRevealFailed(2, 255, 'en');
+  });
+  const notice = page.locator('#reader-notice');
+  await expect(notice).toBeVisible({ timeout: 5000 });
+  // The reader does the only sensible thing: scrolls to find it.
+  await page.evaluate(() =>
+    document.getElementById('ayah-255').scrollIntoView({ block: 'center' })
+  );
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 10000 });
+  await expect(notice).toBeHidden({ timeout: 5000 });
+  // And it must not come back: the reader resolved the failure by hand. Move
+  // away again, then let the page grow under them, and it stays quiet. (Growth
+  // alone would not prove it here: Chromium's scroll anchoring keeps the verse
+  // where it is when content is inserted above the viewport.)
+  await page.keyboard.press('Home');
+  await waitForScrollSettle(page);
+  await expect(page.locator(AYAH)).not.toBeInViewport();
+  await page.evaluate(() => {
+    // Grow the page ABOVE the verse specifically: at the end of the surah the
+    // first card in the DOM may sit below it, and a spacer there moves the page
+    // in the wrong direction for this assertion.
+    const card = document.getElementById('ayah-255');
+    const spacer = document.createElement('div');
+    spacer.style.height = '2400px';
+    card.parentElement.insertBefore(spacer, card.parentElement.firstChild);
+  });
+  await page.waitForTimeout(800);
+  await expect(notice).toBeHidden();
+  expect((await notice.innerText()).trim()).toBe('');
+});
+
 test('a successful reveal leaves the give-up silent @state', async ({ page }) => {
   test.setTimeout(90000);
   await boot(page);

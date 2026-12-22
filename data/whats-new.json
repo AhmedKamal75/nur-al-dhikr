@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.324",
+      "title": "The notice goes when you find the verse",
+      "date": "2026-12-22",
+      "en": "If the app couldn't bring your verse into view, it said so and left it marked. The notice now disappears once you have scrolled to it.",
+      "ar": "إذا لم يتمكّن التطبيق من إظهار آيتك، أخبرك بذلك وأبقاها محدَّدة. وصار هذا السطر يختفي أول مرة تظهر فيها الآية على الشاشة."
+    },
+    {
       "version": "5.17.323",
       "title": "The verse stays on screen",
       "date": "2026-12-22",
@@ -28,13 +35,6 @@
       "date": "2026-12-21",
       "en": "Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan. …",
       "ar": "كان وقت العشاء يتأخر نصف ساعة في معظم السنة، ويتقدّم نصف ساعة في رمضان، على طريقة أم القرى. كان الفاصلان مقلوبين، وصارا ٩٠ دقيقة بعد المغرب، و١٢٠ في رمضان."
-    },
-    {
-      "version": "5.17.319",
-      "title": "The verse you tapped stays in view",
-      "date": "2026-12-21",
-      "en": "Opening a verse in the mushaf no longer gives up on a slow phone. It waits until the verse is on screen and the page has settled, and it stops as soon as you start scrolling yourself.",
-      "ar": "لم يعد فتح آية في المصحف يستسلم على هاتف بطيء. كان التطبيق ينتظرها زمنًا محدودًا، ويحاول عددًا محدودًا من المرات، ثم يتوقف، فيبقى القارئ في أعلى الصفحة والآية محدَّدة في مكان ما تحته، ولا شيء يقول له إنها هناك. صار ينتظر حتى تكون الآية على الشاشة وتستقرّ الصفحة، ويتوقف في اللحظة التي يبدأ فيها القارئ بالتمرير بنفسه، لأن تصحيح من بدأ يقرأ أسوأ من الخطأ الذي كان يحاول منعه."
     }
   ]
 }

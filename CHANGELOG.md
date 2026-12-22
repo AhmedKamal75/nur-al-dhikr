@@ -1,3 +1,13 @@
+# v5.17.324 - The notice goes when you find the verse
+
+- The give-up sentence added in 5.17.323 stayed until the reader navigated away, which meant it could be on screen saying the verse could not be brought into view while the verse was in view. It now clears the first time the verse is on screen.
+
+- The clear is driven by an IntersectionObserver on the verse, not by a scroll: a scroll-based clear would fire on the compensation scroll that shows the notice, on the reader's first gesture, and on any re-render - three chances to vanish while the reader is still looking.
+
+- It clears once. The observer is released when it fires, so a page that grows again and moves the verse off screen cannot re-announce a failure the reader already resolved by hand.
+
+- `tests/e2e/reader-reveal-under-scroll-lock.spec.js` covers it: the notice shows with the verse off screen, the verse is scrolled into view, the notice goes, and then the reader moves away again and the document grows 2400px above the verse and it stays gone.
+
 # v5.17.323 - One watch for the verse, and a give-up that speaks
 
 - Opening a verse link could leave the verse below the fold: the reveal landed it, then the word-study data arrived, the cards above it grew, the page moved, and the reveal had already stopped watching. The reader's reveal now uses the same watch as the mushaf, which stays armed after arrival because the page re-renders under it.

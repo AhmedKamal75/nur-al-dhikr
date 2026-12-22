@@ -35,11 +35,49 @@ export function noteRevealFailed(surah, ayah, lang) {
 /** A fresh reveal, or leaving the reader, drops the last apology. */
 export function clearRevealFailed() {
   failed = null;
+  stopWatchingForArrival();
   if (typeof document === 'undefined') return;
   const node = document.getElementById('reader-notice');
   if (!node) return;
   node.textContent = '';
   node.hidden = true;
+}
+
+/* (v5.17.324) The notice says the verse could not be brought into view, so it
+ * must stop saying that the moment the verse is on screen - a record that was
+ * true when written, read as a fact about the present, is the defect this whole
+ * release is about, and it would be a poor ending to ship it inside the notice.
+ *
+ * It clears on the verse BEING on screen, never on a scroll: a scroll-based
+ * clear would fire on the compensation scroll, on the reader's first gesture and
+ * on any re-render - three chances to vanish while the reader is still looking.
+ * And it clears once: if the page grows again and pushes the verse back off, the
+ * notice must not reappear and re-announce a failure the reader already
+ * resolved by hand. */
+let arrivalWatch = null;
+
+function stopWatchingForArrival() {
+  if (arrivalWatch) {
+    arrivalWatch.disconnect();
+    arrivalWatch = null;
+  }
+}
+
+function watchForArrival(ayah) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const Observer = window.IntersectionObserver;
+  if (typeof Observer !== 'function') return;
+  stopWatchingForArrival();
+  const el = document.getElementById(`ayah-${ayah}`);
+  if (!el) return;
+  arrivalWatch = new Observer(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      clearRevealFailed();
+    },
+    { threshold: 0.01 }
+  );
+  arrivalWatch.observe(el);
 }
 
 /** For tests. */
@@ -97,4 +135,5 @@ export function applyRevealFailedNotice(lang) {
     const shift = below.getBoundingClientRect().top - before;
     if (shift > 0) window.scrollBy(0, shift);
   }
+  if (wasHidden) watchForArrival(failed.a);
 }

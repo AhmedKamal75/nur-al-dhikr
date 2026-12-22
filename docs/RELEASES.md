@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.324 - The notice goes when you find the verse
+
+Date: 2026-12-22
+
+- If the app couldn't bring your verse into view, it said so and left it marked. The notice now disappears once you have scrolled to it.
+
+Arabic: إذا لم يتمكّن التطبيق من إظهار آيتك، أخبرك بذلك وأبقاها محدَّدة. وصار هذا السطر يختفي أول مرة تظهر فيها الآية على الشاشة.
+
 ## v5.17.323 - The verse stays on screen
 
 Date: 2026-12-22

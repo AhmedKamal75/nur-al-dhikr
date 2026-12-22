@@ -92,6 +92,20 @@ test('the give-up speaks: the sentence exists in both languages, in the app voic
   );
 });
 
+test('the notice clears on the verse being on screen, not on a scroll', () => {
+  const src = stripComments(readProject('js/ui/readerNotice.js'));
+  assert.match(src, /new Observer\(/, 'the clear is driven by the verse being seen');
+  assert.match(src, /threshold: 0\.01/, 'any sliver of the verse counts');
+  assert.doesNotMatch(
+    src,
+    /addEventListener\('scroll'/,
+    'a scroll-based clear would fire on the compensation scroll, on the reader gesture and on a re-render'
+  );
+  // Once cleared it stays cleared for that reveal: the observer is dropped, so a
+  // page that grows again cannot re-announce a failure the reader resolved.
+  assert.match(src, /stopWatchingForArrival\(\)/, 'and the observer is released when cleared');
+});
+
 test('the give-up slot exists on arrival and is never dismissible', async () => {
   const { revealFailedNoticeHTML, noteRevealFailed, clearRevealFailed } =
     await import('../js/ui/readerNotice.js');
