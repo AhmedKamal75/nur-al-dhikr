@@ -135,7 +135,11 @@ test('the tag counts are the ones the commit message reports', () => {
   // commit message that says otherwise would be wrong. (v5.17.314) the
   // first-run card's viewport-pinning tests joined the tiers: one @state,
   // three @geometry.
-  assert.equal(state, 42, `@state count moved to ${state}`);
+  // (v5.17.323) C119 added three @state tests: a page that grows after landing
+  // keeps the verse on screen, a successful reveal leaves the give-up silent,
+  // and the give-up is visible wherever the failure leaves the reader. None pins
+  // a viewport, so they belong to the state tier. 42 -> 45.
+  assert.equal(state, 45, `@state count moved to ${state}`);
   // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
   // viewport to ask whether an off-screen target stays off screen, so it joins
   // the geometry tier. 49 -> 50.

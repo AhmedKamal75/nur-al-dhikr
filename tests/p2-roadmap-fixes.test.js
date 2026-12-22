@@ -541,8 +541,12 @@ describe('UX polish batch (v5.2.75)', () => {
     const card = hadithCardHTML({ n: 7, ar: 'نص', en: 'text' }, { lang: 'en', bookId: 'bukhari' });
     assert.match(card, /id="hadith-7" tabindex="-1"/, 'hadith cards carry one too');
     assert.ok(
-      readSrc('js/app/quranSearch.js').includes('el.focus({ preventScroll: true })'),
-      'ayah deep links move focus after scrolling'
+      readSrc('js/app/quranSearch.js').includes('focus: true'),
+      'ayah deep links ask the shared watch to move focus on landing'
+    );
+    assert.ok(
+      readSrc('js/app/keepInView.js').includes('target.focus?.({ preventScroll: true })'),
+      'and the watch moves focus without moving the page'
     );
     // (v5.17.202, C29c) the hadith reveal moved out of hadithData's old
     // maybeScrollToFocusHadith into the renderer's shared reveal hook; the

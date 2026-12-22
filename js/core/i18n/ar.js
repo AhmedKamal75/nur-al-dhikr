@@ -74,6 +74,7 @@ export const ar = {
   'quran.lastOpened': 'آخر سورة فتحتها',
   'quran.windowRange': 'الآيات {from}\u2013{to} من {total}',
   'quran.loadingVerseNamed': 'جارٍ تحميل {name}، الآية {n}',
+  'quran.revealFailed': 'لم نتمكّن من إظهار الآية {s}:{a} على الشاشة، وستجدها محدَّدة في الصفحة.',
   'quran.loadingVerseRef': 'جارٍ تحميل الآية {ref}',
   'quran.meccan': 'مكية',
   'quran.medinan': 'مدنية',
