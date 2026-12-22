@@ -4,7 +4,8 @@ import { quranBulkResource } from './bulkResources.js';
  * build over all 6,236 ayahs, once per translation edition.
  */
 
-import { scrollBehavior } from '../core/utils.js';
+import { keepInView } from './keepInView.js';
+import { noteRevealFailed, clearRevealFailed } from '../ui/readerNotice.js';
 import { rt } from './rt.js';
 import { fetchJSON, isBulkAbortError } from './net.js';
 import { loadSurahDoc } from './quranData.js';
@@ -127,10 +128,6 @@ const AYAH_REVEAL_INTERVAL_MS = 100;
 // still be in flight. That wait is bounded by time, generously enough for a
 // cold corpus load.
 const AYAH_REVEAL_WAIT_MS = 15000;
-// A timer-driven attempt budget of its own. The old code counted renders, which
-// is a different quantity: renders happen on state changes, these attempts
-// happen every AYAH_REVEAL_INTERVAL_MS until the card is in view.
-const AYAH_REVEAL_MAX_ATTEMPTS = 20;
 
 export function maybeScrollToFocusAyah(state, action = null) {
   // A NAVIGATE that reaches the reducer is a fresh request for the target, even
@@ -140,6 +137,7 @@ export function maybeScrollToFocusAyah(state, action = null) {
   if (action?.type === 'NAVIGATE') rt.ayahSettledKey = null;
   if (state.activeView !== VIEWS.QURAN || state.activeParams?.ay == null) {
     cancelPendingAyahReveal();
+    clearRevealFailed(); // left the reader: the apology belongs to that page
     rt.ayahSettledKey = null; // left the reader: a later visit re-arms normally
     return;
   }
@@ -154,7 +152,6 @@ export function maybeScrollToFocusAyah(state, action = null) {
     if (rt.ayahSettledKey === key) return;
     rt.ayahSettledKey = null;
     rt.pendingAyahScroll = { ay: want, queryKey: key };
-    rt.ayahScrollAttempts = 0;
     rt.ayahRevealDeadline = Date.now() + AYAH_REVEAL_WAIT_MS;
   }
   requestAnimationFrame(revealPendingAyah);
@@ -174,12 +171,6 @@ function scheduleAyahReveal() {
     rt.ayahRetryTimer = null;
     revealPendingAyah();
   }, AYAH_REVEAL_INTERVAL_MS);
-}
-
-/** Is this element on screen right now? */
-function ayahOnScreen(el) {
-  const rect = el.getBoundingClientRect();
-  return rect.bottom > 0 && rect.top < window.innerHeight;
 }
 
 /**
@@ -206,34 +197,59 @@ function ayahOnScreen(el) {
  */
 function revealPendingAyah() {
   if (!rt.pendingAyahScroll) return;
-  const el = document.getElementById(`ayah-${rt.pendingAyahScroll.ay}`);
+  const { ay, queryKey } = rt.pendingAyahScroll;
+  const el = document.getElementById(`ayah-${ay}`);
   if (!el) {
     if (Date.now() > rt.ayahRevealDeadline) {
-      cancelPendingAyahReveal(); // never appeared: give up silently
+      cancelPendingAyahReveal(); // never appeared: no watch to start
       return;
     }
     scheduleAyahReveal();
     return;
   }
-  const before = window.scrollY;
-  el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-  const landed = ayahOnScreen(el) || window.scrollY !== before;
-  if (!landed && ++rt.ayahScrollAttempts <= AYAH_REVEAL_MAX_ATTEMPTS) {
-    scheduleAyahReveal(); // the scroller refused it; try again shortly
-    return;
-  }
-  const settledKey = rt.pendingAyahScroll.queryKey;
-  cancelPendingAyahReveal();
-  if (!landed) return; // out of attempts: leave the reader where they are
+  // (v5.17.323, C119) The landing is the shared watch now, the same one the
+  // mushaf uses. This function used to own a second, smaller implementation:
+  // scroll, check "landed", cancel. Because it cancelled on arrival, a page that
+  // grew afterwards stranded the verse - caught on 2026-12-21, when the
+  // word-study data landed after the document, the cards above 2:255 grew, the
+  // verse went below the fold, and nothing was watching any more.
+  //
+  // The watch stays armed after arrival and ends on the reader's own gesture,
+  // the route changing, a provable refusal or the backstop. When it ends without
+  // the verse on screen it says so, which is the part the reader needs.
+  const settledKey = queryKey;
+  const surah = Number(queryKey.split(':')[0]);
   rt.ayahSettledKey = settledKey;
-  // (v5.2.75, UX-02) deep links must announce, not just glow: move
-  // focus to the landed card (non-scrolling - already in view) so
-  // screen readers speak the target. tabindex="-1" rides the template.
-  try {
-    el.focus({ preventScroll: true });
-  } catch {
-    /* focus is best-effort; never let it break rendering */
-  }
+  clearRevealFailed(); // a fresh reveal drops the last apology
+  cancelPendingAyahReveal();
+  keepInView({
+    selector: `#ayah-${ay}`,
+    stillWanted: () => {
+      const query = window.location.hash.split('?')[1];
+      if (!query) return false;
+      return new URLSearchParams(query).get('ay') === String(ay);
+    },
+    block: 'center',
+    focus: true,
+    onGiveUp: () => ayahRevealGaveUp(surah, ay),
+  });
+}
+
+/**
+ * (v5.17.323, C119) The reader asked for a verse and the app could not put it on
+ * screen. Say so, at the top of the page, in their language, and leave the verse
+ * marked so they can still find it. A silent give-up is the defect: the reader
+ * believes they arrived.
+ *
+ * A sentence, not a toast - the failure leaves them at the top, so a note beside
+ * the verse would be invisible to exactly the reader who needs it. Not
+ * dismissible: it is the state of the page they asked for, not a notification.
+ * It does not explain why; the mechanism is our problem.
+ */
+function ayahRevealGaveUp(surah, ay) {
+  // ui/readerNotice.js owns the sentence and the slot: the view renders it, this
+  // fills it. A silent give-up is the defect - the reader believes they arrived.
+  noteRevealFailed(surah, ay, store.getState().settings.language);
 }
 
 /**

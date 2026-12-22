@@ -1,3 +1,15 @@
+# v5.17.323 - One watch for the verse, and a give-up that speaks
+
+- Opening a verse link could leave the verse below the fold: the reveal landed it, then the word-study data arrived, the cards above it grew, the page moved, and the reveal had already stopped watching. The reader's reveal now uses the same watch as the mushaf, which stays armed after arrival because the page re-renders under it.
+
+- When that watch ends without the verse on screen, the reader is told, at the top of the page, in their language: "We couldn't bring verse {s}:{a} into view. It's marked on the page." The sentence sits in a slot that exists on arrival, so showing it never pushes the page under them, and it has no dismiss control - it is the state of the page they asked for, not a notification. It does not explain the mechanism; that is our problem, not theirs.
+
+- The reader's reveal had its own implementation, ~310 lines in `renderer.js` plus an attempt loop in `quranSearch.js`, and the two had learned different lessons. `js/app/keepInView.js` now owns it: arrival, the reader's own gesture (wheel, touchstart, keydown - never scroll, because a programmatic scroll is trusted too), the route, a provable refusal and the backstop. Both reveals call it, and `tests/c119-one-watch.test.js` fails if either scrolls a target itself.
+
+- The reader's attempt loop and its twenty-attempt budget are gone. What ends the watch is a fact - the reader moved, the route changed, a re-scroll moved nothing, or the page never stopped moving - never a count.
+
+- `tests/e2e/reader-reveal-under-scroll-lock.spec.js` gains the regression: the verse lands, the document grows by 2400px above it with no gesture from the reader, and the verse comes back on screen. The two @state cases in that spec now move away with a keyboard gesture, because the watch is right to put the verse back when a programmatic scroll moves the page.
+
 # v5.17.322 - Moonsighting times are now the real method
 
 - The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable.

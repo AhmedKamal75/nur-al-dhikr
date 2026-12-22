@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.323",
+      "title": "The verse stays on screen",
+      "date": "2026-12-22",
+      "en": "A verse you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks the verse for you.",
+      "ar": "كانت الآية التي تفتحها قد تنزلق خارج الشاشة إذا واصلت الصفحة التحميل حولها. صارت تبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق وتبقى الآية محدَّدة لك."
+    },
+    {
       "version": "5.17.322",
       "title": "Moonsighting times are now the real method",
       "date": "2026-12-21",
@@ -28,13 +35,6 @@
       "date": "2026-12-21",
       "en": "Opening a verse in the mushaf no longer gives up on a slow phone. It waits until the verse is on screen and the page has settled, and it stops as soon as you start scrolling yourself.",
       "ar": "لم يعد فتح آية في المصحف يستسلم على هاتف بطيء. كان التطبيق ينتظرها زمنًا محدودًا، ويحاول عددًا محدودًا من المرات، ثم يتوقف، فيبقى القارئ في أعلى الصفحة والآية محدَّدة في مكان ما تحته، ولا شيء يقول له إنها هناك. صار ينتظر حتى تكون الآية على الشاشة وتستقرّ الصفحة، ويتوقف في اللحظة التي يبدأ فيها القارئ بالتمرير بنفسه، لأن تصحيح من بدأ يقرأ أسوأ من الخطأ الذي كان يحاول منعه."
-    },
-    {
-      "version": "5.17.318",
-      "title": "Times read in Arabic too",
-      "date": "2026-12-20",
-      "en": "Prayer times now read in Arabic digits. So do the prayer log, the Qur'an and hadith pages, the qibla bearing and distance, the zakat rate and the playback speed.",
-      "ar": "صارت مواقيت الصلاة تُقرأ بالأرقام العربية، وكذلك سجلّ الصلاة وصفحتَي القرآن والأحاديث. وصارت القياسات الصغيرة عربية أيضًا: اتجاه القبلة والمسافة إلى الكعبة، ونسبة الزكاة، وسرعة التشغيل."
     }
   ]
 }

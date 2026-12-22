@@ -15,6 +15,7 @@ import { selectors } from '../core/state.js';
 import { ayahTranslit } from '../domain/wordStudy.js';
 import { readerShowsTranslation } from '../domain/ayahClipboard.js';
 import { READER_WINDOW_SIZE, readWindow } from '../domain/readerWindow.js';
+import { revealFailedNoticeHTML } from '../ui/readerNotice.js';
 import { ayahAudioUrl } from '../services/mushaf.js';
 import { sleepSnapshot } from '../services/surahPlayback.js';
 import {
@@ -599,7 +600,10 @@ function surahReaderHTML(state, number) {
     </nav>`;
 
   const mcqPanel = surah ? hifzMcqPanelHTML(state, surah, lang) : '';
-  return `${header}${mcqPanel}${body}${surah ? nav : ''}`;
+  // (v5.17.323, C119) The give-up sentence sits above the header, in a slot that
+  // exists on arrival: a note inserted below the reader would push the page under
+  // them, which is the same defect it is apologising for.
+  return `${revealFailedNoticeHTML(lang)}${header}${mcqPanel}${body}${surah ? nav : ''}`;
 }
 
 /** Canonical int from an untrusted hash segment, 0 when unusable. */

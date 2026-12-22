@@ -69,6 +69,7 @@ import { VIEWS, APP_NAME } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
 import { scrollBehavior } from '../core/utils.js';
+import { keepInView } from './keepInView.js';
 import { actions, store } from '../core/state.js';
 import { rt } from './rt.js';
 import { showToast } from '../ui/toast.js';
@@ -740,309 +741,24 @@ function revealMushafTarget() {
   // The deep link is the state that says whether the reader is still here: while
   // the hash still points at this verse, a missing node means the mushaf is
   // mid-re-render and the target is coming back; a changed hash means they
-  // navigated elsewhere and there is nothing left to keep in view. Both the
-  // arrival wait below and the watch after the scroll ask this question.
+  // navigated elsewhere and there is nothing left to keep in view.
   const hashStillPointsHere = () => {
     const query = window.location.hash.split('?')[1];
     if (!query) return false;
     const params = new URLSearchParams(query);
     return params.get('s') === String(target.surah) && params.get('ay') === String(target.ayah);
   };
-
-  // The mushaf renders a SKELETON while the page document loads, and the token
-  // was being consumed on that pass — so the real page arrived with nothing left
-  // to act on, and the reader got no scroll and no focus. The reviewer measured
-  // the target sitting at 736px inside a 720px viewport with scrollY still 0.
-  //
-  // (v5.17.236) That wait used to be a FRAME budget, 40 frames, and frames are
-  // not time. On a cold load the page document lands about 1.9s in, while 40
-  // frames can elapse in 667ms or, with the thread starved during boot, in
-  // several seconds; in the first case the budget was spent on the SKELETON, so
-  // no scroll was attempted and no watch was installed to attempt one later. The
-  // wait is now bounded by a time, REVEAL_ARRIVAL_TIMEOUT_MS: giving up before the
-  // load it waits on would reproduce the bug, and waiting past it would hold a
-  // pending reveal nobody wants. It polls at 100ms rather than every frame, for
-  // the same reason the watch below does.
-  //
-  // The bound is declared here rather than borrowed from FETCH_TIMEOUT_MS. The two
-  // are equal today and that is a coincidence worth writing down, not an
-  // inheritance worth relying on: the data layer's timeout is a network decision,
-  // and if it is raised for slow networks this reveal's patience would silently
-  // rise with it while nobody is looking at this file.
-  const REVEAL_ARRIVAL_TIMEOUT_MS = 15000;
-  //
-  // A reader's own gesture during the wait ends it, so a page that lands slowly
-  // cannot yank someone who has already started reading.
-  let arrivalTimer = 0;
-  let readerTookOver = false;
-  const onWaitGesture = (event) => {
-    if (event.isTrusted) readerTookOver = true;
-  };
-  window.addEventListener('wheel', onWaitGesture, { passive: true });
-  window.addEventListener('touchstart', onWaitGesture, { passive: true });
-  window.addEventListener('keydown', onWaitGesture, { passive: true });
-  const stopWaiting = () => {
-    clearInterval(arrivalTimer);
-    arrivalTimer = 0;
-    window.removeEventListener('wheel', onWaitGesture);
-    window.removeEventListener('touchstart', onWaitGesture);
-    window.removeEventListener('keydown', onWaitGesture);
-  };
-  const arrivalDeadline = performance.now() + REVEAL_ARRIVAL_TIMEOUT_MS;
-  const attempt = () => {
-    if (readerTookOver) {
-      stopWaiting();
-      return;
-    }
-    // First, before the query: a pending wait for one verse must never scroll a
-    // reader who has since asked for another. Checking this only in the
-    // element-absent branch left a sub-100ms window where the old target was
-    // still in the DOM, so this wait would scroll to it and the new navigation
-    // would then scroll to the new verse: a reveal moving a reader who asked for
-    // something else, which is the whole defect this code exists to fix.
-    if (!hashStillPointsHere()) {
-      stopWaiting();
-      return;
-    }
-    const el = document.querySelector(sel);
-    if (!el) {
-      if (performance.now() >= arrivalDeadline) stopWaiting();
-      return;
-    }
-    stopWaiting();
-    el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
-    // (v5.17.235) The reveal is ONE scroll, and the mushaf re-renders after it:
-    // the page document arrives, then the fit scale commits. A smooth scroll
-    // whose target node is replaced mid-flight is cancelled, and a rebuild from
-    // the top leaves the marked ayah off-screen with nothing to bring it back -
-    // CI caught exactly that (mushaf-deep-link.spec.js:61, #141 run 41627502).
-    //
-    // So watch the target for a short window and re-scroll while it is out of
-    // view, at most twice, the second attempt instant so the last one always
-    // lands. It keys off "is the target on screen", never off "did a render
-    // happen", so a render trigger added later cannot defeat it.
-    //
-    // The watch polls on a 100ms interval rather than every frame, plus one
-    // final check when the window closes. The first version polled every frame,
-    // which is a querySelector plus a getBoundingClientRect - a synchronous
-    // style and layout flush - sixty times a second for three seconds, on
-    // exactly the slow device this window exists for, while the reader is trying
-    // to read. Thirty checks is not that.
-    //
-    // An event-driven version (MutationObserver on the container that survives
-    // the node replacement, plus a scroll listener) was built and measured
-    // against this one under 4x and 6x CPU throttle with the reveal open. Every
-    // arm - this one, the observer, and a build with no watch at all - read the
-    // same to the millisecond: 60fps, no frame over 17ms, one layout across the
-    // window. So the harness could not tell them apart on a static page, not
-    // that they are equal, and of two indistinguishable shapes the simpler one
-    // is the one to keep. The instrument's limit is the real finding and belongs
-    // with the numbers: after the reveal the page is static, and a per-frame
-    // read costs nothing measurable until something dirties the layout. Do not
-    // read a future performance question off this harness without a page that is
-    // actually re-laying-out.
-    //
-    // (C119) There is no window and no re-scroll cap. Both were patience limits
-    // for a device, and the app cannot know how slow the device is: B166's
-    // measurement left a one-second margin between the page document landing and
-    // the window closing, and that margin was the entire mechanism. A reader on a
-    // slower phone met the same failure the window was written to prevent.
-    //
-    // The reveal now ends on facts instead:
-    //   1. arrival and stillness - the verse is in the viewport and the page has
-    //      not moved for the quiet window;
-    //   2. the reader's own gesture;
-    //   3. the route no longer pointing at this verse;
-    //   4. a provable refusal - a re-scroll that moved neither the page nor the
-    //      target, which is a fact about the scroller rather than a count, and
-    //      which is forgotten the moment an attempt works (v5.17.321), because
-    //      the geometry it names can come back for reasons of its own.
-    // The one backstop is the 15s deadline below, and it is rescoped: it no
-    // longer means "the reader might be reading", it means "the page never
-    // stopped moving". A page still animating at 15s is broken and stopping is
-    // honest; a slow phone is not broken, which is the whole distinction here.
-    //
-    // Centring is best-effort and is not part of the end condition: it depends on
-    // the scroller and on the page growing afterwards.
-    // (B166) A scroll this code started is still animating. A smooth scroll
-    // takes longer than one 100ms poll on a loaded runner, and a poll that lands
-    // mid-animation sees the target off screen for the honest reason that the
-    // page has not arrived there yet. Counting those polls against the re-scroll
-    // budget spends it on the reveal's own animation, and once it is spent
-    // stop() kills the watch exactly when the re-render that needs it lands.
-    // That is what reddened main (run 48997867898, tablet): three in-flight
-    // polls spent both re-scrolls, the watch stopped, and the marked ayah sat at
-    // 1018px for the whole assertion window.
-    const SCROLL_SETTLE_MS = 200;
-    let scrollInFlight = true; // the reveal's own scroll was just issued
-    let settleTimer = 0;
-    // (B166) The layout can be unsettled for an honest reason of its own: the
-    // page document has not landed yet, or (in fullscreen) the fit has not
-    // committed. A poll in that state says nothing about the contract either, so
-    // it spends nothing and cannot stop the watch.
-    //
-    // The state is BOUNDED. A guard that only ever suppresses is worse than the
-    // defect it fixes: if the layout never reports settled, the watch would stop
-    // spending entirely and silently lose the recovery it exists for. After
-    // UNSETTLED_MAX_MS the watch treats the layout as settled and re-scrolls a
-    // target that is genuinely off screen, which is the behaviour the contract
-    // test asserts from the other side.
-    const UNSETTLED_MAX_MS = 2000;
-    const unsettledDeadline = performance.now() + UNSETTLED_MAX_MS;
-    const layoutUnsettled = () => {
-      if (performance.now() >= unsettledDeadline) return false;
-      if (document.querySelector('.mushaf-page--pending')) return true;
-      if (document.querySelector('[data-mushaf-fs]')) {
-        const wrap = document.querySelector('.mushaf-page-wrap');
-        if (wrap && wrap.dataset.mushafFit !== 'committed') return true;
-      }
-      return false;
-    };
-    let reScrolls = 0;
-    let stopped = false;
-    let scheduled = 0;
-    let interval = 0;
-
-    // One exit, one place that cleans up. Every ending goes through stop(): the
-    // reader taking over, the window closing, the deep link moving elsewhere. An
-    // earlier version returned early when the reader took over and left its
-    // wheel/touchstart/keydown listeners attached for the life of the page, and
-    // three more with every later deep link.
-    const stop = () => {
-      if (stopped) return;
-      stopped = true;
-      if (scheduled) cancelAnimationFrame(scheduled);
-      scheduled = 0;
-      window.removeEventListener('wheel', onReaderScroll);
-      window.removeEventListener('touchstart', onReaderScroll);
-      window.removeEventListener('keydown', onReaderScroll);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('scroll', onWatchScroll);
-      clearTimeout(settleTimer);
-      settleTimer = 0;
-      clearInterval(interval);
-    };
-
-    // Only a reader's own gesture counts. Programmatic scrolls fire trusted
-    // scroll events too, so scroll is not a signal here - wheel, touch and key
-    // are.
-    const onReaderScroll = (event) => {
-      if (event.isTrusted) stop();
-    };
-
-    // The stop below is not a timer: a slow device can spend longer re-rendering
-    // than any timer we would pick, and a timer gives up exactly when the fix is
-    // needed. It keys off the deep link instead, through hashStillPointsHere.
-
-    // (C119) The geometry this watch decides on, as one comparable value: where
-    // the page is and where the target is. It is how a refusal is proved — a
-    // re-scroll that leaves this value identical moved nothing — and it is why
-    // the watch needs no count of attempts.
-    const geometryKey = (rect) => `${window.scrollY}:${Math.round(rect.top)}`;
-    let lastAttempt = null;
-
-    const check = () => {
-      scheduled = 0;
-      if (stopped) return;
-      // The one backstop, and it is about the page rather than the reader.
-      if (performance.now() >= arrivalDeadline) {
-        stop();
-        return;
-      }
-      const current = document.querySelector(sel);
-      if (!current) {
-        if (!hashStillPointsHere()) stop();
-        return;
-      }
-      const rect = current.getBoundingClientRect();
-      const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
-      const key = geometryKey(rect);
-      // Arrival: the promise is kept, and the watch stops spending. It stays
-      // armed as a guard rather than dying here, because the mushaf re-renders
-      // after the fit commits and a page that moves the verse off screen a
-      // moment later is the same failure this watch exists for. What ends it is
-      // the reader, the route, a refusal or the backstop — never a quiet page.
-      //
-      // (v5.17.321) Arrival also CLEARS the refusal ledger, because a refusal is
-      // a fact about one attempt and this was a different attempt that worked.
-      // Without the reset the ledger outlives the episode it describes: a later
-      // re-render that puts the page back at the top reproduces exactly the
-      // geometry the previous re-scroll was issued at, so `key === lastAttempt`
-      // reads "nothing moved" from a re-scroll that moved perfectly well, and
-      // stop() kills the watch with the verse off screen — the failure the watch
-      // exists to prevent, decided deliberately. Measured on 8c0e2e24 at 844x390:
-      // after one recovery, a second perturbation to the same geometry left the
-      // verse at top 506 with no scroll issued for 6.1s, three runs of three.
-      // A refusal that is real still ends the watch, because it is decided on an
-      // attempt that was issued, settled, and moved nothing — and now it can only
-      // be read from that attempt.
-      if (onScreen) {
-        lastAttempt = null;
-        return;
-      }
-      if (layoutUnsettled()) return;
-      if (scrollInFlight) return;
-      // A re-scroll that moved neither the page nor the target: the scroller
-      // will not move, so there is nothing left to try. Facts, not a count.
-      if (lastAttempt !== null && key === lastAttempt) {
-        stop();
-        return;
-      }
-      reScrolls += 1;
-      lastAttempt = key;
-      markScrolling();
-      current.scrollIntoView({
-        behavior: reScrolls > 1 ? 'instant' : scrollBehavior(),
-        block: 'center',
-      });
-    };
-
-    // Coalesce every signal into at most one check per frame.
-    const schedule = () => {
-      if (stopped || scheduled) return;
-      scheduled = requestAnimationFrame(check);
-    };
-
-    // Start or extend the "our own scroll is still moving the page" state. The
-    // quiet window is refreshed by every scroll event, so a slow animation stays
-    // in flight for its whole length. (scrollend was tried first and removed: a
-    // stepped animation fires it after every step, which ended the state early
-    // and defeated the guard. One mechanism, no engine-specific event.)
-    const markScrolling = () => {
-      scrollInFlight = true;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        settleTimer = 0;
-        scrollInFlight = false;
-        schedule();
-      }, SCROLL_SETTLE_MS);
-    };
-    const onWatchScroll = () => {
-      if (scrollInFlight) markScrolling();
-    };
-    window.addEventListener('scroll', onWatchScroll, { passive: true });
-
-    window.addEventListener('wheel', onReaderScroll, { passive: true });
-    window.addEventListener('touchstart', onReaderScroll, { passive: true });
-    window.addEventListener('keydown', onReaderScroll, { passive: true });
-    markScrolling();
-    // Polls until an end condition is met: arrival and stillness, the reader, the
-    // route, a refusal, or the 15s backstop. There is no timer that ends the
-    // watch on its own, so nothing has to be cleared when one of those fires.
-    interval = setInterval(schedule, 100);
-    try {
-      // focus({preventScroll}) is a no-op without a tab stop, and in
-      // word-study mode the ayah body deliberately has none (the marker
-      // carries it) — so focus the nearest focusable thing on the ayah.
-      const target =
-        el.matches('[tabindex]') || el.tabIndex >= 0 ? el : el.querySelector('[tabindex]') || el;
-      target.focus?.({ preventScroll: true });
-    } catch {
-      /* focus is best-effort; never let it break rendering */
-    }
-  };
-  arrivalTimer = setInterval(attempt, 100);
-  requestAnimationFrame(attempt);
+  // (B166) The mushaf own unsettled state: the page document has not landed yet,
+  // or (in fullscreen) the fit has not committed. A poll in that state says
+  // nothing about the contract, so it spends nothing and cannot stop the watch.
+  const layoutUnsettled = () =>
+    Boolean(document.querySelector('.mushaf-page--pending')) ||
+    (Boolean(document.querySelector('[data-mushaf-fs]')) &&
+      document.querySelector('.mushaf-page-wrap')?.dataset.mushafFit !== 'committed');
+  // (v5.17.323, C119) The watch itself lives in app/keepInView.js now: the
+  // reader's deep link had a second, older implementation of the same idea and it
+  // was missing everything this one learned. One implementation, two callers.
+  keepInView({ selector: sel, stillWanted: hashStillPointsHere, block: 'center', layoutUnsettled });
 }
 
 /**

@@ -132,15 +132,77 @@ for (const reduceMotion of [true, false]) {
   });
 }
 
+test('a successful reveal leaves the give-up silent @state', async ({ page }) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await page.goto(HASH);
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
+  await waitForScrollSettle(page);
+  // The other half of the give-up contract: a test suite that only knows what
+  // happens when the reveal fails will happily ship a notice that always shows.
+  await expect(page.locator('#reader-notice')).toBeHidden();
+  expect((await page.locator('#reader-notice').innerText()).trim()).toBe('');
+});
+
+test('the give-up is visible wherever the failure leaves the reader @state', async ({ page }) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await page.goto(HASH);
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
+  await waitForScrollSettle(page);
+  // A failure does not politely leave the reader at the top: the watch is still
+  // trying to reach the verse, so the page sits near it and the top of the
+  // document is off screen above them. Landed, deep in the surah, then say what
+  // the app says when it cannot: the sentence has to be on screen from there.
+  await page.keyboard.press('Home');
+  await waitForScrollSettle(page);
+  await page.keyboard.press('End');
+  await waitForScrollSettle(page);
+  expect(await scrollNow(page)).toBeGreaterThan(1000);
+  await page.evaluate(async () => {
+    const m = await import('/js/ui/readerNotice.js');
+    m.noteRevealFailed(2, 255, 'en');
+  });
+  await expect(page.locator('#reader-notice')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#reader-notice')).toBeInViewport({ timeout: 5000 });
+});
+
+test('a page that grows after landing keeps the verse on screen @state', async ({ page }) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await page.goto(HASH);
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
+  // The gate's red run on 2026-12-21: the verse landed, then the word-study data
+  // arrived, the cards above it grew, the verse went below the fold - and the
+  // old reveal had already cancelled itself on arrival, so nothing was watching.
+  // Grow the page above the verse the same way: nothing about the reader's
+  // position changes, the document does.
+  await page.evaluate(() => {
+    const first = document.querySelector('#ayah-1') || document.querySelector('.ayah-card');
+    if (!first) throw new Error('no card above the target to grow');
+    const spacer = document.createElement('div');
+    spacer.id = 'c119-growth';
+    spacer.style.height = '2400px';
+    first.parentElement.insertBefore(spacer, first);
+  });
+  // No gesture, no scroll by the test: the watch has to notice the geometry
+  // changed and put the verse back.
+  await expect(page.locator(AYAH)).toBeInViewport({ timeout: 10000 });
+});
+
 test('a state change after landing does not drag the reader back @state', async ({ page }) => {
   test.setTimeout(90000);
   await boot(page);
   await page.goto(HASH);
   await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
-  // The reader moves away from the verse they landed on.
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(300);
-  expect(await scrollNow(page)).toBe(0);
+  // The reader moves away from the verse they landed on. This is a wheel
+  // gesture on purpose: the landing is now the shared watch (v5.17.323), which
+  // stays armed after arrival and ends on the reader's own gesture. A
+  // programmatic scrollTo is not a reader moving, and the watch would (rightly)
+  // put the verse back - so the test moves the way a reader does.
+  await page.keyboard.press('Home');
+  await waitForScrollSettle(page);
+  expect(await scrollNow(page)).toBeLessThan(200);
   // One ordinary state change in the same view and the same URL: the follow
   // toggle. `?ay=255` is still in the hash when the view re-renders.
   await page.locator(FOLLOW).first().click();
@@ -154,9 +216,9 @@ test('a NAVIGATE for the reference already in the URL lands again @state', async
   await boot(page);
   await page.goto(HASH);
   await expect(page.locator(AYAH)).toBeInViewport({ timeout: 30000 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(300);
-  expect(await scrollNow(page)).toBe(0);
+  await page.keyboard.press('Home');
+  await waitForScrollSettle(page);
+  expect(await scrollNow(page)).toBeLessThan(200);
   // What a palette pick does for a reference that is already the current URL:
   // the router refuses an identical hash on purpose, so the handler dispatches
   // the navigation itself. A NAVIGATE that reaches the reducer is a fresh
