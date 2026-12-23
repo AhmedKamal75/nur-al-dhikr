@@ -6,7 +6,7 @@
 > v5.17.21; its score replaces this line when it lands.
 >
 > **Counted 2026-10-09 against the integration branch**, by parsing this file's own
-> rows rather than by hand: **105 rows — 30 RESOLVED, 50 OPEN, 7 BLOCKED:scholar, 5 PROPOSED, 5 BLOCKED:device, 4 DECIDED-NO, 2 STANDING CONSTRAINT, 2 DEFERRED.**
+> rows rather than by hand: **106 rows — 30 RESOLVED, 51 OPEN, 7 BLOCKED:scholar, 5 PROPOSED, 5 BLOCKED:device, 4 DECIDED-NO, 2 STANDING CONSTRAINT, 2 DEFERRED.**
 > The totals are stated so they can be checked against the table;
 > `tests/open-issues-ledger.test.js` fails if they drift.
 >
@@ -205,6 +205,8 @@ These are the owner's current product findings after the v5.17.136 Chromium evid
 | 107 | The app's Arabic has reserved words and no written list of them | **OPEN — documentation** | A new Arabic string can reuse a word the app already means by it, and nothing records which words are spoken for. Found while writing the v5.17.324 notice: «تنبيه» is the app's own word for a notification (the suhoor and iftar alerts), «إشعار» collides the same way, and «ملاحظة» reads as the reader's own notes page, so «الملاحظة تختفي» would say their note had been deleted. The settled line uses «السطر», which names the thing by its form and collides with nothing. Next action: a short list in the docs — those three words and what each already means, plus whatever the i18n sweep turns up — and a check that a new key reusing one of them has to say why. |
 | 108 | Styles for a shared component live in a route-injected stylesheet, so another route renders it unstyled | **OPEN — needs per-instance verification** | Found by C120: the reveal notice's rules lived in `assets/css/quran.css`, which is injected only on the mushaf, Qur'an and roots routes, so on the hadith book the slot rendered `position: static` and sat 25052px above the reader - correct, translated and off screen. Moved to `components.css`, which every view loads. The same shape is suspected twice more, unverified: `.mushaf-folder-chip-wrap` is rendered by `js/views/settings.js` for each saved profile and is defined only in `quran.css`, and `.practice-lesson`/`.practice-ayah` (69 classes) are rendered by `tajweedPracticeView.js`, which the Practice route can reach without the Qur'an route having injected that sheet. Next action: for each class quran.css defines, check whether a view outside `QURAN_CSS_ROUTES` renders it, and either move the rule to a global sheet or give the route its own; then a gate that fails when a class defined in a route-injected sheet is rendered by a view on another route. |
 
+| 109 | A phone drawer stayed open after Escape, once, on a loaded runner | **OPEN — unexplained, evidence preserved** | `tests/e2e/navigation-shell.spec.js:374` at `[phone]` (run 51270460523, 4-viewport matrix) timed out waiting for `body` to lose `nav-drawer-open` after `page.keyboard.press('Escape')`; over 13 polls the class list was exactly `nav-drawer-open`, so nothing was mid-transition. `[desktop]` passed in the same run, and 41 loaded local iterations (29 of the real spec, 12 of an instrumented probe at 393x852, four workers on one core) reproduced nothing. Preserved as `nav-drawer-escape-51270460523-trace.zip` and its siblings; `npx playwright show-trace` opens it. Excluded with evidence: a Home modal without a tap (every `openModal` call site is a user action, and `nudge.js`/`homeInvitations.js` render inline with no timer or viewport check), the same condition reddening other tests (`focusRuntime.js:20` reads the same `isModalOpen()`, and only one test of 1759 reddened), Chromium's stop-loading (the two in-flight fetches completed 200 with their full 2.06s durations), and a detached-node closure (`closeNavDrawer` re-reads `document.body` at call time). Remaining: a key that arrived late or not at all on a starved renderer - the press took 675ms to dispatch. A second dispatch of the same head (51280690485) was green. Next action: if it reddens again, run the instrumented probe on the runner rather than locally, since the discriminator has never printed. |
+
 ## Stale report claims — closed, with evidence
 
 These were reported as open by an audit and are **not** open. Recorded so nobody
@@ -239,7 +241,7 @@ Counted from the current table on 2026-10-09, not estimated:
 
 | Bucket                                                                       |   Count |
 | ---------------------------------------------------------------------------- | ------: |
-| **OPEN** (including two OPEN / BLOCKED:device rows)                          |  **50** |
+| **OPEN** (including two OPEN / BLOCKED:device rows)                          |  **51** |
 | **PROPOSED** (costed, needs an owner decision)                               |   **5** |
 | **BLOCKED:scholar** (must never be machine-filled)                           |   **7** |
 | **BLOCKED:device** (pure device-blocked rows; mixed rows counted under OPEN) |   **5** |
