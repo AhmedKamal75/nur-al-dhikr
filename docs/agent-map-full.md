@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 288 — data files: 30 — tests: 402
+- js modules: 288 — data files: 30 — tests: 403
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2020,7 +2020,7 @@ job: Translation-compare view: pure helpers for showing a SECOND translation edi
 
 job: (v5.17.224, C40) the reader-facing release notes, parsed from docs/RELEASES.md. Pure: text in, entries out. The generator (scripts/whats-new.mjs) writes data/whats-new.json from this, so the
 
-- exports: `WHATS_NEW_COUNT` (const), `firstSentences` (function), `parseReleases` (function), `auditWhatsNew` (function), `buildWhatsNew` (function), `cleanWhatsNew` (function), `entryForLang` (function)
+- exports: `WHATS_NEW_COUNT` (const), `firstSentences` (function), `parseReleases` (function), `auditArabicTitles` (function), `auditWhatsNew` (function), `buildWhatsNew` (function), `cleanWhatsNew` (function), `entryForLang` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3895,6 +3895,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `askWorkerVersion`: `js/app/updatePrompt.js`
 - `audioCacheUsage`: `js/services/audioStore.js`
 - `audioKey`: `js/services/audioStore.js`
+- `auditArabicTitles`: `js/domain/whatsNew.js`
 - `auditWhatsNew`: `js/domain/whatsNew.js`
 - `auditioningId`: `js/services/reciterAudition.js`
 - `autoBackupDue`: `js/services/backup.js`
@@ -5584,6 +5585,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audiokey`: `js/services/audioStore.js`
 - `audiostore`: `js/domain/audioBatch.js`
 - `audit`: `js/app/autoFit.js`, `js/domain/localeContent.js`
+- `auditarabictitles`: `js/domain/whatsNew.js`
 - `audition`: `js/app/audioEngine.js`, `js/services/reciterAudition.js`
 - `auditioningid`: `js/services/reciterAudition.js`
 - `auditwhatsnew`: `js/domain/whatsNew.js`
@@ -9093,6 +9095,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/surahPlayback.test.js` — (no header comment) (pins: `../js/services/mushaf.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/sw-clear-channel.test.js` — 5.17.290. The page's clear and the service worker both write the data caches. The page now tells the worker before it deletes and waits for the acknowledgement, so (pins: `../js/app/offlineJobs.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/sw-migration.test.js` — (v5.17.2) audit F-04/F-05 follow-up. Static contract on the service-worker migration path (browser execution stays in CI): migration MUST be entry-bounded and MUST drop a fully (pins: —)
+- `tests/sw-release-stamped.test.js` — - (v5.17.327, C100a) migrateDataCache copies every old data entry forward, which is right for content and wrong for the release list: the copy carried from the previous (pins: —)
 - `tests/sw-worker-guards.test.js` — 5.17.291. Five faults in the worker, all of them a write reaching the data caches when it should not, or a guard that could not see the marker: (pins: —)
 - `tests/symbols.test.js` — (no header comment) (pins: —)
 - `tests/tafsir-study-context.test.js` — (no header comment) (pins: `../js/views/tafsirPanel.js`)

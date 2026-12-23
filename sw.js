@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.326';
+const VERSION = 'nur-al-dhikr-v5.17.327';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -858,6 +858,7 @@ async function handlePrayerAlertSync() {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     migrateDataCache()
+      .then(() => refreshReleaseStampedData())
       .then(() => caches.keys())
       .then(async (keys) => {
         // (v4.3) never delete the old shell cache when the new one is
@@ -901,6 +902,56 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+
+/**
+ * (v5.17.327, C100a) The files a release itself rewrites, so their bytes are
+ * expected to differ between two versions for a reason the reader can see.
+ *
+ * migrateDataCache copies every old data entry forward, which is right for
+ * content - a surah, a tafsir edition, a downloaded book is the same text in
+ * the new version and re-fetching 13MB on a bad connection to prove it is the
+ * opposite of the offline promise. It is wrong for these: the release list
+ * carried forward from the previous version is what the reader saw when the
+ * update prompt appeared, so the first load after updating showed the old
+ * notes and the reader had to open the list twice to see what changed.
+ *
+ * So they migrate like everything else - the offline fallback stays - and then
+ * activate replaces them from the network, which is one small JSON per release
+ * and no content. Only files something in the app actually reads belong here;
+ * data/manifest.json is version-stamped too but nothing on the client reads it,
+ * and a request per activation for a file nobody opens is a cost with no fix
+ * behind it.
+ */
+const RELEASE_STAMPED_DATA = ['data/whats-new.json'];
+
+async function refreshReleaseStampedData() {
+  // Same rule as the migration and the refresh path: a clear owns the data
+  // caches while it runs, and writing here is how a file the reader just
+  // removed comes back.
+  if (await clearMarkerActive()) return;
+  let cache;
+  try {
+    cache = await caches.open(DATA_CACHE);
+  } catch {
+    return;
+  }
+  await Promise.all(
+    RELEASE_STAMPED_DATA.map(async (path) => {
+      let url;
+      try {
+        url = new URL(path, self.registration.scope).toString();
+        // no-store: the point is the bytes this version shipped, not whatever
+        // an HTTP cache kept from the version before it.
+        const response = await fetch(url, { cache: 'no-store' });
+        if (response && response.status === 200) {
+          await cache.put(url, response.clone()).catch(() => {});
+        }
+      } catch {
+        /* offline: the migrated copy stays, and SWR refreshes it on first use */
+      }
+    })
+  );
+}
 
 /**
  * A release must not delete the person's offline content. Every previous
