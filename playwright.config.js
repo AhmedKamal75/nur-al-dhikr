@@ -45,6 +45,11 @@ const CROSS_ENGINE = process.env.CROSS_ENGINE === '1';
  * 8080 is untouched: that is still the human server.
  */
 const E2E_PORT = Number(process.env.E2E_PORT ?? 8123);
+// (v5.17.328, C105) A second server under the deployment's own base path. The
+// returning-reader spec asserts a class that only exists there: cached shell
+// paths carry the /nur-al-dhikr/ prefix that APP_SHELL does not, and a worker
+// that forgets the scope looks perfect at the site root.
+const E2E_SUBPATH_PORT = Number(process.env.E2E_SUBPATH_PORT ?? 8124);
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -171,23 +176,34 @@ export default defineConfig({
           },
         ]
       : [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    // Threaded, because `python3 -m http.server` is SINGLE-THREADED: four
-    // parallel browsers serialise on every data load and starve each other's
-    // budgets. The human-facing `npm start` on 8080 stays single-threaded —
-    // one reader is fine, and that is not the suite's problem.
-    //
-    // (v5.17.65) `reuseExistingServer` is now hard false. It used to be
-    // `!CI`, which meant the suite adopted whatever was already on the port —
-    // including the owner's single-threaded `npm start`. That produced a full
-    // run failing three a11y tests on browser startup with no violation at
-    // all, while the same tests passed in isolation. See E2E_PORT above for the
-    // full account; the short version is that a dedicated port plus never
-    // reusing makes the trap structurally impossible instead of merely
-    // documented.
-    command: `python3 -c "from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ThreadingHTTPServer(('127.0.0.1', ${E2E_PORT}), SimpleHTTPRequestHandler).serve_forever()"`,
-    url: `http://127.0.0.1:${E2E_PORT}`,
-    reuseExistingServer: false,
-    timeout: 30 * 1000,
-  },
+  webServer: [
+    {
+      // Threaded, because `python3 -m http.server` is SINGLE-THREADED: four
+      // parallel browsers serialise on every data load and starve each other's
+      // budgets. The human-facing `npm start` on 8080 stays single-threaded —
+      // one reader is fine, and that is not the suite's problem.
+      //
+      // (v5.17.65) `reuseExistingServer` is now hard false. It used to be
+      // `!CI`, which meant the suite adopted whatever was already on the port —
+      // including the owner's single-threaded `npm start`. That produced a full
+      // run failing three a11y tests on browser startup with no violation at
+      // all, while the same tests passed in isolation. See E2E_PORT above for the
+      // full account; the short version is that a dedicated port plus never
+      // reusing makes the trap structurally impossible instead of merely
+      // documented.
+      command: `python3 -c "from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ThreadingHTTPServer(('127.0.0.1', ${E2E_PORT}), SimpleHTTPRequestHandler).serve_forever()"`,
+      url: `http://127.0.0.1:${E2E_PORT}`,
+      reuseExistingServer: false,
+      timeout: 30 * 1000,
+    },
+    {
+      // The same repo, served under /nur-al-dhikr/ like the deployment. One
+      // spec uses it; see scripts/e2e-subpath-server.py for why it cannot be
+      // asserted at the root.
+      command: `python3 scripts/e2e-subpath-server.py ${E2E_SUBPATH_PORT}`,
+      url: `http://127.0.0.1:${E2E_SUBPATH_PORT}/nur-al-dhikr/offline.html`,
+      reuseExistingServer: false,
+      timeout: 30 * 1000,
+    },
+  ],
 });

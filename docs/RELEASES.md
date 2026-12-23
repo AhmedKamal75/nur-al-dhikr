@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.328 - Updates now actually arrive
+
+Date: 2026-12-23
+
+- The app had been keeping its old copies of itself on your device, so after an update the screen in front of you could still be the previous version's while the list of changes said otherwise. It keeps one copy now and clears the rest, so what that list promises is what you get.
+
+Arabic title: التحديثات تصل الآن فعلًا
+
+Arabic: كان التطبيق يحتفظ على جهازك بنسخ قديمة من نفسه، فبعد التحديث قد تبقى الشاشة التي أمامك من الإصدار السابق، بينما تقول ملاحظات الإصدار غير ذلك. صار يحتفظ بنسخة واحدة ويُزيل البقية، فما تعد به تلك الملاحظات هو ما تحصل عليه.
+
 ## v5.17.327 - One heading on the library page, and Arabic titles in the release list
 
 Date: 2026-12-23

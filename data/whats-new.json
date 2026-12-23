@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.328",
+      "title": "Updates now actually arrive",
+      "titleAr": "التحديثات تصل الآن فعلًا",
+      "date": "2026-12-23",
+      "en": "The app had been keeping its old copies of itself on your device, so after an update the screen in front of you could still be the previous version's while the list of changes said otherwise. …",
+      "ar": "كان التطبيق يحتفظ على جهازك بنسخ قديمة من نفسه، فبعد التحديث قد تبقى الشاشة التي أمامك من الإصدار السابق، بينما تقول ملاحظات الإصدار غير ذلك. صار يحتفظ بنسخة واحدة ويُزيل البقية، فما تعد به تلك الملاحظات هو ما تحصل عليه."
+    },
+    {
       "version": "5.17.327",
       "title": "One heading on the library page, and Arabic titles in the release list",
       "titleAr": "عنوان واحد في صفحة الأذكار، وعناوين عربية في ملاحظات الإصدار",
@@ -32,14 +40,6 @@
       "date": "2026-12-22",
       "en": "If the app couldn't bring your verse into view, it said so and left it marked. The notice now disappears once you have scrolled to it.",
       "ar": "إذا لم يتمكّن التطبيق من إظهار آيتك، أخبرك بذلك وأبقاها محدَّدة. وصار هذا السطر يختفي أول مرة تظهر فيها الآية على الشاشة."
-    },
-    {
-      "version": "5.17.323",
-      "title": "The verse stays on screen",
-      "titleAr": "الآية تبقى على الشاشة",
-      "date": "2026-12-22",
-      "en": "A verse you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks the verse for you.",
-      "ar": "كانت الآية التي تفتحها قد تنزلق خارج الشاشة إذا واصلت الصفحة التحميل حولها. صارت تبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق وتبقى الآية محدَّدة لك."
     }
   ]
 }

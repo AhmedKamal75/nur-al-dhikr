@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.327';
+const VERSION = 'nur-al-dhikr-v5.17.328';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -855,6 +855,51 @@ async function handlePrayerAlertSync() {
   }
 }
 
+/**
+ * (v5.17.328, C105) The path a shell entry is stored under, relative to the
+ * scope, which is how APP_SHELL names it.
+ *
+ * The completeness check compared `new URL(req.url).pathname` - which on a
+ * project deployment is `/nur-al-dhikr/js/app.js` - against APP_SHELL's
+ * `js/app.js`, and neither of its two lookups stripped the scope. On this
+ * deployment it therefore counted 0 of 324 on every activation, took the
+ * "new shell incomplete, keep the old caches" branch, and never deleted a
+ * stale shell. That is why a reader who updated kept running the version they
+ * first installed: the check could not pass, and `caches.match` then served
+ * the oldest copy it found.
+ */
+function shellRelativePath(request) {
+  let path;
+  try {
+    path = new URL(request.url).pathname;
+  } catch {
+    return '';
+  }
+  let scopePath = '/';
+  try {
+    scopePath = new URL(self.registration.scope).pathname;
+  } catch {
+    /* keep the root default */
+  }
+  const rel =
+    scopePath !== '/' && path.startsWith(scopePath)
+      ? path.slice(scopePath.length)
+      : path.replace(/^\//, '');
+  return rel === '' ? './' : rel;
+}
+
+/**
+ * (v5.17.328, C105) The shell cache, and only the shell cache. `caches.match`
+ * searches every cache in creation order, so a worker that had just updated to
+ * 327 would answer a page's `js/core/config.js` with 326's bytes out of an
+ * older cache it did not create and never deleted. A worker serves only from
+ * the cache it owns.
+ */
+async function shellMatch(request) {
+  const shell = await caches.open(SHELL_CACHE);
+  return shell.match(request);
+}
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     migrateDataCache()
@@ -878,8 +923,8 @@ self.addEventListener('activate', (event) => {
           // cache, which is this very code.
           const wanted = new Set(APP_SHELL);
           newShellCount = (await shell.keys()).filter((req) => {
-            const path = new URL(req.url).pathname;
-            return wanted.has(path) || wanted.has(path.replace(/^\//, ''));
+            const rel = shellRelativePath(req);
+            return wanted.has(rel);
           }).length;
         } catch {
           newShellCount = -1;
@@ -891,6 +936,8 @@ self.addEventListener('activate', (event) => {
               newShellCount +
               '/' +
               APP_SHELL.length +
+              ', scope ' +
+              self.registration.scope +
               ') — keeping old caches'
           );
           return;
@@ -1126,7 +1173,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function cachedShellNavigation(request, event) {
-  const cached = await caches.match('index.html');
+  const cached = await shellMatch('index.html');
   const networkFetch = fetch(request)
     .then(async (response) => {
       // (v4.3) status 200 only: a 206 partial (media-style range request)
@@ -1149,11 +1196,11 @@ async function cachedShellNavigation(request, event) {
     return cached;
   }
   const fresh = await networkFetch;
-  return fresh || (await caches.match('offline.html')) || Response.error();
+  return fresh || (await shellMatch('offline.html')) || Response.error();
 }
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request);
+  const cached = await shellMatch(request);
   if (cached) return cached;
   try {
     const response = await fetch(request);
