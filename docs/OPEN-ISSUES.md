@@ -252,4 +252,4 @@ Counted from the current table on 2026-10-09, not estimated:
 | **STANDING CONSTRAINT** (not a defect)                                       |   **2** |
 | **Total issue rows**                                                         | **105** |
 
-These buckets reconcile to the 105 rows currently present. The highest row ID is 99 because issue IDs are not contiguous; use the table's actual row count, not the maximum ID. There are **55 OPEN or PROPOSED items**. Scholarly and device constraints remain explicit; they must not be silently converted into machine-resolved work. A resolved row may still require release inclusion or final native verification, as stated in that row.
+These buckets reconcile to the 106 rows currently present. The highest row ID is 99 because issue IDs are not contiguous; use the table's actual row count, not the maximum ID. There are **55 OPEN or PROPOSED items**. Scholarly and device constraints remain explicit; they must not be silently converted into machine-resolved work. A resolved row may still require release inclusion or final native verification, as stated in that row.

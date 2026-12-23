@@ -1,3 +1,11 @@
+# v5.17.329 - Search marks the word you searched for
+
+- The search matched through a folded string and the highlight marked a literal one, so a row the index found could render with nothing marked in it: «بقره» could not mark «البقرة», and a vocalized row matched an unvocalized query and showed no mark at all. `foldWithOffsets` and `excerptAround` live in `js/core/utils.js`, `highlightMatch` folds both sides with the same rule the search uses and marks the raw span each match maps back to, and `js/views/search.js:147` renders the text around the match instead of cutting a translation at 220 characters from the head.
+
+- The fold had to be the Qur'an's fold, not the plain diacritic block: the Uthmani small-high sukun (U+06E1) and the annotation ranges sit outside U+064B..U+0652, and U+0670 supplies a written alef that `stripQuranAnnotations()` substitutes. A served read of `#/search` measured it: «الرحمن» returned 56 ayahs and rendered 0 marks. The fold now equals `normalizeSearch(stripQuranAnnotations(x))`, pinned by a test on the real basmala row; «الرحيم» marks 23 of 34 ayahs.
+
+- Rows the search reaches only through root-aware expansion still cannot be marked: «الرحمن» matches 56 ayahs and marks 9, because the other 47 matched by root family against rows whose letters differ by an inserted alef. Tracked as its own card, not absorbed here.
+
 # v5.17.328 - Updates now actually arrive
 
 - A reader who already had the app was not getting new code, and had not been since 5.17.291, per the marker in the code. Three faults, all in the worker, all invisible on a clean browser.

@@ -396,33 +396,148 @@ export function vibrate(pattern = 10) {
 }
 
 /**
- * Wrap literal (case-insensitive) occurrences of each raw term in <mark>.
- * Matches the ORIGINAL text once, then escapes text and match separately —
- * generated <mark> markup can never be matched by a later search term.
- * Shared by the palette and every search-result template.
+ * (v5.17.329, C105) The folding the search uses, with a map back to raw offsets.
+ *
+ * `normalizeArabic()` deletes diacritics and maps letters (ta marbuta to ha,
+ * alef maqsura to ya, alef variants to alef), so a search matches through the
+ * folded string while the text on screen is the raw one. Anything that has to
+ * point at the match - an excerpt, a highlight - needs to walk from a folded
+ * index back to a raw index, and that is what this returns: the folded string
+ * and, for every folded character, the raw index it came from.
+ *
+ * It lives here rather than in the palette because the palette and the mark
+ * must not fold differently: the palette solved this first, for its own
+ * excerpts, and `highlightMatch` kept matching the raw text literally, so a
+ * search that found a row by folding could not mark what it found.
+ */
+const FOLD_DELETE = /[\u064B-\u0652\u0640\u0610-\u061A\u0653-\u0655\u0674\u06D6-\u06ED\u06DD]/;
+const FOLD_MAP = {
+  '\u0670': '\u0627',
+  '\u0622': '\u0627',
+  '\u0623': '\u0627',
+  '\u0625': '\u0627',
+  '\u0671': '\u0627',
+  '\u0629': '\u0647',
+  '\u0649': '\u064A',
+  '\u0624': '\u0648',
+  '\u0626': '\u064A',
+};
+
+export function foldWithOffsets(source) {
+  const text = String(source ?? '');
+  let folded = '';
+  const offsets = [];
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (FOLD_DELETE.test(ch)) continue;
+    for (const out of (FOLD_MAP[ch] || ch).toLowerCase()) {
+      folded += out;
+      offsets.push(i);
+    }
+  }
+  return { folded, offsets };
+}
+
+/**
+ * (v5.17.238, C44; moved here in v5.17.329, C105) One-line excerpt centred on
+ * the first matching term, folded the way the search folds.
+ *
+ * A row that truncates from the head can show a result with no match in it: the
+ * row says there is one and the text beside it has nothing marked, because the
+ * match is past the cut. This spends the same budget around the match instead of
+ * at the start, and it lives beside `foldWithOffsets` because the excerpt and the
+ * mark must fold identically or one of them points nowhere.
+ */
+export function excerptAround(text, terms, budget = 100) {
+  const source = String(text ?? '');
+  if (source.length <= budget) return source;
+  const head = `${source.slice(0, budget)}…`;
+  // Fold the terms too, not only the note: the palette passes terms that
+  // normalizeSearch() already folded, and folding them again is a no-op, but a
+  // caller that passes the words as typed gets the same answer either way.
+  const needles = (terms || [])
+    .map((term) => foldWithOffsets(String(term ?? '').trim()).folded)
+    .filter((term, i, all) => term && all.indexOf(term) === i);
+  if (!needles.length) return head;
+  const { folded, offsets } = foldWithOffsets(source);
+  let at = -1;
+  let length = 0;
+  for (const needle of needles) {
+    const found = folded.indexOf(needle);
+    if (found === -1) continue;
+    if (at === -1 || found < at) {
+      at = found;
+      length = needle.length;
+    }
+  }
+  if (at === -1) return head;
+  const matchStart = offsets[at];
+  const matchEnd = offsets[at + length - 1] + 1;
+  // Already visible in the head of the note: keep the familiar shape.
+  if (matchEnd <= budget) return head;
+  let start = Math.max(0, matchStart - 30);
+  let end = Math.min(source.length, start + budget);
+  if (end < matchEnd) end = Math.min(source.length, matchEnd);
+  if (start > 0) {
+    const space = source.indexOf(' ', start);
+    if (space !== -1 && space < matchStart) start = space + 1;
+  }
+  if (end < source.length) {
+    const space = source.lastIndexOf(' ', end);
+    if (space > matchEnd) end = space;
+  }
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < source.length ? '…' : '';
+  return `${prefix}${source.slice(start, end).trim()}${suffix}`;
+}
+
+/**
+ * Wrap every occurrence of the search terms in <mark>, case-insensitively.
+ *
+ * (v5.17.329, C105) Both sides are folded with `foldWithOffsets` before the
+ * match, and the mark is drawn on the raw span the folded index maps back to.
+ * The old version ran a case-insensitive regex over the raw text, so a search
+ * that matched by folding could not mark what it found: «بقره» never marked
+ * «البقرة», and a vocalized row matched an unvocalized query and showed no mark
+ * at all. One folding rule for finding and another for marking was the defect.
+ * Latin text still matches case-insensitively, because folding lowercases.
+ *
+ * Text and match are escaped separately, so generated <mark> markup can never be
+ * matched by a later term. Shared by every search-result template.
  */
 export function highlightMatch(text, terms) {
   const source = String(text ?? '');
-  const seen = new Set();
   const needles = [];
   for (const raw of terms || []) {
-    const term = String(raw || '').trim();
-    const key = term.toLowerCase();
-    if (!term || seen.has(key)) continue;
-    seen.add(key);
-    needles.push(term);
+    const folded = foldWithOffsets(String(raw ?? '').trim()).folded;
+    if (folded && !needles.includes(folded)) needles.push(folded);
   }
   if (!needles.length) return escapeHTML(source);
-  needles.sort((a, b) => b.length - a.length);
-  const pattern = needles.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const matcher = new RegExp(pattern, 'giu');
+  const { folded, offsets } = foldWithOffsets(source);
+  const spans = [];
+  for (const needle of needles) {
+    let from = 0;
+    for (;;) {
+      const at = folded.indexOf(needle, from);
+      if (at === -1) break;
+      spans.push([offsets[at], offsets[at + needle.length - 1] + 1]);
+      from = at + needle.length;
+    }
+  }
+  if (!spans.length) return escapeHTML(source);
+  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = [];
+  for (const span of spans) {
+    const last = merged[merged.length - 1];
+    if (last && span[0] <= last[1]) last[1] = Math.max(last[1], span[1]);
+    else merged.push(span);
+  }
   let out = '';
   let cursor = 0;
-  for (const match of source.matchAll(matcher)) {
-    const start = match.index;
+  for (const [start, end] of merged) {
     out += escapeHTML(source.slice(cursor, start));
-    out += `<mark>${escapeHTML(match[0])}</mark>`;
-    cursor = start + match[0].length;
+    out += `<mark>${escapeHTML(source.slice(start, end))}</mark>`;
+    cursor = end;
   }
   return out + escapeHTML(source.slice(cursor));
 }

@@ -519,7 +519,7 @@ describe('C44: a journal hit shows the text around the match', () => {
   };
 
   test('the excerpt is centred on a match that sits past the first 100 characters', async () => {
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     const out = excerptAround(longNote, ['sabr'], 100);
     assert.ok(out.includes('sabr'), `the match must be visible, got: ${out}`);
     assert.ok(out.startsWith('…'), 'text was dropped before the excerpt, so it must say so');
@@ -531,7 +531,7 @@ describe('C44: a journal hit shows the text around the match', () => {
   });
 
   test('a match already inside the head keeps the familiar head-of-text row', async () => {
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     const out = excerptAround(longNote, ['patience'], 100);
     assert.ok(out.startsWith('I keep asking'), `expected the head of the note, got: ${out}`);
     assert.ok(out.includes('patience'));
@@ -539,17 +539,17 @@ describe('C44: a journal hit shows the text around the match', () => {
   });
 
   test('a short note is shown whole, with no ellipsis', async () => {
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     assert.equal(excerptAround('Heal my mother soon', ['mother'], 100), 'Heal my mother soon');
   });
 
   test('a note with no matching term keeps the head of the text', async () => {
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     assert.equal(excerptAround(longNote, ['zzz'], 100), `${longNote.slice(0, 100)}…`);
   });
 
   test('diacritics fold away, so a vocalised note is still centred on the word', async () => {
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     const vocalised = `${'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ '.repeat(6)}هُدًى لِّلْمُتَّقِينَ`;
     const out = excerptAround(vocalised, ['هدى'], 100);
     assert.ok(out.includes('هُدًى'), `the vocalised word must be visible, got: ${out}`);
@@ -580,7 +580,7 @@ describe('C44: a journal hit shows the text around the match', () => {
     // cannot see that match - a pre-existing gap in every palette row, not
     // something this change introduces - but the excerpt still has to show the
     // text that matched, which is the point of the row.
-    const { excerptAround } = await import('../js/views/palette.js');
+    const { excerptAround } = await import('../js/core/utils.js');
     const arabic = `${'أدعو كل صباح أن يشرح الله صدري وييسر أمري. '.repeat(5)}ووجدت السكينة في سورة الشرح.`;
     const out = excerptAround(arabic, ['السكينه'], 100);
     assert.ok(out.includes('السكينة'), `the folded match must be visible, got: ${out}`);

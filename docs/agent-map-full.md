@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 288 — data files: 30 — tests: 404
+- js modules: 288 — data files: 30 — tests: 405
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -806,7 +806,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 
 job: Small, pure, dependency-free helper functions. Never imports state, storage, or the DOM directly (except where explicitly a DOM helper).
 
-- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `titleDigits` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `highlightMatch` (function)
+- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `titleDigits` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `foldWithOffsets` (function), `excerptAround` (function), `highlightMatch` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2912,7 +2912,7 @@ job: The first-run wizard on Home — three decisions (language, location-or-off
 
 job: command palette ("search all things", Spotlight-style). One overlay to reach everything: navigation destinations, surahs by name/number, Quran ayahs, adhkar/duas, reciters, hadith books, and a few
 
-- exports: `excerptAround` (function), `parseReference` (function), `setJournalHandoff` (function), `takeJournalHandoff` (function), `_resetJournalHandoffForTests` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
+- exports: `parseReference` (function), `setJournalHandoff` (function), `takeJournalHandoff` (function), `_resetJournalHandoffForTests` (function), `buildPaletteGroups` (function), `paletteGroupsHTML` (function), `paletteCountPhrase` (function), `paletteStatusText` (function), `paletteRowCount` (function), `paletteShellHTML` (function), `searchLibrary` (re-export), `searchSurahs` (re-export), `searchQuran` (re-export), `searchReciters` (re-export)
 - emits: — (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `content.reviewPending`, `nav.search`, `palette.action`, `palette.ayah`, `palette.book`, `palette.hint`, `palette.journal`, `palette.library`, `palette.listJoin`, `palette.listLast`, `palette.navigate`, `palette.noResults`, `palette.reciter`, `palette.reference`, `palette.referenceGo`, `palette.scopeAzkar`, `palette.scopeHadith`, `palette.scopeNotes`, `palette.scopeQuran`, `palette.scopeTafsir` (+8 more)
@@ -4300,7 +4300,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `escapeHTML`: `js/core/utils.js`
 - `essentialsAutoBlocker`: `js/app/offlineJobs.js`
 - `ewmaUpdate`: `js/services/surahPlayback.js`
-- `excerptAround`: `js/views/palette.js`
+- `excerptAround`: `js/core/utils.js`
 - `exitFocus`: `js/app/focusRuntime.js`
 - `expandQueryWithRoots`: `js/domain/rootAwareSearch.js`
 - `expandWindow`: `js/domain/readerWindow.js`
@@ -4352,6 +4352,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `focusSwipeTurn`: `js/domain/gestures.js`
 - `foldRoot`: `js/domain/roots.js`
 - `foldTranslit`: `js/domain/rootAwareSearch.js`
+- `foldWithOffsets`: `js/core/utils.js`
 - `follow`: `js/services/surahPlayback.js`
 - `formHandlers`: `js/app/forms.js`
 - `formatAmount`: `js/domain/zakat.js`
@@ -6392,7 +6393,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `example`: `js/domain/tajweedLessons.js`
 - `except`: `js/core/utils.js`
 - `exceptions`: `js/domain/tajweed.js`
-- `excerptaround`: `js/views/palette.js`
+- `excerptaround`: `js/core/utils.js`
 - `existing`: `js/app/listenAll.js`, `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/domain/ramadanPlanner.js`, `js/domain/reminderPresets.js`, `js/services/moodSelection.js`, `js/views/mood.js`, `js/views/quiz.js`
 - `exists`: `js/domain/mushafFit.js`, `js/domain/sessionFlags.js`, `js/domain/worship.js`
 - `exitfocus`: `js/app/focusRuntime.js`
@@ -6515,6 +6516,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `folders`: `js/core/state/slices/quran.js`, `js/views/mushafBookmarks.js`
 - `foldroot`: `js/domain/roots.js`
 - `foldtranslit`: `js/domain/rootAwareSearch.js`
+- `foldwithoffsets`: `js/core/utils.js`
 - `follow`: `js/domain/ramadanPlanner.js`, `js/services/gapTelemetry.js`, `js/services/surahPlayback.js`
 - `follows`: `js/core/i18n/plural.js`
 - `font`: `js/app/inputs.js`, `js/core/config/views.js`, `js/core/theme.js`
@@ -8886,6 +8888,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/hadithStudy.test.js` — (v5.10.1) narrator extraction + grade guide: high-confidence EN/AR patterns, enriched-field precedence, chain-style honesty (null over wrong), and card/guide rendering. (pins: `../js/domain/hadithStudy.js`, `../js/views/hadithCard.js`)
 - `tests/hifz.test.js` — (no header comment) (pins: `../js/domain/hifz.js`)
 - `tests/hifzAyah.test.js` — item 21 (ayah-level hifz SRS) gates: 1. four grades share one step math (again resets+lapses, hard holds, good climbs one, easy climbs two capped); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/hifz.js`, `../js/views/ayahStudy.js`, `../js/views/quran.js`)
+- `tests/highlight-fold.test.js` — - (v5.17.329, C105) The search matched through a folded string and the highlight marked a literal one, so a row the index found could render with nothing marked in it: «بقره» (pins: `../js/core/utils.js`)
 - `tests/home-backup-invite.test.js` — (C30) the Home backup invitation. Decision reuses describeBackupSummary(state).nudge (one definition of stale + returning), plus real content to lose; dismissal is the existing (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/views/backupSummary.js`, `../js/views/home.js`)
 - `tests/home-design-c4.test.js` — C4 home design pass (HANDOFF §5d, B2.4). The review correction stands: home is 9 sections / 80 category tiles, not 560 items — so this pass ranks sections and tiles instead of (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/onboardingPanel.js`)
 - `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
