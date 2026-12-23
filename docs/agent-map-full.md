@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 288 — data files: 30 — tests: 401
+- js modules: 288 — data files: 30 — tests: 402
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8951,6 +8951,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/notifications-dedup.test.js` — F-007: the persisted day-dedup is shared across tabs. A sibling tab's write must invalidate our cache (storage event) and never be clobbered by ours (merge-on-write). (pins: `../js/services/notifications.js`)
 - `tests/notifications.test.js` — reminder catch-up window (pure helper) (pins: `../js/services/notifications.js`)
 - `tests/nudge.test.js` — v3.25.0, the gentle "it's been a while" line. Three layers, mirroring the feature's shape: 1. pure decision logic (js/nudge.js) against hostile shapes; (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/nudge.js`, `../js/views/home.js`)
+- `tests/numeral-rule.test.js` — the app uses two numeral systems on purpose. A reference is Latin and LTR (2:255, #4757): an identifier a reader could carry to another book or another site. A count or a position localizes through (pins: —)
 - `tests/offline-data-cache-claim.test.js` — 5.17.288. The clear and the batch both check a flag and then act after an await, so either could start inside the other's window: the clear waits on (pins: `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-data-cache-rule.test.js` — v5.17.285. The probe, the enumeration and the clear each decided what a data cache was, and the clear was the strict one: any cache the probe measured under another (pins: `../js/app/dataCache.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-deslopify.test.js` — (no header comment) (pins: —)

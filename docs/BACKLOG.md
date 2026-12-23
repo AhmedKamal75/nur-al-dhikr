@@ -382,14 +382,28 @@ name). The deciding case is Cairo picked while standing in London: the line must
 not a machine key. If the two paths cannot share one honest form, that is a product decision, not a
 row's.
 
-**v5.17.319 — the accessibility gate cannot install its own dependencies.** On attempt 4 the leg died
-at `npx playwright install-deps chromium`: `packages.microsoft.com` answered 403 for the runner's
-Ubuntu release and apt refused the repository as unsigned, so no test in that leg ran. Attempt 5 got
-through, which is exactly why the row is worth having before it is not transient: a gate that fails for
-a reason unrelated to the release teaches everyone to ignore a red. If it recurs, the fix is to stop
-depending on that apt repository at gate time — a browser image with the dependencies already in it, or
-a pinned source — rather than to add the leg to a list of known-flaky jobs. There is no such list and
-there should not be.
+**The gate installs its browser dependencies from third-party apt at run time, and inherits whatever
+that mirror is doing — raised, ahead of the backlog items.** Two occurrences in three days, different
+mirrors, one cause.
+
+v5.17.319: the accessibility leg died at `npx playwright install-deps chromium` on attempt 4.
+`packages.microsoft.com` answered 403 for the runner's Ubuntu release and apt refused the repository as
+unsigned, so no test in that leg ran; attempt 5 got through.
+
+v5.17.325 (2026-12-22): the cross-engine leg died at the same step, `Install system dependencies for the
+three engines`, `##[error]The action ... has timed out after 25 minutes`. The log shows apt still
+fetching from `azure.archive.ubuntu.com`: package 111 at 19:39:26, a 7m22s gap to package 112 at
+19:46:48, slow downloads to package 123 at 19:50:23, timeout at 19:54:04. No browser started, no spec
+ran, and the release waited a cycle for it.
+
+The cause is not the mirror. The gate installs roughly 436 MB of browser dependencies at run time, so
+every release inherits that evening's network. A gate that fails for a reason unrelated to the release
+teaches everyone to ignore a red, and there is no list of known-flaky jobs to put it on — nor should
+there be.
+
+The fix: stop installing at gate time. A pinned container image with the browser dependencies already
+in it, so the leg's first step is a test rather than a download. The evidence-matrix leg installs the
+same way and will fail the same way on the next bad evening, so the image covers both.
 
 ## 5. The standing ledger
 
