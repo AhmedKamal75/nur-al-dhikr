@@ -19,17 +19,21 @@ import {
   excerptAround,
   foldWithOffsets,
   normalizeSearch,
+  stripQuranAnnotations,
 } from '../js/core/utils.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 test('a vocalized row plus an unvocalized query still produces a mark', () => {
-  const row = 'الرَّحْمَٰنِ الرَّحِيمِ';
+  // «الرحمن» against «الرَّحْمَٰنِ» is the root-expansion tier, not the literal
+  // one (U+0670 supplies a written alef, so the letters differ); the same row
+  // without the superscript alef is a literal match and must mark.
+  const row = 'الرَّحْمَنِ الرَّحِيمِ';
   const query = normalizeSearch('الرحمن');
   const html = highlightMatch(row, [query]);
   assert.ok(html.includes('<mark>'), `no mark in: ${html}`);
   assert.ok(
-    html.startsWith('<mark>الرَّحْمَٰن'),
+    html.startsWith('<mark>الرَّحْمَن'),
     `the mark does not cover the raw span: ${html.slice(0, 60)}`
   );
 });
@@ -55,10 +59,23 @@ test('foldWithOffsets maps every folded character back to a raw index', () => {
   const source = 'الرَّحْمَٰن';
   const { folded, offsets } = foldWithOffsets(source);
   assert.equal(offsets.length, folded.length);
-  assert.equal(folded, normalizeSearch(source));
+  assert.equal(folded, normalizeSearch(stripQuranAnnotations(source)));
   for (const i of offsets) {
     assert.ok(i >= 0 && i < source.length, `offset ${i} outside the raw text`);
   }
+});
+
+test('the mark folds exactly what the Quran search folds', () => {
+  // The rule the search runs on a Quranic row: stripQuranAnnotations() then
+  // normalizeSearch(). A mark that folds less than that cannot land on the row
+  // the search found - the Uthmani sukun (U+06E1) and the annotation ranges sit
+  // outside the plain diacritic block.
+  const row = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+  assert.equal(foldWithOffsets(row).folded, normalizeSearch(stripQuranAnnotations(row)));
+  assert.ok(highlightMatch(row, ['الرحيم']).includes('<mark>'), 'no mark on a Uthmani row');
+  // U+0670 supplements a written alef in this source; the search substitutes
+  // it, so the mark must too.
+  assert.equal(highlightMatch('عَٰلَمِينَ', ['عالمين']), '<mark>عَٰلَمِين</mark>َ');
 });
 
 test('excerptAround keeps the match visible instead of cutting at the head', () => {

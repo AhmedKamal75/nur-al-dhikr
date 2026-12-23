@@ -410,8 +410,9 @@ export function vibrate(pattern = 10) {
  * excerpts, and `highlightMatch` kept matching the raw text literally, so a
  * search that found a row by folding could not mark what it found.
  */
-const FOLD_DELETE = /[\u064B-\u0652\u0670\u0640]/;
+const FOLD_DELETE = /[\u064B-\u0652\u0640\u0610-\u061A\u0653-\u0655\u0674\u06D6-\u06ED\u06DD]/;
 const FOLD_MAP = {
+  '\u0670': '\u0627',
   '\u0622': '\u0627',
   '\u0623': '\u0627',
   '\u0625': '\u0627',
