@@ -1160,7 +1160,7 @@ export function homeInvitesHTML(state, today = new Date()) {
   return `<div class="home-invites">${cards.join('')}</div>`;
 }
 
-export function adhkarBrowserHTML(state, nowWindow = null) {
+export function adhkarBrowserHTML(state, nowWindow = null, { heading = true } = {}) {
   const lang = state.settings.language;
   const docs = browserDocuments(state, nowWindow);
   if (!docs.length) return '';
@@ -1180,8 +1180,16 @@ export function adhkarBrowserHTML(state, nowWindow = null) {
   return `
   <section class="home-browser" aria-label="${escapeHTML(t('home.browserTitle', lang))}">
     <div class="view-header">
-      <h2 class="view__title">${escapeHTML(t('home.browserTitle', lang))}</h2>
-      <p class="view__subtitle">${escapeHTML(t('home.browserSub', lang))}</p>
+      ${
+        // (v5.17.327, C102) The browser carries its own heading, which is right on
+        // Home and wrong in the library, where the page already has an H1 and the
+        // same subtitle - the reader saw the sentence twice. A component that
+        // carries its own header can only be embedded in a page that does not.
+        heading
+          ? `<h2 class="view__title">${escapeHTML(t('home.browserTitle', lang))}</h2>
+      <p class="view__subtitle">${escapeHTML(t('home.browserSub', lang))}</p>`
+          : ''
+      }
       <p class="home-browser__window">${escapeHTML(adhkarWindowLabel(nowWindow, lang))}</p>
     </div>
     ${sections}
