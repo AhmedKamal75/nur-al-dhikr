@@ -1,3 +1,19 @@
+# v5.17.328 - Updates now actually arrive
+
+- A reader who already had the app was not getting new code, and had not been since 5.17.291, per the marker in the code. Three faults, all in the worker, all invisible on a clean browser.
+
+- `activate` counted the new shell's entries by comparing `new URL(req.url).pathname` - `/nur-al-dhikr/js/app.js` on a project deployment - against `APP_SHELL`'s `js/app.js`. Neither lookup stripped the scope, so the count was 0 of 324 on every activation, the "new shell incomplete, keep the old caches" branch was always taken, and no stale shell cache was ever deleted. Measured on the served app: 324 APP_SHELL entries, 328 cached entries, 0 matched. `shellRelativePath` compares the path the cache actually stores, and the warning now names the scope, because a check that can never pass has to say so rather than reporting "incomplete" into a console nobody reads.
+
+- `cacheFirst` used `caches.match`, which searches every cache in creation order, so the worker served the oldest copy of a file it found. That is how a 5.17.327 worker handed the running page 5.17.326's `js/core/config.js` while its own shell cache held 327's bytes. `shellMatch` opens `SHELL_CACHE` and nothing else, and the navigation and offline fallbacks go through it too. A worker serves only from the cache it created.
+
+- With the count fixed, activate reaches its own deletion of every cache that is not the current shell or data cache. That deletion was already written; it had never once run on this deployment.
+
+- `tests/sw-returning-reader.test.js` runs the real activate and fetch handlers in a vm at the subpath scope the deployment uses: a stale shell is deleted once the new one is complete, the guard still keeps old caches when the new shell is short, and cacheFirst answers from the current shell cache when an older cache holds a different copy of the same URL. Two of the three fail on the previous `sw.js`.
+
+- `tests/e2e/returning-reader-update.spec.js` seeds a previous version's shell, lets the worker install and claim, reloads, and asserts the running document is this version and the stale cache is gone. It runs against a second e2e server (`scripts/e2e-subpath-server.py`) that serves the repo under `/nur-al-dhikr/`, because at the site root the defect cannot reproduce and the test would be green for the wrong reason. It fails on the previous `sw.js` and passes on this one.
+
+- Every served read taken this week was a clean-browser read: it answered "what does a new reader get" and said nothing about a reader who already has the app. That is the gap this release closes, and the read that verifies it is a returning-reader read.
+
 # v5.17.327 - One heading on the library page, and Arabic titles in the release list
 
 - The library page said its subtitle twice: once as its own, and once inside the adhkar browser it renders, which built its own heading and subtitle. `adhkarBrowserHTML(state, nowWindow, { heading })` defaults to true so Home is unchanged; the library passes false, keeps its own H1 and subtitle, and the component keeps its window line - the one thing it knows that the page does not, which is the reason it is a component rather than markup inlined into the page.

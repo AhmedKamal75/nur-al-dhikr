@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 288 — data files: 30 — tests: 403
+- js modules: 288 — data files: 30 — tests: 404
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9096,6 +9096,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/sw-clear-channel.test.js` — 5.17.290. The page's clear and the service worker both write the data caches. The page now tells the worker before it deletes and waits for the acknowledgement, so (pins: `../js/app/offlineJobs.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/sw-migration.test.js` — (v5.17.2) audit F-04/F-05 follow-up. Static contract on the service-worker migration path (browser execution stays in CI): migration MUST be entry-bounded and MUST drop a fully (pins: —)
 - `tests/sw-release-stamped.test.js` — - (v5.17.327, C100a) migrateDataCache copies every old data entry forward, which is right for content and wrong for the release list: the copy carried from the previous (pins: —)
+- `tests/sw-returning-reader.test.js` — - (v5.17.328, C105) A reader who already has the app was not getting new code. Two faults, both in the worker, both invisible on a clean browser: (pins: —)
 - `tests/sw-worker-guards.test.js` — 5.17.291. Five faults in the worker, all of them a write reaching the data caches when it should not, or a guard that could not see the marker: (pins: —)
 - `tests/symbols.test.js` — (no header comment) (pins: —)
 - `tests/tafsir-study-context.test.js` — (no header comment) (pins: `../js/views/tafsirPanel.js`)
