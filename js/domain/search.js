@@ -5,7 +5,7 @@
  * for several thousand items, since everything is precomputed.
  */
 
-import { normalizeSearch, pickLocale } from '../core/utils.js';
+import { normalizeSearch, normalizeLibrarySearch, pickLocale } from '../core/utils.js';
 import { foldTranslit } from './rootAwareSearch.js';
 
 let index = []; // [{ itemId, haystack, weightHints }]
@@ -47,8 +47,8 @@ export function buildIndex(itemIndex) {
 
     const rec = {
       itemId,
-      haystack: normalizeSearch(fields),
-      titleHaystack: normalizeSearch(
+      haystack: normalizeLibrarySearch(fields),
+      titleHaystack: normalizeLibrarySearch(
         pickLocale(item.title, 'en') +
           ' ' +
           pickLocale(item.title, 'ar') +
@@ -89,7 +89,7 @@ export function search(query, { limit = 50, extraTerms = null, savedIds = null }
   const savedOnly = savedIds instanceof Set;
   if (savedOnly && savedIds.size === 0) return [];
   const safeLimit = Number.isFinite(resultLimit) ? Math.max(0, resultLimit) : Infinity;
-  const q = normalizeSearch(query);
+  const q = normalizeLibrarySearch(query);
   if (!q) return [];
   const terms = q.split(' ').filter(Boolean);
   if (!terms.length) return [];
@@ -157,13 +157,13 @@ export function search(query, { limit = 50, extraTerms = null, savedIds = null }
  */
 export function searchSurahs(surahs, query) {
   const list = Array.isArray(surahs) ? surahs : [];
-  const q = normalizeSearch(query);
+  const q = normalizeLibrarySearch(query);
   if (!q) return list;
   const terms = q.split(' ').filter(Boolean);
   if (!terms.length) return list;
   const scored = [];
   for (const s of list) {
-    const hay = normalizeSearch(
+    const hay = normalizeLibrarySearch(
       `${s.number} ${s.nameEn || ''} ${s.nameTransliteration || ''} ${s.nameAr || ''}`
     );
     let score = 0;
@@ -187,13 +187,13 @@ export function searchSurahs(surahs, query) {
  * Used by small list views that sit outside the global index path.
  */
 export function filterEntries(entries, query) {
-  const q = normalizeSearch(query);
+  const q = normalizeLibrarySearch(query);
   if (!q) return Array.isArray(entries) ? entries : [];
   const terms = q.split(' ').filter(Boolean);
   if (!terms.length) return Array.isArray(entries) ? entries : [];
   return (Array.isArray(entries) ? entries : []).filter((entry) => {
     const item = entry?.item || {};
-    const hay = normalizeSearch(
+    const hay = normalizeLibrarySearch(
       [
         item.title?.en,
         item.title?.ar,

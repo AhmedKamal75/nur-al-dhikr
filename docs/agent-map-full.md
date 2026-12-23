@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 289 — data files: 30 — tests: 406
+- js modules: 289 — data files: 30 — tests: 407
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -806,7 +806,7 @@ job: Applies the current settings (palette, shape, theme mode, font scale, langu
 
 job: Small, pure, dependency-free helper functions. Never imports state, storage, or the DOM directly (except where explicitly a DOM helper).
 
-- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `titleDigits` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `foldWithOffsets` (function), `excerptAround` (function), `highlightMatch` (function)
+- exports: `uid` (function), `clone` (function), `debounce` (function), `throttle` (function), `normalizeArabic` (function), `normalizeSearch` (function), `stripLibraryAnnotations` (function), `normalizeLibrarySearch` (function), `stripQuranAnnotations` (function), `pickLocale` (function), `pickStrict` (function), `titleDigits` (function), `categoryDisplayName` (function), `toEasternArabicNumerals` (function), `dateKey` (function), `addDays` (function), `clamp` (function), `MAX_COMPLETED_CYCLES` (const), `MAX_TOTAL_RECITATIONS` (const), `toArabicDigits` (function), `formatBytes` (function), `scrollBehavior` (function), `escapeHTML` (function), `isSafeKey` (function), `cleanObject` (function), `h` (function), `ok` (function), `fail` (function), `safe` (function), `storageAvailable` (function), `vibrate` (function), `foldWithOffsets` (function), `excerptAround` (function), `highlightMatch` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4720,6 +4720,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `normalizeHifzTest`: `js/domain/hifz.js`
 - `normalizeInstallOutcome`: `js/domain/install.js`
 - `normalizeItem`: `js/core/schema.js`
+- `normalizeLibrarySearch`: `js/core/utils.js`
 - `normalizeLoop`: `js/services/surahPlayback.js`
 - `normalizeNarrator`: `js/services/hadith.js`
 - `normalizeQueue`: `js/services/surahPlayback.js`
@@ -5276,6 +5277,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `streakCoaching`: `js/domain/statistics.js`
 - `stripCategoryItemKeys`: `js/domain/contentLens.js`
 - `stripCategoryKeys`: `js/domain/contentLens.js`
+- `stripLibraryAnnotations`: `js/core/utils.js`
 - `stripLibraryKeys`: `js/domain/contentLens.js`
 - `stripPosition`: `js/domain/prayerTimeline.js`
 - `stripQuranAnnotations`: `js/core/utils.js`
@@ -7296,6 +7298,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `normalizehifztest`: `js/domain/hifz.js`
 - `normalizeinstalloutcome`: `js/domain/install.js`
 - `normalizeitem`: `js/core/schema.js`
+- `normalizelibrarysearch`: `js/core/utils.js`
 - `normalizeloop`: `js/services/surahPlayback.js`
 - `normalizenarrator`: `js/services/hadith.js`
 - `normalizequeue`: `js/domain/audioQueue.js`, `js/services/surahPlayback.js`
@@ -8361,6 +8364,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `strip`: `js/app/staleTab.js`, `js/domain/prayerTimeline.js`, `js/ui/staleBanner.js`, `js/views/prayer.js`
 - `stripcategoryitemkeys`: `js/domain/contentLens.js`
 - `stripcategorykeys`: `js/domain/contentLens.js`
+- `striplibraryannotations`: `js/core/utils.js`
 - `striplibrarykeys`: `js/domain/contentLens.js`
 - `stripposition`: `js/domain/prayerTimeline.js`
 - `stripquranannotations`: `js/core/utils.js`, `js/domain/quranSearch.js`
@@ -8938,6 +8942,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/lexical-provenance.test.js` — (v5.17.2) audit F-02/F-03 follow-up. Pins the provenance contract without fabricating scholarship: - the citation schema exists and requires sourceId/work/author/edition; (pins: —)
 - `tests/lexicon-field-aware.test.js` — (LEX-01..LEX-05) field-aware lexicon contract. Pins: applicability states (never fabricated), provenance plumbing from dict/root tiers into materialized records, and bilingual renderer labels. (pins: `../js/domain/lexicalProvenance.js`, `../js/domain/wordStudy.js`, `../js/views/tafsirPanel.js`)
 - `tests/library-jump.test.js` — (v5.2.88, P2) library section jump chips: one chip per rendered section, targets matching section ids, EN+AR labels, sticky-row CSS with topbar-offset landings. (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/views/library.js`)
+- `tests/library-search-fold.test.js` — - (C106) The library index was built with the plain normalizer over Uthmani-marked text, so marks outside the diacritic block survived into the index and the (pins: `../js/core/utils.js`)
 - `tests/listen-all.test.js` — (v5.17.179, C18) "Listen to all" on the adhkar category view, first slice. What is pinned here: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
 - `tests/listening-resume.test.js` — C37 (v5.17.220): "Continue listening" — listening picks up where you stopped. Drives the REAL engine (fake audio driver), the REAL boot wiring (app/surahPlaybackMirror.js + app/listeningStamp.js), th… (pins: `../js/app/audioMirrors.js`, `../js/app/listeningStamp.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/lastPosition.js`, `../js/domain/surahName.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`, `../js/views/audioManager.js`, `../js/views/home.js`)
 - `tests/listening-seek.test.js` — C42 (v5.17.252): resuming lands on the saved second inside the saved ayah. Drives the REAL recitation driver over a fake <audio> element, so the seek (pins: `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
