@@ -3005,7 +3005,7 @@ job: Global search: the Adhkar/Duas/Names library index (search.js) plus, since 
 - exports: `renderSearch` (function)
 - emits: `clear-search-history`, `navigate`, `run-search`, `search-page`, `set-setting`
 - handles: —
-- i18n: `mushaf.openInMushaf`, `mushaf.pageLabel`, `nav.search`, `search.breakdown`, `search.clearHistory`, `search.emptyHint`, `search.emptyNamed`, `search.emptySaved`, `search.emptySavedHint`, `search.loadingCorpus`, `search.mushafPage`, `search.next`, `search.noResults`, `search.noResultsHint`, `search.pageOf`, `search.placeholder`, `search.previous`, `search.quranResults`, `search.recent`, `search.relatedRoot` (+12 more)
+- i18n: `mushaf.openInMushaf`, `mushaf.pageLabel`, `nav.search`, `search.breakdown`, `search.clearHistory`, `search.emptyHint`, `search.emptyNamed`, `search.emptySaved`, `search.emptySavedHint`, `search.loadingCorpus`, `search.mushafPage`, `search.next`, `search.noResults`, `search.noResultsHint`, `search.pageOf`, `search.placeholder`, `search.previous`, `search.quranResults`, `search.recent`, `search.relatedRoot` (+13 more)
 - routes: `VIEWS.HADITH`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
 ### `js/views/settings.js`

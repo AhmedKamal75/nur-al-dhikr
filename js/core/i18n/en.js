@@ -747,6 +747,8 @@ export const en = {
   'search.quranResults': "From the Qur'an",
   'search.mushafPage': 'Mushaf · p. {page}',
   'search.relatedRoot': 'Related root: {root}',
+  'search.rootBoundary':
+    'The ayahs below contain a related word rather than the one you searched for.',
   'search.loadingCorpus':
     'Loading the Qur\u2019an text for full-text search \u2014 once loaded, this works offline forever.',
   // v5.2.74 tafsir result group in the Search view (UP-08).

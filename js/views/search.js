@@ -111,6 +111,23 @@ function quranSection(state, query, lang, all) {
   const { items: hits, page, pageCount, total } = paginate(all, state.activeParams, 'quran');
   const terms = String(query).split(/\s+/);
   const emptyNamed = t('search.emptyNamed', lang, { scope: t('search.scopeQuran', lang) });
+  // (C106) The boundary between what the reader typed and what the root family
+  // reached. The search already appends viaRoot hits after every exact one, so
+  // the ordering exists; what was missing is the sentence that tells the reader
+  // why the rows change shape halfway down. No line when every hit is literal,
+  // because then there is no boundary to explain, and the line never names the
+  // root - the row label already does, and two places naming it is how a screen
+  // starts repeating itself.
+  const literalHits = hits.filter((h) => !h.viaRoot);
+  const expandedHits = hits.filter((h) => h.viaRoot);
+  const boundary =
+    literalHits.length && expandedHits.length
+      ? `<p class="quran-hit-list__boundary">${escapeHTML(t('search.rootBoundary', lang))}</p>`
+      : '';
+  const hitRows =
+    literalHits.map((h) => quranResultRow(state, h, lang, terms)).join('') +
+    boundary +
+    expandedHits.map((h) => quranResultRow(state, h, lang, terms)).join('');
   return `
   <section class="panel quran-search-panel">
     <div class="panel__header">
@@ -119,7 +136,7 @@ function quranSection(state, query, lang, all) {
     </div>
     ${
       hits.length
-        ? `<div class="quran-hit-list">${hits.map((h) => quranResultRow(state, h, lang, terms)).join('')}</div>${pageHTML(lang, 'quran', page, pageCount, hits.length, total)}`
+        ? `<div class="quran-hit-list">${hitRows}</div>${pageHTML(lang, 'quran', page, pageCount, hits.length, total)}`
         : emptyStateHTML({
             iconName: 'search',
             title: emptyNamed,
