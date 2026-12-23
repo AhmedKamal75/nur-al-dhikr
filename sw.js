@@ -112,6 +112,7 @@ const APP_SHELL = [
   'js/core/config/quran.js',
   'js/core/config/sanitize.js',
   'js/core/config/views.js',
+  'js/core/config/routeCss.js',
   'js/core/fetch.js',
   'js/core/i18n.js',
   'js/core/i18n/ar.js',
