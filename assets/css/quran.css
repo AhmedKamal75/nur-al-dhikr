@@ -199,28 +199,6 @@
   font-weight: 600;
   color: var(--color-text-secondary);
 }
-.reader-notice {
-  /* (v5.17.323, C119) It must reach the reader wherever the failure leaves them.
-     The give-up fires while the watch is still trying to reach the verse, so the
-     page is usually near the verse and the top of the document is off screen
-     above them. Sticky keeps the sentence in view without moving the page, and
-     `top` is the app's own header height so it never covers the search or the
-     theme control - the same pattern as .library-jump. */
-  position: sticky;
-  top: var(--topbar-height);
-  z-index: var(--z-raised);
-  margin-block: var(--space-4) var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  text-align: center;
-}
-
 .quran-reader__toolbar {
   align-self: stretch;
 }

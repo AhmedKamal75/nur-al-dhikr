@@ -75,12 +75,20 @@ test('the wait for the skeleton is bounded by a time, not a frame count', () => 
   assert.equal(hadithRevealMayContinue(armedAt), false, 'a completed reveal waits for nothing');
 });
 
-test('the renderer wires the reveal after render and focuses with preventScroll', () => {
+test('the renderer wires the reveal after render, through the shared watch', () => {
+  // (v5.17.325, C120) The hadith reveal is the shared watch now: it asks for the
+  // card, the alignment rule and focus, and app/keepInView.js does the scrolling.
   const src = readFileSync(new URL('../js/app/renderer.js', import.meta.url), 'utf8');
-  assert.match(src, /querySelector\('\[data-hadith-target\]'\)/);
-  assert.match(src, /block: 'center'/);
+  const watch = readFileSync(new URL('../js/app/keepInView.js', import.meta.url), 'utf8');
+  assert.match(src, /selector: '\[data-hadith-target\]'/);
+  assert.match(src, /block: \(el\) => hadithRevealBlock\(/, 'a tall card still aligns nearest');
   assert.match(src, /trackHadithReveal\(hId && hN != null/);
-  assert.match(src, /el\.focus\?\.\(\{ preventScroll: true \}\)/);
+  assert.match(src, /focus: true/, 'focus on the card is asked for');
+  assert.match(
+    watch,
+    /target\.focus\?\.\(\{ preventScroll: true \}\)/,
+    'and the watch focuses without moving the page'
+  );
 });
 
 test('scroll alignment: a card taller than the viewport is not centred', () => {

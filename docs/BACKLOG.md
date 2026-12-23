@@ -9,7 +9,7 @@
 > is the short version, and `tests/backlog-consistency.test.js` fails if the
 > two disagree.
 >
-> Current version: **v5.17.324**. The v5.17.83 full-corpus gates were green; the
+> Current version: **v5.17.325**. The v5.17.83 full-corpus gates were green; the
 > v5.17.84 targeted source/contracts bundle is green, while the full check and
 > Chromium matrix for v5.17.84 still need to be run on the authoritative local machine. The v5.17.77 handoff archive
 > itself failed this tree's own gates (format and version markers), which is
@@ -393,7 +393,7 @@ there should not be.
 
 ## 5. The standing ledger
 
-Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 104 rows. Its
+Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 105 rows. Its
 header, its summary table and its rows are cross-checked by
 `tests/open-issues-ledger.test.js`, so the document cannot quietly disagree
 with itself.

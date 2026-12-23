@@ -87,6 +87,7 @@ export const en = {
   'quran.windowRange': 'Verses {from}\u2013{to} of {total}',
   'quran.loadingVerseNamed': 'Loading {name}, verse {n}',
   'quran.revealFailed': "We couldn't bring verse {s}:{a} into view. It's marked on the page.",
+  'hadith.revealFailed': "We couldn't bring {book} {n} into view. It's marked on the page.",
   'quran.loadingVerseRef': 'Loading verse {ref}',
   'quran.meccan': 'Meccan',
   'quran.medinan': 'Medinan',

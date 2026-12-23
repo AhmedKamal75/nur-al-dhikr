@@ -23,6 +23,7 @@ import {
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { pickLocale, escapeHTML, normalizeSearch, formatBytes } from '../core/utils.js';
+import { revealFailedNoticeHTML } from '../ui/readerNotice.js';
 import { VIEWS } from '../core/config.js';
 import { hadithCardHTML, sectionLabel } from './hadithCard.js';
 import { HADITH_PAGE_SIZE, filterHadiths, clampPage, pageCount } from '../services/hadith.js';
@@ -639,6 +640,7 @@ function renderBookReader(state, lang) {
 
   return `
   <section class="view view--hadith-book">
+    ${revealFailedNoticeHTML(lang, 'hadith')}
     ${header}
     ${bookDetails}
     ${deepMissed ? `<div class="panel"><p class="empty-hint" role="status">${t('hadith.unknownNumber', lang, { n: deepTarget })}</p></div>` : ''}

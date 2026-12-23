@@ -560,9 +560,21 @@ describe('UX polish batch (v5.2.75)', () => {
     const revealEnd = rendererSrc.indexOf('function scrollToSettingsSection', revealAt);
     assert.ok(revealEnd > revealAt, 'slice has an end bound');
     const hadithRevealSrc = rendererSrc.slice(revealAt, revealEnd);
+    // (v5.17.325, C120) The scroll and the focus both live in the shared watch
+    // now, so the invariant is split across the two halves that own it: the
+    // reveal asks for focus on arrival, and the watch focuses without a second
+    // scroll. Asserting both is stronger than the single literal it replaces.
     assert.ok(
-      hadithRevealSrc.includes('scrollIntoView') && hadithRevealSrc.includes('preventScroll: true'),
-      'hadith deep links move focus after scrolling'
+      hadithRevealSrc.includes('focus: true'),
+      'hadith deep links ask the shared watch to move focus on landing'
+    );
+    assert.ok(
+      readSrc('js/app/keepInView.js').includes('target.focus?.({ preventScroll: true })'),
+      'and the watch moves focus without moving the page'
+    );
+    assert.ok(
+      !hadithRevealSrc.includes('scrollIntoView'),
+      'the reveal itself no longer scrolls - that is the watch job'
     );
   });
 

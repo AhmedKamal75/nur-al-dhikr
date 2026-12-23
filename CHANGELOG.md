@@ -1,3 +1,13 @@
+# v5.17.325 - The hadith you opened stays on screen
+
+- The hadith deep link was the third reveal with its own loop: wait for the card, scroll, focus, stop. Same two gaps as the reader's reveal that v5.17.323 replaced - it stopped on arrival, so a page that grew afterwards stranded the card, and when it gave up nobody was told. It is the shared watch now (`js/app/keepInView.js`), with `stillWanted` asking the URL, `block` from `hadithRevealBlock` (a card taller than the viewport aligns `nearest`, so its own header is not pushed off the top) and an `onGiveUp`.
+
+- Focus is preserved rather than invented: the card already carries `tabindex="-1"` and the reveal already called `el.focus({ preventScroll: true })` on it, so `focus: true` keeps an existing behaviour and adds nothing.
+
+- `hadith.revealFailed` names the hadith the way the card does - "Nawawi 30", not "30" - through `js/domain/hadithRef.js`, with `{book}` and `{n}` as separate placeholders because English puts the collection name alone before the number and Arabic needs «حديث {book} {n}», a proper إضافة.
+
+- Finding, and the reason this release moved a stylesheet: the notice's rules lived in `assets/css/quran.css`, which is injected only on the mushaf, Qur'an and roots routes. On the hadith book the slot rendered `position: static` and sat 25052px above the reader - present, translated, and off screen, which is the failure the sticky rule exists to prevent, reintroduced by a stylesheet boundary. It is in `components.css` now. Row 108 carries the rest of that audit.
+
 # v5.17.324 - The notice goes when you find the verse
 
 - The give-up sentence added in 5.17.323 stayed until the reader navigated away, which meant it could be on screen saying the verse could not be brought into view while the verse was in view. It now clears the first time the verse is on screen.

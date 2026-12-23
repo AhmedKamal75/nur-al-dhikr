@@ -139,8 +139,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // keeps the verse on screen, a successful reveal leaves the give-up silent,
   // and the give-up is visible wherever the failure leaves the reader. (v5.17.324)
   // a fourth: the notice goes when the reader finds the verse and does not come
-  // back. None pins a viewport, so they belong to the state tier. 42 -> 46.
-  assert.equal(state, 46, `@state count moved to ${state}`);
+  // back. (v5.17.325) C120 added two more for the hadith reveal: its give-up is
+  // visible where the failure leaves the reader, and a successful reveal leaves
+  // it silent. None pins a viewport, so they belong to the state tier. 42 -> 48.
+  assert.equal(state, 48, `@state count moved to ${state}`);
   // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
   // viewport to ask whether an off-screen target stays off screen, so it joins
   // the geometry tier. 49 -> 50.
