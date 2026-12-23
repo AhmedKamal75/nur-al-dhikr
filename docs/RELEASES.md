@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.329 - Search marks the word you searched for
+
+Date: 2026-12-23
+
+- Arabic search matched the word and marked nothing. The word is marked now, on the page as it is written, even though the text carries vowel marks and you typed none. The translation line also starts at the match instead of at the beginning.
+
+Arabic title: البحث يُبرز الكلمة التي بحثت عنها
+
+Arabic: كان البحث بالعربية يجد الكلمة ولا يُبرز شيئًا. صار يُبرزها الآن على الصفحة كما هي مكتوبة، وإن كان النص يحمل حركات ولم تكتبها. وصار سطر الترجمة يبدأ من موضع الكلمة بدلًا من أول النص.
+
 ## v5.17.328 - Updates now actually arrive
 
 Date: 2026-12-23

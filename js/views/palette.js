@@ -8,12 +8,7 @@
  * data (no store reads here); the app layer (app/palette.js) wires the
  * overlay, shortcut, and live updates.
  */
-import {
-  escapeHTML,
-  normalizeSearch,
-  highlightMatch,
-  excerptAround,
-} from '../core/utils.js';
+import { escapeHTML, normalizeSearch, highlightMatch, excerptAround } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
 import { VIEWS } from '../core/config.js';
 import { icon } from '../core/icons.js';
