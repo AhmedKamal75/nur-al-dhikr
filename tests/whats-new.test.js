@@ -154,14 +154,24 @@ describe('parsing', () => {
       ],
     });
     assert.deepEqual(out, [
-      { version: '1.2.3', title: 'T', date: '2026-01-02', en: 'E', ar: 'ع' },
-      { version: '1.2.2', title: '', date: null, en: '', ar: null },
+      { version: '1.2.3', title: 'T', titleAr: null, date: '2026-01-02', en: 'E', ar: 'ع' },
+      { version: '1.2.2', title: '', titleAr: null, date: null, en: '', ar: null },
     ]);
     assert.deepEqual(cleanWhatsNew(null), []);
   });
   test('entryForLang: Arabic line when present, flagged English otherwise', () => {
-    const e = { version: '1.0.0', title: 'T', date: null, en: 'English', ar: 'عربي' };
-    assert.deepEqual(entryForLang(e, 'ar'), { text: 'عربي', english: false, title: '' });
+    // (v5.17.327, C100) This used to assert `title: ''` for Arabic - the defect
+    // itself, pinned as the contract: the list showed a date and no name. The
+    // contract now is the Arabic title when there is one and the English title
+    // when there is not, because a Latin name in an Arabic list reads as a name
+    // and a blank heading reads as an unfinished app.
+    const e = { version: '1.0.0', title: 'T', titleAr: 'ع', date: null, en: 'English', ar: 'عربي' };
+    assert.deepEqual(entryForLang(e, 'ar'), { text: 'عربي', english: false, title: 'ع' });
+    assert.deepEqual(entryForLang({ ...e, titleAr: null }, 'ar'), {
+      text: 'عربي',
+      english: false,
+      title: 'T',
+    });
     assert.deepEqual(entryForLang({ ...e, ar: null }, 'ar'), {
       text: 'English',
       english: true,
@@ -462,7 +472,7 @@ describe('(B168) the audit sees every bullet and every Arabic line', () => {
     const problems = auditWhatsNew(md, row('First bullet.', 'السطر الثاني'));
     assert.equal(problems.length, 2, problems.join(' | '));
     assert.match(problems.join(' | '), /carries 2 Arabic lines/);
-    assert.match(problems.join(' | '), /no Arabic title field/);
+    assert.match(problems.join(' | '), /single Arabic: line/);
   });
 
   test('the parse keeps the whole block while the entry keeps its shape', () => {
@@ -470,4 +480,41 @@ describe('(B168) the audit sees every bullet and every Arabic line', () => {
     assert.equal(entry.en, 'First bullet.', 'the in-app English is still the start of the note');
     assert.equal(entry.ar, 'ملخص عربي');
   });
+});
+
+test('C100: an Arabic title is parsed, used, and falls back to the English one', async () => {
+  const { buildWhatsNew, entryForLang, auditArabicTitles } =
+    await import('../js/domain/whatsNew.js');
+  const md = [
+    '## v9.9.1 - A title',
+    '',
+    'Date: 2026-12-23',
+    '',
+    '- A body.',
+    '',
+    'Arabic title: عنوان عربي',
+    '',
+    'Arabic: نص عربي',
+    '',
+    '## v9.9.0 - Older title',
+    '',
+    'Date: 2026-12-22',
+    '',
+    '- An older body.',
+    '',
+    'Arabic: نص أقدم',
+    '',
+  ].join('\n');
+  const doc = buildWhatsNew(md);
+  assert.equal(doc.releases[0].titleAr, 'عنوان عربي');
+  assert.equal(entryForLang(doc.releases[0], 'ar').title, 'عنوان عربي');
+  // No Arabic title: the English one, never a blank heading. A Latin name in an
+  // Arabic list reads as a name; a blank one reads as an unfinished app.
+  assert.equal(doc.releases[1].titleAr, null);
+  assert.equal(entryForLang(doc.releases[1], 'ar').title, 'Older title');
+  // The English list is untouched.
+  assert.equal(entryForLang(doc.releases[0], 'en').title, 'A title');
+  // A half-written line is the state that produced the defect: refuse it.
+  assert.equal(auditArabicTitles(md).length, 0);
+  assert.equal(auditArabicTitles('Arabic title:   \n').length, 1);
 });

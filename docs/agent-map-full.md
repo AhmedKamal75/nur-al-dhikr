@@ -2020,7 +2020,7 @@ job: Translation-compare view: pure helpers for showing a SECOND translation edi
 
 job: (v5.17.224, C40) the reader-facing release notes, parsed from docs/RELEASES.md. Pure: text in, entries out. The generator (scripts/whats-new.mjs) writes data/whats-new.json from this, so the
 
-- exports: `WHATS_NEW_COUNT` (const), `firstSentences` (function), `parseReleases` (function), `auditWhatsNew` (function), `buildWhatsNew` (function), `cleanWhatsNew` (function), `entryForLang` (function)
+- exports: `WHATS_NEW_COUNT` (const), `firstSentences` (function), `parseReleases` (function), `auditArabicTitles` (function), `auditWhatsNew` (function), `buildWhatsNew` (function), `cleanWhatsNew` (function), `entryForLang` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3895,6 +3895,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `askWorkerVersion`: `js/app/updatePrompt.js`
 - `audioCacheUsage`: `js/services/audioStore.js`
 - `audioKey`: `js/services/audioStore.js`
+- `auditArabicTitles`: `js/domain/whatsNew.js`
 - `auditWhatsNew`: `js/domain/whatsNew.js`
 - `auditioningId`: `js/services/reciterAudition.js`
 - `autoBackupDue`: `js/services/backup.js`
@@ -5584,6 +5585,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audiokey`: `js/services/audioStore.js`
 - `audiostore`: `js/domain/audioBatch.js`
 - `audit`: `js/app/autoFit.js`, `js/domain/localeContent.js`
+- `auditarabictitles`: `js/domain/whatsNew.js`
 - `audition`: `js/app/audioEngine.js`, `js/services/reciterAudition.js`
 - `auditioningid`: `js/services/reciterAudition.js`
 - `auditwhatsnew`: `js/domain/whatsNew.js`
