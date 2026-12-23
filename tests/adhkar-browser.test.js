@@ -226,3 +226,32 @@ describe('Phase 3: contracts that must not move', () => {
     assert.ok(!('adhkar' in DEFAULT_SETTINGS), 'no settings key smuggled in with Phase 3');
   });
 });
+
+describe('C102: the library page says its subtitle once', () => {
+  // The page's own header (H1 + home.browserSub) and then the embedded browser's
+  // header (H2 home.browserTitle + the same home.browserSub). The duplicate was
+  // not a stray line: it was an embedded component carrying its own header, and a
+  // component that carries its own header can only be embedded in a page that
+  // does not have one.
+  test('the subtitle appears once and there is one H1', () => {
+    const html = renderLibrary(browserState());
+    const sub = en['home.browserSub'];
+    assert.equal(html.split(sub).length - 1, 1, 'the subtitle appears once');
+    assert.equal((html.match(/<h1/g) || []).length, 1, 'exactly one H1');
+    assert.ok(
+      !html.includes(`<h2 class="view__title">${en['home.browserTitle']}</h2>`),
+      'and the embedded browser contributes no second heading'
+    );
+  });
+
+  test('the embedded browser keeps its window line when it has no heading', () => {
+    const html = adhkarBrowserHTML(browserState(), null, { heading: false });
+    assert.ok(html.includes('home-browser__window'), 'the window line survives');
+    assert.ok(!html.includes(en['home.browserSub']), 'the heading and subtitle are gone');
+  });
+
+  test('on Home the browser keeps its own heading', () => {
+    const html = adhkarBrowserHTML(browserState());
+    assert.ok(html.includes(en['home.browserTitle']), 'the standalone component still has a title');
+  });
+});

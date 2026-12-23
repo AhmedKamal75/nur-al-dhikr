@@ -11,11 +11,24 @@ shape how an entry has to be written:
 - The Arabic is a single `Arabic:` line. A second one replaces the first in the
   generated file, so put the whole Arabic body on one line; the audit fails if
   an entry carries two.
-- There is no Arabic title field. The title is English and is shown in the
-  English list only: an entry with an Arabic body shows no title in Arabic.
+- The title has an optional `Arabic title:` line, in the same shape as the
+  `Arabic:` body line and with the same rule: one line, and a second one
+  replaces the first. An entry with no `Arabic title:` line falls back to the
+  English title rather than to nothing, and `npm run whats-new` names every
+  entry that fell back, because the fallback is a safety net and not a design.
 - A new entry goes directly under this header, above the previous newest one:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
+
+## v5.17.327 - One heading on the library page, and Arabic titles in the release list
+
+Date: 2026-12-23
+
+- The library page repeated its own subtitle under a second heading; it now has one heading and one sentence. And the release list in Arabic was showing dates with no titles — it has them now.
+
+Arabic title: عنوان واحد في صفحة الأذكار، وعناوين عربية في ملاحظات الإصدار
+
+Arabic: كانت صفحة الأذكار تكرّر الجملة نفسها تحت عنوان ثانٍ، وصارت بعنوان واحد وجملة واحدة. وكانت ملاحظات الإصدار بالعربية تعرض تواريخ بلا عناوين، وصارت تعرضها.
 
 ## v5.17.326 - The zakat page no longer guesses the nisab
 
@@ -23,6 +36,7 @@ Date: 2026-12-23
 
 - Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.
 
+Arabic title: حاسبة الزكاة لم تعد تخمّن النصاب
 Arabic: قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه.
 
 ## v5.17.325 - The hadith you opened stays on screen
@@ -31,6 +45,7 @@ Date: 2026-12-22
 
 - A hadith you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks it for you.
 
+Arabic title: الحديث الذي تفتحه يبقى على الشاشة
 Arabic: كان الحديث الذي تفتحه قد ينزلق خارج الشاشة إذا واصلت الصفحة التحميل حوله. صار يبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق ويبقى الحديث محدَّدًا لك.
 
 ## v5.17.324 - The notice goes when you find the verse
@@ -39,6 +54,7 @@ Date: 2026-12-22
 
 - If the app couldn't bring your verse into view, it said so and left it marked. The notice now disappears once you have scrolled to it.
 
+Arabic title: يختفي السطر حين تصل إلى الآية
 Arabic: إذا لم يتمكّن التطبيق من إظهار آيتك، أخبرك بذلك وأبقاها محدَّدة. وصار هذا السطر يختفي أول مرة تظهر فيها الآية على الشاشة.
 
 ## v5.17.323 - The verse stays on screen
@@ -47,6 +63,7 @@ Date: 2026-12-22
 
 - A verse you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks the verse for you.
 
+Arabic title: الآية تبقى على الشاشة
 Arabic: كانت الآية التي تفتحها قد تنزلق خارج الشاشة إذا واصلت الصفحة التحميل حولها. صارت تبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق وتبقى الآية محدَّدة لك.
 
 ## v5.17.322 - Moonsighting times are now the real method
@@ -55,6 +72,7 @@ Date: 2026-12-21
 
 - The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable. What the rule is, from moonsighting.com/how-we.html: Fajr and Isha are each computed twice, once at 18° and once from a latitude- and season-dependent value, and the later Fajr and the earlier Isha win. Between 55° and 60° the comparison partner is one seventh of the night; above 60° the same comparison holds, which is what the authority's own table shows at 62° and 65° in June. Maghrib is sunset plus three minutes and Dhuhr is transit plus five.
 
+Arabic title: مواقيت لجنة رؤية الهلال صارت بالطريقة نفسها
 Arabic: كانت طريقة لجنة رؤية الهلال تقريبًا للقاعدة المنشورة، وصارت تتبع القاعدة نفسها، فتتغيّر المواقيت في العروض العالية بما يصل إلى ساعة في منتصف الصيف ومنتصف الشتاء، وتطابق الآن جدول الجهة نفسها.
 
 - Where the numbers came from, because it is two different kinds of source: the RULE and the three latitude bands are the authority's, stated in how-we.html; the seasonal coefficients are adhan-js's, because the authority publishes no table and describes the term only as "a function of latitude and seasons". They are not a guess at it - they reproduce the authority's own timetable at fourteen points across five latitudes and all three shafaq variants, to within a minute, and they hit the two observations the authority does publish: 75 minutes at the equator in every season, and Blackburn's Subh-Sadiq at 94 to 122 minutes.
@@ -69,6 +87,7 @@ Date: 2026-12-21
 
 - Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself. What it was: the watch ends on a "provable refusal" - a re-scroll that moved neither the page nor the target. The evidence for that refusal was the geometry captured when the previous re-scroll was issued, and it was never cleared, so a later re-render that put the page back at the top reproduced that geometry exactly and the watch read "nothing moved" from a re-scroll that had moved perfectly well. Arrival clears it now: a refusal is a fact about one attempt, and an attempt that worked is not evidence about the next one.
 
+Arabic title: الآية ما زالت تصل إلى الشاشة
 Arabic: كان التطبيق أحيانًا يتوقف عن البحث عن آيتك قبل أن تصل إلى الشاشة. صار يواصل حتى تكون الآية هناك، أو حتى تبدأ بالتمرير بنفسك.
 
 - Measured at 844x390 with the app's own probe, three runs of three perturbations to the same geometry: before the fix every run ended with the verse at top 506 and no scroll issued for 6.1 seconds; after it, three of three recovered from all three, in 421/410/415ms for the first and 105-108ms for the rest.
@@ -81,6 +100,7 @@ Date: 2026-12-21
 
 - Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan. The residual, in one sentence: on the two nights a year where this app's own calendar and the announced Umm al-Qura calendar disagree, Isha can still be half an hour out, and the Ramadan panels share that uncertainty. The announced table is not in this build, because which calendar this app follows is the owner's decision and not a code change.
 
+Arabic title: تصحيح العشاء في طريقة أم القرى
 Arabic: كان وقت العشاء يتأخر نصف ساعة في معظم السنة، ويتقدّم نصف ساعة في رمضان، على طريقة أم القرى. كان الفاصلان مقلوبين، وصارا ٩٠ دقيقة بعد المغرب، و١٢٠ في رمضان.
 
 - The four records that agreed with the wrong rule, kept here so a later reader can see how it lasted: the v4.3 release note called it official, the comment beside the constant defended it, the data file repeated it, and the one test that exercises the Ramadan branch asserted the inversion. None of the four traced to a source.

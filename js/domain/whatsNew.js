@@ -18,6 +18,7 @@ const MAX_SUMMARY_CHARS = 280;
 const SHORT_FIRST_SENTENCE = 90;
 
 const HEADING_RE = /^## v(\d+\.\d+\.\d+) - (.+?)\s*$/;
+const ARABIC_TITLE_RE = /^\s*Arabic title:\s*(.*)$/;
 const ARABIC_RE = /^\s*Arabic:\s*(.+?)\s*$/;
 const DATE_RE = /^\s*Date:\s*(\d{4}-\d{2}-\d{2})\s*$/;
 
@@ -93,6 +94,7 @@ function parseEntries(markdown, limit) {
     entries.push({
       version: cur.version,
       title: cur.title,
+      titleAr: cur.titleAr,
       date: cur.date,
       en: firstSentences(body),
       ar: cur.ar,
@@ -111,6 +113,7 @@ function parseEntries(markdown, limit) {
       cur = {
         version: heading[1],
         title: heading[2],
+        titleAr: null,
         date: null,
         ar: null,
         bullets: [],
@@ -122,6 +125,14 @@ function parseEntries(markdown, limit) {
     if (/^## /.test(raw)) {
       finish();
       cur = null;
+      continue;
+    }
+    // (v5.17.327, C100) An Arabic title, on its own line. The Arabic list had no
+    // titles at all because entryForLang returned '' for Arabic by construction:
+    // the title field was English-only, so the reader got a date and no name.
+    const arTitle = ARABIC_TITLE_RE.exec(raw);
+    if (arTitle) {
+      cur.titleAr = arTitle[1].trim();
       continue;
     }
     const ar = ARABIC_RE.exec(raw);
@@ -146,9 +157,10 @@ function parseEntries(markdown, limit) {
 
 /** Newest-first entries from RELEASES.md text: { version, title, date, en, ar }. */
 export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
-  return parseEntries(markdown, limit).map(({ version, title, date, en, ar }) => ({
+  return parseEntries(markdown, limit).map(({ version, title, titleAr, date, en, ar }) => ({
     version,
     title,
+    titleAr,
     date,
     en,
     ar,
@@ -163,6 +175,23 @@ export function parseReleases(markdown, limit = WHATS_NEW_COUNT) {
  * saying "and it is fixed now" passed with a straight face (#133's English
  * note). Returns a list of problems, empty when the document is honest.
  */
+/**
+ * (v5.17.327, C100) A half-written `Arabic title:` line is the state that produced
+ * the missing titles in the first place, so the audit refuses it rather than
+ * letting the fallback quietly paper over it.
+ */
+export function auditArabicTitles(markdown) {
+  const problems = [];
+  String(markdown || '')
+    .split(/\r?\n/)
+    .forEach((line, i) => {
+      if (/^\s*Arabic title:\s*$/.test(line)) {
+        problems.push(`line ${i + 1}: an "Arabic title:" line with nothing after it`);
+      }
+    });
+  return problems;
+}
+
 export function auditWhatsNew(markdown, doc) {
   // Every failure says the same thing in its own way: this file is generated,
   // so hand-editing it is not a fix, it is a second divergence.
@@ -214,8 +243,8 @@ export function auditWhatsNew(markdown, doc) {
     if (entry.arabicCount > 1) {
       problems.push(
         `${row.version}: docs/RELEASES.md carries ${entry.arabicCount} Arabic lines and the in-app ` +
-          `note can show one, so all but the last are lost. There is no Arabic title field: ` +
-          `put the whole Arabic body on a single Arabic: line. ${GENERATED}`
+          `note can show one, so all but the last are lost. Put the whole Arabic body on a ` +
+          `single Arabic: line; the title has its own Arabic title: line. ${GENERATED}`
       );
     }
   }
@@ -236,6 +265,7 @@ export function cleanWhatsNew(raw) {
     .map((r) => ({
       version: r.version,
       title: typeof r.title === 'string' ? r.title : '',
+      titleAr: typeof r.titleAr === 'string' && r.titleAr ? r.titleAr : null,
       date: typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : null,
       en: typeof r.en === 'string' ? r.en : '',
       ar: typeof r.ar === 'string' && r.ar ? r.ar : null,
@@ -248,6 +278,14 @@ export function cleanWhatsNew(raw) {
  * view can say once that older notes are in English for now.
  */
 export function entryForLang(entry, lang) {
-  if (lang === 'ar' && entry.ar) return { text: entry.ar, english: false, title: '' };
+  // (v5.17.327, C100) Arabic used to get an empty title here by construction, so
+  // the list showed a date and no name. It gets the Arabic title when the entry
+  // has one and the English title when it does not: a Latin name inside an Arabic
+  // list reads as a name, where a blank heading reads as an unfinished app. The
+  // generator prints which entries fell back, so the fallback is a safety net
+  // rather than a design.
+  if (lang === 'ar' && entry.ar) {
+    return { text: entry.ar, english: false, title: entry.titleAr || entry.title };
+  }
   return { text: entry.en, english: lang === 'ar', title: entry.title };
 }

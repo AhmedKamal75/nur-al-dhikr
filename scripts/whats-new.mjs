@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { auditWhatsNew, buildWhatsNew } from '../js/domain/whatsNew.js';
+import { auditArabicTitles, auditWhatsNew, buildWhatsNew } from '../js/domain/whatsNew.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'data', 'whats-new.json');
@@ -30,11 +30,30 @@ function reportAudit(markdownText, document) {
   console.error('whats-new: the in-app notes do not honestly represent docs/RELEASES.md.');
   return true;
 }
+/**
+ * (v5.17.327, C100) The Arabic list shows a title now. An entry without an Arabic
+ * title falls back to the English one rather than to nothing - a Latin name reads
+ * as a name, a blank heading reads as an unfinished app - but the fallback is a
+ * safety net, so it says which entries used it. Every entry before v5.17.320 is
+ * expected here; anything newer is a title someone forgot.
+ */
+function reportArabicTitles(document) {
+  const problems = auditArabicTitles(markdown);
+  for (const problem of problems) console.error(`whats-new: ${problem}`);
+  const fellBack = document.releases.filter((r) => r.ar && !r.titleAr).map((r) => `v${r.version}`);
+  if (fellBack.length) {
+    console.log(
+      `whats-new: ${fellBack.length} Arabic entries fell back to the English title: ${fellBack.join(', ')}`
+    );
+  }
+  return problems.length > 0;
+}
 if (mode === '--write') {
   writeFileSync(out, text);
   console.log(
     `whats-new: wrote ${doc.releases.length} releases (newest v${doc.releases[0]?.version})`
   );
+  if (reportArabicTitles(doc)) process.exit(1);
   // (v5.17.228) Audit on the way OUT as well as on the way in. Writing first
   // means the developer has the regenerated file to look at, and exiting
   // non-zero means they meet the problem here rather than in CI an hour later.
@@ -53,6 +72,7 @@ if (mode === '--write') {
     process.exit(1);
   }
   if (reportAudit(markdown, doc)) process.exit(1);
+  if (reportArabicTitles(doc)) process.exit(1);
   console.log('whats-new: current');
 } else {
   console.error('Usage: node scripts/whats-new.mjs --write|--check');

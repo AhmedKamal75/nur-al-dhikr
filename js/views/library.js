@@ -39,7 +39,9 @@ export function renderLibrary(state) {
   // below. The section switch rides both modes.
   if (!manage) {
     const { nowWindow } = resolveBrowserWindow(state);
-    const browser = adhkarBrowserHTML(state, nowWindow);
+    // The page already has its H1 and subtitle; the browser's own heading would
+    // repeat the sentence and put an H2 under it. Its window line stays.
+    const browser = adhkarBrowserHTML(state, nowWindow, { heading: false });
     return `
   <section class="view view--library">
     <div class="view-header view-header--row">

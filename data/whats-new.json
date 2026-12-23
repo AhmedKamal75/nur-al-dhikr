@@ -2,8 +2,17 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.327",
+      "title": "One heading on the library page, and Arabic titles in the release list",
+      "titleAr": "عنوان واحد في صفحة الأذكار، وعناوين عربية في ملاحظات الإصدار",
+      "date": "2026-12-23",
+      "en": "The library page repeated its own subtitle under a second heading; it now has one heading and one sentence. …",
+      "ar": "كانت صفحة الأذكار تكرّر الجملة نفسها تحت عنوان ثانٍ، وصارت بعنوان واحد وجملة واحدة. وكانت ملاحظات الإصدار بالعربية تعرض تواريخ بلا عناوين، وصارت تعرضها."
+    },
+    {
       "version": "5.17.326",
       "title": "The zakat page no longer guesses the nisab",
+      "titleAr": "حاسبة الزكاة لم تعد تخمّن النصاب",
       "date": "2026-12-23",
       "en": "Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.",
       "ar": "قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه."
@@ -11,6 +20,7 @@
     {
       "version": "5.17.325",
       "title": "The hadith you opened stays on screen",
+      "titleAr": "الحديث الذي تفتحه يبقى على الشاشة",
       "date": "2026-12-22",
       "en": "A hadith you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks it for you.",
       "ar": "كان الحديث الذي تفتحه قد ينزلق خارج الشاشة إذا واصلت الصفحة التحميل حوله. صار يبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق ويبقى الحديث محدَّدًا لك."
@@ -18,6 +28,7 @@
     {
       "version": "5.17.324",
       "title": "The notice goes when you find the verse",
+      "titleAr": "يختفي السطر حين تصل إلى الآية",
       "date": "2026-12-22",
       "en": "If the app couldn't bring your verse into view, it said so and left it marked. The notice now disappears once you have scrolled to it.",
       "ar": "إذا لم يتمكّن التطبيق من إظهار آيتك، أخبرك بذلك وأبقاها محدَّدة. وصار هذا السطر يختفي أول مرة تظهر فيها الآية على الشاشة."
@@ -25,16 +36,10 @@
     {
       "version": "5.17.323",
       "title": "The verse stays on screen",
+      "titleAr": "الآية تبقى على الشاشة",
       "date": "2026-12-22",
       "en": "A verse you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks the verse for you.",
       "ar": "كانت الآية التي تفتحها قد تنزلق خارج الشاشة إذا واصلت الصفحة التحميل حولها. صارت تبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق وتبقى الآية محدَّدة لك."
-    },
-    {
-      "version": "5.17.322",
-      "title": "Moonsighting times are now the real method",
-      "date": "2026-12-21",
-      "en": "The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable. …",
-      "ar": "كانت طريقة لجنة رؤية الهلال تقريبًا للقاعدة المنشورة، وصارت تتبع القاعدة نفسها، فتتغيّر المواقيت في العروض العالية بما يصل إلى ساعة في منتصف الصيف ومنتصف الشتاء، وتطابق الآن جدول الجهة نفسها."
     }
   ]
 }

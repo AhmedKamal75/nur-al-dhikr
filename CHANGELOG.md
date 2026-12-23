@@ -1,3 +1,17 @@
+# v5.17.327 - One heading on the library page, and Arabic titles in the release list
+
+- The library page said its subtitle twice: once as its own, and once inside the adhkar browser it renders, which built its own heading and subtitle. `adhkarBrowserHTML(state, nowWindow, { heading })` defaults to true so Home is unchanged; the library passes false, keeps its own H1 and subtitle, and the component keeps its window line - the one thing it knows that the page does not, which is the reason it is a component rather than markup inlined into the page.
+
+- The Arabic release list showed dates and no titles, by construction: `entryForLang` returned an empty title for Arabic. `Arabic title:` is now a field, parsed the same way as the `Arabic:` line, and `entryForLang` returns the Arabic title when an entry has one and the English title when it does not - a Latin name inside an Arabic list reads as a name, where a blank heading reads as an unfinished app.
+
+- The fallback is a safety net and it says so out loud: `npm run whats-new` prints every entry that fell back, in `--write` and in `--check`, and fails on an `Arabic title:` line with nothing after it. It named five entries before the titles were added, one after the first four, and nothing once all six were in.
+
+- Two tests in `tests/whats-new.test.js` were pinning the defect as the contract - `entryForLang` returning `title: ''` for Arabic, and the shape of `cleanWhatsNew` with no title field. Both were written when the code was right and the requirement moved underneath them; they are corrected rather than loosened, and the file now says why the old expectation was wrong.
+
+- The release list was the previous release's list on the first load after updating, and the cause was the migration rather than the fetch. `migrateDataCache` copies every old data entry into the new version's cache, which is right for content - a surah or a downloaded book is the same text in the new version, and re-fetching 13MB to prove it contradicts the offline promise - and wrong for the release list, because the copy carried forward is exactly what the reader saw when the update prompt appeared. `RELEASE_STAMPED_DATA` names the files a release rewrites; they still migrate, so an offline reader keeps the notes they had, and activate then replaces them from the network with `cache: 'no-store'`. `data/manifest.json` is deliberately not on the list: nothing on the client reads it, and a request per activation for a file nobody opens is a cost with no fix behind it.
+
+- `tests/sw-release-stamped.test.js` runs the real activate handler in a vm with a recording cache: the list ends up holding this version's bytes, a downloaded corpus file survives the upgrade, and with the network down the migrated copy stays rather than the list emptying.
+
 # v5.17.326 - The zakat page no longer guesses the nisab
 
 - Before any gold or silver price was entered, the nisab line printed a threshold of zero, while the result panel further down printed an em dash for the same number and the page's own sentence said the nisab cannot be calculated without a price. On a money screen a zero threshold reads as "every dirham owes zakat".
