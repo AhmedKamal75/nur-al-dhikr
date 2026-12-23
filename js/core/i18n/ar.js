@@ -75,6 +75,8 @@ export const ar = {
   'quran.windowRange': 'الآيات {from}\u2013{to} من {total}',
   'quran.loadingVerseNamed': 'جارٍ تحميل {name}، الآية {n}',
   'quran.revealFailed': 'لم نتمكّن من إظهار الآية {s}:{a} على الشاشة، وستجدها محدَّدة في الصفحة.',
+  'hadith.revealFailed':
+    'لم نتمكّن من إظهار حديث {book} {n} على الشاشة، وستجده محدَّدًا في الصفحة.',
   'quran.loadingVerseRef': 'جارٍ تحميل الآية {ref}',
   'quran.meccan': 'مكية',
   'quran.medinan': 'مدنية',

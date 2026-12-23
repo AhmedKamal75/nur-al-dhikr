@@ -130,3 +130,76 @@ test('the give-up slot exists on arrival and is never dismissible', async () => 
   assert.doesNotMatch(revealFailedNoticeHTML('en'), /bring verse/);
   delete globalThis.window;
 });
+
+test('the hadith reveal is the same watch, with its own alignment rule', () => {
+  const src = stripComments(readProject('js/app/renderer.js'));
+  const start = src.indexOf('function revealHadithTarget');
+  assert.ok(start > 0, 'the hadith reveal still exists');
+  const end = src.indexOf('\nfunction ', start + 10);
+  const body = src.slice(start, end > 0 ? end : undefined);
+  assert.doesNotMatch(body, /scrollIntoView/, 'it no longer scrolls itself');
+  assert.doesNotMatch(body, /requestAnimationFrame/, 'and no longer runs a frame loop');
+  assert.match(body, /keepInView\(/, 'it calls the shared watch');
+  assert.match(body, /hadithRevealBlock/, 'a card taller than the viewport still aligns nearest');
+  assert.match(body, /onGiveUp:/, 'and a give-up speaks');
+  assert.match(body, /focus: true/, 'focus on the card is preserved, not added');
+});
+
+test('the hadith notice names the card the way the card does', async () => {
+  const { hadithRefParts, hadithRefLabel } = await import('../js/domain/hadithRef.js');
+  const state = {
+    hadith: { index: { books: [{ id: 'bukhari', name: { en: 'Bukhari', ar: 'البخاري' } }] } },
+  };
+  assert.deepEqual(hadithRefParts(state, 'bukhari', 4757, 'en'), { book: 'Bukhari', n: '4757' });
+  assert.equal(hadithRefLabel(state, 'bukhari', 4757, 'en'), 'Bukhari 4757');
+  // An unknown book falls back to its id rather than printing nothing.
+  assert.equal(hadithRefLabel(state, 'mystery', 3, 'en'), 'mystery 3');
+});
+
+test('the hadith notice has its own slot and its own sentence', async () => {
+  const { revealFailedNoticeHTML, noteHadithRevealFailed, clearRevealFailed } =
+    await import('../js/ui/readerNotice.js');
+  globalThis.window = { location: { hash: '#/hadith/bukhari?n=4757' } };
+  clearRevealFailed();
+  // A hadith page never shows the verse slot, and vice versa.
+  assert.match(revealFailedNoticeHTML('en', 'hadith'), /id="hadith-notice"/);
+  assert.match(revealFailedNoticeHTML('en', 'ayah'), /id="reader-notice"/);
+  noteHadithRevealFailed('Bukhari', '4757', 'en');
+  const shown = revealFailedNoticeHTML('en', 'hadith');
+  assert.match(shown, /We couldn&#39;t bring Bukhari 4757 into view/);
+  assert.doesNotMatch(shown, /hidden/);
+  // The verse slot stays silent while a hadith failure is showing.
+  assert.doesNotMatch(revealFailedNoticeHTML('en', 'ayah'), /bring/);
+  // Scoped to the hadith in the URL.
+  globalThis.window.location.hash = '#/hadith/bukhari?n=4756';
+  assert.doesNotMatch(revealFailedNoticeHTML('en', 'hadith'), /bring/);
+  clearRevealFailed();
+  delete globalThis.window;
+});
+
+test('the hadith clear-on-arrival watches the card, not a scroll', () => {
+  const src = stripComments(readProject('js/ui/readerNotice.js'));
+  assert.match(src, /hadith-\$\{failure\.n\}/, 'the observer watches the hadith card');
+  assert.match(src, /new Observer\(/, 'and it is an IntersectionObserver');
+  assert.doesNotMatch(src, /addEventListener\('scroll'/, 'never a scroll listener');
+});
+
+test('the verse reveal cannot clear a hadith notice', async () => {
+  // The Qur'an reveal clears on every state change while its view is inactive.
+  // Before v5.17.325 that wiped a hadith notice the reader was still reading -
+  // found by the gate, where the notice was filled and then emptied by an
+  // unrelated dispatch on the hadith page.
+  const { revealFailedNoticeHTML, noteHadithRevealFailed, clearRevealFailed, noteRevealFailed } =
+    await import('../js/ui/readerNotice.js');
+  globalThis.window = { location: { hash: '#/hadith/nawawi?n=30' } };
+  noteHadithRevealFailed('Nawawi', '30', 'en');
+  clearRevealFailed('ayah');
+  assert.match(revealFailedNoticeHTML('en', 'hadith'), /Nawawi 30/, 'the hadith notice survives');
+  // And the other direction: a verse notice is not the hadith path's to clear.
+  globalThis.window.location.hash = '#/quran/2?ay=255';
+  noteRevealFailed(2, 255, 'en');
+  clearRevealFailed('hadith');
+  assert.match(revealFailedNoticeHTML('en', 'ayah'), /2:255/, 'the verse notice survives too');
+  clearRevealFailed();
+  delete globalThis.window;
+});

@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.325 - The hadith you opened stays on screen
+
+Date: 2026-12-22
+
+- A hadith you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks it for you.
+
+Arabic: كان الحديث الذي تفتحه قد ينزلق خارج الشاشة إذا واصلت الصفحة التحميل حوله. صار يبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق ويبقى الحديث محدَّدًا لك.
+
 ## v5.17.324 - The notice goes when you find the verse
 
 Date: 2026-12-22

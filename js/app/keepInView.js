@@ -49,7 +49,8 @@ const UNSETTLED_MAX_MS = 2000;
  * @param {string|(() => string)} options.selector the element to keep on screen
  * @param {() => boolean} [options.stillWanted] whether the app still wants this
  *   target in view (a changed route means it does not)
- * @param {'center'|'start'} [options.block] placement for scrollIntoView
+ * @param {'center'|'start'|'nearest'|((el: Element) => string)} [options.block] placement
+ *   for scrollIntoView, or a function of the element when the alignment depends on it
  * @param {boolean} [options.focus] move focus to the element on arrival
  * @param {() => void} [options.onGiveUp] called once if the watch ends with the
  *   target off screen
@@ -81,6 +82,17 @@ export function keepInView({
   let scrollInFlight = true;
   let lastAttempt = null;
 
+  // Alignment can depend on the element: a hadith card taller than the viewport
+  // takes the minimal-scroll alignment so its own header is not pushed off the
+  // top, and that is a rule rather than a preference (hadithRevealBlock).
+  const resolveBlock = (el) => {
+    if (typeof block !== 'function') return block;
+    try {
+      return block(el) || 'center';
+    } catch {
+      return 'center';
+    }
+  };
   const current = () => document.querySelector(sel);
   const onScreen = (el) => {
     const rect = el.getBoundingClientRect();
@@ -200,7 +212,7 @@ export function keepInView({
     }
     lastAttempt = key;
     markScrolling();
-    el.scrollIntoView({ behavior: scrollBehavior(), block });
+    el.scrollIntoView({ behavior: scrollBehavior(), block: resolveBlock(el) });
   };
 
   // Coalesce every signal into at most one check per frame.
@@ -227,7 +239,7 @@ export function keepInView({
     if (!el) return;
     clearInterval(arrivalTimer);
     arrivalTimer = 0;
-    el.scrollIntoView({ behavior: scrollBehavior(), block });
+    el.scrollIntoView({ behavior: scrollBehavior(), block: resolveBlock(el) });
     if (focus) {
       try {
         const target =

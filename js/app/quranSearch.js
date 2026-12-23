@@ -137,7 +137,7 @@ export function maybeScrollToFocusAyah(state, action = null) {
   if (action?.type === 'NAVIGATE') rt.ayahSettledKey = null;
   if (state.activeView !== VIEWS.QURAN || state.activeParams?.ay == null) {
     cancelPendingAyahReveal();
-    clearRevealFailed(); // left the reader: the apology belongs to that page
+    clearRevealFailed('ayah'); // left the reader: the apology belongs to that page
     rt.ayahSettledKey = null; // left the reader: a later visit re-arms normally
     return;
   }
@@ -220,7 +220,7 @@ function revealPendingAyah() {
   const settledKey = queryKey;
   const surah = Number(queryKey.split(':')[0]);
   rt.ayahSettledKey = settledKey;
-  clearRevealFailed(); // a fresh reveal drops the last apology
+  clearRevealFailed('ayah'); // a fresh reveal drops the last apology
   cancelPendingAyahReveal();
   keepInView({
     selector: `#ayah-${ay}`,

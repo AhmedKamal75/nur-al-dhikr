@@ -62,7 +62,6 @@ import {
   hadithRevealBlock,
   pendingHadithReveal,
   setMushafTarget,
-  hadithRevealMayContinue,
   trackHadithReveal,
 } from '../ui/readingTokens.js';
 import { VIEWS, APP_NAME } from '../core/config.js';
@@ -70,6 +69,8 @@ import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
 import { scrollBehavior } from '../core/utils.js';
 import { keepInView } from './keepInView.js';
+import { hadithRefParts } from '../domain/hadithRef.js';
+import { noteHadithRevealFailed } from '../ui/readerNotice.js';
 import { actions, store } from '../core/state.js';
 import { rt } from './rt.js';
 import { showToast } from '../ui/toast.js';
@@ -770,35 +771,62 @@ function revealMushafTarget() {
  * count — the same correction the mushaf's arrival wait made in v5.17.236); the pending
  * key survives later renders until the card exists, then completes once.
  */
-let hadithRevealLoop = false;
+let hadithWatch = null;
+let hadithWatchKey = null;
+
+/** The hadith link the URL is asking for right now, or null. */
+function routeHadithKey() {
+  const m = /#\/hadith\/([^?]+)\?(?:[^#]*&)?n=(\d+)/.exec(window.location.hash);
+  return m ? `${decodeURIComponent(m[1])}:${m[2]}` : null;
+}
+
+/**
+ * (v5.17.325, C120) The third reveal, and the last one with its own loop. This
+ * used to be a requestAnimationFrame loop with a frame budget: wait for the card,
+ * complete, scroll, focus, stop. Same shape as the reader's reveal that C119
+ * replaced, same two gaps - it stopped on arrival, so a page that grew afterwards
+ * stranded the card, and when it gave up nobody was told.
+ *
+ * It is the shared watch now (app/keepInView.js), with the parts that are this
+ * reveal's own: `stillWanted` asks the URL, `block` asks hadithRevealBlock (a card
+ * taller than the viewport aligns nearest, so its own header is not pushed off the
+ * top), and `onGiveUp` says so in the reader's language.
+ *
+ * Focus is preserved rather than invented: the card already carries tabindex="-1"
+ * and this reveal already called el.focus({ preventScroll: true }) on it, so
+ * focus: true keeps an existing behaviour and adds nothing.
+ */
 function revealHadithTarget() {
-  if (hadithRevealLoop) return;
   const key = pendingHadithReveal();
-  if (!key) return;
-  hadithRevealLoop = true;
-  const attempt = () => {
-    const el = document.querySelector('[data-hadith-target]');
-    if (el) {
-      hadithRevealLoop = false;
-      completeHadithReveal(key);
-      el.scrollIntoView({
-        behavior: scrollBehavior(),
-        block: hadithRevealBlock(el.getBoundingClientRect().height, window.innerHeight),
+  if (key) {
+    // The arming token is done with; the watch owns arrival from here.
+    completeHadithReveal(key);
+    if (hadithWatchKey !== key) {
+      hadithWatch?.stop();
+      hadithWatchKey = key;
+      const [bookId, num] = String(key).split(':');
+      hadithWatch = keepInView({
+        selector: '[data-hadith-target]',
+        stillWanted: () => routeHadithKey() === key,
+        block: (el) => hadithRevealBlock(el.getBoundingClientRect().height, window.innerHeight),
+        focus: true,
+        onGiveUp: () => {
+          const state = store.getState();
+          const lang = state.settings.language;
+          const { book } = hadithRefParts(state, bookId, num, lang);
+          noteHadithRevealFailed(book, num, lang);
+        },
       });
-      try {
-        el.focus?.({ preventScroll: true });
-      } catch {
-        /* focus is best-effort; never let it break rendering */
-      }
-      return;
     }
-    if (pendingHadithReveal() === key && hadithRevealMayContinue()) {
-      requestAnimationFrame(attempt);
-      return;
-    }
-    hadithRevealLoop = false;
-  };
-  requestAnimationFrame(attempt);
+    return;
+  }
+  // Nothing pending: keep an existing watch armed for its own link (arrival is
+  // not the end of it), and stop it only when the URL stops asking.
+  if (hadithWatch && routeHadithKey() !== hadithWatchKey) {
+    hadithWatch.stop();
+    hadithWatch = null;
+    hadithWatchKey = null;
+  }
 }
 
 function scrollToSettingsSection(sectionId) {

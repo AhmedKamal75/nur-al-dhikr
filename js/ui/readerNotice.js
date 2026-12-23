@@ -23,21 +23,41 @@
 import { t } from '../core/i18n.js';
 import { escapeHTML } from '../core/utils.js';
 
-/** The failure this page is showing, or null. Scoped by verse number. */
+/**
+ * The failure this page is showing, or null.
+ *
+ * (v5.17.325, C120) Two readers share this now: a verse and a hadith. They differ
+ * in the slot they occupy, the element that means "the reader found it", and the
+ * sentence - which is why `kind` exists rather than a second copy of this file.
+ */
 let failed = null;
 
-/** Record that the reveal gave up, and fill the slot if it is on screen now. */
+/** Record that the verse reveal gave up, and fill the slot if it is on screen. */
 export function noteRevealFailed(surah, ayah, lang) {
-  failed = { s: Number(surah), a: Number(ayah) };
+  failed = { kind: 'ayah', s: Number(surah), a: Number(ayah) };
+  applyRevealFailedNotice(lang);
+}
+
+/** Record that a hadith reveal gave up. `book` and `n` are what the card shows. */
+export function noteHadithRevealFailed(book, n, lang) {
+  failed = { kind: 'hadith', book: String(book ?? ''), n: String(n ?? '') };
   applyRevealFailedNotice(lang);
 }
 
 /** A fresh reveal, or leaving the reader, drops the last apology. */
-export function clearRevealFailed() {
+export function clearRevealFailed(kind = null) {
+  // A caller that owns one reader must not clear the other's notice. The Qur'an
+  // reveal clears on every state change while its view is inactive, so without
+  // this it wiped a hadith notice the reader was still reading - found by the
+  // gate on 2026-12-22, where the notice was filled and then emptied by an
+  // unrelated dispatch.
+  if (kind && failed && failed.kind !== kind) return;
+  const was = failed?.kind ?? null;
   failed = null;
   stopWatchingForArrival();
-  if (typeof document === 'undefined') return;
-  const node = document.getElementById('reader-notice');
+  const target = kind ?? was;
+  if (typeof document === 'undefined' || !target) return;
+  const node = document.getElementById(slotIdOf(target));
   if (!node) return;
   node.textContent = '';
   node.hidden = true;
@@ -56,6 +76,16 @@ export function clearRevealFailed() {
  * resolved by hand. */
 let arrivalWatch = null;
 
+/** The slot this failure owns: one per reader, so neither can fill the other's. */
+function slotIdOf(kind) {
+  return kind === 'hadith' ? 'hadith-notice' : 'reader-notice';
+}
+
+/** The element that means "the reader has found it". */
+function targetSelectorOf(failure) {
+  return failure.kind === 'hadith' ? `#hadith-${failure.n}` : `#ayah-${failure.a}`;
+}
+
 function stopWatchingForArrival() {
   if (arrivalWatch) {
     arrivalWatch.disconnect();
@@ -63,12 +93,12 @@ function stopWatchingForArrival() {
   }
 }
 
-function watchForArrival(ayah) {
+function watchForArrival(failure) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const Observer = window.IntersectionObserver;
   if (typeof Observer !== 'function') return;
   stopWatchingForArrival();
-  const el = document.getElementById(`ayah-${ayah}`);
+  const el = document.querySelector(targetSelectorOf(failure));
   if (!el) return;
   arrivalWatch = new Observer(
     (entries) => {
@@ -89,9 +119,11 @@ export function revealFailedForTests() {
  * The slot. It is rendered on every reader page, so it exists on arrival and
  * showing the sentence never inserts a node above the reader.
  */
-export function revealFailedNoticeHTML(lang) {
-  const text = noticeText(lang);
-  return `<p class="reader-notice" id="reader-notice" role="status"${
+export function revealFailedNoticeHTML(lang, kind = 'ayah') {
+  // Only the kind this page owns renders its slot: the verse notice must not
+  // appear on a hadith page, and the hadith notice must not appear on a verse.
+  const text = failed && failed.kind === kind ? noticeText(lang) : '';
+  return `<p class="reader-notice" id="${slotIdOf(kind)}" role="status"${
     text ? '' : ' hidden'
   }>${text ? escapeHTML(text) : ''}</p>`;
 }
@@ -99,17 +131,25 @@ export function revealFailedNoticeHTML(lang) {
 /** The sentence, or '' when this page has none to show. */
 function noticeText(lang) {
   if (!failed) return '';
-  // Scoped to the verse in the URL: navigating anywhere else drops it, so a
+  // Scoped to the target in the URL: navigating anywhere else drops it, so a
   // stale apology can never ride along to a page it is not about.
   const query = (typeof window !== 'undefined' ? window.location.hash : '').split('?')[1];
-  if (!query || new URLSearchParams(query).get('ay') !== String(failed.a)) return '';
+  if (!query) return '';
+  const params = new URLSearchParams(query);
+  if (failed.kind === 'hadith') {
+    if (params.get('n') !== String(failed.n)) return '';
+    // English names the collection alone before the number; Arabic needs
+    // «حديث {book} {n}», which is a proper إضافة. Each language joins the parts.
+    return t('hadith.revealFailed', lang, { book: failed.book, n: failed.n });
+  }
+  if (params.get('ay') !== String(failed.a)) return '';
   return t('quran.revealFailed', lang, { s: failed.s, a: failed.a });
 }
 
 /** Fill the live slot without a re-render (the give-up happens after render). */
 export function applyRevealFailedNotice(lang) {
   if (typeof document === 'undefined' || !failed) return;
-  const node = document.getElementById('reader-notice');
+  const node = document.getElementById(slotIdOf(failed.kind));
   if (!node) return;
   const text = noticeText(lang);
   if (!text) return;
@@ -135,5 +175,5 @@ export function applyRevealFailedNotice(lang) {
     const shift = below.getBoundingClientRect().top - before;
     if (shift > 0) window.scrollBy(0, shift);
   }
-  if (wasHidden) watchForArrival(failed.a);
+  if (wasHidden) watchForArrival(failed);
 }

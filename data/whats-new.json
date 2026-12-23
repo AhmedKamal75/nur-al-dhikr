@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.325",
+      "title": "The hadith you opened stays on screen",
+      "date": "2026-12-22",
+      "en": "A hadith you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks it for you.",
+      "ar": "كان الحديث الذي تفتحه قد ينزلق خارج الشاشة إذا واصلت الصفحة التحميل حوله. صار يبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق ويبقى الحديث محدَّدًا لك."
+    },
+    {
       "version": "5.17.324",
       "title": "The notice goes when you find the verse",
       "date": "2026-12-22",
@@ -28,13 +35,6 @@
       "date": "2026-12-21",
       "en": "Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself. …",
       "ar": "كان التطبيق أحيانًا يتوقف عن البحث عن آيتك قبل أن تصل إلى الشاشة. صار يواصل حتى تكون الآية هناك، أو حتى تبدأ بالتمرير بنفسك."
-    },
-    {
-      "version": "5.17.320",
-      "title": "Isha corrected on the Umm al-Qura method",
-      "date": "2026-12-21",
-      "en": "Isha was half an hour late for most of the year and half an hour early in Ramadan; it is now 90 minutes after Maghrib, and 120 in Ramadan. …",
-      "ar": "كان وقت العشاء يتأخر نصف ساعة في معظم السنة، ويتقدّم نصف ساعة في رمضان، على طريقة أم القرى. كان الفاصلان مقلوبين، وصارا ٩٠ دقيقة بعد المغرب، و١٢٠ في رمضان."
     }
   ]
 }
