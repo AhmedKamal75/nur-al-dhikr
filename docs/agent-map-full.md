@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 289 — data files: 30 — tests: 405
+- js modules: 289 — data files: 30 — tests: 406
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9074,6 +9074,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/roots-error-5.2.78.test.js` — BUG-02 completion: the roots tiers render error + Retry (not a forever skeleton) when flagged. Pure string-template checks (no DOM, no network). (pins: `../js/core/state/initial.js`, `../js/views/roots.js`)
 - `tests/roots.test.js` — v3.22.0 root-family browser. Three layers, mirroring the wordStudy split: 1. pure-logic units (folding, search, form grouping, stats, sanitize) (pins: `../js/domain/roots.js`, `../js/views/roots.js`)
 - `tests/rootsBrowse.test.js` — item 13 (roots browser) gates: 1. occurrenceGloss/occurrenceAyah resolve loaded data only (hostile shapes degrade to ''/null — never invented content); (pins: `../js/domain/roots.js`, `../js/views/roots.js`)
+- `tests/route-css-scope.test.js` — - (C302) route-scoped stylesheets. A route sheet is injected on first entry to a route that needs it and never removed, so a view that renders one of its classes from a route that does not (pins: `../js/core/config/routeCss.js`, `../js/core/config/views.js`)
 - `tests/rtl-mirror.test.js` — F-002/F-006: every hardcoded directional chevron is either mirrored by UI language (isRTL) or explicitly allowlisted with its reason. Book-order page turns (mushaf), surah sequence, (pins: —)
 - `tests/rtlCss.test.js` — RTL discipline gate. User-facing CSS must use logical properties (margin-inline, padding-inline, inset-inline, text-align: start) so Arabic RTL mirrors correctly. Physical (pins: —)
 - `tests/savedWords.test.js` — (no header comment) (pins: `../js/views/tafsirPanel.js`)
