@@ -421,8 +421,62 @@ test('navigation shell: an open drawer owns input and the page behind takes none
     true
   );
 
+  // (v5.17.329) This assertion has failed twice on a loaded runner and neither
+  // failure said why, so the failure now carries its own discriminator instead
+  // of costing another investigation. The chain is a document-level keydown
+  // (app/events.js, the listener that opens with the favorites-sort branch), so
+  // the three things that can differ are: whether a keydown reached the document
+  // at all, what had focus when it did, and whether a modal stood the chain down
+  // at its `if (isModalOpen()) return;`. Recorded in the capture phase, so a
+  // handler that stops propagation later still cannot hide the event from us.
+  const focusBeforePress = await page.evaluate(() => {
+    window.__escapeDiag = {
+      capture: 0,
+      bubble: 0,
+      active: null,
+      modalOpen: null,
+      drawerOpen: null,
+      errors: [],
+    };
+    const record = (phase) => (e) => {
+      if (e.key !== 'Escape') return;
+      window.__escapeDiag[phase] += 1;
+      if (phase !== 'capture') return;
+      const a = document.activeElement;
+      window.__escapeDiag.active = a ? `${a.tagName}.${a.className || ''}` : null;
+      window.__escapeDiag.modalOpen =
+        document.getElementById('modal-root')?.classList.contains('is-open') ?? null;
+      window.__escapeDiag.drawerOpen = document.body.classList.contains('nav-drawer-open');
+    };
+    // Capture and bubble counted separately: capture-without-bubble means a
+    // listener on the path consumed it and can be named; both means the chain
+    // ran and either threw or took a branch that did not match; neither means
+    // the key never arrived and the hunt is in dispatch, not in this app.
+    document.addEventListener('keydown', record('capture'), true);
+    document.addEventListener('keydown', record('bubble'), false);
+    // An exception in an earlier branch of that same handler kills the chain
+    // before it reaches Escape and leaves the drawer open with nothing said.
+    window.addEventListener('error', (e) => {
+      window.__escapeDiag.errors.push(`error: ${e.message}`);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      window.__escapeDiag.errors.push(`rejection: ${e.reason}`);
+    });
+    const a = document.activeElement;
+    return a ? `${a.tagName}.${a.className || ''}` : null;
+  });
   await page.keyboard.press('Escape');
-  await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
+  try {
+    await expect(page.locator('body')).not.toHaveClass(/nav-drawer-open/);
+  } catch (err) {
+    const diag = await page.evaluate(() => window.__escapeDiag);
+    throw new Error(
+      `Escape did not close the drawer. focus before press: ${focusBeforePress}; ` +
+        `keydown capture/bubble: ${diag.capture}/${diag.bubble}; focus at keydown: ${diag.active}; ` +
+        `modal open: ${diag.modalOpen}; drawer open at keydown: ${diag.drawerOpen}; ` +
+        `errors: ${diag.errors.length ? diag.errors.join(' | ') : 'none'}`
+    );
+  }
   for (const region of await readBehind()) {
     expect(
       region.pointerEvents,
