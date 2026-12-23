@@ -1,3 +1,13 @@
+# v5.17.326 - The zakat page no longer guesses the nisab
+
+- Before any gold or silver price was entered, the nisab line printed a threshold of zero, while the result panel further down printed an em dash for the same number and the page's own sentence said the nisab cannot be calculated without a price. On a money screen a zero threshold reads as "every dirham owes zakat".
+
+- `computeNisab` returns `null` rather than `0` when the price is missing. That is the substantive change and not the em dash: a zero is a value and a missing value is not, and the type is what stops the next call site inheriting the same mistake. `priceMissing` is `threshold == null`, so every caller has to decide what to show.
+
+- The percentage follows: no `aria-valuenow` at all when there is no nisab, and the text says «—» instead of «0%». A bar with no value is indeterminate; a bar with zero says the reader is at the start of something. Those are different statements and only one of them is true - the same distinction as the nisab line itself.
+
+- `tests/zakat.test.js` renders the page with no price and asserts the nisab line, the percentage and the aria value all say the same thing, and the bad-price case of `computeNisab` now expects `null` with the reason in a comment.
+
 # v5.17.325 - The hadith you opened stays on screen
 
 - The hadith deep link was the third reveal with its own loop: wait for the card, scroll, focus, stop. Same two gaps as the reader's reveal that v5.17.323 replaced - it stopped on arrival, so a page that grew afterwards stranded the card, and when it gave up nobody was told. It is the shared watch now (`js/app/keepInView.js`), with `stillWanted` asking the URL, `block` from `hadithRevealBlock` (a card taller than the viewport aligns `nearest`, so its own header is not pushed off the top) and an `onGiveUp`.

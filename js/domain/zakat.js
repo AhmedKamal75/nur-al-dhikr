@@ -36,10 +36,13 @@ function num(v) {
  */
 export function computeNisab(prefs) {
   const basis = prefs?.basis === 'silver' ? 'silver' : 'gold';
-  const threshold =
-    basis === 'gold'
-      ? NISAB_GOLD_GRAMS * num(prefs?.goldPricePerGram)
-      : NISAB_SILVER_GRAMS * num(prefs?.silverPricePerGram);
+  const price = basis === 'gold' ? num(prefs?.goldPricePerGram) : num(prefs?.silverPricePerGram);
+  // (v5.17.326, C104) No price is not a price of zero. Returning 0 here let every
+  // caller print a threshold that looks computed - «حد النصاب: 0» - which on a
+  // money screen reads as "every dirham owes zakat". null forces each call site to
+  // decide what to show instead of remembering to check for 0.
+  const grams = basis === 'gold' ? NISAB_GOLD_GRAMS : NISAB_SILVER_GRAMS;
+  const threshold = price > 0 ? grams * price : null;
   return { basis, threshold };
 }
 
@@ -88,7 +91,7 @@ export function computeZakat(inputs, prefs) {
   const netWealth = Math.max(0, totalAssets - liabilities);
 
   const { basis, threshold } = computeNisab(prefs);
-  const priceMissing = threshold <= 0;
+  const priceMissing = threshold == null;
   const nisabMet = !priceMissing && netWealth >= threshold;
   const rawDue = nisabMet ? netWealth * ZAKAT_RATE : 0;
 

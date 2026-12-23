@@ -74,7 +74,9 @@ function nisabPanel(state, lang) {
         <input class="input" type="text" dir="ltr" data-bind="zakat-currency" data-ref="currency" value="${cur}" placeholder="${t('zakat.ph.currency', lang)}" />
       </label>
     </div>
-    <p class="panel__subtext">${t('zakat.nisabThreshold', lang)}: <b dir="ltr">${formatAmount(threshold, rawCur, lang)}</b></p>
+    <p class="panel__subtext">${t('zakat.nisabThreshold', lang)}: <b dir="ltr">${
+      threshold == null ? '—' : formatAmount(threshold, rawCur, lang)
+    }</b></p>
   </section>`;
 }
 
@@ -111,7 +113,10 @@ function resultPanel(state, lang) {
   const prefs = state.zakat.prefs;
   const r = computeZakat(state.zakat.inputs, prefs);
   const cur = prefs.currency || '';
-  const pct = Math.min(100, r.nisab > 0 ? Math.round((r.netWealth / r.nisab) * 100) : 0);
+  // (v5.17.326, C104) With no price there is no nisab, so there is no percentage
+  // either. 0 was a number the page could print, and a screen reader could read
+  // aloud, next to the same panel printing an em dash for the same missing value.
+  const pct = r.nisab == null ? null : Math.min(100, Math.round((r.netWealth / r.nisab) * 100));
   const statusChip = r.priceMissing
     ? `<span class="chip chip--amber">${t('zakat.priceRequiredShort', lang)}</span>`
     : r.nisabMet
@@ -132,10 +137,14 @@ function resultPanel(state, lang) {
       <div><dt>${t('zakat.nisab', lang)} (${r.nisabBasis === 'gold' ? t('zakat.goldStandardShort', lang) : t('zakat.silverStandardShort', lang)})</dt><dd dir="ltr">${r.priceMissing ? '—' : formatAmount(r.nisab, cur, lang)}</dd></div>
     </dl>
 
-    <div class="progress-bar" role="progressbar" aria-label="${t('zakat.nisabProgress', lang)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-      <div class="progress-bar__fill" style="--p:${(pct / 100).toFixed(3)}"></div>
+    <div class="progress-bar" role="progressbar" aria-label="${t('zakat.nisabProgress', lang)}"${
+      pct == null ? '' : ` aria-valuenow="${pct}"`
+    } aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar__fill" style="--p:${pct == null ? 0 : (pct / 100).toFixed(3)}"></div>
     </div>
-    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${digits(pct, lang)}%</p>
+    <p class="panel__subtext">${t('zakat.nisabProgress', lang)}: ${
+      pct == null ? '—' : `${digits(pct, lang)}%`
+    }</p>
 
     <div class="zakat-due">
       <span class="zakat-due__label">${t('zakat.dueLabel', lang)} (${digits('2.5', lang)}%)</span>

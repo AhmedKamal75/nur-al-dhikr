@@ -32,11 +32,14 @@ test('computeNisab multiplies weight by price for the chosen basis', () => {
   assert.equal(silver.threshold, 595);
 });
 
-test('computeNisab falls back to gold for unknown basis and bad prices', () => {
+test('computeNisab falls back to gold for unknown basis, and null for no price', () => {
   const prefs = { basis: 'banana', goldPricePerGram: 'not-a-number', silverPricePerGram: -3 };
   const { basis, threshold } = computeNisab(prefs);
   assert.equal(basis, 'gold');
-  assert.equal(threshold, 0); // unpriced metals can never be crossed
+  // (v5.17.326, C104) Not 0. A zero threshold is a number the page could print
+  // as a nisab of zero, which on a money screen reads as "every dirham owes
+  // zakat"; null makes every call site decide what to show instead.
+  assert.equal(threshold, null);
 });
 
 test('roundUpToUnit always rounds the due UP, never down', () => {
@@ -155,4 +158,27 @@ test('daysUntilHawl: future, today, and past cases at day granularity', () => {
 test('computeFitr floors fractional household size (never bills a phantom person)', () => {
   assert.equal(computeFitr(10, 2.9).people, 2);
   assert.equal(computeFitr(10, 2.9).total, 20);
+});
+
+test('no price: the nisab line, the percentage and the aria value agree', async () => {
+  // (v5.17.326, C104) The page printed a nisab of zero before any price was
+  // entered, while the result panel below printed an em dash for the same number
+  // and the page's own sentence said the nisab cannot be calculated without a
+  // price. A zero threshold on a money screen reads as "every dirham owes zakat",
+  // and the progress bar told a screen reader "0 percent" beside it.
+  const { renderZakat } = await import('../js/views/zakat.js');
+  const state = {
+    settings: { language: 'en' },
+    zakat: {
+      prefs: { basis: 'gold', goldPricePerGram: 0, silverPricePerGram: 0, currency: 'EGP' },
+      inputs: { cash: '50000', goldGrams: '', silverGrams: '', liabilities: '' },
+    },
+    zakatHistory: [],
+  };
+  const html = renderZakat(state);
+  assert.match(html, /<b dir="ltr">—<\/b>/, 'the nisab line says — rather than 0');
+  assert.doesNotMatch(html, /<b dir="ltr">0<\/b>/, 'and never a computed-looking zero');
+  assert.doesNotMatch(html, /aria-valuenow="0"/, 'the bar does not announce 0 percent');
+  assert.doesNotMatch(html, />0%</, 'and the text does not print 0%');
+  assert.match(html, /: —<\/p>/, 'the progress line says — too');
 });

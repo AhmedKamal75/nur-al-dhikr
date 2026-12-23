@@ -2,6 +2,13 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.326",
+      "title": "The zakat page no longer guesses the nisab",
+      "date": "2026-12-23",
+      "en": "Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.",
+      "ar": "قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه."
+    },
+    {
       "version": "5.17.325",
       "title": "The hadith you opened stays on screen",
       "date": "2026-12-22",
@@ -28,13 +35,6 @@
       "date": "2026-12-21",
       "en": "The Moonsighting Committee method was an approximation of the published rule. It now follows the rule itself, so at high latitudes the times change by up to an hour at midsummer and midwinter, and they now match the authority's own timetable. …",
       "ar": "كانت طريقة لجنة رؤية الهلال تقريبًا للقاعدة المنشورة، وصارت تتبع القاعدة نفسها، فتتغيّر المواقيت في العروض العالية بما يصل إلى ساعة في منتصف الصيف ومنتصف الشتاء، وتطابق الآن جدول الجهة نفسها."
-    },
-    {
-      "version": "5.17.321",
-      "title": "The verse still comes back",
-      "date": "2026-12-21",
-      "en": "Sometimes the app stopped looking for your verse before it was on screen. It now keeps going until the verse is there, or until you start scrolling yourself. …",
-      "ar": "كان التطبيق أحيانًا يتوقف عن البحث عن آيتك قبل أن تصل إلى الشاشة. صار يواصل حتى تكون الآية هناك، أو حتى تبدأ بالتمرير بنفسك."
     }
   ]
 }

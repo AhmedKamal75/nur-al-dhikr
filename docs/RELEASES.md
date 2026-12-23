@@ -17,6 +17,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.326 - The zakat page no longer guesses the nisab
+
+Date: 2026-12-23
+
+- Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.
+
+Arabic: قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه.
+
 ## v5.17.325 - The hadith you opened stays on screen
 
 Date: 2026-12-22
