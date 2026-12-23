@@ -408,7 +408,7 @@ same way and will fail the same way on the next bad evening, so the image covers
 
 ## 5. The standing ledger
 
-Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 105 rows. Its
+Full detail and per-row evidence: **`docs/OPEN-ISSUES.md`** — 106 rows. Its
 header, its summary table and its rows are cross-checked by
 `tests/open-issues-ledger.test.js`, so the document cannot quietly disagree
 with itself.

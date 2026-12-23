@@ -6,7 +6,7 @@
  */
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
-import { escapeHTML, highlightMatch, pickLocale } from '../core/utils.js';
+import { escapeHTML, highlightMatch, excerptAround, pickLocale } from '../core/utils.js';
 import {
   ayahCountPhrase,
   wordCount,
@@ -144,7 +144,7 @@ function tafsirResultRow(state, hit, editionId, editionName, lang, terms = []) {
   return `
   <div class="quran-hit">
     <a class="quran-hit__reader" href="${buildHash(VIEWS.QURAN, { id: hit.s, ay: String(hit.a) })}" data-action="navigate" data-view="${VIEWS.QURAN}" data-id="${hit.s}" data-ay="${escapeHTML(String(hit.a))}">
-      <p class="quran-hit__translation" dir="auto">${highlightMatch(text.length > 220 ? `${text.slice(0, 220)}…` : text, terms)}</p>
+      <p class="quran-hit__translation" dir="auto">${highlightMatch(excerptAround(text, terms, 220), terms)}</p>
       <span class="quran-hit__ref">${refLabel} ${editionName ? `· ${escapeHTML(editionName)}` : ''} ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 12 })}</span>
     </a>
     ${mushafLink}
