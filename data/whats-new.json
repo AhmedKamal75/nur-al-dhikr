@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.330",
+      "title": "The Umm al-Qura method now says which calendar its Ramadan rule follows",
+      "titleAr": "طريقة أم القرى تقول الآن أي تقويم تتبعه في رمضان",
+      "date": "2026-12-23",
+      "en": "The Umm al-Qura method's Ramadan interval follows the app's own calendar. That was already true, and the method note now says so, because on the day that calendar and the printed Umm al-Qura calendar disagree Isha can be about half an hour out.",
+      "ar": "مدة الـ١٢٠ دقيقة في طريقة أم القرى تتبع تقويم التطبيق الحسابي. كان ذلك صحيحًا من قبل، وملاحظة الطريقة تقوله الآن، لأن العشاء في اليوم الذي يفترق فيه عن تقويم أم القرى المطبوع قد تختلف بنحو نصف ساعة."
+    },
+    {
       "version": "5.17.329",
       "title": "Search marks the word you searched for",
       "titleAr": "البحث يُبرز الكلمة التي بحثت عنها",
@@ -32,14 +40,6 @@
       "date": "2026-12-23",
       "en": "Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.",
       "ar": "قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه."
-    },
-    {
-      "version": "5.17.325",
-      "title": "The hadith you opened stays on screen",
-      "titleAr": "الحديث الذي تفتحه يبقى على الشاشة",
-      "date": "2026-12-22",
-      "en": "A hadith you opened could slide off screen if the page kept loading around it. It now stays in view until you scroll yourself — and if it can't, the app says so and marks it for you.",
-      "ar": "كان الحديث الذي تفتحه قد ينزلق خارج الشاشة إذا واصلت الصفحة التحميل حوله. صار يبقى أمامك حتى تمرّر بنفسك، وإن تعذّر، أخبرك التطبيق ويبقى الحديث محدَّدًا لك."
     }
   ]
 }

@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.330 - The Umm al-Qura method now says which calendar its Ramadan rule follows
+
+Date: 2026-12-23
+
+- The Umm al-Qura method's Ramadan interval follows the app's own calendar. That was already true, and the method note now says so, because on the day that calendar and the printed Umm al-Qura calendar disagree Isha can be about half an hour out.
+
+Arabic title: طريقة أم القرى تقول الآن أي تقويم تتبعه في رمضان
+
+Arabic: مدة الـ١٢٠ دقيقة في طريقة أم القرى تتبع تقويم التطبيق الحسابي. كان ذلك صحيحًا من قبل، وملاحظة الطريقة تقوله الآن، لأن العشاء في اليوم الذي يفترق فيه عن تقويم أم القرى المطبوع قد تختلف بنحو نصف ساعة.
+
 ## v5.17.329 - Search marks the word you searched for
 
 Date: 2026-12-23

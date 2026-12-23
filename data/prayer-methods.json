@@ -3,13 +3,19 @@
   "methods": [
     {
       "id": "MWL",
-      "angles": { "fajr": 18, "isha": 17 },
+      "angles": {
+        "fajr": 18,
+        "isha": 17
+      },
       "source": {
         "body": "Muslim World League",
         "document": "Fajr 18°, Isha 17° convention",
         "verified": false
       },
-      "region": { "en": "Worldwide default", "ar": "الافتراضي العالمي" },
+      "region": {
+        "en": "Worldwide default",
+        "ar": "الافتراضي العالمي"
+      },
       "note": {
         "en": "Fajr 18°, Isha 17° — the worldwide default.",
         "ar": "فجر 18° وعشاء 17° — الافتراضي العالمي."
@@ -17,13 +23,19 @@
     },
     {
       "id": "ISNA",
-      "angles": { "fajr": 15, "isha": 15 },
+      "angles": {
+        "fajr": 15,
+        "isha": 15
+      },
       "source": {
         "body": "Islamic Society of North America",
         "document": "Fajr 15°, Isha 15° convention",
         "verified": false
       },
-      "region": { "en": "North America", "ar": "أمريكا الشمالية" },
+      "region": {
+        "en": "North America",
+        "ar": "أمريكا الشمالية"
+      },
       "note": {
         "en": "Fifteen-degree twilight, tuned for higher latitudes.",
         "ar": "شفق الدرجة الخامسة عشرة، مضبوط لخطوط العرض العالية."
@@ -31,13 +43,19 @@
     },
     {
       "id": "Egyptian",
-      "angles": { "fajr": 19.5, "isha": 17.5 },
+      "angles": {
+        "fajr": 19.5,
+        "isha": 17.5
+      },
       "source": {
         "body": "Egyptian General Authority of Survey",
         "document": "Fajr 19.5°, Isha 17.5° convention",
         "verified": false
       },
-      "region": { "en": "Egypt and the Levant", "ar": "مصر والشام" },
+      "region": {
+        "en": "Egypt and the Levant",
+        "ar": "مصر والشام"
+      },
       "note": {
         "en": "Fajr 19.5° — the earliest Fajr of the standard methods.",
         "ar": "فجر 19.5° — أبكر فجر بين الطرق القياسية."
@@ -45,13 +63,19 @@
     },
     {
       "id": "Karachi",
-      "angles": { "fajr": 18, "isha": 18 },
+      "angles": {
+        "fajr": 18,
+        "isha": 18
+      },
       "source": {
         "body": "University of Islamic Sciences, Karachi",
         "document": "Fajr 18°, Isha 18° convention",
         "verified": false
       },
-      "region": { "en": "South Asia", "ar": "جنوب آسيا" },
+      "region": {
+        "en": "South Asia",
+        "ar": "جنوب آسيا"
+      },
       "note": {
         "en": "Matched 18° pair used across South Asia.",
         "ar": "زوج متماثل 18° مستخدم في جنوب آسيا."
@@ -70,21 +94,31 @@
         "document": "Fajr 18.5°; Isha 90 minutes after Maghrib (120 in Ramadan)",
         "verified": false
       },
-      "region": { "en": "Saudi Arabia", "ar": "السعودية" },
+      "region": {
+        "en": "Saudi Arabia",
+        "ar": "السعودية"
+      },
       "note": {
-        "en": "Isha follows Maghrib by minutes (90, or 120 in Ramadan), not degrees.",
-        "ar": "العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات."
+        "en": "Isha follows Maghrib by minutes (90, or 120 in Ramadan), not degrees. The 120-minute interval follows this app's calendar; on the day that calendar and the printed Umm al-Qura calendar disagree, Isha can be 30 minutes out.",
+        "ar": "العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات. ومدة الـ١٢٠ دقيقة تتبع تقويم التطبيق الحسابي لا تقويم أم القرى المطبوع؛ وفي اليوم الذي يفترق فيه التقويمان قد تختلف العشاء بينهما بنحو ٣٠ دقيقة."
       }
     },
     {
       "id": "Tehran",
-      "angles": { "fajr": 17.7, "isha": 14, "maghribAngle": 4.5 },
+      "angles": {
+        "fajr": 17.7,
+        "isha": 14,
+        "maghribAngle": 4.5
+      },
       "source": {
         "body": "Institute of Geophysics, University of Tehran",
         "document": "Fajr 17.7°, Isha 14°, Maghrib 4.5° convention",
         "verified": false
       },
-      "region": { "en": "Iran", "ar": "إيران" },
+      "region": {
+        "en": "Iran",
+        "ar": "إيران"
+      },
       "note": {
         "en": "Maghrib at 4.5° below the horizon, per Iranian convention.",
         "ar": "المغرب عند 4.5° تحت الأفق حسب العرف الإيراني."
@@ -92,14 +126,20 @@
     },
     {
       "id": "MoonsightingCommittee",
-      "angles": { "fajr": 18, "isha": 18 },
+      "angles": {
+        "fajr": 18,
+        "isha": 18
+      },
       "source": {
         "body": "Moonsighting Committee, Khalid Shaukat",
         "document": "Fajr 18° and Isha 18° compared against a latitude- and season-dependent value: later Fajr, earlier Isha; one seventh of the night between 55° and 60°; Maghrib +3, Dhuhr +5. Rule: moonsighting.com/how-we.html. Values: moonsighting.com/praytable.php",
         "url": "https://www.moonsighting.com/how-we.html",
         "verified": true
       },
-      "region": { "en": "North America, and wherever the method is used", "ar": "أمريكا الشمالية، وحيث تُستخدم الطريقة" },
+      "region": {
+        "en": "North America, and wherever the method is used",
+        "ar": "أمريكا الشمالية، وحيث تُستخدم الطريقة"
+      },
       "note": {
         "en": "The full rule, not an approximation: the 18° time compared with a latitude- and season-dependent value.",
         "ar": "الطريقة الكاملة لا تقريب لها: وقت ١٨° يُقارَن بقيمة تعتمد على خط العرض والفصل."

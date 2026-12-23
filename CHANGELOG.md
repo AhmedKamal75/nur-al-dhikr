@@ -1,3 +1,9 @@
+# v5.17.330 - The Umm al-Qura method now says which calendar its Ramadan rule follows
+
+- The Umm al-Qura method's Ramadan interval follows the app's own tabular calendar, not the printed Umm al-Qura calendar, so on the day the two disagree Isha can be about 30 minutes out. That was already true and the method note now says so - nothing about the times changed. The note is `prayer.methodNote.UmmAlQura`, mirrored in `data/prayer-methods.json`, pinned together by `tests/p2-roadmap-fixes.test.js`.
+
+- `ROUTE_CSS` and `GLOBAL_SHEETS` move to `js/core/config/routeCss.js`, a pure module that imports only `views.js`, so the route-scoped CSS guard can read the same table the renderer injects from. `renderer.js` imports it and keeps `QURAN_CSS_ROUTES` exported. No reader-visible change.
+
 # v5.17.329 - Search marks the word you searched for
 
 - The search matched through a folded string and the highlight marked a literal one, so a row the index found could render with nothing marked in it: «بقره» could not mark «البقرة», and a vocalized row matched an unvocalized query and showed no mark at all. `foldWithOffsets` and `excerptAround` live in `js/core/utils.js`, `highlightMatch` folds both sides with the same rule the search uses and marks the raw span each match maps back to, and `js/views/search.js:147` renders the text around the match instead of cutting a translation at 220 characters from the head.

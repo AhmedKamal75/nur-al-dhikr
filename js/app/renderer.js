@@ -65,6 +65,7 @@ import {
   trackHadithReveal,
 } from '../ui/readingTokens.js';
 import { VIEWS, APP_NAME } from '../core/config.js';
+import { ROUTE_CSS } from '../core/config/routeCss.js';
 import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
 import { scrollBehavior } from '../core/utils.js';
@@ -351,7 +352,7 @@ export function mountShell() {
  * probed live (mushaf 40, quran 27, roots 8; every other route 0).
  * Exported for unit tests; the injection itself is e2e-covered.
  */
-export const QURAN_CSS_ROUTES = new Set([VIEWS.MUSHAF, VIEWS.QURAN, VIEWS.ROOTS]);
+export const QURAN_CSS_ROUTES = new Set(ROUTE_CSS.quran.views);
 
 /**
  * (v5.17.22) Route → stylesheet, so a second one does not need a second
@@ -359,16 +360,19 @@ export const QURAN_CSS_ROUTES = new Set([VIEWS.MUSHAF, VIEWS.QURAN, VIEWS.ROOTS]
  * therefore rendered unstyled: it is neither the mushaf nor the reader, and
  * making course visitors download 500 unrelated rules to fix that would have
  * been the wrong trade in the other direction.
+ *
+ * (C302) The table itself now lives in `js/core/config/routeCss.js`, a pure
+ * module, so the guard that checks "a route sheet's class rendered from a route
+ * that does not load it" can import the same list this injector uses instead of
+ * keeping a second copy. Two copies of this table is how the defect it guards
+ * came back the second time.
  */
-export const ROUTE_CSS = Object.freeze({
-  quran: { routes: QURAN_CSS_ROUTES, href: 'assets/css/quran.css' },
-  tajweedCourse: { routes: new Set([VIEWS.TAJWEED_COURSE]), href: 'assets/css/tajweed-course.css' },
-});
+export { ROUTE_CSS } from '../core/config/routeCss.js';
 
 /** Inject a route's stylesheet once per session, on first entry to a route that needs it. */
 function injectRouteCss(key, view) {
   const entry = ROUTE_CSS[key];
-  if (!entry || !entry.routes.has(view)) return false;
+  if (!entry || !entry.views.includes(view)) return false;
   if (typeof document === 'undefined') return false;
   if (document.querySelector(`link[data-route-css="${key}"]`)) return true;
   const link = document.createElement('link');
