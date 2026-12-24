@@ -1017,6 +1017,16 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   approximate and labelled as such (`mushaf.hizbApprox`). Empty/error states: a failed page fetch
   renders error + Retry, never a blank page.
 - **Data source** `data/mushaf/` + `data/mushaf-meta.json` (D-04), `settings.mushafPrefs`.
+- **Switching to the classic reader, and the place it keeps** The mushaf and S11 are two surfaces
+  over the same book, and the switch between them is a control in each view, not a setting:
+  `quran.viewInMushaf` in the classic reader opens the same surah here through
+  `mushaf-open-at-surah` (`js/app/handlers/quran.js:514`), and the home screen's continue card uses
+  the same action. The place carries at **surah granularity only**: the action resolves the surah to
+  its first page through `mushaf-meta.json`'s `surahFirstPage` map (S55 → page 531, S56 → page 534),
+  so a reader who stops at Ar-Rahman 68 and switches lands at the start of Ar-Rahman and has to find
+  their place by eye. That is the behaviour a port copies; verse granularity would be a change to the
+  web app first. The two surfaces also share no fit: the auto-fit scale above belongs to this page
+  box, and the classic reader reflows with no scale at all.
 - **Strings** `mushaf.*` (113), `khatma.*` (30).
 - **Native notes** Fullscreen becomes immersive mode; wake lock becomes `FLAG_KEEP_SCREEN_ON`; pinch
   becomes a `transformable` modifier writing the same shared pref. The auto-fit engine must be ported
