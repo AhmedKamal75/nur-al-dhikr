@@ -53,10 +53,10 @@ object Kashida {
         return out
     }
 
-    /** The most tatweels one join should carry. Beyond this the stroke reads as
-     *  strained rather than printed, so a line that would need more is left
-     *  slightly short instead of being dragged. */
-    const val MAX_PER_POINT = 3
+    /** A ceiling, not a style: high enough that a line with joins to spare is
+     *  filled, and only a line with almost none is left short. The page reports
+     *  the worst per-join stretch in em so the look is measured, not assumed. */
+    const val MAX_PER_POINT = 12
 
     /**
      * Insert tatweels into one word, spread over its legal points and capped at

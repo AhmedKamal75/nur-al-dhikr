@@ -442,8 +442,9 @@ class ScreenshotTest {
         val measured = fit ?: error("kashida $page never reported a fit")
         Log.i(
             TAG,
-            "kashida $page: sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px " +
-                "gap=${measured.worstLineGapPx}px overflow=${measured.lineOverflowPx}px",
+            "kashida $page: full=${measured.linesFull} printShort=${measured.linesShortByPrint} " +
+                "capShort=${measured.linesShortByCap} worstJoinEm=${measured.worstJoinEm} " +
+                "sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px",
         )
         save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }

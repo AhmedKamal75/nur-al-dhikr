@@ -215,6 +215,27 @@ fun MushafGridPage(
     // the parent asked for, because it is what the eye sees as airy spacing.
     val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
 
+    val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
+    val plans = remember(grid, page, fontSizeSp, pageWidth) {
+        val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
+        val lastAyah = ayahLines.lastOrNull()?.number
+        val out = HashMap<Int, LinePlan>()
+        for ((index, line) in grid.lines.withIndex()) {
+            if (line.type != GridLineType.AYAH) continue
+            val next = grid.lines.getOrNull(index + 1)
+            val printShort = line.number == lastAyah || next?.type == GridLineType.SURAH
+            out[line.number] = LinePlanner.plan(
+                items = lineItems(line, page),
+                printShort = printShort,
+                pageWidthPx = pageWidth,
+                fontSizePx = fontSize,
+                style = lineStyle,
+                measurer = measurer,
+            )
+        }
+        out
+    }
+
     LaunchedEffect(box, pageNumber, fontSize) {
         if (box.height > 0) {
             onFitResult(
@@ -230,6 +251,10 @@ fun MushafGridPage(
                     pageHeightPx = pageHeight.toInt(),
                     lineHeightPx = lineHeight,
                     worstLineGapPx = worstLineGapPx,
+                    linesFull = plans.values.count { it.fit == LineFit.FULL },
+                    linesShortByPrint = plans.values.count { it.fit == LineFit.SHORT_BY_PRINT },
+                    linesShortByCap = plans.values.count { it.fit == LineFit.SHORT_BY_CAP },
+                    worstJoinEm = plans.values.maxOfOrNull { it.perJoinEm } ?: 0f,
                 ),
             )
         }
@@ -369,65 +394,18 @@ fun MushafGridPage(
                                 maxLines = 1,
                             )
                             GridLineType.AYAH -> {
-                                // The print fills a line by elongating its letters,
-                                // not by spreading its words. A line short of the
-                                // page's width gets tatweels at its legal joins;
-                                // one that is already full is left alone. A line
-                                // with too few joins to reach the width falls back
-                                // to being centred, which is what the print does
-                                // with a short line.
-                                val items = lineItems(line, page)
-                                val style = TextStyle(
-                                    fontFamily = typeface.family,
-                                    fontSize = fontSizeSp,
-                                    color = ink,
-                                )
-                                val measured = if (items.isEmpty()) {
-                                    0f
-                                } else {
-                                    measurer.measure(
-                                        text = items.joinToString(" "),
-                                        style = style,
-                                        constraints = Constraints(maxWidth = Int.MAX_VALUE),
-                                    ).size.width.toFloat()
-                                }
-                                val oneTatweel = measurer.measure(
-                                    text = "\u0640",
-                                    style = style,
-                                    constraints = Constraints(maxWidth = Int.MAX_VALUE),
-                                ).size.width.toFloat().coerceAtLeast(0.01f)
-                                val deficit = pageWidth - measured
-                                val kashida = if (deficit > oneTatweel * 2f) {
-                                    val count = (deficit / oneTatweel).toInt()
-                                    Kashida.stretchLine(items, count, Kashida.MAX_PER_POINT)
-                                } else {
-                                    items
-                                }
-                                val stretched = if (kashida.isEmpty()) {
-                                    0f
-                                } else {
-                                    measurer.measure(
-                                        text = kashida.joinToString(" "),
-                                        style = style,
-                                        constraints = Constraints(maxWidth = Int.MAX_VALUE),
-                                    ).size.width.toFloat()
-                                }
-                                // Filled by its letters: lay it out as it is. Short
-                                // even after the cap: centre it and leave it short.
-                                // A line slightly short is invisible; a line dragged
-                                // by two long strokes is the first thing the eye
-                                // finds, so a short line never gets spread instead.
+                                val plan = plans[line.number]
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = if (stretched >= pageWidth * 0.97f) {
+                                    horizontalArrangement = if (plan?.fit == LineFit.FULL) {
                                         Arrangement.Start
                                     } else {
                                         Arrangement.Center
                                     },
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    for (item in kashida) {
-                                        Text(text = item, style = style, maxLines = 1)
+                                    for (item in plan?.items ?: emptyList()) {
+                                        Text(text = item, style = lineStyle, maxLines = 1)
                                     }
                                 }
                             }
