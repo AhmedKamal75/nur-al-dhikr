@@ -70,29 +70,37 @@ class ScreenshotTest {
     /**
      * The still has to survive the test run and reach the runner.
      *
-     * Two walls, both hit already. `connectedDebugAndroidTest` uninstalls the APK
-     * when it finishes, so anything in the app's own directories is gone by the
-     * time `adb pull` or `run-as` runs. And /data/local/tmp belongs to the shell
-     * user, so the app cannot create a file there - `executeShellCommand` hands
-     * back the *read* end of the command's stdout, and writing to it fails with
-     * EBADF.
+     * Three walls, all hit already, each one measured rather than guessed:
      *
-     * So: the app writes into its own cache, and the shell copies it out through
-     * `run-as`, with the redirect performed by the shell on the far side of the
-     * pipe. The file then sits in /data/local/tmp owned by shell, outlives the
-     * uninstall, and `adb pull` can read it.
+     * 1. `connectedDebugAndroidTest` uninstalls the APK when it finishes, so
+     *    anything in the app's own directories is gone before `adb pull` runs,
+     *    and `run-as` then answers "unknown package".
+     * 2. /data/local/tmp belongs to the shell user, so the app cannot create a
+     *    file there itself.
+     * 3. `executeShellCommand` hands back the *read* end of the command's
+     *    stdout. Writing a bitmap into it fails with EBADF (bad file
+     *    descriptor), which is what the previous attempt did.
+     *
+     * `executeShellCommandRw` is the one that works: it gives a writable pipe
+     * to the command's stdin, so the shell's own `cat` creates the file in its
+     * own directory. The bytes then outlive the uninstall and `adb pull` reads
+     * them.
      *
      * The size is checked here, in the test, so a broken capture is a red run
-     * rather than a green one with an empty artifact.
+     * rather than a green one with an empty artifact. That check has already
+     * earned its place: it is what turned this run red instead of shipping an
+     * empty screenshots directory.
      */
     private fun save(name: String, bitmap: Bitmap) {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(localDir, name).outputStream().use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         val target = "/data/local/tmp/screenshots/$name"
         shell("mkdir -p /data/local/tmp/screenshots")
-        shell("run-as ${context.packageName} cat cache/screenshots/$name > $target")
+        val (stdin, stdout) = automation.executeShellCommandRw("cat > $target")
+        java.io.FileOutputStream(stdin.fileDescriptor).use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+        // Reading the command's stdout to EOF is what waits for `cat` to exit.
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(stdout).use { it.readBytes() }
         val bytes = shell("stat -c %s $target").trim().toIntOrNull() ?: 0
         check(bytes > 1024) { "capture $name never reached $target (size=$bytes)" }
     }
