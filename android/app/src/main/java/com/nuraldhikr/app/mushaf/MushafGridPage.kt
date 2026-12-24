@@ -257,6 +257,9 @@ fun MushafGridPage(
                     linesShortByPrint = plans.values.count { it.fit == LineFit.SHORT_BY_PRINT },
                     linesShortByCap = plans.values.count { it.fit == LineFit.SHORT_BY_CAP },
                     worstJoinEm = plans.values.maxOfOrNull { it.perJoinEm } ?: 0f,
+                    joinsUsed = plans.values.sumOf { it.joinsUsed },
+                    wordsUntouched = plans.values.sumOf { it.wordsUntouched },
+                    wordsTotal = plans.values.sumOf { it.wordsTotal },
                 ),
             )
         }

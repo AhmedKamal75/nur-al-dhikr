@@ -31,9 +31,18 @@ data class LinePlan(
     val items: List<String>,
     /** The worst join's stretch, in em, on this line. */
     val perJoinEm: Float,
+    /** Joins on this line that carry a stretch. The print's restraint is the
+     *  property worth measuring: a handful per line, not most words. */
+    val joinsUsed: Int = 0,
+    /** Words left untouched, which should be the large majority. */
+    val wordsUntouched: Int = 0,
+    val wordsTotal: Int = 0,
 )
 
 object LinePlanner {
+    /** The longest stretch one join should carry, in em. */
+    private const val MAX_JOIN_EM = 1.2f
+
     /**
      * @param printShort true when the print itself leaves this line short - the
      *   last line of the page, or the last line of a surah.
@@ -69,7 +78,10 @@ object LinePlanner {
         if (points == 0) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
 
         val wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
-        val stretched = Kashida.stretchLine(items, wanted, Kashida.MAX_PER_POINT)
+        // At most this many tatweels at one join: long enough to read as a
+        // deliberate stretch, short enough that nobody points at it.
+        val maxPerJoin = (MAX_JOIN_EM * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
+        val stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
         val achieved = width(stretched)
         // The worst join is measured on the string that is actually drawn: the
         // longest run of tatweels in any one word. Estimating it from the total
@@ -89,6 +101,15 @@ object LinePlanner {
         }
         val perJoin = longest * (tatweel / fontSizePx.coerceAtLeast(0.01f))
         val full = achieved >= pageWidthPx * 0.97f
-        return LinePlan(if (full) LineFit.FULL else LineFit.SHORT_BY_CAP, stretched, perJoin)
+        val joinsUsed = stretched.count { it.contains('ـ') }
+        val untouched = stretched.count { !it.contains('ـ') }
+        return LinePlan(
+            fit = if (full) LineFit.FULL else LineFit.SHORT_BY_CAP,
+            items = stretched,
+            perJoinEm = perJoin,
+            joinsUsed = joinsUsed,
+            wordsUntouched = untouched,
+            wordsTotal = items.size,
+        )
     }
 }

@@ -444,7 +444,8 @@ class ScreenshotTest {
             TAG,
             "kashida $page: full=${measured.linesFull} printShort=${measured.linesShortByPrint} " +
                 "capShort=${measured.linesShortByCap} worstJoinEm=${measured.worstJoinEm} " +
-                "sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px",
+                "joins=${measured.joinsUsed} untouched=${measured.wordsUntouched}/${measured.wordsTotal} " +
+                "sp=${measured.fontSizeSp}",
         )
         save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }

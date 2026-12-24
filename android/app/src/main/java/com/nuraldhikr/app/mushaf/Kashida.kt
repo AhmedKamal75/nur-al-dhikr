@@ -86,6 +86,56 @@ object Kashida {
     fun linePoints(words: List<String>): Int = words.sumOf { points(it).size }
 
     /**
+     * Put the stretch in as FEW joins as possible.
+     *
+     * A printed line does not look stretched all over: most of its words are
+     * untouched and the stretch lives in a handful of joins, each long enough to
+     * read as a deliberate stretch. Spreading a little into every join reaches
+     * the same width and reads as a comb - every word caught in a bar - which is
+     * what the first attempt looked like.
+     *
+     * So this picks the fewest joins that can carry the stretch inside
+     * [maxPerJoin], spreads them across the line rather than bunching them in one
+     * word, and leaves every other join alone.
+     */
+    fun stretchFew(words: List<String>, count: Int, maxPerJoin: Int): List<String> {
+        if (count <= 0 || maxPerJoin <= 0) return words
+        data class Join(val word: Int, val at: Int)
+        val joins = ArrayList<Join>()
+        for ((w, word) in words.withIndex()) {
+            for (at in points(word)) joins.add(Join(w, at))
+        }
+        if (joins.isEmpty()) return words
+        val k = ((count + maxPerJoin - 1) / maxPerJoin).coerceIn(1, joins.size)
+        val chosen = ArrayList<Int>(k)
+        for (j in 0 until k) {
+            chosen.add(if (k == 1) joins.size / 2 else Math.round(j * (joins.size - 1).toFloat() / (k - 1)))
+        }
+        val perJoin = IntArray(joins.size)
+        var given = 0
+        for ((i, index) in chosen.withIndex()) {
+            val share = if (i == chosen.lastIndex) count - given else count / k
+            val capped = share.coerceAtMost(maxPerJoin)
+            perJoin[index] = capped
+            given += capped
+        }
+        val out = ArrayList<String>(words.size)
+        for ((w, word) in words.withIndex()) {
+            val sb = StringBuilder()
+            for (i in word.indices) {
+                sb.append(word[i])
+                for ((index, join) in joins.withIndex()) {
+                    if (join.word == w && join.at == i + 1 && perJoin[index] > 0) {
+                        repeat(perJoin[index]) { sb.append(TATWEEL) }
+                    }
+                }
+            }
+            out.add(sb.toString())
+        }
+        return out
+    }
+
+    /**
      * Spread [count] tatweels across a line's words in proportion to the joins
      * each offers, never more than [cap] at any one join. The result may be short
      * of the request when the line has fewer joins than the stretch needs - the
