@@ -171,7 +171,13 @@ jobs:
             # Launch the app itself and capture THAT: after the instrumented test
             # finishes the activity is gone and the launcher is on screen, which is
             # what the first screenshot artifact turned out to be.
-            adb shell am start -n com.nuraldhikr.app.debug/com.nuraldhikr.app.MainActivity || true
+            # The instrumentation is still tearing down when the tests return: a
+            # plain `am start` right after them is refused (result code -92) and
+            # the launcher stays on screen. Stop the test package, wait, then start
+            # the app and wait for it to report itself displayed.
+            adb shell am force-stop com.nuraldhikr.app.debug.test || true
+            sleep 3
+            adb shell am start -W -n com.nuraldhikr.app.debug/com.nuraldhikr.app.MainActivity || true
             sleep 5
             adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
             adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true

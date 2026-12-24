@@ -3,6 +3,7 @@ package com.nuraldhikr.app
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
@@ -29,7 +30,7 @@ class HomeSmokeTest {
         // that something was not displayed.
         rule.onRoot().printToLog("HOME_TREE")
         rule.onNodeWithTag("app-title").assertExists()
-        rule.onNodeWithTag("app-title").assertIsDisplayed()
+        rule.onNodeWithTag("app-title").performScrollTo().assertIsDisplayed()
         rule.onNodeWithTag("next-prayer-card").assertIsDisplayed()
         rule.onNodeWithTag("next-prayer-name").assertIsDisplayed()
         rule.onNodeWithTag("countdown").assertIsDisplayed()

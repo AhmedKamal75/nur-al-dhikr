@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuraldhikr.app.R
 import com.nuraldhikr.app.prayer.CountryMethods
+import com.nuraldhikr.app.ui.theme.ThemeMode
 import com.nuraldhikr.app.prayer.DaySchedule
 import com.nuraldhikr.app.prayer.NextPrayer
 import com.nuraldhikr.app.prayer.Prayer
@@ -61,6 +63,8 @@ fun HomeScreen(
     asr: PrayerEngine.AsrSchool = PrayerEngine.AsrSchool.Standard,
     onOpenReading: () -> Unit = {},
     country: CountryMethods.Row? = null,
+    themeMode: ThemeMode = ThemeMode.System,
+    onThemeModeChange: (ThemeMode) -> Unit = {},
 ) {
     var now by remember { mutableStateOf(Instant.now()) }
     LaunchedEffect(Unit) {
@@ -144,6 +148,31 @@ fun HomeScreen(
             modifier = Modifier.testTag("open-reading"),
         ) {
             Text(stringResource(R.string.open_reading))
+        }
+
+        // The mode lives here until there is a settings screen to hold it.
+        Text(
+            text = stringResource(R.string.theme_mode_title),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            // Three chips with Arabic labels are wider than a narrow phone: without
+            // this the row forces the column past the viewport and the screen's own
+            // content is laid out off-screen. The Robolectric test caught exactly
+            // that when the mode row was added.
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .testTag("theme-mode-row"),
+        ) {
+            ThemeMode.entries.forEach { option ->
+                androidx.compose.material3.FilterChip(
+                    selected = option == themeMode,
+                    onClick = { onThemeModeChange(option) },
+                    label = { Text(option.arabicLabel) },
+                    modifier = Modifier.testTag("theme-${option.id}"),
+                )
+            }
         }
     }
 }

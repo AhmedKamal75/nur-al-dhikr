@@ -33,12 +33,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            NurTheme {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val (mode, setMode) = com.nuraldhikr.app.ui.theme.rememberThemeMode(context)
+            NurTheme(mode = mode) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
-                    AppRoot()
+                    AppRoot(themeMode = mode, onThemeModeChange = setMode)
                 }
             }
         }
@@ -50,7 +52,10 @@ class MainActivity : ComponentActivity() {
  * phone's own locale decides: an Arabic phone gets RTL, an English phone LTR.
  */
 @Composable
-fun AppRoot() {
+fun AppRoot(
+    themeMode: com.nuraldhikr.app.ui.theme.ThemeMode = com.nuraldhikr.app.ui.theme.ThemeMode.System,
+    onThemeModeChange: (com.nuraldhikr.app.ui.theme.ThemeMode) -> Unit = {},
+) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     var showReading by remember { mutableStateOf(false) }
     CompositionLocalProvider(
@@ -75,6 +80,8 @@ fun AppRoot() {
                 asr = PrayerEngine.AsrSchool.Standard,
                 onOpenReading = { showReading = true },
                 country = egypt,
+                themeMode = themeMode,
+                onThemeModeChange = onThemeModeChange,
             )
         }
     }

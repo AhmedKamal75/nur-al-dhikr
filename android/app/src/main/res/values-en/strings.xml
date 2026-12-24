@@ -12,4 +12,5 @@
     <string name="skeleton_version">Version %1$s</string>
     <string name="open_reading">Reading</string>
     <string name="back_home">Back</string>
+    <string name="theme_mode_title">Appearance</string>
 </resources>
