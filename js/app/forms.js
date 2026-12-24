@@ -614,7 +614,10 @@ export const formHandlers = {
         form.reset();
       }
     } catch {
-      closeModal();
+      // (5.17.335) Closing on failure is the wrong answer to any failure: the
+      // note the reader just typed is in this sheet, and a sheet that vanishes
+      // says nothing about what happened to it. Keep it open and say so.
+      showToast(t('common.error', lang), { assertive: true });
     }
   },
 };

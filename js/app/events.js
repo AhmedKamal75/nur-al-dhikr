@@ -411,6 +411,9 @@ function armAyahLongPress() {
  * registration and one body.
  */
 function delegatedClick(e) {
+  // Read and clear the press origin once, whatever this click turns out to be.
+  const pressedOnOverlay = overlayPressOrigin;
+  overlayPressOrigin = null;
   if (Date.now() < rt.suppressClickUntil) {
     e.preventDefault();
     e.stopPropagation();
@@ -430,6 +433,7 @@ function delegatedClick(e) {
   // (Handled first and separately so that closest() below never treats an unrelated
   // descendant — e.g. a modal's submit button — as if it clicked the overlay.)
   if (e.target.classList?.contains('modal-overlay')) {
+    if (pressedOnOverlay !== e.target) return;
     recitation.stop();
     closeModal();
     return;
@@ -502,6 +506,7 @@ function delegatedClick(e) {
 }
 
 let clickDelegationBound = false;
+let submitDelegationBound = false;
 let inputDelegationBound = false;
 let keyDelegationBound = false;
 
@@ -802,10 +807,54 @@ export function bindKeyDelegation() {
   document.addEventListener('keydown', delegatedKeydown);
 }
 
+/** (5.17.335) The app's own form submission, bound with the click delegation
+ *  rather than at the end of boot.
+ *
+ *  It used to be added inside bindGlobalEvents(), which runs after the library
+ *  download. A sheet opened through the early click delegation and submitted
+ *  inside that window had no listener to stop it, so the browser did what a form
+ *  does: a GET navigation carrying every field in the URL. The sheet, and the
+ *  note typed in it, were destroyed - and the note landed in the URL bar and the
+ *  history. Found in gate 51591915689 (tests/e2e/sheet-dismiss-and-save.spec.js,
+ *  tablet) and present in gate 51582645199's trace too
+ *  (`GET /?amount=&note=Unsaved+draft`).
+ *
+ *  Capture phase, and preventDefault before anything else, so a submit cannot
+ *  become a navigation even if a handler throws. */
+function delegatedSubmit(e) {
+  const form = e.target;
+  if (!form || !form.dataset) return;
+  const name = form.dataset.form;
+  const action = form.dataset.action;
+  if (!name && !action) return;
+  e.preventDefault();
+  if (name) formHandlers[name]?.(form);
+  else handlePromptForm(form);
+}
+
+export function bindSubmitDelegation() {
+  if (submitDelegationBound) return;
+  submitDelegationBound = true;
+  document.addEventListener('submit', delegatedSubmit, true);
+}
+
 export function bindClickDelegation() {
   if (clickDelegationBound) return;
   clickDelegationBound = true;
+  document.addEventListener('pointerdown', trackOverlayPress, { capture: true, passive: true });
   document.addEventListener('click', delegatedClick);
+}
+
+/** (5.17.335) A dismissal is a press that started on the overlay AND ended on
+ *  it. A press that began on a control inside the sheet and finished on the
+ *  backdrop is a mis-aimed tap on that control: under load the sheet can be
+ *  replaced under the pointer between press and release, and the release then
+ *  lands on the overlay. Closing there threw away a note the reader had typed
+ *  and said nothing about it (gate 51582645199, recovery-gift-lists.spec.js). */
+let overlayPressOrigin = null;
+
+function trackOverlayPress(e) {
+  overlayPressOrigin = e.target?.classList?.contains('modal-overlay') ? e.target : null;
 }
 
 export function bindGlobalEvents() {
@@ -918,19 +967,6 @@ export function bindGlobalEvents() {
   });
 
   bindInputDelegation();
-
-  document.addEventListener('submit', (e) => {
-    const form = e.target;
-    if (form.dataset.form) {
-      e.preventDefault();
-      formHandlers[form.dataset.form]?.(form);
-      return;
-    }
-    if (form.dataset.action) {
-      e.preventDefault();
-      handlePromptForm(form);
-    }
-  });
 
   let touchStartX = null;
   let touchStartY = null;
