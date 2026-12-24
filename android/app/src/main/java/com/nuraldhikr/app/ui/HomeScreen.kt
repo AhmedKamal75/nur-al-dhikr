@@ -63,9 +63,9 @@ fun HomeScreen(
     asr: PrayerEngine.AsrSchool = PrayerEngine.AsrSchool.Standard,
     onOpenReading: () -> Unit = {},
     country: CountryMethods.Row? = null,
-    themeMode: ThemeMode = ThemeMode.System,
-    onThemeModeChange: (ThemeMode) -> Unit = {},
+    onOpenSettings: () -> Unit = {},
 ) {
+    val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
     var now by remember { mutableStateOf(Instant.now()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -111,7 +111,7 @@ fun HomeScreen(
             )
         }
 
-        NextPrayerCard(next = next, zone = zone)
+        NextPrayerCard(next = next, zone = zone, isArabic = isArabic)
 
         Text(
             text = stringResource(R.string.home_today_times),
@@ -130,6 +130,7 @@ fun HomeScreen(
                         prayer = prayer,
                         schedule = todaySchedule,
                         isNext = prayer == next.prayer,
+                        isArabic = isArabic,
                     )
                     if (index != rows.lastIndex) {
                         HorizontalDivider(
@@ -141,7 +142,7 @@ fun HomeScreen(
             }
         }
 
-        MethodLine(methodId = methodId, country = country)
+        MethodLine(methodId = methodId, country = country, isArabic = isArabic)
 
         androidx.compose.material3.TextButton(
             onClick = onOpenReading,
@@ -150,35 +151,17 @@ fun HomeScreen(
             Text(stringResource(R.string.open_reading))
         }
 
-        // The mode lives here until there is a settings screen to hold it.
-        Text(
-            text = stringResource(R.string.theme_mode_title),
-            style = MaterialTheme.typography.labelLarge,
-        )
-        androidx.compose.foundation.layout.Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            // Three chips with Arabic labels are wider than a narrow phone: without
-            // this the row forces the column past the viewport and the screen's own
-            // content is laid out off-screen. The Robolectric test caught exactly
-            // that when the mode row was added.
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .testTag("theme-mode-row"),
+        androidx.compose.material3.TextButton(
+            onClick = onOpenSettings,
+            modifier = Modifier.testTag("open-settings"),
         ) {
-            ThemeMode.entries.forEach { option ->
-                androidx.compose.material3.FilterChip(
-                    selected = option == themeMode,
-                    onClick = { onThemeModeChange(option) },
-                    label = { Text(option.arabicLabel) },
-                    modifier = Modifier.testTag("theme-${option.id}"),
-                )
-            }
+            Text(stringResource(R.string.settings_title))
         }
     }
 }
 
 @Composable
-private fun NextPrayerCard(next: NextPrayer, zone: ZoneId) {
+private fun NextPrayerCard(next: NextPrayer, zone: ZoneId, isArabic: Boolean) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -192,7 +175,7 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId) {
                 color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f),
             )
             Text(
-                text = next.prayer.arabicName,
+                text = if (isArabic) next.prayer.arabicName else next.prayer.englishName,
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onPrimary,
@@ -217,7 +200,12 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId) {
 }
 
 @Composable
-private fun PrayerRow(prayer: Prayer, schedule: DaySchedule, isNext: Boolean) {
+private fun PrayerRow(
+    prayer: Prayer,
+    schedule: DaySchedule,
+    isNext: Boolean,
+    isArabic: Boolean,
+) {
     val time = schedule.localTimeOf(prayer)
     Row(
         modifier = Modifier
@@ -226,7 +214,7 @@ private fun PrayerRow(prayer: Prayer, schedule: DaySchedule, isNext: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = prayer.arabicName,
+            text = if (isArabic) prayer.arabicName else prayer.englishName,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.weight(1f),
@@ -242,32 +230,59 @@ private fun PrayerRow(prayer: Prayer, schedule: DaySchedule, isNext: Boolean) {
 }
 
 @Composable
-private fun MethodLine(methodId: String, country: CountryMethods.Row? = null) {
+private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic: Boolean) {
     val method = PrayerEngine.methods.firstOrNull { it.id == methodId } ?: PrayerEngine.methods.first()
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
             text = stringResource(R.string.home_method, method.displayName),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (country != null) {
+            // Each fact on its own line: a single string joined with a separator
+            // renders the separator on the wrong side in a bidi paragraph.
             Text(
-                text = "${country.countryNative} · ${country.authorityNative.ifBlank { country.authorityEn }}",
+                text = if (isArabic) country.countryNative else country.countryEn,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.testTag("country-authority"),
             )
             Text(
-                text = country.confidence.arabicLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = when (country.confidence) {
-                    CountryMethods.Confidence.SourcedParameters,
-                    CountryMethods.Confidence.ValidatedByReproduction -> MaterialTheme.colorScheme.primary
-                    CountryMethods.Confidence.SourcedTimes -> MaterialTheme.colorScheme.tertiary
-                    CountryMethods.Confidence.Convention,
-                    CountryMethods.Confidence.Unknown -> MaterialTheme.colorScheme.error
+                text = if (isArabic) country.authorityNative else country.authorityEn,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                text = if (isArabic) country.confidence.arabicLabel else country.confidence.englishLabel,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (country.confidence.earned) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.tertiary
                 },
                 modifier = Modifier.testTag("country-confidence"),
             )
+            country.evidence?.let { evidence ->
+                Text(
+                    text = evidence,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.testTag("country-evidence"),
+                )
+            }
+            country.evidenceLimit?.let { limit ->
+                Text(
+                    text = limit,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+            country.notes?.let { notes ->
+                Text(
+                    text = notes,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
             country.citationUrl?.let { url ->
                 Text(
                     text = url,
@@ -276,19 +291,18 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row? = null) {
                     modifier = Modifier.testTag("country-citation"),
                 )
             }
+        } else {
+            Text(
+                text = if (method.verified) {
+                    stringResource(R.string.home_method_verified, method.sourceDocument)
+                } else {
+                    stringResource(R.string.home_method_parameters, method.sourceDocument)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.testTag("method-provenance"),
+            )
         }
-        // The provenance the review asked for: no method in the app claims an
-        // official status it cannot show a document for.
-        Text(
-            text = if (method.verified) {
-                stringResource(R.string.home_method_verified, method.sourceDocument)
-            } else {
-                stringResource(R.string.home_method_unverified, method.sourceDocument)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.testTag("method-provenance"),
-        )
     }
 }
 

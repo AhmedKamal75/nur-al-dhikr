@@ -183,6 +183,11 @@ jobs:
             adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true
             adb shell screencap -p /sdcard/home.png || true
             adb pull /sdcard/home.png "$RUNNER_TEMP/home.png" || true
+            # The pictures come from inside the instrumentation (ScreenshotTest):
+            # four stills, light and dark, Arabic and English, plus three frames of
+            # the countdown ticking. No race with the activity teardown.
+            adb pull /sdcard/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" || true
+            ls -la "$RUNNER_TEMP/screenshots" || true
             adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
             ls -la "$RUNNER_TEMP" || true
             exit $rc
@@ -196,5 +201,6 @@ jobs:
             ${{ runner.temp }}/home.png
             ${{ runner.temp }}/logcat.txt
             ${{ runner.temp }}/focus.txt
+            ${{ runner.temp }}/screenshots
           if-no-files-found: warn
           retention-days: 14

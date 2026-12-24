@@ -15,4 +15,6 @@
     <string name="open_reading">القراءة</string>
     <string name="back_home">رجوع</string>
     <string name="theme_mode_title">المظهر</string>
+    <string name="home_method_parameters">المعاملات: %1$s</string>
+    <string name="settings_title">الإعدادات</string>
 </resources>

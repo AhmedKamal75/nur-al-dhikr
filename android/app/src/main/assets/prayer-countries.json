@@ -46,9 +46,10 @@
     "what_it_says": "Publishes a daily table for about 80 Egyptian cities and states that the General Directorate of Geodesy and Computation is responsible for computing the five prayer times. It publishes times only: no angles, no intervals, no asr convention, no adjustment rule."
    },
    "confidence": "validated-by-reproduction",
-   "evidence": "The app's Egyptian method (Fajr 19.5, Isha 17.5) reproduced the authority's Cairo row exactly on 2026-12-23: app 05:15 / 17:00 / 18:23 against ESA 5:15 / 5:00 / 6:23. Measured in C99a.",
-   "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority itself publishes no parameters. The reproduction check is the strongest evidence available and it is one date. Extend to a 30-day sample before calling the row sourced.",
-   "contested": false
+   "evidence": "Thirty days across Cairo, Alexandria, Aswan and Matruh: 488 city-days, 3,024 comparisons against the Authority's own table, maximum disagreement two minutes, and it holds across both DST transitions.",
+   "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority publishes times, never angles. What is unconfirmed is the convention, not the times.",
+   "contested": false,
+   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months including both transitions plus four current-era days, not every day of last month."
   },
   {
    "country_en": "Saudi Arabia",
@@ -78,7 +79,7 @@
    },
    "confidence": "validated-by-reproduction",
    "evidence": "App UmmAlQura (Fajr 18.5, Isha maghrib+90, +120 in Ramadan) matched KACST to 0-1 minute on all six 2026 dates and reproduced the 90/120 flip at the Ramadan boundary.",
-   "notes": "The 18.5 angle is attributed by secondary sources; KACST states nothing. The 90/120 rule is the app's own measured claim and is the one that was inverted for eight releases.",
+   "notes": "The 18.5 angle is attributed by secondary sources; KACST states nothing. The 90/120 rule is the app's own measured claim and is the one that was inverted for eight releases. The MWL's own Fiqh Academy decision 46 specifies a tamkin of +2 minutes on Dhuhr, Asr, Maghrib and Isha and -2 minutes on Fajr and sunrise; the app's MWL entry carries no adjustments, so 'MWL' in this app is the angle pair without the Academy's own offsets.",
    "contested": false
   },
   {
@@ -447,7 +448,7 @@
     "what_it_says": "FCNA's table lists 'Union des Organisations Islamiques de France: 12 degrees, 12 degrees, France region'."
    },
    "confidence": "convention",
-   "notes": "No UOIF statement found. Several mosques use 15 or 18 with a seasonal rule instead, so France is genuinely split.",
+   "notes": "No UOIF statement found. Several mosques use 15 or 18 with a seasonal rule instead, so France is genuinely split. The ECFR decision 12/2 names 12 degrees as an accepted alternative for high latitudes, so the French pair has conciliar backing even without a UOIF statement.",
    "contested": true,
    "contested_note": "12/12 is a high-latitude accommodation, not an observation: it makes Fajr later and Isha earlier than the text's twilight would. Some French mosques reject it."
   },
@@ -809,9 +810,14 @@
     "adjustments_minutes": {},
     "high_latitude_rule": "required: no 15- or 18-degree twilight exists for weeks in a British summer, so any row needs an explicit seasonal rule"
    },
-   "citation": null,
-   "confidence": "unknown",
-   "notes": "ISNA 15/15, MWL 18/17 and the Moonsighting method are all in use. The row cannot be a method without a high-latitude rule, which no UK authority statement covers.",
+   "citation": {
+    "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "European Council for Fatwa and Research decision 12/2 (Dublin, December 2003) affirms the MWL Fiqh Academy's decision 46: high latitudes are divided into three bands (45-48, 48-66, above 66), band two uses proportional analogy to the nearest place where the signs exist, and the Academy proposes 45 degrees. The Council adds that the matter is ijtihadi and permits other estimates, naming 12 degrees for Fajr and Isha and a fixed interval of an hour and a half between Maghrib and Isha and between Fajr and sunrise."
+   },
+   "confidence": "convention",
+   "notes": "The UK sits in the 48-66 band for which the MWL Academy and the ECFR recommend a proportional analogy to 45 degrees. The same decision names two accepted alternatives (12 degrees, or a 1.5-hour interval) and permits combining Maghrib and Isha when the Isha sign is absent. Three defensible answers, materially different times: the app must show which one it uses.",
    "contested": true,
    "contested_note": "Multiple methods in use and a genuine high-latitude problem; this is the row most likely to be wrong for a reader in June."
   },
@@ -839,6 +845,40 @@
    "confidence": "unknown",
    "notes": "18/17 is the common attribution for DITIB; no DITIB statement read, and the high-latitude rule is unsettled.",
    "contested": false
+  }
+ ],
+ "high_latitude_rules": [
+  {
+   "id": "mwl_45_proportional",
+   "name": "Proportional analogy to 45 degrees (aqrab al-bilad)",
+   "applies": "latitudes 48-66",
+   "source": "MWL Fiqh Academy decision 46 (6/9), 1986; affirmed by ECFR decision 12/2 (2003)",
+   "url": "https://thahabi.org/en/book/18899/read/47",
+   "how": "Isha and Fajr are placed at the same fraction of the night as at 45 degrees latitude on that date"
+  },
+  {
+   "id": "ecfr_12_degrees",
+   "name": "12 degrees for Fajr and Isha",
+   "applies": "named as a permitted alternative for high latitudes",
+   "source": "ECFR decision 12/2",
+   "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+   "how": "flat 12-degree depression, which is the pair attributed to UOIF in France"
+  },
+  {
+   "id": "ecfr_fixed_interval",
+   "name": "Fixed interval of one and a half hours",
+   "applies": "named as a permitted alternative for high latitudes",
+   "source": "ECFR decision 12/2",
+   "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+   "how": "Isha = Maghrib + 90 minutes, Fajr = sunrise - 90 minutes"
+  },
+  {
+   "id": "one_seventh_of_night",
+   "name": "One seventh of the night",
+   "applies": "implemented in software at 55-60 degrees and above",
+   "source": "no fatwa-council statement found in this pass; it is the rule the Moonsighting method documents on its own site",
+   "url": "https://www.moonsighting.com/how-we.html",
+   "how": "Fajr and Isha are set at one seventh of the night from the corresponding end"
   }
  ]
 }

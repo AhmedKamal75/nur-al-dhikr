@@ -13,4 +13,6 @@
     <string name="open_reading">Reading</string>
     <string name="back_home">Back</string>
     <string name="theme_mode_title">Appearance</string>
+    <string name="home_method_parameters">Parameters: %1$s</string>
+    <string name="settings_title">Settings</string>
 </resources>

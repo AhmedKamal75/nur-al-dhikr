@@ -16,31 +16,42 @@ import org.json.JSONObject
  */
 object CountryMethods {
 
-    enum class Confidence(val id: String, val arabicLabel: String, val englishLabel: String) {
-        SourcedParameters(
-            "sourced-parameters",
-            "المصدر يحدد المعاملات",
-            "The authority states its parameters",
-        ),
+    enum class Confidence(
+        val id: String,
+        val arabicLabel: String,
+        val englishLabel: String,
+        /** True when the state is a claim we have earned, not a disclaimer. */
+        val earned: Boolean,
+    ) {
         ValidatedByReproduction(
             "validated-by-reproduction",
             "مُتحقَّق بإعادة إنتاج جدول الهيئة",
-            "Reproduces the authority's published times",
+            "Validated against the Authority's own table",
+            earned = true,
+        ),
+        SourcedParameters(
+            "sourced-parameters",
+            "الهيئة تنص على هذه المعاملات",
+            "The Authority states these parameters",
+            earned = true,
         ),
         SourcedTimes(
             "sourced-times",
             "الهيئة تنشر جدولًا لم نطابقه بعد",
-            "The authority publishes times we have not checked",
+            "The Authority publishes a table we have not compared against yet",
+            earned = false,
         ),
         Convention(
             "convention",
-            "شائع دون بيان من هيئة",
-            "Widely followed, no authority statement",
+            "شائع دون نص من هيئة",
+            "Widely followed, with no authority statement",
+            earned = false,
         ),
         Unknown(
             "unknown",
-            "لا مصدر: اختر أنت",
-            "No source: the reader chooses",
+            "لا مصدر: اختر طريقتك",
+            "No source found: the reader chooses",
+            earned = false,
         );
 
         companion object {
@@ -63,6 +74,10 @@ object CountryMethods {
         val asrDefault: String?,
         val citationUrl: String?,
         val notes: String?,
+        /** What was measured, when it was measured. Shown as the claim, not a caveat. */
+        val evidence: String?,
+        /** The limit that belongs to the evidence, shown with it. */
+        val evidenceLimit: String?,
     )
 
     fun load(context: Context): List<Row> {
@@ -95,6 +110,12 @@ object CountryMethods {
             },
             citationUrl = if (citation.has("url")) citation.optString("url") else null,
             notes = if (o.has("notes") && !o.isNull("notes")) o.optString("notes") else null,
+            evidence = if (o.has("evidence") && !o.isNull("evidence")) o.optString("evidence") else null,
+            evidenceLimit = if (o.has("evidence_limit") && !o.isNull("evidence_limit")) {
+                o.optString("evidence_limit")
+            } else {
+                null
+            },
         )
     }
 

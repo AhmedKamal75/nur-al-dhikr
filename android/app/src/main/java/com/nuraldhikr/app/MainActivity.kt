@@ -26,6 +26,7 @@ import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.reading.ReadingWebView
 import com.nuraldhikr.app.ui.HomeScreen
+import com.nuraldhikr.app.ui.SettingsScreen
 import com.nuraldhikr.app.ui.theme.NurTheme
 import java.time.ZoneId
 
@@ -58,6 +59,7 @@ fun AppRoot(
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     var showReading by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     CompositionLocalProvider(
         LocalLayoutDirection provides if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
@@ -65,6 +67,12 @@ fun AppRoot(
         val egypt = remember { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
         if (showReading) {
             ReadingScreen(onBack = { showReading = false })
+        } else if (showSettings) {
+            SettingsScreen(
+                themeMode = themeMode,
+                onThemeModeChange = onThemeModeChange,
+                onBack = { showSettings = false },
+            )
         } else {
             HomeScreen(
                 latitude = SAVED_LATITUDE,
@@ -80,8 +88,7 @@ fun AppRoot(
                 asr = PrayerEngine.AsrSchool.Standard,
                 onOpenReading = { showReading = true },
                 country = egypt,
-                themeMode = themeMode,
-                onThemeModeChange = onThemeModeChange,
+                onOpenSettings = { showSettings = true },
             )
         }
     }
