@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.332",
+      "title": "The audio list shows surah names",
+      "titleAr": "صفحة القراء والصوتيات تعرض أسماء السور",
+      "date": "2026-12-24",
+      "en": "The audio list named the surahs by number instead of by name. It was a column of numbers with nothing to choose between, and it shows the names now.",
+      "ar": "كانت صفحة القراء والصوتيات تسمّي السور بأرقام بدلًا من أسمائها. كانت عمودًا من الأرقام لا شيء تختار به بينها، وصارت تعرض الأسماء الآن."
+    },
+    {
       "version": "5.17.331",
       "title": "Search and copy now give you what the screen shows",
       "titleAr": "البحث والنسخ يعطيانك ما تعرضه الشاشة الآن",
@@ -32,14 +40,6 @@
       "date": "2026-12-23",
       "en": "The app had been keeping its old copies of itself on your device, so after an update the screen in front of you could still be the previous version's while the list of changes said otherwise. …",
       "ar": "كان التطبيق يحتفظ على جهازك بنسخ قديمة من نفسه، فبعد التحديث قد تبقى الشاشة التي أمامك من الإصدار السابق، بينما تقول ملاحظات الإصدار غير ذلك. صار يحتفظ بنسخة واحدة ويُزيل البقية، فما تعد به تلك الملاحظات هو ما تحصل عليه."
-    },
-    {
-      "version": "5.17.327",
-      "title": "One heading on the library page, and Arabic titles in the release list",
-      "titleAr": "عنوان واحد في صفحة الأذكار، وعناوين عربية في ملاحظات الإصدار",
-      "date": "2026-12-23",
-      "en": "The library page repeated its own subtitle under a second heading; it now has one heading and one sentence. …",
-      "ar": "كانت صفحة الأذكار تكرّر الجملة نفسها تحت عنوان ثانٍ، وصارت بعنوان واحد وجملة واحدة. وكانت ملاحظات الإصدار بالعربية تعرض تواريخ بلا عناوين، وصارت تعرضها."
     }
   ]
 }

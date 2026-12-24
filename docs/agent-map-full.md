@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 290 — data files: 30 — tests: 408
+- js modules: 290 — data files: 30 — tests: 409
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -8811,6 +8811,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/audio-picker-timing-badge.test.js` — OPEN-ISSUES #13: voices without per-ayah timings must say so IN the picker, not only after selection. Both moshaf pickers (the in-player buildReciterPick and the Audio view's (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/audio-recovery-and-spacing.test.js` — two fixes that had no test (v5.17.24) A backlog consistency check asked every row marked "fixed" to name a real test, and two rows had none: the recitation Retry action and the widened (pins: `../js/ui/card.js`)
 - `tests/audio-session.test.js` — UX-7: one session from two engines. Verse wins when active; the tile glyph can never claim "paused" while the other engine is sounding. (pins: `../js/core/state.js`)
+- `tests/audio-surah-names.test.js` — - (C108) the audio page names its surahs. The audio page builds its rows from a static counter (for (let n = 1; n <= 114; n += 1) in views/audioManager.js), so the list paints before any metadata (pins: `../js/core/state/initial.js`, `../js/views/audioManager.js`)
 - `tests/audio-tickets.test.js` — (no header comment) (pins: `../js/domain/tickets.js`, `../js/services/player.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/audio.test.js` — pure-logic tests for the v2.6 audio engine: catalog URL building, Arabic-normalized search, custom-server validation, byte formatting, and the downloads/player reducers. (pins: `../js/domain/ramadan.js`, `../js/services/audioCatalog.js`, `../js/services/audioStore.js`)
 - `tests/audioQueue.test.js` — item 23 (unified audio queue) gates: 1. full-surah advance math is shared and pure (repeat one holds, repeat all wraps 114→1, off ends; junk fails closed; the repeat (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/audioQueue.js`, `../js/services/mediaSession.js`)

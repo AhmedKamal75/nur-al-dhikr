@@ -416,6 +416,20 @@ export function onStateChange(stateArg, action) {
     ) {
       void ensureQuranMeta();
     }
+    // (C108) The audio page lists all 114 surahs from a static counter, so it
+    // paints before any metadata exists, and its labels are the only thing that
+    // names a surah there. Nothing on this route asked for quran-meta, so a
+    // cold deep link to #/audio (bookmark, share link, PWA relaunch on the
+    // route) left the whole column reading `#1`, `#2`, `#3` - Latin digits, in
+    // both languages - until the reader happened to open the Quran view. The
+    // same shape as C42 on Home, and the same guard against a retry loop.
+    if (
+      state.activeView === VIEWS.AUDIO &&
+      !state.quran.meta &&
+      !state.loadErrors?.['quran-meta']
+    ) {
+      void ensureQuranMeta();
+    }
     if (state.activeView === VIEWS.AUDIO) ensureRecitersData(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncVerseStatus(state);
     if (state.activeView === VIEWS.AUDIO) maybeSyncBatchResume(state);
