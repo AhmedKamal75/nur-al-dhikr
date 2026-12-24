@@ -14,17 +14,44 @@ on:
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
+# A push no longer silently kills the run already in flight: the guard job
+# below refuses to start when another run is in progress on this ref, so the
+# evidence from the previous run survives and the collision is loud.
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:
     working-directory: android
 
 jobs:
+  guard:
+    name: Refuse a second run on this ref
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # No checkout here: the workflow-level `working-directory: android` does not
+    # exist in this job, and a job-level default is what overrides it.
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check for a run already in progress on this ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          in_flight=$(gh api \
+            "repos/${{ github.repository }}/actions/runs?branch=${{ github.ref_name }}&status=in_progress&per_page=100" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+          echo "runs in progress on ${{ github.ref_name }}: $in_flight"
+          if [ "$in_flight" -gt 0 ]; then
+            echo "::error::Another run is in progress on ${{ github.ref_name }}; refusing to start a second one."
+            exit 1
+          fi
+
   build:
     name: Build debug APK
+    needs: guard
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -82,6 +109,7 @@ jobs:
 
   emulator:
     name: Emulator smoke test
+    needs: guard
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -139,9 +167,15 @@ jobs:
             set +e
             ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
             rc=$?
-            # Capture the screen whatever the tests did: a failed assertion plus a
-            # screenshot is evidence, a failed assertion alone is a mystery.
-            adb exec-out screencap -p > "$RUNNER_TEMP/home.png" || true
+            # Capture evidence whatever the tests did: a failed assertion plus a
+            # screenshot plus the window focus plus the log is evidence; a failed
+            # assertion alone is a mystery.
+            adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
+            adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true
+            adb shell screencap -p /sdcard/home.png || true
+            adb pull /sdcard/home.png "$RUNNER_TEMP/home.png" || true
+            adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
+            ls -la "$RUNNER_TEMP" || true
             exit $rc
 
       - name: Upload smoke screenshot
@@ -149,6 +183,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nur-al-dhikr-emulator-screenshot
-          path: ${{ runner.temp }}/home.png
+          path: |
+            ${{ runner.temp }}/home.png
+            ${{ runner.temp }}/logcat.txt
+            ${{ runner.temp }}/focus.txt
           if-no-files-found: warn
           retention-days: 14
