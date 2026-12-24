@@ -215,6 +215,8 @@ fun MushafGridPage(
     // the parent asked for, because it is what the eye sees as airy spacing.
     val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
 
+    val fontSizeSp = (fontSize / density.density).sp
+
     val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
     val plans = remember(grid, page, fontSizeSp, pageWidth) {
         val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
@@ -260,7 +262,6 @@ fun MushafGridPage(
         }
     }
 
-    val fontSizeSp = (fontSize / density.density).sp
 
     // Qur'an 1:1 is the basmala. The print sets it on its own ruled line at the
     // head of every surah, so the line's text is that verse, from the corpus.
