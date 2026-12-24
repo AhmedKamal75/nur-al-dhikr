@@ -288,7 +288,7 @@ class ScreenshotTest {
         rule.waitForIdle()
         val measured = fit ?: error("the page never reported a fit")
         check(measured.fits) {
-            "rendered page is ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box at scale ${measured.scale}"
+            "rendered page is ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box at scale ${measured.scale}, ${measured.scrollRangePx}px left to scroll"
         }
         save("mushaf-534-fitted.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }

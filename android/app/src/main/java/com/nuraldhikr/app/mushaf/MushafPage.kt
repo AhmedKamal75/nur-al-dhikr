@@ -197,10 +197,16 @@ fun MushafPageView(
     }
 
     var contentHeight by remember { mutableStateOf(0) }
+    // Scrollable so the page can be MEASURED against infinite height - a Column
+    // in a fillMaxSize Box reports the box, whatever its content, which is how
+    // the first self-check passed a clipped page. In AUTO there must then be
+    // nothing to scroll: that is the second half of the assertion, and it is
+    // what stops a clipped-but-scrollable page from satisfying the first.
+    val scrollState = rememberScrollState()
 
-    androidx.compose.runtime.LaunchedEffect(scale, contentHeight, box) {
+    androidx.compose.runtime.LaunchedEffect(scale, contentHeight, box, scrollState.maxValue) {
         if (contentHeight > 0 && box.height > 0) {
-            onFitResult(FitResult(scale, box.height, contentHeight))
+            onFitResult(FitResult(scale, box.height, contentHeight, scrollState.maxValue))
         }
     }
 
@@ -216,7 +222,7 @@ fun MushafPageView(
             // height, so `contentHeight` is the page's real height and the
             // assertion means something. It also matches the web app, whose
             // manual mode is scrollable.
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .onSizeChanged { contentHeight = it.height }
             .padding(horizontal = 18.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),

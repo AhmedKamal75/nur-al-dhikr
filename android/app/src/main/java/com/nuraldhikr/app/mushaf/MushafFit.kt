@@ -23,8 +23,11 @@ data class FitResult(
     val scale: Float,
     val boxHeightPx: Int,
     val contentHeightPx: Int,
+    /** How far the page can scroll. In AUTO this must be zero: a fitted page fits. */
+    val scrollRangePx: Int = 0,
 ) {
-    val fits: Boolean get() = contentHeightPx <= boxHeightPx
+    /** The page is inside the box and there is nothing left to scroll to. */
+    val fits: Boolean get() = contentHeightPx <= boxHeightPx && scrollRangePx == 0
 }
 
 object MushafFit {
