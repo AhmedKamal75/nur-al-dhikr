@@ -92,6 +92,33 @@ export function normalizeSearch(str = '') {
  *      sign (U+06DD), madda/hamza combining marks (U+0653..U+0655), the
  *      standalone hamza mark (U+0674), Arabic honorifics (U+0610..U+061A).
  *  Search-only: display text never passes through here. */
+/**
+ * Pre-normalizer for the LIBRARY's Arabic (adhkar, duas, hadith), which is the
+ * other half of the same problem and must not be solved by the same function.
+ *
+ * C106c - why these two exist and why merging them looks like tidying and is
+ * not. Both corpora carry annotation marks outside the plain diacritic block,
+ * so both need them deleted. They differ on exactly one character: U+0670.
+ *   - In the Qur'an's Uthmani text U+0670 SUPPLEMENTS a written alef, so it is
+ *     SUBSTITUTED with 'ا' (عَٰلَمِينَ must match a typed عالمين).
+ *   - In the library it STANDS IN FOR the alef: «هذا» appears 150 times,
+ *     «إله» 103, «على» 387 with the mark where the alef would be. Substituting
+ *     there produces «هاذا», «الاه», «عليا» and breaks searches for the words
+ *     as they are written.
+ * So: this one DELETES U+0670 (normalizeSearch's own diacritic block already
+ * does) and keeps the rest of the deletion set. tests/library-search-fold.test.js
+ * asserts both halves against real corpus rows, so unifying the two functions
+ * fails there rather than in a reader's results.
+ */
+export function stripLibraryAnnotations(str = '') {
+  return String(str).replace(/[\u0610-\u061A\u0653-\u0655\u0674\u06D6-\u06ED\u06DD]/g, '');
+}
+
+/** The library's search fold: strip its annotation marks, then normalize. */
+export function normalizeLibrarySearch(str = '') {
+  return normalizeSearch(stripLibraryAnnotations(String(str)));
+}
+
 export function stripQuranAnnotations(str = '') {
   return String(str)
     .replace(/\u0670/g, '\u0627')

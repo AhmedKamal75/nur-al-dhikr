@@ -1,3 +1,11 @@
+# v5.17.331 - Search and copy now give you what the screen shows
+
+- The library search compared a query and a row through two different folds: the query through the plain diacritic strip and the row through the same strip, but the annotations a library row carries (the Qur'anic marks, the wasla, the small high letters) survived on one side and not the other, so a word the reader could see in the row was not found by the letters they typed. `stripLibraryAnnotations` / `normalizeLibrarySearch` in `js/core/utils.js` are one fold for both sides, and `js/domain/search.js` uses it at every site that had the Qur'an's fold. `tests/library-search-fold.test.js` holds the corpus property - every item is findable by a bare word from its own text - and the wiring test that reddens if the fold is removed from a site.
+
+- The root-expansion boundary line: `js/views/search.js` draws a divider between the rows that matched the typed letters and the rows the root family reached, labelled by `search.rootBoundary`, so the list no longer presents a root match as a literal one. The stylesheet is scoped to the route through the table the route-CSS guard reads.
+
+- C107, copy parity: `js/domain/hadithClipboard.js` is the one builder for a hadith's copy text and both the copy and the share call it; `itemClipboardText` in `js/app/shared.js` takes the two render toggles and passes them to `showTranslationFor` / `showTransliterationFor`, which it used to call with no second argument, so `allowed` defaulted to true and the copy ignored a toggle the card obeyed. The reference separator is `#`, following the numeral rule, including the hadith jump field's placeholder. `tests/c107-copy-parity.test.js` is the promise, and reverting the two predicate changes reddens exactly two of its tests.
+
 # v5.17.330 - The Umm al-Qura method now says which calendar its Ramadan rule follows
 
 - The Umm al-Qura method's Ramadan interval follows the app's own tabular calendar, not the printed Umm al-Qura calendar, so on the day the two disagree Isha can be about 30 minutes out. That was already true and the method note now says so - nothing about the times changed. The note is `prayer.methodNote.UmmAlQura`, mirrored in `data/prayer-methods.json`, pinned together by `tests/p2-roadmap-fixes.test.js`.

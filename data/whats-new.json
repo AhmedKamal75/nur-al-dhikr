@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.331",
+      "title": "Search and copy now give you what the screen shows",
+      "titleAr": "البحث والنسخ يعطيانك ما تعرضه الشاشة الآن",
+      "date": "2026-12-24",
+      "en": "Arabic search was missing words and copy was sending text the card never showed. Both follow the screen now: search matches what you type and marks it, and copy takes what is on the card and nothing else.",
+      "ar": "كان البحث بالعربية يفوّت كلمات، وكان النسخ يرسل نصًا لم تعرضه البطاقة. وكلاهما يتبع الشاشة الآن: البحث يطابق ما تكتبه ويُبرزه، والنسخ يأخذ ما على البطاقة ولا شيئًا آخر."
+    },
+    {
       "version": "5.17.330",
       "title": "The Umm al-Qura method now says which calendar its Ramadan rule follows",
       "titleAr": "طريقة أم القرى تقول الآن أي تقويم تتبعه في رمضان",
@@ -32,14 +40,6 @@
       "date": "2026-12-23",
       "en": "The library page repeated its own subtitle under a second heading; it now has one heading and one sentence. …",
       "ar": "كانت صفحة الأذكار تكرّر الجملة نفسها تحت عنوان ثانٍ، وصارت بعنوان واحد وجملة واحدة. وكانت ملاحظات الإصدار بالعربية تعرض تواريخ بلا عناوين، وصارت تعرضها."
-    },
-    {
-      "version": "5.17.326",
-      "title": "The zakat page no longer guesses the nisab",
-      "titleAr": "حاسبة الزكاة لم تعد تخمّن النصاب",
-      "date": "2026-12-23",
-      "en": "Until you enter a gold or silver price, the nisab said zero. It now says it can't be worked out yet, and the progress bar agrees.",
-      "ar": "قبل أن تُدخل سعر الذهب أو الفضة، كان النصاب يقول صفرًا. صار يقول إنه لم يُحسب بعد، ويقول شريط التقدّم الشيء نفسه."
     }
   ]
 }

@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.331 - Search and copy now give you what the screen shows
+
+Date: 2026-12-24
+
+- Arabic search was missing words and copy was sending text the card never showed. Both follow the screen now: search matches what you type and marks it, and copy takes what is on the card and nothing else.
+
+Arabic title: البحث والنسخ يعطيانك ما تعرضه الشاشة الآن
+
+Arabic: كان البحث بالعربية يفوّت كلمات، وكان النسخ يرسل نصًا لم تعرضه البطاقة. وكلاهما يتبع الشاشة الآن: البحث يطابق ما تكتبه ويُبرزه، والنسخ يأخذ ما على البطاقة ولا شيئًا آخر.
+
 ## v5.17.330 - The Umm al-Qura method now says which calendar its Ramadan rule follows
 
 Date: 2026-12-23
