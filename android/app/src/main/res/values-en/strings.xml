@@ -22,6 +22,6 @@
     <string name="adhkar_tap">Tap to count</string>
     <string name="open_adhkar">Adhkar</string>
     <string name="licences_title">Licences</string>
-    <string name="licences_font_hafs">Mushaf face (KFGQPC Uthmanic HAFS) — licence text</string>
+    <string name="licences_fonts">Fonts in this app — licence texts</string>
     <string name="licences_close">Close</string>
 </resources>

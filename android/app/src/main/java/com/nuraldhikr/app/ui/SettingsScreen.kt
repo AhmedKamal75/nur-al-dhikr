@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -40,16 +41,27 @@ fun SettingsScreen(
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     val context = LocalContext.current
     var showLicences by remember { mutableStateOf(false) }
-    // The face's licence requires the text to travel with the font, so it is
-    // read from the asset that sits beside the font file rather than retyped.
-    val fontLicence = remember {
+    // Every bundled face's licence requires its notice to travel with the font,
+    // so the notices are read from the assets that sit beside the font files
+    // rather than retyped here. A face without one fails the build rather than
+    // reaching a reader unannounced: see MushafFontLicenceTest.
+    val notices = remember {
         runCatching {
                 context.assets
-                    .open("fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt")
-                    .bufferedReader()
-                    .use { it.readText() }
+                    .list("fonts")
+                    .orEmpty()
+                    .filter { it.startsWith("NOTICE-") && it.endsWith(".txt") }
+                    .sorted()
+                    .map { file ->
+                        val face = file.removePrefix("NOTICE-").removeSuffix(".txt")
+                        face to
+                            context.assets
+                                .open("fonts/$file")
+                                .bufferedReader()
+                                .use { it.readText() }
+                    }
             }
-            .getOrDefault("")
+            .getOrDefault(emptyList())
     }
     Column(
         modifier = Modifier
@@ -90,7 +102,7 @@ fun SettingsScreen(
             onClick = { showLicences = true },
             modifier = Modifier.testTag("licences-open"),
         ) {
-            Text(stringResource(R.string.licences_font_hafs))
+            Text(stringResource(R.string.licences_fonts))
         }
         TextButton(onClick = onBack, modifier = Modifier.testTag("settings-back")) {
             Text(stringResource(R.string.back_home))
@@ -108,7 +120,18 @@ fun SettingsScreen(
                 }
             },
             title = { Text(stringResource(R.string.licences_title)) },
-            text = { Text(fontLicence, style = MaterialTheme.typography.bodySmall) },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    notices.forEach { (face, text) ->
+                        Text(
+                            text = face,
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.padding(top = 12.dp),
+                        )
+                        Text(text = text, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            },
         )
     }
 }

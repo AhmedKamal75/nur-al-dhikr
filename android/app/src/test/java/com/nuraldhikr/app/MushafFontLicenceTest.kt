@@ -35,6 +35,20 @@ class MushafFontLicenceTest {
         assertTrue(text.contains(SHA256))
     }
 
+    @Test
+    fun `every bundled face carries its notice`() {
+        val faces = File("src/main/res/font").listFiles().orEmpty().filter { it.extension == "ttf" }
+        assertTrue("no faces found", faces.isNotEmpty())
+        for (face in faces) {
+            val notice = File("src/main/assets/fonts/NOTICE-${face.nameWithoutExtension}.txt")
+            assertTrue("no notice for ${face.name}", notice.isFile)
+            val text = notice.readText()
+            val named = text.contains("SIL OPEN FONT LICENSE") || text.contains("KFGQPC")
+            assertTrue("notice for ${face.name} names no licence", named)
+            assertTrue("notice for ${face.name} is a stub", text.length > 500)
+        }
+    }
+
     private fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
