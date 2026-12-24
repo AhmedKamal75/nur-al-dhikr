@@ -2516,7 +2516,7 @@ job: A single reusable modal/dialog host mounted once in index.html (#modal-root
 
 ### `js/ui/overlayPress.js`
 
-job: / Where the last press landed, for every rule that dismisses an overlay. (5.17.335) Two places close a sheet when the backdrop is clicked: the app's click delegation (app/events.js) and the edito…
+job: / Where the press behind this click started, for every rule that dismisses an overlay. (5.17.335) Two places close a sheet when the backdrop is clicked: the app's
 
 - exports: `bindOverlayPressTracking` (function), `isBackdropDismissal` (function)
 - emits: —
@@ -5689,7 +5689,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `beforeinstallprompt`: `js/app/installPrompt.js`, `js/domain/install.js`
 - `behaviors`: `js/app/handlers/viewMenus.js`
 - `behaviour`: `js/ui/missingData.js`
-- `behind`: `js/ui/viewSheet.js`
+- `behind`: `js/ui/overlayPress.js`, `js/ui/viewSheet.js`
 - `being`: `js/domain/review.js`
 - `belongs`: `js/domain/mushafFit.js`
 - `below`: `js/domain/homeInvitations.js`, `js/domain/khatma.js`, `js/views/prayer.js`
@@ -6206,7 +6206,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `degamified`: `js/domain/kids.js`, `js/views/kids.js`
 - `dele`: `js/views/category.js`
 - `delegated`: `js/app.js`
-- `delegation`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/ui/overlayPress.js`
+- `delegation`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `delete`: `js/services/editor.js`, `js/views/collection.js`, `js/views/editor.js`
 - `deleteadhanaudio`: `js/services/audioStore.js`
 - `deleteaudio`: `js/services/audioStore.js`
@@ -6347,7 +6347,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `edition`: `js/core/config/quran.js`, `js/domain/tafsirSearch.js`, `js/domain/translationCompare.js`
 - `editionbodyhtml`: `js/views/tafsirPanel.js`
 - `editions`: `js/core/config/quran.js`
-- `edito`: `js/ui/overlayPress.js`
 - `editor`: `js/ui/modal.js`, `js/views/editor.js`, `js/views/khatma.js`
 - `editorformsnapshot`: `js/ui/editorDiscardGuard.js`
 - `edits`: `js/domain/contentLens.js`
@@ -6427,7 +6426,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `even`: `js/domain/search.js`
 - `evening`: `js/domain/adhkarTiming.js`, `js/services/checklist.js`, `js/views/checklist.js`
 - `event`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/app.js`, `js/domain/calendar.js`
-- `events`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/app/paletteTyping.js`, `js/app.js`, `js/domain/compass.js`, `js/ui/overlayPress.js`
+- `events`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/grammar.js`, `js/app/handlers/hifz.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/app/paletteTyping.js`, `js/app.js`, `js/domain/compass.js`
 - `ever`: `js/core/migration.js`, `js/core/router.js`, `js/domain/ayahStep.js`, `js/domain/hadithSearch.js`
 - `everyone`: `js/domain/hadithRef.js`
 - `everything`: `js/app/handlers/content.js`, `js/app/persistRequest.js`, `js/core/storage.js`, `js/domain/contentLens.js`, `js/domain/duaJournal.js`, `js/domain/install.js`, `js/domain/onboarding.js`, `js/domain/ramadan.js`, `js/domain/search.js`, `js/domain/writingExport.js`, `js/views/journal.js`, `js/views/palette.js`, `js/views/prayer.js`
@@ -6977,12 +6976,11 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `lampluminance`: `js/domain/ambient.js`
 - `lamppaletteholdscap`: `js/domain/ambient.js`
 - `lampshouldautoadvance`: `js/domain/ambient.js`
-- `landed`: `js/ui/overlayPress.js`
 - `language`: `js/app/staleTab.js`, `js/core/i18n/ar.js`, `js/core/i18n/en.js`, `js/core/i18n.js`, `js/core/theme.js`, `js/domain/localeContent.js`, `js/domain/onboarding.js`, `js/ui/viewSheet.js`, `js/views/mushafReader.js`, `js/views/onboardingPanel.js`
 - `languagelabel`: `js/core/i18n.js`
 - `languagetogglehtml`: `js/ui/shell.js`
 - `lapsedayahkeys`: `js/domain/mutashabihat.js`
-- `last`: `js/domain/lastPosition.js`, `js/domain/mushafFit.js`, `js/domain/quiz.js`, `js/domain/ramadanPlanner.js`, `js/domain/readerWindow.js`, `js/domain/sleepTimer.js`, `js/services/countUndo.js`, `js/ui/overlayPress.js`
+- `last`: `js/domain/lastPosition.js`, `js/domain/mushafFit.js`, `js/domain/quiz.js`, `js/domain/ramadanPlanner.js`, `js/domain/readerWindow.js`, `js/domain/sleepTimer.js`, `js/services/countUndo.js`
 - `lastactivity`: `js/domain/nudge.js`
 - `lastplayswapped`: `js/services/recitation.js`
 - `lastposition`: `js/app/listeningStamp.js`
@@ -8357,6 +8355,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `startaudioplay`: `js/app/audioEngine.js`
 - `startclassifyround`: `js/app/practice.js`
 - `startcompassifneeded`: `js/app/compassRuntime.js`
+- `started`: `js/ui/overlayPress.js`
 - `startlistenall`: `js/app/listenAll.js`
 - `startpracticeround`: `js/app/practice.js`
 - `startscheduler`: `js/services/notifications.js`

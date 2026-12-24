@@ -170,3 +170,30 @@ test('a submit during boot does not navigate the page away', async ({ page }) =>
   expect(page.url()).not.toContain('note=');
   expect(page.url()).not.toContain('amount=');
 });
+
+test('a slow press that starts in the sheet and ends on the backdrop does not dismiss it', async ({
+  page,
+}) => {
+  // The rule is about the gesture, not about how long it took. A reader who
+  // presses in a field and drags out to the backdrop is selecting text, and the
+  // release can land a second or more later - a clock would call that press
+  // stale and dismiss the sheet, losing the note this whole change exists for.
+  await openSadaqahSheet(page);
+  await page.locator('[name="note"]').fill('Note dragged over');
+
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const input = document.querySelector('[name="note"]');
+        const overlay = document.querySelector('.modal-overlay');
+        input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        setTimeout(() => {
+          overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          resolve();
+        }, 1500);
+      })
+  );
+
+  await expect(page.locator('.modal-overlay')).toBeVisible();
+  await expect(page.locator('[name="note"]')).toHaveValue('Note dragged over');
+});

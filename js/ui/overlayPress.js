@@ -1,4 +1,5 @@
-/** Where the last press landed, for every rule that dismisses an overlay.
+/** Where the press behind this click started, for every rule that dismisses an
+ *  overlay.
  *
  *  (5.17.335) Two places close a sheet when the backdrop is clicked: the app's
  *  click delegation (`app/events.js`) and the editor discard guard
@@ -8,56 +9,59 @@
  *  control, and under load the sheet can be replaced under the pointer between
  *  press and release. Closing there threw away a note the reader had typed.
  *
- *  So the answer is a tri-state, and absence of evidence falls back to the old
+ *  The answer is tri-state, and absence of evidence falls back to the old
  *  behaviour:
  *    - the press started on the overlay      -> dismiss
  *    - the press started inside the sheet    -> do not dismiss
- *    - no press was seen at all              -> dismiss (unknown)
+ *    - no press behind this click at all     -> dismiss (unknown)
  *
  *  The third case is not a corner: assistive-technology activation, a synthetic
- *  click, and a click after pointercancel all produce a click with no
- *  pointerdown. Treating those as "not a dismissal" would leave a screen-reader
- *  user with a sheet they cannot close, which is a worse failure than the one
- *  this rule fixes.
+ *  click, and a click after pointercancel all arrive with no pointerdown, and
+ *  treating those as "not a dismissal" would leave a screen-reader user with a
+ *  sheet they cannot close.
+ *
+ *  The press is tied to the click it produced, not to a timer. A press is
+ *  recorded on pointerdown, and EVERY click consumes it - not just the ones
+ *  that reach an overlay, which is how a press from typing in a field was once
+ *  inherited by a later backdrop click. A gesture may take as long as it takes:
+ *  a reader who presses in a field and drags out to the backdrop over two
+ *  seconds is still a mis-aim, and still must not lose their note.
  */
 
-let lastPress = null;
-let lastPressAt = 0;
+let pressTarget = null;
+let clickPressTarget = null;
 let bound = false;
 
-/** How long a press stays evidence about the next click. A synthetic click or
- *  an assistive-technology activation arrives with no pointerdown of its own,
- *  and the press it would otherwise inherit belongs to an earlier gesture -
- *  a click on the backdrop ten seconds after typing in a field is not a
- *  mis-aimed tap on that field. Past this window the press is not evidence,
- *  which is the "unknown" case, and unknown dismisses. */
-const PRESS_WINDOW_MS = 1000;
+function onPointerDown(e) {
+  pressTarget = e.target instanceof Element ? e.target : null;
+  clickPressTarget = null;
+}
+
+function onPointerCancel() {
+  pressTarget = null;
+}
+
+function onClickCapture() {
+  // Every click takes the press with it, whether or not an overlay cares about
+  // this one. Without this, a click that lands elsewhere leaves a press behind
+  // for the next click to inherit.
+  clickPressTarget = pressTarget;
+  pressTarget = null;
+}
 
 /** Bind once, from the same early boot step as the click delegation. */
 export function bindOverlayPressTracking() {
   if (bound) return;
   bound = true;
-  document.addEventListener(
-    'pointerdown',
-    (e) => {
-      lastPress = e.target instanceof Element ? e.target : null;
-      lastPressAt = e.timeStamp || performance.now();
-    },
-    { capture: true, passive: true }
-  );
+  document.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true });
+  document.addEventListener('pointercancel', onPointerCancel, { capture: true, passive: true });
+  document.addEventListener('click', onClickCapture, { capture: true, passive: true });
 }
 
-/** True when this click on `overlay` should dismiss it. Clears the press. */
+/** True when this click on `overlay` should dismiss it. */
 export function isBackdropDismissal(overlay) {
-  const pressed = lastPress;
-  const at = lastPressAt;
-  lastPress = null;
-  lastPressAt = 0;
-  const fresh = pressed && event_stamp() - at <= PRESS_WINDOW_MS;
-  if (!fresh) return true;
+  const pressed = clickPressTarget;
+  clickPressTarget = null;
+  if (!pressed) return true;
   return pressed === overlay;
-}
-
-function event_stamp() {
-  return typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
 }
