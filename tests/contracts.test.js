@@ -396,7 +396,29 @@ describe('contract: CSS design-system protocols', () => {
   });
 
   test('forced-colors block exists with non-color state cues', () => {
-    assert.match(allCss, /@media\s*\(forced-colors:\s*active\)/);
+    // (B189) This used to assert only that the media query string was present,
+    // so the block could be emptied to `@media (forced-colors: active) { }` and
+    // the test stayed green - a check that could not fail for the change it
+    // exists to catch. It now reads inside the blocks: each one must set a
+    // state cue with a system colour, which is what survives when the OS
+    // removes fills.
+    const blocks = [...allCss.matchAll(/@media\s*\(forced-colors:\s*active\)\s*\{/g)];
+    assert.ok(blocks.length >= 1, 'a forced-colors block must exist');
+    const bodies = [];
+    for (const m of blocks) {
+      const body = allCss.slice(m.index, m.index + 2000);
+      bodies.push(body);
+      assert.match(
+        body,
+        /[a-z-]+\s*:\s*[^;{}]*(Canvas|CanvasText|ButtonText|Highlight|LinkText|GrayText)/i,
+        'every forced-colors block must use a system colour - an empty block is not a block'
+      );
+    }
+    assert.match(
+      bodies.join('\n'),
+      /(outline|border)[^;{}]*:\s*[^;{}]*(ButtonText|CanvasText|Canvas|Highlight|LinkText|GrayText)/i,
+      'and at least one block must draw an edge in a system colour, which is the state cue that survives forced colours'
+    );
   });
 
   test('tap-target floors are pinned (.chip__x at 36px)', () => {

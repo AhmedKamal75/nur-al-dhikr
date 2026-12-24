@@ -8,7 +8,12 @@ import { rt } from './rt.js';
 import { wirePlayer, startAudioPlay as wireAudioStart } from './audioEngine.js';
 import * as fullSurahPlayer from '../services/player.js';
 import { renderErrorScreen } from './drawer.js';
-import { bindClickDelegation, bindGlobalEvents, bindInputDelegation } from './events.js';
+import {
+  bindClickDelegation,
+  bindGlobalEvents,
+  bindInputDelegation,
+  bindKeyDelegation,
+} from './events.js';
 import { warmHadithDaily } from './hadithData.js';
 import { wireInstallPrompt } from './installPrompt.js';
 import { mountShell, paintChrome, render, setChromeInteractive } from './renderer.js';
@@ -142,6 +147,11 @@ export async function boot() {
     // (v5.17.308) and the input delegation, for the same reason: a field the
     // reader can reach before boot finishes must hear what they type into it.
     bindInputDelegation();
+    // (v5.17.333) and the keyboard delegation, because the drawer the chrome
+    // paints is opened by a click that is already live while its Escape closer
+    // was still bound at the end of boot: a reader who opened the menu inside
+    // the download window had a drawer that would not close on Escape.
+    bindKeyDelegation();
     paintChrome(store.getState());
 
     // (v4.2) register the SW and wire the pagehide safety net BEFORE the

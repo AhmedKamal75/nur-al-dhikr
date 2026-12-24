@@ -133,3 +133,103 @@ describe('(C108) corpus pass: no rendered label begins with a reference sign', (
     );
   });
 });
+
+/**
+ * (B187) The name reaches the screen, not only the attribute.
+ *
+ * 5.17.332 fixed the label: `title` and `aria-label` name the surah instead of
+ * dangling a `#1`, which was the whole of the 228 findings. A sighted reader on
+ * a phone got nothing from that - the cell still showed a bare number, and a
+ * phone has no hover title. This is the screen half of the same promise.
+ */
+describe('(B187) the download cell shows the surah name', () => {
+  // The 114-cell grid only renders once a reciter is selected, which is how a
+  // reader reaches it: pick a reciter, then choose surahs.
+  const withMoshaf = (lang) => {
+    const s = stateFor(lang);
+    s.settings.customReciters = [
+      { id: 'c1', nameEn: 'Test Reader', nameAr: 'قارئ', server: 'https://x.test/' },
+    ];
+    s.settings.audio = { ...(s.settings.audio || {}), moshafId: 'c1' };
+    return s;
+  };
+
+  const named = () => {
+    const s = withMoshaf('en');
+    s.quran.meta = {
+      surahs: [
+        { number: 1, nameEn: 'Al-Fatihah', nameAr: 'الفاتحة' },
+        { number: 112, nameEn: 'Al-Ikhlas', nameAr: 'الإخلاص' },
+      ],
+    };
+    return s;
+  };
+
+  test('the cell carries the name as visible text, beside the number', () => {
+    const html = renderAudio(named());
+    // The surah grid's cell, not the verse-pack cell that shares the class.
+    const cell =
+      /<button[^>]*data-action="audio-download-surah"[^>]*>([\s\S]*?)<\/button>/.exec(html)?.[1] ||
+      '';
+    assert.match(
+      cell,
+      /class="dl-cell__num"[^>]*>/,
+      'the number stays - a reader who knows surah 1 keeps their map'
+    );
+    assert.match(
+      cell,
+      /class="dl-cell__name">Al-Fatihah</,
+      'and the name is a text node in the cell'
+    );
+  });
+
+  test('a surah with no metadata still names its place honestly', () => {
+    const html = renderAudio(withMoshaf('en'));
+    assert.match(
+      html,
+      /class="dl-cell__name">Surah 1</,
+      'the fallback count is what the cell shows'
+    );
+  });
+
+  test('the name is not clipped by the cell', () => {
+    const css = readFileSync(ROOT + 'assets/css/components.css', 'utf8');
+    const blocks = [...css.matchAll(/\.dl-cell__name\s*\{[^}]*\}/g)].map((m) => m[0]);
+    const block = blocks.find((b) => /display:\s*none/.test(b)) || '';
+    assert.ok(block, '.dl-cell__name must be styled');
+    assert.doesNotMatch(
+      block,
+      /text-overflow:\s*ellipsis/,
+      'a name the app declines to finish is worse than none'
+    );
+    assert.doesNotMatch(block, /white-space:\s*nowrap/, 'it wraps rather than truncates');
+    assert.match(block, /overflow-wrap:\s*anywhere/, 'and a long name may break inside the cell');
+  });
+
+  test('three columns at phone width, in the rule that actually wins', () => {
+    // `.view--audio .dl-grid` in deslopify.css outranks `.dl-grid` in
+    // components.css, so the column count has to live there - and the 480px
+    // rule has to come after the 560px one, because they have equal
+    // specificity and source order decides. A rule in the wrong sheet is a
+    // rule that never applies, which is what this asserts against.
+    const deslo = readFileSync(ROOT + 'assets/css/deslopify.css', 'utf8');
+    const i560 = deslo.indexOf(
+      '.view--audio .dl-grid {\n    grid-template-columns: repeat(6, minmax(0, 1fr));'
+    );
+    const i480 = deslo.indexOf(
+      '.view--audio .dl-grid {\n    grid-template-columns: repeat(3, minmax(0, 1fr));'
+    );
+    assert.ok(i560 > 0, 'the 560px rule is still there');
+    assert.ok(i480 > i560, 'and the 480px rule comes after it, so it wins');
+    // The reveal has the same source-order problem: the base rule in
+    // components.css is display:none, so a media block there loses to it.
+    const iReveal = deslo.indexOf('.view--audio .dl-cell__name {\n    display: block;');
+    assert.ok(iReveal > i480, 'the phone-width reveal lives in this sheet, after the grid rule');
+    const comp = readFileSync(ROOT + 'assets/css/components.css', 'utf8');
+    assert.doesNotMatch(
+      comp,
+      /@media \(max-width: 480px\) \{[^}]*\.dl-grid \{/,
+      'and no dead column rule sits in the sheet that loses'
+    );
+  });
+});

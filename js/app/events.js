@@ -503,6 +503,7 @@ function delegatedClick(e) {
 
 let clickDelegationBound = false;
 let inputDelegationBound = false;
+let keyDelegationBound = false;
 
 /**
  * (v5.17.308) The input delegation, bound before the first paint for the same
@@ -527,6 +528,278 @@ export function bindInputDelegation() {
   document.addEventListener('input', (e) => {
     dispatchRegistry('input', inputRegistry, e);
   });
+}
+
+function delegatedKeydown(e) {
+  // (CR-104) The Favorites sort is a native radio group. A browser activates
+  // a radio with Space and with arrows, but not with Enter, and Enter did
+  // work on the tab buttons this replaced — so keep it, scoped to this one
+  // group and with no other keyboard behaviour touched.
+  if (
+    e.key === 'Enter' &&
+    e.target instanceof Element &&
+    e.target.matches('input[name="favorites-sort"]')
+  ) {
+    e.preventDefault();
+    dispatchHandler('favorites-sort', e.target.dataset, e, e.target);
+    return;
+  }
+  // FIX (review A4/B5): elements exposed as role="button" (Mushaf ayahs)
+  // must actually behave like buttons — Enter/Space activates them through
+  // the same delegated path a click takes. Real <button>/<a> elements fire
+  // native click events and are excluded, as are form fields.
+  if (
+    (e.key === 'Enter' || e.key === ' ') &&
+    e.target instanceof Element &&
+    e.target.matches('[role="button"][data-action]') &&
+    !e.target.matches('button, a[href], input, select, textarea, [contenteditable="true"]')
+  ) {
+    e.preventDefault();
+    dispatchHandler(e.target.dataset.action, e.target.dataset, e, e.target);
+    return;
+  }
+  // (v4.2) ROVING ARROWS for the big link/button groups (surah list: 114
+  // tiles × 2 tab stops, hadith book grid, the Mushaf jump drawer's 144
+  // buttons INSIDE a focus-trapped modal). Any container with [data-roving]
+  // moves focus between its [data-roving-item] children on ArrowUp/Down
+  // and jumps to the ends on Home/End. Tab still works everywhere — this
+  // is a keyboard shortcut on top, not a replacement; the containers keep
+  // honest group semantics rather than fake listbox roles over composite
+  // tiles (a tile contains its own play button, which listbox forbids).
+  if (
+    (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') &&
+    e.target instanceof Element
+  ) {
+    const container = e.target.closest('[data-roving]');
+    if (container) {
+      const items = Array.from(container.querySelectorAll('[data-roving-item]'));
+      const current = e.target.closest('[data-roving-item]');
+      const idx = items.indexOf(current);
+      if (idx >= 0 && items.length) {
+        e.preventDefault();
+        let next = null;
+        if (e.key === 'Home') next = items[0];
+        else if (e.key === 'End') next = items[items.length - 1];
+        else {
+          const step = e.key === 'ArrowDown' ? 1 : -1;
+          next = items[(idx + step + items.length) % items.length];
+        }
+        if (next) {
+          // Focus the item's interactive child (the tile link) when the
+          // roving item itself is a wrapper; plain buttons focus directly.
+          (next.matches('a[href], button') ? next : next.querySelector('a[href], button'))?.focus();
+        }
+      }
+    }
+  }
+  // ARIA tabs pattern (the tafsir panel): Left/Right move focus between
+  // tabs and auto-activate — a keyboard-only path that the roving
+  // tabindex markup alone can't provide.
+  if (
+    (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
+    e.target instanceof Element &&
+    e.target.closest('[role="tablist"]') &&
+    e.target.matches('[role="tab"]')
+  ) {
+    const tablist = e.target.closest('[role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const idx = tabs.indexOf(e.target);
+    if (idx >= 0) {
+      e.preventDefault();
+      const rtl = document.documentElement.dir === 'rtl';
+      const step = (e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+      const next = tabs[(idx + step + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    }
+    return;
+  }
+  // (v5.2.74, BUG-06) roving tabindex for ayah words: Tab lands on the
+  // first .qword of each ayah only; Left/Right walk the sibling words
+  // of the SAME ayah and move the single tab stop along. Word runs are
+  // always RTL Arabic, so Left advances visually-forward (next word)
+  // regardless of the UI language direction.
+  if (
+    (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
+    e.target instanceof Element &&
+    e.target.matches('.qword[data-action="word-tap"]')
+  ) {
+    const scope = e.target.parentElement;
+    const words = scope ? Array.from(scope.querySelectorAll('.qword[data-action="word-tap"]')) : [];
+    const idx = words.indexOf(e.target);
+    if (idx >= 0 && words.length > 1) {
+      e.preventDefault();
+      const step = e.key === 'ArrowLeft' ? 1 : -1;
+      const next = words[(idx + step + words.length) % words.length];
+      e.target.setAttribute('tabindex', '-1');
+      next.setAttribute('tabindex', '0');
+      next.focus();
+    }
+    return;
+  }
+  // (v5.12.0 hostile review) roving tabindex for tajweed drill units:
+  // same book-order walk as the mushaf ayahs below, scoped to the
+  // round's .practice-ayah container (letters are RTL Arabic flow).
+  if (
+    (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') &&
+    e.target instanceof Element &&
+    e.target.matches('.pu[data-action="practice-tap"]')
+  ) {
+    const scope = e.target.closest('.practice-ayah');
+    const stops = scope
+      ? Array.from(scope.querySelectorAll('.pu[data-action="practice-tap"]'))
+      : [];
+    const idx = stops.indexOf(e.target);
+    if (idx >= 0 && stops.length > 1) {
+      e.preventDefault();
+      let next = null;
+      if (e.key === 'Home') next = stops[0];
+      else if (e.key === 'End') next = stops[stops.length - 1];
+      else {
+        const step = e.key === 'ArrowLeft' ? 1 : -1;
+        next = stops[(idx + step + stops.length) % stops.length];
+      }
+      if (next) {
+        e.target.setAttribute('tabindex', '-1');
+        next.setAttribute('tabindex', '0');
+        next.focus();
+      }
+    }
+    return;
+  }
+  // (v5.12.0 hostile review) roving tabindex for mushaf ayahs: Tab lands
+  // on the page's first ayah only; Left/Right walk the page's ayahs in
+  // book order (DOM order — Left advances, same visual-forward rule as
+  // the word runs above, since ayah flow is RTL) and move the single tab
+  // stop along; Home/End jump to the page ends. Enter/Space activation
+  // rides the role=button path above, untouched.
+  if (
+    (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') &&
+    e.target instanceof Element &&
+    e.target.matches('.mushaf-ayah[tabindex], .mushaf-ayah__marker[tabindex]')
+  ) {
+    const scope = e.target.closest('.mushaf-page');
+    const stops = scope
+      ? Array.from(scope.querySelectorAll('.mushaf-ayah[tabindex], .mushaf-ayah__marker[tabindex]'))
+      : [];
+    const idx = stops.indexOf(e.target);
+    if (idx >= 0 && stops.length > 1) {
+      e.preventDefault();
+      let next = null;
+      if (e.key === 'Home') next = stops[0];
+      else if (e.key === 'End') next = stops[stops.length - 1];
+      else {
+        const step = e.key === 'ArrowLeft' ? 1 : -1;
+        next = stops[(idx + step + stops.length) % stops.length];
+      }
+      if (next) {
+        e.target.setAttribute('tabindex', '-1');
+        next.setAttribute('tabindex', '0');
+        next.focus();
+      }
+    }
+    return;
+  }
+  if (e.key === 'Escape') {
+    // (v4.5, APP-FLOW I2) Esc unwinds EXACTLY ONE layer, top-first:
+    // modal → drawer → mushaf-fullscreen → reader-immersive. The modal
+    // owns its own Esc listener (ui/modal.js, later on the bubble path);
+    // when one is open the global chain must stand down, or a single Esc
+    // used to close the modal AND strip the reading mode underneath it —
+    // two layers gone with one keypress, the exact "can't go back"
+    // confusion this ordering rule exists to prevent.
+    if (isModalOpen()) return;
+    if (document.body.classList.contains('nav-drawer-open')) {
+      closeNavDrawer();
+      return;
+    }
+    // (v4.4) Esc leaves TRUE fullscreen Mushaf. When the native
+    // Fullscreen API is active the browser consumes Esc itself and the
+    // fullscreenchange sync in app/fullscreen.js carries the flag down;
+    // this branch is the path for platforms without the API (iOS) or
+    // API-less CSS-only sessions.
+    if (store.getState().mushafFullscreen) {
+      dispatchHandler('mushaf-toggle-fullscreen', {}, e, e.target);
+      return;
+    }
+    // (v4.5) Esc also leaves the classic reader's immersive mode — the
+    // same "give me my screen back" gesture, same keyboard-only path.
+    if (store.getState().readerImmersive) {
+      store.dispatch(actions.setReaderImmersive(false));
+      return;
+    }
+  }
+  // (v4.4) Page-turn arrows while reading the Mushaf (windowed or
+  // fullscreen): a physical Arabic book turns right-to-left, so
+  // ArrowLeft = next page and ArrowRight = previous — in BOTH UI
+  // languages, matching the swipe gesture. Skipped whenever focus sits
+  // in a widget that owns its own arrow semantics (roving groups, tab
+  // lists, inputs).
+  // (C81) ...but never under an open dialog. The modal's keydown trap owns Tab
+  // and Escape only, so without this an arrow inside the study modal, jump
+  // sheet, page find or drawer fell through to the branch below, turned the
+  // page behind the dialog and pushed a history entry: the reader closed the
+  // dialog onto a different page, and Back walked page history instead of
+  // closing anything. `isModalOpen()` rather than a query for `.modal-overlay`,
+  // because the modal stays "open" through its exit animation and a query for
+  // the overlay misses that leaving ghost. The drawer is matched by the same
+  // class the Tab trap below uses.
+  const dialogOwnsKeys = isModalOpen() || document.body.classList.contains('nav-drawer-open');
+  if (
+    (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
+    store.getState().activeView === VIEWS.MUSHAF &&
+    !dialogOwnsKeys &&
+    !(
+      e.target instanceof Element &&
+      e.target.closest(
+        'input, select, textarea, [contenteditable="true"], [data-roving], [role="tablist"]'
+      )
+    )
+  ) {
+    const toNext = e.key === 'ArrowLeft'; // RTL book: leftward is forward
+    e.preventDefault();
+    dispatchPromise('mushaf-key-turn', navigateMushafPage(toNext ? 'next' : 'prev'));
+    return;
+  }
+  // Basic focus containment for the mobile nav drawer: Tab cycles inside
+  // it while open (the dialog is a small, flat list — a full trap isn't
+  // needed, just keep Tab from escaping into the covered page).
+  if (e.key === 'Tab' && document.body.classList.contains('nav-drawer-open')) {
+    const drawer = document.querySelector('.nav-drawer');
+    const focusables = drawer ? drawer.querySelectorAll('a[href], button:not([disabled])') : null;
+    if (!focusables || !focusables.length) return;
+    // (v5.2.20, F-015) cycling math shared with the modal trap.
+    cycleTabFocus(e, drawer, focusables, document.activeElement);
+  }
+  if (e.target.matches('[data-bind="search-query"]') && e.key === 'Enter') {
+    const value = e.target.value.trim();
+    if (value) store.dispatch(actions.addSearchHistory(value));
+  }
+  if (document.body.classList.contains('is-focus-mode')) {
+    handleFocusKeydown(e);
+  }
+}
+
+/**
+ * (v5.17.333) The keydown delegation, bound BEFORE the first paint for the same
+ * reason the click (v5.17.299) and input (v5.17.308) delegations are.
+ *
+ * bindGlobalEvents() runs at the END of boot, after the library download, so a
+ * drawer opened from the chrome painted above that download opened on a tap and
+ * then ignored Escape: the opener was live and the closer was not. That is the
+ * 2026-12-24 red (navigation-shell.spec.js, Escape pressed at :424 with the class
+ * never coming off) reproduced deterministically by holding the data requests and
+ * clicking the menu inside the boot window: `__drawerCloses` stayed empty until
+ * boot finished, then Escape closed it.
+ *
+ * Registered exactly once, from boot beside bindClickDelegation. Do not also call
+ * it from bindGlobalEvents: the guard makes that harmless, but one call site is
+ * what makes "bound once" true by construction rather than by the guard.
+ */
+export function bindKeyDelegation() {
+  if (keyDelegationBound) return;
+  keyDelegationBound = true;
+  document.addEventListener('keydown', delegatedKeydown);
 }
 
 export function bindClickDelegation() {
@@ -645,263 +918,6 @@ export function bindGlobalEvents() {
   });
 
   bindInputDelegation();
-
-  document.addEventListener('keydown', (e) => {
-    // (CR-104) The Favorites sort is a native radio group. A browser activates
-    // a radio with Space and with arrows, but not with Enter, and Enter did
-    // work on the tab buttons this replaced — so keep it, scoped to this one
-    // group and with no other keyboard behaviour touched.
-    if (
-      e.key === 'Enter' &&
-      e.target instanceof Element &&
-      e.target.matches('input[name="favorites-sort"]')
-    ) {
-      e.preventDefault();
-      dispatchHandler('favorites-sort', e.target.dataset, e, e.target);
-      return;
-    }
-    // FIX (review A4/B5): elements exposed as role="button" (Mushaf ayahs)
-    // must actually behave like buttons — Enter/Space activates them through
-    // the same delegated path a click takes. Real <button>/<a> elements fire
-    // native click events and are excluded, as are form fields.
-    if (
-      (e.key === 'Enter' || e.key === ' ') &&
-      e.target instanceof Element &&
-      e.target.matches('[role="button"][data-action]') &&
-      !e.target.matches('button, a[href], input, select, textarea, [contenteditable="true"]')
-    ) {
-      e.preventDefault();
-      dispatchHandler(e.target.dataset.action, e.target.dataset, e, e.target);
-      return;
-    }
-    // (v4.2) ROVING ARROWS for the big link/button groups (surah list: 114
-    // tiles × 2 tab stops, hadith book grid, the Mushaf jump drawer's 144
-    // buttons INSIDE a focus-trapped modal). Any container with [data-roving]
-    // moves focus between its [data-roving-item] children on ArrowUp/Down
-    // and jumps to the ends on Home/End. Tab still works everywhere — this
-    // is a keyboard shortcut on top, not a replacement; the containers keep
-    // honest group semantics rather than fake listbox roles over composite
-    // tiles (a tile contains its own play button, which listbox forbids).
-    if (
-      (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') &&
-      e.target instanceof Element
-    ) {
-      const container = e.target.closest('[data-roving]');
-      if (container) {
-        const items = Array.from(container.querySelectorAll('[data-roving-item]'));
-        const current = e.target.closest('[data-roving-item]');
-        const idx = items.indexOf(current);
-        if (idx >= 0 && items.length) {
-          e.preventDefault();
-          let next = null;
-          if (e.key === 'Home') next = items[0];
-          else if (e.key === 'End') next = items[items.length - 1];
-          else {
-            const step = e.key === 'ArrowDown' ? 1 : -1;
-            next = items[(idx + step + items.length) % items.length];
-          }
-          if (next) {
-            // Focus the item's interactive child (the tile link) when the
-            // roving item itself is a wrapper; plain buttons focus directly.
-            (next.matches('a[href], button')
-              ? next
-              : next.querySelector('a[href], button')
-            )?.focus();
-          }
-        }
-      }
-    }
-    // ARIA tabs pattern (the tafsir panel): Left/Right move focus between
-    // tabs and auto-activate — a keyboard-only path that the roving
-    // tabindex markup alone can't provide.
-    if (
-      (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
-      e.target instanceof Element &&
-      e.target.closest('[role="tablist"]') &&
-      e.target.matches('[role="tab"]')
-    ) {
-      const tablist = e.target.closest('[role="tablist"]');
-      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-      const idx = tabs.indexOf(e.target);
-      if (idx >= 0) {
-        e.preventDefault();
-        const rtl = document.documentElement.dir === 'rtl';
-        const step = (e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
-        const next = tabs[(idx + step + tabs.length) % tabs.length];
-        next.focus();
-        next.click();
-      }
-      return;
-    }
-    // (v5.2.74, BUG-06) roving tabindex for ayah words: Tab lands on the
-    // first .qword of each ayah only; Left/Right walk the sibling words
-    // of the SAME ayah and move the single tab stop along. Word runs are
-    // always RTL Arabic, so Left advances visually-forward (next word)
-    // regardless of the UI language direction.
-    if (
-      (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
-      e.target instanceof Element &&
-      e.target.matches('.qword[data-action="word-tap"]')
-    ) {
-      const scope = e.target.parentElement;
-      const words = scope
-        ? Array.from(scope.querySelectorAll('.qword[data-action="word-tap"]'))
-        : [];
-      const idx = words.indexOf(e.target);
-      if (idx >= 0 && words.length > 1) {
-        e.preventDefault();
-        const step = e.key === 'ArrowLeft' ? 1 : -1;
-        const next = words[(idx + step + words.length) % words.length];
-        e.target.setAttribute('tabindex', '-1');
-        next.setAttribute('tabindex', '0');
-        next.focus();
-      }
-      return;
-    }
-    // (v5.12.0 hostile review) roving tabindex for tajweed drill units:
-    // same book-order walk as the mushaf ayahs below, scoped to the
-    // round's .practice-ayah container (letters are RTL Arabic flow).
-    if (
-      (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') &&
-      e.target instanceof Element &&
-      e.target.matches('.pu[data-action="practice-tap"]')
-    ) {
-      const scope = e.target.closest('.practice-ayah');
-      const stops = scope
-        ? Array.from(scope.querySelectorAll('.pu[data-action="practice-tap"]'))
-        : [];
-      const idx = stops.indexOf(e.target);
-      if (idx >= 0 && stops.length > 1) {
-        e.preventDefault();
-        let next = null;
-        if (e.key === 'Home') next = stops[0];
-        else if (e.key === 'End') next = stops[stops.length - 1];
-        else {
-          const step = e.key === 'ArrowLeft' ? 1 : -1;
-          next = stops[(idx + step + stops.length) % stops.length];
-        }
-        if (next) {
-          e.target.setAttribute('tabindex', '-1');
-          next.setAttribute('tabindex', '0');
-          next.focus();
-        }
-      }
-      return;
-    }
-    // (v5.12.0 hostile review) roving tabindex for mushaf ayahs: Tab lands
-    // on the page's first ayah only; Left/Right walk the page's ayahs in
-    // book order (DOM order — Left advances, same visual-forward rule as
-    // the word runs above, since ayah flow is RTL) and move the single tab
-    // stop along; Home/End jump to the page ends. Enter/Space activation
-    // rides the role=button path above, untouched.
-    if (
-      (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') &&
-      e.target instanceof Element &&
-      e.target.matches('.mushaf-ayah[tabindex], .mushaf-ayah__marker[tabindex]')
-    ) {
-      const scope = e.target.closest('.mushaf-page');
-      const stops = scope
-        ? Array.from(
-            scope.querySelectorAll('.mushaf-ayah[tabindex], .mushaf-ayah__marker[tabindex]')
-          )
-        : [];
-      const idx = stops.indexOf(e.target);
-      if (idx >= 0 && stops.length > 1) {
-        e.preventDefault();
-        let next = null;
-        if (e.key === 'Home') next = stops[0];
-        else if (e.key === 'End') next = stops[stops.length - 1];
-        else {
-          const step = e.key === 'ArrowLeft' ? 1 : -1;
-          next = stops[(idx + step + stops.length) % stops.length];
-        }
-        if (next) {
-          e.target.setAttribute('tabindex', '-1');
-          next.setAttribute('tabindex', '0');
-          next.focus();
-        }
-      }
-      return;
-    }
-    if (e.key === 'Escape') {
-      // (v4.5, APP-FLOW I2) Esc unwinds EXACTLY ONE layer, top-first:
-      // modal → drawer → mushaf-fullscreen → reader-immersive. The modal
-      // owns its own Esc listener (ui/modal.js, later on the bubble path);
-      // when one is open the global chain must stand down, or a single Esc
-      // used to close the modal AND strip the reading mode underneath it —
-      // two layers gone with one keypress, the exact "can't go back"
-      // confusion this ordering rule exists to prevent.
-      if (isModalOpen()) return;
-      if (document.body.classList.contains('nav-drawer-open')) {
-        closeNavDrawer();
-        return;
-      }
-      // (v4.4) Esc leaves TRUE fullscreen Mushaf. When the native
-      // Fullscreen API is active the browser consumes Esc itself and the
-      // fullscreenchange sync in app/fullscreen.js carries the flag down;
-      // this branch is the path for platforms without the API (iOS) or
-      // API-less CSS-only sessions.
-      if (store.getState().mushafFullscreen) {
-        dispatchHandler('mushaf-toggle-fullscreen', {}, e, e.target);
-        return;
-      }
-      // (v4.5) Esc also leaves the classic reader's immersive mode — the
-      // same "give me my screen back" gesture, same keyboard-only path.
-      if (store.getState().readerImmersive) {
-        store.dispatch(actions.setReaderImmersive(false));
-        return;
-      }
-    }
-    // (v4.4) Page-turn arrows while reading the Mushaf (windowed or
-    // fullscreen): a physical Arabic book turns right-to-left, so
-    // ArrowLeft = next page and ArrowRight = previous — in BOTH UI
-    // languages, matching the swipe gesture. Skipped whenever focus sits
-    // in a widget that owns its own arrow semantics (roving groups, tab
-    // lists, inputs).
-    // (C81) ...but never under an open dialog. The modal's keydown trap owns Tab
-    // and Escape only, so without this an arrow inside the study modal, jump
-    // sheet, page find or drawer fell through to the branch below, turned the
-    // page behind the dialog and pushed a history entry: the reader closed the
-    // dialog onto a different page, and Back walked page history instead of
-    // closing anything. `isModalOpen()` rather than a query for `.modal-overlay`,
-    // because the modal stays "open" through its exit animation and a query for
-    // the overlay misses that leaving ghost. The drawer is matched by the same
-    // class the Tab trap below uses.
-    const dialogOwnsKeys = isModalOpen() || document.body.classList.contains('nav-drawer-open');
-    if (
-      (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
-      store.getState().activeView === VIEWS.MUSHAF &&
-      !dialogOwnsKeys &&
-      !(
-        e.target instanceof Element &&
-        e.target.closest(
-          'input, select, textarea, [contenteditable="true"], [data-roving], [role="tablist"]'
-        )
-      )
-    ) {
-      const toNext = e.key === 'ArrowLeft'; // RTL book: leftward is forward
-      e.preventDefault();
-      dispatchPromise('mushaf-key-turn', navigateMushafPage(toNext ? 'next' : 'prev'));
-      return;
-    }
-    // Basic focus containment for the mobile nav drawer: Tab cycles inside
-    // it while open (the dialog is a small, flat list — a full trap isn't
-    // needed, just keep Tab from escaping into the covered page).
-    if (e.key === 'Tab' && document.body.classList.contains('nav-drawer-open')) {
-      const drawer = document.querySelector('.nav-drawer');
-      const focusables = drawer ? drawer.querySelectorAll('a[href], button:not([disabled])') : null;
-      if (!focusables || !focusables.length) return;
-      // (v5.2.20, F-015) cycling math shared with the modal trap.
-      cycleTabFocus(e, drawer, focusables, document.activeElement);
-    }
-    if (e.target.matches('[data-bind="search-query"]') && e.key === 'Enter') {
-      const value = e.target.value.trim();
-      if (value) store.dispatch(actions.addSearchHistory(value));
-    }
-    if (document.body.classList.contains('is-focus-mode')) {
-      handleFocusKeydown(e);
-    }
-  });
 
   document.addEventListener('submit', (e) => {
     const form = e.target;

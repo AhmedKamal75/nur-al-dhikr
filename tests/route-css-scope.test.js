@@ -157,17 +157,8 @@ function renderedClasses(rel) {
  * none of them can outlive its defect.
  */
 const KNOWN = new Map([
-  ['mushaf-sheet__row', 'row 108: Offline renders it'],
-  ['mushaf-sheet__label', 'row 108: Offline'],
-  ['mushaf-sheet__row--toggle', 'row 108: Offline'],
-  ['review-digest__rows', 'row 108: Home'],
-  ['review-digest__row', 'row 108: Home'],
-  ['panel--review-digest', 'row 108: Home'],
-  ['panel--hifz', 'row 108: Home'],
-  ['hifz-due', 'row 108: Home'],
-  ['tajweed-legend__swatch', 'row 108: the course list renders it'],
-  ['tajweed-legend__swatch--plain', 'row 108: the course list'],
-  ['mushaf-folder-chip-wrap', 'row 108: Settings'],
+  // (B189) The Offline rows and the course swatches came off this list: their
+  // rules moved to components.css, so the guard no longer reproduces them.
   ['tajweed-underlines-off', 'row 108: a body state, inert'],
   // The other two body states are applied by modules inside the reader
   // closure (app/fullscreen.js), so they never reproduce here and do not

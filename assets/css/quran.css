@@ -691,33 +691,6 @@ body.tajweed-underlines-off .tajweed {
   font-size: var(--fs-caption);
   color: var(--color-text-muted);
 }
-.hifz-due {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--cat-violet) 12%, transparent);
-  color: var(--cat-violet-text);
-  font-size: var(--fs-caption);
-  font-weight: 700;
-}
-.panel--hifz {
-  gap: var(--space-2);
-}
-/* (v5.6.0, B-1) review-due digest rows: one chip per memory, wrapping. */
-.panel--review-digest {
-  gap: var(--space-2);
-}
-.review-digest__rows {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1_5);
-}
-.review-digest__row {
-  display: contents;
-}
-
 /* ==========================================================================
    3. Mushaf reader (v4.4 "paper mushaf" — the 604-page book)
    --------------------------------------------------------------------------
@@ -2058,51 +2031,6 @@ body.mushaf-fs-idle .mushaf-fs-console:hover {
   border-radius: var(--radius-md);
   overflow: hidden;
 }
-.mushaf-sheet__row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: 52px;
-  padding: var(--space-2) var(--space-4);
-  /* (v5.17.62, liquid glass) transparent so the group's shared tint reads
-     through; hover stays the opaque gated surface for clear feedback. */
-  background: transparent;
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-.mushaf-sheet__row + .mushaf-sheet__row {
-  border-block-start: 1px solid var(--color-border);
-}
-.mushaf-sheet__row:hover {
-  background: var(--color-surface-alt);
-}
-.mushaf-sheet__row:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-focus) inset;
-}
-.mushaf-sheet__row svg {
-  flex-shrink: 0;
-  color: var(--color-primary-text);
-}
-.mushaf-sheet__label {
-  flex: 1;
-}
-/* (v5.12.0) live values on sheet action rows (speed ×N, sleep countdown)
-   — pushed to the row's far end in both directions. */
-.mushaf-sheet__value {
-  margin-inline-start: auto;
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-.mushaf-sheet__row--toggle .switch {
-  flex-shrink: 0;
-}
 
 .mushaf-nav {
   display: flex;
@@ -2371,10 +2299,6 @@ body.mushaf-fs-idle .mushaf-fs-console:hover {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  align-items: center;
-}
-.mushaf-folder-chip-wrap {
-  display: inline-flex;
   align-items: center;
 }
 .mushaf-bookmark-row {
@@ -3298,19 +3222,6 @@ body.has-player .reader-immersive-echo {
 .waqf-legend__desc {
   font-size: var(--fs-sm);
   color: var(--color-text-secondary);
-}
-.tajweed-legend__swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  margin-top: 3px;
-  flex-shrink: 0;
-}
-/* (v4.5.2) rules the standard chart leaves uncolored get an outline-only
-   swatch — visually "known, deliberately not marked". */
-.tajweed-legend__swatch--plain {
-  background: transparent;
-  border: 1.5px dashed var(--color-border-strong);
 }
 .tajweed-legend__family {
   display: flex;

@@ -160,6 +160,26 @@ body {
   text-align: center;
   line-height: 1.05;
   overflow-wrap: anywhere;
+  /* (B188) The label sits at the app's 12px floor and no higher, and the cap
+     is arithmetic rather than an oversight:
+
+       seven items at 48px is 336px in a 360px bar;
+       «Ahadeeth» is 44px at 12px and 57px at elder scale (x1.18);
+       57 > 48, so the word does not fit its item at elder scale at all.
+
+     Wrapping cannot save it - the WORD is wider than the item, so it would
+     shard («Ahadeet h») - which leaves exactly three ways to give an elder
+     reader a bigger label: fewer than seven doors, a horizontally scrolling
+     bar, or icons with the name hidden. Each takes something away from the
+     reader elder mode exists for. A 12px label that fits is better than a
+     14px label that shards, and better than a bar they have to drag, so the
+     label is capped here and an elder reader gets 12px where they had 9.92px.
+
+     tests/e2e/nav-label-floor.spec.js asserts the size, that every label stays
+     a whole word on one line, and that the bar still has seven doors - so
+     removing the cap cannot be papered over with `overflow: hidden`. The
+     item's own font-size stays where it is: the label no longer inherits it. */
+  font-size: min(var(--fs-caption), 12px);
 }
 
 .nav-mobile-bar__item[aria-current='page'] {
@@ -173,7 +193,13 @@ body {
     padding-inline: 4px;
   }
   .nav-mobile-bar__item {
-    font-size: 0.58rem;
+    /* (B188) 0.58rem was dead: the 0.64rem rule further down this sheet sets
+       the same property on the same selector inside the same query, so it won
+       on source order and this line only looked like the shipped size. It is
+       gone rather than kept as a duplicate that would ship 9.28px the moment
+       someone tidied the live one. The padding-inline stays and matters: at
+       12px «Ahadeeth» is 44px, and the 4px it would lose to the item's own
+       padding is the difference between one line and a shard. */
     padding-inline: 0;
   }
   .nav-mobile-bar__item svg {
@@ -2066,7 +2092,18 @@ html[dir='rtl'] .view--home .home-hero__greeting {
    natural word boundaries. One-word labels must remain words, never shards.
    ------------------------------------------------------------------------- */
 .nav-mobile-bar__item .nav__label {
-  white-space: nowrap;
+  /* (B188) Labels may wrap now. `nowrap` was the rule that kept a label from
+     sharding, and it did - by overflowing the item instead, silently. At the
+     12px floor «Ahadeeth» is 47px in a 51px item and its item's scrollWidth
+     already exceeds its clientWidth at 390px. Wrapping at word boundaries
+     fixes that without shards: break-word only splits a single word that
+     cannot fit on a line of its own, which is the last resort rather than the
+     first. The bar keeps its height at 360 and 390 because the item's
+     min-height absorbs the second line. */
+  white-space: normal;
+  /* Not break-word: a single word that is 1px too wide would shard into
+     «Ahadeet h», and a shard is worse than a label that paints a pixel past
+     its box. Multi-word labels still wrap at their spaces. */
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
@@ -2074,8 +2111,17 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 
 @media (max-width: 380px) {
   .nav-mobile-bar__item .nav__label {
-    font-size: 0.62rem;
-    letter-spacing: -0.018em;
+    /* (B188) This was 0.62rem - the 9.92px the card is about, and the one size
+       in the app that elder mode could not raise, because it was a fixed rem
+       rather than the token. It is the caption token now, capped at the 12px
+       floor for the reason given at the label rule above: at 360px the seven
+       items have 48px each and «Ahadeeth» is 44px at 12px, so a scaled label
+       shards or overflows. */
+    font-size: min(var(--fs-caption), 12px);
+    /* -0.03em rather than -0.018em: at 12px «Ahadeeth» is 44px against a 48px
+       item and the tighter tracking is what keeps it one word on the narrow
+       end without shrinking the type below the floor. */
+    letter-spacing: -0.03em;
   }
 }
 
@@ -2754,6 +2800,34 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 @media (max-width: 560px) {
   .view--audio .dl-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* (B187) Three columns at phone width, not six, so a surah's NAME fits under
+   its number in both languages, on one line, whole.
+
+   Measured in the running page rather than in the stylesheet, because the
+   first estimate was wrong: names at the 12px caption floor run to 40px in
+   Arabic («الإخلاص») and 70px in English («Al-Mumtaḥanah»), and what a cell
+   actually gives its text is its width minus its own padding and the panel's.
+   Six columns at 390px leaves 49px - Arabic only. Four columns leaves 67px,
+   which is 3px short of the widest English name: nine names wrap to two lines
+   and «Al-Mumtaḥanah» breaks mid-word. Three columns leave 94px at 360px and
+   104px at 390px, and every one of the 114 names in both languages sits on one
+   line.
+
+   Above 480px nothing changes: the grid there already works and the name
+   rides in the hover title and the accessible name. This rule must stay after
+   the 560px one - same specificity, so source order decides. */
+@media (max-width: 480px) {
+  .view--audio .dl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* The base rule in components.css is `display: none`; this sheet loads after
+     it and this selector outranks it, so this is the rule that shows the name
+     on a phone - where there is no hover title to carry it. */
+  .view--audio .dl-cell__name {
+    display: block;
   }
 }
 

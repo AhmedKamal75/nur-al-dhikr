@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.333 - Names on the audio grid, and a bigger nav label
+
+Date: 2026-12-24
+
+- Opening More while a surah was playing could move the page and shut the sheet you had just opened; the page now stays put while the sheet is open, and a few controls on the Offline library and Home screens are readable and tappable again. The audio grid listed surahs by number alone. It names them now, and the nav labels are bigger, though they stop at 12px because seven of them will not fit a phone bar any larger.
+
+Arabic title: أسماء السور على شبكة الصوتيات، وعناوين تنقّل أكبر
+
+Arabic: كان فتح «المزيد» وسورة تُتلى قد ينقل الصفحة ويغلق اللوحة التي فتحتها للتو؛ وصارت تبقى مفتوحة والصفحة تبقى مكانها حتى تغلقها، وصارت عناصر تحكم في شاشتي المكتبة دون اتصال والرئيسية مقروءة وقابلة للنقر مرة أخرى. كانت شبكة الصوتيات تعرض السور بأرقام وحدها. صارت تعرض أسماءها، وصارت عناوين قائمة التنقل أكبر، لكنها تقف عند ١٢ بكسل لأن سبعة منها لا تتّسع في شريط الهاتف لو كبرت أكثر.
+
 ## v5.17.332 - The audio list shows surah names
 
 Date: 2026-12-24
