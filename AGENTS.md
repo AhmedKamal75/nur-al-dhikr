@@ -162,6 +162,25 @@ edit requires, in this order:
 Then `npm run check` must be green. `tests/contracts.test.js` enforces every
 step; if it fails, you skipped one.
 
+### The served read
+
+After a release, read the deployed page, not the repo. Two rules, both learned
+the hard way:
+
+1. **Prove the version from what the app draws.** The About page prints its own
+   `APP_VERSION`, from the value it is actually running. Read that first, not
+   last.
+2. **Never prove it by importing a module with a cache-buster.** A
+   `import('./js/core/config.js?t=' + Date.now())` creates a new module instance
+   and fetches fresh bytes, so it answers "what does the server have" rather
+   than "what is this page running". A served read once reported 5.17.331 from
+   exactly that while the app on the page was still 5.17.330.
+
+When the About page still shows the previous version, the page is being served
+from the service worker's precache: unregister the worker, delete every entry
+in `caches.keys()`, then load a cache-busted document URL. The app should then
+render the new version with no controller, and the read is valid.
+
 ## 3. The gates — what "done" means
 
 ```bash
