@@ -102,6 +102,26 @@ export const clickHandlers = {
   'sadaqah-open-editor': async () => {
     const { buildSadaqahEditor } = await import('../../views/home.js');
     openModal(buildSadaqahEditor(store.getState()), { labelledBy: 'modal-title-sadaqah' });
+    // (5.17.335) An empty form has nothing to save, and the submit handler now
+    // returns without writing anything rather than logging a blank entry. That
+    // left a dead button: pressing Save with both fields empty did nothing and
+    // said nothing, which a reader cannot tell from a broken app. The button
+    // starts disabled and follows the two fields, so the reason is visible
+    // before the press rather than after it. `reset` is the path a successful
+    // save takes (the handler resets the form), and it fires before the values
+    // are cleared, so the sync runs on the next tick.
+    const form = document.querySelector('form[data-form="sadaqah-entry"]');
+    const submit = form?.querySelector('[type="submit"]');
+    if (form && submit) {
+      const amount = form.querySelector('[name="amount"]');
+      const note = form.querySelector('[name="note"]');
+      const sync = () => {
+        submit.disabled = !(amount?.value.trim() || note?.value.trim());
+      };
+      form.addEventListener('input', sync);
+      form.addEventListener('reset', () => setTimeout(sync, 0));
+      sync();
+    }
   },
 
   'sadaqah-history-more': async () => {

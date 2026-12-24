@@ -1700,7 +1700,7 @@ export function buildSadaqahEditor(state) {
       <label class="field">${escapeHTML(t('worship.sadaqahNote', lang))}<input class="input" name="note" maxlength="200" placeholder="${escapeHTML(t('worship.sadaqahNotePlaceholder', lang))}" /></label>
       <div class="editor-form__actions">
         <button type="button" class="btn btn--ghost" data-action="modal-close">${t('editor.cancel', lang)}</button>
-        <button type="submit" class="btn btn--primary">${t('editor.save', lang)}</button>
+        <button type="submit" class="btn btn--primary" disabled>${t('editor.save', lang)}</button>
       </div>
     </form>
     <div class="panel__header panel__header--sub"><h3>${t('worship.sadaqahHistory', lang)}</h3></div>
