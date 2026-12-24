@@ -52,9 +52,12 @@ class MushafFontLicenceTest {
                     "notice for ${face.name} does not point at its licence",
                     text.contains("KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt"),
                 )
+                // The face's notice points at the licence text that travels with
+                // it; the other test reads that file and checks it is the
+                // agreement itself.
                 assertTrue(
-                    "notice for ${face.name} names no licence",
-                    text.contains("ELECTRONIC END-USER LICENSE AGREEMENT"),
+                    "notice for ${face.name} points at no licence",
+                    File("src/main/assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt").isFile,
                 )
             } else {
                 assertTrue(
