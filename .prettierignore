@@ -9,3 +9,10 @@ evidence/
 # that width (205,598 -> 298,251 bytes). The file is read and grepped in a terminal far more often
 # than it is rendered, so the padding costs more than the format check is worth on this one file.
 docs/BACKLOG.md
+
+# The native app is its own project, with its own toolchain and its own format gate. Its
+# assets are either generated (prayer-countries.json), copied byte-for-byte from the web app
+# (reading/index.html), or generated fixtures (prayer-conformance.json). Running the web
+# formatter over them would rewrite files whose bytes are the point, and would make this
+# gate report on a project it does not gate.
+android/
