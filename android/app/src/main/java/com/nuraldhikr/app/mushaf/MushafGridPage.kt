@@ -188,6 +188,13 @@ fun MushafGridPage(
 
     val fontSizeSp = (fontSize / density.density).sp
 
+    // Qur'an 1:1 is the basmala. The print sets it on its own ruled line at the
+    // head of every surah, so the line's text is that verse, from the corpus.
+    val basmalaText = remember(pageNumber) {
+        MushafData.load(context, 1).chapters.firstOrNull()
+            ?.verses?.firstOrNull()?.text ?: ""
+    }
+
     Box(modifier = modifier.fillMaxSize().onSizeChanged { box = it }) {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
@@ -210,7 +217,13 @@ fun MushafGridPage(
                             maxLines = 1,
                         )
                         GridLineType.BASMALA -> Text(
-                            text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                            // From the corpus, never a literal. This line was drawn
+                            // from a hand-typed copy once and differed from Qur'an
+                            // 1:1 in eight code points - a different sukun glyph at
+                            // the two joined letters. A retyped verse drifts
+                            // silently; the basmala IS 1:1, so it is read from the
+                            // same page data every other line's words come from.
+                            text = basmalaText,
                             style = TextStyle(
                                 fontFamily = typeface.family,
                                 fontSize = fontSizeSp * 0.82f,
