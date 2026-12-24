@@ -160,6 +160,7 @@ const APP_SHELL = [
   'js/domain/gestures.js',
   'js/domain/grades.js',
   'js/domain/grammarDrill.js',
+  'js/domain/hadithClipboard.js',
   'js/domain/hadithRef.js',
   'js/domain/hadithSearch.js',
   'js/domain/hadithStudy.js',

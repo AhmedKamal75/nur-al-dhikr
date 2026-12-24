@@ -20,6 +20,7 @@ import {
   scrollToHadithListTop,
 } from '../hadithData.js';
 import { getItemEntry, itemClipboardText, findCategoryEntry } from '../shared.js';
+import { hadithClipboardText } from '../../domain/hadithClipboard.js';
 import { cancelFavoritesSearchDebounce } from '../inputs.js';
 import { ayahClipboardText, readerShowsTranslation } from '../../domain/ayahClipboard.js';
 import { normalizeHifzGrade } from '../../domain/hifz.js';
@@ -408,8 +409,14 @@ export const clickHandlers = {
   'copy-item': async (ds) => {
     const entry = getItemEntry(ds.itemId);
     if (!entry) return;
-    const lang = store.getState().settings.language;
-    const text = itemClipboardText(entry.item, lang);
+    const st = store.getState();
+    const lang = st.settings.language;
+    // (C107) The same two toggles the card renders from (js/ui/card.js:86-87),
+    // so Copy cannot carry a block the card is hiding.
+    const text = itemClipboardText(entry.item, lang, {
+      showTranslation: st.settings.showTranslation !== false,
+      showTransliteration: st.settings.showTransliteration !== false,
+    });
     try {
       await navigator.clipboard.writeText(text);
       showToast(t('card.copied', lang));
@@ -499,7 +506,17 @@ export const clickHandlers = {
     const h = doc?.hadiths.find((x) => String(x.n) === String(ds.n));
     if (!h) return;
     const lang = st.settings.language;
-    const text = `${h.ar}\n\n${h.en}\n\n\u2014 ${pickLocale(doc.name, lang)} \u2116${h.n}`;
+    // (C107) One builder for copy and share, and the translation only when the
+    // card is showing it - the card asks `showTranslation && lang !== 'ar'`
+    // (views/hadithCard.js:108), so this asks the same question.
+    const text = hadithClipboardText({
+      arabic: h.ar,
+      english: h.en,
+      bookName: pickLocale(doc.name, lang),
+      n: h.n,
+      lang,
+      showTranslation: st.settings.showTranslation !== false,
+    });
     try {
       await navigator.clipboard.writeText(text);
       showToast(t('card.copied', lang));
@@ -681,7 +698,16 @@ export const clickHandlers = {
     const h = doc?.hadiths.find((x) => String(x.n) === String(ds.n));
     if (!h) return;
     const lang = st.settings.language;
-    const text = `${h.ar}\n\n${h.en}\n\n\u2014 ${pickLocale(doc.name, lang)} \u2116${h.n}`;
+    // (C107) The share path had its own copy of these three lines and drifted
+    // the same way; it calls the builder now.
+    const text = hadithClipboardText({
+      arabic: h.ar,
+      english: h.en,
+      bookName: pickLocale(doc.name, lang),
+      n: h.n,
+      lang,
+      showTranslation: st.settings.showTranslation !== false,
+    });
     const url = new URL(window.location.href);
     url.hash = `#/hadith/${bookId}?n=${encodeURIComponent(String(h.n))}`;
     try {
@@ -793,7 +819,14 @@ export const clickHandlers = {
       await import('../../services/shareCard.js');
     const share = buildItemShareData(
       entry,
-      { title: pickLocale(entry.item.title, lang), text: itemClipboardText(entry.item, lang) },
+      {
+        title: pickLocale(entry.item.title, lang),
+        // (C107) same toggles as the card, as in copy-item above.
+        text: itemClipboardText(entry.item, lang, {
+          showTranslation: state.settings.showTranslation !== false,
+          showTransliteration: state.settings.showTransliteration !== false,
+        }),
+      },
       window.location.href
     );
 
