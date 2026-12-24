@@ -25,9 +25,18 @@ data class FitResult(
     val contentHeightPx: Int,
     /** How far the page can scroll. In AUTO this must be zero: a fitted page fits. */
     val scrollRangePx: Int = 0,
+    /**
+     * How far the widest line overruns its own width, at the size the grid drew
+     * it. This is the check that can fail on a grid: the line box is fixed by the
+     * print, so the only thing left to be wrong is a line whose words do not fit
+     * the width at the size the line box implies. Zero means every line of the
+     * page sits inside its line.
+     */
+    val lineOverflowPx: Int = 0,
 ) {
-    /** The page is inside the box and there is nothing left to scroll to. */
-    val fits: Boolean get() = contentHeightPx <= boxHeightPx && scrollRangePx == 0
+    /** The page is inside the box, nothing is left to scroll to, and every line fits. */
+    val fits: Boolean
+        get() = contentHeightPx <= boxHeightPx && scrollRangePx == 0 && lineOverflowPx <= 0
 }
 
 object MushafFit {
