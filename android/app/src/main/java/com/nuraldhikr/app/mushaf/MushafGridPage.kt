@@ -340,7 +340,7 @@ fun MushafGridPage(
                     fontSize = fontSizeSp * 0.62f,
                     color = gold,
                 ),
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 14.dp),
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 24.dp),
                 maxLines = 1,
             )
             Text(
@@ -350,7 +350,7 @@ fun MushafGridPage(
                     fontSize = fontSizeSp * 0.62f,
                     color = gold,
                 ),
-                modifier = Modifier.align(Alignment.TopStart).padding(top = 6.dp, start = 14.dp),
+                modifier = Modifier.align(Alignment.TopStart).padding(top = 16.dp, start = 24.dp),
                 maxLines = 1,
             )
             Text(
@@ -360,7 +360,7 @@ fun MushafGridPage(
                     fontSize = fontSizeSp * 0.62f,
                     color = gold,
                 ),
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
                 maxLines = 1,
             )
             Column(
