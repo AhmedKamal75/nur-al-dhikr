@@ -1059,6 +1059,9 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   In a LazyColumn you get the same effect for free, but the deep-link recentring must be ported.
 - **Done when** opening `#/quran/2?ay=255` lands with 255 in view and its window loaded, and scrolling
   to either end offers more without losing position.
+- **Relationship to the mushaf (S10)** The other surface over the same book is the 604-page mushaf,
+  and the switch between them is a control in each view rather than a setting. The place carries at
+  surah granularity only; S10's entry states the rule and its cost, and it is not repeated here.
 
 ### S12 — Ayah study: the detail sheet and the inline tray
 
