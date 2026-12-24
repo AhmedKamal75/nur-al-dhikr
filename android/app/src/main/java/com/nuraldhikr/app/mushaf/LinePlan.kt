@@ -71,7 +71,23 @@ object LinePlanner {
         val wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
         val stretched = Kashida.stretchLine(items, wanted, Kashida.MAX_PER_POINT)
         val achieved = width(stretched)
-        val perJoin = (wanted.toFloat() / points) * (tatweel / fontSizePx.coerceAtLeast(0.01f))
+        // The worst join is measured on the string that is actually drawn: the
+        // longest run of tatweels in any one word. Estimating it from the total
+        // divided by the number of joins overstates it, because the distribution
+        // gives the stretch to the joins that can take it.
+        var longest = 0
+        for (word in stretched) {
+            var run = 0
+            for (ch in word) {
+                if (ch == '\u0640') {
+                    run++
+                    if (run > longest) longest = run
+                } else {
+                    run = 0
+                }
+            }
+        }
+        val perJoin = longest * (tatweel / fontSizePx.coerceAtLeast(0.01f))
         val full = achieved >= pageWidthPx * 0.97f
         return LinePlan(if (full) LineFit.FULL else LineFit.SHORT_BY_CAP, stretched, perJoin)
     }
