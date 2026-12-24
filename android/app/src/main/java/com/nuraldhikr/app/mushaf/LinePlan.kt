@@ -77,12 +77,25 @@ object LinePlanner {
         val points = Kashida.linePoints(items)
         if (points == 0) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
 
-        val wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
+        var wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
         // At most this many tatweels at one join: long enough to read as a
         // deliberate stretch, short enough that nobody points at it.
         val maxPerJoin = (MAX_JOIN_EM * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
-        val stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
-        val achieved = width(stretched)
+        var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+        var achieved = width(stretched)
+        // Shaping is not linear in the number of tatweels: a stretch the
+        // arithmetic says fits can still draw a few pixels past the column,
+        // because inserting a tatweel reshapes the joins around it. A line that
+        // crosses the margin is the one failure this page cannot have, so the
+        // stretch is trimmed until the drawn line is inside the column. A line
+        // left short by that trimming is reported short, which is honest; a line
+        // drawn over the edge is not.
+        while (achieved > pageWidthPx && wanted > 1) {
+            wanted--
+            stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+            achieved = width(stretched)
+        }
+        if (achieved > pageWidthPx) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
         // The worst join is measured on the string that is actually drawn: the
         // longest run of tatweels in any one word. Estimating it from the total
         // divided by the number of joins overstates it, because the distribution
