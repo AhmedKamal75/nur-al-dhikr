@@ -41,6 +41,22 @@ import { scrollBehavior } from '../core/utils.js';
 export const KEEP_IN_VIEW_ARRIVAL_TIMEOUT_MS = 15000;
 /** A smooth scroll takes longer than one poll; polls inside it spend nothing. */
 const SCROLL_SETTLE_MS = 200;
+/**
+ * (v5.17.336) How long a smooth scroll gets to START moving the page before the
+ * watch stops believing in it.
+ *
+ * This is the bug the 2026-12-24 gate caught, on two heads and two viewports.
+ * The refusal ledger proved a refusal with two identical geometry reads 200ms
+ * apart, which is a fact about the page only if the scroll was given a chance to
+ * move it. Under load it was not: the trace recorded eight identical reads, a
+ * target at 738 in a 720 viewport, and a compositor that had not begun the
+ * animation. The watch called that a refusal, stopped for good, and the reader
+ * was left with the verse below the fold. A page that has not started moving is
+ * not a page that will not move.
+ */
+const SCROLL_START_MS = 800;
+/** An instant scroll is synchronous: this much later, unchanged geometry is proof. */
+const INSTANT_PROOF_MS = 120;
 /** A layout that never reports settled must not suppress the watch for ever. */
 const UNSETTLED_MAX_MS = 2000;
 
@@ -81,6 +97,13 @@ export function keepInView({
   let settleTimer = 0;
   let scrollInFlight = true;
   let lastAttempt = null;
+  // (v5.17.336) What the refusal ledger needs besides geometry: when the last
+  // attempt was issued, whether the page moved at all since, and whether the
+  // instant fallback has been spent on it.
+  let attemptAt = 0;
+  let movedSinceAttempt = false;
+  let escalated = false;
+  let startTimer = 0;
 
   // Alignment can depend on the element: a hadith card taller than the viewport
   // takes the minimal-scroll alignment so its own header is not pushed off the
@@ -118,6 +141,7 @@ export function keepInView({
     if (scheduled) cancelAnimationFrame(scheduled);
     scheduled = 0;
     clearTimeout(settleTimer);
+    clearTimeout(startTimer);
     clearInterval(interval);
     clearInterval(arrivalTimer);
     window.removeEventListener('wheel', onReaderGesture);
@@ -162,7 +186,12 @@ export function keepInView({
     }, SCROLL_SETTLE_MS);
   };
   const onWatchScroll = () => {
-    if (scrollInFlight) markScrolling();
+    if (scrollInFlight) {
+      // A scroll event is the page actually moving, which is the difference
+      // between "the scroller refused" and "the scroller has not started".
+      movedSinceAttempt = true;
+      markScrolling();
+    }
   };
   window.addEventListener('scroll', onWatchScroll, { passive: true });
 
@@ -174,6 +203,22 @@ export function keepInView({
     } catch {
       return false;
     }
+  };
+
+  /**
+   * (v5.17.336) One place that asks the page to scroll, and one place that
+   * records what it asked for. `behavior` is the caller's preference or, on the
+   * fallback, 'auto': an instant scroll is the same intent without the
+   * animation, so a starved compositor cannot swallow it.
+   */
+  const issue = (el, behavior) => {
+    lastAttempt = geometryKey(el.getBoundingClientRect());
+    attemptAt = performance.now();
+    movedSinceAttempt = false;
+    markScrolling();
+    clearTimeout(startTimer);
+    startTimer = setTimeout(schedule, behavior === 'auto' ? INSTANT_PROOF_MS : SCROLL_START_MS);
+    el.scrollIntoView({ behavior, block: resolveBlock(el) });
   };
 
   const check = () => {
@@ -200,19 +245,37 @@ export function keepInView({
     if (rect.top < window.innerHeight && rect.bottom > 0) {
       arrivedOnce = true;
       lastAttempt = null;
+      escalated = false;
       return;
     }
     if (unsettled()) return;
     if (scrollInFlight) return;
-    // A re-scroll that moved neither the page nor the target: the scroller will
-    // not move, so there is nothing left to try. Facts, not a count.
+    // (v5.17.336) Unchanged geometry is only a refusal once the scroller has had
+    // a real chance to move. Three states, in order:
+    //   1. the page moved since the attempt and came back to the same place - the
+    //      scroller was asked and refused;
+    //   2. the page never moved and the start window has passed - a smooth scroll
+    //      the compositor never began, so ask again WITHOUT the animation;
+    //   3. an instant scroll left the geometry identical - proof, and the end.
     if (lastAttempt !== null && key === lastAttempt) {
-      stop({ reason: 'refused' });
+      const waited = performance.now() - attemptAt;
+      if (movedSinceAttempt && waited >= SCROLL_SETTLE_MS) {
+        stop({ reason: 'refused' });
+        return;
+      }
+      if (!escalated && waited >= SCROLL_START_MS) {
+        escalated = true;
+        issue(el, 'auto');
+        return;
+      }
+      if (escalated && waited >= INSTANT_PROOF_MS) {
+        stop({ reason: 'refused' });
+        return;
+      }
       return;
     }
-    lastAttempt = key;
-    markScrolling();
-    el.scrollIntoView({ behavior: scrollBehavior(), block: resolveBlock(el) });
+    escalated = false;
+    issue(el, scrollBehavior());
   };
 
   // Coalesce every signal into at most one check per frame.
@@ -239,7 +302,7 @@ export function keepInView({
     if (!el) return;
     clearInterval(arrivalTimer);
     arrivalTimer = 0;
-    el.scrollIntoView({ behavior: scrollBehavior(), block: resolveBlock(el) });
+    issue(el, scrollBehavior());
     if (focus) {
       try {
         const target =
@@ -249,9 +312,8 @@ export function keepInView({
         /* focus is best-effort; never let it break rendering */
       }
     }
-    // The scroll this code just issued is in flight, so the first polls inside
-    // it spend nothing and cannot be read as a refusal.
-    markScrolling();
+    // issue() already marked the scroll in flight, so the first polls inside it
+    // spend nothing and cannot be read as a refusal.
     interval = setInterval(schedule, 100);
   };
 
