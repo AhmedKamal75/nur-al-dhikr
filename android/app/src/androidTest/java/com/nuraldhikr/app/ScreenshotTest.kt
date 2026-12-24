@@ -190,41 +190,11 @@ class ScreenshotTest {
         }
     }
 
-    /**
-     * Three frames of the same screen a second apart, so the countdown genuinely
-     * changes between them. A reader looking at these three sees the app running,
-     * which is the one thing a still cannot say.
-     */
-    @Test
-    fun countdownTicksAcrossFrames() {
-        val (context, config) = localizedContext("ar")
-        val country = CountryMethods.load(context).firstOrNull { it.iso2 == "EG" }
-        rule.setContent {
-            CompositionLocalProvider(
-                LocalContext provides context,
-                LocalConfiguration provides config,
-            ) {
-                NurShell(mode = ThemeMode.Dark) {
-                    HomeScreen(
-                        latitude = 31.2001,
-                        longitude = 29.9187,
-                        zone = java.time.ZoneId.of("Africa/Cairo"),
-                        locationLabel = "الإسكندرية",
-                        locationIsDevice = false,
-                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
-                        asr = PrayerEngine.AsrSchool.Standard,
-                        country = country,
-                    )
-                }
-            }
-        }
-        repeat(3) { index ->
-            // The screen's ticker is `delay(1000)` on the main dispatcher, which
-            // the virtual test clock does not drive: the first attempt produced
-            // three byte-identical frames. Real time, then let the frame land.
-            Thread.sleep(1_150)
-            rule.waitForIdle()
-            save("countdown-frame-${index + 1}.png", rule.onRoot().captureToImage().asAndroidBitmap())
-        }
-    }
+    // The countdown frames are gone on purpose. Liveness was never the question
+    // these stills answer: Ahmed has watched the countdown tick on his own
+    // phone, twice, at the numbers he cares about. Three attempts to film it
+    // from an emulator produced three byte-identical frames, because the
+    // ticker's delay() does not advance under the compose test clock, and a
+    // fourth attempt is not worth a run. The stills show the design; the design
+    // is the thing he cannot see without installing.
 }
