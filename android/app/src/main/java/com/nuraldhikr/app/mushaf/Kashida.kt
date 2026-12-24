@@ -53,17 +53,23 @@ object Kashida {
         return out
     }
 
+    /** The most tatweels one join should carry. Beyond this the stroke reads as
+     *  strained rather than printed, so a line that would need more is left
+     *  slightly short instead of being dragged. */
+    const val MAX_PER_POINT = 3
+
     /**
-     * Insert [count] tatweels into one word, spread as evenly as the word's legal
-     * points allow. Returns the word unchanged when it has no legal point, which
-     * is the honest answer rather than stretching something that cannot stretch.
+     * Insert tatweels into one word, spread over its legal points and capped at
+     * [cap] per point. Returns the word unchanged when it has no legal point.
      */
-    fun stretch(word: String, count: Int): String {
+    fun stretch(word: String, count: Int, cap: Int = MAX_PER_POINT): String {
         if (count <= 0) return word
         val at = points(word)
         if (at.isEmpty()) return word
-        val per = count / at.size
-        val extra = count % at.size
+        val capacity = at.size * cap
+        val want = count.coerceAtMost(capacity)
+        val per = want / at.size
+        val extra = want % at.size
         val sb = StringBuilder()
         var next = 0
         for (i in word.indices) {
@@ -80,19 +86,23 @@ object Kashida {
     fun linePoints(words: List<String>): Int = words.sumOf { points(it).size }
 
     /**
-     * Spread [count] tatweels across a line's words, proportional to how many
-     * legal points each word has, so no single word takes all the stretch.
+     * Spread [count] tatweels across a line's words in proportion to the joins
+     * each offers, never more than [cap] at any one join. The result may be short
+     * of the request when the line has fewer joins than the stretch needs - the
+     * caller decides what to do with a line that cannot be filled gracefully.
      */
-    fun stretchLine(words: List<String>, count: Int): List<String> {
+    fun stretchLine(words: List<String>, count: Int, cap: Int = MAX_PER_POINT): List<String> {
         val total = linePoints(words)
         if (total == 0 || count <= 0) return words
+        val capacity = total * cap
+        val want = count.coerceAtMost(capacity)
         val out = ArrayList<String>(words.size)
         var given = 0
         for ((i, w) in words.withIndex()) {
             val p = points(w).size
-            val share = if (i == words.lastIndex) count - given else (count.toLong() * p / total).toInt()
+            val share = if (i == words.lastIndex) want - given else (want.toLong() * p / total).toInt()
             given += share
-            out.add(stretch(w, share))
+            out.add(stretch(w, share, cap))
         }
         return out
     }

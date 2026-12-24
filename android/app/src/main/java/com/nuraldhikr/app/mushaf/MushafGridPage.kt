@@ -365,17 +365,30 @@ fun MushafGridPage(
                                 val deficit = pageWidth - measured
                                 val kashida = if (deficit > oneTatweel * 2f) {
                                     val count = (deficit / oneTatweel).toInt()
-                                    Kashida.stretchLine(items, count)
+                                    Kashida.stretchLine(items, count, Kashida.MAX_PER_POINT)
                                 } else {
                                     items
                                 }
-                                val justified = kashida !== items && kashida.joinToString(" ") != items.joinToString(" ")
+                                val stretched = if (kashida.isEmpty()) {
+                                    0f
+                                } else {
+                                    measurer.measure(
+                                        text = kashida.joinToString(" "),
+                                        style = style,
+                                        constraints = Constraints(maxWidth = Int.MAX_VALUE),
+                                    ).size.width.toFloat()
+                                }
+                                // Filled by its letters: lay it out as it is. Short
+                                // even after the cap: centre it and leave it short.
+                                // A line slightly short is invisible; a line dragged
+                                // by two long strokes is the first thing the eye
+                                // finds, so a short line never gets spread instead.
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = when {
-                                        justified -> Arrangement.Start
-                                        measured >= pageWidth * 0.8f -> Arrangement.SpaceBetween
-                                        else -> Arrangement.Center
+                                    horizontalArrangement = if (stretched >= pageWidth * 0.97f) {
+                                        Arrangement.Start
+                                    } else {
+                                        Arrangement.Center
                                     },
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {

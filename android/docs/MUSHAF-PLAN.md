@@ -39,8 +39,9 @@ from a scan of the printed page would be a different app.
 ## Two surfaces, and the second one already exists
 
 Ahmed's answer - "make the text flow right and keep the fixed form as a default"
+
 - describes exactly what the web app already has, in two views. So the native
-build copies both rather than inventing a second one.
+  build copies both rather than inventing a second one.
 
 **The fixed page (default).** `js/views/mushafReader.js`: 604 pages from
 `data/mushaf/N.json`, fitted by the engine described above, with the paper
@@ -169,3 +170,32 @@ Two facts in the first version of this note were wrong, and wrong in the way tha
 - It said "the same gold", with two values. There are four, scoped per paper (assets/css/quran.css:705-734), and on the Madinah paper the gold is not gold at all - it is green #1e7a5a, which is the frame Ahmed pointed at when he sent page 534.
 
 Both came from reading the CSS by eye instead of the data. The correction came from the inventory, checked against the tree, and the inventory wins: where this note and docs/FEATURES.md disagree, the document is the authority and this note is corrected, not the other way round. Until the document carries the paper and gold tables, the tree is the authority for any styling fact and this note is not.
+
+## The page is the print's, and the text is never touched
+
+The mushaf page is drawn on the 1405H print's line grid: fifteen ruled lines to
+the page, eight on pages 1 and 2, each line running the width of the page, with
+the surah name and the bismillah occupying two of the fifteen and centred. The
+grid comes from QUL's KFGQPC V1 layout, which agrees with our pagination on all
+604 pages (V2 disagrees on 36, so the edition was chosen by measurement rather
+than by name). `android/docs/SOURCES.md` records where those bytes came from and
+on what terms.
+
+**The page fills its lines with kashida, and the stored text never changes.** A
+printed line reaches both edges by elongating the join between two letters; the
+app does the same by inserting U+0640 at legal points - between a letter that
+connects forward and one that connects backward, never through a mark, never
+after a letter that ends the stroke - capped at three tatweels per join so the
+stretch stays invisible. **Those tatweels exist only in the string drawn on
+screen: the corpus in `assets/mushaf/` is untouched, and a reader who copies a
+verse gets exactly the bytes they would have got before.** A line that cannot
+reach the width inside the cap is centred and left short rather than dragged by
+one long stroke, because a line slightly short is invisible and a strained line
+is the first thing the eye finds.
+
+The page keeps the print's proportions - about 17 by 24 - and is centred in the
+surface rather than stretched to it. On a phone that means the page is shorter
+than the screen and the type is small (6.8sp at 297dp, about 9sp at 393dp),
+which is geometry rather than a fault: the print's page is 41 em wide whatever
+the device. That is why the page pinches to zoom and why the classic reader
+exists - the page is for recognising the page, the reader is for reading.
