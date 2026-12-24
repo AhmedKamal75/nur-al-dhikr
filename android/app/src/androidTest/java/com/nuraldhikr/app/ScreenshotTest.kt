@@ -427,8 +427,10 @@ class ScreenshotTest {
         val measured = fit ?: error("page $page never reported a fit")
         Log.i(
             TAG,
-            "fit page $page: scale=${measured.scale} content=${measured.contentHeightPx}px " +
-                "box=${measured.boxHeightPx}px overflow=${measured.lineOverflowPx}px",
+            "fit page $page: scale=${measured.scale} sp=${measured.fontSizeSp} " +
+                "page=${measured.pageWidthPx}x${measured.pageHeightPx}px line=${measured.lineHeightPx}px " +
+                "gap=${measured.worstLineGapPx}px box=${measured.boxHeightPx}px " +
+                "overflow=${measured.lineOverflowPx}px",
         )
         check(measured.fits) {
             "page $page: rendered ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box " +
