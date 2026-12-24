@@ -304,6 +304,40 @@ fun MushafGridPage(
                 corner(inset, size.height - inset, 1f, -1f)
                 corner(size.width - inset, size.height - inset, -1f, -1f)
             }
+            // The print's furniture, in the page's margin: the juz at one end of
+            // the head and the surah the page opens on at the other, the page
+            // number at the foot. Drawn in the margin so the fifteen lines lose
+            // nothing to it.
+            Text(
+                text = toArabicDigits(page.juz),
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 14.dp),
+                maxLines = 1,
+            )
+            Text(
+                text = page.chapters.firstOrNull()?.titleAr ?: "",
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.TopStart).padding(top = 6.dp, start = 14.dp),
+                maxLines = 1,
+            )
+            Text(
+                text = toArabicDigits(pageNumber),
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
+                maxLines = 1,
+            )
             Column(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
                 verticalArrangement = Arrangement.Top,
