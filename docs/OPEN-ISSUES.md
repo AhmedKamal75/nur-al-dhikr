@@ -6,7 +6,7 @@
 > v5.17.21; its score replaces this line when it lands.
 >
 > **Counted 2026-10-09 against the integration branch**, by parsing this file's own
-> rows rather than by hand: **109 rows — 30 RESOLVED, 54 OPEN, 7 BLOCKED:scholar, 5 PROPOSED, 5 BLOCKED:device, 4 DECIDED-NO, 2 STANDING CONSTRAINT, 2 DEFERRED.**
+> rows rather than by hand: **110 rows — 30 RESOLVED, 55 OPEN, 7 BLOCKED:scholar, 5 PROPOSED, 5 BLOCKED:device, 4 DECIDED-NO, 2 STANDING CONSTRAINT, 2 DEFERRED.**
 > The totals are stated so they can be checked against the table;
 > `tests/open-issues-ledger.test.js` fails if they drift.
 >
@@ -45,6 +45,8 @@ Source IDs: `V#` = Omniview verdict · `C#` = contested · `P#` = proposal ·
 | 3   | In-app type scale cannot reach WCAG 200%                                               | **RESOLVED**                    | Clamp is 0.85–2 (`sanitize.js`), the slider reaches 2, and `tests/e2e/type-scale-200.spec.js` proves 200% with no overflow.                                                                                                                                                                                                                                                                                                                                  |
 | 4   | Offline truth, per view                                                                | **RESOLVED (essential corpus)** | Qur'an text + all 604 mushaf pages now download once by default (~2.7 MB gz, measured). Proven by execution in `tests/e2e/offline-essentials.spec.js`: cold start, batch, network cut, Surah 112 and a mushaf page read offline. The large study corpora remain opt-in and honestly labelled.                                                                                                                                                                |
 | 5   | Riwaya mismatch is silent                                                              | **RESOLVED**                    | Pinned by `tests/recitation-honesty.test.js`, which failed when the unreachable `bismillahStyle: 'hidden'` branch was removed.                                                                                                                                                                                                                                                                                                                               |
+
+| 39 | Prayer log and qada have no excused-day state, so an excused reader is charged prayers she does not owe and loses her streak | **OPEN** | `js/domain/prayerLog.js` stores unset / `'prayed'` / `'jamaah'` per prayer and `dayComplete()` requires all five, so `prayerStreak()` cannot carry a day the reader was excused from — a woman excused during hayd or nifas loses her streak every cycle. `js/domain/qada.js` compounds it: `REASONS` is `sleep, forget, travel, illness, other`, every entry is owed, and no state marks a day excused, so the tracker shows her a backlog of prayers she does not owe. Athan (`com.athan`, 10M+ installs, 4.9, updated 2026-11-27) ships this as a first-class surface — menstrual mode, excused prayers, duas, a day countdown — which makes it table stakes rather than a nice-to-have. Fiqh is settled and scoped: no make-up of the five during hayd and nifas; fasting is made up. **DECIDED (main, 2026-12-24):** an excused day is neutral in the streak, and an excused day must never appear in qada as owed. **PENDING AHMED:** build now, or queue behind current release work. **Scholar queue:** the wording the reader sees is religious content and takes a scholar's wording, not a machine-filled one. Found by the competitive watch, pass 3, 2026-12-24. |
 
 ## P1 — real quality gaps
 
@@ -244,7 +246,7 @@ Counted from the current table on 2026-10-09, not estimated:
 
 | Bucket                                                                       |   Count |
 | ---------------------------------------------------------------------------- | ------: |
-| **OPEN** (including two OPEN / BLOCKED:device rows)                          |  **54** |
+| **OPEN** (including two OPEN / BLOCKED:device rows)                          |  **55** |
 | **PROPOSED** (costed, needs an owner decision)                               |   **5** |
 | **BLOCKED:scholar** (must never be machine-filled)                           |   **7** |
 | **BLOCKED:device** (pure device-blocked rows; mixed rows counted under OPEN) |   **5** |
@@ -253,6 +255,6 @@ Counted from the current table on 2026-10-09, not estimated:
 | **RESOLVED after re-verification**                                           |  **27** |
 | **RESOLVED on main — next release**                                          |   **2** |
 | **STANDING CONSTRAINT** (not a defect)                                       |   **2** |
-| **Total issue rows**                                                         | **109** |
+| **Total issue rows**                                                         | **110** |
 
-These buckets reconcile to the 109 rows currently present. The highest row ID is 112 because issue IDs are not contiguous; use the table's actual row count, not the maximum ID. There are **59 OPEN or PROPOSED items**. Scholarly and device constraints remain explicit; they must not be silently converted into machine-resolved work. A resolved row may still require release inclusion or final native verification, as stated in that row.
+These buckets reconcile to the 110 rows currently present. The highest row ID is 112 because issue IDs are not contiguous; use the table's actual row count, not the maximum ID. There are **60 OPEN or PROPOSED items**. Scholarly and device constraints remain explicit; they must not be silently converted into machine-resolved work. A resolved row may still require release inclusion or final native verification, as stated in that row.
