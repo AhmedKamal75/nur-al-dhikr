@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 289 — data files: 30 — tests: 406
+- js modules: 290 — data files: 30 — tests: 407
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1421,6 +1421,16 @@ job: (DATA-01) honest grade presentation. Content carries grade values from a cl
 job: grammar flashcards from the bundled word morphology (data/quran-words/: POS, case, mood, verb form, gloss per word). Pure deck building: the caller ensures whatever per-surah word
 
 - exports: `DRILL_SIZE` (const), `collectDrillWords` (function), `buildDeck` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
+### `js/domain/hadithClipboard.js`
+
+job: - (C107) what Copy and Share produce for a hadith. The rule was already written down for verses in domain/ayahClipboard.js: the copy produces what the card shows, and the render and the copy ask the …
+
+- exports: `hadithClipboardText` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4411,6 +4421,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithBookOfflineStatus`: `js/domain/offline.js`
 - `hadithBookRowKey`: `js/domain/offline.js`
 - `hadithCardHTML`: `js/views/hadithCard.js`
+- `hadithClipboardText`: `js/domain/hadithClipboard.js`
 - `hadithCount`: `js/core/i18n/plural.js`
 - `hadithIndexStats`: `js/domain/hadithSearch.js`
 - `hadithNarrator`: `js/domain/hadithStudy.js`
@@ -5512,7 +5523,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `along`: `js/domain/tajweedCourse.js`
 - `alongside`: `js/views/collection.js`
 - `alpha`: `js/views/favorites.js`
-- `already`: `js/core/i18n.js`, `js/domain/nudge.js`, `js/domain/review.js`, `js/domain/worship.js`
+- `already`: `js/core/i18n.js`, `js/domain/hadithClipboard.js`, `js/domain/nudge.js`, `js/domain/review.js`, `js/domain/worship.js`
 - `always`: `js/domain/gestures.js`, `js/domain/locations.js`, `js/views/studyContext.js`
 - `amber`: `js/domain/ambient.js`
 - `ambient`: `js/core/config/views.js`, `js/views/ambient.js`
@@ -5616,6 +5627,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ayahaudiourl`: `js/services/mushaf.js`
 - `ayahcardfilename`: `js/services/shareCard.js`
 - `ayahcardmemostats`: `js/views/quran.js`
+- `ayahclipboard`: `js/domain/hadithClipboard.js`
 - `ayahclipboardtext`: `js/domain/ayahClipboard.js`
 - `ayahcount`: `js/core/i18n/plural.js`, `js/domain/ayahStep.js`
 - `ayahcountphrase`: `js/core/i18n/plural.js`
@@ -5809,6 +5821,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buttons`: `js/core/router.js`, `js/domain/ayahClipboard.js`
 - `byte`: `js/app/fileImports.js`, `js/domain/tasbihMeaning.js`
 - `bytes`: `js/services/audioStore.js`, `js/services/backup.js`, `js/views/backupSummary.js`
+- `c107`: `js/domain/hadithClipboard.js`
 - `c119`: `js/app/keepInView.js`, `js/ui/readerNotice.js`
 - `c120`: `js/domain/hadithRef.js`
 - `c302`: `js/core/config/routeCss.js`
@@ -5834,7 +5847,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `capabilities`: `js/app/fullscreen.js`
 - `capped`: `js/domain/roots.js`
 - `capture`: `js/services/gapTelemetry.js`
-- `card`: `js/domain/completedCards.js`, `js/domain/contentLens.js`, `js/domain/dailyAyah.js`, `js/services/tasbih.js`, `js/ui/card.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/backupSummary.js`, `js/views/category.js`, `js/views/hadithCard.js`, `js/views/mood.js`
+- `card`: `js/domain/completedCards.js`, `js/domain/contentLens.js`, `js/domain/dailyAyah.js`, `js/domain/hadithClipboard.js`, `js/services/tasbih.js`, `js/ui/card.js`, `js/ui/menus.js`, `js/ui/modal.js`, `js/views/backupSummary.js`, `js/views/category.js`, `js/views/hadithCard.js`, `js/views/mood.js`
 - `cardfilename`: `js/services/shareCard.js`
 - `cardhtml`: `js/ui/card.js`
 - `cardinallabel`: `js/domain/qibla.js`
@@ -6038,7 +6051,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `converts`: `js/core/migration.js`
 - `cooking`: `js/services/floatingCounter.js`
 - `copied`: `js/core/icons.js`, `js/ui/toast.js`
-- `copy`: `js/app/staleTab.js`, `js/domain/ayahClipboard.js`, `js/domain/nudge.js`, `js/ui/recitationConsole.js`, `js/views/ayahStudy.js`, `js/views/installRow.js`
+- `copy`: `js/app/staleTab.js`, `js/domain/ayahClipboard.js`, `js/domain/hadithClipboard.js`, `js/domain/nudge.js`, `js/ui/recitationConsole.js`, `js/views/ayahStudy.js`, `js/views/installRow.js`
 - `copycount`: `js/core/i18n/plural.js`
 - `core`: `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/core/config.js`, `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/reducer.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`, `js/domain/grades.js`, `js/domain/offline.js`
 - `corpus`: `js/app/offlineJobs.js`, `js/core/config/quran.js`, `js/domain/tajweedSites.js`, `js/views/myNotes.js`, `js/views/offline.js`, `js/views/roots.js`
@@ -6251,11 +6264,11 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `documents`: `js/core/migration.js`, `js/domain/tasbihMeaning.js`
 - `does`: `js/core/config/routeCss.js`, `js/views/about.js`, `js/views/settings.js`
 - `doing`: `js/services/floatingCounter.js`
-- `domain`: `js/app/handlers/grammar.js`, `js/domain/ambient.js`, `js/domain/dailyAyah.js`, `js/domain/rootAwareSearch.js`, `js/domain/sunnah.js`, `js/domain/tajweedLessons.js`, `js/domain/wmm-coefs.js`, `js/views/backupSummary.js`, `js/views/certificate.js`, `js/views/garden.js`, `js/views/khatma.js`, `js/views/mutashabihat.js`, `js/views/onboardingPanel.js`, `js/views/tajweedCourseView.js`
+- `domain`: `js/app/handlers/grammar.js`, `js/domain/ambient.js`, `js/domain/dailyAyah.js`, `js/domain/hadithClipboard.js`, `js/domain/rootAwareSearch.js`, `js/domain/sunnah.js`, `js/domain/tajweedLessons.js`, `js/domain/wmm-coefs.js`, `js/views/backupSummary.js`, `js/views/certificate.js`, `js/views/garden.js`, `js/views/khatma.js`, `js/views/mutashabihat.js`, `js/views/onboardingPanel.js`, `js/views/tajweedCourseView.js`
 - `done`: `js/domain/completedCards.js`, `js/domain/onboarding.js`, `js/views/onboardingPanel.js`
 - `door`: `js/core/config/nav.js`, `js/views/hadith.js`
 - `doors`: `js/core/config/nav.js`
-- `down`: `js/domain/qada.js`, `js/views/collection.js`
+- `down`: `js/domain/hadithClipboard.js`, `js/domain/qada.js`, `js/views/collection.js`
 - `download`: `js/core/state/slices/audio.js`, `js/domain/duaJournal.js`, `js/views/offline.js`
 - `downloadable`: `js/services/backup.js`
 - `downloadactionkey`: `js/domain/audioBatch.js`
@@ -6638,7 +6651,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `guided`: `js/domain/tajweedLessons.js`
 - `guilt`: `js/domain/milestones.js`, `js/domain/nudge.js`
 - `habit`: `js/domain/nudge.js`, `js/domain/prayerLog.js`, `js/services/checklist.js`
-- `hadith`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/domain/hadithRef.js`, `js/domain/hadithSearch.js`, `js/domain/hadithStudy.js`, `js/domain/offline.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/hadithCard.js`, `js/views/palette.js`
+- `hadith`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/domain/hadithClipboard.js`, `js/domain/hadithRef.js`, `js/domain/hadithSearch.js`, `js/domain/hadithStudy.js`, `js/domain/offline.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/hadithCard.js`, `js/views/palette.js`
 - `hadithbookcachedbytes`: `js/app/offlineJobs.js`
 - `hadithbookjob`: `js/domain/offline.js`
 - `hadithbookname`: `js/domain/hadithRef.js`, `js/views/myNotes.js`
@@ -6646,6 +6659,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `hadithbookofflinestatus`: `js/domain/offline.js`
 - `hadithbookrowkey`: `js/domain/offline.js`
 - `hadithcardhtml`: `js/views/hadithCard.js`
+- `hadithclipboardtext`: `js/domain/hadithClipboard.js`
 - `hadithcount`: `js/core/i18n/plural.js`
 - `hadithindexstats`: `js/domain/hadithSearch.js`
 - `hadithnarrator`: `js/domain/hadithStudy.js`
@@ -7610,7 +7624,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `probehadithbooks`: `js/app/offlineProbe.js`
 - `probeofflinegroups`: `js/app/offlineProbe.js`
 - `processdocument`: `js/core/schema.js`
-- `produces`: `js/app/renderer.js`, `js/domain/ayahClipboard.js`
+- `produce`: `js/domain/hadithClipboard.js`
+- `produces`: `js/app/renderer.js`, `js/domain/ayahClipboard.js`, `js/domain/hadithClipboard.js`
 - `profilematchesactive`: `js/domain/locations.js`
 - `profiles`: `js/core/state/slices/worship.js`, `js/domain/locations.js`
 - `profilespanelhtml`: `js/views/prayer.js`
@@ -7987,7 +8002,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `routeworkerreply`: `js/app/hadithData.js`
 - `routing`: `js/app/inputs.js`
 - `rows`: `js/app/offlineProbe.js`, `js/views/category.js`
-- `rule`: `js/app/dataCache.js`, `js/core/config/nav.js`, `js/core/config/quran.js`, `js/core/i18n/plural.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
+- `rule`: `js/app/dataCache.js`, `js/core/config/nav.js`, `js/core/config/quran.js`, `js/core/i18n/plural.js`, `js/domain/hadithClipboard.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
 - `ruleenabled`: `js/domain/tajweed.js`
 - `ruleinconvention`: `js/domain/tajweed.js`
 - `rules`: `js/core/state/streak.js`, `js/domain/tajweed.js`, `js/domain/tajweedRules.js`, `js/views/tajweedSettings.js`
@@ -8183,7 +8198,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shape`: `js/app/staleTab.js`, `js/core/router.js`, `js/core/theme.js`, `js/services/editor.js`, `js/ui/skeleton.js`
 - `shaped`: `js/core/migration.js`, `js/domain/tajweedCourse.js`
 - `shapes`: `js/core/config/views.js`, `js/ui/staleBanner.js`
-- `share`: `js/core/crossTab.js`, `js/domain/launchIntents.js`, `js/services/focusQueue.js`, `js/views/ayahStudy.js`, `js/views/collection.js`
+- `share`: `js/core/crossTab.js`, `js/domain/hadithClipboard.js`, `js/domain/launchIntents.js`, `js/services/focusQueue.js`, `js/views/ayahStudy.js`, `js/views/collection.js`
 - `shareable`: `js/services/shareCard.js`
 - `shareayahcard`: `js/app/handlers/items.js`
 - `shared`: `js/app/asyncResource.js`, `js/app/audioEngine.js`, `js/app/fileImports.js`, `js/app/shared.js`, `js/core/state/streak.js`, `js/domain/audioQueue.js`, `js/domain/celebrate.js`, `js/services/sleepTimerController.js`, `js/ui/emptyState.js`, `js/views/backupSummary.js`, `js/views/hadithCard.js`, `js/views/installRow.js`, `js/views/studyContext.js`, `js/views/viewSheets.js`
@@ -8213,7 +8228,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `show`: `js/ui/modal.js`
 - `showing`: `js/domain/ayahClipboard.js`, `js/domain/translationCompare.js`
 - `shown`: `js/app/readingTimer.js`, `js/app/tickers.js`, `js/domain/prayerLog.js`, `js/domain/searchPagination.js`, `js/domain/tasbihMeaning.js`
-- `shows`: `js/views/calendar.js`, `js/views/journal.js`, `js/views/roots.js`
+- `shows`: `js/domain/hadithClipboard.js`, `js/views/calendar.js`, `js/views/journal.js`, `js/views/roots.js`
 - `showstale`: `js/app/staleTab.js`
 - `showstalesavefailed`: `js/app/staleTab.js`
 - `showstoragefault`: `js/app/staleTab.js`
@@ -8631,6 +8646,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `versedownloadcandidates`: `js/services/surahPlayback.js`
 - `versekey`: `js/services/audioStore.js`
 - `versemetadata`: `js/services/mediaSession.js`
+- `verses`: `js/domain/hadithClipboard.js`
 - `version`: `js/app/updatePrompt.js`, `js/core/config/app.js`, `js/core/config.js`, `js/core/schema.js`, `js/domain/planExport.js`
 - `versionfromcachename`: `js/app/updatePrompt.js`
 - `vibrate`: `js/core/utils.js`
@@ -8744,7 +8760,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `writes`: `js/domain/compass.js`, `js/domain/statistics.js`, `js/domain/whatsNew.js`
 - `writescrolltop`: `js/app/renderer.js`
 - `writing`: `js/domain/writingExport.js`
-- `written`: `js/app/keepInView.js`, `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
+- `written`: `js/app/keepInView.js`, `js/app/listeningStamp.js`, `js/core/crossTab.js`, `js/domain/hadithClipboard.js`, `js/domain/writingExport.js`, `js/views/myNotes.js`
 - `wrong`: `js/domain/quiz.js`, `js/ui/disclosurePins.js`
 - `wrote`: `js/core/crossTab.js`
 - `year`: `js/domain/review.js`
@@ -8807,6 +8823,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/backupAuto.test.js` — item 10 (backup) gates: 1. autoBackupDue fires for returning users past the interval only; backupStale flags never/old manual exports; (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/backup.js`, `../js/views/settings.js`)
 - `tests/bulk-resource-ownership.test.js` — (no header comment) (pins: `../js/app/bulkResources.js`, `../js/app/lazyData.js`, `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/domain/tafsirSearch.js`)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
+- `tests/c107-copy-parity.test.js` — - what Copy gives back is what the card shows (C107). The card and the clipboard had two different ideas of whether a translation is on screen. The card asks showTranslation && lang !== 'ar' and re… (pins: —)
 - `tests/c119-one-watch.test.js` — C119: one watch, and a give-up that speaks. The defect this pins: the mushaf reveal and the reader deep link each had their own "keep this on screen" loop. The mushaf's had learned that a page (pins: —)
 - `tests/c58-derived-streak.test.js` — C58 Half A. The streak the screen shows is read from the history at display time, with the same day rule the reducer uses. The stored counter is only as fresh as (pins: `../js/core/i18n/en.js`, `../js/core/state/restore.js`, `../js/core/state/streak.js`, `../js/views/statistics.js`)
 - `tests/c59-hadith-offline-badge.test.js` — C59. The hadith tile's "Offline ready" was decided from the stored rows alone, and those rows record a FINISHED job. The same eviction CR-99 made visible on (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/offline.js`, `../js/services/hadith.js`, `../js/views/hadith.js`, `./helpers/dataCacheName.mjs`)

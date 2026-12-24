@@ -1933,7 +1933,7 @@ export const en = {
   'hadith.jump': 'Go',
   'hadith.jumpInvalid': 'Enter a hadith number (1 or higher).',
   'hadith.jumpOutOfRange': 'This book has {n} — enter a number up to {max}.',
-  'hadith.jumpPlaceholder': 'Hadith №',
+  'hadith.jumpPlaceholder': 'Hadith #',
   'hadith.noResults': 'No hadith matches this search or chapter.',
   'hadith.pageStatus': '{from}\u2013{to} of {total} · page {p}/{pages}',
   'hadith.dailyTitle': 'Hadith of the day',
