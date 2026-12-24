@@ -367,6 +367,52 @@ class ScreenshotTest {
     @Test
     fun mushafGridPage2() = captureGridPage(2)
 
+    /**
+     * How the leading ratio comes out in each face.
+     *
+     * The grid's line breaks are the print's, so the type size is pinned by the
+     * widest line fitting the page's width. Amiri Quran is a wide calligraphic
+     * face; Uthman Taha's hand in the print is much more compact. This measures
+     * the leading ratio each face produces for the same page, because that
+     * number decides whether the print's 2:1 leading is reachable at all.
+     */
+    @Test
+    fun mushafRatioAmiriQuran() = captureFace("amiriQuran")
+
+    @Test
+    fun mushafRatioScheherazade() = captureFace("scheherazade")
+
+    @Test
+    fun mushafRatioAmiri() = captureFace("amiri")
+
+    private fun captureFace(face: String) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(
+                        pageNumber = 534,
+                        autoFit = true,
+                        typeface = com.nuraldhikr.app.mushaf.MushafTypeface.from(face),
+                        onFitResult = { fit = it },
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val measured = fit ?: error("face $face never reported a fit")
+        Log.i(
+            TAG,
+            "face $face: sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px " +
+                "line=${measured.lineHeightPx}px gap=${measured.worstLineGapPx}px " +
+                "ratio=${measured.lineHeightPx / measured.fontSizeSp.coerceAtLeast(0.01f)}",
+        )
+    }
+
     @Test
     fun mushafPaperIvory() = capturePaper("ivory", com.nuraldhikr.app.mushaf.MushafPaper.Ivory)
 
