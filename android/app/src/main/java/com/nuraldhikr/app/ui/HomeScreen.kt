@@ -65,13 +65,18 @@ fun HomeScreen(
     country: CountryMethods.Row? = null,
     onOpenSettings: () -> Unit = {},
     onOpenAdhkar: () -> Unit = {},
+    /** False in tests: the screen then reads [clock] once instead of ticking. */
+    liveTicker: Boolean = true,
+    clock: () -> Instant = { Instant.now() },
 ) {
     val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
-    var now by remember { mutableStateOf(Instant.now()) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            now = Instant.now()
-            delay(1000)
+    var now by remember { mutableStateOf(clock()) }
+    if (liveTicker) {
+        LaunchedEffect(Unit) {
+            while (true) {
+                now = clock()
+                delay(1000)
+            }
         }
     }
 
