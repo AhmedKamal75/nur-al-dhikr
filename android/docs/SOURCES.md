@@ -80,3 +80,40 @@ tokens where the print counts one word. For line placement only, those two
 tokens are one unit, recorded in the file's `groups` map. The text is not
 changed and neither is its rendering; the line break lands where the print puts
 it, on page 451, line 2.
+
+## The text face: KFGQPC Uthmanic Script HAFS v2.2
+
+The page needs a text face that carries the print's letterforms and accepts
+kashida at its joins. The Complex publishes one: **KFGQPC Uthmanic Script HAFS,
+version 2.2**, the Uthmanic text font rather than the per-page glyph fonts.
+
+- File: `uthmanic-hafs-v22.ttf`, 297,688 bytes, md5
+  `b68500062cf1487f5ac5449774813afd`.
+- Origin: `https://fonts.quran.ws/assets/fonts/uthmanic-hafs-v22.ttf`, the same
+  distributor as the page fonts.
+- Name table: family `kfgqpc_hafs_uthmanic_script`, version 2.2, copyright 2010
+  King Fahd Glorious Quran Printing Complex, ISBN 978-603-8010-15-0, accession
+  1430/7278.
+- Coverage: 608 mapped characters, 1,572 glyphs, and it has U+0640 TATWEEL, so
+  kashida works inside the letters the way it does in a printed line.
+- Embedding flag: `fsType` 0, installable embedding with no restriction.
+
+**Its terms are not the page fonts' terms**, so they are recorded from the font's
+own licence field rather than from a website. The licence grants, free of cost,
+the rights to use, copy and distribute the font to anyone who obtains a copy
+accompanying the licence. It then forbids selling, modifying, altering,
+translating, reverse engineering, decompiling, disassembling or reproducing the
+font, and provides it as is with no warranty. The copyright field adds that the
+font may not be reproduced or modified without the Complex's express written
+approval.
+
+**What that means for us.** The file ships unmodified — no subsetting, no
+renaming, no conversion — the app is free so nothing is sold, and the licence
+text travels with the font in the app's notices. The word "reproduced" in the
+conditions sits against the granted right to copy and distribute; it is read
+here as barring a derivative font product rather than a copy inside software,
+and that reading was put to Ahmed's agent before the file was added.
+
+**Status: agreed as the page's face, not yet in the app.** The two faces it was
+judged against, and the counts behind the choice, are in
+[MUSHAF-PLAN.md](MUSHAF-PLAN.md).
