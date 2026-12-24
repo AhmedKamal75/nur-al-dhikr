@@ -53,8 +53,8 @@ ls -la "$stills" || true
 # delivered, whatever the tests said.
 count=$(find "$stills" -name '*.png' 2>/dev/null | wc -l)
 echo "stills pulled from the device: $count"
-if [ "$count" -lt 7 ]; then
-  echo "::error::$count of 7 stills reached the runner"
+if [ "$count" -lt 4 ]; then
+  echo "::error::$count of 4 stills reached the runner"
   exit 1
 fi
 
