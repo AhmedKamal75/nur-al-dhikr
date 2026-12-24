@@ -201,7 +201,10 @@ test('a slow press that starts in the sheet and ends on the backdrop does not di
         input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
         // A real gesture releases before it clicks; the release is what tells
         // the press rule that this click belongs to this gesture.
-        setTimeout(() => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })), 1400);
+        setTimeout(
+          () => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })),
+          1400
+        );
         setTimeout(() => {
           overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
           resolve();

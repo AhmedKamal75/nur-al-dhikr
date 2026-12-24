@@ -134,7 +134,9 @@ test('a click with no press at all still dismisses an unguarded sheet', async ({
   // "no evidence" has to stay a dismissal or a screen-reader user cannot close
   // a sheet.
   await page.evaluate(() => {
-    document.querySelector('.modal-overlay').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document
+      .querySelector('.modal-overlay')
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 
   await expect(page.locator('.modal-overlay')).toHaveCount(0);

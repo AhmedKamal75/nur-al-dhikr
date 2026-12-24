@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.335",
+      "title": "A mis-aimed tap keeps what you typed",
+      "titleAr": "نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته",
+      "date": "2026-12-24",
+      "en": "A tap that began in a field and landed just outside a sheet could close it and throw away what you had typed, on the item, category and library editors. …",
+      "ar": "كانت النقرة التي تبدأ في حقل وتنتهي قليلًا خارج اللوحة قد تُغلقها فيضيع ما كتبته، في محرّري العنصر والتصنيف والمكتبة. وصارت اللوحة تبقى مفتوحة. وفي المقابل، كان إيماء يلغيه المتصفح قد يترك لوحة لا تُغلق؛ وصارت تُغلق."
+    },
+    {
       "version": "5.17.334",
       "title": "A tap on Save no longer loses what you typed",
       "titleAr": "النقر على «حفظ» لم يعد يضيع ما كتبته",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "Arabic search was missing words and copy was sending text the card never showed. Both follow the screen now: search matches what you type and marks it, and copy takes what is on the card and nothing else.",
       "ar": "كان البحث بالعربية يفوّت كلمات، وكان النسخ يرسل نصًا لم تعرضه البطاقة. وكلاهما يتبع الشاشة الآن: البحث يطابق ما تكتبه ويُبرزه، والنسخ يأخذ ما على البطاقة ولا شيئًا آخر."
-    },
-    {
-      "version": "5.17.330",
-      "title": "The Umm al-Qura method now says which calendar its Ramadan rule follows",
-      "titleAr": "طريقة أم القرى تقول الآن أي تقويم تتبعه في رمضان",
-      "date": "2026-12-23",
-      "en": "The Umm al-Qura method's Ramadan interval follows the app's own calendar. That was already true, and the method note now says so, because on the day that calendar and the printed Umm al-Qura calendar disagree Isha can be about half an hour out.",
-      "ar": "مدة الـ١٢٠ دقيقة في طريقة أم القرى تتبع تقويم التطبيق الحسابي. كان ذلك صحيحًا من قبل، وملاحظة الطريقة تقوله الآن، لأن العشاء في اليوم الذي يفترق فيه عن تقويم أم القرى المطبوع قد تختلف بنحو نصف ساعة."
     }
   ]
 }
