@@ -42,6 +42,7 @@ test('a press inside the sheet that ends on the overlay does not dismiss it', as
     const input = document.querySelector('[name="note"]');
     const overlay = document.querySelector('.modal-overlay');
     input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 
@@ -55,6 +56,7 @@ test('a press that starts and ends on the overlay still dismisses it', async ({ 
   await page.evaluate(() => {
     const overlay = document.querySelector('.modal-overlay');
     overlay.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    overlay.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 
@@ -187,6 +189,9 @@ test('a slow press that starts in the sheet and ends on the backdrop does not di
         const input = document.querySelector('[name="note"]');
         const overlay = document.querySelector('.modal-overlay');
         input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        // A real gesture releases before it clicks; the release is what tells
+        // the press rule that this click belongs to this gesture.
+        setTimeout(() => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })), 1400);
         setTimeout(() => {
           overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
           resolve();
