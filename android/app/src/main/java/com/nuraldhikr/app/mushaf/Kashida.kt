@@ -53,10 +53,18 @@ object Kashida {
         return out
     }
 
-    /** A ceiling, not a style: high enough that a line with joins to spare is
-     *  filled, and only a line with almost none is left short. The page reports
-     *  the worst per-join stretch in em so the look is measured, not assumed. */
-    const val MAX_PER_POINT = 12
+    /**
+     * A ceiling, not a style: high enough that a line with joins to spare is
+     * filled, and only a line with almost none is left short. The page reports
+     * the worst per-join stretch in em so the look is measured, not assumed.
+     *
+     * It has to sit ABOVE the style cap in tatweels or it silently becomes the
+     * cap. At phone size a tatweel is about 0.18em, so a 3.5em join is 19
+     * tatweels; at 12 this ceiling bound first, a line's six or so joins could
+     * carry only 72 tatweels where it needed 116, and the page came out short
+     * with the cap reported as if it were the reason.
+     */
+    const val MAX_PER_POINT = 24
 
     /**
      * Insert tatweels into one word, spread over its legal points and capped at
