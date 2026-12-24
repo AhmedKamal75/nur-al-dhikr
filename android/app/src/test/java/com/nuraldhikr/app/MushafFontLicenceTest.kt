@@ -3,6 +3,7 @@ package com.nuraldhikr.app
 import java.io.File
 import java.security.MessageDigest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -43,9 +44,29 @@ class MushafFontLicenceTest {
             val notice = File("src/main/assets/fonts/NOTICE-${face.nameWithoutExtension}.txt")
             assertTrue("no notice for ${face.name}", notice.isFile)
             val text = notice.readText()
-            val named = text.contains("SIL OPEN FONT LICENSE") || text.contains("KFGQPC")
-            assertTrue("notice for ${face.name} names no licence", named)
-            assertTrue("notice for ${face.name} is a stub", text.length > 500)
+            // An error page saved where a licence should be is the failure this
+            // test exists for: it is long, it is text, and it names nothing.
+            assertFalse("notice for ${face.name} is a web page", text.contains("<html"))
+            if (face.name.startsWith("kfgqpc")) {
+                assertTrue(
+                    "notice for ${face.name} does not point at its licence",
+                    text.contains("KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt"),
+                )
+                assertTrue(
+                    "notice for ${face.name} names no licence",
+                    text.contains("ELECTRONIC END-USER LICENSE AGREEMENT"),
+                )
+            } else {
+                assertTrue(
+                    "notice for ${face.name} names no licence",
+                    text.contains("SIL Open Font License, Version 1.1"),
+                )
+                assertTrue(
+                    "notice for ${face.name} carries no OFL text",
+                    text.contains("PERMISSION & CONDITIONS") &&
+                        text.contains("1) The above copyright notice"),
+                )
+            }
         }
     }
 
