@@ -2089,6 +2089,18 @@ for one idea, which is how the web app's worst bugs started.
   widget process with a second implementation: read the values the app wrote.
 - **Done when** the widget's countdown matches the app's countdown to the minute, and tapping it opens
   the same screen the app opens.
+- **The ongoing countdown notification, and why it is in this entry rather than S01** S01's countdown
+  is in-app: it stops when the app is not in front of the reader. The category now treats a countdown
+  that is visible without opening the app as table stakes (Pray Watch's Lock Screen activity and
+  Dynamic Island, Subh's Lock Screen widgets, Sajideen's watch tap), and on Android the form that is
+  reachable from a native app is an **ongoing notification** with a live countdown - not a Lock Screen
+  concept ported across, because Android has no Dynamic Island and its Lock Screen shows notifications
+  rather than app-composed surfaces. So the surface is one notification, ongoing while a prayer is
+  next, showing the prayer name, its clock time and a countdown the system advances itself rather than
+  one the app rewrites every second; it must survive the app being closed, and it is refreshed by the
+  same alarm and time-tick path as the widget, reading the values the app wrote. Permission-denied is
+  an absent surface with a reason, never a dead one. Verify the current promoted-notification behaviour
+  against the target SDK before building it rather than assuming it from this line.
 
 ### X11 — Launch intents: deep links, share target, file import, protocol
 
