@@ -1,5 +1,5 @@
 {
-  "version": "5.17.335",
+  "version": "5.17.336",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
@@ -83,7 +83,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "bc7092a3b10e9485848816226a52cf218de24ce0db0bbfa686a9c91a305fc4ea",
+    "js/core/config.js": "df07b52b210a784354e2bdd08dd98bcfd733d05b1cd4966f00ed2dfe62b9ef9c",
     "js/core/config/app.js": "29327fc76f1bcb6a128371b825823be485644b2eab7bbfcbb7a347621bb3cb73",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
     "js/core/config/quran.js": "9c381a47577d36d9dad78d8180f4335a8e99dcef9b64eff851806a2cad4dfade",
@@ -327,6 +327,6 @@
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "9a4e8010df51eaf466bcf80e6305dbaa48921f29845d5ce22a3551328662ab4e",
-    "sw.js": "f6484dbd0971c0e668e921d5b11daf3324fcabbaeff14ad71903e0864b508864"
+    "sw.js": "441b78c9c57f36f93e27548176cbe00bc2e6e8c93b954be4a98959b78107070e"
   }
 }

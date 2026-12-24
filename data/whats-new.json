@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.336",
+      "title": "A verse you bookmarked comes back into view when the page changes",
+      "titleAr": null,
+      "date": "2026-12-24",
+      "en": "A verse you bookmarked comes back into view when the page changes. The reveal that keeps a deep-linked verse on screen proved it had failed by reading the page's position twice, 200ms apart, and finding it identical. …",
+      "ar": "تعود الآية المعلَّمة إلى الشاشة حين تتغيّر الصفحة."
+    },
+    {
       "version": "5.17.335",
       "title": "A mis-aimed tap keeps what you typed",
       "titleAr": "نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "The audio list named the surahs by number instead of by name. It was a column of numbers with nothing to choose between, and it shows the names now.",
       "ar": "كانت صفحة القراء والصوتيات تسمّي السور بأرقام بدلًا من أسمائها. كانت عمودًا من الأرقام لا شيء تختار به بينها، وصارت تعرض الأسماء الآن."
-    },
-    {
-      "version": "5.17.331",
-      "title": "Search and copy now give you what the screen shows",
-      "titleAr": "البحث والنسخ يعطيانك ما تعرضه الشاشة الآن",
-      "date": "2026-12-24",
-      "en": "Arabic search was missing words and copy was sending text the card never showed. Both follow the screen now: search matches what you type and marks it, and copy takes what is on the card and nothing else.",
-      "ar": "كان البحث بالعربية يفوّت كلمات، وكان النسخ يرسل نصًا لم تعرضه البطاقة. وكلاهما يتبع الشاشة الآن: البحث يطابق ما تكتبه ويُبرزه، والنسخ يأخذ ما على البطاقة ولا شيئًا آخر."
     }
   ]
 }
