@@ -199,3 +199,42 @@ than the screen and the type is small (6.8sp at 297dp, about 9sp at 393dp),
 which is geometry rather than a fault: the print's page is 41 em wide whatever
 the device. That is why the page pinches to zoom and why the classic reader
 exists - the page is for recognising the page, the reader is for reading.
+
+## What the page fonts give, and what they do not
+
+The King Fahad Complex publishes a page font per mushaf page (QCF_P001 ...
+QCF_P604), and every word carries a glyph code that only that page's font
+draws. Together they give the print's **letterforms, roundels and word shapes** -
+the things a reader recognises at a glance.
+
+**They do not give the print's line widths, so the page still has to be
+justified.** Measured on ten pages spanning the book (10, 50, 100, 200, 300,
+400, 500, 550, 600, 604), each page's words taken from the same distribution as
+its font and grouped by the line numbers that distribution returns, then summed
+in that page's own font: the widest and narrowest line on a full page differ by
+**17% to 34%**. A page whose lines differ by a quarter of their width is not the
+print, and no arrangement of the glyphs makes it so.
+
+**Kashida cannot close that gap on the glyph route.** A word glyph in
+QCF_P534 is 124.6 wide at size 100; the same glyph followed by U+0640 TATWEEL is
+173.0, and the difference is the font's fallback glyph for a character it does
+not contain - inserting a tatweel draws a missing-glyph box inside the line, not
+a stretch. The only way to fill a glyph line is space between the words, and the
+font's own space is 4px at size 100: closing a 25% gap needs each gap grown to
+about forty times the font's space. That is the "uneven word spacing" that makes
+apps turn justification off for these fonts, and it is why the glyph route is
+not the better page.
+
+**Per-line glyph positions do not exist in any public source**, so a true
+facsimile - every line placed where the print places it - is closed as
+unavailable. Checked and closed: QUL's layout carries page, line, type, centring
+and first/last word ids and no coordinates; quran.ws's bundles carry per-ayah
+glyph strings; quran.com's API carries per-word glyph codes and line numbers.
+None carries an x position. This is recorded so nobody spends another evening
+looking.
+
+**So the page is an approximation, and it is called one everywhere.** The
+mushaf draws the 1405H print's fifteen lines from QUL's layout, in our own text,
+filled by kashida at legal joins - the print's own mechanism - with the reader's
+own typeface. The page fonts remain the one thing that would make it exact, and
+they cannot, for the reason above.
