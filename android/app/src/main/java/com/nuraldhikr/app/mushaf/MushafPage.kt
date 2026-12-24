@@ -1,7 +1,10 @@
 package com.nuraldhikr.app.mushaf
 
 import android.content.Context
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -203,16 +205,27 @@ private fun VerseLine(
             ),
             modifier = Modifier.weight(1f),
         )
-        Text(
-            text = toArabicDigits(verse.number),
-            style = TextStyle(fontSize = 11.sp, color = gold, textAlign = TextAlign.Center),
+        // The rosette is drawn INSIDE its own box rather than on the box's edge:
+        // a stroke on the boundary is half clipped by the layout bounds, which is
+        // what the first still showed on every verse.
+        Box(
             modifier = Modifier
-                .padding(start = 6.dp)
-                .size(24.dp)
-                .drawBehind {
-                    drawCircle(color = gold, radius = size.minDimension / 2f, style = Stroke(width = 2f))
-                },
-        )
+                .padding(start = 8.dp)
+                .size(28.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                    color = gold,
+                    radius = size.minDimension / 2f - 1.5.dp.toPx(),
+                    style = Stroke(width = 1.5.dp.toPx()),
+                )
+            }
+            Text(
+                text = toArabicDigits(verse.number),
+                style = TextStyle(fontSize = 11.sp, color = gold, textAlign = TextAlign.Center),
+            )
+        }
     }
 }
 
