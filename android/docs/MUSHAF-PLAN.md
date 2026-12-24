@@ -238,3 +238,36 @@ mushaf draws the 1405H print's fifteen lines from QUL's layout, in our own text,
 filled by kashida at legal joins - the print's own mechanism - with the reader's
 own typeface. The page fonts remain the one thing that would make it exact, and
 they cannot, for the reason above.
+
+## The glyph route, recorded as failed for three reasons
+
+The route that would have set each page in its own QCF page font is closed, and
+it failed for three separate reasons rather than one. All three are recorded so
+nobody reopens it on the strength of the first alone.
+
+1. **There are no per-line positions.** QUL's layout carries page, line, type,
+   centring and first/last word ids; quran.ws's bundles carry per-ayah glyph
+   strings; quran.com's API carries per-word codes and line numbers. None
+   carries an x position, so the print's own line placement cannot be rebuilt.
+2. **The page fonts do not give the print's line widths.** Ten pages, each in
+   its own font with its own codes: 17% to 34% spread between the widest and
+   narrowest line on a full page.
+3. **Its line division was not the layout's either.** On page 534 the glyph data
+   splits one word differently from the layout at three boundaries (lines 4/5,
+   9/10 and 14/15). The totals agree - 126 glyphs for 126 layout words, because
+   the layout counts some joined words as two - so this is a boundary
+   disagreement, not lost text.
+
+**On lost text, which is the failure this feature cannot survive.** Two checks
+answer it, and both are cheap:
+
+- The fifteen line ranges cover every word of every verse on the page: 99 of 99
+  words on page 534. A page's lines either cover its text completely or the
+  generator refuses to write the page.
+- The line generator compares its own word count with the layout's per page and
+  refuses any page where they disagree. On the 1405H layout, 0 of 604 pages
+  disagree.
+
+A short line is therefore a justification outcome, never a sign that words fell
+out. That distinction is worth keeping in front of anyone who reads a still at
+a size where a word cannot be made out.
