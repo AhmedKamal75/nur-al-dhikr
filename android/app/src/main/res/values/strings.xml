@@ -4,8 +4,12 @@
 <resources>
     <string name="app_name">نور الذكر</string>
     <string name="home_next_prayer">الصلاة القادمة</string>
-    <string name="home_adhkar_today">أذكار اليوم</string>
-    <string name="skeleton_title">التطبيق قيد الإنشاء</string>
-    <string name="skeleton_body">هذه نسخة تجريبية مبكرة. تُبنى الشاشات الأصلية واحدة تلو الأخرى، وأولها العدّ التنازلي للصلاة القادمة.</string>
+    <string name="home_at_time">عند %1$s</string>
+    <string name="home_today_times">أوقات اليوم</string>
+    <string name="home_method">طريقة الحساب: %1$s</string>
+    <string name="home_method_unverified">غير موثّقة رسميًا بعد: %1$s</string>
+    <string name="home_method_verified">موثّقة: %1$s</string>
+    <string name="city_alexandria">الإسكندرية</string>
+    <string name="home_location_not_device">هذا موقع محفوظ، لم يُقرأ من جهازك بعد.</string>
     <string name="skeleton_version">الإصدار %1$s</string>
 </resources>
