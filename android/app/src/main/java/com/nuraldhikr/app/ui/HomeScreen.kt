@@ -95,6 +95,7 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .testTag("home-scroll")
             .padding(horizontal = 20.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -181,7 +182,13 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId, isArabic: Boolean) {
             .testTag("next-prayer-card"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
     ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Tighter than it was: this is the biggest element on the screen and it
+        // was spending most of its area on padding, which in Arabic showed as a
+        // wide band of empty gold beside right-aligned content.
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             Text(
                 text = stringResource(R.string.home_next_prayer),
                 style = MaterialTheme.typography.labelLarge,
@@ -196,7 +203,7 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId, isArabic: Boolean) {
             )
             Text(
                 text = countdownText(next.remaining, isArabic),
-                style = MaterialTheme.typography.displaySmall,
+                style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.testTag("countdown"),
             )

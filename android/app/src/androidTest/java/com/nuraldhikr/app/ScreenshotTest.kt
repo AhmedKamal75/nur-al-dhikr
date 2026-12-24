@@ -17,7 +17,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.prayer.CountryMethods
@@ -187,6 +190,46 @@ class ScreenshotTest {
             language = l
             rule.waitForIdle()
             save("home-${m.id}-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
+    }
+
+    /**
+     * The bottom of the screen, which is where the app says what it is: the
+     * calculation method, the confidence line that states what has been verified
+     * and what has not, and the ways into reading, adhkar and settings. The four
+     * stills above stop at the fold, so without these a reader judges a design
+     * and never sees the claim that makes it different.
+     */
+    @Test
+    fun theBottomOfTheScreen() {
+        var language by mutableStateOf("ar")
+        rule.setContent {
+            val (context, config) = remember(language) { localizedContext(language) }
+            val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    HomeScreen(
+                        latitude = 31.2001,
+                        longitude = 29.9187,
+                        zone = java.time.ZoneId.of("Africa/Cairo"),
+                        locationLabel = if (language == "ar") "الإسكندرية" else "Alexandria",
+                        locationIsDevice = false,
+                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
+                        asr = PrayerEngine.AsrSchool.Standard,
+                        country = country,
+                    )
+                }
+            }
+        }
+        for (l in listOf("ar", "en")) {
+            language = l
+            rule.waitForIdle()
+            rule.onNodeWithTag("home-scroll").performScrollToNode(hasTestTag("method-provenance"))
+            rule.waitForIdle()
+            save("bottom-dark-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
     }
 

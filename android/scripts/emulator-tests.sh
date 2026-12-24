@@ -51,11 +51,16 @@ ls -la "$stills" || true
 
 # The pictures are the deliverable: a run that produced no stills has not
 # delivered, whatever the tests said.
-count=$(find "$stills" -name '*.png' 2>/dev/null | wc -l)
-echo "stills pulled from the device: $count"
-if [ "$count" -lt 4 ]; then
-  echo "::error::$count of 4 stills reached the runner"
-  exit 1
-fi
+# Each still is checked by name rather than against a hardcoded total: a total
+# is a number the harness can invalidate, and one already did - a run that
+# produced exactly the four stills it was built to produce was marked failed for
+# not producing seven.
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en; do
+  if [ ! -s "$stills/$name.png" ]; then
+    echo "::error::$name.png did not reach the runner"
+    exit 1
+  fi
+done
+echo "stills pulled from the device: $(find "$stills" -name '*.png' | wc -l)"
 
 exit "$rc"
