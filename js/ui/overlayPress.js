@@ -22,7 +22,16 @@
  */
 
 let lastPress = null;
+let lastPressAt = 0;
 let bound = false;
+
+/** How long a press stays evidence about the next click. A synthetic click or
+ *  an assistive-technology activation arrives with no pointerdown of its own,
+ *  and the press it would otherwise inherit belongs to an earlier gesture -
+ *  a click on the backdrop ten seconds after typing in a field is not a
+ *  mis-aimed tap on that field. Past this window the press is not evidence,
+ *  which is the "unknown" case, and unknown dismisses. */
+const PRESS_WINDOW_MS = 1000;
 
 /** Bind once, from the same early boot step as the click delegation. */
 export function bindOverlayPressTracking() {
@@ -32,6 +41,7 @@ export function bindOverlayPressTracking() {
     'pointerdown',
     (e) => {
       lastPress = e.target instanceof Element ? e.target : null;
+      lastPressAt = e.timeStamp || performance.now();
     },
     { capture: true, passive: true }
   );
@@ -40,7 +50,14 @@ export function bindOverlayPressTracking() {
 /** True when this click on `overlay` should dismiss it. Clears the press. */
 export function isBackdropDismissal(overlay) {
   const pressed = lastPress;
+  const at = lastPressAt;
   lastPress = null;
-  if (!pressed) return true;
+  lastPressAt = 0;
+  const fresh = pressed && event_stamp() - at <= PRESS_WINDOW_MS;
+  if (!fresh) return true;
   return pressed === overlay;
+}
+
+function event_stamp() {
+  return typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
 }
