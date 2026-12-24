@@ -1,0 +1,70 @@
+package com.nuraldhikr.app.ui
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.nuraldhikr.app.R
+import com.nuraldhikr.app.ui.theme.ThemeMode
+
+/**
+ * Settings. Small on purpose for now: the mode is the only choice the app
+ * offers yet, and it belongs here rather than on the screen a reader opens to
+ * see the next prayer.
+ */
+@Composable
+fun SettingsScreen(
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
+    onBack: () -> Unit,
+) {
+    val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.testTag("settings-title"),
+        )
+        Text(
+            text = stringResource(R.string.theme_mode_title),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .testTag("theme-mode-row"),
+        ) {
+            ThemeMode.entries.forEach { option ->
+                FilterChip(
+                    selected = option == themeMode,
+                    onClick = { onThemeModeChange(option) },
+                    label = { Text(if (isArabic) option.arabicLabel else option.englishLabel) },
+                    modifier = Modifier.testTag("theme-${option.id}"),
+                )
+            }
+        }
+        TextButton(onClick = onBack, modifier = Modifier.testTag("settings-back")) {
+            Text(stringResource(R.string.back_home))
+        }
+    }
+}

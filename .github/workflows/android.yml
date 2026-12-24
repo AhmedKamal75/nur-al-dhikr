@@ -1,0 +1,191 @@
+name: android
+
+# Path-filtered to the Android project and this file only: a change to the web
+# app must never start this workflow, and a change here must never start the
+# web gate.
+on:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+# A push no longer silently kills the run already in flight: the guard job
+# below refuses to start when another run is in progress on this ref, so the
+# evidence from the previous run survives and the collision is loud.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: android
+
+jobs:
+  guard:
+    name: Refuse a second run on this ref
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # No checkout here: the workflow-level `working-directory: android` does not
+    # exist in this job, and a job-level default is what overrides it.
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check for a run already in progress on this ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          in_flight=$(gh api \
+            "repos/${{ github.repository }}/actions/runs?branch=${{ github.ref_name }}&status=in_progress&per_page=100" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+          echo "runs in progress on ${{ github.ref_name }}: $in_flight"
+          if [ "$in_flight" -gt 0 ]; then
+            echo "::error::Another run is in progress on ${{ github.ref_name }}; refusing to start a second one."
+            exit 1
+          fi
+
+  build:
+    name: Build debug APK
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      # The runner image already carries the Android SDK. The
+      # android-actions/setup-android action is deliberately not used: as of
+      # today it runs `sdkmanager tools`, and that package no longer exists in
+      # the SDK repository, so it fails before any of our steps run.
+      - name: Set up Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "No Android SDK on this runner (ANDROID_SDK_ROOT=$SDK_ROOT)" >&2
+            exit 1
+          fi
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+          SDKMGR="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          if [ -z "$SDKMGR" ]; then
+            echo "No sdkmanager under $SDK_ROOT" >&2
+            ls "$SDK_ROOT" >&2 || true
+            exit 1
+          fi
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Unit tests (prayer conformance)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Assemble debug
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Name the artifact
+        id: apk
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/nur-al-dhikr-${GITHUB_SHA::7}-debug.apk"
+          echo "path=$RUNNER_TEMP/nur-al-dhikr-${GITHUB_SHA::7}-debug.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nur-al-dhikr-debug-apk
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30
+
+  emulator:
+    name: Emulator smoke test
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Set up Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "No Android SDK on this runner (ANDROID_SDK_ROOT=$SDK_ROOT)" >&2
+            exit 1
+          fi
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+          SDKMGR="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          if [ -z "$SDKMGR" ]; then
+            echo "No sdkmanager under $SDK_ROOT" >&2
+            exit 1
+          fi
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      # GitHub-hosted Linux runners expose KVM; the udev rule is what the
+      # emulator action's own docs require to use it.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run instrumented smoke test on an emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: android
+          # One line. The sequence lives in scripts/emulator-tests.sh because
+          # this runner executes the `script:` block one line at a time, each
+          # line in its own shell: a failing gradle line ended the block before
+          # the capture ran, and `rc=$?` never survived to the `exit $rc` that
+          # read it. Both were silent. One line, one shell, `set -euo pipefail`.
+          script: bash scripts/emulator-tests.sh
+
+      # The pictures are the deliverable, so an artifact without them is a red
+      # run: `if-no-files-found: error` on the stills themselves. The old
+      # `screencap` of the device is gone - it photographed the launcher after
+      # the tests had already torn the app down, which is worse than nothing.
+      - name: Upload the stills
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nur-al-dhikr-emulator-screenshot
+          path: |
+            ${{ runner.temp }}/screenshots
+            ${{ runner.temp }}/stills-on-device.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload the run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nur-al-dhikr-emulator-log
+          path: |
+            ${{ runner.temp }}/logcat.txt
+            ${{ runner.temp }}/focus.txt
+          if-no-files-found: warn
+          retention-days: 14

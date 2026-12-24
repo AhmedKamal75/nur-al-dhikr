@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+#
+# The whole emulator sequence, in one shell.
+#
+# It lives here because of two silent failures in one evening, both caused by
+# `android-emulator-runner` running the `script:` block one line at a time, each
+# line in its own shell:
+#
+#   * a failing `./gradlew` line ended the block, so the capture that was
+#     supposed to follow it never ran and the artifact came back empty;
+#   * `rc=$?` on one line and `exit $rc` on the next never carried the status,
+#     because the second line's shell had no `rc`. A failing test could pass as
+#     green.
+#
+# One line in the workflow calls this file. One shell, real `set -e`, real
+# variables, and no way for a status to be lost between lines.
+set -euo pipefail
+
+: "${RUNNER_TEMP:=/tmp}"
+stills="$RUNNER_TEMP/screenshots"
+rm -rf "$stills"
+
+# Keep the display awake for the whole run. `svc power stayon true` only holds
+# while the device reports charging, which an emulator often does not; the
+# screen-off timeout is the lever that actually matters.
+adb shell settings put secure lockscreen.disabled 1 || true
+adb shell wm dismiss-keyguard || true
+adb shell input keyevent KEYCODE_WAKEUP || true
+adb shell settings put system screen_off_timeout 2147483647 || true
+
+# The default AVD is 320dp wide, so a still showed a narrow phone and invited
+# judgements about cramped text that are not true of the device the app is for.
+# 1080x2280 at 420dpi is about 411x869dp, which is a current phone.
+adb shell wm size 1080x2280 || true
+adb shell wm density 420 || true
+
+# The gate. Its status is kept rather than thrown away, because the evidence
+# below is worth collecting even when it fails.
+rc=0
+./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
+
+# Evidence, always. Each line swallows its own failure so one missing file does
+# not hide the rest.
+adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
+# The stills live where the app put them: its own Pictures collection, which
+# adb can read and which outlives the uninstall the test task performs.
+adb shell ls -la /sdcard/Pictures/NurAlDhikr > "$RUNNER_TEMP/stills-on-device.txt" 2>&1 || true
+adb pull /sdcard/Pictures/NurAlDhikr "$stills" || true
+adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
+ls -la "$stills" || true
+
+# The pictures are the deliverable: a run that produced no stills has not
+# delivered, whatever the tests said.
+# Each still is checked by name rather than against a hardcoded total: a total
+# is a number the harness can invalidate, and one already did - a run that
+# produced exactly the four stills it was built to produce was marked failed for
+# not producing seven.
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en; do
+  if [ ! -s "$stills/$name.png" ]; then
+    echo "::error::$name.png did not reach the runner"
+    exit 1
+  fi
+done
+echo "stills pulled from the device: $(find "$stills" -name '*.png' | wc -l)"
+
+exit "$rc"

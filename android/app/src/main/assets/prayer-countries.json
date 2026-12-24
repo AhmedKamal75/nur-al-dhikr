@@ -1,0 +1,884 @@
+{
+ "_comment": "Country to calculation-method rows for the Android app (C112). Every row states what its authority actually publishes: 'parameters' (angles/intervals), 'times' (a timetable), or nothing. confidence values: sourced-parameters (the authority states the parameters), validated-by-reproduction (the authority publishes times and the app's parameters reproduce them), sourced-times (the authority publishes a timetable and the app has not been checked against it), convention (widely followed, no authority statement found), unknown (nothing found). A row is never sourced by another app using it. Rows with confidence unknown ship as a question, never a guess.",
+ "schema": {
+  "confidence": [
+   "sourced-parameters",
+   "validated-by-reproduction",
+   "sourced-times",
+   "convention",
+   "unknown"
+  ],
+  "publishes": [
+   "parameters",
+   "parameters-partial",
+   "times",
+   "none",
+   "unknown"
+  ],
+  "rule": "unknown and convention rows ship as a question to the reader, with the row's state visible on screen."
+ },
+ "retrieved": "2026-12-24",
+ "rows": [
+  {
+   "country_en": "Egypt",
+   "country_native": "مصر",
+   "iso2": "EG",
+   "region": "north-africa",
+   "authority": {
+    "name_en": "Egyptian General Authority of Survey (General Directorate of Geodesy and Computation)",
+    "name_native": "الهيئة المصرية العامة للمساحة — الإدارة العامة للجيودسيا والحساب",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": 19.5,
+    "isha_deg": 17.5,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.esa.gov.eg/praytimes.aspx",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes a daily table for about 80 Egyptian cities and states that the General Directorate of Geodesy and Computation is responsible for computing the five prayer times. It publishes times only: no angles, no intervals, no asr convention, no adjustment rule."
+   },
+   "confidence": "validated-by-reproduction",
+   "evidence": "Compared against the Authority's own table for four months across Cairo, Alexandria, Aswan and Matruh, including both DST transitions: maximum disagreement two minutes.",
+   "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority publishes times, never angles. What is unconfirmed is the convention, not the times.",
+   "contested": false,
+   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months including both transitions plus four current-era days, not every day of last month."
+  },
+  {
+   "country_en": "Saudi Arabia",
+   "country_native": "السعودية",
+   "iso2": "SA",
+   "region": "gulf",
+   "authority": {
+    "name_en": "Umm al-Qura Calendar (KACST prayer service)",
+    "name_native": "تقويم أم القرى — مدينة الملك عبدالعزيز للعلوم والتقنية",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": 18.5,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": 90,
+    "isha_ramadan_minutes": 120,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers",
+    "retrieved": "2026-12-23",
+    "primary": true,
+    "what_it_says": "Returns times and the Hijri date per city. KACST publishes no methodology document: no angles, no intervals. The interval rule was established by measuring its output: 90 minutes outside Ramadan and 120 inside, on six dates across 2026 plus eight Ramadan boundary days (C99a)."
+   },
+   "confidence": "validated-by-reproduction",
+   "evidence": "App UmmAlQura (Fajr 18.5, Isha maghrib+90, +120 in Ramadan) matched KACST to 0-1 minute on all six 2026 dates and reproduced the 90/120 flip at the Ramadan boundary.",
+   "notes": "The 18.5 angle is attributed by secondary sources; KACST states nothing. The 90/120 rule is the app's own measured claim and is the one that was inverted for eight releases. The MWL's own Fiqh Academy decision 46 specifies a tamkin of +2 minutes on Dhuhr, Asr, Maghrib and Isha and -2 minutes on Fajr and sunrise; the app's MWL entry carries no adjustments, so 'MWL' in this app is the angle pair without the Academy's own offsets.",
+   "contested": false
+  },
+  {
+   "country_en": "United Arab Emirates",
+   "country_native": "الإمارات",
+   "iso2": "AE",
+   "region": "gulf",
+   "authority": {
+    "name_en": "General Authority of Islamic Affairs, Endowments and Zakat",
+    "name_native": "الهيئة العامة للشؤون الإسلامية والأوقاف والزكاة",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.awqaf.gov.ae/prayer-times",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes today's times and the iqama times for the selected city. On 2026-12-24: Fajr 05:41, sunrise 07:00, Dhuhr 12:24, Asr 15:21, Maghrib 17:44, Isha 19:02. No angles, no method statement."
+   },
+   "confidence": "sourced-times",
+   "notes": "Isha is 78 minutes after Maghrib here, so the emirate is not applying the 90-minute Umm al-Qura interval. Which angle pair it uses is unstated.",
+   "contested": true,
+   "contested_note": "Umm al-Qura is the regional convention but the published times do not follow its Isha interval, so a row that maps the UAE to UmmAlQura would be wrong by about 12 minutes on this date."
+  },
+  {
+   "country_en": "Oman",
+   "country_native": "عُمان",
+   "iso2": "OM",
+   "region": "gulf",
+   "authority": {
+    "name_en": "Ministry of Endowments and Religious Affairs",
+    "name_native": "وزارة الأوقاف والشؤون الدينية",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.mara.gov.om/calendar.html",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Offers daily and monthly prayer-time calendars for the regions of the Sultanate. No parameters published on the page."
+   },
+   "confidence": "sourced-times",
+   "notes": "Times only.",
+   "contested": false
+  },
+  {
+   "country_en": "Jordan",
+   "country_native": "الأردن",
+   "iso2": "JO",
+   "region": "levant",
+   "authority": {
+    "name_en": "Ministry of Awqaf and Islamic Affairs",
+    "name_native": "وزارة الأوقاف والشؤون والمقدسات الإسلامية",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://awqaf.gov.jo/ar/Pages/PrayerTime",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes a monthly table (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha). December 2026 opens with 05:52 / 07:12 / 12:26 / 03:13 / 05:38 / 06:58. No parameters published."
+   },
+   "confidence": "sourced-times",
+   "notes": "Times only.",
+   "contested": false
+  },
+  {
+   "country_en": "Morocco",
+   "country_native": "المغرب",
+   "iso2": "MA",
+   "region": "north-africa",
+   "authority": {
+    "name_en": "Ministry of Endowments and Islamic Affairs (Habous)",
+    "name_native": "وزارة الأوقاف والشؤون الإسلامية",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://habous.gov.ma/prieres/horaire_hijri_2.php?ville=69",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes a Hijri-dated prayer timetable per city (the page lists every Moroccan city). No parameters published."
+   },
+   "confidence": "sourced-times",
+   "notes": "Times only, city by city, which is itself useful: the app can validate a candidate method against it.",
+   "contested": false
+  },
+  {
+   "country_en": "Turkey",
+   "country_native": "Türkiye",
+   "iso2": "TR",
+   "region": "europe",
+   "authority": {
+    "name_en": "Presidency of Religious Affairs (Diyanet)",
+    "name_native": "Diyanet İşleri Başkanlığı",
+    "type": "state-body"
+   },
+   "publishes": "parameters-partial",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {
+     "sunrise": -7,
+     "maghrib": 7,
+     "asr": 4,
+     "dhuhr": 5
+    },
+    "high_latitude_rule": "Diyanet publishes times for high latitudes; the page states no separate rule"
+   },
+   "citation": {
+    "url": "https://vakithesaplama.diyanet.gov.tr/temkin.php",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "States the temkin (safety margin) rule in force since 1983: 7 minutes at sunrise and sunset, so Fajr ends 7 minutes before sunrise and Maghrib begins 7 minutes after sunset; 4 minutes at Asr; Dhuhr begins 5 minutes after the sun's zenith; no temkin at imsak (Fajr start) or Isha."
+   },
+   "confidence": "sourced-parameters",
+   "notes": "The adjustments are stated by the authority and are expressible as the app's per-prayer offsets. The Fajr and Isha angles are NOT stated on this page; 18/17 is the common attribution and remains a convention here.",
+   "contested": false
+  },
+  {
+   "country_en": "Indonesia",
+   "country_native": "Indonesia",
+   "iso2": "ID",
+   "region": "southeast-asia",
+   "authority": {
+    "name_en": "Ministry of Religious Affairs, Directorate General of Islamic Community Guidance (Bimas Islam)",
+    "name_native": "Kementerian Agama RI — Bimas Islam",
+    "type": "state-body"
+   },
+   "publishes": "parameters-partial",
+   "parameters": {
+    "fajr_deg": 20,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://bimasislam.kemenag.go.id/artikel/kriteria-waktu-subuh--20-derajat-benar-secara-fikih-dan-sains",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "The Director General of Bimas Islam states on the record (21 December 2020) that the Fajr criterion of -20 degrees used in the Ministry's prayer schedule is correct in fiqh and science, agreed by the Ministry's Falakiyah team with LAPAN, BMKG, BIG and the Islamic universities, based on 2018 crescent observations."
+   },
+   "confidence": "sourced-parameters",
+   "notes": "Fajr angle sourced to the authority. The Isha angle is not stated in this article; 18 degrees is the common attribution and remains a convention.",
+   "contested": true,
+   "contested_note": "The same article records that Muhammadiyah's Majelis Tarjih argued -18 degrees is more accurate. A reader in Indonesia may follow either; the app should say which it uses and let it be changed."
+  },
+  {
+   "country_en": "Pakistan",
+   "country_native": "پاکستان",
+   "iso2": "PK",
+   "region": "south-asia",
+   "authority": {
+    "name_en": "Ministry of Religious Affairs and Interfaith Harmony",
+    "name_native": "وزارت مذہبی امور",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.mora.gov.pk/PublicationDetail/MTg1NmIyZjAtZmY5Zi00OGU3LTgyYWMtMzMwNjUyZTM1ZDY0",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes the 'Nizam-e-Salat Chart 2016 and onward' as a downloadable PDF. A timetable, not a method statement."
+   },
+   "confidence": "sourced-times",
+   "notes": "The 18/18 Karachi attribution comes from the University of Islamic Sciences, not from this ministry. Asr school is the live question here: the Hanafi convention is dominant in the subcontinent while most software computes the Karachi method with the standard shadow factor. No authority statement found either way.",
+   "contested": true,
+   "contested_note": "Method and asr school are separate: 18/18 is the method attribution, and Hanafi asr is a fiqh default with no state statement behind it. Guess either and a reader is 40-70 minutes out on Asr."
+  },
+  {
+   "country_en": "United States",
+   "country_native": "United States",
+   "iso2": "US",
+   "region": "north-america",
+   "authority": {
+    "name_en": "Fiqh Council of North America",
+    "name_native": "Fiqh Council of North America",
+    "type": "scholarly-body"
+   },
+   "publishes": "parameters",
+   "parameters": {
+    "fajr_deg": 15,
+    "isha_deg": 15,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "States: 'The Fiqh Council of North America suggests using 15 degrees for both Fajr and Isha in the USA and using 13 degrees for both Fajr and Isha in Canada, throughout the year. This corresponds to Islamic Society of North America in most prayer apps.'"
+   },
+   "confidence": "sourced-parameters",
+   "notes": "A scholarly body, not a state. It is the closest thing to an authority statement for North America and it is explicit. It also recommends, not requires, and advises caution (delaying Fajr/Isha a few minutes) where a reader can observe twilight.",
+   "contested": false
+  },
+  {
+   "country_en": "Canada",
+   "country_native": "Canada",
+   "iso2": "CA",
+   "region": "north-america",
+   "authority": {
+    "name_en": "Fiqh Council of North America",
+    "name_native": "Fiqh Council of North America",
+    "type": "scholarly-body"
+   },
+   "publishes": "parameters",
+   "parameters": {
+    "fajr_deg": 13,
+    "isha_deg": 13,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Same statement: 13 degrees for both Fajr and Isha in Canada, throughout the year."
+   },
+   "confidence": "sourced-parameters",
+   "notes": "The app has no 13-degree method today, so this row cannot be expressed without adding one.",
+   "contested": false
+  },
+  {
+   "country_en": "Malaysia",
+   "country_native": "Malaysia",
+   "iso2": "MY",
+   "region": "southeast-asia",
+   "authority": {
+    "name_en": "Department of Islamic Development (JAKIM) and the state religious departments",
+    "name_native": "Jabatan Kemajuan Islam Malaysia",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.muftiselangor.gov.my/2023/10/12/hanya-waktu-subuh-yang-berubah-mufti-selangor/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "The Mufti of Selangor states that the change announced by the Selangor Islamic Religious Department in October 2023 affects the Fajr time only, with imsak moved to 10 minutes before Fajr and syuruk unchanged. It does not state the degrees."
+   },
+   "confidence": "convention",
+   "notes": "20/18 is the widely used pair and 19.5/17.5 (Egyptian) is what FCNA's table attributes to Malaysia. Those two disagree, the state departments set their own criteria, and Selangor changed its Fajr in 2023. This row must ship as a question, not a default.",
+   "contested": true,
+   "contested_note": "Two attributions in circulation plus a 2023 state-level change. The authority's own portal publishes times per state, which is the thing to validate against."
+  },
+  {
+   "country_en": "Singapore",
+   "country_native": "Singapore",
+   "iso2": "SG",
+   "region": "southeast-asia",
+   "authority": {
+    "name_en": "Islamic Religious Council of Singapore (MUIS)",
+    "name_native": "Majlis Ugama Islam Singapura",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 20,
+    "isha_deg": 18,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "FCNA's comparison table lists 'Majlis Ugama Islam Singapura: 20 degrees Fajr, 18 degrees Isha'."
+   },
+   "confidence": "convention",
+   "notes": "Attributed in a secondary table; MUIS's own statement not read. 20/18 is the same pair Indonesia uses, and the app has no method with those numbers.",
+   "contested": false
+  },
+  {
+   "country_en": "France",
+   "country_native": "France",
+   "iso2": "FR",
+   "region": "europe",
+   "authority": {
+    "name_en": "Union des Organisations Islamiques de France (UOIF)",
+    "name_native": "Union des Organisations Islamiques de France",
+    "type": "association"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 12,
+    "isha_deg": 12,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": "the 12-degree pair is itself the high-latitude answer, chosen because 18 degrees is unreachable in a French summer"
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "FCNA's table lists 'Union des Organisations Islamiques de France: 12 degrees, 12 degrees, France region'."
+   },
+   "confidence": "convention",
+   "notes": "No UOIF statement found. Several mosques use 15 or 18 with a seasonal rule instead, so France is genuinely split. The ECFR decision 12/2 names 12 degrees as an accepted alternative for high latitudes, so the French pair has conciliar backing even without a UOIF statement.",
+   "contested": true,
+   "contested_note": "12/12 is a high-latitude accommodation, not an observation: it makes Fajr later and Isha earlier than the text's twilight would. Some French mosques reject it."
+  },
+  {
+   "country_en": "Qatar",
+   "country_native": "قطر",
+   "iso2": "QA",
+   "region": "gulf",
+   "authority": {
+    "name_en": "Ministry of Awqaf and Islamic Affairs",
+    "name_native": "وزارة الأوقاف والشؤون الإسلامية",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": 90,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.islam.gov.qa/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "The ministry's home page prints the day's times for Doha. On 2026-12-24: Fajr 04:53, sunrise 06:16, Dhuhr 11:33, Asr 14:31, Maghrib 16:52, Isha 18:22."
+   },
+   "confidence": "sourced-times",
+   "notes": "Isha here is exactly 90 minutes after Maghrib, which is the Umm al-Qura interval, so UmmAlQura is a defensible candidate for Qatar even though the ministry states no method. The 90-minute reading is mine from the published times, not the ministry's statement.",
+   "contested": false
+  },
+  {
+   "country_en": "Kuwait",
+   "country_native": "الكويت",
+   "iso2": "KW",
+   "region": "gulf",
+   "authority": {
+    "name_en": "Ministry of Awqaf and Islamic Affairs",
+    "name_native": "وزارة الأوقاف والشؤون الإسلامية",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "The ministry's site is the authority (awqaf.gov.kw, read 2026-12-24) but its landing page carries news, not a timetable; the prayer-time service was not located in this pass.",
+   "contested": false
+  },
+  {
+   "country_en": "Bahrain",
+   "country_native": "البحرين",
+   "iso2": "BH",
+   "region": "gulf",
+   "authority": {
+    "name_en": "Ministry of Justice, Islamic Affairs and Endowments",
+    "name_native": "وزارة العدل والشئون الإسلامية والأوقاف",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://www.islam.gov.bh/%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes the Bahraini (Hijri) calendar, which is the state's calendar publication. The page read describes the calendar's purpose; a machine-readable prayer timetable was not found."
+   },
+   "confidence": "unknown",
+   "notes": "The state calendar exists; the prayer times inside it were not extracted.",
+   "contested": false
+  },
+  {
+   "country_en": "Algeria",
+   "country_native": "الجزائر",
+   "iso2": "DZ",
+   "region": "north-africa",
+   "authority": {
+    "name_en": "Ministry of Religious Affairs and Endowments",
+    "name_native": "وزارة الشؤون الدينية والأوقاف",
+    "type": "state-body"
+   },
+   "publishes": "times",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://marw.gov.dz/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes an official daily timetable for Algiers and the cities linked to it ('مواقيت الصلاة لمدينة الجزائر والمدن المرتبطة بها'). No parameters published."
+   },
+   "confidence": "sourced-times",
+   "notes": "Times only.",
+   "contested": false
+  },
+  {
+   "country_en": "Lebanon",
+   "country_native": "لبنان",
+   "iso2": "LB",
+   "region": "levant",
+   "authority": {
+    "name_en": "Dar al-Fatwa (Sunni religious authority)",
+    "name_native": "دار الفتوى",
+    "type": "religious-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 19.5,
+    "isha_deg": 17.5,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "FCNA's table attributes the Egyptian method (19.5/17.5) to Lebanon, Syria and Iraq."
+   },
+   "confidence": "convention",
+   "notes": "Attribution only, from a North American body's comparison table. No Lebanese statement read.",
+   "contested": true,
+   "contested_note": "Lebanon has Sunni, Shia and Druze authorities with different conventions; one national row is an approximation at best."
+  },
+  {
+   "country_en": "Syria",
+   "country_native": "سوريا",
+   "iso2": "SY",
+   "region": "levant",
+   "authority": {
+    "name_en": "Ministry of Awqaf",
+    "name_native": "وزارة الأوقاف",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 19.5,
+    "isha_deg": 17.5,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "FCNA's table attributes the Egyptian method to Syria."
+   },
+   "confidence": "convention",
+   "notes": "Attribution only; no Syrian statement read.",
+   "contested": false
+  },
+  {
+   "country_en": "Iraq",
+   "country_native": "العراق",
+   "iso2": "IQ",
+   "region": "levant",
+   "authority": {
+    "name_en": "Sunni and Shia Awqaf diwans",
+    "name_native": "ديوان الوقف السني وديوان الوقف الشيعي",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 19.5,
+    "isha_deg": 17.5,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": "standard",
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://fiqhcouncil.org/the-suggested-calculation-method-for-fajr-and-isha/",
+    "retrieved": "2026-12-24",
+    "primary": false,
+    "what_it_says": "FCNA's table attributes the Egyptian method to Iraq."
+   },
+   "confidence": "convention",
+   "notes": "Two awqaf bodies, and the Shia convention differs on maghrib (sunset vs. redness gone). A single row cannot represent Iraq.",
+   "contested": true,
+   "contested_note": "Sunni and Shia practice differ on the maghrib criterion, which is 10-15 minutes, before any calculation method is chosen."
+  },
+  {
+   "country_en": "Palestine",
+   "country_native": "فلسطين",
+   "iso2": "PS",
+   "region": "levant",
+   "authority": {
+    "name_en": "Ministry of Awqaf and Religious Affairs",
+    "name_native": "وزارة الأوقاف والشؤون الدينية",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "No source located in this pass.",
+   "contested": false
+  },
+  {
+   "country_en": "Tunisia",
+   "country_native": "تونس",
+   "iso2": "TN",
+   "region": "north-africa",
+   "authority": {
+    "name_en": "Ministry of Religious Affairs",
+    "name_native": "وزارة الشؤون الدينية",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "No source located in this pass.",
+   "contested": false
+  },
+  {
+   "country_en": "Libya",
+   "country_native": "ليبيا",
+   "iso2": "LY",
+   "region": "north-africa",
+   "authority": {
+    "name_en": "Ministry of Awqaf and Islamic Affairs",
+    "name_native": "وزارة الأوقاف والشؤون الإسلامية",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "No source located in this pass.",
+   "contested": false
+  },
+  {
+   "country_en": "India",
+   "country_native": "India",
+   "iso2": "IN",
+   "region": "south-asia",
+   "authority": {
+    "name_en": "none (no single national body)",
+    "name_native": "none",
+    "type": "none"
+   },
+   "publishes": "none",
+   "parameters": {
+    "fajr_deg": 18,
+    "isha_deg": 18,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "18/18 (Karachi) is the common software attribution and there is no national authority to confirm it. Asr school is the harder question: Hanafi is dominant in practice and most software computes standard.",
+   "contested": true,
+   "contested_note": "Method and asr school both unsettled at national level; mosques differ city by city."
+  },
+  {
+   "country_en": "Bangladesh",
+   "country_native": "বাংলাদেশ",
+   "iso2": "BD",
+   "region": "south-asia",
+   "authority": {
+    "name_en": "Islamic Foundation Bangladesh",
+    "name_native": "ইসলামিক ফাউন্ডেশন বাংলাদেশ",
+    "type": "state-body"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": null
+   },
+   "citation": {
+    "url": "https://islamicfoundation.gov.bd/",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "Publishes a permanent prayer and fasting timetable page ('নামায ও রোযার স্থায়ী সময়সূচী') on the national portal. The timetable itself did not render in the read, so no times were extracted."
+   },
+   "confidence": "unknown",
+   "notes": "The timetable exists and is the right thing to validate against; it was not machine-readable in this pass.",
+   "contested": false
+  },
+  {
+   "country_en": "United Kingdom",
+   "country_native": "United Kingdom",
+   "iso2": "GB",
+   "region": "europe",
+   "authority": {
+    "name_en": "none (no single national body)",
+    "name_native": "none",
+    "type": "none"
+   },
+   "publishes": "none",
+   "parameters": {
+    "fajr_deg": null,
+    "isha_deg": null,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": "required: no 15- or 18-degree twilight exists for weeks in a British summer, so any row needs an explicit seasonal rule"
+   },
+   "citation": {
+    "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+    "retrieved": "2026-12-24",
+    "primary": true,
+    "what_it_says": "European Council for Fatwa and Research decision 12/2 (Dublin, December 2003) affirms the MWL Fiqh Academy's decision 46: high latitudes are divided into three bands (45-48, 48-66, above 66), band two uses proportional analogy to the nearest place where the signs exist, and the Academy proposes 45 degrees. The Council adds that the matter is ijtihadi and permits other estimates, naming 12 degrees for Fajr and Isha and a fixed interval of an hour and a half between Maghrib and Isha and between Fajr and sunrise."
+   },
+   "confidence": "convention",
+   "notes": "The UK sits in the 48-66 band for which the MWL Academy and the ECFR recommend a proportional analogy to 45 degrees. The same decision names two accepted alternatives (12 degrees, or a 1.5-hour interval) and permits combining Maghrib and Isha when the Isha sign is absent. Three defensible answers, materially different times: the app must show which one it uses.",
+   "contested": true,
+   "contested_note": "Multiple methods in use and a genuine high-latitude problem; this is the row most likely to be wrong for a reader in June."
+  },
+  {
+   "country_en": "Germany",
+   "country_native": "Deutschland",
+   "iso2": "DE",
+   "region": "europe",
+   "authority": {
+    "name_en": "DITIB and the state-level Islamic bodies",
+    "name_native": "DITIB",
+    "type": "association"
+   },
+   "publishes": "unknown",
+   "parameters": {
+    "fajr_deg": 18,
+    "isha_deg": 17,
+    "isha_minutes_after_maghrib": null,
+    "isha_ramadan_minutes": null,
+    "asr_default": null,
+    "adjustments_minutes": {},
+    "high_latitude_rule": "required in summer at 50-55 degrees north"
+   },
+   "citation": null,
+   "confidence": "unknown",
+   "notes": "18/17 is the common attribution for DITIB; no DITIB statement read, and the high-latitude rule is unsettled.",
+   "contested": false
+  }
+ ],
+ "high_latitude_rules": [
+  {
+   "id": "mwl_45_proportional",
+   "name": "Proportional analogy to 45 degrees (aqrab al-bilad)",
+   "applies": "latitudes 48-66",
+   "source": "MWL Fiqh Academy decision 46 (6/9), 1986; affirmed by ECFR decision 12/2 (2003)",
+   "url": "https://thahabi.org/en/book/18899/read/47",
+   "how": "Isha and Fajr are placed at the same fraction of the night as at 45 degrees latitude on that date"
+  },
+  {
+   "id": "ecfr_12_degrees",
+   "name": "12 degrees for Fajr and Isha",
+   "applies": "named as a permitted alternative for high latitudes",
+   "source": "ECFR decision 12/2",
+   "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+   "how": "flat 12-degree depression, which is the pair attributed to UOIF in France"
+  },
+  {
+   "id": "ecfr_fixed_interval",
+   "name": "Fixed interval of one and a half hours",
+   "applies": "named as a permitted alternative for high latitudes",
+   "source": "ECFR decision 12/2",
+   "url": "https://birka.nur.nu/prayertimes/prayertimes-references/quoted/EuFatwaR_FiqhAkademiRMekka_prayTime-1.pdf",
+   "how": "Isha = Maghrib + 90 minutes, Fajr = sunrise - 90 minutes"
+  },
+  {
+   "id": "one_seventh_of_night",
+   "name": "One seventh of the night",
+   "applies": "implemented in software at 55-60 degrees and above",
+   "source": "no fatwa-council statement found in this pass; it is the rule the Moonsighting method documents on its own site",
+   "url": "https://www.moonsighting.com/how-we.html",
+   "how": "Fajr and Isha are set at one seventh of the night from the corresponding end"
+  }
+ ]
+}

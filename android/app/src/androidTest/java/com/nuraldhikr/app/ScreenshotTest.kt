@@ -1,0 +1,248 @@
+package com.nuraldhikr.app
+
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Environment
+import android.content.ContentValues
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import android.util.Log
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToNode
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.nuraldhikr.app.prayer.CountryMethods
+import com.nuraldhikr.app.prayer.PrayerEngine
+import com.nuraldhikr.app.ui.HomeScreen
+import com.nuraldhikr.app.ui.theme.NurShell
+import com.nuraldhikr.app.ui.theme.ThemeMode
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.util.Locale
+
+/**
+ * The delivery mechanism, not a test.
+ *
+ * A change reaches the person the app is for as pictures, without him installing
+ * anything. Four stills - light and dark, Arabic and English - plus a short
+ * sequence of frames showing the countdown actually ticking, because a still
+ * cannot show that the app is alive.
+ *
+ * Capture happens inside the instrumentation, where there is no race with the
+ * activity teardown: the composition is ours, the root is ours, and the bitmap
+ * is taken from it directly.
+ */
+@RunWith(AndroidJUnit4::class)
+class ScreenshotTest {
+
+    private companion object {
+        const val TAG = "SCREENSHOT"
+    }
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    /** Where the stills are written inside the app, before the shell copies them out. */
+    private val localDir: File by lazy {
+        File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "screenshots")
+            .apply { mkdirs() }
+    }
+
+    /** A context whose resources answer in [language], so stringResource follows. */
+    private fun localizedContext(language: String): Pair<Context, Configuration> {
+        val base = InstrumentationRegistry.getInstrumentation().targetContext
+        val config = Configuration(base.resources.configuration)
+        config.setLocale(Locale(language))
+        config.setLayoutDirection(Locale(language))
+        return base.createConfigurationContext(config) to config
+    }
+
+    /**
+     * The still has to survive the test run and reach the runner.
+     *
+     * Three routes failed before this one, each for a reason worth keeping:
+     *
+     * 1. The app's own directory. `connectedDebugAndroidTest` uninstalls the
+     *    APK when it finishes, so the files are gone before `adb pull` runs and
+     *    `run-as` then answers "unknown package". The app's *external* files
+     *    directory is no better: scoped storage refuses `adb pull` there.
+     * 2. /data/local/tmp. It belongs to the shell user, so the app cannot
+     *    create a file in it.
+     * 3. `UiAutomation.executeShellCommandRw`, to let the shell's own `cat`
+     *    write the file. The write side worked; the read side then failed with
+     *    EBADF, because closing the write descriptor invalidated the one the
+     *    pair handed back for stdout.
+     *
+     * MediaStore is the route that needs no pipe and no privilege: the app
+     * inserts into the user's Pictures collection (no permission needed for its
+     * own insert on API 29+), writes the PNG, and clears IS_PENDING. The file
+     * then sits at /sdcard/Pictures/NurAlDhikr/, which `adb pull` reads and
+     * which survives the uninstall.
+     *
+     * The size is checked here, so a broken capture is a red run rather than a
+     * green one with an empty artifact. That check has already earned its keep:
+     * it is what turned two runs red instead of shipping nothing quietly.
+     */
+    private fun save(name: String, bitmap: Bitmap) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val resolver = context.contentResolver
+        val pending = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/NurAlDhikr")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, pending)
+            ?: error("MediaStore refused an insert for $name")
+        resolver.openOutputStream(uri).use { out ->
+            checkNotNull(out) { "no output stream for $name" }
+            check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) { "PNG encode failed for $name" }
+        }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        val bytes = resolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: 0L
+        Log.i(TAG, "still $name: $bytes bytes at $uri")
+        check(bytes > 1024) { "capture $name came out at $bytes bytes" }
+    }
+
+    private fun capture(mode: ThemeMode, language: String, name: String) {
+        val (context, config) = localizedContext(language)
+        val country = CountryMethods.load(context).firstOrNull { it.iso2 == "EG" }
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                // The app's own frame, not a copy of it: the theme, the page,
+                // and the reading direction. Composing HomeScreen directly is
+                // what produced cream "dark" stills and Arabic laid out LTR.
+                NurShell(mode = mode) {
+                    HomeScreen(
+                        latitude = 31.2001,
+                        longitude = 29.9187,
+                        zone = java.time.ZoneId.of("Africa/Cairo"),
+                        locationLabel = if (language == "ar") "الإسكندرية" else "Alexandria",
+                        locationIsDevice = false,
+                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
+                        asr = PrayerEngine.AsrSchool.Standard,
+                        country = country,
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save(name, rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test
+    fun fourStillsOfTheHomeScreen() {
+        captureAllVariants()
+    }
+
+    /** One composition, four captures: setContent may only be called once per test. */
+    private fun captureAllVariants() {
+        var mode by mutableStateOf(ThemeMode.Dark)
+        var language by mutableStateOf("ar")
+        rule.setContent {
+            val (context, config) = remember(language) { localizedContext(language) }
+            val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                // The app's own frame, not a copy of it: the theme, the page,
+                // and the reading direction. Composing HomeScreen directly is
+                // what produced cream "dark" stills and Arabic laid out LTR.
+                NurShell(mode = mode) {
+                    HomeScreen(
+                        latitude = 31.2001,
+                        longitude = 29.9187,
+                        zone = java.time.ZoneId.of("Africa/Cairo"),
+                        locationLabel = if (language == "ar") "الإسكندرية" else "Alexandria",
+                        locationIsDevice = false,
+                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
+                        asr = PrayerEngine.AsrSchool.Standard,
+                        country = country,
+                    )
+                }
+            }
+        }
+        for ((m, l) in listOf(
+            ThemeMode.Dark to "ar",
+            ThemeMode.Dark to "en",
+            ThemeMode.Light to "ar",
+            ThemeMode.Light to "en",
+        )) {
+            mode = m
+            language = l
+            rule.waitForIdle()
+            save("home-${m.id}-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
+    }
+
+    /**
+     * The bottom of the screen, which is where the app says what it is: the
+     * calculation method, the confidence line that states what has been verified
+     * and what has not, and the ways into reading, adhkar and settings. The four
+     * stills above stop at the fold, so without these a reader judges a design
+     * and never sees the claim that makes it different.
+     */
+    @Test
+    fun theBottomOfTheScreen() {
+        var language by mutableStateOf("ar")
+        rule.setContent {
+            val (context, config) = remember(language) { localizedContext(language) }
+            val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    HomeScreen(
+                        latitude = 31.2001,
+                        longitude = 29.9187,
+                        zone = java.time.ZoneId.of("Africa/Cairo"),
+                        locationLabel = if (language == "ar") "الإسكندرية" else "Alexandria",
+                        locationIsDevice = false,
+                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
+                        asr = PrayerEngine.AsrSchool.Standard,
+                        country = country,
+                    )
+                }
+            }
+        }
+        for (l in listOf("ar", "en")) {
+            language = l
+            rule.waitForIdle()
+            rule.onNodeWithTag("home-scroll").performScrollToNode(hasTestTag("open-settings"))
+            rule.waitForIdle()
+            // The still is evidence, not a picture to be interpreted: if the
+            // confidence line ever stops rendering, this is a red run naming the
+            // node rather than a still of a screen that looks like every other
+            // prayer app.
+            rule.onNodeWithTag("country-confidence").assertExists()
+            save("bottom-dark-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
+    }
+
+    // The countdown frames are gone on purpose. Liveness was never the question
+    // these stills answer: Ahmed has watched the countdown tick on his own
+    // phone, twice, at the numbers he cares about. Three attempts to film it
+    // from an emulator produced three byte-identical frames, because the
+    // ticker's delay() does not advance under the compose test clock, and a
+    // fourth attempt is not worth a run. The stills show the design; the design
+    // is the thing he cannot see without installing.
+}

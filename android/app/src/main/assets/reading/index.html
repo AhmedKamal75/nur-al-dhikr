@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور الذكر — القراءة</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#FFFBF5; color:#0F3D2E; margin:0; padding:24px; }
+  h1 { font-size: 22px; margin: 0 0 12px; }
+  p { line-height: 1.7; }
+  #status { margin-top: 16px; padding: 12px; border-radius: 10px; background:#F3EADF; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>سطح القراءة</h1>
+<p>هذه صفحة حقيقية تُقدَّم من داخل التطبيق على الأصل
+<code>appassets.androidplatform.net</code>، لا من الشبكة ولا من <code>file://</code>.
+الغرض منها إثبات أن وحدات ES والجلب المحلي يعملان داخل الـ WebView قبل نقل
+المصحف والأحاديث والتفسير إليها.</p>
+<div id="status">جارٍ التحميل…</div>
+<script type="module">
+  import { describe } from './reading.js';
+  const res = await fetch('./reading.json');
+  const data = await res.json();
+  const text = describe(data);
+  document.getElementById('status').textContent = text;
+  if (window.AndroidReading) window.AndroidReading.onReady(text);
+</script>
+</body>
+</html>

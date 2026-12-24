@@ -1,0 +1,184 @@
+package com.nuraldhikr.app.adhkar
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nuraldhikr.app.R
+
+/**
+ * The adhkar, in the order the file gives them, with today's progress, the
+ * streak, and a counter that advances on its own when the repetitions are done.
+ *
+ * The text is the web app's own `data/adhkar.json`, untouched: this screen
+ * chooses and counts, it never rewrites a dhikr.
+ */
+@Composable
+fun AdhkarScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    val categories = remember { AdhkarRepository.load(context) }
+    val progress = remember { AdhkarProgress(context) }
+
+    var categoryIndex by remember { mutableIntStateOf(0) }
+    var itemIndex by remember { mutableIntStateOf(0) }
+    var tick by remember { mutableIntStateOf(0) }
+    val haptics = LocalHapticFeedback.current
+
+    val totalItems = remember(categories) { categories.sumOf { it.items.size } }
+    val completed = progress.completedToday()
+    val streak = progress.streak()
+    val category = categories[categoryIndex]
+    val item = category.items[itemIndex.coerceAtMost(category.items.lastIndex)]
+    val count = progress.countFor(item.id) + tick * 0 // recompose key; value read fresh below
+    val currentCount = remember(item.id, tick) { progress.countFor(item.id) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.adhkar_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f).testTag("adhkar-title"),
+            )
+            TextButton(onClick = onBack, modifier = Modifier.testTag("adhkar-back")) {
+                Text(stringResource(R.string.back_home))
+            }
+        }
+
+        // Today, at a glance: how many of the day's adhkar are done, and the run
+        // of days that have at least one.
+        Card(
+            modifier = Modifier.fillMaxWidth().testTag("adhkar-today-card"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = stringResource(R.string.adhkar_today, completed, totalItems),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.testTag("adhkar-today-count"),
+                )
+                Text(
+                    text = stringResource(R.string.adhkar_streak, streak),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag("adhkar-streak"),
+                )
+                LinearProgressIndicator(
+                    progress = { if (totalItems == 0) 0f else completed.toFloat() / totalItems },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.horizontalScroll(rememberScrollState()).testTag("adhkar-categories"),
+        ) {
+            categories.forEachIndexed { index, c ->
+                FilterChip(
+                    selected = index == categoryIndex,
+                    onClick = {
+                        categoryIndex = index
+                        itemIndex = 0
+                        tick = 0
+                    },
+                    label = { Text(if (isArabic) c.nameAr else c.nameEn) },
+                    modifier = Modifier.testTag("adhkar-category-${c.id}"),
+                )
+            }
+        }
+
+        Text(
+            text = if (isArabic) item.titleAr else item.titleEn,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.testTag("adhkar-item-title"),
+        )
+        Text(
+            text = item.arabic,
+            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 44.sp),
+            textAlign = TextAlign.Start,
+            modifier = Modifier.testTag("adhkar-item-text"),
+        )
+        if (!isArabic && item.translation.isNotBlank()) {
+            Text(text = item.translation, style = MaterialTheme.typography.bodyMedium)
+        }
+        if (item.reference.isNotBlank()) {
+            Text(
+                text = item.reference,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+        }
+
+        // The counter. One tap is one repetition; when the repetitions are done it
+        // moves to the next dhikr by itself, which is how a reader actually uses it.
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    progress.record(item.id, item.repetitions)
+                    if (progress.countFor(item.id) >= item.repetitions &&
+                        itemIndex < category.items.lastIndex
+                    ) {
+                        itemIndex += 1
+                    }
+                    tick += 1
+                }
+                .testTag("adhkar-counter"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = stringResource(R.string.adhkar_count, currentCount.coerceAtMost(item.repetitions), item.repetitions),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.testTag("adhkar-count-text"),
+                )
+                Text(
+                    text = stringResource(R.string.adhkar_tap),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+        }
+    }
+}
