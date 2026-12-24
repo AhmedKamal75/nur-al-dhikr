@@ -87,11 +87,17 @@ open, and both answers are facts about the web app rather than choices:
    the same "auto" and "manual" behaviour the web app offers, including what
    happens on a page turn: the last committed scale stays on screen until the new
    page is measured, which is what stops a page turn from flashing.
-3. The paper. `assets/css/quran.css` carries `--mushaf-paper-*` themes set per
-   page - `night`, `amoled`, `royal-black`, `madinah` (green rules, as the
-   printed Madinah edition), `cream` - and the frames, corner medallions and the
-   cartouche all take `--mushaf-gold`, which is #a8823a on paper and #d4bd77 on
-   the dark papers.
+3. The paper, and the gold that shifts with it. `MUSHAF_PAPERS` in
+   `js/core/config/views.js` holds **eleven** papers - ivory, sepia, parchment,
+   white, madinah, cream, royal-black, mint, rose, night, amoled - each with a
+   ground, an ink and a border. `--mushaf-gold` is paper-scoped, not one colour
+   (`assets/css/quran.css:705-734`): **#a8823a** on the light papers,
+   **#d4bd77** on night, amoled and royal-black, **#1e7a5a** on madinah - the
+   printed Madinah edition rules its margins in green, not gold - and **#8f6b1d**
+   on cream, the Indo-Pak print. The frame, the corner flourishes, the margin
+   medallions and the surah cartouche all read it, so a port with one gold value
+   ships a gold-framed Madinah page, and the Madinah frame is the one Ahmed
+   pointed at.
 4. The furniture: surah header between chapters, ayah markers (the verse numbers
    are data, the rosette is drawing), the juz and page furniture, and the
    bismillah rule for a chapter that starts on the page.
@@ -111,8 +117,9 @@ page fitted at render time, and copying the web app is the whole brief.
 
 So the native build reproduces, exactly: the same pagination from the same 604
 files; the same fit, including the committed scale held across a page turn; the
-same five paper themes with the same gold (#a8823a on paper, #d4bd77 on the dark
-papers); the same three faces (Amiri, AmiriQuran, Scheherazade New), because the
+same eleven paper themes, with the four paper-scoped golds (#a8823a on the light
+papers, #d4bd77 on night/amoled/royal-black, #1e7a5a on madinah, #8f6b1d on
+cream); the same three faces (Amiri, AmiriQuran, Scheherazade New), because the
 fit is metric-dependent and swapping a face silently moves where a page breaks;
 and the same surah headers and ayah rosettes, with the numbers from data and the
 rosettes drawn.
@@ -153,3 +160,12 @@ lands in the repository, and this note is subordinate to it: if the inventory
 says something different about S10, the inventory wins and this file gets
 corrected. It exists so the mushaf does not arrive at the end of a build order
 having never been thought about, which is what Ahmed's message asked for.
+
+## Where this note was wrong, and which document wins
+
+Two facts in the first version of this note were wrong, and wrong in the way that ships: they would have produced a page that looks finished and is not what the web app draws.
+
+- It said "five paper themes". There are eleven (MUSHAF_PAPERS, js/core/config/views.js). A port built from that sentence ships five and drops six.
+- It said "the same gold", with two values. There are four, scoped per paper (assets/css/quran.css:705-734), and on the Madinah paper the gold is not gold at all - it is green #1e7a5a, which is the frame Ahmed pointed at when he sent page 534.
+
+Both came from reading the CSS by eye instead of the data. The correction came from the inventory, checked against the tree, and the inventory wins: where this note and docs/FEATURES.md disagree, the document is the authority and this note is corrected, not the other way round. Until the document carries the paper and gold tables, the tree is the authority for any styling fact and this note is not.
