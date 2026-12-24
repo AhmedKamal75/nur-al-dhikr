@@ -2,6 +2,8 @@ package com.nuraldhikr.app.mushaf
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -206,6 +208,15 @@ fun MushafPageView(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            // Scrollable on purpose, and not for the reader: a Column inside a
+            // fillMaxSize Box is measured with the box's height as its maximum,
+            // so its reported height is capped at the box and the fit's
+            // self-check can never fail - which is exactly what the first
+            // "fits" run showed. Scrolling measures the child against infinite
+            // height, so `contentHeight` is the page's real height and the
+            // assertion means something. It also matches the web app, whose
+            // manual mode is scrollable.
+            .verticalScroll(rememberScrollState())
             .onSizeChanged { contentHeight = it.height }
             .padding(horizontal = 18.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
