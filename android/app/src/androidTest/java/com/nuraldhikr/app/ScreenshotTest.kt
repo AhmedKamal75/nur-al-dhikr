@@ -303,6 +303,38 @@ class ScreenshotTest {
     }
 
     /**
+     * The theme picker in both languages.
+     *
+     * The three labels it shows are Arabic string literals in `Theme.kt`, which
+     * the scripture-literal test allows because they are UI copy rather than
+     * verse - but a literal in the wrong language is a defect a reader sees, so
+     * these stills are the check that the English build really says Light and
+     * Dark rather than the Arabic words.
+     */
+    @Test
+    fun settingsThemePickerInBothLanguages() {
+        for (language in listOf("en", "ar")) {
+            val (context, config) = localizedContext(language)
+            rule.setContent {
+                CompositionLocalProvider(
+                    LocalContext provides context,
+                    LocalConfiguration provides config,
+                ) {
+                    NurShell(mode = ThemeMode.Dark) {
+                        com.nuraldhikr.app.ui.SettingsScreen(
+                            themeMode = ThemeMode.System,
+                            onThemeModeChange = {},
+                            onBack = {},
+                        )
+                    }
+                }
+            }
+            rule.waitForIdle()
+            save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
+    }
+
+    /**
      * The grid on the pages that prove it is a grid rather than a paragraph.
      *
      * Page 451 carries the one verse where our text splits a word the print
