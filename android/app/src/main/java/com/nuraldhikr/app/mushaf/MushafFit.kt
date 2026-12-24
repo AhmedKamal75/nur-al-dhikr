@@ -18,6 +18,15 @@ package com.nuraldhikr.app.mushaf
  * frame. The held scale survives where it means something: in MANUAL mode the
  * scale is the reader's own value and it is not recomputed per page at all.
  */
+/** What the fit chose, and what the page actually measured once drawn. */
+data class FitResult(
+    val scale: Float,
+    val boxHeightPx: Int,
+    val contentHeightPx: Int,
+) {
+    val fits: Boolean get() = contentHeightPx <= boxHeightPx
+}
+
 object MushafFit {
     const val FIT_MIN = 0.6f
     const val FIT_MAX = 2.2f

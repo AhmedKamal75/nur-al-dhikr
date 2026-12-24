@@ -138,6 +138,13 @@ fun MushafPageView(
     baseTextSizeSp: Float = 22f,
     autoFit: Boolean = true,
     readerFontScale: Float = 1f,
+    /**
+     * Reported after layout: the scale the fit chose, the box it had to fit, and
+     * what the drawn page actually measured. A bisection that trusts its own
+     * estimate is a control that does not check itself, so the caller - a test -
+     * asserts [FitResult.fits] rather than taking the estimate's word for it.
+     */
+    onFitResult: (FitResult) -> Unit = {},
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
@@ -187,10 +194,19 @@ fun MushafPageView(
         1f
     }
 
+    var contentHeight by remember { mutableStateOf(0) }
+
+    androidx.compose.runtime.LaunchedEffect(scale, contentHeight, box) {
+        if (contentHeight > 0 && box.height > 0) {
+            onFitResult(FitResult(scale, box.height, contentHeight))
+        }
+    }
+
+    androidx.compose.foundation.layout.Box(modifier = modifier.fillMaxSize().onSizeChanged { box = it }) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .onSizeChanged { box = it }
+        modifier = Modifier
+            .fillMaxWidth()
+            .onSizeChanged { contentHeight = it.height }
             .padding(horizontal = 18.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -222,6 +238,7 @@ fun MushafPageView(
                 )
             }
         }
+    }
     }
 }
 

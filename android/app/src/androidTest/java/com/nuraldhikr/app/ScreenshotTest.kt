@@ -265,17 +265,31 @@ class ScreenshotTest {
     @Test
     fun mushafPage534Fitted() {
         val (context, config) = localizedContext("ar")
+        // The fit is only done when the page as DRAWN is inside the box. A
+        // bisection that trusts its own estimate is a control that does not
+        // check itself, and that failure already cost a run: the estimate was
+        // short by the rosette floor and the tail of the page fell off the
+        // screen while the numbers said it fitted.
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         rule.setContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
             ) {
                 NurShell(mode = ThemeMode.Dark) {
-                    MushafPageView(pageNumber = 534, autoFit = true)
+                    MushafPageView(
+                        pageNumber = 534,
+                        autoFit = true,
+                        onFitResult = { fit = it },
+                    )
                 }
             }
         }
         rule.waitForIdle()
+        val measured = fit ?: error("the page never reported a fit")
+        check(measured.fits) {
+            "rendered page is ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box at scale ${measured.scale}"
+        }
         save("mushaf-534-fitted.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
