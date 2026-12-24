@@ -10,9 +10,11 @@ evidence/
 # than it is rendered, so the padding costs more than the format check is worth on this one file.
 docs/BACKLOG.md
 
-# The native app is its own project, with its own toolchain and its own format gate. Its
-# assets are either generated (prayer-countries.json), copied byte-for-byte from the web app
-# (reading/index.html), or generated fixtures (prayer-conformance.json). Running the web
-# formatter over them would rewrite files whose bytes are the point, and would make this
-# gate report on a project it does not gate.
-android/
+# The native app is its own project, with its own toolchain and its own gate (the android
+# workflow: gradle build, the conformance unit tests, the emulator smoke test and the stills).
+# Named file by file rather than by directory, so a fifth exception has to be added on
+# purpose with its own reason instead of slipping into an unchecked tree.
+android/app/src/main/assets/prayer-countries.json
+android/app/src/main/assets/adhkar.json
+android/app/src/main/assets/reading/index.html
+android/fixtures/prayer-conformance.json
