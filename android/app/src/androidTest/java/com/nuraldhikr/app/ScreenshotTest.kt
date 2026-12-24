@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.nuraldhikr.app.mushaf.MushafPageView
 import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.ui.HomeScreen
@@ -236,6 +237,29 @@ class ScreenshotTest {
             rule.onNodeWithTag("country-confidence").assertExists()
             save("bottom-dark-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
+    }
+
+    /**
+     * The mushaf page, unscaled, which is the first thing worth looking at: a
+     * page that is correct and unscaled before a page that is scaled and wrong.
+     * Page 534 is the one Ahmed pointed at - the end of Ar-Rahman running into
+     * Al-Waqi'ah, with the surah frame between them.
+     */
+    @Test
+    fun mushafPage534() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(pageNumber = 534)
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-534-dark.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     // The countdown frames are gone on purpose. Liveness was never the question

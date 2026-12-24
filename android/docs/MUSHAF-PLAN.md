@@ -71,6 +71,13 @@ open, and both answers are facts about the web app rather than choices:
   begins Ar-Rahman. That is the behaviour to copy; improving it to verse
   granularity would be a change, not a copy, and would need its own decision.
 
+  **What that costs the reader, stated plainly:** someone reading Ar-Rahman,
+  stops at verse 68, switches to the fixed page, and is put back at verse 1 of
+  the same surah. They then have to find their place by eye in a page of Arabic
+  they were in the middle of. The web app does this today, so the native app
+  does it too - it is a copy, and this note is here so nobody later mistakes it
+  for a bug to fix quietly, or for something the port introduced.
+
 ## What the fixed page has to reproduce
 
 1. The pagination, from the same 604 files - one page, one screen, the same
