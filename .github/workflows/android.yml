@@ -168,6 +168,11 @@ jobs:
             adb shell svc power stayon true || true
             rc=0
             ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
+            # Launch the app itself and capture THAT: after the instrumented test
+            # finishes the activity is gone and the launcher is on screen, which is
+            # what the first screenshot artifact turned out to be.
+            adb shell am start -n com.nuraldhikr.app.debug/com.nuraldhikr.app.MainActivity || true
+            sleep 5
             adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
             adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true
             adb shell screencap -p /sdcard/home.png || true
