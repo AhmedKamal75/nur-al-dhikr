@@ -7,6 +7,10 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -91,10 +95,45 @@ class ScreenshotTest {
 
     @Test
     fun fourStillsOfTheHomeScreen() {
-        capture(ThemeMode.Dark, "ar", "home-dark-ar.png")
-        capture(ThemeMode.Dark, "en", "home-dark-en.png")
-        capture(ThemeMode.Light, "ar", "home-light-ar.png")
-        capture(ThemeMode.Light, "en", "home-light-en.png")
+        captureAllVariants()
+    }
+
+    /** One composition, four captures: setContent may only be called once per test. */
+    private fun captureAllVariants() {
+        var mode by mutableStateOf(ThemeMode.Dark)
+        var language by mutableStateOf("ar")
+        rule.setContent {
+            val (context, config) = remember(language) { localizedContext(language) }
+            val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurTheme(mode = mode) {
+                    HomeScreen(
+                        latitude = 31.2001,
+                        longitude = 29.9187,
+                        zone = java.time.ZoneId.of("Africa/Cairo"),
+                        locationLabel = if (language == "ar") "الإسكندرية" else "Alexandria",
+                        locationIsDevice = false,
+                        methodId = CountryMethods.suggestedMethodId(country) ?: "MWL",
+                        asr = PrayerEngine.AsrSchool.Standard,
+                        country = country,
+                    )
+                }
+            }
+        }
+        for ((m, l) in listOf(
+            ThemeMode.Dark to "ar",
+            ThemeMode.Dark to "en",
+            ThemeMode.Light to "ar",
+            ThemeMode.Light to "en",
+        )) {
+            mode = m
+            language = l
+            rule.waitForIdle()
+            save("home-${m.id}-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
     }
 
     /**

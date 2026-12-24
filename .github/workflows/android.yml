@@ -166,6 +166,7 @@ jobs:
             adb shell wm dismiss-keyguard || true
             adb shell input keyevent KEYCODE_WAKEUP || true
             adb shell svc power stayon true || true
+            adb shell settings put system screen_off_timeout 2147483647 || true
             rc=0
             ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
             # Launch the app itself and capture THAT: after the instrumented test
@@ -186,7 +187,9 @@ jobs:
             # The pictures come from inside the instrumentation (ScreenshotTest):
             # four stills, light and dark, Arabic and English, plus three frames of
             # the countdown ticking. No race with the activity teardown.
-            adb pull /sdcard/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" || true
+            adb pull /sdcard/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" \
+              || adb pull /storage/emulated/0/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" \
+              || true
             ls -la "$RUNNER_TEMP/screenshots" || true
             adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
             ls -la "$RUNNER_TEMP" || true
