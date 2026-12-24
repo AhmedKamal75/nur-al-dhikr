@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.332 - The audio list shows surah names
+
+Date: 2026-12-24
+
+- The audio list named the surahs by number instead of by name. It was a column of numbers with nothing to choose between, and it shows the names now.
+
+Arabic title: صفحة القراء والصوتيات تعرض أسماء السور
+
+Arabic: كانت صفحة القراء والصوتيات تسمّي السور بأرقام بدلًا من أسمائها. كانت عمودًا من الأرقام لا شيء تختار به بينها، وصارت تعرض الأسماء الآن.
+
 ## v5.17.331 - Search and copy now give you what the screen shows
 
 Date: 2026-12-24

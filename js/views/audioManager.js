@@ -46,7 +46,17 @@ function surahName(state, n, lang) {
   // «البقرة», English reads "Al-Baqarah". The transliteration beside the
   // Arabic was the only place a reader met the same name twice, and the only
   // place a screen reader in Arabic read a Latin name aloud.
-  return surahNameFrom(state.quran.meta?.surahs, n, lang) || `#${n}`;
+  // (C108) The fallback is a count, not a reference. `#N` is this app's
+  // reference form (the numeral rule's #4757 - an identifier a reader carries
+  // to another book or site), so a download row labelled `#1` read as a
+  // dangling reference where it means "the first surah", and a screen reader
+  // in Arabic announced "hash one". A count localizes through the digits
+  // helper below, and the label is built from the same `quran.surah` string the
+  // reader meets in every other surah reference, so no new copy arrives here.
+  return (
+    surahNameFrom(state.quran.meta?.surahs, n, lang) ||
+    `${t('quran.surah', lang)} ${digits(n, lang)}`
+  );
 }
 
 /**
