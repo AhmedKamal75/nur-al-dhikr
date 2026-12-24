@@ -312,26 +312,29 @@ class ScreenshotTest {
      * Dark rather than the Arabic words.
      */
     @Test
-    fun settingsThemePickerInBothLanguages() {
-        for (language in listOf("en", "ar")) {
-            val (context, config) = localizedContext(language)
-            rule.setContent {
-                CompositionLocalProvider(
-                    LocalContext provides context,
-                    LocalConfiguration provides config,
-                ) {
-                    NurShell(mode = ThemeMode.Dark) {
-                        com.nuraldhikr.app.ui.SettingsScreen(
-                            themeMode = ThemeMode.System,
-                            onThemeModeChange = {},
-                            onBack = {},
-                        )
-                    }
+    fun settingsThemePickerEnglish() = captureSettings("en")
+
+    @Test
+    fun settingsThemePickerArabic() = captureSettings("ar")
+
+    private fun captureSettings(language: String) {
+        val (context, config) = localizedContext(language)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.ui.SettingsScreen(
+                        themeMode = ThemeMode.System,
+                        onThemeModeChange = {},
+                        onBack = {},
+                    )
                 }
             }
-            rule.waitForIdle()
-            save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
+        rule.waitForIdle()
+        save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     /**
@@ -343,38 +346,56 @@ class ScreenshotTest {
      * fifteen everywhere would draw both of them wrong, and a paragraph would
      * draw all three without the print's line breaks at all.
      */
+    /**
+     * The grid on the pages that prove it is a grid rather than a paragraph.
+     *
+     * Page 451 carries the one verse where our text splits a word the print
+     * counts as one (37:130, Il-yasin); pages 1 and 2 are the two pages the print
+     * sets with eight lines instead of fifteen. A grid that quietly assumed
+     * fifteen everywhere would draw both of them wrong, and a paragraph would
+     * draw all three without the print's line breaks at all.
+     *
+     * One page per test: a compose test rule allows one setContent per test, and
+     * the first attempt at looping over the three failed on exactly that.
+     */
     @Test
-    fun mushafGridOnItsHardPages() {
-        for (page in listOf(451, 1, 2)) {
-            var fit: com.nuraldhikr.app.mushaf.FitResult? = null
-            val (context, config) = localizedContext("ar")
-            rule.setContent {
-                CompositionLocalProvider(
-                    LocalContext provides context,
-                    LocalConfiguration provides config,
-                ) {
-                    NurShell(mode = ThemeMode.Dark) {
-                        MushafPageView(
-                            pageNumber = page,
-                            autoFit = true,
-                            onFitResult = { fit = it },
-                        )
-                    }
+    fun mushafGridPage451() = captureGridPage(451)
+
+    @Test
+    fun mushafGridPage1() = captureGridPage(1)
+
+    @Test
+    fun mushafGridPage2() = captureGridPage(2)
+
+    private fun captureGridPage(page: Int) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(
+                        pageNumber = page,
+                        autoFit = true,
+                        onFitResult = { fit = it },
+                    )
                 }
             }
-            rule.waitForIdle()
-            val measured = fit ?: error("page $page never reported a fit")
-            Log.i(
-                TAG,
-                "fit page $page: scale=${measured.scale} content=${measured.contentHeightPx}px " +
-                    "box=${measured.boxHeightPx}px overflow=${measured.lineOverflowPx}px",
-            )
-            check(measured.fits) {
-                "page $page: rendered ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box " +
-                    "at scale ${measured.scale}, ${measured.lineOverflowPx}px of line overflow"
-            }
-            save("mushaf-grid-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
+        rule.waitForIdle()
+        val measured = fit ?: error("page $page never reported a fit")
+        Log.i(
+            TAG,
+            "fit page $page: scale=${measured.scale} content=${measured.contentHeightPx}px " +
+                "box=${measured.boxHeightPx}px overflow=${measured.lineOverflowPx}px",
+        )
+        check(measured.fits) {
+            "page $page: rendered ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box " +
+                "at scale ${measured.scale}, ${measured.lineOverflowPx}px of line overflow"
+        }
+        save("mushaf-grid-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     // The countdown frames are gone on purpose. Liveness was never the question
