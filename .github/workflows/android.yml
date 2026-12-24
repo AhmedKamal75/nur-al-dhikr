@@ -40,6 +40,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # On the default branch a newer commit SUPERSEDES an older run: the
+          # evidence for main is the newest commit's run, so refusing to start
+          # reddens main for doing the ordinary thing. The guard exists for
+          # working branches, where two pushes really do compete and cancelling
+          # the first would throw away the evidence for a commit still worth
+          # reading.
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            echo "main: a newer commit supersedes an older run; no guard here."
+            exit 0
+          fi
           in_flight=$(gh api \
             "repos/${{ github.repository }}/actions/runs?branch=${{ github.ref_name }}&status=in_progress&per_page=100" \
             --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
