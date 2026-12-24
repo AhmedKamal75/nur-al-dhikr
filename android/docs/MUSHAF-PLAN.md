@@ -39,8 +39,9 @@ from a scan of the printed page would be a different app.
 ## Two surfaces, and the second one already exists
 
 Ahmed's answer - "make the text flow right and keep the fixed form as a default"
+
 - describes exactly what the web app already has, in two views. So the native
-build copies both rather than inventing a second one.
+  build copies both rather than inventing a second one.
 
 **The fixed page (default).** `js/views/mushafReader.js`: 604 pages from
 `data/mushaf/N.json`, fitted by the engine described above, with the paper

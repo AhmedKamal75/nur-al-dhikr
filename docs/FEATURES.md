@@ -2,13 +2,13 @@
 
 **The specification the native Android app implements.**
 
-| Field | Value |
-| --- | --- |
-| Source of truth | this repository, commit `87aa4c7` ("release 5.17.333") |
-| App version at capture | `5.17.333` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`) |
-| Captured | 2026-12-24 |
-| Scope | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships |
-| What this is not | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt. |
+| Field                  | Value                                                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Source of truth        | this repository, commit `87aa4c7` ("release 5.17.333")                                                                 |
+| App version at capture | `5.17.333` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                |
+| Captured               | 2026-12-24                                                                                                             |
+| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                               |
+| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt. |
 
 This file exists because the native app started inventing its own design instead of copying the web
 version. It replaces judgement with a list: every entry below is anchored to a file path, an
@@ -39,17 +39,17 @@ section 15 indexes the reference stills.
 
 **Every entry has the same nine fields:**
 
-| Field | Meaning |
-| --- | --- |
-| **ID** | Stable identifier. Use it in tickets, commit messages, and test names. Never renumber. |
-| **Name** | What a person calls it. |
-| **Where it lives** | Route, view module, and the handlers/services that own the behaviour. |
-| **What it does** | One paragraph, plain. |
+| Field                     | Meaning                                                                                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID**                    | Stable identifier. Use it in tickets, commit messages, and test names. Never renumber.                                                                   |
+| **Name**                  | What a person calls it.                                                                                                                                  |
+| **Where it lives**        | Route, view module, and the handlers/services that own the behaviour.                                                                                    |
+| **What it does**          | One paragraph, plain.                                                                                                                                    |
 | **Behaviours and states** | The exact list: what triggers it, what it changes, what it persists, what it does on failure, what it does with no data. This is the load-bearing field. |
-| **Data source** | The file(s) it reads, with counts where the count matters. |
-| **Strings** | The i18n key namespace(s). The dictionary is the copy; do not retype English or Arabic. |
-| **Native notes** | What changes on Android, and what must not. |
-| **Done when** | One line, checkable. |
+| **Data source**           | The file(s) it reads, with counts where the count matters.                                                                                               |
+| **Strings**               | The i18n key namespace(s). The dictionary is the copy; do not retype English or Arabic.                                                                  |
+| **Native notes**          | What changes on Android, and what must not.                                                                                                              |
+| **Done when**             | One line, checkable.                                                                                                                                     |
 
 **"Not established"** means the code did not settle the question and this document will not guess.
 Where it appears, the entry names the files that were read, so the next person can look in one place.
@@ -213,7 +213,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 
 - **ID** PL-02 · **Where** `js/core/config/views.js` (`VIEWS`), `js/core/router.js`, `js/app/renderer.js`
 - **What it does** A hash router over 35 routes. A state is a `(route, layer)` pair; two chrome-removing
-  *modes* modify presentation without being routes.
+  _modes_ modify presentation without being routes.
 - **Behaviours and states** 35 `VIEWS` keys: `home`, `library`, `category`, `mood`, `focus`,
   `search`, `favorites`, `collections`, `collection`, `statistics`, `tasbih`, `prayer`, `qibla`,
   `checklist`, `quiz`, `calendar`, `ramadan`, `zakat`, `audio`, `quran`, `roots`, `hadith`, `mushaf`,
@@ -459,22 +459,23 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   `state.library` and indexed for search.
 - **Behaviours and states** Per library, counted as `categories[].items[]`:
 
-  | Library id | Categories | Items | What it is |
-  | --- | --- | --- | --- |
-  | `adhkar` | 7 | 168 | Morning, evening, post-prayer, sleep, wake-up, tasbih formulas, daily supplications |
-  | `duas` | 41 | 527 | 41-category dua collection (Hisn al-Muslim flow) |
-  | `quranic` | 1 | 103 | Duas that are Qur'anic verses |
-  | `prophet-duas` | 12 | 59 | Prophetic supplications by occasion |
-  | `asma` | 1 | 99 | The 99 Names (also the quiz corpus) |
-  | `reflections` | 9 | 68 | Short reflections |
-  | `pdf-duas` | 6 | 75 | Duas from printed collections |
-  | `daily-sunnah` | 2 | 69 | Daily Sunnah practices |
-  | `special-days` | 2 | 24 | Occasion-specific content |
-  | **Total** | **81** | **1,192** | |
+  | Library id     | Categories | Items     | What it is                                                                          |
+  | -------------- | ---------- | --------- | ----------------------------------------------------------------------------------- |
+  | `adhkar`       | 7          | 168       | Morning, evening, post-prayer, sleep, wake-up, tasbih formulas, daily supplications |
+  | `duas`         | 41         | 527       | 41-category dua collection (Hisn al-Muslim flow)                                    |
+  | `quranic`      | 1          | 103       | Duas that are Qur'anic verses                                                       |
+  | `prophet-duas` | 12         | 59        | Prophetic supplications by occasion                                                 |
+  | `asma`         | 1          | 99        | The 99 Names (also the quiz corpus)                                                 |
+  | `reflections`  | 9          | 68        | Short reflections                                                                   |
+  | `pdf-duas`     | 6          | 75        | Duas from printed collections                                                       |
+  | `daily-sunnah` | 2          | 69        | Daily Sunnah practices                                                              |
+  | `special-days` | 2          | 24        | Occasion-specific content                                                           |
+  | **Total**      | **81**     | **1,192** |                                                                                     |
 
   Every item carries 14 fields: `id`, `category_id`, `title`, `arabic`, `transliteration`,
   `translation`, `reference`, `grade`, `repetitions`, `virtues`, `tags`, `related`, `order`,
   `notes` (1,186 of 1,192); `custom_grade` on 944; `audio` and `image` on 498; `review` on 21.
+
 - **Data source** `data/catalog.json` (`catalog_version` `3.0.0`, nine `libraries[]` rows, each with
   `file`, `order`, `builtin`, `enabled`).
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
@@ -610,21 +611,22 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   cross-book search, pagination, bookmarks, notes, memorize mode, daily hadith.
 - **Behaviours and states** Eight books, 34,239 narrations total:
 
-  | Book | Narrations |
-  | --- | --- |
-  | `bukhari` | 7,580 |
-  | `muslim` | 7,360 |
-  | `nasai` | 5,679 |
-  | `abudawud` | 5,272 |
-  | `ibnmajah` | 4,340 |
-  | `tirmidhi` | 3,926 |
-  | `nawawi` | 42 |
-  | `qudsi` | 40 |
-  | **Total** | **34,239** |
+  | Book       | Narrations |
+  | ---------- | ---------- |
+  | `bukhari`  | 7,580      |
+  | `muslim`   | 7,360      |
+  | `nasai`    | 5,679      |
+  | `abudawud` | 5,272      |
+  | `ibnmajah` | 4,340      |
+  | `tirmidhi` | 3,926      |
+  | `nawawi`   | 42         |
+  | `qudsi`    | 40         |
+  | **Total**  | **34,239** |
 
   Books load on demand (50 MB total). Text is data and is escaped before rendering. Chapter names in
   Arabic and per-hadith grades/narrators ship **only where a graded source exists**: until it does,
   the Two Sahihs badge is the only grade in the UI (D-09, L-03).
+
 - **Data source** the eight files plus `index.json` (which carries `books[].count`, the cross-check
   for the total).
 - **Strings** `hadith.*` (89), `hadith.grade.*`.
@@ -645,7 +647,7 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   card shows, through one predicate so they cannot drift.
 - **Data source** the book documents; no separate narrator file ships.
 - **Strings** `hadith.narrator*`, `hadith.grade.*`, `hadith.copy*`.
-- **Native notes** This is a *derivation*, not data. If the native app cannot port the patterns
+- **Native notes** This is a _derivation_, not data. If the native app cannot port the patterns
   exactly, show no narrator line; a wrong narrator is a religious error, a missing one is not.
 - **Done when** no hadith renders a narrator the derivation would not produce, and no hadith renders a
   grade the data does not carry.
@@ -683,7 +685,7 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   each `{id, nameEn, nameAr, rewaya, server, source}`, all serving `001.mp3…114.mp3`. A reader can add
   **any** server following that pattern (`settings.customReciters`), and the URL must be `https`
   (http only for localhost/LAN). The verse engine has 16 allowlisted voices (`ar.alafasy` default).
-  Availability is *learned*, not probed: a 404 marks that surah unavailable for that voice instead of
+  Availability is _learned_, not probed: a 404 marks that surah unavailable for that voice instead of
   HEADing 114 files. Audition plays one fixed sample (Surah 112) once, streaming only.
 - **Data source** `data/reciters.json` (312 rows); the CDN patterns in `core/config/quran.js`.
 - **Strings** `audio.*` (144).
@@ -724,21 +726,22 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **What it does** The calculation conventions the times engine offers.
 - **Behaviours and states** Seven methods, each with `angles` and a `source` block:
 
-  | id | Fajr | Isha | Region | `source.verified` |
-  | --- | --- | --- | --- | --- |
-  | `MWL` (default) | 18° | 17° | Worldwide default | false |
-  | `ISNA` | 15° | 15° | North America | false |
-  | `Egyptian` | 19.5° | 17.5° | Egypt and the Levant | false |
-  | `Karachi` | 18° | 18° | South Asia | false |
-  | `UmmAlQura` | 18.5° | 90 min after Maghrib (120 in Ramadan) | Saudi Arabia | false |
-  | `Tehran` | 17.7° | 14° (Maghrib angle 4.5°) | Iran | false |
-  | `MoonsightingCommittee` | 18° | 18° | Wherever the method is used | **true** |
+  | id                      | Fajr  | Isha                                  | Region                      | `source.verified` |
+  | ----------------------- | ----- | ------------------------------------- | --------------------------- | ----------------- |
+  | `MWL` (default)         | 18°   | 17°                                   | Worldwide default           | false             |
+  | `ISNA`                  | 15°   | 15°                                   | North America               | false             |
+  | `Egyptian`              | 19.5° | 17.5°                                 | Egypt and the Levant        | false             |
+  | `Karachi`               | 18°   | 18°                                   | South Asia                  | false             |
+  | `UmmAlQura`             | 18.5° | 90 min after Maghrib (120 in Ramadan) | Saudi Arabia                | false             |
+  | `Tehran`                | 17.7° | 14° (Maghrib angle 4.5°)              | Iran                        | false             |
+  | `MoonsightingCommittee` | 18°   | 18°                                   | Wherever the method is used | **true**          |
 
   Six of seven are corroborated only by secondary sources; the UI renders the source line as
   "Source (unverified): {body}" so an unverified body can never read as an endorsement
   (`prayer.methodSource`). Asr is a separate choice (`Standard` default, the Shafi'i/majority rule) and
   high latitudes get a documented one-seventh-of-night fallback with `times.unreachable` flags that
   views must surface.
+
 - **Data source** `data/prayer-methods.json` (7 rows), pinned equal to the engine and the i18n keys by
   a contracts test.
 - **Strings** `prayer.method.*`, `prayer.methodNote.*`, `prayer.methodRegion.*`,
@@ -1464,7 +1467,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   the on-screen follow, with a clear/off control. The tone rule is part of the feature: badges
   celebrate what is, never count down what is not, and nothing shames a missed day.
 - **Data source** `state.statistics.dailyHistory` (`{recitations, sessions, itemIds, readingSec, pages,
-  pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRead`,
+pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRead`,
   `state.quizMissRecords`, `state.tajweedMissRecords`.
 - **Strings** `stats.*` (60), `review.*` (22), `certificate.*` (16).
 - **Native notes** The streak walk compares **calendar days**, not millisecond differences: the web
@@ -1922,8 +1925,7 @@ for one idea, which is how the web app's worst bugs started.
   study actions (recite-from-here, ranges, drills) because they cannot work on a file. Follow-along
   keeps the view synced: highlight + auto-scroll in the classic reader, page flips in the mushaf.
   Repeat modes (`off`/`all`/`one`) and ayah repeat ∈ {1, 3, 5, 10, −1} (infinite); compare plays the
-  same ayah with voice A then voice B; echo pauses a configurable 3/8/15 s (`echoPauseMs`, default
-  8000) for repetition practice. Sleep timer runs a wall-clock deadline shared by all adapters, fades
+  same ayah with voice A then voice B; echo pauses a configurable 3/8/15 s (`echoPauseMs`, default 8000) for repetition practice. Sleep timer runs a wall-clock deadline shared by all adapters, fades
   the last 90 seconds, then stops hard. Playback rate is per-engine (file rate and verse rate are
   separate). Track resolution order: offline copy in the audio IndexedDB first, then the server URL.
   Nothing plays without an explicit tap; nothing is proxied.
@@ -2188,21 +2190,21 @@ independent preferences, or the two will drift.
 
 ### SET-01 — The thirteen sections
 
-| # | Section id | Title key | What lives there |
-| --- | --- | --- | --- |
-| 1 | `settings-sec-language` | `settings.language` | UI language (EN/AR) |
-| 2 | `settings-sec-appearance` | `settings.appearance` | Theme mode, palette, shape, clock format, Arabic typeface, type scales |
-| 3 | `settings-sec-content` | `settings.content` | Translation editions, daily verse theme, content restore, manage entry |
-| 4 | `settings-sec-cardfields` | `settings.cardFields` | Which fields a dhikr card shows by default |
-| 5 | `settings-sec-reciter` | `settings.reciter` | Reciter A, reciter B, compare mode, playback mode |
-| 6 | `settings-sec-translation` | `settings.translation` | Primary Qur'an translation |
-| 7 | `settings-sec-compare` | `settings.compare` | Second and third compare editions |
-| 8 | `settings-sec-feedback` | `settings.feedback` | Vibration, tick sound, tap ripple, page-turn sound, khatma chime |
-| 9 | `settings-sec-voice` | `settings.spokenVoice` | Listen voice and speed |
-| 10 | `settings-sec-notifications` | `settings.notifications` | Reminders, presets, adhkar/verse/Jumu'ah/Fitr toggles, permission |
-| 11 | `settings-sec-accessibility` | `settings.accessibility` | Reduced motion, high contrast, dyslexia, roomy spacing, elder mode, scales |
-| 12 | `settings-sec-profiles` | `settings.profiles` | Family profiles, hifz profile |
-| 13 | `settings-sec-data` | `settings.data` | Health check, backup/restore, schedules manager, offline, reset |
+| #   | Section id                   | Title key                | What lives there                                                           |
+| --- | ---------------------------- | ------------------------ | -------------------------------------------------------------------------- |
+| 1   | `settings-sec-language`      | `settings.language`      | UI language (EN/AR)                                                        |
+| 2   | `settings-sec-appearance`    | `settings.appearance`    | Theme mode, palette, shape, clock format, Arabic typeface, type scales     |
+| 3   | `settings-sec-content`       | `settings.content`       | Translation editions, daily verse theme, content restore, manage entry     |
+| 4   | `settings-sec-cardfields`    | `settings.cardFields`    | Which fields a dhikr card shows by default                                 |
+| 5   | `settings-sec-reciter`       | `settings.reciter`       | Reciter A, reciter B, compare mode, playback mode                          |
+| 6   | `settings-sec-translation`   | `settings.translation`   | Primary Qur'an translation                                                 |
+| 7   | `settings-sec-compare`       | `settings.compare`       | Second and third compare editions                                          |
+| 8   | `settings-sec-feedback`      | `settings.feedback`      | Vibration, tick sound, tap ripple, page-turn sound, khatma chime           |
+| 9   | `settings-sec-voice`         | `settings.spokenVoice`   | Listen voice and speed                                                     |
+| 10  | `settings-sec-notifications` | `settings.notifications` | Reminders, presets, adhkar/verse/Jumu'ah/Fitr toggles, permission          |
+| 11  | `settings-sec-accessibility` | `settings.accessibility` | Reduced motion, high contrast, dyslexia, roomy spacing, elder mode, scales |
+| 12  | `settings-sec-profiles`      | `settings.profiles`      | Family profiles, hifz profile                                              |
+| 13  | `settings-sec-data`          | `settings.data`          | Health check, backup/restore, schedules manager, offline, reset            |
 
 The open section is persisted (`settings.settingsSection`) and `#/settings/<slug>` overrides it for the
 visit. Slugs are `language`, `appearance`, `content`, `cardfields`, `reciter`, `translation`,
@@ -2216,66 +2218,66 @@ fails the clamp is replaced by the default, never kept as typed.
 
 **Root**
 
-| Key | Default | Options / clamp |
-| --- | --- | --- |
-| `language` | `en` | `en` \| `ar` (anything else → `en`) |
-| `themeMode` | `light` | `light` \| `dark` \| `auto` |
-| `clockFormat` | `device` | `device` \| `12h` \| `24h`; display only, alerts compare raw `HH:MM` |
-| `palette` | `emerald` | the 11 palette ids |
-| `shape` | `rounded` | the 8 shape ids |
-| `fontScale` | `1` | number 0.85–2 (WCAG 200%) |
-| `arabicFontScale` | `1` | number 0.85–1.6 |
-| `arabicFont` | `amiri` | `amiri` \| `amiriQuran` \| `scheherazade` \| `system` |
-| `searchScope` | `all` | `all` \| `saved` |
-| `reduceMotion` | `false` | bool |
-| `highContrast` | `false` | bool |
-| `dyslexiaFriendly` | `false` | bool |
-| `roomySpacing` | `false` | bool |
-| `elderMode` | `false` | bool; enabling also raises both font scales once |
-| `gapTelemetry` | `false` | bool; opt-in, local only |
-| `kidsMode` | `false` | bool; see S42 |
-| `homeOrder` | `null` | array of the 13 home panel ids, deduped, unknown dropped; `null` = book order |
-| `hiddenHome` | `{}` | map of the 13 home panel ids → true |
-| `dismissedInvites` | `{}` | `{inviteId: 'YYYY-MM-DD'}`, pruned to today |
-| `persistAsked` | `false` | bool; stamped before asking so it never asks twice |
-| `quickOrder` | `null` | array of the 8 quick tile ids; `null` = usage order |
-| `hiddenQuick` | `{}` | map of the 8 quick tile ids → true |
-| `offline` | `{}` | `{groupId \| 'hadith:<bookId>': {done, total, at}}` |
-| `compressedDownloads` | `false` | bool; default flipped off in v5.17.297 (see S47) |
-| `offlineEssentialsAuto` | `true` | bool; Qur'an + mushaf download once by default |
-| `installDeferral.at` | `null` | ISO stamp or null |
-| `installDeferral.count` | `0` | integer |
-| `soundEnabled` | `true` | bool |
-| `hapticsEnabled` | `true` | bool |
-| `voiceURI` | `""` | string ≤200 chars, validated against live voices at use time |
-| `voiceRate` | `0.85` | one of 0.75, 0.85, 1, 1.15 |
-| `pageTurnSound` | `false` | bool (soft paper sweep) |
-| `khatmaChimeSound` | `false` | bool |
-| `showTransliteration` | `true` | bool; English UI only (Arabic UI never shows transliteration) |
-| `showTranslation` | `true` | bool; English UI only |
-| `showHadithArabic` | `true` | bool |
-| `tajweedPrefs` | `{}` | per-rule on/off and per-family colour, ids allowlisted |
-| `tajweedConvention` | `dar-al-maarifah` | `dar-al-maarifah` \| `lpmq` |
-| `tajweedPathMode` | `guided` | `guided` \| `open`; switching must not touch progress |
-| `quranTranslation` | `en-sahih` | the 5 edition ids |
-| `quranTranslationB` | `null` | edition id (not inline) or null |
-| `quranTranslationC` | `null` | edition id (not inline) or null |
-| `tafsirCompareB` | `null` | edition id, ≤40 chars, validated against the catalog at render |
-| `tafsirCompareC` | `null` | edition id, ≤40 chars |
-| `tasbihMilestone` | `0` | one of 0, 10, 25, 33, 50, 100 (0 = off) |
-| `dailyAyahTheme` | `any` | the six theme ids from `domain/dailyAyah.js` |
-| `profileName` | `""` | string ≤60 chars (printed on the certificate) |
-| `autoAdvanceFocus` | `true` | bool |
-| `autoAdvanceFocusExplicit` | `false` | hidden marker: a persisted `false` without it is treated as the pre-v5.17.82 default |
-| `dailyGoal` | `100` | integer 1–10000 (streak threshold) |
-| `settingsSection` | `null` | one of the 13 slugs, else null |
-| `reciter` | `ar.alafasy` | one of the 16 verse-voice ids |
-| `reciteMode` | `surah` | `surah` \| `ayah` (anything else → `surah`) |
-| `reciterB` | `null` | voice id or null |
-| `reciterCompare` | `false` | bool (strict `=== true`) |
-| `navCollapsed` | `false` | bool (desktop rail icon-only) |
-| `tapRipple` | `true` | bool |
-| `customReciters` | `[]` | `[{id, nameEn, nameAr, rewaya, server}]`; server must be https, http only for localhost/LAN; a row with no name is dropped |
+| Key                        | Default           | Options / clamp                                                                                                            |
+| -------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `language`                 | `en`              | `en` \| `ar` (anything else → `en`)                                                                                        |
+| `themeMode`                | `light`           | `light` \| `dark` \| `auto`                                                                                                |
+| `clockFormat`              | `device`          | `device` \| `12h` \| `24h`; display only, alerts compare raw `HH:MM`                                                       |
+| `palette`                  | `emerald`         | the 11 palette ids                                                                                                         |
+| `shape`                    | `rounded`         | the 8 shape ids                                                                                                            |
+| `fontScale`                | `1`               | number 0.85–2 (WCAG 200%)                                                                                                  |
+| `arabicFontScale`          | `1`               | number 0.85–1.6                                                                                                            |
+| `arabicFont`               | `amiri`           | `amiri` \| `amiriQuran` \| `scheherazade` \| `system`                                                                      |
+| `searchScope`              | `all`             | `all` \| `saved`                                                                                                           |
+| `reduceMotion`             | `false`           | bool                                                                                                                       |
+| `highContrast`             | `false`           | bool                                                                                                                       |
+| `dyslexiaFriendly`         | `false`           | bool                                                                                                                       |
+| `roomySpacing`             | `false`           | bool                                                                                                                       |
+| `elderMode`                | `false`           | bool; enabling also raises both font scales once                                                                           |
+| `gapTelemetry`             | `false`           | bool; opt-in, local only                                                                                                   |
+| `kidsMode`                 | `false`           | bool; see S42                                                                                                              |
+| `homeOrder`                | `null`            | array of the 13 home panel ids, deduped, unknown dropped; `null` = book order                                              |
+| `hiddenHome`               | `{}`              | map of the 13 home panel ids → true                                                                                        |
+| `dismissedInvites`         | `{}`              | `{inviteId: 'YYYY-MM-DD'}`, pruned to today                                                                                |
+| `persistAsked`             | `false`           | bool; stamped before asking so it never asks twice                                                                         |
+| `quickOrder`               | `null`            | array of the 8 quick tile ids; `null` = usage order                                                                        |
+| `hiddenQuick`              | `{}`              | map of the 8 quick tile ids → true                                                                                         |
+| `offline`                  | `{}`              | `{groupId \| 'hadith:<bookId>': {done, total, at}}`                                                                        |
+| `compressedDownloads`      | `false`           | bool; default flipped off in v5.17.297 (see S47)                                                                           |
+| `offlineEssentialsAuto`    | `true`            | bool; Qur'an + mushaf download once by default                                                                             |
+| `installDeferral.at`       | `null`            | ISO stamp or null                                                                                                          |
+| `installDeferral.count`    | `0`               | integer                                                                                                                    |
+| `soundEnabled`             | `true`            | bool                                                                                                                       |
+| `hapticsEnabled`           | `true`            | bool                                                                                                                       |
+| `voiceURI`                 | `""`              | string ≤200 chars, validated against live voices at use time                                                               |
+| `voiceRate`                | `0.85`            | one of 0.75, 0.85, 1, 1.15                                                                                                 |
+| `pageTurnSound`            | `false`           | bool (soft paper sweep)                                                                                                    |
+| `khatmaChimeSound`         | `false`           | bool                                                                                                                       |
+| `showTransliteration`      | `true`            | bool; English UI only (Arabic UI never shows transliteration)                                                              |
+| `showTranslation`          | `true`            | bool; English UI only                                                                                                      |
+| `showHadithArabic`         | `true`            | bool                                                                                                                       |
+| `tajweedPrefs`             | `{}`              | per-rule on/off and per-family colour, ids allowlisted                                                                     |
+| `tajweedConvention`        | `dar-al-maarifah` | `dar-al-maarifah` \| `lpmq`                                                                                                |
+| `tajweedPathMode`          | `guided`          | `guided` \| `open`; switching must not touch progress                                                                      |
+| `quranTranslation`         | `en-sahih`        | the 5 edition ids                                                                                                          |
+| `quranTranslationB`        | `null`            | edition id (not inline) or null                                                                                            |
+| `quranTranslationC`        | `null`            | edition id (not inline) or null                                                                                            |
+| `tafsirCompareB`           | `null`            | edition id, ≤40 chars, validated against the catalog at render                                                             |
+| `tafsirCompareC`           | `null`            | edition id, ≤40 chars                                                                                                      |
+| `tasbihMilestone`          | `0`               | one of 0, 10, 25, 33, 50, 100 (0 = off)                                                                                    |
+| `dailyAyahTheme`           | `any`             | the six theme ids from `domain/dailyAyah.js`                                                                               |
+| `profileName`              | `""`              | string ≤60 chars (printed on the certificate)                                                                              |
+| `autoAdvanceFocus`         | `true`            | bool                                                                                                                       |
+| `autoAdvanceFocusExplicit` | `false`           | hidden marker: a persisted `false` without it is treated as the pre-v5.17.82 default                                       |
+| `dailyGoal`                | `100`             | integer 1–10000 (streak threshold)                                                                                         |
+| `settingsSection`          | `null`            | one of the 13 slugs, else null                                                                                             |
+| `reciter`                  | `ar.alafasy`      | one of the 16 verse-voice ids                                                                                              |
+| `reciteMode`               | `surah`           | `surah` \| `ayah` (anything else → `surah`)                                                                                |
+| `reciterB`                 | `null`            | voice id or null                                                                                                           |
+| `reciterCompare`           | `false`           | bool (strict `=== true`)                                                                                                   |
+| `navCollapsed`             | `false`           | bool (desktop rail icon-only)                                                                                              |
+| `tapRipple`                | `true`            | bool                                                                                                                       |
+| `customReciters`           | `[]`              | `[{id, nameEn, nameAr, rewaya, server}]`; server must be https, http only for localhost/LAN; a row with no name is dropped |
 
 **Card fields** (`cardFields.*`, all default `true`): `transliteration`, `translation`, `virtues`,
 `reference`, `grade`, `notes`. Per-library banner toggles in `contentPrefs.libraryFieldToggles`
@@ -2290,75 +2292,75 @@ hiddenHadiths}`. Every map is keyed by a sanitized id; every value is shape-chec
 
 **Audio** (`audio.*`)
 
-| Key | Default | Clamp |
-| --- | --- | --- |
-| `moshafId` | `null` | string ≤80 or null (validated live against the catalog) |
-| `rate` | `1` | 0.5–2 |
-| `repeat` | `off` | `off` \| `all` \| `one` |
-| `ayahFollow` | `true` | bool |
-| `ayahRepeat` | `1` | one of 1, 3, 5, 10, −1 (infinite) |
-| `verseRate` | `1` | 0.5–2 |
-| `echoPauseMs` | `8000` | one of 3000, 8000, 15000 |
-| `fileVolume` | `1` | 0–1 |
-| `verseVolume` | `1` | 0–1 (the sleep fade multiplies on top) |
-| `audioCacheMB` | `200` | integer 50–500 |
+| Key            | Default | Clamp                                                   |
+| -------------- | ------- | ------------------------------------------------------- |
+| `moshafId`     | `null`  | string ≤80 or null (validated live against the catalog) |
+| `rate`         | `1`     | 0.5–2                                                   |
+| `repeat`       | `off`   | `off` \| `all` \| `one`                                 |
+| `ayahFollow`   | `true`  | bool                                                    |
+| `ayahRepeat`   | `1`     | one of 1, 3, 5, 10, −1 (infinite)                       |
+| `verseRate`    | `1`     | 0.5–2                                                   |
+| `echoPauseMs`  | `8000`  | one of 3000, 8000, 15000                                |
+| `fileVolume`   | `1`     | 0–1                                                     |
+| `verseVolume`  | `1`     | 0–1 (the sleep fade multiplies on top)                  |
+| `audioCacheMB` | `200`   | integer 50–500                                          |
 
 **Prayer** (`prayer.*`)
 
-| Key | Default | Clamp |
-| --- | --- | --- |
-| `method` | `MWL` | short string ≤24, validated against the 7 methods at use |
-| `asr` | `Standard` | short string ≤24 |
-| `latitude` / `longitude` | `null` | coordinate, lat clamped ±90 |
-| `timezone` | `null` | IANA name ≤64 |
-| `locationName` | `""` | ≤80 |
-| `locationAccuracy` | `null` | integer 0–100000 metres |
-| `cityId` | `null` | ≤64, inert if unknown |
-| `alerts.{fajr,sunrise,dhuhr,asr,maghrib,isha}` | all `false` | bool each |
-| `alertSound` | `chime` | ≤24 |
-| `adhanMode` | `adhan` | `adhan` \| `tone` \| `off` |
-| `adhanVolume` | `80` | integer 0–100 |
-| `quietEnabled` | `false` | bool |
-| `quietStart` / `quietEnd` | `22:00` / `06:00` | must match `HH:MM`, else reset |
-| `quietVolume` | `30` | integer 0–100 |
-| `quietCancels` | `false` | bool; cancel rather than soften |
-| `ambientMode` | `countdown` | `countdown` \| `verse` \| `dhikr` \| `lamp` |
-| `offsets` | `{}` | per-prayer integer −60…+60, zeros dropped |
-| `iqama` | `{}` | per-fard integer 0…60, zeros dropped, display only |
-| `ramadanAlerts.suhoor` / `.iftar` | `false` | bool each |
-| `ramadanAlerts.suhoorOffset` | `30` | number 5–120 minutes |
-| `travelerMode` | `false` | bool; annotates, never changes the log |
+| Key                                            | Default           | Clamp                                                    |
+| ---------------------------------------------- | ----------------- | -------------------------------------------------------- |
+| `method`                                       | `MWL`             | short string ≤24, validated against the 7 methods at use |
+| `asr`                                          | `Standard`        | short string ≤24                                         |
+| `latitude` / `longitude`                       | `null`            | coordinate, lat clamped ±90                              |
+| `timezone`                                     | `null`            | IANA name ≤64                                            |
+| `locationName`                                 | `""`              | ≤80                                                      |
+| `locationAccuracy`                             | `null`            | integer 0–100000 metres                                  |
+| `cityId`                                       | `null`            | ≤64, inert if unknown                                    |
+| `alerts.{fajr,sunrise,dhuhr,asr,maghrib,isha}` | all `false`       | bool each                                                |
+| `alertSound`                                   | `chime`           | ≤24                                                      |
+| `adhanMode`                                    | `adhan`           | `adhan` \| `tone` \| `off`                               |
+| `adhanVolume`                                  | `80`              | integer 0–100                                            |
+| `quietEnabled`                                 | `false`           | bool                                                     |
+| `quietStart` / `quietEnd`                      | `22:00` / `06:00` | must match `HH:MM`, else reset                           |
+| `quietVolume`                                  | `30`              | integer 0–100                                            |
+| `quietCancels`                                 | `false`           | bool; cancel rather than soften                          |
+| `ambientMode`                                  | `countdown`       | `countdown` \| `verse` \| `dhikr` \| `lamp`              |
+| `offsets`                                      | `{}`              | per-prayer integer −60…+60, zeros dropped                |
+| `iqama`                                        | `{}`              | per-fard integer 0…60, zeros dropped, display only       |
+| `ramadanAlerts.suhoor` / `.iftar`              | `false`           | bool each                                                |
+| `ramadanAlerts.suhoorOffset`                   | `30`              | number 5–120 minutes                                     |
+| `travelerMode`                                 | `false`           | bool; annotates, never changes the log                   |
 
 **Reminders**
 
-| Key | Default | Options |
-| --- | --- | --- |
-| `jumuahReminder.enabled` | `false` | bool |
-| `jumuahReminder.time` | `09:00` | `HH:MM` |
-| `dailyVerseNotification.enabled` | `false` | bool |
-| `dailyVerseNotification.time` | `08:00` | `HH:MM` |
-| `zakatFitrReminder` | `false` | bool (fires 28 Ramadan after 08:00) |
-| `adhkarReminders.morning` / `.evening` | `false` | bool each |
-| `adhkarReminders.lead` | `30` | one of 0, 15, 30, 60 minutes |
+| Key                                    | Default | Options                             |
+| -------------------------------------- | ------- | ----------------------------------- |
+| `jumuahReminder.enabled`               | `false` | bool                                |
+| `jumuahReminder.time`                  | `09:00` | `HH:MM`                             |
+| `dailyVerseNotification.enabled`       | `false` | bool                                |
+| `dailyVerseNotification.time`          | `08:00` | `HH:MM`                             |
+| `zakatFitrReminder`                    | `false` | bool (fires 28 Ramadan after 08:00) |
+| `adhkarReminders.morning` / `.evening` | `false` | bool each                           |
+| `adhkarReminders.lead`                 | `30`    | one of 0, 15, 30, 60 minutes        |
 
 **Mushaf** (`mushafPrefs.*`)
 
-| Key | Default | Clamp |
-| --- | --- | --- |
-| `font` | `amiriQuran` | 4 typeface ids |
-| `paper` | `ivory` | 11 paper ids |
-| `fontScale` | `1` | 0.6–2.2 |
-| `autoFit` | `true` | bool (first manual zoom flips it off) |
-| `lineSpacing` | `1` | 0.85–1.3 |
-| `pageFlipAnimation` | `true` | bool |
-| `wordByWordStudy` | `true` | bool |
-| `wordUnderline` | `true` | bool |
-| `tajweedColoring` | `false` | bool (off by default for first-time readers) |
-| `tajweedUnderlines` | `true` | bool |
-| `bismillahStyle` | `auto` | `auto` \| `gold` \| `accent` (no "hidden" — omitting the Bismillah would normalise a textless page) |
-| `defaultTafsir` | `muyassar` | a bundled edition id |
-| `translationPanel` | `false` | bool (the tray under the mushaf page) |
-| `spread` | `true` | bool, and only takes effect at ≥900px |
+| Key                 | Default      | Clamp                                                                                               |
+| ------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| `font`              | `amiriQuran` | 4 typeface ids                                                                                      |
+| `paper`             | `ivory`      | 11 paper ids                                                                                        |
+| `fontScale`         | `1`          | 0.6–2.2                                                                                             |
+| `autoFit`           | `true`       | bool (first manual zoom flips it off)                                                               |
+| `lineSpacing`       | `1`          | 0.85–1.3                                                                                            |
+| `pageFlipAnimation` | `true`       | bool                                                                                                |
+| `wordByWordStudy`   | `true`       | bool                                                                                                |
+| `wordUnderline`     | `true`       | bool                                                                                                |
+| `tajweedColoring`   | `false`      | bool (off by default for first-time readers)                                                        |
+| `tajweedUnderlines` | `true`       | bool                                                                                                |
+| `bismillahStyle`    | `auto`       | `auto` \| `gold` \| `accent` (no "hidden" — omitting the Bismillah would normalise a textless page) |
+| `defaultTafsir`     | `muyassar`   | a bundled edition id                                                                                |
+| `translationPanel`  | `false`      | bool (the tray under the mushaf page)                                                               |
+| `spread`            | `true`       | bool, and only takes effect at ≥900px                                                               |
 
 ### SET-03 — Settings that exist in state but have no control
 
@@ -2378,30 +2380,30 @@ checked against the data it describes. "Data" is the file named in §3, counted 
 Arabic values were checked too: a translated count that drifts from the English one is the same defect
 in the other language.
 
-| String key | What it claims | Claimed | Data holds | Agree |
-| --- | --- | --- | --- | --- |
-| `audio.subtitle` | full mushafs in the catalog | 312 | 312 (`data/reciters.json`) | yes |
-| `settings.audioManager` | reciters | 312 | 312 | yes |
-| `audio.verseVoicesHint` | verse voices in the reader | 16 | 16 (`QURAN_RECITERS`) | yes |
-| `mushaf.title` | pages in the book reader | 604 | 604 (`mushaf-meta.pageCount`) | yes |
-| `about.gd.mushaf` | Madani pages | 604 | 604 | yes |
-| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds | 1–604 | 604 pages | yes |
-| `about.gd.hadith` | books and narrations | eight / 34,239 | 8 / 34,239 | yes |
-| `about.hadithSources` | six canonical + two forties; 34,239 | 8 books, 34,239 | 8 / 34,239 | yes |
-| `hadith.sourceNote` | six canonical + two forties | 8 books | 8 | yes |
-| `title.quiz`, `quiz.title` | the Names | 99 | 99 (`asma.json`) | yes |
-| `quiz.intro` | rounds drawn from the 99 | {n} = 10 of 99 | `QUIZ_LENGTH` 10, 99 items | yes |
-| `search.emptyHint` | the Names | 99 | 99 | yes |
-| `about.gd.library` | dua categories | 41 | 41 (`duas.json` categories) | yes |
-| `zakat.silverStandard` | silver nisab | 595 g | `NISAB_SILVER_GRAMS` 595 | yes |
-| `zakat.hawlNote` | the hawl | ~354 days | `HAWL_DAYS` 354 | yes |
-| `prayer.methodNote.UmmAlQura` | Isha interval | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120 | yes |
-| `qibla.declinationModel` | WMM validity | through 2030 | WMM2025 epoch 2025–2030 | yes |
-| `mutashabihat.partial` | surahs in the corpus | of 114 | 114 | yes |
-| `calendar.whiteDays` | White Days | 13–15 | 13/14/15 in `domain/fasting.js` | yes |
-| `tajweedCourse.intro` | course stages | eight | 8 (`tajweed-course.json`) | yes |
-| `audio.customHint` | file pattern | 001…114 | 114 surahs | yes |
-| `mushaf.hizb`, jump drawer | hizb halves | 60 | 30 juz × 2 | yes |
+| String key                               | What it claims                      | Claimed            | Data holds                         | Agree |
+| ---------------------------------------- | ----------------------------------- | ------------------ | ---------------------------------- | ----- |
+| `audio.subtitle`                         | full mushafs in the catalog         | 312                | 312 (`data/reciters.json`)         | yes   |
+| `settings.audioManager`                  | reciters                            | 312                | 312                                | yes   |
+| `audio.verseVoicesHint`                  | verse voices in the reader          | 16                 | 16 (`QURAN_RECITERS`)              | yes   |
+| `mushaf.title`                           | pages in the book reader            | 604                | 604 (`mushaf-meta.pageCount`)      | yes   |
+| `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                | yes   |
+| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                          | yes   |
+| `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                         | yes   |
+| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                         | yes   |
+| `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                  | yes   |
+| `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                   | yes   |
+| `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items         | yes   |
+| `search.emptyHint`                       | the Names                           | 99                 | 99                                 | yes   |
+| `about.gd.library`                       | dua categories                      | 41                 | 41 (`duas.json` categories)        | yes   |
+| `zakat.silverStandard`                   | silver nisab                        | 595 g              | `NISAB_SILVER_GRAMS` 595           | yes   |
+| `zakat.hawlNote`                         | the hawl                            | ~354 days          | `HAWL_DAYS` 354                    | yes   |
+| `prayer.methodNote.UmmAlQura`            | Isha interval                       | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120 | yes   |
+| `qibla.declinationModel`                 | WMM validity                        | through 2030       | WMM2025 epoch 2025–2030            | yes   |
+| `mutashabihat.partial`                   | surahs in the corpus                | of 114             | 114                                | yes   |
+| `calendar.whiteDays`                     | White Days                          | 13–15              | 13/14/15 in `domain/fasting.js`    | yes   |
+| `tajweedCourse.intro`                    | course stages                       | eight              | 8 (`tajweed-course.json`)          | yes   |
+| `audio.customHint`                       | file pattern                        | 001…114            | 114 surahs                         | yes   |
+| `mushaf.hizb`, jump drawer               | hizb halves                         | 60                 | 30 juz × 2                         | yes   |
 
 **Estimates, not counts** (labelled as estimates in the copy, so they cannot be "wrong"):
 `offline` group sizes (3 / 6 / 3 / 50 / 51 / 65 MB) against measured raw sizes of 2.5 / 5.1 / 1.7 /
@@ -2495,46 +2497,47 @@ ledger (`docs/OPEN-ISSUES.md`, counted 2026-10-09: 109 rows — 30 RESOLVED, 54 
 
 ### 9.1 In-app disclosures (shipped copy)
 
-| ID | Where it appears | What it says |
-| --- | --- | --- |
-| L-01 | About, every card, every share image | "Verify anything you rely on religiously with a qualified teacher" (`about.verifyNote`); the app is a companion, not a scholar |
-| L-02 | About → sources | Sunni canonical collections; Shia collections are out of scope for v5.x (`about.scopeSunni`) |
-| L-03 | Hadith reader | Grades differ by book and narration; the Two Sahihs are Sahih by consensus, the four Sunans contain Hasan and Daif (`hadith.standingNote`) |
-| L-04 | Ayah study | AI assistance prepared parts of translations, notes and metadata and is not religious certification; unconfirmed attributions are labelled (`content.reviewPendingLong`) |
-| L-05 | Tafsir panel | An on-demand edition is not downloaded until you ask; the text comes from one public host |
-| L-06 | Prayer | Calculated estimates — verify with your local mosque or authority (`prayer.month.caveat`); a method's source is labelled "unverified" unless verified (`prayer.methodSource`) |
-| L-07 | Prayer, high latitude | At your latitude the sun does not reach the position that defines these times; the marked times are best-effort estimates (`prayer.unreachableNote`) |
-| L-08 | Calendar, Ramadan, Eid | Estimates from the tabular calendar; may differ by a day from local moon-sighting (`calendar.estimateNote`) |
-| L-09 | Mushaf | Hizb positions are approximate, estimated from the page span (`mushaf.hizbApprox`) |
-| L-10 | Qibla | Declination model WMM2025, valid through 2030 (`qibla.declinationModel`) |
-| L-11 | Tajweed | A declared convention is not a claim of completed verification (`views/tajweedConvention.js`, `tajweed.conventionPending`); the LPMQ palette is not complete and one disputed site is excluded (`tajweed.lpmqLevel`) |
-| L-12 | Word study | Lexicon notes are app-authored study notes, not corpus data and not fatwa; uncovered roots render an honest empty state |
-| L-13 | About → offline | Install to keep it working offline; keep a recent backup regardless, because browser storage can be evicted |
-| L-14 | Adhan settings | Sound plays only after the reader has interacted with the page at least once (autoplay policy) |
-| L-15 | Statistics | Badges celebrate what is; nothing counts down what is not. Gap telemetry is opt-in and local only |
+| ID   | Where it appears                     | What it says                                                                                                                                                                                                         |
+| ---- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L-01 | About, every card, every share image | "Verify anything you rely on religiously with a qualified teacher" (`about.verifyNote`); the app is a companion, not a scholar                                                                                       |
+| L-02 | About → sources                      | Sunni canonical collections; Shia collections are out of scope for v5.x (`about.scopeSunni`)                                                                                                                         |
+| L-03 | Hadith reader                        | Grades differ by book and narration; the Two Sahihs are Sahih by consensus, the four Sunans contain Hasan and Daif (`hadith.standingNote`)                                                                           |
+| L-04 | Ayah study                           | AI assistance prepared parts of translations, notes and metadata and is not religious certification; unconfirmed attributions are labelled (`content.reviewPendingLong`)                                             |
+| L-05 | Tafsir panel                         | An on-demand edition is not downloaded until you ask; the text comes from one public host                                                                                                                            |
+| L-06 | Prayer                               | Calculated estimates — verify with your local mosque or authority (`prayer.month.caveat`); a method's source is labelled "unverified" unless verified (`prayer.methodSource`)                                        |
+| L-07 | Prayer, high latitude                | At your latitude the sun does not reach the position that defines these times; the marked times are best-effort estimates (`prayer.unreachableNote`)                                                                 |
+| L-08 | Calendar, Ramadan, Eid               | Estimates from the tabular calendar; may differ by a day from local moon-sighting (`calendar.estimateNote`)                                                                                                          |
+| L-09 | Mushaf                               | Hizb positions are approximate, estimated from the page span (`mushaf.hizbApprox`)                                                                                                                                   |
+| L-10 | Qibla                                | Declination model WMM2025, valid through 2030 (`qibla.declinationModel`)                                                                                                                                             |
+| L-11 | Tajweed                              | A declared convention is not a claim of completed verification (`views/tajweedConvention.js`, `tajweed.conventionPending`); the LPMQ palette is not complete and one disputed site is excluded (`tajweed.lpmqLevel`) |
+| L-12 | Word study                           | Lexicon notes are app-authored study notes, not corpus data and not fatwa; uncovered roots render an honest empty state                                                                                              |
+| L-13 | About → offline                      | Install to keep it working offline; keep a recent backup regardless, because browser storage can be evicted                                                                                                          |
+| L-14 | Adhan settings                       | Sound plays only after the reader has interacted with the page at least once (autoplay policy)                                                                                                                       |
+| L-15 | Statistics                           | Badges celebrate what is; nothing counts down what is not. Gap telemetry is opt-in and local only                                                                                                                    |
 
 ### 9.2 Limitations the product carries (status from the ledger)
 
-| ID | Limitation | Status | Why it matters to a native port |
-| --- | --- | --- | --- |
-| L-16 | Background alerts need an open tab or periodic sync; iOS cannot be relied on for prayer-time wake-ups | OPEN (rows 26) | The native app can fix this. Do not inherit the limitation, and do not promise what you have not measured |
-| L-17 | Haptics, adhan audibility and wake-lock re-arm are unverified on real devices | BLOCKED:device (row 39) | The web app cannot certify these. Android can, and should |
-| L-18 | Pinch-zoom vs swipe arbitration and edge tap zones in true fullscreen are unverified | BLOCKED:device (row 40) | Port the decision table, then test it on a device |
-| L-19 | No screen-reader pass (TalkBack/VoiceOver) has been done | BLOCKED:device (row 41) | A native app starts from a better baseline but must still do the pass |
-| L-20 | Audible ayah-to-ayah gap is unmeasured | BLOCKED:device (row 42) | Relevant if you port the verse engine |
-| L-21 | 3G install time and long-term storage growth on a low-end phone are unmeasured | BLOCKED:device (row 43) | Sizes in §3 are the input; the measurement is still owed |
-| L-22 | The seven-door mobile chrome is dense and its active underline is misaligned | OPEN / STANDING CONSTRAINT (rows 58, 75) | The Android bottom bar has the same constraint with a lower ceiling; expect to move two doors |
-| L-23 | Desktop Home balance is uncaptured after recent changes | OPEN/BLOCKED:device (rows 59) | Not a phone problem; do not port a layout nobody has looked at |
-| L-24 | Core adhkar/dua depth is below the historical 1,000+ ambition (695 in the two core libraries) | BLOCKED:scholar (row 55) | Content, not code. Do not fill it with generated material |
-| L-25 | 30 Qur'anic items are in simplified orthography; whether to advise wudu before recitation; whether the Bismillah may be interactive; the Qalqalah colour convention; whether per-reciter adhkar audio is permissible; corpus-scope wording | BLOCKED:scholar (rows 33–38) | Six open scholarly questions the app has chosen **not** to answer unilaterally. Do not answer them in a native rewrite |
-| L-26 | The Ramadan flag uses the app's tabular Hijri calendar, which can differ from the announced Umm al-Qura calendar | OPEN (row 100) | D-14: pick one calendar and label it |
-| L-27 | Hadith translation provenance and redistribution wording; word-by-word data licence; the mutable tafsir upstream (`main` branch) | OPEN (rows 52–54) | Legal/provenance risk that travels with the data, not the platform |
-| L-28 | The Tajweed classifier has known false positives: Qalqalah at assimilation boundaries and on Muqaṭṭaʿāt openings, Madd ʿĀriḍ over-classification, Madd Badal locator and generic U+0653 handling, Madd Silah over-classification, Lam Shamsiyyah after a lām prefix, Lafẓ al-Jalālah weight, tokenizer treating ornaments as letters, same-unit overlaps, and the mushaf colouring disagreeing with the reader in ~110 ayahs | OPEN, mostly with source fixes awaiting native/browser verification (rows 79–99) | If you port the classifier, port these as known-open with the tests, and keep colouring off by default |
-| L-29 | The verse engine has no within-ayah seek and no volume slider; the speed cycle is forward-only | PROPOSED / OPEN (rows 9, 16, 21) | Small gaps the native player can close |
-| L-30 | No age gate for kids mode | PROPOSED (row 18) | The hold-to-exit plus parent gate is the current safeguard, not an age gate |
-| L-31 | The renderer's static-view budget is at its cap; the deployment story is a static host | STANDING CONSTRAINT (rows 24, 27) | Irrelevant to Android except as a reminder that laziness was deliberate |
-| L-32 | An AI tajweed scorer is unreachable; a runtime plugin model and community/social features are decided **no**; UI chrome in Turkish/French/Urdu/Indonesian is deferred to v6 | DEFERRED / DECIDED-NO (rows 28–31) | Do not add social features "because native" |
-| L-33 | Rules the app only knows in code (notation versus text, first of a set); the what's-new audit checks the cut, not the visible text; the reveal watch shares one 15 s deadline so a slower phone gets a shorter watch | OPEN (rows 101–103) | Behaviour that lives in code and not in a document is exactly what this file exists to end |
+| ID   | Limitation                                                                                                                                                                                                                                                                                                                                                                                                                   | Status                                                                           | Why it matters to a native port                                                                                        |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| L-16 | Background alerts need an open tab or periodic sync; iOS cannot be relied on for prayer-time wake-ups                                                                                                                                                                                                                                                                                                                        | OPEN (rows 26)                                                                   | The native app can fix this. Do not inherit the limitation, and do not promise what you have not measured              |
+| L-17 | Haptics, adhan audibility and wake-lock re-arm are unverified on real devices                                                                                                                                                                                                                                                                                                                                                | BLOCKED:device (row 39)                                                          | The web app cannot certify these. Android can, and should                                                              |
+| L-18 | Pinch-zoom vs swipe arbitration and edge tap zones in true fullscreen are unverified                                                                                                                                                                                                                                                                                                                                         | BLOCKED:device (row 40)                                                          | Port the decision table, then test it on a device                                                                      |
+| L-19 | No screen-reader pass (TalkBack/VoiceOver) has been done                                                                                                                                                                                                                                                                                                                                                                     | BLOCKED:device (row 41)                                                          | A native app starts from a better baseline but must still do the pass                                                  |
+| L-20 | Audible ayah-to-ayah gap is unmeasured                                                                                                                                                                                                                                                                                                                                                                                       | BLOCKED:device (row 42)                                                          | Relevant if you port the verse engine                                                                                  |
+| L-21 | 3G install time and long-term storage growth on a low-end phone are unmeasured                                                                                                                                                                                                                                                                                                                                               | BLOCKED:device (row 43)                                                          | Sizes in §3 are the input; the measurement is still owed                                                               |
+| L-22 | The seven-door mobile chrome is dense and its active underline is misaligned                                                                                                                                                                                                                                                                                                                                                 | OPEN / STANDING CONSTRAINT (rows 58, 75)                                         | The Android bottom bar has the same constraint with a lower ceiling; expect to move two doors                          |
+| L-23 | Desktop Home balance is uncaptured after recent changes                                                                                                                                                                                                                                                                                                                                                                      | OPEN/BLOCKED:device (rows 59)                                                    | Not a phone problem; do not port a layout nobody has looked at                                                         |
+| L-24 | Core adhkar/dua depth is below the historical 1,000+ ambition (695 in the two core libraries)                                                                                                                                                                                                                                                                                                                                | BLOCKED:scholar (row 55)                                                         | Content, not code. Do not fill it with generated material                                                              |
+| L-25 | 30 Qur'anic items are in simplified orthography; whether to advise wudu before recitation; whether the Bismillah may be interactive; the Qalqalah colour convention; whether per-reciter adhkar audio is permissible; corpus-scope wording                                                                                                                                                                                   | BLOCKED:scholar (rows 33–38)                                                     | Six open scholarly questions the app has chosen **not** to answer unilaterally. Do not answer them in a native rewrite |
+| L-26 | The Ramadan flag uses the app's tabular Hijri calendar, which can differ from the announced Umm al-Qura calendar                                                                                                                                                                                                                                                                                                             | OPEN (row 100)                                                                   | D-14: pick one calendar and label it                                                                                   |
+| L-27 | Hadith translation provenance and redistribution wording; word-by-word data licence; the mutable tafsir upstream (`main` branch)                                                                                                                                                                                                                                                                                             | OPEN (rows 52–54)                                                                | Legal/provenance risk that travels with the data, not the platform                                                     |
+| L-28 | The Tajweed classifier has known false positives: Qalqalah at assimilation boundaries and on Muqaṭṭaʿāt openings, Madd ʿĀriḍ over-classification, Madd Badal locator and generic U+0653 handling, Madd Silah over-classification, Lam Shamsiyyah after a lām prefix, Lafẓ al-Jalālah weight, tokenizer treating ornaments as letters, same-unit overlaps, and the mushaf colouring disagreeing with the reader in ~110 ayahs | OPEN, mostly with source fixes awaiting native/browser verification (rows 79–99) | If you port the classifier, port these as known-open with the tests, and keep colouring off by default                 |
+| L-29 | The verse engine has no within-ayah seek and no volume slider; the speed cycle is forward-only                                                                                                                                                                                                                                                                                                                               | PROPOSED / OPEN (rows 9, 16, 21)                                                 | Small gaps the native player can close                                                                                 |
+| L-30 | No age gate for kids mode                                                                                                                                                                                                                                                                                                                                                                                                    | PROPOSED (row 18)                                                                | The hold-to-exit plus parent gate is the current safeguard, not an age gate                                            |
+| L-31 | The renderer's static-view budget is at its cap; the deployment story is a static host                                                                                                                                                                                                                                                                                                                                       | STANDING CONSTRAINT (rows 24, 27)                                                | Irrelevant to Android except as a reminder that laziness was deliberate                                                |
+| L-32 | An AI tajweed scorer is unreachable; a runtime plugin model and community/social features are decided **no**; UI chrome in Turkish/French/Urdu/Indonesian is deferred to v6                                                                                                                                                                                                                                                  | DEFERRED / DECIDED-NO (rows 28–31)                                               | Do not add social features "because native"                                                                            |
+| L-33 | Rules the app only knows in code (notation versus text, first of a set); the what's-new audit checks the cut, not the visible text; the reveal watch shares one 15 s deadline so a slower phone gets a shorter watch                                                                                                                                                                                                         | OPEN (rows 101–103)                                                              | Behaviour that lives in code and not in a document is exactly what this file exists to end                             |
+
 ---
 
 ## 10. Defects observed
@@ -2583,7 +2586,7 @@ rather than a typo, and who owns the fix.
 - **Where** `js/core/config/quran.js:252` — "the CDN namespace only serves these five ids" above
   `QURAN_RECITERS`, which holds **sixteen** (the comment itself records the v5.10.8 expansion that
   added six more, in the list it is describing).
-- **Why it is a trap** This comment describes the *allowlist boundary*, the thing that decides which
+- **Why it is a trap** This comment describes the _allowlist boundary_, the thing that decides which
   voice ids are valid. Someone reading it concludes the app supports five voices and either builds a
   picker that hides eleven or "fixes" the allowlist to match the comment.
 - **Fix owner** whoever touches `quran.js` next.
@@ -2639,35 +2642,35 @@ is what it can **add**, and it is the reason the app is worth building natively 
 
 ### 11.1 Replaced mechanisms (the behaviour must survive, the mechanism need not)
 
-| Web mechanism | What it does today | Android replacement | Behaviour that must not change |
-| --- | --- | --- | --- |
-| Service worker precache + SWR data cache | Shell cached on install; data cached forever per file | Bundled assets + a download store | Offline reading of everything marked downloaded; honest "not downloaded" states |
-| Hash router | 35 routes, deep links, history | Navigation graph + App Links | The same 35 destinations and the same deep-link shapes |
-| `localStorage` state blob (60 slices) + schema stamp | Persistence, refusal of future payloads | Room + DataStore | The slice names, the allowlist, the future-stamp refusal, backup compatibility |
-| IndexedDB (app state + separate audio DB) | Local state; audio blobs | Room; audio files on disk | A broken audio cache must never corrupt reader data (keep them separate) |
-| `beforeinstallprompt` + install row | Install path with per-platform honesty | Play Store / sideload | Never claim offline readiness the app does not have |
-| Notification API + `setTimeout` chains + periodic sync | Reminders while a tab is open | `AlarmManager` / `WorkManager` + channels | The same reminder set, exactly once, surviving reboot |
-| Media Session + one `<audio>` element | Playback, lock-screen controls | Media3 `MediaSessionService` | Two playback modes, follow-along, sleep fade |
-| Screen Wake Lock API | Keeps the screen on in focus/ambient/fullscreen | `FLAG_KEEP_SCREEN_ON` | Same surfaces, released on leave |
-| Fullscreen API | True fullscreen mushaf | Immersive mode | Auto-fading control bar with a visible exit |
-| `navigator.setAppBadge` | Count on the icon | Notification badge | Same count, cleared the same way |
-| Document Picture-in-Picture | Floating counter | Overlay window (permission) | Counting without leaving the app |
-| `speechSynthesis` | Listen | Android TTS | Transliteration fallback, honest "which mode ran" |
-| Canvas share image | 1080 px card, palette accents | Bitmap + `ACTION_SEND` | No truncation, grade, reference, warning on the card |
-| `share_target` / `file_handlers` / `protocol_handlers` | Share-in, backup file open, custom scheme | `ACTION_SEND`, `ACTION_VIEW`, App Links, `shortcuts.xml` | The same four shortcuts and the same import target |
-| Print CSS | Certificate and month timetable | `PrintManager` / `PdfDocument` | Chrome-free page; the timetable keeps its caveat |
+| Web mechanism                                          | What it does today                                    | Android replacement                                      | Behaviour that must not change                                                  |
+| ------------------------------------------------------ | ----------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Service worker precache + SWR data cache               | Shell cached on install; data cached forever per file | Bundled assets + a download store                        | Offline reading of everything marked downloaded; honest "not downloaded" states |
+| Hash router                                            | 35 routes, deep links, history                        | Navigation graph + App Links                             | The same 35 destinations and the same deep-link shapes                          |
+| `localStorage` state blob (60 slices) + schema stamp   | Persistence, refusal of future payloads               | Room + DataStore                                         | The slice names, the allowlist, the future-stamp refusal, backup compatibility  |
+| IndexedDB (app state + separate audio DB)              | Local state; audio blobs                              | Room; audio files on disk                                | A broken audio cache must never corrupt reader data (keep them separate)        |
+| `beforeinstallprompt` + install row                    | Install path with per-platform honesty                | Play Store / sideload                                    | Never claim offline readiness the app does not have                             |
+| Notification API + `setTimeout` chains + periodic sync | Reminders while a tab is open                         | `AlarmManager` / `WorkManager` + channels                | The same reminder set, exactly once, surviving reboot                           |
+| Media Session + one `<audio>` element                  | Playback, lock-screen controls                        | Media3 `MediaSessionService`                             | Two playback modes, follow-along, sleep fade                                    |
+| Screen Wake Lock API                                   | Keeps the screen on in focus/ambient/fullscreen       | `FLAG_KEEP_SCREEN_ON`                                    | Same surfaces, released on leave                                                |
+| Fullscreen API                                         | True fullscreen mushaf                                | Immersive mode                                           | Auto-fading control bar with a visible exit                                     |
+| `navigator.setAppBadge`                                | Count on the icon                                     | Notification badge                                       | Same count, cleared the same way                                                |
+| Document Picture-in-Picture                            | Floating counter                                      | Overlay window (permission)                              | Counting without leaving the app                                                |
+| `speechSynthesis`                                      | Listen                                                | Android TTS                                              | Transliteration fallback, honest "which mode ran"                               |
+| Canvas share image                                     | 1080 px card, palette accents                         | Bitmap + `ACTION_SEND`                                   | No truncation, grade, reference, warning on the card                            |
+| `share_target` / `file_handlers` / `protocol_handlers` | Share-in, backup file open, custom scheme             | `ACTION_SEND`, `ACTION_VIEW`, App Links, `shortcuts.xml` | The same four shortcuts and the same import target                              |
+| Print CSS                                              | Certificate and month timetable                       | `PrintManager` / `PdfDocument`                           | Chrome-free page; the timetable keeps its caveat                                |
 
 ### 11.2 Added by the phone (web cannot, or cannot reliably)
 
-| ID | Capability | Why the web cannot | What it must read from |
-| --- | --- | --- | --- |
-| N-01 | Home-screen widget: next prayer, countdown, Hijri date, tasbih count | No widget API for a PWA on Android | the app's own written values, not a second engine (X10) |
-| N-02 | Alerts that fire with the app closed, exactly once, after reboot | No reliable background scheduling; the README says so | the same reminder set and the same prayer times (X03) |
-| N-03 | Lock-screen and notification-shade playback that survives the screen going off | An open tab is required for reliability | the same catalog, offline store, two modes (X09) |
-| N-04 | A real floating counter over other apps | Picture-in-Picture only, and only where supported | `state.counters` (S27) |
-| N-05 | Share sheet as a first-class target for text and images | `share_target` is partial and platform-dependent | the same share-image rules (X05) |
-| N-06 | A persistent foreground service for recitation downloads | Downloads stop when the tab closes | the same resumable batch queue (S19) |
-| N-07 | Exact-type prayer countdown on the lock screen / always-on display | No such surface | the same ticker and times (S01, S20) |
+| ID   | Capability                                                                     | Why the web cannot                                    | What it must read from                                  |
+| ---- | ------------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------- |
+| N-01 | Home-screen widget: next prayer, countdown, Hijri date, tasbih count           | No widget API for a PWA on Android                    | the app's own written values, not a second engine (X10) |
+| N-02 | Alerts that fire with the app closed, exactly once, after reboot               | No reliable background scheduling; the README says so | the same reminder set and the same prayer times (X03)   |
+| N-03 | Lock-screen and notification-shade playback that survives the screen going off | An open tab is required for reliability               | the same catalog, offline store, two modes (X09)        |
+| N-04 | A real floating counter over other apps                                        | Picture-in-Picture only, and only where supported     | `state.counters` (S27)                                  |
+| N-05 | Share sheet as a first-class target for text and images                        | `share_target` is partial and platform-dependent      | the same share-image rules (X05)                        |
+| N-06 | A persistent foreground service for recitation downloads                       | Downloads stop when the tab closes                    | the same resumable batch queue (S19)                    |
+| N-07 | Exact-type prayer countdown on the lock screen / always-on display             | No such surface                                       | the same ticker and times (S01, S20)                    |
 
 **The rule that keeps these honest:** every native-only addition reads state the app already owns. The
 moment a widget or a notification computes its own prayer time, the app has two answers to one
@@ -2796,17 +2799,17 @@ are history.
 
 ### 14.1 Type scale
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--fs-caption` | `max(12px, 0.75rem × --font-scale)` | captions, meta, the 12px floor |
-| `--fs-sm` | `max(12px, 0.875rem × --font-scale)` | secondary text |
-| `--fs-base` | `1rem × --font-scale` | body |
-| `--fs-md` | `1.125rem × --font-scale` | emphasised body, row titles |
-| `--fs-lg` | `1.375rem × --font-scale` | section headings |
-| `--fs-xl` | `1.75rem × --font-scale` | page headings |
-| `--fs-2xl` | `2.25rem × --font-scale` | hero numbers |
-| `--fs-arabic-card` | `1.75rem × --arabic-font-scale` | the Arabic matn on a card |
-| `--fs-arabic-focus` | `2.5rem × --arabic-font-scale` | the Arabic matn in focus mode |
+| Token                   | Value                                      | Use                                                                |
+| ----------------------- | ------------------------------------------ | ------------------------------------------------------------------ |
+| `--fs-caption`          | `max(12px, 0.75rem × --font-scale)`        | captions, meta, the 12px floor                                     |
+| `--fs-sm`               | `max(12px, 0.875rem × --font-scale)`       | secondary text                                                     |
+| `--fs-base`             | `1rem × --font-scale`                      | body                                                               |
+| `--fs-md`               | `1.125rem × --font-scale`                  | emphasised body, row titles                                        |
+| `--fs-lg`               | `1.375rem × --font-scale`                  | section headings                                                   |
+| `--fs-xl`               | `1.75rem × --font-scale`                   | page headings                                                      |
+| `--fs-2xl`              | `2.25rem × --font-scale`                   | hero numbers                                                       |
+| `--fs-arabic-card`      | `1.75rem × --arabic-font-scale`            | the Arabic matn on a card                                          |
+| `--fs-arabic-focus`     | `2.5rem × --arabic-font-scale`             | the Arabic matn in focus mode                                      |
 | `--fs-arabic-card-list` | `1.75rem × min(--arabic-font-scale, 1.25)` | Arabic in dense lists, capped so a long matn cannot overflow a row |
 
 Two independent scale multipliers: `--font-scale` (UI, clamped 0.85–2) and `--arabic-font-scale`
@@ -2825,15 +2828,15 @@ hunting every literal.
 
 ### 14.3 Radii, borders, shadows
 
-| Token | Value | Note |
-| --- | --- | --- |
-| `--radius-card` | `22px` | **the single base radius** |
-| `--radius-xs` | `4px` | chips, marks |
-| `--radius-sm` | `0.4 × --radius-card` | |
-| `--radius-md` | `0.7 × --radius-card` | |
-| `--radius-lg` | `= --radius-card` | |
-| `--radius-pill` | `999px` | |
-| `--radius-badge` | `= --radius-md` | |
+| Token            | Value                 | Note                       |
+| ---------------- | --------------------- | -------------------------- |
+| `--radius-card`  | `22px`                | **the single base radius** |
+| `--radius-xs`    | `4px`                 | chips, marks               |
+| `--radius-sm`    | `0.4 × --radius-card` |                            |
+| `--radius-md`    | `0.7 × --radius-card` |                            |
+| `--radius-lg`    | `= --radius-card`     |                            |
+| `--radius-pill`  | `999px`               |                            |
+| `--radius-badge` | `= --radius-md`       |                            |
 
 Everything rounds from **one** number, which is exactly how the 8 shape options work: a shape sets
 `--radius-card` (soft 12, rounded 20, pill 9999, square 0, material 8, elegant 16, compact 6,
@@ -2848,17 +2851,17 @@ inside cards and a 3px progress bar.
 
 ### 14.4 Dimensions that matter
 
-| Thing | Value |
-| --- | --- |
-| Top bar height | `--topbar-height: 64px` |
-| Bottom nav height | `--bottomnav-height: 68px` |
-| Reading/content max width | `--content-max-width: 760px` |
-| Minimum touch target | `--touch-target: 44px` |
-| Card control heights | 46px (secondary row control), 52px (primary row control / tap row) |
-| Chip height | 32px (dense inline chips expand their hit area with `::after`) |
-| Counter dial | sized by the view, not a token |
-| Sheet | bottom sheet with a rounded top and a drag handle; radius follows `--radius-lg` |
-| Player bar | docked above the bottom nav, `--z-player: 39` |
+| Thing                     | Value                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| Top bar height            | `--topbar-height: 64px`                                                         |
+| Bottom nav height         | `--bottomnav-height: 68px`                                                      |
+| Reading/content max width | `--content-max-width: 760px`                                                    |
+| Minimum touch target      | `--touch-target: 44px`                                                          |
+| Card control heights      | 46px (secondary row control), 52px (primary row control / tap row)              |
+| Chip height               | 32px (dense inline chips expand their hit area with `::after`)                  |
+| Counter dial              | sized by the view, not a token                                                  |
+| Sheet                     | bottom sheet with a rounded top and a drag handle; radius follows `--radius-lg` |
+| Player bar                | docked above the bottom nav, `--z-player: 39`                                   |
 
 ### 14.5 Stacking
 
@@ -2896,7 +2899,7 @@ numeric inputs, currency amounts, page numbers and the reciter/translation rows 
 carries Latin text. Those forced directions are the places the app has had to override the document
 direction, and a native port needs the same overrides for the same fields.
 
-The known defect class is Latin *runs* inside Arabic paragraphs (BUG-02): the layout mirrors correctly,
+The known defect class is Latin _runs_ inside Arabic paragraphs (BUG-02): the layout mirrors correctly,
 the run does not get isolated, and punctuation lands at the wrong end.
 
 ### 14.8 Colours beyond the eleven palettes
@@ -2924,16 +2927,16 @@ before/after pair.
 
 ### 15.1 Where they are
 
-| Folder | PNGs | What it is |
-| --- | --- | --- |
-| `evidence/VISUAL-PROOF-v5.17.93/` | 416 | The widest sweep: 25 screens × states × EN/AR × light/dark × 4 viewports, `__top` and `__scrolled` variants |
-| `evidence/HOSTILE-REVIEW-v5.17.125/` | 428 | The same matrix from the hostile review, plus its `FINDINGS.md` and interaction report |
-| `evidence/LOCAL-AGENT-RESULTS/` | 194 | The gate matrix plus `SCREENSHOT-INDEX.md` (a written index), `BROWSER-ENVIRONMENT.md`, `OPEN-FINDINGS.md`, `matrix.json` |
-| `evidence/HOSTILE-RERUN-v5.17.126/` | 32 | Home re-captures after fixes, with `home-measurements.json` |
-| `evidence/overhaul-orth/` | 8 | Mushaf tajweed on/off, desktop and mobile landscape |
-| `evidence/wave2/` | 3 | Home baseline: desktop EN/AR, mobile EN |
-| `evidence/browser-v5.17.136/` | 1 | One regression proof (audio after walk) |
-| `evidence/bilingual-matrix/`, `evidence/overhaul-e2e/`, `evidence/rendered-language/`, `qa/baseline/` | 0 | **JSON, not images** — layout reports per viewport, the 35-route census, rendered-language audit, and per-viewport baselines |
+| Folder                                                                                                | PNGs | What it is                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `evidence/VISUAL-PROOF-v5.17.93/`                                                                     | 416  | The widest sweep: 25 screens × states × EN/AR × light/dark × 4 viewports, `__top` and `__scrolled` variants                  |
+| `evidence/HOSTILE-REVIEW-v5.17.125/`                                                                  | 428  | The same matrix from the hostile review, plus its `FINDINGS.md` and interaction report                                       |
+| `evidence/LOCAL-AGENT-RESULTS/`                                                                       | 194  | The gate matrix plus `SCREENSHOT-INDEX.md` (a written index), `BROWSER-ENVIRONMENT.md`, `OPEN-FINDINGS.md`, `matrix.json`    |
+| `evidence/HOSTILE-RERUN-v5.17.126/`                                                                   | 32   | Home re-captures after fixes, with `home-measurements.json`                                                                  |
+| `evidence/overhaul-orth/`                                                                             | 8    | Mushaf tajweed on/off, desktop and mobile landscape                                                                          |
+| `evidence/wave2/`                                                                                     | 3    | Home baseline: desktop EN/AR, mobile EN                                                                                      |
+| `evidence/browser-v5.17.136/`                                                                         | 1    | One regression proof (audio after walk)                                                                                      |
+| `evidence/bilingual-matrix/`, `evidence/overhaul-e2e/`, `evidence/rendered-language/`, `qa/baseline/` | 0    | **JSON, not images** — layout reports per viewport, the 35-route census, rendered-language audit, and per-viewport baselines |
 
 ### 15.2 Coverage: 25 screens, 25 states, 4 viewports
 
@@ -2941,25 +2944,25 @@ Viewports: **1440×900, 1024×768, 393×852, 360×800** (desktop, tablet, modern
 Both languages (536 EN / 534 AR) and both themes (535 light / 535 dark) are covered at every viewport
 for every captured screen.
 
-| Still name | States captured | Maps to |
-| --- | --- | --- |
-| `home` | `landing`, `scrolled` | S01 |
-| `azkar-browser`, `azkar` | `landing`, `scrolled`, `details-open` | S02 |
-| `focus`, `focus-mode` | `landing`, `counter-0/1/2` | S04 |
-| `mushaf` | `reading`, `landing`, `tafsir-open`, `ayah-tapped` | S10 |
-| `mushaf-study-rail` | open/closed | S12, S13 |
-| `quran-library`, `quran-reader`, `quran-invalid` | list, reading, error | S11 |
-| `tafsir` | `tafsir-open`, `reading` | S14 |
-| `roots` | `landing`, `reading` | S15 |
-| `tajweed-course` | `landing`, `sections-open`, `secondary-open` | S17 |
-| `tajweed-practice` | `landing`, `picker` | S18 |
-| `hadith` | `landing`, `reading` | S36, S37 |
-| `prayer` | `landing`, `method-open`, `disclosure-open` | S20, S21 |
-| `player`, `player-more-open` | `landing`, `more-open`, `after-3s` | X02, S19 |
-| `settings` | `landing`, `scrolled`, `details-open` | S44 |
-| `offline` | `landing`, `scrolled` | S47 |
-| `statistics`, `stats` | `landing`, `scrolled` | S29 |
-| `menu`, `main-menu-expanded`, `you` | `menu-closed`, `menu-open`, `collapsed`, `landing` | PL-01, S28 |
+| Still name                                       | States captured                                    | Maps to    |
+| ------------------------------------------------ | -------------------------------------------------- | ---------- |
+| `home`                                           | `landing`, `scrolled`                              | S01        |
+| `azkar-browser`, `azkar`                         | `landing`, `scrolled`, `details-open`              | S02        |
+| `focus`, `focus-mode`                            | `landing`, `counter-0/1/2`                         | S04        |
+| `mushaf`                                         | `reading`, `landing`, `tafsir-open`, `ayah-tapped` | S10        |
+| `mushaf-study-rail`                              | open/closed                                        | S12, S13   |
+| `quran-library`, `quran-reader`, `quran-invalid` | list, reading, error                               | S11        |
+| `tafsir`                                         | `tafsir-open`, `reading`                           | S14        |
+| `roots`                                          | `landing`, `reading`                               | S15        |
+| `tajweed-course`                                 | `landing`, `sections-open`, `secondary-open`       | S17        |
+| `tajweed-practice`                               | `landing`, `picker`                                | S18        |
+| `hadith`                                         | `landing`, `reading`                               | S36, S37   |
+| `prayer`                                         | `landing`, `method-open`, `disclosure-open`        | S20, S21   |
+| `player`, `player-more-open`                     | `landing`, `more-open`, `after-3s`                 | X02, S19   |
+| `settings`                                       | `landing`, `scrolled`, `details-open`              | S44        |
+| `offline`                                        | `landing`, `scrolled`                              | S47        |
+| `statistics`, `stats`                            | `landing`, `scrolled`                              | S29        |
+| `menu`, `main-menu-expanded`, `you`              | `menu-closed`, `menu-open`, `collapsed`, `landing` | PL-01, S28 |
 
 ### 15.3 What the stills do **not** cover
 
