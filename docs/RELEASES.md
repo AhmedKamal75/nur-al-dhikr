@@ -26,6 +26,8 @@ Date: 2026-12-24
 
 - A verse you bookmarked comes back into view when the page changes. The reveal that keeps a deep-linked verse on screen proved it had failed by reading the page's position twice, 200ms apart, and finding it identical. Under load a smooth scroll has not started moving in 200ms, so a page that had not begun to move was read as a page that would not, and the reveal stopped with the verse still below the fold. It now tells the two apart: a page that moved and came back is a refusal, a page that never moved gets the same scroll again without the animation, and only an instant scroll that leaves the position identical ends it. `tests/e2e/mushaf-reveal-contract.spec.js` holds the starved state permanently rather than waiting for a slow machine: smooth scrolls are accepted and never move the page, instant scrolls go through, and it reddens on 5.17.335 with two smooth calls, no instant call, and the verse at 738 in a 720 viewport.
 
+Arabic title: الآية المعلَّمة تعود إلى الشاشة
+
 Arabic: تعود الآية المعلَّمة إلى الشاشة حين تتغيّر الصفحة.
 
 ## v5.17.335 - A mis-aimed tap keeps what you typed
