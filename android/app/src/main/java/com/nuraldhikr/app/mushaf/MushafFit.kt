@@ -36,6 +36,13 @@ data class FitResult(
     /** The size the type engine actually drew at, in sp. The scale is a ratio;
      *  this is the number a reader would recognise. */
     val fontSizeSp: Float = 0f,
+    /** The page's own box, which is the print's proportions rather than the screen's. */
+    val pageWidthPx: Int = 0,
+    val pageHeightPx: Int = 0,
+    /** The line box, which is the page's height divided by its lines. */
+    val lineHeightPx: Float = 0f,
+    /** How much of the widest line's width is gap rather than words. */
+    val worstLineGapPx: Float = 0f,
 ) {
     /** The page is inside the box, nothing is left to scroll to, and every line fits. */
     val fits: Boolean

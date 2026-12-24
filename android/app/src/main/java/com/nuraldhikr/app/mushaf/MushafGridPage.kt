@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +55,10 @@ import androidx.compose.ui.unit.sp
  * is measured is the thing that can actually be wrong - whether a line's words
  * fit the width at that size - and the fit reports it.
  */
-private const val LINE_HEIGHT_PER_EM = 1.8f
+private const val LINE_HEIGHT_PER_EM = 3.9f
+
+/** The print's page: about 17 wide by 24 tall. */
+private const val PAGE_ASPECT = 24f / 17f
 
 /** The line's items in order: its words, and the roundel where a verse ends. */
 private fun lineItems(line: GridLine, page: MushafPageData): List<String> {
@@ -175,19 +179,36 @@ fun MushafGridPage(
 
     val marginPx = with(density) { 18.dp.toPx() }
     val rows = grid.lines.size.coerceAtLeast(1)
-    val innerWidth = (box.width - marginPx * 2).coerceAtLeast(1f)
-    val innerHeight = (box.height - marginPx * 2).coerceAtLeast(1f)
-    val lineHeight = innerHeight / rows
-    val derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
 
+    // THE PAGE KEEPS THE PRINT'S PROPORTIONS, AND THE PAGE IS NOT THE SCREEN.
+    //
+    // A printed mushaf page is about 17 by 24. A phone is about 393 by 852 -
+    // much narrower for its height - so a page stretched to fill the screen gets
+    // tiny type and huge leading at the same time, which is what the first grid
+    // stills showed: 15 lines of 13sp spread over 1762px, floating in their
+    // boxes. The page is sized from its WIDTH, its height follows from the
+    // print's ratio, and what is left of the surface is margin.
+    val availableWidth = (box.width - marginPx * 2).coerceAtLeast(1f)
+    val availableHeight = (box.height - marginPx * 2).coerceAtLeast(1f)
+    val pageWidth = minOf(availableWidth, availableHeight / PAGE_ASPECT)
+    val pageHeight = pageWidth * PAGE_ASPECT
+    val lineHeight = pageHeight / rows
+
+    // The type is sized from the width: the widest line of the page, set at the
+    // page's width. One step, then one correction by exactly how much it
+    // overflowed - a printed page does not need eight probes to know its size.
+    val derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
     val fontSize = if (box.width > 0 && autoFit) {
         val natural = widestLineWidth(grid, page, measurer, typeface, derived)
-        if (natural > innerWidth && natural > 0f) derived * (innerWidth / natural) else derived
+        if (natural > pageWidth && natural > 0f) derived * (pageWidth / natural) else derived
     } else {
         derived
     }
     val widest = if (box.width > 0) widestLineWidth(grid, page, measurer, typeface, fontSize) else 0f
-    val overflow = (widest - innerWidth).coerceAtLeast(0f)
+    val overflow = (widest - pageWidth).coerceAtLeast(0f)
+    // How much of the worst line's width is gap rather than words: the measure
+    // the parent asked for, because it is what the eye sees as airy spacing.
+    val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
 
     LaunchedEffect(box, pageNumber, fontSize) {
         if (box.height > 0) {
@@ -199,6 +220,10 @@ fun MushafGridPage(
                     scrollRangePx = 0,
                     lineOverflowPx = overflow.toInt(),
                     fontSizeSp = fontSize / density.density / density.fontScale,
+                    pageWidthPx = pageWidth.toInt(),
+                    pageHeightPx = pageHeight.toInt(),
+                    lineHeightPx = lineHeight,
+                    worstLineGapPx = worstLineGapPx,
                 ),
             )
         }
@@ -216,106 +241,108 @@ fun MushafGridPage(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(paper.backgroundColor)
-            .onSizeChanged { box = it }
             .transformable(transform),
+        contentAlignment = Alignment.Center,
     ) {
-        // The frame, drawn in the margin rather than over the text: the print
-        // rules its margins and the text block sits inside the rule, which is
-        // why a frame can be added without shrinking the fifteen lines. The
-        // corner marks are the four small flourishes at the rule's corners.
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val inset = 10.dp.toPx()
-            val stroke = 1.5.dp.toPx()
-            drawRect(
-                color = gold,
-                topLeft = Offset(inset, inset),
-                size = androidx.compose.ui.geometry.Size(
-                    size.width - inset * 2,
-                    size.height - inset * 2,
-                ),
-                style = Stroke(width = stroke),
-            )
-            val inner = inset + 4.dp.toPx()
-            drawRect(
-                color = gold.copy(alpha = 0.45f),
-                topLeft = Offset(inner, inner),
-                size = androidx.compose.ui.geometry.Size(
-                    size.width - inner * 2,
-                    size.height - inner * 2,
-                ),
-                style = Stroke(width = stroke * 0.6f),
-            )
-            val arm = 22.dp.toPx()
-            val cornerStroke = stroke * 2f
-            fun corner(x: Float, y: Float, dx: Float, dy: Float) {
-                drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
-                drawLine(gold, Offset(x, y), Offset(x, y + dy * arm), strokeWidth = cornerStroke)
-            }
-            corner(inset, inset, 1f, 1f)
-            corner(size.width - inset, inset, -1f, 1f)
-            corner(inset, size.height - inset, 1f, -1f)
-            corner(size.width - inset, size.height - inset, -1f, -1f)
-        }
-        Column(
+        // The page, at the print's proportions, centred in the surface. What is
+        // left of the surface is margin, which is where a book's page sits on a
+        // table: a page does not stretch to fill the table.
+        Box(
             modifier = Modifier
-                .fillMaxSize()
+                .size(
+                    width = with(density) { pageWidth.toDp() },
+                    height = with(density) { pageHeight.toDp() },
+                )
+                .background(paper.backgroundColor)
                 .graphicsLayer {
                     scaleX = zoom
                     scaleY = zoom
                     translationX = pan.x
                     translationY = pan.y
-                }
-                .padding(horizontal = 18.dp, vertical = 18.dp),
-            verticalArrangement = Arrangement.Top,
+                },
         ) {
-            for (line in grid.lines) {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(with(density) { lineHeight.toDp() }),
-                    contentAlignment = if (line.centered) Alignment.Center else Alignment.CenterStart,
-                ) {
-                    when (line.type) {
-                        GridLineType.SURAH -> Text(
-                            text = surahTitle(page, line.surah),
-                            style = TextStyle(
-                                fontFamily = typeface.family,
-                                fontSize = fontSizeSp * 0.92f,
-                                color = ink,
-                                textAlign = TextAlign.Center,
-                            ),
-                            maxLines = 1,
-                        )
-                        GridLineType.BASMALA -> Text(
-                            // From the corpus, never a literal. This line was drawn
-                            // from a hand-typed copy once and differed from Qur'an
-                            // 1:1 in eight code points - a different sukun glyph at
-                            // the two joined letters. A retyped verse drifts
-                            // silently; the basmala IS 1:1, so it is read from the
-                            // same page data every other line's words come from.
-                            text = basmalaText,
-                            style = TextStyle(
-                                fontFamily = typeface.family,
-                                fontSize = fontSizeSp * 0.82f,
-                                color = ink,
-                                textAlign = TextAlign.Center,
-                            ),
-                            maxLines = 1,
-                        )
-                        GridLineType.AYAH -> Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            for (item in lineItems(line, page)) {
-                                Text(
-                                    text = item,
-                                    style = TextStyle(
-                                        fontFamily = typeface.family,
-                                        fontSize = fontSizeSp,
-                                        color = ink,
-                                    ),
-                                    maxLines = 1,
-                                )
+            // The frame, drawn in the page's margin rather than over the text:
+            // the print rules its margins and the text block sits inside the
+            // rule, so the fifteen lines lose nothing to it.
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val inset = 10.dp.toPx()
+                val stroke = 1.5.dp.toPx()
+                drawRect(
+                    color = gold,
+                    topLeft = Offset(inset, inset),
+                    size = androidx.compose.ui.geometry.Size(
+                        size.width - inset * 2,
+                        size.height - inset * 2,
+                    ),
+                    style = Stroke(width = stroke),
+                )
+                val inner = inset + 4.dp.toPx()
+                drawRect(
+                    color = gold.copy(alpha = 0.45f),
+                    topLeft = Offset(inner, inner),
+                    size = androidx.compose.ui.geometry.Size(
+                        size.width - inner * 2,
+                        size.height - inner * 2,
+                    ),
+                    style = Stroke(width = stroke * 0.6f),
+                )
+                val arm = 22.dp.toPx()
+                val cornerStroke = stroke * 2f
+                fun corner(x: Float, y: Float, dx: Float, dy: Float) {
+                    drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
+                    drawLine(gold, Offset(x, y), Offset(x, y + dy * arm), strokeWidth = cornerStroke)
+                }
+                corner(inset, inset, 1f, 1f)
+                corner(size.width - inset, inset, -1f, 1f)
+                corner(inset, size.height - inset, 1f, -1f)
+                corner(size.width - inset, size.height - inset, -1f, -1f)
+            }
+            Column(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.Top,
+            ) {
+                for (line in grid.lines) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(with(density) { lineHeight.toDp() }),
+                        contentAlignment = if (line.centered) Alignment.Center else Alignment.CenterStart,
+                    ) {
+                        when (line.type) {
+                            GridLineType.SURAH -> Text(
+                                text = surahTitle(page, line.surah),
+                                style = TextStyle(
+                                    fontFamily = typeface.family,
+                                    fontSize = fontSizeSp * 0.92f,
+                                    color = ink,
+                                    textAlign = TextAlign.Center,
+                                ),
+                                maxLines = 1,
+                            )
+                            GridLineType.BASMALA -> Text(
+                                text = basmalaText,
+                                style = TextStyle(
+                                    fontFamily = typeface.family,
+                                    fontSize = fontSizeSp * 0.82f,
+                                    color = ink,
+                                    textAlign = TextAlign.Center,
+                                ),
+                                maxLines = 1,
+                            )
+                            GridLineType.AYAH -> Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                for (item in lineItems(line, page)) {
+                                    Text(
+                                        text = item,
+                                        style = TextStyle(
+                                            fontFamily = typeface.family,
+                                            fontSize = fontSizeSp,
+                                            color = ink,
+                                        ),
+                                        maxLines = 1,
+                                    )
+                                }
                             }
                         }
                     }
