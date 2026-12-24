@@ -158,18 +158,16 @@ jobs:
           disable-animations: true
           working-directory: android
           script: |
-            # The headless emulator can boot with the keyguard up, which makes
-            # every Compose assertion fail as "not displayed" while the app is
-            # perfectly fine. Disable it, then run the tests.
+            # android-emulator-runner runs the script one line at a time and stops
+            # at the first failing line, so `set +e` on its own does nothing: the
+            # gradle line has to swallow its own exit status or nothing after it
+            # ever runs. That is why earlier runs produced no screenshot at all.
             adb shell settings put secure lockscreen.disabled 1 || true
             adb shell wm dismiss-keyguard || true
-            adb shell input keyevent 82 || true
-            set +e
-            ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
-            rc=$?
-            # Capture evidence whatever the tests did: a failed assertion plus a
-            # screenshot plus the window focus plus the log is evidence; a failed
-            # assertion alone is a mystery.
+            adb shell input keyevent KEYCODE_WAKEUP || true
+            adb shell svc power stayon true || true
+            rc=0
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
             adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
             adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true
             adb shell screencap -p /sdcard/home.png || true

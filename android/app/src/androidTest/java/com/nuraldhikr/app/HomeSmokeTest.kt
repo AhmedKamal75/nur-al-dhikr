@@ -3,6 +3,8 @@ package com.nuraldhikr.app
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -22,6 +24,11 @@ class HomeSmokeTest {
 
     @Test
     fun homeScreenShowsTheNextPrayerAndACountdown() {
+        // Print the tree into logcat before asserting: if the assertions fail,
+        // the CI artifact says what the app actually composed instead of only
+        // that something was not displayed.
+        rule.onRoot().printToLog("HOME_TREE")
+        rule.onNodeWithTag("app-title").assertExists()
         rule.onNodeWithTag("app-title").assertIsDisplayed()
         rule.onNodeWithTag("next-prayer-card").assertIsDisplayed()
         rule.onNodeWithTag("next-prayer-name").assertIsDisplayed()
