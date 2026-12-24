@@ -268,6 +268,7 @@ const APP_SHELL = [
   'js/ui/missingData.js',
   'js/ui/modal.js',
   'js/ui/editorDiscardGuard.js',
+  'js/ui/overlayPress.js',
   'js/ui/readerNotice.js',
   'js/ui/readingTokens.js',
   'js/ui/recitationConsole.js',

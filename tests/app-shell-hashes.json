@@ -245,6 +245,7 @@
     "js/ui/missingData.js": "0e4bebddfcffcd89e952e0026edc46eb8e2b2fb52fe47bcb81f2acfb5b39fa59",
     "js/ui/modal.js": "b665c869f6a563317cee01f7864903ecbc08dd1aed3a6ef85cb762f6f5eb97ce",
     "js/ui/editorDiscardGuard.js": "1dbce213dacc9fe59d58ad69ac7262447621335b5ae5b5a0477e90ea273beaaa",
+    "js/ui/overlayPress.js": "7c4c50c64f58bfde4262d5472d42327254e03349f76b89d545e26cb79f0130a6",
     "js/ui/readerNotice.js": "8d32ef82e582db84d5e62ace852bb7f1f55aca8ba230a34c62a4d640fd571b3a",
     "js/ui/readingTokens.js": "c1110b9df9e5a3d51b495dc01a208c6f833f4346213e63c5c6871609ee5f5a5a",
     "js/ui/recitationConsole.js": "04ea7920aae9e4e751b70a2ea0ba310bf77259e5d1a198e1409f51032edf5f98",
@@ -326,6 +327,6 @@
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "9a4e8010df51eaf466bcf80e6305dbaa48921f29845d5ce22a3551328662ab4e",
-    "sw.js": "aa257c8dd3338b74740d79c7e8173f0c63f4d681c1cbba0b02207aa76d38e2da"
+    "sw.js": "a6c19547ceaaacb1c91f7b8b6c0f894c8f012a58144a8d7728df33bcbcfaf540"
   }
 }
