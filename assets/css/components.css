@@ -1090,6 +1090,16 @@ body.modal-open {
  * the JS checks before arming the timer). */
 .modal-overlay.is-leaving {
   animation: fadeOut var(--dur-fast) var(--ease-standard) forwards;
+  /* (B192) The overlay is on its way out and the app underneath is already
+     interactive — ui/modal.js says so in as many words ("the app underneath is
+     already interactive", CLOSE_MS = 120). But the element kept
+     `pointer-events: auto` for that whole window and `#modal-root` keeps
+     `is-open`, so a tap in the 120ms after dismissing a sheet landed on a
+     sheet that was leaving and did nothing. That is what the webkit
+     mushaf-zoom red was: a retry aimed at a control while the previous sheet
+     was still fading, swallowed each time. A layer that is leaving may not
+     take input. */
+  pointer-events: none;
 }
 .modal-overlay.is-leaving .modal {
   animation: sheetOut var(--dur-fast) var(--ease-standard) forwards;

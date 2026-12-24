@@ -92,18 +92,39 @@ test('a re-render that leaves the marked verse off-screen brings it back', async
   // Nothing re-runs the reveal on 234, so this is the assertion that fails there.
   // Every sample is kept: the poll's own history is what says whether the verse
   // sat still at its un-scrolled position or moved and came back.
+  // (5.17.334) A condition wait, not a clock. The 5s ceiling measured the
+  // runner, not the app: the same commit passed alone and failed on the
+  // four-browser leg, which told us about the machine and nothing about the
+  // reveal. The ceiling is generous and the failure says what was waited for
+  // and what was actually seen, so a red here is a statement about the page.
   const samples = [];
+  let last = null;
   try {
     await expect
       .poll(
         async () => {
           const b = await box(page);
           samples.push(b);
+          last = b;
           return b.inView;
         },
         { timeout: 5000 }
       )
       .toBe(true);
+  } catch {
+    // Viewport height and scroll position with the last box: "top: 506" means
+    // nothing on its own. With the window height it says whether the verse was
+    // genuinely outside the view (behaviour right, runner shorter) or inside it
+    // (the reader of the box is wrong).
+    const view = await page.evaluate(() => ({
+      innerHeight: window.innerHeight,
+      scrollY: Math.round(window.scrollY),
+    }));
+    throw new Error(
+      `the marked verse never came back into view within 5s: ${samples.length} samples, ` +
+        `last {found: ${last?.found}, inView: ${last?.inView}, top: ${last?.top}, ` +
+        `height: ${last?.height}} viewport {innerHeight: ${view.innerHeight}, scrollY: ${view.scrollY}}`
+    );
   } finally {
     const probe = await page.evaluate(() => window.__revealProbe || null);
     const observed = {

@@ -319,6 +319,7 @@ export function renderAudio(state) {
           title="${escapeHTML(surahName(state, n, lang))}"
           aria-label="${escapeHTML(surahName(state, n, lang))} — ${complete ? t('audio.deleteFile', lang) : t('audio.downloadFile', lang)}">
           <span class="dl-cell__num">${label}</span>
+          <span class="dl-cell__name">${escapeHTML(surahName(state, n, lang))}</span>
           <span class="dl-cell__state">${complete ? icon('check', { size: 13 }) : busy ? `<span class="dl-cell__spinner" role="status" aria-label="${t('common.loading', lang)}"></span>` : icon('download', { size: 13 })}</span>
         </button>
         ${total > 0 ? `<span class="dl-cell__bytes">${digits(Math.min(done, total), lang)}/${digits(total, lang)}</span>` : ''}
