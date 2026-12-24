@@ -2,6 +2,7 @@ import { initMushafSwipe } from './mushafSwipe.js';
 import { initFocusWake } from './focusWakeLock.js';
 import { initTasbihWake } from './tasbihWakeLock.js';
 import { rt } from './rt.js';
+import { bindOverlayPressTracking, isBackdropDismissal } from '../ui/overlayPress.js';
 import { closeNavDrawer } from './drawer.js';
 import { handleAdhanImport, handleImportFile, handleImportPlanFile } from './fileImports.js';
 import { handleFocusKeydown, navigateFocusAdjacent } from './focusRuntime.js';
@@ -430,6 +431,7 @@ function delegatedClick(e) {
   // (Handled first and separately so that closest() below never treats an unrelated
   // descendant — e.g. a modal's submit button — as if it clicked the overlay.)
   if (e.target.classList?.contains('modal-overlay')) {
+    if (!isBackdropDismissal(e.target)) return;
     recitation.stop();
     closeModal();
     return;
@@ -804,7 +806,19 @@ export function bindKeyDelegation() {
 }
 
 /** (5.17.335) The app's own form submission, bound with the click delegation
- *  rather than at the end of boot. See bindSubmitDelegation below. */
+ *  rather than at the end of boot.
+ *
+ *  It used to be added inside bindGlobalEvents(), which runs after the library
+ *  download. A sheet opened through the early click delegation and submitted
+ *  inside that window had no listener to stop it, so the browser did what a form
+ *  does: a GET navigation carrying every field in the URL. The sheet, and the
+ *  note typed in it, were destroyed - and the note landed in the URL bar and the
+ *  history. Found in gate 51591915689 (tests/e2e/sheet-dismiss-and-save.spec.js,
+ *  tablet) and present in gate 51582645199's trace too
+ *  (`GET /?amount=&note=Unsaved+draft`).
+ *
+ *  Capture phase, and preventDefault before anything else, so a submit cannot
+ *  become a navigation even if a handler throws. */
 function delegatedSubmit(e) {
   const form = e.target;
   if (!form || !form.dataset) return;
@@ -825,6 +839,7 @@ export function bindSubmitDelegation() {
 export function bindClickDelegation() {
   if (clickDelegationBound) return;
   clickDelegationBound = true;
+  bindOverlayPressTracking();
   document.addEventListener('click', delegatedClick);
 }
 
@@ -938,7 +953,6 @@ export function bindGlobalEvents() {
   });
 
   bindInputDelegation();
-
 
   let touchStartX = null;
   let touchStartY = null;

@@ -599,7 +599,11 @@ export const formHandlers = {
     const fd = new FormData(form);
     const rawAmount = String(fd.get('amount') ?? '').trim();
     const note = String(fd.get('note') ?? '');
-    store.dispatch(actions.logSadaqah(note, rawAmount === '' ? null : Number(rawAmount)));
+    const amount = rawAmount === '' ? null : Number(rawAmount);
+    // (5.17.335) An empty form logs nothing. Without this a second press after
+    // a reset writes a blank entry, which is how "one press, one gift" broke.
+    if (!note.trim() && amount == null) return;
+    store.dispatch(actions.logSadaqah(note, amount));
     const lang = store.getState().settings.language;
     showToast(t('worship.sadaqahLogged', lang));
     try {
@@ -614,7 +618,14 @@ export const formHandlers = {
         form.reset();
       }
     } catch {
-      closeModal();
+      // (5.17.335) The dispatch above has already logged the entry, so this is
+      // not a failed save: it is a list that could not refresh. Saying "something
+      // went wrong" over a gift that IS saved invites the reader to press Save
+      // again, and the second press logs it twice (measured: two entries for two
+      // presses). Reset the field so the sheet cannot be re-submitted with the
+      // same values, keep the sheet so the history is still on screen, and let
+      // the toast that already said the gift was logged stand.
+      form.reset();
     }
   },
 };
