@@ -262,6 +262,23 @@ class ScreenshotTest {
         save("mushaf-534-dark.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
+    @Test
+    fun mushafPage534Fitted() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(pageNumber = 534, autoFit = true)
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-534-fitted.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     // The countdown frames are gone on purpose. Liveness was never the question
     // these stills answer: Ahmed has watched the countdown tick on his own
     // phone, twice, at the numbers he cares about. Three attempts to film it

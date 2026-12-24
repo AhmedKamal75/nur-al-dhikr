@@ -1,0 +1,47 @@
+package com.nuraldhikr.app.mushaf
+
+/**
+ * The fit, ported from the web app rather than invented.
+ *
+ * `js/app/autoFit.js` bisects for the largest scale in [0.6, 2.2] whose
+ * measured page height fits the box, eight iterations so the interval ends
+ * under 0.01, and it answers honestly at both ends: if everything fits at the
+ * maximum the maximum is the answer, and if nothing fits at the minimum the
+ * minimum is, because a page that overflows is worse than a page that is small.
+ *
+ * `heightAt` must be monotonic non-decreasing, which real text layout is: a
+ * larger scale never makes the page shorter.
+ *
+ * The web app holds a committed scale across a page turn so the page does not
+ * jump size while the next fit is measured - it has an asynchronous frame to
+ * bridge. Here the fit is computed inside the composition, so there is no such
+ * frame. The held scale survives where it means something: in MANUAL mode the
+ * scale is the reader's own value and it is not recomputed per page at all.
+ */
+object MushafFit {
+    const val FIT_MIN = 0.6f
+    const val FIT_MAX = 2.2f
+    private const val ITERATIONS = 8
+    private const val PRECISION = 0.01f
+
+    fun computeFitScale(
+        boxHeightPx: Int,
+        heightAt: (Float) -> Int,
+        min: Float = FIT_MIN,
+        max: Float = FIT_MAX,
+    ): Float {
+        val box = boxHeightPx.coerceAtLeast(0)
+        if (box == 0) return min
+        if (heightAt(max) <= box) return max
+        if (heightAt(min) > box) return min
+        var lo = min
+        var hi = max
+        var i = 0
+        while (i < ITERATIONS && hi - lo > PRECISION) {
+            val mid = (lo + hi) / 2f
+            if (heightAt(mid) <= box) lo = mid else hi = mid
+            i++
+        }
+        return lo
+    }
+}

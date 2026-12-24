@@ -55,7 +55,7 @@ ls -la "$stills" || true
 # is a number the harness can invalidate, and one already did - a run that
 # produced exactly the four stills it was built to produce was marked failed for
 # not producing seven.
-for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark; do
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted; do
   if [ ! -s "$stills/$name.png" ]; then
     echo "::error::$name.png did not reach the runner"
     exit 1

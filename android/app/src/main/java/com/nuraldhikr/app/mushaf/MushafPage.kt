@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,6 +23,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -109,21 +117,74 @@ enum class MushafTypeface(val id: String, val family: FontFamily) {
     }
 }
 
+/**
+ * The page, fitted.
+ *
+ * The mechanism is the web app's: measure the page at a trial scale, bisect for
+ * the largest scale that fits the box (see [MushafFit]). AUTO fits each page;
+ * MANUAL uses the reader's own scale and does not recompute it per page, which
+ * is the behaviour that matters - a page that changes size when you turn it is
+ * worse than a small one.
+ *
+ * The measure is per verse rather than per page: each verse is its own row, so
+ * the page height is the sum of the rows, and measuring thirty rows eight times
+ * is cheap enough to do inside the composition.
+ */
 @Composable
 fun MushafPageView(
     pageNumber: Int,
     modifier: Modifier = Modifier,
     typeface: MushafTypeface = MushafTypeface.AmiriQuran,
-    textSizeSp: Float = 22f,
+    baseTextSizeSp: Float = 22f,
+    autoFit: Boolean = true,
+    readerFontScale: Float = 1f,
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    var box by remember { mutableStateOf(IntSize.Zero) }
+
     val ink = MaterialTheme.colorScheme.onBackground
     val gold = Color(0xFFA8823A)
+
+    val rosettePx = with(density) { 36.dp.toPx() }
+    val pagePaddingPx = with(density) { 36.dp.toPx() }
+    val spacingPx = with(density) { 10.dp.toPx() }
+    val headerPx = with(density) { 44.dp.toPx() }
+
+    val heightAt: (Float) -> Int = { scale ->
+        val textWidth = (box.width - pagePaddingPx - rosettePx).toInt().coerceAtLeast(1)
+        val style = TextStyle(fontFamily = typeface.family, fontSize = (baseTextSizeSp * scale).sp)
+        var total = 0f
+        page.chapters.forEach { chapter ->
+            if (chapter.startsHere) total += headerPx
+            chapter.verses.forEach { verse ->
+                total += measurer.measure(
+                    text = verse.text,
+                    style = style,
+                    constraints = Constraints(maxWidth = textWidth),
+                ).size.height + spacingPx
+            }
+        }
+        total.toInt()
+    }
+
+    val scale = if (!autoFit) {
+        // The reader's own value, held across pages.
+        readerFontScale
+    } else if (box.width > 0 && box.height > 0) {
+        remember(page, box, typeface, baseTextSizeSp) {
+            MushafFit.computeFitScale(box.height - pagePaddingPx.toInt(), heightAt)
+        }
+    } else {
+        1f
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .onSizeChanged { box = it }
             .padding(horizontal = 18.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -137,7 +198,7 @@ fun MushafPageView(
                         text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
                         style = TextStyle(
                             fontFamily = typeface.family,
-                            fontSize = (textSizeSp - 2).sp,
+                            fontSize = (baseTextSizeSp * scale - 2).sp,
                             color = ink,
                             textAlign = TextAlign.Center,
                         ),
@@ -146,7 +207,13 @@ fun MushafPageView(
                 }
             }
             chapter.verses.forEach { verse ->
-                VerseLine(verse = verse, typeface = typeface, textSizeSp = textSizeSp, ink = ink, gold = gold)
+                VerseLine(
+                    verse = verse,
+                    typeface = typeface,
+                    textSizeSp = baseTextSizeSp * scale,
+                    ink = ink,
+                    gold = gold,
+                )
             }
         }
     }
