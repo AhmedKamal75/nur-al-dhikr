@@ -45,16 +45,10 @@ class ScreenshotTest {
     @get:Rule
     val rule = createComposeRule()
 
-    /**
-     * The app's internal files directory, not the external one: `adb pull` cannot
-     * read /sdcard/Android/data on API 34 (scoped storage), but `run-as` can read
-     * `files/...` as the app's own uid because the build is debuggable.
-     */
-    private val outDir: File by lazy {
-        File(
-            InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
-            "screenshots",
-        ).apply { mkdirs() }
+    /** Where the stills are written inside the app, before the shell copies them out. */
+    private val localDir: File by lazy {
+        File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "screenshots")
+            .apply { mkdirs() }
     }
 
     /** A context whose resources answer in [language], so stringResource follows. */
@@ -66,21 +60,41 @@ class ScreenshotTest {
         return base.createConfigurationContext(config) to config
     }
 
+    /** Runs a shell command to completion and returns its stdout. */
+    private fun shell(command: String): String {
+        val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
+        return android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd)
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+    }
+
     /**
-     * Written to /data/local/tmp, which belongs to the shell user, not to the app.
+     * The still has to survive the test run and reach the runner.
      *
-     * Everything else lost: the app's own files vanish when the test run
-     * uninstalls the APK, and `run-as` then answers "unknown package". The shell
-     * directory survives the uninstall and `adb pull` can read it.
+     * Two walls, both hit already. `connectedDebugAndroidTest` uninstalls the APK
+     * when it finishes, so anything in the app's own directories is gone by the
+     * time `adb pull` or `run-as` runs. And /data/local/tmp belongs to the shell
+     * user, so the app cannot create a file there - `executeShellCommand` hands
+     * back the *read* end of the command's stdout, and writing to it fails with
+     * EBADF.
+     *
+     * So: the app writes into its own cache, and the shell copies it out through
+     * `run-as`, with the redirect performed by the shell on the far side of the
+     * pipe. The file then sits in /data/local/tmp owned by shell, outlives the
+     * uninstall, and `adb pull` can read it.
+     *
+     * The size is checked here, in the test, so a broken capture is a red run
+     * rather than a green one with an empty artifact.
      */
     private fun save(name: String, bitmap: Bitmap) {
-        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        automation.executeShellCommand("mkdir -p /data/local/tmp/screenshots").close()
-        val descriptor = automation.executeShellCommand("cat > /data/local/tmp/screenshots/$name")
-        java.io.FileOutputStream(descriptor.fileDescriptor).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        File(localDir, name).outputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
-        descriptor.close()
+        val target = "/data/local/tmp/screenshots/$name"
+        shell("mkdir -p /data/local/tmp/screenshots")
+        shell("run-as ${context.packageName} cat cache/screenshots/$name > $target")
+        val bytes = shell("stat -c %s $target").trim().toIntOrNull() ?: 0
+        check(bytes > 1024) { "capture $name never reached $target (size=$bytes)" }
     }
 
     private fun capture(mode: ThemeMode, language: String, name: String) {
