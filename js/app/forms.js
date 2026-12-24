@@ -605,7 +605,6 @@ export const formHandlers = {
     if (!note.trim() && amount == null) return;
     store.dispatch(actions.logSadaqah(note, amount));
     const lang = store.getState().settings.language;
-    showToast(t('worship.sadaqahLogged', lang));
     try {
       const { sadaqahHistoryHTML } = await import('../views/home.js');
       const list = document.querySelector('[data-gift-list]');
@@ -617,6 +616,7 @@ export const formHandlers = {
         );
         form.reset();
       }
+      showToast(t('worship.sadaqahLogged', lang));
     } catch {
       // (5.17.335) The dispatch above has already logged the entry, so this is
       // not a failed save: it is a list that could not refresh. Saying "something
@@ -626,6 +626,10 @@ export const formHandlers = {
       // same values, keep the sheet so the history is still on screen, and let
       // the toast that already said the gift was logged stand.
       form.reset();
+      // Both facts in one line: it saved, and the list does not show it yet.
+      // Resetting the field stops the accidental double tap; this message is
+      // what stops the deliberate one.
+      showToast(t('worship.sadaqahSavedListStale', lang), { assertive: true });
     }
   },
 };

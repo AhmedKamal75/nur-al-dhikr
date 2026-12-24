@@ -206,6 +206,7 @@ export const ar = {
   'worship.sadaqahHistory': 'العطاء الأخير',
   'worship.sadaqahEmpty': 'لا عطاء مسجل بعد — الأول يأخذ ثانية.',
   'worship.sadaqahLogged': 'تم التسجيل — تقبل الله.',
+  'worship.sadaqahSavedListStale': 'تم الحفظ. وهذا العطاء ليس في القائمة بعد.',
   'worship.undo': 'تراجع',
   'ramadan.notificationsGranted': 'تم تفعيل الإشعارات',
   'ramadan.notificationsDenied': 'لم يُسمح بالإشعارات',

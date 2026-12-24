@@ -222,6 +222,7 @@ export const en = {
   'worship.sadaqahHistory': 'Recent gifts',
   'worship.sadaqahEmpty': 'No gifts logged yet — the first one takes a second.',
   'worship.sadaqahLogged': 'Logged — may it be accepted.',
+  'worship.sadaqahSavedListStale': 'Saved. This gift is not in the list yet.',
   'worship.undo': 'Undo',
   'ramadan.notificationsGranted': 'Notifications enabled',
   'ramadan.notificationsDenied': 'Notifications were not allowed',

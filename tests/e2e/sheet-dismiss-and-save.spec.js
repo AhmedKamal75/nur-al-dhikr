@@ -99,7 +99,7 @@ test('a save whose list cannot refresh logs the gift once and keeps the sheet', 
   // The toast says the gift was logged, not that something went wrong: the
   // entry is saved and only the list refresh failed.
   await expect(page.locator('.toast, [role="status"], [role="alert"]').first()).toContainText(
-    /Logged/i
+    /not in the list yet/i
   );
 
   // A second press must not log a second gift from the same values.
