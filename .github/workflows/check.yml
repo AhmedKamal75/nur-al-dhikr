@@ -714,6 +714,34 @@ jobs:
         run: npx playwright install chromium
       - run: npx playwright test tests/e2e/a11y-axe.spec.js --project=chromium
 
+  generated-files:
+    name: generated files are current
+    runs-on: ubuntu-latest
+    if: ${{ !inputs.e2e_grep }}
+    # Four gate reds on 2026-12-24 came from this one class: the SW precache list,
+    # the agent map twice, and the agent map again after a rebase. Each arrived as
+    # a red three legs away from the mistake - a hygiene gate, or a unit test about
+    # a file that looked unrelated - so the mistake was never named. This job runs
+    # every generator and fails on any diff, so a forgotten generator reddens here,
+    # with the file it forgot in the log. Two minutes, and it replaces a habit.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run every generator
+        run: npm run gen
+      - name: Fail if a generated file changed
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::A generated file is out of date. Run 'npm run gen' and commit the result. The files are listed above."
+            git diff --name-only
+            exit 1
+          fi
+
   tajweed-rasm-audit:
     name: full-corpus cross-rasm Tajweed diagnostic
     runs-on: ubuntu-latest

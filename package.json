@@ -23,6 +23,7 @@
     "manifest:check": "node scripts/data-manifest.mjs --check",
     "whats-new": "node scripts/whats-new.mjs --write",
     "whats-new:check": "node scripts/whats-new.mjs --check",
+    "gen": "npm run whats-new && npm run manifest:generate && npm run snapshot-shell && node scripts/agent-map.mjs",
     "measure": "node scripts/measure.mjs",
     "audit:tajweed-rasm": "node scripts/audit-tajweed-rasm.mjs",
     "check": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && npm test",
