@@ -447,6 +447,19 @@ class ScreenshotTest {
                 "joins=${measured.joinsUsed} untouched=${measured.wordsUntouched}/${measured.wordsTotal} " +
                 "sp=${measured.fontSizeSp}",
         )
+        // The numbers, asserted rather than read off the picture: on page 534 the
+        // page is the one whose line filling the whole design was measured on, so
+        // a regression there is a regression in what the page is for. The cap is
+        // 3.5em, and a join longer than that means the stretch ran away.
+        if (page == 534) {
+            check(measured.linesFull >= 10) {
+                "page 534: only ${measured.linesFull} of 13 lines reach both edges " +
+                    "(capShort=${measured.linesShortByCap}, worstJoinEm=${measured.worstJoinEm})"
+            }
+            check(measured.worstJoinEm <= 3.6f) {
+                "page 534: worst join ${measured.worstJoinEm}em is past the 3.5em cap"
+            }
+        }
         save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
