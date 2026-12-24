@@ -229,6 +229,11 @@ class ScreenshotTest {
             rule.waitForIdle()
             rule.onNodeWithTag("home-scroll").performScrollToNode(hasTestTag("open-settings"))
             rule.waitForIdle()
+            // The still is evidence, not a picture to be interpreted: if the
+            // confidence line ever stops rendering, this is a red run naming the
+            // node rather than a still of a screen that looks like every other
+            // prayer app.
+            rule.onNodeWithTag("country-confidence").assertExists()
             save("bottom-dark-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
     }
