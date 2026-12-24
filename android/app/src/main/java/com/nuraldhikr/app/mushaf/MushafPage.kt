@@ -173,14 +173,14 @@ fun MushafPageView(
         var total = 0f
         page.chapters.forEach { chapter ->
             if (chapter.startsHere) total += headerPx
-            chapter.verses.forEach { verse ->
-                val textHeight = measurer.measure(
-                    text = verse.text,
-                    style = style,
-                    constraints = Constraints(maxWidth = textWidth),
-                ).size.height
-                total += maxOf(textHeight.toFloat(), rosetteRowPx) + spacingPx
+            val paragraph = chapter.verses.joinToString(" ") { verse ->
+                "${verse.text} \u06DD${toArabicDigits(verse.number)}"
             }
+            total += measurer.measure(
+                text = paragraph,
+                style = style,
+                constraints = Constraints(maxWidth = textWidth),
+            ).size.height + spacingPx
         }
         total.toInt()
     }
@@ -245,15 +245,30 @@ fun MushafPageView(
                     )
                 }
             }
-            chapter.verses.forEach { verse ->
-                VerseLine(
-                    verse = verse,
-                    typeface = typeface,
-                    textSizeSp = baseTextSizeSp * scale,
-                    ink = ink,
-                    gold = gold,
-                )
-            }
+            // One flowing paragraph per chapter, not a row per verse.
+            //
+            // The row-per-verse layout could not fit a page at any scale: 29 rows
+            // each at least a rosette tall came to 3297px in a 1857px box at the
+            // 0.6 floor, which is what the assertion reported. The web app flows
+            // verses into justified text with the ayah marker inline, so several
+            // verses share a line - that is the printed rhythm, and it is also
+            // why the page fits there.
+            //
+            // The marker is U+06DD END OF AYAH followed by the number: Amiri Quran
+            // draws it as the roundel, so the rosette is part of the text rather
+            // than a decoration beside it.
+            Text(
+                text = chapter.verses.joinToString(" ") { verse ->
+                    "${verse.text} \u06DD${toArabicDigits(verse.number)}"
+                },
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = (baseTextSizeSp * scale).sp,
+                    color = ink,
+                    textAlign = TextAlign.Justify,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
     }
