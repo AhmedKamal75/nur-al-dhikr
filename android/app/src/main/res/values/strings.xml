@@ -23,4 +23,7 @@
     <string name="adhkar_count">%1$d / %2$d</string>
     <string name="adhkar_tap">اضغط للتسبيح</string>
     <string name="open_adhkar">الأذكار</string>
+    <string name="licences_title">التراخيص</string>
+    <string name="licences_font_hafs">خط المصحف (KFGQPC Uthmanic HAFS) — نص الترخيص</string>
+    <string name="licences_close">إغلاق</string>
 </resources>

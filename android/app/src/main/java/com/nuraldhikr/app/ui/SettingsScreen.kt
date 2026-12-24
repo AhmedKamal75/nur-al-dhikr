@@ -7,13 +7,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -32,6 +38,19 @@ fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    val context = LocalContext.current
+    var showLicences by remember { mutableStateOf(false) }
+    // The face's licence requires the text to travel with the font, so it is
+    // read from the asset that sits beside the font file rather than retyped.
+    val fontLicence = remember {
+        runCatching {
+                context.assets
+                    .open("fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt")
+                    .bufferedReader()
+                    .use { it.readText() }
+            }
+            .getOrDefault("")
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -63,8 +82,33 @@ fun SettingsScreen(
                 )
             }
         }
+        Text(
+            text = stringResource(R.string.licences_title),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        TextButton(
+            onClick = { showLicences = true },
+            modifier = Modifier.testTag("licences-open"),
+        ) {
+            Text(stringResource(R.string.licences_font_hafs))
+        }
         TextButton(onClick = onBack, modifier = Modifier.testTag("settings-back")) {
             Text(stringResource(R.string.back_home))
         }
+    }
+    if (showLicences) {
+        AlertDialog(
+            onDismissRequest = { showLicences = false },
+            confirmButton = {
+                TextButton(
+                    onClick = { showLicences = false },
+                    modifier = Modifier.testTag("licences-close"),
+                ) {
+                    Text(stringResource(R.string.licences_close))
+                }
+            },
+            title = { Text(stringResource(R.string.licences_title)) },
+            text = { Text(fontLicence, style = MaterialTheme.typography.bodySmall) },
+        )
     }
 }

@@ -76,6 +76,14 @@ object MushafData {
  * page breaks.
  */
 enum class MushafTypeface(val id: String, val family: FontFamily) {
+    /**
+     * The page's face. Not one of the web app's four: it is the Complex's
+     * Uthmanic text font, chosen for the page because it carries the print's
+     * letterforms and has a real tatweel, so kashida lands inside the joins
+     * rather than between the words. Its file ships unmodified with its licence
+     * text beside it; see `android/docs/SOURCES.md`.
+     */
+    UthmanicHafs("uthmanicHafs", FontFamily(Font(R.font.kfgqpc_hafs_uthmanic_v22))),
     AmiriQuran("amiriQuran", FontFamily(Font(R.font.amiriquran))),
     Scheherazade("scheherazade", FontFamily(Font(R.font.scheherazadenew_regular))),
     Amiri("amiri", FontFamily(Font(R.font.amiri_regular))),
@@ -101,7 +109,7 @@ enum class MushafTypeface(val id: String, val family: FontFamily) {
 fun MushafPageView(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    typeface: MushafTypeface = MushafTypeface.AmiriQuran,
+    typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     baseTextSizeSp: Float = 22f,
     autoFit: Boolean = true,
     readerFontScale: Float = 1f,
