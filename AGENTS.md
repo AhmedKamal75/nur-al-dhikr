@@ -191,6 +191,16 @@ npm run e2e -- --project=chromium      # full browser suite
 Both must pass before you call anything finished. If a test is flaky, prove it
 in isolation and say so; do not delete a test to get green.
 
+**What the format check covers, and what it does not.** Hand-written source and
+documents are covered by `format:check`, and whoever writes one runs it before it
+lands - a formatter that rejects a document fights every future diff, so fix the
+document rather than the gate. Generated artifacts are excluded by directory in
+`.prettierignore`, with the reason beside the exclusion, because formatting them
+is meaningless and they are rewritten on every regeneration; what replaces the
+format check for those is determinism, so the generator must produce the same
+bytes from the same inputs. A new directory of either kind is a decision, not a
+default.
+
 ## 4. Adding things — the checklist that bites
 
 - **New `data-action`**: needs a handler AND an allowlist entry in

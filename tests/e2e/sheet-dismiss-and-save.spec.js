@@ -42,6 +42,7 @@ test('a press inside the sheet that ends on the overlay does not dismiss it', as
     const input = document.querySelector('[name="note"]');
     const overlay = document.querySelector('.modal-overlay');
     input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 
@@ -55,6 +56,7 @@ test('a press that starts and ends on the overlay still dismisses it', async ({ 
   await page.evaluate(() => {
     const overlay = document.querySelector('.modal-overlay');
     overlay.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    overlay.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 
@@ -102,8 +104,11 @@ test('a save whose list cannot refresh logs the gift once and keeps the sheet', 
     /not in the list yet/i
   );
 
-  // A second press must not log a second gift from the same values.
-  await page.locator('form[data-form="sadaqah-entry"] [type="submit"]').click();
+  // A second press must not log a second gift from the same values. After the
+  // reset the button is unavailable, so the second press has nothing to press -
+  // which is the affordance, not a silence: the reader can see why.
+  const save = page.locator('form[data-form="sadaqah-entry"] [type="submit"]');
+  await expect(save).toBeDisabled();
   await expect.poll(count).toBe(before + 1);
 });
 
@@ -156,16 +161,23 @@ test('a submit during boot does not navigate the page away', async ({ page }) =>
   await expect(page.locator('.modal-overlay')).toBeVisible({ timeout: 10000 });
   await page.locator('[name="note"]').fill('Note typed during boot');
 
+  // Capture the count BEFORE the press. `logged > 0` proves an entry exists, not
+  // that this press made it - a save that navigated nowhere and wrote nothing
+  // would pass it on a state that already had one. The sibling test in this file
+  // captures a before; this one now matches it.
+  const before = await page.evaluate(
+    async () => (await import('/js/core/state.js')).store.getState().sadaqahLog.length
+  );
+
   await page.locator('form[data-form="sadaqah-entry"] [type="submit"]').click();
 
   // The save itself succeeds here, so the form legitimately resets; what must
   // not happen is the sheet going away, the gift going missing, or the note
-  // reaching the URL. Without the entry assertion a save that navigated nowhere
-  // and wrote nothing would pass.
+  // reaching the URL.
   const logged = await page.evaluate(
     async () => (await import('/js/core/state.js')).store.getState().sadaqahLog.length
   );
-  expect(logged).toBeGreaterThan(0);
+  expect(logged).toBe(before + 1);
   await expect(page.locator('.modal-overlay')).toBeVisible();
   expect(page.url()).not.toContain('note=');
   expect(page.url()).not.toContain('amount=');
@@ -187,6 +199,12 @@ test('a slow press that starts in the sheet and ends on the backdrop does not di
         const input = document.querySelector('[name="note"]');
         const overlay = document.querySelector('.modal-overlay');
         input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        // A real gesture releases before it clicks; the release is what tells
+        // the press rule that this click belongs to this gesture.
+        setTimeout(
+          () => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })),
+          1400
+        );
         setTimeout(() => {
           overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }));
           resolve();
@@ -196,4 +214,23 @@ test('a slow press that starts in the sheet and ends on the backdrop does not di
 
   await expect(page.locator('.modal-overlay')).toBeVisible();
   await expect(page.locator('[name="note"]')).toHaveValue('Note dragged over');
+});
+
+test('an empty gift form offers no Save, and a filled one does', async ({ page }) => {
+  await openSadaqahSheet(page);
+  const save = page.locator('form[data-form="sadaqah-entry"] [type="submit"]');
+
+  // Nothing typed: the button is unavailable rather than a press that does
+  // nothing and says nothing.
+  await expect(save).toBeDisabled();
+
+  await page.locator('[name="note"]').fill('Food for a neighbour');
+  await expect(save).toBeEnabled();
+
+  await page.locator('[name="note"]').fill('');
+  await expect(save).toBeDisabled();
+
+  // Whitespace is not a note either, and the submit handler trims the same way.
+  await page.locator('[name="note"]').fill('   ');
+  await expect(save).toBeDisabled();
 });

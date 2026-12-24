@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.335 - A mis-aimed tap keeps what you typed
+
+Date: 2026-12-24
+
+- A tap that began in a field and landed just outside a sheet could close it and throw away what you had typed, on the item, category and library editors. It stays open now. In the other direction, a gesture the browser cancelled could leave a sheet that would not close; it closes again.
+
+Arabic title: نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته
+
+Arabic: كانت النقرة التي تبدأ في حقل وتنتهي قليلًا خارج اللوحة قد تُغلقها فيضيع ما كتبته، في محرّري العنصر والتصنيف والمكتبة. وصارت اللوحة تبقى مفتوحة. وفي المقابل، كان إيماء يلغيه المتصفح قد يترك لوحة لا تُغلق؛ وصارت تُغلق.
+
 ## v5.17.334 - A tap on Save no longer loses what you typed
 
 Date: 2026-12-24
