@@ -437,58 +437,67 @@ test('once the layout has settled, a target that is genuinely off screen still c
  * which mechanism moved them - and it must not conclude anything from a page
  * that has simply not started moving.
  */
-test('a smooth scroll the compositor never starts still lands the verse', async ({ page }) => {
-  test.setTimeout(60000);
-  await page.addInitScript(() => {
-    const real = Element.prototype.scrollIntoView;
-    window.__instantScrolls = 0;
-    window.__smoothScrolls = 0;
-    Element.prototype.scrollIntoView = function (arg) {
-      const behavior = arg && typeof arg === 'object' ? arg.behavior : arg;
-      if (behavior === 'smooth') {
-        window.__smoothScrolls++;
-        return; // accepted, never animates: a starved compositor
-      }
-      window.__instantScrolls++;
-      return real.call(this, arg);
-    };
-  });
+test.describe('a starved compositor', () => {
+  // The premise, forced rather than hoped for. On a tall viewport the marked
+  // verse is already on screen at load, so no scroll is needed and this test
+  // proves nothing while passing - which is what the 4-viewport matrix caught on
+  // its first run, on [desktop] only. At 400px the verse is always below the
+  // fold, so "the app fell back to an instant scroll" means what it says.
+  test.use({ viewport: { width: 1280, height: 400 } });
 
-  await page.goto('./#/mushaf?s=2&ay=255');
-  await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
-    timeout: 20000,
-  });
+  test('a smooth scroll the compositor never starts still lands the verse', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.addInitScript(() => {
+      const real = Element.prototype.scrollIntoView;
+      window.__instantScrolls = 0;
+      window.__smoothScrolls = 0;
+      Element.prototype.scrollIntoView = function (arg) {
+        const behavior = arg && typeof arg === 'object' ? arg.behavior : arg;
+        if (behavior === 'smooth') {
+          window.__smoothScrolls++;
+          return; // accepted, never animates: a starved compositor
+        }
+        window.__instantScrolls++;
+        return real.call(this, arg);
+      };
+    });
 
-  let samples = [];
-  try {
-    await expect
-      .poll(
-        async () => {
-          const b = await box(page);
-          samples.push(b);
-          return b.inView;
-        },
-        { timeout: 8000 }
-      )
-      .toBe(true);
-  } catch {
+    await page.goto('./#/mushaf?s=2&ay=255');
+    await expect(page.locator(TARGET), 'the requested ayah must be marked').toHaveCount(1, {
+      timeout: 20000,
+    });
+
+    let samples = [];
+    try {
+      await expect
+        .poll(
+          async () => {
+            const b = await box(page);
+            samples.push(b);
+            return b.inView;
+          },
+          { timeout: 8000 }
+        )
+        .toBe(true);
+    } catch {
+      const counts = await page.evaluate(() => ({
+        instant: window.__instantScrolls,
+        smooth: window.__smoothScrolls,
+      }));
+      throw new Error(
+        `the verse never came into view when smooth scrolling never started: ` +
+          `${samples.length} samples, last ${JSON.stringify(samples[samples.length - 1])}, ` +
+          `scrollIntoView calls ${JSON.stringify(counts)}`
+      );
+    }
     const counts = await page.evaluate(() => ({
       instant: window.__instantScrolls,
       smooth: window.__smoothScrolls,
     }));
-    throw new Error(
-      `the verse never came into view when smooth scrolling never started: ` +
-        `${samples.length} samples, last ${JSON.stringify(samples[samples.length - 1])}, ` +
-        `scrollIntoView calls ${JSON.stringify(counts)}`
-    );
-  }
-  const counts = await page.evaluate(() => ({
-    instant: window.__instantScrolls,
-    smooth: window.__smoothScrolls,
-  }));
-  test.info().annotations.push({
-    type: 'starved-scroll-observed',
-    description: JSON.stringify(counts),
+    test.info().annotations.push({
+      type: 'starved-scroll-observed',
+      description: JSON.stringify(counts),
+    });
+    expect(counts.instant, 'the app must fall back to an instant scroll').toBeGreaterThan(0);
   });
-  expect(counts.instant, 'the app must fall back to an instant scroll').toBeGreaterThan(0);
 });
