@@ -2,7 +2,11 @@ package com.nuraldhikr.app
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Environment
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.provider.MediaStore
+import android.util.Log
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +46,10 @@ import java.util.Locale
 @RunWith(AndroidJUnit4::class)
 class ScreenshotTest {
 
+    private companion object {
+        const val TAG = "SCREENSHOT"
+    }
+
     @get:Rule
     val rule = createComposeRule()
 
@@ -60,49 +68,51 @@ class ScreenshotTest {
         return base.createConfigurationContext(config) to config
     }
 
-    /** Runs a shell command to completion and returns its stdout. */
-    private fun shell(command: String): String {
-        val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
-        return android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd)
-            .use { it.readBytes().toString(Charsets.UTF_8) }
-    }
-
     /**
      * The still has to survive the test run and reach the runner.
      *
-     * Three walls, all hit already, each one measured rather than guessed:
+     * Three routes failed before this one, each for a reason worth keeping:
      *
-     * 1. `connectedDebugAndroidTest` uninstalls the APK when it finishes, so
-     *    anything in the app's own directories is gone before `adb pull` runs,
-     *    and `run-as` then answers "unknown package".
-     * 2. /data/local/tmp belongs to the shell user, so the app cannot create a
-     *    file there itself.
-     * 3. `executeShellCommand` hands back the *read* end of the command's
-     *    stdout. Writing a bitmap into it fails with EBADF (bad file
-     *    descriptor), which is what the previous attempt did.
+     * 1. The app's own directory. `connectedDebugAndroidTest` uninstalls the
+     *    APK when it finishes, so the files are gone before `adb pull` runs and
+     *    `run-as` then answers "unknown package". The app's *external* files
+     *    directory is no better: scoped storage refuses `adb pull` there.
+     * 2. /data/local/tmp. It belongs to the shell user, so the app cannot
+     *    create a file in it.
+     * 3. `UiAutomation.executeShellCommandRw`, to let the shell's own `cat`
+     *    write the file. The write side worked; the read side then failed with
+     *    EBADF, because closing the write descriptor invalidated the one the
+     *    pair handed back for stdout.
      *
-     * `executeShellCommandRw` is the one that works: it gives a writable pipe
-     * to the command's stdin, so the shell's own `cat` creates the file in its
-     * own directory. The bytes then outlive the uninstall and `adb pull` reads
-     * them.
+     * MediaStore is the route that needs no pipe and no privilege: the app
+     * inserts into the user's Pictures collection (no permission needed for its
+     * own insert on API 29+), writes the PNG, and clears IS_PENDING. The file
+     * then sits at /sdcard/Pictures/NurAlDhikr/, which `adb pull` reads and
+     * which survives the uninstall.
      *
-     * The size is checked here, in the test, so a broken capture is a red run
-     * rather than a green one with an empty artifact. That check has already
-     * earned its place: it is what turned this run red instead of shipping an
-     * empty screenshots directory.
+     * The size is checked here, so a broken capture is a red run rather than a
+     * green one with an empty artifact. That check has already earned its keep:
+     * it is what turned two runs red instead of shipping nothing quietly.
      */
     private fun save(name: String, bitmap: Bitmap) {
-        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        val target = "/data/local/tmp/screenshots/$name"
-        shell("mkdir -p /data/local/tmp/screenshots")
-        val (stdin, stdout) = automation.executeShellCommandRw("cat > $target")
-        java.io.FileOutputStream(stdin.fileDescriptor).use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val resolver = context.contentResolver
+        val pending = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/NurAlDhikr")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
-        // Reading the command's stdout to EOF is what waits for `cat` to exit.
-        android.os.ParcelFileDescriptor.AutoCloseInputStream(stdout).use { it.readBytes() }
-        val bytes = shell("stat -c %s $target").trim().toIntOrNull() ?: 0
-        check(bytes > 1024) { "capture $name never reached $target (size=$bytes)" }
+        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, pending)
+            ?: error("MediaStore refused an insert for $name")
+        resolver.openOutputStream(uri).use { out ->
+            checkNotNull(out) { "no output stream for $name" }
+            check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) { "PNG encode failed for $name" }
+        }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        val bytes = resolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: 0L
+        Log.i(TAG, "still $name: $bytes bytes at $uri")
+        check(bytes > 1024) { "capture $name came out at $bytes bytes" }
     }
 
     private fun capture(mode: ThemeMode, language: String, name: String) {

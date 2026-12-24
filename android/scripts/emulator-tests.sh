@@ -36,8 +36,10 @@ rc=0
 # Evidence, always. Each line swallows its own failure so one missing file does
 # not hide the rest.
 adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
-adb shell ls -la /data/local/tmp/screenshots > "$RUNNER_TEMP/stills-on-device.txt" 2>&1 || true
-adb pull /data/local/tmp/screenshots "$stills" || true
+# The stills live where the app put them: its own Pictures collection, which
+# adb can read and which outlives the uninstall the test task performs.
+adb shell ls -la /sdcard/Pictures/NurAlDhikr > "$RUNNER_TEMP/stills-on-device.txt" 2>&1 || true
+adb pull /sdcard/Pictures/NurAlDhikr "$stills" || true
 adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
 ls -la "$stills" || true
 
