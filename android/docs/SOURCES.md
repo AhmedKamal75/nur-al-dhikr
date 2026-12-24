@@ -114,6 +114,16 @@ conditions sits against the granted right to copy and distribute; it is read
 here as barring a derivative font product rather than a copy inside software,
 and that reading was put to Ahmed's agent before the file was added.
 
-**Status: agreed as the page's face, not yet in the app.** The two faces it was
+**One known difference from the print.** U+06DF ARABIC SMALL HIGH ROUNDED
+ZERO - the mark over the waw in أُو۟لَٰٓئِكَ - is drawn as a filled dot by this
+face, where the print draws a small open circle. It appears 3,988 times across
+573 of the 604 pages, so it is on nearly every page and it is a face decision,
+not a bug: every character in the page text exists in the font, nothing falls
+back to .notdef, and at reading size a filled dot and an open circle are the
+same dot. It becomes visible only when the page is magnified. A face that drew
+it open at the same quality would be preferred; that is a reason to prefer a
+face, not a reason to delay this one.
+
+**Status: the page's face, in the app as of `829b054`.** The two faces it was
 judged against, and the counts behind the choice, are in
 [MUSHAF-PLAN.md](MUSHAF-PLAN.md).
