@@ -146,6 +146,8 @@ test('the tag counts are the ones the commit message reports', () => {
   // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
   // viewport to ask whether an off-screen target stays off screen, so it joins
   // the geometry tier. 49 -> 50.
-  assert.equal(geometry, 50, `@geometry count moved to ${geometry}`);
+  // (v5.17.333) 50 -> 51: nav-drawer-escape-boot's bound-once test pins 393x852
+  // because the drawer is the phone surface.
+  assert.equal(geometry, 52, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

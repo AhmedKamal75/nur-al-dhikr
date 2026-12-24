@@ -13,6 +13,7 @@ import {
   spreadRightPage,
 } from '../services/mushaf.js';
 import { setFlipDirection } from '../ui/readingTokens.js';
+import { isModalOpen } from '../ui/modal.js';
 
 /**
  * app/recitationFollow.js — follow-along effects for continuous
@@ -92,6 +93,20 @@ export async function maybeFollowRecitation(state) {
     const target = spreadOn ? spreadRightPage(page) : page;
     const shown = spreadOn ? spreadRightPage(current) : current;
     if (target !== shown) {
+      // (v5.17.333) The app may not move the page under a reader who is
+      // interacting with it. This jump is a NAVIGATE, and a NAVIGATE closes
+      // whatever dialog is open (app/stateSub.js, the v3.4 rule that keeps a
+      // stale card menu off a view the reader has left). So a reader who
+      // starts a surah and then opens the Mushaf's ⋯ sheet had the sheet
+      // dismissed ~2s later by this effect, which reads as the app refusing
+      // the tap — the a11y-axe phone-landscape red of 2026-12-24.
+      //
+      // SKIP, deliberately, not defer: `rt.lastFollowedAyahKey` is already
+      // written above, so this ayah's jump is dropped and the NEXT ayah picks
+      // the reader up. A deferral would need a queue or a close hook, and a
+      // close hook means grabbing the page the instant the sheet shuts. The
+      // drawer is matched by the same class the app's other dialog guards use.
+      if (isModalOpen() || document.body.classList.contains('nav-drawer-open')) return;
       try {
         await ensureMushafNavigationPages(page);
       } catch {

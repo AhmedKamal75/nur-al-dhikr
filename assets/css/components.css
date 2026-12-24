@@ -2536,11 +2536,11 @@ body.is-mushaf-fullscreen #playerbar:has(.player-bar--min) {
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
   gap: var(--space-2);
 }
-@media (max-width: 480px) {
-  .dl-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
+/* (B187) The column count AND the phone-width reveal both live in
+   deslopify.css: `.view--audio .dl-grid` is more specific than `.dl-grid`, and
+   a media block here would sit before the base rule below, so it would lose to
+   `display: none` on source order. One sheet, after the base rule, is the only
+   place both can win. */
 .dl-cell {
   display: flex;
   flex-direction: column;
@@ -2589,6 +2589,17 @@ body.is-mushaf-fullscreen #playerbar:has(.player-bar--min) {
 .dl-cell__num {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+/* (B187) The surah's name on a phone, where there is no hover title and no
+   room for a screen reader to be the only reader who gets it. Hidden above
+   480px, where the grid is unchanged. It wraps rather than truncates: a name
+   the app declined to finish is worse than no name at all. */
+.dl-cell__name {
+  display: none;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 .dl-cell__bytes {
   font-size: var(--fs-caption);
@@ -3601,4 +3612,106 @@ a.view-sheet__row {
   color: var(--color-text);
   font-size: var(--fs-sm);
   text-align: center;
+}
+
+/* (B189) Two families moved out of assets/css/quran.css, which only the reader
+   routes load. The Offline view renders the sheet rows and the tajweed course
+   list renders the legend swatches, so on those routes the rows had no 52px
+   tap target and the swatches had no size at all - the legend read as a list
+   of names with nothing beside them. The route-scoped CSS guard had both on
+   its allowlist; they come off it with this move. */
+.mushaf-sheet__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  /* (v5.17.62, liquid glass) transparent so the group's shared tint reads
+     through; hover stays the opaque gated surface for clear feedback. */
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.mushaf-sheet__row + .mushaf-sheet__row {
+  border-block-start: 1px solid var(--color-border);
+}
+.mushaf-sheet__row:hover {
+  background: var(--color-surface-alt);
+}
+.mushaf-sheet__row:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus) inset;
+}
+.mushaf-sheet__row svg {
+  flex-shrink: 0;
+  color: var(--color-primary-text);
+}
+.mushaf-sheet__label {
+  flex: 1;
+}
+/* (v5.12.0) live values on sheet action rows (speed ×N, sleep countdown)
+   — pushed to the row's far end in both directions. */
+.mushaf-sheet__value {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mushaf-sheet__row--toggle .switch {
+  flex-shrink: 0;
+}
+.tajweed-legend__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+/* (v4.5.2) rules the standard chart leaves uncolored get an outline-only
+   swatch — visually "known, deliberately not marked". */
+.tajweed-legend__swatch--plain {
+  background: transparent;
+  border: 1.5px dashed var(--color-border-strong);
+}
+
+/* (B189) The Home digest, the hifz-due pill and the settings chip wrap, moved
+   out of assets/css/quran.css for the same reason as the sheet rows above:
+   Home and Settings render them and never load that sheet, so the digest chips
+   wrapped one per line, the pill lost its background and the chip wrap lost
+   its inline layout. */
+.hifz-due {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--cat-violet) 12%, transparent);
+  color: var(--cat-violet-text);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.panel--hifz {
+  gap: var(--space-2);
+}
+/* (v5.6.0, B-1) review-due digest rows: one chip per memory, wrapping. */
+.panel--review-digest {
+  gap: var(--space-2);
+}
+.review-digest__rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+}
+.review-digest__row {
+  display: contents;
+}
+
+.mushaf-folder-chip-wrap {
+  display: inline-flex;
+  align-items: center;
 }

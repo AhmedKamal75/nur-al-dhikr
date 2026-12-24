@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.333",
+      "title": "Names on the audio grid, and a bigger nav label",
+      "titleAr": "أسماء السور على شبكة الصوتيات، وعناوين تنقّل أكبر",
+      "date": "2026-12-24",
+      "en": "Opening More while a surah was playing could move the page and shut the sheet you had just opened; the page now stays put while the sheet is open, and a few controls on the Offline library and Home screens are readable and tappable again. …",
+      "ar": "كان فتح «المزيد» وسورة تُتلى قد ينقل الصفحة ويغلق اللوحة التي فتحتها للتو؛ وصارت تبقى مفتوحة والصفحة تبقى مكانها حتى تغلقها، وصارت عناصر تحكم في شاشتي المكتبة دون اتصال والرئيسية مقروءة وقابلة للنقر مرة أخرى. كانت شبكة الصوتيات تعرض السور بأرقام وحدها. صارت تعرض أسماءها، وصارت عناوين قائمة التنقل أكبر، لكنها تقف عند ١٢ بكسل لأن سبعة منها لا تتّسع في شريط الهاتف لو كبرت أكثر."
+    },
+    {
       "version": "5.17.332",
       "title": "The audio list shows surah names",
       "titleAr": "صفحة القراء والصوتيات تعرض أسماء السور",
@@ -32,14 +40,6 @@
       "date": "2026-12-23",
       "en": "Arabic search matched the word and marked nothing. The word is marked now, on the page as it is written, even though the text carries vowel marks and you typed none. …",
       "ar": "كان البحث بالعربية يجد الكلمة ولا يُبرز شيئًا. صار يُبرزها الآن على الصفحة كما هي مكتوبة، وإن كان النص يحمل حركات ولم تكتبها. وصار سطر الترجمة يبدأ من موضع الكلمة بدلًا من أول النص."
-    },
-    {
-      "version": "5.17.328",
-      "title": "Updates now actually arrive",
-      "titleAr": "التحديثات تصل الآن فعلًا",
-      "date": "2026-12-23",
-      "en": "The app had been keeping its old copies of itself on your device, so after an update the screen in front of you could still be the previous version's while the list of changes said otherwise. …",
-      "ar": "كان التطبيق يحتفظ على جهازك بنسخ قديمة من نفسه، فبعد التحديث قد تبقى الشاشة التي أمامك من الإصدار السابق، بينما تقول ملاحظات الإصدار غير ذلك. صار يحتفظ بنسخة واحدة ويُزيل البقية، فما تعد به تلك الملاحظات هو ما تحصل عليه."
     }
   ]
 }

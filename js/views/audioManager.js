@@ -207,6 +207,7 @@ export function renderAudio(state) {
           title="${escapeHTML(unavailable ? t('audio.surahUnavailable', lang) : surahName(state, n, lang))}"
           aria-label="${escapeHTML(unavailable ? `${surahName(state, n, lang)} — ${t('audio.surahUnavailable', lang)}` : `${surahName(state, n, lang)} — ${dl ? t('audio.play', lang) : t('audio.downloadFile', lang)}`)}">
           <span class="dl-cell__num">${label}</span>
+          <span class="dl-cell__name">${escapeHTML(surahName(state, n, lang))}</span>
           <span class="dl-cell__state">${dl ? icon('play', { size: 13 }) : busy ? `<span class="dl-cell__spinner" role="status" aria-label="${t('common.loading', lang)}"></span>` : unavailable ? icon('close', { size: 13 }) : icon('download', { size: 13 })}</span>
         </button>
         ${

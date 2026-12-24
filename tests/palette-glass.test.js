@@ -298,7 +298,15 @@ test('palette-glass: sheets wear the tint + hairline, blur inherited from the mo
     mushafSheet.includes('var(--glass-bg-strong)'),
     '.mushaf-sheet__group reads the shared tint'
   );
-  const mushafRow = ruleBody(QURAN, /\.mushaf-sheet__row\s*\{([\s\S]*?)\n\}/);
+  // (B189) The row moved to components.css: the Offline view renders it and
+  // never loads the reader's sheet, so the rule has to be global. The claim
+  // this asserts is about the tint, not about which file holds it, so the
+  // rule is looked up in both and the file that holds it is named in the
+  // failure rather than asserted.
+  const ROW = /\.mushaf-sheet__row\s*\{([\s\S]*?)\n\}/;
+  const rowMatch = COMPONENTS.match(ROW) || QURAN.match(ROW);
+  assert.ok(rowMatch, 'the sheet row rule exists in a stylesheet that loads on every route');
+  const mushafRow = rowMatch[1];
   assert.ok(
     mushafRow.includes('background: transparent'),
     '.mushaf-sheet__row stays transparent so the group tint reads through'
