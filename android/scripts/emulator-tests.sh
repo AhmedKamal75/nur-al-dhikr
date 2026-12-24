@@ -28,6 +28,12 @@ adb shell wm dismiss-keyguard || true
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell settings put system screen_off_timeout 2147483647 || true
 
+# The default AVD is 320dp wide, so a still showed a narrow phone and invited
+# judgements about cramped text that are not true of the device the app is for.
+# 1080x2280 at 420dpi is about 411x869dp, which is a current phone.
+adb shell wm size 1080x2280 || true
+adb shell wm density 420 || true
+
 # The gate. Its status is kept rather than thrown away, because the evidence
 # below is worth collecting even when it fails.
 rc=0
