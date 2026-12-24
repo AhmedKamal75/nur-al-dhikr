@@ -693,6 +693,7 @@ export const ar = {
   'search.quranResults': 'من القرآن',
   'search.mushafPage': 'المصحف · ص {page}',
   'search.relatedRoot': 'مرتبط بالجذر: {root}',
+  'search.rootBoundary': 'الآيات التالية فيها كلمات من الجذر نفسه، لا الكلمة التي بحثت عنها.',
   'search.loadingCorpus': 'يتم تحميل نص القرآن للبحث الكامل — وبعد التحميل يعمل دون اتصال للأبد.',
   // v5.2.74 tafsir result group in the Search view (UP-08).
   'search.tafsirResults': 'من التفسير',

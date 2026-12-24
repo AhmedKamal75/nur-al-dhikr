@@ -32,12 +32,25 @@ export function findCategoryEntry(state, categoryId) {
   return null;
 }
 
-export function itemClipboardText(item, lang) {
+/**
+ * (C107) The copy produces what the card shows, and it asks the SAME predicate
+ * the card asks. The card passes its two toggles into showTransliterationFor /
+ * showTranslationFor (js/ui/card.js:86); this called both with no second
+ * argument, so `allowed` defaulted to true and the copy ignored the toggle the
+ * card obeyed - turn translations off and Copy still carried them.
+ */
+export function itemClipboardText(
+  item,
+  lang,
+  { showTranslation = true, showTransliteration = true } = {}
+) {
   // Strict language separation: AR copies the Arabic matn only; EN copies
   // matn + transliteration + English translation.
   const parts = [item.arabic];
-  if (showTransliterationFor(lang) && item.transliteration) parts.push(item.transliteration);
-  if (showTranslationFor(lang)) {
+  if (showTransliterationFor(lang, showTransliteration) && item.transliteration) {
+    parts.push(item.transliteration);
+  }
+  if (showTranslationFor(lang, showTranslation)) {
     const tr = translationFor(item, lang);
     if (tr) parts.push(tr);
   }

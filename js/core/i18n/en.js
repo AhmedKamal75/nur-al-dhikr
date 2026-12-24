@@ -747,6 +747,8 @@ export const en = {
   'search.quranResults': "From the Qur'an",
   'search.mushafPage': 'Mushaf · p. {page}',
   'search.relatedRoot': 'Related root: {root}',
+  'search.rootBoundary':
+    'The ayahs below contain a related word rather than the one you searched for.',
   'search.loadingCorpus':
     'Loading the Qur\u2019an text for full-text search \u2014 once loaded, this works offline forever.',
   // v5.2.74 tafsir result group in the Search view (UP-08).
@@ -1933,7 +1935,7 @@ export const en = {
   'hadith.jump': 'Go',
   'hadith.jumpInvalid': 'Enter a hadith number (1 or higher).',
   'hadith.jumpOutOfRange': 'This book has {n} — enter a number up to {max}.',
-  'hadith.jumpPlaceholder': 'Hadith №',
+  'hadith.jumpPlaceholder': 'Hadith #',
   'hadith.noResults': 'No hadith matches this search or chapter.',
   'hadith.pageStatus': '{from}\u2013{to} of {total} · page {p}/{pages}',
   'hadith.dailyTitle': 'Hadith of the day',

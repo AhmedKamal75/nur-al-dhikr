@@ -157,6 +157,36 @@ describe('search hits: mushaf chip href and honest absence', () => {
     });
   });
 
+  test('the boundary line appears only between literal and expanded hits', () => {
+    withIndex(() => {
+      // Every hit here is literal, so there is no boundary to explain and the
+      // line must not render - a query where everything matches exactly looks
+      // exactly as it did before this card.
+      const html = renderSearch(searchState({ ayahPages: { '2:5': 42 } }));
+      assert.ok(!html.includes('quran-hit-list__boundary'), 'no divider when every hit is literal');
+
+      // The contract itself: the divider sits between the two groups, keyed on
+      // viaRoot, and its sentence is the settled one in both languages.
+      const src = readProject('js/views/search.js');
+      assert.match(
+        src,
+        /literalHits\.map[\s\S]*boundary[\s\S]*expandedHits\.map/,
+        'literal hits, then the boundary, then the expanded ones'
+      );
+      const en = readProject('js/core/i18n/en.js');
+      const ar = readProject('js/core/i18n/ar.js');
+      assert.match(
+        en,
+        /search\.rootBoundary':\s*\n?\s*['"]The ayahs below contain a related word rather than the one you searched for\./,
+        'English boundary line is the settled sentence'
+      );
+      assert.ok(
+        ar.includes('الآيات التالية فيها كلمات من الجذر نفسه، لا الكلمة التي بحثت عنها.'),
+        'Arabic boundary line is the settled sentence'
+      );
+    });
+  });
+
   test('root-expanded hits disclose why the ayah matched', () => {
     withIndex(() => {
       const html = renderSearch(searchState({ ayahPages: { '2:5': 42 } }));

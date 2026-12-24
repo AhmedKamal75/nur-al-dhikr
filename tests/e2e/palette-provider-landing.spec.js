@@ -185,6 +185,10 @@ test('a landing that inserts a row above keeps the selection on the row, not the
   await input.fill('الرحمن');
   // Seven rows before the Qur'an index lands: the adhkar and asma hits, then
   // the library group's "See all". The reader arrows onto the sixth of them.
+  // (C106) The sixth row is an adhkar row now, not the asma one: the library
+  // fold matches the basmala's «الرحمن» - the row folds to «بسم الله الرحمن
+  // الرحيم» where the old fold turned the superscript alef into a full one and
+  // read «الرحمان», a word the reader did not type. The count of seven holds.
   await expect(page.locator('#palette-results .palette__item')).toHaveCount(7);
 
   await input.focus();
@@ -201,7 +205,7 @@ test('a landing that inserts a row above keeps the selection on the row, not the
     });
   const before = await read();
   expect(before.idx).toBe('5');
-  expect(before.itemId).toBe('asma-001');
+  expect(before.itemId).toBe('adh-eve-003c');
 
   await page.evaluate(() =>
     document
@@ -226,7 +230,7 @@ test('a landing that inserts a row above keeps the selection on the row, not the
   // The identity is the row's own id: both this row and the one that would sit
   // at its old position carry data-action="open-focus", so the action alone
   // cannot tell them apart and the text could change with a translation.
-  expect(after.itemId).toBe('asma-001');
+  expect(after.itemId).toBe('adh-eve-003c');
   expect(after.text).toBe(before.text);
   expect(after.idx).not.toBe(before.idx);
   expect(after.idx).toBe('6');
@@ -266,7 +270,9 @@ test('a landing after "See all" keeps the expanded row the reader is looking at 
   // The reader taps the library group's "See all", which opens 15 more rows and
   // leaves them looking at the row where the expansion happened.
   await page.locator('[data-palette-group="library"]').click();
-  await expect(page.locator('#palette-results .palette__item')).toHaveCount(21);
+  // (C106) 35 rather than 21: the fold now reaches the nineteen adhkar rows
+  // that carry the basmala, whose «الرحمن» the old fold rewrote to «الرحمان».
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(35);
 
   const read = () =>
     page.evaluate(() => {
@@ -301,7 +307,9 @@ test('a landing after "See all" keeps the expanded row the reader is looking at 
   );
   // Only the navigate row landed above the reader; the reciter rows that came
   // with it are below the library group, so the index moves by exactly one.
-  await expect(page.locator('#palette-results .palette__item')).toHaveCount(27);
+  // (C106) 41 rather than 27, the same fourteen adhkar rows the fold now
+  // reaches: the landing still inserts exactly one row above the reader.
+  await expect(page.locator('#palette-results .palette__item')).toHaveCount(41);
   const after = await read();
   expect(after.itemId).toBe(before.itemId);
   expect(after.idx).toBe('7');
