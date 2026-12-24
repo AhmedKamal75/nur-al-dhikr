@@ -334,21 +334,46 @@ fun MushafGridPage(
                                 ),
                                 maxLines = 1,
                             )
-                            GridLineType.AYAH -> Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                for (item in lineItems(line, page)) {
-                                    Text(
-                                        text = item,
+                            GridLineType.AYAH -> {
+                                // A line that is nearly full is spread to the page's
+                                // edges, the way the print fills a line. A line much
+                                // shorter than the page is CENTRED instead: spreading
+                                // it opens gaps the print never has, and page 1 showed
+                                // how bad that gets - its eight short lines read as
+                                // words scattered across the paper.
+                                val items = lineItems(line, page)
+                                val natural = if (items.isEmpty()) {
+                                    0f
+                                } else {
+                                    measurer.measure(
+                                        text = items.joinToString(" "),
                                         style = TextStyle(
                                             fontFamily = typeface.family,
                                             fontSize = fontSizeSp,
-                                            color = ink,
                                         ),
-                                        maxLines = 1,
-                                    )
+                                        constraints = Constraints(maxWidth = Int.MAX_VALUE),
+                                    ).size.width.toFloat()
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = if (natural >= pageWidth * 0.8f) {
+                                        Arrangement.SpaceBetween
+                                    } else {
+                                        Arrangement.Center
+                                    },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    for (item in items) {
+                                        Text(
+                                            text = item,
+                                            style = TextStyle(
+                                                fontFamily = typeface.family,
+                                                fontSize = fontSizeSp,
+                                                color = ink,
+                                            ),
+                                            maxLines = 1,
+                                        )
+                                    }
                                 }
                             }
                         }
