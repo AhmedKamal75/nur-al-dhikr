@@ -409,7 +409,7 @@ class ScreenshotTest {
             TAG,
             "face $face: sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px " +
                 "line=${measured.lineHeightPx}px gap=${measured.worstLineGapPx}px " +
-                "ratio=${measured.lineHeightPx / measured.fontSizeSp.coerceAtLeast(0.01f)}",
+                "ratio=${measured.lineHeightPx / measured.fontSizePx.coerceAtLeast(0.01f)}",
         )
     }
 

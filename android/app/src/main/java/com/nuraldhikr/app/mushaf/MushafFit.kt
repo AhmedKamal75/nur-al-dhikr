@@ -36,6 +36,9 @@ data class FitResult(
     /** The size the type engine actually drew at, in sp. The scale is a ratio;
      *  this is the number a reader would recognise. */
     val fontSizeSp: Float = 0f,
+    /** The same size in pixels: a ratio of the line box to the type is a ratio
+     *  of like units, and sp is not one. */
+    val fontSizePx: Float = 0f,
     /** The page's own box, which is the print's proportions rather than the screen's. */
     val pageWidthPx: Int = 0,
     val pageHeightPx: Int = 0,

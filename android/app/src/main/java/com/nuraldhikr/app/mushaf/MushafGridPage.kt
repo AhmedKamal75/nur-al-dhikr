@@ -197,13 +197,18 @@ fun MushafGridPage(
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
     // overflowed - a printed page does not need eight probes to know its size.
-    val derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
-    val fontSize = if (box.width > 0 && autoFit) {
-        val natural = widestLineWidth(grid, page, measurer, typeface, derived)
-        if (natural > pageWidth && natural > 0f) derived * (pageWidth / natural) else derived
-    } else {
-        derived
+    var derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
+    if (box.width > 0 && autoFit) {
+        // Two corrections, not one: the first lands within a pixel or two and
+        // the second closes it. One step left page 534 thirteen pixels over,
+        // which is a word touching the page's edge - the kind of miss a single
+        // proportional correction leaves behind.
+        repeat(2) {
+            val natural = widestLineWidth(grid, page, measurer, typeface, derived)
+            if (natural > pageWidth && natural > 0f) derived *= pageWidth / natural
+        }
     }
+    val fontSize = derived
     val widest = if (box.width > 0) widestLineWidth(grid, page, measurer, typeface, fontSize) else 0f
     val overflow = (widest - pageWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
@@ -220,6 +225,7 @@ fun MushafGridPage(
                     scrollRangePx = 0,
                     lineOverflowPx = overflow.toInt(),
                     fontSizeSp = fontSize / density.density / density.fontScale,
+                    fontSizePx = fontSize,
                     pageWidthPx = pageWidth.toInt(),
                     pageHeightPx = pageHeight.toInt(),
                     lineHeightPx = lineHeight,
