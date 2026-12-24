@@ -157,26 +157,12 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: android
-          script: |
-            # android-emulator-runner runs the script one line at a time, each
-            # line in its own shell, and stops at the first failing line. So: a
-            # variable set on one line is gone on the next (`rc=$?` and the
-            # `exit $rc` that read it never worked, which left the gate open),
-            # `set +e` does nothing, and a backslash continuation is handed to
-            # adb as a literal argument. One self-contained command per line; the
-            # gate is the line that runs the tests, and it fails on its own.
-            adb shell settings put secure lockscreen.disabled 1 || true
-            adb shell wm dismiss-keyguard || true
-            adb shell input keyevent KEYCODE_WAKEUP || true
-            adb shell svc power stayon true || true
-            adb shell settings put system screen_off_timeout 2147483647 || true
-            ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
-            adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
-            adb shell ls -la /data/local/tmp/screenshots > "$RUNNER_TEMP/stills-on-device.txt" 2>&1 || true
-            adb pull /data/local/tmp/screenshots "$RUNNER_TEMP/screenshots" || true
-            adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
-            ls -la "$RUNNER_TEMP/screenshots" || true
-            test "$(ls "$RUNNER_TEMP/screenshots"/*.png 2>/dev/null | wc -l)" -ge 7 || { echo "::error::fewer than 7 stills reached the runner"; exit 1; }
+          # One line. The sequence lives in scripts/emulator-tests.sh because
+          # this runner executes the `script:` block one line at a time, each
+          # line in its own shell: a failing gradle line ended the block before
+          # the capture ran, and `rc=$?` never survived to the `exit $rc` that
+          # read it. Both were silent. One line, one shell, `set -euo pipefail`.
+          script: bash scripts/emulator-tests.sh
 
       # The pictures are the deliverable, so an artifact without them is a red
       # run: `if-no-files-found: error` on the stills themselves. The old
