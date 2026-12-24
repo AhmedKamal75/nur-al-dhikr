@@ -53,28 +53,41 @@ from a scan of the printed page would be a different app.
 4. The furniture: surah header between chapters, ayah markers (the verse numbers
    are data, the rosette is drawing), the juz and page furniture, and the
    bismillah rule for a chapter that starts on the page.
-5. The type. The web app serves Amiri, AmiriQuran and Scheherazade New from
+5. The type, as a reader setting rather than a fixed face. The web app serves Amiri,
    `assets/fonts/`, and the mushaf page reads `--mushaf-font-family` falling back
    to `--font-arabic`. The native build needs the same faces bundled, with the
    same fallback order, or the page will fit differently for the same text.
 
-## Open questions to settle before the first line of mushaf code
+## Decided, not open: the page is fitted, not a facsimile
 
-- **Is a fitted page acceptable, or does he want the printed page's own line
-  breaks?** A fitted page keeps the pagination and the look but the lines fall
-  where the device puts them. A true facsimile needs per-line data that the repo
-  does not have. This is his call, and it is the single decision that changes the
-  size of the work.
-- **Which font is the mushaf actually drawn in?** `--mushaf-font-family` is set
-  somewhere; finding its value is a five-minute read and it must not be guessed,
-  because the fit depends on the face's metrics.
-- **What does the fit engine do at the extremes** - a very short page (the end of
-  a surah) and a page whose text overflows at the reader's maximum font scale?
-  The web app has an answer; the native build must copy it rather than invent one.
-- **Do the 20 routes without reference stills include the mushaf?** If there is
-  no captured still of page 534 from the web app, the native build is porting
-  from CSS rather than from a picture, which is the case the inventory's own
-  limitations warn about.
+A true facsimile of the printed page - the Madinah edition's own line breaks,
+row by row - is **rejected**, and not because it is hard. There is no per-line
+data anywhere in the repository: the page files carry verses, nothing about
+lines. So a facsimile would be an invented printed page wearing this app's name,
+not a copy of the web app. The web app's promise is a fixed pagination with the
+page fitted at render time, and copying the web app is the whole brief.
+
+So the native build reproduces, exactly: the same pagination from the same 604
+files; the same fit, including the committed scale held across a page turn; the
+same five paper themes with the same gold (#a8823a on paper, #d4bd77 on the dark
+papers); the same three faces (Amiri, AmiriQuran, Scheherazade New), because the
+fit is metric-dependent and swapping a face silently moves where a page breaks;
+and the same surah headers and ayah rosettes, with the numbers from data and the
+rosettes drawn.
+
+What is still open is narrow: what the fit does at the extremes (a very short
+page, and a page that overflows at the reader's maximum scale), and whether a
+reference still of page 534 exists from the web app to port from rather than
+from CSS.
+
+The typeface is not open. `MUSHAF_FONTS` in `js/core/config/views.js` is a reader
+setting with four choices, each a family stack with a name in both languages:
+`amiriQuran` (Amiri Quran, Amiri, Traditional Arabic, serif), `scheherazade`
+(Scheherazade New, Amiri Quran, ...), `amiri` (Amiri, Traditional Arabic, serif)
+and `system` (the device's own Arabic font). The page carries the choice as
+`--mushaf-font-family` and as `data-mushaf-font`, with a line scale clamped to
+0.85-1.3, so the native build needs all three bundled faces plus the same
+fallback order and the same clamp.
 
 ## Order I would build it in
 
