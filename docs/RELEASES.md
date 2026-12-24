@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.334 - A tap on Save no longer loses what you typed
+
+Date: 2026-12-24
+
+- Tapping Save could close the sheet without keeping what you typed. It saves now, and if it cannot it says so and keeps what you typed. A tap straight after closing a sheet works again, and the offline verse packs name their surahs.
+
+Arabic title: النقر على «حفظ» لم يعد يضيع ما كتبته
+
+Arabic: كان النقر على «حفظ» يُغلق اللوحة دون أن يحفظ ما كتبته. وصار يحفظ، وإن لم يستطع قال ذلك وأبقى ما كتبته. وصارت النقرة بعد إغلاق اللوحة تصل، وصارت حزم الآيات دون اتصال تعرض أسماء السور.
+
 ## v5.17.333 - Names on the audio grid, and a bigger nav label
 
 Date: 2026-12-24

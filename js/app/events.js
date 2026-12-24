@@ -411,6 +411,9 @@ function armAyahLongPress() {
  * registration and one body.
  */
 function delegatedClick(e) {
+  // Read and clear the press origin once, whatever this click turns out to be.
+  const pressedOnOverlay = overlayPressOrigin;
+  overlayPressOrigin = null;
   if (Date.now() < rt.suppressClickUntil) {
     e.preventDefault();
     e.stopPropagation();
@@ -430,6 +433,7 @@ function delegatedClick(e) {
   // (Handled first and separately so that closest() below never treats an unrelated
   // descendant — e.g. a modal's submit button — as if it clicked the overlay.)
   if (e.target.classList?.contains('modal-overlay')) {
+    if (pressedOnOverlay !== e.target) return;
     recitation.stop();
     closeModal();
     return;
@@ -805,7 +809,20 @@ export function bindKeyDelegation() {
 export function bindClickDelegation() {
   if (clickDelegationBound) return;
   clickDelegationBound = true;
+  document.addEventListener('pointerdown', trackOverlayPress, { capture: true, passive: true });
   document.addEventListener('click', delegatedClick);
+}
+
+/** (5.17.335) A dismissal is a press that started on the overlay AND ended on
+ *  it. A press that began on a control inside the sheet and finished on the
+ *  backdrop is a mis-aimed tap on that control: under load the sheet can be
+ *  replaced under the pointer between press and release, and the release then
+ *  lands on the overlay. Closing there threw away a note the reader had typed
+ *  and said nothing about it (gate 51582645199, recovery-gift-lists.spec.js). */
+let overlayPressOrigin = null;
+
+function trackOverlayPress(e) {
+  overlayPressOrigin = e.target?.classList?.contains('modal-overlay') ? e.target : null;
 }
 
 export function bindGlobalEvents() {
