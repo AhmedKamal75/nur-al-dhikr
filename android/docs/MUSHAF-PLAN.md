@@ -36,7 +36,42 @@ That distinction decides the native work. A native build from the stored text
 reproduces the pagination and then has to fit the page itself; a native build
 from a scan of the printed page would be a different app.
 
-## What a native page has to reproduce
+## Two surfaces, and the second one already exists
+
+Ahmed's answer - "make the text flow right and keep the fixed form as a default"
+- describes exactly what the web app already has, in two views. So the native
+build copies both rather than inventing a second one.
+
+**The fixed page (default).** `js/views/mushafReader.js`: 604 pages from
+`data/mushaf/N.json`, fitted by the engine described above, with the paper
+themes, the surah frames, the ayah rosettes, jump, bookmarks, page find and the
+player.
+
+**The flow view.** `js/views/quran.js` (768 lines): the surah list of all 114,
+and a per-surah reading view whose verses are an `ayah-list` - reflowed text,
+not a fixed page. It carries the bismillah, per-ayah audio, tafsir, word-by-word
+study, tajweed colouring and a chrome-free immersive mode
+(`quran-toggle-immersive`). It is a full reading surface in its own right, not a
+fallback.
+
+**Switching between them is a control, not a setting:** `quran.viewInMushaf` in
+the surah view opens the same surah in the fixed page
+(`mushaf-open-at-surah`, `js/app/handlers/quran.js:514`), and the home screen's
+continue card uses the same action. That resolves the two questions that were
+open, and both answers are facts about the web app rather than choices:
+
+- **Does the flow view share the fit engine? No.** The fit key belongs to the
+  fixed page: it is the page box and the reader's font scale against a committed
+  scale. The flow view reflows by layout and has no scale at all. In the native
+  build the flow surface uses the text layout, not the fit engine, and the fit
+  key stays attached to the fixed page where it belongs.
+- **Does the reader's place carry across? At surah granularity, not verse.**
+  The switch resolves the surah to its first page through `mushaf-meta.json`'s
+  `surahFirstPage` map. A reader on verse 68 of Ar-Rahman lands on the page that
+  begins Ar-Rahman. That is the behaviour to copy; improving it to verse
+  granularity would be a change, not a copy, and would need its own decision.
+
+## What the fixed page has to reproduce
 
 1. The pagination, from the same 604 files - one page, one screen, the same
    verses on it as the web app puts there. This is data, and it is the part that
@@ -100,6 +135,9 @@ fallback order and the same clamp.
 4. The papers and the gold, because they are the part he pointed at.
 5. The interactions last: jump, bookmarks, page find, player - each of which is a
    screen entry in its own right in `docs/FEATURES.md`.
+6. The flow view as its own cut, after the fixed page: it is a different surface
+   with different behaviour (reflow, per-ayah audio and tafsir, word-by-word
+   study, tajweed), and it shares no fit with the page above.
 
 ## What this note is not
 
