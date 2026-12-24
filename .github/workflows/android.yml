@@ -159,9 +159,9 @@ jobs:
           working-directory: android
           script: |
             # android-emulator-runner runs the script one line at a time and stops
-            # at the first failing line, so `set +e` on its own does nothing: the
-            # gradle line has to swallow its own exit status or nothing after it
-            # ever runs. That is why earlier runs produced no screenshot at all.
+            # at the first failing line, so `set +e` on its own does nothing and a
+            # backslash continuation is handed to adb as a literal argument. One
+            # command per line, every line swallowing its own failure.
             adb shell settings put secure lockscreen.disabled 1 || true
             adb shell wm dismiss-keyguard || true
             adb shell input keyevent KEYCODE_WAKEUP || true
@@ -169,30 +169,13 @@ jobs:
             adb shell settings put system screen_off_timeout 2147483647 || true
             rc=0
             ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
-            # Launch the app itself and capture THAT: after the instrumented test
-            # finishes the activity is gone and the launcher is on screen, which is
-            # what the first screenshot artifact turned out to be.
-            # The instrumentation is still tearing down when the tests return: a
-            # plain `am start` right after them is refused (result code -92) and
-            # the launcher stays on screen. Stop the test package, wait, then start
-            # the app and wait for it to report itself displayed.
-            adb shell am force-stop com.nuraldhikr.app.debug.test || true
-            sleep 3
-            adb shell am start -W -n com.nuraldhikr.app.debug/com.nuraldhikr.app.MainActivity || true
-            sleep 5
             adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
-            adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' >> "$RUNNER_TEMP/focus.txt" || true
             adb shell screencap -p /sdcard/home.png || true
             adb pull /sdcard/home.png "$RUNNER_TEMP/home.png" || true
-            # The pictures come from inside the instrumentation (ScreenshotTest):
-            # four stills, light and dark, Arabic and English, plus three frames of
-            # the countdown ticking. No race with the activity teardown.
-            adb pull /sdcard/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" \
-              || adb pull /storage/emulated/0/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" \
-              || true
-            ls -la "$RUNNER_TEMP/screenshots" || true
+            adb pull /sdcard/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" || true
+            adb pull /storage/emulated/0/Android/data/com.nuraldhikr.app.debug/files/screenshots "$RUNNER_TEMP/screenshots" || true
             adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
-            ls -la "$RUNNER_TEMP" || true
+            ls -la "$RUNNER_TEMP/screenshots" || true
             exit $rc
 
       - name: Upload smoke screenshot
