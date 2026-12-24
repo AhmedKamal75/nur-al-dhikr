@@ -34,6 +34,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -114,6 +115,28 @@ private fun verseWords(page: MushafPageData, surah: Int, ayah: Int): List<String
 
 private fun surahTitle(page: MushafPageData, surah: Int?): String =
     page.chapters.firstOrNull { it.number == surah }?.titleAr ?: ""
+
+private fun widestLineWidthSp(
+    grid: PageGrid,
+    page: MushafPageData,
+    measurer: TextMeasurer,
+    typeface: MushafTypeface,
+    fontSizeSp: TextUnit,
+): Float {
+    var widest = 0f
+    val style = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp)
+    for (line in grid.lines) {
+        if (line.type != GridLineType.AYAH) continue
+        val text = lineItems(line, page).joinToString(" ")
+        val width = measurer.measure(
+            text = text,
+            style = style,
+            constraints = Constraints(maxWidth = Int.MAX_VALUE),
+        ).size.width.toFloat()
+        if (width > widest) widest = width
+    }
+    return widest
+}
 
 private fun widestLineWidth(
     grid: PageGrid,
@@ -208,14 +231,27 @@ fun MushafGridPage(
             if (natural > pageWidth && natural > 0f) derived *= pageWidth / natural
         }
     }
-    val fontSize = derived
-    val widest = if (box.width > 0) widestLineWidth(grid, page, measurer, typeface, fontSize) else 0f
+    // The size the page is DRAWN at is the size the overflow must be measured
+    // at. The correction above works in px; the style needs sp, and the round
+    // trip can come back a pixel or two larger. With a face this wide that
+    // residual was 3px of line over the column on page 451, which is a line
+    // touching the page's edge. So the measurement is taken at the size that is
+    // actually drawn, and shrunk until the widest line is inside the column.
+    var fontSizeSp = (derived / density.density).sp
+    var widest = if (box.width > 0) widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp) else 0f
+    if (box.width > 0 && autoFit) {
+        repeat(3) {
+            if (widest > pageWidth && widest > 0f) {
+                fontSizeSp = (fontSizeSp.value * (pageWidth / widest)).sp
+                widest = widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp)
+            }
+        }
+    }
+    val fontSize = with(density) { fontSizeSp.toPx() }
     val overflow = (widest - pageWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
     // the parent asked for, because it is what the eye sees as airy spacing.
     val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
-
-    val fontSizeSp = (fontSize / density.density).sp
 
     val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
     val plans = remember(grid, page, fontSizeSp, pageWidth) {

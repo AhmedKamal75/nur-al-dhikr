@@ -64,7 +64,7 @@ class MushafFontLicenceTest {
                 assertTrue(
                     "notice for ${face.name} carries no OFL text",
                     text.contains("PERMISSION & CONDITIONS") &&
-                        text.contains("1) The above copyright notice"),
+                        text.contains("1) Neither the Font Software"),
                 )
             }
         }
