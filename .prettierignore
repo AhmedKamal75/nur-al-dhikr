@@ -18,3 +18,7 @@ android/app/src/main/assets/prayer-countries.json
 android/app/src/main/assets/adhkar.json
 android/app/src/main/assets/reading/index.html
 android/fixtures/prayer-conformance.json
+# Generated from QUL's KFGQPC V1 layout by android/scripts/build-mushaf-lines.py: a
+# one-line-per-page JSON whose formatting is the generator's, and whose property
+# (every word on exactly one line) is tested by tests/mushaf-lines.test.js.
+android/app/src/main/assets/mushaf/lines.json
