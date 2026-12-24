@@ -2,6 +2,13 @@ package com.nuraldhikr.app.ui.theme
 
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -107,6 +114,35 @@ fun NurTheme(
         typography = Typography(),
         content = content,
     )
+}
+
+/**
+ * The app's frame: the theme, the page the reader sees, and the reading
+ * direction. MainActivity and the screenshot test both go through this, so a
+ * still cannot show a page the app would never draw.
+ *
+ * The direction is decided from the configuration the composition sees. The
+ * first stills came out with Arabic text laid out left to right because the
+ * test composed HomeScreen directly and never met this wrapper - the app was
+ * fine, the picture was not.
+ */
+@Composable
+fun NurShell(
+    mode: ThemeMode = ThemeMode.System,
+    content: @Composable () -> Unit,
+) {
+    val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    NurTheme(mode = mode) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                content = content,
+            )
+        }
+    }
 }
 
 /** Holds the reader's choice in memory for the composition, persisted on change. */

@@ -15,10 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -27,7 +23,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.ui.HomeScreen
-import com.nuraldhikr.app.ui.theme.NurTheme
+import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
 import org.junit.Rule
 import org.junit.Test
@@ -127,14 +123,10 @@ class ScreenshotTest {
                 LocalContext provides context,
                 LocalConfiguration provides config,
             ) {
-                NurTheme(mode = mode) {
-                    // MainActivity paints this Surface; without it a still shows
-                    // the test window's background instead of the app's, which
-                    // is how the first dark stills came out cream.
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.background,
-                    ) {
+                // The app's own frame, not a copy of it: the theme, the page,
+                // and the reading direction. Composing HomeScreen directly is
+                // what produced cream "dark" stills and Arabic laid out LTR.
+                NurShell(mode = mode) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -145,7 +137,6 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
-                    }
                 }
             }
         }
@@ -169,14 +160,10 @@ class ScreenshotTest {
                 LocalContext provides context,
                 LocalConfiguration provides config,
             ) {
-                NurTheme(mode = mode) {
-                    // MainActivity paints this Surface; without it a still shows
-                    // the test window's background instead of the app's, which
-                    // is how the first dark stills came out cream.
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.background,
-                    ) {
+                // The app's own frame, not a copy of it: the theme, the page,
+                // and the reading direction. Composing HomeScreen directly is
+                // what produced cream "dark" stills and Arabic laid out LTR.
+                NurShell(mode = mode) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -187,7 +174,6 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
-                    }
                 }
             }
         }
@@ -218,11 +204,7 @@ class ScreenshotTest {
                 LocalContext provides context,
                 LocalConfiguration provides config,
             ) {
-                NurTheme(mode = ThemeMode.Dark) {
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.background,
-                    ) {
+                NurShell(mode = ThemeMode.Dark) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -233,7 +215,6 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
-                    }
                 }
             }
         }

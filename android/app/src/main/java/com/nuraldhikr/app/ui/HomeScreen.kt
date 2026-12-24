@@ -42,6 +42,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import java.time.format.FormatStyle
 
 /**
@@ -194,15 +195,20 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId, isArabic: Boolean) {
                 modifier = Modifier.testTag("next-prayer-name"),
             )
             Text(
-                text = countdownText(next.remaining),
+                text = countdownText(next.remaining, isArabic),
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.testTag("countdown"),
             )
             Text(
+                // The screen's own locale, not the phone's: the Arabic screen
+                // was printing "6:27 PM" beside an Arabic word for "at".
                 text = stringResource(
                     R.string.home_at_time,
-                    next.at.atZone(zone).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
+                    next.at.atZone(zone).format(
+                        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+                            .withLocale(screenLocale(isArabic)),
+                    ),
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
@@ -233,7 +239,7 @@ private fun PrayerRow(
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = time.format(DateTimeFormatter.ofPattern("HH:mm")),
+            text = time.format(DateTimeFormatter.ofPattern("HH:mm", screenLocale(isArabic))),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.testTag("time-${prayer.id}"),
@@ -318,10 +324,27 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
     }
 }
 
-internal fun countdownText(remaining: Duration): String {
+/**
+ * One numbering decision for the whole screen: Arabic-Indic digits on the
+ * Arabic screen, Latin on the English one. Latin digits in an Arabic app are a
+ * legitimate choice, but they have to be the choice rather than an accident of
+ * whichever locale the phone happened to carry - so it is decided here, once.
+ */
+private val ArabicLocale: Locale = Locale.forLanguageTag("ar-EG")
+
+internal fun screenLocale(isArabic: Boolean): Locale =
+    if (isArabic) ArabicLocale else Locale.ENGLISH
+
+private fun localizeDigits(text: String, isArabic: Boolean): String {
+    if (!isArabic) return text
+    val zero = '\u0660'.code
+    return text.map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }.joinToString("")
+}
+
+internal fun countdownText(remaining: Duration, isArabic: Boolean = false): String {
     val total = remaining.seconds.coerceAtLeast(0)
     val hours = total / 3600
     val minutes = (total % 3600) / 60
     val seconds = total % 60
-    return "%02d:%02d:%02d".format(hours, minutes, seconds)
+    return localizeDigits("%02d:%02d:%02d".format(hours, minutes, seconds), isArabic)
 }

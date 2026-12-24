@@ -27,7 +27,7 @@ import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.reading.ReadingWebView
 import com.nuraldhikr.app.ui.HomeScreen
 import com.nuraldhikr.app.ui.SettingsScreen
-import com.nuraldhikr.app.ui.theme.NurTheme
+import com.nuraldhikr.app.ui.theme.NurShell
 import java.time.ZoneId
 
 class MainActivity : ComponentActivity() {
@@ -36,13 +36,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val context = androidx.compose.ui.platform.LocalContext.current
             val (mode, setMode) = com.nuraldhikr.app.ui.theme.rememberThemeMode(context)
-            NurTheme(mode = mode) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background,
-                ) {
-                    AppRoot(themeMode = mode, onThemeModeChange = setMode)
-                }
+            NurShell(mode = mode) {
+                AppRoot(themeMode = mode, onThemeModeChange = setMode)
             }
         }
     }
