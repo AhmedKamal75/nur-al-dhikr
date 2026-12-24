@@ -1,5 +1,7 @@
 package com.nuraldhikr.app.mushaf
 
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -155,6 +159,15 @@ fun MushafGridPage(
     val ink = MaterialTheme.colorScheme.onBackground
 
     var box by remember { mutableStateOf(IntSize.Zero) }
+    // Pinch to zoom, starting at the whole page in view. Fifteen lines of the
+    // print's page on a phone is a page you look at rather than read, so the
+    // reader can bring the type up without leaving the print's layout.
+    var zoom by remember { mutableStateOf(1f) }
+    var pan by remember { mutableStateOf(Offset.Zero) }
+    val transform = rememberTransformableState { zoomChange, panChange, _ ->
+        zoom = (zoom * zoomChange).coerceIn(1f, 5f)
+        pan = if (zoom > 1f) pan + panChange else Offset.Zero
+    }
 
     val marginPx = with(density) { 18.dp.toPx() }
     val rows = grid.lines.size.coerceAtLeast(1)
@@ -181,6 +194,7 @@ fun MushafGridPage(
                     contentHeightPx = (lineHeight * rows).toInt(),
                     scrollRangePx = 0,
                     lineOverflowPx = overflow.toInt(),
+                    fontSizeSp = fontSize / density.density / density.fontScale,
                 ),
             )
         }
@@ -195,9 +209,22 @@ fun MushafGridPage(
             ?.verses?.firstOrNull()?.text ?: ""
     }
 
-    Box(modifier = modifier.fillMaxSize().onSizeChanged { box = it }) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .onSizeChanged { box = it }
+            .transformable(transform),
+    ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    scaleX = zoom
+                    scaleY = zoom
+                    translationX = pan.x
+                    translationY = pan.y
+                }
+                .padding(horizontal = 18.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.Top,
         ) {
             for (line in grid.lines) {

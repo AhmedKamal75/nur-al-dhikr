@@ -33,6 +33,9 @@ data class FitResult(
      * page sits inside its line.
      */
     val lineOverflowPx: Int = 0,
+    /** The size the type engine actually drew at, in sp. The scale is a ratio;
+     *  this is the number a reader would recognise. */
+    val fontSizeSp: Float = 0f,
 ) {
     /** The page is inside the box, nothing is left to scroll to, and every line fits. */
     val fits: Boolean
