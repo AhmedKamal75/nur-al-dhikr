@@ -45,9 +45,14 @@ class ScreenshotTest {
     @get:Rule
     val rule = createComposeRule()
 
+    /**
+     * The app's internal files directory, not the external one: `adb pull` cannot
+     * read /sdcard/Android/data on API 34 (scoped storage), but `run-as` can read
+     * `files/...` as the app's own uid because the build is debuggable.
+     */
     private val outDir: File by lazy {
         File(
-            InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null),
+            InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
             "screenshots",
         ).apply { mkdirs() }
     }

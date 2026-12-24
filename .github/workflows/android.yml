@@ -172,9 +172,6 @@ jobs:
             adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
             adb shell screencap -p /sdcard/home.png || true
             adb pull /sdcard/home.png "$RUNNER_TEMP/home.png" || true
-            adb exec-out run-as com.nuraldhikr.app.debug tar -cf - files/screenshots > "$RUNNER_TEMP/screenshots.tar" || true
-            mkdir -p "$RUNNER_TEMP/screenshots" || true
-            tar -xf "$RUNNER_TEMP/screenshots.tar" -C "$RUNNER_TEMP/screenshots" || true
             adb shell run-as com.nuraldhikr.app.debug ls -la files/screenshots || true
             adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
             ls -la "$RUNNER_TEMP/screenshots" || true
