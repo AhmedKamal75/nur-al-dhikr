@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nur al-Dhikr</string>
+    <string name="home_next_prayer">Next prayer</string>
+    <string name="home_adhkar_today">Today\'s adhkar</string>
+    <string name="skeleton_title">The app is being built</string>
+    <string name="skeleton_body">This is an early test build. The native screens are being wired one at a time, starting with the next-prayer countdown.</string>
+    <string name="skeleton_version">Version %1$s</string>
+</resources>

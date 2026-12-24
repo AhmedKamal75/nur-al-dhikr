@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic is the app's default language: values/ is Arabic, values-en/ is the
+     second language. A reader whose phone is not set to English gets Arabic. -->
+<resources>
+    <string name="app_name">نور الذكر</string>
+    <string name="home_next_prayer">الصلاة القادمة</string>
+    <string name="home_adhkar_today">أذكار اليوم</string>
+    <string name="skeleton_title">التطبيق قيد الإنشاء</string>
+    <string name="skeleton_body">هذه نسخة تجريبية مبكرة. تُبنى الشاشات الأصلية واحدة تلو الأخرى، وأولها العدّ التنازلي للصلاة القادمة.</string>
+    <string name="skeleton_version">الإصدار %1$s</string>
+</resources>
