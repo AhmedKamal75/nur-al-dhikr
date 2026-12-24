@@ -413,6 +413,41 @@ class ScreenshotTest {
         )
     }
 
+    /** The same page with kashida on, to judge the stretch as a picture. */
+    @Test
+    fun mushafKashida534() = captureKashida(534)
+
+    @Test
+    fun mushafKashida1() = captureKashida(1)
+
+    private fun captureKashida(page: Int) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(
+                        pageNumber = page,
+                        autoFit = true,
+                        paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                        onFitResult = { fit = it },
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val measured = fit ?: error("kashida $page never reported a fit")
+        Log.i(
+            TAG,
+            "kashida $page: sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px " +
+                "gap=${measured.worstLineGapPx}px overflow=${measured.lineOverflowPx}px",
+        )
+        save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     @Test
     fun mushafPaperIvory() = capturePaper("ivory", com.nuraldhikr.app.mushaf.MushafPaper.Ivory)
 

@@ -335,44 +335,52 @@ fun MushafGridPage(
                                 maxLines = 1,
                             )
                             GridLineType.AYAH -> {
-                                // A line that is nearly full is spread to the page's
-                                // edges, the way the print fills a line. A line much
-                                // shorter than the page is CENTRED instead: spreading
-                                // it opens gaps the print never has, and page 1 showed
-                                // how bad that gets - its eight short lines read as
-                                // words scattered across the paper.
+                                // The print fills a line by elongating its letters,
+                                // not by spreading its words. A line short of the
+                                // page's width gets tatweels at its legal joins;
+                                // one that is already full is left alone. A line
+                                // with too few joins to reach the width falls back
+                                // to being centred, which is what the print does
+                                // with a short line.
                                 val items = lineItems(line, page)
-                                val natural = if (items.isEmpty()) {
+                                val style = TextStyle(
+                                    fontFamily = typeface.family,
+                                    fontSize = fontSizeSp,
+                                    color = ink,
+                                )
+                                val measured = if (items.isEmpty()) {
                                     0f
                                 } else {
                                     measurer.measure(
                                         text = items.joinToString(" "),
-                                        style = TextStyle(
-                                            fontFamily = typeface.family,
-                                            fontSize = fontSizeSp,
-                                        ),
+                                        style = style,
                                         constraints = Constraints(maxWidth = Int.MAX_VALUE),
                                     ).size.width.toFloat()
                                 }
+                                val oneTatweel = measurer.measure(
+                                    text = "\u0640",
+                                    style = style,
+                                    constraints = Constraints(maxWidth = Int.MAX_VALUE),
+                                ).size.width.toFloat().coerceAtLeast(0.01f)
+                                val deficit = pageWidth - measured
+                                val kashida = if (deficit > oneTatweel * 2f) {
+                                    val count = (deficit / oneTatweel).toInt()
+                                    Kashida.stretchLine(items, count)
+                                } else {
+                                    items
+                                }
+                                val justified = kashida !== items && kashida.joinToString(" ") != items.joinToString(" ")
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = if (natural >= pageWidth * 0.8f) {
-                                        Arrangement.SpaceBetween
-                                    } else {
-                                        Arrangement.Center
+                                    horizontalArrangement = when {
+                                        justified -> Arrangement.Start
+                                        measured >= pageWidth * 0.8f -> Arrangement.SpaceBetween
+                                        else -> Arrangement.Center
                                     },
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    for (item in items) {
-                                        Text(
-                                            text = item,
-                                            style = TextStyle(
-                                                fontFamily = typeface.family,
-                                                fontSize = fontSizeSp,
-                                                color = ink,
-                                            ),
-                                            maxLines = 1,
-                                        )
+                                    for (item in kashida) {
+                                        Text(text = item, style = style, maxLines = 1)
                                     }
                                 }
                             }
