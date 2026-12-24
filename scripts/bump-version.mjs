@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+/**
+ * scripts/bump-version.mjs — one command that moves the release number, and
+ * refuses rather than half-doing it.
+ *
+ * (v5.17.337, C122) On 5.17.336 the bump touched four markers and the tree had
+ * five: manifest.json carries `version` and `version_name` beside the three
+ * everyone remembers, and docs/BACKLOG.md states the version the tree is on.
+ * Both were caught by contract tests, both cost a gate run, and both were the
+ * same fault - a list in someone's habit that was shorter than the tree.
+ *
+ * So this is not a longer list. Each marker is a PATTERN with a required match
+ * count, and a pattern that does not match is a failure that names the file and
+ * the pattern rather than a silent four-of-five. After the markers it runs every
+ * generator the tree has, in the settled order, and then the checks that compare
+ * the markers to each other - so a marker that gets added later and not wired in
+ * here fails this command instead of failing a gate ten minutes later.
+ *
+ *   node scripts/bump-version.mjs 5.17.337
+ *   npm run bump -- 5.17.337
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+
+/**
+ * Every file that carries the number, and how many times the CURRENT number must
+ * appear in it. Counting the old version rather than matching a shape is what
+ * keeps package-lock.json honest: it holds ninety-odd dependency versions, and a
+ * shape-based pattern happily "bumps" all of them.
+ */
+const MARKERS = [
+  { file: 'package.json', expect: 1 },
+  { file: 'package-lock.json', expect: 2 },
+  { file: 'js/core/config.js', expect: 1 },
+  { file: 'sw.js', expect: 1 },
+  { file: 'manifest.json', expect: 2 },
+  { file: 'docs/BACKLOG.md', expect: 1 },
+];
+
+/** Every generator the tree has, in the order that settles. */
+const GENERATORS = [
+  ['npm', ['run', 'whats-new']],
+  ['npm', ['run', 'manifest:generate']],
+  ['npm', ['run', 'snapshot-shell']],
+  ['node', ['scripts/agent-map.mjs']],
+];
+
+/** The checks that compare the markers to each other. */
+const CHECKS = [
+  ['node', ['--test', 'tests/contracts.test.js', 'tests/backlog-consistency.test.js']],
+  ['node', ['scripts/data-manifest.mjs', '--check']],
+];
+
+const next = process.argv[2];
+if (!/^\d+\.\d+\.\d+$/.test(next ?? '')) {
+  console.error('usage: node scripts/bump-version.mjs <major.minor.patch>');
+  process.exit(2);
+}
+
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
+
+// One pass over the markers. Every pattern is applied to what the previous ones
+// wrote, and a pattern that matches the wrong number of times stops the run
+// before anything is generated - a half-bumped tree is worse than an unbumped
+// one, because it looks done.
+const current = JSON.parse(readFileSync(ROOT + 'package.json', 'utf8')).version;
+const edited = new Map();
+for (const { file, expect } of MARKERS) {
+  const source = edited.get(file) ?? readFileSync(ROOT + file, 'utf8');
+  const found = source.split(current).length - 1;
+  if (found !== expect) {
+    console.error(
+      `bump: ${file} carries the current version ${found} time(s), expected ${expect}. ` +
+        'A marker was added, removed or reworded; fix this table rather than the count.'
+    );
+    process.exit(1);
+  }
+  edited.set(file, source.split(current).join(next));
+}
+for (const [file, contents] of edited) writeFileSync(ROOT + file, contents);
+console.log(`bump: ${[...edited.keys()].join(', ')} -> ${next}`);
+
+for (const [cmd, args] of GENERATORS) {
+  console.log(`bump: ${cmd} ${args.join(' ')}`);
+  run(cmd, args);
+}
+for (const [cmd, args] of CHECKS) {
+  console.log(`bump: ${cmd} ${args.join(' ')}`);
+  run(cmd, args);
+}
+console.log(`bump: ${next} is in every marker and every generator has run`);
