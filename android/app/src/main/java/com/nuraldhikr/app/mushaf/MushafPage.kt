@@ -105,6 +105,7 @@ fun MushafPageView(
     baseTextSizeSp: Float = 22f,
     autoFit: Boolean = true,
     readerFontScale: Float = 1f,
+    paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
 ) {
     @Suppress("UNUSED_EXPRESSION")
@@ -115,6 +116,7 @@ fun MushafPageView(
         typeface = typeface,
         readerFontScale = readerFontScale,
         autoFit = autoFit,
+        paper = paper,
         onFitResult = onFitResult,
     )
 }

@@ -367,6 +367,45 @@ class ScreenshotTest {
     @Test
     fun mushafGridPage2() = captureGridPage(2)
 
+    @Test
+    fun mushafPaperIvory() = capturePaper("ivory", com.nuraldhikr.app.mushaf.MushafPaper.Ivory)
+
+    @Test
+    fun mushafPaperMadinah() = capturePaper("madinah", com.nuraldhikr.app.mushaf.MushafPaper.Madinah)
+
+    @Test
+    fun mushafPaperNight() = capturePaper("night", com.nuraldhikr.app.mushaf.MushafPaper.Night)
+
+    private fun capturePaper(id: String, paper: com.nuraldhikr.app.mushaf.MushafPaper) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(
+                        pageNumber = 534,
+                        autoFit = true,
+                        paper = paper,
+                        onFitResult = { fit = it },
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val measured = fit ?: error("paper $id never reported a fit")
+        Log.i(
+            TAG,
+            "fit paper $id: scale=${measured.scale} sp=${measured.fontSizeSp} " +
+                "content=${measured.contentHeightPx}px box=${measured.boxHeightPx}px " +
+                "overflow=${measured.lineOverflowPx}px",
+        )
+        check(measured.fits) { "paper $id does not fit: ${measured.lineOverflowPx}px overflow" }
+        save("mushaf-paper-$id.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     private fun captureGridPage(page: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")

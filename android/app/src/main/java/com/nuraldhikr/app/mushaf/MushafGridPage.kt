@@ -2,6 +2,8 @@ package com.nuraldhikr.app.mushaf
 
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -149,6 +151,7 @@ fun MushafGridPage(
     typeface: MushafTypeface = MushafTypeface.AmiriQuran,
     readerFontScale: Float = 1f,
     autoFit: Boolean = true,
+    paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -156,7 +159,8 @@ fun MushafGridPage(
     val grid = remember(pageNumber) { MushafLines.load(context, pageNumber) }
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val ink = MaterialTheme.colorScheme.onBackground
+    val ink = paper.inkColor
+    val gold = paper.goldColor
 
     var box by remember { mutableStateOf(IntSize.Zero) }
     // Pinch to zoom, starting at the whole page in view. Fifteen lines of the
@@ -212,9 +216,47 @@ fun MushafGridPage(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .background(paper.backgroundColor)
             .onSizeChanged { box = it }
             .transformable(transform),
     ) {
+        // The frame, drawn in the margin rather than over the text: the print
+        // rules its margins and the text block sits inside the rule, which is
+        // why a frame can be added without shrinking the fifteen lines. The
+        // corner marks are the four small flourishes at the rule's corners.
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val inset = 10.dp.toPx()
+            val stroke = 1.5.dp.toPx()
+            drawRect(
+                color = gold,
+                topLeft = Offset(inset, inset),
+                size = androidx.compose.ui.geometry.Size(
+                    size.width - inset * 2,
+                    size.height - inset * 2,
+                ),
+                style = Stroke(width = stroke),
+            )
+            val inner = inset + 4.dp.toPx()
+            drawRect(
+                color = gold.copy(alpha = 0.45f),
+                topLeft = Offset(inner, inner),
+                size = androidx.compose.ui.geometry.Size(
+                    size.width - inner * 2,
+                    size.height - inner * 2,
+                ),
+                style = Stroke(width = stroke * 0.6f),
+            )
+            val arm = 22.dp.toPx()
+            val cornerStroke = stroke * 2f
+            fun corner(x: Float, y: Float, dx: Float, dy: Float) {
+                drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
+                drawLine(gold, Offset(x, y), Offset(x, y + dy * arm), strokeWidth = cornerStroke)
+            }
+            corner(inset, inset, 1f, 1f)
+            corner(size.width - inset, inset, -1f, 1f)
+            corner(inset, size.height - inset, 1f, -1f)
+            corner(size.width - inset, size.height - inset, -1f, -1f)
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
