@@ -1,0 +1,6 @@
+{
+  "surahs": 3,
+  "hadith": 6,
+  "tafsir": 1,
+  "note": "Numbers are the seed bundle's own counts, not the full corpus. The full corpus is a separate packaging decision."
+}

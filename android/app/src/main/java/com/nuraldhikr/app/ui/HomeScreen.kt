@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuraldhikr.app.R
+import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.DaySchedule
 import com.nuraldhikr.app.prayer.NextPrayer
 import com.nuraldhikr.app.prayer.Prayer
@@ -58,6 +59,8 @@ fun HomeScreen(
     locationIsDevice: Boolean,
     methodId: String = "Egyptian",
     asr: PrayerEngine.AsrSchool = PrayerEngine.AsrSchool.Standard,
+    onOpenReading: () -> Unit = {},
+    country: CountryMethods.Row? = null,
 ) {
     var now by remember { mutableStateOf(Instant.now()) }
     LaunchedEffect(Unit) {
@@ -134,7 +137,14 @@ fun HomeScreen(
             }
         }
 
-        MethodLine(methodId = methodId)
+        MethodLine(methodId = methodId, country = country)
+
+        androidx.compose.material3.TextButton(
+            onClick = onOpenReading,
+            modifier = Modifier.testTag("open-reading"),
+        ) {
+            Text(stringResource(R.string.open_reading))
+        }
     }
 }
 
@@ -203,13 +213,41 @@ private fun PrayerRow(prayer: Prayer, schedule: DaySchedule, isNext: Boolean) {
 }
 
 @Composable
-private fun MethodLine(methodId: String) {
+private fun MethodLine(methodId: String, country: CountryMethods.Row? = null) {
     val method = PrayerEngine.methods.firstOrNull { it.id == methodId } ?: PrayerEngine.methods.first()
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = stringResource(R.string.home_method, method.displayName),
             style = MaterialTheme.typography.bodyMedium,
         )
+        if (country != null) {
+            Text(
+                text = "${country.countryNative} · ${country.authorityNative.ifBlank { country.authorityEn }}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("country-authority"),
+            )
+            Text(
+                text = country.confidence.arabicLabel,
+                style = MaterialTheme.typography.labelSmall,
+                color = when (country.confidence) {
+                    CountryMethods.Confidence.SourcedParameters,
+                    CountryMethods.Confidence.ValidatedByReproduction -> MaterialTheme.colorScheme.primary
+                    CountryMethods.Confidence.SourcedTimes -> MaterialTheme.colorScheme.tertiary
+                    CountryMethods.Confidence.Convention,
+                    CountryMethods.Confidence.Unknown -> MaterialTheme.colorScheme.error
+                },
+                modifier = Modifier.testTag("country-confidence"),
+            )
+            country.citationUrl?.let { url ->
+                Text(
+                    text = url,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.testTag("country-citation"),
+                )
+            }
+        }
         // The provenance the review asked for: no method in the app claims an
         // official status it cannot show a document for.
         Text(

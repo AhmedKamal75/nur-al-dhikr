@@ -57,4 +57,34 @@ class PrayerScheduleTest {
             kotlin.math.abs(next.remaining.seconds - expected.seconds) <= 60,
         )
     }
+
+    @Test
+    fun aStaleScheduleFromYesterdayRollsForwardInsteadOfCountingDownToAPastPrayer() {
+        // The reader backgrounds the app before midnight and returns at 01:00 the
+        // next day. The schedules handed in are yesterday's and today's, which is
+        // what a cached composition would still hold.
+        val yesterday = schedule(LocalDate.of(2026, 12, 24))
+        val today = schedule(LocalDate.of(2026, 12, 25))
+        val now = java.time.ZonedDateTime.of(2026, 12, 25, 1, 0, 0, 0, cairo).toInstant()
+
+        val next = PrayerSchedule.next(now, yesterday, today)
+        assertEquals(Prayer.Fajr, next.prayer)
+        assertEquals(today.instantOf(Prayer.Fajr), next.at)
+        assertTrue("must not be counting to a past prayer", next.remaining.toMinutes() > 0)
+    }
+
+    @Test
+    fun anHourInTheBackgroundMovesTheCountdownToTheNextPrayer() {
+        val today = schedule(LocalDate.of(2026, 12, 24))
+        val tomorrow = schedule(LocalDate.of(2026, 12, 25))
+        val beforeAsr = today.instantOf(Prayer.Asr).minusSeconds(1800)
+        val anHourLater = beforeAsr.plusSeconds(3600)
+
+        assertEquals(Prayer.Asr, PrayerSchedule.next(beforeAsr, today, tomorrow).prayer)
+        assertEquals(
+            "after Asr passes the countdown must be on Maghrib, not a negative clock on Asr",
+            Prayer.Maghrib,
+            PrayerSchedule.next(anHourLater, today, tomorrow).prayer,
+        )
+    }
 }

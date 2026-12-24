@@ -12,4 +12,6 @@
     <string name="city_alexandria">الإسكندرية</string>
     <string name="home_location_not_device">هذا موقع محفوظ، لم يُقرأ من جهازك بعد.</string>
     <string name="skeleton_version">الإصدار %1$s</string>
+    <string name="open_reading">القراءة</string>
+    <string name="back_home">رجوع</string>
 </resources>

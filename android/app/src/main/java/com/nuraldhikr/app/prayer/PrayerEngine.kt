@@ -128,6 +128,30 @@ object PrayerEngine {
                     "Maghrib +3, Dhuhr +5. Rule: moonsighting.com/how-we.html",
             verified = true,
         ),
+        Method(
+            id = "Canada",
+            displayName = "Canada (13°/13°)",
+            fajrAngle = 13.0,
+            ishaAngle = 13.0,
+            sourceBody = "Canadian convention",
+            sourceDocument = "Fajr 13°, Isha 13° as researched in the country table",
+        ),
+        Method(
+            id = "France",
+            displayName = "France (12°/12°)",
+            fajrAngle = 12.0,
+            ishaAngle = 12.0,
+            sourceBody = "French convention",
+            sourceDocument = "Fajr 12°, Isha 12° as researched in the country table",
+        ),
+        Method(
+            id = "Indonesia",
+            displayName = "Indonesia (20°/18°)",
+            fajrAngle = 20.0,
+            ishaAngle = 18.0,
+            sourceBody = "Indonesian convention",
+            sourceDocument = "Fajr 20°, Isha 18° as researched in the country table",
+        ),
     )
 
     data class Times(
