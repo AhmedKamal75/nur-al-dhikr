@@ -152,15 +152,26 @@ what you were told, say so instead of proceeding.
 Cache-first bytes are pinned on purpose. Any `js/`, `assets/css/`, or `sw.js`
 edit requires, in this order:
 
-1. Bump **all five** markers: `package.json`, `APP_VERSION` in
-   `js/core/config.js`, `VERSION` in `sw.js`, `version` + `version_name` in
-   `manifest.json`, and a new `## vX` heading in `docs/RELEASES.md`.
-2. `npm run snapshot-shell` (writes `tests/app-shell-hashes.json`).
-3. `npm run manifest:generate` (writes `data/manifest.json`).
-4. `npm run compress-data` if you touched anything under `data/`.
+1. A new `## vX` heading in `docs/RELEASES.md` (with its `Arabic:` line) and an
+   entry in `CHANGELOG.md`. The generators read the heading, so it comes first.
+2. `npm run bump -- X.Y.Z`. It moves every version marker the tree carries,
+   runs every generator in the settled order, and then the checks that compare
+   the markers to each other. It fails, naming the file and the count, if a
+   marker has moved or changed shape.
+3. `npm run compress-data` if you touched anything under `data/`.
 
-Then `npm run check` must be green. `tests/contracts.test.js` enforces every
-step; if it fails, you skipped one.
+Then `npm run check` must be green. `tests/contracts.test.js` and
+`tests/backlog-consistency.test.js` enforce the markers.
+
+**Do not keep a list of markers or generators in this file.** This section used
+to say "all five markers" and name four generator commands; the tree carries
+six markers (`package.json`, `APP_VERSION`, `VERSION` in `sw.js`, `version` and
+`version_name` in `manifest.json`, and the `Current version` line in
+`docs/BACKLOG.md`) and five generators (`whats-new`, `manifest:generate`,
+`snapshot-shell`, `agent-map`, and `compress-data` when data changed). Two
+copies of the same list disagree eventually, and on 5.17.336 both of these did,
+each one costing a gate run. The lists live in `scripts/bump-version.mjs` and
+`npm run gen`; this paragraph points at them.
 
 ### The served read
 
