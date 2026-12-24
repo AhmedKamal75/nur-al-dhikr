@@ -10,6 +10,7 @@ import * as fullSurahPlayer from '../services/player.js';
 import { renderErrorScreen } from './drawer.js';
 import {
   bindClickDelegation,
+  bindSubmitDelegation,
   bindGlobalEvents,
   bindInputDelegation,
   bindKeyDelegation,
@@ -144,6 +145,9 @@ export async function boot() {
     // download: the browser smoke clicked quick search inside that window and
     // the palette never opened.
     bindClickDelegation();
+    // Same reason, same place: a form submitted before boot finishes used to
+    // navigate with its fields in the URL and take the sheet with it.
+    bindSubmitDelegation();
     // (v5.17.308) and the input delegation, for the same reason: a field the
     // reader can reach before boot finishes must hear what they type into it.
     bindInputDelegation();

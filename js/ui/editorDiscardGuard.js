@@ -1,3 +1,5 @@
+import { isBackdropDismissal } from './overlayPress.js';
+
 /** Named, enabled values only. Reverting edits returns to the clean state. */
 export function editorFormSnapshot(form) {
   return JSON.stringify([...new FormData(form).entries()]);
@@ -71,7 +73,10 @@ export function installEditorDiscardGuard(root, { close, text }) {
     body.scrollTop = 0;
   }
   function click(e) {
-    const backdrop = e.target.matches('.modal-overlay');
+    // Same rule as the app's click delegation, from one place: a backdrop click
+    // only dismisses when the press started on the backdrop, or when no press
+    // was seen at all, which is how assistive-technology activation arrives.
+    const backdrop = e.target.matches('.modal-overlay') && isBackdropDismissal(e.target);
     if ((!backdrop && !e.target.closest('[data-action="modal-close"]')) || !root.contains(e.target))
       return;
     if (backdrop && prompt) {

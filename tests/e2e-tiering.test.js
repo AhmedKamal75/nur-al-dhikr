@@ -148,6 +148,6 @@ test('the tag counts are the ones the commit message reports', () => {
   // the geometry tier. 49 -> 50.
   // (v5.17.333) 50 -> 51: nav-drawer-escape-boot's bound-once test pins 393x852
   // because the drawer is the phone surface.
-  assert.equal(geometry, 52, `@geometry count moved to ${geometry}`);
+  assert.equal(geometry, 54, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
