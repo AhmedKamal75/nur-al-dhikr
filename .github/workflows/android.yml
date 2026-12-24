@@ -39,8 +39,29 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      # The runner image already carries the Android SDK. The
+      # android-actions/setup-android action is deliberately not used: as of
+      # today it runs `sdkmanager tools`, and that package no longer exists in
+      # the SDK repository, so it fails before any of our steps run.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "No Android SDK on this runner (ANDROID_SDK_ROOT=$SDK_ROOT)" >&2
+            exit 1
+          fi
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+          SDKMGR="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          if [ -z "$SDKMGR" ]; then
+            echo "No sdkmanager under $SDK_ROOT" >&2
+            ls "$SDK_ROOT" >&2 || true
+            exit 1
+          fi
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Unit tests (prayer conformance)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
 
       - name: Assemble debug
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
@@ -76,7 +97,20 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "No Android SDK on this runner (ANDROID_SDK_ROOT=$SDK_ROOT)" >&2
+            exit 1
+          fi
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+          SDKMGR="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          if [ -z "$SDKMGR" ]; then
+            echo "No sdkmanager under $SDK_ROOT" >&2
+            exit 1
+          fi
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       # GitHub-hosted Linux runners expose KVM; the udev rule is what the
       # emulator action's own docs require to use it.
