@@ -18,7 +18,14 @@ android/app/src/main/assets/prayer-countries.json
 android/app/src/main/assets/adhkar.json
 android/app/src/main/assets/reading/index.html
 android/fixtures/prayer-conformance.json
-# Generated from QUL's KFGQPC V1 layout by android/scripts/build-mushaf-lines.py: a
-# one-line-per-page JSON whose formatting is the generator's, and whose property
-# (every word on exactly one line) is tested by tests/mushaf-lines.test.js.
-android/app/src/main/assets/mushaf/lines.json
+# The Android mushaf page assets: 604 generated `N.json` files under
+# android/app/src/main/assets/mushaf/, one per printed page, plus `lines.json` -
+# the line layout generated from QUL's KFGQPC V1 layout by
+# android/scripts/build-mushaf-lines.py, whose property (every word on exactly one
+# line) is tested by tests/mushaf-lines.test.js. None of it is written by hand and
+# prettier rewrites all of it on every regeneration. What replaces the format check
+# here is determinism: the same inputs must produce the same bytes, which is the
+# property worth gating for a generated artifact. Excluded by directory rather than
+# file by file because the set is the directory's contents and a new page is not a
+# decision.
+android/app/src/main/assets/mushaf/
