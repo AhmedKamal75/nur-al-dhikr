@@ -15,6 +15,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -124,6 +128,13 @@ class ScreenshotTest {
                 LocalConfiguration provides config,
             ) {
                 NurTheme(mode = mode) {
+                    // MainActivity paints this Surface; without it a still shows
+                    // the test window's background instead of the app's, which
+                    // is how the first dark stills came out cream.
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background,
+                    ) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -134,6 +145,7 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
+                    }
                 }
             }
         }
@@ -158,6 +170,13 @@ class ScreenshotTest {
                 LocalConfiguration provides config,
             ) {
                 NurTheme(mode = mode) {
+                    // MainActivity paints this Surface; without it a still shows
+                    // the test window's background instead of the app's, which
+                    // is how the first dark stills came out cream.
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background,
+                    ) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -168,6 +187,7 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
+                    }
                 }
             }
         }
@@ -185,13 +205,12 @@ class ScreenshotTest {
     }
 
     /**
-     * Three frames of the same screen a second apart, with the clock advanced by
-     * hand so the countdown genuinely changes between them. A reader looking at
-     * these three sees the app running, which is the one thing a still cannot say.
+     * Three frames of the same screen a second apart, so the countdown genuinely
+     * changes between them. A reader looking at these three sees the app running,
+     * which is the one thing a still cannot say.
      */
     @Test
     fun countdownTicksAcrossFrames() {
-        rule.mainClock.autoAdvance = false
         val (context, config) = localizedContext("ar")
         val country = CountryMethods.load(context).firstOrNull { it.iso2 == "EG" }
         rule.setContent {
@@ -200,6 +219,10 @@ class ScreenshotTest {
                 LocalConfiguration provides config,
             ) {
                 NurTheme(mode = ThemeMode.Dark) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background,
+                    ) {
                     HomeScreen(
                         latitude = 31.2001,
                         longitude = 29.9187,
@@ -210,11 +233,15 @@ class ScreenshotTest {
                         asr = PrayerEngine.AsrSchool.Standard,
                         country = country,
                     )
+                    }
                 }
             }
         }
         repeat(3) { index ->
-            rule.mainClock.advanceTimeBy(1_100)
+            // The screen's ticker is `delay(1000)` on the main dispatcher, which
+            // the virtual test clock does not drive: the first attempt produced
+            // three byte-identical frames. Real time, then let the frame land.
+            Thread.sleep(1_150)
             rule.waitForIdle()
             save("countdown-frame-${index + 1}.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
