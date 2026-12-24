@@ -60,8 +60,20 @@ async function openGuardedEditor(page) {
   await expect(page.locator('form[data-editor-discard-guard]')).toBeVisible({ timeout: 10000 });
 }
 
-/** A sheet with no guard on the same form: a bundled card's editor. */
+/** A sheet with no guard on the same form: a bundled card's editor.
+ *
+ *  The handler resolves the card through the library catalog, so it can only
+ *  open once the catalog is loaded. This used to dispatch straight after the
+ *  chrome appeared and passed only where the timing happened to work - it failed
+ *  under the evidence matrix's parallel load on the tablet project, the first
+ *  place it ever ran under real contention. The wait is for the reader-visible
+ *  proof that the catalog is in: the Home screen's own link into a bundled
+ *  category, which is drawn from the catalog and nowhere else.
+ */
 async function openUnguardedEditor(page) {
+  await expect(page.locator('a[href*="#/category/morning"]').first()).toBeVisible({
+    timeout: 20000,
+  });
   await page.evaluate(async () => {
     const { clickHandlers } = await import('/js/app/handlers/content.js');
     clickHandlers['content-edit-item']({
