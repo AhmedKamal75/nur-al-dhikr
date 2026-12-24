@@ -287,6 +287,14 @@ class ScreenshotTest {
         }
         rule.waitForIdle()
         val measured = fit ?: error("the page never reported a fit")
+        // Printed on success too, not only in the failure message: the scale is
+        // the baseline every later still is compared against, and a frame that
+        // steals room from the text shows up here as a scale that moved.
+        Log.i(
+            TAG,
+            "fit page 534: scale=${measured.scale} content=${measured.contentHeightPx}px " +
+                "box=${measured.boxHeightPx}px scrollRange=${measured.scrollRangePx}px",
+        )
         check(measured.fits) {
             "rendered page is ${measured.contentHeightPx}px in a ${measured.boxHeightPx}px box at scale ${measured.scale}, ${measured.scrollRangePx}px left to scroll"
         }
