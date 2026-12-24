@@ -227,7 +227,7 @@ class ScreenshotTest {
         for (l in listOf("ar", "en")) {
             language = l
             rule.waitForIdle()
-            rule.onNodeWithTag("home-scroll").performScrollToNode(hasTestTag("method-provenance"))
+            rule.onNodeWithTag("home-scroll").performScrollToNode(hasTestTag("open-settings"))
             rule.waitForIdle()
             save("bottom-dark-$l.png", rule.onRoot().captureToImage().asAndroidBitmap())
         }
