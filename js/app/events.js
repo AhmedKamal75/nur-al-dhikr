@@ -502,6 +502,7 @@ function delegatedClick(e) {
 }
 
 let clickDelegationBound = false;
+let submitDelegationBound = false;
 let inputDelegationBound = false;
 let keyDelegationBound = false;
 
@@ -802,6 +803,25 @@ export function bindKeyDelegation() {
   document.addEventListener('keydown', delegatedKeydown);
 }
 
+/** (5.17.335) The app's own form submission, bound with the click delegation
+ *  rather than at the end of boot. See bindSubmitDelegation below. */
+function delegatedSubmit(e) {
+  const form = e.target;
+  if (!form || !form.dataset) return;
+  const name = form.dataset.form;
+  const action = form.dataset.action;
+  if (!name && !action) return;
+  e.preventDefault();
+  if (name) formHandlers[name]?.(form);
+  else handlePromptForm(form);
+}
+
+export function bindSubmitDelegation() {
+  if (submitDelegationBound) return;
+  submitDelegationBound = true;
+  document.addEventListener('submit', delegatedSubmit, true);
+}
+
 export function bindClickDelegation() {
   if (clickDelegationBound) return;
   clickDelegationBound = true;
@@ -919,18 +939,6 @@ export function bindGlobalEvents() {
 
   bindInputDelegation();
 
-  document.addEventListener('submit', (e) => {
-    const form = e.target;
-    if (form.dataset.form) {
-      e.preventDefault();
-      formHandlers[form.dataset.form]?.(form);
-      return;
-    }
-    if (form.dataset.action) {
-      e.preventDefault();
-      handlePromptForm(form);
-    }
-  });
 
   let touchStartX = null;
   let touchStartY = null;
