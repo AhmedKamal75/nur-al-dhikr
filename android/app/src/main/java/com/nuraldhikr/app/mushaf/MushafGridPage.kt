@@ -241,6 +241,7 @@ fun MushafGridPage(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .onSizeChanged { box = it }
             .transformable(transform),
         contentAlignment = Alignment.Center,
     ) {
