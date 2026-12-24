@@ -152,6 +152,11 @@ fun MushafPageView(
     val pagePaddingPx = with(density) { 36.dp.toPx() }
     val spacingPx = with(density) { 10.dp.toPx() }
     val headerPx = with(density) { 44.dp.toPx() }
+    // Every verse row is at least as tall as its rosette, so a row of short text
+    // is rosette-height, not line-height. Measuring the text alone under-counts
+    // the page and the fit then over-scales it - which is what the first fitted
+    // still showed: the tail of the page clipped below the fold.
+    val rosetteRowPx = with(density) { 28.dp.toPx() }
 
     val heightAt: (Float) -> Int = { scale ->
         val textWidth = (box.width - pagePaddingPx - rosettePx).toInt().coerceAtLeast(1)
@@ -160,11 +165,12 @@ fun MushafPageView(
         page.chapters.forEach { chapter ->
             if (chapter.startsHere) total += headerPx
             chapter.verses.forEach { verse ->
-                total += measurer.measure(
+                val textHeight = measurer.measure(
                     text = verse.text,
                     style = style,
                     constraints = Constraints(maxWidth = textWidth),
-                ).size.height + spacingPx
+                ).size.height
+                total += maxOf(textHeight.toFloat(), rosetteRowPx) + spacingPx
             }
         }
         total.toInt()
