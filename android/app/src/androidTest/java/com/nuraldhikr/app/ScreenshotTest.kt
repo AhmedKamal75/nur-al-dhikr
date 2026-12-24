@@ -66,10 +66,21 @@ class ScreenshotTest {
         return base.createConfigurationContext(config) to config
     }
 
+    /**
+     * Written to /data/local/tmp, which belongs to the shell user, not to the app.
+     *
+     * Everything else lost: the app's own files vanish when the test run
+     * uninstalls the APK, and `run-as` then answers "unknown package". The shell
+     * directory survives the uninstall and `adb pull` can read it.
+     */
     private fun save(name: String, bitmap: Bitmap) {
-        File(outDir, name).outputStream().use { out ->
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        automation.executeShellCommand("mkdir -p /data/local/tmp/screenshots").close()
+        val descriptor = automation.executeShellCommand("cat > /data/local/tmp/screenshots/$name")
+        java.io.FileOutputStream(descriptor.fileDescriptor).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
+        descriptor.close()
     }
 
     private fun capture(mode: ThemeMode, language: String, name: String) {
