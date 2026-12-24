@@ -205,9 +205,12 @@ private fun NextPrayerCard(next: NextPrayer, zone: ZoneId, isArabic: Boolean) {
                 // was printing "6:27 PM" beside an Arabic word for "at".
                 text = stringResource(
                     R.string.home_at_time,
-                    next.at.atZone(zone).format(
-                        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
-                            .withLocale(screenLocale(isArabic)),
+                    localizeDigits(
+                        next.at.atZone(zone).format(
+                            DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+                                .withLocale(screenLocale(isArabic)),
+                        ),
+                        isArabic,
                     ),
                 ),
                 style = MaterialTheme.typography.bodyMedium,
@@ -239,7 +242,10 @@ private fun PrayerRow(
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = time.format(DateTimeFormatter.ofPattern("HH:mm", screenLocale(isArabic))),
+            text = localizeDigits(
+                time.format(DateTimeFormatter.ofPattern("HH:mm", screenLocale(isArabic))),
+                isArabic,
+            ),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.testTag("time-${prayer.id}"),
@@ -329,13 +335,18 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
  * Arabic screen, Latin on the English one. Latin digits in an Arabic app are a
  * legitimate choice, but they have to be the choice rather than an accident of
  * whichever locale the phone happened to carry - so it is decided here, once.
+ *
+ * Every number on the screen goes through `localizeDigits` explicitly. Asking
+ * the formatter for an ar-EG locale was not enough: on Android it came back
+ * with Latin digits, so the first fixed still had an Arabic-Indic countdown
+ * directly above a Latin "6:27" and Latin times down the list.
  */
 private val ArabicLocale: Locale = Locale.forLanguageTag("ar-EG")
 
 internal fun screenLocale(isArabic: Boolean): Locale =
     if (isArabic) ArabicLocale else Locale.ENGLISH
 
-private fun localizeDigits(text: String, isArabic: Boolean): String {
+internal fun localizeDigits(text: String, isArabic: Boolean): String {
     if (!isArabic) return text
     val zero = '\u0660'.code
     return text.map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }.joinToString("")
