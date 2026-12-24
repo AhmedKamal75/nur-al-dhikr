@@ -47,6 +47,11 @@ adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$R
 adb shell ls -la /sdcard/Pictures/NurAlDhikr > "$RUNNER_TEMP/stills-on-device.txt" 2>&1 || true
 adb pull /sdcard/Pictures/NurAlDhikr "$stills" || true
 adb logcat -d -v time > "$RUNNER_TEMP/logcat.txt" || true
+# The instrumented process' own numbers, on stdout where the job log can see
+# them. The logcat file is uploaded as an artifact, but a measurement nobody
+# reads in the job log is a measurement the next reader has to go looking for:
+# the fit scale is the baseline every later still is compared against.
+grep -a 'SCREENSHOT' "$RUNNER_TEMP/logcat.txt" || true
 ls -la "$stills" || true
 
 # The pictures are the deliverable: a run that produced no stills has not
