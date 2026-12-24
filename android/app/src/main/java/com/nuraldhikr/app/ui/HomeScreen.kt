@@ -64,6 +64,7 @@ fun HomeScreen(
     onOpenReading: () -> Unit = {},
     country: CountryMethods.Row? = null,
     onOpenSettings: () -> Unit = {},
+    onOpenAdhkar: () -> Unit = {},
 ) {
     val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
     var now by remember { mutableStateOf(Instant.now()) }
@@ -151,6 +152,12 @@ fun HomeScreen(
             Text(stringResource(R.string.open_reading))
         }
 
+        androidx.compose.material3.TextButton(
+            onClick = onOpenAdhkar,
+            modifier = Modifier.testTag("open-adhkar"),
+        ) {
+            Text(stringResource(R.string.open_adhkar))
+        }
         androidx.compose.material3.TextButton(
             onClick = onOpenSettings,
             modifier = Modifier.testTag("open-settings"),

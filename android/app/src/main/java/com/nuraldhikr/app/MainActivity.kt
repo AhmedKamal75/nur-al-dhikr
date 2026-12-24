@@ -60,12 +60,15 @@ fun AppRoot(
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     var showReading by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var showAdhkar by remember { mutableStateOf(false) }
     CompositionLocalProvider(
         LocalLayoutDirection provides if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
         val context = androidx.compose.ui.platform.LocalContext.current
         val egypt = remember { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
-        if (showReading) {
+        if (showAdhkar) {
+            com.nuraldhikr.app.adhkar.AdhkarScreen(onBack = { showAdhkar = false })
+        } else if (showReading) {
             ReadingScreen(onBack = { showReading = false })
         } else if (showSettings) {
             SettingsScreen(
@@ -89,6 +92,7 @@ fun AppRoot(
                 onOpenReading = { showReading = true },
                 country = egypt,
                 onOpenSettings = { showSettings = true },
+                onOpenAdhkar = { showAdhkar = true },
             )
         }
     }
