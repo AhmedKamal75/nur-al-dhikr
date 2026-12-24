@@ -41,7 +41,12 @@ data class LinePlan(
 
 object LinePlanner {
     /** The longest stretch one join should carry, in em. */
-    private const val MAX_JOIN_EM = 1.2f
+    // The longest stretch one join may carry, in em. 1.2 left most of a page's
+    // lines short of the column with this face and this text, which is the
+    // comb's opposite failure: a page that never reaches its edges. The stills
+    // the face was judged on used 2.5em and filled 8 of 13 lines on page 534
+    // with a worst join of 2.43em, so the app now uses the cap it was judged at.
+    private const val MAX_JOIN_EM = 2.5f
 
     /**
      * @param printShort true when the print itself leaves this line short - the
