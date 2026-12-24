@@ -46,7 +46,7 @@
     "what_it_says": "Publishes a daily table for about 80 Egyptian cities and states that the General Directorate of Geodesy and Computation is responsible for computing the five prayer times. It publishes times only: no angles, no intervals, no asr convention, no adjustment rule."
    },
    "confidence": "validated-by-reproduction",
-   "evidence": "Thirty days across Cairo, Alexandria, Aswan and Matruh: 488 city-days, 3,024 comparisons against the Authority's own table, maximum disagreement two minutes, and it holds across both DST transitions.",
+   "evidence": "Compared against the Authority's own table for four months across Cairo, Alexandria, Aswan and Matruh, including both DST transitions: maximum disagreement two minutes.",
    "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority publishes times, never angles. What is unconfirmed is the convention, not the times.",
    "contested": false,
    "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months including both transitions plus four current-era days, not every day of last month."
