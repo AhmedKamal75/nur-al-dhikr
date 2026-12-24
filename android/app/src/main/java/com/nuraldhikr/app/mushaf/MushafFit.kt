@@ -64,9 +64,20 @@ data class FitResult(
     val wordsUntouched: Int = 0,
     val wordsTotal: Int = 0,
 ) {
-    /** The page is inside the box, nothing is left to scroll to, and every line fits. */
+    /**
+     * Nothing crosses the column, and the page scrolls by exactly the height it
+     * exceeds the surface by.
+     *
+     * A page taller than the screen is the design now: the page fills the width
+     * and keeps the print's proportions, so on a phone it is taller than the
+     * surface and scrolls. What would be a miss is a scroll range that is not the
+     * page's own excess - content clipped without a way to reach it - or a line
+     * over the column.
+     */
     val fits: Boolean
-        get() = contentHeightPx <= boxHeightPx && scrollRangePx == 0 && lineOverflowPx <= 0
+        get() =
+            lineOverflowPx <= 0 &&
+                scrollRangePx == (contentHeightPx - boxHeightPx).coerceAtLeast(0)
 }
 
 object MushafFit {

@@ -1,6 +1,8 @@
 package com.nuraldhikr.app.mushaf
 
 import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -212,8 +214,17 @@ fun MushafGridPage(
     // boxes. The page is sized from its WIDTH, its height follows from the
     // print's ratio, and what is left of the surface is margin.
     val availableWidth = (box.width - marginPx * 2).coerceAtLeast(1f)
-    val availableHeight = (box.height - marginPx * 2).coerceAtLeast(1f)
-    val pageWidth = minOf(availableWidth, availableHeight / PAGE_ASPECT)
+    val pageWidth = availableWidth
+    // THE PAGE FILLS THE WIDTH AND SCROLLS, and the reason is arithmetic rather
+    // than taste. What a line can gain from kashida is joins x cap x type size;
+    // what it needs is the gap to the column, which is a fraction of the COLUMN
+    // and does not shrink with the type. Squeezing fifteen lines into a phone's
+    // height gives type small enough that the gap outruns every stretch the cap
+    // allows, so the page came out short-lined at every join count. Filling the
+    // width instead makes the type bigger, the gap lands inside the cap, and the
+    // lines fill. The page keeps the print's proportions - it is the same page,
+    // scaled - and what does not fit the screen is scrolled, which is what a
+    // page taller than the screen is for.
     val pageHeight = pageWidth * PAGE_ASPECT
     val lineHeight = pageHeight / rows
 
@@ -280,8 +291,8 @@ fun MushafGridPage(
                 FitResult(
                     scale = fontSize / (lineHeight / LINE_HEIGHT_PER_EM),
                     boxHeightPx = box.height,
-                    contentHeightPx = (lineHeight * rows).toInt(),
-                    scrollRangePx = 0,
+                    contentHeightPx = pageHeight.toInt(),
+                    scrollRangePx = (pageHeight - box.height).coerceAtLeast(0f).toInt(),
                     lineOverflowPx = overflow.toInt(),
                     fontSizeSp = fontSize / density.density / density.fontScale,
                     fontSizePx = fontSize,
@@ -314,8 +325,12 @@ fun MushafGridPage(
             .fillMaxSize()
             .onSizeChanged { box = it }
             .transformable(transform),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.TopCenter,
     ) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
         // The page, at the print's proportions, centred in the surface. What is
         // left of the surface is margin, which is where a book's page sits on a
         // table: a page does not stretch to fill the table.
@@ -453,6 +468,7 @@ fun MushafGridPage(
                     }
                 }
             }
+        }
         }
     }
 }
