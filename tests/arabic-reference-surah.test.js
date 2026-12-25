@@ -40,14 +40,71 @@ const CATALOGS = [
   'asma',
 ];
 
-const isQuranic = (ref) =>
-  /quran|qur'|القرآن/i.test(String(ref.collection || '')) || String(ref.grading || '') === 'Quran';
+const isQuranic = (ref) => hasExplicitQuranSource(ref.collection);
 
 const allCards = () =>
   CATALOGS.flatMap((name) => {
     const doc = readJSON(`data/${name}.json`);
     return (doc.categories || []).flatMap((c) => (c.items || []).map((item) => ({ name, item })));
   });
+
+const hasExplicitQuranSource = (collection) => {
+  const segments = String(collection || '').split(/[;,؛]/);
+  return segments.some((segment) => {
+    const value = segment.trim();
+    const quran = /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
+      value
+    );
+    const surah = /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(value);
+    const arabic = /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(value);
+    return quran || surah || arabic;
+  });
+};
+
+const legacySurahNumberFor = (ref) => {
+  const chapter = Number(String(ref.chapter ?? '').trim());
+  if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
+
+  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(String(ref.collection || ''));
+  if (inCollection) {
+    const n = Number(inCollection[1]);
+    if (n >= 1 && n <= 114) return n;
+  }
+
+  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.exec(
+    String(ref.hadith || '').trim()
+  );
+  if (inHadith) {
+    const n = Number(inHadith[1]);
+    if (n >= 1 && n <= 114) return n;
+  }
+
+  const bare = String(ref.hadith || '').trim();
+  if (/^\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
+    const n = Number(bare);
+    if (n >= 1 && n <= 114) return n;
+  }
+  return null;
+};
+
+const LEGACY_FALSE_POSITIVES = [
+  ['duas', 'dua-mor-ex-002', 57],
+  ['duas', 'dua-bat-002', 30],
+  ['adhkar', 'adh-pos-003', 100],
+  ['adhkar', 'adh-slp-002', 2],
+  ['reflections', 'glm-reflections-dua-away-4', 60],
+  ['reflections', 'glm-reflections-meeting-prophet-2', 2],
+  ['reflections', 'glm-reflections-jannah-1', 56],
+  ['reflections', 'glm-reflections-jannah-2', 11],
+  ['reflections', 'glm-reflections-salah-1', 24],
+  ['reflections', 'glm-reflections-salah-3', 6],
+  ['reflections', 'glm-reflections-barzakh-3', 13],
+  ['reflections', 'glm-reflections-names-practice-3', 93],
+  ['reflections', 'glm-reflections-arafah-1', 43],
+  ['reflections', 'glm-reflections-arafah-3', 67],
+  ['daily-sunnah', 'sunnah-005', 54],
+  ['daily-sunnah', 'sunnah-006', 35],
+];
 
 describe('surah names come from the shipped meta', () => {
   test('a known surah resolves in Arabic', () => {
@@ -128,6 +185,90 @@ describe('the Arabic line names the surah the English names', () => {
       })
       .map(({ name, item }) => `${name}/${item.id}`);
     assert.deepEqual(offenders, [], `non-Arabic surah name: ${offenders.join(', ')}`);
+  });
+});
+
+describe('a surah number requires a Qur’anic source', () => {
+  test('all 16 ordinary hadith references stay ordinary citations', () => {
+    const cards = allCards();
+    for (const [catalog, id, oldSurah] of LEGACY_FALSE_POSITIVES) {
+      const item = cards.find((card) => card.name === catalog && card.item.id === id)?.item;
+      assert.ok(item, `missing regression fixture: ${catalog}/${id}`);
+      assert.equal(legacySurahNumberFor(item.reference || {}), oldSurah);
+      const oldName = surahNameAr(oldSurah);
+      assert.ok(oldName, `missing Arabic surah name for fixture ${oldSurah}`);
+      assert.ok(
+        !referenceLineFor(item, 'ar').includes(oldName),
+        `${catalog}/${id} acquired false surah name ${oldName}`
+      );
+    }
+  });
+
+  test('the nine-catalog sweep keeps valid Qur’an references and rejects unbacked guesses', () => {
+    const cards = allCards();
+    const sourceBacked = cards.filter(
+      ({ item }) =>
+        hasExplicitQuranSource(item.reference?.collection) &&
+        legacySurahNumberFor(item.reference || {}) !== null
+    );
+    const unbacked = cards.filter(
+      ({ item }) =>
+        !hasExplicitQuranSource(item.reference?.collection) &&
+        legacySurahNumberFor(item.reference || {}) !== null
+    );
+
+    assert.equal(
+      sourceBacked.length,
+      257,
+      'the source-backed baseline changed; review the corpus before updating it'
+    );
+    assert.equal(
+      unbacked.length,
+      LEGACY_FALSE_POSITIVES.length,
+      'the legacy false-positive inventory changed'
+    );
+
+    const lost = sourceBacked
+      .filter(({ item }) => {
+        const expectedName = surahNameAr(legacySurahNumberFor(item.reference || {}));
+        return !expectedName || !referenceLineFor(item, 'ar').includes(expectedName);
+      })
+      .map(({ name, item }) => `${name}/${item.id}`);
+    assert.deepEqual(lost, [], `source-backed Qur’anic surahs lost: ${lost.join(', ')}`);
+
+    const retained = unbacked
+      .filter(({ item }) => {
+        const oldGuess = legacySurahNumberFor(item.reference || {});
+        const guessedName = oldGuess ? surahNameAr(oldGuess) : '';
+        return Boolean(guessedName && referenceLineFor(item, 'ar').includes(guessedName));
+      })
+      .map(({ name, item }) => `${name}/${item.id}`);
+    assert.deepEqual(
+      retained,
+      [],
+      `non-Qur’anic references assigned surahs: ${retained.join(', ')}`
+    );
+  });
+
+  test('a Qur’anic segment in a mixed citation retains its surah', () => {
+    const item = {
+      reference: {
+        collection: 'Sahih al-Bukhari 935, Quran 2:201',
+        grading: 'Sahih',
+      },
+    };
+    assert.match(referenceLineFor(item, 'ar'), /البقرة/);
+  });
+
+  test('a topical Quran-and-Sunnah label is not a Qur’anic source', () => {
+    const ref = {
+      collection: 'Quran & Sunnah',
+      book: 'Book of Faith',
+      chapter: '2',
+      hadith: '54',
+    };
+    const line = referenceLineFor({ reference: ref }, 'ar');
+    assert.doesNotMatch(line, new RegExp(surahNameAr(2)));
   });
 });
 

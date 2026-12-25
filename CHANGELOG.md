@@ -1,3 +1,7 @@
+# v5.17.342 - A citation names a surah only after its Qur’anic source is established
+
+- The Arabic citation resolver now requires explicit Qur’anic source evidence before interpreting a numeric chapter or hadith field as a surah. Ordinary hadith-book chapters and hadith numbers remain hadith citations. The regression sweep preserves 257 source-backed resolutions and rejects all 16 unbacked numeric cases found across the nine catalogs.
+
 # v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
 
 - The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.

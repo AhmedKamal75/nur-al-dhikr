@@ -376,15 +376,46 @@ export function narratorFor(item, lang) {
  * ayah in hadith; "Quran 17:80" inside the collection; and a whole-surah card
  * whose hadith is the surah number itself. Returns null rather than a guess.
  */
+/**
+ * A collection can contain several sources ("Bukhari 935, Quran 2:201").
+ * Only a segment that names the Qur'an itself is allowed to provide a surah:
+ * a hadith-book chapter and a hadith number are not Qur'an coordinates.
+ *
+ * Keep the accepted shapes narrow. "Quran & Sunnah" is a topical label, not a
+ * source citation; "Quran", "Quran 2:201", and "Surah ar-Ra'd 13:13" are.
+ */
+function quranSourceSegment(collection) {
+  return String(collection || '')
+    .split(/[;,؛]/)
+    .map((segment) => segment.trim())
+    .find(
+      (segment) =>
+        /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
+          segment
+        ) ||
+        /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(segment) ||
+        /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(segment)
+    );
+}
+
+/**
+ * The surah number a Qur'anic reference points at, from whichever field carries
+ * it. Numeric chapter and bare hadith fields are shared with ordinary hadith
+ * citations, so they are only meaningful after the collection names the Qur'an.
+ * Returns null rather than guessing when that source evidence is absent.
+ */
 function surahNumberFor(ref) {
+  const source = quranSourceSegment(ref.collection);
+  if (!source) return null;
+
   const chapter = Number(String(ref.chapter ?? '').trim());
   if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
-  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(String(ref.collection || ''));
+  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(source);
   if (inCollection) {
     const n = Number(inCollection[1]);
     if (n >= 1 && n <= 114) return n;
   }
-  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-\u2013]\s*\d{1,3})?$/.exec(
+  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.exec(
     String(ref.hadith || '').trim()
   );
   if (inHadith) {
