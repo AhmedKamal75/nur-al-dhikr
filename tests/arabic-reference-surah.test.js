@@ -52,11 +52,15 @@ const hasExplicitQuranSource = (collection) => {
   const segments = String(collection || '').split(/[;,؛]/);
   return segments.some((segment) => {
     const value = segment.trim();
-    return (
-      /^(?:the\\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}|$)/i.test(value) ||
-      /^surahs?\\s+.+?\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}/i.test(value) ||
-      /^القرآن(?: الكريم)?(?:\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}|$)/.test(value)
+    const quran =
+      /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
+        value
+      );
+    const surah = /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(value);
+    const arabic = /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(
+      value
     );
+    return quran || surah || arabic;
   });
 };
 
@@ -64,7 +68,7 @@ const legacySurahNumberFor = (ref) => {
   const chapter = Number(String(ref.chapter ?? '').trim());
   if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
 
-  const inCollection = /(\\d{1,3})\\s*[:\\u066A]\\s*\\d{1,3}/.exec(
+  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(
     String(ref.collection || '')
   );
   if (inCollection) {
@@ -72,7 +76,7 @@ const legacySurahNumberFor = (ref) => {
     if (n >= 1 && n <= 114) return n;
   }
 
-  const inHadith = /^(\\d{1,3})\\s*[:\\u066A]\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?$/.exec(
+  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.exec(
     String(ref.hadith || '').trim()
   );
   if (inHadith) {
@@ -81,7 +85,7 @@ const legacySurahNumberFor = (ref) => {
   }
 
   const bare = String(ref.hadith || '').trim();
-  if (/^\\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
+  if (/^\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
     const n = Number(bare);
     if (n >= 1 && n <= 114) return n;
   }
