@@ -1,11 +1,48 @@
 # Data sources & attribution
 
-This file documents where everything under `data/quran-words/`,
-`data/quran-roots.json`, `data/tafsir/`, and `data/tafsir-editions.json`
-comes from. Everything below is used for a free, offline, non-commercial
-personal study app with full attribution, consistent with how each source
-is publicly distributed and used across the broader open-source Islamic
-software community.
+This file documents where the third-party content under `data/` comes from:
+the Qur'an text and its translations, the mushaf page data, the per-word
+morphology, glosses and roots, the tafsir and grammar editions, the hadith
+collections, the adhkar and dua libraries, and the app-authored datasets whose
+values are pinned to code or i18n. Everything below is used for a free,
+offline, non-commercial personal study app with full attribution, consistent
+with how each source is publicly distributed and used across the broader
+open-source Islamic software community.
+
+## Qur'an text (`data/quran/`)
+
+The Arabic is the KFGQPC (QPC) Hafs Uthmani text, established from the marks
+rather than from a label (measured 2026-12-25): 3,988 U+0652 and 37,147 U+06E1,
+against QPC's 3,988 and 37,148, where the Tanzil text carries no U+06E1 at all.
+The corpus is byte-identical to the rn0x/Quran-Data dataset on all 6,236
+verses, and its inline English (Sahih International) is byte-identical to that
+dataset's 6,236 translations. rn0x records no upstream for its text, so the
+KFGQPC attribution rests on the marks plus 6,232 of 6,236 agreement with
+api.quran.com's `qpc_hafs` edition. The licence basis for the Arabic text is
+not established in this repository and stays an open provenance item.
+
+One file per surah, `data/quran/<n>.json`: the surah's number, names,
+transliteration, revelation type, and its `ayahs` with `number`, `text` and the
+inline `translation`. `data/quran-meta.json` carries the per-surah metadata and
+ayah counts the app reads first. Totals: 114 surahs, 6,236 ayahs.
+`tests/translations.test.js` pins the corpus count and the 1:1 per-surah
+alignment of every translation edition against it.
+
+## Mushaf page data (`data/mushaf/`)
+
+604 page files, `data/mushaf/<n>.json`, one per page of the Madinah mushaf:
+the page number, its juz, and the chapters on it (number, English and Arabic
+title, verse count, whether the chapter starts on the page, and the verses that
+fall on it). There are no line breaks in this data. The page is fitted at
+render time (`js/domain/mushafFit.js`, `js/views/mushafReader.js`), which is why
+the app reproduces the pagination but not a facsimile of the printed sheet.
+`data/mushaf-meta.json` carries `pageCount`, `pages`, `surahFirstPage`,
+`juzFirstPage`, `chapterNames` and `ayahPages`.
+
+The native app's line-level layout is a separate file with its own provenance:
+`android/app/src/main/assets/mushaf/lines.json`, documented in
+`android/docs/SOURCES.md` (KFGQPC V1, the 1405H print, from a QUL mirror, CC BY
+4.0 as QUL publishes it).
 
 ## Per-word grammar (root, i'rab, sarf, part of speech)
 
@@ -89,10 +126,12 @@ equality so the three can never drift.
 `{body, document, url?, verified}` — mirrored between the JSON and
 `METHODS`, with the body surfaced in the calc sheet through the bilingual
 `prayer.methodSource` label. `body` names the convention institution,
-`document` names the convention. `verified` is `false` on all seven
-shipped methods: the angles rest on secondary corroboration only, and no
-official publication has been confirmed to standard — so nothing here
-claims official status. A method graduates to `verified:true` with a cited
+`document` names the convention. `verified` is `false` on six of the seven
+shipped methods: their angles rest on secondary corroboration only, and no
+official publication has been confirmed to standard, so those six claim no
+official status. MoonsightingCommittee is the exception: it ships
+`verified: true` with a `url` at moonsighting.com's method and prayer-table
+pages. A method graduates to `verified:true` with a cited
 official publication plus scholar sign-off (the provenance tests assert the
 source shape and an honest boolean, not `false`, so graduation turns green
 instead of red). No further method ships until its official
@@ -224,9 +263,12 @@ none of them is this narration.
 - **References** cite the collection (Bukhari/Muslim/Abu Dawud/Tirmidhi/
   Ibn Majah/Ahmad) with hadith numbers only where they are certain;
   otherwise the collection + narrator is named without an invented number.
-- The per-category canonical specs (scripts/adhkar-spec/) are the
-  human-reviewed source of truth; the build regenerates data/adhkar.json
-  from them and hard-fails on truncation, duplication or schema drift.
+- The per-category canonical specs are the human-reviewed source of truth;
+  the build regenerates data/adhkar.json from them and hard-fails on
+  truncation, duplication or schema drift. Neither the specs nor that build
+  is in this repository: `scripts/adhkar-spec/` does not exist at v5.17.337,
+  so `data/adhkar.json` is the only copy of the reviewed data here, and a
+  reader cannot rebuild it from this tree.
 
 ## Qur'an translations (data/translations/, v3.15)
 
@@ -248,13 +290,17 @@ app's Uthmani corpus, never the upstream's:
   from quranenc.com (Kemenag RI). Tanzil's own licence terms apply to the
   translation texts; attribution to the translators is rendered in the
   Settings picker itself.
-- **Build pipeline**: scripts/build-translations.mjs (kept outside the
-  shipped app). Fetches all 114 chapter files per edition, aligns 1:1 with
-  the app corpus (per-surah ayah counts must match data/quran exactly),
-  and hard-fails on: verse-count drift (6,236 per edition), non-sequential
-  verse numbers, empty texts, trailing truncation, HTML payloads, and
-  bismillah bleed into 2:1 (muqatta'at sanity strings per edition).
-  Output is deterministic (fixed key order, compact JSON, LF).
+- **Build pipeline**: `scripts/build-translations.mjs`, which is not in this
+  repository (it was kept outside the shipped app and is absent at v5.17.337).
+  What it did is recorded here because the shipped data carries its guarantees
+  and a rebuild has to reproduce them: it fetched all 114 chapter files per
+  edition, aligned 1:1 with the app corpus (per-surah ayah counts must match
+  data/quran exactly), and hard-failed on verse-count drift (6,236 per
+  edition), non-sequential verse numbers, empty texts, trailing truncation,
+  HTML payloads, and bismillah bleed into 2:1 (muqatta'at sanity strings per
+  edition). Output was deterministic (fixed key order, compact JSON, LF). The
+  standing test in the next bullet holds those guarantees now; rebuilding the
+  editions means writing the fetch again from this description.
 - **Integrity gates** re-run as a standing test (tests/translations.test.js)
   so shipped data can never drift from the build's own gates.
 - The default English edition (Sahih International) remains inline in

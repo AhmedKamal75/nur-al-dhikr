@@ -679,14 +679,18 @@ Priority order: 🔴 critical → 🟠 moderate → 🟡 minor/polish. Check off
 
 ## Verified-clean (do NOT "fix")
 
-- Qur'an corpus: Al-Fatiha + Al-Baqarah 255 byte-match the Uthmani-simple Tanzil text;
-  `data/quran/` ↔ `quran-meta` verse counts gated by tests. No change.
+- Qur'an corpus: `data/quran/` ↔ `quran-meta` verse counts gated by tests. No change.
+  (2026-12-25: the first clause of this bullet was false and is removed. The corpus
+  does not byte-match Tanzil: 0 of the first 266 verses are identical to Tanzil's
+  Uthmani text, and they agree only after the marks are stripped. The text is the
+  KFGQPC/QPC Hafs Uthmani text; the provenance is recorded in `data/SOURCES.md`
+  under "Qur'an text".)
 - Sayyid al-Istighfar (Bukhari 6306), Rabbana atina refs (notes Bukhari 4522 / Muslim 2690),
   Muslim 810 greatest-ayah wording: verified correct. No change.
 - Render pipeline: `js/ui/card.js`, hadith/quran/focus views escape all content via `escapeHTML`;
   Arabic nodes carry `lang="ar" dir="rtl"`; restore path enforces PERSISTED_KEYS allowlist
   (`js/core/state/restore.js:96`); custom reciter servers http(s)-validated
-  (`js/core/config.js:703`); no API keys/secrets in repo; network limited to recitation CDN +
+  (`js/core/config/sanitize.js:287`); no API keys/secrets in repo; network limited to recitation CDN +
   on-demand tafsir + no analytics. No change.
 - `npm test`: 813/813 green at audit time. Re-run after every fix (`npm run check`).
 

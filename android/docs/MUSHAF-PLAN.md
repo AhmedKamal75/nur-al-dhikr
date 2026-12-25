@@ -57,7 +57,7 @@ fallback.
 
 **Switching between them is a control, not a setting:** `quran.viewInMushaf` in
 the surah view opens the same surah in the fixed page
-(`mushaf-open-at-surah`, `js/app/handlers/quran.js:514`), and the home screen's
+(`mushaf-open-at-surah`, `js/app/handlers/quran.js:515`), and the home screen's
 continue card uses the same action. That resolves the two questions that were
 open, and both answers are facts about the web app rather than choices:
 

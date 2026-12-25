@@ -18,9 +18,9 @@ device.**
 
 ## Features
 
-**Remembrance.** 1,069 Adhkar and Duas across seven libraries (morning,
-evening, post-prayer, sleep, tasbihat, 41-category Duas, Qur'anic and
-Prophets' duas, 99 Names, reflections, Daily Sunnah), with references,
+**Remembrance.** 979 Adhkar, Duas and Divine Names across nine libraries
+(adhkar, 25 categories of duas, Qur'anic and Prophets' duas, the 99 Names,
+reflections, PDF duas, Daily Sunnah, special days), with references,
 honest authenticity gradings, diacritic-insensitive Arabic search,
 favorites, collections, Focus mode, mood browsing, share-as-image cards,
 listen-aloud, and a full editor for your own content.
@@ -76,7 +76,7 @@ stale-while-revalidate so repeat visits are instant and offline-forever.
 
 ```bash
 npm install        # dev-only: eslint + prettier (+ playwright for e2e)
-npm run check      # lint + format:check + unit tests (CI must pass)
+npm run check      # lint + format:check + manifest:check + whats-new:check + unit tests (CI must pass)
 npm run e2e        # browser smoke + race specs
 ```
 

@@ -3,12 +3,16 @@
 > A single self-contained brief. If you are new here, read this, then
 > `AGENTS.md` (machine rules) and `MEMORY.md` (what will bite you).
 >
-> **Current version:** v5.17.27 · **Last scored:** 8.7/10 · **Owner gate:** 9.1
+> **This is a snapshot, not the current state.** It was true at v5.17.27 and has
+> not been re-verified since; the tree is now v5.17.337. For current state read
+> `docs/BACKLOG.md` and `docs/OPEN-ISSUES.md`.
+>
+> **Snapshot version:** v5.17.27 · **Last scored:** 8.7/10 · **Owner gate:** 9.1
 > **Last verified against the tree:** v5.17.26, `npm run check` 2209 pass /
 > 0 fail, Chromium e2e 73 passed.
 >
-> Everything below is verified against code, not remembered. When something
-> here is wrong, fix this file in the same change that fixes the code.
+> Everything below was verified against the code of that release, not
+> remembered. It is kept for the reasoning, not for the numbers.
 
 ---
 

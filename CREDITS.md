@@ -22,9 +22,18 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
 
 ## Qur'an text and translations
 
-- Arabic (Uthmani simple) + English (Sahih International): Tanzil.net
-  corpora; the classic reader's Arabic text is always this app's own
-  verified copy.
+- Arabic: the KFGQPC (QPC) Hafs Uthmani text, established from its marks
+  rather than from a label (measured 2026-12-25): the corpus carries 3,988
+  U+0652 and 37,147 U+06E1, against QPC's 3,988 and 37,148, where the Tanzil
+  text carries no U+06E1 at all. The text is byte-identical to the
+  rn0x/Quran-Data dataset on all 6,236 verses. rn0x records no upstream for
+  its text, so the KFGQPC attribution rests on the marks plus 6,232 of 6,236
+  agreement with api.quran.com's `qpc_hafs` edition. The licence basis for the
+  Arabic text is not established here and remains an open provenance item.
+  Nothing in the app's Qur'an text comes from Tanzil.
+- English (Sahih International): ships inline in `data/quran/`, byte-identical
+  to rn0x/Quran-Data's 6,236 translations. The classic reader's Arabic text is
+  always this app's own committed copy, never fetched at runtime.
 - Urdu (Fateh Muhammad Jalandhry), French (Muhammad Hamidullah), Turkish
   (Diyanet İşleri) — Tanzil.net via the fawazahmed0/quran-api dataset;
   Indonesian (Kemenag) — quranenc.com / Indonesian Islamic Affairs
