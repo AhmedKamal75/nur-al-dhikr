@@ -1,5 +1,47 @@
 # The mushaf, planned before it is coded
 
+## THE RULE THIS PAGE IS BUILT ON: ITS NUMBERS ARE MEASURED, NEVER CARRIED
+
+Three faults on this page were the same fault: a number true of one thing, used
+as if it were true of another.
+
+- **The stretch ceiling was 3.5em.** That is a fact about KFGQPC Uthmanic HAFS at
+  40px, where a tatweel advances 0.185em and 3.5em is 18.9 tatweels. Carried to
+  any other face it silently becomes a different design. The ceiling is now a
+  **count of tatweels**, and the face is measured at render time.
+- **The constant was named MAX_JOIN_EM**, which made an em value look like a
+  decision rather than a measurement, so nobody could see the fault by reading
+  it. A name that says what a number is about is part of the number being right.
+- **The test counted full lines**, and the page could satisfy the count by
+  stretching harder. On page 534 at 4.5em it filled ten of thirteen and looked
+  like ropes pulled through words, while the page that reads as a print (451 at
+  3.5em) scored lower. A measure the defect can satisfy is not a measure.
+
+So: every number below is stated with the thing it was measured on, and anything
+that travels between faces, sizes or pages is expressed in a unit the new context
+also has - tatweels, not em; words, not whitespace tokens; lines accounted for,
+not lines that happen to fill.
+
+## THE DESIGN, IN FOUR SENTENCES
+
+1. The stretch budget is a **count of tatweels per join**, measured in the face
+   that draws the page. It is a constant the reader never sees.
+2. **Fixed mode fills every line the budget allows**; a line that would need more
+   than the budget takes a ragged end instead. That is flow, applied per line.
+3. **Flow mode never stretches at all.** The two modes are a number apart, not a
+   mechanism apart.
+4. **The reader turns type size, not stretch.** As the size goes up, lines fill
+   with less stretch and fewer end short; as it goes down, more lines end short.
+   The budget does not move with the size, which is why the control is smooth -
+   a control wired to the ceiling itself sat still for three steps and then
+   jumped five lines at once (534 at 2.5, 3.0, 3.5, 4.0em filled 6, 5, 5, 5 and
+   then 10 at 4.5em).
+
+The open question is whether the budget belongs **per join** or **per line**: a
+page with many joins shares the allowance and reads even (451), a page with few
+spends the full allowance at each and reads stretched (534). The stills at
+fifteen and eighteen tatweels on both pages decide it.
+
 Ahmed asked for a native app that matches the web app, and named the mushaf page
 he likes: page 534, the end of Ar-Rahman into Al-Waqi'ah, with the surah frame
 between them. This note exists because the mushaf is the one screen that is a
