@@ -505,6 +505,10 @@ class ScreenshotTest {
                         paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
                         onFitResult = { fit = it },
                         joinCapEm = cap,
+                        // The page's face, named rather than defaulted: the first
+                        // ladder ran in Amiri because this entry point still
+                        // defaulted to it, so the ladder measured the wrong font.
+                        typeface = com.nuraldhikr.app.mushaf.MushafTypeface.UthmanicHafs,
                     )
                 }
             }

@@ -177,7 +177,7 @@ private fun widestLineWidth(
 fun MushafGridPage(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    typeface: MushafTypeface = MushafTypeface.AmiriQuran,
+    typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     readerFontScale: Float = 1f,
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
