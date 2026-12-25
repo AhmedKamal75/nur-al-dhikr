@@ -41,7 +41,8 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 // The 142 that carried a number in the collection field had it moved. The 13
 // that named more than one source are now split, and the rule is recorded here
@@ -75,24 +76,214 @@ import { readFileSync } from 'node:fs';
 // swept, and a citation the sweep cannot check is the state this file exists to
 // get out of.
 //
-// THE SET IS EMPTY AND THE TEST IS ABSOLUTE. No collection field contains a
-// digit, with no exceptions and no ratchet.
-const KNOWN = new Set([]);
+// THE RULE IS NOW THE WHOLE LIBRARY, AND IT WAS ONLY EVER ONE CATALOGUE.
+//
+// This file read data/duas.json. Nine catalogues carry cards and the other eight
+// were never asked the question, so "no collection field contains a digit, no
+// exceptions, no ratchet" was a true statement about a ninth of the library and
+// read as a statement about all of it. That is the same shape as the defect the
+// file exists to catch: a check that looks at one place and reports on the world.
+//
+// Widened to every file data/catalog.json lists. It found 123 cards in four
+// catalogues, all the identical fault - the narration number typed into the
+// collection field, usually with a second source beside it:
+//
+//   adhkar         42   "Sahih al-Bukhari 6405, Sahih Muslim 2692"
+//   daily-sunnah   61   "Sahih al-Bukhari 6312, Sahih Muslim 2711"
+//   special-days   17   "Sahih al-Bukhari 968, Sunan at-Tirmidhi 534"
+//   prophet-duas    3   "Sahih al-Bukhari 6369"
+//
+// duas.json is clean: 0 of 329. The 123 are listed below as a work item with a
+// deadline, in the same shape this file already used for the 155 that were moved
+// there. They are NOT repaired here, and the reason is the multi-source case:
+// splitting "A 6405, B 2692" writes a sentence into the reader's notes, and that
+// sentence is copy this change is not entitled to write.
+//
+// THE QUR'AN EXCEPTION IS A RULE, NOT A HOLE. A Qur'anic card's number is a
+// surah and an ayah - "Quran 89:1-3" - and those are the citation, not a number
+// hiding in the wrong field. 58 cards carry one and none of them is a violation.
+const KNOWN = new Set([
+  // data/adhkar.json — 42
+  'glm-gt-006',
+  'glm-gt-009',
+  'glm-ds-002',
+  'glm-ds-006',
+  'glm-ds-007',
+  'glm-ds-008',
+  'glm-ds-009',
+  'glm-ds-011',
+  'glm-ds-012',
+  'glm-ds-013',
+  'glm-ds-014',
+  'glm-ds-015',
+  'glm-ds-016',
+  'glm-ds-017',
+  'glm-ds-031',
+  'glm-ds-032',
+  'glm-ds-034',
+  'glm-ds-035',
+  'glm-ds-023',
+  'glm-ds-024',
+  'glm-ds-025',
+  'glm-ds-026',
+  'glm-ds-045',
+  'glm-ds-043',
+  'glm-ds-027',
+  'glm-ds-028',
+  'glm-ds-030',
+  'glm-ds-036',
+  'glm-ds-060',
+  'glm-ds-063',
+  'glm-ds-065',
+  'glm-ds-062',
+  'glm-ds-042',
+  'glm-ds-049',
+  'glm-ds-050',
+  'glm-ds-051',
+  'glm-ds-046',
+  'glm-ds-047',
+  'glm-ds-048',
+  'glm-ds-058',
+  'glm-ds-061',
+  'glm-ds-004',
+  // data/prophet-duas.json — 3
+  'glm-pd-23',
+  'glm-pd-24',
+  'glm-pd-25',
+  // data/daily-sunnah.json — 61
+  'glm-ds-001-2',
+  'glm-ds-002-2',
+  'glm-ds-003-2',
+  'glm-ds-004-2',
+  'glm-ds-005-2',
+  'glm-ds-006-2',
+  'glm-ds-007-2',
+  'glm-ds-008-2',
+  'glm-ds-009-2',
+  'glm-ds-010-2',
+  'glm-ds-011-2',
+  'glm-ds-012-2',
+  'glm-ds-013-2',
+  'glm-ds-014-2',
+  'glm-ds-015-2',
+  'glm-sa-001',
+  'glm-sa-002',
+  'glm-sa-003',
+  'glm-sa-004',
+  'glm-sa-005',
+  'glm-sa-006',
+  'glm-sa-007',
+  'glm-sa-008',
+  'glm-sa-009',
+  'glm-sa-010',
+  'glm-sa-011',
+  'glm-sa-013',
+  'glm-sa-014',
+  'glm-sa-015',
+  'glm-sa-016',
+  'glm-sa-017',
+  'glm-sa-018',
+  'glm-sa-019',
+  'glm-sa-020',
+  'glm-sa-021',
+  'glm-sa-022',
+  'glm-sa-023',
+  'glm-sa-024',
+  'glm-sa-025',
+  'glm-sa-026',
+  'glm-sa-027',
+  'glm-sa-028',
+  'glm-sa-029',
+  'glm-sa-030',
+  'glm-sa-031',
+  'glm-sa-032',
+  'glm-sa-033',
+  'glm-sa-034',
+  'glm-sa-035',
+  'glm-sa-036',
+  'glm-sa-037',
+  'glm-sa-038',
+  'glm-sa-039',
+  'glm-sa-040',
+  'glm-sa-041',
+  'glm-sa-042',
+  'glm-sa-044',
+  'glm-sa-045',
+  'glm-sa-046',
+  'glm-sa-048',
+  'glm-sa-050',
+  // data/special-days.json — 17
+  'glm-dh-001',
+  'glm-dh-002',
+  'glm-dh-003',
+  'glm-dh-004',
+  'glm-dh-005',
+  'glm-dh-006',
+  'glm-dh-007',
+  'glm-dh-008',
+  'glm-dh-010',
+  'glm-dh-011',
+  'glm-dh-014',
+  'glm-eid-004',
+  'glm-eid-005',
+  'glm-eid-006',
+  'glm-eid-008',
+  'glm-eid-009',
+  'glm-eid-010',
+]);
+
+const ROOT = new URL('../', import.meta.url).pathname;
+
+/** Every catalogue file data/catalog.json lists, that exists on disk. */
+function catalogFiles() {
+  const catalog = JSON.parse(
+    readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8')
+  );
+  return (catalog.libraries || [])
+    .map((lib) => lib.file)
+    .filter((f) => f && existsSync(join(ROOT, f)));
+}
+
+/** Items from a catalogue file, whatever shape its sections take. */
+function itemsOf(file) {
+  const doc = JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+  const out = [];
+  for (const category of doc.categories || [])
+    for (const item of category.items || []) out.push(item);
+  for (const section of doc.sections || []) for (const item of section.items || []) out.push(item);
+  for (const item of doc.items || []) out.push(item);
+  return out;
+}
+
+/** A Qur'anic citation carries surah:ayah; that pair belongs where it is. */
+function isQuranReference(reference) {
+  const collection = String((reference && reference.collection) || '');
+  const hadith = String((reference && reference.hadith) || '');
+  return /qur|surah/i.test(collection) || /^\d{1,3}\s*:\s*\d{1,3}/.test(hadith);
+}
 
 describe('a reference keeps its number in the number field', () => {
-  const doc = JSON.parse(readFileSync(new URL('../data/duas.json', import.meta.url), 'utf8'));
+  const files = catalogFiles();
   const cards = [];
-  for (const category of doc.categories) for (const item of category.items || []) cards.push(item);
+  for (const file of files)
+    for (const item of itemsOf(file)) cards.push({ file, id: item.id, reference: item.reference });
 
-  test('the check sees the cards', () => {
-    assert.ok(cards.length > 0, 'no cards loaded');
+  const offenders = (field) =>
+    cards
+      .filter((c) => /\d/.test(String((c.reference && c.reference[field]) || '')))
+      .filter((c) => !(field === 'collection' && isQuranReference(c.reference)));
+
+  test('the check sees every catalogue and its cards', () => {
+    // The denominator. A file that stops loading shows up here as a number that
+    // moved, not as a suite that passes quietly over nothing.
+    assert.equal(files.length, 9, `catalogues read: ${files.join(', ')}`);
+    assert.equal(cards.length, 995, `cards read: ${cards.length}`);
   });
 
-  test('no new card puts a digit in its collection field', () => {
-    const bad = cards
-      .filter((c) => /\d/.test(String((c.reference && c.reference.collection) || '')))
-      .map((c) => c.id)
-      .filter((id) => !KNOWN.has(id))
+  test('no card puts a digit in its collection field', () => {
+    const bad = offenders('collection')
+      .map((c) => `${c.id} (${c.file})`)
+      .filter((id) => !KNOWN.has(id.split(' ')[0]))
       .sort();
     assert.deepEqual(bad, [], `cards with a number in the collection field: ${bad.join(', ')}`);
   });
@@ -102,19 +293,14 @@ describe('a reference keeps its number in the number field', () => {
   // reader and from any check. A grade is a word - Sahih, Hasan, Athar, Da'if -
   // and anything after it belongs in the notes.
   test('no card puts a citation in its grading field', () => {
-    const bad = cards
-      .filter((c) => /\d/.test(String((c.reference && c.reference.grading) || '')))
-      .map((c) => c.id)
+    const bad = offenders('grading')
+      .map((c) => `${c.id} (${c.file})`)
       .sort();
     assert.deepEqual(bad, [], `cards with a number in the grading field: ${bad.join(', ')}`);
   });
 
   test('the known set has not gone stale', () => {
-    const withDigit = new Set(
-      cards
-        .filter((c) => /\d/.test(String((c.reference && c.reference.collection) || '')))
-        .map((c) => c.id)
-    );
+    const withDigit = new Set(offenders('collection').map((c) => c.id));
     const fixed = [...KNOWN].filter((id) => !withDigit.has(id)).sort();
     assert.deepEqual(fixed, [], `recorded as carrying a digit but no longer: ${fixed.join(', ')}`);
   });
