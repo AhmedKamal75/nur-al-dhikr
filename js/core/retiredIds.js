@@ -5,6 +5,23 @@
 // Restore filters these out of saved favourites and category counts so a bookmark
 // to a card that no longer exists disappears instead of dangling.
 
+
+// Duplicates merged out of the library (v5.18): the same supplication was filed
+// under more than one id, and the survivor kept the citation a reader can check.
+const MERGED_DUPLICATE_IDS = [
+  'dua-haj-003', 'dua-hom-004', 'dua-knw-004', 'dua-pat-001', 'dua-ram-002',
+  'dua-sik-002', 'dua-wrk-002', 'glm-jum-006', 'glm-jum-023', 'glm-jum-024',
+  'glm-ram-002', 'glm-ram-009', 'glm-ram-018', 'glm-ram-026', 'glm-ram-032',
+  'glm-ruqyah-fever', 'glm-ruqyah-jibril', 'glm-ruqyah-purification',
+  'glm-topical-ax-006', 'glm-topical-fd-002', 'glm-topical-fd-004',
+  'glm-topical-fd-005', 'glm-topical-fd-012', 'glm-topical-fg-002',
+  'glm-topical-fg-003-2', 'glm-topical-fm-001', 'glm-topical-fm-003',
+  'glm-topical-gd-001', 'glm-topical-hl-004', 'glm-topical-hl-005',
+  'glm-topical-me-001', 'glm-topical-pt-006', 'glm-topical-pt-007',
+  'glm-topical-pt-008', 'glm-topical-pt-009', 'glm-topical-pv-002',
+  'glm-topical-tr-003', 'glm-topical-wz-001', 'glm-yd-005', 'glm-yd-007',
+];
+
 export const RETIRED_ITEM_IDS = new Set([
   'my-01-001', 'my-01-002', 'my-01-003', 'my-01-004', 'my-01-005', 'my-01-006',
   'my-01-007', 'my-01-008', 'my-02-001', 'my-02-002', 'my-02-003', 'my-02-004',
@@ -42,6 +59,15 @@ export const RETIRED_ITEM_IDS = new Set([
   'my-15-004', 'my-15-005', 'my-15-006', 'my-15-007', 'my-15-008', 'my-15-009',
   'my-15-010', 'my-15-011', 'my-15-012', 'my-15-013', 'my-15-014', 'my-15-015',
   'my-15-016', 'my-15-017', 'my-15-018',
+  // Duplicates merged out of the library: the same supplication filed under
+  // more than one id. The survivor is the one whose citation a reader can check.
+  'dua-haj-003', 'dua-hom-004', 'dua-knw-004', 'dua-pat-001', 'dua-ram-002', 'dua-sik-002',
+  'dua-wrk-002', 'glm-jum-006', 'glm-jum-023', 'glm-jum-024', 'glm-ram-002', 'glm-ram-009',
+  'glm-ram-018', 'glm-ram-026', 'glm-ram-032', 'glm-ruqyah-fever', 'glm-ruqyah-jibril', 'glm-ruqyah-purification',
+  'glm-topical-ax-006', 'glm-topical-fd-002', 'glm-topical-fd-004', 'glm-topical-fd-005', 'glm-topical-fd-012', 'glm-topical-fg-002',
+  'glm-topical-fg-003-2', 'glm-topical-fm-001', 'glm-topical-fm-003', 'glm-topical-gd-001', 'glm-topical-hl-004', 'glm-topical-hl-005',
+  'glm-topical-me-001', 'glm-topical-pt-006', 'glm-topical-pt-007', 'glm-topical-pt-008', 'glm-topical-pt-009', 'glm-topical-pv-002',
+  'glm-topical-tr-003', 'glm-topical-wz-001', 'glm-yd-005', 'glm-yd-007',
 ]);
 
 export const RETIRED_CATEGORY_IDS = new Set([

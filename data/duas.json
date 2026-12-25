@@ -159,51 +159,6 @@
           "order": 3
         },
         {
-          "id": "glm-topical-me-001",
-          "category_id": "dua-morning",
-          "title": {
-            "en": "Morning Dua — Allah's Protection by Night and Day",
-            "ar": "أصبحنا وأمسينا بالله"
-          },
-          "arabic": "اَللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-          "transliteration": "Allahumma bika asbahna wa bika amsaina wa bika nahya wa bika namutu wa ilaykan-nushur.",
-          "translation": {
-            "en": "O Allah, by Your grace we enter the morning, and by Your grace we enter the evening. By You we live, by You we die, and to You is the resurrection.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud; Jami' at-Tirmidhi 3391",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": "Wording per Abu Dawud and Hisn al-Muslim (morning ends with al-nushur); Tirmidhi 3391 has al-masir in the morning."
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "A comprehensive morning and evening dua acknowledging complete dependence on Allah for every transition of time. (Sunan Abi Dawud; Jami' at-Tirmidhi 3391, graded Sahih).",
-            "ar": "دعاء جامع للصباح والمساء يقر بالافتقار الكامل إلى الله في كل تقلب للزمان. (أبو داود؛ الترمذي 3391 بسند صحيح)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "morning",
-            "evening",
-            "daily",
-            "protection"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 4
-        },
-        {
           "id": "glm-topical-me-002",
           "category_id": "dua-morning",
           "title": {
@@ -246,7 +201,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-topical-me-003",
@@ -291,7 +246,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-topical-me-004",
@@ -336,7 +291,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         },
         {
           "id": "glm-topical-me-005",
@@ -381,7 +336,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-topical-me-006",
@@ -426,7 +381,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         }
       ]
     },
@@ -738,51 +693,6 @@
           "order": 7
         },
         {
-          "id": "glm-topical-fd-002",
-          "category_id": "dua-food",
-          "title": {
-            "en": "Alhamdulillah After Eating",
-            "ar": "الحمد لله بعد الطعام"
-          },
-          "arabic": "اَلْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
-          "transliteration": "Alhamdu lillahilladhi at'amana wa saqana wa ja'alana muslimeen.",
-          "translation": {
-            "en": "All praise is for Allah who fed us, gave us drink, and made us Muslims.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim 2734",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet said: Allah is pleased with His servant when he eats and praises Him for it. (Sahih Muslim 2734).",
-            "ar": "قال النبي ﷺ: إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها. (مسلم 2734)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "food",
-            "gratitude",
-            "after-eating",
-            "praise"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 8
-        },
-        {
           "id": "glm-topical-fd-003",
           "category_id": "dua-food",
           "title": {
@@ -825,97 +735,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
-        },
-        {
-          "id": "glm-topical-fd-004",
-          "category_id": "dua-food",
-          "title": {
-            "en": "Fasting Person's Iftar Dua",
-            "ar": "دعاء المفطر"
-          },
-          "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
-          "transliteration": "Dhahaba az-zama wa abtallatil-uruq wa thabatal-ajru insha Allah.",
-          "translation": {
-            "en": "Thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 2357",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet's dua when breaking his fast. (Sunan Abi Dawud 2357).",
-            "ar": "دعاء النبي ﷺ عند فطره. (أبو داود 2357)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "food",
-            "iftar",
-            "fasting",
-            "thirst"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 10
-        },
-        {
-          "id": "glm-topical-fd-005",
-          "category_id": "dua-food",
-          "title": {
-            "en": "Bismillah wa Ala Barakatillah Before Eating",
-            "ar": "بسم الله وعلى بركة الله"
-          },
-          "arabic": "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
-          "transliteration": "Bismillahi wa ala barakatillah.",
-          "translation": {
-            "en": "In the name of Allah and upon the blessings of Allah.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 3767",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet said to a boy: Say Bismillah and eat with your right hand, and eat from what is nearest to you. (Sahih al-Bukhari 5376). This fuller version adds seeking barakah in the food.",
-            "ar": "قال النبي ﷺ للغلام: سم الله وكل بيمينك وكل مما يليك. (البخاري 5376) وهذه الصيغة الأتم تزيد سؤال البركة في الطعام."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "food",
-            "bismillah",
-            "barakah",
-            "before-eating"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 11
+          "order": 8
         },
         {
           "id": "glm-topical-fd-006",
@@ -960,7 +780,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 9
         },
         {
           "id": "glm-topical-fd-007",
@@ -1005,7 +825,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 10
         },
         {
           "id": "glm-topical-fd-010",
@@ -1050,7 +870,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 11
         },
         {
           "id": "glm-topical-fd-011",
@@ -1095,52 +915,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
-        },
-        {
-          "id": "glm-topical-fd-012",
-          "category_id": "dua-food",
-          "title": {
-            "en": "Dua When Eating at Someone Else's Home",
-            "ar": "دعاء الطعام عند الغير"
-          },
-          "arabic": "اَللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
-          "transliteration": "Allahumma barik lahum fima razaqtahum waghfir lahum warhamhum.",
-          "translation": {
-            "en": "O Allah, bless them in what You have provided them, forgive them, and have mercy on them.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim 2042",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "It is recommended to make dua for your host when eating as their guest. (Sahih Muslim 2042). The angels say Amin to your dua for your host.",
-            "ar": "يستحب الدعاء للمضيف إذا أكلت ضيفا عنده. (مسلم 2042) وتؤمن الملائكة على دعائك لمضيفك."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "food",
-            "guest",
-            "host",
-            "mercy"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 16
+          "order": 12
         }
       ]
     },
@@ -1567,47 +1342,6 @@
           "order": 3
         },
         {
-          "id": "dua-hom-004",
-          "category_id": "home-mosque",
-          "title": {
-            "en": "Leaving the Mosque",
-            "ar": "الخروج من المسجد"
-          },
-          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
-          "transliteration": "Allahumma inni as'aluka min fadlik.",
-          "translation": {
-            "en": "O Allah, I ask You from Your bounty.",
-            "ar": "اللهم إني أسألك من فضلك"
-          },
-          "reference": {
-            "collection": "Sahih Muslim",
-            "book": "Book of Prayer",
-            "chapter": "",
-            "hadith": "713",
-            "narrator": "",
-            "grading": "",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Exit with the left foot first.",
-            "ar": "يخرج بالرجل اليسرى."
-          },
-          "tags": [
-            "mosque",
-            "leaving"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 4
-        },
-        {
           "id": "dua-hom-005",
           "category_id": "home-mosque",
           "title": {
@@ -1646,7 +1380,7 @@
           ],
           "related": [],
           "notes": "Narrated by Abdullah bin Mas'ud.",
-          "order": 5
+          "order": 4
         }
       ]
     },
@@ -2521,51 +2255,6 @@
           "order": 19
         },
         {
-          "id": "glm-topical-tr-003",
-          "category_id": "dua-travel",
-          "title": {
-            "en": "Dua Upon Returning from Travel",
-            "ar": "دعاء العودة من السفر"
-          },
-          "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
-          "transliteration": "A'ibuna ta'ibuna 'abiduna li-Rabbina hamidun.",
-          "translation": {
-            "en": "Returning, repenting, worshipping, and praising our Lord.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 2893",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet would say this when returning from travel. (Sahih al-Bukhari 2893). It frames the return as an opportunity for repentance and renewed worship.",
-            "ar": "كان النبي ﷺ يقولها عند الرجوع من السفر. (البخاري 2893) تجعل العودة فرصة للتوبة وتجديد العبادة."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "travel",
-            "return",
-            "repentance",
-            "praise"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 20
-        },
-        {
           "id": "glm-topical-tr-006",
           "category_id": "dua-travel",
           "title": {
@@ -2608,7 +2297,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "glm-topical-tr-008",
@@ -2653,7 +2342,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 21
         }
       ]
     },
@@ -3145,51 +2834,6 @@
           "order": 11
         },
         {
-          "id": "glm-topical-ax-006",
-          "category_id": "dua-anxiety",
-          "title": {
-            "en": "Hasbiyallahu — The Full Version for Anxiety",
-            "ar": "حسبي الله لا إله إلا هو"
-          },
-          "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
-          "transliteration": "Hasbiyallahu la ilaha illa huwa alayhi tawakkaltu wa huwa Rabbul-arshil-azeem.",
-          "translation": {
-            "en": "Allah is sufficient for me. There is no deity except Him. Upon Him I have relied, and He is the Lord of the Noble Throne.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 5019",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The Prophet said: Whoever is afflicted with anxiety, sorrow, pain, or hardship, and says this seven times, Allah will remove his affliction. (Sunan Abi Dawud 5019, graded Sahih). It combines tawakkul, tawhid, and trust in Allah's power.",
-            "ar": "قال النبي ﷺ: من أصابه هم أو حزن أو أذى أو شدة فقالها سبعا أذهب الله همه. (أبو داود 5019 بسند صحيح) يجمع بين التوكل والتوحيد والثقة بقدرة الله."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "anxiety",
-            "trust",
-            "tawakkul",
-            "distress"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 12
-        },
-        {
           "id": "dua-anx-010",
           "category_id": "anxiety-distress",
           "title": {
@@ -3231,7 +2875,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "dua-anx-011",
@@ -3275,7 +2919,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "glm-yd-001",
@@ -3318,51 +2962,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
-        },
-        {
-          "id": "glm-yd-007",
-          "category_id": "anxiety-distress",
-          "title": {
-            "en": "When Overwhelmed",
-            "ar": "عند الإرهاق"
-          },
-          "arabic": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-          "transliteration": "La ilaha illa anta subhanaka inni kuntu minadh-dhalimeen.",
-          "translation": {
-            "en": "There is no deity except You; exalted are You. I have been among the wrongdoers.",
-            "ar": "لا إله إلا أنت سبحانك إني كنت من الظالمين"
-          },
-          "reference": {
-            "collection": "Surah al-Anbiya 21:87",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The dua of Yunus from the whale. The Prophet said every Muslim in distress who recites it will be answered.",
-            "ar": "دعاء يونس في بطن الحوت، قال عنه النبي ﷺ: ما دعا به مسلم في كربة إلا استجاب الله له."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "overwhelm",
-            "distress",
-            "yunus"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 16
+          "order": 14
         },
         {
           "id": "glm-yd-019",
@@ -3406,7 +3006,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 15
         },
         {
           "id": "drv-021",
@@ -3445,7 +3045,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 16
         },
         {
           "id": "drv-022",
@@ -3484,7 +3084,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 17
         },
         {
           "id": "drv-023",
@@ -3523,7 +3123,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 18
         }
       ]
     },
@@ -3709,51 +3309,6 @@
           "order": 4
         },
         {
-          "id": "glm-topical-fg-002",
-          "category_id": "dua-forgiveness",
-          "title": {
-            "en": "The Supplication of Prophet Yunus — For Distress and Forgiveness",
-            "ar": "دعاء يونس عليه السلام"
-          },
-          "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
-          "transliteration": "La ilaha illa ant subhanaka inni kuntu minadh-dhalimeen.",
-          "translation": {
-            "en": "None has the right to be worshipped except You. Glory is to You. Indeed, I have been among the wrongdoers.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3505",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The Prophet said: No Muslim ever supplicates to Allah with this supplication for any matter except that Allah answers it. (Tirmidhi 3505, graded Hasan Sahih). This is the dua of Prophet Yunus inside the belly of the whale.",
-            "ar": "قال النبي ﷺ: ما دعا بها مسلم في شيء قط إلا استجاب الله له. (الترمذي 3505 بإسناد حسن صحيح) وهو دعاء يونس عليه السلام في بطن الحوت."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "forgiveness",
-            "distress",
-            "prophet-yunus",
-            "answered"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 5
-        },
-        {
           "id": "glm-topical-fg-004",
           "category_id": "dua-forgiveness",
           "title": {
@@ -3796,7 +3351,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-topical-fg-005",
@@ -3841,7 +3396,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         },
         {
           "id": "glm-topical-fg-006",
@@ -3886,7 +3441,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-topical-fg-007",
@@ -3931,7 +3486,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         },
         {
           "id": "glm-topical-fg-008",
@@ -3976,7 +3531,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "glm-topical-fg-009",
@@ -4021,7 +3576,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "glm-topical-fg-010",
@@ -4066,52 +3621,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
-        },
-        {
-          "id": "glm-topical-fg-003-2",
-          "category_id": "dua-forgiveness",
-          "title": {
-            "en": "Sayyid al-Istighfar — The Master Forgiveness Dua at Night",
-            "ar": "سيد الاستغفار في الليل"
-          },
-          "arabic": "اَللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
-          "transliteration": "Allahumma anta Rabbi la ilaha illa ant khalaqtani wa ana abduka wa ana ala ahdika wa wadika mastata'tu a'udhu bika min sharri ma sana'tu abu'u laka bini'matika alayya wa abu'u bithanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa ant.",
-          "translation": {
-            "en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant. I adhere to Your covenant and Your promise as much as I am able. I seek refuge in You from the evil I have done. I acknowledge before You Your blessing upon me, and I acknowledge my sins. So forgive me, for indeed none forgives sins except You.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3555",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet said: Whoever says this with conviction in the evening and dies before dawn, he will be among the people of Paradise. (Sunan at-Tirmidhi 3555, graded Hasan). It is called Sayyid al-Istighfar — the master of all supplications for forgiveness.",
-            "ar": "قال النبي ﷺ: من قالها موقنا بها في المساء فمات قبل الصبح كان من أهل الجنة. (الترمذي 3555 بإسناد حسن) وهي سيد الاستغفار."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "forgiveness",
-            "istighfar",
-            "night",
-            "paradise"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 13
+          "order": 11
         },
         {
           "id": "glm-topical-fg-004-2",
@@ -4156,7 +3666,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 12
         },
         {
           "id": "glm-topical-fg-006-2",
@@ -4201,50 +3711,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
-        },
-        {
-          "id": "glm-yd-005",
-          "category_id": "forgiveness",
-          "title": {
-            "en": "Self-Forgiveness",
-            "ar": "دعاء المغفرة الذاتية"
-          },
-          "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
-          "transliteration": "Rabbana zhalamna anfusana wa il lam taghfir lana wa tarhamna lanakoonanna minal-khasireen.",
-          "translation": {
-            "en": "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy, we will be among the losers.",
-            "ar": "ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين"
-          },
-          "reference": {
-            "collection": "Surah al-A'raf 7:23",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "Acknowledging wrongdoing is the first step to genuine repentance.",
-            "ar": "الاعتراف بالذنب أول خطوة نحو التوبة النصوح."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "self-forgiveness",
-            "repentance"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 16
+          "order": 13
         },
         {
           "id": "drv-005",
@@ -4282,7 +3749,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 14
         },
         {
           "id": "drv-006",
@@ -4320,7 +3787,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 15
         }
       ]
     },
@@ -4465,48 +3932,6 @@
           "order": 3
         },
         {
-          "id": "dua-knw-004",
-          "category_id": "knowledge-rizq",
-          "title": {
-            "en": "For Halal Provision",
-            "ar": "للرزق الحلال"
-          },
-          "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
-          "transliteration": "Allahumma-kfini bi-halalika 'an haramik, wa aghnini bi-fadlika 'amman siwak.",
-          "translation": {
-            "en": "O Allah, suffice me with what You have made lawful against what You have made unlawful, and enrich me by Your bounty beyond need of anyone other than You.",
-            "ar": "اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك"
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi",
-            "book": "Book of Supplications",
-            "chapter": "",
-            "hadith": "3563",
-            "narrator": "",
-            "grading": "",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "Classed Hasan by Al-Albani",
-            "ar": "حسنه الألباني"
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Proven dua for halal provision.",
-            "ar": "دعاء للرزق الحلال."
-          },
-          "tags": [
-            "rizq",
-            "halal",
-            "ghina"
-          ],
-          "related": [],
-          "notes": "Narrated by Ali bin Abi Talib.",
-          "order": 4
-        },
-        {
           "id": "dua-knw-005",
           "category_id": "knowledge-rizq",
           "title": {
@@ -4546,7 +3971,7 @@
           ],
           "related": [],
           "notes": "Narrated by Umm Salamah.",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-topical-pv-001",
@@ -4591,52 +4016,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
-        },
-        {
-          "id": "glm-topical-pv-002",
-          "category_id": "dua-provision",
-          "title": {
-            "en": "O Allah, Provide for Us Halal",
-            "ar": "اللهم ارزقنا حلالاً"
-          },
-          "arabic": "اَللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
-          "transliteration": "Allahumma-kfini bihalalika an haramika wa aghnini bifadlika amman siwaka.",
-          "translation": {
-            "en": "O Allah, suffice me with what You have made lawful so that I do not need what You have made unlawful, and enrich me through Your bounty so that I have no need of anyone besides You.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Jami 205",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The Prophet said: Whoever says this seven times after Fajr and seven times after Maghrib, Allah will suffice him for what concerns him. (Sahih - graded by Al-Albani in Sahih al-Jami 205).",
-            "ar": "قال النبي ﷺ: من قالها سبعا بعد الفجر وسبعا بعد المغرب كفاه الله ما أهمه. (صححه الألباني في صحيح الجامع 205)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "provision",
-            "halal",
-            "sufficiency",
-            "wealth"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 7
+          "order": 5
         },
         {
           "id": "glm-topical-pv-003",
@@ -4681,7 +4061,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 6
         },
         {
           "id": "glm-topical-pv-004",
@@ -4726,7 +4106,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 7
         },
         {
           "id": "glm-topical-pv-005",
@@ -4771,7 +4151,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 8
         },
         {
           "id": "glm-topical-kn-002",
@@ -4816,7 +4196,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 9
         },
         {
           "id": "glm-topical-kn-003",
@@ -4861,7 +4241,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 10
         },
         {
           "id": "glm-topical-kn-004",
@@ -4906,7 +4286,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 11
         },
         {
           "id": "glm-topical-kn-005",
@@ -4951,7 +4331,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 12
         },
         {
           "id": "glm-topical-kn-006",
@@ -4996,52 +4376,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
-        },
-        {
-          "id": "glm-topical-wz-001",
-          "category_id": "dua-wealth",
-          "title": {
-            "en": "Istighfar After Fajr for Rizq",
-            "ar": "الاستغفار بعد الفجر للرزق"
-          },
-          "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
-          "transliteration": "Astaghfirullaha wa atubu ilayh.",
-          "translation": {
-            "en": "I seek the forgiveness of Allah and I repent to Him.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 6307",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 100,
-          "virtues": {
-            "en": "The Prophet said: Whoever seeks Allah's forgiveness persistently, Allah will appoint for him a way out of every distress, and a relief from every anxiety, and will provide for him from where he did not reckon. (Sahih al-Bukhari 6307). Saying this 100 times after Fajr is a prophetic practice for abundance.",
-            "ar": "قال النبي ﷺ: من لزم الاستغفار جعل الله له من كل ضيق مخرجا ومن كل هم فرجا ورزقه من حيث لا يحتسب. (البخاري 6307) وقوله مائة مرة بعد الفجر عمل نبوي للسعة."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "wealth",
-            "istighfar",
-            "rizq",
-            "fajr"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 16
+          "order": 13
         },
         {
           "id": "glm-topical-wz-004",
@@ -5086,7 +4421,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 14
         },
         {
           "id": "glm-topical-wz-005",
@@ -5131,7 +4466,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 15
         },
         {
           "id": "glm-topical-wz-006",
@@ -5176,7 +4511,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 16
         },
         {
           "id": "glm-topical-st-003",
@@ -5221,7 +4556,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 17
         },
         {
           "id": "dua-knw-021",
@@ -5266,7 +4601,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 18
         },
         {
           "id": "glm-yd-011",
@@ -5310,7 +4645,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 19
         },
         {
           "id": "glm-yd-026",
@@ -5354,7 +4689,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 20
         },
         {
           "id": "drv-026",
@@ -5392,7 +4727,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 24
+          "order": 21
         },
         {
           "id": "drv-027",
@@ -5430,7 +4765,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 25
+          "order": 22
         },
         {
           "id": "drv-028",
@@ -5468,7 +4803,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 26
+          "order": 23
         }
       ]
     },
@@ -5530,47 +4865,6 @@
           "order": 1
         },
         {
-          "id": "dua-sik-002",
-          "category_id": "sickness-shifa",
-          "title": {
-            "en": "Dua for the Sick Person",
-            "ar": "دعاء المريض لنفسه"
-          },
-          "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَٰهَ إِلَّا أَنْتَ",
-          "transliteration": "Allahumma rahmataka arju fala takilni ila nafsi tarfata 'ayn...",
-          "translation": {
-            "en": "O Allah, I hope for Your mercy. Do not leave me to myself even for the blink of an eye...",
-            "ar": "اللهم رحمتك أرجو..."
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud",
-            "book": "Book of Adab",
-            "chapter": "",
-            "hadith": "5090",
-            "narrator": "",
-            "grading": "",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "Classed Sahih by Al-Albani",
-            "ar": "صححه الألباني"
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Comprehensive dua for the sick.",
-            "ar": "من أذكار المرض."
-          },
-          "tags": [
-            "sickness",
-            "mercy"
-          ],
-          "related": [],
-          "notes": "Narrated by Abu Bakr.",
-          "order": 2
-        },
-        {
           "id": "dua-sik-003",
           "category_id": "sickness-shifa",
           "title": {
@@ -5610,7 +4904,7 @@
           ],
           "related": [],
           "notes": "Narrated by Aisha.",
-          "order": 3
+          "order": 2
         },
         {
           "id": "dua-sik-004",
@@ -5651,7 +4945,7 @@
           ],
           "related": [],
           "notes": "Narrated by Mu'adh bin Jabal.",
-          "order": 4
+          "order": 3
         },
         {
           "id": "glm-topical-hl-001",
@@ -5696,7 +4990,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-topical-hl-002",
@@ -5741,97 +5035,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
-        },
-        {
-          "id": "glm-topical-hl-004",
-          "category_id": "dua-healing",
-          "title": {
-            "en": "Seven Times: I Seek Refuge in Allah's Perfect Words",
-            "ar": "أعوذ بكلمات الله التامة سبع مرات"
-          },
-          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
-          "transliteration": "A'udhu bi-kalimatillahit-tammati min kulli shaytanin wa hamma wa min kulli 'aynin lammah.",
-          "translation": {
-            "en": "I seek refuge in the perfect words of Allah from every devil and poisonous creature, and from every evil eye.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 6107",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The Prophet said: Whoever says this seven times in the morning and seven times in the evening, nothing will harm him. (Sahih al-Bukhari 6107).",
-            "ar": "قال النبي ﷺ: من قالها سبعا في الصباح وسبعا في المساء لم يضره شيء. (البخاري 6107)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "healing",
-            "protection",
-            "daily",
-            "morning-evening"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 7
-        },
-        {
-          "id": "glm-topical-hl-005",
-          "category_id": "dua-healing",
-          "title": {
-            "en": "Lord of Mankind, Remove the Harm",
-            "ar": "يا رب الناس أذهب البأس"
-          },
-          "arabic": "اَللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا",
-          "transliteration": "Allahumma Rabban-nasi adhhibil-ba's, ishfi Antash-Shafi, la shifa'a illa shifa'uka, shifa'an la yughadiru saqama.",
-          "translation": {
-            "en": "O Allah, Lord of mankind, remove the harm. Heal, for You are the Healer. There is no healing except Your healing — a healing that leaves no illness.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 5743",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The Prophet taught Aisha this dua for the sick (Sahih al-Bukhari 5743, Sahih Muslim 2191). It acknowledges that Allah alone is the true Healer.",
-            "ar": "علم النبي ﷺ عائشة هذا الدعاء للمريض (البخاري 5743، مسلم 2191)، وفيه إقرار بأن الشافي الحقيقي هو الله وحده."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "healing",
-            "prophet",
-            "aisha",
-            "illness"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 8
+          "order": 5
         },
         {
           "id": "glm-topical-hl-006",
@@ -5876,7 +5080,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 6
         },
         {
           "id": "glm-topical-hs-003",
@@ -5921,7 +5125,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 7
         },
         {
           "id": "glm-topical-hs-004",
@@ -5966,7 +5170,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 8
         },
         {
           "id": "glm-topical-hs-005",
@@ -6011,7 +5215,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 9
         },
         {
           "id": "drv-024",
@@ -6050,7 +5254,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 10
         },
         {
           "id": "drv-025",
@@ -6089,7 +5293,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 11
         }
       ]
     },
@@ -6591,51 +5795,6 @@
           "order": 4
         },
         {
-          "id": "glm-topical-fm-001",
-          "category_id": "dua-family",
-          "title": {
-            "en": "Prayer for Righteous Offspring",
-            "ar": "دعاء الذرية الصالحة"
-          },
-          "arabic": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
-          "transliteration": "Rabbi hab li min ladunka dhurriyyatan tayyibah innaka sami'ud-du'a'.",
-          "translation": {
-            "en": "My Lord, grant me from Yourself a goodly offspring. Indeed, You are the Hearer of supplication.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Quran 3:38",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "The dua of Zakariya, which Allah answered by granting him Yahya. (Quran 3:38).",
-            "ar": "دعاء زكريا عليه السلام الذي أجابه الله فرزقه يحيى. (القرآن 3:38)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "family",
-            "children",
-            "zakariya",
-            "quran"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 5
-        },
-        {
           "id": "glm-topical-fm-002",
           "category_id": "dua-family",
           "title": {
@@ -6678,52 +5837,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
-        },
-        {
-          "id": "glm-topical-fm-003",
-          "category_id": "dua-family",
-          "title": {
-            "en": "Dua for Parents",
-            "ar": "دعاء الوالدين"
-          },
-          "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-          "transliteration": "Rabbi-rahmahuma kama rabbayani sagheera.",
-          "translation": {
-            "en": "My Lord, have mercy upon them as they brought me up when I was small.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Quran 17:24",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "From the Quran (Quran 17:24), the continuation of the command to be dutiful to parents. This dua should be recited daily for living or deceased parents.",
-            "ar": "من القرآن (17:24) تتمة الأمر ببر الوالدين، يقال كل يوم للأحياء منهم والأموات."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "family",
-            "parents",
-            "mercy",
-            "quran"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 7
+          "order": 5
         },
         {
           "id": "glm-topical-fm-004",
@@ -6768,7 +5882,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 6
         },
         {
           "id": "glm-topical-fm-007",
@@ -6813,7 +5927,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 7
         },
         {
           "id": "glm-topical-fm-008",
@@ -6858,7 +5972,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 8
         },
         {
           "id": "glm-topical-fm-009",
@@ -6903,7 +6017,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 9
         },
         {
           "id": "glm-yd-020",
@@ -6947,7 +6061,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 10
         },
         {
           "id": "glm-yd-021",
@@ -6991,7 +6105,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 11
         },
         {
           "id": "glm-yd-022",
@@ -7035,7 +6149,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 12
         }
       ]
     },
@@ -7317,51 +6431,6 @@
           "order": 6
         },
         {
-          "id": "glm-jum-006",
-          "category_id": "jummah-duas",
-          "title": {
-            "en": "Istighfar 70 Times on Friday",
-            "ar": "الاستغفار سبعين مرة يوم الجمعة"
-          },
-          "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
-          "transliteration": "Astaghfirullaha wa atubu ilayh",
-          "translation": {
-            "en": "I seek the forgiveness of Allah and I repent to Him",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3606",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 70,
-          "virtues": {
-            "en": "The Prophet said: Whoever performs ghusl on Friday, then goes early to the mosque, walks (not rides), sits near the imam, listens attentively, and does not engage in idle talk, will have a reward for every step the reward of fasting and praying at night for one year. (Abu Dawud 345). Adding istighfar 70 times expiates sins from one Friday to the next. (Tirmidhi 3606).",
-            "ar": "قال النبي ﷺ: من اغتسل يوم الجمعة ثم بكر ماشيا لا راكبا ودنا من الإمام وأنصت ولم يلغ كان له بكل خطوة أجر صيام سنة وقيامها. (أبو داود 345) والاستغفار سبعين مرة يكفر ذنوب الجمعة إلى الجمعة. (الترمذي 3606)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "jummah",
-            "istighfar",
-            "forgiveness",
-            "friday"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 7
-        },
-        {
           "id": "glm-jum-007",
           "category_id": "jummah-duas",
           "title": {
@@ -7404,7 +6473,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-jum-008",
@@ -7449,7 +6518,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         },
         {
           "id": "glm-jum-009",
@@ -7494,7 +6563,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "glm-jum-011",
@@ -7539,7 +6608,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "glm-jum-012",
@@ -7584,7 +6653,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 11
         },
         {
           "id": "glm-jum-013",
@@ -7629,7 +6698,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "glm-jum-014",
@@ -7674,7 +6743,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "glm-jum-015",
@@ -7719,7 +6788,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "glm-jum-016",
@@ -7764,7 +6833,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         },
         {
           "id": "glm-jum-017",
@@ -7809,7 +6878,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         },
         {
           "id": "glm-jum-018",
@@ -7854,7 +6923,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 17
         },
         {
           "id": "glm-jum-019",
@@ -7899,7 +6968,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 18
         },
         {
           "id": "glm-jum-020",
@@ -7944,7 +7013,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "glm-jum-021",
@@ -7989,7 +7058,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "glm-jum-022",
@@ -8034,97 +7103,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
-        },
-        {
-          "id": "glm-jum-023",
-          "category_id": "jummah-duas",
-          "title": {
-            "en": "Friday Morning Comprehensive Dua",
-            "ar": "دعاء صباح الجمعة الشامل"
-          },
-          "arabic": "اَللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-          "transliteration": "Allahumma bika asbahna wa bika amsayna wa bika nahya wa bika namutu wa ilaykan-nushur",
-          "translation": {
-            "en": "O Allah, by Your grace we enter the morning, by Your grace we enter the evening, by You we live, by You we die, and to You is the resurrection.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud; Jami' at-Tirmidhi 3391",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": "Wording per Abu Dawud and Hisn al-Muslim (morning ends with al-nushur); Tirmidhi 3391 has al-masir in the morning."
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "A comprehensive morning dua that is especially recommended on Friday, combining gratitude, reliance, and remembrance of the Hereafter. (Sunan Abi Dawud; Jami' at-Tirmidhi 3391, graded Hasan).",
-            "ar": "دعاء صباحي جامع يستحب خاصة يوم الجمعة، يجمع الشكر والتوكل وتذكر الآخرة. (أبو داود؛ الترمذي 3391 بإسناد حسن)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "jummah",
-            "morning",
-            "comprehensive",
-            "gratitude"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 23
-        },
-        {
-          "id": "glm-jum-024",
-          "category_id": "jummah-duas",
-          "title": {
-            "en": "Dua for Forgiveness of All Sins on Friday",
-            "ar": "دعاء مغفرة الذنوب يوم الجمعة"
-          },
-          "arabic": "اَللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
-          "transliteration": "Allahumma anta Rabbi la ilaha illa ant, khalaqtani wa ana abduka wa ana ala ahdika wa wadika ma ista'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika alayya wa abu'u bithanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa ant",
-          "translation": {
-            "en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant. I adhere to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and I acknowledge my sins. So forgive me, for none forgives sins except You.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 6306",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "This is Sayyid al-Istighfar, the master of all supplications for forgiveness. The Prophet said: Whoever says this with conviction in the evening and dies, he enters Paradise. Saying it on Friday is especially meritorious. (Sahih al-Bukhari 6306).",
-            "ar": "هذا سيد الاستغفار، قال النبي ﷺ: من قالها موقنا بها في المساء فمات دخل الجنة، وقولها يوم الجمعة أعظم أجرا. (البخاري 6306)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "jummah",
-            "istighfar",
-            "paradise",
-            "sunday"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 24
+          "order": 21
         },
         {
           "id": "glm-jum-025",
@@ -8169,7 +7148,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 25
+          "order": 22
         }
       ]
     },
@@ -8230,48 +7209,6 @@
           "order": 1
         },
         {
-          "id": "dua-ram-002",
-          "category_id": "ramadan-special",
-          "title": {
-            "en": "Dua of Fasting Person (Iftar)",
-            "ar": "دعاء الصائم"
-          },
-          "arabic": "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
-          "transliteration": "Dhahaba-z-zama', wabtallatil-'uruq, wa thabatal-ajru in sha'a-llah.",
-          "translation": {
-            "en": "The thirst is gone, the veins are moistened, and the reward is confirmed.",
-            "ar": "ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله"
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud",
-            "book": "Book of Fasting",
-            "chapter": "",
-            "hadith": "2357",
-            "narrator": "",
-            "grading": "",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "Classed Hasan by Al-Albani",
-            "ar": "حسنه الألباني"
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Never refused at iftar.",
-            "ar": "للصائم عند فطره دعوة لا ترد."
-          },
-          "tags": [
-            "ramadan",
-            "fasting",
-            "iftar"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 2
-        },
-        {
           "id": "dua-ram-003",
           "category_id": "ramadan-special",
           "title": {
@@ -8311,7 +7248,7 @@
           ],
           "related": [],
           "notes": "Narrated by Aisha.",
-          "order": 3
+          "order": 2
         },
         {
           "id": "glm-ram-001",
@@ -8356,52 +7293,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 4
-        },
-        {
-          "id": "glm-ram-002",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Breaking Fast (Iftar)",
-            "ar": "دعاء الإفطار"
-          },
-          "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
-          "transliteration": "Dhahaba az-zama wa abtallatil-uruq wa thabatal-ajru insha Allah",
-          "translation": {
-            "en": "Thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 2357",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet said: Three people will not have their supplications rejected: the fasting person until he breaks his fast, the just ruler, and the oppressed. (Sunan at-Tirmidhi 3598, graded Hasan). This is the dua the Prophet made when breaking his fast. (Sunan Abi Dawud 2357).",
-            "ar": "قال النبي ﷺ: ثلاثة لا ترد دعوتهم: الصائم حتى يفطر والإمام العادل والمظلوم. (الترمذي 3598 بإسناد حسن) وهذا دعاء النبي ﷺ عند فطره. (أبو داود 2357)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "iftar",
-            "fasting",
-            "reward"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 5
+          "order": 3
         },
         {
           "id": "glm-ram-003",
@@ -8446,7 +7338,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 4
         },
         {
           "id": "glm-ram-004",
@@ -8491,7 +7383,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 5
         },
         {
           "id": "glm-ram-006",
@@ -8536,7 +7428,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 6
         },
         {
           "id": "glm-ram-007",
@@ -8581,7 +7473,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 7
         },
         {
           "id": "glm-ram-008",
@@ -8626,52 +7518,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
-        },
-        {
-          "id": "glm-ram-009",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Accepted Fasting",
-            "ar": "دعاء قبول الصيام"
-          },
-          "arabic": "اَللَّهُمَّ لَكَ صُمْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ",
-          "transliteration": "Allahumma laka sumtu wa ala rizqika aftartu",
-          "translation": {
-            "en": "O Allah, for You I have fasted, and upon Your provision I have broken my fast.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 2358",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "This dua is made at iftar time, directing the act of fasting entirely to Allah. It affirms that fasting is for Allah's sake alone and breaking the fast is through His provision. (Abu Dawud 2358, graded Hasan by Al-Albani).",
-            "ar": "يقال عند الفطر موجها الصيام كله لله، إقرارا بأن الصوم له وحده والفطر برزقه. (أبو داود 2358 بحسنه الألباني)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "iftar",
-            "fasting",
-            "sincerity"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 11
+          "order": 8
         },
         {
           "id": "glm-ram-010",
@@ -8716,7 +7563,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 9
         },
         {
           "id": "glm-ram-011",
@@ -8761,7 +7608,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 10
         },
         {
           "id": "glm-ram-012",
@@ -8806,7 +7653,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 11
         },
         {
           "id": "glm-ram-013",
@@ -8851,7 +7698,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 12
         },
         {
           "id": "glm-ram-014",
@@ -8896,7 +7743,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 13
         },
         {
           "id": "glm-ram-015",
@@ -8941,7 +7788,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 14
         },
         {
           "id": "glm-ram-016",
@@ -8986,7 +7833,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 15
         },
         {
           "id": "glm-ram-017",
@@ -9031,52 +7878,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
-        },
-        {
-          "id": "glm-ram-018",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Zakat al-Fitr Dua",
-            "ar": "دعاء زكاة الفطر"
-          },
-          "arabic": "اَللَّهُمَّ تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
-          "transliteration": "Allahumma taqabbal minna innaka Antas-Sami'ul-'Aleem",
-          "translation": {
-            "en": "O Allah, accept from us, indeed You are the Hearing, the Knowing.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Quran 2:127",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Zakat al-Fitr is obligatory before the Eid prayer. While there is no specific dua prescribed for giving it, this general dua of acceptance is appropriate when fulfilling this obligation. (Quran 2:127).",
-            "ar": "زكاة الفطر واجبة قبل صلاة العيد، ولا دعاء مخصوص لإخراجها، وهذا الدعاء العام بالقبول مناسب عند أدائها. (القرآن 2:127)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "zakat",
-            "acceptance",
-            "charity"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 20
+          "order": 16
         },
         {
           "id": "glm-ram-019",
@@ -9121,7 +7923,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 17
         },
         {
           "id": "glm-ram-020",
@@ -9166,7 +7968,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 18
         },
         {
           "id": "glm-ram-021",
@@ -9211,7 +8013,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 19
         },
         {
           "id": "glm-ram-022",
@@ -9256,7 +8058,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 24
+          "order": 20
         },
         {
           "id": "glm-ram-023",
@@ -9301,7 +8103,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 25
+          "order": 21
         },
         {
           "id": "glm-ram-024",
@@ -9346,7 +8148,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 26
+          "order": 22
         },
         {
           "id": "glm-ram-025",
@@ -9391,52 +8193,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 27
-        },
-        {
-          "id": "glm-ram-026",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Breaking Habits in Ramadan",
-            "ar": "الدعاء لتغيير العادات في رمضان"
-          },
-          "arabic": "اَللَّهُمَّ حَبِّبْ إِلَيَّ الْإِيمَانَ وَزَيِّنْهُ فِي قَلْبِي وَكَرِّهْ إِلَيَّ الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ",
-          "transliteration": "Allahumma habbib ilayyal-imana wa zayyinnhu fi qalbi wa karrih ilayyal-kufra wal-fusuqa wal-'isyana",
-          "translation": {
-            "en": "O Allah, make faith beloved to me and beautify it in my heart, and make disbelief, wickedness, and disobedience hateful to me.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 6366",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet said: O Allah, make faith beloved to me and beautify it in my heart. (Sahih al-Bukhari 6366). Ramadan is the ideal time for this dua as it provides a break from normal habits and a chance to build better ones.",
-            "ar": "قال النبي ﷺ: اللهم حبب إلي الإيمان وزينه في قلبي. (البخاري 6366) ورمضان أنسب أوقات هذا الدعاء إذ يكسر العادات ويبني الأحسن."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "faith",
-            "habits",
-            "heart"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 28
+          "order": 23
         },
         {
           "id": "glm-ram-027",
@@ -9481,7 +8238,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 29
+          "order": 24
         },
         {
           "id": "glm-ram-028",
@@ -9526,7 +8283,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 30
+          "order": 25
         },
         {
           "id": "glm-ram-029",
@@ -9571,7 +8328,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 31
+          "order": 26
         },
         {
           "id": "glm-ram-030",
@@ -9616,7 +8373,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 32
+          "order": 27
         },
         {
           "id": "glm-ram-031",
@@ -9661,52 +8418,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 33
-        },
-        {
-          "id": "glm-ram-032",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Itikaf",
-            "ar": "دعاء الاعتكاف"
-          },
-          "arabic": "اَللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
-          "transliteration": "Allahumma inni a'udhu bika minal-hammi wal-hazani wal-'ajzi wal-kasali wal-bukhli wal-jubni wa dal'id-dayni wa ghalabatir-rijal",
-          "translation": {
-            "en": "O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debt, and the domination of men.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 1552",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet sought refuge from these six things (Abu Dawud 1552). During Itikaf in the last 10 nights, this dua is especially relevant as one isolates to focus purely on worship and connection with Allah.",
-            "ar": "كان النبي ﷺ يستعيذ من هذه الست (أبو داود 1552)، وفي الاعتكاف في العشر الأواخر يعظم شأنها إذ ينقطع المرء للعبادة والصلة بالله."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "itikaf",
-            "protection",
-            "last-ten"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 34
+          "order": 28
         }
       ]
     },
@@ -9810,51 +8522,6 @@
           "order": 2
         },
         {
-          "id": "dua-haj-003",
-          "category_id": "hajj-umrah",
-          "title": {
-            "en": "The Best Dua of the Day of Arafah",
-            "ar": "أفضل دعاء يوم عرفة"
-          },
-          "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-          "transliteration": "La ilaha illa Allahu wahdahu la sharika lah, lahu al-mulku wa lahu al-hamdu, wa huwa 'ala kulli shay'in qadir.",
-          "translation": {
-            "en": "There is no deity but Allah alone, without partner. His is the dominion and His is the praise, and He is able to do all things.",
-            "ar": "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير."
-          },
-          "reference": {
-            "collection": "Jami' at-Tirmidhi",
-            "book": "Chapters on Supplication",
-            "chapter": "",
-            "hadith": "3585",
-            "narrator": "Amr ibn Shu'ayb, from his father, from his grandfather",
-            "grading": "Hasan (at-Tirmidhi)",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 100,
-          "virtues": {
-            "en": "\"The best supplication is the supplication of the Day of Arafah, and the best of what the Prophets before me and I have said is: ...\" — the essence of Arafah.",
-            "ar": "خير الدعاء دعاء يوم عرفة، وخير ما قاله النبيون قبله ﷺ وقاله هو... وهو خلاصة عرفة."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "arafah",
-            "hajj",
-            "tawhid",
-            "dhikr"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 3
-        },
-        {
           "id": "dua-haj-004",
           "category_id": "hajj-umrah",
           "title": {
@@ -9897,7 +8564,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 4
+          "order": 3
         },
         {
           "id": "dua-haj-005",
@@ -9942,7 +8609,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "dua-haj-006",
@@ -9986,7 +8653,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "dua-haj-007",
@@ -10031,7 +8698,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         }
       ]
     },
@@ -10443,186 +9110,6 @@
           "order": 9
         },
         {
-          "id": "glm-topical-pt-006",
-          "category_id": "dua-protection",
-          "title": {
-            "en": "Bismillah Before Every Action",
-            "ar": "بسم الله قبل كل فعل"
-          },
-          "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
-          "transliteration": "Bismillahilladhi la yadurru ma asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Aleem.",
-          "translation": {
-            "en": "In the Name of Allah, with Whose Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3388",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "The Prophet said: Whoever says this, nothing will harm him. (Sunan Abi Dawud 5088, Tirmidhi 3388, graded Sahih). This is one of the most powerful protection supplications.",
-            "ar": "قال النبي ﷺ: من قالها لم يضره شيء. (أبو داود 5088، الترمذي 3388 بسند صحيح) وهي من أقوى أدعية الحماية."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "protection",
-            "bismillah",
-            "harm",
-            "daily"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 10
-        },
-        {
-          "id": "glm-topical-pt-007",
-          "category_id": "dua-protection",
-          "title": {
-            "en": "Refuge from Shaytan and His Allies",
-            "ar": "الاستعاذة من الشيطان وجنده"
-          },
-          "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-          "transliteration": "A'udhu billahi minash-shaytanir-rajeem.",
-          "translation": {
-            "en": "I seek refuge in Allah from the accursed Shaytan.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Quran 16:98",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The foundational refuge commanded by Allah in the Quran: When you recite the Quran, seek refuge in Allah from the accursed Shaytan. (Quran 16:98). This is also recited before every prayer and before every wudu.",
-            "ar": "الاستعاذة المؤسسة التي أمر الله بها في القرآن: إذا قرأت القرآن فاستعذ بالله من الشيطان الرجيم. (القرآن 16:98) وتقال قبل كل صلاة وقبل كل وضوء."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "protection",
-            "shaytan",
-            "quran",
-            "prayer"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 11
-        },
-        {
-          "id": "glm-topical-pt-008",
-          "category_id": "dua-protection",
-          "title": {
-            "en": "Refuge from 4 Things: Poverty, Temptation, Misfortune, and Injustice",
-            "ar": "الاستعاذة من أربعة أشياء"
-          },
-          "arabic": "اَللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
-          "transliteration": "Allahumma inni a'udhu bika minal-hammi wal-hazani wal-'ajzi wal-kasali wal-bukhli wal-jubni wa dal'id-dayni wa ghalabatir-rijal.",
-          "translation": {
-            "en": "O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debt and the domination of men.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 1552",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet frequently made this comprehensive refuge (Sunan Abi Dawud 1552, graded Hasan). It covers six categories of harm: emotional (anxiety, sorrow), physical (weakness, laziness), financial (debt, miserliness), social (domination), and spiritual (cowardice).",
-            "ar": "كان النبي ﷺ يستعيذ بهذه الجامعة كثيرا (أبو داود 1552 بإسناد حسن)، وهي تغطي ستة أصناف من الضر: النفسي (الهم والحزن) والبدني (العجز والكسل) والمالي (الدين والبخل) والاجتماعي (القهر) والروحي (الجبن)."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "protection",
-            "anxiety",
-            "debt",
-            "comprehensive"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 12
-        },
-        {
-          "id": "glm-topical-pt-009",
-          "category_id": "dua-protection",
-          "title": {
-            "en": "Seven Times Morning and Evening",
-            "ar": "أذكار الصباح والمساء سبع مرات"
-          },
-          "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
-          "transliteration": "Hasbiyallahu la ilaha illa huwa 'alayhi tawakkaltu wa huwa Rabbul-'arshil-'Azeem.",
-          "translation": {
-            "en": "Allah is sufficient for me. There is no deity except Him. Upon Him I have relied, and He is the Lord of the Noble Throne.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan Abi Dawud 5083",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 7,
-          "virtues": {
-            "en": "Ibrahim said this when thrown into the fire. The Prophet said: Whoever says this seven times morning and evening, Allah will suffice him for everything that concerns him. (Sunan Abi Dawud 5083, graded Sahih).",
-            "ar": "قالها إبراهيم عليه السلام حين ألقي في النار، وقال النبي ﷺ: من قالها سبعا في الصباح والمساء كفاه الله ما أهمه. (أبو داود 5083 بسند صحيح)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "protection",
-            "reliance",
-            "morning-evening",
-            "comprehensive"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 13
-        },
-        {
           "id": "glm-topical-pt-010",
           "category_id": "dua-protection",
           "title": {
@@ -10665,7 +9152,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 10
         },
         {
           "id": "glm-ruqyah-fatihah",
@@ -10712,7 +9199,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 11
         },
         {
           "id": "glm-ruqyah-ayat-al-kursi",
@@ -10759,7 +9246,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 12
         },
         {
           "id": "glm-ruqyah-baqarah-end",
@@ -10806,7 +9293,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 13
         },
         {
           "id": "glm-ruqyah-baqarah-full",
@@ -10856,7 +9343,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 14
         },
         {
           "id": "glm-ruqyah-ikhlas-1x",
@@ -10902,7 +9389,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 15
         },
         {
           "id": "glm-ruqyah-falaq-1x",
@@ -10950,7 +9437,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 16
         },
         {
           "id": "glm-ruqyah-nas-1x",
@@ -10998,7 +9485,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 17
         },
         {
           "id": "glm-ruqyah-quran-17-82",
@@ -11044,7 +9531,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 18
         },
         {
           "id": "glm-ruqyah-quran-26-80",
@@ -11091,7 +9578,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 19
         },
         {
           "id": "glm-ruqyah-quran-41-44",
@@ -11137,7 +9624,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 24
+          "order": 20
         },
         {
           "id": "glm-ruqyah-quran-10-57",
@@ -11184,7 +9671,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 25
+          "order": 21
         },
         {
           "id": "glm-ruqyah-quran-6-17",
@@ -11230,7 +9717,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 26
+          "order": 22
         },
         {
           "id": "glm-ruqyah-quran-7-155",
@@ -11277,7 +9764,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 27
+          "order": 23
         },
         {
           "id": "glm-ruqyah-quran-21-83",
@@ -11325,7 +9812,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 28
+          "order": 24
         },
         {
           "id": "glm-ruqyah-quran-23-118",
@@ -11371,7 +9858,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 29
+          "order": 25
         },
         {
           "id": "glm-ruqyah-quran-16-69",
@@ -11418,54 +9905,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 30
-        },
-        {
-          "id": "glm-ruqyah-jibril",
-          "category_id": "ruqyah-duas",
-          "title": {
-            "en": "The Ruqyah of Jibril — The Angelic Cure",
-            "ar": "رُقْيَةُ جِبْرِيلَ عَلَيْهِ السَّلَامُ"
-          },
-          "arabic": "بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنٍ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ",
-          "transliteration": "Bismillāhi arqīka, min kulli shay'in yu'dhīka, min sharri kulli nafsin aw ʿaynin ḥāsid. Allāhu yashfīka, bismillāhi arqīka.",
-          "translation": {
-            "en": "In the Name of Allah I perform ruqyah for you, from everything that harms you, from the evil of every soul or envious eye. May Allah heal you; in the Name of Allah I perform ruqyah for you.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim 2186",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "This is the ruqyah that the Angel Jibril (peace be upon him) taught to the Prophet ﷺ to use for healing. It is considered the most authentic and complete prophetic ruqyah formula. It specifically mentions protection from every harmful thing, from evil souls, and from the evil eye (hasad). The repetition of \"Bismillahi arqika\" at the beginning and end frames the ruqyah entirely in Allah's name.",
-            "ar": "هذه رقية جبريل عليه السلام التي علمها النبي ﷺ للشفاء، وهي أصح صيغ الرقية النبوية وأكملها، تذكر الحماية من كل مؤذ ومن شر النفوس ومن العين (الحسد)، وتكرار (بسم الله أرقيك) في أولها وآخرها يجعل الرقية كلها باسم الله."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "hadith",
-            "ruqyah",
-            "evil-eye",
-            "hasad",
-            "prophetic",
-            "jibril"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 31
+          "order": 26
         },
         {
           "id": "glm-ruqyah-great-lord",
@@ -11511,7 +9951,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 32
+          "order": 27
         },
         {
           "id": "glm-ruqyah-lord-of-mankind",
@@ -11558,7 +9998,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 33
+          "order": 28
         },
         {
           "id": "glm-ruqyah-perfect-words",
@@ -11606,7 +10046,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 34
+          "order": 29
         },
         {
           "id": "glm-ruqyah-hand-on-pain",
@@ -11653,7 +10093,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 35
+          "order": 30
         },
         {
           "id": "glm-ruqyah-children",
@@ -11700,7 +10140,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 36
+          "order": 31
         },
         {
           "id": "glm-ruqyah-muawwidhat-method",
@@ -11747,7 +10187,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 37
+          "order": 32
         },
         {
           "id": "glm-ruqyah-water",
@@ -11794,7 +10234,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 38
+          "order": 33
         },
         {
           "id": "glm-ruqyah-evil-eye-wudu",
@@ -11841,7 +10281,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 39
+          "order": 34
         },
         {
           "id": "glm-ruqyah-magic-sihr",
@@ -11889,54 +10329,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 40
-        },
-        {
-          "id": "glm-ruqyah-fever",
-          "category_id": "ruqyah-duas",
-          "title": {
-            "en": "Ruqyah for Fever — The Prophetic Cure",
-            "ar": "رُقْيَةُ الحُمَّىٰ"
-          },
-          "arabic": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
-          "transliteration": "Allāhumma rabban-nāsi, adhhibil-ba's, ishfī antash-shāfī, lā shifā'a illā shifā'uka, shifā'an lā yughādiru saqamā.",
-          "translation": {
-            "en": "O Allah, Lord of mankind, remove the affliction. Heal, for You are the Healer. There is no healing except Your healing — a healing that leaves no illness behind.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 5743, 5678; Sahih Muslim 2194",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "When a member of the Prophet's family was ill with fever, he would blow into his cupped hands, recite the Mu'awwidhat, and wipe over the affected person. He also said: \"Fever is from the heat of the Hellfire; cool it with water.\" This dua, combined with practical cooling measures and the recitation of Quran, is the prophetic treatment for fever. The Prophet ﷺ also used to cup (hijama) for fever.",
-            "ar": "كان النبي ﷺ إذا حم أحد أهله نفث في كفيه وقرأ المعوذات ومسح عليه، وقال: الحمى من فيح جهنم فأبردوها بالماء. وهذا الدعاء مع التبريد العملي وتلاوة القرآن هو العلاج النبوي للحمى، وكان ﷺ يحتجم لها أيضا."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "hadith",
-            "fever",
-            "healing",
-            "prophetic",
-            "ruqyah",
-            "illness"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 41
+          "order": 35
         },
         {
           "id": "glm-ruqyah-illness-tasbih",
@@ -11983,7 +10376,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 42
+          "order": 36
         },
         {
           "id": "glm-ruqyah-steadfastness",
@@ -12031,54 +10424,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 43
-        },
-        {
-          "id": "glm-ruqyah-purification",
-          "category_id": "ruqyah-duas",
-          "title": {
-            "en": "Illness as Purification — Consolation for the Sick",
-            "ar": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ — تَسْلِيَةُ المَرِيضِ"
-          },
-          "arabic": "لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ",
-          "transliteration": "Lā ba's, ṭuhūr in shā'a Allāh.",
-          "translation": {
-            "en": "No harm — it is a purification, if Allah wills.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 5641, 5663; Sahih Muslim 2572",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet ﷺ said: \"No Muslim is afflicted with any harm — whether it is a thorn or something greater — but that Allah expiates his sins by it, as a tree sheds its leaves.\" When visiting the sick, the Prophet ﷺ would console them by saying \"Lā ba'as, ṭuhūr in shā'a Allāh.\" This is not a ruqyah to recite over the patient, but a prophetic phrase of comfort that brings immense spiritual benefit by reframing illness as a means of purification and expiation of sins.",
-            "ar": "قال النبي ﷺ: ما يصيب المسلم من نصب ولا أذى — شوكة فما فوقها — إلا كفر الله بها خطاياه كما تحات أوراق الشجر. وكان عند عيادة المريض يواسيه بقوله: لا بأس طهور إن شاء الله. وليست رقية تتلى على المريض بل عبارة نبوية مؤنسة عظيمة النفع إذ تعيد تأطير المرض تطهيرا وتكفيرا للذنوب."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "hadith",
-            "sickness",
-            "consolation",
-            "prophetic",
-            "patience",
-            "purification"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 44
+          "order": 37
         },
         {
           "id": "glm-ruqyah-comprehensive",
@@ -12124,7 +10470,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 45
+          "order": 38
         },
         {
           "id": "glm-yd-027",
@@ -12168,7 +10514,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 46
+          "order": 39
         },
         {
           "id": "drv-029",
@@ -12206,7 +10552,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 47
+          "order": 40
         },
         {
           "id": "drv-030",
@@ -12244,7 +10590,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 48
+          "order": 41
         },
         {
           "id": "drv-031",
@@ -12282,7 +10628,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 49
+          "order": 42
         },
         {
           "id": "drv-032",
@@ -12321,7 +10667,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 50
+          "order": 43
         },
         {
           "id": "drv-033",
@@ -12360,7 +10706,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 51
+          "order": 44
         },
         {
           "id": "drv-034",
@@ -12399,7 +10745,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 52,
+          "order": 45,
           "review": "Scholar review: grade chip is 'Sahih' but reference.grading is 'Hasan gharib (at-Tirmidhi); Sahih chain (Ahmad Shakir)'; confirm citable source and align both fields."
         },
         {
@@ -12439,7 +10785,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 53
+          "order": 46
         },
         {
           "id": "drv-036",
@@ -12478,7 +10824,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 54
+          "order": 47
         },
         {
           "id": "drv-037",
@@ -12517,7 +10863,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 55
+          "order": 48
         },
         {
           "id": "drv-038",
@@ -12556,7 +10902,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 56
+          "order": 49
         },
         {
           "id": "drv-039",
@@ -12595,7 +10941,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 57
+          "order": 50
         },
         {
           "id": "drv-040",
@@ -12634,7 +10980,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 58
+          "order": 51
         },
         {
           "id": "drv-041",
@@ -12673,7 +11019,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 59
+          "order": 52
         },
         {
           "id": "drv-042",
@@ -12712,7 +11058,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 60
+          "order": 53
         },
         {
           "id": "drv-043",
@@ -12751,7 +11097,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 61
+          "order": 54
         }
       ]
     },
@@ -13244,51 +11590,6 @@
       "color": "ocean",
       "items": [
         {
-          "id": "glm-topical-gd-001",
-          "category_id": "dua-guidance",
-          "title": {
-            "en": "Show Us Truth as Truth",
-            "ar": "اللهم أرنا الحق حقاً"
-          },
-          "arabic": "اَللَّهُمَّ أَرِنَا الْحَقَّ حَقًّا وَارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَارْزُقْنَا اجْتِنَابَهُ",
-          "transliteration": "Allahumma arinal-haqqa haqqan warzuqnattiba'ah, wa arinal-batila batilan warzuqnajtinabah.",
-          "translation": {
-            "en": "O Allah, show us the truth as truth and grant us the ability to follow it. And show us falsehood as falsehood and grant us the ability to avoid it.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim 1924",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "One of the most important duas for guidance. It asks for three things: recognizing truth, following it, recognizing falsehood, and avoiding it. (Sahih Muslim 1924).",
-            "ar": "من أهم أدعية الهداية، يسأل ثلاثة: معرفة الحق واتباعه ومعرفة الباطل واجتنابه. (مسلم 1924)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "guidance",
-            "truth",
-            "certainty",
-            "wisdom"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 1
-        },
-        {
           "id": "glm-topical-gd-002",
           "category_id": "dua-guidance",
           "title": {
@@ -13331,7 +11632,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 2
+          "order": 1
         },
         {
           "id": "glm-topical-gd-003",
@@ -13376,7 +11677,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 3
+          "order": 2
         },
         {
           "id": "glm-topical-gd-004",
@@ -13421,7 +11722,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 4
+          "order": 3
         },
         {
           "id": "glm-topical-gd-005",
@@ -13466,7 +11767,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-topical-gd-006",
@@ -13511,7 +11812,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-topical-gd-007",
@@ -13556,7 +11857,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         },
         {
           "id": "glm-topical-gd-008",
@@ -13601,7 +11902,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-yd-002",
@@ -13644,7 +11945,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         },
         {
           "id": "glm-yd-003",
@@ -13688,7 +11989,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "glm-yd-029",
@@ -13732,7 +12033,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "drv-009",
@@ -13770,7 +12071,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 11
         },
         {
           "id": "drv-010",
@@ -13808,7 +12109,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "drv-011",
@@ -13846,7 +12147,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "drv-012",
@@ -13884,7 +12185,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "drv-013",
@@ -13922,7 +12223,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         },
         {
           "id": "drv-014",
@@ -13960,7 +12261,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         }
       ]
     },
@@ -14115,51 +12416,6 @@
           "order": 3
         },
         {
-          "id": "dua-pat-001",
-          "category_id": "patience",
-          "title": {
-            "en": "When Something Is Lost or Afflicted",
-            "ar": "دعاء المصيبة (الصبر والاحتساب)"
-          },
-          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
-          "transliteration": "Inna lillahi wa inna ilayhi raji'un, Allahumma-jurni fi musibati, wa akhlif li khayran minha.",
-          "translation": {
-            "en": "We belong to Allah and to Him we return. O Allah, reward me in my affliction and replace it with something better.",
-            "ar": "إنا لله وإنا إليه راجعون اللهم أجرني في مصيبتي وأخلف لي خيرًا منها."
-          },
-          "reference": {
-            "collection": "Sahih Muslim",
-            "book": "Book of Funerals",
-            "chapter": "",
-            "hadith": "918",
-            "narrator": "Umm Salamah",
-            "grading": "Sahih (Muslim)",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "For every loss — not only death: health, wealth, work, relationships. Allah promised better in exchange for the patient supplication.",
-            "ar": "لكل فقد — لا الموت وحده: الصحة والمال والعمل والعلاقات. وعد الله الصابرين الداعين بالعوض خيرا."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "patience",
-            "loss",
-            "calamity",
-            "reward"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 4
-        },
-        {
           "id": "dua-pat-002",
           "category_id": "patience",
           "title": {
@@ -14201,7 +12457,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-yd-006",
@@ -14245,7 +12501,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-yd-012",
@@ -14289,7 +12545,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         }
       ]
     },
@@ -15809,51 +14065,6 @@
           "related": [],
           "notes": "",
           "order": 1
-        },
-        {
-          "id": "dua-wrk-002",
-          "category_id": "work-trade",
-          "title": {
-            "en": "Contentment and Freedom from Debt",
-            "ar": "دعاء الكفاية من الدين"
-          },
-          "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
-          "transliteration": "Allahumma-kfini bi-halalika 'an haramika, wa aghnini bi-fadlika 'amman siwak.",
-          "translation": {
-            "en": "O Allah, suffice me with what You have made lawful, keep me away from what You have forbidden, and enrich me by Your bounty so I need none besides You.",
-            "ar": "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك."
-          },
-          "reference": {
-            "collection": "Jami' at-Tirmidhi",
-            "book": "Chapters on Supplication",
-            "chapter": "",
-            "hadith": "3563",
-            "narrator": "Ali ibn Abi Talib",
-            "grading": "Hasan (at-Tirmidhi; authenticated by others)",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet ﷺ taught this to a man in debt — the muezzin would call it after prayer so the people could learn it: sufficiency through halal earnings is the heart of honest work.",
-            "ar": "علمه النبي ﷺ لرجل أثقلته الديون، وكان المؤذن ينادي به بعد الصلاة ليتعلمه الناس: الكفاية بالحلال روح العمل الشريف."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "work",
-            "debt",
-            "halal",
-            "provision"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 2
         }
       ]
     },

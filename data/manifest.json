@@ -31,8 +31,8 @@
     },
     {
       "path": "duas.json",
-      "bytes": 961515,
-      "sha256": "61895838576d5301f1c80c5e9ebdbfba2058bcfad38288e103c46e8384c4ba08"
+      "bytes": 614133,
+      "sha256": "da2ed0fe473076645da484fe3dce30cf8de10e0a67a70b706aa59d1298f48b81"
     },
     {
       "path": "hadith/abudawud.json",
@@ -4881,13 +4881,13 @@
     },
     {
       "path": "reflections.json",
-      "bytes": 189584,
-      "sha256": "7cf13f9f0ea5409b544bd76a287c533827ed45b4512adc87d9ec60a71a3ff926"
+      "bytes": 189616,
+      "sha256": "307ab58912980cb1b4d83829e7725bd19f52dacf3c4833936f17c8c24660ce11"
     },
     {
       "path": "special-days.json",
-      "bytes": 51707,
-      "sha256": "370655a6cfe34429211ea5c9087b0935997520b3152d7dda6884a24ccdeadc46"
+      "bytes": 51853,
+      "sha256": "39c5ab7ee830fdea3bbbed6fba900f7a95197e913588419ce546e274da891f7d"
     },
     {
       "path": "tafsir-editions.json",
