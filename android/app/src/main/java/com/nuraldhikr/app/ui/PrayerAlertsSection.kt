@@ -79,6 +79,8 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
         null
     }
 
+    val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
+
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -135,7 +137,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                         PrayerAlerts.refresh(context)
                         refresh++
                     },
-                    label = { Text(method.sourceBody) },
+                    label = { Text(methodLabel(method, isArabic)) },
                     modifier = Modifier.testTag("alerts-method-${method.id}"),
                 )
             }
@@ -174,4 +176,27 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+/**
+ * A method's name in the reader's language.
+ *
+ * English uses the method's own display name. Arabic uses the web app's
+ * prayer.methodRegion.* words: an Arabic screen showing "Muslim World League" is the
+ * same fault as an English book name inside an Arabic citation, and this screen is
+ * the one that asks the reader to choose.
+ */
+@Composable
+private fun methodLabel(method: PrayerEngine.Method, isArabic: Boolean): String {
+    if (!isArabic) return method.displayName
+    val resource = when (method.id) {
+        "MWL" -> R.string.method_region_MWL
+        "ISNA" -> R.string.method_region_ISNA
+        "Egyptian" -> R.string.method_region_Egyptian
+        "Karachi" -> R.string.method_region_Karachi
+        "UmmAlQura" -> R.string.method_region_UmmAlQura
+        "Tehran" -> R.string.method_region_Tehran
+        else -> null
+    }
+    return resource?.let { stringResource(it) } ?: method.displayName
 }

@@ -40,31 +40,40 @@ fun ScrollEdgeFadeRow(
     val fadeWidth = 28.dp
     val surface = MaterialTheme.colorScheme.background
 
-    Box(modifier = modifier) {
+    // THE FADE IS DRAWN ON THE VIEWPORT, NOT ON THE ROW. A horizontally scrolling
+    // Row is measured at its content width, so a gradient placed on it lands past
+    // the last chip instead of at the screen edge - which is what the first version
+    // did, and the still showed a chip cut flush with no fade at all. The Box is the
+    // viewport; the gradient belongs to its width.
+    Box(
+        modifier = modifier.drawWithContent {
+            drawContent()
+            val px = fadeWidth.toPx()
+            if (state.canScrollForward && size.width > px) {
+                val atStart = layoutDirection == LayoutDirection.Rtl
+                val brush = if (atStart) {
+                    Brush.horizontalGradient(
+                        colors = listOf(surface, surface.copy(alpha = 0f)),
+                        startX = 0f,
+                        endX = px,
+                    )
+                } else {
+                    Brush.horizontalGradient(
+                        colors = listOf(surface.copy(alpha = 0f), surface),
+                        startX = size.width - px,
+                        endX = size.width,
+                    )
+                }
+                drawRect(brush = brush, topLeft = Offset.Zero, size = Size(size.width, size.height))
+            }
+        },
+    ) {
         Row(
             modifier = Modifier
                 .horizontalScroll(state)
                 .padding(horizontal = contentPadding.dp)
                 .drawWithContent {
                     drawContent()
-                    val px = fadeWidth.toPx()
-                    if (state.canScrollForward && size.width > px) {
-                        val atStart = layoutDirection == LayoutDirection.Rtl
-                        val brush = if (atStart) {
-                            Brush.horizontalGradient(
-                                colors = listOf(surface, surface.copy(alpha = 0f)),
-                                startX = 0f,
-                                endX = px,
-                            )
-                        } else {
-                            Brush.horizontalGradient(
-                                colors = listOf(surface.copy(alpha = 0f), surface),
-                                startX = size.width - px,
-                                endX = size.width,
-                            )
-                        }
-                        drawRect(brush = brush, topLeft = Offset.Zero, size = Size(size.width, size.height))
-                    }
                 },
             content = content,
         )

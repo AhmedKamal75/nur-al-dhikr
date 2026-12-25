@@ -72,4 +72,15 @@
     <string name="alerts_allow_notifications">السماح بالإشعارات</string>
     <string name="alerts_exact_reason">بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.</string>
     <string name="alerts_allow_exact">السماح بالمنبهات الدقيقة</string>
+
+    <!-- The method chips in Arabic. The words are the web app's own
+         prayer.methodRegion.* strings, not a second translation: an Arabic screen
+         showing "Muslim World League" is the same fault as an English book name
+         inside an Arabic citation. -->
+    <string name="method_region_MWL">الافتراضي العالمي</string>
+    <string name="method_region_ISNA">أمريكا الشمالية</string>
+    <string name="method_region_Egyptian">مصر والشام</string>
+    <string name="method_region_Karachi">جنوب آسيا</string>
+    <string name="method_region_UmmAlQura">السعودية</string>
+    <string name="method_region_Tehran">إيران</string>
 </resources>
