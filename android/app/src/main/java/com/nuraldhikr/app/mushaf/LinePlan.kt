@@ -72,7 +72,15 @@ object LinePlanner {
     // 3.36em and six lines still short by the cap, so the remaining constraint
     // is capacity: legal joins per line times the cap. 5.0em is the next step of
     // the sweep, taken in the app rather than in a model.
-    private const val MAX_JOIN_EM = 3.5f
+    // THE BUDGET IS COUNTED IN TATWEELS, NOT IN EM. The em number was a fact
+    // about one face: 3.5em is 19 tatweels in KFGQPC Uthmanic HAFS at 40px and
+    // a different count in any other face, so carrying it across a font change
+    // would silently change the design. Eighteen is where the stills put the
+    // line: page 451 at eighteen reads as a page, page 534 at twenty-four reads
+    // as ropes pulled through words. A line that would need more than the
+    // budget takes a ragged end instead - the same decision as flow mode,
+    // applied per line rather than per page.
+    const val MAX_JOIN_TATWEELS = 18
 
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
@@ -103,7 +111,7 @@ object LinePlanner {
         // The stretch ceiling, in em. A parameter so the ladder of stills that
         // sets the ceiling can render one page at several ceilings in one run,
         // instead of one build per value.
-        capEm: Float = MAX_JOIN_EM,
+        capEm: Float? = null,
     ): LinePlan {
         if (items.isEmpty()) return LinePlan(LineFit.SHORT_BY_PRINT, items, 0f)
         fun width(words: List<String>) = measurer.measure(
@@ -130,7 +138,11 @@ object LinePlanner {
         var wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
         // At most this many tatweels at one join: long enough to read as a
         // deliberate stretch, short enough that nobody points at it.
-        val maxPerJoin = (capEm * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
+        // A caller may still pass a ceiling in em - the ladder of stills does -
+        // but the page's own budget is a count of tatweels, which is the unit
+        // the face is measured in.
+        val maxPerJoin = (capEm?.let { (it * fontSizePx / tatweel).toInt() } ?: MAX_JOIN_TATWEELS)
+            .coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
         var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
         var achieved = width(stretched)
