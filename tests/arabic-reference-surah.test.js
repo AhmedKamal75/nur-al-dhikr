@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-import { referenceLineFor, surahNumberFor } from '../js/domain/localeContent.js';
+import { referenceLineFor } from '../js/domain/localeContent.js';
 import { setSurahMetaList, surahNameAr } from '../js/domain/surahMeta.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -193,7 +193,6 @@ describe('a surah number requires a Qur’anic source', () => {
       const item = cards.find((card) => card.name === catalog && card.item.id === id)?.item;
       assert.ok(item, `missing regression fixture: ${catalog}/${id}`);
       assert.equal(legacySurahNumberFor(item.reference || {}), oldSurah);
-      assert.equal(surahNumberFor(item.reference || {}), null, `${catalog}/${id}`);
       const oldName = surahNameAr(oldSurah);
       assert.ok(oldName, `missing Arabic surah name for fixture ${oldSurah}`);
       assert.ok(
@@ -220,12 +219,19 @@ describe('a surah number requires a Qur’anic source', () => {
     assert.equal(unbacked.length, LEGACY_FALSE_POSITIVES.length, 'the legacy false-positive inventory changed');
 
     const lost = sourceBacked
-      .filter(({ item }) => surahNumberFor(item.reference || {}) !== legacySurahNumberFor(item.reference || {}))
+      .filter(({ item }) => {
+        const expectedName = surahNameAr(legacySurahNumberFor(item.reference || {}));
+        return !expectedName || !referenceLineFor(item, 'ar').includes(expectedName);
+      })
       .map(({ name, item }) => `${name}/${item.id}`);
     assert.deepEqual(lost, [], `source-backed Qur’anic surahs lost: ${lost.join(', ')}`);
 
     const retained = unbacked
-      .filter(({ item }) => surahNumberFor(item.reference || {}) !== null)
+      .filter(({ item }) => {
+        const oldGuess = legacySurahNumberFor(item.reference || {});
+        const guessedName = oldGuess ? surahNameAr(oldGuess) : '';
+        return Boolean(guessedName && referenceLineFor(item, 'ar').includes(guessedName));
+      })
       .map(({ name, item }) => `${name}/${item.id}`);
     assert.deepEqual(retained, [], `non-Qur’anic references assigned surahs: ${retained.join(', ')}`);
   });
@@ -237,7 +243,8 @@ describe('a surah number requires a Qur’anic source', () => {
       chapter: '2',
       hadith: '54',
     };
-    assert.equal(surahNumberFor(ref), null);
+    const line = referenceLineFor({ reference: ref }, 'ar');
+    assert.doesNotMatch(line, new RegExp(surahNameAr(2)));
   });
 });
 
