@@ -2,12 +2,14 @@ package com.nuraldhikr.app
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.nuraldhikr.app.adhkar.AdhkarItem
 import com.nuraldhikr.app.adhkar.AdhkarRepository
 import com.nuraldhikr.app.adhkar.ReferenceLocalisation
 import java.io.File
+import java.util.Locale
 import java.util.Locale
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -111,6 +113,24 @@ class ArabicCitationTest {
         assertTrue("English resource context did not supply its label: $english", english.contains("Surah البقرة"))
         assertTrue("Arabic resource context retained the English label: $arabic", arabic.contains("سورة البقرة"))
         // And switching back is not served the Arabic cache entry either.
+        assertTrue("English label drifted after Arabic was loaded: ${line("en")}", line("en").contains("Surah البقرة"))
+    }
+
+    @Test
+    fun `the surah label follows the context after either locale is loaded first`() {
+        fun line(language: String): String = ReferenceLocalisation.load(localizedContext(language)).citation(
+            grade = "Quran",
+            collection = "Quran",
+            book = "",
+            hadith = "",
+            narrator = "",
+            chapter = "2",
+        )
+
+        val english = line("en")
+        val arabic = line("ar")
+        assertTrue("English resource context did not supply its label: $english", english.contains("Surah البقرة"))
+        assertTrue("Arabic resource context retained the English label: $arabic", arabic.contains("سورة البقرة"))
         assertTrue("English label drifted after Arabic was loaded: ${line("en")}", line("en").contains("Surah البقرة"))
     }
 
