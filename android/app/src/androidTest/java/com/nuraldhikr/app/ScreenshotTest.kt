@@ -537,7 +537,9 @@ class ScreenshotTest {
                             pageNumber = 534,
                             paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
                             onFitResult = { fit = it },
-                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.UthmanicHafs,
+                            // The app's own default face, not a face named here: a still that
+                            // hardcodes a face cannot show the face a reader gets.
+                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.from(null),
                         )
                     }
                 }
@@ -720,7 +722,9 @@ class ScreenshotTest {
                         // The page's face, named rather than defaulted: the first
                         // ladder ran in Amiri because this entry point still
                         // defaulted to it, so the ladder measured the wrong font.
-                        typeface = com.nuraldhikr.app.mushaf.MushafTypeface.UthmanicHafs,
+                        // The app's own default face, not a face named here: a still that
+                            // hardcodes a face cannot show the face a reader gets.
+                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.from(null),
                     )
                 }
             }
