@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.337 - The journal shows a date, not a week number
+
+Date: 2026-12-25
+
+- The reflection panel shows the week’s dates, not the code "2026-W52". Each saved reflection shows the day it was written. The heading beside it already said this week’s reflection, so the code added nothing.
+
+Arabic title: اليوميات تعرض تاريخًا لا رقم أسبوع
+
+Arabic: كانت لوحة الخاطرة تكتب أسبوعها رمزًا إلى جانب عنوان يقول أصلًا إنها خاطرة هذا الأسبوع، فلم يكن الرمز يزيد القارئ شيئًا، وكانت كل خاطرة محفوظة تعرض الرمز نفسه بدل التاريخ. صارت اللوحة تعرض تاريخ الأسبوع «٢١–٢٧ ديسمبر»، وصارت كل خاطرة تعرض اليوم الذي كُتبت فيه «الجمعة، ٢٥ ديسمبر».
+
 ## v5.17.336 - A verse you bookmarked comes back into view when the page changes
 
 Date: 2026-12-24

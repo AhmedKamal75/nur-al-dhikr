@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.337",
+      "title": "The journal shows a date, not a week number",
+      "titleAr": "اليوميات تعرض تاريخًا لا رقم أسبوع",
+      "date": "2026-12-25",
+      "en": "The reflection panel shows the week’s dates, not the code \"2026-W52\". Each saved reflection shows the day it was written. …",
+      "ar": "كانت لوحة الخاطرة تكتب أسبوعها رمزًا إلى جانب عنوان يقول أصلًا إنها خاطرة هذا الأسبوع، فلم يكن الرمز يزيد القارئ شيئًا، وكانت كل خاطرة محفوظة تعرض الرمز نفسه بدل التاريخ. صارت اللوحة تعرض تاريخ الأسبوع «٢١–٢٧ ديسمبر»، وصارت كل خاطرة تعرض اليوم الذي كُتبت فيه «الجمعة، ٢٥ ديسمبر»."
+    },
+    {
       "version": "5.17.336",
       "title": "A verse you bookmarked comes back into view when the page changes",
       "titleAr": "الآية المعلَّمة تعود إلى الشاشة",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "Opening More while a surah was playing could move the page and shut the sheet you had just opened; the page now stays put while the sheet is open, and a few controls on the Offline library and Home screens are readable and tappable again. …",
       "ar": "كان فتح «المزيد» وسورة تُتلى قد ينقل الصفحة ويغلق اللوحة التي فتحتها للتو؛ وصارت تبقى مفتوحة والصفحة تبقى مكانها حتى تغلقها، وصارت عناصر تحكم في شاشتي المكتبة دون اتصال والرئيسية مقروءة وقابلة للنقر مرة أخرى. كانت شبكة الصوتيات تعرض السور بأرقام وحدها. صارت تعرض أسماءها، وصارت عناوين قائمة التنقل أكبر، لكنها تقف عند ١٢ بكسل لأن سبعة منها لا تتّسع في شريط الهاتف لو كبرت أكثر."
-    },
-    {
-      "version": "5.17.332",
-      "title": "The audio list shows surah names",
-      "titleAr": "صفحة القراء والصوتيات تعرض أسماء السور",
-      "date": "2026-12-24",
-      "en": "The audio list named the surahs by number instead of by name. It was a column of numbers with nothing to choose between, and it shows the names now.",
-      "ar": "كانت صفحة القراء والصوتيات تسمّي السور بأرقام بدلًا من أسمائها. كانت عمودًا من الأرقام لا شيء تختار به بينها، وصارت تعرض الأسماء الآن."
     }
   ]
 }
