@@ -30,6 +30,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -565,7 +568,23 @@ fun MushafGridPage(
                                     } else {
                                         TextAlign.Center
                                     },
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        // THE PAGE READS THE VERSE, NOT THE STRETCH.
+                                        // Compose derives a Text's semantics from
+                                        // the string it draws, so without this the
+                                        // screen reader - and any future copy or
+                                        // selection - reads the rendering-only
+                                        // tatweels as Qur'an. plan.items is the
+                                        // canonical line; the drawn string stays
+                                        // on the canvas and only what is exposed
+                                        // is canonical. See MushafGridSemanticsTest.
+                                        .clearAndSetSemantics {
+                                            val canonical = plan?.items?.joinToString(" ") ?: ""
+                                            if (canonical.isNotEmpty()) {
+                                                text = AnnotatedString(canonical)
+                                            }
+                                        },
                                 )
                             }
                         }
