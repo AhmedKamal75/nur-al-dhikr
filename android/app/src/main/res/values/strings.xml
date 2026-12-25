@@ -39,4 +39,6 @@
     <string name="mushaf_stop_at_first_page">هذه أول صفحة.</string>
     <string name="mushaf_stop_at_last_page">هذه آخر صفحة.</string>
     <string name="mushaf_jump">السورة</string>
+    <string name="mushaf_bookmark">حفظ</string>
+    <string name="mushaf_bookmarked">محفوظة</string>
 </resources>

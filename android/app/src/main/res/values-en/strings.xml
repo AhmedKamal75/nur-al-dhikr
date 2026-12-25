@@ -37,4 +37,6 @@
     <string name="mushaf_stop_at_first_page">This is the first page.</string>
     <string name="mushaf_stop_at_last_page">This is the last page.</string>
     <string name="mushaf_jump">Surah</string>
+    <string name="mushaf_bookmark">Bookmark</string>
+    <string name="mushaf_bookmarked">Bookmarked</string>
 </resources>

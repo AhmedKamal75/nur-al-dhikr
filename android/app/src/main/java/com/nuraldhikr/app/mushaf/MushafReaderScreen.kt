@@ -66,6 +66,8 @@ fun MushafReaderScreen(
     val atMin = stringResource(R.string.mushaf_stop_at_min)
     val atFirstPage = stringResource(R.string.mushaf_stop_at_first_page)
     val surahs = remember { MushafSurahs.all(context) }
+    val bookmarks = remember { MushafBookmarks(context) }
+    var marked by remember { mutableStateOf(bookmarks.isMarked(page)) }
     var jumpOpen by remember { mutableStateOf(false) }
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
@@ -97,6 +99,15 @@ fun MushafReaderScreen(
             TextButton(onClick = { jumpOpen = true }) {
                 Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
             }
+            TextButton(onClick = { marked = bookmarks.toggle(page) }) {
+                Text(
+                    text = stringResource(
+                        if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
+                    ),
+                    fontSize = 12.sp,
+                    color = if (marked) ink else ink.copy(alpha = 0.6f),
+                )
+            }
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
@@ -111,6 +122,7 @@ fun MushafReaderScreen(
                 } else {
                     page += 1
                     position.save(page)
+                    marked = bookmarks.isMarked(page)
                     notice = null
                 }
             }) { Text(stringResource(R.string.mushaf_next), fontSize = 12.sp, color = ink) }
@@ -120,6 +132,7 @@ fun MushafReaderScreen(
                 } else {
                     page -= 1
                     position.save(page)
+                    marked = bookmarks.isMarked(page)
                     notice = null
                 }
             }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
@@ -156,6 +169,7 @@ fun MushafReaderScreen(
                                     .clickable {
                                         page = surah.firstPage
                                         position.save(page)
+                                        marked = bookmarks.isMarked(page)
                                         jumpOpen = false
                                         notice = null
                                     }
