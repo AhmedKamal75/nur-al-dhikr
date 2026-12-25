@@ -153,6 +153,31 @@ export function splitEditions(editions) {
   };
 }
 
+/**
+ * (v5.17.341) The edition the tafsir panel will actually show.
+ *
+ * The panel used to compute this inline: the requested tab, else the reader's
+ * default, else the first bundled edition. The handler that OPENS the tray
+ * computed a different subset of the same chain — it only fetched text when the
+ * reader had a default set — so the panel named an edition, drew its skeleton,
+ * and nothing had ever asked for its text. Measured at 20s after an ayah tap:
+ * no error, no request, three shimmer bars. One resolver, used by both sides,
+ * is what stops the two chains drifting again.
+ */
+export function activeTafsirEditionId(state, requested = null) {
+  const list = state?.tafsirEditions?.editions || [];
+  if (!list.length) return null;
+  const { bundled, remote } = splitEditions({ editions: list });
+  const all = [...bundled, ...remote];
+  const want =
+    requested ||
+    state?.mushafSession?.tafsirTab ||
+    state?.settings?.mushafPrefs?.defaultTafsir ||
+    null;
+  if (want && all.some((edition) => edition.id === want)) return want;
+  return bundled[0]?.id || all[0]?.id || null;
+}
+
 /** Find one edition's catalog entry by id. */
 export function findEdition(editions, id) {
   return (editions?.editions || []).find((e) => e.id === id) || null;

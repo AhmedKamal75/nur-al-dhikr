@@ -109,9 +109,20 @@ jobs:
       docs_only: ${{ steps.paths.outputs.docs_only }}
     steps:
       # Full history: the bump check reads a range, not a commit.
+      #
+      # (2026-12-25, C115) On a pull_request event the default checkout is
+      # GitHub's MERGE ref: a synthetic merge commit that sits ON TOP of the
+      # branch. "The release bump must be the tip" then judges a commit nobody
+      # wrote and fails every release PR — measured on 5.17.340, whose
+      # pull_request run went red in preflight while the identical bytes passed
+      # on the dispatch, with the guard naming the merge as "1 commit after the
+      # bump". A red run that is always red teaches everyone to ignore red, so
+      # the job now checks out the head commit of the pull request and judges
+      # the branch. On a push or a dispatch the ref is already the branch.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -644,7 +655,11 @@ jobs:
           elif [ -n "$head" ]; then p2=$head; p2src='event, not the clone'
           else p2=unavailable; p2src=none; fi
           echo "::notice title=tree-under-test::EVENT=$GITHUB_EVENT_NAME GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF PARENT1=$p1 ($p1src) PARENT2=$p2 ($p2src) EVENT_BASE=${base:-unavailable} EVENT_HEAD=${head:-unavailable}"
-          if [ -n "$base" ] && [ -n "$first" ] && [ "$base" != "$first" ]; then
+          # (C115) Only a MERGE commit's first parent is the base. Since the
+          # checkout above is the pull request's head, a branch commit's first
+          # parent is the previous branch commit, and comparing it to the base
+          # would print a disagreement on every PR run.
+          if [ -n "$second" ] && [ -n "$base" ] && [ -n "$first" ] && [ "$base" != "$first" ]; then
             echo "::notice title=tree-under-test::the event names base $base, the clone's first parent is $first; the clone is what was tested"
           fi
           if [ -n "$head" ] && [ -n "$second" ] && [ "$head" != "$second" ]; then

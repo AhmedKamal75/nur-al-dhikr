@@ -19,6 +19,13 @@
  * after it makes the declaration untrue, docs included. The fix is one
  * command either way — squash the later commit into the bump, or move the
  * bump to the tip.
+ *
+ * WHAT MUST NOT BE MEASURED: GitHub's merge ref (`refs/pull/N/merge`). It is a
+ * synthetic merge commit built on top of the branch, so on a pull request the
+ * bump is never the tip and this guard fails on a commit nobody wrote — the
+ * 5.17.340 PR run did exactly that, red in preflight, while the same bytes
+ * passed on the dispatch. Measure the branch's own head, or check that head
+ * out; a guard that is red for a structural reason stops being a signal.
  */
 import { execFileSync } from 'node:child_process';
 

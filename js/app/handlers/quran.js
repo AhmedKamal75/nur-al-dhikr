@@ -40,7 +40,12 @@ import {
   TAJWEED_QUIZ_MODES,
 } from '../../domain/tajweedPractice.js';
 import { setSessionFlag, setSessionValue } from '../../domain/sessionFlags.js';
-import { getWord, dictEntryFor, wordBookmarkKey } from '../../domain/wordStudy.js';
+import {
+  activeTafsirEditionId,
+  getWord,
+  dictEntryFor,
+  wordBookmarkKey,
+} from '../../domain/wordStudy.js';
 import { ayahClipboardText, detailShowsTranslation } from '../../domain/ayahClipboard.js';
 import { ayahStepTarget } from '../../domain/ayahStep.js';
 import * as speech from '../../services/speech.js';
@@ -363,6 +368,25 @@ export async function runAyahStep(ds, { open = openAyahStudy, isOpen = isModalOp
   }
 }
 
+/**
+ * (v5.17.341) Fill the tafsir tier of the study tray with the edition the
+ * panel will actually show.
+ *
+ * The tray names an edition (the reader's tab, their default, or the first
+ * bundled one) and draws that edition's text. It used to request text only when
+ * a default was set, so for a reader with no default the panel named the first
+ * bundled edition, drew a skeleton, and nothing had ever asked for it: three
+ * shimmer bars that never resolved, 20s after the tap, with no error and no
+ * request. Resolve the edition first, then fetch exactly it.
+ */
+async function ensureTrayTafsirText(state, surah) {
+  await ensureTafsirEditions(state);
+  const now = store.getState();
+  const editionId = activeTafsirEditionId(now, now.mushafSession?.tafsirTab ?? null);
+  if (!editionId) return;
+  await ensureTafsirText(now, editionId, surah);
+}
+
 export const clickHandlers = {
   // (C79) the study modal's previous/next pair; see runAyahStep above.
   'ayah-step': (ds) => runAyahStep(ds),
@@ -574,15 +598,12 @@ export const clickHandlers = {
     store.dispatch(actions.setStudyTray(surah, ayah, null, null));
     focusStudyTray(surah, ayah);
     const st = store.getState();
-    const defaultTafsir =
-      st.mushafSession?.tafsirTab || st.settings.mushafPrefs.defaultTafsir || null;
     await Promise.allSettled([
       ensureQuranWordsData(st, surah),
       ensureQuranRoots(st),
       ensureWordDict(),
       ensureRootsMeaning(),
-      ensureTafsirEditions(st),
-      ...(defaultTafsir ? [ensureTafsirText(st, defaultTafsir, surah)] : []),
+      ensureTrayTafsirText(st, surah),
       ...(st.quran.surahs[String(surah)] ? [] : [dispatchSurahDoc(String(surah)).catch(() => {})]),
     ]);
   },
@@ -673,15 +694,12 @@ export const clickHandlers = {
     store.dispatch(actions.setStudyTray(surah, ayah, null, null));
     focusStudyTray(surah, ayah);
     const st = store.getState();
-    const defaultTafsir =
-      st.mushafSession?.tafsirTab || st.settings.mushafPrefs.defaultTafsir || null;
     await Promise.allSettled([
       ensureQuranWordsData(st, surah),
       ensureQuranRoots(st),
       ensureWordDict(),
       ensureRootsMeaning(),
-      ensureTafsirEditions(st),
-      ...(defaultTafsir ? [ensureTafsirText(st, defaultTafsir, surah)] : []),
+      ensureTrayTafsirText(st, surah),
       ...(st.quran.surahs[String(surah)] ? [] : [dispatchSurahDoc(String(surah)).catch(() => {})]),
     ]);
   },
@@ -973,6 +991,15 @@ export const clickHandlers = {
       setSessionValue(`study-tab:${ds.surah}:${ds.ayah}`, ds.edition);
     }
     await ensureTafsirText(store.getState(), ds.edition, ds.surah);
+    // (v5.17.341) A tab fills the panel it sits in. When the inline study tray
+    // is the surface showing these tabs, the dispatch above re-renders the tray
+    // with the new edition and the fetch above gives it text — opening the study
+    // modal here moved the reader off the panel they had just tapped, which is
+    // the one thing a tab must not do.
+    const tray = store.getState().studyTray;
+    if (tray && String(tray.surah) === String(ds.surah) && String(tray.ayah) === String(ds.ayah)) {
+      return;
+    }
     // (v5.2.75, UX-03) the re-opened modal keeps focus on the active tab
     // (WAI-ARIA tabs) instead of snapping it to the first body element.
     await openAyahStudy(ds.surah, ds.ayah, currentAyahDetailPage(ds.surah, ds.ayah), {

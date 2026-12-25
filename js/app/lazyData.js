@@ -43,6 +43,7 @@ import {
 import { getModalGeneration, openModal } from '../ui/modal.js';
 import { cleanWhatsNew } from '../domain/whatsNew.js';
 import { sessionValue } from '../domain/sessionFlags.js';
+import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
 import { showToast } from '../ui/toast.js';
 import * as soundDesign from '../services/soundDesign.js';
 
@@ -867,6 +868,10 @@ export async function ensureTafsirText(state, editionId, surahNumber, allowRemot
     }
   })();
   tafsirTextFetchesInFlight.set(key, request);
+  // (v5.17.341) Tell the render layer this text is on its way, so its skeleton
+  // means "coming" rather than "bundled and not cached".
+  beginTafsirTextRequest(editionId, id);
+  request.finally(() => endTafsirTextRequest(editionId, id));
   return request;
 }
 
