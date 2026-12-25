@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.342 - A citation names a surah only after its Qur’anic source is established
+
+Date: 2026-12-25
+
+- Citations now name a surah only after the source is identified as Qur’anic. Hadith-book numbers remain hadith references, not surah numbers.
+
+Arabic title: لا تُسمّى السورة إلا بعد ثبوت مصدرها القرآني
+
+Arabic: لا تسمّي الإحالات العربية السورة اعتمادًا على رقم باب أو رقم حديث؛ لا يظهر اسم السورة إلا إذا دلّ المصدر صراحةً على القرآن.
+
 ## v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
 
 Date: 2026-12-25
