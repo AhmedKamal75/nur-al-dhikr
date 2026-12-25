@@ -544,6 +544,51 @@ class ScreenshotTest {
         save("mushaf-width-$widthDp.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
+    // DOES THE PAGE SCALE WITH THE SCREEN, OR DOES THE TYPE STAY ABSOLUTE?
+    // The label on the button says the page keeps its shape, and that is honest
+    // only if a wider screen gives a bigger page rather than more margin. These
+    // two stills are the same page at two widths, with the fit reported.
+    @Test
+    fun mushafWidthNarrow() = captureAtWidth(360)
+
+    @Test
+    fun mushafWidthWide() = captureAtWidth(540)
+
+    private fun captureAtWidth(widthDp: Int) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    androidx.compose.foundation.layout.Box(
+                        // requiredWidth, not width: the page fills its parent, so
+                        // a plain width was overridden and both stills came out
+                        // the same page at the same size.
+                        modifier = androidx.compose.foundation.layout.requiredWidth(widthDp.dp)
+                    ) {
+                        com.nuraldhikr.app.mushaf.MushafGridPage(
+                            pageNumber = 534,
+                            paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                            onFitResult = { fit = it },
+                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.UthmanicHafs,
+                        )
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        val m = fit ?: error("width $widthDp never reported a fit")
+        android.util.Log.i(
+            TAG,
+            "width $widthDp dp: page ${m.pageWidthPx}px wide, type ${m.fontSizePx}px, " +
+                "type as a fraction of the page ${m.fontSizePx / m.pageWidthPx}",
+        )
+        save("mushaf-width-$widthDp.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     // THE PANEL HANDOFF'S DEEP LINK, IN A REAL WEBVIEW. The route the native
     // reader hands to is the web app's own (#/mushaf?page=N), and whether the
     // router resolves it when the bundle is served from the asset origin is a
