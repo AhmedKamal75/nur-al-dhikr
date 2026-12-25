@@ -134,7 +134,17 @@ fun AdhkarScreen(onBack: () -> Unit) {
             textAlign = TextAlign.Start,
             modifier = Modifier.testTag("adhkar-item-text"),
         )
+        // Strict language separation, the web app's own rule: the Arabic UI shows
+        // the Arabic matn and the Arabic virtue/source only; transliteration and
+        // translation render in the English UI, with no cross-language fallback.
         if (!isArabic) {
+            if (item.transliteration.isNotBlank()) {
+                Text(
+                    text = item.transliteration,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("adhkar-transliteration"),
+                )
+            }
             val translation = item.translationEn
             if (translation.isNotBlank()) {
                 Text(text = translation, style = MaterialTheme.typography.bodyMedium)
