@@ -469,14 +469,18 @@ class ScreenshotTest {
                 "(full=${measured.linesFull}, printShort=${measured.linesShortByPrint}, " +
                 "capShort=${measured.linesShortByCap})"
         }
-        // The budget is a count of tatweels on the drawn RUN, measured in this
-        // face rather than assumed from another. The tolerance is for the
-        // shaping wobble that makes a stretch draw a hair wider than its
-        // advance.
-        val budgetEm = com.nuraldhikr.app.mushaf.LinePlanner.MAX_JOIN_TATWEELS * 0.185f
-        check(measured.worstJoinEm <= budgetEm * 1.1f) {
-            "page 534: a run is drawn at ${measured.worstJoinEm}em, past the " +
-                "${com.nuraldhikr.app.mushaf.LinePlanner.MAX_JOIN_TATWEELS}-tatweel budget (${budgetEm}em)"
+        // THE CEILING IS A FRACTION OF THE COLUMN, measured on the print, so the
+        // check is in the same unit: the longest drawn run, as a fraction of the
+        // column, against the print's own maximum. No font constant enters it.
+        val runFraction = if (measured.pageWidthPx > 0) {
+            measured.worstJoinEm * measured.fontSizePx / measured.pageWidthPx
+        } else {
+            0f
+        }
+        val ceiling = com.nuraldhikr.app.mushaf.LinePlanner.MAX_RUN_COLUMN_FRACTION
+        check(runFraction <= ceiling * 1.15f) {
+            "page 534: a run is drawn at ${runFraction} of the column, past the print's " +
+                "$ceiling"
         }
     }
 
@@ -489,25 +493,28 @@ class ScreenshotTest {
     // the allowance between and 534 has few, so the same count can look right on
     // one page and stretched on the other. Fifteen against eighteen, on both
     // pages, is what decides it.
+    // THE LADDER IS THREE COLUMN FRACTIONS, NOT THREE TATWEEL COUNTS. 0.109 is
+    // the print's own longest run on page 534; a fifth either side shows what
+    // the ceiling costs and what a future change would creep toward.
     @Test
-    fun mushafLadder534T4() = captureLadder(534, 4)
+    fun mushafLadder534F087() = captureLadder(534, 0.087f)
 
     @Test
-    fun mushafLadder534T5() = captureLadder(534, 5)
+    fun mushafLadder534F109() = captureLadder(534, 0.109f)
 
     @Test
-    fun mushafLadder534T6() = captureLadder(534, 6)
+    fun mushafLadder534F131() = captureLadder(534, 0.131f)
 
     @Test
-    fun mushafLadder451T4() = captureLadder(451, 4)
+    fun mushafLadder451F087() = captureLadder(451, 0.087f)
 
     @Test
-    fun mushafLadder451T5() = captureLadder(451, 5)
+    fun mushafLadder451F109() = captureLadder(451, 0.109f)
 
     @Test
-    fun mushafLadder451T6() = captureLadder(451, 6)
+    fun mushafLadder451F131() = captureLadder(451, 0.131f)
 
-    private fun captureLadder(page: Int, tatweels: Int) {
+    private fun captureLadder(page: Int, fraction: Float) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {
@@ -520,7 +527,7 @@ class ScreenshotTest {
                         pageNumber = page,
                         paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
                         onFitResult = { fit = it },
-                        joinCapTatweels = tatweels,
+                        runFraction = fraction,
                         // The page's face, named rather than defaulted: the first
                         // ladder ran in Amiri because this entry point still
                         // defaulted to it, so the ladder measured the wrong font.
@@ -530,14 +537,14 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        val m = fit ?: error("ladder $page at $tatweels never reported a fit")
+        val m = fit ?: error("ladder $page at $fraction never reported a fit")
         Log.i(
             TAG,
-            "ladder $page cap=${tatweels}t: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+            "ladder $page frac=$fraction: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
                 "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
                 "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
         )
-        save("mushaf-ladder-$page-t$tatweels.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        save("mushaf-ladder-$page-f$fraction.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test

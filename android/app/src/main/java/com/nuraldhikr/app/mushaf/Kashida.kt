@@ -168,6 +168,49 @@ object Kashida {
     }
 
     /**
+     * SHARE THE RESIDUAL ACROSS EVERY JOIN THE LINE OFFERS.
+     *
+     * This is the print's rule, measured on page 534: its longest run on a line
+     * ranges from 0.038 to 0.109 of the column, so the print sets the line first
+     * and then shares what is left over across whatever joins that line happens
+     * to have. Spreading a little everywhere gives short runs on an easy line and
+     * longer ones on a hard line, which is the range the print shows.
+     *
+     * The rule this replaces - put the stretch in as FEW joins as possible - was
+     * chosen on the evidence that spreading looked like a comb. The print is the
+     * comb; its teeth are short. Minimising joins instead spends the whole cap on
+     * every line it can, which gives a flat page at the ceiling rather than the
+     * print's range.
+     *
+     * [cap] is a ceiling a hard line may reach, not the amount each join takes.
+     */
+    fun stretchEven(words: List<String>, count: Int, cap: Int): List<String> {
+        if (count <= 0 || cap <= 0) return words
+        data class Join(val word: Int, val at: Int)
+        val joins = ArrayList<Join>()
+        for ((w, word) in words.withIndex()) {
+            for (at in points(word)) joins.add(Join(w, at))
+        }
+        if (joins.isEmpty()) return words
+        val total = count.coerceAtMost(joins.size * cap)
+        val perJoin = IntArray(joins.size) { total / joins.size + if (it < total % joins.size) 1 else 0 }
+        val out = ArrayList<String>(words.size)
+        for ((w, word) in words.withIndex()) {
+            val sb = StringBuilder()
+            for (i in word.indices) {
+                sb.append(word[i])
+                for ((index, join) in joins.withIndex()) {
+                    if (join.word == w && join.at == i + 1 && perJoin[index] > 0) {
+                        repeat(perJoin[index]) { sb.append(TATWEEL) }
+                    }
+                }
+            }
+            out.add(sb.toString())
+        }
+        return out
+    }
+
+    /**
      * Spread [count] tatweels across a line's words in proportion to the joins
      * each offers, never more than [cap] at any one join. The result may be short
      * of the request when the line has fewer joins than the stretch needs - the

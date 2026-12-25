@@ -82,6 +82,22 @@ object LinePlanner {
     // applied per line rather than per page.
     const val MAX_JOIN_TATWEELS = 18
 
+    /**
+     * THE CEILING, AS A FRACTION OF THE COLUMN, MEASURED ON THE PRINT.
+     *
+     * Longest unbroken ink run on page 534 of Ahmed's print, as a fraction of
+     * the text column: 0.109. The photo's column is 533px wide on all fourteen
+     * text lines - it does not drift with height, so the fraction is not
+     * distorted by perspective - and the print's own longest run ranges from
+     * 0.038 to 0.109 across the page, which is why the cap is a ceiling and the
+     * spread is even (see [Kashida.stretchEven]).
+     *
+     * Expressed this way the measurement chain is photo to column fraction to
+     * code, with no conversion through a font. A tatweel count is how a human
+     * reads it, not what it is stored as.
+     */
+    const val MAX_RUN_COLUMN_FRACTION = 0.109f
+
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
         var longest = 0
@@ -116,6 +132,9 @@ object LinePlanner {
         // measured in. A caller that passes an em value is converting on the
         // way in; this is the form the design is written in.
         capTatweels: Int? = null,
+        // The ceiling as a fraction of the column, which is how the print was
+        // measured. A caller that passes it is sweeping the ladder of stills.
+        runFraction: Float? = null,
     ): LinePlan {
         if (items.isEmpty()) return LinePlan(LineFit.SHORT_BY_PRINT, items, 0f)
         fun width(words: List<String>) = measurer.measure(
@@ -147,9 +166,12 @@ object LinePlanner {
         // the face is measured in.
         val maxPerJoin = (capTatweels
             ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
-            ?: MAX_JOIN_TATWEELS).coerceIn(1, Kashida.MAX_PER_POINT)
+            // The column fraction, converted at the size this line is drawn at:
+            // no font constant travels into it.
+            ?: (pageWidthPx * (runFraction ?: MAX_RUN_COLUMN_FRACTION) / tatweel).toInt()
+        ).coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
-        var stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
+        var stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
         var achieved = width(stretched)
         // FILL BY MEASUREMENT, NOT BY ARITHMETIC. deficit / tatweel assumes a
         // tatweel adds its standalone advance; inside a shaped line it adds less
@@ -165,7 +187,7 @@ object LinePlanner {
             val next = (wanted + needed).coerceAtMost(capacity)
             if (next == wanted) break
             wanted = next
-            stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
+            stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
             achieved = width(stretched)
             passes++
         }
@@ -178,7 +200,7 @@ object LinePlanner {
         // drawn over the edge is not.
         while (achieved > pageWidthPx && wanted > 1) {
             wanted--
-            stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
+            stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
             achieved = width(stretched)
         }
         if (achieved > pageWidthPx) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
