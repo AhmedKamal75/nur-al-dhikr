@@ -51,6 +51,12 @@ const GENERATORS = [
 const CHECKS = [
   ['node', ['--test', 'tests/contracts.test.js', 'tests/backlog-consistency.test.js']],
   ['node', ['scripts/data-manifest.mjs', '--check']],
+  // CHANGELOG.md is a release marker that no generator writes and that the two
+  // suites above do not read. On 5.17.342 the bump reported every marker moved,
+  // and the gate then failed on tests/error-screen-a11y-v130.test.js wanting a
+  // heading for the new version in this file. A release that needs a hand-written
+  // commit to go green keeps needing one, so the bumper asks the question itself.
+  ['node', ['scripts/changelog-marker.mjs']],
 ];
 
 const next = process.argv[2];
