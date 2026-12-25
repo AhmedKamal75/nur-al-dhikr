@@ -67,7 +67,7 @@ class MushafViewportTest {
         }
         rule.waitForIdle()
         val m = fit ?: error("no fit reported at ${widthDp}dp")
-        return viewportPx to m.pageWidthPx
+        return viewportPx to m.pageWidthPx.toFloat()
     }
 
     @Test
