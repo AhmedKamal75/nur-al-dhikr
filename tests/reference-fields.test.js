@@ -84,6 +84,18 @@ describe('a reference keeps its number in the number field', () => {
     assert.deepEqual(bad, [], `cards with a number in the collection field: ${bad.join(', ')}`);
   });
 
+  // The same fault one field over: a citation typed into the grading field is a
+  // number where nothing reads it, and it hides a second attestation from the
+  // reader and from any check. A grade is a word - Sahih, Hasan, Athar, Da'if -
+  // and anything after it belongs in the notes.
+  test('no card puts a citation in its grading field', () => {
+    const bad = cards
+      .filter((c) => /\d/.test(String((c.reference && c.reference.grading) || '')))
+      .map((c) => c.id)
+      .sort();
+    assert.deepEqual(bad, [], `cards with a number in the grading field: ${bad.join(', ')}`);
+  });
+
   test('the known set has not gone stale', () => {
     const withDigit = new Set(
       cards

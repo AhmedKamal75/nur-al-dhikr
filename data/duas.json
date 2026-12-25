@@ -3027,9 +3027,9 @@
             "chapter": "",
             "hadith": "3502",
             "narrator": "Ibn Umar",
-            "grading": "Sahih (al-Albani, Sahih at-Tirmidhi 3502)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih at-Tirmidhi 3502."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -3105,9 +3105,9 @@
             "chapter": "",
             "hadith": "1525",
             "narrator": "Asma' bint 'Umays",
-            "grading": "Sahih chain (al-Albani, Sahih Abi Dawud 1364)",
+            "grading": "Sahih chain",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih Abi Dawud 1364."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -5451,9 +5451,9 @@
             "chapter": "",
             "hadith": "846",
             "narrator": "Zayd ibn Khalid al-Juhani",
-            "grading": "Sahih (al-Bukhari; Muslim 71)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Bukhari; Muslim 71."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7544,7 +7544,7 @@
             "url": "",
             "notes": "A supplication before recitation carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7769,7 +7769,7 @@
             "url": "",
             "notes": "A greeting attributed to the practice of the Companions; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly practice from Sahabah."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7814,7 +7814,7 @@
             "url": "",
             "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -8129,7 +8129,7 @@
             "url": "",
             "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -8361,9 +8361,9 @@
             "chapter": "",
             "hadith": "—",
             "narrator": "Ibn Umar and Abu Hurayrah",
-            "grading": "Athar (practice of the Companions; the sunnah of loud takbir from Fajr of Arafah day is in al-Bukhari 969)",
+            "grading": "Athar",
             "url": "",
-            "notes": ""
+            "notes": "Also: practice of the Companions; the sunnah of loud takbir from Fajr of Arafah day is in al-Bukhari 969."
           },
           "grade": "Athar",
           "custom_grade": {
@@ -9988,7 +9988,7 @@
             "url": "",
             "notes": "Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10082,7 +10082,7 @@
             "url": "",
             "notes": "A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10225,7 +10225,7 @@
             "url": "",
             "notes": "Compiled from Sahih al-Bukhari 5748 and 5749; Sahih Muslim 2186, 2191 and 2192; and Zaad al-Ma'aad (Ibn al-Qayyim). The card compiles several narrations, so it makes no claim to be one of them."
           },
-          "grade": "",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10387,9 +10387,9 @@
             "chapter": "",
             "hadith": "1537",
             "narrator": "",
-            "grading": "Sahih (al-Albani, Sahih Abi Dawud 1537)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih Abi Dawud 1537."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -12920,9 +12920,9 @@
             "chapter": "",
             "hadith": "3502",
             "narrator": "Ibn Umar",
-            "grading": "Sahih (al-Albani, Sahih at-Tirmidhi 3502)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih at-Tirmidhi 3502."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -13339,9 +13339,9 @@
             "chapter": "",
             "hadith": "",
             "narrator": "Abdullah bin Buraidah, from his father",
-            "grading": "Sahih (al-Albani, Sahih Abi Dawud 1493)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih Abi Dawud 1493."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -13376,9 +13376,9 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Sahih (al-Albani, Sahih Abi Dawud 1481)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Albani, Sahih Abi Dawud 1481."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -13619,9 +13619,9 @@
             "chapter": "",
             "hadith": "2690",
             "narrator": "Anas ibn Malik",
-            "grading": "Sahih (al-Bukhari 6389, Muslim 2690)",
+            "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: al-Bukhari 6389, Muslim 2690."
           },
           "grade": "Quran",
           "custom_grade": {
