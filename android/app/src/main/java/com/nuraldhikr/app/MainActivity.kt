@@ -92,17 +92,27 @@ fun AppRoot(
                 onOpenOccasions = { showOccasions = true },
             )
         } else {
+            // THE SCREEN AND THE ALERTS READ THE SAME SETTINGS.
+            //
+            // They used to disagree by construction: the screen showed Alexandria
+            // from two constants while the alert layer armed nothing, because it
+            // reads PrayerSettings. A reader would see a timetable and get no
+            // notification and never learn why. Now the place comes from the
+            // settings; until the reader sets one, the screen shows the fallback
+            // city AND says that nothing is scheduled.
+            val place = remember { com.nuraldhikr.app.prayer.PrayerSettings.load(context) }
             HomeScreen(
-                latitude = SAVED_LATITUDE,
-                longitude = SAVED_LONGITUDE,
-                zone = ZoneId.systemDefault(),
-                locationLabel = stringResource(R.string.city_alexandria),
-                locationIsDevice = false,
+                latitude = place.latitude ?: SAVED_LATITUDE,
+                longitude = place.longitude ?: SAVED_LONGITUDE,
+                zone = place.zoneId,
+                locationLabel = place.placeName ?: stringResource(R.string.city_alexandria),
+                locationIsDevice = place.isSet,
+                alertsUnarmed = !place.isSet,
                 // The neutral convention until the reader chooses one: the
                 // country table with a source per row is being researched, and
                 // this app does not guess a country's practice. The screen shows
                 // the method and says it is unverified.
-                methodId = CountryMethods.suggestedMethodId(egypt) ?: "MWL",
+                methodId = if (place.isSet) place.methodId else (CountryMethods.suggestedMethodId(egypt) ?: "MWL"),
                 asr = PrayerEngine.AsrSchool.Standard,
                 onOpenReading = { showReading = true },
                 country = egypt,

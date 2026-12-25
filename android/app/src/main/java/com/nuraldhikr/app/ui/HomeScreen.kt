@@ -60,6 +60,8 @@ fun HomeScreen(
     zone: ZoneId,
     locationLabel: String,
     locationIsDevice: Boolean,
+    /** True while no place is set, so the reader learns why nothing will alert. */
+    alertsUnarmed: Boolean = false,
     methodId: String = "Egyptian",
     asr: PrayerEngine.AsrSchool = PrayerEngine.AsrSchool.Standard,
     onOpenReading: () -> Unit = {},
@@ -111,7 +113,15 @@ fun HomeScreen(
             color = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.testTag("location-label"),
         )
-        if (!locationIsDevice) {
+        if (alertsUnarmed) {
+            Text(
+                text = stringResource(R.string.home_alerts_unarmed),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.testTag("home-alerts-unarmed"),
+            )
+        }
+        if (!locationIsDevice && !alertsUnarmed) {
             Text(
                 text = stringResource(R.string.home_location_not_device),
                 style = MaterialTheme.typography.bodySmall,

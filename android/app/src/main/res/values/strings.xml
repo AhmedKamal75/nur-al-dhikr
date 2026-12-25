@@ -121,4 +121,6 @@
         <item>Jumada al-Ula</item><item>Jumada al-Akhirah</item><item>Rajab</item><item>Shaban</item>
         <item>Ramadan</item><item>Shawwal</item><item>Dhu al-Qadah</item><item>Dhu al-Hijjah</item>
     </string-array>
+
+    <string name="home_alerts_unarmed">هذه أوقات الإسكندرية الافتراضية: لم تُحدَّد مدينة بعد، ولا تنبيهات مجدولة. اضبط موقعك من الإعدادات.</string>
 </resources>
