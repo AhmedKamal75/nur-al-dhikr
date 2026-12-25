@@ -30,28 +30,26 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// The 142 cards that carried a number in the collection field have had it moved
-// into the hadith field. What remains is one class that a mechanical move cannot
-// resolve: a reference naming MORE THAN ONE source, where "Sahih al-Bukhari 5675;
-// Sahih Muslim 2191" is not one collection and one number but two of each, and
-// "Compiled from ..." is prose. Those need a decision - split the primary
-// citation into the fields and move the rest to the notes, or add a field that
-// holds several - and until it is made they are recorded here by id.
-const KNOWN = new Set([
-  'glm-jum-009',
-  'glm-ram-006',
-  'glm-ruqyah-comprehensive',
-  'glm-ruqyah-evil-eye-wudu',
-  'glm-ruqyah-great-lord',
-  'glm-ruqyah-hand-on-pain',
-  'glm-ruqyah-illness-tasbih',
-  'glm-ruqyah-lord-of-mankind',
-  'glm-ruqyah-muawwidhat-method',
-  'glm-ruqyah-perfect-words',
-  'glm-ruqyah-water',
-  'glm-topical-gr-001',
-  'glm-topical-me-002',
-]);
+// The 142 that carried a number in the collection field had it moved. The 13
+// that named more than one source are now split, and the rule is recorded here
+// so it is not re-litigated:
+//
+//   The first named source becomes the collection and the number, because a card
+//   cites one narration and the first named is the one it was written from.
+//   Every other source goes into the notes as a plain sentence, so the second
+//   attestation stays visible to the reader and the sweep still has exactly one
+//   citation to check. A card that says it was COMPILED from several places puts
+//   the whole line in the notes and leaves the reference collection-only: it is
+//   making the weaker claim and should say so rather than pretend to one
+//   narration.
+//
+// Not a field that holds several. A reference that holds several cannot be
+// swept, and a citation the sweep cannot check is the state this file exists to
+// get out of.
+//
+// THE SET IS EMPTY AND THE TEST IS ABSOLUTE. No collection field contains a
+// digit, with no exceptions and no ratchet.
+const KNOWN = new Set([]);
 
 describe('a reference keeps its number in the number field', () => {
   const doc = JSON.parse(readFileSync(new URL('../data/duas.json', import.meta.url), 'utf8'));

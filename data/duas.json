@@ -172,14 +172,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud; Jami' at-Tirmidhi 3391",
+            "collection": "Jami' at-Tirmidhi",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3391",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Wording per Abu Dawud and Hisn al-Muslim (evening ends with al-masir); Tirmidhi 3391 has al-nushur in the evening."
+            "notes": "Wording per Abu Dawud and Hisn al-Muslim (evening ends with al-masir); Tirmidhi 3391 has al-nushur in the evening. Also in Sunan Abi Dawud. The number given here belongs to at-Tirmidhi, which is why that is the primary."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6444,14 +6444,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 935, Quran 2:201",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "935",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Quran 2:201."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7310,14 +7310,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran 2:201, Sahih Muslim 2721",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "2:201",
             "narrator": "",
             "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2721."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -9787,14 +9787,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim 2191; Sunan Abi Dawud 3106",
+            "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "2191",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sunan Abi Dawud 3106."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9833,14 +9833,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 5675; Sahih Muslim 2191",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "5675",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2191."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9880,14 +9880,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 3191; Sahih Muslim 2709",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3191",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2709."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9928,14 +9928,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud 3858; Sahih (Albani)",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3858",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also graded Sahih by al-Albani."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10022,14 +10022,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 5748; Sahih Muslim 2192",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "5748",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2192."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10069,14 +10069,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Derived from Sahih al-Bukhari 5749, 5748; Sahih Muslim 2192",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10116,14 +10116,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud 3880; Sahih (Albani)",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3880",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also graded Sahih by al-Albani."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10211,14 +10211,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 5671; Sahih Muslim 2193",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "5671",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2193."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10306,14 +10306,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Compiled from Sahih al-Bukhari 5748, 5749; Sahih Muslim 2186, 2191, 2192; Zaad al-Ma'aad (Ibn al-Qayyim)",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Athar",
             "url": "",
-            "notes": ""
+            "notes": "Compiled from Sahih al-Bukhari 5748 and 5749; Sahih Muslim 2186, 2191 and 2192; and Zaad al-Ma'aad (Ibn al-Qayyim). The card compiles several narrations, so it makes no claim to be one of them."
           },
           "grade": "Athar",
           "custom_grade": {
@@ -13209,14 +13209,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran 1:2, Sahih Muslim 2735",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "",
+            "hadith": "1:2",
             "narrator": "",
             "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "Also: Sahih Muslim 2735."
           },
           "grade": "Quran",
           "custom_grade": {
