@@ -625,6 +625,12 @@ export const clickHandlers = {
   },
 
   'word-tap': async (ds, e, target) => {
+    // The same rule as mushaf-ayah-tap, and the reason both carry it: a word
+    // span sits INSIDE the ayah span, so a coordinate tap on the paper lands on
+    // the word and runs this handler, not the ayah's. Two handlers, one gesture
+    // - the shape that put a study sheet in a reader's hand when they reached
+    // for the bar that had just faded.
+    if (consumeChromeRevealTap()) return;
     // (v5.5.0) Bismillah taps (data-ayah="0") redirect onto the real
     // 1:1 grammar records — the four words are identical, so the popup
     // answers with genuine i'rab/sarf/root instead of an empty token
