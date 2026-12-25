@@ -1,25 +1,104 @@
 import { isBackdropDismissal } from './overlayPress.js';
 
+/**
+ * editorDiscardGuard.js — a modal that holds something the reader typed does not
+ * throw it away on a dismissal.
+ *
+ * (v5.17.337, C123) This guard used to install itself only on the three editor
+ * forms, and only when the form carried `data-editor-discard-guard`, which the
+ * builders wrote only for `scope === 'custom'`. So a reader editing a BUNDLED
+ * item - the content most readers touch - got a fully editable form with no
+ * guard at all: a backdrop click, the Cancel button or Escape threw the typing
+ * away silently, which is the exact defect 5.17.334 and 5.17.335 fixed on the
+ * custom path two days apart.
+ *
+ * The install condition is now the thing that actually matters: does this modal
+ * contain a text field? A scope flag is a list someone has to keep up to date,
+ * and the next editor form will not know about it. The opt-out is one
+ * enumerated list below, each entry a modal that was looked at, with the reason
+ * it closes silently.
+ *
+ * The other half is the programmatic door. `closeModal()` is called from a dozen
+ * handlers, and it used to empty the modal root without asking. It now asks
+ * when the guard is dirty, and a caller that must close regardless says so.
+ */
+
+/** Anything a reader can type into, except the controls that are not text. */
+const TEXT_FIELD_SELECTOR = [
+  'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])',
+  'input:not([type="button"]):not([type="submit"]):not([type="reset"])',
+  'textarea',
+  '[contenteditable=""]',
+  '[contenteditable="true"]',
+].join(', ');
+
+/**
+ * Modals that carry a text field and must still close silently.
+ *
+ * One entry per modal, named by the marker it renders, with the reason. A class
+ * of modal is not an entry: "single-line prompts" would have covered the rename
+ * dialog and the new-collection dialog, which are not the same thing. Anything
+ * added here has been opened and looked at.
+ */
+export const SILENT_CLOSE_MODALS = [
+  {
+    marker: 'form.prompt-dialog',
+    // The one-line prompt (buildTextPrompt): a name or a number in a single
+    // field, opened from a menu the reader is already inside, and dismissed
+    // with Cancel. Asking "discard changes?" for a half-typed name is friction
+    // on the app's most-cancelled dialog, and re-typing one short word is
+    // cheaper than the extra press every time.
+    reason: 'single-field prompt: one short value, cancelled more often than submitted',
+  },
+];
+
 /** Named, enabled values only. Reverting edits returns to the clean state. */
-export function editorFormSnapshot(form) {
-  return JSON.stringify([...new FormData(form).entries()]);
+export function editorFormSnapshot(unit) {
+  const data = new FormData(unit.tagName === 'FORM' ? unit : unit.querySelector('form') || unit);
+  return JSON.stringify([...data.entries()]);
 }
 
-/** Opt-in custom authoring only; programmatic save/replace keeps its lifecycle. */
+/** True when this modal must close without asking, by name rather than by class. */
+export function closesSilently(root) {
+  return SILENT_CLOSE_MODALS.some(({ marker }) => {
+    try {
+      return Boolean(root.querySelector(marker));
+    } catch {
+      return false;
+    }
+  });
+}
+
+/**
+ * The element the guard watches: the modal body, so a form-less panel with a
+ * text field is covered too. Returns null when there is nothing to type into.
+ */
+function guardUnit(root) {
+  const body = root.querySelector('.modal__body') || root;
+  if (!body.querySelector(TEXT_FIELD_SELECTOR)) return null;
+  return body;
+}
+
+/**
+ * @returns {{ dispose: () => void, isDirty: () => boolean, requestClose: () => void }}
+ */
 export function installEditorDiscardGuard(root, { close, text }) {
-  const form = root.querySelector('form[data-editor-discard-guard]');
-  if (!form) return () => {};
+  const unit = guardUnit(root);
+  if (!unit || closesSilently(root)) {
+    return { dispose: () => {}, isDirty: () => false, requestClose: () => close() };
+  }
+  const form = unit.querySelector('form') || unit;
   const initial = editorFormSnapshot(form);
-  const body = root.querySelector('.modal__body');
   const panel = root.querySelector('[data-modal-panel]');
   const closeButton = root.querySelector('.modal__close');
   const originalLabel = panel?.getAttribute('aria-labelledby');
   let prompt = null;
-  let focus = form.querySelector('input,textarea,select');
+  let committed = false;
+  let focus = unit.querySelector('input,textarea,select');
   let scroll = 0;
   let selection = null;
   function remember(e) {
-    if (form.contains(e.target) && e.target.matches('input,textarea,select')) focus = e.target;
+    if (unit.contains(e.target) && e.target.matches('input,textarea,select')) focus = e.target;
   }
   function keep() {
     if (!prompt) return;
@@ -37,11 +116,12 @@ export function installEditorDiscardGuard(root, { close, text }) {
         /* non-text input */
       }
     }
-    body.scrollTop = scroll;
+    body().scrollTop = scroll;
   }
+  const body = () => root.querySelector('.modal__body') || root;
   function ask() {
     if (prompt) return;
-    scroll = body.scrollTop;
+    scroll = body().scrollTop;
     selection =
       typeof focus?.selectionStart === 'number'
         ? [focus.selectionStart, focus.selectionEnd, focus.selectionDirection]
@@ -67,10 +147,15 @@ export function installEditorDiscardGuard(root, { close, text }) {
     prompt.append(message, buttons);
     form.hidden = true;
     if (closeButton) closeButton.hidden = true;
-    body.append(prompt);
+    body().append(prompt);
     panel?.setAttribute('aria-labelledby', message.id);
     keepButton.focus({ preventScroll: true });
-    body.scrollTop = 0;
+    body().scrollTop = 0;
+  }
+  /** Anything the reader typed that has not been committed. */
+  function isDirty() {
+    if (committed) return false;
+    return editorFormSnapshot(form) !== initial;
   }
   function click(e) {
     // Same rule as the app's click delegation, from one place: a backdrop click
@@ -85,25 +170,43 @@ export function installEditorDiscardGuard(root, { close, text }) {
       keep();
       return;
     }
-    if (editorFormSnapshot(form) === initial) return;
+    if (!isDirty()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     ask();
   }
   function key(e) {
     if (e.key !== 'Escape' || !root.classList.contains('is-open')) return;
-    if (!prompt && editorFormSnapshot(form) === initial) return;
+    if (!prompt && !isDirty()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (prompt) keep();
     else ask();
   }
+  // A submit is the reader asking to commit: from then on the guard is quiet,
+  // so the handler that closes the modal after a successful save is not asked
+  // "discard changes?" about the thing it just saved. A rejected submit leaves
+  // the modal open with the guard still quiet, which is the safe direction -
+  // the text is on screen, and the reader can dismiss it deliberately.
+  function submit() {
+    committed = true;
+  }
   root.addEventListener('focusin', remember);
   root.addEventListener('click', click, true);
+  root.addEventListener('submit', submit, true);
   document.addEventListener('keydown', key, true);
-  return () => {
-    root.removeEventListener('focusin', remember);
-    root.removeEventListener('click', click, true);
-    document.removeEventListener('keydown', key, true);
+  return {
+    dispose: () => {
+      root.removeEventListener('focusin', remember);
+      root.removeEventListener('click', click, true);
+      root.removeEventListener('submit', submit, true);
+      document.removeEventListener('keydown', key, true);
+    },
+    isDirty,
+    requestClose: () => {
+      if (prompt) return keep();
+      if (isDirty()) return ask();
+      close();
+    },
   };
 }
