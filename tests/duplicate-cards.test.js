@@ -141,7 +141,6 @@ const KNOWN = new Set([
   'glm-topical-pv-001|glm-yd-018',
   'glm-topical-pv-001|glm-yd-024',
   'glm-topical-st-003|glm-yd-006',
-  'glm-topical-wd-003|glm-yd-003',
   'glm-travel-farewell|glm-travel-traveler-left-behind',
   'glm-yd-004|glm-yd-010',
   'glm-yd-018|glm-yd-024',
@@ -201,9 +200,9 @@ describe('the library does not duplicate itself', () => {
   'glm-yd-018|glm-yd-024',
   ]);
 
-  const REMAINING_PAIRS = 55;
-  const REMAINING_GROUPS = 14;
-  const IDENTICAL_GROUPS = 2;
+  const REMAINING_PAIRS = 54;
+  const REMAINING_GROUPS = 13;
+  const IDENTICAL_GROUPS = 1;
 
   test('the remaining duplication is the number we say it is', () => {
     assert.equal(

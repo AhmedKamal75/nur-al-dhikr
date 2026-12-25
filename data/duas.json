@@ -13671,51 +13671,6 @@
           "related": [],
           "notes": "",
           "order": 2
-        },
-        {
-          "id": "glm-topical-wd-003",
-          "category_id": "dua-wudu",
-          "title": {
-            "en": "Dua for the Qiblah Direction",
-            "ar": "دعاء استقبال القبلة"
-          },
-          "arabic": "اَللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي بَصَرِي نُورًا وَفِي سَمْعِي نُورًا",
-          "transliteration": "Allahummaj'al fi qalbi nuran wa fi basari nuran wa fi sam'i nuran.",
-          "translation": {
-            "en": "O Allah, place light in my heart, light in my sight, and light in my hearing.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 6316",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Part of a longer dua of the Prophet. (Sahih al-Bukhari 6316). It asks for spiritual illumination that makes the prayer, the Quran, and all worship more meaningful and impactful.",
-            "ar": "جزء من دعاء أطول للنبي ﷺ. (البخاري 6316) يسأل نورا روحيا يجعل الصلاة والقرآن وكل عبادة أعمق أثرا."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "wudu",
-            "prayer",
-            "light",
-            "spirituality"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 3
         }
       ]
     },
