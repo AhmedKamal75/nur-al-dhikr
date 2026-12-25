@@ -72,12 +72,15 @@ fun AppRoot(
     var showReading by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var showAdhkar by remember { mutableStateOf(false) }
+    var showOccasions by remember { mutableStateOf(false) }
     CompositionLocalProvider(
         LocalLayoutDirection provides if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
         val context = androidx.compose.ui.platform.LocalContext.current
         val egypt = remember { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
-        if (showAdhkar) {
+        if (showOccasions) {
+            com.nuraldhikr.app.ui.OccasionsScreen(onBack = { showOccasions = false })
+        } else if (showAdhkar) {
             com.nuraldhikr.app.adhkar.AdhkarScreen(onBack = { showAdhkar = false })
         } else if (showReading) {
             ReadingScreen(onBack = { showReading = false })
@@ -86,6 +89,7 @@ fun AppRoot(
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
                 onBack = { showSettings = false },
+                onOpenOccasions = { showOccasions = true },
             )
         } else {
             HomeScreen(

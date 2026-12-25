@@ -97,4 +97,8 @@
     <string name="occasion_arafah_body">غدًا يوم عرفة. التاريخ تقديري بحسب الرؤية المحلية.</string>
     <string name="occasion_ashura_title">يوم عاشوراء</string>
     <string name="occasion_ashura_body">غدًا يوم عاشوراء. التاريخ تقديري بحسب الرؤية المحلية.</string>
+
+    <string name="occasions_title">المناسبات</string>
+    <string name="occasions_contested_note">التواريخ تقديرية، فقد يتقدم الشهر أو يتأخر يومًا بحسب الرؤية المحلية.</string>
+    <string name="occasion_contested_marker">تاريخ تقديري</string>
 </resources>

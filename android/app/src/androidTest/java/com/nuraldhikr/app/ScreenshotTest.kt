@@ -565,6 +565,37 @@ class ScreenshotTest {
         save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
+    /**
+     * THE OCCASIONS LIST, in both languages.
+     *
+     * The point of the still is the contested marker: a date that may move with the
+     * local sighting has to LOOK like one in the surface, not only in the data.
+     */
+    @Test
+    fun occasionsScreenArabic() = captureOccasions("ar")
+
+    @Test
+    fun occasionsScreenEnglish() = captureOccasions("en")
+
+    private fun captureOccasions(language: String) {
+        val (context, config) = localizedContext(language)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.ui.OccasionsScreen(
+                        today = java.time.LocalDate.of(2026, 2, 1),
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("occasions-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
     // 1.7em and a longest of 2.7em, so the planner spends toward the first and
     // may only reach the second on a line that cannot otherwise reach the edge.

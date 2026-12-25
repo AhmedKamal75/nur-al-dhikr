@@ -37,6 +37,7 @@ fun SettingsScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
     onBack: () -> Unit,
+    onOpenOccasions: (() -> Unit)? = null,
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     val context = LocalContext.current
@@ -101,6 +102,11 @@ fun SettingsScreen(
             }
         }
         PrayerAlertsSection(modifier = Modifier.testTag("prayer-alerts-section"))
+        if (onOpenOccasions != null) {
+            TextButton(onClick = onOpenOccasions, modifier = Modifier.testTag("open-occasions")) {
+                Text(stringResource(R.string.occasions_title))
+            }
+        }
         Text(
             text = stringResource(R.string.licences_title),
             style = MaterialTheme.typography.titleSmall,
