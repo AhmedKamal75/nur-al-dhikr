@@ -1055,13 +1055,17 @@ export const ar = {
   'prayer.methodRegion.UmmAlQura': 'السعودية',
   'prayer.methodRegion.Tehran': 'إيران',
   'prayer.methodRegion.MoonsightingCommittee': 'أمريكا الشمالية، وحيث تُستخدم الطريقة',
-  'prayer.methodNote.MWL': 'فجر 18° وعشاء 17° — الافتراضي العالمي.',
+  // The method notes use Arabic-Indic digits like every other Arabic screen
+  // (٠٥:٢٢, ٠٦:٢٢:٤٤, the ٥ ١٠ ١٥ chips); these four were the only Latin
+  // ones left, so this is one consistency edit rather than four fixes.
+  // U+066B is the Arabic decimal separator, not a full stop.
+  'prayer.methodNote.MWL': 'فجر ١٨° وعشاء ١٧° — الافتراضي العالمي.',
   'prayer.methodNote.ISNA': 'شفق الدرجة الخامسة عشرة، مضبوط لخطوط العرض العالية.',
-  'prayer.methodNote.Egyptian': 'فجر 19.5° — أبكر فجر بين الطرق القياسية.',
-  'prayer.methodNote.Karachi': 'زوج متماثل 18° مستخدم في جنوب آسيا.',
+  'prayer.methodNote.Egyptian': 'فجر ١٩٫٥° — أبكر فجر بين الطرق القياسية.',
+  'prayer.methodNote.Karachi': 'زوج متماثل ١٨° مستخدم في جنوب آسيا.',
   'prayer.methodNote.UmmAlQura':
     'العشاء بعد المغرب بالدقائق (٩٠، أو ١٢٠ في رمضان) لا بالدرجات. ومدة الـ١٢٠ دقيقة تتبع تقويم التطبيق الحسابي لا تقويم أم القرى المطبوع؛ وفي اليوم الذي يفترق فيه التقويمان قد تختلف العشاء بينهما بنحو ٣٠ دقيقة.',
-  'prayer.methodNote.Tehran': 'المغرب عند 4.5° تحت الأفق حسب العرف الإيراني.',
+  'prayer.methodNote.Tehran': 'المغرب عند ٤٫٥° تحت الأفق حسب العرف الإيراني.',
   'prayer.methodNote.MoonsightingCommittee':
     'الطريقة الكاملة لا تقريب لها: وقت ١٨° يُقارَن بقيمة تعتمد على خط العرض والفصل.',
   // v5.17.40 prayer-method provenance: label for the source body carried
