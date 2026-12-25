@@ -39,4 +39,6 @@
     <string name="mushaf_jump">Surah</string>
     <string name="mushaf_bookmark">Bookmark</string>
     <string name="mushaf_bookmarked">Bookmarked</string>
+    <string name="reading_web">Web</string>
+    <string name="reading_native">Mushaf</string>
 </resources>

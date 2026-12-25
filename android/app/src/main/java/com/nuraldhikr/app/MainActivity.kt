@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -15,7 +17,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -94,16 +98,60 @@ fun AppRoot(
 }
 
 /**
- * The reading surface as a screen: the WebView plus a way back. Nothing else -
- * the reading is the web app's own bundle, not a reimplementation.
+ * The reading surface: the native mushaf, and the web app behind a switch.
+ *
+ * THE SWITCH IS DELIBERATE AND THE DEFAULT IS THE WEB. The native page is a
+ * better page and a much smaller reader: it turns, remembers where you were,
+ * jumps to a surah and marks a page, and it does none of what a reader uses the
+ * web app for - tafsir, translations, word study, recitation. So the web stays
+ * the default until the native side covers what people actually use, and the
+ * switch lets it be opened and judged in the app rather than only in a still.
+ *
+ * When the native side covers enough, the default flips and the switch stays as
+ * the way back to the study tools.
  */
 @Composable
 private fun ReadingScreen(onBack: () -> Unit) {
+    // OFF IN RELEASE. The flag exists so this surface can be opened and judged,
+    // not so a reader stumbles into it. Turning it ON needs, on a real device:
+    // turning, last position, surah jump and page bookmarks green, and the panel
+    // handoff landing on the same page and verse. It comes OFF only when the
+    // native screen covers what a reader actually uses on this route - tafsir,
+    // translations, word study, recitation - and that list is the one in
+    // android/docs/MUSHAF-PLAN.md, not a list someone remembers later.
+    val flagAvailable = BuildConfig.DEBUG
+    var native by rememberSaveable { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxSize()) {
-        TextButton(onClick = onBack, modifier = Modifier.padding(8.dp)) {
-            Text(stringResource(R.string.back_home))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(onClick = onBack) {
+                Text(stringResource(R.string.back_home))
+            }
+            if (flagAvailable) TextButton(onClick = { native = false }) {
+                Text(
+                    text = stringResource(R.string.reading_web),
+                    color = if (!native) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                )
+            }
+            if (flagAvailable) TextButton(onClick = { native = true }) {
+                Text(
+                    text = stringResource(R.string.reading_native),
+                    color = if (native) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                )
+            }
         }
-        ReadingWebView(modifier = Modifier.fillMaxSize())
+        if (native) {
+            com.nuraldhikr.app.mushaf.MushafReaderScreen(
+                pageNumber = com.nuraldhikr.app.mushaf.MushafPosition(androidx.compose.ui.platform.LocalContext.current).lastPage(),
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            ReadingWebView(modifier = Modifier.fillMaxSize())
+        }
     }
 }
 

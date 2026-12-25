@@ -92,6 +92,33 @@ only choices are where that room goes and what fills it:
 - The chrome lives in that room rather than eating the page's height. Chrome
   should occupy space the page cannot use, not space it could.
 
+## THE READING ROUTE FLAG
+
+The reading route opens the web app. The native mushaf is reachable from it
+behind a switch that is **compiled out of release builds** (`BuildConfig.DEBUG`),
+so a reader cannot land in an unfinished surface.
+
+**Turning the flag on** needs, on a real device: page turning, last position,
+surah jump and page bookmarks green, and the panel handoff landing on the same
+page and verse so closing the panel returns to it.
+
+**The flag comes off** - it does not merely become a default - when the native
+screen covers what a reader actually uses on this route:
+
+- tafsir (16 editions, 8 bundled)
+- translations (5 editions)
+- word study (grammar, i'rab, roots, lexicon)
+- recitation audio (312 catalog voices)
+- search, bookmarks by ayah and word, the khatma plan
+
+Until then the panels are handed to the web view deliberately: a reader taps for
+tafsir and lands in tafsir on the same verse, in something they can close back to
+the page they were on. A navigation jump that loses the page is worse than not
+having the panel, because it teaches the reader that tapping is a risk.
+
+A flag with no removal condition is how a codebase ends up with two reading
+surfaces and nobody able to say which one is real.
+
 ## WHAT FIXED MODE ACTUALLY REPRODUCES
 
 Fixed mode reproduces **QUL's transcription of the 1405H Madinah print, not the
