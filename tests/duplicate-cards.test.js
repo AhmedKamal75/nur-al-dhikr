@@ -82,7 +82,8 @@ function loadCards() {
   const doc = JSON.parse(readFileSync(new URL('../data/duas.json', import.meta.url), 'utf8'));
   const cards = [];
   for (const category of doc.categories) {
-    for (const item of category.items || []) cards.push({ id: item.id, arabic: item.arabic || '' });
+    for (const item of category.items || [])
+      cards.push({ id: item.id, arabic: item.arabic || '', category: category.id });
   }
   return cards;
 }
@@ -160,6 +161,46 @@ describe('the library does not duplicate itself', () => {
   // pair between the two survivors was already in KNOWN. The count is asserted
   // separately so the remaining duplication is a number somebody has to change
   // on purpose rather than a colour.
+  // ACCEPTED: a duplicate only because a card cannot be in two categories.
+  // data/duas.json gives each card one category (schema.js rejects a repeated
+  // item id, and the category view renders the category's own items), so a
+  // supplication that belongs under eight topics exists eight times with eight
+  // ids. The eight cards of the verse at 2:201 sit in knowledge-rizq,
+  // friday-special, ramadan-special, hajj-umrah, death-afterlife, guidance,
+  // faith and decisions-istikharah. That is a limitation of the schema, not a
+  // defect in the content, and the test below refuses to accept a pair whose
+  // cards share a category, so this set cannot be used to hide a real duplicate.
+  const ACCEPTED_CROSS_TOPIC = new Set([
+  'dua-haj-004|dua-ist-002',
+  'dua-haj-004|glm-jum-009',
+  'dua-haj-004|glm-ram-006',
+  'dua-haj-004|glm-topical-gd-004',
+  'dua-haj-004|glm-topical-pv-001',
+  'dua-haj-004|glm-yd-018',
+  'dua-haj-004|glm-yd-024',
+  'dua-ist-002|glm-jum-009',
+  'dua-ist-002|glm-ram-006',
+  'dua-ist-002|glm-topical-gd-004',
+  'dua-ist-002|glm-topical-pv-001',
+  'dua-ist-002|glm-yd-018',
+  'dua-ist-002|glm-yd-024',
+  'glm-jum-009|glm-ram-006',
+  'glm-jum-009|glm-topical-gd-004',
+  'glm-jum-009|glm-topical-pv-001',
+  'glm-jum-009|glm-yd-018',
+  'glm-jum-009|glm-yd-024',
+  'glm-ram-006|glm-topical-gd-004',
+  'glm-ram-006|glm-topical-pv-001',
+  'glm-ram-006|glm-yd-018',
+  'glm-ram-006|glm-yd-024',
+  'glm-topical-gd-004|glm-topical-pv-001',
+  'glm-topical-gd-004|glm-yd-018',
+  'glm-topical-gd-004|glm-yd-024',
+  'glm-topical-pv-001|glm-yd-018',
+  'glm-topical-pv-001|glm-yd-024',
+  'glm-yd-018|glm-yd-024',
+  ]);
+
   const REMAINING_PAIRS = 55;
   const REMAINING_GROUPS = 14;
   const IDENTICAL_GROUPS = 2;
@@ -169,6 +210,25 @@ describe('the library does not duplicate itself', () => {
       pairs.size,
       REMAINING_PAIRS,
       `remaining duplicate pairs moved: ${pairs.size}. Update REMAINING_PAIRS and the release note together.`,
+    );
+  });
+
+  test('the accepted pairs are a subset of the recorded ones', () => {
+    const stray = [...ACCEPTED_CROSS_TOPIC].filter((p) => !pairs.has(p));
+    assert.deepEqual(stray, [], `accepted but not a duplicate any more: ${stray.join(', ')}`);
+    assert.equal(ACCEPTED_CROSS_TOPIC.size, 28, 'the cross-topic group is the verse at 2:201, eight cards');
+  });
+
+  test('every accepted pair really does span two categories', () => {
+    const catOf = new Map(loadCards().map((c) => [c.id, c.category]));
+    const sameCategory = [...ACCEPTED_CROSS_TOPIC].filter((pair) => {
+      const [a, b] = pair.split('|');
+      return catOf.get(a) === catOf.get(b);
+    });
+    assert.deepEqual(
+      sameCategory,
+      [],
+      `accepted as cross-topic but filed in one category: ${sameCategory.join(', ')}`,
     );
   });
 
