@@ -42,7 +42,7 @@ class MushafViewportTest {
     @get:Rule
     val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
-    private fun measure(widthDp: Int, heightDp: Int): Pair<Float, Float> {
+    private fun measure(widthDp: Int, heightDp: Int): Triple<Float, Float, FitResult> {
         var fit: FitResult? = null
         var viewportPx = 0f
         rule.setContent {
@@ -68,23 +68,26 @@ class MushafViewportTest {
         }
         rule.waitForIdle()
         val m = fit ?: error("no fit reported at ${widthDp}dp")
-        return viewportPx to m.pageWidthPx.toFloat()
+        return Triple(viewportPx, m.pageWidthPx.toFloat(), m)
     }
 
     @Test
     @Config(sdk = [34], qualifiers = "ar-rEG-w393dp-h852dp-xxhdpi")
-    fun `a phone keeps the page inside the screen`() = check(393, 852)
+    fun `a phone keeps the page inside the screen`() = check(393, 852, heightFits = true)
 
     @Test
     @Config(sdk = [34], qualifiers = "ar-rEG-w673dp-h841dp-xxhdpi")
-    fun `a foldable open keeps the page inside the screen`() = check(673, 841)
+    // The foldable open is the one size where the page is deliberately TALLER than the
+    // screen: 637dp of page width is 899dp of page height in an 841dp surface, so it
+    // scrolls. Recorded as an expectation rather than left to happen.
+    fun `a foldable open keeps the page inside the screen`() = check(673, 841, heightFits = false)
 
     @Test
     @Config(sdk = [34], qualifiers = "ar-rEG-w800dp-h1280dp-xxhdpi")
-    fun `a tablet keeps the page inside the screen`() = check(800, 1280)
+    fun `a tablet keeps the page inside the screen`() = check(800, 1280, heightFits = true)
 
-    private fun check(widthDp: Int, heightDp: Int) {
-        val (viewportPx, pagePx) = measure(widthDp, heightDp)
+    private fun check(widthDp: Int, heightDp: Int, heightFits: Boolean) {
+        val (viewportPx, pagePx, fit) = measure(widthDp, heightDp)
         val margin = with(rule.density) { 36.dp.toPx() }
         println(
             "viewport ${widthDp}dp = ${viewportPx.toInt()}px, page ${pagePx.toInt()}px, " +
@@ -110,6 +113,24 @@ class MushafViewportTest {
             "the page plus the ${margin.toInt()}px inset is not the screen width",
             viewportPx.toInt(),
             (pagePx + margin).toInt(),
+        )
+
+        // AND THE HEIGHT, which nothing here checked until the tablet emulator ran at
+        // 800x876dp and produced a page whose gold frame was below the fold: this test
+        // is named "keeps the page inside the screen" and only ever asserted the width.
+        // The page is sized from its width, so its height is a consequence, and at a
+        // window shorter than the page it scrolls - which is the design, recorded here
+        // per size rather than assumed.
+        println(
+            "page ${fit.pageHeightPx}px tall in a ${fit.boxHeightPx}px surface " +
+                "(scroll ${fit.scrollRangePx}px), height fits $heightFits",
+        )
+        assertTrue("the surface was never measured at ${widthDp}x${heightDp}dp", fit.boxHeightPx > 0)
+        assertEquals(
+            "at ${widthDp}x${heightDp}dp the page ${fit.pageHeightPx}px vs surface " +
+                "${fit.boxHeightPx}px: expected height fits = $heightFits",
+            heightFits,
+            fit.pageHeightPx <= fit.boxHeightPx,
         )
     }
 }

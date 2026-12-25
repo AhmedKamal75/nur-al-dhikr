@@ -18,10 +18,29 @@ adb shell wm dismiss-keyguard || true
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell settings put system screen_off_timeout 2147483647 || true
 
-# 1600x2560 at 320dpi is 800x1280dp, the width MushafViewportTest measures in the
-# JVM suite - the same number, on hardware, which is the point of this job.
-adb shell wm size 1600x2560 || true
-adb shell wm density 320 || true
+# 1200x1920 at 240dpi is 800x1280dp: the size MushafViewportTest measures in the JVM
+# suite, on hardware, which is the point of this job.
+#
+# It used to ask for 1600x2560 at 320dpi - also 800x1280dp - and the device answered
+# 1600x1920, so the job ran at 800x876dp for its whole life and nobody knew: every
+# still came out 1600x1752 and the page's frame was below the fold because a
+# print-proportioned page is 1078dp tall at 764dp wide. The numbers are read back and
+# the job fails if the device did not take them, because a size the script assumes and
+# a size the device has are two different numbers until something checks.
+adb shell wm size 1200x1920 || true
+adb shell wm density 240 || true
+got_size="$(adb shell wm size | tr -d '\r' | tr '\n' ' ')"
+got_density="$(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
+echo "wm size: $got_size"
+echo "wm density: $got_density"
+case "$got_size" in
+  *1200x1920*) : ;;
+  *) echo "::error::the device did not take 1200x1920 (800x1280dp): $got_size"; exit 1 ;;
+esac
+case "$got_density" in
+  *240*) : ;;
+  *) echo "::error::the device did not take density 240: $got_density"; exit 1 ;;
+esac
 
 rc=0
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
@@ -56,7 +75,11 @@ ls -la "$stills" || true
 # and the job failed for a still it was never going to produce.
 missing=""
 for name in mushaf-534-dark mushaf-grid-451 adhkar-screen settings-ar occasions-ar; do
-  if ! grep -qF "${name%-ar}" app/src/androidTest/java/com/nuraldhikr/app/ScreenshotTest.kt; then
+  # Strip the language suffix and any trailing number before grepping: the class builds
+  # some of these names by interpolation ("mushaf-grid-$page"), and a literal grep
+  # rejected a still the class does write.
+  stem="${name%-ar}"; stem="${stem%-en}"; stem="${stem%-[0-9]*}"
+  if ! grep -qF "$stem" app/src/androidTest/java/com/nuraldhikr/app/ScreenshotTest.kt; then
     echo "::error::the tablet list names $name, which ScreenshotTest does not write"
     exit 1
   fi
