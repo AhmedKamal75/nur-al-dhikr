@@ -214,7 +214,7 @@ describe('a surah number requires a Qur’anic source', () => {
           !hasExplicitQuranSource(item.reference?.collection) &&
           legacySurahNumberFor(item.reference || {}) !== null
       );
-  
+
       assert.equal(
         sourceBacked.length,
         257,
@@ -225,15 +225,19 @@ describe('a surah number requires a Qur’anic source', () => {
         LEGACY_FALSE_POSITIVES.length,
         'the legacy false-positive inventory changed'
       );
-  
+
       const lost = sourceBacked
         .filter(({ item }) => {
           const expectedName = surahNameAr(legacySurahNumberFor(item.reference || {}));
           return !expectedName || !referenceLineFor(item, 'ar').includes(expectedName);
         })
         .map(({ name, item }) => `${name}/${item.id}`);
-      assert.deepEqual(lost, [], `source-backed Qur’anic surahs lost: ${lost.join(', ')}`);
-  
+      assert.deepEqual(
+      lost,
+      [],
+      `source-backed Qur’anic surahs lost: ${lost.join(', ')}`
+    );
+
       const retained = unbacked
         .filter(({ item }) => {
           const oldGuess = legacySurahNumberFor(item.reference || {});
