@@ -4334,51 +4334,6 @@
           "order": 12
         },
         {
-          "id": "glm-topical-kn-006",
-          "category_id": "dua-knowledge",
-          "title": {
-            "en": "Dua Against Forgetting Knowledge",
-            "ar": "دعاء عدم النسيان"
-          },
-          "arabic": "اَللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي",
-          "transliteration": "Allahummanfa'ni bima allamtani wa allimni ma yanfa'uni.",
-          "translation": {
-            "en": "O Allah, benefit me with what You have taught me and teach me what will benefit me.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3597",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The first part preserves existing knowledge from being wasted, and the second part seeks new knowledge. (Sunan at-Tirmidhi 3597). The scholars say the most effective way to retain knowledge is to act upon it and teach it to others.",
-            "ar": "الشطر الأول حفظ للعلم الموجود من الضياع والثاني طلب للجديد. (الترمذي 3597) وقال العلماء: أنفع وسائل حفظ العلم العمل به وتعليمه."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "knowledge",
-            "forgetting",
-            "retention",
-            "beneficial"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 13
-        },
-        {
           "id": "glm-topical-wz-004",
           "category_id": "dua-wealth",
           "title": {
@@ -4421,7 +4376,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "glm-topical-wz-005",
@@ -4466,7 +4421,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "glm-topical-wz-006",
@@ -4511,7 +4466,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         },
         {
           "id": "glm-topical-st-003",
@@ -4556,7 +4511,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         },
         {
           "id": "dua-knw-021",
@@ -4601,7 +4556,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 17
         },
         {
           "id": "glm-yd-011",
@@ -4645,7 +4600,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 18
         },
         {
           "id": "glm-yd-026",
@@ -4689,7 +4644,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "drv-026",
@@ -4727,7 +4682,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "drv-027",
@@ -4765,7 +4720,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 21
         },
         {
           "id": "drv-028",
@@ -4803,7 +4758,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 22
         }
       ]
     },
@@ -7836,51 +7791,6 @@
           "order": 15
         },
         {
-          "id": "glm-ram-017",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Barakah in Ramadan",
-            "ar": "دعاء البركة في رمضان"
-          },
-          "arabic": "اَللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي بَصَرِي نُورًا وَفِي سَمْعِي نُورًا وَفِي عِظَامِي نُورًا",
-          "transliteration": "Allahumma-j'al fi qalbi nuran wa fi basari nuran wa fi sam'i nuran wa fi izami nuran",
-          "translation": {
-            "en": "O Allah, place light in my heart, light in my sight, light in my hearing, and light in my bones.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim 763",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Part of the longer dua for light (Sahih Muslim 763). Ramadan is described as the month of light (noor), so this dua aligns perfectly with its spirit. The Prophet sought light in every aspect of his being.",
-            "ar": "جزء من دعاء النور الطويل (مسلم 763)، ورمضان موصوف بشهر النور فهو على روحه تماما، وقد سأل النبي ﷺ النور في كل كيانه."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "light",
-            "spiritual",
-            "heart"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 16
-        },
-        {
           "id": "glm-ram-019",
           "category_id": "ramadan-duas",
           "title": {
@@ -7923,7 +7833,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         },
         {
           "id": "glm-ram-020",
@@ -7968,7 +7878,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 17
         },
         {
           "id": "glm-ram-021",
@@ -8013,7 +7923,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 18
         },
         {
           "id": "glm-ram-022",
@@ -8058,7 +7968,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "glm-ram-023",
@@ -8103,7 +8013,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "glm-ram-024",
@@ -8148,7 +8058,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 21
         },
         {
           "id": "glm-ram-025",
@@ -8193,7 +8103,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 22
         },
         {
           "id": "glm-ram-027",
@@ -8238,7 +8148,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 24
+          "order": 23
         },
         {
           "id": "glm-ram-028",
@@ -8283,7 +8193,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 25
+          "order": 24
         },
         {
           "id": "glm-ram-029",
@@ -8328,7 +8238,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 26
+          "order": 25
         },
         {
           "id": "glm-ram-030",
@@ -8373,7 +8283,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 27
+          "order": 26
         },
         {
           "id": "glm-ram-031",
@@ -8418,7 +8328,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 28
+          "order": 27
         }
       ]
     },
@@ -13058,11 +12968,11 @@
             "en": "Against Materialism",
             "ar": "ضد المادية"
           },
-          "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً",
-          "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan.",
+          "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.",
           "translation": {
-            "en": "Our Lord, give us good in this world and good in the Hereafter.",
-            "ar": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة"
+            "en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+            "ar": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار"
           },
           "reference": {
             "collection": "Surah al-Baqarah 2:201",
