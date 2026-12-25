@@ -38,7 +38,37 @@ class NarrowAdhkarScreenshotTest {
     @get:Rule
     val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
-    private val outDir: File by lazy { File("build/screenshots").apply { mkdirs() } }
+    private val TAG = "SCREENSHOT"
+
+    /** The same MediaStore path the other stills use, so the job can pull them all. */
+    private fun save(name: String, bitmap: Bitmap) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val resolver = context.contentResolver
+        val pending = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(
+                android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                "${android.os.Environment.DIRECTORY_PICTURES}/NurAlDhikr",
+            )
+            put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, pending)
+            ?: error("MediaStore refused an insert for $name")
+        resolver.openOutputStream(uri).use { out ->
+            checkNotNull(out) { "no output stream for $name" }
+            check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) { "PNG encode failed for $name" }
+        }
+        resolver.update(
+            uri,
+            android.content.ContentValues().apply { put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0) },
+            null,
+            null,
+        )
+        val bytes = resolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: 0L
+        android.util.Log.i(TAG, "still $name: $bytes bytes at $uri")
+        check(bytes > 1024) { "capture $name came out at $bytes bytes" }
+    }
 
     private fun localizedContext(language: String): Pair<Context, Configuration> {
         val base = InstrumentationRegistry.getInstrumentation().targetContext
@@ -61,12 +91,20 @@ class NarrowAdhkarScreenshotTest {
             }
         }
         rule.waitForIdle()
-        val width = rule.activity.resources.displayMetrics.widthPixels
-        println("narrow still $language: window ${width}px wide")
-        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
-        File(outDir, "adhkar-chips-360-$language.png").outputStream().use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        val metrics = rule.activity.resources.displayMetrics
+        val widthDp = metrics.widthPixels / metrics.density
+        println("narrow still $language: window ${metrics.widthPixels}px at ${metrics.density}x = ${widthDp}dp")
+
+        // THE STILL HAS TO BE THE THING IT CLAIMS. A narrow capture that came out the
+        // same size as the wide one is a capture that cannot show the fault it exists
+        // to show - the first attempt at this file was byte-identical to
+        // adhkar-screen.png. So the width is asserted, not printed and hoped for.
+        check(widthDp in 350f..370f) {
+            "this still claims 360dp and the window is ${widthDp}dp - the narrow pass did not take"
         }
+
+        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("adhkar-chips-360-$language.png", bitmap)
     }
 
     @Test

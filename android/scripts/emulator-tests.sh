@@ -71,6 +71,19 @@ ls -la "$stills" || true
 # is a number the harness can invalidate, and one already did - a run that
 # produced exactly the four stills it was built to produce was marked failed for
 # not producing seven.
+# THE NARROW STILLS MUST NOT BE THE WIDE ONE UNDER ANOTHER NAME. A capture that
+# claims a different width and comes back byte-identical is a check that cannot
+# fail, and one already did. Compared here because the wide still is written by a
+# different test run and this is where both exist.
+if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-screen.png"; then
+  echo "::error::adhkar-chips-360-ar.png is byte-identical to adhkar-screen.png - the narrow pass did not take"
+  exit 1
+fi
+if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-chips-360-en.png"; then
+  echo "::error::the Arabic and English narrow stills are identical"
+  exit 1
+fi
+
 for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en; do
   if [ ! -s "$stills/$name.png" ]; then
     echo "::error::$name.png did not reach the runner"
