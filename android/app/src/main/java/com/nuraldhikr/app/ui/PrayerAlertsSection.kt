@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
@@ -203,12 +204,16 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             text = stringResource(R.string.alerts_method_title),
             style = MaterialTheme.typography.labelLarge,
         )
-        ScrollEdgeFadeRow(
-            modifier = Modifier.testTag("alerts-method-row"),
-            // Method names are long - "Islamic Society of North America" is wider than
-            // a phone - so the fade reaches 48dp in and the cut chip's words are gone
-            // rather than half-legible at the edge.
-            fadeWidth = 48.dp,
+        // A CLEAN EDGE, NOT A FADE. With short labels a chip that runs past the edge is
+        // cut at the screen's own boundary, which every scrollable row in the world does
+        // and every reader reads as "there is more". A faded chip is neither a clean cut
+        // nor a hidden one: it looks like something went wrong in the drawing.
+        Row(
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 0.dp)
+                .testTag("alerts-method-row"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             PrayerEngine.methods.take(6).forEach { method ->
                 FilterChip(
@@ -249,7 +254,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                     label = {
                         Text(
                             if (minutes == 0) stringResource(R.string.alerts_before_none)
-                            else com.nuraldhikr.app.mushaf.toArabicDigits(minutes),
+                            else digits(minutes, isArabic),
                         )
                     },
                     modifier = Modifier.testTag("alerts-before-$minutes"),
@@ -302,6 +307,21 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
  */
 @Composable
 private fun methodLabel(method: PrayerEngine.Method, isArabic: Boolean): String {
+    // SHORT NAMES IN THE CHIPS, in both languages. The library's display names are
+    // organisation names - "Islamic Society of North America" - and no chip row holds
+    // one at phone width. The full name is on the home screen's method line, where a
+    // reader who wants it can find it.
+    val short = when (method.id) {
+        "MWL" -> R.string.method_short_MWL
+        "ISNA" -> R.string.method_short_ISNA
+        "Egyptian" -> R.string.method_short_Egyptian
+        "Karachi" -> R.string.method_short_Karachi
+        "UmmAlQura" -> R.string.method_short_UmmAlQura
+        "Tehran" -> R.string.method_short_Tehran
+        "MoonsightingCommittee" -> R.string.method_short_MoonsightingCommittee
+        else -> null
+    }
+    short?.let { return stringResource(it) }
     if (!isArabic) return method.displayName
     val resource = when (method.id) {
         "MWL" -> R.string.method_region_MWL
@@ -314,3 +334,12 @@ private fun methodLabel(method: PrayerEngine.Method, isArabic: Boolean): String 
     }
     return resource?.let { stringResource(it) } ?: method.displayName
 }
+
+/**
+ * Digits follow the language. The English build said ٥ ١٠ ١٥ beside the English word
+ * "None", because the chip formatted its number with the mushaf's Arabic-Indic helper -
+ * right for a mushaf page, wrong for a settings chip, which is UI copy and belongs to
+ * the reader's language.
+ */
+private fun digits(minutes: Int, isArabic: Boolean): String =
+    if (isArabic) com.nuraldhikr.app.mushaf.toArabicDigits(minutes) else minutes.toString()

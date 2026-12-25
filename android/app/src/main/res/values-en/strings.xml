@@ -94,4 +94,12 @@
     <string name="occasion_arafah_body">Tomorrow is the day of Arafah. The date is an estimate according to the local sighting.</string>
     <string name="occasion_ashura_title">The day of Ashura</string>
     <string name="occasion_ashura_body">Tomorrow is the day of Ashura. The date is an estimate according to the local sighting.</string>
+    <!-- Short chip labels; the full organisation name stays on the home screen. -->
+    <string name="method_short_MWL">MWL</string>
+    <string name="method_short_ISNA">ISNA</string>
+    <string name="method_short_Karachi">Karachi</string>
+    <string name="method_short_Tehran">Tehran</string>
+    <string name="method_short_UmmAlQura">Umm al-Qura</string>
+    <string name="method_short_MoonsightingCommittee">Moonsighting</string>
+    <string name="method_short_Egyptian">Egyptian</string>
 </resources>

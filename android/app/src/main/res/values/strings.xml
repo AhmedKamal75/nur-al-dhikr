@@ -127,4 +127,15 @@
 
     <string name="alerts_before_title">تذكير قبل الوقت</string>
     <string name="alerts_before_none">بدون</string>
+    <!-- The chips carry a short name; the full name is on the home screen's method
+         line. "Islamic Society of North America" is an organisation name, not a chip
+         label: no chip row holds it at phone width, and a chip cut mid-word reads as a
+         rendering fault rather than as a row that continues. -->
+    <string name="method_short_MWL">العالمي</string>
+    <string name="method_short_ISNA">أمريكا الشمالية</string>
+    <string name="method_short_Karachi">كراتشي</string>
+    <string name="method_short_Tehran">طهران</string>
+    <string name="method_short_UmmAlQura">أم القرى</string>
+    <string name="method_short_MoonsightingCommittee">الرؤية</string>
+    <string name="method_short_Egyptian">مصر</string>
 </resources>
