@@ -69,8 +69,11 @@ fun MushafReaderScreen(
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
     Column(modifier = modifier.fillMaxWidth()) {
+        // Two rows, because six controls in one does not fit a phone: the first
+        // build put the size buttons last and the plus went off the edge, which
+        // is the same as not having it.
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -93,6 +96,12 @@ fun MushafReaderScreen(
             TextButton(onClick = { jumpOpen = true }) {
                 Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
             }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             // Turning: in an Arabic mushaf the next page is the one to the left,
             // which is what the reader expects and what the web app does.
             TextButton(onClick = {
@@ -113,6 +122,7 @@ fun MushafReaderScreen(
                     notice = null
                 }
             }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
+            Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
             TextButton(onClick = {
                 if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
             }) { Text("−", fontSize = 18.sp, color = ink) }
