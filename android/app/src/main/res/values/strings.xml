@@ -26,4 +26,12 @@
     <string name="licences_title">التراخيص</string>
     <string name="licences_fonts">خطوط التطبيق — نصوص التراخيص</string>
     <string name="licences_close">إغلاق</string>
+    <string name="mushaf_title">المصحف</string>
+    <string name="mushaf_mode_fixed">ثابت</string>
+    <string name="mushaf_mode_flow">مرن</string>
+    <string name="mushaf_size_smaller">أصغر</string>
+    <string name="mushaf_size_larger">أكبر</string>
+    <string name="mushaf_stop_at_max">لا يزيد حجم الحرف أكثر من هذا. الوضع المرن يترك بعض الأسطر أقصر بدل مدّها.</string>
+    <string name="mushaf_stop_at_min">لا يصغر حجم الحرف أكثر من هذا. الوضع الثابت يمدّ الأسطر حتى تبلغ الطرفين.</string>
+    <string name="mushaf_page">صفحة %1$d</string>
 </resources>

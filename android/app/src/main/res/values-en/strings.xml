@@ -24,4 +24,12 @@
     <string name="licences_title">Licences</string>
     <string name="licences_fonts">Fonts in this app — licence texts</string>
     <string name="licences_close">Close</string>
+    <string name="mushaf_title">Mushaf</string>
+    <string name="mushaf_mode_fixed">Fixed</string>
+    <string name="mushaf_mode_flow">Flow</string>
+    <string name="mushaf_size_smaller">Smaller</string>
+    <string name="mushaf_size_larger">Larger</string>
+    <string name="mushaf_stop_at_max">The type does not go larger than this. Flow mode leaves some lines short instead of stretching them.</string>
+    <string name="mushaf_stop_at_min">The type does not go smaller than this. Fixed mode stretches lines to both edges.</string>
+    <string name="mushaf_page">Page %1$d</string>
 </resources>

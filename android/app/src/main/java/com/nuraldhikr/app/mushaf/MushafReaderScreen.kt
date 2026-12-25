@@ -1,0 +1,123 @@
+package com.nuraldhikr.app.mushaf
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nuraldhikr.app.R
+
+/**
+ * The two ways a mushaf line can end, which is the only difference between them.
+ *
+ * FIXED fills every line the stretch rules allow and lets a line that cannot
+ * reach the edge stay short. FLOW never stretches at all. They are a number
+ * apart, not a mechanism apart, and the reader turns type size rather than
+ * stretch: as the size goes up, lines fill with less stretch and fewer end
+ * short; as it goes down, more end short.
+ */
+enum class MushafMode { FIXED, FLOW }
+
+/**
+ * The reader's mushaf: the page, and a bar with the mode and the size.
+ *
+ * The stretch budget is a constant the reader never sees - it is a measurement
+ * of the print, not a preference. What the reader can change is the type, and
+ * the boundary clamps and says which way out of it exists rather than switching
+ * anything on its own.
+ */
+@Composable
+fun MushafReaderScreen(
+    pageNumber: Int,
+    modifier: Modifier = Modifier,
+    ink: Color = Color(0xFF1F1B16),
+) {
+    var mode by remember { mutableStateOf(MushafMode.FIXED) }
+    var scale by remember { mutableStateOf(1f) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    val atMax = stringResource(R.string.mushaf_stop_at_max)
+    val atMin = stringResource(R.string.mushaf_stop_at_min)
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.mushaf_page, pageNumber),
+                fontSize = 12.sp,
+                color = ink.copy(alpha = 0.7f),
+                modifier = Modifier.weight(1f),
+            )
+            ModeChip(
+                label = stringResource(R.string.mushaf_mode_fixed),
+                selected = mode == MushafMode.FIXED,
+                ink = ink,
+            ) { mode = MushafMode.FIXED; notice = null }
+            ModeChip(
+                label = stringResource(R.string.mushaf_mode_flow),
+                selected = mode == MushafMode.FLOW,
+                ink = ink,
+            ) { mode = MushafMode.FLOW; notice = null }
+            TextButton(onClick = {
+                if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
+            }) { Text("−", fontSize = 18.sp, color = ink) }
+            TextButton(onClick = {
+                if (scale >= MAX_SCALE) notice = atMax else { scale += STEP; notice = null }
+            }) { Text("+", fontSize = 18.sp, color = ink) }
+        }
+        notice?.let {
+            Text(
+                text = it,
+                fontSize = 11.sp,
+                color = ink.copy(alpha = 0.75f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+            )
+        }
+        MushafGridPage(
+            pageNumber = pageNumber,
+            modifier = Modifier.weight(1f),
+            readerFontScale = scale,
+            // Flow mode is fixed mode with no stretch at all: the same page, the
+            // same type, the same line breaks, and the ceiling at zero.
+            joinCapTatweels = if (mode == MushafMode.FLOW) 0 else null,
+        )
+    }
+}
+
+private const val MIN_SCALE = 0.85f
+private const val MAX_SCALE = 1.25f
+private const val STEP = 0.05f
+
+@Composable
+private fun ModeChip(label: String, selected: Boolean, ink: Color, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.background(
+            color = if (selected) ink.copy(alpha = 0.12f) else Color.Transparent,
+            shape = RoundedCornerShape(14.dp),
+        ),
+    ) {
+        Text(label, fontSize = 12.sp, color = if (selected) ink else ink.copy(alpha = 0.6f))
+    }
+}

@@ -213,6 +213,10 @@ object LinePlanner {
         // reach the edge at the target may go up to the CEILING, and a line that
         // cannot reach it there either goes short - which is the print's own
         // behaviour on a line with few joins.
+        // A cap of zero is FLOW MODE: no stretch at all. It is not a small
+        // budget, it is the absence of one, so it returns before any tatweel is
+        // considered rather than being coerced up to a single one.
+        if (capTatweels != null && capTatweels <= 0) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
         val override = capTatweels
             ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
             ?: runFraction?.let { (pageWidthPx * it / tatweel).toInt() }
