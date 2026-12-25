@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,7 +53,7 @@ enum class MushafMode { FIXED, FLOW }
 fun MushafReaderScreen(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    ink: Color = Color(0xFF1F1B16),
+    ink: Color = MaterialTheme.colorScheme.onBackground,
 ) {
     val context = LocalContext.current
     val position = remember { MushafPosition(context) }

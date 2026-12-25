@@ -90,7 +90,7 @@ class NoScriptureLiteralsTest {
     fun `no Arabic literal anywhere in the source matches a verse`() {
         assertTrue("the corpus is missing: $assets", assets.isDirectory)
         val verses = mutableListOf<String>()
-        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" && f.name != "surah-pages.json" }?.forEach { file ->
+        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" }?.forEach { file ->
             val root = JSONObject(file.readText())
             val chapters = root.getJSONArray("chapters")
             for (c in 0 until chapters.length()) {
@@ -122,7 +122,7 @@ class NoScriptureLiteralsTest {
     fun `no UI string carries a verse of the corpus`() {
         assertTrue("strings.xml is missing: $strings", strings.isFile)
         val verses = mutableListOf<String>()
-        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" && f.name != "surah-pages.json" }?.forEach { file ->
+        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" }?.forEach { file ->
             val root = JSONObject(file.readText())
             val chapters = root.getJSONArray("chapters")
             for (c in 0 until chapters.length()) {

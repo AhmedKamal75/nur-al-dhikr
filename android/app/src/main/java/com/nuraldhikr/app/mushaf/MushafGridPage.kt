@@ -261,35 +261,47 @@ fun MushafGridPage(
     // every stretch measurement came back looking like a stretch problem.
     var derived = (pageWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
         ?: (lineHeight / LINE_HEIGHT_PER_EM)) * readerFontScale
-    if (box.width > 0 && autoFit) {
-        // Two corrections, not one: the first lands within a pixel or two and
-        // the second closes it. One step left page 534 thirteen pixels over,
-        // which is a word touching the page's edge - the kind of miss a single
-        // proportional correction leaves behind.
-        repeat(2) {
-            val natural = widestLineWidth(grid, page, measurer, typeface, derived)
-            if (natural > pageWidth && natural > 0f) derived *= pageWidth / natural
-        }
-    }
-    // The size the page is DRAWN at is the size the overflow must be measured
-    // at. The correction above works in px; the style needs sp, and the round
-    // trip can come back a pixel or two larger. With a face this wide that
-    // residual was 3px of line over the column on page 451, which is a line
-    // touching the page's edge. So the measurement is taken at the size that is
-    // actually drawn, and shrunk until the widest line is inside the column.
     if (typeColumnRatio != null && pageWidth > 0f) {
         derived = pageWidth * typeColumnRatio
     }
+    // THE FIT DOES NOT SHRINK THE TYPE ANY MORE, AND THAT IS THE POINT.
+    //
+    // There were two downward corrections here: one shrinking by
+    // pageWidth / widestLine, another shrinking until the widest line was inside
+    // the column. Together they pulled the print's proportion back down to the
+    // size at which the widest line exactly fills the column - which is the size
+    // that made every line heavy - and because a one-way correction cannot
+    // recover a two-way error, a page set too small stayed too small. It hid a
+    // wrong type size for a day and every stretch measurement inherited it.
+    //
+    // The type is the print's proportion. If a page's widest line does not fit
+    // at that proportion, that is a fault to report and name, not a size to
+    // shrink to silently. Both widths are measured and reported so the answer is
+    // a number rather than a guess.
     var fontSizeSp = (derived / density.density).sp
-    var widest = if (box.width > 0) widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp) else 0f
-    if (box.width > 0 && autoFit) {
-        repeat(3) {
-            if (widest > pageWidth && widest > 0f) {
-                fontSizeSp = (fontSizeSp.value * (pageWidth / widest)).sp
-                widest = widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp)
-            }
-        }
+    val widestAtPrintPx = if (box.width > 0) {
+        widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp)
+    } else {
+        0f
     }
+    val widestAtFitPx = if (box.width > 0) {
+        val fitted = (lineHeight / LINE_HEIGHT_PER_EM) * readerFontScale
+        widestLineWidthSp(
+            grid, page, measurer, typeface,
+            (fitted / density.density).sp,
+        )
+    } else {
+        0f
+    }
+    if (box.width > 0) {
+        android.util.Log.i(
+            "MushafFit",
+            "page $page: widest at the print's proportion ${widestAtPrintPx.toInt()}px, " +
+                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${pageWidth.toInt()}px " +
+                if (widestAtPrintPx > pageWidth) "OVERFLOWS" else "fits",
+        )
+    }
+    val widest = widestAtPrintPx
     val fontSize = with(density) { fontSizeSp.toPx() }
     val overflow = (widest - pageWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
