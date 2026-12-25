@@ -478,3 +478,39 @@ out. That distinction is worth keeping in front of anyone who reads a still at
 a size where a word cannot be made out.
 
 <!-- ci retrigger after dependency resolution failure -->
+
+## THE BUILD'S DEPENDENCY SET IS NOT RELIABLY REACHABLE
+
+Recorded on 2026-12-25, because it blocks anyone building this on a new machine
+and it should not be discovered on the day someone tries.
+
+Clean builds of `android/` failed on **dependency resolution**, before compiling
+anything, in three separate runs:
+
+| run | head | what failed |
+| --- | --- | --- |
+| 51783201064 | 9474a0f | `org.jetbrains.kotlin:kotlin-reflect:1.9.22` (configuring the project) |
+| 51792152693 | 0eb6dd9 | `kotlin-reflect:1.9.22` and `org.jetbrains:annotations:13.0` (emulator job), plus a Robolectric `android-all` fetch (build job) |
+| 51783091443 | d409155 | `kotlin-reflect:1.9.22` in the Build job while the Emulator job, with a warm Gradle cache, succeeded |
+
+The same coordinates returned 200 from Maven Central minutes after the failures,
+and a clean build at 504a5fb resolved them. So this is not a withdrawn version -
+it is the reachability of the repository from the runner: different artifacts, at
+different points, minutes apart.
+
+What that means:
+
+- **A warm Gradle cache hides it.** The emulator job succeeding while the clean
+  build failed is the proof; a new machine, or a runner with no cache, meets the
+  failure with no explanation.
+- **Do not fix it with a cache-restore step.** That hides the same fault the warm
+  cache was hiding.
+- **Do not pin one artifact.** Three different ones failed; a pin would fix the
+  first and leave the rest.
+- The next step, if a third distinct artifact fails, is a CI infrastructure
+  question - whether the runner's egress to Maven Central is proxied,
+  rate-limited, or retried at all - not a dependency question.
+
+A clean-room build with the cache removed, once the app is nearer shipping, is
+what proves the whole dependency set rather than the one artifact that happened to
+fail first.
