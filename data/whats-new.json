@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.340",
+      "title": "The quiz count sits on one line and the background reaches the edge",
+      "titleAr": "عدّاد الاختبار في سطر واحد، والخلفية تبلغ حافة الشاشة",
+      "date": "2026-12-25",
+      "en": "The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did.",
+      "ar": "كان عدّاد الإجابات الصحيحة في الاختبار ينكسر إلى سطرين فتقع أيقونته فوق الرقم، وصار في سطر واحد. وكانت الخلفية تتوقف قبل حافة الشاشة على الشاشات العريضة فتترك شريطًا فارغًا في الجانب، وصارت تبلغ الحافة، ولم تتغيّر الشاشة الضيقة."
+    },
+    {
       "version": "5.17.339",
       "title": "314 cards, and the du'as that quote a verse now match the mushaf",
       "titleAr": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "A verse you bookmarked comes back into view when the page changes. The reveal that keeps a deep-linked verse on screen proved it had failed by reading the page's position twice, 200ms apart, and finding it identical. …",
       "ar": "تعود الآية المعلَّمة إلى الشاشة حين تتغيّر الصفحة."
-    },
-    {
-      "version": "5.17.335",
-      "title": "A mis-aimed tap keeps what you typed",
-      "titleAr": "نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته",
-      "date": "2026-12-24",
-      "en": "A tap that lands just outside a sheet no longer throws away what you typed. It stays open now, on the item, category and library editors. …",
-      "ar": "كانت النقرة التي تبدأ في حقل وتنتهي قليلًا خارج اللوحة قد تُغلقها فيضيع ما كتبته، في محرّري العنصر والتصنيف والمكتبة. وصارت اللوحة تبقى مفتوحة. وفي المقابل، كان إيماء يلغيه المتصفح قد يترك لوحة لا تُغلق؛ وصارت تُغلق."
     }
   ]
 }

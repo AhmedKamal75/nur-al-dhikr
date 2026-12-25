@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.340 - The quiz count sits on one line and the background reaches the edge
+
+Date: 2026-12-25
+
+- The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did.
+
+Arabic title: عدّاد الاختبار في سطر واحد، والخلفية تبلغ حافة الشاشة
+
+Arabic: كان عدّاد الإجابات الصحيحة في الاختبار ينكسر إلى سطرين فتقع أيقونته فوق الرقم، وصار في سطر واحد. وكانت الخلفية تتوقف قبل حافة الشاشة على الشاشات العريضة فتترك شريطًا فارغًا في الجانب، وصارت تبلغ الحافة، ولم تتغيّر الشاشة الضيقة.
+
 ## v5.17.339 - 314 cards, and the du'as that quote a verse now match the mushaf
 
 Date: 2026-12-25

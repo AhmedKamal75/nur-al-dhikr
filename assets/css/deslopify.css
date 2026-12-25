@@ -3806,7 +3806,12 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 /* Ambient mode is a sanctuary, not a dashboard. Remove generic view chrome
    wherever the feature itself provides the focus. */
 .view--ambient {
-  max-width: 1120px;
+  /* (v5.17.340) The layer fills the shell. At 1120 it stopped short of a
+     1440 #main and left a 320px dead band down the right edge, because
+     body.is-ambient hides the chrome and the shell is full width while the
+     layer was not. 100% keeps a ceiling (deslopify caps #main at 1480) and
+     changes nothing below 1120, so the phone case is untouched. */
+  max-width: 100%;
 }
 .view--ambient .ambient__transport {
   box-shadow: none;

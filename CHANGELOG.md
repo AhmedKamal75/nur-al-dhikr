@@ -1,3 +1,7 @@
+# v5.17.340 - The quiz count sits on one line and the background reaches the edge
+
+- The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did. Measured before and after at 1440x900 and 393x852: the badge was 14x33 (the icon above its digit, in a header with 832px of room) and is 25x19; the ambient layer was 1120 wide inside a 1440 `#main` and now fills it, with the phone case unchanged. The cause of the badge was `img, svg { display: block }` in base.css, and the cause of the band was `.view--ambient { max-width: 1120px }` in deslopify.css, not the margin reset the first reading blamed. `scripts/stills-capture.mjs` lands with them: the harness that found both, serving the tree with service workers blocked across four viewports in both languages and both themes.
+
 # v5.17.339 - 314 cards, and the du'as that quote a verse now match the mushaf
 
 - The du'a library is deduplicated and repaired. 460 cards became 314: the Man Yaduni chapter set is gone (its six provable cards re-derived as drv-* ids), 13 duplicate groups merged, and every retired id is named in `js/core/retiredIds.js` so a favourite pointing at one disappears instead of dangling. A duplicate gate records the 54 pairs that remain, with a header that says green is not a cleanliness proof.

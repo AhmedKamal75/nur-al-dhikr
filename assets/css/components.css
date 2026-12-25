@@ -1572,6 +1572,17 @@ span.offline-row__status.missing-data {
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
+/* (v5.17.340) A meta line that carries an icon is one line. base.css sets
+   `img, svg { display: block }`, which turned the quiz badge into an icon on
+   one line and its count on the next — measured 14x33 at both 1440x900 and
+   393x852, in a header with 832px of room, so it was never a shortage of
+   width. The badge is inline-flex so the glyph and the number share a
+   baseline at every viewport. */
+.view__meta--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
 /* (v5.2.25) fully-done-today lists read as achieved. */
 .view__meta--done {
   color: var(--color-success-text);
