@@ -41,6 +41,24 @@ class KashidaTest {
         assertEquals("واو", Kashida.stretch("واو", 5))
     }
 
+    /**
+     * Kashida is a rendering decision, never a change to the text. Every stretch
+     * this code produces must be the original words with U+0640 INSERTED - not a
+     * substituted letter, not a reordered pair - because anything else quietly
+     * corrupts copy, search, selection, screen readers and verse indexing at
+     * once, and does it without an error.
+     */
+    @Test
+    fun `a stretch only ever inserts tatweels, never changes a character`() {
+        val words = listOf("بسم", "الله", "الرحمن", "الرحيم", "متكئين", "ثلاثة")
+        for (count in 0..40) {
+            val few = Kashida.stretchFew(words, count, maxPerJoin = 12)
+            assertEquals("stretchFew at $count", words, few.map { w -> w.filter { it != tatweel } })
+            val line = Kashida.stretchLine(words, count, cap = 12)
+            assertEquals("stretchLine at $count", words, line.map { w -> w.filter { it != tatweel } })
+        }
+    }
+
     @Test
     fun `a line's stretch is spread across its words`() {
         val words = listOf("بسم", "الله", "الرحمن")

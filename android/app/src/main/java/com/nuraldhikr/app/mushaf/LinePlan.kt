@@ -27,8 +27,19 @@ enum class LineFit { FULL, SHORT_BY_PRINT, SHORT_BY_CAP }
 
 data class LinePlan(
     val fit: LineFit,
-    /** The words to draw, with tatweels where a stretch was applied. */
+    /**
+     * The line's words as the corpus has them. This is the text layer: it is what
+     * a reader copies, what a screen reader reads and what search indexes, so it
+     * never carries a stretch. Kashida is a rendering decision and nothing else.
+     */
     val items: List<String>,
+    /**
+     * The same words with the tatweels the stretch needed, which is what the page
+     * draws. It differs from [items] only by inserted U+0640 - see
+     * KashidaTest, which fails if a stretch ever changes a character instead of
+     * adding one.
+     */
+    val drawn: List<String> = items,
     /** The worst join's stretch, in em, on this line. */
     val perJoinEm: Float,
     /** Joins on this line that carry a stretch. The print's restraint is the
@@ -171,7 +182,8 @@ object LinePlanner {
         val untouched = stretched.count { !it.contains('ـ') }
         return LinePlan(
             fit = if (full) LineFit.FULL else LineFit.SHORT_BY_CAP,
-            items = stretched,
+            items = items,
+            drawn = stretched,
             perJoinEm = perJoin,
             joinsUsed = joinsUsed,
             wordsUntouched = untouched,

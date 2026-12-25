@@ -462,7 +462,11 @@ fun MushafGridPage(
                                 // Text draws exactly the string that was measured.
                                 val plan = plans[line.number]
                                 Text(
-                                    text = plan?.items?.joinToString(" ") ?: "",
+                                    // The DRAWN string, which carries the stretch.
+                                    // plan.items stays canonical for the text
+                                    // layer: copy, search and screen readers see
+                                    // the verse, never the kashida.
+                                    text = plan?.drawn?.joinToString(" ") ?: "",
                                     style = lineStyle,
                                     color = ink,
                                     maxLines = 1,
