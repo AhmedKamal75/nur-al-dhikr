@@ -153,7 +153,15 @@ fun AdhkarScreen(onBack: () -> Unit) {
         // THE GRADE AND THE REFERENCE ARE THE POINT OF HAVING GRADED IT. A reader
         // who cannot see whether a dhikr is sahih, hasan or Qur'an cannot tell a
         // sound one from a weak one, and the grading was done for nobody.
-        if (item.grade.isNotBlank() || item.reference.isNotBlank()) {
+        // THE CITATION WAITS FOR ITS WORDS. The data holds the grade and the
+        // reference in English only, and an Arabic screen showing "Quran - Sahih
+        // Muslim, Book of Prayer - Travellers, no. 810" is a half-localised line:
+        // worse than either language done properly. The Arabic line needs a data
+        // file that carries the three grade words, the collection names and the
+        // connective words, read by both surfaces so they cannot drift - one
+        // copy, not a table in each. Until it lands, the Arabic UI shows no
+        // citation rather than an English one, and the English UI shows this.
+        if (!isArabic && (item.grade.isNotBlank() || item.reference.isNotBlank())) {
             Text(
                 text = listOf(item.grade, item.reference)
                     .filter { it.isNotBlank() }
