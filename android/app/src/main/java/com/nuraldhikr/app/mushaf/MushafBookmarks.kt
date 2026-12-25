@@ -19,11 +19,10 @@ class MushafBookmarks(context: Context) {
     private val prefs = context.applicationContext
         .getSharedPreferences("nur-mushaf-bookmarks", Context.MODE_PRIVATE)
 
-    fun pages(): List<Int> =
-        (prefs.getString(KEY, null) ?: return emptyList())
-            .split(SEP)
-            .mapNotNull { it.toIntOrNull() }
-            .sorted()
+    fun pages(): List<Int> {
+        val raw = prefs.getString(KEY, null) ?: return emptyList()
+        return raw.split(SEP).mapNotNull { it.toIntOrNull() }.sorted()
+    }
 
     fun isMarked(page: Int): Boolean = pages().contains(page)
 
