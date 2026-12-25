@@ -231,6 +231,16 @@ describe('the library does not duplicate itself', () => {
     );
   });
 
+  // A merge must not empty a chapter. Losing a mood empties a mood; losing the
+  // last card in a category empties a category, and a reader browsing that topic
+  // finds nothing. The survivor rule prefers a card that is the only one in its
+  // category, and this is the check that proves the rule was applied.
+  test('no category is left empty', () => {
+    const doc = JSON.parse(readFileSync(new URL('../data/duas.json', import.meta.url), 'utf8'));
+    const empty = doc.categories.filter((c) => !(c.items || []).length).map((c) => c.id);
+    assert.deepEqual(empty, [], `categories with no cards: ${empty.join(', ')}`);
+  });
+
   test('the known set has not grown stale', () => {
     const gone = [...KNOWN].filter((p) => !pairs.has(p)).sort();
     assert.deepEqual(
