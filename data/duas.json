@@ -4154,51 +4154,6 @@
           "order": 8
         },
         {
-          "id": "glm-topical-kn-002",
-          "category_id": "dua-knowledge",
-          "title": {
-            "en": "Benefit Me With What You Have Taught Me",
-            "ar": "اللهم انفعني بما علمتني"
-          },
-          "arabic": "اَللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا",
-          "transliteration": "Allahummanfa'ni bima allamtani wa allimni ma yanfa'uni wa zidni ilman.",
-          "translation": {
-            "en": "O Allah, benefit me with what You have taught me, teach me what will benefit me, and increase me in knowledge.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3597",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet used to say this supplication. (Sunan at-Tirmidhi 3597, graded Hasan). It covers three essential aspects: gratitude for existing knowledge, the desire for more, and the crucial request that all knowledge be beneficial.",
-            "ar": "كان النبي ﷺ يدعو بهذا. (الترمذي 3597 بإسناد حسن) يجمع ثلاثة: شكر العلم الموجود وطلب المزيد وسؤال أن يكون كله نافعا."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "knowledge",
-            "beneficial",
-            "study",
-            "learning"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 9
-        },
-        {
           "id": "glm-topical-kn-003",
           "category_id": "dua-knowledge",
           "title": {
@@ -4241,7 +4196,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "glm-topical-kn-004",
@@ -4286,7 +4241,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "glm-topical-kn-005",
@@ -4331,7 +4286,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 11
         },
         {
           "id": "glm-topical-wz-004",
@@ -4376,7 +4331,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "glm-topical-wz-005",
@@ -4421,7 +4376,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "glm-topical-wz-006",
@@ -4466,7 +4421,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "glm-topical-st-003",
@@ -4511,7 +4466,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         },
         {
           "id": "dua-knw-021",
@@ -4556,7 +4511,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         },
         {
           "id": "glm-yd-011",
@@ -4600,7 +4555,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 17
         },
         {
           "id": "glm-yd-026",
@@ -4644,7 +4599,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 18
         },
         {
           "id": "drv-026",
@@ -4682,7 +4637,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "drv-027",
@@ -4720,7 +4675,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "drv-028",
@@ -4758,7 +4713,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 21
         }
       ]
     },
@@ -11680,51 +11635,6 @@
           "order": 4
         },
         {
-          "id": "glm-topical-gd-006",
-          "category_id": "dua-guidance",
-          "title": {
-            "en": "O Allah, Benefit Me With What You Taught Me",
-            "ar": "اللهم انفعني بما علمتني"
-          },
-          "arabic": "اَللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا",
-          "transliteration": "Allahummanfa'ni bima 'allamtani wa 'allimni ma yanfa'uni wa zidni 'ilman.",
-          "translation": {
-            "en": "O Allah, benefit me with what You have taught me, teach me what will benefit me, and increase me in knowledge.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sunan at-Tirmidhi 3599",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet used to supplicate this. (Sunan at-Tirmidhi 3599, graded Hasan). Emphasizes three crucial aspects: practical benefit from existing knowledge, seeking new beneficial knowledge, and continuous growth.",
-            "ar": "كان النبي ﷺ يدعو به. (الترمذي 3599 بإسناد حسن) يؤكد ثلاثة: الانتفاع بالعلم الموجود وطلب الجديد النافع والنمو المستمر."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "guidance",
-            "knowledge",
-            "learning",
-            "beneficial"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 5
-        },
-        {
           "id": "glm-topical-gd-007",
           "category_id": "dua-guidance",
           "title": {
@@ -11767,7 +11677,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-topical-gd-008",
@@ -11812,7 +11722,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         },
         {
           "id": "glm-yd-002",
@@ -11855,7 +11765,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-yd-003",
@@ -11899,7 +11809,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         },
         {
           "id": "glm-yd-029",
@@ -11943,7 +11853,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "drv-009",
@@ -11981,7 +11891,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "drv-010",
@@ -12019,7 +11929,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 11
         },
         {
           "id": "drv-011",
@@ -12057,7 +11967,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "drv-012",
@@ -12095,7 +12005,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "drv-013",
@@ -12133,7 +12043,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "drv-014",
@@ -12171,7 +12081,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         }
       ]
     },
