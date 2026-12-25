@@ -21,10 +21,10 @@
  * Measured 12:01, before the merge: 361 cards, 45 groups, 117 pairs,
  * 305 distinct supplications (35 full-duplicate groups), 290 if the 10
  * partial-containment groups are also duplicates.
- * After the merge at 12:08: 320 cards, 63 pairs, 33 groups left. The 29 groups
- * whose cards carried the identical text were merged. What remains is 10
- * partial-containment groups and 3 groups where one card is a truncated copy
- * of the others; both classes are unread and neither is merged here.
+ * At 12:15: 316 cards, 55 pairs, 14 groups. Two groups carry identical text -
+ * the verse at 2:201 held by 8 cards (28 pairs) and one pair - which is 29 of
+ * the 55 pairs. The other 12 groups (27 pairs) are partial containment: a
+ * short card inside a longer one, unread, and not merged here.
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -152,6 +152,24 @@ describe('the library does not duplicate itself', () => {
   test('no new duplicate pair appears', () => {
     const added = [...pairs].filter((p) => !KNOWN.has(p)).sort();
     assert.deepEqual(added, [], `new duplicate card pairs: ${added.join(', ')}`);
+  });
+
+  // A ratchet is not a cleanliness proof: green means "no pair appeared that we
+  // had not already recorded", NOT "the library holds no duplicates". Both
+  // identical groups below stayed green through a half-done merge, because the
+  // pair between the two survivors was already in KNOWN. The count is asserted
+  // separately so the remaining duplication is a number somebody has to change
+  // on purpose rather than a colour.
+  const REMAINING_PAIRS = 55;
+  const REMAINING_GROUPS = 14;
+  const IDENTICAL_GROUPS = 2;
+
+  test('the remaining duplication is the number we say it is', () => {
+    assert.equal(
+      pairs.size,
+      REMAINING_PAIRS,
+      `remaining duplicate pairs moved: ${pairs.size}. Update REMAINING_PAIRS and the release note together.`,
+    );
   });
 
   test('the known set has not grown stale', () => {
