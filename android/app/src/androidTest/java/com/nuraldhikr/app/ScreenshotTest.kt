@@ -175,6 +175,10 @@ class ScreenshotTest {
                 // what produced cream "dark" stills and Arabic laid out LTR.
                 NurShell(mode = mode) {
                     HomeScreen(
+                        // A fresh install: no place set, so the still shows the line
+                        // that says nothing is scheduled. A capture that passes the
+                        // composable its own defaults cannot show the state it names.
+                        alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),
@@ -219,6 +223,10 @@ class ScreenshotTest {
             ) {
                 NurShell(mode = ThemeMode.Dark) {
                     HomeScreen(
+                        // A fresh install: no place set, so the still shows the line
+                        // that says nothing is scheduled. A capture that passes the
+                        // composable its own defaults cannot show the state it names.
+                        alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),
