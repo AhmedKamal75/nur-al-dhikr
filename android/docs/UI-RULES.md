@@ -30,7 +30,7 @@ the Row is the viewport; the fade belongs there.
 The general form: the thing you decorate is not always the thing the reader sees.
 Measure from the window when the property is about the window.
 
-## 3. A still must be able to fail
+## 3. A still must be able to fail, and must render the state it names
 
 Two captures of the same layout at different widths came back byte-identical - the
 narrow still was the wide picture under another name, and nothing complained because
@@ -40,3 +40,10 @@ the required-stills list only checked that a file existed. So:
   ~360dp, and the job asserts narrow != wide and Arabic != English);
 - a check that cannot fail is worse than no check, and a metric the defect can
   satisfy is not a metric.
+
+THE HARDER HALF IS THE SILENT ONE: a still must render the state it names. Two of
+tonight's captures were taken through a harness that passed the composable its own
+arguments, so the state being claimed - "no city set", "narrow width" - was never on
+screen, and both looked like passes. The defence is that every capture passes the
+state it is named for rather than whatever the composable defaults to, and that the
+name is checked against what the picture can show.
