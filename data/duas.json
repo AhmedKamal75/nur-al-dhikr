@@ -8777,14 +8777,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Scholarly recommendation",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "A supplication before recitation carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -8822,14 +8822,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Scholarly practice",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "A formula said at the close of recitation; it is not a narration, so it carries no collection. Previously recorded as: Scholarly practice."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -9137,14 +9137,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Scholarly practice from Sahabah",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "A greeting attributed to the practice of the Companions; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly practice from Sahabah."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -9182,14 +9182,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Scholarly recommendation",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -9542,14 +9542,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Fiqh consensus",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "The intention formula as stated in fiqh works; it is not a narration, so it carries no collection. Previously recorded as: Fiqh consensus."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9587,14 +9587,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Scholarly recommendation",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -11857,14 +11857,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Athar",
             "url": "",
-            "notes": ""
+            "notes": "A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749."
           },
           "grade": "Athar",
           "custom_grade": {

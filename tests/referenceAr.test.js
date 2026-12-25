@@ -75,10 +75,12 @@ describe('no card cites a work the app cannot name', () => {
   // anyone found them by hand: every record's reference.collection must resolve
   // to a collection the app can name. The nine below are a known backlog, carried
   // as a ratchet so this fails on a NEW offender and never silently grows.
-  const KNOWN = new Set([
-    'glm-ram-012', 'glm-ram-013', 'glm-ram-020', 'glm-ram-021', 'glm-ram-029',
-    'glm-ram-030', 'glm-ruqyah-magic-sihr', 'glm-reflections-salah-2', 'glm-eid-007',
-  ]);
+  // Empty as of the commit that followed the removal: the nine cards that used
+  // to put a description where a citation belongs now carry an empty collection
+  // and their provenance in reference.notes. Any entry that appears here again is
+  // a new offender, not a backlog.
+  const KNOWN = new Set();
+
 
   test('every reference.collection resolves to a named collection', () => {
     const offenders = [];

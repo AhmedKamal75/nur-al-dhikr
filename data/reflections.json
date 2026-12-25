@@ -1224,14 +1224,14 @@
             "ar": "اللَّهُ أَكْبَرُ. سُبْحَانَ رَبِّيَ الْعَظِيمِ. سُبْحَانَ رَبِّيَ الْأَعْلَى. رَبَّنَا لَكَ الْحَمْدُ. التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ. اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ. السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"
           },
           "reference": {
-            "collection": "Multiple Collections",
+            "collection": "",
             "book": "Fiqh al-Ṣalāh",
             "chapter": "",
             "hadith": "",
             "narrator": "Various Companions",
             "grading": "Sahih",
             "url": "",
-            "notes": "The structure of the prayer and its verbal components are narrated across Bukhārī, Muslim, and the four Sunan collections."
+            "notes": "A compilation of the prayer verbal formulas drawn from several collections; it is a composite, so it carries no single collection. Previously recorded as: Multiple Collections."
           },
           "grade": "Sahih",
           "custom_grade": {
