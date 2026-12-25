@@ -137,6 +137,7 @@ class ScreenshotTest {
                 // what produced cream "dark" stills and Arabic laid out LTR.
                 NurShell(mode = mode) {
                     HomeScreen(
+                    alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),

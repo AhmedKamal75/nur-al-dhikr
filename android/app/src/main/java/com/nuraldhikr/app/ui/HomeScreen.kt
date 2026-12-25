@@ -273,9 +273,28 @@ private fun PrayerRow(
 @Composable
 private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic: Boolean) {
     val method = PrayerEngine.methods.firstOrNull { it.id == methodId } ?: PrayerEngine.methods.first()
+    // THE METHOD'S NAME IN THE READER'S LANGUAGE, from the app's own words - the
+    // Arabic screen was printing "Egyptian General Authority of Survey" under an
+    // Arabic heading, which is the same fault as an English book name inside an
+    // Arabic citation. The country row's native authority is that word when it has
+    // one; the method chips use prayer.methodRegion.* for the same reason.
+    val methodName = if (isArabic) {
+        val regionLabel = when (method.id) {
+            "MWL" -> R.string.method_region_MWL
+            "ISNA" -> R.string.method_region_ISNA
+            "Egyptian" -> R.string.method_region_Egyptian
+            "Karachi" -> R.string.method_region_Karachi
+            "UmmAlQura" -> R.string.method_region_UmmAlQura
+            "Tehran" -> R.string.method_region_Tehran
+            else -> null
+        }
+        regionLabel?.let { stringResource(it) } ?: method.displayName
+    } else {
+        method.displayName
+    }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
-            text = stringResource(R.string.home_method, method.displayName),
+            text = stringResource(R.string.home_method, methodName),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (country != null) {
