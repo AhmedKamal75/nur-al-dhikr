@@ -63,6 +63,9 @@ class ArabicCitationTest {
         val withBook = items().count { citation(it, map).contains("\u0643\u062A\u0627\u0628") }
         val withNarrator = items().count { citation(it, map).contains("\u0631\u0648\u0627\u0647") }
         val withDigits = items().count { citation(it, map).any { ch -> ch in '\u0660'..'\u0669' } }
+        listOf("adh-mor-001", "adh-mor-010", "adh-mor-003a", "glm-ds-039").forEach { id ->
+            lines.firstOrNull { it.first == id }?.let { println("citation ${it.first}: ${it.second}") }
+        }
         println(
             "citation map: ${items().size} items, ${lines.count { it.second.isNotBlank() }} lines, " +
                 "$withBook with a book clause, $withNarrator with a narrator, $withDigits with a number",
