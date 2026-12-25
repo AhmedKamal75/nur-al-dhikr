@@ -44,7 +44,7 @@ Arabic: تعود الآية المعلَّمة إلى الشاشة حين تتغ
 
 Date: 2026-12-24
 
-- A tap that began in a field and landed just outside a sheet could close it and throw away what you had typed, on the item, category and library editors. It stays open now. In the other direction, a gesture the browser cancelled could leave a sheet that would not close; it closes again.
+- A tap that lands just outside a sheet no longer throws away what you typed. It stays open now, on the item, category and library editors. In the other direction, a gesture the browser cancelled could leave a sheet that would not close; it closes again.
 
 Arabic title: نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته
 

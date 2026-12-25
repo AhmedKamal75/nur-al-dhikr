@@ -22,7 +22,7 @@
       "title": "A mis-aimed tap keeps what you typed",
       "titleAr": "نقرة خرجت قليلًا عن موضعها تحفظ ما كتبته",
       "date": "2026-12-24",
-      "en": "A tap that began in a field and landed just outside a sheet could close it and throw away what you had typed, on the item, category and library editors. …",
+      "en": "A tap that lands just outside a sheet no longer throws away what you typed. It stays open now, on the item, category and library editors. …",
       "ar": "كانت النقرة التي تبدأ في حقل وتنتهي قليلًا خارج اللوحة قد تُغلقها فيضيع ما كتبته، في محرّري العنصر والتصنيف والمكتبة. وصارت اللوحة تبقى مفتوحة. وفي المقابل، كان إيماء يلغيه المتصفح قد يترك لوحة لا تُغلق؛ وصارت تُغلق."
     },
     {
