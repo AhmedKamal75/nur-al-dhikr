@@ -60,6 +60,13 @@ import androidx.compose.ui.unit.sp
  */
 private const val LINE_HEIGHT_PER_EM = 3.9f
 
+/**
+ * The print's em as a fraction of its text column: 21px of type in a 533px
+ * column on page 534 of the 1405H print. Measured off Ahmed's photograph, whose
+ * text column is 533px wide on all fourteen text lines.
+ */
+private const val PRINT_TYPE_COLUMN_RATIO = 0.0394f
+
 /** The print's page: about 17 wide by 24 tall. */
 private const val PAGE_ASPECT = 24f / 17f
 
@@ -239,7 +246,21 @@ fun MushafGridPage(
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
     // overflowed - a printed page does not need eight probes to know its size.
-    var derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
+    // THE TYPE COMES FROM THE PRINT'S OWN PROPORTION, NOT FROM THE LINE PITCH.
+    // It used to be lineHeight / LINE_HEIGHT_PER_EM, which sets the type at
+    // 0.222 of the line pitch where the print's page is at 0.296 - the app was
+    // setting type at three quarters of the print's size relative to its lines,
+    // and every line then needed a stretch to reach an edge it could never
+    // reach. Measured on page 534: at the print's proportion the same page fills
+    // 11 of 13 lines with a worst run of 1.24em, against 10 of 13 and 2.69em
+    // fitted. The heaviness was the type, not the stretch.
+    //
+    // The fit below still runs, and it is a correction DOWNWARD only. That is
+    // the fault that hid this for so long: a fit that can only shrink cannot fix
+    // a size that is too small, so a page set too small stayed too small and
+    // every stretch measurement came back looking like a stretch problem.
+    var derived = (pageWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
+        ?: (lineHeight / LINE_HEIGHT_PER_EM)) * readerFontScale
     if (box.width > 0 && autoFit) {
         // Two corrections, not one: the first lands within a pixel or two and
         // the second closes it. One step left page 534 thirteen pixels over,
