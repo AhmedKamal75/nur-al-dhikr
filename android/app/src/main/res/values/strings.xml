@@ -53,6 +53,7 @@
     <string name="alert_channel_prayer">تنبيهات الصلاة</string>
     <string name="alert_channel_prayer_description">تنبيه عند دخول وقت الصلاة</string>
     <string name="alert_channel_occasion">المناسبات</string>
+    <string name="alert_channel_occasion_description">تنبيه عند حلول موعد المناسبة المحفوظة</string>
     <!-- What the app may say when the exact-alarm grant is refused. Fifteen minutes
          is the documented normal worst case in Doze, never a guarantee, and the app
          may never claim "on time". -->

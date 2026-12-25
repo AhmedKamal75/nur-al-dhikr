@@ -146,6 +146,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                 Text(
                     text = stringResource(R.string.alerts_notifications_reason),
                     style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("alerts-notifications-reason"),
                 )
                 TextButton(
                     onClick = {
@@ -162,6 +163,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                 Text(
                     text = stringResource(R.string.alerts_exact_reason),
                     style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("alerts-exact-reason"),
                 )
                 TextButton(
                     onClick = {

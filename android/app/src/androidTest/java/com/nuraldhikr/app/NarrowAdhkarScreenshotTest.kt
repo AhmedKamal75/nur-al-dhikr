@@ -5,6 +5,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.fetchSemanticsNode
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -12,6 +15,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import com.nuraldhikr.app.prayer.PrayerSettings
+import com.nuraldhikr.app.ui.SettingsScreen
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
 import java.io.File
@@ -122,4 +127,78 @@ class NarrowAdhkarScreenshotTest {
 
     @Test
     fun adhkarChipsNarrowEnglish() = capture("en")
+
+    private fun captureSettings(language: String) {
+        val (context, config) = localizedContext(language)
+        PrayerSettings.save(
+            context,
+            PrayerSettings.load(context).copy(latitude = null, longitude = null),
+        )
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    SettingsScreen(
+                        themeMode = ThemeMode.Dark,
+                        onThemeModeChange = {},
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val metrics = rule.activity.resources.displayMetrics
+        val widthDp = metrics.widthPixels / metrics.density
+        org.junit.Assume.assumeTrue(
+            "not the narrow settings pass (window is ${widthDp}dp)",
+            widthDp in 350f..370f,
+        )
+        check(widthDp in 350f..370f) {
+            "this still claims 360dp and the window is ${widthDp}dp - the narrow pass did not take"
+        }
+
+        val expected = if (language == "ar") {
+            listOf(
+                "الموقع وتنبيهات الصلاة",
+                "لم تُحدَّد مدينة بعد، فلا يوجد تنبيه مجدول. حدِّد موقعك ليبدأ التطبيق بجدولة تنبيهات الصلوات.",
+                "استخدم موقعي",
+                "تنبيه الصلاة لا يُرى بلا إذن الإشعارات.",
+                "بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.",
+            )
+        } else {
+            listOf(
+                "Location and prayer alerts",
+                "No city is selected, so no alerts are scheduled. Set your location to start scheduling prayer alerts.",
+                "Use my location",
+                "Prayer alerts cannot be seen unless notification permission is allowed.",
+                "Without exact-alarm access, alerts may arrive within a window of about fifteen minutes and may be delayed longer after extended idle periods.",
+            )
+        }
+        val tags = listOf(
+            "alerts-section-title",
+            "alerts-state",
+            "alerts-use-location",
+            "alerts-notifications-reason",
+            "alerts-exact-reason",
+        )
+        tags.zip(expected).forEach { (tag, value) ->
+            val node = rule.onNodeWithTag(tag)
+            node.assertTextEquals(value)
+            val bounds = node.fetchSemanticsNode().boundsInRoot
+            val root = rule.onRoot().fetchSemanticsNode().boundsInRoot
+            check(bounds.left >= root.left - 1f && bounds.right <= root.right + 1f) {
+                "$language $tag extends outside the 360dp Settings column: $bounds vs $root"
+            }
+        }
+        save("settings-360-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test
+    fun prayerAlertsSettingsNarrowArabic() = captureSettings("ar")
+
+    @Test
+    fun prayerAlertsSettingsNarrowEnglish() = captureSettings("en")
+
 }

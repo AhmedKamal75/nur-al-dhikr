@@ -29,24 +29,23 @@ object AlertNotifier {
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(CHANNEL_PRAYER) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(
-                    CHANNEL_PRAYER,
-                    context.getString(R.string.alert_channel_prayer),
-                    NotificationManager.IMPORTANCE_HIGH,
-                ).apply { description = context.getString(R.string.alert_channel_prayer_description) },
-            )
-        }
-        if (manager.getNotificationChannel(CHANNEL_OCCASION) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(
-                    CHANNEL_OCCASION,
-                    context.getString(R.string.alert_channel_occasion),
-                    NotificationManager.IMPORTANCE_DEFAULT,
-                ),
-            )
-        }
+        // Re-submit the stable channel IDs on each refresh. Android updates
+        // localized names and descriptions on existing channels while preserving
+        // the importance the reader may already have changed in system settings.
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_PRAYER,
+                context.getString(R.string.alert_channel_prayer),
+                NotificationManager.IMPORTANCE_HIGH,
+            ).apply { description = context.getString(R.string.alert_channel_prayer_description) },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_OCCASION,
+                context.getString(R.string.alert_channel_occasion),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply { description = context.getString(R.string.alert_channel_occasion_description) },
+        )
     }
 
     fun show(context: Context, spec: AlertSpec) {

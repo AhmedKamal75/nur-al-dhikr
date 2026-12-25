@@ -84,7 +84,7 @@ if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-chips-360-en.png"; t
   exit 1
 fi
 
-for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en; do
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar settings-360-en settings-360-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en; do
   if [ ! -s "$stills/$name.png" ]; then
     echo "::error::$name.png did not reach the runner"
     exit 1
