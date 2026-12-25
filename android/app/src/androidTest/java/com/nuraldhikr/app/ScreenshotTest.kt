@@ -577,6 +577,30 @@ class ScreenshotTest {
     @Test
     fun occasionsScreenEnglish() = captureOccasions("en")
 
+    /**
+     * THE LIST A READER SEES TONIGHT. The pinned still above proves the layout; this
+     * one proves the content, because a pinned date cannot show whether the list
+     * filters to occasions still ahead of the device clock.
+     */
+    @Test
+    fun occasionsTonightArabic() = captureOccasionsTonight("ar")
+
+    private fun captureOccasionsTonight(language: String) {
+        val (context, config) = localizedContext(language)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.ui.OccasionsScreen(today = java.time.LocalDate.now(), onBack = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("occasions-tonight-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     private fun captureOccasions(language: String) {
         val (context, config) = localizedContext(language)
         rule.setContent {

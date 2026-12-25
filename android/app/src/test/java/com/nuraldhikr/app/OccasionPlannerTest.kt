@@ -63,6 +63,36 @@ class OccasionPlannerTest {
     }
 
     @Test
+    fun `the list starts today, not at the year's first occasion`() {
+        // THE FAILURE THIS CATCHES: a screen that opens on days already past. The
+        // planner is asked from a date and must not hand back anything before it.
+        val ramadan1447 = LocalDate.of(2026, 2, 18)
+        val before = OccasionPlanner.occasionsBetween(ramadan1447.minusDays(1), days = 30)
+        assertTrue(
+            "the day before Ramadan does not list it",
+            before.any { it.id.startsWith("ramadan-begin") && it.day == ramadan1447 },
+        )
+
+        val after = OccasionPlanner.occasionsBetween(ramadan1447.plusDays(1), days = 30)
+        assertTrue(
+            "the day after Ramadan still lists it: " + after.map { it.id },
+            after.none { it.id.startsWith("ramadan-begin") },
+        )
+        assertTrue("nothing before the asked date", after.all { it.day >= ramadan1447.plusDays(1) })
+    }
+
+    @Test
+    fun `the list tonight contains no occasion already gone`() {
+        val tonight = LocalDate.of(2026, 12, 25)
+        val occasions = OccasionPlanner.occasionsBetween(tonight, days = 400)
+        assertTrue("no occasions in the next 400 days", occasions.isNotEmpty())
+        assertTrue(
+            "occasions before today: " + occasions.filter { it.day < tonight }.map { it.id },
+            occasions.none { it.day < tonight },
+        )
+    }
+
+    @Test
     fun `no place means no occasions`() {
         val plan = OccasionPlanner.plan(settings.copy(latitude = null, longitude = null), java.time.Instant.now(), zone)
         assertTrue(plan.needsLocation)

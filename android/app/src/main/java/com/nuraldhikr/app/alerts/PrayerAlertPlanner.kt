@@ -58,6 +58,17 @@ object PrayerAlertPlanner {
             )
             for (prayer in PRAYERS) {
                 val at = day.instantOf(prayer).toEpochMilli()
+                // THE OPTIONAL BEFORE-REMINDER. Zero by default: the alert is for the
+                // time, and the app does not decide how early a reader wants to be
+                // told. When the reader sets it, it is a second alert with its own id,
+                // so a snooze or a change of mind cannot silently move the real one.
+                val before = settings.beforeMinutes
+                if (before > 0) {
+                    val early = at - before * 60_000L
+                    if (early > from.toEpochMilli()) {
+                        specs.add(spec(prayer, date, early, day, before = true))
+                    }
+                }
                 if (at <= from.toEpochMilli()) continue
                 specs.add(spec(prayer, date, at, day))
             }
@@ -69,9 +80,15 @@ object PrayerAlertPlanner {
      * The id is the date and the prayer, so a re-arm replaces rather than
      * duplicates: AlertStore.add replaces on the same id.
      */
-    private fun spec(prayer: Prayer, date: LocalDate, atMillis: Long, day: DaySchedule): AlertSpec =
+    private fun spec(
+        prayer: Prayer,
+        date: LocalDate,
+        atMillis: Long,
+        day: DaySchedule,
+        before: Boolean = false,
+    ): AlertSpec =
         AlertSpec(
-            id = "prayer-${date}-${prayer.id}",
+            id = if (before) "prayer-before-${date}-${prayer.id}" else "prayer-${date}-${prayer.id}",
             kind = AlertKind.PRAYER,
             triggerAtMillis = atMillis,
             titleKey = "alert_prayer_title",

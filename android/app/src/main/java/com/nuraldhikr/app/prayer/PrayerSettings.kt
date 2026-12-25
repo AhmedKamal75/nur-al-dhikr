@@ -22,6 +22,12 @@ data class PrayerSettings(
     val asr: PrayerEngine.AsrSchool,
     /** The chosen city's name, when the reader picked one; null for the device. */
     val placeName: String? = null,
+    /**
+     * Minutes before the time for an optional preparation reminder. ZERO BY DEFAULT:
+     * the alert is for the time, and the app does not decide how early a reader wants
+     * to be told.
+     */
+    val beforeMinutes: Int = 0,
 ) {
     val isSet: Boolean get() = latitude != null && longitude != null
     val zoneId: ZoneId get() = runCatching { ZoneId.of(zone) }.getOrDefault(ZoneId.systemDefault())
@@ -34,6 +40,7 @@ data class PrayerSettings(
         private const val KEY_METHOD = "method"
         private const val KEY_ASR = "asr"
         private const val KEY_PLACE = "place_name"
+        private const val KEY_BEFORE = "before_minutes"
 
         fun load(context: Context): PrayerSettings {
             val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -48,6 +55,7 @@ data class PrayerSettings(
                     PrayerEngine.AsrSchool.valueOf(prefs.getString(KEY_ASR, null) ?: "Standard")
                 }.getOrDefault(PrayerEngine.AsrSchool.Standard),
                 placeName = prefs.getString(KEY_PLACE, null),
+                beforeMinutes = prefs.getInt(KEY_BEFORE, 0),
             )
         }
 
@@ -63,6 +71,7 @@ data class PrayerSettings(
                 editor.remove(KEY_LAT).remove(KEY_LON)
             }
             editor.putString(KEY_PLACE, settings.placeName)
+            editor.putInt(KEY_BEFORE, settings.beforeMinutes)
             editor.putString(KEY_ZONE, settings.zone)
                 .putString(KEY_METHOD, settings.methodId)
                 .putString(KEY_ASR, settings.asr.name)
