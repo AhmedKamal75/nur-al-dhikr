@@ -66,9 +66,118 @@ concurrency:
 # still bounded. A job that cannot finish inside its own budget should fail
 # and say so, not sit silent.
 jobs:
+  preflight:
+    # The first job on purpose: the only place where a verdict costs seconds
+    # instead of an hour. Everything expensive declares `needs: preflight`, so a
+    # branch that breaks one of these dies at ~30s naming the rule it broke. On
+    # a green run this job ends before the browser installs finish, so it is
+    # free on the wall clock.
+    #
+    # WHAT IT ENFORCES, and why each one is here. This list is meant to grow:
+    # every time a release goes red for a reason a script could have caught in
+    # seconds, that reason becomes an entry here rather than a habit someone has
+    # to remember.
+    #
+    #   1. The release bump must be the tip — scripts/release-order-guard.mjs.
+    #      2026-12-25: a branch gained an app-byte commit after its bump, and the
+    #      gate went red forty minutes later in a job that looked unrelated. Two
+    #      trees under one version number.
+    #   2. The shell snapshot must be current — npm run snapshot-shell -- --check.
+    #      2026-12-25: a stale tests/app-shell-hashes.json reddened a gate at
+    #      minute 46. The check that catches it runs in five seconds.
+    #   3. Whether the change touched anything but docs — published as a job
+    #      output, not asserted. 2026-12-25: a docs-only pull request ran the
+    #      full forty-minute matrix to prove that markdown does not move a pixel.
+    #
+    # EVERY RULE HERE SHIPS WITH A DEMONSTRATION THAT IT FAILS. Not a test that
+    # it passes when the branch is right - a probe that breaks the thing it
+    # guards, run once, with the guard's own failure recorded in the commit that
+    # adds the rule. Rule 1 was added without one and was blind on workflow
+    # dispatch, the only event a release is gated by: it printed "ok (no release
+    # bump in the range)" on a branch whose bump sat one commit below the tip,
+    # because the dispatch range started AT the bump. A rule that passes on the
+    # defect it exists to catch is worse than no rule - it produces confidence.
+    # A new rule arrives with its failure shown, or it does not arrive.
+    #
+    # Nothing here asserts anything about the app. It asserts things about the
+    # branch, which is why it can be this cheap and still be the job that saves
+    # the most time.
+    name: preflight (release order, shell snapshot, docs-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      docs_only: ${{ steps.paths.outputs.docs_only }}
+    steps:
+      # Full history: the bump check reads a range, not a commit.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # The range this job judges, resolved once per event, because the three
+      # events disagree: a pull request has a base branch, a push has `before`,
+      # and a dispatch (which is how a release gate is actually run here) has
+      # neither. In order of preference: the merge base with the branch this
+      # change targets, then the pushed `before`, then the parent commit. An
+      # empty range is not an error; it is a first commit.
+      - name: The release bump must be the tip
+        run: |
+          base="${{ github.base_ref }}"
+          if [ -z "$base" ] && [ "${{ github.event_name }}" = "pull_request" ]; then base="main"; fi
+          from=""
+          if [ -n "$base" ]; then from=$(git merge-base "origin/$base" HEAD || true); fi
+          if [ -z "$from" ]; then from="${{ github.event.before }}"; fi
+          if [ "$from" = "0000000000000000000000000000000000000000" ]; then from=""; fi
+          # (2026-12-25, C114) A dispatch has neither a base ref nor `before`, and
+          # the first fallback here was HEAD^ - which makes the range the tip
+          # commit alone. A range that STARTS at the bump cannot contain the bump,
+          # so on a dispatch this rule passed on exactly the branch it exists to
+          # catch: probe/release-order, bump one commit below the tip, log read
+          # "ok (no release bump in the range)" while the job went red on the
+          # shell snapshot instead. The merge base with main is the range the rule
+          # needs; HEAD^ stays as the last resort for a branch main cannot reach.
+          #
+          # A long-lived branch makes that range large and it may hold more than
+          # one release bump. The guard names the bump it judged and lists every
+          # commit after it by sha and subject, so the objection is never "a bump
+          # is in the range".
+          if [ -z "$from" ] && git rev-parse --verify -q origin/main >/dev/null; then
+            from=$(git merge-base origin/main HEAD || true)
+          fi
+          if [ -z "$from" ]; then from=$(git rev-parse HEAD^ 2>/dev/null || true); fi
+          if [ -z "$from" ]; then echo "no range to check (first commit)"; exit 0; fi
+          echo "range: $from..HEAD"
+          node scripts/release-order-guard.mjs --from "$from" --to HEAD
+      - name: The shell snapshot must be current
+        # --check exits 1 on drift; the script has had that mode since v5.17.0.
+        run: npm run snapshot-shell -- --check
+      - name: Did this change touch anything but docs
+        id: paths
+        run: |
+          base="${{ github.base_ref }}"
+          from=""
+          if [ -n "$base" ]; then from=$(git merge-base "origin/$base" HEAD || true); fi
+          if [ -z "$from" ]; then from="${{ github.event.before }}"; fi
+          if [ "$from" = "0000000000000000000000000000000000000000" ]; then from=""; fi
+          if [ -z "$from" ]; then from=$(git rev-parse HEAD^ 2>/dev/null || true); fi
+          if [ -z "$from" ]; then
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed=$(git diff --name-only "$from" HEAD || true)
+          non_docs=$(printf '%s\n' "$changed" | grep -Ev '^(docs/|evidence/|[^/]+\.md$)' || true)
+          if [ -n "$changed" ] && [ -z "$non_docs" ]; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+            echo "docs-only change: browser legs skip"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
     name: lint + format + unit tests (Node ${{ matrix.node }})
+    needs: preflight
     runs-on: ubuntu-latest
+    # Runs on a docs-only change too: lint and format READ markdown.
     if: ${{ !inputs.e2e_grep }}
     # 1m17s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
@@ -106,7 +215,19 @@ jobs:
       - run: npm run check
 
   e2e:
-    name: browser smoke + races
+    # (2026-12-25, C114) Sharded three ways. Measured: 553 tests, 16.3 minutes at
+    # 4 workers, which is ~65 worker-minutes. Three shards at 4 workers each is
+    # ~5.4m of work per shard plus ~0.8m setup, and Actions minutes are free on
+    # this repo while wall time is what a release waits on. Sharding alone buys
+    # nothing while the 39-minute evidence matrix is in the run; it lands with
+    # the matrix moved off pull_request, and the two are one change.
+    name: browser smoke + races (shard ${{ matrix.shard }}/3)
+    needs: preflight
+    if: inputs.e2e_grep != '' || needs.preflight.outputs.docs_only != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # Worker count is not what makes this leg red. An interleaved A/B on
     # 2026-12-06 ran this job alone six times at the same head: 3 runs at 4
     # workers, 3 at 2, in the order 4,2,4,2,4,2, retries 0 both arms. Result:
@@ -147,6 +268,19 @@ jobs:
       # apt cap sits at 25: above every measurement of slow, below anything that
       # could be a hang. A cap set at the worst observation would fail a good
       # commit for a slow mirror, which is not what a cap is for.
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -173,8 +307,11 @@ jobs:
           args=()
           if [ -n "$E2E_GREP" ]; then args+=(--grep "$E2E_GREP"); fi
           if [ -n "$E2E_REPEAT" ]; then args+=(--repeat-each "$E2E_REPEAT"); fi
+          # A targeted dispatch is one reproduction, not a gate: it runs whole in
+          # one job, unsharded, so a grep is never split across three.
+          if [ -z "$E2E_GREP" ]; then args+=(--shard="${{ matrix.shard }}/3"); fi
           if [ ${#args[@]} -gt 0 ]; then echo "targeted: npm run e2e -- ${args[*]}"; fi
-          npm run e2e -- "${args[@]}" 2>&1 | tee e2e-output.log
+          npm run e2e -- "${args[@]}" 2>&1 | tee "e2e-output-${{ matrix.shard }}.log"
         env:
           PW_RETRIES: 0
           E2E_GREP: ${{ inputs.e2e_grep }}
@@ -189,15 +326,108 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
-          name: browser-smoke-log-${{ github.run_attempt }}
-          path: e2e-output.log
+          name: browser-smoke-log-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: e2e-output-*.log
           retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
-          name: browser-smoke-traces-${{ github.run_attempt }}
+          name: browser-smoke-traces-${{ matrix.shard }}-${{ github.run_attempt }}
           path: test-results/
           retention-days: 7
+
+  phone-smoke:
+    # (2026-12-25, C114) The viewport axis, cheap, on every pull request. The
+    # evidence matrix used to be the only leg that ran the suite at a phone or
+    # tablet width, and it has moved to main; this keeps real phone-width
+    # behaviour on the pre-merge path for about two minutes instead of 39.
+    # Five tests: boot, ten route transitions, the tasbih burst, reload, and
+    # zero console errors or uncaught exceptions across all of it.
+    name: phone-viewport smoke
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      - name: Five-route boot at phone width
+        run: EVIDENCE_MATRIX=1 npx playwright test tests/e2e/smoke.spec.js --project=phone --workers=2 --retries=0
+
+  rendered-language:
+    # (2026-12-25, C114) The one spec that keeps all four viewport widths on the
+    # pre-merge path, because of run #2141: at 3f4cdbd3 this sweep found
+    # «2026-W52» in the Arabic journal header at TABLET width only - desktop,
+    # phone and phone-landscape passed in the same run. That is exactly the
+    # class the evidence matrix's viewport axis used to catch before merge, and
+    # removing the matrix without this would let the next one reach a reader.
+    #
+    # One job, not four: this spec pins no viewport of its own, so its widths
+    # come from the four EVIDENCE_MATRIX projects, which are one engine at four
+    # sizes. EVIDENCE_MATRIX=1 with a single spec path walks all four widths
+    # with one browser install. Measured in #2141's leg: 37.7s desktop, 32.8s
+    # phone, 36.6s phone-landscape, 28.4s tablet.
+    #
+    # What it does NOT cover, stated here so nobody reads it as the matrix:
+    # device emulation (the phone project is Pixel 5 at DPR 2.75 with touch; the
+    # tablet project is a bare 1024x768 viewport), and everything the matrix
+    # asserted outside this spec. A defect that needs a device metric rather
+    # than a width is not seen here.
+    name: rendered-language (4 widths)
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      # It asserts the finding, not the absence of a crash: verdict() fails the
+      # test on any untriaged finding in either language, per route and per
+      # width, and prints the selector and the offending text.
+      - name: The bilingual sweep at four widths
+        run: EVIDENCE_MATRIX=1 npx playwright test tests/e2e/rendered-language.spec.js --workers=4 --retries=0
 
   browser-evidence:
     # An evidence producer, not an assertion gate. It writes traces
@@ -209,7 +439,17 @@ jobs:
     # add it to the branch's required status checks.
     name: 4-viewport evidence matrix + traces
     runs-on: ubuntu-latest
-    if: ${{ !inputs.e2e_grep }}
+    # (2026-12-25, C114) Off pull_request and branch dispatches. Measured:
+    # this job was 39.4 of a 39.7-minute run, and two of the last three red
+    # runs were red only because of it. It stays on main pushes, the nightly
+    # and on-demand dispatch. What that accepts, stated plainly: a defect that
+    # appears only at phone, phone-landscape or tablet width AND is not a visual
+    # fingerprint change now reaches main before this job sees it. visual-qa
+    # still diffs all four viewports on every pull request, and phone-smoke runs
+    # the five-route boot at phone width there, so the residue is behaviour at
+    # those widths that neither the fingerprints nor the boot walk touch.
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.e2e_grep
     # 34m16s observed green on 2026-12-06, 46.9m on run 48097516975; bounded
     # well inside GitHub's six-hour default so a hang fails the job instead of
     # holding the run. Budget = caps 25 + 10, plus the slowest observed matrix
@@ -223,6 +463,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -278,8 +531,13 @@ jobs:
     # produces a few megabytes of exactly the attempt in question, and it exists
     # to be dispatched while a flake is being read, not to gate anything.
     name: reveal-rerender trace (844x390, tracing on)
-    if: github.event_name == 'workflow_dispatch' && !inputs.e2e_grep
+    # (2026-12-25, C114) docs_only too: this job installs a browser, and a
+    # markdown-only change has nothing to trace. Measured on probe/docs-only:
+    # every browser leg skipped by the docs_only output and this one started
+    # anyway, because its condition only ever looked at the event name.
+    if: github.event_name == 'workflow_dispatch' && !inputs.e2e_grep && needs.preflight.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
+    needs: preflight
     # Budget = caps 25 + 10, plus 5 repeats of one spec (~8m assumed; this job
     # is dispatch-only, so its test time is not in any run on record), plus
     # ~0.5m setup, plus a 5m margin: 48.5, rounded up to 50.
@@ -292,6 +550,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -327,7 +598,9 @@ jobs:
     # failure cannot skip the sweep.
     name: visual QA sweep (fingerprint diff)
     runs-on: ubuntu-latest
-    if: ${{ !inputs.e2e_grep }}
+    # A docs-only change cannot move a pixel or a gesture (C114, 2026-12-25).
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
     # Budget = caps 25 + 10, plus its own work (~1.9m measured on run
     # 48110194067), plus ~0.5m setup, plus a 5m margin: 42.4, rounded up to 45.
     timeout-minutes: 45
@@ -387,6 +660,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -501,6 +787,7 @@ jobs:
     name: regenerate qa/baseline fingerprints
     if: github.event_name == 'workflow_dispatch' && inputs.write_baseline && !inputs.e2e_grep
     runs-on: ubuntu-latest
+    needs: preflight
     # Budget = caps 25 + 10, plus its own work (~2m, the visual-qa shape), plus
     # ~0.5m setup, plus a 5m margin: 42.5, rounded up to 45.
     timeout-minutes: 45
@@ -514,6 +801,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -540,7 +840,9 @@ jobs:
   cross-engine:
     name: cross-engine release matrix (smoke/audio/a11y)
     runs-on: ubuntu-latest
-    if: ${{ !inputs.e2e_grep }}
+    # A docs-only change cannot move a pixel or a gesture (C114, 2026-12-25).
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
     # 3m06s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     #
@@ -608,6 +910,19 @@ jobs:
       # because the one thing a stall most needs to say is WHICH half it was.
       # The apt half is the one that has actually stalled, so it carries the
       # widest cap, clearing the 13m36s legitimate success with room.
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for the three engines
         timeout-minutes: 25
         run: npx playwright install-deps chromium firefox webkit
@@ -691,7 +1006,9 @@ jobs:
   accessibility:
     name: accessibility static gates
     runs-on: ubuntu-latest
-    if: ${{ !inputs.e2e_grep }}
+    # A docs-only change cannot move a pixel or a gesture (C114, 2026-12-25).
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
     # 1m03s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
     # Budget = caps 25 + 10, plus 1.1m of its own work (run 48110194067), plus
@@ -706,6 +1023,19 @@ jobs:
       - run: npm ci
       - run: node --test tests/a11y-budget.test.js tests/a11yPrefs.test.js
       - run: npm run compress-data
+      # (C114, 2026-12-25) The browser binaries, keyed on the lockfile because
+      # @playwright/test's version pins the browser revisions. Measured on a
+      # green run: the download is 0.15m for one engine and 0.25m for three, so
+      # this is a small saving rather than the large one I first reported. It is
+      # here because a miss costs a download measured at minutes on a slow day
+      # and a hit costs about a second.
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install system dependencies for Chromium
         timeout-minutes: 25
         run: npx playwright install-deps chromium
@@ -717,6 +1047,7 @@ jobs:
   tajweed-rasm-audit:
     name: full-corpus cross-rasm Tajweed diagnostic
     runs-on: ubuntu-latest
+    needs: preflight
     if: ${{ !inputs.e2e_grep }}
     # 18s observed green on 2026-12-06; bounded well inside GitHub's
     # six-hour default so a hang fails the job instead of holding the run.
@@ -754,6 +1085,7 @@ jobs:
     name: shell version guard (report only)
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.e2e_grep
     runs-on: ubuntu-latest
+    needs: preflight
     # Two trees hashed from git blobs; seconds, not minutes.
     timeout-minutes: 10
     steps:
