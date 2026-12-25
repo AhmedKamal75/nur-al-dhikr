@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
+
+Date: 2026-12-25
+
+- The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.
+
+Arabic title: لوحة التفسير تُملأ، والإحالة العربية تذكر السورة
+
+Arabic: صارت لوحة التفسير تحت الآية تُملأ، وصار النقر على مصدر داخلها يملأ اللوحة التي أمامك بدل أن ينقلك إلى شاشة الدراسة. وفي العربية صارت الإحالة تذكر السورة مع رقم الآية، فتجِد الآية التي يسمّيها النص الإنجليزي.
+
 ## v5.17.340 - The quiz count sits on one line and the background reaches the edge
 
 Date: 2026-12-25

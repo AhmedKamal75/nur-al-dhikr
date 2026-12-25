@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.341",
+      "title": "The tafsir panel fills, and the Arabic citation names its surah",
+      "titleAr": "لوحة التفسير تُملأ، والإحالة العربية تذكر السورة",
+      "date": "2026-12-25",
+      "en": "The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.",
+      "ar": "صارت لوحة التفسير تحت الآية تُملأ، وصار النقر على مصدر داخلها يملأ اللوحة التي أمامك بدل أن ينقلك إلى شاشة الدراسة. وفي العربية صارت الإحالة تذكر السورة مع رقم الآية، فتجِد الآية التي يسمّيها النص الإنجليزي."
+    },
+    {
       "version": "5.17.340",
       "title": "The quiz count sits on one line and the background reaches the edge",
       "titleAr": "عدّاد الاختبار في سطر واحد، والخلفية تبلغ حافة الشاشة",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "The reflection panel shows the week’s dates, not the code \"2026-W52\". Each saved reflection shows the day it was written. …",
       "ar": "كانت لوحة الخاطرة تكتب أسبوعها رمزًا إلى جانب عنوان يقول أصلًا إنها خاطرة هذا الأسبوع، فلم يكن الرمز يزيد القارئ شيئًا، وكانت كل خاطرة محفوظة تعرض الرمز نفسه بدل التاريخ. صارت اللوحة تعرض تاريخ الأسبوع «٢١–٢٧ ديسمبر»، وصارت كل خاطرة تعرض اليوم الذي كُتبت فيه «الجمعة، ٢٥ ديسمبر»."
-    },
-    {
-      "version": "5.17.336",
-      "title": "A verse you bookmarked comes back into view when the page changes",
-      "titleAr": "الآية المعلَّمة تعود إلى الشاشة",
-      "date": "2026-12-24",
-      "en": "A verse you bookmarked comes back into view when the page changes. The reveal that keeps a deep-linked verse on screen proved it had failed by reading the page's position twice, 200ms apart, and finding it identical. …",
-      "ar": "تعود الآية المعلَّمة إلى الشاشة حين تتغيّر الصفحة."
     }
   ]
 }

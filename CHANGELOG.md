@@ -1,3 +1,7 @@
+# v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
+
+- The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.
+
 # v5.17.340 - The quiz count sits on one line and the background reaches the edge
 
 - The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did. Measured before and after at 1440x900 and 393x852: the badge was 14x33 (the icon above its digit, in a header with 832px of room) and is 25x19; the ambient layer was 1120 wide inside a 1440 `#main` and now fills it, with the phone case unchanged. The cause of the badge was `img, svg { display: block }` in base.css, and the cause of the band was `.view--ambient { max-width: 1120px }` in deslopify.css, not the margin reset the first reading blamed. `scripts/stills-capture.mjs` lands with them: the harness that found both, serving the tree with service workers blocked across four viewports in both languages and both themes.
