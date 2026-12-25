@@ -117,10 +117,23 @@ object MushafLines {
      *  splits a word the print counts as one. */
     fun unitCount(key: String, wordCount: Int): Int = groups[key]?.size ?: wordCount
 
-    /** Which words a placement unit spans, 0-based and inclusive. */
+    /** Which words a placement unit spans, 0-based and inclusive.
+     *
+     *  The grid's `groups` file carries each unit's span as 1-BASED token
+     *  numbers; the grid's ranges count units from one, and the file was
+     *  generated in those terms. This is where they become the 0-based token
+     *  indexes the rest of the grid reads: the conversion lives here, in one
+     *  named place, rather than in every caller. A span written in the file's
+     *  terms but read raw once dropped the verse's first word off page 451 -
+     *  37:130's spans [[1,2],[3,3],[4,4]] were taken as indexes and skipped
+     *  token 0 while reading past the last. MushafLinesSpansTest holds the
+     *  whole book to the coverage this conversion must produce. */
     fun unitWords(key: String, unit: Int, wordCount: Int): IntRange {
         val spans = groups[key]
-        if (spans != null && unit - 1 in spans.indices) return spans[unit - 1]
+        if (spans != null && unit - 1 in spans.indices) {
+            val span = spans[unit - 1]
+            return (span.first - 1)..(span.last - 1)
+        }
         val w = unit - 1
         return w..w
     }
