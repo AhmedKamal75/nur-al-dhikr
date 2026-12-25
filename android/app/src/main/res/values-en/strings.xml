@@ -62,4 +62,10 @@
     <string name="alerts_allow_notifications">Allow notifications</string>
     <string name="alerts_exact_reason">Without exact-alarm access, alerts may arrive within a window of about fifteen minutes and may be delayed longer after extended idle periods.</string>
     <string name="alerts_allow_exact">Allow exact alarms</string>
+    <string name="method_region_MWL">Worldwide default</string>
+    <string name="method_region_ISNA">North America</string>
+    <string name="method_region_Egyptian">Egypt and the Levant</string>
+    <string name="method_region_Karachi">South Asia</string>
+    <string name="method_region_UmmAlQura">Saudi Arabia</string>
+    <string name="method_region_Tehran">Iran</string>
 </resources>
