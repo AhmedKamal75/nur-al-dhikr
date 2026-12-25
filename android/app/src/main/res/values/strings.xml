@@ -59,4 +59,17 @@
     <string name="alert_degraded_sentence">تصل تنبيهات الصلاة خلال نحو خمس عشرة دقيقة من الوقت، وقد تتأخر أكثر عندما يكون الهاتف خاملًا أو في وضع توفير البطارية أو بعد إعادة التشغيل، ويعيد التطبيق جدولتها كلما فُتح.</string>
     <string name="alert_prayer_title">حان وقت الصلاة</string>
     <string name="alert_prayer_body">%s</string>
+
+    <!-- The location and alerts section of settings. Each state line is a fact about
+         this device right now, never a promise: see docs/ALERTS.md. -->
+    <string name="alerts_section_title">الموقع وتنبيهات الصلاة</string>
+    <string name="alerts_no_city">لم تُحدَّد مدينة بعد، فلا يوجد تنبيه مجدول. حدِّد موقعك ليبدأ التطبيق بجدولة تنبيهات الصلوات.</string>
+    <string name="alerts_no_notifications">التنبيهات مجدولة، لكن إذن الإشعارات مرفوض، فلن تظهر لك.</string>
+    <string name="alerts_armed">تنبيهات الصلوات مجدولة لهذا الموقع.</string>
+    <string name="alerts_use_my_location">استخدم موقعي</string>
+    <string name="alerts_method_title">طريقة الحساب</string>
+    <string name="alerts_notifications_reason">تنبيه الصلاة لا يُرى بلا إذن الإشعارات.</string>
+    <string name="alerts_allow_notifications">السماح بالإشعارات</string>
+    <string name="alerts_exact_reason">بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.</string>
+    <string name="alerts_allow_exact">السماح بالمنبهات الدقيقة</string>
 </resources>

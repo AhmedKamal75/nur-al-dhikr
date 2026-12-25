@@ -70,9 +70,13 @@ fun SettingsScreen(
             }
             .getOrDefault(emptyList())
     }
+    // Scrollable: the location and alerts section made this taller than a phone
+    // screen, and a settings page whose last row cannot be reached is a settings
+    // page that silently hides a setting.
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -101,6 +105,7 @@ fun SettingsScreen(
                 )
             }
         }
+        PrayerAlertsSection(modifier = Modifier.testTag("prayer-alerts-section"))
         Text(
             text = stringResource(R.string.licences_title),
             style = MaterialTheme.typography.titleSmall,

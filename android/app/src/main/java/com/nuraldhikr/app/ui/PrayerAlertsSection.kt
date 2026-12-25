@@ -1,0 +1,174 @@
+package com.nuraldhikr.app.ui
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.nuraldhikr.app.R
+import com.nuraldhikr.app.alerts.AlertPermissions
+import com.nuraldhikr.app.alerts.PrayerAlerts
+import com.nuraldhikr.app.prayer.DeviceLocation
+import com.nuraldhikr.app.prayer.PrayerEngine
+import com.nuraldhikr.app.prayer.PrayerSettings
+
+/**
+ * The place, the method, and the two grants - asked here rather than at launch.
+ *
+ * Asking at first launch is a stranger asking for something. Asking here is the app
+ * explaining what it needs at the moment it needs it: the reader has just chosen a
+ * city, so the sentence that follows is about their prayer alerts and not about the
+ * app's permissions.
+ *
+ * Three honest states, and the screen says which one it is in:
+ *  - no city: nothing is armed, and the line says so rather than showing a prayer
+ *    screen that looks live and is not;
+ *  - a city, notifications refused: the alerts exist and will not be seen;
+ *  - a city, exact refused: they arrive within about fifteen minutes at best, later
+ *    after a long sleep - the words ALERTS.md allows, never "on time".
+ */
+@Composable
+fun PrayerAlertsSection(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var settings by remember { mutableStateOf(PrayerSettings.load(context)) }
+    var refresh by remember { mutableStateOf(0) }
+    // Re-read after any change so the state line is never a stale copy of the truth.
+    val current = remember(refresh) { PrayerSettings.load(context) }
+    settings = current
+
+    val locationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
+                PrayerSettings.save(
+                    context,
+                    current.copy(latitude = lat, longitude = lon),
+                )
+                PrayerAlerts.refresh(context)
+                refresh++
+            }
+        }
+    }
+    val notificationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { refresh++ }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.alerts_section_title),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.testTag("alerts-section-title"),
+        )
+
+        // THE STATE LINE. One sentence, and it is the truth rather than a wish.
+        val stateLine = when {
+            !current.isSet -> stringResource(R.string.alerts_no_city)
+            !AlertPermissions.notificationsGranted(context) -> stringResource(R.string.alerts_no_notifications)
+            !AlertPermissions.exactGranted(context) -> stringResource(R.string.alert_degraded_sentence)
+            else -> stringResource(R.string.alerts_armed)
+        }
+        Text(
+            text = stateLine,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.testTag("alerts-state"),
+        )
+
+        OutlinedButton(
+            onClick = {
+                if (DeviceLocation.hasPermission(context)) {
+                    DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
+                        PrayerSettings.save(context, current.copy(latitude = lat, longitude = lon))
+                        PrayerAlerts.refresh(context)
+                        refresh++
+                    }
+                } else {
+                    locationPermission.launch(DeviceLocation.permission())
+                }
+            },
+            modifier = Modifier.testTag("alerts-use-location"),
+        ) {
+            Text(stringResource(R.string.alerts_use_my_location))
+        }
+
+        Text(
+            text = stringResource(R.string.alerts_method_title),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .testTag("alerts-method-row"),
+        ) {
+            PrayerEngine.methods.take(6).forEach { method ->
+                FilterChip(
+                    selected = method.id == current.methodId,
+                    onClick = {
+                        PrayerSettings.save(context, current.copy(methodId = method.id))
+                        // A method change re-arms through the one producer: a stale
+                        // time left behind after a change is how a prayer is missed.
+                        PrayerAlerts.refresh(context)
+                        refresh++
+                    },
+                    label = { Text(method.sourceBody) },
+                    modifier = Modifier.testTag("alerts-method-${method.id}"),
+                )
+            }
+        }
+
+        if (!AlertPermissions.notificationsGranted(context)) {
+            Column {
+                Text(
+                    text = stringResource(R.string.alerts_notifications_reason),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TextButton(
+                    onClick = {
+                        notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    },
+                    modifier = Modifier.testTag("alerts-ask-notifications"),
+                ) {
+                    Text(stringResource(R.string.alerts_allow_notifications))
+                }
+            }
+        }
+        if (!AlertPermissions.exactGranted(context)) {
+            Column {
+                Text(
+                    text = stringResource(R.string.alerts_exact_reason),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TextButton(
+                    onClick = {
+                        context.startActivity(AlertPermissions.exactAlarmSettingsIntent(context))
+                    },
+                    modifier = Modifier.testTag("alerts-ask-exact"),
+                ) {
+                    Text(stringResource(R.string.alerts_allow_exact))
+                }
+            }
+        }
+    }
+}
