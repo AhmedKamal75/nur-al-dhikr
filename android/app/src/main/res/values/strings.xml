@@ -53,6 +53,7 @@
     <string name="alert_channel_prayer">تنبيهات الصلاة</string>
     <string name="alert_channel_prayer_description">تنبيه عند دخول وقت الصلاة</string>
     <string name="alert_channel_occasion">المناسبات</string>
+    <string name="alert_channel_occasion_description">تنبيه عند حلول موعد المناسبة المحفوظة</string>
     <!-- What the app may say when the exact-alarm grant is refused. Fifteen minutes
          is the documented normal worst case in Doze, never a guarantee, and the app
          may never claim "on time". -->
@@ -72,20 +73,6 @@
     <string name="alerts_allow_notifications">السماح بالإشعارات</string>
     <string name="alerts_exact_reason">بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.</string>
     <string name="alerts_allow_exact">السماح بالمنبهات الدقيقة</string>
-
-    <!-- The method chips in Arabic. The words are the web app's own
-         prayer.methodRegion.* strings, not a second translation: an Arabic screen
-         showing "Muslim World League" is the same fault as an English book name
-         inside an Arabic citation. -->
-    <string name="method_region_MWL">الافتراضي العالمي</string>
-    <string name="method_region_ISNA">أمريكا الشمالية</string>
-    <string name="method_region_Egyptian">مصر والشام</string>
-    <string name="method_region_Karachi">جنوب آسيا</string>
-    <string name="method_region_UmmAlQura">السعودية</string>
-    <string name="method_region_Tehran">إيران</string>
-
-    <!-- Occasions. The contested line is not optional: a tabular Hijri date can move a
-         day with the local sighting, and a reader who is not told treats it as certain. -->
     <string name="occasion_ramadan_title">يبدأ شهر رمضان</string>
     <string name="occasion_ramadan_body">غدًا أول أيام رمضان. التاريخ تقديري فقد يتغير بحسب الرؤية المحلية.</string>
     <string name="occasion_last_ten_title">العشر الأواخر من رمضان</string>
