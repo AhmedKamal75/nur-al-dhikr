@@ -74,9 +74,26 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
 
 - Amiri Regular + Bold + Amiri Quran (Arabic-subset woff2), SIL Open Font
   License 1.1 (`assets/fonts/OFL.txt`).
-- Scheherazade New Regular + Bold (TTF), SIL Open Font License 1.1
-  (`assets/fonts/ScheherazadeNew-OFL.txt`) — the closest freely-licensed
-  Naskh to the Medina print hand, offered as a Mushaf typeface choice.
+- Scheherazade New Regular + Bold (Arabic-subset woff2), SIL Open Font
+  License 1.1 (`assets/fonts/ScheherazadeNew-OFL.txt`) — the closest
+  freely-licensed Naskh to the Medina print hand, and from 5.17.343 the face
+  every reader gets in the Mushaf by default.
+
+  **The shipped file is a Modified Version and its name does not say so.** It
+  is a subset: 1,774 glyphs against upstream v4.500's 1,822 — 97% of it, with the
+  cmap intact at the same 800 entries and the 48 unreachable alternates removed —
+  and the OFL it carries declares Reserved
+  Font Names "Scheherazade" and "SIL". OFL 1.1 section 3 forbids a Modified
+  Version from carrying a Reserved Font Name, and the file's own name table
+  still reads "Scheherazade New". This was true from the day the face was
+  bundled as a selectable choice; 5.17.343 makes it the default, which is what
+  brought it into the light. It is recorded here rather than fixed here: the
+  repair is either the unmodified upstream from SIL with its provenance and hash
+  verified and its coverage measured, or this subset renamed in the name table
+  and everywhere it is named, with a NOTICE recording it as a Modified Version.
+  Tracked as its own work item; Amiri is not interchangeable with it, because
+  `assets/fonts/OFL.txt` carries no Reserved Font Name and this file does.
+
 - Bundled adhan recording: public-domain (CC0); provenance in
   `assets/audio/adhan/CREDITS.md`.
 
