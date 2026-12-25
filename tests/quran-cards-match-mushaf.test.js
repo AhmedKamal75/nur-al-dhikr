@@ -23,8 +23,15 @@
  * drops every long-vowel letter, so both conventions land on the same
  * consonants: that is what is compared.
  *
- * Containment is against the WHOLE SURAH, because a card may legitimately be
- * part of a verse or span two verses. It catches loss and addition, not length.
+ * Containment is against the RANGE THE CARD CITES, not the whole surah. A card
+ * may legitimately be part of a verse or span several, so a range is what it
+ * must name — but a card that quotes four verses and cites two is making a
+ * promise to the reader it does not keep, and the whole-surah comparison could
+ * not see that: glm-topical-st-003, glm-topical-gd-007 and glm-yd-006 all quote
+ * Musa's du'a through «يَفْقَهُوا قَوْلِي» and all cite 20:25-26, so a reader who
+ * turns to the citation finds the du'a stopping at «وَيَسِّرْ لِي أَمْرِي». The
+ * rule is one sentence: the card is contained in the range it cites, and a card
+ * that spans more must cite more.
  *
  * A leading basmala is stripped before the comparison: it precedes every surah
  * and is part of none of them except al-Fatiha, and a recitation card that says
@@ -85,6 +92,59 @@ export function surahOf(reference) {
   return null;
 }
 
+/**
+ * The ayah range a card's reference cites: { surah, from, to }, or null when the
+ * reference does not name one. Three shapes exist in the tree - hadith "20:25-28"
+ * or "17:80", a pair inline in the collection, and chapter + a bare ayah number -
+ * and a whole-surah card names no ayah at all, which is its own claim.
+ */
+export function rangeOf(reference) {
+  const ref = reference || {};
+  const collection = String(ref.collection || '');
+  const hadith = String(ref.hadith || '').trim();
+  const chapter = String(ref.chapter || '').trim();
+  if (!/qur|surah/i.test(collection)) return null;
+  const pair = /^(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-\u2013]\s*(\d{1,3}))?$/.exec(hadith);
+  if (pair) {
+    const surah = Number(pair[1]);
+    const from = Number(pair[2]);
+    const to = pair[3] ? Number(pair[3]) : from;
+    return { surah, from, to };
+  }
+  const inline = /(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-\u2013]\s*(\d{1,3}))?/.exec(collection);
+  if (inline) {
+    const surah = Number(inline[1]);
+    const from = Number(inline[2]);
+    const to = inline[3] ? Number(inline[3]) : from;
+    return { surah, from, to };
+  }
+  if (/^\d{1,3}$/.test(chapter) && /^\d{1,3}$/.test(hadith)) {
+    return { surah: Number(chapter), from: Number(hadith), to: Number(hadith) };
+  }
+  return null;
+}
+
+/** The cited range's text, from the corpus (ayah-level), or null. */
+function rangeText(range) {
+  if (!range) return null;
+  const file = join(ROOT, 'data/quran', `${range.surah}.json`);
+  if (!existsSync(file)) return null;
+  const doc = JSON.parse(readFileSync(file, 'utf8'));
+  const ayahs = doc.ayahs || [];
+  if (!ayahs.length) return null;
+  const from = Math.max(1, range.from);
+  const to = Math.min(ayahs.length, range.to);
+  if (to < from) return null;
+  // Skeletonised here, not by the caller: the corpus is Uthmani and the cards
+  // are imla'i, so a raw comparison never matches a single word.
+  return skeleton(
+    ayahs
+      .slice(from - 1, to)
+      .map((a) => a.text)
+      .join(' ')
+  );
+}
+
 /** Every file data/catalog.json names, so the check covers the whole app. */
 function catalogFiles() {
   const catalog = JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'));
@@ -136,7 +196,16 @@ describe("every Qur'anic card is a substring of its surah", () => {
     for (const item of itemsOf(file)) {
       const surah = surahOf(item.reference);
       if (surah)
-        all.push({ file, id: item.id, surah, arabic: item.arabic || '', title: item.title });
+        all.push({
+          file,
+          id: item.id,
+          surah,
+          arabic: item.arabic || '',
+          title: item.title,
+          // The range check needs the reference itself; without it every card
+          // fell back to its whole surah and the check passed by seeing nothing.
+          reference: item.reference,
+        });
     }
   }
 
@@ -172,18 +241,28 @@ describe("every Qur'anic card is a substring of its surah", () => {
     );
   });
 
-  test('no card has lost or altered its verse', () => {
+  test('no card has lost or altered its verse, within the range it cites', () => {
     const bad = [];
     for (const card of all) {
-      const surah = skeleton(bySurah.get(card.surah) || '');
-      if (!surah) continue;
       const text = versePart(card.arabic);
       if (!text) continue;
-      if (!surah.includes(text) && !UNJUDGED.has(card.id)) {
-        bad.push(`${card.id} (${card.file}, surah ${card.surah})`);
+      if (UNJUDGED.has(card.id)) continue;
+      const range = rangeOf(card.reference);
+      const cited = rangeText(range);
+      // A reference that names no ayah is a whole-surah card, and the surah is
+      // the range it claims.
+      const scope = cited || skeleton(bySurah.get(card.surah) || '');
+      if (!scope) continue;
+      if (!scope.includes(text)) {
+        const where = range ? `${range.surah}:${range.from}-${range.to}` : `surah ${card.surah}`;
+        bad.push(`${card.id} (${card.file}, cites ${where})`);
       }
     }
-    assert.deepEqual(bad, [], `cards that are not a substring of their surah: ${bad.join(', ')}`);
+    assert.deepEqual(
+      bad,
+      [],
+      `cards that are not contained in the range they cite: ${bad.join(', ')}`
+    );
   });
 
   test('the cards it cannot judge are named, with a reason, and the list has not grown', () => {
