@@ -84,12 +84,27 @@ if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-chips-360-en.png"; t
   exit 1
 fi
 
+# EVERY missing still is reported before the step fails, and the test result is
+# printed with them. The first version exited on the first missing file, so the
+# only thing a reader of the workflow saw was "mushaf-534-fitted.png did not reach
+# the runner" while ten instrumented tests had failed above it - the artefact step
+# hiding the failure it was supposed to evidence. A check that cannot report is
+# worse than a check that fails.
+missing=""
 for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en occasions-ar occasions-en; do
   if [ ! -s "$stills/$name.png" ]; then
-    echo "::error::$name.png did not reach the runner"
-    exit 1
+    missing="$missing $name.png"
   fi
 done
+
+if [ -n "$missing" ]; then
+  echo "::error::stills missing from the runner:$missing"
+  echo "the instrumented run exited with rc=$rc (0 means every test passed and a still was simply not written)"
+  exit 1
+fi
+if [ "$rc" -ne 0 ]; then
+  echo "::error::the instrumented tests failed (rc=$rc); every still reached the runner, so the failure is in the tests and not in the capture"
+fi
 echo "stills pulled from the device: $(find "$stills" -name '*.png' | wc -l)"
 
 exit "$rc"
