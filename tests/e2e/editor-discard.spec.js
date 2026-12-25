@@ -90,10 +90,19 @@ for (const language of ['en', 'ar'])
       await field.fill('Before');
       await page.keyboard.press('Escape');
       await expect(form).toHaveCount(0);
-      // Bundled override forms are deliberately outside this opt-in.
+      // (5.17.338) Bundled override forms used to be deliberately outside this
+      // opt-in: the guard installed only when the form carried a scope flag, and
+      // a reader editing a bundled item got a fully editable form with no guard.
+      // That was the hole, not the policy - it is the content most readers
+      // touch. The guard now installs from the presence of a text field, so a
+      // bundled form asks too, and the typing survives a dismissal here exactly
+      // as it does on a custom one.
       await open('builtin');
       await field.fill('Other');
       await page.keyboard.press('Escape');
+      await expect(prompt).toBeVisible();
+      await expect(field).toHaveValue('Other');
+      await prompt.locator('button').last().click();
       await expect(form).toHaveCount(0);
       // Replacing an editor removes old listeners.
       await open();

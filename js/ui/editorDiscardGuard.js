@@ -50,12 +50,28 @@ export const SILENT_CLOSE_MODALS = [
     // cheaper than the extra press every time.
     reason: 'single-field prompt: one short value, cancelled more often than submitted',
   },
+  {
+    marker: '.palette',
+    // The quick-search palette. Its field holds a query, not content: there is
+    // nothing in it a reader could lose, and it is opened and dismissed many
+    // times a session, so a discard prompt there is friction with no saved work
+    // behind it.
+    reason: 'quick-search palette: the field holds a transient query, not content',
+  },
 ];
 
 /** Named, enabled values only. Reverting edits returns to the clean state. */
 export function editorFormSnapshot(unit) {
-  const data = new FormData(unit.tagName === 'FORM' ? unit : unit.querySelector('form') || unit);
-  return JSON.stringify([...data.entries()]);
+  const form = unit.tagName === 'FORM' ? unit : unit.querySelector('form');
+  if (form) return JSON.stringify([...new FormData(form).entries()]);
+  // A panel with fields and no <form> has nothing for FormData to read, and
+  // handing it a div throws. The fields themselves are the state.
+  return JSON.stringify(
+    [...unit.querySelectorAll(TEXT_FIELD_SELECTOR)].map((el) => [
+      el.id || el.name || el.type,
+      el.value ?? el.textContent ?? '',
+    ])
+  );
 }
 
 /** True when this modal must close without asking, by name rather than by class. */
