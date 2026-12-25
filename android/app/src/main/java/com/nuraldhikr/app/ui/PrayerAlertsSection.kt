@@ -212,6 +212,37 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             }
         }
 
+        // THE OPTIONAL BEFORE-REMINDER. Zero is the first chip and the default: the
+        // alert is for the time, and the app does not decide how early a reader wants
+        // to be told. A field with no control is not a setting, which is why this row
+        // exists rather than only the value in the store.
+        Text(
+            text = stringResource(R.string.alerts_before_title),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.testTag("alerts-before-row"),
+        ) {
+            listOf(0, 5, 10, 15).forEach { minutes ->
+                FilterChip(
+                    selected = current.beforeMinutes == minutes,
+                    onClick = {
+                        PrayerSettings.save(context, current.copy(beforeMinutes = minutes))
+                        PrayerAlerts.refresh(context)
+                        refresh++
+                    },
+                    label = {
+                        Text(
+                            if (minutes == 0) stringResource(R.string.alerts_before_none)
+                            else com.nuraldhikr.app.mushaf.toArabicDigits(minutes),
+                        )
+                    },
+                    modifier = Modifier.testTag("alerts-before-$minutes"),
+                )
+            }
+        }
+
         if (!AlertPermissions.notificationsGranted(context)) {
             Column {
                 Text(
