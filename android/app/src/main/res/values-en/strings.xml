@@ -68,4 +68,15 @@
     <string name="method_region_Karachi">South Asia</string>
     <string name="method_region_UmmAlQura">Saudi Arabia</string>
     <string name="method_region_Tehran">Iran</string>
+    <string name="occasion_ramadan_title">Ramadan begins</string>
+    <string name="occasion_ramadan_body">Tomorrow is the first day of Ramadan. The date is estimated and may change with the local sighting.</string>
+    <string name="occasion_last_ten_title">The last ten nights of Ramadan</string>
+    <string name="occasion_last_ten_body">The last ten nights begin tonight. The date is estimated according to the local sighting.</string>
+    <string name="occasion_eid_fitr_title">Eid al-Fitr</string>
+    <string name="occasion_eid_body">Eid is tomorrow. The date is estimated according to the local sighting.</string>
+    <string name="occasion_eid_adha_title">Eid al-Adha</string>
+    <string name="occasion_arafah_title">Day of Arafah</string>
+    <string name="occasion_arafah_body">Tomorrow is the Day of Arafah. The date is estimated according to the local sighting.</string>
+    <string name="occasion_ashura_title">Day of Ashura</string>
+    <string name="occasion_ashura_body">Tomorrow is the Day of Ashura. The date is estimated according to the local sighting.</string>
 </resources>
