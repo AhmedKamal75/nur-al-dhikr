@@ -289,10 +289,23 @@ class ScreenshotTest {
         val top = paperRows.first()
         val bottom = paperRows.last()
 
+        // THE PAGE'S OWN COLUMNS, because the surface around it is dark and would be
+        // counted as ink. The first version measured x = 30..w-30 and found exactly one
+        // line on the phone: the page is 985px wide inside a 1080px still, so the dark
+        // margin down each side put "ink" on every row and the whole page became one
+        // band. On the tablet the margins were 27px and it happened to work - which is
+        // the same accident as every other check that passed for the wrong reason.
+        val paperCols = (0 until w).filter { x ->
+            (top..bottom step 4).count { lum(x, it) > 200 } > (bottom - top + 1) / 8
+        }
+        check(paperCols.size > w / 3) { "$label: the page's columns were not found in the still" }
+        val left = paperCols.first() + 8
+        val right = paperCols.last() - 8
+
         val bands = mutableListOf<IntRange>()
         var start = -1
         for (y in top..bottom) {
-            val inkCount = (30 until w - 30).count { lum(it, y) < 120 }
+            val inkCount = (left until right).count { lum(it, y) < 120 }
             if (inkCount > 5) {
                 if (start < 0) start = y
             } else if (start >= 0) {
@@ -304,7 +317,7 @@ class ScreenshotTest {
 
         val means = bands.filter { it.last - it.first >= 12 }.mapNotNull { band ->
             val values = mutableListOf<Int>()
-            for (y in band) for (x in 30 until w - 30) {
+            for (y in band) for (x in left until right) {
                 val v = lum(x, y)
                 if (v < 120) values += v
             }
