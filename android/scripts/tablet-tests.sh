@@ -28,7 +28,21 @@ rc=0
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.ScreenshotTest \
   || rc=$?
 
-adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/tablet-focus.txt" || true
+# WHAT WINDOW THE STILLS CAME FROM, in numbers. The first tablet run's stills were
+# all 1600x1752 - 800x876dp - on a device this script had just set to 800x1280dp, and
+# nothing in the artifact said which of the two was real. A still whose window size is
+# unknown cannot be judged against a width the tests claim.
+{
+  echo "wm size: $(adb shell wm size | tr -d '\r')"
+  echo "wm density: $(adb shell wm density | tr -d '\r')"
+  echo "--- dumpsys window displays (geometry)"
+  adb shell dumpsys window displays 2>/dev/null | grep -E 'init=|cur=|app=|density' | head -20 || true
+  echo "--- focus"
+  adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' || true
+  echo "--- fit measurements"
+  adb logcat -d -s SCREENSHOT:* 2>/dev/null | grep -E 'fit |face ' || true
+} > "$RUNNER_TEMP/tablet-focus.txt" 2>&1 || true
+cat "$RUNNER_TEMP/tablet-focus.txt"
 adb pull /sdcard/Pictures/NurAlDhikr "$stills" || true
 ls -la "$stills" || true
 
