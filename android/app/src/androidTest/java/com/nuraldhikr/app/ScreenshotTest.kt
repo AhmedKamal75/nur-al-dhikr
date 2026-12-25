@@ -7,6 +7,7 @@ import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.util.Log
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
@@ -518,7 +519,10 @@ class ScreenshotTest {
             ) {
                 NurShell(mode = ThemeMode.Dark) {
                     androidx.compose.foundation.layout.Box(
-                        modifier = androidx.compose.ui.Modifier.width(widthDp.dp)
+                        // requiredWidth, not width: the page fills its parent, so
+                        // a plain width was overridden and both stills came out
+                        // the same page at the same size.
+                        modifier = androidx.compose.foundation.layout.requiredWidth(widthDp.dp)
                     ) {
                         com.nuraldhikr.app.mushaf.MushafGridPage(
                             pageNumber = 534,

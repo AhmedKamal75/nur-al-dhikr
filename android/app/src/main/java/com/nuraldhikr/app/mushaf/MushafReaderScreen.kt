@@ -56,10 +56,11 @@ enum class MushafMode { FIXED, FLOW }
 fun MushafReaderScreen(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    // The study tools live in the web bundle: tafsir, translations, word study,
-    // recitation. This hands the reader there ON THE SAME PAGE rather than
-    // replacing them, so the panel is one implementation and it is the one the
-    // web app already has. Closing it returns to the page the reader was on.
+    // There is no panel handoff. The web app is not bundled into this app -
+    // `assets/reading` is a placeholder - so a handoff would hand the reader to a
+    // route that does not exist. The parameter stays because the bar is built to
+    // hold a variable number of actions and this is where the panel action will
+    // go when the panels are native.
     onOpenPanel: ((Int) -> Unit)? = null,
     ink: Color = MaterialTheme.colorScheme.onBackground,
 ) {

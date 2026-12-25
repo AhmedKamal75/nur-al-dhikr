@@ -144,32 +144,22 @@ private fun ReadingScreen(onBack: () -> Unit) {
                 )
             }
         }
-        // THE PANEL HANDOFF. The study tools are the web app's and stay there;
-        // what the handoff must do is land on the same page and come back to it.
-        // A jump that loses the page is worse than no panel, because it teaches
-        // the reader that tapping is a risk.
-        var panelPage by rememberSaveable { mutableStateOf<Int?>(null) }
+        // NO PANEL HANDOFF. It was built on a premise that turned out to be
+        // false: that the reading route in this app is the web app with the
+        // native reader beside it. It is not - `assets/reading` is a placeholder
+        // that proves ES modules and local fetch work inside a WebView, and the
+        // web app is not bundled. Handing a reader to a route that does not
+        // exist is worse than not offering the panel, so the handoff is gone and
+        // the flag stays compiled out until there is a real reason for a WebView
+        // in this app.
         val readingContext = androidx.compose.ui.platform.LocalContext.current
-        when {
-            panelPage != null -> {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    TextButton(onClick = { panelPage = null }) {
-                        Text(stringResource(R.string.reading_close_panel))
-                    }
-                    ReadingWebView(
-                        startPath = "reading/index.html#/mushaf?page=${panelPage}",
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            }
-            native -> {
-                com.nuraldhikr.app.mushaf.MushafReaderScreen(
-                    pageNumber = com.nuraldhikr.app.mushaf.MushafPosition(readingContext).lastPage(),
-                    modifier = Modifier.fillMaxSize(),
-                    onOpenPanel = { panelPage = it },
-                )
-            }
-            else -> ReadingWebView(modifier = Modifier.fillMaxSize())
+        if (native) {
+            com.nuraldhikr.app.mushaf.MushafReaderScreen(
+                pageNumber = com.nuraldhikr.app.mushaf.MushafPosition(readingContext).lastPage(),
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            ReadingWebView(modifier = Modifier.fillMaxSize())
         }
     }
 }
