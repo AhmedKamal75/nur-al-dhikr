@@ -64,14 +64,36 @@ test('the opt-out list is one enumerated list, every entry named with a reason',
   assert.equal(closesSilently({ querySelector: () => null }), false);
 });
 
-test('closeModal asks before discarding, and a submit makes it quiet', () => {
-  const src = readFileSync(ROOT + 'js/ui/modal.js', 'utf8');
-  assert.match(src, /export function closeModal\(\{ force = false \} = \{\}\)/, 'force is opt-in');
-  assert.match(src, /editorGuard\.isDirty\(\)/, 'the programmatic door asks the guard');
-  assert.match(src, /editorGuard\.requestClose\(\)/, 'and the guard owns the asking');
+test('closeModal asks before discarding, and a FAILED save still asks', () => {
+  const modal = readFileSync(ROOT + 'js/ui/modal.js', 'utf8');
   assert.match(
-    readFileSync(ROOT + 'js/ui/editorDiscardGuard.js', 'utf8'),
-    /root\.addEventListener\('submit', submit, true\)/,
-    'a submit marks the reader as having committed, so a post-save close is not asked'
+    modal,
+    /export function closeModal\(\{ force = false \} = \{\}\)/,
+    'force is opt-in'
+  );
+  assert.match(modal, /editorGuard\.isDirty\(\)/, 'the programmatic door asks the guard');
+  assert.match(modal, /editorGuard\.requestClose\(\)/, 'and the guard owns the asking');
+
+  const guard = readFileSync(ROOT + 'js/ui/editorDiscardGuard.js', 'utf8');
+  // The rule is "the save succeeded", not "a submit happened". A guard that goes
+  // quiet on submit would discard the text of a FAILED save through the door
+  // built to protect it - the sadaqah shape, reached from the other side.
+  assert.doesNotMatch(
+    guard,
+    /addEventListener\('submit'/,
+    'no submit listener: a submit is not a commit'
+  );
+  assert.doesNotMatch(
+    guard,
+    /committed = true/,
+    'nothing marks the form clean before the save returns'
+  );
+
+  // And the handlers that DO know the save succeeded say so.
+  const forms = readFileSync(ROOT + 'js/app/forms.js', 'utf8');
+  assert.match(
+    forms,
+    /if \(result\.success\) \{\s*closeModal\(\{ force: true \}\)/,
+    'the item save closes with force only inside its success branch'
   );
 });

@@ -93,7 +93,6 @@ export function installEditorDiscardGuard(root, { close, text }) {
   const closeButton = root.querySelector('.modal__close');
   const originalLabel = panel?.getAttribute('aria-labelledby');
   let prompt = null;
-  let committed = false;
   let focus = unit.querySelector('input,textarea,select');
   let scroll = 0;
   let selection = null;
@@ -152,9 +151,17 @@ export function installEditorDiscardGuard(root, { close, text }) {
     keepButton.focus({ preventScroll: true });
     body().scrollTop = 0;
   }
-  /** Anything the reader typed that has not been committed. */
+  /**
+   * Anything the reader typed that has not been committed.
+   *
+   * (v5.17.337, C123) This is the form against its opening snapshot, and nothing
+   * else. An earlier draft also went quiet the moment a submit fired, so the
+   * save handlers would not be asked about the thing they had just saved - but a
+   * submit that FAILS is not a commit, and a handler that closes after a failed
+   * save would then discard the text through the door built to protect it. The
+   * caller that knows the save succeeded says so, with closeModal({ force: true }).
+   */
   function isDirty() {
-    if (committed) return false;
     return editorFormSnapshot(form) !== initial;
   }
   function click(e) {
@@ -183,23 +190,13 @@ export function installEditorDiscardGuard(root, { close, text }) {
     if (prompt) keep();
     else ask();
   }
-  // A submit is the reader asking to commit: from then on the guard is quiet,
-  // so the handler that closes the modal after a successful save is not asked
-  // "discard changes?" about the thing it just saved. A rejected submit leaves
-  // the modal open with the guard still quiet, which is the safe direction -
-  // the text is on screen, and the reader can dismiss it deliberately.
-  function submit() {
-    committed = true;
-  }
   root.addEventListener('focusin', remember);
   root.addEventListener('click', click, true);
-  root.addEventListener('submit', submit, true);
   document.addEventListener('keydown', key, true);
   return {
     dispose: () => {
       root.removeEventListener('focusin', remember);
       root.removeEventListener('click', click, true);
-      root.removeEventListener('submit', submit, true);
       document.removeEventListener('keydown', key, true);
     },
     isDirty,

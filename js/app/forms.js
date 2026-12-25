@@ -153,7 +153,7 @@ export const formHandlers = {
       showToast(t('mushaf.jumpInvalid', lang));
       return;
     }
-    closeModal();
+    closeModal({ force: true });
     go(VIEWS.MUSHAF, { page: String(clampPage(rawPage)) });
   },
 
@@ -177,7 +177,7 @@ export const formHandlers = {
       return; // keep the form open so the person can fix it
     }
     store.dispatch(actions.setKhatmaPlan({ startDate, targetDate, dailyTarget }));
-    closeModal();
+    closeModal({ force: true });
     // (v5.2.18/19) the track panel loads on demand (static import pulled
     // the whole book view into the boot parse).
     openLazyModal(
@@ -245,7 +245,7 @@ export const formHandlers = {
         const { prefs } = addItemToCategory(store.getState(), form.dataset.categoryId, fields);
         store.dispatch(actions.updateSettings({ contentPrefs: prefs }));
       }
-      closeModal();
+      closeModal({ force: true });
       showToast(t('editor.saved', store.getState().settings.language));
       return;
     }
@@ -256,7 +256,7 @@ export const formHandlers = {
       form.dataset.itemId || null
     );
     if (result.success) {
-      closeModal();
+      closeModal({ force: true });
       // Save still succeeds either way — this is a heads-up, not a block —
       // but it's no longer silent (see product review: an item saved with
       // no Arabic text and no translation previously gave zero feedback).
@@ -304,7 +304,7 @@ export const formHandlers = {
         });
         store.dispatch(actions.updateSettings({ contentPrefs: prefs }));
       }
-      closeModal();
+      closeModal({ force: true });
       return;
     }
     if (form.dataset.categoryId) {
@@ -320,7 +320,7 @@ export const formHandlers = {
         nameAr: fd.get('nameAr'),
       });
     }
-    closeModal();
+    closeModal({ force: true });
   },
 
   library: (form) => {
@@ -341,7 +341,7 @@ export const formHandlers = {
           }),
         })
       );
-      closeModal();
+      closeModal({ force: true });
       return;
     }
     if (form.dataset.libraryId) {
@@ -352,7 +352,7 @@ export const formHandlers = {
     } else {
       editorApi.createLibrary({ nameEn: fd.get('nameEn'), nameAr: fd.get('nameAr') });
     }
-    closeModal();
+    closeModal({ force: true });
   },
 
   schedule: (form) => {
@@ -390,7 +390,7 @@ export const formHandlers = {
         })
       );
     }
-    closeModal();
+    closeModal({ force: true });
     showToast(t('schedule.saved', store.getState().settings.language));
   },
 
@@ -411,7 +411,7 @@ export const formHandlers = {
       const cur = store.getState().settings.audio || {};
       store.dispatch(actions.updateSettings({ audio: { ...cur, echoPauseMs } }));
     }
-    closeModal();
+    closeModal({ force: true });
     quranAudioClick['surah-play']({
       surah: form.dataset.surah,
       from: String(from),
@@ -428,7 +428,7 @@ export const formHandlers = {
         notifications.makeReminder({ id: uid('rem'), time: fd.get('time'), label: fd.get('label') })
       )
     );
-    closeModal();
+    closeModal({ force: true });
   },
 
   'prayer-location': (form) => {
@@ -472,7 +472,7 @@ export const formHandlers = {
         cityId,
       })
     );
-    closeModal();
+    closeModal({ force: true });
   },
 
   'calendar-note': (form) => {
@@ -520,7 +520,7 @@ export const formHandlers = {
       note.createdAt = Date.now();
       store.dispatch(actions.addCalendarNote(note));
     }
-    closeModal();
+    closeModal({ force: true });
     showToast(t('common.done', store.getState().settings.language));
   },
 
@@ -562,7 +562,7 @@ export const formHandlers = {
         server: check.server,
       })
     );
-    closeModal();
+    closeModal({ force: true });
     showToast(t('common.done', lang));
   },
 
@@ -571,7 +571,7 @@ export const formHandlers = {
     const key = String(form.dataset.key || '');
     const fd = new FormData(form);
     const text = String(fd.get('note') ?? '');
-    closeModal();
+    closeModal({ force: true });
     store.dispatch(actions.setHadithNote(key, text));
     const lang = store.getState().settings.language;
     showToast(t(text.trim() ? 'hadith.noteSaved' : 'hadith.noteDeleted', lang));
@@ -583,7 +583,7 @@ export const formHandlers = {
     const key = String(form.dataset.key || '');
     const fd = new FormData(form);
     const text = String(fd.get('note') ?? '');
-    closeModal();
+    closeModal({ force: true });
     store.dispatch(actions.setAyahNote(key, text));
     const lang = store.getState().settings.language;
     showToast(t(text.trim() ? 'notes.saved' : 'notes.deleted', lang));
