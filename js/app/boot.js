@@ -29,7 +29,7 @@ import { applyTheme, watchSystemTheme } from '../core/theme.js';
 import { applyTajweedColors } from './handlers/quran.js';
 import { handleImportFile } from './fileImports.js';
 import { isBackupFile, parseProtocolLaunch, parseShareTarget } from '../domain/launchIntents.js';
-import { loadLibraries, refreshLibraryIndex } from './net.js';
+import { loadLibraries, loadReferenceLocalisation, refreshLibraryIndex } from './net.js';
 import { showToast } from '../ui/toast.js';
 import {
   nextRecoveryNotice,
@@ -197,7 +197,14 @@ export async function boot() {
       }
     });
 
-    const { documents, order } = await loadLibraries();
+    // The citation map is not content and nothing renders a citation before the
+    // libraries land, so it loads beside them rather than in front of them: a
+    // slow map must not hold up the first paint, and a missing one must not
+    // fail the boot.
+    const [{ documents, order }] = await Promise.all([
+      loadLibraries(),
+      loadReferenceLocalisation(),
+    ]);
     store.dispatch(actions.bootComplete({ documents, order, itemIndex: {} }));
     refreshLibraryIndex();
     rt.lastCustomContentRef = store.getState().customContent;

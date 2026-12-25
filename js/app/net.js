@@ -10,7 +10,8 @@
  * Data fetching now lives here, dependency-free.
  */
 
-import { CATALOG_URL } from '../core/config.js';
+import { CATALOG_URL, REFERENCE_LOCALISATION_URL } from '../core/config.js';
+import { setReferenceLocalisation } from '../domain/localeContent.js';
 import { fetchWithTimeout, FETCH_TIMEOUT_MS } from '../core/fetch.js';
 import { migrate } from '../core/migration.js';
 import { processDocument } from '../core/schema.js';
@@ -169,6 +170,26 @@ export function buildItemIndex(documents, customContent) {
     }
   }
   return index;
+}
+
+/**
+ * The citation map, loaded once at boot beside the catalog.
+ *
+ * It is not content: it is the words a citation is built from, shared with the
+ * native app so an Arabic reader sees the same line in both. A failed fetch
+ * leaves it unset rather than blocking boot, and an unset map renders an
+ * unmapped source as nothing instead of as Latin.
+ */
+export async function loadReferenceLocalisation() {
+  try {
+    const map = await fetchJSON(REFERENCE_LOCALISATION_URL);
+    setReferenceLocalisation(map);
+    return map;
+  } catch (err) {
+    console.error('[net] Failed to load reference-localisation.json', err);
+    setReferenceLocalisation(null);
+    return null;
+  }
 }
 
 export async function loadLibraries() {

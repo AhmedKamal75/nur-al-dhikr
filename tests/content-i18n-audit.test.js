@@ -27,6 +27,7 @@ import {
   translationFor,
   virtueFor,
   collectionFor,
+  setReferenceLocalisation,
   narratorFor,
   referencePartsFor,
   noteFor,
@@ -35,6 +36,12 @@ import { cardHTML } from '../js/ui/card.js';
 import { applyItemOverrides, hasPendingScholarlyReview } from '../js/domain/contentLens.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// The citation map is the only table now: load the real file rather than a
+// fixture, so a test that passes here passes on the words the app ships.
+setReferenceLocalisation(
+  JSON.parse(readFileSync(join(ROOT, 'data/reference-localisation.json'), 'utf8')),
+);
 
 /* ------------------------------------------------------------------ */
 /* Part 1 — localeContent unit contract                                 */

@@ -36,6 +36,8 @@ export const DB_NAME = 'nurAlDhikrDB';
 export const DB_VERSION = 1;
 
 export const CATALOG_URL = 'data/catalog.json';
+/** The citation map: one file, read by the web app and by the native app. */
+export const REFERENCE_LOCALISATION_URL = 'data/reference-localisation.json';
 /** (v5.17.224, C40) the last few release notes, generated from docs/RELEASES.md. */
 export const WHATS_NEW_URL = 'data/whats-new.json';
 
