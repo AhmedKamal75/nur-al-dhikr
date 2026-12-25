@@ -494,6 +494,32 @@ class ScreenshotTest {
     // the allowance between and 534 has few, so the same count can look right on
     // one page and stretched on the other. Fifteen against eighteen, on both
     // pages, is what decides it.
+    // THE PANEL HANDOFF'S DEEP LINK, IN A REAL WEBVIEW. The route the native
+    // reader hands to is the web app's own (#/mushaf?page=N), and whether the
+    // router resolves it when the bundle is served from the asset origin is a
+    // question only a WebView can answer. This still is that answer: if the
+    // mushaf page renders, the handoff lands where it says it does.
+    @Test
+    fun mushafWebDeepLink() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                com.nuraldhikr.app.reading.ReadingWebView(
+                    startPath = "reading/index.html#/mushaf?page=534",
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                )
+            }
+        }
+        // The bundle has to parse and route before there is anything to look at.
+        rule.waitForIdle()
+        Thread.sleep(6000)
+        rule.waitForIdle()
+        save("mushaf-web-deeplink.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
     // 1.7em and a longest of 2.7em, so the planner spends toward the first and
     // may only reach the second on a line that cannot otherwise reach the edge.
