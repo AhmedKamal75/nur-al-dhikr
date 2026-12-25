@@ -315,6 +315,8 @@ export const RETIRED_ITEM_IDS = new Set([
   'glm-topical-kn-002',
   'glm-topical-gd-006',
   'glm-topical-wd-003',
+  'glm-ram-013',
+  'glm-ram-029',
 ]);
 
 export const RETIRED_CATEGORY_IDS = new Set([

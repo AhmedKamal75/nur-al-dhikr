@@ -7540,11 +7540,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
             "notes": "A supplication before recitation carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "Hasan",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7565,51 +7565,6 @@
           "related": [],
           "notes": "",
           "order": 11
-        },
-        {
-          "id": "glm-ram-013",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua for Completion of Quran in Ramadan",
-            "ar": "دعاء ختم القرآن في رمضان"
-          },
-          "arabic": "صَدَقَ اللَّهُ الْعَظِيمُ",
-          "transliteration": "Sadaqallahu al-azeem",
-          "translation": {
-            "en": "Allah the Almighty has spoken the truth",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Hasan",
-            "url": "",
-            "notes": "A formula said at the close of recitation; it is not a narration, so it carries no collection. Previously recorded as: Scholarly practice."
-          },
-          "grade": "Hasan",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "Commonly said upon completing the recitation of the entire Quran. In Ramadan, completing the Quran is a common goal. While this exact phrase is not a hadith, it is a widespread scholarly practice. A more complete supplication after khatm includes: O Allah, through the Quran, honor us, and do not disgrace us. (Scholarly practice).",
-            "ar": "يقال عادة عند ختم القرآن كاملا، وفي رمضان يكثر الختم، وهذه الصيغة بعينها ليست حديثا بل عمل علمي شائع، ومن أتم الدعاء بعد الختم: اللهم بالقرآن شرفنا ولا تذلنا."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "quran",
-            "completion",
-            "khatm"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 12
         },
         {
           "id": "glm-ram-014",
@@ -7654,7 +7609,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "glm-ram-015",
@@ -7699,7 +7654,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "glm-ram-016",
@@ -7744,7 +7699,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         },
         {
           "id": "glm-ram-019",
@@ -7789,7 +7744,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 16
+          "order": 15
         },
         {
           "id": "glm-ram-020",
@@ -7810,11 +7765,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
             "notes": "A greeting attributed to the practice of the Companions; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly practice from Sahabah."
           },
-          "grade": "Hasan",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7834,7 +7789,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 17
+          "order": 16
         },
         {
           "id": "glm-ram-021",
@@ -7855,11 +7810,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
             "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "Hasan",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7879,7 +7834,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 18
+          "order": 17
         },
         {
           "id": "glm-ram-022",
@@ -7924,7 +7879,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 19
+          "order": 18
         },
         {
           "id": "glm-ram-023",
@@ -7969,7 +7924,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "glm-ram-024",
@@ -8014,7 +7969,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         },
         {
           "id": "glm-ram-025",
@@ -8059,7 +8014,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 22
+          "order": 21
         },
         {
           "id": "glm-ram-027",
@@ -8104,7 +8059,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 23
+          "order": 22
         },
         {
           "id": "glm-ram-028",
@@ -8149,52 +8104,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 24
-        },
-        {
-          "id": "glm-ram-029",
-          "category_id": "ramadan-duas",
-          "title": {
-            "en": "Dua Before Fasting Each Day",
-            "ar": "الدعاء قبل الصيام كل يوم"
-          },
-          "arabic": "نَوَيْتُ الصَّوْمَ غَدًا أَدَاءً لِفَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلَّهِ تَعَالَىٰ",
-          "transliteration": "Nawaytus-sawma ghadan ada-an lifaridi shahri Ramadan hadhihis-sanati lillahi ta'ala",
-          "translation": {
-            "en": "I intend to fast tomorrow, performing the obligation of this month of Ramadan this year, for Allah the Exalted.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": "The intention formula as stated in fiqh works; it is not a narration, so it carries no collection. Previously recorded as: Fiqh consensus."
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The niyyah (intention) for fasting must be made each night before Fajr. While this is the standard intention formula, one can also make a more heartfelt dua: O Allah, I intend to fast for You tomorrow, so accept it from me and make it easy for me.",
-            "ar": "نية الصوم تجب كل ليلة قبل الفجر، وهذه الصيغة المعتادة للنية، ويجوز دعاء قلبي أعمق: اللهم إني نويت صوم غد لك فتقبله مني ويسره لي."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "ramadan",
-            "niyyah",
-            "intention",
-            "daily"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 25
+          "order": 23
         },
         {
           "id": "glm-ram-030",
@@ -8215,11 +8125,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
             "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
           },
-          "grade": "Hasan",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -8239,7 +8149,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 26
+          "order": 24
         },
         {
           "id": "glm-ram-031",
@@ -8284,7 +8194,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 27
+          "order": 25
         }
       ]
     },
@@ -10074,11 +9984,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
             "notes": "Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them."
           },
-          "grade": "Sahih",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10168,11 +10078,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Athar",
+            "grading": "",
             "url": "",
             "notes": "A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749."
           },
-          "grade": "Athar",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10311,11 +10221,11 @@
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Athar",
+            "grading": "",
             "url": "",
             "notes": "Compiled from Sahih al-Bukhari 5748 and 5749; Sahih Muslim 2186, 2191 and 2192; and Zaad al-Ma'aad (Ibn al-Qayyim). The card compiles several narrations, so it makes no claim to be one of them."
           },
-          "grade": "Athar",
+          "grade": "",
           "custom_grade": {
             "en": "",
             "ar": ""
