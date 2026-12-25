@@ -45,6 +45,30 @@ was a number true of one thing used for another. So: state what a number was
 measured ON and IN, and when it moves, convert it through a measurement rather
 than through arithmetic.
 
+## WHAT FIXED MODE ACTUALLY REPRODUCES
+
+Fixed mode reproduces **QUL's transcription of the 1405H Madinah print, not the
+print**. They are different things on at least two of the twelve visible lines of
+page 534, and the transcription is what ships because it is licensed and
+machine-readable. The stretch fills the gap the transcription opens; it is not
+compensating for a fault in our own work.
+
+Two consequences worth stating before anyone tunes anything:
+
+- The app's lines average 7.6 words over page 534's thirteen verse lines (8, 8,
+  7, 10, 7, 9, 8, 7, 7, 8, 5, 9, 6). The page is not sparse; it is full of words.
+- The print's own per-line word counts cannot be recovered from the photograph we
+  have. Its words are set so tightly that the gaps between them are 6-8px and the
+  gaps inside a word are 2-5px, so any threshold that separates them is a guess.
+  A sharper photograph of the same page would settle it.
+
+And the proportion that does not depend on the page's cropped edges: the print's
+text block is 544 wide on a 71px line pitch, a column 7.5 pitches wide; the app's
+is 848 wide on a 92px pitch, 9.2. The app's column is about 23 per cent wider
+relative to its line pitch, which is why its type comes out smaller relative to
+the column (0.024 of the column, against the print's 0.039) and why the stretch
+has more to close.
+
 ## THE DESIGN: TWO RULES AND A SIZE
 
 **Rule one: cap the run at the print's longest.** The ceiling is a fraction of
