@@ -144,13 +144,32 @@ private fun ReadingScreen(onBack: () -> Unit) {
                 )
             }
         }
-        if (native) {
-            com.nuraldhikr.app.mushaf.MushafReaderScreen(
-                pageNumber = com.nuraldhikr.app.mushaf.MushafPosition(androidx.compose.ui.platform.LocalContext.current).lastPage(),
-                modifier = Modifier.fillMaxSize(),
-            )
-        } else {
-            ReadingWebView(modifier = Modifier.fillMaxSize())
+        // THE PANEL HANDOFF. The study tools are the web app's and stay there;
+        // what the handoff must do is land on the same page and come back to it.
+        // A jump that loses the page is worse than no panel, because it teaches
+        // the reader that tapping is a risk.
+        var panelPage by rememberSaveable { mutableStateOf<Int?>(null) }
+        val readingContext = androidx.compose.ui.platform.LocalContext.current
+        when {
+            panelPage != null -> {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    TextButton(onClick = { panelPage = null }) {
+                        Text(stringResource(R.string.reading_close_panel))
+                    }
+                    ReadingWebView(
+                        startPath = "reading/index.html#/mushaf?page=${panelPage}",
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
+            native -> {
+                com.nuraldhikr.app.mushaf.MushafReaderScreen(
+                    pageNumber = com.nuraldhikr.app.mushaf.MushafPosition(readingContext).lastPage(),
+                    modifier = Modifier.fillMaxSize(),
+                    onOpenPanel = { panelPage = it },
+                )
+            }
+            else -> ReadingWebView(modifier = Modifier.fillMaxSize())
         }
     }
 }

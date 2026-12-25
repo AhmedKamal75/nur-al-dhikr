@@ -54,6 +54,11 @@ enum class MushafMode { FIXED, FLOW }
 fun MushafReaderScreen(
     pageNumber: Int,
     modifier: Modifier = Modifier,
+    // The study tools live in the web bundle: tafsir, translations, word study,
+    // recitation. This hands the reader there ON THE SAME PAGE rather than
+    // replacing them, so the panel is one implementation and it is the one the
+    // web app already has. Closing it returns to the page the reader was on.
+    onOpenPanel: ((Int) -> Unit)? = null,
     ink: Color = MaterialTheme.colorScheme.onBackground,
 ) {
     val context = LocalContext.current
@@ -98,6 +103,11 @@ fun MushafReaderScreen(
             ) { mode = MushafMode.FLOW; notice = null }
             TextButton(onClick = { jumpOpen = true }) {
                 Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
+            }
+            if (onOpenPanel != null) {
+                TextButton(onClick = { onOpenPanel(page) }) {
+                    Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+                }
             }
             TextButton(onClick = { marked = bookmarks.toggle(page) }) {
                 Text(

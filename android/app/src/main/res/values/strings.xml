@@ -43,4 +43,6 @@
     <string name="mushaf_bookmarked">محفوظة</string>
     <string name="reading_web">الويب</string>
     <string name="reading_native">المصحف</string>
+    <string name="mushaf_panel">الدراسة</string>
+    <string name="reading_close_panel">رجوع إلى الصفحة</string>
 </resources>
