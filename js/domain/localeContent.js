@@ -404,7 +404,7 @@ function quranSourceSegment(collection) {
  * citations, so they are only meaningful after the collection names the Qur'an.
  * Returns null rather than guessing when that source evidence is absent.
  */
-export function surahNumberFor(ref) {
+function surahNumberFor(ref) {
   const source = quranSourceSegment(ref.collection);
   if (!source) return null;
 
