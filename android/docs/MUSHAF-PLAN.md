@@ -80,6 +80,18 @@ two-way error.
 The type is now the print's proportion of the column (0.0394), with the fit kept
 as a downward correction for a page that genuinely overflows.
 
+## ON A PHONE THE PAGE IS WIDTH-BOUND
+
+A mushaf page is proportionally taller than the space a phone has under its
+chrome, so fitting the page to the width always leaves vertical room over. The
+only choices are where that room goes and what fills it:
+
+- The page starts at the top of the space below the bar and the room sits below
+  it, because the top of a page is where a reader's eye starts and a gap above it
+  reads as a page that has slid down.
+- The chrome lives in that room rather than eating the page's height. Chrome
+  should occupy space the page cannot use, not space it could.
+
 ## WHAT FIXED MODE ACTUALLY REPRODUCES
 
 Fixed mode reproduces **QUL's transcription of the 1405H Madinah print, not the

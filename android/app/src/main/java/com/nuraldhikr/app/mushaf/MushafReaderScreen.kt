@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -179,14 +180,22 @@ fun MushafReaderScreen(
                 },
             )
         }
+        // THE PAGE IS PLACED, NOT DROPPED. On a phone the page is width-bound - a
+        // mushaf page is proportionally taller than a phone's space under the bar
+        // - so there is always vertical room over, and the only choices are where
+        // it goes and what fills it. It goes BELOW the page, because the top of a
+        // page is where a reader's eye starts and a gap above it reads as a page
+        // that has slid down.
+        Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         MushafGridPage(
             pageNumber = page,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.fillMaxWidth(),
             readerFontScale = scale,
             // Flow mode is fixed mode with no stretch at all: the same page, the
             // same type, the same line breaks, and the ceiling at zero.
             joinCapTatweels = if (mode == MushafMode.FLOW) 0 else null,
         )
+        }
     }
 }
 
