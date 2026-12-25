@@ -352,6 +352,57 @@ jobs:
       - name: Five-route boot at phone width
         run: EVIDENCE_MATRIX=1 npx playwright test tests/e2e/smoke.spec.js --project=phone --workers=2 --retries=0
 
+  rendered-language:
+    # (2026-12-25, C114) The one spec that keeps all four viewport widths on the
+    # pre-merge path, because of run #2141: at 3f4cdbd3 this sweep found
+    # «2026-W52» in the Arabic journal header at TABLET width only - desktop,
+    # phone and phone-landscape passed in the same run. That is exactly the
+    # class the evidence matrix's viewport axis used to catch before merge, and
+    # removing the matrix without this would let the next one reach a reader.
+    #
+    # One job, not four: this spec pins no viewport of its own, so its widths
+    # come from the four EVIDENCE_MATRIX projects, which are one engine at four
+    # sizes. EVIDENCE_MATRIX=1 with a single spec path walks all four widths
+    # with one browser install. Measured in #2141's leg: 37.7s desktop, 32.8s
+    # phone, 36.6s phone-landscape, 28.4s tablet.
+    #
+    # What it does NOT cover, stated here so nobody reads it as the matrix:
+    # device emulation (the phone project is Pixel 5 at DPR 2.75 with touch; the
+    # tablet project is a bare 1024x768 viewport), and everything the matrix
+    # asserted outside this spec. A defect that needs a device metric rather
+    # than a width is not seen here.
+    name: rendered-language (4 widths)
+    needs: preflight
+    if: needs.preflight.outputs.docs_only != 'true' && !inputs.e2e_grep
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run compress-data
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Install system dependencies for Chromium
+        timeout-minutes: 25
+        run: npx playwright install-deps chromium
+      - name: Install the Chromium browser
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      # It asserts the finding, not the absence of a crash: verdict() fails the
+      # test on any untriaged finding in either language, per route and per
+      # width, and prints the selector and the offending text.
+      - name: The bilingual sweep at four widths
+        run: EVIDENCE_MATRIX=1 npx playwright test tests/e2e/rendered-language.spec.js --workers=4 --retries=0
+
   browser-evidence:
     # An evidence producer, not an assertion gate. It writes traces
     # and screenshots for a human to read; it asserts almost nothing the e2e job
