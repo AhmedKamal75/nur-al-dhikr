@@ -48,35 +48,40 @@ const allCards = () =>
     return (doc.categories || []).flatMap((c) => (c.items || []).map((item) => ({ name, item })));
   });
 
-const hasExplicitQuranSource = (collection) =>
-  String(collection || '')
-    .split(/[;,؛]/)
-    .some(
-      (segment) =>
-        /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
-          segment.trim()
-        ) ||
-        /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(segment.trim()) ||
-        /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(segment.trim())
+const hasExplicitQuranSource = (collection) => {
+  const segments = String(collection || '').split(/[;,؛]/);
+  return segments.some((segment) => {
+    const value = segment.trim();
+    return (
+      /^(?:the\\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}|$)/i.test(value) ||
+      /^surahs?\\s+.+?\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}/i.test(value) ||
+      /^القرآن(?: الكريم)?(?:\\s+\\d{1,3}\\s*[:\\u066A]\\s*\\d{1,3}|$)/.test(value)
     );
+  });
+};
 
 const legacySurahNumberFor = (ref) => {
   const chapter = Number(String(ref.chapter ?? '').trim());
   if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
-  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(String(ref.collection || ''));
+
+  const inCollection = /(\\d{1,3})\\s*[:\\u066A]\\s*\\d{1,3}/.exec(
+    String(ref.collection || '')
+  );
   if (inCollection) {
     const n = Number(inCollection[1]);
     if (n >= 1 && n <= 114) return n;
   }
-  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.exec(
+
+  const inHadith = /^(\\d{1,3})\\s*[:\\u066A]\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?$/.exec(
     String(ref.hadith || '').trim()
   );
   if (inHadith) {
     const n = Number(inHadith[1]);
     if (n >= 1 && n <= 114) return n;
   }
+
   const bare = String(ref.hadith || '').trim();
-  if (/^\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
+  if (/^\\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
     const n = Number(bare);
     if (n >= 1 && n <= 114) return n;
   }
@@ -201,7 +206,7 @@ describe('a surah number requires a Qur’anic source', () => {
   });
 
   test(
-    'the nine-catalog sweep preserves source-backed resolutions and rejects every unbacked numeric guess',
+    'the nine-catalog sweep keeps valid Qur’an references and rejects unbacked guesses',
     () => {
       const cards = allCards();
       const sourceBacked = cards.filter(
