@@ -18,7 +18,7 @@ device.**
 
 ## Features
 
-**Remembrance.** 979 Adhkar, Duas and Divine Names across nine libraries
+**Remembrance.** 995 Adhkar, Duas and Divine Names across nine libraries
 (adhkar, 25 categories of duas, Qur'anic and Prophets' duas, the 99 Names,
 reflections, PDF duas, Daily Sunnah, special days), with references,
 honest authenticity gradings, diacritic-insensitive Arabic search,
