@@ -20,6 +20,8 @@ data class PrayerSettings(
     val zone: String,
     val methodId: String,
     val asr: PrayerEngine.AsrSchool,
+    /** The chosen city's name, when the reader picked one; null for the device. */
+    val placeName: String? = null,
 ) {
     val isSet: Boolean get() = latitude != null && longitude != null
     val zoneId: ZoneId get() = runCatching { ZoneId.of(zone) }.getOrDefault(ZoneId.systemDefault())
@@ -31,6 +33,7 @@ data class PrayerSettings(
         private const val KEY_ZONE = "zone"
         private const val KEY_METHOD = "method"
         private const val KEY_ASR = "asr"
+        private const val KEY_PLACE = "place_name"
 
         fun load(context: Context): PrayerSettings {
             val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -44,6 +47,7 @@ data class PrayerSettings(
                 asr = runCatching {
                     PrayerEngine.AsrSchool.valueOf(prefs.getString(KEY_ASR, null) ?: "Standard")
                 }.getOrDefault(PrayerEngine.AsrSchool.Standard),
+                placeName = prefs.getString(KEY_PLACE, null),
             )
         }
 
@@ -58,6 +62,7 @@ data class PrayerSettings(
             } else {
                 editor.remove(KEY_LAT).remove(KEY_LON)
             }
+            editor.putString(KEY_PLACE, settings.placeName)
             editor.putString(KEY_ZONE, settings.zone)
                 .putString(KEY_METHOD, settings.methodId)
                 .putString(KEY_ASR, settings.asr.name)

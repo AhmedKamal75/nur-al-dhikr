@@ -94,10 +94,19 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
         )
 
         // THE STATE LINE. One sentence, and it is the truth rather than a wish.
+        // A CHOSEN CITY IS NOT ALWAYS THE READER'S CITY. A reader in Cairo who picks
+        // Mecca gets Mecca's clock, which is right for the place and wrong for them;
+        // saying it in one sentence is the only thing that stops the alert misleading
+        // someone. The reverse matters too: a traveller wants the confirmation.
+        val deviceZone = java.time.ZoneId.systemDefault().id
+        val zoneDiffers = current.isSet && current.zone != deviceZone
         val stateLine = when {
             !current.isSet -> stringResource(R.string.alerts_no_city)
             !AlertPermissions.notificationsGranted(context) -> stringResource(R.string.alerts_no_notifications)
             !AlertPermissions.exactGranted(context) -> stringResource(R.string.alert_degraded_sentence)
+            zoneDiffers -> current.placeName?.let {
+                stringResource(R.string.alerts_zone_mismatch_city, it, current.zone)
+            } ?: stringResource(R.string.alerts_zone_mismatch, current.zone)
             else -> stringResource(R.string.alerts_armed)
         }
         Text(
@@ -156,6 +165,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                             latitude = city.latitude,
                             longitude = city.longitude,
                             zone = city.timezone,
+                            placeName = city.name(isArabic),
                         ),
                     )
                     PrayerAlerts.refresh(context)

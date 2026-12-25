@@ -105,4 +105,8 @@
     <string name="alerts_city_title">أو اختر مدينة</string>
     <string name="alerts_city_search">ابحث عن مدينة</string>
     <string name="alerts_city_approximate">إحداثيات المدينة تقريبية، والوقت يظل تقديريًا حتى تستخدم موقع الجهاز.</string>
+
+    <!-- A chosen city is not always the reader's city: say which clock the alert is on. -->
+    <string name="alerts_zone_mismatch_city">الوقت محسوب لمدينة %1$s (توقيت %2$s)، لا لساعة جهازك.</string>
+    <string name="alerts_zone_mismatch">الوقت محسوب لتوقيت %1$s، لا لساعة جهازك.</string>
 </resources>
