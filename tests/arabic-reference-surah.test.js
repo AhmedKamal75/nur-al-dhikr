@@ -102,7 +102,6 @@ const LEGACY_FALSE_POSITIVES = [
   ['daily-sunnah', 'sunnah-006', 35],
 ];
 
-
 describe('surah names come from the shipped meta', () => {
   test('a known surah resolves in Arabic', () => {
     assert.equal(surahNameAr(20), 'طه');
@@ -185,7 +184,6 @@ describe('the Arabic line names the surah the English names', () => {
   });
 });
 
-
 describe('a surah number requires a Qur’anic source', () => {
   test('all 16 ordinary hadith references stay ordinary citations', () => {
     const cards = allCards();
@@ -202,7 +200,9 @@ describe('a surah number requires a Qur’anic source', () => {
     }
   });
 
-  test('the nine-catalog sweep preserves source-backed resolutions and rejects every unbacked numeric guess', () => {
+  test(
+    'the nine-catalog sweep preserves source-backed resolutions and rejects every unbacked numeric guess',
+    () => {
     const cards = allCards();
     const sourceBacked = cards.filter(
       ({ item }) =>
@@ -215,8 +215,16 @@ describe('a surah number requires a Qur’anic source', () => {
         legacySurahNumberFor(item.reference || {}) !== null
     );
 
-    assert.equal(sourceBacked.length, 257, 'the source-backed baseline changed; review the corpus before updating it');
-    assert.equal(unbacked.length, LEGACY_FALSE_POSITIVES.length, 'the legacy false-positive inventory changed');
+    assert.equal(
+      sourceBacked.length,
+      257,
+      'the source-backed baseline changed; review the corpus before updating it'
+    );
+    assert.equal(
+      unbacked.length,
+      LEGACY_FALSE_POSITIVES.length,
+      'the legacy false-positive inventory changed'
+    );
 
     const lost = sourceBacked
       .filter(({ item }) => {
@@ -233,8 +241,13 @@ describe('a surah number requires a Qur’anic source', () => {
         return Boolean(guessedName && referenceLineFor(item, 'ar').includes(guessedName));
       })
       .map(({ name, item }) => `${name}/${item.id}`);
-    assert.deepEqual(retained, [], `non-Qur’anic references assigned surahs: ${retained.join(', ')}`);
-  });
+    assert.deepEqual(
+      retained,
+      [],
+      `non-Qur’anic references assigned surahs: ${retained.join(', ')}`
+    );
+    }
+  );
 
   test('a topical Quran-and-Sunnah label is not a Qur’anic source', () => {
     const ref = {
