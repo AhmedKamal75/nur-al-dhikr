@@ -93,6 +93,16 @@ class NarrowAdhkarScreenshotTest {
         rule.waitForIdle()
         val metrics = rule.activity.resources.displayMetrics
         val widthDp = metrics.widthPixels / metrics.density
+
+        // This class is in the suite, and the suite runs at 411dp where these two
+        // stills would be the wide picture under a narrow name. Skipped there rather
+        // than failed, because "not the narrow pass" is not a defect in the app; the
+        // narrow pass then asserts the width for real, and the job fails if the
+        // files are missing.
+        org.junit.Assume.assumeTrue(
+            "not the narrow pass (window is ${widthDp}dp)",
+            widthDp in 350f..370f,
+        )
         println("narrow still $language: window ${metrics.widthPixels}px at ${metrics.density}x = ${widthDp}dp")
 
         // THE STILL HAS TO BE THE THING IT CLAIMS. A narrow capture that came out the
