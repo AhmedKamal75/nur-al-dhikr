@@ -34,4 +34,8 @@
     <string name="mushaf_stop_at_max">لا يزيد حجم الحرف أكثر من هذا. الوضع المرن يترك بعض الأسطر أقصر بدل مدّها.</string>
     <string name="mushaf_stop_at_min">لا يصغر حجم الحرف أكثر من هذا. الوضع الثابت يمدّ الأسطر حتى تبلغ الطرفين.</string>
     <string name="mushaf_page">صفحة %1$d</string>
+    <string name="mushaf_next">التالي</string>
+    <string name="mushaf_previous">السابق</string>
+    <string name="mushaf_stop_at_first_page">هذه أول صفحة.</string>
+    <string name="mushaf_stop_at_last_page">هذه آخر صفحة.</string>
 </resources>

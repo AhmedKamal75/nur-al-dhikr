@@ -32,4 +32,8 @@
     <string name="mushaf_stop_at_max">The type does not go larger than this. Flow mode leaves some lines short instead of stretching them.</string>
     <string name="mushaf_stop_at_min">The type does not go smaller than this. Fixed mode stretches lines to both edges.</string>
     <string name="mushaf_page">Page %1$d</string>
+    <string name="mushaf_next">Next</string>
+    <string name="mushaf_previous">Previous</string>
+    <string name="mushaf_stop_at_first_page">This is the first page.</string>
+    <string name="mushaf_stop_at_last_page">This is the last page.</string>
 </resources>

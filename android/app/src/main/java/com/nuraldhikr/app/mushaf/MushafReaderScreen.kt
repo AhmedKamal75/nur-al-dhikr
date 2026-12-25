@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
@@ -49,11 +50,16 @@ fun MushafReaderScreen(
     modifier: Modifier = Modifier,
     ink: Color = Color(0xFF1F1B16),
 ) {
+    val context = LocalContext.current
+    val position = remember { MushafPosition(context) }
+    var page by remember { mutableStateOf(position.lastPage().let { if (pageNumber > 0) pageNumber else it }) }
     var mode by remember { mutableStateOf(MushafMode.FIXED) }
     var scale by remember { mutableStateOf(1f) }
     var notice by remember { mutableStateOf<String?>(null) }
     val atMax = stringResource(R.string.mushaf_stop_at_max)
     val atMin = stringResource(R.string.mushaf_stop_at_min)
+    val atFirstPage = stringResource(R.string.mushaf_stop_at_first_page)
+    val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -62,7 +68,7 @@ fun MushafReaderScreen(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
-                text = stringResource(R.string.mushaf_page, pageNumber),
+                text = stringResource(R.string.mushaf_page, page),
                 fontSize = 12.sp,
                 color = ink.copy(alpha = 0.7f),
                 modifier = Modifier.weight(1f),
@@ -77,6 +83,26 @@ fun MushafReaderScreen(
                 selected = mode == MushafMode.FLOW,
                 ink = ink,
             ) { mode = MushafMode.FLOW; notice = null }
+            // Turning: in an Arabic mushaf the next page is the one to the left,
+            // which is what the reader expects and what the web app does.
+            TextButton(onClick = {
+                if (page >= MushafPosition.LAST_PAGE) {
+                    notice = atLastPage
+                } else {
+                    page += 1
+                    position.save(page)
+                    notice = null
+                }
+            }) { Text(stringResource(R.string.mushaf_next), fontSize = 12.sp, color = ink) }
+            TextButton(onClick = {
+                if (page <= MushafPosition.FIRST_PAGE) {
+                    notice = atFirstPage
+                } else {
+                    page -= 1
+                    position.save(page)
+                    notice = null
+                }
+            }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
             TextButton(onClick = {
                 if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
             }) { Text("−", fontSize = 18.sp, color = ink) }
@@ -94,7 +120,7 @@ fun MushafReaderScreen(
             )
         }
         MushafGridPage(
-            pageNumber = pageNumber,
+            pageNumber = page,
             modifier = Modifier.weight(1f),
             readerFontScale = scale,
             // Flow mode is fixed mode with no stretch at all: the same page, the
