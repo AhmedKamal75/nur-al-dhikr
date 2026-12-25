@@ -16,9 +16,15 @@ data class AdhkarItem(
     val titleAr: String,
     val titleEn: String,
     val arabic: String,
-    val translation: String,
-    val reference: String,
+    val translationEn: String,
+    val translationAr: String,
+    /** "Sahih", "Hasan", "Quran" - the reader's only way to tell a sound dhikr from a weak one. */
     val grade: String,
+    /** Collection, book, number and narrator, flattened into one line a reader can check. */
+    val reference: String,
+    val virtuesEn: String,
+    val virtuesAr: String,
+    val transliteration: String,
     val repetitions: Int,
 )
 
@@ -54,14 +60,39 @@ object AdhkarRepository {
             titleAr = o.optJSONObject("title")?.optString("ar").orEmpty(),
             titleEn = o.optJSONObject("title")?.optString("en").orEmpty(),
             arabic = o.optString("arabic"),
-            translation = o.optString("translation"),
-            reference = o.optString("reference"),
+            // TRANSLATION AND REFERENCE ARE OBJECTS IN THE DATA, NOT STRINGS.
+            // Read with optString they came back empty, so the screen's
+            // "translation when the UI is not Arabic" and its reference block
+            // were dead code: the text was there and nothing rendered it. A
+            // field nothing reads is where a citation goes to hide.
+            translationEn = o.optJSONObject("translation")?.optString("en").orEmpty(),
+            translationAr = o.optJSONObject("translation")?.optString("ar").orEmpty(),
             grade = o.optString("grade"),
+            reference = referenceLine(o.optJSONObject("reference")),
+            virtuesEn = o.optJSONObject("virtues")?.optString("en").orEmpty(),
+            virtuesAr = o.optJSONObject("virtues")?.optString("ar").orEmpty(),
+            transliteration = o.optString("transliteration"),
             repetitions = if (o.has("repetitions") && !o.isNull("repetitions")) {
                 o.optInt("repetitions", 1).coerceAtLeast(1)
             } else {
                 1
             },
         )
+    }
+
+    /**
+     * "Sahih Muslim, Book of Prayer — Travellers, no. 810, from Ubayy ibn Ka'b".
+     * The pieces are in the data separately; a reader checking a dhikr wants one
+     * line they can read, not a JSON object.
+     */
+    private fun referenceLine(r: JSONObject?): String {
+        if (r == null) return ""
+        val parts = buildList {
+            r.optString("collection").takeIf { it.isNotBlank() }?.let { add(it) }
+            r.optString("book").takeIf { it.isNotBlank() }?.let { add(it) }
+            r.optString("hadith").takeIf { it.isNotBlank() }?.let { add("no. $it") }
+            r.optString("narrator").takeIf { it.isNotBlank() }?.let { add("from $it") }
+        }
+        return parts.joinToString(", ")
     }
 }

@@ -134,15 +134,46 @@ fun AdhkarScreen(onBack: () -> Unit) {
             textAlign = TextAlign.Start,
             modifier = Modifier.testTag("adhkar-item-text"),
         )
-        if (!isArabic && item.translation.isNotBlank()) {
-            Text(text = item.translation, style = MaterialTheme.typography.bodyMedium)
+        if (!isArabic) {
+            val translation = item.translationEn
+            if (translation.isNotBlank()) {
+                Text(text = translation, style = MaterialTheme.typography.bodyMedium)
+            }
         }
-        if (item.reference.isNotBlank()) {
+        // THE GRADE AND THE REFERENCE ARE THE POINT OF HAVING GRADED IT. A reader
+        // who cannot see whether a dhikr is sahih, hasan or Qur'an cannot tell a
+        // sound one from a weak one, and the grading was done for nobody.
+        if (item.grade.isNotBlank() || item.reference.isNotBlank()) {
             Text(
-                text = item.reference,
+                text = listOf(item.grade, item.reference)
+                    .filter { it.isNotBlank() }
+                    .joinToString(" · "),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.testTag("adhkar-grade-reference"),
             )
+        }
+        // Virtues where the item has them, behind a tap so a long list of adhkar
+        // stays scannable.
+        val virtues = if (isArabic) item.virtuesAr else item.virtuesEn
+        if (virtues.isNotBlank()) {
+            var virtuesOpen by remember(item.id) { mutableStateOf(false) }
+            TextButton(
+                onClick = { virtuesOpen = !virtuesOpen },
+                modifier = Modifier.testTag("adhkar-virtues-toggle"),
+            ) {
+                Text(
+                    text = stringResource(R.string.adhkar_virtues),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+            if (virtuesOpen) {
+                Text(
+                    text = virtues,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("adhkar-virtues"),
+                )
+            }
         }
 
         // The counter. One tap is one repetition; when the repetitions are done it
