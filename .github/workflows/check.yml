@@ -89,6 +89,16 @@ jobs:
     #      output, not asserted. 2026-12-25: a docs-only pull request ran the
     #      full forty-minute matrix to prove that markdown does not move a pixel.
     #
+    # EVERY RULE HERE SHIPS WITH A DEMONSTRATION THAT IT FAILS. Not a test that
+    # it passes when the branch is right - a probe that breaks the thing it
+    # guards, run once, with the guard's own failure recorded in the commit that
+    # adds the rule. Rule 1 was added without one and was blind on workflow
+    # dispatch, the only event a release is gated by: it printed "ok (no release
+    # bump in the range)" on a branch whose bump sat one commit below the tip,
+    # because the dispatch range started AT the bump. A rule that passes on the
+    # defect it exists to catch is worse than no rule - it produces confidence.
+    # A new rule arrives with its failure shown, or it does not arrive.
+    #
     # Nothing here asserts anything about the app. It asserts things about the
     # branch, which is why it can be this cheap and still be the job that saves
     # the most time.
@@ -119,6 +129,22 @@ jobs:
           if [ -n "$base" ]; then from=$(git merge-base "origin/$base" HEAD || true); fi
           if [ -z "$from" ]; then from="${{ github.event.before }}"; fi
           if [ "$from" = "0000000000000000000000000000000000000000" ]; then from=""; fi
+          # (2026-12-25, C114) A dispatch has neither a base ref nor `before`, and
+          # the first fallback here was HEAD^ - which makes the range the tip
+          # commit alone. A range that STARTS at the bump cannot contain the bump,
+          # so on a dispatch this rule passed on exactly the branch it exists to
+          # catch: probe/release-order, bump one commit below the tip, log read
+          # "ok (no release bump in the range)" while the job went red on the
+          # shell snapshot instead. The merge base with main is the range the rule
+          # needs; HEAD^ stays as the last resort for a branch main cannot reach.
+          #
+          # A long-lived branch makes that range large and it may hold more than
+          # one release bump. The guard names the bump it judged and lists every
+          # commit after it by sha and subject, so the objection is never "a bump
+          # is in the range".
+          if [ -z "$from" ] && git rev-parse --verify -q origin/main >/dev/null; then
+            from=$(git merge-base origin/main HEAD || true)
+          fi
           if [ -z "$from" ]; then from=$(git rev-parse HEAD^ 2>/dev/null || true); fi
           if [ -z "$from" ]; then echo "no range to check (first commit)"; exit 0; fi
           echo "range: $from..HEAD"
