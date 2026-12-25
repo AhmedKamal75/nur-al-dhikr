@@ -182,7 +182,10 @@ class ReferenceLocalisation private constructor(
         value.split(';', ',').map { it.trim() }.filter { it.isNotEmpty() }
 
     companion object {
-        private var cached: ReferenceLocalisation? = null
+        // The map is shared, but its surah label comes from Android resources.
+        // Cache by language so a Settings/app locale change cannot keep the
+        // first language's label in a later Arabic citation.
+        private val cached = mutableMapOf<String, ReferenceLocalisation>()
 
         /**
          * The map's keys are the data's names in lower case; the dash, the
@@ -201,7 +204,8 @@ class ReferenceLocalisation private constructor(
 
         @Synchronized
         fun load(context: Context): ReferenceLocalisation {
-            cached?.let { return it }
+            val language = context.resources.configuration.locales[0].language
+            cached[language]?.let { return it }
             val root = JSONObject(
                 context.assets.open("reference-localisation.json")
                     .bufferedReader().use { it.readText() },
@@ -231,7 +235,7 @@ class ReferenceLocalisation private constructor(
                 comma = connectives.optString("comma", "\u060C "),
                 separator = connectives.optString("separator", " \u00B7 "),
             )
-            cached = localisation
+            cached[language] = localisation
             return localisation
         }
 
