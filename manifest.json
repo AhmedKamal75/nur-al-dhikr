@@ -6,7 +6,10 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "launch_handler": {
     "client_mode": "focus-existing"
@@ -25,7 +28,9 @@
     {
       "action": "./index.html",
       "accept": {
-        "application/json": [".json"]
+        "application/json": [
+          ".json"
+        ]
       },
       "launch_type": "single-client"
     }
@@ -40,7 +45,11 @@
   "theme_color": "#faf9f5",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["lifestyle", "education", "books"],
+  "categories": [
+    "lifestyle",
+    "education",
+    "books"
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-48.png",
@@ -172,6 +181,6 @@
       "label": "The Qur'an reader with per-word study"
     }
   ],
-  "version": "5.17.341",
-  "version_name": "5.17.341"
+  "version": "5.17.342",
+  "version_name": "5.17.342"
 }
