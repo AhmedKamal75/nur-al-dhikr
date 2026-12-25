@@ -96,6 +96,11 @@ The section has three states and says which one it is in, in one line:
 | city, notifications refused | the alerts are scheduled and you will not see them |
 | city, exact refused | within about fifteen minutes at best, later after a long sleep |
 
+The method chips speak the reader's language: English uses the method's own display
+name, Arabic uses the web app's `prayer.methodRegion.*` words. An Arabic settings
+page showing "Muslim World League" is the same fault as an English book name inside
+an Arabic citation, and this is the page that asks the reader to choose.
+
 ## 10. Open for Ahmed, not for me to decide
 
 1. Does a prayer alert carry the adhan sound, or a silent notification with the
