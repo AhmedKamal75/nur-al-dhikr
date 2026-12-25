@@ -80,8 +80,9 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
   every reader gets in the Mushaf by default.
 
   **The shipped file is a Modified Version and its name does not say so.** It
-  is a subset — 1,774 glyphs and 800 cmap entries, read with fontTools, against
-  roughly four times that upstream — and the OFL it carries declares Reserved
+  is a subset: 1,774 glyphs against upstream v4.500's 1,822 — 97% of it, with the
+  cmap intact at the same 800 entries and the 48 unreachable alternates removed —
+  and the OFL it carries declares Reserved
   Font Names "Scheherazade" and "SIL". OFL 1.1 section 3 forbids a Modified
   Version from carrying a Reserved Font Name, and the file's own name table
   still reads "Scheherazade New". This was true from the day the face was

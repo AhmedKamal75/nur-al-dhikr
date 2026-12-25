@@ -161,13 +161,17 @@ def main():
     text = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
 
     if '--check' in sys.argv:
+        # Compared as DATA, not as text. Prettier formats this file - it is a
+        # committed JSON artifact and the repo formats those - so a byte compare
+        # against json.dumps output failed on every run after the first, and a
+        # maintenance loop that always fails is worse than no loop.
         try:
-            current = open(OUT, encoding='utf-8').read()
+            current = json.load(open(OUT, encoding='utf-8'))
         except FileNotFoundError:
             print(f'font-coverage: {OUT} is missing; run python3 scripts/font-coverage.py')
             return 1
-        if current != text:
-            print('font-coverage: scripts/font-coverage.json is stale; run python3 scripts/font-coverage.py')
+        if current != payload:
+            print(f'font-coverage: {OUT} is stale; run python3 scripts/font-coverage.py')
             return 1
         print('font-coverage: current')
         return 0
@@ -185,7 +189,7 @@ def main():
             print(f'{head}  COVERS ALL')
         else:
             detail = ', '.join(f'U+{cp:04X} x{n}' for cp, n in sorted(missing.items(), key=lambda kv: -kv[1]))
-            print(f'{head}  MISSING {detail}')
+            print(f'{head}  MISSING {detail} (each one must be enumerated in the test)')
     return 0
 
 

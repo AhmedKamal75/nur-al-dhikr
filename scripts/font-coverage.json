@@ -3,7 +3,7 @@
   "surfaces": {
     "mushaf-page": {
       "corpus": "data/mushaf",
-      "face": "Scheherazade New",
+      "face": "Amiri Quran",
       "why": "js/views/mushafReader.js writes --mushaf-font-family from MUSHAF_FONTS, and DEFAULT_MUSHAF_FONT is the face a reader gets without choosing.",
       "corpusArabic": {
         "U+0621": 2782,
