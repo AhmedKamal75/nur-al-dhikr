@@ -44,6 +44,13 @@ data class FitResult(
     val pageHeightPx: Int = 0,
     /** The line box, which is the page's height divided by its lines. */
     val lineHeightPx: Float = 0f,
+    /**
+     * The measured text column the type actually lives in, inside the page's
+     * frame. The overflow above is judged against THIS width, not the page's -
+     * a line that fits the page but crosses the padded column is an overflow.
+     */
+    val textColumnWidthPx: Int = 0,
+    val textColumnHeightPx: Int = 0,
     /** How much of the widest line's width is gap rather than words. */
     val worstLineGapPx: Float = 0f,
     /** Lines that reach both edges of the page. */
