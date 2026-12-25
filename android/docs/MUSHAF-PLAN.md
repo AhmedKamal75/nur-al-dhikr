@@ -22,25 +22,51 @@ that travels between faces, sizes or pages is expressed in a unit the new contex
 also has - tatweels, not em; words, not whitespace tokens; lines accounted for,
 not lines that happen to fill.
 
-## THE DESIGN, IN FOUR SENTENCES
+## THE DESIGN: TWO RULES AND A SIZE
 
-1. The stretch budget is a **count of tatweels per join**, measured in the face
-   that draws the page. It is a constant the reader never sees.
-2. **Fixed mode fills every line the budget allows**; a line that would need more
-   than the budget takes a ragged end instead. That is flow, applied per line.
-3. **Flow mode never stretches at all.** The two modes are a number apart, not a
-   mechanism apart.
-4. **The reader turns type size, not stretch.** As the size goes up, lines fill
-   with less stretch and fewer end short; as it goes down, more lines end short.
-   The budget does not move with the size, which is why the control is smooth -
-   a control wired to the ceiling itself sat still for three steps and then
-   jumped five lines at once (534 at 2.5, 3.0, 3.5, 4.0em filled 6, 5, 5, 5 and
-   then 10 at 4.5em).
+**Rule one: cap the run at the print's longest.** The ceiling is a fraction of
+the text column - 0.109 - measured off page 534 of Ahmed's print: the longest
+unbroken ink run on any line, against a column that is 533px wide on all
+fourteen text lines of the photo, so the fraction is not distorted by
+perspective. It is a ceiling a hard line may reach, not an amount each join
+takes.
 
-The open question is whether the budget belongs **per join** or **per line**: a
-page with many joins shares the allowance and reads even (451), a page with few
-spends the full allowance at each and reads stretched (534). The stills at
-fifteen and eighteen tatweels on both pages decide it.
+**Rule two: share the residual across every join the line offers.** The print's
+own longest run ranges from 0.038 to 0.109 of the column across one page: it
+sets the line first, then shares what is left over across whatever joins that
+line has. Sharing is what produces that range. Putting the stretch in as few
+joins as possible spends the whole ceiling on every line it can and gives a flat
+page at the ceiling instead of the print's comb.
+
+**And a size.** The reader turns type size, not stretch. As the size goes up,
+lines fill with less stretch and fewer end short; as it goes down, more end
+short. The ceiling does not move with the size, which is why the control is
+smooth - a control wired to the ceiling itself sat still for three steps and
+then jumped five lines at once.
+
+Fixed mode is therefore **the print's line breaks, stretched no more than the
+print stretches**. Flow mode never stretches at all. The two modes are a number
+apart, not a mechanism apart.
+
+### The numbers that were wrong, and why
+
+These were given to Ahmed and are superseded. They are kept here rather than
+deleted, because a number that quietly changes is worse than one that is
+visibly dead.
+
+- **The ladder at 2.5/3.0/3.5/4.0/4.5em** (534 filling 6, 5, 5, 5, then 10
+  lines) counted AYAH NUMBERS, not lines. The line plans were held in a map
+  keyed by the ayah number, and a long ayah occupies several lines that all
+  carry the same number, so the map kept only the last plan of each ayah. Every
+  count from that page counted ayahs, and every earlier line of a multi-line
+  ayah was DRAWN WITH A NEIGHBOUR'S PLAN. Dead.
+- **"18 tatweels per join, 6.05em worst"** measured a cap on joins when the eye
+  sees runs: two adjacent join points in one word merge into a single run, so
+  the drawn run could be twice the budget. Dead.
+- **"The app draws 0.228 of the column against the print's 0.109"** was measured
+  on stills drawn under the map bug. The direction (the app stretches about
+  twice as far as the print) is probably still right; the numbers are not. Dead
+  pending re-measurement.
 
 Ahmed asked for a native app that matches the web app, and named the mushaf page
 he likes: page 534, the end of Ar-Rahman into Al-Waqi'ah, with the surah frame
