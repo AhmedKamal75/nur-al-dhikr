@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.338 - The editor's discard guard covers every form in the app
+
+Date: 2026-12-25
+
+- The editor's discard guard now covers every form in the app. A tap on the backdrop, a Cancel or an Escape asks before it throws away what you typed, and a save that fails keeps your words on screen.
+
+Arabic title: كل لوحة في التطبيق تسأل قبل تجاهل ما كتبته
+
+Arabic: لم تعد لوحة في التطبيق تتجاهل ما كتبته دون أن تسأل. فإذا نقرت خارج اللوحة، أو على «إلغاء»، أو على مفتاح Esc، سألك التطبيق قبل أن يضيع ما كتبته؛ والحفظ الذي يفشل يبقي كلماتك على الشاشة.
+
 ## v5.17.337 - The journal shows a date, not a week number
 
 Date: 2026-12-25

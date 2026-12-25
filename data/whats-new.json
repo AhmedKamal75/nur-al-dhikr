@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.338",
+      "title": "The editor's discard guard covers every form in the app",
+      "titleAr": "كل لوحة في التطبيق تسأل قبل تجاهل ما كتبته",
+      "date": "2026-12-25",
+      "en": "The editor's discard guard now covers every form in the app. A tap on the backdrop, a Cancel or an Escape asks before it throws away what you typed, and a save that fails keeps your words on screen.",
+      "ar": "لم تعد لوحة في التطبيق تتجاهل ما كتبته دون أن تسأل. فإذا نقرت خارج اللوحة، أو على «إلغاء»، أو على مفتاح Esc، سألك التطبيق قبل أن يضيع ما كتبته؛ والحفظ الذي يفشل يبقي كلماتك على الشاشة."
+    },
+    {
       "version": "5.17.337",
       "title": "The journal shows a date, not a week number",
       "titleAr": "اليوميات تعرض تاريخًا لا رقم أسبوع",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "Tapping Save could close the sheet without keeping what you typed. It saves now, and if it cannot it says so and keeps what you typed. …",
       "ar": "كان النقر على «حفظ» يُغلق اللوحة دون أن يحفظ ما كتبته. وصار يحفظ، وإن لم يستطع قال ذلك وأبقى ما كتبته. وصارت النقرة بعد إغلاق اللوحة تصل، وصارت حزم الآيات دون اتصال تعرض أسماء السور."
-    },
-    {
-      "version": "5.17.333",
-      "title": "Names on the audio grid, and a bigger nav label",
-      "titleAr": "أسماء السور على شبكة الصوتيات، وعناوين تنقّل أكبر",
-      "date": "2026-12-24",
-      "en": "Opening More while a surah was playing could move the page and shut the sheet you had just opened; the page now stays put while the sheet is open, and a few controls on the Offline library and Home screens are readable and tappable again. …",
-      "ar": "كان فتح «المزيد» وسورة تُتلى قد ينقل الصفحة ويغلق اللوحة التي فتحتها للتو؛ وصارت تبقى مفتوحة والصفحة تبقى مكانها حتى تغلقها، وصارت عناصر تحكم في شاشتي المكتبة دون اتصال والرئيسية مقروءة وقابلة للنقر مرة أخرى. كانت شبكة الصوتيات تعرض السور بأرقام وحدها. صارت تعرض أسماءها، وصارت عناوين قائمة التنقل أكبر، لكنها تقف عند ١٢ بكسل لأن سبعة منها لا تتّسع في شريط الهاتف لو كبرت أكثر."
     }
   ]
 }
