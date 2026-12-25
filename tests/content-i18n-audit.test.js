@@ -119,7 +119,11 @@ describe('localeContent: strict language separation', () => {
     assert.ok(en.includes('6398') && en.some((p) => p.includes('Abu Hurayrah')));
     const ar = referencePartsFor(item, 'ar', 'رواه');
     assert.ok(ar.includes('صحيح البخاري'), `AR parts: ${ar.join(' · ')}`);
-    assert.ok(ar.includes('6398'));
+    // (v5.17.341) The hadith number is Arabic-Indic in Arabic now. It used to
+    // stay Latin, and a Latin digit inside an Arabic citation is the same defect
+    // as a Latin count in the About sentence: the reader's line, in the wrong
+    // script. The English side is unchanged.
+    assert.ok(ar.includes('٦٣٩٨'), `AR parts carry the number in Arabic digits: ${ar.join(' · ')}`);
     assert.ok(!ar.some((p) => /[A-Za-z]/.test(p)), `no Latin in AR parts: ${ar.join(' · ')}`);
   });
 

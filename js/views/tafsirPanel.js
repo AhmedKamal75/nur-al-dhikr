@@ -16,6 +16,7 @@ import { pairForAyah, buildSimilarPairs } from '../domain/mutashabihat.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
 import { missingDataHTML } from '../ui/missingData.js';
+import { isTafsirTextInFlight } from '../domain/tafsirRequests.js';
 import { MUSHAF_FONTS, MUSHAF_PAPERS, VIEWS } from '../core/config.js';
 import {
   classifyConventionAyah,
@@ -42,6 +43,7 @@ import {
   wordIrabLine,
   rootOccurrences,
   rootStudyEntryFor,
+  activeTafsirEditionId,
   splitEditions,
   dictEntryFor,
   materializeWordStudy,
@@ -960,10 +962,10 @@ export function buildTafsirPanel(state, surah, ayah, activeId) {
   }
   const { bundled, remote } = splitEditions(editions);
   const allEditions = [...bundled, ...remote];
-  const requested = activeId || state.settings.mushafPrefs.defaultTafsir;
-  const active = allEditions.some((edition) => edition.id === requested)
-    ? requested
-    : bundled[0]?.id || allEditions[0]?.id;
+  // (v5.17.341) One resolver, shared with the handler that opens this panel:
+  // `activeTafsirEditionId` owns the fallback chain so the edition named here
+  // is the edition whose text gets requested.
+  const active = activeTafsirEditionId(state, activeId);
   const activeEdition = allEditions.find((edition) => edition.id === active);
 
   const tabBtn = (ed) => {
@@ -991,8 +993,13 @@ export function buildTafsirPanel(state, surah, ayah, activeId) {
       body = missingDataHTML({ kind: 'tafsir-missing', lang, t });
     } else if (state.loadErrors?.['tafsir-text']) {
       body = `<div class="tafsir-panel__loading">${loadErrorStateHTML({ lang, tierKey: 'tafsir-text', t })}</div>`;
-    } else if (activeEdition.bundled) {
+    } else if (activeEdition.bundled && isTafsirTextInFlight(activeEdition.id, surah)) {
+      // (v5.17.341) A skeleton only while a request is actually in flight. It
+      // used to stand in for "bundled and not cached", which on the reading
+      // surface meant a permanent shimmer over text nobody had asked for.
       body = `<div class="tafsir-panel__loading">${skeletonLines(lang, [92, 86, 60])}</div>`;
+    } else if (activeEdition.bundled) {
+      body = missingDataHTML({ kind: 'tafsir-missing', lang, t });
     } else {
       // (v5.17.53, merged-plan item 6) uncached remote editions speak through
       // the ONE missing-data pattern; the download action is preserved.
@@ -1076,8 +1083,10 @@ function buildTafsirCompareSlot(state, surah, ayah, editions, activeId, slotKey,
       // (v5.17.53, merged-plan item 6) compare-slot empties share the same
       // single source as the primary tab above.
       second = missingDataHTML({ kind: 'tafsir-missing', lang, t });
-    } else if (ed && ed.bundled) {
+    } else if (ed && ed.bundled && isTafsirTextInFlight(ed.id, surah)) {
       second = `<div class="tafsir-panel__loading">${skeletonLines(lang, [92, 86, 60])}</div>`;
+    } else if (ed && ed.bundled) {
+      second = missingDataHTML({ kind: 'tafsir-missing', lang, t });
     } else if (ed && !ed.bundled) {
       // (v5.2.74, UP-08) uncached remote second source: its own explicit
       // download — the primary tab no longer owns this flow alone.

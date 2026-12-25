@@ -74,6 +74,11 @@ const list = (name, fallback) => {
 const BASE = value('base', 'http://127.0.0.1:8099');
 const OUT = value('out', '/tmp/stills');
 const ONLY = list('only', null);
+// Anything that means "this frame is still loading": the shimmer primitives the
+// app paints while a corpus lands, plus the wrappers it puts around them.
+const LOADING_SELECTOR =
+  '.sk, .sk-block, .sk-tile, .skeleton, [data-skeleton], [aria-busy="true"], .word-study--loading, .tafsir-panel__loading';
+
 const CONCURRENCY = Number(value('concurrency', 4));
 // A run that is interrupted keeps what it already wrote: an existing PNG for a
 // surface/state/lang/theme/viewport is not recaptured unless --force. The set is
@@ -632,6 +637,132 @@ const SURFACES = [
     ready: '#palette-input',
     keepFocus: true,
   },
+  // ── the routes the older folders already covered ────────────────────────
+  // One capture supersedes that set rather than sitting beside it, so every
+  // route is in this one at the same four viewports. These are landing states
+  // plus the interaction states a port cannot infer: the study tray an ayah tap
+  // opens, the classic reader with a surah in it, a hadith book open, and the
+  // tafsir panel beside the text.
+  {
+    screen: 'home',
+    state: 'landing',
+    path: '#/home',
+    note: 'the Today landing for a returning reader: prayers, progress and the next-step cards',
+  },
+  {
+    screen: 'home',
+    state: 'scrolled',
+    path: '#/home',
+    note: 'the landing scrolled past the fold, to the sections below it',
+    scrollTo: '#main .panel:nth-of-type(4)',
+  },
+  {
+    screen: 'library',
+    state: 'landing',
+    path: '#/library',
+    note: 'the Azkar library: every section with its live count and today progress',
+  },
+  {
+    screen: 'library',
+    state: 'scrolled',
+    path: '#/library',
+    note: 'the library scrolled to the sections below the first row',
+    scrollTo: '#main .category-grid, #main .panel:nth-of-type(3)',
+  },
+  {
+    screen: 'focus',
+    state: 'landing',
+    path: '#/focus',
+    note: 'the Focus picker: categories to stay with',
+  },
+  {
+    screen: 'mushaf',
+    state: 'reading',
+    path: '#/mushaf',
+    note: 'the 604-page mushaf open on its first spread',
+  },
+  {
+    screen: 'mushaf',
+    state: 'ayah-tapped',
+    path: '#/mushaf?page=2',
+    note: 'an ayah tapped on the reading surface: the study tray with its translation and word chips',
+    before: async (page) => {
+      await page.click('.mushaf-ayah__marker[data-action="mushaf-ayah-tap"]', { force: true });
+      // NOT WORKAROUND-ABLE as of 5.17.339: the tray opens with
+      // `tafsirTab: null`, so no edition text is requested while the panel
+      // paints its first bundled edition as active, and the section sits on a
+      // loading skeleton. Tapping a tab escalates to the study modal
+      // (handlers/quran.js 'tafsir-tab' -> openAyahStudy), so there is no
+      // in-place state with text. This surface fails its loading check until
+      // the app requests the edition text when the tray opens.
+    },
+    ready: '.tafsir-panel__body',
+    // The tray renders at the foot of the reading surface; a frame that shows
+    // only its header edge is not a reference for it.
+    scrollTo: '[class*="study-tray"]',
+    settleMs: 1800,
+  },
+  { screen: 'quran', state: 'list', path: '#/quran', note: 'the classic reader surah list' },
+  {
+    screen: 'quran',
+    state: 'reading',
+    path: '#/quran/36',
+    note: 'Ya-Sin open in the classic reader with translation and per-ayah controls',
+  },
+  {
+    screen: 'roots',
+    state: 'landing',
+    path: '#/roots',
+    note: 'the root-families browser with its index',
+  },
+  {
+    screen: 'hadith',
+    state: 'landing',
+    path: '#/hadith',
+    note: 'the hadith library grid: the canonical collections',
+  },
+  {
+    screen: 'hadith',
+    state: 'reading',
+    path: '#/hadith/bukhari',
+    note: 'Sahih al-Bukhari open: its cards, grades and controls',
+  },
+  {
+    screen: 'prayer',
+    state: 'landing',
+    path: '#/prayer',
+    note: 'prayer times for a located reader, with the day log',
+  },
+  {
+    screen: 'audio',
+    state: 'landing',
+    path: '#/audio',
+    note: 'the reciters and audio manager with its catalogue',
+  },
+  {
+    screen: 'settings',
+    state: 'landing',
+    path: '#/settings',
+    note: 'settings from the top: setup, appearance and the sections below',
+  },
+  {
+    screen: 'offline',
+    state: 'landing',
+    path: '#/offline',
+    note: 'the offline library and its download groups',
+  },
+  {
+    screen: 'statistics',
+    state: 'landing',
+    path: '#/statistics',
+    note: 'statistics for a reader with history: the review, streaks and heatmap',
+  },
+  {
+    screen: 'tajweed-course',
+    state: 'landing',
+    path: '#/tajweed-course',
+    note: 'the tajweed course landing with its eight stages',
+  },
 ];
 
 // ── frame check ────────────────────────────────────────────────────────────
@@ -798,8 +929,11 @@ async function runJob(job) {
     // "Loading the Qur'an text for full-text search" is not a reference for
     // the search screen. Wait for them to clear, and treat a skeleton that
     // will not clear as a failed capture rather than a picture.
+    // The app's shimmer placeholders are .sk / .sk-block / .sk-tile (ui/skeleton.js)
+    // plus a few named loading wrappers, not `.skeleton`: checking the wrong
+    // selector let a half-loaded study panel through on 25 Dec.
     await page
-      .waitForFunction(() => document.querySelectorAll('.skeleton').length === 0, null, {
+      .waitForFunction((sel) => !document.querySelector(sel), LOADING_SELECTOR, {
         timeout: 20000,
       })
       .catch(() => {});
@@ -823,12 +957,17 @@ async function runJob(job) {
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       });
     }
-    const landed = await page.evaluate(() => ({
-      hash: location.hash,
-      textLen: (document.getElementById('main')?.innerText || '').length,
-      sample: (document.getElementById('main')?.innerText || '').slice(0, 90).replace(/\s+/g, ' '),
-      skeleton: document.querySelectorAll('.skeleton, [data-skeleton]').length,
-    }));
+    const landed = await page.evaluate(
+      (sel) => ({
+        hash: location.hash,
+        textLen: (document.getElementById('main')?.innerText || '').length,
+        sample: (document.getElementById('main')?.innerText || '')
+          .slice(0, 90)
+          .replace(/\s+/g, ' '),
+        skeleton: document.querySelectorAll(sel).length,
+      }),
+      LOADING_SELECTOR
+    );
     record.landedHash = landed.hash;
     record.textLen = landed.textLen;
     record.sample = landed.sample;
