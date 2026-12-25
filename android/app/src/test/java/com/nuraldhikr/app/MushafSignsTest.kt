@@ -132,15 +132,15 @@ class MushafSignsTest {
     }
 
     @Test
-    fun `tokenization loses no letter and no sign, anywhere in the book`() {
-        // Marks and rendering-only characters come off both sides the same way:
-        // what must survive is every letter and digit, in order, exactly once.
-        val marks = Regex("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]")
+    fun `tokenization preserves every codepoint across the whole book`() {
         for ((verseKey, text) in verseTexts) {
-            val words = splitWords(text)
-            val expected = marks.replace(text.replace(Regex("\\s+"), ""), "")
-            val got = marks.replace(words.joinToString(""), "")
-            assertEquals("verse $verseKey", expected, got)
+            val expected = text.filterNot { it.isWhitespace() }
+            val actual = splitWords(text).joinToString("")
+            assertEquals(
+                "verse $verseKey: tokenization changed, dropped, or reordered source characters",
+                expected,
+                actual,
+            )
         }
     }
 
