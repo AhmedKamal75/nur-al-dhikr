@@ -22,6 +22,23 @@ that travels between faces, sizes or pages is expressed in a unit the new contex
 also has - tatweels, not em; words, not whitespace tokens; lines accounted for,
 not lines that happen to fill.
 
+### A number's unit is part of the measurement
+
+A fraction of a column is only the same quantity if it is a fraction of the same
+thing. The print's longest ink run is 0.109 of the column - that is letters AND
+tatweels. A tatweel allowance of 0.109 of the column therefore draws runs of
+about twice the print's, because the letters in the run are still there. The
+page's own letter baseline (0.060 of the column, measured on the app's own
+stills) has to come out of the print's number first: 0.109 - 0.060 = 0.049 of
+tatweel.
+
+Four faults in one day were the same fault - an em that was a fact about one
+face, a per-join cap on a quantity the eye sees per run, an ink-run fraction used
+as a tatweel allowance, and a count of full lines that stretching could buy. Each
+was a number true of one thing used for another. So: state what a number was
+measured ON and IN, and when it moves, convert it through a measurement rather
+than through arithmetic.
+
 ## THE DESIGN: TWO RULES AND A SIZE
 
 **Rule one: cap the run at the print's longest.** The ceiling is a fraction of
