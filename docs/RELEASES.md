@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.335 - The Journal shows dates people can read
+
+Date: 2026-12-25
+
+- The Journal now shows a localized week span and reflection dates; ISO week keys remain in machine-readable fields.
+
+Arabic title: يعرض دفتر اليوميات تواريخ مفهومة للقارئ
+
+Arabic: يعرض دفتر اليوميات نطاق الأسبوع وتواريخ التأمل بالعربية، وتبقى مفاتيح الأسابيع بصيغتها الداخلية في حقول البيانات.
+
 ## v5.17.334 - A tap on Save no longer loses what you typed
 
 Date: 2026-12-24
