@@ -45,76 +45,89 @@ const ARABIC_RANGES = [
 ];
 const isArabic = (cp) => ARABIC_RANGES.some(([lo, hi]) => cp >= lo && cp <= hi);
 
-/** Recomputed from the corpus, never read from the artifact: the requirement is
+/** Recomputed from a corpus, never read from the artifact: the requirement is
  *  what the Qur'an uses, and a stale list would quietly shrink it. */
-function corpusArabicCodepoints() {
+function corpusArabic(directory) {
   const seen = new Set();
-  // The verse corpus: what the surah reader draws.
-  const verseDir = join(ROOT, 'data/quran');
-  for (const file of readdirSync(verseDir)) {
+  const dir = join(ROOT, directory);
+  for (const file of readdirSync(dir)) {
     if (!/^\d+\.json$/.test(file)) continue;
-    const doc = JSON.parse(readFileSync(join(verseDir, file), 'utf8'));
-    for (const ayah of doc.ayahs || []) {
-      for (const ch of ayah.text || '') {
+    const doc = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    const texts = doc.ayahs
+      ? (doc.ayahs || []).map((a) => a.text || '')
+      : (doc.chapters || []).flatMap((ch) => (ch.verses || []).map((v) => v.text || ''));
+    for (const text of texts) {
+      for (const ch of text) {
         const cp = ch.codePointAt(0);
         if (isArabic(cp)) seen.add(cp);
-      }
-    }
-  }
-  // The page corpus: what the mushaf reader draws, and what the native app
-  // draws byte for byte. A different encoding of the same text, so a face that
-  // serves the mushaf has to be measured against THIS one, not the other.
-  const pageDir = join(ROOT, 'data/mushaf');
-  for (const file of readdirSync(pageDir)) {
-    if (!/^\d+\.json$/.test(file)) continue;
-    const doc = JSON.parse(readFileSync(join(pageDir, file), 'utf8'));
-    for (const chapter of doc.chapters || []) {
-      for (const ayah of chapter.verses || []) {
-        for (const ch of ayah.text || '') {
-          const cp = ch.codePointAt(0);
-          if (isArabic(cp)) seen.add(cp);
-        }
       }
     }
   }
   return [...seen].sort((a, b) => a - b);
 }
 
-/** The family the reader gets without choosing one: the first name in the
- *  DEFAULT face's stack. DEFAULT_MUSHAF_FONT, not MUSHAF_FONTS[0] - the order of
- *  the list is a menu order, and the face a reader never chose is the one that
- *  has to be able to draw everything. */
-function primaryFaceName() {
-  const face = MUSHAF_FONTS.find((f) => f.id === DEFAULT_MUSHAF_FONT);
-  assert.ok(face, `DEFAULT_MUSHAF_FONT "${DEFAULT_MUSHAF_FONT}" is not in MUSHAF_FONTS`);
-  return face.family
-    .split(',')[0]
-    .trim()
-    .replace(/^['"]|['"]$/g, '');
+/** The face a surface draws with, resolved from the code rather than trusted
+ *  from the artifact - a check that measures a face the app does not use is the
+ *  defect this file exists to catch, one layer down. */
+function faceForSurface(surface) {
+  if (surface === 'mushaf-page') {
+    const face = MUSHAF_FONTS.find((f) => f.id === DEFAULT_MUSHAF_FONT);
+    assert.ok(face, `DEFAULT_MUSHAF_FONT "${DEFAULT_MUSHAF_FONT}" is not in MUSHAF_FONTS`);
+    return face.family
+      .split(',')[0]
+      .trim()
+      .replace(/^['"]|['"]$/g, '');
+  }
+  if (surface === 'surah-reader') {
+    const css = readFileSync(join(ROOT, 'assets/css/variables.css'), 'utf8');
+    const block = /--font-arabic:\s*([\s\S]*?);/.exec(css);
+    assert.ok(block, 'assets/css/variables.css declares --font-arabic');
+    return block[1]
+      .split(',')[0]
+      .trim()
+      .replace(/^['"]|['"]$/g, '');
+  }
+  throw new Error(`unknown surface ${surface}`);
 }
 
-describe('every mark in the Qur’an has a glyph in the face that draws it', () => {
-  const corpus = corpusArabicCodepoints();
+describe('every surface’s face can draw every mark its own corpus uses', () => {
+  const surfaces = artifact.surfaces;
 
-  test('the corpus and the artifact are both readable', () => {
-    assert.ok(corpus.length > 50, `corpus codepoints: ${corpus.length}`);
-    assert.ok(Object.keys(artifact.faces).length >= 3, 'faces recorded');
+  test('both surfaces are recorded, with a corpus and a face each', () => {
+    assert.deepEqual(Object.keys(surfaces).sort(), ['mushaf-page', 'surah-reader']);
+    for (const [name, record] of Object.entries(surfaces)) {
+      assert.ok(record.corpus, `${name} names its corpus`);
+      assert.ok(record.face, `${name} names its face`);
+      assert.ok(Object.keys(record.corpusArabic).length > 50, `${name} corpus read`);
+    }
   });
 
-  test('the primary mushaf face covers every Arabic codepoint the corpus uses', () => {
-    const face = primaryFaceName();
-    const record = artifact.faces[face];
-    assert.ok(record, `no coverage recorded for the primary face "${face}"`);
-    const covered = new Set(record.arabicCovered);
-    const missing = corpus.filter(
-      (cp) => !covered.has(`U+${cp.toString(16).toUpperCase().padStart(4, '0')}`)
-    );
-    assert.deepEqual(
-      missing.map((cp) => `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`),
-      [],
-      `the primary face "${face}" cannot draw: ${missing.map((cp) => String.fromCodePoint(cp)).join(' ')}`
-    );
-  });
+  for (const [surface, record] of Object.entries(surfaces)) {
+    test(`${surface}: ${record.face} covers every codepoint in ${record.corpus}`, () => {
+      // The face comes from the CODE, not from the artifact: the check has to
+      // measure the face the surface actually draws with, and it has to read the
+      // corpus that surface actually draws.
+      const face = faceForSurface(surface);
+      assert.equal(
+        face,
+        record.face,
+        `${surface} draws with ${face}, artifact recorded ${record.face}`
+      );
+
+      const coverage = artifact.faces[face];
+      assert.ok(coverage, `no coverage recorded for ${face}`);
+      const covered = new Set(coverage.arabicCovered);
+      const hex = (cp) => `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`;
+      const corpus = corpusArabic(record.corpus);
+      const missing = corpus.filter((cp) => !covered.has(hex(cp)));
+      assert.deepEqual(
+        missing.map(hex),
+        [],
+        `${surface} (${record.corpus}) renders with ${face}, which cannot draw: ` +
+          missing.map((cp) => `${hex(cp)} ${String.fromCodePoint(cp)}`).join(', ')
+      );
+    });
+  }
 
   test('every recorded face is the file that was measured', () => {
     for (const [name, record] of Object.entries(artifact.faces)) {
@@ -124,15 +137,6 @@ describe('every mark in the Qur’an has a glyph in the face that draws it', () 
         digest,
         record.sha256,
         `${record.file} changed since the coverage was measured; run: python3 scripts/font-coverage.py`
-      );
-    }
-  });
-
-  test('no face in the artifact has quietly disappeared from the tree', () => {
-    for (const [name, record] of Object.entries(artifact.faces)) {
-      assert.ok(
-        readFileSync(join(ROOT, record.file)).length > 0,
-        `${name}: ${record.file} is empty`
       );
     }
   });
