@@ -449,20 +449,28 @@ fun MushafGridPage(
                                 maxLines = 1,
                             )
                             GridLineType.AYAH -> {
+                                // ONE Text FOR THE WHOLE LINE, and it is not a
+                                // style choice. The planner measures the line as
+                                // words joined by spaces; drawing each word as its
+                                // own Text in a Row dropped those spaces, so the
+                                // line that was measured and the line that was
+                                // drawn were different widths and the drawn one
+                                // came out short of the column every time. One
+                                // Text draws exactly the string that was measured.
                                 val plan = plans[line.number]
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = if (plan?.fit == LineFit.FULL) {
-                                        Arrangement.Start
+                                Text(
+                                    text = plan?.items?.joinToString(" ") ?: "",
+                                    style = lineStyle,
+                                    color = ink,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = if (plan?.fit == LineFit.FULL) {
+                                        TextAlign.Start
                                     } else {
-                                        Arrangement.Center
+                                        TextAlign.Center
                                     },
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    for (item in plan?.items ?: emptyList()) {
-                                        Text(text = item, style = lineStyle, maxLines = 1)
-                                    }
-                                }
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
                             }
                         }
                     }

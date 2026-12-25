@@ -54,6 +54,21 @@ object LinePlanner {
     // where the page fills without any one join being the thing you notice.
     private const val MAX_JOIN_EM = 3.5f
 
+    /** The longest unbroken run of tatweel in a word. */
+    private fun longestRun(word: String): Int {
+        var longest = 0
+        var run = 0
+        for (ch in word) {
+            if (ch == '\u0640') {
+                run++
+                if (run > longest) longest = run
+            } else {
+                run = 0
+            }
+        }
+        return longest
+    }
+
     /**
      * @param printShort true when the print itself leaves this line short - the
      *   last line of the page, or the last line of a surah.
@@ -92,8 +107,27 @@ object LinePlanner {
         // At most this many tatweels at one join: long enough to read as a
         // deliberate stretch, short enough that nobody points at it.
         val maxPerJoin = (MAX_JOIN_EM * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
+        val capacity = points * maxPerJoin
         var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
         var achieved = width(stretched)
+        // FILL BY MEASUREMENT, NOT BY ARITHMETIC. deficit / tatweel assumes a
+        // tatweel adds its standalone advance; inside a shaped line it adds less
+        // than that, so the arithmetic asked for fewer tatweels than the line
+        // needed and the line stopped short with its joins already at the cap.
+        // Each pass measures what the tatweels actually bought and asks for the
+        // remainder. The estimate only has to be close enough to start.
+        var passes = 0
+        while (achieved < pageWidthPx * 0.985f && wanted < capacity && passes < 8) {
+            val bought = achieved - natural
+            val perTatweel = if (bought > 0.5f) bought / wanted else tatweel
+            val needed = ((pageWidthPx - achieved) / perTatweel).toInt().coerceAtLeast(1)
+            val next = (wanted + needed).coerceAtMost(capacity)
+            if (next == wanted) break
+            wanted = next
+            stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+            achieved = width(stretched)
+            passes++
+        }
         // Shaping is not linear in the number of tatweels: a stretch the
         // arithmetic says fits can still draw a few pixels past the column,
         // because inserting a tatweel reshapes the joins around it. A line that
@@ -111,17 +145,14 @@ object LinePlanner {
         // longest run of tatweels in any one word. Estimating it from the total
         // divided by the number of joins overstates it, because the distribution
         // gives the stretch to the joins that can take it.
+        // Only the tatweels WE added count. The Uthmanic spelling of some words
+        // already contains a tatweel, and counting runs of tatweel in the drawn
+        // word reported a 3.70em join
+        // against a 3.5em cap that nothing had crossed.
         var longest = 0
-        for (word in stretched) {
-            var run = 0
-            for (ch in word) {
-                if (ch == '\u0640') {
-                    run++
-                    if (run > longest) longest = run
-                } else {
-                    run = 0
-                }
-            }
+        for ((index, word) in stretched.withIndex()) {
+            val added = longestRun(word) - longestRun(items[index])
+            if (added > longest) longest = added
         }
         val perJoin = longest * (tatweel / fontSizePx.coerceAtLeast(0.01f))
         val full = achieved >= pageWidthPx * 0.97f
