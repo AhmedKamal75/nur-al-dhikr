@@ -253,6 +253,74 @@ class ScreenshotTest {
         }
     }
 
+
+    /**
+     * THE PAGE IS INK ON PAPER, AND NO LINE OF IT IS FAINTER THAN ANOTHER.
+     *
+     * This exists because a downscaled preview of this still looked as though its last
+     * line had been faded, and neither of us could settle it without measuring: the
+     * last line read mean ink 56.4 against 58.2 for the line above, both bottoming at
+     * 37 - the same ink, a shorter line. So the check is a number now, and a fade
+     * introduced later fails the build instead of being argued about in a preview.
+     *
+     * Measured on page 534: per-line mean ink runs 50.1-59.7 against a median of
+     * 55.3-55.7 on the tablet and the phone, a worst ratio of 1.07. A line faded to
+     * half strength would read near 120. The threshold is 1.15 - above every natural
+     * line and far below any fade.
+     */
+    private fun assertInkIsEven(bitmap: Bitmap, label: String) {
+        val w = bitmap.width
+        val h = bitmap.height
+        val px = IntArray(w * h)
+        bitmap.getPixels(px, 0, w, 0, 0, w, h)
+        fun lum(x: Int, y: Int): Int {
+            val p = px[y * w + x]
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            return (r * 299 + g * 587 + b * 114) / 1000
+        }
+        // The paper: rows where most of the width is light. The surface around the page
+        // is near-black, so this finds the page's own rows without being told where it is.
+        val paperRows = (0 until h).filter { y ->
+            (0 until w step 4).count { lum(it, y) > 200 } > (w / 4) / 2
+        }
+        check(paperRows.size > h / 3) { "$label: the page was not found in the still" }
+        val top = paperRows.first()
+        val bottom = paperRows.last()
+
+        val bands = mutableListOf<IntRange>()
+        var start = -1
+        for (y in top..bottom) {
+            val inkCount = (30 until w - 30).count { lum(it, y) < 120 }
+            if (inkCount > 5) {
+                if (start < 0) start = y
+            } else if (start >= 0) {
+                bands += start until y
+                start = -1
+            }
+        }
+        if (start >= 0) bands += start until bottom
+
+        val means = bands.filter { it.last - it.first >= 12 }.mapNotNull { band ->
+            val values = mutableListOf<Int>()
+            for (y in band) for (x in 30 until w - 30) {
+                val v = lum(x, y)
+                if (v < 120) values += v
+            }
+            if (values.size < 300) null else values.average()
+        }
+        check(means.size >= 5) { "$label: only ${means.size} text lines measured" }
+
+        val median = means.sorted()[means.size / 2]
+        val last = means.last()
+        Log.i(TAG, "$label: ${means.size} lines, median ink %.1f, last line %.1f, ratio %.3f".format(median, last, last / median))
+        check(last <= median * 1.15) {
+            "$label: the last text line reads mean ink %.1f against a median of %.1f - " +
+                "a page of a mushaf is ink on paper and no line of it is fainter than another".format(last, median)
+        }
+    }
+
     /**
      * The mushaf page, unscaled, which is the first thing worth looking at: a
      * page that is correct and unscaled before a page that is scaled and wrong.
@@ -273,7 +341,9 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        save("mushaf-534-dark.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        val page = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-534-dark.png", page)
+        assertInkIsEven(page, "mushaf-534-dark")
     }
 
     @Test

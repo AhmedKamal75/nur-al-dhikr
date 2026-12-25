@@ -92,6 +92,42 @@ if [ -n "$missing" ]; then
   echo "the instrumented run exited with rc=$rc"
   exit 1
 fi
+# A STILL MUST BE THE SIZE OF THE WINDOW IT CAME FROM.
+#
+# Tonight's cut page came from a capture that was a different size than the job
+# believed: the stills were 1600x1752 on a window the script had asked to be
+# 1600x2560, and nothing compared the two, so the picture was of a window that was not
+# the one the job described. The width must match the window exactly; the height is the
+# app area, which is the window less the system bars, so it must be most of the window.
+win_w="$(echo "$got_size" | sed -n 's/.*Override size: *\([0-9]*\)x\([0-9]*\).*/\1/p')"
+win_h="$(echo "$got_size" | sed -n 's/.*Override size: *\([0-9]*\)x\([0-9]*\).*/\2/p')"
+if [ -z "$win_w" ] || [ -z "$win_h" ]; then
+  echo "::error::could not read the window size from: $got_size"
+  exit 1
+fi
+echo "window: ${win_w}x${win_h}px"
+python3 - "$stills" "$win_w" "$win_h" <<'PYEOF'
+import struct, sys, glob, os
+stills, win_w, win_h = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+bad = []
+for path in sorted(glob.glob(os.path.join(stills, '*.png'))):
+    with open(path, 'rb') as f:
+        head = f.read(33)
+    w, h = struct.unpack('>II', head[16:24])
+    name = os.path.basename(path)
+    if w != win_w:
+        bad.append(f"{name}: {w}px wide on a {win_w}px window")
+    elif not (0.80 * win_h <= h <= win_h):
+        bad.append(f"{name}: {h}px tall on a {win_h}px window (app area expected)")
+    else:
+        print(f"  {name}: {w}x{h}px on a {win_w}x{win_h}px window")
+if bad:
+    print("::error::stills do not match the window they came from")
+    for line in bad:
+        print("  " + line)
+    sys.exit(1)
+PYEOF
+
 echo "tablet stills pulled: $(find "$stills" -name '*.png' | wc -l)"
 
 exit "$rc"
