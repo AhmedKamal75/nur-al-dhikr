@@ -219,8 +219,14 @@ object LinePlanner {
         val targetPerJoin = (override
             ?: (PRINT_RUN_MEAN_EM * fontSizePx / tatweel / DRAWN_RUN_PER_JOIN).toInt()
         ).coerceIn(1, Kashida.MAX_PER_POINT)
+        // The ceiling stays the measured column fraction, which is what filled
+        // these pages before the target existed. Deriving it from the em number
+        // through DRAWN_RUN_PER_JOIN came out one tatweel short of it, and a
+        // single tatweel of capacity was the difference between ten filled lines
+        // and none - which is worth knowing: these pages sit right on the edge of
+        // the capacity their joins offer.
         val ceilingPerJoin = (override
-            ?: (PRINT_RUN_MAX_EM * fontSizePx / tatweel / DRAWN_RUN_PER_JOIN).toInt()
+            ?: (pageWidthPx * MAX_TATWEEL_COLUMN_FRACTION / tatweel).toInt()
         ).coerceIn(targetPerJoin, Kashida.MAX_PER_POINT)
 
         fun fill(capPerJoin: Int): Pair<List<String>, Float> {
