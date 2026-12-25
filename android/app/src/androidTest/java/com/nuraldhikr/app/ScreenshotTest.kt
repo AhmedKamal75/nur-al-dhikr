@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -31,6 +32,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.mushaf.MushafPageView
 import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.PrayerEngine
+import com.nuraldhikr.app.prayer.PrayerSettings
 import com.nuraldhikr.app.ui.HomeScreen
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
@@ -324,6 +326,11 @@ class ScreenshotTest {
 
     private fun captureSettings(language: String) {
         val (context, config) = localizedContext(language)
+        // Use an unset location so the Settings state is deterministic.
+        PrayerSettings.save(
+            context,
+            PrayerSettings.load(context).copy(latitude = null, longitude = null),
+        )
         rule.setContent {
             CompositionLocalProvider(
                 LocalContext provides context,
@@ -339,6 +346,28 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        val expected = if (language == "ar") {
+            listOf(
+                "الموقع وتنبيهات الصلاة",
+                "لم تُحدَّد مدينة بعد، فلا يوجد تنبيه مجدول. حدِّد موقعك ليبدأ التطبيق بجدولة تنبيهات الصلوات.",
+                "استخدم موقعي",
+                "تنبيه الصلاة لا يُرى بلا إذن الإشعارات.",
+                "بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.",
+            )
+        } else {
+            listOf(
+                "Location and prayer alerts",
+                "No city is selected, so no alerts are scheduled. Set your location to start scheduling prayer alerts.",
+                "Use my location",
+                "Prayer alerts cannot be seen unless notification permission is allowed.",
+                "Without exact-alarm access, alerts may arrive within a window of about fifteen minutes and may be delayed longer after extended idle periods.",
+            )
+        }
+        rule.onNodeWithTag("alerts-section-title").assertTextEquals(expected[0])
+        rule.onNodeWithTag("alerts-state").assertTextEquals(expected[1])
+        rule.onNodeWithTag("alerts-use-location").assertTextEquals(expected[2])
+        rule.onNodeWithTag("alerts-notifications-reason").assertTextEquals(expected[3])
+        rule.onNodeWithTag("alerts-exact-reason").assertTextEquals(expected[4])
         save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 

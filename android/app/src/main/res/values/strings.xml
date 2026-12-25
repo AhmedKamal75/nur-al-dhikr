@@ -121,4 +121,5 @@
         <item>Jumada al-Ula</item><item>Jumada al-Akhirah</item><item>Rajab</item><item>Shaban</item>
         <item>Ramadan</item><item>Shawwal</item><item>Dhu al-Qadah</item><item>Dhu al-Hijjah</item>
     </string-array>
+    <string name="alert_channel_occasion_description">تنبيه عند حلول موعد المناسبة المحفوظة</string>
 </resources>

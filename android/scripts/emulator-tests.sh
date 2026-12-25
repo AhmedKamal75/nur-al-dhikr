@@ -91,7 +91,7 @@ fi
 # hiding the failure it was supposed to evidence. A check that cannot report is
 # worse than a check that fails.
 missing=""
-for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en occasions-ar occasions-en occasions-tonight-ar; do
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar settings-360-en settings-360-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en occasions-ar occasions-en occasions-tonight-ar; do
   if [ ! -s "$stills/$name.png" ]; then
     missing="$missing $name.png"
   fi
