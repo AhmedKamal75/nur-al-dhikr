@@ -64,7 +64,11 @@ describe('reference_ar backfill', () => {
   });
 
   test('ambiguous/generic titles stay unmapped, never guessed', () => {
-    for (const collection of ['Scholarly recommendation', 'Multiple Collections', 'Fiqh consensus']) {
+    for (const collection of [
+      'Scholarly recommendation',
+      'Multiple Collections',
+      'Fiqh consensus',
+    ]) {
       assert.equal(collectionFor({ reference: { collection } }, 'ar'), '', collection);
     }
   });
@@ -81,10 +85,11 @@ describe('no card cites a work the app cannot name', () => {
   // a new offender, not a backlog.
   const KNOWN = new Set();
 
-
   test('every reference.collection resolves to a named collection', () => {
     const offenders = [];
-    for (const file of readdirSync(new URL('../data', import.meta.url)).filter((f) => f.endsWith('.json'))) {
+    for (const file of readdirSync(new URL('../data', import.meta.url)).filter((f) =>
+      f.endsWith('.json')
+    )) {
       let doc;
       try {
         doc = JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8'));

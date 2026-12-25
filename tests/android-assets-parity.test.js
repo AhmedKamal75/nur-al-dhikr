@@ -36,7 +36,7 @@ describe('the native bundle matches the data it copies', () => {
     assert.deepEqual(
       readJson(asset),
       readJson(source),
-      'android/app/src/main/assets/adhkar.json has drifted from data/adhkar.json',
+      'android/app/src/main/assets/adhkar.json has drifted from data/adhkar.json'
     );
   });
 

@@ -66,9 +66,10 @@ export function duplicatePairs(cards) {
   for (const group of buckets.values()) {
     for (let i = 0; i < group.length; i += 1) {
       for (let j = i + 1; j < group.length; j += 1) {
-        const [short, long] = group[i].text.length <= group[j].text.length
-          ? [group[i], group[j]]
-          : [group[j], group[i]];
+        const [short, long] =
+          group[i].text.length <= group[j].text.length
+            ? [group[i], group[j]]
+            : [group[j], group[i]];
         if (short.text.split(' ').length < MIN_SHORTER_WORDS) continue;
         if (!long.text.includes(short.text)) continue;
         pairs.add(short.id < long.id ? `${short.id}|${long.id}` : `${long.id}|${short.id}`);
@@ -170,34 +171,34 @@ describe('the library does not duplicate itself', () => {
   // defect in the content, and the test below refuses to accept a pair whose
   // cards share a category, so this set cannot be used to hide a real duplicate.
   const ACCEPTED_CROSS_TOPIC = new Set([
-  'dua-haj-004|dua-ist-002',
-  'dua-haj-004|glm-jum-009',
-  'dua-haj-004|glm-ram-006',
-  'dua-haj-004|glm-topical-gd-004',
-  'dua-haj-004|glm-topical-pv-001',
-  'dua-haj-004|glm-yd-018',
-  'dua-haj-004|glm-yd-024',
-  'dua-ist-002|glm-jum-009',
-  'dua-ist-002|glm-ram-006',
-  'dua-ist-002|glm-topical-gd-004',
-  'dua-ist-002|glm-topical-pv-001',
-  'dua-ist-002|glm-yd-018',
-  'dua-ist-002|glm-yd-024',
-  'glm-jum-009|glm-ram-006',
-  'glm-jum-009|glm-topical-gd-004',
-  'glm-jum-009|glm-topical-pv-001',
-  'glm-jum-009|glm-yd-018',
-  'glm-jum-009|glm-yd-024',
-  'glm-ram-006|glm-topical-gd-004',
-  'glm-ram-006|glm-topical-pv-001',
-  'glm-ram-006|glm-yd-018',
-  'glm-ram-006|glm-yd-024',
-  'glm-topical-gd-004|glm-topical-pv-001',
-  'glm-topical-gd-004|glm-yd-018',
-  'glm-topical-gd-004|glm-yd-024',
-  'glm-topical-pv-001|glm-yd-018',
-  'glm-topical-pv-001|glm-yd-024',
-  'glm-yd-018|glm-yd-024',
+    'dua-haj-004|dua-ist-002',
+    'dua-haj-004|glm-jum-009',
+    'dua-haj-004|glm-ram-006',
+    'dua-haj-004|glm-topical-gd-004',
+    'dua-haj-004|glm-topical-pv-001',
+    'dua-haj-004|glm-yd-018',
+    'dua-haj-004|glm-yd-024',
+    'dua-ist-002|glm-jum-009',
+    'dua-ist-002|glm-ram-006',
+    'dua-ist-002|glm-topical-gd-004',
+    'dua-ist-002|glm-topical-pv-001',
+    'dua-ist-002|glm-yd-018',
+    'dua-ist-002|glm-yd-024',
+    'glm-jum-009|glm-ram-006',
+    'glm-jum-009|glm-topical-gd-004',
+    'glm-jum-009|glm-topical-pv-001',
+    'glm-jum-009|glm-yd-018',
+    'glm-jum-009|glm-yd-024',
+    'glm-ram-006|glm-topical-gd-004',
+    'glm-ram-006|glm-topical-pv-001',
+    'glm-ram-006|glm-yd-018',
+    'glm-ram-006|glm-yd-024',
+    'glm-topical-gd-004|glm-topical-pv-001',
+    'glm-topical-gd-004|glm-yd-018',
+    'glm-topical-gd-004|glm-yd-024',
+    'glm-topical-pv-001|glm-yd-018',
+    'glm-topical-pv-001|glm-yd-024',
+    'glm-yd-018|glm-yd-024',
   ]);
 
   const REMAINING_PAIRS = 54;
@@ -208,14 +209,18 @@ describe('the library does not duplicate itself', () => {
     assert.equal(
       pairs.size,
       REMAINING_PAIRS,
-      `remaining duplicate pairs moved: ${pairs.size}. Update REMAINING_PAIRS and the release note together.`,
+      `remaining duplicate pairs moved: ${pairs.size}. Update REMAINING_PAIRS and the release note together.`
     );
   });
 
   test('the accepted pairs are a subset of the recorded ones', () => {
     const stray = [...ACCEPTED_CROSS_TOPIC].filter((p) => !pairs.has(p));
     assert.deepEqual(stray, [], `accepted but not a duplicate any more: ${stray.join(', ')}`);
-    assert.equal(ACCEPTED_CROSS_TOPIC.size, 28, 'the cross-topic group is the verse at 2:201, eight cards');
+    assert.equal(
+      ACCEPTED_CROSS_TOPIC.size,
+      28,
+      'the cross-topic group is the verse at 2:201, eight cards'
+    );
   });
 
   test('every accepted pair really does span two categories', () => {
@@ -227,7 +232,7 @@ describe('the library does not duplicate itself', () => {
     assert.deepEqual(
       sameCategory,
       [],
-      `accepted as cross-topic but filed in one category: ${sameCategory.join(', ')}`,
+      `accepted as cross-topic but filed in one category: ${sameCategory.join(', ')}`
     );
   });
 
@@ -246,7 +251,7 @@ describe('the library does not duplicate itself', () => {
     assert.deepEqual(
       gone,
       [],
-      `these pairs are recorded as duplicates but no longer are; shrink KNOWN in the removal commit: ${gone.join(', ')}`,
+      `these pairs are recorded as duplicates but no longer are; shrink KNOWN in the removal commit: ${gone.join(', ')}`
     );
   });
 });

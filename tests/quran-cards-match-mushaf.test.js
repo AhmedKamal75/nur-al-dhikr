@@ -64,8 +64,12 @@ export function surahOf(reference) {
   // this test's subject, and guessing a surah would make the test accuse a
   // correct card. Recorded, not guessed: see KNOWN below.
   const named = [
-    [/baqarah/i, 2], [/imran/i, 3], [/isra/i, 17], [/ta-?ha/i, 20],
-    [/furqan/i, 25], [/falaq/i, 113],
+    [/baqarah/i, 2],
+    [/imran/i, 3],
+    [/isra/i, 17],
+    [/ta-?ha/i, 20],
+    [/furqan/i, 25],
+    [/falaq/i, 113],
   ];
   for (const [re, n] of named) if (re.test(whole)) return n;
   return null;
@@ -83,7 +87,10 @@ describe("every Qur'anic card is a substring of its surah", () => {
   }
 
   test('the check sees the cards it claims to see', () => {
-    assert.ok(cards.length > 0, 'no Qur\'anic cards found - the reference matcher has stopped matching');
+    assert.ok(
+      cards.length > 0,
+      "no Qur'anic cards found - the reference matcher has stopped matching"
+    );
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
   });
 
@@ -120,14 +127,19 @@ describe("every Qur'anic card is a substring of its surah", () => {
     const bad = [];
     for (const category of doc.categories) {
       for (const item of category.items || []) {
-        const title = String((item.title && (item.title.en || item.title.ar)) || '')
-          .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-        const m = title.match(/Quran\s*(\d{1,3})\s*:\s*(\d{1,3})/i) || title.match(/\((?:[^)]*?):\s*(\d{1,3})\)/);
+        const title = String((item.title && (item.title.en || item.title.ar)) || '').replace(
+          /[\u0660-\u0669]/g,
+          (d) => String(d.charCodeAt(0) - 0x0660)
+        );
+        const m =
+          title.match(/Quran\s*(\d{1,3})\s*:\s*(\d{1,3})/i) ||
+          title.match(/\((?:[^)]*?):\s*(\d{1,3})\)/);
         if (!m) continue;
         const surahNo = Number(m[1]);
         const surah = skeleton(bySurah.get(surahNo) || '');
         if (!surah) continue;
-        if (!surah.includes(skeleton(item.arabic))) bad.push(`${item.id} (title names ${surahNo}:${m[2]})`);
+        if (!surah.includes(skeleton(item.arabic)))
+          bad.push(`${item.id} (title names ${surahNo}:${m[2]})`);
       }
     }
     assert.deepEqual(bad, [], `titles that promise a verse the card is not: ${bad.join(', ')}`);
@@ -137,7 +149,10 @@ describe("every Qur'anic card is a substring of its surah", () => {
     const healed = [];
     for (const id of KNOWN.keys()) {
       const card = cards.find((c) => c.id === id);
-      if (!card) { healed.push(`${id} (gone)`); continue; }
+      if (!card) {
+        healed.push(`${id} (gone)`);
+        continue;
+      }
       const surah = skeleton(bySurah.get(card.surah) || '');
       if (surah && surah.includes(skeleton(card.arabic))) healed.push(id);
     }
