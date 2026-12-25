@@ -685,7 +685,7 @@
             "en": "Dua for Righteous Children",
             "ar": "دعاء الذرية الصالحة"
           },
-          "arabic": "رَبِّ لَا تَذَرْ عَلَيَّ فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ",
+          "arabic": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرَ الْوَارِثِينَ",
           "transliteration": "Rabbi la tathar 'alayya farda wa anta khayrul-warithin.",
           "translation": {
             "en": "My Lord, do not leave me alone [with no offspring], while You are the best of inheritors.",
@@ -1645,7 +1645,7 @@
             "en": "The Believers' Dua for Forgiveness and Protection from Fire",
             "ar": "دعاء المؤمنين للمغفرة والنجاة من النار"
           },
-          "arabic": "رَبَّنَا إِنَّا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",
+          "arabic": "رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",
           "transliteration": "Rabbana inna amanna faghfir lana dhunubana wa qina 'adhaban-nar.",
           "translation": {
             "en": "Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire.",
@@ -2164,7 +2164,7 @@
             "en": "Prophet Ibrahim's Dua for Makkah and Its People",
             "ar": "دعاء إبراهيم لمكة وأهلها"
           },
-          "arabic": "رَبِّ إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ رَبَّنَا لِيُقِيمُوا الصَّلَاةَ فَاجْعَلْ أَفْئِدَةً مِّنَ النَّاسِ تَهْوِي إِلَيْهِمْ وَارْزُقْهُم مِّنَ الثَّمَرَاتِ لَعَلَّهُمْ يَشْكُرُونَ",
+          "arabic": "رَبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ رَبَّنَا لِيُقِيمُوا الصَّلَاةَ فَاجْعَلْ أَفْئِدَةً مِّنَ النَّاسِ تَهْوِي إِلَيْهِمْ وَارْزُقْهُم مِّنَ الثَّمَرَاتِ لَعَلَّهُمْ يَشْكُرُونَ",
           "transliteration": "Rabbi inni askantu min dhurriyyati bi-wadin ghayri dhi zar'in 'inda baytikal-muharram, rabbana liyuqimus-salata fa-j'al af'idatan minan-nasi tahwi ilayhim, wa-rzuqhum minath-thamarati la'allahum yashkurun.",
           "translation": {
             "en": "My Lord, I have settled some of my offspring in an uncultivated valley near Your Sacred House, our Lord, that they may establish prayer. So make hearts among the people incline toward them and provide for them from the fruits that they might be grateful.",
@@ -2356,7 +2356,7 @@
             "en": "The Dua for Allah to Judge with Truth",
             "ar": "دعاء الحكم بالحق"
           },
-          "arabic": "رَبِّ اقْضِ بِالْحَقِّ ۖ رَبُّنَا الرَّحْمَنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+          "arabic": "قَالَ رَبِّ احْكُم بِالْحَقِّ وَرَبُّنَا الرَّحْمَنُ الْمُسْتَعَانُ عَلَى مَا تَصِفُونَ",
           "transliteration": "Rabbi qdi bil-haqq. Rabbana-rrahmanul-musta'anu 'ala ma tasifun.",
           "translation": {
             "en": "My Lord, judge [between us] in truth. Our Lord is the Most Merciful, the one whose help is sought against what you describe.",
@@ -3025,7 +3025,7 @@
             "ar": "رب اجعلني مقيم الصلاة ومن ذريتي ربنا وتقبل دعاء"
           },
           "reference": {
-            "collection": "Quran 2:128-129 (part)",
+            "collection": "Quran 14:40",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -3115,7 +3115,7 @@
             "ar": "ربنا افتح بيننا وبين قومنا بالحق وأنت خير الفاتحين"
           },
           "reference": {
-            "collection": "Quran 7:89 (also referenced in 4:75 context)",
+            "collection": "Quran 9:46",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -3378,7 +3378,7 @@
             "en": "Prayer to Show Us the Reality",
             "ar": "قُلْ أَرَأَيْتُمْ إِنْ أَهْلَكَنِيَ اللَّهُ وَمَن مَّعِيَ أَوْ رَحِمَنَا"
           },
-          "arabic": "قُلْ أَرَأَيْتُمْ إِنْ أَتَاكُمْ عَذَابُ اللَّهِ بَغْتَةً أَوْ جَهْرَةً هَلْ يُهْلَكُ إِلَّا الْقَوْمُ الظَّالِمُونَ",
+          "arabic": "قُلْ أَرَأَيْتَكُمْ إِنْ أَتَاكُمْ عَذَابُ اللَّهِ بَغْتَةً أَوْ جَهْرَةً هَلْ يُهْلَكُ إِلَّا الْقَوْمُ الظَّالِمُونَ",
           "transliteration": "Qul ara'aytum in atakum 'adhabullahi baghtatan aw jahratan hal yuhlaku illal-qawmuz-zalimun.",
           "translation": {
             "en": "Say, \"Have you considered: if the punishment of Allah should come to you unexpectedly or manifestly, will any be destroyed except the wrongdoing people?\"",
@@ -3423,14 +3423,14 @@
             "en": "Prayer of the People of A'raf",
             "ar": "رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ"
           },
-          "arabic": "وَنَادَىٰ أَصْحَابُ الْأَعْرَافِ رِجَالًا يَعْرِفُونَهُمْ بِسِيمَاهُمْ قَالُوا مَا أَغْنَىٰ عَنكُمْ جَمْعُكُمْ وَمَا كُنتُمْ تَسْتَكْبِرُونَ ۔ أَهَٰؤُلَاءِ الَّذِينَ أَقْسَمْتُمْ لَا يَنَالُهُمُ اللَّهُ بِرَحْمَتِهِ ۔ رَبَّنَا ادْخُلْهُمْ جَنَّاتِ عَدْنٍ",
+          "arabic": "وَنَادَى أَصْحَابُ الْأَعْرَافِ رِجَالًا يَعْرِفُونَهُمْ بِسِيمَاهُمْ قَالُوا مَا أَغْنَى عَنكُمْ جَمْعُكُمْ وَمَا كُنتُمْ تَسْتَكْبِرُونَ",
           "transliteration": "Rabbana la taj'alna ma'al-qawmiz-zalimin.",
           "translation": {
             "en": "Our Lord, do not place us with the wrongdoing people.",
             "ar": "ربنا لا تجعلنا مع القوم الظالمين"
           },
           "reference": {
-            "collection": "Quran 7:47",
+            "collection": "Quran 7:48",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -3693,14 +3693,14 @@
             "en": "Prayer for Guidance from the Heart",
             "ar": "قُلْ يَا أَيُّهَا النَّاسُ إِن كُنتُمْ فِي شَكٍّ مِّن دِينِي"
           },
-          "arabic": "وَمَا أَتْبَعُ إِلَّا مَا يُوحَىٰ إِلَيَّ وَمَا أَنَا إِلَّا نَذِيرٌ مُّبِينٌ",
+          "arabic": "إِنْ أَتَّبِعُ إِلَّا مَا يُوحَىٰ إِلَيَّ",
           "transliteration": "Qul ya ayyuhan-nasu in kuntum fi shakkin min dini...",
           "translation": {
             "en": "Say, \"O mankind, if you are in doubt as to my religion...\"",
             "ar": "قل يا أيها الناس إن كنتم في شك من ديني..."
           },
           "reference": {
-            "collection": "Quran 10:101",
+            "collection": "Quran 10:15",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -4053,7 +4053,7 @@
             "en": "Prayer for Mercy and Righteous Deeds",
             "ar": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ"
           },
-          "arabic": "فَقُلْ رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+          "arabic": "وَقُل رَّبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",
           "transliteration": "Fa-qul rabbi ighfir warham wa anta khayrur-rahimin.",
           "translation": {
             "en": "So say, \"My Lord, forgive and have mercy, and You are the best of the merciful.\"",
@@ -4413,7 +4413,7 @@
             "en": "Prayer for Steadfastness in Da'wah",
             "ar": "رَبِّ اقْضِ بَيْنِي وَبَيْنَهُمْ بِالْحَقِّ"
           },
-          "arabic": "رَبِّ اقْضِ بَيْنِي وَبَيْنَهُمْ بِالْحَقِّ وَرَبِّنَا الصَّمُدُ",
+          "arabic": "رَبِّ احْكُم بِالْحَقِّ وَرَبُّنَا الرَّحْمَنُ الْمُسْتَعَانُ عَلَى مَا تَصِفُونَ",
           "transliteration": "Rabbiqdi bayni wa baynahum bil-haqq, wa rabbunas-samad.",
           "translation": {
             "en": "My Lord, judge between me and my people in truth.",
@@ -4600,7 +4600,7 @@
             "ar": "تنزيل من الرحمن الرحيم"
           },
           "reference": {
-            "collection": "Quran 42:5",
+            "collection": "Quran 41:2",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -4683,7 +4683,7 @@
             "en": "Surah An-Nasr — The Prayer of Gratitude and Repentance",
             "ar": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
           },
-          "arabic": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۔ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۔ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا ۔ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۔ إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۔ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۔ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",
+          "arabic": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
           "transliteration": "Idha jaa nasrullahi wal-fath. Wa ra'aitan-nasa yadkhuluna fi dinillahi afwaj. Fasabbih bihamdi rabbika wastaghfirhu, innahu kana tawwab.",
           "translation": {
             "en": "When the victory of Allah has come and the conquest, and you see the people entering into the religion of Allah in multitudes, then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",

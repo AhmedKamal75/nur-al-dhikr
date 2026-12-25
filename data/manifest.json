@@ -3126,8 +3126,8 @@
     },
     {
       "path": "prophet-duas.json",
-      "bytes": 104290,
-      "sha256": "c1cf7d128a8664691b560436c912cb0110599f64d30486d5f70fefb20515957f"
+      "bytes": 104516,
+      "sha256": "97d28fdb4018b15d1ae3334dd91ed055b746c623826ababd93421cc8c49353ce"
     },
     {
       "path": "quran-dict.json",
@@ -4871,8 +4871,8 @@
     },
     {
       "path": "quranic.json",
-      "bytes": 218104,
-      "sha256": "1791249da6e0c07bbfe0298a116d0ac944fc9d452dcb17c5098f658213a0a861"
+      "bytes": 217408,
+      "sha256": "18dac17dddf2c1e107792aebe02900643d86e8fbf91c8ddd6cebed029ebd40a0"
     },
     {
       "path": "reciters.json",
