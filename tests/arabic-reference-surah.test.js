@@ -52,14 +52,11 @@ const hasExplicitQuranSource = (collection) => {
   const segments = String(collection || '').split(/[;,؛]/);
   return segments.some((segment) => {
     const value = segment.trim();
-    const quran =
-      /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
-        value
-      );
-    const surah = /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(value);
-    const arabic = /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(
+    const quran = /^(?:the\s+)?(?:qur['’‘ʿʾ]?an|quran)(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/i.test(
       value
     );
+    const surah = /^surahs?\s+.+?\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}/i.test(value);
+    const arabic = /^القرآن(?: الكريم)?(?:\s+\d{1,3}\s*[:\u066A]\s*\d{1,3}|$)/.test(value);
     return quran || surah || arabic;
   });
 };
@@ -68,9 +65,7 @@ const legacySurahNumberFor = (ref) => {
   const chapter = Number(String(ref.chapter ?? '').trim());
   if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
 
-  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(
-    String(ref.collection || '')
-  );
+  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(String(ref.collection || ''));
   if (inCollection) {
     const n = Number(inCollection[1]);
     if (n >= 1 && n <= 114) return n;
@@ -209,58 +204,51 @@ describe('a surah number requires a Qur’anic source', () => {
     }
   });
 
-  test(
-    'the nine-catalog sweep keeps valid Qur’an references and rejects unbacked guesses',
-    () => {
-      const cards = allCards();
-      const sourceBacked = cards.filter(
-        ({ item }) =>
-          hasExplicitQuranSource(item.reference?.collection) &&
-          legacySurahNumberFor(item.reference || {}) !== null
-      );
-      const unbacked = cards.filter(
-        ({ item }) =>
-          !hasExplicitQuranSource(item.reference?.collection) &&
-          legacySurahNumberFor(item.reference || {}) !== null
-      );
+  test('the nine-catalog sweep keeps valid Qur’an references and rejects unbacked guesses', () => {
+    const cards = allCards();
+    const sourceBacked = cards.filter(
+      ({ item }) =>
+        hasExplicitQuranSource(item.reference?.collection) &&
+        legacySurahNumberFor(item.reference || {}) !== null
+    );
+    const unbacked = cards.filter(
+      ({ item }) =>
+        !hasExplicitQuranSource(item.reference?.collection) &&
+        legacySurahNumberFor(item.reference || {}) !== null
+    );
 
-      assert.equal(
-        sourceBacked.length,
-        257,
-        'the source-backed baseline changed; review the corpus before updating it'
-      );
-      assert.equal(
-        unbacked.length,
-        LEGACY_FALSE_POSITIVES.length,
-        'the legacy false-positive inventory changed'
-      );
+    assert.equal(
+      sourceBacked.length,
+      257,
+      'the source-backed baseline changed; review the corpus before updating it'
+    );
+    assert.equal(
+      unbacked.length,
+      LEGACY_FALSE_POSITIVES.length,
+      'the legacy false-positive inventory changed'
+    );
 
-      const lost = sourceBacked
-        .filter(({ item }) => {
-          const expectedName = surahNameAr(legacySurahNumberFor(item.reference || {}));
-          return !expectedName || !referenceLineFor(item, 'ar').includes(expectedName);
-        })
-        .map(({ name, item }) => `${name}/${item.id}`);
-      assert.deepEqual(
-        lost,
-        [],
-        `source-backed Qur’anic surahs lost: ${lost.join(', ')}`
-      );
+    const lost = sourceBacked
+      .filter(({ item }) => {
+        const expectedName = surahNameAr(legacySurahNumberFor(item.reference || {}));
+        return !expectedName || !referenceLineFor(item, 'ar').includes(expectedName);
+      })
+      .map(({ name, item }) => `${name}/${item.id}`);
+    assert.deepEqual(lost, [], `source-backed Qur’anic surahs lost: ${lost.join(', ')}`);
 
-      const retained = unbacked
-        .filter(({ item }) => {
-          const oldGuess = legacySurahNumberFor(item.reference || {});
-          const guessedName = oldGuess ? surahNameAr(oldGuess) : '';
-          return Boolean(guessedName && referenceLineFor(item, 'ar').includes(guessedName));
-        })
-        .map(({ name, item }) => `${name}/${item.id}`);
-      assert.deepEqual(
-        retained,
-        [],
-        `non-Qur’anic references assigned surahs: ${retained.join(', ')}`
-      );
-    }
-  );
+    const retained = unbacked
+      .filter(({ item }) => {
+        const oldGuess = legacySurahNumberFor(item.reference || {});
+        const guessedName = oldGuess ? surahNameAr(oldGuess) : '';
+        return Boolean(guessedName && referenceLineFor(item, 'ar').includes(guessedName));
+      })
+      .map(({ name, item }) => `${name}/${item.id}`);
+    assert.deepEqual(
+      retained,
+      [],
+      `non-Qur’anic references assigned surahs: ${retained.join(', ')}`
+    );
+  });
 
   test('a Qur’anic segment in a mixed citation retains its surah', () => {
     const item = {
