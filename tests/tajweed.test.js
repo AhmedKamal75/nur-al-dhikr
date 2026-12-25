@@ -106,7 +106,9 @@ test('lam shamsiyyah fires only for \u0627\u0644/\u0671\u0644 + shaddah sun lett
 });
 
 test('qalqalah fires on ق ط ب ج د with sukun, not on other sakin letters', () => {
-  assert.ok(rulesOf('\u064a\u064e\u062F\u0652\u062E\u064F\u0644\u0648\u0646َ').includes('qalqalah')); // يَدْخُلُونَ — د sakin
+  assert.ok(
+    rulesOf('\u064a\u064e\u062F\u0652\u062E\u064F\u0644\u0648\u0646َ').includes('qalqalah')
+  ); // يَدْخُلُونَ — د sakin
   assert.deepEqual(
     rulesOf('\u0623\u064e\u0646\u0652\u0639َمْتَ').filter((r) => r === 'qalqalah'),
     []

@@ -75,7 +75,8 @@ export const ar = {
   'quran.windowRange': 'الآيات {from}\u2013{to} من {total}',
   'quran.loadingVerseNamed': 'جارٍ تحميل {name}، الآية {n}',
   'quran.revealFailed': 'لم نتمكّن من إظهار الآية {s}:{a} على الشاشة، وستجدها محدَّدة في الصفحة.',
-  'hadith.revealFailed': 'لم نتمكّن من إظهار حديث {book} {n} على الشاشة، وستجده محدَّدًا في الصفحة.',
+  'hadith.revealFailed':
+    'لم نتمكّن من إظهار حديث {book} {n} على الشاشة، وستجده محدَّدًا في الصفحة.',
   'quran.loadingVerseRef': 'جارٍ تحميل الآية {ref}',
   'quran.meccan': 'مكية',
   'quran.medinan': 'مدنية',
@@ -1747,7 +1748,8 @@ export const ar = {
   'mushaf.khatmaProgress': 'تقدم الختمة',
   'calendar.prevMonth': 'الشهر السابق',
   'calendar.nextMonth': 'الشهر التالي',
-  'calendar.estimateNote': 'تقديرات مبنية على التقويم الحسابي؛ قد تختلف يومًا عن رؤية الهلال محليًا.',
+  'calendar.estimateNote':
+    'تقديرات مبنية على التقويم الحسابي؛ قد تختلف يومًا عن رؤية الهلال محليًا.',
   'common.cancel': 'إلغاء',
   'common.save': 'حفظ',
   'common.delete': 'حذف',
@@ -1937,7 +1939,8 @@ export const ar = {
   'settings.profileDeleteConfirm': 'حذف هذا الملف وكل تقدمه المحفوظ؟',
   'settings.profileDeleteActive': 'انتقل لملف آخر أولًا',
   'settings.elderMode': 'وضع كبار السن (نص وأهداف أكبر)',
-  'settings.elderHint': 'نقرة واحدة: خط كبير جدًا وأهداف لمس أكبر وتباين عالٍ. إيقافه يُبقي أحجامك.',
+  'settings.elderHint':
+    'نقرة واحدة: خط كبير جدًا وأهداف لمس أكبر وتباين عالٍ. إيقافه يُبقي أحجامك.',
   'settings.kidsMode': 'وضع الأطفال (قرآن بسيط للصغار)',
   'settings.kidsHint': 'بلاطات كبيرة وسور قصيرة. لا يخرج الأطفال إلا بالضغط المطوّل على زر الخروج.',
   'kids.title': 'قرآن الأطفال',

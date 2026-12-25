@@ -34,7 +34,9 @@ export function ramadanTick() {
   // with an honest setup hint instead of leaving template text frozen.
   if (p.latitude == null || p.longitude == null) {
     const hint =
-      state.settings.language === 'ar' ? 'حدّد موقعك لعرض العدّاد' : 'Set location to show countdown';
+      state.settings.language === 'ar'
+        ? 'حدّد موقعك لعرض العدّاد'
+        : 'Set location to show countdown';
     if (el.textContent !== hint) el.textContent = hint;
     return;
   }

@@ -57,10 +57,10 @@ The classifier produces these four overlaps; they are not four arbitrary offset 
 
 | Location | Written unit | Rules sharing the exact same span | Initial assessment                                                                                 |
 | -------- | ------------ | --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 3:153    | `بِغَمّٖ`        | `ghunnah` + `idgham_no_ghunnah`   | Shaddah-ghunnah on the mīm and tanween assimilation into the next lām coexist at one written unit. |
-| 6:39     | `صُمّٞ`         | `ghunnah` + `idgham_ghunnah`      | Shaddah-ghunnah and tanween idgham into the next wāw coexist.                                      |
-| 27:10    | `جَآنّٞ`        | `ghunnah` + `idgham_ghunnah`      | Shaddah-ghunnah and the word-final tanween's next-word idgham coexist.                             |
-| 28:31    | `جَآنّٞ`        | `ghunnah` + `idgham_ghunnah`      | Same pair as 27:10.                                                                                |
+| 3:153    | `بِغَمّٖ`    | `ghunnah` + `idgham_no_ghunnah`   | Shaddah-ghunnah on the mīm and tanween assimilation into the next lām coexist at one written unit. |
+| 6:39     | `صُمّٞ`      | `ghunnah` + `idgham_ghunnah`      | Shaddah-ghunnah and tanween idgham into the next wāw coexist.                                      |
+| 27:10    | `جَآنّٞ`    | `ghunnah` + `idgham_ghunnah`      | Shaddah-ghunnah and the word-final tanween's next-word idgham coexist.                             |
+| 28:31    | `جَآنّٞ`    | `ghunnah` + `idgham_ghunnah`      | Same pair as 27:10.                                                                                |
 
 The raw classifier reports both rules. The original `filterSpansByPrefs()` dropped later overlaps, which hid the secondary rule from the inspector. This has now been corrected: preference filtering keeps all enabled spans in stable source order, so the inspector lists both phenomena and respects per-rule on/off preferences. The painter still emits one CSS rule class per written glyph; when ranges are equal, stable classifier order chooses the first enabled span for color, and disabling that rule lets the next enabled rule paint. The policy is now explicit in `js/views/tafsirPanel.js` and covered by a direct regression. The row remains **OPEN** for official Node/CI execution and real browser/visual inspection, not because the filter still discards secondary rules.
 

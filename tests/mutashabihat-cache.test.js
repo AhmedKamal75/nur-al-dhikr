@@ -13,8 +13,12 @@ const corpus = (first, second) => ({
 
 test('Mutashabihat cache follows corpus identity, not just corpus shape', () => {
   resetMutashabihatCache();
-  const a = buildSimilarPairs(corpus('هذا نص طويل جدا متشابه جدا هنا الآن', 'وَقُل رَّبِّ زِدْنِي عِلۡمًا'));
-  const b = buildSimilarPairs(corpus('وَقُل رَّبِّ زِدۡنِي عِلۡمًا', 'ذٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَ ۛ فِيهِ ۛ هُدًى'));
+  const a = buildSimilarPairs(
+    corpus('هذا نص طويل جدا متشابه جدا هنا الآن', 'وَقُل رَّبِّ زِدْنِي عِلۡمًا')
+  );
+  const b = buildSimilarPairs(
+    corpus('وَقُل رَّبِّ زِدۡنِي عِلۡمًا', 'ذٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَ ۛ فِيهِ ۛ هُدًى')
+  );
   assert.notStrictEqual(a, b, 'a different corpus object must not reuse the cached pairs');
   assert.equal(a.length, 0);
   assert.equal(b.length, 0);

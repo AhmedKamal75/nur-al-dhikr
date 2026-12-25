@@ -102,7 +102,10 @@ test('disclosure: EN rows sit collapsed behind a labelled summary', () => {
   assert.ok(html.includes('Subhanallah.'), 'transliteration rows inside');
   assert.ok(html.includes('Glory be to Allah.'), 'translation rows inside');
   assert.ok(html.includes('A palm tree is planted.'), 'virtue rows inside');
-  assert.ok(html.includes('سُبْحَانَ اللَّهِ') === false, 'Arabic stays out — it leads the open layout');
+  assert.ok(
+    html.includes('سُبْحَانَ اللَّهِ') === false,
+    'Arabic stays out — it leads the open layout'
+  );
 });
 
 test('disclosure: a valid grade rows inside, never in the open', () => {
@@ -177,7 +180,10 @@ test('card reading mode keeps the recitation surface focused and moves metadata 
   const html = cardHTML(ITEM_FULL, category, { lang: 'en', readingMode: true });
   const openPart = html.slice(0, html.indexOf('<details'));
 
-  assert.ok(openPart.includes('سُبْحَانَ اللَّهِ'), 'Arabic dhikr remains the primary visible content');
+  assert.ok(
+    openPart.includes('سُبْحَانَ اللَّهِ'),
+    'Arabic dhikr remains the primary visible content'
+  );
   assert.ok(
     !openPart.includes('Glory be to Allah.'),
     'translation is not exposed in the primary surface'

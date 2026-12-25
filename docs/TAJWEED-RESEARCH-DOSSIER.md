@@ -261,11 +261,11 @@ easy."
 
 **Scope of the four, from Tuhfat al-Atfal (lines 7–16):**
 
-| #   | Rule                          | Arabic  | Letters                                                                            | Lines |
-| --- | ----------------------------- | ------- | ---------------------------------------------------------------------------------- | ----- |
-| 1   | izhār (ṣifawī / ḥalqī)        | الإظهار | 6: ء هـ ع ح غ خ (throat letters)                                                   | 7–8   |
-| 2   | idghām, **two** sub-divisions | الإدغام | 6: ي ر م ل و ن (يرملون) — bi-ghunnah in ينمو (ي ن م و), bi-lā ghunnah in ل ر       | 9–12  |
-| 3   | iqlāb                         | الإقلاب | 1: ب                                                                               | 13    |
+| #   | Rule                          | Arabic  | Letters                                                                             | Lines |
+| --- | ----------------------------- | ------- | ----------------------------------------------------------------------------------- | ----- |
+| 1   | izhār (ṣifawī / ḥalqī)        | الإظهار | 6: ء هـ ع ح غ خ (throat letters)                                                    | 7–8   |
+| 2   | idghām, **two** sub-divisions | الإدغام | 6: ي ر م ل و ن (يرملون) — bi-ghunnah in ينمو (ي ن م و), bi-lā ghunnah in ل ر        | 9–12  |
+| 3   | iqlāb                         | الإقلاب | 1: ب                                                                                | 13    |
 | 4   | ikhfāʾ                        | الإخفاء | **15**, mnemonic line 16: صف ذا ثنا كم جاد شخص قد سما · دم طيباً زد في تقى ضع ظالما | 14–16 |
 
 Notes that matter for the app:
@@ -307,11 +307,11 @@ material, and already in the app's pool.
 Tuhfat al-Atfal lines 24–29 gives both, and it is the reason the beginner matn
 carries a lām chapter at all:
 
-| Rule            | Arabic        | Trigger                                                                                                                            | Lines     |
-| --------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Rule            | Arabic        | Trigger                                                                                                                                                                | Lines     |
+| --------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | lām shamsiyyah  | اللام الشمسية | lām of _al-_ before a **sun** letter (line 25: 14 letters, mnemonic line 27: طِبْ ثُمَّ صِلْ رُحْمًا تَفُزْ ضِفْ ذَا نِعْمَ دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمِ) | 25, 27–28 |
-| lām of the verb | لام الفعل     | lām not preceded by _al-_, shown: قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى                                                                              | 29        |
-| lām qamariyyah  | اللام القمرية | the lām of _al-_ before a **moon** letter — named but not separately ruled (line 28)                                               | 28        |
+| lām of the verb | لام الفعل     | lām not preceded by _al-_, shown: قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى                                                                                                     | 29        |
+| lām qamariyyah  | اللام القمرية | the lām of _al-_ before a **moon** letter — named but not separately ruled (line 28)                                                                                   | 28        |
 
 Tafkhīm of the lām of the divine name is **not** in Tuhfat al-Atfal. It is in
 al-Jazariyya v. 43, _وَفَخِّمِ اللَّامَ مِنِ اسْمِ «اللَّهِ» / عَنْ فَتْحٍ أَوْ ضَمٍّ
@@ -322,16 +322,16 @@ al-Jazariyya v. 43, _وَفَخِّمِ اللَّامَ مِنِ اسْمِ «�
 Tuhfat al-Atfal's framework (v. 42): _لِلْمَدِّ أَحْكَامٌ ثَلاَثَةٌ تَدُومْ / وَهْيَ
 الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ_ — three ahkām: **wājib, jāʾiz, lāzim**.
 
-| Rule                     | Arabic                  | Tuhfat lines                                      | al-Jazariyya lines |
-| ------------------------ | ----------------------- | ------------------------------------------------- | ------------------ |
-| madd ṭabīʿī / aṣlī       | المد الطبيعي/الأصلي     | 35–40 (letter set and conditions; _الين_ line 41) | 68                 |
-| madd wājib muttaṣil      | المد الواجب المتصل      | 43 (same word, hamzah after)                      | 70                 |
-| madd jāʾiz munfaṣil      | المد الجائز المنفصل     | 44 (word boundary, hamzah after)                  | 71                 |
-| madd ʿāriḍ li-l-sukūn    | المد العارض للسكون      | 45 (sukun from waqf)                              | 71                 |
+| Rule                     | Arabic                  | Tuhfat lines                                           | al-Jazariyya lines |
+| ------------------------ | ----------------------- | ------------------------------------------------------ | ------------------ |
+| madd ṭabīʿī / aṣlī       | المد الطبيعي/الأصلي     | 35–40 (letter set and conditions; _الين_ line 41)      | 68                 |
+| madd wājib muttaṣil      | المد الواجب المتصل      | 43 (same word, hamzah after)                           | 70                 |
+| madd jāʾiz munfaṣil      | المد الجائز المنفصل     | 44 (word boundary, hamzah after)                       | 71                 |
+| madd ʿāriḍ li-l-sukūn    | المد العارض للسكون      | 45 (sukun from waqf)                                   | 71                 |
 | madd badal               | مد البدل                | 46 (hamzah before the madd letter: آمَنُوا، إِيمَاناً) | —                  |
-| madd lāzim               | المد اللازم             | 47–55                                             | 69                 |
-| madd ʿiwāḍ               | مد العوض                | **absent from Tuhfat al-Atfal**                   | **absent**         |
-| madd ṣilah / ṣilah kubrā | مد الصلة / الصلة الكبرى | **absent from Tuhfat al-Atfal**                   | **absent**         |
+| madd lāzim               | المد اللازم             | 47–55                                                  | 69                 |
+| madd ʿiwāḍ               | مد العوض                | **absent from Tuhfat al-Atfal**                        | **absent**         |
+| madd ṣilah / ṣilah kubrā | مد الصلة / الصلة الكبرى | **absent from Tuhfat al-Atfal**                        | **absent**         |
 
 **madd lāzim: 4, not 6.** Tuhfat al-Atfal v. 48, _أَقْسَامُ لاَزِمٍ لَدَيهم أَرْبَـعَـةْ
 / وَتِلْـكَ كِـلْمِـيُّ وَحَرْفِـيٌّ مَعَـهْ_ — **four**, from two binary splits:
@@ -483,18 +483,18 @@ Ibn Jinni's _Sirr Ṣanʿat al-Iʿrāb_ (via https://shamela.ws/book/18273/560):
 The **ten** proper nouns, and the **seven** that occur in the Qurʾān — exact and
 checkable, and a first-rate drill set:
 
-| #   | Noun               | Arabic          | In Qurʾān | Example                         |
-| --- | ------------------ | --------------- | --------- | ------------------------------- |
-| 1   | ism                | اسم             | ✔         | Al-Aʿlā 96:1 وَاذْكُرُوا اسْمَ اللَّهِ   |
-| 2   | ist                | است             | ✘         | —                               |
-| 3   | ibn                | ابن             | ✔         | Maryam 34:6 إِيسَى ابْنَ مَرْيَمَ       |
+| #   | Noun               | Arabic          | In Qurʾān | Example                                     |
+| --- | ------------------ | --------------- | --------- | ------------------------------------------- |
+| 1   | ism                | اسم             | ✔         | Al-Aʿlā 96:1 وَاذْكُرُوا اسْمَ اللَّهِ      |
+| 2   | ist                | است             | ✘         | —                                           |
+| 3   | ibn                | ابن             | ✔         | Maryam 34:6 إِيسَى ابْنَ مَرْيَمَ           |
 | 4   | ibna               | ابنة            | ✔         | Āl ʿImrān 3:45 وَمَرْيَمَ ابْنَتَ عِمْرَانَ |
-| 5   | ibnim              | ابنم            | ✘         | —                               |
-| 6   | amr                | امرؤ            | ✔         | An-Nisāʾ 4:176 إِنَّ امْرُؤًا هَلَكَ     |
-| 7   | imraʾa             | امرأة           | ✔         | Yusuf 30:30 وَإِنْ أَمْرَأَةً خَافَتْ      |
-| 8   | ithnān             | اثنان           | ✔         | An-Naḥl 16:144 ثَانِيَ اثْنَيْنِ       |
+| 5   | ibnim              | ابنم            | ✘         | —                                           |
+| 6   | amr                | امرؤ            | ✔         | An-Nisāʾ 4:176 إِنَّ امْرُؤًا هَلَكَ        |
+| 7   | imraʾa             | امرأة           | ✔         | Yusuf 30:30 وَإِنْ أَمْرَأَةً خَافَتْ       |
+| 8   | ithnān             | اثنان           | ✔         | An-Naḥl 16:144 ثَانِيَ اثْنَيْنِ            |
 | 9   | ithnatān           | اثنتان          | ✔         | Al-Baqarah 2:60 لَدَوَابَّتٍ أَثْنَتَيْنِ   |
-| 10  | ayyimun / īm Allāh | ايمن / ايم الله | ✘         | —                               |
+| 10  | ayyimun / īm Allāh | ايمن / ايم الله | ✘         | —                                           |
 
 Source for the ten/seven: _al-Tashīl_ commentary in
 https://ftp.shamela.ws/book/22869/438 (باب الخامس عشر في همزتي الوصل والقطع) —
@@ -657,7 +657,7 @@ standard divisions of ṣifāt:
 | ------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **inalienable vs accidental**   | ذاتية / عرضية      | dhātīyah: never leave the letter (hams, shiddah…). ʿarḍiyyah: come and go — **tafkhīm / tarqīq** for rāʾ | _al-ʿAmīd fī ʿilm al-Tajwid_, https://alsunniah.com/book/4355/143                        |
 | **with an opposite / without**  | لها ضد / لا ضد لها | 10 + 7 = **17**                                                                                          | _al-Jazariyya_ v. 19–26; _Fatḥ al-Aqāl_, https://alsunniah.com/book/21572/4              |
-| **strong / weak / middling**    | قوة / ضعف / توسُّط   | 12 / 12 / 5 (see the wiki table)                                                                         | _Tārīkh Ādāb al-ʿArab_, Hindawi Foundation, https://www.hindawi.org/books/70629206/1.14/ |
+| **strong / weak / middling**    | قوة / ضعف / توسُّط | 12 / 12 / 5 (see the wiki table)                                                                         | _Tārīkh Ādāb al-ʿArab_, Hindawi Foundation, https://www.hindawi.org/books/70629206/1.14/ |
 | **epithets vs characteristics** | ألقاب / صفات       | Ibn al-Jazari treats these as **two different chapters** (7 and 7)                                       | _al-Tamhid_ ch. 7                                                                        |
 
 The nearest thing to what may have been meant is the **10 ألقاب** in §3.2 above
@@ -672,14 +672,14 @@ as a fourth parallel division alongside the three terms above.
 
 ### 4.2 The count: 14 / 15 / 17 / 18 / 20 / 44 — **CONTESTED**
 
-| Count  | Who                                                | How                                                       | Source                                          |
-| ------ | -------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------- |
-| **14** | **al-Barkawī**                                     | drops idhlāq, ḍhalāqah, layyin, inhirāf; **adds ghunnah** | _al-Wajīz_, https://shamela.ws/book/5464/11     |
-| **15** | (some)                                             | drops al-iṣmāt, al-idhlāq, al-layyin                      | _al-ʿAmīd_, https://alsunniah.com/book/4355/143 |
-| **17** | **Ibn al-Jazārī** (as counted by _al-Wajīz_)       | 10 + 7                                                    | https://shamela.ws/book/5464/11                 |
-| **18** | **Ibn al-Jazārī and the majority**, per _al-ʿAmīd_ | 18, counting **al-tawassuṭ** (بَيْنَ بَيْنَ) as its own ṣifah   | https://alsunniah.com/book/4355/143             |
-| **20** | _Ghāyat al-Murīd_                                  | 18 + **al-khafāʾ** + **al-ghunnah** (adds two ṣifāt)      | https://alsunniah.com/book/21025/118            |
-| **44** | **Makkī ibn Abī Ṭālib al-Qaysī** (d. 437/1045)     | adds many more                                            | https://shamela.ws/book/5464/11                 |
+| Count  | Who                                                | How                                                           | Source                                          |
+| ------ | -------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| **14** | **al-Barkawī**                                     | drops idhlāq, ḍhalāqah, layyin, inhirāf; **adds ghunnah**     | _al-Wajīz_, https://shamela.ws/book/5464/11     |
+| **15** | (some)                                             | drops al-iṣmāt, al-idhlāq, al-layyin                          | _al-ʿAmīd_, https://alsunniah.com/book/4355/143 |
+| **17** | **Ibn al-Jazārī** (as counted by _al-Wajīz_)       | 10 + 7                                                        | https://shamela.ws/book/5464/11                 |
+| **18** | **Ibn al-Jazārī and the majority**, per _al-ʿAmīd_ | 18, counting **al-tawassuṭ** (بَيْنَ بَيْنَ) as its own ṣifah | https://alsunniah.com/book/4355/143             |
+| **20** | _Ghāyat al-Murīd_                                  | 18 + **al-khafāʾ** + **al-ghunnah** (adds two ṣifāt)          | https://alsunniah.com/book/21025/118            |
+| **44** | **Makkī ibn Abī Ṭālib al-Qaysī** (d. 437/1045)     | adds many more                                                | https://shamela.ws/book/5464/11                 |
 
 The 17-vs-18 crux, stated plainly in _Fatḥ al-Aqāl_ (https://alsunniah.com/book/21572/4):
 
@@ -707,17 +707,17 @@ and https://awkafonline.gov.eg/content-sections/116/4993/صفات-الحروف
 
 **A. Ten with opposites (5 pairs):**
 
-| Ṣifah        | Opposite             | Mnemonic        | Letters              | n                      |
-| ------------ | -------------------- | --------------- | -------------------- | ---------------------- |
-| **jahr**     | hams                 | —               | all but the hams set | **19**                 |
-| hams         | jahr                 | فَحَثَّهُ شَخْصٌ سَكَتْ    | ف ح ث ه ش خ ص س ك ت  | **10**                 |
+| Ṣifah        | Opposite             | Mnemonic                | Letters              | n                      |
+| ------------ | -------------------- | ----------------------- | -------------------- | ---------------------- |
+| **jahr**     | hams                 | —                       | all but the hams set | **19**                 |
+| hams         | jahr                 | فَحَثَّهُ شَخْصٌ سَكَتْ | ف ح ث ه ش خ ص س ك ت  | **10**                 |
 | **shiddah**  | rakhawah (+tawassuṭ) | أَجِدْ قُطٍ بَكَتْ      | ء ج د ق ط ب ك ت      | **8**                  |
-| tawassuṭ     | —                    | لِنْ عُمَرْ          | ل ن ع م ر            | **5**                  |
-| rakhawah     | shiddah              | (complement)    | —                    | **16**                 |
+| tawassuṭ     | —                    | لِنْ عُمَرْ             | ل ن ع م ر            | **5**                  |
+| rakhawah     | shiddah              | (complement)            | —                    | **16**                 |
 | **istiʿlāʾ** | istifāl              | خُصَّ ضَغْطٍ قِظْ       | خ ص ض غ ط ق ظ        | **7**                  |
-| **iṭṭifāq**  | infiṭāḥ              | صَادَ ضَادَ طَاءَ ظَاء | ص ض ط ظ              | **4**                  |
+| **iṭṭifāq**  | infiṭāḥ              | صَادَ ضَادَ طَاءَ ظَاء  | ص ض ط ظ              | **4**                  |
 | **iṣmāt**    | idhlāq               | فَرَّ مِنْ لُبٍّ        | ف ر م ن ل ب          | **6** (the idhlāq set) |
-| idhlāq       | iṣmāt                | —               | remainder            | **23**                 |
+| idhlāq       | iṣmāt                | —                       | remainder            | **23**                 |
 
 **Count traps — read these before writing lesson copy:**
 
@@ -738,15 +738,15 @@ and https://awkafonline.gov.eg/content-sections/116/4993/صفات-الحروف
 
 **B. Seven without opposites:**
 
-| Ṣifah                        | Mnemonic              | Letters                     | Line  |
-| ---------------------------- | --------------------- | --------------------------- | ----- |
-| **ṣifīr** (whistle)          | صَادٌ وَزَايٌ سِينُ          | ص ز س                       | 24    |
-| **qalqalah**                 | قُطْبُ جَدٍ                | ق ط ب ج د                   | 23    |
+| Ṣifah                        | Mnemonic                            | Letters                     | Line  |
+| ---------------------------- | ----------------------------------- | --------------------------- | ----- |
+| **ṣifīr** (whistle)          | صَادٌ وَزَايٌ سِينُ                 | ص ز س                       | 24    |
+| **qalqalah**                 | قُطْبُ جَدٍ                         | ق ط ب ج د                   | 23    |
 | **layyin** (flexible)        | وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا | و ي (when sākinah + fatḥah) | 24–25 |
-| **inḥirāf** (deflection)     | صُحِّحَا فِي اللَّامِ وَالرَّا   | ل ر                         | 25–26 |
-| **takrīr** (doubling)        | بِتَكْرِيرٍ جُعِلْ            | ر                           | 26    |
-| **tafshī** (diffusion)       | لِلْتَّفَشِّي: الشِّينُ         | ش                           | 26    |
-| **istiṭālah** (prolongation) | ضَاداً: اسْتَطِلْ           | ض                           | 26    |
+| **inḥirāf** (deflection)     | صُحِّحَا فِي اللَّامِ وَالرَّا      | ل ر                         | 25–26 |
+| **takrīr** (doubling)        | بِتَكْرِيرٍ جُعِلْ                  | ر                           | 26    |
+| **tafshī** (diffusion)       | لِلْتَّفَشِّي: الشِّينُ             | ش                           | 26    |
+| **istiṭālah** (prolongation) | ضَاداً: اسْتَطِلْ                   | ض                           | 26    |
 
 **Rāʾ is the only letter with seven ṣifāt** — result: _«صفاتُه سبع: الجهر،
 التوسط، الاستفال، الانفتاح، الإذلاق، الانحراف، التكرير»_
@@ -862,10 +862,10 @@ elegant idea: colour _intensity_ = madd _length_.
 | **أحمر قاني** pure red    | madd wājib — muttaṣil, munfaṣil, ṣilah kubrā (5)                                                                                                                                                           |
 | **برتقالي** orange        | madd jāʾiz — 2, 4 or 6 in waqf on verse-ends                                                                                                                                                               |
 | **أخضر** green            | ghunnah (2) — ikhfāʾ, ikhfāʾ shafawī, mushaddad nūn/mīm, **plus** idghām bi-ghunnah and iqlāb _assisted by_ green                                                                                          |
-| **أزرق غامق** dark blue   | **tafkhīm of rāʾ only** — explicitly _not_ the full istiʿlāʾ letters, «دون التعرض لحروف الاستعلاء ذات المراتب المختلفة للتفخيم دفعاً للتشويش عن القارئ»                                                     |
+| **أزرق غامق** dark blue   | **tafkhīm of rāʾ only** — explicitly _not_ the full istiʿlāʾ letters, «دون التعرض لحروف الاستعلاء ذات المراتب المختلفة للتفخيم دفعاً للتشويش عن القارئ»                                                    |
 | **أزرق سماوي** light blue | qalqalah, with the sukūn sign; at waqf on verse-ends, plain blue                                                                                                                                           |
 | **رمادي** grey            | lam shamsiyyah, alif al-farq, rasm≠lafz, hamzat al-waṣl internal, _al-khanjarīyya_, **idghām mutajānisayn**, **idghām mutaqāribayn**, iqlāb (with the green small mīm), idghām bi-ghunnah (with the green) |
-| **كمّوني**                 | short signals and natural madd, esp. the deleted alif of Uthmani rasm                                                                                                                                      |
+| **كمّوني**                | short signals and natural madd, esp. the deleted alif of Uthmani rasm                                                                                                                                      |
 
 Total: **28 ahkām** over red/green/blue (+gradations). Registered as a
 **patent** to protect the colour scheme, which is itself the cleanest evidence
@@ -1214,7 +1214,7 @@ into the app.
 | 4   | **Makharij: all three counts, with the mechanism for each**                                                                               | "17: al-Khalīl → Ibn al-Jazārī. 16: al-Sibawayh, al-Shāṭibī — _al-jawf_ deleted, alif→ḥalq, yā→mid-tongue, wāw→shafatān. 14: al-Farrāʾ, Qutrub, al-Jarmī, Ibn Kayyān — _al-jawf_ deleted **and** lām+nūn+rāʾ merged." | §3.1       |
 | 5   | **The 17-point makhraj table** as the 17 default, with the other two as selectable alternatives                                           | same, + Egyptian Ministry of Awqaf for the table                                                                                                                                                                      | §3.2       |
 | 6   | **The 10 ألقاب** as a memory device, **with** the attribution caveat                                                                      | "…epithets whose attribution to al-Khalīl is disputed (Ibrāhīm Anīs; Aḥmad Muḥammad Qudūr, _Uṣūlat al-Ṣawt ʿinda al-Khalīl_)"                                                                                         | §3.2       |
-| 7   | **Ghunnah = ONE makhraj, al-khaysum**                                                                                                     | al-Jazariyya v. 19: _«وَغُنَّةٌ: مَخْرَجُهَا الخَيْشُومُ»_                                                                                                                                                                          | §3.3       |
+| 7   | **Ghunnah = ONE makhraj, al-khaysum**                                                                                                     | al-Jazariyya v. 19: _«وَغُنَّةٌ: مَخْرَجُهَا الخَيْشُومُ»_                                                                                                                                                            | §3.3       |
 | 8   | **Ikhfāʾ = 15 letters** with the mnemonic line, as a _letter count_                                                                       | Tuhfat v. 15–16                                                                                                                                                                                                       | §2.1       |
 | 9   | **Ghunnah ranks: 3 or 5, majority 5**                                                                                                     | cite the study, present both                                                                                                                                                                                          | §3.3       |
 | 10  | **Ṣifāt: 17 / 18 / 20 / 44 with the mechanism for each**, and Ibn al-Jazārī's own reason for 17                                           | "…so the number of ṣifāt is seventeen, like the number of makharij" — _Fatḥ al-Aqāl_                                                                                                                                  | §4.2       |
