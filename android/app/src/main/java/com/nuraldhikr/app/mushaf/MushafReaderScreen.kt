@@ -220,17 +220,30 @@ fun MushafReaderScreen(
         // page is where a reader's eye starts and a gap above it reads as a page
         // that has slid down.
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        if (mode == MushafMode.FLOW) {
+            // Flow gives up the print: the reader's own type size, the lines
+            // reflowed, the page scrolling. The dial moves type here, which is
+            // the thing a mode called flow must do.
+            MushafFlowPage(
+                pageNumber = page,
+                typeSp = FLOW_BASE_TYPE_SP * scale,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
         MushafGridPage(
             pageNumber = page,
             modifier = Modifier.fillMaxWidth(),
             readerFontScale = scale,
             // Flow mode is fixed mode with no stretch at all: the same page, the
             // same type, the same line breaks, and the ceiling at zero.
-            joinCapTatweels = if (mode == MushafMode.FLOW) 0 else null,
         )
+        }
         }
     }
 }
+
+/** The flow page's base type, before the reader's own scale. */
+private const val FLOW_BASE_TYPE_SP = 20f
 
 private const val MIN_SCALE = 0.85f
 private const val MAX_SCALE = 1.25f
