@@ -109,7 +109,18 @@ export const MUSHAF_FONTS = Object.freeze([
     family: "'Traditional Arabic', 'Noto Naskh Arabic', 'Scheherazade New', serif",
   },
 ]);
-export const DEFAULT_MUSHAF_FONT = 'amiriQuran';
+/* The default face must be able to draw every codepoint the corpus uses, and
+ * Amiri Quran cannot: its cmap has no U+065E, which the Qur'an uses 1,807 times
+ * across 97 surahs. A mark drawn by a fallback face sits at a different weight
+ * and position from the letters around it, which reads as bad tashkeel and is
+ * not in the data. tests/font-coverage.test.js holds this line, and a face only
+ * qualifies as the default while it covers the whole corpus.
+ *
+ * Scheherazade New covers all 71 Arabic codepoints the corpus uses and is the
+ * face this app already describes as the closest free Naskh to the Medina print.
+ * Amiri Quran stays in the list - a reader who chooses it is choosing it - but it
+ * cannot be what everybody gets by default. */
+export const DEFAULT_MUSHAF_FONT = 'scheherazade';
 
 /**
  * (v5.17.16) Typeface choice for the ARABIC READING TEXT — the adhkar, the
