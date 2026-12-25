@@ -44,7 +44,11 @@ class MainActivity : ComponentActivity() {
         // channel made at install with default importance cannot be raised later by
         // the app - only by the reader.
         com.nuraldhikr.app.alerts.AlertNotifier.ensureChannels(this)
-        com.nuraldhikr.app.alerts.AlertScheduler.reschedule(this)
+        // The producer, not just the rescheduler: the prayer alerts are planned
+        // from the app's own times and the reader's own settings. With no location
+        // set it arms nothing - a time computed for a city the reader never chose
+        // is worse than no alert, because it is wrong and looks authoritative.
+        com.nuraldhikr.app.alerts.PrayerAlerts.refresh(this)
         setContent {
             val context = androidx.compose.ui.platform.LocalContext.current
             val (mode, setMode) = com.nuraldhikr.app.ui.theme.rememberThemeMode(context)
