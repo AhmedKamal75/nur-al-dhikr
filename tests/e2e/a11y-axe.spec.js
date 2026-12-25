@@ -20,11 +20,11 @@ async function expectAxeClean(page, route) {
   const severe = res.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
   expect(
     severe,
-    `critical/serious: ${severe.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
+    `critical/serious on ${route}: ${severe.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
   ).toEqual([]);
   expect(
     res.violations,
-    `any-level: ${res.violations.map((v) => `${v.id}[${v.impact}]`).join(', ')}`
+    `any-level on ${route}: ${res.violations.map((v) => `${v.id}[${v.impact}]`).join(', ')}`
   ).toEqual([]);
 }
 
