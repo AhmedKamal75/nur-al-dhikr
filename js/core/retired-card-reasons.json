@@ -1,0 +1,1308 @@
+{
+ "schema_version": 1,
+ "purpose": "One line per retired card: what it was, why it went, and whether its own words still appear in the library. Written for the reviewer, because a reason that lives only in a commit message cannot be audited.",
+ "method": "Each of the 213 cards of the removed chapter set is classified from the data as it stands: does its Arabic appear in a re-derived drv-* card, in a card that survives, in neither; and what does its own reference field name. The library check is whole-card containment with the honourifics stripped.",
+ "counts": {
+  "retired_cards": 213,
+  "recoverable_in_the_library": 60,
+  "whole_card_not_found_in_library": 153,
+  "by_reason": {
+   "re-derived": 47,
+   "duplicate": 13,
+   "collection only": 56,
+   "cited work not held": 16,
+   "the book’s word alone": 73,
+   "fails C2": 8
+  },
+  "not_found_by_reason": {
+   "collection only": 56,
+   "cited work not held": 16,
+   "the book’s word alone": 73,
+   "fails C2": 8
+  }
+ },
+ "two_cautions": [
+  "The buckets here are read from each card’s own reference field. The removal commit reported 67 duplicates / 53 needing a work / 38 the book’s word alone because that pass read the book’s chapter footnotes as well. Both total 213; the split differs, and this file states the split it can prove from the data.",
+  "The \"not found\" column is NOT the loss number. Whole-card containment cannot see an excerpt of a longer supplication, which is the fault that once called 41 Bukhari cards absent when 11 were; a wider check gave 135 instead of 153, and the ladder’s own arithmetic says 82 distinct supplications are lost. Use the ladder for the count and this file for the reasons."
+ ],
+ "cards": [
+  {
+   "id": "my-01-001",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-001",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-01-002",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-anx-001",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-01-003",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-002",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-01-004",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-003",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-01-005",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-01-006",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-01-007",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-004",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-01-008",
+   "reason": "duplicate",
+   "detail": "the library already holds it as glm-yd-001",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-02-001",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-002",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-003",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-004",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-005",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-006",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Sunan al-Bayhaqi al-Kubra",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-008",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-005",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-02-009",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-010",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-011",
+   "reason": "the book’s word alone",
+   "detail": "cites 'Amal al-Yawm wal-Layla",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-012",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-006",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-02-013",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-014",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-015",
+   "reason": "duplicate",
+   "detail": "the library already holds it as glm-ram-016",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-02-016",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-017",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-018",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-019",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-020",
+   "reason": "the book’s word alone",
+   "detail": "cites Kitab adh-Dhikr",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-021",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-022",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-023",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-02-024",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-001",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-002",
+   "reason": "collection only",
+   "detail": "cites Sunan Ibn Majah with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-003",
+   "reason": "cited work not held",
+   "detail": "cites Mustadrak al-Hakim, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-004",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-005",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-006",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-007",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-007",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-03-008",
+   "reason": "collection only",
+   "detail": "cites Sunan Ibn Majah with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-009",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-008",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-03-010",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-011",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad al-Bazzar",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-012",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-03-013",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-001",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-009",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-002",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-003",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-004",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-010",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-005",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam as-Saghir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-006",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-007",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-011",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-008",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-009",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-010",
+   "reason": "collection only",
+   "detail": "cites Sunan an-Nasa'i with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-011",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-012",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-012",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-013",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-013",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-014",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-015",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-016",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-014",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-04-017",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-04-018",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-001",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-002",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-003",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Faraj ba'd ash-Shiddah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-004",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-005",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-006",
+   "reason": "the book’s word alone",
+   "detail": "cites Kitab al-Iman",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Musannaf Ibn Abi Shaybah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-008",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-015",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-05-009",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad al-Bazzar",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-010",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at al-Kabir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-011",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-016",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-05-012",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-013",
+   "reason": "the book’s word alone",
+   "detail": "cites Hilyat al-Awliya'",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-014",
+   "reason": "the book’s word alone",
+   "detail": "cites Hilyat al-Awliya'",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-015",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-017",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-05-016",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-018",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-05-017",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-018",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-019",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-020",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-05-021",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-001",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-019",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-06-002",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-020",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-06-003",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-004",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-005",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad al-Bazzar",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-006",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-007",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-008",
+   "reason": "the book’s word alone",
+   "detail": "cites Hilyat al-Awliya'",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-009",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-010",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-06-011",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-07-001",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-knw-003",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-07-002",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-07-003",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-07-004",
+   "reason": "the book’s word alone",
+   "detail": "cites Siyar A'lam an-Nubala'",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-07-005",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-07-006",
+   "reason": "the book’s word alone",
+   "detail": "cites I'lam al-Muwaqqi'in",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-001",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-002",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-003",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-anx-007",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-08-004",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-dth-005",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-08-005",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-006",
+   "reason": "collection only",
+   "detail": "cites Sunan an-Nasa'i with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad Abu Ya'la",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-008",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-009",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-010",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-021",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-08-011",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-012",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-08-013",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-022",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-08-014",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-023",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-08-015",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-001",
+   "reason": "collection only",
+   "detail": "cites Sunan Ibn Majah with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-002",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-003",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-004",
+   "reason": "cited work not held",
+   "detail": "cites Mustadrak al-Hakim, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-005",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-024",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-09-006",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Musannaf Ibn Abi Shaybah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-008",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-09-009",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-025",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-10-001",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-10-002",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-001",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-002",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-026",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-11-003",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-anx-011",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-11-004",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Adab al-Mufrad",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-005",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-027",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-11-006",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-028",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-11-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam as-Saghir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-008",
+   "reason": "the book’s word alone",
+   "detail": "cites Musannaf Ibn Abi Shaybah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-009",
+   "reason": "the book’s word alone",
+   "detail": "cites 'Amal al-Yawm wal-Layla",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-010",
+   "reason": "the book’s word alone",
+   "detail": "cites Tarikh Dimashq",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-11-011",
+   "reason": "collection only",
+   "detail": "cites Sunan an-Nasa'i with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-001",
+   "reason": "collection only",
+   "detail": "cites Sunan Ibn Majah with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-002",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-003",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Adab al-Mufrad",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-004",
+   "reason": "cited work not held",
+   "detail": "cites Mustadrak al-Hakim, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-005",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-006",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-knw-005",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-12-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-008",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Kabir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-009",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-010",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Kabir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-011",
+   "reason": "the book’s word alone",
+   "detail": "cites Majma' az-Zawa'id",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-012",
+   "reason": "cited work not held",
+   "detail": "cites Mustadrak al-Hakim, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-013",
+   "reason": "the book’s word alone",
+   "detail": "cites Musannaf Ibn Abi Shaybah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-014",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad Abu Ya'la",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-015",
+   "reason": "collection only",
+   "detail": "cites Jami' at-Tirmidhi with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-12-016",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-001",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-002",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-029",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-13-003",
+   "reason": "duplicate",
+   "detail": "the library already holds it as glm-topical-ax-001",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-13-004",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Adab al-Mufrad",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-005",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Adab al-Mufrad",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-006",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-007",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-030",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-13-008",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-009",
+   "reason": "fails C2",
+   "detail": "one collection, no practice marker",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-13-010",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-031",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-13-011",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-001",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-032",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-002",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-033",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-003",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-034",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-004",
+   "reason": "duplicate",
+   "detail": "the library already holds it as glm-ruqyah-perfect-words",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-005",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-035",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-006",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-007",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-008",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-036",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-009",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-037",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-010",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad al-Bazzar",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-011",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-038",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-012",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-013",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-ruq-003",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-014",
+   "reason": "duplicate",
+   "detail": "the library already holds it as dua-anx-010",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-015",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-016",
+   "reason": "duplicate",
+   "detail": "the library already holds it as glm-topical-pt-001",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-017",
+   "reason": "collection only",
+   "detail": "cites Sunan an-Nasa'i with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-018",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-039",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-019",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-040",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-020",
+   "reason": "collection only",
+   "detail": "cites Sunan Abi Dawud with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-021",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-041",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-022",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-023",
+   "reason": "the book’s word alone",
+   "detail": "cites al-Adab al-Mufrad",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-024",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-042",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-025",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-026",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-027",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Kabir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-028",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-043",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-14-029",
+   "reason": "the book’s word alone",
+   "detail": "cites Musannaf Ibn Abi Shaybah",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-14-030",
+   "reason": "cited work not held",
+   "detail": "cites Mustadrak al-Hakim, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-001",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-002",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-044",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-15-003",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Kabir",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-004",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-005",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-15-005",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-006",
+   "reason": "the book’s word alone",
+   "detail": "cites Mu'jam al-Awsat",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-007",
+   "reason": "the book’s word alone",
+   "detail": "cites Musnad al-Bazzar",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-008",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-046",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-15-009",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Du'at",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-010",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-011",
+   "reason": "the book’s word alone",
+   "detail": "cites من يدعوني؟",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-012",
+   "reason": "re-derived",
+   "detail": "supplication now carries id drv-047",
+   "whole_card_found_in_library_now": true
+  },
+  {
+   "id": "my-15-013",
+   "reason": "cited work not held",
+   "detail": "cites Musnad Ahmad, which the library does not hold",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-014",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-015",
+   "reason": "collection only",
+   "detail": "cites Sahih Muslim with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-016",
+   "reason": "collection only",
+   "detail": "cites Sahih al-Bukhari with no number we could place",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-017",
+   "reason": "the book’s word alone",
+   "detail": "cites Madarij as-Salikin",
+   "whole_card_found_in_library_now": false
+  },
+  {
+   "id": "my-15-018",
+   "reason": "the book’s word alone",
+   "detail": "cites ad-Da' wa ad-Dawa'",
+   "whole_card_found_in_library_now": false
+  }
+ ]
+}
