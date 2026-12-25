@@ -32,6 +32,12 @@ page's own letter baseline (0.060 of the column, measured on the app's own
 stills) has to come out of the print's number first: 0.109 - 0.060 = 0.049 of
 tatweel.
 
+And note that the app's five is not the print's five. The print's own kashida
+cannot be counted in tatweels from a photograph - a photo gives the length of a
+bar in pixels, not the advance of the print's tatweel. The app's five is the
+allowance that makes the app's face draw a run the same fraction of the column
+as the print's longest. It is a match to a measurement, not a copy of a count.
+
 Four faults in one day were the same fault - an em that was a fact about one
 face, a per-join cap on a quantity the eye sees per run, an ink-run fraction used
 as a tatweel allowance, and a count of full lines that stretching could buy. Each
