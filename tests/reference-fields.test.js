@@ -113,7 +113,7 @@ describe('a reference keeps its number in the number field', () => {
     const withDigit = new Set(
       cards
         .filter((c) => /\d/.test(String((c.reference && c.reference.collection) || '')))
-        .map((c) => c.id),
+        .map((c) => c.id)
     );
     const fixed = [...KNOWN].filter((id) => !withDigit.has(id)).sort();
     assert.deepEqual(fixed, [], `recorded as carrying a digit but no longer: ${fixed.join(', ')}`);

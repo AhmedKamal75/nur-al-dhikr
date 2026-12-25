@@ -97,7 +97,8 @@ function catalogFiles() {
 function itemsOf(file) {
   const doc = JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
   const out = [];
-  for (const category of doc.categories || []) for (const item of category.items || []) out.push(item);
+  for (const category of doc.categories || [])
+    for (const item of category.items || []) out.push(item);
   for (const section of doc.sections || []) for (const item of section.items || []) out.push(item);
   for (const item of doc.items || []) out.push(item);
   return out;
@@ -134,7 +135,8 @@ describe("every Qur'anic card is a substring of its surah", () => {
   for (const file of files) {
     for (const item of itemsOf(file)) {
       const surah = surahOf(item.reference);
-      if (surah) all.push({ file, id: item.id, surah, arabic: item.arabic || '', title: item.title });
+      if (surah)
+        all.push({ file, id: item.id, surah, arabic: item.arabic || '', title: item.title });
     }
   }
 
@@ -158,9 +160,16 @@ describe("every Qur'anic card is a substring of its surah", () => {
       const found = seen[file] || 0;
       assert.equal(found, count, `${file}: expected ${count} Qur'anic cards, found ${found}`);
     }
-    assert.equal(all.length, 251, `expected 251 Qur'anic cards across the catalog, found ${all.length}`);
+    assert.equal(
+      all.length,
+      251,
+      `expected 251 Qur'anic cards across the catalog, found ${all.length}`
+    );
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
-    assert.ok(files.length >= 9, `only ${files.length} catalog files found - the catalog reader has stopped reading`);
+    assert.ok(
+      files.length >= 9,
+      `only ${files.length} catalog files found - the catalog reader has stopped reading`
+    );
   });
 
   test('no card has lost or altered its verse', () => {
@@ -181,16 +190,20 @@ describe("every Qur'anic card is a substring of its surah", () => {
     assert.deepEqual(
       [...UNJUDGED.keys()].sort(),
       [],
-      'a card was recorded as unjudged - every entry must be a decision, not a hiding place',
+      'a card was recorded as unjudged - every entry must be a decision, not a hiding place'
     );
-    for (const [id, reason] of UNJUDGED) assert.ok(reason && reason.length > 20, `${id} has no reason recorded`);
+    for (const [id, reason] of UNJUDGED)
+      assert.ok(reason && reason.length > 20, `${id} has no reason recorded`);
   });
 
   test('no recorded card has healed without the record being updated', () => {
     const healed = [];
     for (const id of UNJUDGED.keys()) {
       const card = all.find((c) => c.id === id);
-      if (!card) { healed.push(`${id} (gone)`); continue; }
+      if (!card) {
+        healed.push(`${id} (gone)`);
+        continue;
+      }
       const surah = skeleton(bySurah.get(card.surah) || '');
       const text = versePart(card.arabic);
       if (surah && text && surah.includes(text)) healed.push(id);
@@ -211,14 +224,19 @@ describe("every Qur'anic card is a substring of its surah", () => {
     // UNJUDGED. Both ideas survive: the title check runs over `all`, and the
     // staleness check runs over UNJUDGED in the loop above this test.
     for (const card of all) {
-      const title = String((card.title && (card.title.en || card.title.ar)) || '')
-        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-      const m = title.match(/Quran\s*(\d{1,3})\s*:\s*(\d{1,3})/i) || title.match(/\((?:[^)]*?):\s*(\d{1,3})\)/);
+      const title = String((card.title && (card.title.en || card.title.ar)) || '').replace(
+        /[\u0660-\u0669]/g,
+        (d) => String(d.charCodeAt(0) - 0x0660)
+      );
+      const m =
+        title.match(/Quran\s*(\d{1,3})\s*:\s*(\d{1,3})/i) ||
+        title.match(/\((?:[^)]*?):\s*(\d{1,3})\)/);
       if (!m) continue;
       const surah = skeleton(bySurah.get(Number(m[1])) || '');
       if (!surah) continue;
       const text = versePart(card.arabic);
-      if (text && !surah.includes(text) && !UNJUDGED.has(card.id)) bad.push(`${card.id} (title names ${m[1]}:${m[2]})`);
+      if (text && !surah.includes(text) && !UNJUDGED.has(card.id))
+        bad.push(`${card.id} (title names ${m[1]}:${m[2]})`);
     }
     assert.deepEqual(bad, [], `titles that promise a verse the card is not: ${bad.join(', ')}`);
   });

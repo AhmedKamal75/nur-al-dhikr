@@ -62,11 +62,11 @@ Screenshot: `REGRESSION-FIXED-audio-after-walk.png`.
 The handoff asked to confirm no wrapping/clipping at 360/393 in EN and AR. It
 does not. Read from the label's own box, not the button's:
 
-| Config           | box    | label              | lines | white-space | content in box | wraps | clipped |
-| ---------------- | ------ | ------------------ | ----- | ----------- | -------------- | ----- | ------- |
-| en 360x800       | 260x44 | "Sleep timer off"  | 1     | nowrap      | 114px / 258px  | false | false   |
+| Config           | box    | label             | lines | white-space | content in box | wraps | clipped |
+| ---------------- | ------ | ----------------- | ----- | ----------- | -------------- | ----- | ------- |
+| en 360x800       | 260x44 | "Sleep timer off" | 1     | nowrap      | 114px / 258px  | false | false   |
 | ar 360x800       | 260x44 | "أُلغي مؤقت النوم" | 1     | nowrap      | 79px / 258px   | false | false   |
-| en 393x852       | 293x44 | "Sleep timer off"  | 1     | nowrap      | 114px / 291px  | false | false   |
+| en 393x852       | 293x44 | "Sleep timer off" | 1     | nowrap      | 114px / 291px  | false | false   |
 | ar 1024x768 dark | 643x44 | "أُلغي مؤقت النوم" | 1     | nowrap      | 79px / 641px   | false | false   |
 
 A constant `scrollWidth-clientWidth = 6px` appears in **every** config

@@ -213,11 +213,7 @@ describe('P0-2: orthography, sajdah accent, waqf system', () => {
       'forced-colors fallback'
     );
     // Same surface matching tolerates ornament gluing (۩ on the last word).
-    assert.equal(
-      sameSurfaceWord('يَسْتَكْبِرُونَ ۩', 'يَسْتَكْبِرُونَ'),
-      false,
-      'glued mark is its own token'
-    );
+    assert.equal(sameSurfaceWord('يَسْتَكْبِرُونَ ۩', 'يَسْتَكْبِرُونَ'), false, 'glued mark is its own token');
   });
 
   test('P0-2c: the marks legend ships in the mushaf settings panel (EN + AR)', () => {
