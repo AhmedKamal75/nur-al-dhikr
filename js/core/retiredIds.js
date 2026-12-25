@@ -16,7 +16,10 @@ const MERGED_DUPLICATE_IDS = [
   'glm-topical-ax-006', 'glm-topical-fd-002', 'glm-topical-fd-004',
   'glm-topical-fd-005', 'glm-topical-fd-012', 'glm-topical-fg-002',
   'glm-topical-fg-003-2', 'glm-topical-fm-001', 'glm-topical-fm-003',
-  'glm-topical-gd-001', 'glm-topical-hl-004', 'glm-topical-hl-005',
+  // glm-topical-gd-003 was rebuilt from Sahih Muslim 1811 under a new id; the
+  // old id stays retired so a favourite pointing at it disappears instead of
+  // dangling. Found by diffing the library against origin/main, not by memory.
+  'glm-topical-gd-001', 'glm-topical-gd-003', 'glm-topical-hl-004', 'glm-topical-hl-005',
   'glm-topical-me-001', 'glm-topical-pt-006', 'glm-topical-pt-007',
   'glm-topical-pt-008', 'glm-topical-pt-009', 'glm-topical-pv-002',
   'glm-topical-tr-003', 'glm-topical-wz-001', 'glm-yd-005', 'glm-yd-007',
