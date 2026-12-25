@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.342 - The library is smaller, and every card says where it came from
+
+Date: 2026-12-25
+
+- The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.
+
+Arabic title: المكتبة أصغر، وكل بطاقة تُنسب إلى مصدرها
+
+Arabic: صارت المكتبة أصغر، وكل بطاقة فيها تُنسب إلى مصدرها: ما خرج منها هو ما لم يُوجد له مصدر، وما بقي يذكر الرواية التي جاء منها، وانضم إليها سبعة عشر دعاءً بإحالاتها. وصارت البطاقات التي لا ترجمة لها تقول «بالعربية فقط» بدل أن تعتذر، وصار لسبع بطاقات ترجمة منشورة باسم مصدرها.
+
 ## v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
 
 Date: 2026-12-25
