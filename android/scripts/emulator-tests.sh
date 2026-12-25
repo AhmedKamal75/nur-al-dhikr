@@ -39,6 +39,17 @@ adb shell wm density 420 || true
 rc=0
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
 
+# THE NARROW PASS, ON A REALLY NARROW DEVICE. Passing a narrow Configuration to the
+# content only tells the composables they are narrow; it does not make the window
+# narrow, and the first attempt at the 360dp still came back byte-identical to the
+# 411dp one. Density 480 on a 1080px-wide screen is 360dp, so the window itself is
+# the narrowest phone the app supports while these two stills are taken.
+adb shell wm density 480 || true
+./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.NarrowAdhkarScreenshotTest \
+  || rc=$?
+adb shell wm density 420 || true
+
 # Evidence, always. Each line swallows its own failure so one missing file does
 # not hide the rest.
 adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true

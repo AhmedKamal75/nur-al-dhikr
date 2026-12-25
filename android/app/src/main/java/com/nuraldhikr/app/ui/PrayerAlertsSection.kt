@@ -1,5 +1,6 @@
 package com.nuraldhikr.app.ui
 
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -53,23 +54,30 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
     val current = remember(refresh) { PrayerSettings.load(context) }
     settings = current
 
-    val locationPermission = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        if (granted) {
-            DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
-                PrayerSettings.save(
-                    context,
-                    current.copy(latitude = lat, longitude = lon),
-                )
-                PrayerAlerts.refresh(context)
-                refresh++
+    // A permission request needs a host that can answer it. A preview or a test
+    // host has none, and asking there threw before the screen could be drawn - so
+    // the launchers exist only where there is something to launch into, and the
+    // section still renders everywhere. The asks are the same asks; what changes is
+    // whether this host can carry them.
+    val resultOwner = LocalActivityResultRegistryOwner.current
+    val locationPermission = if (resultOwner != null) {
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
+                    PrayerSettings.save(context, current.copy(latitude = lat, longitude = lon))
+                    PrayerAlerts.refresh(context)
+                    refresh++
+                }
             }
         }
+    } else {
+        null
     }
-    val notificationPermission = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { refresh++ }
+    val notificationPermission = if (resultOwner != null) {
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
+    } else {
+        null
+    }
 
     Column(
         modifier = modifier,
@@ -104,7 +112,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                         refresh++
                     }
                 } else {
-                    locationPermission.launch(DeviceLocation.permission())
+                    locationPermission?.launch(DeviceLocation.permission())
                 }
             },
             modifier = Modifier.testTag("alerts-use-location"),
@@ -141,7 +149,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                 )
                 TextButton(
                     onClick = {
-                        notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                        notificationPermission?.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                     },
                     modifier = Modifier.testTag("alerts-ask-notifications"),
                 ) {
