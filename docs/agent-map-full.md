@@ -168,7 +168,7 @@ job: (empty header comment)
 
 job: (v4.4) Side-effect owner for TRUE fullscreen Mushaf reading. Three browser capabilities are wrapped here, each strictly best-effort (the CSS full-bleed layout is the source of truth and needs none of
 
-- exports: `resetFsControlsIdleTimer` (function), `armFsControlsAfterEnter` (function), `requestMushafNativeFullscreen` (function), `releaseMushafNativeFullscreen` (function), `reacquireWakeLockIfFullscreen` (function), `updateAmbientWakeLifecycle` (function), `initFullscreenSync` (function)
+- exports: `consumeChromeRevealTap` (function), `resetFsControlsIdleTimer` (function), `armFsControlsAfterEnter` (function), `requestMushafNativeFullscreen` (function), `releaseMushafNativeFullscreen` (function), `reacquireWakeLockIfFullscreen` (function), `updateAmbientWakeLifecycle` (function), `initFullscreenSync` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4196,6 +4196,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `confusablePairsFor`: `js/domain/mutashabihat.js`
 - `consoleSnapshot`: `js/ui/recitationConsole.js`
 - `consonantSkeleton`: `js/domain/rootAwareSearch.js`
+- `consumeChromeRevealTap`: `js/app/fullscreen.js`
 - `consumeFlipDirection`: `js/ui/readingTokens.js`
 - `consumeFullscreenAnim`: `js/ui/readingTokens.js`
 - `consumeLastFinish`: `js/services/surahPlayback.js`
@@ -6097,6 +6098,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `consolesnapshot`: `js/ui/recitationConsole.js`
 - `consonantskeleton`: `js/domain/rootAwareSearch.js`
 - `constants`: `js/core/config.js`
+- `consumechromerevealtap`: `js/app/fullscreen.js`
 - `consumed`: `js/app/installPrompt.js`, `js/domain/install.js`
 - `consumeflipdirection`: `js/ui/readingTokens.js`
 - `consumefullscreenanim`: `js/ui/readingTokens.js`
