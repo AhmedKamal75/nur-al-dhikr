@@ -30,7 +30,12 @@ import org.robolectric.annotation.Config
  * that must hold whatever the map contains.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+// THE ARABIC BUILD, PINNED. This test passed for the wrong reason until now: it ran
+// in the JVM's default (English) locale, and the surah label it reads had no English
+// value, so the lookup fell back to «سورة» and the citations looked Arabic. The moment
+// the English string existed the citations read «Surah الإخلاص» and this failed. A test
+// of Arabic citations has to ask for the Arabic resources.
+@Config(sdk = [34], qualifiers = "ar")
 class ArabicCitationTest {
 
     private val module = File(".").canonicalFile

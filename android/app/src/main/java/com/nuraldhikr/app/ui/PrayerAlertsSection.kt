@@ -149,11 +149,19 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                 CityDirectory.search(context, query, isArabic).take(8)
             }
         }
-        TextButton(
+        // THE CONTROL IS VISIBLE WHEN THE LIST IS NOT. A label with blank space under
+        // it reads as a broken screen: the reader looks for the control the label
+        // promises and finds nothing. So the collapsed state is a real button that
+        // names the city in force - the current place, or the prompt when none is set -
+        // and the list opens under it, where the reader was already looking.
+        OutlinedButton(
             onClick = { pickerOpen = !pickerOpen },
             modifier = Modifier.testTag("alerts-city-toggle"),
         ) {
-            Text(stringResource(R.string.alerts_city_title))
+            Text(
+                current.placeName?.let { stringResource(R.string.alerts_city_current, it) }
+                    ?: stringResource(R.string.alerts_city_title),
+            )
         }
         if (pickerOpen) {
             androidx.compose.material3.OutlinedTextField(
@@ -195,7 +203,13 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             text = stringResource(R.string.alerts_method_title),
             style = MaterialTheme.typography.labelLarge,
         )
-        ScrollEdgeFadeRow(modifier = Modifier.testTag("alerts-method-row")) {
+        ScrollEdgeFadeRow(
+            modifier = Modifier.testTag("alerts-method-row"),
+            // Method names are long - "Islamic Society of North America" is wider than
+            // a phone - so the fade reaches 48dp in and the cut chip's words are gone
+            // rather than half-legible at the edge.
+            fadeWidth = 48.dp,
+        ) {
             PrayerEngine.methods.take(6).forEach { method ->
                 FilterChip(
                     selected = method.id == current.methodId,

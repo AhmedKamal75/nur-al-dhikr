@@ -103,6 +103,7 @@
     <string name="occasion_contested_marker">تاريخ تقديري</string>
 
     <string name="alerts_city_title">أو اختر مدينة</string>
+    <string name="alerts_city_current">المدينة: %1$s</string>
     <string name="alerts_city_search">ابحث عن مدينة</string>
     <string name="alerts_city_approximate">إحداثيات المدينة تقريبية، والوقت يظل تقديريًا حتى تستخدم موقع الجهاز.</string>
 

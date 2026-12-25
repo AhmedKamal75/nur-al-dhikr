@@ -33,11 +33,15 @@ import androidx.compose.ui.unit.dp
 fun ScrollEdgeFadeRow(
     modifier: Modifier = Modifier,
     contentPadding: Int = 20,
+    // How far the fade reaches in from the edge. 28dp is enough for a chip row whose
+    // chips end on a word; a row whose chips are longer than the screen needs more,
+    // because a fade that stops short leaves half a word legible at the edge and the
+    // reader sees a clipped word rather than a row that continues.
+    fadeWidth: androidx.compose.ui.unit.Dp = 28.dp,
     content: @Composable RowScope.() -> Unit,
 ) {
     val state = rememberScrollState()
     val layoutDirection = LocalLayoutDirection.current
-    val fadeWidth = 28.dp
     val surface = MaterialTheme.colorScheme.background
 
     // THE FADE IS DRAWN ON THE VIEWPORT, NOT ON THE ROW. A horizontally scrolling
