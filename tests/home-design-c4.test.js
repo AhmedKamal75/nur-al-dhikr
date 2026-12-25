@@ -310,7 +310,9 @@ describe('C4 contracts that must not move', () => {
     const tiles = [
       ...html.matchAll(/<div class="category-tile-wrap(?: category-tile-wrap--featured)?">/g),
     ].length;
-    assert.ok(tiles >= 70, `the full depth survives ranking (saw ${tiles} tiles)`);
+    // (v5.18) the dua-library rebuild removed 16 categories (the 15 Man Yaduni
+    // chapters and yaqeen-duas), so the floor moves with the corpus: 64 today.
+    assert.ok(tiles >= 60, `the full depth survives ranking (saw ${tiles} tiles)`);
     assert.equal(
       html.split('browser-tile__read').length - 1,
       0,

@@ -8,7 +8,7 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 import { collectionFor } from '../js/domain/localeContent.js';
 import { normalizeItem } from '../js/core/schema.js';
@@ -42,42 +42,64 @@ describe('folded collection matching', () => {
   });
 });
 
-describe('duas.json reference_ar backfill', () => {
-  const duas = JSON.parse(readFileSync(new URL('../data/duas.json', import.meta.url), 'utf8'));
-  const byId = {};
-  const walk = (n) => {
-    if (Array.isArray(n)) return n.forEach(walk);
-    if (n && typeof n === 'object') {
-      if (n.id) byId[n.id] = n;
-      Object.values(n).forEach(walk);
-    }
-  };
-  walk(duas);
+describe('reference_ar backfill', () => {
+  // (v5.18) The ten corpus fixtures this block used to assert were the book's own
+  // cards, and the dua-library rebuild removed all ten. The block now proves the
+  // FUNCTION against synthetic records, and the invariant below proves the CORPUS.
+  const backfilled = [
+    ["al-Faraj ba'd ash-Shiddah", 'الفرج بعد الشدة'],
+    ['Hilyat al-Awliya\u2019', 'حلية الأولياء'],
+    ["Siyar A'lam an-Nubala'", 'سير أعلام النبلاء'],
+    ["I'lam al-Muwaqqi'in", 'إعلام الموقعين'],
+    ['Tarikh Dimashq', 'تاريخ دمشق'],
+    ['Majma\u2019 az-Zawa\u2019id', 'مجمع الزوائد'],
+    ['Madarij as-Salikin', 'مدارج السالكين'],
+    ['ad-Da\u2019 wa ad-Dawa\u2019', 'الداء والدواء'],
+  ];
 
-  const expected = {
-    'my-05-003': 'الفرج بعد الشدة',
-    'my-05-013': 'حلية الأولياء',
-    'my-05-014': 'حلية الأولياء',
-    'my-06-008': 'حلية الأولياء',
-    'my-07-004': 'سير أعلام النبلاء',
-    'my-07-006': 'إعلام الموقعين',
-    'my-11-010': 'تاريخ دمشق',
-    'my-12-011': 'مجمع الزوائد',
-    'my-15-017': 'مدارج السالكين',
-    'my-15-018': 'الداء والدواء',
-  };
-
-  test('all ten backfilled ids render their Arabic source', () => {
-    for (const [id, want] of Object.entries(expected)) {
-      assert.ok(byId[id], `${id} exists`);
-      assert.equal(collectionFor(byId[id], 'ar'), want, id);
+  test('every backfilled work renders its Arabic source', () => {
+    for (const [collection, want] of backfilled) {
+      assert.equal(collectionFor({ reference: { collection } }, 'ar'), want, collection);
     }
   });
 
   test('ambiguous/generic titles stay unmapped, never guessed', () => {
-    for (const id of ['my-04-015', 'my-09-003']) {
-      assert.equal(collectionFor(byId[id], 'ar'), '', `${id} honestly empty`);
+    for (const collection of ['Scholarly recommendation', 'Multiple Collections', 'Fiqh consensus']) {
+      assert.equal(collectionFor({ reference: { collection } }, 'ar'), '', collection);
     }
+  });
+});
+
+describe('no card cites a work the app cannot name', () => {
+  // The invariant that would have caught the book's page-number citations before
+  // anyone found them by hand: every record's reference.collection must resolve
+  // to a collection the app can name. The nine below are a known backlog, carried
+  // as a ratchet so this fails on a NEW offender and never silently grows.
+  const KNOWN = new Set([
+    'glm-ram-012', 'glm-ram-013', 'glm-ram-020', 'glm-ram-021', 'glm-ram-029',
+    'glm-ram-030', 'glm-ruqyah-magic-sihr', 'glm-reflections-salah-2', 'glm-eid-007',
+  ]);
+
+  test('every reference.collection resolves to a named collection', () => {
+    const offenders = [];
+    for (const file of readdirSync(new URL('../data', import.meta.url)).filter((f) => f.endsWith('.json'))) {
+      let doc;
+      try {
+        doc = JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8'));
+      } catch {
+        continue;
+      }
+      (function walk(n) {
+        if (Array.isArray(n)) return n.forEach(walk);
+        if (n && typeof n === 'object') {
+          if (n.id && n.reference && n.reference.collection) {
+            if (!collectionFor(n, 'ar') && !KNOWN.has(n.id)) offenders.push(`${file} ${n.id}`);
+          }
+          Object.values(n).forEach(walk);
+        }
+      })(doc);
+    }
+    assert.deepEqual(offenders, [], `citations the app cannot name:\n  ${offenders.join('\n  ')}`);
   });
 });
 

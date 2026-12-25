@@ -127,6 +127,7 @@ const APP_SHELL = [
   'js/core/state/initial.js',
   'js/core/state/reducer.js',
   'js/core/state/restore.js',
+  'js/core/retiredIds.js',
   'js/core/state/selectors.js',
   'js/core/state/slices/audio.js',
   'js/core/state/slices/hadith.js',
