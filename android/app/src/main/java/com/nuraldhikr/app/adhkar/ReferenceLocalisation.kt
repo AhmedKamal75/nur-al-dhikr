@@ -26,7 +26,11 @@ import java.util.Locale
 class ReferenceLocalisation private constructor(
     private val grades: Map<String, String>,
     private val collections: Map<String, String>,
+    /** Keyed "collection||book" - the pair, because one book name can sit under two collections. */
     private val books: Map<String, String>,
+    private val narrators: Map<String, String>,
+    private val surahs: Map<Int, String>,
+    private val surahLabel: String,
     private val narratedBy: String,
     private val comma: String,
     private val separator: String,
@@ -45,6 +49,7 @@ class ReferenceLocalisation private constructor(
         book: String,
         hadith: String,
         narrator: String,
+        chapter: String,
     ): String {
         val gradeWord = grades[grade.trim()]
         val numbers = split(hadith)
@@ -81,7 +86,11 @@ class ReferenceLocalisation private constructor(
         }
 
         val tail = mutableListOf<String>()
-        bookWord(book)?.let { tail.add(it) }
+        // A Qur'an row's "book" is a surah written in Latin. The map does not name
+        // surahs and does not need to: the app already carries them by number for
+        // the mushaf, so the chapter number is the route to an Arabic name rather
+        // than a second list of 114 names.
+        (bookWord(collection, book) ?: surahWord(chapter))?.let { tail.add(it) }
         if (orphans.isNotEmpty()) {
             tail.add(toArabicDigits(orphans.joinToString(", ")))
         } else if (numbers.isNotEmpty() && !paired) {
@@ -110,7 +119,16 @@ class ReferenceLocalisation private constructor(
         return null
     }
 
-    private fun bookWord(book: String): String? = books[normalise(book)]
+    private fun bookWord(collection: String, book: String): String? {
+        val name = book.trim()
+        if (name.isEmpty()) return null
+        // The map keys a book on the pair, not the book alone: the same short name
+        // means different books under different collections, and 70 of the 134
+        // pairs carry a name while the rest are listed with a reason.
+        split(collection).firstNotNullOfOrNull { books[normalise(it) + "||" + normalise(name)] }
+            ?.let { return it }
+        return books[normalise(name)]
+    }
 
     /**
      * A narrator is named in Arabic or not at all. The data carries transliterated
@@ -120,8 +138,38 @@ class ReferenceLocalisation private constructor(
     private fun narratorWord(narrator: String): String? {
         val name = narrator.trim()
         if (name.isEmpty()) return null
-        if (name.any { it in 'A'..'Z' || it in 'a'..'z' }) return null
-        return name
+        if (name.any { it in '\u0600'..'\u06FF' }) return name
+        // Transliterated names are looked up in the map's own narrator table,
+        // which is the web app's table moved here rather than copied. A name the
+        // map does not carry is still omitted: Latin letters inside an Arabic
+        // line are the thing this whole file exists to prevent.
+        return narrators[narratorKey(name)]
+    }
+
+    /** «سورة الإخلاص» from the chapter number, using the app's own surah names. */
+    private fun surahWord(chapter: String): String? {
+        val number = chapter.trim().toIntOrNull() ?: return null
+        val name = surahs[number] ?: return null
+        return "$surahLabel $name"
+    }
+
+    /**
+     * The map's narrator keys are the web app's `narratorKey`: lower case, no
+     * diacritics, "bin" read as "ibn", no punctuation, single spaces. Mirrored
+     * here so one table serves both surfaces.
+     */
+    private fun narratorKey(name: String): String {
+        val folded = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+        return folded.lowercase(Locale.ROOT)
+            .replace('\u0101', 'a').replace('\u00E2', 'a')
+            .replace('\u012B', 'i').replace('\u00EE', 'i')
+            .replace('\u016B', 'u').replace('\u00FB', 'u')
+            .replace(Regex("[\u02BF\u02BE\u2018\u2019`]"), "")
+            .replace(Regex("\\bbin\\b"), "ibn")
+            .replace(Regex("[^a-z ]"), "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
     }
 
     private fun nameOf(segment: String): String =
@@ -162,8 +210,23 @@ class ReferenceLocalisation private constructor(
             val localisation = ReferenceLocalisation(
                 grades = root.getJSONObject("grades").toStringMap(),
                 collections = root.getJSONObject("collections").toStringMap().mapKeys { normalise(it.key) },
-                books = root.getJSONObject("books").getJSONObject("table").toStringMap()
-                    .mapKeys { normalise(it.key) },
+                books = root.optJSONObject("books")?.optJSONObject("matched")
+                    ?.let { matched ->
+                        matched.keys().asSequence().associate { key ->
+                            key.split("||").joinToString("||") { normalise(it) } to
+                                matched.getJSONObject(key).optString("ar")
+                        }
+                    }.orEmpty(),
+                narrators = root.optJSONObject("narrators")?.toStringMap().orEmpty(),
+                // The map carries the surah names read out of the app's own table;
+                // the table itself is the fallback so a map that lags still names
+                // the surah rather than dropping it.
+                surahs = com.nuraldhikr.app.mushaf.MushafSurahs.all(context)
+                    .associate { it.number to it.titleAr } +
+                    root.optJSONObject("surahs")?.toStringMap()?.entries
+                        ?.mapNotNull { entry -> entry.key.toIntOrNull()?.let { it to entry.value } }
+                        ?.toMap().orEmpty(),
+                surahLabel = context.getString(com.nuraldhikr.app.R.string.mushaf_surah_label),
                 narratedBy = connectives.optString("narratedBy"),
                 comma = connectives.optString("comma", "\u060C "),
                 separator = connectives.optString("separator", " \u00B7 "),

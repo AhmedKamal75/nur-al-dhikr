@@ -15,6 +15,7 @@ import com.nuraldhikr.app.mushaf.MushafGridPage
 import com.nuraldhikr.app.mushaf.MushafPaper
 import com.nuraldhikr.app.mushaf.MushafTypeface
 import com.nuraldhikr.app.ui.theme.NurShell
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -89,9 +90,22 @@ class MushafViewportTest {
             "viewport ${widthDp}dp = ${viewportPx.toInt()}px, page ${pagePx.toInt()}px, " +
                 "margin ${margin.toInt()}px, fits ${pagePx <= viewportPx}",
         )
+        // A TEST THAT MEASURES NOTHING MUST FAIL, NOT PASS. This test spent every
+        // run until now throwing on a malformed qualifier string before it reached
+        // a measurement, and the three numbers it exists to print had never
+        // existed. So the measurement is asserted to be a measurement: a real
+        // viewport, a real page, and the page exactly the inset away from the
+        // screen on both sides. A zero or a page that does not fit fails here.
+        assertTrue("viewport measured as ${viewportPx.toInt()}px", viewportPx > 0f)
+        assertTrue("page measured as ${pagePx.toInt()}px", pagePx > 0f)
         assertTrue(
             "page ${pagePx.toInt()}px is wider than the ${viewportPx.toInt()}px viewport",
             pagePx <= viewportPx,
+        )
+        assertEquals(
+            "the page plus the inset on both sides is not the screen width",
+            viewportPx.toInt(),
+            (pagePx + 2 * margin).toInt(),
         )
     }
 }

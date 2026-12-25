@@ -32,22 +32,37 @@
     "sahih muslim": "صحيح مسلم",
     "sunan abi dawud": "سنن أبي داود",
     "sahih abi dawud": "سنن أبي داود",
+    "jami' at-tirmidhi": "جامع الترمذي",
     "jami’ at-tirmidhi": "جامع الترمذي",
     "sunan at-tirmidhi": "سنن الترمذي",
     "sahih at-tirmidhi": "سنن الترمذي",
     "sunan ibn majah": "سنن ابن ماجه",
     "sahih ibn majah": "سنن ابن ماجه",
+    "sunan an-nasa'i": "سنن النسائي",
+    "sunan an-nasa'i (al-kubra)": "سنن النسائي الكبرى",
     "sunan an-nasai (al-kubra)": "سنن النسائي الكبرى",
     "muwatta malik": "موطأ مالك",
+    "hilyat al-awliya'": "حلية الأولياء",
+    "al-faraj ba'd ash-shiddah": "الفرج بعد الشدة",
+    "siyar a'lam an-nubala'": "سير أعلام النبلاء",
+    "i'lam al-muwaqqi'in": "إعلام الموقعين",
     "tarikh dimashq": "تاريخ دمشق",
+    "majma' az-zawa'id": "مجمع الزوائد",
     "madarij as-salikin": "مدارج السالكين",
+    "ad-da' wa ad-dawa'": "الداء والدواء",
     "sunan mālik": "موطأ مالك",
     "musnad ahmad": "مسند أحمد",
     "musnad aḥmad": "مسند أحمد",
     "musnad al-bazzar": "مسند البزار",
     "musnad al-bazzār": "مسند البزار",
+    "musnad abu ya'la": "مسند أبي يعلى",
     "mustadrak al-hakim": "مستدرك الحاكم",
+    "mu'jam al-awsat": "المعجم الأوسط",
+    "al-mu'jamul-awsat": "المعجم الأوسط",
+    "mu'jam al-kabir": "المعجم الكبير",
+    "al-mu'jamul-kabir": "المعجم الكبير",
     "al-mu’jam al-kabir": "المعجم الكبير",
+    "mu'jam as-saghir": "المعجم الصغير",
     "musannaf ibn abi shaybah": "مصنف ابن أبي شيبة",
     "al-adab al-mufrad": "الأدب المفرد",
     "sunan al-bayhaqi": "سنن البيهقي",
@@ -56,6 +71,7 @@
     "sahih ibn khuzaymah": "صحيح ابن خزيمة",
     "sahih al-jami": "صحيح الجامع",
     "sahih at-tabarani": "الطبراني",
+    "'amal al-yawm": "عمل اليوم والليلة",
     "‘amal al-yawm": "عمل اليوم والليلة",
     "ibn al-sunni": "عمل اليوم والليلة لابن السني",
     "ibn as-sunni": "عمل اليوم والليلة لابن السني",
@@ -66,25 +82,7 @@
     "man yaduni": "من يدعوني؟",
     "munajat al-muhsinin": "مناجاة المحسنين",
     "fath al-bari": "فتح الباري",
-    "sahih": "صحيح",
-    "jami' at-tirmidhi": "جامع الترمذي",
-    "sunan an-nasa'i": "سنن النسائي",
-    "sunan an-nasa'i (al-kubra)": "سنن النسائي الكبرى",
-    "hilyat al-awliya'": "حلية الأولياء",
-    "al-faraj ba'd ash-shiddah": "الفرج بعد الشدة",
-    "siyar a'lam an-nubala'": "سير أعلام النبلاء",
-    "i'lam al-muwaqqi'in": "إعلام الموقعين",
-    "majma' az-zawa'id": "مجمع الزوائد",
-    "ad-da' wa ad-dawa'": "الداء والدواء",
-    "musnad abu ya'la": "مسند أبي يعلى",
-    "mu'jam al-awsat": "المعجم الأوسط",
-    "al-mu'jamul-awsat": "المعجم الأوسط",
-    "mu'jam al-kabir": "المعجم الكبير",
-    "al-mu'jamul-kabir": "المعجم الكبير",
-    "mu'jam as-saghir": "المعجم الصغير",
-    "'amal al-yawm": "عمل اليوم والليلة",
-    "Abu Dawud": "سنن أبي داود",
-    "Tafsir Ibn Kathir": "تفسير ابن كثير"
+    "sahih": "صحيح"
   },
   "connectives": {
     "no": "رقم",
@@ -97,7 +95,8 @@
   },
   "example": {
     "en": "Quran · Sahih Muslim, Book of Prayer - Travellers, no. 810, from Ubayy ibn Ka'b",
-    "ar": "قرآن · صحيح مسلم، كتاب الصلاة - صلاة المسافرين، ٨١٠، رواه أبيّ بن كعب"
+    "ar": "قرآن · صحيح مسلم، كتاب صلاة المسافرين وقصرها، ٨١٠، رواه أبي بن كعب",
+    "note": "every part of this line comes from a table in this file: grade from grades, collection from collections, book from books, narrator from narrators, digits from digits"
   },
   "quran_cards": [
     {
@@ -150,23 +149,1062 @@
     }
   ],
   "books": {
-    "sourced_from": "sunnah.com's own book index, read 25 December; only the books I actually read are here",
-    "table": {
-      "Introduction": "المقدمة",
-      "The Book of Faith": "كتاب الإيمان",
-      "The Book of Purification": "كتاب الطهارة",
-      "The Book of Menstruation": "كتاب الحيض",
-      "The Book of Prayers": "كتاب الصلاة",
-      "The Book of Mosques and Places of Prayer": "كتاب المساجد ومواضع الصلاة",
-      "The Book of Prayer - Travellers": "كتاب صلاة المسافرين وقصرها",
-      "The Book of Prayer - Friday": "كتاب الجمعة",
-      "The Book of Prayer - Two Eids": "كتاب صلاة العيدين",
-      "The Book of Prayer - Rain": "كتاب الاستسقاء",
-      "The Book of Prayer - Eclipses": "كتاب الكسوف",
-      "The Book of Prayer - Funerals": "كتاب الجنائز",
-      "The Book of Zakat": "كتاب الزكاة",
-      "The Book of Fasting": "كتاب الصيام"
+    "keyed_on": "the book strings the data actually carries, keyed collection||book, because one English string can be a different book in two collections",
+    "distinct_book_strings_in_data": 104,
+    "matched": {
+      "Jami' at-Tirmidhi||Book of Supplications": {
+        "ar": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Supplication",
+        "index_book_no": 48,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 48, range 3370-3604: all 1 card number(s) (3428-3428) inside"
+      },
+      "Jami' at-Tirmidhi||Supplications": {
+        "ar": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Supplication",
+        "index_book_no": 48,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 48, range 3370-3604: all 8 card number(s) (3392-3522) inside"
+      },
+      "Jami' at-Tirmidhi||Virtues of the Qur'an": {
+        "ar": "كتاب الأدب عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Manners",
+        "index_book_no": 43,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 43, range 2736-3093: all 1 card number(s) (2891-2891) inside (2 ranges contain them)"
+      },
+      "Sahih Ibn Majah||Supplications": {
+        "ar": "كتاب إقامة الصلاة والسنة فيها",
+        "en_index": "Establishing the Prayer and the Sunnah Regarding Them",
+        "index_book_no": 6,
+        "index": "ibnmajah",
+        "provenance": "ibnmajah index book 6, range 803-1432: all 1 card number(s) (925-925) inside"
+      },
+      "Sahih Muslim||Book of Dhikr and Dua": {
+        "ar": "كتاب الذكر والدعاء والتوبة والاستغفار",
+        "en_index": "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
+        "index_book_no": 48,
+        "index": "muslim",
+        "provenance": "muslim index book 48, range 2675-2735: all 1 card number(s) (2690-2690) inside"
+      },
+      "Sahih Muslim||Book of Dreams": {
+        "ar": "كتاب الرؤيا",
+        "en_index": "The Book of Dreams",
+        "index_book_no": 42,
+        "index": "muslim",
+        "provenance": "muslim index book 42, range 2261-2275: all 2 card number(s) (2262-2263) inside"
+      },
+      "Sahih Muslim||Book of Drinks": {
+        "ar": "كتاب الأشربة",
+        "en_index": "The Book of Drinks",
+        "index_book_no": 36,
+        "index": "muslim",
+        "provenance": "muslim index book 36, range 1979-2064: all 1 card number(s) (2042-2042) inside"
+      },
+      "Sahih Muslim||Book of Faith": {
+        "ar": "كتاب الإيمان",
+        "en_index": "The Book of Faith",
+        "index_book_no": 1,
+        "index": "muslim",
+        "provenance": "muslim index book 1, range 8-222: all 2 card number(s) (35-54) inside"
+      },
+      "Sahih Muslim||Book of Funerals": {
+        "ar": "كتاب الجنائز",
+        "en_index": "The Book of Prayer - Funerals",
+        "index_book_no": 11,
+        "index": "muslim",
+        "provenance": "muslim index book 11, range 916-978: all 1 card number(s) (918-918) inside"
+      },
+      "Sahih Muslim||Book of Jana'iz": {
+        "ar": "كتاب الجنائز",
+        "en_index": "The Book of Prayer - Funerals",
+        "index_book_no": 11,
+        "index": "muslim",
+        "provenance": "muslim index book 11, range 916-978: all 4 card number(s) (918-975) inside"
+      },
+      "Sahih Muslim||Book of Masjids and Places of Prayer": {
+        "ar": "كتاب الْمَسَاجِدِ وَمَوَاضِعِ الصَّلاَةِ",
+        "en_index": "The Book of Mosques and Places of Prayer",
+        "index_book_no": 5,
+        "index": "muslim",
+        "provenance": "muslim index book 5, range 520-684: all 3 card number(s) (588-591) inside"
+      },
+      "Sahih Muslim||Book of Pilgrimage": {
+        "ar": "كتاب الحج",
+        "en_index": "The Book of Pilgrimage",
+        "index_book_no": 15,
+        "index": "muslim",
+        "provenance": "muslim index book 15, range 1177-1399: all 2 card number(s) (1342-1342) inside"
+      },
+      "Sahih Muslim||Book of Prayer — Travellers": {
+        "ar": "كتاب صلاة المسافرين وقصرها",
+        "en_index": "The Book of Prayer - Travellers",
+        "index_book_no": 6,
+        "index": "muslim",
+        "provenance": "muslim index book 6, range 685-843: all 2 card number(s) (810-810) inside"
+      },
+      "Sahih al-Bukhari||Book of Ablution": {
+        "ar": "كتاب الوضوء",
+        "en_index": "Ablutions (Wudu')",
+        "index_book_no": 4,
+        "index": "bukhari",
+        "provenance": "bukhari index book 4, range 135-247: all 1 card number(s) (142-142) inside"
+      },
+      "Sahih al-Bukhari||Book of Adab": {
+        "ar": "كتاب الأدب",
+        "en_index": "Good Manners and Form (Al-Adab)",
+        "index_book_no": 78,
+        "index": "bukhari",
+        "provenance": "bukhari index book 78, range 5970-6226: all 1 card number(s) (6224-6224) inside"
+      },
+      "Sahih al-Bukhari||Book of Adhan": {
+        "ar": "كتاب الأذان",
+        "en_index": "Call to Prayers (Adhaan)",
+        "index_book_no": 10,
+        "index": "bukhari",
+        "provenance": "bukhari index book 10, range 603-875: all 1 card number(s) (844-844) inside"
+      },
+      "Sahih al-Bukhari||Book of Dreams": {
+        "ar": "كتاب التعبير",
+        "en_index": "Interpretation of Dreams",
+        "index_book_no": 91,
+        "index": "bukhari",
+        "provenance": "bukhari index book 91, range 6982-7047: all 1 card number(s) (6994-6994) inside"
+      },
+      "Sahih al-Bukhari||Book of Funerals": {
+        "ar": "كتاب الجنائز",
+        "en_index": "Funerals (Al-Janaa'iz)",
+        "index_book_no": 23,
+        "index": "bukhari",
+        "provenance": "bukhari index book 23, range 1237-1394: all 1 card number(s) (1284-1284) inside"
+      },
+      "Sahih al-Bukhari||Book of Hajj": {
+        "ar": "كتاب الحج",
+        "en_index": "Hajj (Pilgrimage)",
+        "index_book_no": 25,
+        "index": "bukhari",
+        "provenance": "bukhari index book 25, range 1513-1771: all 2 card number(s) (1549-1685) inside"
+      },
+      "Sahih al-Bukhari||Book of Jihad": {
+        "ar": "كتاب الجهاد والسير",
+        "en_index": "Fighting for the Cause of Allah (Jihaad)",
+        "index_book_no": 56,
+        "index": "bukhari",
+        "provenance": "bukhari index book 56, range 2782-3090: all 5 card number(s) (2822-2984) inside"
+      },
+      "Sahih al-Bukhari||Book of Manners": {
+        "ar": "كتاب الأدب",
+        "en_index": "Good Manners and Form (Al-Adab)",
+        "index_book_no": 78,
+        "index": "bukhari",
+        "provenance": "bukhari index book 78, range 5970-6226: all 2 card number(s) (6115-6224) inside"
+      },
+      "Sahih al-Bukhari||Book of Marriage": {
+        "ar": "كتاب النكاح",
+        "en_index": "Wedlock, Marriage (Nikaah)",
+        "index_book_no": 67,
+        "index": "bukhari",
+        "provenance": "bukhari index book 67, range 5063-5250: all 1 card number(s) (5165-5165) inside"
+      },
+      "Sahih al-Bukhari||Book of Prayer": {
+        "ar": "كتاب أحاديث الأنبياء",
+        "en_index": "Prophets",
+        "index_book_no": 60,
+        "index": "bukhari",
+        "provenance": "bukhari index book 60, range 3326-3488: all 1 card number(s) (3370-3370) inside"
+      },
+      "Sahih al-Bukhari||Book of Prayer for Rain": {
+        "ar": "كتاب الاستسقاء",
+        "en_index": "Invoking Allah for Rain (Istisqaa)",
+        "index_book_no": 15,
+        "index": "bukhari",
+        "provenance": "bukhari index book 15, range 1005-1039: all 1 card number(s) (1032-1032) inside"
+      },
+      "Sahih al-Bukhari||Book of Prophets": {
+        "ar": "كتاب أحاديث الأنبياء",
+        "en_index": "Prophets",
+        "index_book_no": 60,
+        "index": "bukhari",
+        "provenance": "bukhari index book 60, range 3326-3488: all 1 card number(s) (3329-3329) inside"
+      },
+      "Sahih al-Bukhari||Book of Softening the Hearts": {
+        "ar": "كتاب الدعوات",
+        "en_index": "Invocations",
+        "index_book_no": 80,
+        "index": "bukhari",
+        "provenance": "bukhari index book 80, range 6304-6411: all 1 card number(s) (6384-6384) inside"
+      },
+      "Sahih al-Bukhari||Book of Tauhid": {
+        "ar": "كتاب التوحيد",
+        "en_index": "Oneness, Uniqueness of Allah (Tawheed)",
+        "index_book_no": 97,
+        "index": "bukhari",
+        "provenance": "bukhari index book 97, range 7371-7563: all 2 card number(s) (7391-7426) inside"
+      },
+      "Sahih al-Bukhari||Book of Virtues of the Qur'an": {
+        "ar": "كتاب فضائل القرآن",
+        "en_index": "Virtues of the Qur'an",
+        "index_book_no": 66,
+        "index": "bukhari",
+        "provenance": "bukhari index book 66, range 4978-5062: all 1 card number(s) (5017-5017) inside"
+      },
+      "Sahih al-Bukhari||Book of Witr": {
+        "ar": "كتاب الوتر",
+        "en_index": "Witr Prayer",
+        "index_book_no": 14,
+        "index": "bukhari",
+        "provenance": "bukhari index book 14, range 990-1004: all 6 card number(s) (996-996) inside"
+      },
+      "Sahih al-Bukhari||Book of the Merits of the Ansar": {
+        "ar": "كتاب بدء الخلق",
+        "en_index": "Beginning of Creation",
+        "index_book_no": 59,
+        "index": "bukhari",
+        "provenance": "bukhari index book 59, range 3190-3325: all 1 card number(s) (3308-3308) inside"
+      },
+      "Sahih al-Bukhari||Book of the Standing at Night (Tahajjud)": {
+        "ar": "كتاب الوكالة",
+        "en_index": "Representation, Authorization, Business by Proxy",
+        "index_book_no": 40,
+        "index": "bukhari",
+        "provenance": "bukhari index book 40, range 2299-2319: all 1 card number(s) (2311-2311) inside"
+      },
+      "Sahih al-Bukhari||Book of the Virtues of Medina": {
+        "ar": "كتاب فضائل المدينة",
+        "en_index": "Virtues of Madinah",
+        "index_book_no": 29,
+        "index": "bukhari",
+        "provenance": "bukhari index book 29, range 1867-1890: all 1 card number(s) (1887-1887) inside"
+      },
+      "Sahih al-Bukhari||Book of the Virtues of the Qur'an": {
+        "ar": "كتاب فضائل القرآن",
+        "en_index": "Virtues of the Qur'an",
+        "index_book_no": 66,
+        "index": "bukhari",
+        "provenance": "bukhari index book 66, range 4978-5062: all 3 card number(s) (5009-5009) inside"
+      },
+      "Sahih al-Bukhari & Muslim||Book of Hajj": {
+        "ar": "كتاب العمرة",
+        "en_index": "\\`Umrah (Minor pilgrimage)",
+        "index_book_no": 26,
+        "index": "bukhari",
+        "provenance": "bukhari index book 26, range 1773-1805: all 1 card number(s) (1797-1797) inside"
+      },
+      "Sahih al-Bukhari & Muslim||Book of Invocations": {
+        "ar": "كتاب الدعوات",
+        "en_index": "Invocations",
+        "index_book_no": 80,
+        "index": "bukhari",
+        "provenance": "bukhari index book 80, range 6304-6411: all 2 card number(s) (6318-6320) inside"
+      },
+      "Sahih al-Bukhari & Muslim||Book of Patients": {
+        "ar": "كتاب المرضى",
+        "en_index": "Patients",
+        "index_book_no": 75,
+        "index": "bukhari",
+        "provenance": "bukhari index book 75, range 5640-5677: all 1 card number(s) (5675-5675) inside"
+      },
+      "Sahih al-Bukhari & Muslim||Book of Prayer for Rain": {
+        "ar": "كتاب الأذان",
+        "en_index": "Call to Prayers (Adhaan)",
+        "index_book_no": 10,
+        "index": "bukhari",
+        "provenance": "bukhari index book 10, range 603-875: all 1 card number(s) (846-846) inside"
+      },
+      "Sunan Abi Dawud||Book of Fasting": {
+        "ar": "كتاب الصوم",
+        "en_index": "Fasting (Kitab Al-Siyam)",
+        "index_book_no": 14,
+        "index": "abudawud",
+        "provenance": "abudawud index book 14, range 2313-2476: all 1 card number(s) (2357-2357) inside"
+      },
+      "Sunan Abi Dawud||Book of Funerals": {
+        "ar": "كتاب الجنائز",
+        "en_index": "Funerals (Kitab Al-Jana'iz)",
+        "index_book_no": 21,
+        "index": "abudawud",
+        "provenance": "abudawud index book 21, range 3089-3241: all 1 card number(s) (3221-3221) inside"
+      },
+      "Sunan Abi Dawud||Book of Manners": {
+        "ar": "كتاب الأدب",
+        "en_index": "General Behavior (Kitab Al-Adab)",
+        "index_book_no": 43,
+        "index": "abudawud",
+        "provenance": "abudawud index book 43, range 4773-5274: all 6 card number(s) (5055-5096) inside"
+      },
+      "Sunan Abi Dawud||Book of Marriage": {
+        "ar": "كتاب النكاح",
+        "en_index": "Marriage (Kitab Al-Nikah)",
+        "index_book_no": 12,
+        "index": "abudawud",
+        "provenance": "abudawud index book 12, range 2046-2174: all 2 card number(s) (2130-2160) inside"
+      },
+      "Sunan Abi Dawud||Book of Purification": {
+        "ar": "كتاب الطهارة",
+        "en_index": "Purification (Kitab Al-Taharah)",
+        "index_book_no": 1,
+        "index": "abudawud",
+        "provenance": "abudawud index book 1, range 1-390: all 1 card number(s) (30-30) inside"
+      },
+      "Sunan Abi Dawud||Book of Witr": {
+        "ar": "كتاب الوتر",
+        "en_index": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+        "index_book_no": 8,
+        "index": "abudawud",
+        "provenance": "abudawud index book 8, range 1416-1555: all 1 card number(s) (1523-1523) inside"
+      },
+      "Sunan Abi Dawud; Jami' at-Tirmidhi||Book of Supplications": {
+        "ar": "كتاب البيوع",
+        "en_index": "Commercial Transactions (Kitab Al-Buyu)",
+        "index_book_no": 23,
+        "index": "abudawud",
+        "provenance": "abudawud index book 23, range 3326-3415: all 1 card number(s) (3391-3391) inside"
+      },
+      "Sunan Abi Dawud; Jami' at-Tirmidhi||Supplications": {
+        "ar": "كتاب البيوع",
+        "en_index": "Commercial Transactions (Kitab Al-Buyu)",
+        "index_book_no": 23,
+        "index": "abudawud",
+        "provenance": "abudawud index book 23, range 3326-3415: all 2 card number(s) (3391-3391) inside"
+      },
+      "Sunan Ibn Majah||Book of Jana'iz": {
+        "ar": "كتاب الجنائز",
+        "en_index": "Chapters Regarding Funerals",
+        "index_book_no": 7,
+        "index": "ibnmajah",
+        "provenance": "ibnmajah index book 7, range 1433-1637: all 1 card number(s) (1628-1628) inside"
+      },
+      "Sunan Ibn Majah||Book of Supplications": {
+        "ar": "كتاب الدعاء",
+        "en_index": "Supplication",
+        "index_book_no": 35,
+        "index": "ibnmajah",
+        "provenance": "ibnmajah index book 35, range 3827-3892: all 4 card number(s) (3862-3871) inside"
+      },
+      "Sunan an-Nasa'i||'Amal al-yawm wal-laylah": {
+        "ar": "كتاب الطهارة",
+        "en_index": "The Book of Purification",
+        "index_book_no": 1,
+        "index": "nasai",
+        "provenance": "nasai index book 1, range 1-324: all 1 card number(s) (100-100) inside"
+      },
+      "Sunan an-Nasa'i||Book of Bowing and Prostration": {
+        "ar": "كتاب التطبيق",
+        "en_index": "The Book of The At-Tatbiq (Clasping One's Hands Together)",
+        "index_book_no": 12,
+        "index": "nasai",
+        "provenance": "nasai index book 12, range 1029-1178: all 1 card number(s) (1145-1145) inside"
+      },
+      "Sunan an-Nasa'i||Book of Friday": {
+        "ar": "كتاب تقصير الصلاة فى السفر",
+        "en_index": "The Book of Shortening the Prayer When Traveling",
+        "index_book_no": 15,
+        "index": "nasai",
+        "provenance": "nasai index book 15, range 1433-1458: all 1 card number(s) (1434-1434) inside"
+      },
+      "Sunan an-Nasa'i||Book of Purification": {
+        "ar": "كتاب الطهارة",
+        "en_index": "The Book of Purification",
+        "index_book_no": 1,
+        "index": "nasai",
+        "provenance": "nasai index book 1, range 1-324: all 1 card number(s) (148-148) inside"
+      },
+      "Sunan at-Tirmidhi||Book of Fasting": {
+        "ar": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Supplication",
+        "index_book_no": 48,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 48, range 3370-3604: all 2 card number(s) (3451-3451) inside"
+      },
+      "Sunan at-Tirmidhi||Book of Supplications": {
+        "ar": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Supplication",
+        "index_book_no": 48,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 48, range 3370-3604: all 12 card number(s) (3388-3599) inside"
+      },
+      "Sunan at-Tirmidhī||Ad-Daʿawāt": {
+        "ar": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+        "en_index": "Chapters on Supplication",
+        "index_book_no": 48,
+        "index": "tirmidhi",
+        "provenance": "tirmidhi index book 48, range 3370-3604: all 1 card number(s) (3585-3585) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Adhkār": {
+        "ar": "كتاب الذكر والدعاء والتوبة والاستغفار",
+        "en_index": "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
+        "index_book_no": 48,
+        "index": "muslim",
+        "provenance": "muslim index book 48, range 2675-2735: all 1 card number(s) (2723-2723) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Janā'iz": {
+        "ar": "كتاب التوبة",
+        "en_index": "The Book of Repentance",
+        "index_book_no": 50,
+        "index": "muslim",
+        "provenance": "muslim index book 50, range 2744-2771: all 1 card number(s) (2747-2747) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Munāfiqīn wa Aḥkāmihim": {
+        "ar": "كتاب صلاة المسافرين وقصرها",
+        "en_index": "The Book of Prayer - Travellers",
+        "index_book_no": 6,
+        "index": "muslim",
+        "provenance": "muslim index book 6, range 685-843: all 1 card number(s) (746-746) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Waṣiyyah": {
+        "ar": "كتاب الوصية",
+        "en_index": "The Book of Wills",
+        "index_book_no": 25,
+        "index": "muslim",
+        "provenance": "muslim index book 25, range 1627-1637: all 1 card number(s) (1631-1631) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Ṣalāh": {
+        "ar": "كتاب الصلاة",
+        "en_index": "The Book of Prayers",
+        "index_book_no": 4,
+        "index": "muslim",
+        "provenance": "muslim index book 4, range 377-519: all 1 card number(s) (486-486) inside"
+      },
+      "Ṣaḥīḥ Muslim||Al-Ṣiyām": {
+        "ar": "كتاب الصيام",
+        "en_index": "The Book of Fasting",
+        "index_book_no": 13,
+        "index": "muslim",
+        "provenance": "muslim index book 13, range 1079-1170: all 1 card number(s) (1162-1162) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Adhān": {
+        "ar": "كتاب الصلاة",
+        "en_index": "Prayers (Salat)",
+        "index_book_no": 8,
+        "index": "bukhari",
+        "provenance": "bukhari index book 8, range 349-520: all 1 card number(s) (406-406) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Daʿawāt": {
+        "ar": "كتاب الدعوات",
+        "en_index": "Invocations",
+        "index_book_no": 80,
+        "index": "bukhari",
+        "provenance": "bukhari index book 80, range 6304-6411: all 1 card number(s) (6306-6306) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Istiqdhāf": {
+        "ar": "كتاب الاستئذان",
+        "en_index": "Asking Permission",
+        "index_book_no": 79,
+        "index": "bukhari",
+        "provenance": "bukhari index book 79, range 6227-6303: all 1 card number(s) (6227-6227) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Jihād wa al-Siyar": {
+        "ar": "كتاب الجهاد والسير",
+        "en_index": "Fighting for the Cause of Allah (Jihaad)",
+        "index_book_no": 56,
+        "index": "bukhari",
+        "provenance": "bukhari index book 56, range 2782-3090: all 1 card number(s) (2840-2840) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Jumuʿah": {
+        "ar": "كتاب الجهاد والسير",
+        "en_index": "Fighting for the Cause of Allah (Jihaad)",
+        "index_book_no": 56,
+        "index": "bukhari",
+        "provenance": "bukhari index book 56, range 2782-3090: all 1 card number(s) (2790-2790) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Mawāqīt": {
+        "ar": "كتاب الصلاة",
+        "en_index": "Prayers (Salat)",
+        "index_book_no": 8,
+        "index": "bukhari",
+        "provenance": "bukhari index book 8, range 349-520: all 1 card number(s) (505-505) inside"
+      },
+      "Ṣaḥīḥ al-Bukhārī||Al-Īmān": {
+        "ar": "كتاب الإيمان",
+        "en_index": "Belief",
+        "index_book_no": 2,
+        "index": "bukhari",
+        "provenance": "bukhari index book 2, range 8-58: all 1 card number(s) (15-15) inside"
+      }
     },
-    "gap": "the data holds 104 distinct book strings across the catalog and this table carries 14. The rest render in English in AR until they are sourced the same way; they are not guessed."
+    "matched_count": 67,
+    "unmatched": [
+      {
+        "collection": "Ibn al-Sunni, 'Amal al-Yawm wal-Laylah",
+        "book": "'Amal al-Yawm wal-Laylah",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Jami' at-Tirmidhi",
+        "book": "Chapters on Supplication",
+        "cards": 4,
+        "why": "split across books: 1/4 in Chapters on Righteousness And Maintaining Good Relations With Relatives, 3/4 in Chapters on Supplication"
+      },
+      {
+        "collection": "Musnad Ahmad",
+        "book": "Book of Remembrance",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Musnad Aḥmad",
+        "book": "Bāqī Musnad al-Mukthirīn",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah Al-Falaq",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah Al-Ikhlas",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah An-Nas",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al Imran",
+        "cards": 4,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-A'raf",
+        "cards": 3,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Anbiya",
+        "cards": 6,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Baqarah",
+        "cards": 8,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Furqan",
+        "cards": 4,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Hashr",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Isra",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Mu'minun",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Qamar",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Qasas",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "An-Naml",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "As-Saffat",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "At-Tawbah",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Hud",
+        "cards": 3,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Ibrahim",
+        "cards": 2,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah Ibrāhīm",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah al-Anbiyā'",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah al-Aʿrāf",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah al-Baqarah",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah al-Sajdah",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah aṭ-Ṭalāq",
+        "cards": 1,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Quran",
+        "book": "Ta-Ha",
+        "cards": 3,
+        "why": "no index exists for this collection (not one of the six)"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Dhikr and Supplication",
+        "cards": 7,
+        "why": "split across books: 1/7 in The Book of Prayers, 1/7 in The Book of Manners and Etiquette, 5/7 in The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Greetings",
+        "cards": 2,
+        "why": "split across books: 1/2 in The Book of Drinks, 1/2 in The Book of Greetings"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Hajj",
+        "cards": 2,
+        "why": "split across books: 1/2 in The Book of Pilgrimage"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Mosques",
+        "cards": 7,
+        "why": "split across books: 4/7 in The Book of Mosques and Places of Prayer, 3/7 in The Book of Prayer - Travellers"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Prayer",
+        "cards": 8,
+        "why": "split across books: 2/8 in The Book of Prayers, 2/8 in The Book of Mosques and Places of Prayer, 3/8 in The Book of Prayer - Travellers, 1/8 in The Book of Pilgrimage"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Purification",
+        "cards": 2,
+        "why": "split across books: 1/2 in The Book of Purification, 1/2 in The Book of Prayers"
+      },
+      {
+        "collection": "Sahih Muslim",
+        "book": "Book of Remembrance",
+        "cards": 11,
+        "why": "split across books: 1/11 in The Book of Mosques and Places of Prayer, 10/11 in The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Invocations",
+        "cards": 4,
+        "why": "split across books: 1/4 in Call to Prayers (Adhaan), 1/4 in Invoking Allah for Rain (Istisqaa), 1/4 in Representation, Authorization, Business by Proxy, 1/4 in Invocations"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Patients",
+        "cards": 3,
+        "why": "split across books: 1/3 in Patients, 2/3 in Medicine"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Prophetic Commentary",
+        "cards": 2,
+        "why": "split across books: 1/2 in Prophets, 1/2 in Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Supplications",
+        "cards": 25,
+        "why": "split across books: 1/25 in Ablutions (Wudu'), 1/25 in Call to Prayers (Adhaan), 22/25 in Invocations, 1/25 in Oaths and Vows"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Tahajjud",
+        "cards": 5,
+        "why": "split across books: 3/5 in Prayer at Night (Tahajjud), 2/5 in Invocations"
+      },
+      {
+        "collection": "Sunan Abi Dawud",
+        "book": "Book of Adab",
+        "cards": 14,
+        "why": "split across books: 1/14 in Prayer (Kitab Al-Salat): Detailed Injunctions about Witr, 2/14 in Clothing (Kitab Al-Libas), 11/14 in General Behavior (Kitab Al-Adab)"
+      },
+      {
+        "collection": "Sunan Abi Dawud",
+        "book": "Book of Food",
+        "cards": 3,
+        "why": "split across books: 1/3 in Drinks (Kitab Al-Ashribah), 2/3 in Foods (Kitab Al-At'imah)"
+      },
+      {
+        "collection": "Sunan Abi Dawud",
+        "book": "Book of Prayer",
+        "cards": 11,
+        "why": "split across books: 1/11 in Prayer (Kitab Al-Salat), 10/11 in Prayer (Kitab Al-Salat): Detailed Injunctions about Witr"
+      },
+      {
+        "collection": "Sunan Abi Dawud",
+        "book": "Book of Supplications",
+        "cards": 14,
+        "why": "split across books: 2/14 in Prayer (Kitab Al-Salat): Detailed Injunctions about Witr, 11/14 in General Behavior (Kitab Al-Adab)"
+      },
+      {
+        "collection": "Sunan Abi Dawud & Tirmidhi",
+        "book": "Book of Manners",
+        "cards": 2,
+        "why": "split across books: 1/2 in Funerals (Kitab Al-Jana'iz), 1/2 in General Behavior (Kitab Al-Adab)"
+      },
+      {
+        "collection": "Sunan Ibn Majah",
+        "book": "Book of Etiquette",
+        "cards": 6,
+        "why": "split across books: 1/6 in Establishing the Prayer and the Sunnah Regarding Them, 2/6 in Chapters on Food, 1/6 in Chapters on Drinks, 1/6 in Chapters on Medicine, 1/6 in Etiquette"
+      },
+      {
+        "collection": "Sunan an-Nasa'i (al-Kubra)",
+        "book": "Book of Supplications",
+        "cards": 4,
+        "why": "al-Kubra is a separate work with its own numbering: 0 of 4 numbers fall in any Sunan an-Nasa'i range"
+      },
+      {
+        "collection": "",
+        "book": "Fiqh al-Ṣalāh",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Musnad al-Bazzār",
+        "book": "Al-Zawā'id",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah Al-Baqarah",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah Ali 'Imran",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah At-Tahrim",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah Ta-Ha",
+        "cards": 2,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surah an-Nisa",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Qur'an",
+        "book": "Surahs 112–114",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Falaq",
+        "cards": 2,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Fatihah",
+        "cards": 3,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "Al-Ikhlas",
+        "cards": 2,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "An-Nas",
+        "cards": 2,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "Surah ash-Sharḥ",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Quran",
+        "book": "Ta-Ha",
+        "cards": 6,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Sahih Muslim; Sunan Abi Dawud",
+        "book": "Book of Dhikr and Supplication",
+        "cards": 2,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Adhan (Prostration of Recitation)",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Sahih al-Bukhari",
+        "book": "Book of Invocations",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Sunan Mālik",
+        "book": "Al-Ḥajj",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "Sunan al-Bayhaqi / Musannaf Ibn Abi Shaybah",
+        "book": "Reports of the Takbir",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "The Qur'an",
+        "book": "Surah Al-Fatihah",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      },
+      {
+        "collection": "The Qur'an",
+        "book": "Surah Ta-Ha",
+        "cards": 1,
+        "why": "no numeric hadith number on these cards, so the book cannot be placed by range"
+      }
+    ],
+    "unmatched_count": 69,
+    "provenance": "Arabic names read from sunnah.com's own book index (Bukhari 97 books) and from each Muslim book page's title (46 books). Where a book could not be sourced it is listed, not guessed.",
+    "unmatched_cards": 228,
+    "method": "a card is placed by its hadith number: the index book whose published range contains it. Collection names are folded (diacritics stripped) so Sahih Muslim and Sahih Muslim with diacritics are one collection.",
+    "collection_book_pairs_in_data": 134,
+    "matched_distinct_strings": 51,
+    "matched_cards": 123,
+    "unmatched_distinct_strings": 61,
+    "indexes_used": {
+      "abudawud": 43,
+      "ibnmajah": 37,
+      "nasai": 51,
+      "tirmidhi": 49,
+      "muslim": 56,
+      "bukhari": 97
+    },
+    "index_source": "sunnah.com book index pages, fetched tonight; each index book carries the site's own hadith range"
+  },
+  "narrators": {
+    "abu hurayrah": "أبو هريرة",
+    "abdullah ibn umar": "عبد الله بن عمر",
+    "ibn umar": "ابن عمر",
+    "aisha": "عائشة رضي الله عنها",
+    "aisha bint abi bakr": "عائشة رضي الله عنها",
+    "ibn abbas": "ابن عباس",
+    "anas ibn malik": "أنس بن مالك",
+    "ali ibn abi talib": "علي بن أبي طالب",
+    "abu bakr as siddiq": "أبو بكر الصديق",
+    "abdullah ibn masud": "عبد الله بن مسعود",
+    "ibn masud": "ابن مسعود",
+    "umm salamah": "أم سلمة",
+    "umm salama": "أم سلمة",
+    "abu musa al ashari": "أبو موسى الأشعري",
+    "abu musa": "أبو موسى الأشعري",
+    "umar ibn al khattab": "عمر بن الخطاب",
+    "abu said al khudri": "أبو سعيد الخدري",
+    "sad ibn abi waqqas": "سعد بن أبي وقاص",
+    "abdullah ibn amr ibn al as": "عبد الله بن عمرو بن العاص",
+    "abu umamah": "أبو أمامة",
+    "abu masud al ansari": "أبو مسعود الأنصاري",
+    "jabir ibn abdullah": "جابر بن عبد الله",
+    "usamah ibn zayd": "أسامة بن زيد",
+    "hudhaifah bin al yaman": "حذيفة بن اليمان",
+    "hudhayfah": "حذيفة بن اليمان",
+    "shaddad ibn aws": "شداد بن أوس",
+    "abu ad darda": "أبو الدرداء",
+    "abu bakrah": "أبو بكرة",
+    "muadh ibn jabal": "معاذ بن جبل",
+    "ubayy ibn kab": "أبي بن كعب",
+    "thawban": "ثوبان",
+    "al bara ibn azib": "البراء بن عازب"
+  },
+  "surahs": {
+    "1": "الفاتحة",
+    "10": "يونس",
+    "100": "العاديات",
+    "101": "القارعة",
+    "102": "التكاثر",
+    "103": "العصر",
+    "104": "الهمزة",
+    "105": "الفيل",
+    "106": "قريش",
+    "107": "الماعون",
+    "108": "الكوثر",
+    "109": "الكافرون",
+    "11": "هود",
+    "110": "النصر",
+    "111": "المسد",
+    "112": "الإخلاص",
+    "113": "الفلق",
+    "114": "الناس",
+    "12": "يوسف",
+    "13": "الرعد",
+    "14": "إبراهيم",
+    "15": "الحجر",
+    "16": "النحل",
+    "17": "الإسراء",
+    "18": "الكهف",
+    "19": "مريم",
+    "2": "البقرة",
+    "20": "طه",
+    "21": "الأنبياء",
+    "22": "الحج",
+    "23": "المؤمنون",
+    "24": "النور",
+    "25": "الفرقان",
+    "26": "الشعراء",
+    "27": "النمل",
+    "28": "القصص",
+    "29": "العنكبوت",
+    "3": "آل عمران",
+    "30": "الروم",
+    "31": "لقمان",
+    "32": "السجدة",
+    "33": "الأحزاب",
+    "34": "سبأ",
+    "35": "فاطر",
+    "36": "يس",
+    "37": "الصافات",
+    "38": "ص",
+    "39": "الزمر",
+    "4": "النساء",
+    "40": "غافر",
+    "41": "فصلت",
+    "42": "الشورى",
+    "43": "الزخرف",
+    "44": "الدخان",
+    "45": "الجاثية",
+    "46": "الأحقاف",
+    "47": "محمد",
+    "48": "الفتح",
+    "49": "الحجرات",
+    "5": "المائدة",
+    "50": "ق",
+    "51": "الذاريات",
+    "52": "الطور",
+    "53": "النجم",
+    "54": "القمر",
+    "55": "الرحمن",
+    "56": "الواقعة",
+    "57": "الحديد",
+    "58": "المجادلة",
+    "59": "الحشر",
+    "6": "الأنعام",
+    "60": "الممتحنة",
+    "61": "الصف",
+    "62": "الجمعة",
+    "63": "المنافقون",
+    "64": "التغابن",
+    "65": "الطلاق",
+    "66": "التحريم",
+    "67": "الملك",
+    "68": "القلم",
+    "69": "الحاقة",
+    "7": "الأعراف",
+    "70": "المعارج",
+    "71": "نوح",
+    "72": "الجن",
+    "73": "المزمل",
+    "74": "المدثر",
+    "75": "القيامة",
+    "76": "الإنسان",
+    "77": "المرسلات",
+    "78": "النبأ",
+    "79": "النازعات",
+    "8": "الأنفال",
+    "80": "عبس",
+    "81": "التكوير",
+    "82": "الانفطار",
+    "83": "المطففين",
+    "84": "الانشقاق",
+    "85": "البروج",
+    "86": "الطارق",
+    "87": "الأعلى",
+    "88": "الغاشية",
+    "89": "الفجر",
+    "9": "التوبة",
+    "90": "البلد",
+    "91": "الشمس",
+    "92": "الليل",
+    "93": "الضحى",
+    "94": "الشرح",
+    "95": "التين",
+    "96": "العلق",
+    "97": "القدر",
+    "98": "البينة",
+    "99": "الزلزلة"
   }
 }

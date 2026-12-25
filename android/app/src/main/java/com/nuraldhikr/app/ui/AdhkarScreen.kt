@@ -167,6 +167,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
                 book = item.book,
                 hadith = item.hadith,
                 narrator = item.narrator,
+                chapter = item.chapter,
             )
         } else {
             listOf(item.grade, item.reference).filter { it.isNotBlank() }.joinToString(" \u00B7 ")

@@ -31,6 +31,8 @@ data class AdhkarItem(
     val book: String = "",
     val hadith: String = "",
     val narrator: String = "",
+    /** The Qur'an's surah number, where the row has one; the route to an Arabic name. */
+    val chapter: String = "",
     val virtuesEn: String,
     val virtuesAr: String,
     val transliteration: String,
@@ -82,6 +84,7 @@ object AdhkarRepository {
             book = o.optJSONObject("reference")?.optString("book").orEmpty(),
             hadith = o.optJSONObject("reference")?.optString("hadith").orEmpty(),
             narrator = o.optJSONObject("reference")?.optString("narrator").orEmpty(),
+            chapter = o.optJSONObject("reference")?.optString("chapter").orEmpty(),
             virtuesEn = o.optJSONObject("virtues")?.optString("en").orEmpty(),
             virtuesAr = o.optJSONObject("virtues")?.optString("ar").orEmpty(),
             transliteration = o.optString("transliteration"),

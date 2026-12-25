@@ -56,11 +56,11 @@ class AdhkarFieldCoverageTest {
         "book" to "book",
         "hadith" to "hadith",
         "narrator" to "narrator",
+        "chapter" to "chapter",
     )
 
     private val notRenderedInReference = mapOf(
         "grading" to "not rendered: the item's own `grade` is the field the citation uses; this one repeats it inside the reference",
-        "chapter" to "not rendered: a chapter number the collection names already locate",
         "url" to "not rendered: empty in the data today; a source link would need a browser surface the reader does not have in-app",
         "notes" to "not rendered: editorial notes about how the citation was assembled, not text a reader needs",
     )
