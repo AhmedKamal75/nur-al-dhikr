@@ -394,12 +394,19 @@ class ScreenshotTest {
     fun mushafRatioAmiriQuran() = captureFace("amiriQuran")
 
     @Test
-    fun mushafRatioScheherazade() = captureFace("scheherazade")
+    fun mushafRatioScheherazade() = measureFace("scheherazade")
 
     @Test
-    fun mushafRatioAmiri() = captureFace("amiri")
+    fun mushafRatioAmiri() = measureFace("amiri")
 
-    private fun captureFace(face: String) {
+    /**
+     * MEASUREMENT, NOT A CAPTURE. This is the only place a face is named explicitly,
+     * and it writes no image: it reports what the page measures in that face. Every
+     * still of a reading surface takes the app's own face through
+     * MushafTypeface.from(null), and MushafCaptureGuardTest fails the build if one
+     * ever passes a face of its own.
+     */
+    private fun measureFace(face: String) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {

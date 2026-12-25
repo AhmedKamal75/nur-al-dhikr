@@ -90,7 +90,7 @@ enum class MushafTypeface(val id: String, val family: FontFamily) {
     ;
 
     companion object {
-        fun from(id: String?): MushafTypeface = entries.firstOrNull { it.id == id } ?: Scheherazade
+        fun from(id: String?): MushafTypeface = entries.firstOrNull { it.id == id } ?: UthmanicHafs
     }
 }
 

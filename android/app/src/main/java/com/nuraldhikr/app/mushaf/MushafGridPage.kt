@@ -184,14 +184,14 @@ private fun widestLineWidth(
 fun MushafGridPage(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    // THE FACE IS THE ONE THAT CAN DRAW EVERY MARK THE CORPUS USES. Uthmanic Hafs
-    // carries the print's letterforms and a real tatweel, but it has no glyph for
-    // U+0622 (alef with madda), which the corpus uses, so that letter was borrowed
-    // from another face at a different weight - the text right, the mark wrong. The
-    // web app's default moved for the same reason (it lacked U+065E). Scheherazade
-    // New covers all 72 Arabic codepoints the corpus contains, checked in the build
-    // by MushafFontCoverageTest.
-    typeface: MushafTypeface = MushafTypeface.Scheherazade,
+    // THE PAGE KEEPS ITS OWN FACE. Uthmanic Hafs is the face the page was built to be
+    // read in - it carries the print's letterforms and a real tatweel, so kashida
+    // lands inside the joins - and it is what makes the page look like a mushaf. It
+    // cannot draw U+0622 (alef with madda), which the page corpus uses three times;
+    // that gap is enumerated, named and counted in MushafFontCoverageTest rather than
+    // paid for with a face that would draw the page a fifth smaller. The web app
+    // reversed the same move for the same reason.
+    typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     readerFontScale: Float = 1f,
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
