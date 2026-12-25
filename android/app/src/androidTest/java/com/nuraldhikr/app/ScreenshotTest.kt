@@ -391,7 +391,7 @@ class ScreenshotTest {
      * number decides whether the print's 2:1 leading is reachable at all.
      */
     @Test
-    fun mushafRatioAmiriQuran() = captureFace("amiriQuran")
+    fun mushafRatioAmiriQuran() = measureFace("amiriQuran")
 
     @Test
     fun mushafRatioScheherazade() = measureFace("scheherazade")
