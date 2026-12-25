@@ -102,10 +102,14 @@ class MushafViewportTest {
             "page ${pagePx.toInt()}px is wider than the ${viewportPx.toInt()}px viewport",
             pagePx <= viewportPx,
         )
+        // The inset is the whole 36dp the page gives up to the screen, 18dp a side,
+        // so the page plus that inset is the screen exactly. Asserted as an
+        // identity rather than as "smaller than": a page that shrank for another
+        // reason would satisfy "fits" and fail here.
         assertEquals(
-            "the page plus the inset on both sides is not the screen width",
+            "the page plus the ${margin.toInt()}px inset is not the screen width",
             viewportPx.toInt(),
-            (pagePx + 2 * margin).toInt(),
+            (pagePx + margin).toInt(),
         )
     }
 }
