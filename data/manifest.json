@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.343",
+  "version": "5.17.342",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
     {
       "path": "adhkar.json",
-      "bytes": 366419,
-      "sha256": "a23935db241354029cc4f9f02b1c555fdb26fcc7a2d0ec97af963ac4f8480643"
+      "bytes": 373975,
+      "sha256": "4fbb1ec510e148451633e7adb226e4c0252e2a2ea06d80d806fbf2475480acea"
     },
     {
       "path": "asma.json",
@@ -26,13 +26,13 @@
     },
     {
       "path": "daily-sunnah.json",
-      "bytes": 118198,
-      "sha256": "e894739f24b23ad77daa6004bb09deedd381dd0a62771b6410d4afc39b2c0f46"
+      "bytes": 118300,
+      "sha256": "2db76fb9ad0989ba990c7d4169f407d54d265392f17cad496811e4486f8163c0"
     },
     {
       "path": "duas.json",
-      "bytes": 607130,
-      "sha256": "09e23fa9e7513e0488a404194ea7ced60ad12b3f551f7ff419b6ff3f86a126ec"
+      "bytes": 631965,
+      "sha256": "56609872f9e07142048c0b08d2d2ba85d917abdc71bea430a3e1aa12e7654f4d"
     },
     {
       "path": "hadith/abudawud.json",
@@ -3126,8 +3126,8 @@
     },
     {
       "path": "prophet-duas.json",
-      "bytes": 104290,
-      "sha256": "c1cf7d128a8664691b560436c912cb0110599f64d30486d5f70fefb20515957f"
+      "bytes": 104516,
+      "sha256": "97d28fdb4018b15d1ae3334dd91ed055b746c623826ababd93421cc8c49353ce"
     },
     {
       "path": "quran-dict.json",
@@ -4871,8 +4871,8 @@
     },
     {
       "path": "quranic.json",
-      "bytes": 218104,
-      "sha256": "1791249da6e0c07bbfe0298a116d0ac944fc9d452dcb17c5098f658213a0a861"
+      "bytes": 217482,
+      "sha256": "872e077a25e988a14771594f7309bb5f13572867ca474165bd0cd57185d4ad7b"
     },
     {
       "path": "reciters.json",
@@ -4881,13 +4881,13 @@
     },
     {
       "path": "reflections.json",
-      "bytes": 189616,
-      "sha256": "307ab58912980cb1b4d83829e7725bd19f52dacf3c4833936f17c8c24660ce11"
+      "bytes": 189791,
+      "sha256": "3a985ebb75d48f7a4252cadbdfd98a4a28df0be2c03fbb305c6b04765b671df8"
     },
     {
       "path": "special-days.json",
-      "bytes": 51853,
-      "sha256": "39c5ab7ee830fdea3bbbed6fba900f7a95197e913588419ce546e274da891f7d"
+      "bytes": 49877,
+      "sha256": "4d388f10a7e6789b235414f60fc0ee6e08b983c804f238ef3a983b4517755829"
     },
     {
       "path": "tafsir-editions.json",
@@ -11760,9 +11760,14 @@
       "sha256": "a79ef55badf57cf79663a130a7b3d80e6d1664857c4e152a51a57b9d6bff9b36"
     },
     {
+      "path": "unidentified-reports.json",
+      "bytes": 1948,
+      "sha256": "384fabf2ca22f22a20a3ef9c6b4bd568379232da17e65716cdf681cfad33a339"
+    },
+    {
       "path": "whats-new.json",
-      "bytes": 4672,
-      "sha256": "b96268eee8553817d928d80ff7a7e8d50ef2620692a084abeb164fd6e0982cfc"
+      "bytes": 4790,
+      "sha256": "0e372c0d456bf6b4c30e2eca95341ad28b371f77c8c1fa51c91e6d1dba25fd20"
     },
     {
       "path": "zakat-notes.json",

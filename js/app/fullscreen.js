@@ -49,6 +49,34 @@ function setFsControlsVisible(visible) {
   document.body.classList.toggle('reader-fs-idle', !visible);
 }
 
+/* THE TAP THAT REVEALS THE CHROME DOES NOTHING ELSE.
+ *
+ * While the fullscreen bar is faded, the controls are `visibility: hidden;
+ * pointer-events: none` (assets/css/quran.css:1711), so a tap aimed at them lands
+ * on the paper underneath and the paper's handler opens the ayah study sheet. The
+ * reader reaches for the bar that has just faded and gets a sheet. That is the
+ * webkit mushaf-zoom red (run 51834129276): its first click opened the sheet and
+ * every retry after it was intercepted by the sheet's overlay.
+ *
+ * The reveal happens on pointermove as well as pointerdown - a mouse click moves
+ * the pointer first - so a flag set only at pointerdown never sees the faded
+ * state. The timestamp below is set by the reveal itself, wherever it came from,
+ * and the action handler asks whether a reveal just happened. 600ms is the width
+ * of one gesture: a reader who moves the mouse and then clicks an ayah a moment
+ * later is aiming at something they can see, and keeps the ayah sheet.
+ */
+const REVEAL_TAP_MS = 600;
+let chromeRevealedAt = 0;
+
+/** True once per gesture: the chrome was revealed just now, so this tap was the
+ *  one that asked for it and does nothing else. Consuming it here keeps the
+ *  window from outliving the gesture that set it. */
+export function consumeChromeRevealTap() {
+  const justRevealed = chromeRevealedAt !== 0 && Date.now() - chromeRevealedAt <= REVEAL_TAP_MS;
+  chromeRevealedAt = 0;
+  return justRevealed;
+}
+
 /** Activity in (or entry into) a fullscreen/immersive session: show the
  *  controls and re-arm the fade timer. No-ops outside such sessions —
  *  BOTH classes are always cleared together so neither can leak onto a
@@ -63,7 +91,11 @@ export function resetFsControlsIdleTimer() {
     setFsControlsVisible(true);
     return;
   }
+  const wasFaded =
+    document.body.classList.contains('mushaf-fs-idle') ||
+    document.body.classList.contains('reader-fs-idle');
   setFsControlsVisible(true);
+  if (wasFaded) chromeRevealedAt = Date.now();
   if (fsIdleTimer) clearTimeout(fsIdleTimer);
   fsIdleTimer = setTimeout(() => setFsControlsVisible(false), FS_CONTROLS_IDLE_MS);
 }

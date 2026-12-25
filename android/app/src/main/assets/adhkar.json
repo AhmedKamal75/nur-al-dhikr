@@ -360,7 +360,7 @@
           "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
           "transliteration": "Allahumma inni asbahtu ush-hiduka, wa ush-hidu hamalata 'arshika, wa mala'ikataka wa jami'a khalqika: annaka antallahu la ilaha illa ant, wa anna Muhammadan 'abduka wa rasuluk.",
           "translation": {
-            "en": "O Allah, I have entered the morning calling You to witness, and calling to witness the bearers of Your Throne, Your angels and all Your creation: that You are Allah — there is no deity except You — and that Muhammad is Your servant and Messenger.",
+            "en": "O Allah, I have entered the morning calling You to witness, and calling to witness the bearers of Your Throne, Your angels and all Your creation: that You are Allah, there is no deity except You, alone, without partner, and that Muhammad is Your servant and Messenger.",
             "ar": "اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وأن محمداً عبدك ورسولك — أربع مرات."
           },
           "reference": {
@@ -535,14 +535,14 @@
             "ar": "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين."
           },
           "reference": {
-            "collection": "Sunan an-Nasa'i",
-            "book": "'Amal al-yawm wal-laylah",
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3524",
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih."
+            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1534,14 +1534,14 @@
             "ar": "دعاء الدخول في المساء بنظير دعاء الصباح: توحيد وحمد وطلب خير الليلة وما بعدها والاستعاذة من شرها ومن الكسل وسوء الكبر وعذاب النار والقبر — رواه مسلم."
           },
           "reference": {
-            "collection": "Sahih Muslim; Sunan Abi Dawud",
-            "book": "Book of Dhikr and Supplication",
+            "collection": "Sunan Abi Dawud",
+            "book": "General Behavior (Kitab Al-Adab)",
             "chapter": "",
-            "hadith": "2723; 5071",
+            "hadith": "5071",
             "narrator": "Abdullah ibn Mas'ud",
             "grading": "Sahih",
             "url": "",
-            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani)."
+            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani). Was \"Sahih Muslim; Sunan Abi Dawud\" with \"2723; 5071\". The wording is Abu Dawud 5071 in our corpus; Muslim 6908/6909 carries it in the sunnah.com numbering, which is not the numbering these Muslim cards use, so that half is recorded here and not as a number."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1832,14 +1832,14 @@
             "ar": "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين."
           },
           "reference": {
-            "collection": "Sunan an-Nasa'i",
-            "book": "'Amal al-yawm wal-laylah",
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3524",
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545; graded sahih."
+            "notes": "Recorded by al-Hakim 1/545; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6216,21 +6216,21 @@
             "en": "Statement of Patience in Calamity",
             "ar": "قول الاسترجاع"
           },
-          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اَللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
           "transliteration": "Inna lillahi wa inna ilayhi raji'un, Allahumma'jurni fi musibati wa akhlif li khayran minha",
           "translation": {
             "en": "Indeed we belong to Allah, and indeed to Him we return. O Allah, reward me in my affliction and compensate me with something better.",
             "ar": ""
           },
           "reference": {
-            "collection": "Quran 2:156, Sahih Muslim 918",
+            "collection": "Quran 2:156",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "Aishah narrated: the Prophet ﷺ said whoever says «إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ» at a calamity, Allah gives him better in exchange (Muslim 918), and the narration adds «اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا»."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -7279,6 +7279,107 @@
           "related": [],
           "notes": "",
           "order": 51
+        }
+      ]
+    },
+    {
+      "id": "night-prayer",
+      "name": {
+        "en": "Night Prayer",
+        "ar": "قيام الليل"
+      },
+      "description": {
+        "en": "The openings of the night prayer, said when you rise to stand before Allah in the dark.",
+        "ar": "دعاء افتتاح صلاة الليل، تقوله حين تقوم بين يدي الله في جوف الليل."
+      },
+      "icon": "star",
+      "color": "indigo",
+      "order": 8,
+      "items": [
+        {
+          "id": "adh-qiyam-001",
+          "category_id": "night-prayer",
+          "title": {
+            "en": "Opening of the Night Prayer",
+            "ar": "دعاء قيام الليل"
+          },
+          "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ ـ أَوْ لاَ إِلَهَ غَيْرُكَ ـ",
+          "transliteration": "",
+          "translation": {
+            "en": "O Allah, to You belongs all praise. You are the Sustainer of the heavens and the earth and all that is in them. To You belongs all praise; Yours is the dominion of the heavens and the earth and all that is in them. To You belongs all praise; You are the light of the heavens and the earth. To You belongs all praise; You are the Truth, Your promise is true, the meeting with You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad is true, and the Hour is true. O Allah, to You I submit, in You I believe, in You I place my trust, to You I turn, for You I argue, and to You I bring my judgement. Forgive me what I have sent ahead and what I have left behind, what I have hidden and what I have made known. You are the One who brings forward and the One who delays. There is no god but You.",
+            "ar": "دعاء افتتاح صلاة الليل كما في حديث ابن عباس رضي الله عنهما."
+          },
+          "reference": {
+            "collection": "Sahih al-Bukhari",
+            "book": "Call to Prayers (Adhaan)",
+            "chapter": "",
+            "hadith": "1120",
+            "narrator": "Ibn Abbas",
+            "grading": "Sahih (al-Bukhari)",
+            "url": "",
+            "notes": "English rendering written for this app; the Arabic is the narration’s own words from Bukhari 1120. Added 26 Dec on the C7 re-check: the class said the adhkar corpus already carried it and it did not."
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "The Prophet stood in the night and opened his prayer with these words.",
+            "ar": "كان النبي ﷺ إذا قام من الليل يتهجد قال هذا الذكر."
+          },
+          "tags": [
+            "night-prayer",
+            "tahajjud",
+            "opening"
+          ],
+          "related": [],
+          "notes": "",
+          "order": 1
+        },
+        {
+          "id": "adh-qiyam-002",
+          "category_id": "night-prayer",
+          "title": {
+            "en": "Lord of Jibril and Mika’il",
+            "ar": "اللهم رب جبريل وميكائيل وإسرافيل"
+          },
+          "arabic": "اللَّهُمَّ رَبَّ جِبْرِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ أَنْتَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقِيمٍ",
+          "transliteration": "",
+          "translation": {
+            "en": "O Allah, Lord of Jibril, Mika’il and Israfil, Originator of the heavens and the earth, Knower of the unseen and the seen, You judge between Your servants in what they differed over. Guide me, by Your leave, to the truth of what is differed over. You are the One who guides whom You will to a straight path.",
+            "ar": "دعاء افتتاح صلاة الليل إذا قام من الليل."
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+            "chapter": "",
+            "hadith": "767",
+            "narrator": "",
+            "grading": "Sahih (Abu Dawud)",
+            "url": "",
+            "notes": "English rendering written for this app; the Arabic is the narration’s own words from Abu Dawud 767. Added 26 Dec on the C7 re-check."
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "Said when rising for the night prayer, asking to be guided to the truth in what people differ over.",
+            "ar": "يقال عند افتتاح صلاة الليل، وفيه سؤال الهداية إلى الحق فيما اختلف فيه."
+          },
+          "tags": [
+            "night-prayer",
+            "tahajjud",
+            "opening",
+            "guidance"
+          ],
+          "related": [],
+          "notes": "",
+          "order": 2
         }
       ]
     }

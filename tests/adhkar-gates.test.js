@@ -44,6 +44,13 @@ describe('adhkar data gates', () => {
       'wake-up': 9,
       'tasbih-general': 20,
       'daily-supplications': 51,
+      // (26 Dec) night-prayer 2: the two openings of the tahajjud, «اللهم لك
+      // الحمد أنت قيم السماوات والأرض» (Bukhari 1120) and «اللهم رب جبريل
+      // وميكائيل وإسرافيل» (Abu Dawud 767). They were held out of the du'a
+      // cards on position — they are said within the prayer — and the C7
+      // re-check found the adhkar corpus did not carry them either, so the
+      // library had a gap where a reader looks first. Added here on merit.
+      'night-prayer': 2,
     });
   });
 

@@ -190,13 +190,13 @@ describe('missingData: the disclosure states a missing translation (EN only)', (
   test('EN states the absence instead of silently omitting the row', () => {
     const html = disclosureHTML(NO_TRANSLATION, 'en', { prefix: 'card' });
     assert.ok(html.includes('missing-data--translation-missing'), 'pattern hook in the row');
-    assert.ok(html.includes('No translation available.'), 'plain EN words');
+    assert.ok(html.includes('Arabic only.'), 'plain EN words');
   });
 
   test('AR never expects a translation — still silent there', () => {
     const html = disclosureHTML(NO_TRANSLATION, 'ar', { prefix: 'card' });
     assert.ok(!html.includes('missing-data--translation-missing'), 'no EN-shaped gap in AR');
-    assert.ok(!html.includes('No translation available.'), 'no English in AR chrome');
+    assert.ok(!html.includes('Arabic only.'), 'no English in AR chrome');
     assert.ok(html.includes('تُغرس له نخلة.'), 'the Arabic virtue still rows');
   });
 

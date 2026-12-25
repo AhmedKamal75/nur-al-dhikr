@@ -319,9 +319,16 @@ const BASELINES = {
     missingGrading: 162,
   },
   'asma.json': { missingVirtueAr: 99 },
-  'reflections.json': { missingGrading: 20 },
+  // (v5.18, 25 December) 20 -> 21: ref-names-001 stopped claiming to be a verse.
+  // It is a du'a built on the words of 7:156, so it lost the Quran grade that
+  // exempted it from this count and now reads Unknown like any other card whose
+  // citation establishes no ruling. The card is more honest and the count is
+  // larger; the number moved because the claim did, not because coverage fell.
+  'reflections.json': { missingGrading: 21 },
   'pdf-duas.json': { missingGrading: 61 },
-  'daily-sunnah.json': { missingGrading: 6 },
+  // (v5.18, 25 December) 6 -> 7: glm-sa-012 is the hadith Malik reports when the
+  // Prophet ﷺ heard thunder, not Quran 13:13. Same reason as above.
+  'daily-sunnah.json': { missingGrading: 7 },
 };
 
 describe('datasets: matn integrity (hard gates)', () => {

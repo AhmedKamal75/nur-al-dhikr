@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "purpose": "Cards whose citation names a collection and a book but no report a reader can check. Kept, not removed: a card citing a book is weak, a card removed for a missing number is a du’a lost for a defect in its footnote.",
+  "method": "One bounded content search each: a three-to-five word run from the middle of the card’s Arabic, normalised (diacritics, tatweel, alef/ya/ta-marbuta folded, punctuation dropped), against the app’s own corpora for the six books.",
+  "cards": [
+    {
+      "id": "adh-mor-010",
+      "collection": "Sahih Muslim; Sunan Abi Dawud",
+      "book": "Book of Dhikr and Supplication",
+      "hadith": "2723; 5071",
+      "reason": "the morning wording is not in any corpus we hold; its evening twin (adh-eve-010) is Abu Dawud 5071"
+    },
+    {
+      "id": "dua-haj-005",
+      "collection": "Sunan al-Bayhaqi / Musannaf Ibn Abi Shaybah",
+      "book": "Reports of the Takbir",
+      "hadith": "—",
+      "reason": "the collection (Bayhaqi / Ibn Abi Shaybah) is not in the app corpus"
+    },
+    {
+      "id": "glm-reflections-dua-away-1",
+      "collection": "Musnad al-Bazzār",
+      "book": "Al-Zawā'id",
+      "hadith": "",
+      "reason": "the collection (Musnad al-Bazzar) is not in the app corpus"
+    },
+    {
+      "id": "glm-reflections-salah-2",
+      "collection": "",
+      "book": "Fiqh al-Ṣalāh",
+      "hadith": "",
+      "reason": "no collection at all, only a fiqh book title; nothing to search"
+    },
+    {
+      "id": "glm-reflections-arafah-3",
+      "collection": "Sunan Mālik",
+      "book": "Al-Ḥajj",
+      "hadith": "",
+      "reason": "Sunan Malik (Muwatta) is skipped by decision, so it cannot be searched"
+    },
+    {
+      "id": "pdf-joami-009",
+      "collection": "Sunan an-Nasa'i",
+      "book": "Book of Purification",
+      "hadith": "",
+      "reason": "not in the an-Nasa’i corpus we hold, nor in any of the other five"
+    }
+  ]
+}
