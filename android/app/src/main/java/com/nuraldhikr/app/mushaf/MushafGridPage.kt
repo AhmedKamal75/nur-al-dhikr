@@ -184,6 +184,7 @@ fun MushafGridPage(
     onFitResult: (FitResult) -> Unit = {},
     // The stretch ceiling, in em. Only the stills that set it change this.
     joinCapEm: Float? = null,
+    joinCapTatweels: Int? = null,
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
@@ -283,6 +284,7 @@ fun MushafGridPage(
                 style = lineStyle,
                 measurer = measurer,
                 capEm = joinCapEm,
+                capTatweels = joinCapTatweels,
             )
         }
         out

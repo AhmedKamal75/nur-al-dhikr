@@ -112,6 +112,10 @@ object LinePlanner {
         // sets the ceiling can render one page at several ceilings in one run,
         // instead of one build per value.
         capEm: Float? = null,
+        // The budget as a count of tatweels, which is the unit the face is
+        // measured in. A caller that passes an em value is converting on the
+        // way in; this is the form the design is written in.
+        capTatweels: Int? = null,
     ): LinePlan {
         if (items.isEmpty()) return LinePlan(LineFit.SHORT_BY_PRINT, items, 0f)
         fun width(words: List<String>) = measurer.measure(
@@ -141,8 +145,9 @@ object LinePlanner {
         // A caller may still pass a ceiling in em - the ladder of stills does -
         // but the page's own budget is a count of tatweels, which is the unit
         // the face is measured in.
-        val maxPerJoin = (capEm?.let { (it * fontSizePx / tatweel).toInt() } ?: MAX_JOIN_TATWEELS)
-            .coerceIn(1, Kashida.MAX_PER_POINT)
+        val maxPerJoin = (capTatweels
+            ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
+            ?: MAX_JOIN_TATWEELS).coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
         var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
         var achieved = width(stretched)

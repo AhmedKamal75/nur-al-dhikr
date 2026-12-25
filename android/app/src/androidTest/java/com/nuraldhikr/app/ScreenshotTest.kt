@@ -476,32 +476,28 @@ class ScreenshotTest {
         }
     }
 
-    // THE LADDER THAT SETS THE STRETCH CEILING. One page, five ceilings, five
-    // stills and five sets of counts in one run - the pages that decide where a
-    // join stops reading as a letter and starts reading as a gap. One setContent
-    // per test, because that is the only shape this harness renders reliably.
+    // THE LADDER, IN TATWEELS. The budget is a count of tatweels, so the ladder
+    // counts tatweels. The em ladder that came before measured a face at a size
+    // and its numbers did not mean the same thing in the next face; these do.
+    //
+    // The question this pair answers is not "which number is bigger" but
+    // whether the budget is per join or per line: 451 has many joins to share
+    // the allowance between and 534 has few, so the same count can look right on
+    // one page and stretched on the other. Fifteen against eighteen, on both
+    // pages, is what decides it.
     @Test
-    fun mushafLadder534Cap25() = captureLadder(534, 2.5f)
+    fun mushafLadder534T15() = captureLadder(534, 15)
 
     @Test
-    fun mushafLadder534Cap30() = captureLadder(534, 3.0f)
+    fun mushafLadder534T18() = captureLadder(534, 18)
 
     @Test
-    fun mushafLadder534Cap35() = captureLadder(534, 3.5f)
+    fun mushafLadder451T15() = captureLadder(451, 15)
 
     @Test
-    fun mushafLadder534Cap40() = captureLadder(534, 4.0f)
+    fun mushafLadder451T18() = captureLadder(451, 18)
 
-    @Test
-    fun mushafLadder534Cap45() = captureLadder(534, 4.5f)
-
-    @Test
-    fun mushafLadder1Cap35() = captureLadder(1, 3.5f)
-
-    @Test
-    fun mushafLadder451Cap35() = captureLadder(451, 3.5f)
-
-    private fun captureLadder(page: Int, cap: Float) {
+    private fun captureLadder(page: Int, tatweels: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {
@@ -514,7 +510,7 @@ class ScreenshotTest {
                         pageNumber = page,
                         paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
                         onFitResult = { fit = it },
-                        joinCapEm = cap,
+                        joinCapTatweels = tatweels,
                         // The page's face, named rather than defaulted: the first
                         // ladder ran in Amiri because this entry point still
                         // defaulted to it, so the ladder measured the wrong font.
@@ -524,14 +520,14 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        val m = fit ?: error("ladder $page at $cap never reported a fit")
+        val m = fit ?: error("ladder $page at $tatweels never reported a fit")
         Log.i(
             TAG,
-            "ladder $page cap=${cap}em: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+            "ladder $page cap=${tatweels}t: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
                 "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
                 "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
         )
-        save("mushaf-ladder-$page-cap$cap.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        save("mushaf-ladder-$page-t$tatweels.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test
