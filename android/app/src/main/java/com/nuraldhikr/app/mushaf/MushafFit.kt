@@ -22,8 +22,16 @@ package com.nuraldhikr.app.mushaf
 data class FitResult(
     val scale: Float,
     val boxHeightPx: Int,
+    /**
+     * The height of the text column the lines actually draw in, measured where
+     * it rendered - not the frame's intended page height. The fit speaks about
+     * the lines, and the lines live in this column.
+     */
     val contentHeightPx: Int,
-    /** How far the page can scroll. In AUTO this must be zero: a fitted page fits. */
+    /**
+     * How far the rendered page can scroll: the measured page box minus the
+     * surface, never below zero. In AUTO this must be zero: a fitted page fits.
+     */
     val scrollRangePx: Int = 0,
     /**
      * How far the widest line overruns its own width, at the size the grid drew
@@ -67,19 +75,21 @@ data class FitResult(
     val wordsTotal: Int = 0,
 ) {
     /**
-     * Nothing crosses the column, and the page scrolls by exactly the height it
-     * exceeds the surface by.
+     * Nothing crosses the column, and the page scrolls by exactly the height
+     * the measured page exceeds the surface by.
      *
      * A page taller than the screen is the design now: the page fills the width
      * and keeps the print's proportions, so on a phone it is taller than the
-     * surface and scrolls. What would be a miss is a scroll range that is not the
-     * page's own excess - content clipped without a way to reach it - or a line
-     * over the column.
+     * surface and scrolls. What would be a miss is a scroll range that is not
+     * the measured page's own excess - content clipped without a way to reach
+     * it - or a line over the column. Both sides are measured, not intended:
+     * the intended page height once agreed with itself while the drawn lines
+     * stood in the margin.
      */
     val fits: Boolean
         get() =
             lineOverflowPx <= 0 &&
-                scrollRangePx == (contentHeightPx - boxHeightPx).coerceAtLeast(0)
+                scrollRangePx == (pageHeightPx - boxHeightPx).coerceAtLeast(0)
 }
 
 object MushafFit {

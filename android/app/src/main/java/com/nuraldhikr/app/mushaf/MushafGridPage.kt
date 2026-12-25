@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
@@ -185,28 +186,6 @@ private fun widestLineWidthSp(
     return widest
 }
 
-private fun widestLineWidth(
-    grid: PageGrid,
-    page: MushafPageData,
-    measurer: TextMeasurer,
-    typeface: MushafTypeface,
-    fontSizePx: Float,
-): Float {
-    var widest = 0f
-    val style = TextStyle(fontFamily = typeface.family, fontSize = fontSizePx.sp)
-    for (line in grid.lines) {
-        if (line.type != GridLineType.AYAH) continue
-        val text = lineItems(line, page).joinToString(" ")
-        val width = measurer.measure(
-            text = text,
-            style = style,
-            constraints = Constraints(maxWidth = Int.MAX_VALUE),
-        ).size.width.toFloat()
-        if (width > widest) widest = width
-    }
-    return widest
-}
-
 /**
  * The page, on the print's grid.
  *
@@ -245,6 +224,11 @@ fun MushafGridPage(
     val gold = paper.goldColor
 
     var box by remember { mutableStateOf(IntSize.Zero) }
+    // Measured bounds of the page frame and of the text column it holds, read
+    // once they are laid out. The fit reports what rendered, not what was
+    // intended; see the LaunchedEffect that consumes them.
+    var pageBox by remember { mutableStateOf(IntSize.Zero) }
+    var columnBox by remember { mutableStateOf(IntSize.Zero) }
     // Pinch to zoom, starting at the whole page in view. Fifteen lines of the
     // print's page on a phone is a page you look at rather than read, so the
     // reader can bring the type up without leaving the print's layout.
@@ -279,7 +263,19 @@ fun MushafGridPage(
     // scaled - and what does not fit the screen is scrolled, which is what a
     // page taller than the screen is for.
     val pageHeight = pageWidth * PAGE_ASPECT
-    val lineHeight = pageHeight / rows
+
+    // THE TEXT COLUMN IS NOT THE PAGE. The print rules a margin and sets its
+    // type inside the rule; this page keeps an 18dp margin on every side, so
+    // everything that measures or plans type works in the column the text
+    // actually draws in, and the outer page exists only to carry the frame,
+    // the furniture and the print's proportions. Measuring against the page
+    // while drawing inside the column once let a line pass a fit it never
+    // drew: the planner filled the page's width, the Text received a column
+    // 36dp narrower, and line boxes summing to the page's height left the
+    // final line standing in the bottom margin.
+    val columnWidth = (pageWidth - marginPx * 2).coerceAtLeast(1f)
+    val columnHeight = (pageHeight - marginPx * 2).coerceAtLeast(1f)
+    val lineHeight = columnHeight / rows
 
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
@@ -297,10 +293,10 @@ fun MushafGridPage(
     // the fault that hid this for so long: a fit that can only shrink cannot fix
     // a size that is too small, so a page set too small stayed too small and
     // every stretch measurement came back looking like a stretch problem.
-    var derived = (pageWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
+    var derived = (columnWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
         ?: (lineHeight / LINE_HEIGHT_PER_EM)) * readerFontScale
-    if (typeColumnRatio != null && pageWidth > 0f) {
-        derived = pageWidth * typeColumnRatio
+    if (typeColumnRatio != null && columnWidth > 0f) {
+        derived = columnWidth * typeColumnRatio
     }
     // THE FIT DOES NOT SHRINK THE TYPE ANY MORE, AND THAT IS THE POINT.
     //
@@ -335,16 +331,16 @@ fun MushafGridPage(
         android.util.Log.i(
             "MushafFit",
             "page $page: widest at the print's proportion ${widestAtPrintPx.toInt()}px, " +
-                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${pageWidth.toInt()}px " +
-                if (widestAtPrintPx > pageWidth) "OVERFLOWS" else "fits",
+                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${columnWidth.toInt()}px " +
+                if (widestAtPrintPx > columnWidth) "OVERFLOWS" else "fits",
         )
     }
     val widest = widestAtPrintPx
     val fontSize = with(density) { fontSizeSp.toPx() }
-    val overflow = (widest - pageWidth).coerceAtLeast(0f)
+    val overflow = (widest - columnWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
     // the parent asked for, because it is what the eye sees as airy spacing.
-    val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
+    val worstLineGapPx = if (widest > 0f) (columnWidth - widest).coerceAtLeast(0f) else 0f
 
     val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
     // KEYED BY THE LINE'S POSITION, NOT BY ITS AYAH NUMBER. A long ayah
@@ -356,7 +352,7 @@ fun MushafGridPage(
     // The cap is a key: without it the first composition's plans are reused for
     // every ceiling, so a ladder of three fractions draws the same page three
     // times and reports the same numbers three times.
-    val plans = remember(grid, page, fontSizeSp, pageWidth, joinCapEm, joinCapTatweels, runFraction) {
+    val plans = remember(grid, page, fontSizeSp, columnWidth, joinCapEm, joinCapTatweels, runFraction) {
         val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
         val lastAyah = ayahLines.lastOrNull()?.number
         val out = HashMap<Int, LinePlan>()
@@ -367,7 +363,7 @@ fun MushafGridPage(
             out[index] = LinePlanner.plan(
                 items = lineItems(line, page),
                 printShort = printShort,
-                pageWidthPx = pageWidth,
+                pageWidthPx = columnWidth,
                 fontSizePx = fontSize,
                 style = lineStyle,
                 measurer = measurer,
@@ -379,19 +375,23 @@ fun MushafGridPage(
         out
     }
 
-    LaunchedEffect(box, pageNumber, fontSize) {
-        if (box.height > 0) {
+    LaunchedEffect(box, pageBox, columnBox, pageNumber, fontSize) {
+        if (box.height > 0 && pageBox.height > 0 && columnBox.height > 0) {
             onFitResult(
                 FitResult(
                     scale = fontSize / (lineHeight / LINE_HEIGHT_PER_EM),
                     boxHeightPx = box.height,
-                    contentHeightPx = pageHeight.toInt(),
-                    scrollRangePx = (pageHeight - box.height).coerceAtLeast(0f).toInt(),
+                    // The text column, as it actually rendered - the lines live
+                    // in it, so it is the content the fit speaks of. Reporting
+                    // the frame's intended page height here once let a self-
+                    // consistent number hide a line standing in the margin.
+                    contentHeightPx = columnBox.height,
+                    scrollRangePx = (pageBox.height - box.height).coerceAtLeast(0),
                     lineOverflowPx = overflow.toInt(),
                     fontSizeSp = fontSize / density.density / density.fontScale,
                     fontSizePx = fontSize,
-                    pageWidthPx = pageWidth.toInt(),
-                    pageHeightPx = pageHeight.toInt(),
+                    pageWidthPx = pageBox.width,
+                    pageHeightPx = pageBox.height,
                     lineHeightPx = lineHeight,
                     worstLineGapPx = worstLineGapPx,
                     linesTotal = plans.size,
@@ -436,6 +436,8 @@ fun MushafGridPage(
                     height = with(density) { pageHeight.toDp() },
                 )
                 .background(paper.backgroundColor)
+                .onSizeChanged { pageBox = it }
+                .testTag("mushaf-page")
                 .graphicsLayer {
                     scaleX = zoom
                     scaleY = zoom
@@ -514,12 +516,17 @@ fun MushafGridPage(
                 maxLines = 1,
             )
             Column(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
+                modifier = Modifier.fillMaxSize()
+                    .padding(horizontal = 18.dp, vertical = 18.dp)
+                    .onSizeChanged { columnBox = it }
+                    .testTag("mushaf-column"),
                 verticalArrangement = Arrangement.Top,
             ) {
                 for ((lineIndex, line) in grid.lines.withIndex()) {
                     Box(
-                        modifier = Modifier.fillMaxWidth().height(with(density) { lineHeight.toDp() }),
+                        modifier = Modifier.fillMaxWidth()
+                            .height(with(density) { lineHeight.toDp() })
+                            .testTag("mushaf-line-${line.number}"),
                         contentAlignment = if (line.centered) Alignment.Center else Alignment.CenterStart,
                     ) {
                         when (line.type) {
