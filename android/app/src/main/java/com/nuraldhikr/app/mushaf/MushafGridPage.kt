@@ -60,15 +60,8 @@ import androidx.compose.ui.unit.sp
  */
 private const val LINE_HEIGHT_PER_EM = 3.9f
 
-/**
- * The print's em as a fraction of its text column: 21px of type in a 533px
- * column on page 534 of the 1405H print. Measured off Ahmed's photograph, whose
- * text column is 533px wide on all fourteen text lines.
- */
-private const val PRINT_TYPE_COLUMN_RATIO = 0.0394f
-
-/** The print's page: about 17 wide by 24 tall. */
-private const val PAGE_ASPECT = 24f / 17f
+// The print's page aspect and its type-to-column proportion now live in [Grid],
+// so the layout and its tests read one source of truth.
 
 /** The line's items in order: its words, and the roundel where a verse ends. */
 private fun lineItems(line: GridLine, page: MushafPageData): List<String> {
@@ -117,10 +110,57 @@ internal fun splitWords(text: String): List<String> {
     }
 }
 
+/**
+ * The DISPLAY tokens, in order - and 1:1 with [splitWords], one per lexical
+ * word, so the placement-unit count and every word index are untouched.
+ *
+ * A detached Qur'anic sign (a waqf pause mark or a rubric sign such as ۛ ۖ ۗ ۞)
+ * is never dropped and never becomes its own placement unit: a sign after a word
+ * is attached to that PRECEDING token and a leading sign is carried onto the
+ * NEXT one. The signs are canonical scripture, not decoration, so they belong in
+ * the text; only the tatweel is a rendering add-on and it lives in
+ * [LinePlan.drawn], never here. Source characters are preserved verbatim and in
+ * order - nothing is normalised or rewritten.
+ */
+internal fun displayWords(text: String): List<String> {
+    val raw = ArrayList<String>()
+    val cur = StringBuilder()
+    for (ch in text) {
+        if (ch.isWhitespace()) {
+            if (cur.isNotEmpty()) {
+                raw.add(cur.toString())
+                cur.clear()
+            }
+        } else {
+            cur.append(ch)
+        }
+    }
+    if (cur.isNotEmpty()) raw.add(cur.toString())
+
+    val out = ArrayList<String>()
+    val leading = StringBuilder()
+    for (tok in raw) {
+        // splitWords is the single oracle for "is this a lexical word": it keeps
+        // a token carrying an Arabic letter or digit and drops a bare sign.
+        if (splitWords(tok).isNotEmpty()) {
+            out.add(leading.toString() + tok)
+            leading.clear()
+        } else if (out.isNotEmpty()) {
+            out[out.size - 1] = out.last() + tok
+        } else {
+            leading.append(tok)
+        }
+    }
+    // A verse that is only signs has no lexical word to carry them; emit them so
+    // they are shown rather than lost, though such a verse has no real line.
+    if (leading.isNotEmpty() && out.isEmpty()) out.add(leading.toString())
+    return out
+}
+
 private fun verseWords(page: MushafPageData, surah: Int, ayah: Int): List<String> =
     page.chapters.firstOrNull { it.number == surah }
         ?.verses?.firstOrNull { it.number == ayah }
-        ?.let { splitWords(it.text) } ?: emptyList()
+        ?.let { displayWords(it.text) } ?: emptyList()
 
 private fun surahTitle(page: MushafPageData, surah: Int?): String =
     page.chapters.firstOrNull { it.number == surah }?.titleAr ?: ""
@@ -217,8 +257,22 @@ fun MushafGridPage(
         pan = if (zoom > 1f) pan + panChange else Offset.Zero
     }
 
-    val marginPx = with(density) { 18.dp.toPx() }
     val rows = grid.lines.size.coerceAtLeast(1)
+
+    // ONE NAMED TEXT-COLUMN RECTANGLE, and every measurement agrees about it.
+    // The grid used to plan against the OUTER page width while drawing inside an
+    // inner column padded 18dp on every side, so a line the planner said fit
+    // could overrun the narrower real column unseen. Grid.geometry measures the
+    // column once - width and height after the margins - and the type size, the
+    // widest line, the line plan and the overflow all use it. The outer page
+    // keeps only the frame and the print's aspect ratio.
+    val geometry = Grid.geometry(
+        surfaceWidthPx = box.width.toFloat(),
+        rows = rows,
+        density = density.density,
+        readerFontScale = readerFontScale,
+        typeColumnRatio = typeColumnRatio ?: Grid.PRINT_TYPE_COLUMN_RATIO,
+    )
 
     // THE PAGE KEEPS THE PRINT'S PROPORTIONS, AND THE PAGE IS NOT THE SCREEN.
     //
@@ -228,8 +282,9 @@ fun MushafGridPage(
     // stills showed: 15 lines of 13sp spread over 1762px, floating in their
     // boxes. The page is sized from its WIDTH, its height follows from the
     // print's ratio, and what is left of the surface is margin.
-    val availableWidth = (box.width - marginPx * 2).coerceAtLeast(1f)
-    val pageWidth = availableWidth
+    val pageWidth = geometry.pageWidthPx
+    val textColumnWidth = geometry.textColumnWidthPx
+    val textColumnHeight = geometry.textColumnHeightPx
     // THE PAGE FILLS THE WIDTH AND SCROLLS, and the reason is arithmetic rather
     // than taste. What a line can gain from kashida is joins x cap x type size;
     // what it needs is the gap to the column, which is a fraction of the COLUMN
@@ -240,8 +295,10 @@ fun MushafGridPage(
     // lines fill. The page keeps the print's proportions - it is the same page,
     // scaled - and what does not fit the screen is scrolled, which is what a
     // page taller than the screen is for.
-    val pageHeight = pageWidth * PAGE_ASPECT
-    val lineHeight = pageHeight / rows
+    val pageHeight = geometry.pageHeightPx
+    // The pitch comes from the COLUMN height so the rows exactly fill it and the
+    // last line cannot fall below the padded box.
+    val lineHeight = geometry.lineHeightPx
 
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
@@ -259,10 +316,13 @@ fun MushafGridPage(
     // the fault that hid this for so long: a fit that can only shrink cannot fix
     // a size that is too small, so a page set too small stayed too small and
     // every stretch measurement came back looking like a stretch problem.
-    var derived = (pageWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
-        ?: (lineHeight / LINE_HEIGHT_PER_EM)) * readerFontScale
-    if (typeColumnRatio != null && pageWidth > 0f) {
-        derived = pageWidth * typeColumnRatio
+    // The type comes from the COLUMN's width, not the page's. A still that pins
+    // typeColumnRatio gets exactly column * ratio; AUTO gets the print's
+    // proportion of the column, scaled by the reader.
+    val derived = if (typeColumnRatio != null) {
+        textColumnWidth * typeColumnRatio
+    } else {
+        geometry.typeFromColumnPx
     }
     // THE FIT DOES NOT SHRINK THE TYPE ANY MORE, AND THAT IS THE POINT.
     //
@@ -297,16 +357,16 @@ fun MushafGridPage(
         android.util.Log.i(
             "MushafFit",
             "page $page: widest at the print's proportion ${widestAtPrintPx.toInt()}px, " +
-                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${pageWidth.toInt()}px " +
-                if (widestAtPrintPx > pageWidth) "OVERFLOWS" else "fits",
+                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${textColumnWidth.toInt()}px " +
+                if (widestAtPrintPx > textColumnWidth) "OVERFLOWS" else "fits",
         )
     }
     val widest = widestAtPrintPx
     val fontSize = with(density) { fontSizeSp.toPx() }
-    val overflow = (widest - pageWidth).coerceAtLeast(0f)
+    val overflow = (widest - textColumnWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
     // the parent asked for, because it is what the eye sees as airy spacing.
-    val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
+    val worstLineGapPx = overflow.let { if (widest > 0f) (textColumnWidth - widest).coerceAtLeast(0f) else 0f }
 
     val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
     // KEYED BY THE LINE'S POSITION, NOT BY ITS AYAH NUMBER. A long ayah
@@ -329,7 +389,7 @@ fun MushafGridPage(
             out[index] = LinePlanner.plan(
                 items = lineItems(line, page),
                 printShort = printShort,
-                pageWidthPx = pageWidth,
+                pageWidthPx = textColumnWidth,
                 fontSizePx = fontSize,
                 style = lineStyle,
                 measurer = measurer,
@@ -355,6 +415,8 @@ fun MushafGridPage(
                     pageWidthPx = pageWidth.toInt(),
                     pageHeightPx = pageHeight.toInt(),
                     lineHeightPx = lineHeight,
+                    textColumnWidthPx = textColumnWidth.toInt(),
+                    textColumnHeightPx = textColumnHeight.toInt(),
                     worstLineGapPx = worstLineGapPx,
                     linesTotal = plans.size,
                     linesFull = plans.values.count { it.fit == LineFit.FULL },
@@ -530,7 +592,8 @@ fun MushafGridPage(
                                     } else {
                                         TextAlign.Center
                                     },
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.fillMaxWidth()
+                                        .verseSemantics(plan?.items ?: emptyList()),
                                 )
                             }
                         }
