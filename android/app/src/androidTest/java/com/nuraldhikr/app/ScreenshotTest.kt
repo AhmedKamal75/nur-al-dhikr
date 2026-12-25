@@ -545,6 +545,26 @@ class ScreenshotTest {
     }
 
 
+    // THE ADHKAR SCREEN, with the fields that make a dhikr checkable. The point
+    // of the still is the grade and the reference: they were in the data and
+    // nothing rendered them.
+    @Test
+    fun adhkarScreen() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.adhkar.AdhkarScreen(onBack = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
     // 1.7em and a longest of 2.7em, so the planner spends toward the first and
     // may only reach the second on a line that cannot otherwise reach the edge.
