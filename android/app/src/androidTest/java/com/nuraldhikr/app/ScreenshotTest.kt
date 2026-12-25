@@ -522,7 +522,7 @@ class ScreenshotTest {
                         // requiredWidth, not width: the page fills its parent, so
                         // a plain width was overridden and both stills came out
                         // the same page at the same size.
-                        modifier = androidx.compose.foundation.layout.requiredWidth(widthDp.dp)
+                        modifier = androidx.compose.ui.Modifier.requiredWidth(widthDp.dp)
                     ) {
                         com.nuraldhikr.app.mushaf.MushafGridPage(
                             pageNumber = 534,
