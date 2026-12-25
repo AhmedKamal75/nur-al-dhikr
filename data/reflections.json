@@ -1586,16 +1586,16 @@
             "ar": "يا رحمن ارحمني برحمتك التي وسعت كل شيء"
           },
           "reference": {
-            "collection": "Quran",
-            "book": "Al-A'raf",
-            "chapter": "7",
-            "hadith": "156",
+            "collection": "",
+            "book": "",
+            "chapter": "",
+            "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Allah's mercy encompasses all things."
+            "notes": "Theme from Allah's Names: The Name I Need series (Yaqeen Institute). It uses the words of Quran 7:156 — «وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ» — but it is a du'a built on them, not the verse."
           },
-          "grade": "Quran",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""

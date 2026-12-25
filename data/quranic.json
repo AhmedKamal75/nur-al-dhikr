@@ -994,7 +994,7 @@
             "en": "The Comprehensive Dua of Prophet Ibrahim",
             "ar": "دعاء إبراهيم الشامل"
           },
-          "arabic": "رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ",
+          "arabic": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ",
           "transliteration": "Rabbi hab li min ladunka dhurriyyatan tayyibah, innaka sami'ud-du'a. Rabbi ij'alni muqeemas-salati wa min dhurriyyati rabbana wa taqabbal du'a.",
           "translation": {
             "en": "My Lord, grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication. My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication.",
@@ -1004,11 +1004,11 @@
             "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "3:38, 14:40",
+            "hadith": "3:38",
             "narrator": "",
             "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "The second half of Ibrahim's prayer is Quran 14:40: «رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ»."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -3108,21 +3108,21 @@
             "en": "The Inheritance Prayer of An-Nisa",
             "ar": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ"
           },
-          "arabic": "وَلَوْ أَرَادُوا الْخُرُوجَ لَأَعَدُّوا لَهُ عُدَّةً وَلَٰكِن كَرِهَ اللَّهُ انبِعَاثَهُمْ فَثَبَّطَهُمْ وَقِيلَ اقْعُدُوا مَعَ الْقَاعِدِينَ ۔ رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ",
+          "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ",
           "transliteration": "Rabbanaftah baynana wa bayna qawmina bil-haqqi wa anta khayrul-fatehin.",
           "translation": {
             "en": "Our Lord, judge between us and our people in truth, and You are the best of judges.",
             "ar": "ربنا افتح بيننا وبين قومنا بالحق وأنت خير الفاتحين"
           },
           "reference": {
-            "collection": "Quran 9:46",
+            "collection": "Quran 7:89",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "The card also carried Quran 9:46: «وَلَوْ أَرَادُوا الْخُرُوجَ لَأَعَدُّوا لَهُ عُدَّةً وَلَٰكِن كَرِهَ اللَّهُ انبِعَاثَهُمْ فَثَبَّطَهُمْ وَقِيلَ اقْعُدُوا مَعَ الْقَاعِدِينَ»."
           },
           "grade": "Quran",
           "custom_grade": {

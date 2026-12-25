@@ -1463,16 +1463,16 @@
             "ar": "سبحان الذي يسبح الرعد بحمده والملائكة من خيفته"
           },
           "reference": {
-            "collection": "Surah ar-Ra'd 13:13 / Malik in al-Muwatta",
+            "collection": "Muwatta Malik",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "The wording is the hadith Malik reports in al-Muwatta when the Prophet ﷺ heard thunder; it echoes Quran 13:13 but is not the verse."
           },
-          "grade": "Quran",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""

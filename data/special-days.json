@@ -614,51 +614,6 @@
           "related": [],
           "notes": "",
           "order": 13
-        },
-        {
-          "id": "glm-dh-015",
-          "category_id": "dhul-hijjah",
-          "title": {
-            "en": "Virtue of the Udhiyah (Sacrifice)",
-            "ar": "فضل الأضحية"
-          },
-          "arabic": "إِنَّمَا نُحْنُ إِلَىٰ اللَّهِ مُسْلِمُونَ",
-          "transliteration": "Innama nahnu ilallahi muslimun",
-          "translation": {
-            "en": "Indeed, we are Muslims (submitting) to Allah.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih al-Bukhari 5565, Sahih Muslim 1966, Quran 37:102",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 1,
-          "virtues": {
-            "en": "The Prophet صلى الله عليه وسلم sacrificed two rams — one on behalf of his ummah and one for himself. He sacrificed them with his own hand, said Bismillah and Allahu Akbar, and placed his foot on their sides. The sacrifice commemorates the willingness of Ibrahim (alayhis-salam) to sacrifice his son in obedience to Allah. (Bukhari 5565, Muslim 1966)",
-            "ar": "ضحى النبي ﷺ بكبشين: أحدهما عن أمته والآخر عن نفسه، ذبحهما بيده وسمى وكبر ووضع رجله على صفاحهما، والأضحية إحياء لاستسلام إبراهيم عليه السلام لأمر الله في ولده. (البخاري 5565، مسلم 1966)"
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "sacrifice",
-            "udhiyah",
-            "ibrahim",
-            "eid"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 14
         }
       ]
     },

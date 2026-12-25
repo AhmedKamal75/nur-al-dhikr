@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "adhkar.json",
-      "bytes": 366419,
-      "sha256": "a23935db241354029cc4f9f02b1c555fdb26fcc7a2d0ec97af963ac4f8480643"
+      "bytes": 366626,
+      "sha256": "900a67888f071b7a8d077cd715e44f9d498d9667689f4c5a8e6e033072ae5b89"
     },
     {
       "path": "asma.json",
@@ -26,8 +26,8 @@
     },
     {
       "path": "daily-sunnah.json",
-      "bytes": 118198,
-      "sha256": "e894739f24b23ad77daa6004bb09deedd381dd0a62771b6410d4afc39b2c0f46"
+      "bytes": 118300,
+      "sha256": "2db76fb9ad0989ba990c7d4169f407d54d265392f17cad496811e4486f8163c0"
     },
     {
       "path": "duas.json",
@@ -4871,8 +4871,8 @@
     },
     {
       "path": "quranic.json",
-      "bytes": 217408,
-      "sha256": "18dac17dddf2c1e107792aebe02900643d86e8fbf91c8ddd6cebed029ebd40a0"
+      "bytes": 217482,
+      "sha256": "872e077a25e988a14771594f7309bb5f13572867ca474165bd0cd57185d4ad7b"
     },
     {
       "path": "reciters.json",
@@ -4881,13 +4881,13 @@
     },
     {
       "path": "reflections.json",
-      "bytes": 189616,
-      "sha256": "307ab58912980cb1b4d83829e7725bd19f52dacf3c4833936f17c8c24660ce11"
+      "bytes": 189788,
+      "sha256": "b8129d769772f29f5b810afa966ef45db9f25985a00f1dae89c9c456d443331e"
     },
     {
       "path": "special-days.json",
-      "bytes": 51853,
-      "sha256": "39c5ab7ee830fdea3bbbed6fba900f7a95197e913588419ce546e274da891f7d"
+      "bytes": 49877,
+      "sha256": "55ebf8ea4820e42af88e8f52f53b783324bfa21a4175bd846b1be84cfbfaa99a"
     },
     {
       "path": "tafsir-editions.json",

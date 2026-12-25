@@ -120,12 +120,11 @@ function versePart(arabic) {
  * so a new failure cannot slip into it, and it fails if an entry heals.
  */
 const UNJUDGED = new Map([
-  ['glm-quran-004', 'two verses joined in one card (3:38 + 14:40) and both numbers in the number field'],
-  ['glm-eqd-007', 'two verses joined in one card (9:46 + 7:89)'],
-  ['glm-ds-029', 'a verse followed by a hadith du\u2019a (2:156 + Muslim 918)'],
-  ['ref-names-001', 'a du\u2019a built on the words of 7:156, not the verse itself'],
-  ['glm-sa-012', 'the hadith wording that echoes 13:13, cited to the verse'],
-  ['glm-dh-015', 'not a verse, not in the six books: already ruled to come out'],
+  // EMPTY, and it must stay empty. The six that were here on 25 December were
+  // decided rather than tolerated: the three composites were split, with the
+  // first named source in the reference and the rest in the notes; the two that
+  // only used Qur'anic language stopped claiming a verse; and glm-dh-015 came
+  // out, because it is not a verse and not in the six books.
 ]);
 
 describe("every Qur'anic card is a substring of its surah", () => {
@@ -148,10 +147,10 @@ describe("every Qur'anic card is a substring of its surah", () => {
       'data/quranic.json': 103,
       'data/prophet-duas.json': 54,
       'data/asma.json': 0,
-      'data/reflections.json': 19,
+      'data/reflections.json': 18,
       'data/pdf-duas.json': 5,
-      'data/daily-sunnah.json': 2,
-      'data/special-days.json': 3,
+      'data/daily-sunnah.json': 1,
+      'data/special-days.json': 2,
     };
     const seen = {};
     for (const card of all) seen[card.file] = (seen[card.file] || 0) + 1;
@@ -159,7 +158,7 @@ describe("every Qur'anic card is a substring of its surah", () => {
       const found = seen[file] || 0;
       assert.equal(found, count, `${file}: expected ${count} Qur'anic cards, found ${found}`);
     }
-    assert.equal(all.length, 254, `expected 254 Qur'anic cards across the catalog, found ${all.length}`);
+    assert.equal(all.length, 251, `expected 251 Qur'anic cards across the catalog, found ${all.length}`);
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
     assert.ok(files.length >= 9, `only ${files.length} catalog files found - the catalog reader has stopped reading`);
   });
@@ -181,8 +180,8 @@ describe("every Qur'anic card is a substring of its surah", () => {
   test('the cards it cannot judge are named, with a reason, and the list has not grown', () => {
     assert.deepEqual(
       [...UNJUDGED.keys()].sort(),
-      ['glm-dh-015', 'glm-ds-029', 'glm-eqd-007', 'glm-quran-004', 'glm-sa-012', 'ref-names-001'],
-      'the list of cards awaiting a decision changed - every entry must be a decision, not a hiding place',
+      [],
+      'a card was recorded as unjudged - every entry must be a decision, not a hiding place',
     );
     for (const [id, reason] of UNJUDGED) assert.ok(reason && reason.length > 20, `${id} has no reason recorded`);
   });
