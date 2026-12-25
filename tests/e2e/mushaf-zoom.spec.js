@@ -160,3 +160,53 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   expect(m.manual).toBe(false);
   expect(pageErrors).toEqual([]);
 });
+
+test('a tap on faded chrome brings the bar back and opens no sheet', async ({
+  page,
+  browserName,
+}) => {
+  // The promise this pins lived only in a comment: quran.css said "a plain tap
+  // on the paper reveals it again" while the paper's own tap handler opened the
+  // ayah study sheet, and both were individually correct. A reader in fullscreen
+  // reaching for a bar that had just faded got a sheet instead, and the webkit
+  // zoom spec above was where it surfaced: its first click opened that sheet and
+  // every retry after it was intercepted by the sheet's overlay (run 51834129276).
+  //
+  // Firefox leaves native fullscreen on a tap inside the page (see the spec
+  // above), which would consume the tap this measures, so it is skipped there.
+  test.skip(browserName === 'firefox', 'Firefox exits fullscreen on a tap inside the page');
+  test.setTimeout(60000);
+  await page.goto('#/mushaf?page=1');
+  await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
+  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  // The bar fades on its own after three idle seconds (FS_CONTROLS_IDLE_MS).
+  await expect
+    .poll(async () => page.evaluate(() => document.body.classList.contains('mushaf-fs-idle')), {
+      timeout: 15000,
+    })
+    .toBe(true);
+  await expect(page.locator('.mushaf-fs-controls')).toBeHidden();
+
+  // One tap on the paper, by coordinate: an ayah locator is the wrong tool here,
+  // because the thing being measured is a plain tap landing on the paper.
+  await page.mouse.click(200, 300);
+
+  // The bar is back...
+  await expect
+    .poll(async () => page.evaluate(() => document.body.classList.contains('mushaf-fs-idle')), {
+      timeout: 5000,
+    })
+    .toBe(false);
+  await expect(page.locator('.mushaf-fs-controls')).toBeVisible();
+  // ...and no sheet came with it.
+  expect(
+    await page.evaluate(() => document.getElementById('modal-root')?.classList.contains('is-open')),
+    'a tap that reveals the chrome must not also open the ayah sheet'
+  ).not.toBe(true);
+
+  // The second tap is the reader's, and by then they can see what they aimed at.
+  // A plain coordinate on the paper, not a locator: the bar has just come back
+  // and covers the lower third, so aiming at "the first ayah" lands on the bar.
+  await page.mouse.click(200, 300);
+  await expect(page.locator('#modal-root.is-open')).toHaveCount(1, { timeout: 10000 });
+});

@@ -45,7 +45,7 @@
     "js/app/handlers/navigation.js": "06b1ea2657b101285054bc094d8e828bb767a26e9ef2ebbf2a0f9d6087362335",
     "js/app/handlers/offline.js": "97899e3a634e6aee650c4d8f1e6d164b00bbde1180eb0927c0956963c71c3f4c",
     "js/app/handlers/quiz.js": "53e9aa8273b3bde1976d95b727d67b45cd6936ebe0da9a90416e2ac55b27c964",
-    "js/app/handlers/quran.js": "8238118475f2988de32cf704ffe27f0b6fbf8bbfdd12d556615355b6948a9fd9",
+    "js/app/handlers/quran.js": "81b0be879b5f1e4ace59eeaf5f5d4dcdf9063ede2719abbba32df2c2251ab49b",
     "js/app/handlers/quranAudio.js": "e10d515669deb53c4991ad26ecb2a19ea81995ba011294b17bccf001a3cd6fa7",
     "js/app/handlers/speech.js": "ef3cb3d9ef978315a8a5b6944c5f75b5ed51236706af96edc79b37458d773ec9",
     "js/app/handlers/viewMenus.js": "8c287c18fb0efb9869fc75a01d29d32fb6492f7d4b3975879ee149efd92db967",

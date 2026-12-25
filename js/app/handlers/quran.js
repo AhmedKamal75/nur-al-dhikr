@@ -78,7 +78,11 @@ import { setFlipDirection, setFullscreenAnim } from '../../ui/readingTokens.js';
 async function mushafView() {
   return import('../../views/mushafReader.js');
 }
-import { requestMushafNativeFullscreen, releaseMushafNativeFullscreen } from '../fullscreen.js';
+import {
+  consumeChromeRevealTap,
+  requestMushafNativeFullscreen,
+  releaseMushafNativeFullscreen,
+} from '../fullscreen.js';
 import {
   buildMushafSettingsPanel,
   buildWordStudyLoadingPanel,
@@ -573,6 +577,18 @@ export const clickHandlers = {
     const surah = parseInt(ds.surah, 10);
     const ayah = parseInt(ds.ayah, 10);
     if (!(surah >= 1 && surah <= 114) || !(ayah >= 1 && ayah <= 286)) return;
+
+    // A tap that brings the chrome back is a tap that asked for the chrome.
+    // While the fullscreen bar is faded (body.mushaf-fs-idle) the controls are
+    // `visibility: hidden; pointer-events: none`, so the tap lands on the paper
+    // underneath and used to open the ayah sheet: the reader reached for the
+    // bar and got a study sheet, and quran.css's own comment says a plain tap
+    // "reveals it again". The reveal wins the first tap; the second one opens
+    // the ayah, because by then the bar is back and the reader can see what
+    // they are aiming at. This is also what swallowed the webkit mushaf-zoom
+    // click six times in a row (run 51834129276): a mis-aimed click opened the
+    // ayah sheet, and every retry was intercepted by the sheet's overlay.
+    if (consumeChromeRevealTap()) return;
 
     // Fullscreen is intentionally paper-only: the contextual rail is a
     // windowed reading surface, so a direct ayah tap there retains the
