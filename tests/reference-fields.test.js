@@ -10,10 +10,21 @@
  * THE RULE: no collection field may contain a digit. A card whose collection
  * reads "Sunan at-Tirmidhi 3575" is asserting a narration and hiding which one.
  *
- * This is a ratchet. The ids below are the cards that do it today, recorded so
- * the set can only shrink. The fix for each is to move the number into the
- * hadith field, or to drop it and let the card make the weaker claim its
- * collection alone supports.
+ * THE DECISION IS MOVE, NOT DROP, and it is recorded here so it is not
+ * re-litigated: a number we hold is a claim we should make properly. Dropping it
+ * makes the card honest and the library permanently ignorant - 155 narrations we
+ * know the address of and refuse to name. A wrong number moved into the number
+ * field becomes a visible, checkable error; the same number in the collection
+ * field is invisible. Visible and checkable is better even when it is wrong.
+ *
+ * TWO EXCEPTIONS, neither a hadith number: a Qur'an reference parses to surah
+ * and ayah as its own pair, not into a hadith field; and a collection we do not
+ * hold (Musnad Ahmad) keeps its number and is reported unverifiable rather than
+ * absent, because those are different verdicts and only one is the card's fault.
+ *
+ * THIS RATCHET ENDS AT ZERO. The ids below are a work item with a deadline, not
+ * a permanent state: when the 155 are moved, KNOWN is deleted and the first test
+ * becomes absolute - no collection field contains a digit, no exceptions.
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
