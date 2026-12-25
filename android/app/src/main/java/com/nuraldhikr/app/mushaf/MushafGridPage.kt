@@ -92,29 +92,64 @@ private fun lineItems(line: GridLine, page: MushafPageData): List<String> {
 }
 
 /**
- * Words are tokens carrying an Arabic letter or digit. Our page text carries the
- * waqf marks as free-standing tokens; the print does not count them as words and
- * neither does the grid, so they are not split out here either.
+ * The characters the print counts as placement units: an Arabic letter or a
+ * digit. Everything else that arrives as a whitespace token - the waqf marks,
+ * the rubric symbols - rides a unit's token instead of being one.
+ */
+private fun Char.isPlacementUnit(): Boolean =
+    (this in '\u0621'..'\u064A') || (this in '\u0660'..'\u0669') || (this in '\u0671'..'\u06D3')
+
+/**
+ * Words are tokens carrying an Arabic letter or digit.
+ *
+ * Our page text carries the Qur'anic pause marks and the rubric symbols as
+ * free-standing tokens. The print does not count them as placement units and
+ * neither does the grid, so they do not become words of their own here - but
+ * they are Qur'an text (the pause marks carry reading guidance, the rubric
+ * opens its verse), so a sign is carried, never dropped: one that follows a
+ * word stays attached to that word, and one that opens a verse rides the word
+ * that follows it. The token count and the word order are exactly what the old
+ * filter that silently dropped the signs kept, which is what keeps
+ * `MushafLines.unitWords`' placements honest. MushafSignsTest holds this
+ * across the whole book.
  */
 internal fun splitWords(text: String): List<String> {
-    val out = ArrayList<String>()
+    val raw = ArrayList<String>()
     val current = StringBuilder()
     for (ch in text) {
         if (ch.isWhitespace()) {
             if (current.isNotEmpty()) {
-                out.add(current.toString())
+                raw.add(current.toString())
                 current.clear()
             }
         } else {
             current.append(ch)
         }
     }
-    if (current.isNotEmpty()) out.add(current.toString())
-    return out.filter { word ->
-        word.any { c ->
-            (c in '\u0621'..'\u064A') || (c in '\u0660'..'\u0669') || (c in '\u0671'..'\u06D3')
+    if (current.isNotEmpty()) raw.add(current.toString())
+
+    val out = ArrayList<String>()
+    var leadingSigns: StringBuilder? = null
+    for (token in raw) {
+        if (token.any { it.isPlacementUnit() }) {
+            if (leadingSigns != null) {
+                // Signs ahead of the verse's first word ride that word.
+                leadingSigns.append(token)
+                out.add(leadingSigns.toString())
+                leadingSigns = null
+            } else {
+                out.add(token)
+            }
+        } else if (out.isNotEmpty()) {
+            // A sign after a word belongs to that word; several in a row keep
+            // their source order on it.
+            out[out.lastIndex] += token
+        } else {
+            if (leadingSigns == null) leadingSigns = StringBuilder()
+            leadingSigns.append(token)
         }
     }
+    return out
 }
 
 private fun verseWords(page: MushafPageData, surah: Int, ayah: Int): List<String> =
