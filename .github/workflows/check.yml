@@ -531,7 +531,11 @@ jobs:
     # produces a few megabytes of exactly the attempt in question, and it exists
     # to be dispatched while a flake is being read, not to gate anything.
     name: reveal-rerender trace (844x390, tracing on)
-    if: github.event_name == 'workflow_dispatch' && !inputs.e2e_grep
+    # (2026-12-25, C114) docs_only too: this job installs a browser, and a
+    # markdown-only change has nothing to trace. Measured on probe/docs-only:
+    # every browser leg skipped by the docs_only output and this one started
+    # anyway, because its condition only ever looked at the event name.
+    if: github.event_name == 'workflow_dispatch' && !inputs.e2e_grep && needs.preflight.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     needs: preflight
     # Budget = caps 25 + 10, plus 5 repeats of one spec (~8m assumed; this job
