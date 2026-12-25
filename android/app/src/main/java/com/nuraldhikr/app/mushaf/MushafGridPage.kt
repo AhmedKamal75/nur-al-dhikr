@@ -268,6 +268,12 @@ fun MushafGridPage(
     val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
 
     val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
+    // KEYED BY THE LINE'S POSITION, NOT BY ITS AYAH NUMBER. A long ayah
+    // occupies several lines and every one of them carries the same number, so
+    // a map keyed by number kept only the last plan of each ayah: the earlier
+    // lines of that ayah were DRAWN WITH A NEIGHBOUR'S PLAN, and the counts
+    // counted distinct ayahs rather than lines - 7 of 13 on page 534, with six
+    // lines that had no reason recorded because they were not in the map at all.
     val plans = remember(grid, page, fontSizeSp, pageWidth) {
         val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
         val lastAyah = ayahLines.lastOrNull()?.number
@@ -276,7 +282,7 @@ fun MushafGridPage(
             if (line.type != GridLineType.AYAH) continue
             val next = grid.lines.getOrNull(index + 1)
             val printShort = line.number == lastAyah || next?.type == GridLineType.SURAH
-            out[line.number] = LinePlanner.plan(
+            out[index] = LinePlanner.plan(
                 items = lineItems(line, page),
                 printShort = printShort,
                 pageWidthPx = pageWidth,
@@ -427,7 +433,7 @@ fun MushafGridPage(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
                 verticalArrangement = Arrangement.Top,
             ) {
-                for (line in grid.lines) {
+                for ((lineIndex, line) in grid.lines.withIndex()) {
                     Box(
                         modifier = Modifier.fillMaxWidth().height(with(density) { lineHeight.toDp() }),
                         contentAlignment = if (line.centered) Alignment.Center else Alignment.CenterStart,
@@ -462,7 +468,7 @@ fun MushafGridPage(
                                 // drawn were different widths and the drawn one
                                 // came out short of the column every time. One
                                 // Text draws exactly the string that was measured.
-                                val plan = plans[line.number]
+                                val plan = plans[lineIndex]
                                 Text(
                                     // The DRAWN string, which carries the stretch.
                                     // plan.items stays canonical for the text

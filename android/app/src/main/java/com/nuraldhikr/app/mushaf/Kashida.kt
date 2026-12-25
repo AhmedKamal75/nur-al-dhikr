@@ -106,7 +106,18 @@ object Kashida {
      * [maxPerJoin], spreads them across the line rather than bunching them in one
      * word, and leaves every other join alone.
      */
-    fun stretchFew(words: List<String>, count: Int, maxPerJoin: Int): List<String> {
+    fun stretchFew(
+        words: List<String>,
+        count: Int,
+        maxPerJoin: Int,
+        // THE RUN IS THE UNIT THE EYE SEES. Two legal points in one word are
+        // often adjacent, and their tatweels then draw as ONE unbroken run: at
+        // eighteen per join the worst run measured 6.05em, thirty-three
+        // tatweels, on page 534 - nearly twice the budget, because the cap
+        // counted joins and the reader sees a run. A run cannot cross a space,
+        // so a word's total bounds every run in it.
+        maxPerWord: Int = maxPerJoin,
+    ): List<String> {
         if (count <= 0 || maxPerJoin <= 0) return words
         data class Join(val word: Int, val at: Int)
         val joins = ArrayList<Join>()
@@ -126,6 +137,19 @@ object Kashida {
             val capped = share.coerceAtMost(maxPerJoin)
             perJoin[index] = capped
             given += capped
+        }
+        // Cap each word's total, because a word's tatweels can merge into one
+        // run. Two joins in one word share the word's allowance instead of
+        // taking the join allowance each.
+        for (w in words.indices) {
+            val mine = joins.indices.filter { joins[it].word == w && perJoin[it] > 0 }
+            if (mine.size < 2) continue
+            var total = mine.sumOf { perJoin[it] }
+            if (total <= maxPerWord) continue
+            total = maxPerWord
+            val each = total / mine.size
+            val extra = total % mine.size
+            for ((k, idx) in mine.withIndex()) perJoin[idx] = each + if (k < extra) 1 else 0
         }
         val out = ArrayList<String>(words.size)
         for ((w, word) in words.withIndex()) {

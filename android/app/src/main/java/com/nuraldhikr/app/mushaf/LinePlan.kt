@@ -149,7 +149,7 @@ object LinePlanner {
             ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
             ?: MAX_JOIN_TATWEELS).coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
-        var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+        var stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
         var achieved = width(stretched)
         // FILL BY MEASUREMENT, NOT BY ARITHMETIC. deficit / tatweel assumes a
         // tatweel adds its standalone advance; inside a shaped line it adds less
@@ -165,7 +165,7 @@ object LinePlanner {
             val next = (wanted + needed).coerceAtMost(capacity)
             if (next == wanted) break
             wanted = next
-            stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+            stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
             achieved = width(stretched)
             passes++
         }
@@ -178,7 +178,7 @@ object LinePlanner {
         // drawn over the edge is not.
         while (achieved > pageWidthPx && wanted > 1) {
             wanted--
-            stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
+            stretched = Kashida.stretchFew(items, wanted, maxPerJoin, maxPerJoin)
             achieved = width(stretched)
         }
         if (achieved > pageWidthPx) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
