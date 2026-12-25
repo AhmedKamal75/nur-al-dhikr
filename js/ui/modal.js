@@ -19,7 +19,7 @@ let trapHandler = null;
 let closeTimer = null;
 let generation = 0;
 let disposeContent = null;
-let disposeEditorGuard = null;
+let editorGuard = null;
 const CLOSE_MS = 120;
 
 const FOCUSABLE_SELECTOR =
@@ -42,8 +42,8 @@ export function openModal(
   innerHTML,
   { labelledBy = null, focusSelector = null, returnSelector = null, onDispose = null } = {}
 ) {
-  disposeEditorGuard?.();
-  disposeEditorGuard = null;
+  editorGuard?.dispose();
+  editorGuard = null;
   disposeContent?.();
   disposeContent = onDispose;
   returnFocusSelector = returnSelector;
@@ -114,8 +114,10 @@ export function openModal(
   (preferredTarget || panel)?.focus({ preventScroll: true });
 
   const lang = store.getState().settings.language;
-  disposeEditorGuard = installEditorDiscardGuard(root, {
-    close: closeModal,
+  editorGuard = installEditorDiscardGuard(root, {
+    // The reader pressed Discard in the guard's own prompt: that is the one
+    // close that must not ask again.
+    close: () => closeModal({ force: true }),
     text: {
       message: t('editor.unsavedMessage', lang),
       keep: t('editor.keepEditing', lang),
@@ -128,9 +130,22 @@ export function openModal(
   document.addEventListener('keydown', trapHandler, true);
 }
 
-export function closeModal() {
-  disposeEditorGuard?.();
-  disposeEditorGuard = null;
+/**
+ * (v5.17.337, C123) Close the modal - unless something was typed and has not
+ * been committed, in which case the guard asks first.
+ *
+ * Every handler that closes after a successful save is already quiet: the guard
+ * treats a submit as the reader asking to commit. A caller that must close
+ * regardless passes `{ force: true }` and says why, because a guard the code can
+ * walk around is a guard that will be walked around.
+ */
+export function closeModal({ force = false } = {}) {
+  if (editorGuard && !force && editorGuard.isDirty()) {
+    editorGuard.requestClose();
+    return;
+  }
+  editorGuard?.dispose();
+  editorGuard = null;
   disposeContent?.();
   disposeContent = null;
   generation += 1;
