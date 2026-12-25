@@ -242,10 +242,10 @@ describe('a surah number requires a Qur’anic source', () => {
         })
         .map(({ name, item }) => `${name}/${item.id}`);
       assert.deepEqual(
-      lost,
-      [],
-      `source-backed Qur’anic surahs lost: ${lost.join(', ')}`
-    );
+        lost,
+        [],
+        `source-backed Qur’anic surahs lost: ${lost.join(', ')}`
+      );
 
       const retained = unbacked
         .filter(({ item }) => {
