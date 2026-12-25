@@ -33,13 +33,6 @@ data class LinePlan(
      * never carries a stretch. Kashida is a rendering decision and nothing else.
      */
     val items: List<String>,
-    /**
-     * The same words with the tatweels the stretch needed, which is what the page
-     * draws. It differs from [items] only by inserted U+0640 - see
-     * KashidaTest, which fails if a stretch ever changes a character instead of
-     * adding one.
-     */
-    val drawn: List<String> = items,
     /** The worst join's stretch, in em, on this line. */
     val perJoinEm: Float,
     /** Joins on this line that carry a stretch. The print's restraint is the
