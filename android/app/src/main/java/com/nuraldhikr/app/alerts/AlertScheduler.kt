@@ -1,0 +1,141 @@
+package com.nuraldhikr.app.alerts
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+
+/**
+ * THE ONLY PLACE IN THE APP THAT TOUCHES AlarmManager.
+ *
+ * Every reminder goes through here - prayer times, occasions, anything later -
+ * because the alternative is two schedulers, and one of them will be the one that
+ * forgot the exact-alarm check. `AlertSourceGuardTest` fails the build if
+ * AlarmManager appears anywhere else.
+ *
+ * Three facts drive the shape:
+ *
+ *  - A reboot deletes every alarm, and revoking the exact grant deletes every
+ *    exact alarm. So rescheduling reads [AlertStore], never the system's alarm
+ *    list, and it is safe to call at any time.
+ *  - What the app promised is per alert and is written down when it is armed. The
+ *    grants can change between one arming and the next, so a global flag would
+ *    describe the last arming rather than this alarm.
+ *  - An alert that is hours late is not delivered late. A Fajr notification at
+ *    09:40 teaches the reader that the app's times cannot be trusted, which costs
+ *    more than the notification was worth. Under an hour is delivered, with its
+ *    real time in the text.
+ */
+object AlertScheduler {
+
+    const val ACTION_FIRE = "com.nuraldhikr.app.alerts.FIRE"
+    private const val LATE_LIMIT_MILLIS = 60L * 60L * 1000L
+
+    /** The promise this device can keep right now. */
+    fun delivery(context: Context): Delivery = when {
+        AlertPermissions.exactGranted(context) -> Delivery.EXACT
+        else -> Delivery.ALLOW_WHILE_IDLE
+    }
+
+    /**
+     * Read the store, clear our alarms, re-arm what is still owed.
+     *
+     * Idempotent on purpose: it is called at boot, on a time or timezone change,
+     * when the exact grant changes, and when the app opens - five events, one
+     * implementation.
+     */
+    fun reschedule(context: Context, nowMillis: Long = System.currentTimeMillis()): RescheduleResult {
+        val stored = AlertStore.all(context)
+        val keep = mutableListOf<AlertSpec>()
+        val dropped = mutableListOf<AlertSpec>()
+
+        for (spec in stored) {
+            cancel(context, spec)
+            val lateBy = nowMillis - spec.triggerAtMillis
+            if (lateBy > LATE_LIMIT_MILLIS) {
+                // A missed alert is kept in the result and dropped from the store:
+                // the layer reports what happened, it does not keep score.
+                dropped.add(spec)
+                continue
+            }
+            keep.add(arm(context, spec, nowMillis))
+        }
+
+        AlertStore.replaceAll(context, keep)
+        return RescheduleResult(armed = keep, dropped = dropped)
+    }
+
+    /** Arms one alert under the promise the device allows, and records it. */
+    fun arm(context: Context, spec: AlertSpec, nowMillis: Long = System.currentTimeMillis()): AlertSpec {
+        val promise = delivery(context)
+        val armed = spec.copy(delivery = promise)
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return armed
+        val pending = pendingIntent(context, armed)
+        val trigger = armed.triggerAtMillis
+
+        when (promise) {
+            Delivery.EXACT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pending)
+            } else {
+                manager.setExact(AlarmManager.RTC_WAKEUP, trigger, pending)
+            }
+            // Never earlier than the time, and in Doze the documented worst case is
+            // about fifteen minutes - which is what the reader is told, not a
+            // number tighter than that.
+            Delivery.ALLOW_WHILE_IDLE, Delivery.WINDOWED -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pending)
+            } else {
+                manager.set(AlarmManager.RTC_WAKEUP, trigger, pending)
+            }
+        }
+        if (armed != spec) AlertStore.add(context, armed)
+        return armed
+    }
+
+    fun cancel(context: Context, spec: AlertSpec) {
+        context.getSystemService(AlarmManager::class.java)
+            ?.cancel(pendingIntent(context, spec))
+    }
+
+    /**
+     * A snooze is a new alert, and it is capped at the next prayer: snoozing Asr
+     * past Maghrib is not a snooze, it is a missed prayer.
+     */
+    fun snooze(
+        context: Context,
+        spec: AlertSpec,
+        minutes: Int,
+        capMillis: Long?,
+        nowMillis: Long = System.currentTimeMillis(),
+    ): AlertSpec {
+        val wanted = nowMillis + minutes * 60_000L
+        val trigger = capMillis?.let { minOf(wanted, it) } ?: wanted
+        val snoozed = spec.copy(
+            id = "${spec.id}#snooze",
+            triggerAtMillis = trigger,
+            isSnooze = true,
+        )
+        AlertStore.add(context, snoozed)
+        return arm(context, snoozed, nowMillis)
+    }
+
+    private fun pendingIntent(context: Context, spec: AlertSpec): PendingIntent {
+        val intent = Intent(context, AlertReceiver::class.java).apply {
+            action = ACTION_FIRE
+            putExtra(AlertReceiver.EXTRA_ID, spec.id)
+        }
+        return PendingIntent.getBroadcast(
+            context,
+            spec.requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+}
+
+/** What a reschedule did, so the caller can say it rather than guess it. */
+data class RescheduleResult(
+    val armed: List<AlertSpec>,
+    val dropped: List<AlertSpec>,
+)

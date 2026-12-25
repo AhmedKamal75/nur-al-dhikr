@@ -37,6 +37,14 @@ import java.time.ZoneId
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // THE APP-OPEN RESCHEDULE. A reader who denies notifications, later grants
+        // them, and never restarts the phone has no other path back to a scheduled
+        // alert; the boot and time-change receivers cannot help them. Channels are
+        // created here too, at the first arming rather than at install, because a
+        // channel made at install with default importance cannot be raised later by
+        // the app - only by the reader.
+        com.nuraldhikr.app.alerts.AlertNotifier.ensureChannels(this)
+        com.nuraldhikr.app.alerts.AlertScheduler.reschedule(this)
         setContent {
             val context = androidx.compose.ui.platform.LocalContext.current
             val (mode, setMode) = com.nuraldhikr.app.ui.theme.rememberThemeMode(context)

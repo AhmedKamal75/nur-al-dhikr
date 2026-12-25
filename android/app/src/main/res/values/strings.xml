@@ -48,4 +48,13 @@
     <string name="mushaf_panel">الدراسة</string>
     <string name="reading_close_panel">رجوع إلى الصفحة</string>
     <string name="adhkar_virtues">الفضائل</string>
+
+    <!-- The alert layer. The channel names are what the reader sees in system settings. -->
+    <string name="alert_channel_prayer">تنبيهات الصلاة</string>
+    <string name="alert_channel_prayer_description">تنبيه عند دخول وقت الصلاة</string>
+    <string name="alert_channel_occasion">المناسبات</string>
+    <!-- What the app may say when the exact-alarm grant is refused. Fifteen minutes
+         is the documented normal worst case in Doze, never a guarantee, and the app
+         may never claim "on time". -->
+    <string name="alert_degraded_sentence">تصل تنبيهات الصلاة خلال نحو خمس عشرة دقيقة من الوقت، وقد تتأخر أكثر عندما يكون الهاتف خاملًا أو في وضع توفير البطارية أو بعد إعادة التشغيل، ويعيد التطبيق جدولتها كلما فُتح.</string>
 </resources>
