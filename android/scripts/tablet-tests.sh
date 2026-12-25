@@ -34,8 +34,18 @@ ls -la "$stills" || true
 
 # The stills that have to exist at this width. Named rather than counted, because a
 # count is a number the harness can invalidate.
+#
+# This list names only stills ScreenshotTest writes, and the loop below proves it
+# against that file's source. The first version listed adhkar-chips-360-ar, which
+# NarrowAdhkarScreenshotTest writes on a device whose window really is 360dp - this
+# job runs at 800dp and never runs that class, so the requirement could not be met
+# and the job failed for a still it was never going to produce.
 missing=""
-for name in mushaf-534-dark mushaf-grid-451 adhkar-screen adhkar-chips-360-ar settings-ar occasions-ar; do
+for name in mushaf-534-dark mushaf-grid-451 adhkar-screen settings-ar occasions-ar; do
+  if ! grep -qF "${name%-ar}" app/src/androidTest/java/com/nuraldhikr/app/ScreenshotTest.kt; then
+    echo "::error::the tablet list names $name, which ScreenshotTest does not write"
+    exit 1
+  fi
   if [ ! -s "$stills/$name.png" ]; then
     missing="$missing $name.png"
   fi
