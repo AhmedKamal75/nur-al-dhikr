@@ -50,10 +50,17 @@ fun SettingsScreen(
                 context.assets
                     .list("fonts")
                     .orEmpty()
-                    .filter { it.startsWith("NOTICE-") && it.endsWith(".txt") }
+                    .filter {
+                        (it.startsWith("NOTICE-") || it.startsWith("CREDIT-")) &&
+                            it.endsWith(".txt")
+                    }
                     .sorted()
                     .map { file ->
-                        val face = file.removePrefix("NOTICE-").removeSuffix(".txt")
+                        // NOTICE- for a font's licence, CREDIT- for a data source's
+                        // attribution. Both belong in the same list: a reader asking
+                        // "what is this built from" does not care which kind it is.
+                        val face =
+                            file.removePrefix("NOTICE-").removePrefix("CREDIT-").removeSuffix(".txt")
                         face to
                             context.assets
                                 .open("fonts/$file")

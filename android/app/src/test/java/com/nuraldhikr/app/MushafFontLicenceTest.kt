@@ -73,6 +73,22 @@ class MushafFontLicenceTest {
         }
     }
 
+    /**
+     * CC BY 4.0 requires attribution to the reader, not a note in a docs file. The
+     * line layout is QUL's transcription of the 1405H print, and the app has to say
+     * so where a reader can find it.
+     */
+    @Test
+    fun `the mushaf line layout is credited to its source`() {
+        val credit = File("src/main/assets/fonts/CREDIT-mushaf-line-layout.txt")
+        assertTrue("credit missing: ${credit.absolutePath}", credit.isFile)
+        val text = credit.readText()
+        assertTrue(text.contains("Quranic Universal Library"))
+        assertTrue(text.contains("CC BY 4.0"))
+        assertTrue(text.contains("1405H"))
+        assertTrue(text.contains("King Fahd"))
+    }
+
     private fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
