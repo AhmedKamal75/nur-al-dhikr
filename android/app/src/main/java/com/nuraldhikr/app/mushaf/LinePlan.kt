@@ -48,6 +48,15 @@ data class LinePlan(
     /** Words left untouched, which should be the large majority. */
     val wordsUntouched: Int = 0,
     val wordsTotal: Int = 0,
+    /**
+     * The same words with the tatweels the stretch needed, which is what the page
+     * draws. It differs from [items] only by inserted U+0640 - see KashidaTest,
+     * which fails if a stretch ever changes a character instead of adding one.
+     *
+     * Last in the list on purpose: it is the one field whose position must not
+     * disturb the positional calls that came before it.
+     */
+    val drawn: List<String> = items,
 )
 
 object LinePlanner {
