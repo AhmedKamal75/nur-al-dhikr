@@ -15,7 +15,8 @@
  * tests/content-i18n-audit.test.js.
  */
 
-import { pickLocale, pickStrict } from '../core/utils.js';
+import { pickLocale, pickStrict, toArabicDigits } from '../core/utils.js';
+import { surahNameAr } from './surahMeta.js';
 import { digits } from '../core/i18n/plural.js';
 import { t } from '../core/i18n.js';
 
@@ -370,6 +371,35 @@ export function narratorFor(item, lang) {
 }
 
 /**
+ * (v5.17.341) The surah number a Qur'anic reference points at, from whichever
+ * field carries it. Cards in the tree use three shapes: chapter = "20" with the
+ * ayah in hadith; "Quran 17:80" inside the collection; and a whole-surah card
+ * whose hadith is the surah number itself. Returns null rather than a guess.
+ */
+function surahNumberFor(ref) {
+  const chapter = Number(String(ref.chapter ?? '').trim());
+  if (Number.isInteger(chapter) && chapter >= 1 && chapter <= 114) return chapter;
+  const inCollection = /(\d{1,3})\s*[:\u066A]\s*\d{1,3}/.exec(String(ref.collection || ''));
+  if (inCollection) {
+    const n = Number(inCollection[1]);
+    if (n >= 1 && n <= 114) return n;
+  }
+  const inHadith = /^(\d{1,3})\s*[:\u066A]\s*\d{1,3}(?:\s*[-\u2013]\s*\d{1,3})?$/.exec(
+    String(ref.hadith || '').trim()
+  );
+  if (inHadith) {
+    const n = Number(inHadith[1]);
+    if (n >= 1 && n <= 114) return n;
+  }
+  const bare = String(ref.hadith || '').trim();
+  if (/^\d{1,3}$/.test(bare) && String(ref.book || '').trim()) {
+    const n = Number(bare);
+    if (n >= 1 && n <= 114) return n;
+  }
+  return null;
+}
+
+/**
  * Reference line parts in the active language. Book/chapter titles ship in
  * English only, so they render in EN and are omitted in AR; the hadith
  * number is language-neutral and always kept.
@@ -386,12 +416,26 @@ export function referencePartsFor(item, lang, narratedByLabel = '') {
   if (lang !== 'ar') {
     if (ref.book) parts.push(ref.book);
     if (ref.chapter) parts.push(ref.chapter);
+  } else {
+    // (v5.17.341) The surah belongs in the Arabic line too. book/chapter ship
+    // in English and were dropped in Arabic, so on a Qur'anic card — where
+    // those two fields ARE the surah — an Arabic reader got «القرآن الكريم · 23»:
+    // a bare ayah number they cannot locate. The name comes from the shipped
+    // meta, not from a transliteration, and the ayah keeps Arabic-Indic digits.
+    const surah = surahNumberFor(ref);
+    const nameAr = surah ? surahNameAr(surah) : '';
+    if (nameAr) parts.push(nameAr);
   }
-  if (ref.hadith) parts.push(String(ref.hadith).trim());
+  if (ref.hadith) {
+    const hadith = String(ref.hadith).trim();
+    parts.push(lang === 'ar' ? toArabicDigits(hadith) : hadith);
+  }
   const narrator = narratorFor(item, lang);
   if (narrator) parts.push(narratedByLabel ? `${narratedByLabel} ${narrator}` : narrator);
   if (lang !== 'ar' && ref.grading) parts.push(ref.grading);
-  return parts.filter(Boolean);
+  // A single punctuation mark is not a citation: dua-haj-005 carries
+  // `"hadith": "—"`, which rendered "… · — · Athar (…)" on a shipped card.
+  return parts.filter((part) => part && !/^[—–-]+$/.test(String(part).trim()));
 }
 
 /**

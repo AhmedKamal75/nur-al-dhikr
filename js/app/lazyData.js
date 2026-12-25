@@ -44,6 +44,7 @@ import { getModalGeneration, openModal } from '../ui/modal.js';
 import { cleanWhatsNew } from '../domain/whatsNew.js';
 import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
+import { setSurahMetaList } from '../domain/surahMeta.js';
 import { showToast } from '../ui/toast.js';
 import * as soundDesign from '../services/soundDesign.js';
 
@@ -190,6 +191,9 @@ function fetchQuranMetaShared({ announce = false } = {}) {
     {
       success: (meta, { current }) => {
         store.dispatch(actions.setQuranMeta(meta));
+        // (v5.17.341) The surah names, for renderers that have no state — the
+        // share card draws a citation onto a canvas and cannot read the store.
+        setSurahMetaList(meta?.surahs);
         if (!current()) return false;
         flagLoad('quran-meta', false);
         return true;
