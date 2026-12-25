@@ -469,10 +469,14 @@ class ScreenshotTest {
                 "(full=${measured.linesFull}, printShort=${measured.linesShortByPrint}, " +
                 "capShort=${measured.linesShortByCap})"
         }
-        // 18 tatweels is the budget; the ceiling on a drawn join is that count,
-        // measured in this face rather than assumed from another.
-        check(measured.worstJoinEm <= 3.45f) {
-            "page 534: a join is drawn at ${measured.worstJoinEm}em, past the 18-tatweel budget"
+        // The budget is a count of tatweels on the drawn RUN, measured in this
+        // face rather than assumed from another. The tolerance is for the
+        // shaping wobble that makes a stretch draw a hair wider than its
+        // advance.
+        val budgetEm = com.nuraldhikr.app.mushaf.LinePlanner.MAX_JOIN_TATWEELS * 0.185f
+        check(measured.worstJoinEm <= budgetEm * 1.1f) {
+            "page 534: a run is drawn at ${measured.worstJoinEm}em, past the " +
+                "${com.nuraldhikr.app.mushaf.LinePlanner.MAX_JOIN_TATWEELS}-tatweel budget (${budgetEm}em)"
         }
     }
 
@@ -486,16 +490,22 @@ class ScreenshotTest {
     // one page and stretched on the other. Fifteen against eighteen, on both
     // pages, is what decides it.
     @Test
-    fun mushafLadder534T15() = captureLadder(534, 15)
+    fun mushafLadder534T4() = captureLadder(534, 4)
 
     @Test
-    fun mushafLadder534T18() = captureLadder(534, 18)
+    fun mushafLadder534T5() = captureLadder(534, 5)
 
     @Test
-    fun mushafLadder451T15() = captureLadder(451, 15)
+    fun mushafLadder534T6() = captureLadder(534, 6)
 
     @Test
-    fun mushafLadder451T18() = captureLadder(451, 18)
+    fun mushafLadder451T4() = captureLadder(451, 4)
+
+    @Test
+    fun mushafLadder451T5() = captureLadder(451, 5)
+
+    @Test
+    fun mushafLadder451T6() = captureLadder(451, 6)
 
     private fun captureLadder(page: Int, tatweels: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
