@@ -82,7 +82,21 @@ Device-only, and to be checked by hand on the emulator: that an alarm actually
 fires in Doze, that the sound plays with the screen off, and that the channel
 survives an app update.
 
-## 9. Open for Ahmed, not for me to decide
+## 9. Where the grants are asked, and what the screen says
+
+Settled: in the location and alerts section of settings, not at first launch. The
+reader has just chosen a place, so the sentence that follows is about their prayer
+alerts rather than about the app's permissions. Coarse location only.
+
+The section has three states and says which one it is in, in one line:
+
+| state | the line |
+| --- | --- |
+| no city | nothing is armed; set your location and the alerts follow |
+| city, notifications refused | the alerts are scheduled and you will not see them |
+| city, exact refused | within about fifteen minutes at best, later after a long sleep |
+
+## 10. Open for Ahmed, not for me to decide
 
 1. Does a prayer alert carry the adhan sound, or a silent notification with the
    hour in the text? The current reading of "put the hour in front of the reader"
