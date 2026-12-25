@@ -25,43 +25,43 @@ export const MOODS = Object.freeze(
     {
       id: 'anxious',
       icon: 'heart-pulse',
-      categories: ['anxiety-distress', 'man-yaduni-ch08'],
+      categories: ['anxiety-distress'],
       tags: ['anxiety', 'distress', 'worry', 'tawakkul'],
     },
     {
       id: 'forgiveness',
       icon: 'droplet',
-      categories: ['forgiveness', 'man-yaduni-ch02'],
+      categories: ['forgiveness'],
       tags: ['forgiveness', 'repentance', 'sin'],
     },
     {
       id: 'grateful',
       icon: 'heart',
-      categories: ['gratitude', 'man-yaduni-ch01'],
+      categories: ['gratitude'],
       tags: ['gratitude', 'praise', 'thanks'],
     },
     {
       id: 'healing',
       icon: 'hands',
-      categories: ['sickness-shifa', 'man-yaduni-ch09'],
+      categories: ['sickness-shifa'],
       tags: ['healing', 'shifa', 'sickness'],
     },
     {
       id: 'protection',
       icon: 'shield',
-      categories: ['protection-ruqyah', 'man-yaduni-ch14'],
+      categories: ['protection-ruqyah'],
       tags: ['protection', 'refuge', 'ruqyah'],
     },
     {
       id: 'provision',
       icon: 'coins',
-      categories: ['knowledge-rizq', 'work-trade', 'man-yaduni-ch11'],
+      categories: ['knowledge-rizq', 'work-trade'],
       tags: ['provision', 'rizq', 'debt', 'work'],
     },
     {
       id: 'decisions',
       icon: 'target',
-      categories: ['decisions-istikharah', 'guidance', 'man-yaduni-ch04'],
+      categories: ['decisions-istikharah', 'guidance'],
       tags: ['guidance', 'istikhara', 'steadfastness'],
     },
     {
@@ -73,12 +73,12 @@ export const MOODS = Object.freeze(
     {
       id: 'family',
       icon: 'home',
-      categories: ['marriage-family', 'home-mosque', 'man-yaduni-ch10'],
+      categories: ['marriage-family', 'home-mosque'],
       tags: ['family', 'children', 'marriage', 'parents'],
     },
     { id: 'travel', icon: 'compass', categories: ['travel'], tags: ['travel', 'journey'] },
     { id: 'sleep', icon: 'bed', categories: ['sleep'], tags: ['sleep', 'night'] },
-    { id: 'heart', icon: 'sparkle', categories: ['man-yaduni-ch05'], tags: ['heart', 'tazkiyah'] },
+    { id: 'heart', icon: 'sparkle', categories: ['faith'], tags: ['heart', 'tazkiyah'] },
   ].map(Object.freeze)
 );
 

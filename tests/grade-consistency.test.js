@@ -30,15 +30,14 @@ const DATA = `${ROOT}data`;
 /** Collections that assert their own grading in their own title. */
 const SAHIH_COLLECTIONS = new Set(['Sahih al-Bukhari', 'Sahih Muslim']);
 
-/**
- * Records that MUST stay `Unknown` despite a Sahih-looking note, because
- * nothing in the citation establishes the grading:
- *   my-06-011 — Musnad Ahmad 17784. That collection contains da'if and mawdu'
- *     material; silence in it is not a sahih claim.
- *   my-13-004 — al-Adab al-Mufrad 707, where al-Albani's grading appears in the
- *     note. Real and attributed, but adopting it is an editorial decision.
- */
-const MUST_STAY_UNKNOWN = new Set(['my-06-011', 'my-13-004']);
+// (v5.18) The two original guards were book cards and the dua-library rebuild
+// removed both. Moved to survivors that are genuinely Unknown for the same reason
+// the guard exists: nothing in the citation establishes a grading.
+//   dua-rain-003 — Sunan Ibn Majah 3727; Ibn Majah carries every grade and the
+//     citation names no ruling, so silence there is not a sahih claim.
+//   drv-047 — Jami' at-Tirmidhi 3173; the isnad is disputed (mursal in one route
+//     per Tirmidhi), so no ruling is assigned.
+const MUST_STAY_UNKNOWN = new Set(['dua-rain-003', 'drv-047']);
 
 const items = [];
 for (const file of readdirSync(DATA).filter((f) => f.endsWith('.json'))) {

@@ -378,6 +378,10 @@ export function referencePartsFor(item, lang, narratedByLabel = '') {
   const ref = item?.reference || {};
   const parts = [];
   const collection = collectionFor(item, lang);
+  // (v5.18) A reference line needs a collection or a hadith number. A grading, a
+  // narrator or a book name on its own is not a reference, and rendering one made
+  // a card with an empty collection print a bare "Hasan" where its citation goes.
+  if (!collection && !ref.hadith) return [];
   if (collection) parts.push(collection);
   if (lang !== 'ar') {
     if (ref.book) parts.push(ref.book);

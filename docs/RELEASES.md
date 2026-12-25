@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.339 - 314 cards, and the du'as that quote a verse now match the mushaf
+
+Date: 2026-12-25
+
+- Several du'a cards were showing only part of a verse, or a word it does not have. They now match the mushaf. One verse, the one asking for good in this life and the next, is filed under eight topics, which is how the app reaches it from each topic. Nine cards that were showing a bare grade where a citation belongs now show nothing rather than a word. Settings sheets no longer ask you to discard a change you just made with a slider.
+
+Arabic title: الأدعية التي تقتبس آية أصبحت مطابقة للمصحف
+
+Arabic: الأدعية التي تقتبس آية أصبحت مطابقة للمصحف. عدة بطاقات كانت تعرض جزءًا من الآية أو كلمة ليست فيها، وقد صارت الآن مطابقة. وآية واحدة، وهي التي تسأل خير الدنيا والآخرة، مكرّرة تحت ثمانية أبواب، وهكذا يصل إليها القارئ من كل باب. وتسع بطاقات كانت تعرض درجة الحديث في موضع التخريج صارت لا تعرض شيئًا بدل كلمة. ولم تعد صفحات الإعدادات تسألك إن كنت تريد تجاهل تغيير أضفته للتو بمنزلق.
+
 ## v5.17.338 - The editor's discard guard covers every form in the app
 
 Date: 2026-12-25

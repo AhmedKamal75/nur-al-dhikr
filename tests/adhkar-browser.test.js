@@ -90,7 +90,9 @@ describe('Phase 3: named tiles with live counts + one action per tile', () => {
     const state = browserState();
     const html = adhkarBrowserHTML(state);
     const dailyCats = [...adhkarDoc.categories, ...duasDoc.categories];
-    assert.ok(dailyCats.length > 40, `expected the full depth, saw ${dailyCats.length}`);
+    // (v5.18) 16 categories were removed by the dua-library rebuild; the floor
+    // moves with the corpus and still catches a collapse to a handful of tiles.
+    assert.ok(dailyCats.length > 20, `expected the full depth, saw ${dailyCats.length}`);
     for (const cat of dailyCats) {
       assert.ok(
         html.includes(`data-view="${VIEWS.CATEGORY}" data-id="${cat.id}"`),

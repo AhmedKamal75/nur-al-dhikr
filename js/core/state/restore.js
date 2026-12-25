@@ -3,6 +3,7 @@
  */
 
 import { MUSHAF_PAGE_COUNT, SCHEMA_VERSION } from '../config.js';
+import { RETIRED_ITEM_IDS, RETIRED_CATEGORY_IDS } from '../retiredIds.js';
 import {
   cleanObject,
   clone,
@@ -383,7 +384,11 @@ export function sanitizeRestoredPayload(payload) {
       }
       return clean;
     })(),
-    favorites: asArray(p.favorites).filter((id) => typeof id === 'string'), // (v5.2.0) hadith bookmark keys are "<bookId>:<n>" slugs, capped so a
+    // (v5.18) ids retired by the dua-library rebuild are dropped here rather than
+    // left dangling: a bookmark to a card that no longer exists disappears.
+    favorites: asArray(p.favorites).filter(
+      (id) => typeof id === 'string' && !RETIRED_ITEM_IDS.has(id)
+    ), // (v5.2.0) hadith bookmark keys are "<bookId>:<n>" slugs, capped so a
     // hostile backup cannot bloat the persisted blob.
     hadithBookmarks: asArray(p.hadithBookmarks)
       .filter((k) => typeof k === 'string' && /^[A-Za-z0-9_-]{1,40}:\d{1,6}$/.test(k))
@@ -704,7 +709,7 @@ export function sanitizeRestoredPayload(payload) {
         const raw = asObject(stats.favoriteCategories);
         const clean = {};
         for (const [k, v] of Object.entries(raw).slice(0, 100))
-          if (isSafeKey(k)) clean[k] = asCount(v);
+          if (isSafeKey(k) && !RETIRED_CATEGORY_IDS.has(k)) clean[k] = asCount(v);
         return clean;
       })(),
     },
