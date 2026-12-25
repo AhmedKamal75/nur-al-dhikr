@@ -504,7 +504,18 @@ class ScreenshotTest {
     @Test
     fun mushafLadder451() = captureLadder(451, null)
 
-    private fun captureLadder(page: Int, fraction: Float?) {
+    // THE PRINT'S OWN TYPE PROPORTION. Its em is 0.0394 of its text column; the
+    // app's fit lands at 0.032, so the app sets the print's line breaks at a
+    // type 24 per cent narrower relative to the column and the stretch has to
+    // make up the difference. This still is the same page, same ceiling, at the
+    // print's proportion.
+    @Test
+    fun mushafLadder534PrintType() = captureLadder(534, null, 0.0394f)
+
+    @Test
+    fun mushafLadder451PrintType() = captureLadder(451, null, 0.0394f)
+
+    private fun captureLadder(page: Int, fraction: Float?, typeRatio: Float? = null) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {
@@ -518,6 +529,7 @@ class ScreenshotTest {
                         paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
                         onFitResult = { fit = it },
                         runFraction = fraction,
+                        typeColumnRatio = typeRatio,
                         // The page's face, named rather than defaulted: the first
                         // ladder ran in Amiri because this entry point still
                         // defaulted to it, so the ladder measured the wrong font.
@@ -530,11 +542,11 @@ class ScreenshotTest {
         val m = fit ?: error("ladder $page at $fraction never reported a fit")
         Log.i(
             TAG,
-            "ladder $page frac=${fraction ?: "two-number"}: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+            "ladder $page frac=${fraction ?: "two-number"} type=${typeRatio ?: "fit"}: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
                 "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
                 "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
         )
-        save("mushaf-ladder-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        save("mushaf-ladder-$page${if (typeRatio != null) "-printtype" else ""}.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test

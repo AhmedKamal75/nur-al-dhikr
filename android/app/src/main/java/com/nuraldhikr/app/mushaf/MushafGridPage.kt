@@ -186,6 +186,10 @@ fun MushafGridPage(
     joinCapEm: Float? = null,
     joinCapTatweels: Int? = null,
     runFraction: Float? = null,
+    // The type size as a fraction of the column, which is how the print was
+    // measured: its em is 0.0394 of its text column. Passing it bypasses the
+    // fit, so a still can show what the print's own proportion looks like.
+    typeColumnRatio: Float? = null,
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
@@ -252,6 +256,9 @@ fun MushafGridPage(
     // residual was 3px of line over the column on page 451, which is a line
     // touching the page's edge. So the measurement is taken at the size that is
     // actually drawn, and shrunk until the widest line is inside the column.
+    if (typeColumnRatio != null && pageWidth > 0f) {
+        derived = pageWidth * typeColumnRatio
+    }
     var fontSizeSp = (derived / density.density).sp
     var widest = if (box.width > 0) widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp) else 0f
     if (box.width > 0 && autoFit) {
