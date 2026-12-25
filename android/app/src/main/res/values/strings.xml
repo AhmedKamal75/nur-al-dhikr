@@ -84,4 +84,10 @@
     <string name="occasion_arafah_body">غدًا يوم عرفة. التاريخ تقديري بحسب الرؤية المحلية.</string>
     <string name="occasion_ashura_title">يوم عاشوراء</string>
     <string name="occasion_ashura_body">غدًا يوم عاشوراء. التاريخ تقديري بحسب الرؤية المحلية.</string>
+    <string name="method_region_MWL">الافتراضي العالمي</string>
+    <string name="method_region_ISNA">أمريكا الشمالية</string>
+    <string name="method_region_Egyptian">مصر والشام</string>
+    <string name="method_region_Karachi">جنوب آسيا</string>
+    <string name="method_region_UmmAlQura">السعودية</string>
+    <string name="method_region_Tehran">إيران</string>
 </resources>
