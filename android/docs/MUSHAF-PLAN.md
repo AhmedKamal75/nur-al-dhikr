@@ -110,18 +110,34 @@ open, and both answers are facts about the web app rather than choices:
 ## Decided, not open: the page is fitted, not a facsimile
 
 A true facsimile of the printed page - the Madinah edition's own line breaks,
-row by row - is **rejected**, and not because it is hard. There is no per-line
-data anywhere in the repository: the page files carry verses, nothing about
-lines. So a facsimile would be an invented printed page wearing this app's name,
-not a copy of the web app. The web app's promise is a fixed pagination with the
-page fitted at render time, and copying the web app is the whole brief.
+row by row - is **rejected**, and not because it is hard. Line data now exists:
+`android/app/src/main/assets/mushaf/lines.json` carries, for every page, which
+words of our own text sit on which of the print's fifteen lines, and the build
+draws on it. What it does not carry, and what no public source carries, is
+**where those lines sit** - there are no positions - and the page fonts do not
+carry the print's line widths either: on ten pages measured in their own fonts
+the widest and narrowest line of a full page differ by 17% to 34%. So a
+facsimile would be a page whose line breaks are the print's and whose
+justification is ours, which is an invented printed page wearing this app's
+name. The page is justified by us, and it is called an approximation.
+
+The web app's promise is a fixed pagination with the page fitted at render
+time, and copying the web app is the whole brief. **The two sides are different
+mechanisms serving the same mushaf**: the web flows its own data and fits the
+page at render time, while the native page draws on the print's grid - fifteen
+lines, eight on the first two pages - and fills each line with kashida. A port
+that assumes one model is the other is the mistake to watch for, and the
+inventory already caught it once in `docs/FEATURES.md`'s D-04 note.
 
 So the native build reproduces, exactly: the same pagination from the same 604
 files; the same fit, including the committed scale held across a page turn; the
 same eleven paper themes, with the four paper-scoped golds (#a8823a on the light
 papers, #d4bd77 on night/amoled/royal-black, #1e7a5a on madinah, #8f6b1d on
-cream); the same three faces (Amiri, AmiriQuran, Scheherazade New), because the
-fit is metric-dependent and swapping a face silently moves where a page breaks;
+cream); the same three faces as reader choices (Amiri, AmiriQuran,
+Scheherazade New), because the fit is metric-dependent and swapping a face
+silently moves where a page breaks - with the page itself set in the Complex's
+Uthmanic text font, chosen for the print's letterforms and for a tatweel that
+kashida can use, and recorded with its terms in [SOURCES.md](SOURCES.md);
 and the same surah headers and ayah rosettes, with the numbers from data and the
 rosettes drawn.
 
