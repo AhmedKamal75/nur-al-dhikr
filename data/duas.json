@@ -2848,13 +2848,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Adhan (Prostration of Recitation)",
+            "book": "Call to Prayers (Adhaan)",
             "chapter": "",
-            "hadith": "832; Muslim 589",
+            "hadith": "832",
             "narrator": "Aisha",
             "grading": "Sahih (al-Bukhari; Muslim)",
             "url": "",
-            "notes": ""
+            "notes": "Was \"832; Muslim 589\". Bukhari 832 carries the wording in our corpus; the Muslim half stays in this note, not in the number field."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5490,14 +5490,14 @@
             "ar": "اللهم أغثنا، اللهم أغثنا، اللهم اسقنا غيثًا مغيثًا مريئًا مريعًا نافعًا غير ضار عاجلًا غير آجل."
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Book of Invocations",
+            "collection": "Sunan Abi Dawud",
+            "book": "The Book Of The Prayer For Rain (Kitab al-Istisqa’)",
             "chapter": "",
-            "hadith": "1013 / 1014",
+            "hadith": "1169",
             "narrator": "Jabir ibn Abdullah & Anas",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": ""
+            "notes": "Was cited to Bukhari \"1013 / 1014\"; the wording «مغيثًا مريئًا مريعًا» is Abu Dawud 1169 (Book of the Prayer for Rain), and no Bukhari narration we hold carries it."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12264,7 +12264,7 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "Qur'an",
             "book": "",
             "chapter": "",
             "hadith": "6366",

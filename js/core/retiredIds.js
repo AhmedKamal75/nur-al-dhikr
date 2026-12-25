@@ -318,6 +318,10 @@ export const RETIRED_ITEM_IDS = new Set([
   'glm-ram-013',
   'glm-ram-029',
   'glm-dh-015',
+  // No home in any of the six books or in Hisn al-Muslim (132 entries): a bounded
+  // search found the du'a nowhere, and a card nobody can attribute breaks the app's
+  // promise in the one place a reader is most likely to look. Retired 26 Dec.
+  'glm-yd-009',
 ]);
 
 export const RETIRED_CATEGORY_IDS = new Set([

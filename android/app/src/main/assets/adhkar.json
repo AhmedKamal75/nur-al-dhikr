@@ -535,14 +535,14 @@
             "ar": "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين."
           },
           "reference": {
-            "collection": "Sunan an-Nasa'i",
-            "book": "'Amal al-yawm wal-laylah",
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3524",
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih."
+            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1534,14 +1534,14 @@
             "ar": "دعاء الدخول في المساء بنظير دعاء الصباح: توحيد وحمد وطلب خير الليلة وما بعدها والاستعاذة من شرها ومن الكسل وسوء الكبر وعذاب النار والقبر — رواه مسلم."
           },
           "reference": {
-            "collection": "Sahih Muslim; Sunan Abi Dawud",
-            "book": "Book of Dhikr and Supplication",
+            "collection": "Sunan Abi Dawud",
+            "book": "General Behavior (Kitab Al-Adab)",
             "chapter": "",
-            "hadith": "2723; 5071",
+            "hadith": "5071",
             "narrator": "Abdullah ibn Mas'ud",
             "grading": "Sahih",
             "url": "",
-            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani)."
+            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani). Was \"Sahih Muslim; Sunan Abi Dawud\" with \"2723; 5071\". The wording is Abu Dawud 5071 in our corpus; Muslim 6908/6909 carries it in the sunnah.com numbering, which is not the numbering these Muslim cards use, so that half is recorded here and not as a number."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1832,14 +1832,14 @@
             "ar": "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين."
           },
           "reference": {
-            "collection": "Sunan an-Nasa'i",
-            "book": "'Amal al-yawm wal-laylah",
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "",
+            "hadith": "3524",
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545; graded sahih."
+            "notes": "Recorded by al-Hakim 1/545; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
           },
           "grade": "Sahih",
           "custom_grade": {
