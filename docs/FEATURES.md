@@ -133,7 +133,7 @@ once and expensive twice.
 
 The library browser, the category list, the card, the counter, focus mode, favorites, collections,
 search. Reason: counting a dhikr is the app's reason to exist and it is the only loop that works with
-no permissions, no location, no network and no setup. It also puts the largest corpus (1,192 items
+no permissions, no location, no network and no setup. It also puts the largest corpus (979 items
 across 9 libraries) in the app on day one, so the app is worth installing before any permission
 dialog appears.
 
@@ -455,37 +455,37 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 ### D-01 — The library catalog and the nine adhkar/dua libraries
 
 - **ID** D-01 · **Where** `data/catalog.json` → `data/{adhkar,duas,quranic,prophet-duas,asma,reflections,pdf-duas,daily-sunnah,special-days}.json`
-- **What it does** Nine bundled libraries, 81 categories, **1,192 items**, loaded at boot into
+- **What it does** Nine bundled libraries, 65 categories, **979 items**, loaded at boot into
   `state.library` and indexed for search.
 - **Behaviours and states** Per library, counted as `categories[].items[]`:
 
-  | Library id     | Categories | Items     | What it is                                                                          |
-  | -------------- | ---------- | --------- | ----------------------------------------------------------------------------------- |
-  | `adhkar`       | 7          | 168       | Morning, evening, post-prayer, sleep, wake-up, tasbih formulas, daily supplications |
-  | `duas`         | 41         | 527       | 41-category dua collection (Hisn al-Muslim flow)                                    |
-  | `quranic`      | 1          | 103       | Duas that are Qur'anic verses                                                       |
-  | `prophet-duas` | 12         | 59        | Prophetic supplications by occasion                                                 |
-  | `asma`         | 1          | 99        | The 99 Names (also the quiz corpus)                                                 |
-  | `reflections`  | 9          | 68        | Short reflections                                                                   |
-  | `pdf-duas`     | 6          | 75        | Duas from printed collections                                                       |
-  | `daily-sunnah` | 2          | 69        | Daily Sunnah practices                                                              |
-  | `special-days` | 2          | 24        | Occasion-specific content                                                           |
-  | **Total**      | **81**     | **1,192** |                                                                                     |
+  | Library id     | Categories | Items   | What it is                                                                          |
+  | -------------- | ---------- | ------- | ----------------------------------------------------------------------------------- |
+  | `adhkar`       | 7          | 168     | Morning, evening, post-prayer, sleep, wake-up, tasbih formulas, daily supplications |
+  | `duas`         | 25         | 314     | 25-category dua collection (Hisn al-Muslim flow)                                    |
+  | `quranic`      | 1          | 103     | Duas that are Qur'anic verses                                                       |
+  | `prophet-duas` | 12         | 59      | Prophetic supplications by occasion                                                 |
+  | `asma`         | 1          | 99      | The 99 Names (also the quiz corpus)                                                 |
+  | `reflections`  | 9          | 68      | Short reflections                                                                   |
+  | `pdf-duas`     | 6          | 75      | Duas from printed collections                                                       |
+  | `daily-sunnah` | 2          | 69      | Daily Sunnah practices                                                              |
+  | `special-days` | 2          | 24      | Occasion-specific content                                                           |
+  | **Total**      | **65**     | **979** |                                                                                     |
 
   Every item carries 14 fields: `id`, `category_id`, `title`, `arabic`, `transliteration`,
   `translation`, `reference`, `grade`, `repetitions`, `virtues`, `tags`, `related`, `order`,
-  `notes` (1,186 of 1,192); `custom_grade` on 944; `audio` and `image` on 498; `review` on 21.
+  `notes` on 190 of 979; `custom_grade` on 898; `audio` and `image` keys on 206 items, every one
+  empty; `review` on 17.
 
 - **Data source** `data/catalog.json` (`catalog_version` `3.0.0`, nine `libraries[]` rows, each with
   `file`, `order`, `builtin`, `enabled`).
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
-  treats them as boot-critical (Home shows library content with zero network). The README's "1,069
-  adhkar and duas across seven libraries" is a **different count** from this table: it is
-  `scripts/measure.mjs`'s seven-library set, which excludes `asma` and `special-days`
-  (168+527+59+75+69+103+68 = 1,069). Both numbers are correct for what they count; use 1,192 when you
-  mean "everything in the catalog" and 1,069 only when quoting the README.
-- **Done when** the native app renders all 1,192 items in the category order the catalog declares,
+  treats them as boot-critical (Home shows library content with zero network). The README states the
+  catalogue total, 979 across nine libraries, which is this table's sum. `scripts/measure.mjs` counts a
+  narrower seven-library set that excludes `asma` and `special-days` (168+314+59+75+69+103+68 = 856);
+  use 979 when you mean "everything in the catalog" and 856 only when quoting that set.
+- **Done when** the native app renders all 979 items in the category order the catalog declares,
   offline, on first launch.
 
 ### D-02 — Grades, honest grading and the review flag
@@ -495,14 +495,14 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **What it does** Renders an authenticity grade only where the source states one, and labels an
   unconfirmed attribution in every surface.
 - **Behaviours and states** The grade vocabulary is closed: `Quran`, `Sahih`, `Hasan`, `Daif`,
-  `Athar`, `Custom`, `Unknown` (`GRADES`). Measured distribution across the 1,192 items: Sahih 558,
-  Quran 379, Hasan 146, Unknown 85, Daif 15, Custom 5, Athar 4. `Unknown` renders
+  `Athar`, `Custom`, `Unknown` (`GRADES`). Measured distribution across the 979 items: Sahih 466,
+  Quran 371, Hasan 119, Daif 10, Custom 5, Unknown 4, Athar 4. `Unknown` renders
   `missingData.grade-unknown` ("Unverified") rather than a claim. A `Custom` grade renders its
-  `custom_grade` text. **21 items** carry a non-empty `review` string; those render
+  `custom_grade` text. **17 items** carry a non-empty `review` string; those render
   `content.reviewPending` ("Unconfirmed attribution — verify before relying on it") on the card, in
   the share image, and in the share/copy text. The internal review reason stays in the data and is
   not shown.
-- **Data source** the `grade` field on every item; `review` on 21.
+- **Data source** the `grade` field on every item; `review` on 17.
 - **Strings** `content.grade*`, `content.reviewPending`, `content.reviewPendingLong`,
   `missingData.grade-unknown`.
 - **Native notes** Do not "improve" an Unknown into a Sahih. The flag is the feature: an Unknown grade
@@ -2417,11 +2417,10 @@ computed, not cached as literals.
 
 **Where a number does disagree, it is not in the UI.** Two places, both documentation:
 
-- `README.md` says "1,069 Adhkar and Duas across seven libraries". The catalog ships **nine** libraries
-  and **1,192** items. The 1,069 is correct for the seven libraries `scripts/measure.mjs` counts
-  (168+527+59+75+69+103+68) and excludes `asma` (99) and `special-days` (24). The sentence is true of a
-  subset and false of the catalogue, with no qualifier. It also understates the product in the one
-  place a reader compares it to a competitor. **Defect BUG-05.**
+- `README.md` said "1,069 Adhkar and Duas across seven libraries" while the catalog shipped nine
+  libraries and 1,192 items. **Defect BUG-05, fixed:** the README now states the catalogue total, which
+  after the v5.17.339 du'a dedup is 979 across nine libraries. The old 1,069 was
+  `scripts/measure.mjs`'s seven-library sum, which now stands at 856 (168+314+59+75+69+103+68).
 - Three code comments disagree with their own data (BUG-03, BUG-04, BUG-06).
 
 ---
@@ -2571,14 +2570,14 @@ rather than a typo, and who owns the fix.
 - **Fix owner** the renderer/typography layer: wrap every Latin run that lands in RTL text in an
   isolated span (or use `dir="auto"` per run), and find every instance rather than the two visible ones.
 
-### BUG-03 — A comment claims 144 Unknown grades where the data holds 85
+### BUG-03 — A comment claims 144 Unknown grades where the data holds 4
 
 - **Where** `js/domain/grades.js:5` — "144 adhkar/dua records are explicitly `Unknown`". Measured
-  across the nine-library catalog: **85**.
+  across the nine-library catalog: **4** (all four in `duas`, after the v5.17.339 dedup).
 - **Why it is a trap** A number in a comment is trusted precisely because it is written down next to
   the code that implements the rule. The next person uses it in a test, a release note or a UI claim,
   and the false number propagates. The comment also says "hundreds more carry no grading value at
-  all", while every one of the 1,192 items carries a `grade` field.
+  all", while every one of the 979 items carries a `grade` field.
 - **Fix owner** whoever touches `grades.js` next: replace the number with a computed one, or delete it.
 
 ### BUG-04 — A comment says five verse voices above a list of sixteen
@@ -2591,18 +2590,18 @@ rather than a typo, and who owns the fix.
   picker that hides eleven or "fixes" the allowlist to match the comment.
 - **Fix owner** whoever touches `quran.js` next.
 
-### BUG-05 — The README understates the catalogue
+### BUG-05 — The README understated the catalogue (fixed)
 
-- **Where** `README.md:21` — "1,069 Adhkar and Duas across seven libraries".
-- **What happens** The catalog ships **nine** libraries and **1,192** items. 1,069 is
-  `scripts/measure.mjs`'s seven-library sum, which excludes `asma` (99) and `special-days` (24). The
-  sentence is true of a subset and reads as the total, and it is the number a competitor comparison
-  used.
+- **Where** `README.md:21` — used to read "1,069 Adhkar and Duas across seven libraries".
+- **What happened** The catalog shipped **nine** libraries and 1,192 items when the sentence was
+  written; 1,069 was `scripts/measure.mjs`'s seven-library sum, which excludes `asma` (99) and
+  `special-days` (24). The sentence was true of a subset and read as the total, and it was the number a
+  competitor comparison used.
 - **Why it is a trap** It is the first sentence about the product's main content, and it is the number
-  everyone repeats. An understated number is still a wrong number, and it makes the app look smaller
-  than it is in the one place it is being compared.
-- **Fix owner** whoever owns the README: state the total (1,192) and, if the seven-library figure is
-  wanted, say what it counts.
+  everyone repeats. An understated number is still a wrong number.
+- **Fixed** the README now states the catalogue total. After the v5.17.339 du'a dedup that total is
+  **979 across nine libraries**; the seven-library figure is 856 and is named as such where it is
+  used.
 
 ### BUG-06 — The architecture map's own counts drifted
 
@@ -2741,7 +2740,7 @@ for lib in c['libraries']:
 print('TOTAL', tc, ti)
 PY
 
-# The 1,069 figure the README quotes (seven libraries, measure.mjs's set)
+# The seven-library figure (measure.mjs's set), which the README no longer quotes: 856 after v5.17.339
 node scripts/measure.mjs
 
 # Grade distribution across all nine libraries
