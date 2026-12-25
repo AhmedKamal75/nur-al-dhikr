@@ -47,6 +47,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     val categories = remember { AdhkarRepository.load(context) }
+    val localisation = remember { ReferenceLocalisation.load(context) }
     val progress = remember { AdhkarProgress(context) }
 
     var categoryIndex by remember { mutableIntStateOf(0) }
@@ -153,19 +154,26 @@ fun AdhkarScreen(onBack: () -> Unit) {
         // THE GRADE AND THE REFERENCE ARE THE POINT OF HAVING GRADED IT. A reader
         // who cannot see whether a dhikr is sahih, hasan or Qur'an cannot tell a
         // sound one from a weak one, and the grading was done for nobody.
-        // THE CITATION WAITS FOR ITS WORDS. The data holds the grade and the
-        // reference in English only, and an Arabic screen showing "Quran - Sahih
-        // Muslim, Book of Prayer - Travellers, no. 810" is a half-localised line:
-        // worse than either language done properly. The Arabic line needs a data
-        // file that carries the three grade words, the collection names and the
-        // connective words, read by both surfaces so they cannot drift - one
-        // copy, not a table in each. Until it lands, the Arabic UI shows no
-        // citation rather than an English one, and the English UI shows this.
-        if (!isArabic && (item.grade.isNotBlank() || item.reference.isNotBlank())) {
+        //
+        // Both languages now say it, each in one script. English uses the line the
+        // data already flattens; Arabic is built from the same four pieces through
+        // `assets/reference-localisation.json`, the copy of the web app's own map,
+        // and drops whatever that map cannot name rather than slipping an English
+        // word into an Arabic sentence.
+        val citation = if (isArabic) {
+            localisation.citation(
+                grade = item.grade,
+                collection = item.collection,
+                book = item.book,
+                hadith = item.hadith,
+                narrator = item.narrator,
+            )
+        } else {
+            listOf(item.grade, item.reference).filter { it.isNotBlank() }.joinToString(" \u00B7 ")
+        }
+        if (citation.isNotBlank()) {
             Text(
-                text = listOf(item.grade, item.reference)
-                    .filter { it.isNotBlank() }
-                    .joinToString(" · "),
+                text = citation,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.testTag("adhkar-grade-reference"),

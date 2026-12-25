@@ -71,15 +71,15 @@ class MushafViewportTest {
     }
 
     @Test
-    @Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi-w393dp-h852dp")
+    @Config(sdk = [34], qualifiers = "ar-rEG-w393dp-h852dp-xxhdpi")
     fun `a phone keeps the page inside the screen`() = check(393, 852)
 
     @Test
-    @Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi-w673dp-h841dp")
+    @Config(sdk = [34], qualifiers = "ar-rEG-w673dp-h841dp-xxhdpi")
     fun `a foldable open keeps the page inside the screen`() = check(673, 841)
 
     @Test
-    @Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi-w800dp-h1280dp")
+    @Config(sdk = [34], qualifiers = "ar-rEG-w800dp-h1280dp-xxhdpi")
     fun `a tablet keeps the page inside the screen`() = check(800, 1280)
 
     private fun check(widthDp: Int, heightDp: Int) {

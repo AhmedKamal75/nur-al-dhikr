@@ -46,11 +46,31 @@ class AdhkarFieldCoverageTest {
         "repetitions" to "repetitions",
     )
 
+    /**
+     * The reference object's own keys, decided the same way. The Arabic citation
+     * can only speak about a piece the shared map names, so which of these reach
+     * a reader is a decision per key rather than "the object is rendered".
+     */
+    private val renderedInReference = mapOf(
+        "collection" to "collection",
+        "book" to "book",
+        "hadith" to "hadith",
+        "narrator" to "narrator",
+    )
+
+    private val notRenderedInReference = mapOf(
+        "grading" to "not rendered: the item's own `grade` is the field the citation uses; this one repeats it inside the reference",
+        "chapter" to "not rendered: a chapter number the collection names already locate",
+        "url" to "not rendered: empty in the data today; a source link would need a browser surface the reader does not have in-app",
+        "notes" to "not rendered: editorial notes about how the citation was assembled, not text a reader needs",
+    )
+
     private val notRendered = mapOf(
         "custom_grade" to "not rendered: an editor's override of the grade, superseded for readers by `grading` inside reference",
         "tags" to "not rendered: used by the web app to build collections; the native screen shows the categories the file already groups by",
         "related" to "not rendered: cross-references to other adhkar, which need a linked item view the native screen does not have yet",
         "notes" to "not rendered: editorial notes about the data, not text a reader needs",
+        "review" to "not rendered: a scholar's editorial flag on the citation (it says a grade chip and the reference's own grading disagree), for the data team rather than the reader",
         "order" to "not rendered: the file's own order is the order, so the field carries nothing the app has to act on",
     )
 
@@ -80,6 +100,26 @@ class AdhkarFieldCoverageTest {
         // The stale-claim half: a key claimed as rendered must be mentioned by
         // the screen or the repository. This is what would have caught the dead
         // translation and reference blocks.
+        // The reference object's keys, and the same stale-claim half for them.
+        val referenceKeys = linkedSetOf<String>()
+        for (c in 0 until categories.length()) {
+            val items = categories.getJSONObject(c).getJSONArray("items")
+            for (i in 0 until items.length()) {
+                val reference = items.getJSONObject(i).optJSONObject("reference") ?: continue
+                for (key in reference.keys()) referenceKeys.add(key)
+            }
+        }
+        assertTrue("no reference keys were read", referenceKeys.isNotEmpty())
+        val undecidedReference = referenceKeys.filter {
+            it !in renderedInReference && it !in notRenderedInReference
+        }
+        assertEquals(
+            "keys inside `reference` that are neither rendered nor decided against:\n" +
+                undecidedReference.joinToString("\n"),
+            emptyList<String>(),
+            undecidedReference,
+        )
+
         val screenText = screen.readText() + repository.readText()
         val unbacked = rendered.filterValues { property -> !screenText.contains(property) }
         assertEquals(
@@ -87,6 +127,14 @@ class AdhkarFieldCoverageTest {
                 unbacked.entries.joinToString("\n") { "${it.key} -> ${it.value}" },
             emptyMap<String, String>(),
             unbacked,
+        )
+
+        val unbackedReference = renderedInReference.filterValues { property -> !screenText.contains(property) }
+        assertEquals(
+            "reference fields claimed as rendered that nothing in the app mentions:\n" +
+                unbackedReference.entries.joinToString("\n") { "${it.key} -> ${it.value}" },
+            emptyMap<String, String>(),
+            unbackedReference,
         )
     }
 }

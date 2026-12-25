@@ -129,9 +129,18 @@ fun MushafPageView(
     )
 }
 
-/** Arabic-Indic digits, the same numbering the rest of the Arabic screen uses. */
-internal fun toArabicDigits(value: Int): String {
+/**
+ * Arabic-Indic digits, the same numbering the rest of the Arabic screen uses.
+ *
+ * The string form exists because a citation carries numbers that are not single
+ * integers - "810", "3:173", "2:285-286", "6/351" - and every one of them takes
+ * the same digits. One function, two entry points, one convention; the adhkar
+ * citation calls this rather than growing a second copy of the table.
+ */
+internal fun toArabicDigits(value: Int): String = toArabicDigits(value.toString())
+
+internal fun toArabicDigits(value: String): String {
     val zero = '\u0660'.code
-    return value.toString().map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }
+    return value.map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }
         .joinToString("")
 }

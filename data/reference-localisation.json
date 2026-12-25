@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "purpose": "Arabic rendering of a citation line, shared by the web and the native app so the two cannot drift. Read by both; do not fork it.",
+  "digits": {
+    "convention": "eastern-arabic",
+    "map": [
+      "٠",
+      "١",
+      "٢",
+      "٣",
+      "٤",
+      "٥",
+      "٦",
+      "٧",
+      "٨",
+      "٩"
+    ],
+    "source": "js/core/utils.js toArabicDigits(); the app already renders counts this way, so a hadith number follows it rather than introducing a second convention",
+    "note": "the separator inside a Qur'an pair stays the ASCII colon, as the data stores it"
+  },
+  "grades": {
+    "Sahih": "صحيح",
+    "Hasan": "حسن",
+    "Daif": "ضعيف",
+    "Athar": "أثر",
+    "Quran": "قرآن",
+    "Custom": "مخصّص",
+    "Unknown": "غير محدَّد"
+  },
+  "collections": {
+    "sahih al-bukhari": "صحيح البخاري",
+    "sahih muslim": "صحيح مسلم",
+    "sunan abi dawud": "سنن أبي داود",
+    "sahih abi dawud": "سنن أبي داود",
+    "jami’ at-tirmidhi": "جامع الترمذي",
+    "sunan at-tirmidhi": "سنن الترمذي",
+    "sahih at-tirmidhi": "سنن الترمذي",
+    "sunan ibn majah": "سنن ابن ماجه",
+    "sahih ibn majah": "سنن ابن ماجه",
+    "sunan an-nasai (al-kubra)": "سنن النسائي الكبرى",
+    "muwatta malik": "موطأ مالك",
+    "tarikh dimashq": "تاريخ دمشق",
+    "madarij as-salikin": "مدارج السالكين",
+    "sunan mālik": "موطأ مالك",
+    "musnad ahmad": "مسند أحمد",
+    "musnad aḥmad": "مسند أحمد",
+    "musnad al-bazzar": "مسند البزار",
+    "musnad al-bazzār": "مسند البزار",
+    "mustadrak al-hakim": "مستدرك الحاكم",
+    "al-mu’jam al-kabir": "المعجم الكبير",
+    "musannaf ibn abi shaybah": "مصنف ابن أبي شيبة",
+    "al-adab al-mufrad": "الأدب المفرد",
+    "sunan al-bayhaqi": "سنن البيهقي",
+    "sahih al-bayhaqi": "سنن البيهقي",
+    "sahih ibn hibban": "صحيح ابن حبان",
+    "sahih ibn khuzaymah": "صحيح ابن خزيمة",
+    "sahih al-jami": "صحيح الجامع",
+    "sahih at-tabarani": "الطبراني",
+    "‘amal al-yawm": "عمل اليوم والليلة",
+    "ibn al-sunni": "عمل اليوم والليلة لابن السني",
+    "ibn as-sunni": "عمل اليوم والليلة لابن السني",
+    "hisn al-muslim": "حصن المسلم",
+    "riyad as-salihin": "رياض الصالحين",
+    "bulugh al-maram": "بلوغ المرام",
+    "mishkat al-masabih": "مشكاة المصابيح",
+    "man yaduni": "من يدعوني؟",
+    "munajat al-muhsinin": "مناجاة المحسنين",
+    "fath al-bari": "فتح الباري",
+    "sahih": "صحيح",
+    "jami' at-tirmidhi": "جامع الترمذي",
+    "sunan an-nasa'i": "سنن النسائي",
+    "sunan an-nasa'i (al-kubra)": "سنن النسائي الكبرى",
+    "hilyat al-awliya'": "حلية الأولياء",
+    "al-faraj ba'd ash-shiddah": "الفرج بعد الشدة",
+    "siyar a'lam an-nubala'": "سير أعلام النبلاء",
+    "i'lam al-muwaqqi'in": "إعلام الموقعين",
+    "majma' az-zawa'id": "مجمع الزوائد",
+    "ad-da' wa ad-dawa'": "الداء والدواء",
+    "musnad abu ya'la": "مسند أبي يعلى",
+    "mu'jam al-awsat": "المعجم الأوسط",
+    "al-mu'jamul-awsat": "المعجم الأوسط",
+    "mu'jam al-kabir": "المعجم الكبير",
+    "al-mu'jamul-kabir": "المعجم الكبير",
+    "mu'jam as-saghir": "المعجم الصغير",
+    "'amal al-yawm": "عمل اليوم والليلة",
+    "Abu Dawud": "سنن أبي داود",
+    "Tafsir Ibn Kathir": "تفسير ابن كثير"
+  },
+  "connectives": {
+    "no": "رقم",
+    "from": "عن",
+    "narratedBy": "رواه",
+    "bookOf": "كتاب",
+    "separator": " · ",
+    "comma": "، ",
+    "hadithNumberPrefix": ""
+  },
+  "example": {
+    "en": "Quran · Sahih Muslim, Book of Prayer - Travellers, no. 810, from Ubayy ibn Ka'b",
+    "ar": "قرآن · صحيح مسلم، كتاب الصلاة - صلاة المسافرين، ٨١٠، رواه أبيّ بن كعب"
+  },
+  "quran_cards": [
+    {
+      "id": "glm-ruqyah-fatihah",
+      "verse": "1:1-7",
+      "prescribed_by": "Sahih al-Bukhari 5749",
+      "why": "the Fatiha is recited as the ruqyah in this narration"
+    },
+    {
+      "id": "glm-ruqyah-ayat-al-kursi",
+      "verse": "2:255",
+      "prescribed_by": "Sahih al-Bukhari 2311",
+      "why": "the verse is what is recited; the narration prescribes it"
+    },
+    {
+      "id": "glm-topical-pt-003",
+      "verse": "2:255",
+      "prescribed_by": "Sahih al-Bukhari 2311",
+      "why": "same verse and same narration as glm-ruqyah-ayat-al-kursi, a second card"
+    },
+    {
+      "id": "glm-ruqyah-baqarah-end",
+      "verse": "2:285-286",
+      "prescribed_by": "Sahih al-Bukhari 4008",
+      "why": "the last two verses of al-Baqarah, which the narration says are enough"
+    },
+    {
+      "id": "glm-ruqyah-falaq-1x",
+      "verse": "113:1-5",
+      "prescribed_by": "Sahih al-Bukhari 5748",
+      "why": "the surah itself, recited once"
+    },
+    {
+      "id": "glm-ruqyah-nas-1x",
+      "verse": "114:1-6",
+      "prescribed_by": "Sahih al-Bukhari 5748",
+      "why": "the surah itself, recited once"
+    },
+    {
+      "id": "glm-ruqyah-muawwidhat-method",
+      "verse": "112, 113 and 114 recited together",
+      "prescribed_by": "Sahih al-Bukhari 5748",
+      "why": "the method the narration describes, not a single text"
+    }
+  ],
+  "untranslated": [
+    {
+      "value": "graded Sahih by Al-Albani",
+      "why": "an editorial note inside a collection field, not a collection; the repair is to move it to the notes, not to translate it"
+    }
+  ],
+  "books": {
+    "sourced_from": "sunnah.com's own book index, read 25 December; only the books I actually read are here",
+    "table": {
+      "Introduction": "المقدمة",
+      "The Book of Faith": "كتاب الإيمان",
+      "The Book of Purification": "كتاب الطهارة",
+      "The Book of Menstruation": "كتاب الحيض",
+      "The Book of Prayers": "كتاب الصلاة",
+      "The Book of Mosques and Places of Prayer": "كتاب المساجد ومواضع الصلاة",
+      "The Book of Prayer - Travellers": "كتاب صلاة المسافرين وقصرها",
+      "The Book of Prayer - Friday": "كتاب الجمعة",
+      "The Book of Prayer - Two Eids": "كتاب صلاة العيدين",
+      "The Book of Prayer - Rain": "كتاب الاستسقاء",
+      "The Book of Prayer - Eclipses": "كتاب الكسوف",
+      "The Book of Prayer - Funerals": "كتاب الجنائز",
+      "The Book of Zakat": "كتاب الزكاة",
+      "The Book of Fasting": "كتاب الصيام"
+    },
+    "gap": "the data holds 104 distinct book strings across the catalog and this table carries 14. The rest render in English in AR until they are sourced the same way; they are not guessed."
+  }
+}

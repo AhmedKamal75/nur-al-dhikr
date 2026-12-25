@@ -20,8 +20,17 @@ data class AdhkarItem(
     val translationAr: String,
     /** "Sahih", "Hasan", "Quran" - the reader's only way to tell a sound dhikr from a weak one. */
     val grade: String,
-    /** Collection, book, number and narrator, flattened into one line a reader can check. */
+    /** Collection, book, number and narrator, flattened into one English line a reader can check. */
     val reference: String,
+    /**
+     * The same four pieces before they were flattened. The Arabic line is built
+     * from these through the shared map: it can only speak about a piece the map
+     * names, so it needs the parts, not the English sentence.
+     */
+    val collection: String = "",
+    val book: String = "",
+    val hadith: String = "",
+    val narrator: String = "",
     val virtuesEn: String,
     val virtuesAr: String,
     val transliteration: String,
@@ -69,6 +78,10 @@ object AdhkarRepository {
             translationAr = o.optJSONObject("translation")?.optString("ar").orEmpty(),
             grade = o.optString("grade"),
             reference = referenceLine(o.optJSONObject("reference")),
+            collection = o.optJSONObject("reference")?.optString("collection").orEmpty(),
+            book = o.optJSONObject("reference")?.optString("book").orEmpty(),
+            hadith = o.optJSONObject("reference")?.optString("hadith").orEmpty(),
+            narrator = o.optJSONObject("reference")?.optString("narrator").orEmpty(),
             virtuesEn = o.optJSONObject("virtues")?.optString("en").orEmpty(),
             virtuesAr = o.optJSONObject("virtues")?.optString("ar").orEmpty(),
             transliteration = o.optString("transliteration"),
