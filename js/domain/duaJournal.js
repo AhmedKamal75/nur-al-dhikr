@@ -142,7 +142,6 @@ export function reflectionDateLabel(entry, lang = 'en') {
   return start ? weekRangeLabel(start, lang) : '';
 }
 
-
 /**
  * The rotating reflection prompts. i18n lives at the call site; this is the
  * canonical prompt id list (12 = one quarter of Fridays; the rotation
