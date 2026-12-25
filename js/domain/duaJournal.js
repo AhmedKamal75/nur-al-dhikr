@@ -13,6 +13,8 @@
  * — see the synthesized-reminder wiring in boot.js).
  */
 
+import { dateLocale } from '../core/i18n.js';
+
 export const DUA_JOURNAL_CAP = 1000;
 export const REFLECTIONS_CAP = 500;
 
@@ -87,6 +89,59 @@ export function isoWeekKey(date = new Date()) {
   const week = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
   return `${d.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
 }
+
+/** The Monday of the ISO week a date falls in, in local time. */
+function isoWeekStart(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay() || 7;
+  d.setDate(d.getDate() - (day - 1));
+  return d;
+}
+
+/** Convert a stored ISO week key back to the Monday it names. */
+function isoWeekStartFromKey(key) {
+  const match = /^(\d{4})-W(\d{2})$/.exec(String(key || ''));
+  if (!match) return null;
+  const week = Number(match[2]);
+  if (week < 1 || week > 53) return null;
+  const start = isoWeekStart(new Date(Number(match[1]), 0, 4));
+  start.setDate(start.getDate() + (week - 1) * 7);
+  return isoWeekKey(start) === key ? start : null;
+}
+
+/** A reader-facing date span for the weekly prompt. The ISO key is not a label. */
+export function weekRangeLabel(date = new Date(), lang = 'en') {
+  const at = date instanceof Date && Number.isFinite(date.getTime()) ? date : new Date();
+  const start = isoWeekStart(at);
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+  const locale = dateLocale(lang, 'en-GB');
+  const sameMonth =
+    start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+  const startText = start.toLocaleDateString(
+    locale,
+    sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
+  );
+  const endText = end.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
+  return sameMonth
+    ? startText + '\u2013' + endText
+    : startText + ' \u2013 ' + endText;
+}
+
+/** A saved reflection's human date; its ISO week stays in the datetime field. */
+export function reflectionDateLabel(entry, lang = 'en') {
+  const ts = Number(entry?.ts);
+  const when = new Date(ts);
+  if (Number.isFinite(ts) && ts > 0 && Number.isFinite(when.getTime())) {
+    return when.toLocaleDateString(dateLocale(lang, 'en-GB'), {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+  }
+  const start = isoWeekStartFromKey(entry?.week);
+  return start ? weekRangeLabel(start, lang) : '';
+}
+
 
 /**
  * The rotating reflection prompts. i18n lives at the call site; this is the

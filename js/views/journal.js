@@ -12,6 +12,9 @@ import {
   isoWeekKey,
   promptForDate,
   duaMonthStats,
+  weekRangeLabel,
+  reflectionDateLabel,
+  localDayKey,
   REFLECTION_PROMPTS,
 } from '../domain/duaJournal.js';
 import { digits } from '../core/i18n/plural.js';
@@ -162,7 +165,7 @@ function reflectionRows(state) {
           ? `
     <article class="journal-entry">
       <header class="journal-entry__head">
-        <time datetime="${escapeHTML(e.week)}">${escapeHTML(e.week)}</time>
+        <time datetime="${escapeHTML(e.week || localDayKey(e.ts))}">${escapeHTML(reflectionDateLabel(e, lang))}</time>
       </header>
       ${e.promptId ? `<p class="journal-entry__prompt">${escapeHTML(promptText(e.promptId, lang))}</p>` : ''}
       <textarea class="input journal-textarea" rows="4" data-bind="journal-edit-text" dir="auto" aria-label="${t('editor.edit', lang)}">${escapeHTML(e.text)}</textarea>
@@ -174,7 +177,7 @@ function reflectionRows(state) {
           : `
     <article class="journal-entry">
       <header class="journal-entry__head">
-        <time datetime="${escapeHTML(e.week)}">${escapeHTML(e.week)}</time>
+        <time datetime="${escapeHTML(e.week || localDayKey(e.ts))}">${escapeHTML(reflectionDateLabel(e, lang))}</time>
         <div class="journal-entry__actions">
           <button type="button" class="icon-btn" data-action="journal-edit-open" data-id="${escapeHTML(e.id)}" aria-label="${t('editor.edit', lang)}" title="${t('editor.edit', lang)}">
             ${icon('edit', { size: 16 })}
@@ -206,7 +209,7 @@ export function renderJournal(state) {
       isFriday() || tab === 'reflections'
         ? `
     <section class="panel panel--prompt">
-      <div class="panel__header"><h2>${t('journal.weeklyPrompt', lang)}</h2><span class="view__meta" dir="ltr">${escapeHTML(week)}</span></div>
+      <div class="panel__header"><h2>${t('journal.weeklyPrompt', lang)}</h2><time datetime="${escapeHTML(week)}" class="view__meta">${escapeHTML(weekRangeLabel(new Date(), lang))}</time></div>
       <p class="prompt__text">${escapeHTML(promptText(promptId, lang))}</p>
       <textarea class="input journal-textarea" rows="4" data-bind="reflection-text" aria-label="${t('journal.writeHere', lang)}" placeholder="${t('journal.writeHere', lang)}"></textarea>
       <div class="panel__actions">
