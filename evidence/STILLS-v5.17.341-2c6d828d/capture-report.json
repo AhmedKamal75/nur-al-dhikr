@@ -1,0 +1,814 @@
+{
+ "generatedAt": "2026-12-25T18:36:50.929Z",
+ "base": "http://127.0.0.1:8099",
+ "source": {
+  "head": "2c6d828d",
+  "version": "5.17.341"
+ },
+ "viewports": [
+  "1440x900",
+  "1024x768",
+  "393x852",
+  "360x800"
+ ],
+ "langs": [
+  "en"
+ ],
+ "themes": [
+  "light"
+ ],
+ "surfaces": [
+  {
+   "screen": "tasbih",
+   "state": "counting",
+   "path": "#/tasbih",
+   "note": "the dial mid-count (21 of 33 on SubhanAllah), lifetime count and phrase chips"
+  },
+  {
+   "screen": "checklist",
+   "state": "today",
+   "path": "#/checklist",
+   "note": "today half-logged (fajr in congregation) with the seven-day strip behind it"
+  },
+  {
+   "screen": "calendar",
+   "state": "notes",
+   "path": "#/calendar",
+   "note": "the current Hijri month with two notes ahead and the fasting log behind it"
+  },
+  {
+   "screen": "ramadan",
+   "state": "countdown",
+   "path": "#/ramadan",
+   "note": "before Ramadan: the countdown to 1 Ramadan and Eid, with the days logged last Ramadan"
+  },
+  {
+   "screen": "qibla",
+   "state": "located",
+   "path": "#/qibla",
+   "note": "the compass with a located reader (Cairo)"
+  },
+  {
+   "screen": "zakat",
+   "state": "filled",
+   "path": "#/zakat",
+   "note": "prices and holdings filled in, nisab threshold computed from them"
+  },
+  {
+   "screen": "zakat",
+   "state": "result",
+   "path": "#/zakat",
+   "note": "the same figures scrolled to the result: the due amount, the hawl date and last year behind it"
+  },
+  {
+   "screen": "quiz",
+   "state": "question",
+   "path": "#/quiz",
+   "note": "a round in progress: the first question with its four choices"
+  },
+  {
+   "screen": "quiz",
+   "state": "answered",
+   "path": "#/quiz",
+   "note": "one question answered: the chosen choice marked wrong, the correct one marked, the verdict line and Next"
+  },
+  {
+   "screen": "quiz",
+   "state": "summary",
+   "path": "#/quiz",
+   "note": "the end of a round: the score, the best score, Try again and Review mistakes"
+  },
+  {
+   "screen": "journal",
+   "state": "entries",
+   "path": "#/journal",
+   "note": "the saved duas: three entries, one marked answered"
+  },
+  {
+   "screen": "certificate",
+   "state": "awarded",
+   "path": "#/certificate",
+   "note": "a certificate earned from three memorised surahs and the pages read"
+  },
+  {
+   "screen": "garden",
+   "state": "grown",
+   "path": "#/garden",
+   "note": "a grown plant from a lifetime of counted dhikr, with the seeds and pages it grew from"
+  },
+  {
+   "screen": "ambient",
+   "state": "countdown",
+   "path": "#/ambient",
+   "note": "the nightstand countdown to the next prayer, located"
+  },
+  {
+   "screen": "kids",
+   "state": "progress",
+   "path": "#/kids",
+   "note": "the kids home with a listen count and the short surah tiles"
+  },
+  {
+   "screen": "collections",
+   "state": "list",
+   "path": "#/collections",
+   "note": "two collections with their counts"
+  },
+  {
+   "screen": "collection",
+   "state": "items",
+   "path": "#/collection/evening",
+   "note": "one collection open: its four items and the session launcher"
+  },
+  {
+   "screen": "favorites",
+   "state": "list",
+   "path": "#/favorites",
+   "note": "four saved items with their categories and counts"
+  },
+  {
+   "screen": "mood",
+   "state": "browse",
+   "path": "#/mood",
+   "note": "the browse-by-need list with its live item counts"
+  },
+  {
+   "screen": "search",
+   "state": "results",
+   "path": "#/search?q=mercy",
+   "note": "a real query answered across the library and the Qur’an"
+  },
+  {
+   "screen": "editor",
+   "state": "library",
+   "path": "#/editor",
+   "note": "one custom library with a category and two authored items"
+  },
+  {
+   "screen": "mutashabihat",
+   "state": "drill",
+   "path": "#/mutashabihat",
+   "note": "a look-alike round: the ayah and its surah choices"
+  },
+  {
+   "screen": "my-notes",
+   "state": "notes",
+   "path": "#/my-notes",
+   "note": "three ayah notes and one hadith note, with their references"
+  },
+  {
+   "screen": "about",
+   "state": "about",
+   "path": "#/about",
+   "note": "the about screen with version and release notes"
+  },
+  {
+   "screen": "category",
+   "state": "list",
+   "path": "#/category/morning",
+   "note": "one adhkar category open with its items and per-item counts"
+  },
+  {
+   "screen": "mushaf",
+   "state": "ayah-detail",
+   "path": "#/mushaf?page=2",
+   "note": "the ayah detail modal, opened on the page it came from (fullscreen tap)"
+  },
+  {
+   "screen": "mushaf",
+   "state": "hifz-word",
+   "path": "#/mushaf?page=2",
+   "note": "the hifz toolbar with a word-level memorise session running on the page"
+  },
+  {
+   "screen": "palette",
+   "state": "open",
+   "path": "#/home",
+   "note": "the command palette open over the home screen, before typing"
+  },
+  {
+   "screen": "home",
+   "state": "landing",
+   "path": "#/home",
+   "note": "the Today landing for a returning reader: prayers, progress and the next-step cards"
+  },
+  {
+   "screen": "home",
+   "state": "scrolled",
+   "path": "#/home",
+   "note": "the landing scrolled past the fold, to the sections below it"
+  },
+  {
+   "screen": "library",
+   "state": "landing",
+   "path": "#/library",
+   "note": "the Azkar library: every section with its live count and today progress"
+  },
+  {
+   "screen": "library",
+   "state": "scrolled",
+   "path": "#/library",
+   "note": "the library scrolled to the sections below the first row"
+  },
+  {
+   "screen": "focus",
+   "state": "landing",
+   "path": "#/focus",
+   "note": "the Focus picker: categories to stay with"
+  },
+  {
+   "screen": "mushaf",
+   "state": "reading",
+   "path": "#/mushaf",
+   "note": "the 604-page mushaf open on its first spread"
+  },
+  {
+   "screen": "mushaf",
+   "state": "ayah-tapped",
+   "path": "#/mushaf?page=2",
+   "note": "an ayah tapped on the reading surface: the study tray with its translation and word chips"
+  },
+  {
+   "screen": "mushaf",
+   "state": "ayah-study-tray",
+   "path": "#/mushaf?page=2",
+   "note": "the study tray scrolled to its Tafsir & grammar sources section, filled (first release with a fillable tray: 5.17.341)"
+  },
+  {
+   "screen": "quran",
+   "state": "list",
+   "path": "#/quran",
+   "note": "the classic reader surah list"
+  },
+  {
+   "screen": "quran",
+   "state": "reading",
+   "path": "#/quran/36",
+   "note": "Ya-Sin open in the classic reader with translation and per-ayah controls"
+  },
+  {
+   "screen": "roots",
+   "state": "landing",
+   "path": "#/roots",
+   "note": "the root-families browser with its index"
+  },
+  {
+   "screen": "hadith",
+   "state": "landing",
+   "path": "#/hadith",
+   "note": "the hadith library grid: the canonical collections"
+  },
+  {
+   "screen": "hadith",
+   "state": "reading",
+   "path": "#/hadith/bukhari",
+   "note": "Sahih al-Bukhari open: its cards, grades and controls"
+  },
+  {
+   "screen": "prayer",
+   "state": "landing",
+   "path": "#/prayer",
+   "note": "prayer times for a located reader, with the day log"
+  },
+  {
+   "screen": "audio",
+   "state": "landing",
+   "path": "#/audio",
+   "note": "the reciters and audio manager with its catalogue"
+  },
+  {
+   "screen": "settings",
+   "state": "landing",
+   "path": "#/settings",
+   "note": "settings from the top: setup, appearance and the sections below"
+  },
+  {
+   "screen": "offline",
+   "state": "landing",
+   "path": "#/offline",
+   "note": "the offline library and its download groups"
+  },
+  {
+   "screen": "statistics",
+   "state": "landing",
+   "path": "#/statistics",
+   "note": "statistics for a reader with history: the review, streaks and heatmap"
+  },
+  {
+   "screen": "tajweed-course",
+   "state": "landing",
+   "path": "#/tajweed-course",
+   "note": "the tajweed course landing with its eight stages"
+  }
+ ],
+ "captured": 4,
+ "failed": 0,
+ "results": [
+  {
+   "file": "about__about__en__light__1440x900.png",
+   "screen": "about",
+   "state": "about",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "ambient__countdown__en__light__1440x900.png",
+   "screen": "ambient",
+   "state": "countdown",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "audio__landing__en__light__1440x900.png",
+   "screen": "audio",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "calendar__notes__en__light__1440x900.png",
+   "screen": "calendar",
+   "state": "notes",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "category__list__en__light__1440x900.png",
+   "screen": "category",
+   "state": "list",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "certificate__awarded__en__light__1440x900.png",
+   "screen": "certificate",
+   "state": "awarded",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "checklist__today__en__light__1440x900.png",
+   "screen": "checklist",
+   "state": "today",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "collection__items__en__light__1440x900.png",
+   "screen": "collection",
+   "state": "items",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "collections__list__en__light__1440x900.png",
+   "screen": "collections",
+   "state": "list",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "editor__library__en__light__1440x900.png",
+   "screen": "editor",
+   "state": "library",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "favorites__list__en__light__1440x900.png",
+   "screen": "favorites",
+   "state": "list",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "focus__landing__en__light__1440x900.png",
+   "screen": "focus",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "garden__grown__en__light__1440x900.png",
+   "screen": "garden",
+   "state": "grown",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "hadith__landing__en__light__1440x900.png",
+   "screen": "hadith",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "hadith__reading__en__light__1440x900.png",
+   "screen": "hadith",
+   "state": "reading",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "home__landing__en__light__1440x900.png",
+   "screen": "home",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "home__scrolled__en__light__1440x900.png",
+   "screen": "home",
+   "state": "scrolled",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "journal__entries__en__light__1440x900.png",
+   "screen": "journal",
+   "state": "entries",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "kids__progress__en__light__1440x900.png",
+   "screen": "kids",
+   "state": "progress",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "library__landing__en__light__1440x900.png",
+   "screen": "library",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "library__scrolled__en__light__1440x900.png",
+   "screen": "library",
+   "state": "scrolled",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mood__browse__en__light__1440x900.png",
+   "screen": "mood",
+   "state": "browse",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mushaf__ayah-detail__en__light__1440x900.png",
+   "screen": "mushaf",
+   "state": "ayah-detail",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mushaf__ayah-study-tray__en__light__1440x900.png",
+   "screen": "mushaf",
+   "state": "ayah-study-tray",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mushaf__ayah-tapped__en__light__1440x900.png",
+   "screen": "mushaf",
+   "state": "ayah-tapped",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mushaf__hifz-word__en__light__1440x900.png",
+   "screen": "mushaf",
+   "state": "hifz-word",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mushaf__reading__en__light__1440x900.png",
+   "screen": "mushaf",
+   "state": "reading",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "mutashabihat__drill__en__light__1440x900.png",
+   "screen": "mutashabihat",
+   "state": "drill",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "my-notes__notes__en__light__1440x900.png",
+   "screen": "my-notes",
+   "state": "notes",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "offline__landing__en__light__1440x900.png",
+   "screen": "offline",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "url": "#/offline",
+   "note": "the offline library and its download groups",
+   "landedHash": "#/offline",
+   "textLen": 856,
+   "sample": "Settings Offline library Download every on-demand book once, then read anywhere — no conn",
+   "skeletons": 0,
+   "mean": 0.9295,
+   "variance": 286.16,
+   "blank": false,
+   "consoleErrors": [],
+   "ok": true
+  },
+  {
+   "file": "palette__open__en__light__1440x900.png",
+   "screen": "palette",
+   "state": "open",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "prayer__landing__en__light__1440x900.png",
+   "screen": "prayer",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "qibla__located__en__light__1440x900.png",
+   "screen": "qibla",
+   "state": "located",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "quiz__answered__en__light__1440x900.png",
+   "screen": "quiz",
+   "state": "answered",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "quiz__question__en__light__1440x900.png",
+   "screen": "quiz",
+   "state": "question",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "quiz__summary__en__light__1440x900.png",
+   "screen": "quiz",
+   "state": "summary",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "quran__list__en__light__1440x900.png",
+   "screen": "quran",
+   "state": "list",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "quran__reading__en__light__1440x900.png",
+   "screen": "quran",
+   "state": "reading",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "ramadan__countdown__en__light__1440x900.png",
+   "screen": "ramadan",
+   "state": "countdown",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "roots__landing__en__light__1440x900.png",
+   "screen": "roots",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "search__results__en__light__1440x900.png",
+   "screen": "search",
+   "state": "results",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "settings__landing__en__light__1440x900.png",
+   "screen": "settings",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "url": "#/settings",
+   "note": "settings from the top: setup, appearance and the sections below",
+   "landedHash": "#/settings",
+   "textLen": 1605,
+   "sample": "Settings SETUP Optional first-run steps you can revisit when you are ready. Finish setup",
+   "skeletons": 0,
+   "mean": 0.947,
+   "variance": 38.17,
+   "blank": false,
+   "consoleErrors": [],
+   "ok": true
+  },
+  {
+   "file": "statistics__landing__en__light__1440x900.png",
+   "screen": "statistics",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "url": "#/statistics",
+   "note": "statistics for a reader with history: the review, streaks and heatmap",
+   "landedHash": "#/statistics",
+   "textLen": 895,
+   "sample": "Statistics Your worship in review A quiet summary of what you actually did — never a coun",
+   "skeletons": 0,
+   "mean": 0.9601,
+   "variance": 46.07,
+   "blank": false,
+   "consoleErrors": [],
+   "ok": true
+  },
+  {
+   "file": "tajweed-course__landing__en__light__1440x900.png",
+   "screen": "tajweed-course",
+   "state": "landing",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "url": "#/tajweed-course",
+   "note": "the tajweed course landing with its eight stages",
+   "landedHash": "#/tajweed-course",
+   "textLen": 8497,
+   "sample": "Tajweed course Course progress: 0 / 17 Eight stages in order, or pick any session. Every ",
+   "skeletons": 0,
+   "mean": 0.9149,
+   "variance": 126.11,
+   "blank": false,
+   "consoleErrors": [],
+   "ok": true
+  },
+  {
+   "file": "tasbih__counting__en__light__1440x900.png",
+   "screen": "tasbih",
+   "state": "counting",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "zakat__filled__en__light__1440x900.png",
+   "screen": "zakat",
+   "state": "filled",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  },
+  {
+   "file": "zakat__result__en__light__1440x900.png",
+   "screen": "zakat",
+   "state": "result",
+   "lang": "en",
+   "theme": "light",
+   "viewport": "1440x900",
+   "skipped": true,
+   "ok": true
+  }
+ ]
+}

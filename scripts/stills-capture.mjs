@@ -702,6 +702,17 @@ const SURFACES = [
     scrollTo: '[class*="study-tray"]',
     settleMs: 1800,
   },
+  {
+    screen: 'mushaf',
+    state: 'ayah-study-tray',
+    path: '#/mushaf?page=2',
+    note: 'the study tray scrolled to its Tafsir & grammar sources section, filled (first release with a fillable tray: 5.17.341)',
+    before: async (page) => {
+      await page.click('.mushaf-ayah__marker[data-action="mushaf-ayah-tap"]', { force: true });
+    },
+    ready: '.tafsir-panel__body',
+    scrollTo: '.tafsir-panel',
+  },
   { screen: 'quran', state: 'list', path: '#/quran', note: 'the classic reader surah list' },
   {
     screen: 'quran',
