@@ -7,6 +7,19 @@
  * this afternoon were "repaired" into looking resolved because of it, and the
  * citation sweep could only see 43 of the cards that carry a number at all.
  *
+ * A FIELD WHICH NOTHING READS IS WHERE A CITATION GOES TO HIDE. Three of them
+ * were found in one afternoon, and each by asking what reads the field rather
+ * than by reading the cards:
+ *
+ *   1. the collection field holding the number - "Sahih Muslim 2692" - 155 cards;
+ *   2. the grading field holding a second attestation - "Sahih (al-Albani, Sahih
+ *      Abi Dawud 1493)" - 9 cards;
+ *   3. the reference line rendering a bare grade where a citation belonged, when
+ *      a card had a grading and no collection at all.
+ *
+ * The fourth field is out there and the question that finds it is the same one:
+ * what reads this, and what would a reader never see?
+ *
  * THE RULE: no collection field may contain a digit. A card whose collection
  * reads "Sunan at-Tirmidhi 3575" is asserting a narration and hiding which one.
  *
