@@ -55,6 +55,31 @@ was a number true of one thing used for another. So: state what a number was
 measured ON and IN, and when it moves, convert it through a measurement rather
 than through arithmetic.
 
+## THE TYPE SIZE, AND THE ONE-WAY CORRECTION THAT HID IT
+
+The app set its type as line height divided by 3.9, which is 0.222 of the line
+pitch. The print's own page is at 0.296 - 21px of type on a 71px pitch. So the app
+was setting type at three quarters of the print's size relative to its lines, and
+every line then needed a stretch to reach an edge it could never reach. That is
+why four separate stretch measurements all came back looking like a stretch
+problem.
+
+Measured on page 534, same ceiling and same line breaks, only the type changed:
+
+| | lines filled | worst run |
+| --- | --- | --- |
+| fitted type (0.222 of pitch) | 10 of 13 | 2.69em |
+| print's proportion (0.296) | 11 of 13 | 1.24em |
+
+The reason it survived so long is a design fault worth naming: **the fit could
+only correct downward**. It shrank the type when the widest line overflowed and
+never grew it when the page was too small, so a page set too small stayed too
+small, and the widest-line fit never bound. A one-way correction cannot recover a
+two-way error.
+
+The type is now the print's proportion of the column (0.0394), with the fit kept
+as a downward correction for a page that genuinely overflows.
+
 ## WHAT FIXED MODE ACTUALLY REPRODUCES
 
 Fixed mode reproduces **QUL's transcription of the 1405H Madinah print, not the
