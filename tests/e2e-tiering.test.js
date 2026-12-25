@@ -142,7 +142,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // back. (v5.17.325) C120 added two more for the hadith reveal: its give-up is
   // visible where the failure leaves the reader, and a successful reveal leaves
   // it silent. None pins a viewport, so they belong to the state tier. 42 -> 48.
-  assert.equal(state, 48, `@state count moved to ${state}`);
+  // (2026-12-25, C114) 48 -> 49: settings-sheet-discard pins 1440x900 because
+  // the adhan sheet is opened from the desktop view menu, and asserts state -
+  // the sheet closed and no discard prompt appeared - never a pixel.
+  assert.equal(state, 49, `@state count moved to ${state}`);
   // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
   // viewport to ask whether an off-screen target stays off screen, so it joins
   // the geometry tier. 49 -> 50.

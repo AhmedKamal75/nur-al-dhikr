@@ -97,3 +97,51 @@ test('closeModal asks before discarding, and a FAILED save still asks', () => {
     'the item save closes with force only inside its success branch'
   );
 });
+
+/**
+ * (2026-12-25, C114) The guard installed on every settings sheet with a slider.
+ *
+ * The selector was two exclusion lists joined with ', ', and a selector union
+ * does not intersect: `input[type=range]` matched the first list, so the mushaf
+ * display sheet counted as an editor. Moving the text-size slider and closing
+ * the sheet asked "Discard your unsaved changes?", and in mushaf-zoom.spec.js
+ * that prompt outlived the sheet and blocked the next control — three
+ * engine-runs red on 5.17.338. A slider and a toggle persist the moment they
+ * move; only a field with typed text can hold unsaved work.
+ */
+test('only typed controls install the guard: sliders and toggles never do', () => {
+  const src = readFileSync(ROOT + 'js/ui/editorDiscardGuard.js', 'utf8');
+  const list = src.match(/const TEXT_INPUT_TYPES = \[([\s\S]*?)\];/);
+  assert.ok(list, 'the text input types are a named list');
+  const allowed = list[1];
+  for (const type of [
+    'range',
+    'checkbox',
+    'radio',
+    'button',
+    'submit',
+    'reset',
+    'file',
+    'color',
+    'hidden',
+  ]) {
+    assert.ok(
+      !allowed.includes(`'${type}'`),
+      `${type} must not count as a text field: it persists as soon as it changes`
+    );
+  }
+  assert.ok(allowed.includes("'text'"), 'the ordinary text input still counts');
+  assert.ok(allowed.includes("'search'"), 'the search field still counts');
+  assert.doesNotMatch(
+    src,
+    /input:not\(\[type="hidden"\]\)/,
+    'no union of exclusion lists: the union is what let range through'
+  );
+  // The snapshot reads the same fields, or a slider inside a <form> still marks
+  // the panel dirty one layer down.
+  assert.doesNotMatch(
+    src,
+    /new FormData\(form\)/,
+    'the snapshot reads typed fields, not every control in the form'
+  );
+});

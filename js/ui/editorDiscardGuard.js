@@ -23,10 +23,38 @@ import { isBackdropDismissal } from './overlayPress.js';
  * when the guard is dirty, and a caller that must close regardless says so.
  */
 
-/** Anything a reader can type into, except the controls that are not text. */
+/**
+ * Anything a reader can TYPE into, as a positive list rather than a set of
+ * exclusions.
+ *
+ * (2026-12-25, C114) This was `input:not(hidden):not(checkbox):not(radio)` joined
+ * with `input:not(button):not(submit):not(reset)`, and a selector union does not
+ * intersect: `input[type=range]` matched the first line, so every settings sheet
+ * with a slider counted as an editor. Moving the mushaf text-size slider and
+ * closing the sheet then asked "Discard your unsaved changes?", and in
+ * mushaf-zoom.spec.js the prompt outlived the sheet and blocked the next control
+ * — three engine-runs red on 5.17.338. A slider and a checkbox apply and persist
+ * immediately; there is nothing typed in them to lose. Only a field with text in
+ * it can hold unsaved work, so only those install the guard.
+ */
+const TEXT_INPUT_TYPES = [
+  'text',
+  'search',
+  'email',
+  'url',
+  'tel',
+  'password',
+  'number',
+  'date',
+  'time',
+  'datetime-local',
+  'month',
+  'week',
+];
+
 const TEXT_FIELD_SELECTOR = [
-  'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])',
-  'input:not([type="button"]):not([type="submit"]):not([type="reset"])',
+  ...TEXT_INPUT_TYPES.map((type) => `input[type="${type}"]`),
+  'input:not([type])',
   'textarea',
   '[contenteditable=""]',
   '[contenteditable="true"]',
@@ -60,12 +88,16 @@ export const SILENT_CLOSE_MODALS = [
   },
 ];
 
-/** Named, enabled values only. Reverting edits returns to the clean state. */
+/**
+ * The typed values in this unit, and nothing else. Reverting edits returns to
+ * the clean state.
+ *
+ * Read from the fields rather than from FormData: FormData carries every control
+ * in the form, including the sliders and checkboxes that persist as soon as they
+ * move. Snapshotting those made a settings sheet look edited, which is the same
+ * defect one layer down from the selector.
+ */
 export function editorFormSnapshot(unit) {
-  const form = unit.tagName === 'FORM' ? unit : unit.querySelector('form');
-  if (form) return JSON.stringify([...new FormData(form).entries()]);
-  // A panel with fields and no <form> has nothing for FormData to read, and
-  // handing it a div throws. The fields themselves are the state.
   return JSON.stringify(
     [...unit.querySelectorAll(TEXT_FIELD_SELECTOR)].map((el) => [
       el.id || el.name || el.type,
