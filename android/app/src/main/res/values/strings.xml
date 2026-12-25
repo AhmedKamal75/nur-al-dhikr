@@ -101,4 +101,8 @@
     <string name="occasions_title">المناسبات</string>
     <string name="occasions_contested_note">التواريخ تقديرية، فقد يتقدم الشهر أو يتأخر يومًا بحسب الرؤية المحلية.</string>
     <string name="occasion_contested_marker">تاريخ تقديري</string>
+
+    <string name="alerts_city_title">أو اختر مدينة</string>
+    <string name="alerts_city_search">ابحث عن مدينة</string>
+    <string name="alerts_city_approximate">إحداثيات المدينة تقريبية، والوقت يظل تقديريًا حتى تستخدم موقع الجهاز.</string>
 </resources>

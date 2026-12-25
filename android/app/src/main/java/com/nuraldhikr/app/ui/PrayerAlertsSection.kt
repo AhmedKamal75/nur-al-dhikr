@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.nuraldhikr.app.R
 import com.nuraldhikr.app.alerts.AlertPermissions
 import com.nuraldhikr.app.alerts.PrayerAlerts
+import com.nuraldhikr.app.prayer.CityDirectory
 import com.nuraldhikr.app.prayer.DeviceLocation
 import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.prayer.PrayerSettings
@@ -121,6 +123,54 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
         ) {
             Text(stringResource(R.string.alerts_use_my_location))
         }
+
+        // THE FALLBACK FOR A READER WHO DECLINED LOCATION. A short list of the
+        // region's places plus a search over the whole directory: refusing a
+        // permission is not the same as wanting to type coordinates, and without a
+        // way to set a place the whole alert layer is dead for that reader.
+        var query by remember { mutableStateOf("") }
+        val cities = remember(query) {
+            if (query.isBlank()) {
+                CityDirectory.all(context).filter { it.region == "me" }.take(8)
+            } else {
+                CityDirectory.search(context, query, isArabic).take(8)
+            }
+        }
+        Text(
+            text = stringResource(R.string.alerts_city_title),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        androidx.compose.material3.OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
+            label = { Text(stringResource(R.string.alerts_city_search)) },
+            modifier = Modifier.fillMaxWidth().testTag("alerts-city-search"),
+        )
+        cities.forEach { city ->
+            TextButton(
+                onClick = {
+                    PrayerSettings.save(
+                        context,
+                        current.copy(
+                            latitude = city.latitude,
+                            longitude = city.longitude,
+                            zone = city.timezone,
+                        ),
+                    )
+                    PrayerAlerts.refresh(context)
+                    refresh++
+                },
+                modifier = Modifier.testTag("alerts-city-${city.id}"),
+            ) {
+                Text(city.name(isArabic))
+            }
+        }
+        Text(
+            text = stringResource(R.string.alerts_city_approximate),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         Text(
             text = stringResource(R.string.alerts_method_title),
