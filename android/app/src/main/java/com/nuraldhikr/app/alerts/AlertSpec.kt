@@ -33,6 +33,11 @@ data class AlertSpec(
     val bodyArg: String = "",
     val isSnooze: Boolean = false,
     val delivery: Delivery = Delivery.EXACT,
+    /**
+     * True when the date is not settled - a Hijri date from the tabular calendar can
+     * move a day with the local sighting. The surface must show it, not only the data.
+     */
+    val contested: Boolean = false,
 ) {
     /** Stable across reschedules, derived from the id so a cancel always matches. */
     val requestCode: Int get() = id.hashCode() and 0x7FFFFFFF
@@ -45,6 +50,7 @@ data class AlertSpec(
         .put("bodyKey", bodyKey)
         .put("bodyArg", bodyArg)
         .put("isSnooze", isSnooze)
+        .put("contested", contested)
         .put("delivery", delivery.name)
 
     companion object {
@@ -56,6 +62,7 @@ data class AlertSpec(
             bodyKey = o.getString("bodyKey"),
             bodyArg = o.optString("bodyArg"),
             isSnooze = o.optBoolean("isSnooze"),
+            contested = o.optBoolean("contested"),
             delivery = runCatching { Delivery.valueOf(o.getString("delivery")) }
                 .getOrDefault(Delivery.EXACT),
         )

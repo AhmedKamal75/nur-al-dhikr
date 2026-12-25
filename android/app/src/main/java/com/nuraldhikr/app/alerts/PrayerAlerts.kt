@@ -20,9 +20,14 @@ object PrayerAlerts {
     fun refresh(context: Context, now: Instant = Instant.now()): PrayerAlertPlanner.PlanResult {
         val settings = PrayerSettings.load(context)
         val plan = PrayerAlertPlanner.plan(settings, now)
-        // Other kinds are untouched: this owns PRAYER and nothing else.
-        val others = AlertStore.all(context).filter { it.kind != AlertKind.PRAYER }
-        AlertStore.replaceAll(context, others + plan.specs)
+        // Occasions come from the same place and the same call: an occasion armed by
+        // its own path would be the second scheduler the layer exists to prevent.
+        val occasions = OccasionPlanner.plan(settings, now)
+        // Other kinds are untouched: this owns PRAYER and OCCASION, and nothing else
+        // that might be added later.
+        val others = AlertStore.all(context)
+            .filter { it.kind != AlertKind.PRAYER && it.kind != AlertKind.OCCASION }
+        AlertStore.replaceAll(context, others + plan.specs + occasions.specs)
         AlertScheduler.reschedule(context)
         return plan
     }
