@@ -2,6 +2,8 @@ package com.nuraldhikr.app.mushaf
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -77,46 +79,53 @@ fun MushafReaderScreen(
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
     Column(modifier = modifier.fillMaxWidth()) {
-        // Two rows, because six controls in one does not fit a phone: the first
-        // build put the size buttons last and the plus went off the edge, which
-        // is the same as not having it.
+        // A BAR THAT HOLDS A VARIABLE NUMBER OF CONTROLS. Six in one row did not
+        // fit and the plus went off the edge; two rows fixed that and then a fifth
+        // control in row one put it at risk again. A bar sized for exactly N
+        // breaks at N+1, and there will always be an N+1 - so the actions row
+        // scrolls sideways and the page number stays fixed. Nothing silently
+        // disappears off the edge again.
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
                 text = stringResource(R.string.mushaf_page, page),
                 fontSize = 12.sp,
                 color = ink.copy(alpha = 0.7f),
-                modifier = Modifier.weight(1f),
             )
-            ModeChip(
-                label = stringResource(R.string.mushaf_mode_fixed),
-                selected = mode == MushafMode.FIXED,
-                ink = ink,
-            ) { mode = MushafMode.FIXED; notice = null }
-            ModeChip(
-                label = stringResource(R.string.mushaf_mode_flow),
-                selected = mode == MushafMode.FLOW,
-                ink = ink,
-            ) { mode = MushafMode.FLOW; notice = null }
-            TextButton(onClick = { jumpOpen = true }) {
-                Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
-            }
-            if (onOpenPanel != null) {
-                TextButton(onClick = { onOpenPanel(page) }) {
-                    Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+            Row(
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_fixed),
+                    selected = mode == MushafMode.FIXED,
+                    ink = ink,
+                ) { mode = MushafMode.FIXED; notice = null }
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_flow),
+                    selected = mode == MushafMode.FLOW,
+                    ink = ink,
+                ) { mode = MushafMode.FLOW; notice = null }
+                TextButton(onClick = { jumpOpen = true }) {
+                    Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
                 }
-            }
-            TextButton(onClick = { marked = bookmarks.toggle(page) }) {
-                Text(
-                    text = stringResource(
-                        if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
-                    ),
-                    fontSize = 12.sp,
-                    color = if (marked) ink else ink.copy(alpha = 0.6f),
-                )
+                if (onOpenPanel != null) {
+                    TextButton(onClick = { onOpenPanel(page) }) {
+                        Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+                    }
+                }
+                TextButton(onClick = { marked = bookmarks.toggle(page) }) {
+                    Text(
+                        text = stringResource(
+                            if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
+                        ),
+                        fontSize = 12.sp,
+                        color = if (marked) ink else ink.copy(alpha = 0.6f),
+                    )
+                }
             }
         }
         Row(

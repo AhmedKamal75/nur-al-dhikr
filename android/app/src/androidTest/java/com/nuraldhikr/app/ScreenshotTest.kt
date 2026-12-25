@@ -527,7 +527,13 @@ class ScreenshotTest {
                 LocalConfiguration provides config,
             ) {
                 NurShell(mode = ThemeMode.Dark) {
-                    com.nuraldhikr.app.mushaf.MushafReaderScreen(pageNumber = 534)
+                    // With the panel callback, because that is the shape the route
+                    // uses: five actions in the bar, which is where the previous
+                    // four-control row went off the edge.
+                    com.nuraldhikr.app.mushaf.MushafReaderScreen(
+                        pageNumber = 534,
+                        onOpenPanel = {},
+                    )
                 }
             }
         }
