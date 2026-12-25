@@ -475,15 +475,12 @@ class ScreenshotTest {
         // THE CEILING IS A FRACTION OF THE COLUMN, measured on the print, so the
         // check is in the same unit: the longest drawn run, as a fraction of the
         // column, against the print's own maximum. No font constant enters it.
-        val runFraction = if (measured.pageWidthPx > 0) {
-            measured.worstJoinEm * measured.fontSizePx / measured.pageWidthPx
-        } else {
-            0f
-        }
-        val ceiling = com.nuraldhikr.app.mushaf.LinePlanner.MAX_RUN_COLUMN_FRACTION
-        check(runFraction <= ceiling * 1.15f) {
-            "page 534: a run is drawn at ${runFraction} of the column, past the print's " +
-                "$ceiling"
+        // The ceiling is the print's longest run, in em: the scale-free unit,
+        // measured in the print's own em rather than the app's.
+        val ceilingEm = com.nuraldhikr.app.mushaf.LinePlanner.PRINT_RUN_MAX_EM
+        check(measured.worstJoinEm <= ceilingEm * 1.15f) {
+            "page 534: a run is drawn at ${measured.worstJoinEm}em, past the print's " +
+                "${ceilingEm}em ceiling"
         }
         }
     }
@@ -497,28 +494,17 @@ class ScreenshotTest {
     // the allowance between and 534 has few, so the same count can look right on
     // one page and stretched on the other. Fifteen against eighteen, on both
     // pages, is what decides it.
-    // THE LADDER IS THREE COLUMN FRACTIONS, NOT THREE TATWEEL COUNTS. 0.109 is
-    // the print's own longest run on page 534; a fifth either side shows what
-    // the ceiling costs and what a future change would creep toward.
+    // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
+    // 1.7em and a longest of 2.7em, so the planner spends toward the first and
+    // may only reach the second on a line that cannot otherwise reach the edge.
+    // These two stills are that rule with no override, one page each.
     @Test
-    fun mushafLadder534F039() = captureLadder(534, 0.039f)
+    fun mushafLadder534() = captureLadder(534, null)
 
     @Test
-    fun mushafLadder534F049() = captureLadder(534, 0.049f)
+    fun mushafLadder451() = captureLadder(451, null)
 
-    @Test
-    fun mushafLadder534F059() = captureLadder(534, 0.059f)
-
-    @Test
-    fun mushafLadder451F039() = captureLadder(451, 0.039f)
-
-    @Test
-    fun mushafLadder451F049() = captureLadder(451, 0.049f)
-
-    @Test
-    fun mushafLadder451F059() = captureLadder(451, 0.059f)
-
-    private fun captureLadder(page: Int, fraction: Float) {
+    private fun captureLadder(page: Int, fraction: Float?) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {
@@ -544,11 +530,11 @@ class ScreenshotTest {
         val m = fit ?: error("ladder $page at $fraction never reported a fit")
         Log.i(
             TAG,
-            "ladder $page frac=$fraction: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+            "ladder $page frac=${fraction ?: "two-number"}: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
                 "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
                 "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
         )
-        save("mushaf-ladder-$page-f$fraction.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        save("mushaf-ladder-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test

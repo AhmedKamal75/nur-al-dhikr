@@ -120,6 +120,27 @@ object LinePlanner {
      */
     const val MAX_TATWEEL_COLUMN_FRACTION = 0.049f
 
+    /**
+     * THE PRINT'S TWO RUN NUMBERS, in em, both measured on page 534 of Ahmed's
+     * print: the longest run on a line is 0.109 of the column and the TYPICAL
+     * run is 0.067, which in the print's own em (about 21px, from a 16px
+     * ascender) is 2.7 and 1.7. The print's ordinary line sits at about sixty
+     * per cent of its own ceiling, because it chose a stretch and let the
+     * residual stand.
+     */
+    const val PRINT_RUN_MAX_EM = 2.7f
+    const val PRINT_RUN_MEAN_EM = 1.7f
+
+    /**
+     * A drawn run is longer than the cap at one join, because two adjacent join
+     * points inside one word each take the cap and their tatweels merge into one
+     * unbroken run. Measured: a per-join cap of eight tatweels drew a worst run
+     * of 2.69em (8 x 0.185em = 1.48em of tatweel, so the run is about 1.9 times
+     * the cap). The em numbers above are run measurements, so they are divided
+     * by this before they become a per-join cap.
+     */
+    const val DRAWN_RUN_PER_JOIN = 1.9f
+
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
         var longest = 0
@@ -180,39 +201,63 @@ object LinePlanner {
         val points = Kashida.linePoints(items)
         if (points == 0) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
 
-        var wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
-        // At most this many tatweels at one join: long enough to read as a
-        // deliberate stretch, short enough that nobody points at it.
-        // A caller may still pass a ceiling in em - the ladder of stills does -
-        // but the page's own budget is a count of tatweels, which is the unit
-        // the face is measured in.
-        val maxPerJoin = (capTatweels
+        // THE TARGET AND THE CEILING ARE TWO NUMBERS, and the print shows why.
+        // Measured on page 534: the print's longest run on a line is 0.109 of the
+        // column but its TYPICAL run is 0.067 - an ordinary line sits at about
+        // sixty per cent of its own ceiling, because the print chose a stretch
+        // and let the residual stand rather than filling to the limit. The app's
+        // first five lines on 534 were its heaviest while the print's first six
+        // were its lightest, which is what filling to a ceiling looks like.
+        //
+        // So the line spends toward the TARGET first. Only a line that cannot
+        // reach the edge at the target may go up to the CEILING, and a line that
+        // cannot reach it there either goes short - which is the print's own
+        // behaviour on a line with few joins.
+        val override = capTatweels
             ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
-            // The column fraction, converted at the size this line is drawn at:
-            // no font constant travels into it.
-            ?: (pageWidthPx * (runFraction ?: MAX_TATWEEL_COLUMN_FRACTION) / tatweel).toInt()
+            ?: runFraction?.let { (pageWidthPx * it / tatweel).toInt() }
+        val targetPerJoin = (override
+            ?: (PRINT_RUN_MEAN_EM * fontSizePx / tatweel / DRAWN_RUN_PER_JOIN).toInt()
         ).coerceIn(1, Kashida.MAX_PER_POINT)
-        val capacity = points * maxPerJoin
-        var stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
-        var achieved = width(stretched)
-        // FILL BY MEASUREMENT, NOT BY ARITHMETIC. deficit / tatweel assumes a
-        // tatweel adds its standalone advance; inside a shaped line it adds less
-        // than that, so the arithmetic asked for fewer tatweels than the line
-        // needed and the line stopped short with its joins already at the cap.
-        // Each pass measures what the tatweels actually bought and asks for the
-        // remainder. The estimate only has to be close enough to start.
-        var passes = 0
-        while (achieved < pageWidthPx * 0.985f && wanted < capacity && passes < 8) {
-            val bought = achieved - natural
-            val perTatweel = if (bought > 0.5f) bought / wanted else tatweel
-            val needed = ((pageWidthPx - achieved) / perTatweel).toInt().coerceAtLeast(1)
-            val next = (wanted + needed).coerceAtMost(capacity)
-            if (next == wanted) break
-            wanted = next
-            stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
-            achieved = width(stretched)
-            passes++
+        val ceilingPerJoin = (override
+            ?: (PRINT_RUN_MAX_EM * fontSizePx / tatweel / DRAWN_RUN_PER_JOIN).toInt()
+        ).coerceIn(targetPerJoin, Kashida.MAX_PER_POINT)
+
+        fun fill(capPerJoin: Int): Pair<List<String>, Float> {
+            val capacity = points * capPerJoin
+            var want = (deficit / tatweel).toInt().coerceAtLeast(1)
+            var drawn = Kashida.stretchEven(items, want, capPerJoin)
+            var got = width(drawn)
+            // FILL BY MEASUREMENT, NOT BY ARITHMETIC. deficit / tatweel assumes a
+            // tatweel adds its standalone advance; inside a shaped line it adds
+            // less than that, so the arithmetic asked for fewer tatweels than the
+            // line needed and the line stopped short with its joins already at the
+            // cap. Each pass measures what the tatweels actually bought and asks
+            // for the remainder. The estimate only has to be close enough to start.
+            var passes = 0
+            while (got < pageWidthPx * 0.985f && want < capacity && passes < 8) {
+                val bought = got - natural
+                val perTatweel = if (bought > 0.5f) bought / want else tatweel
+                val needed = ((pageWidthPx - got) / perTatweel).toInt().coerceAtLeast(1)
+                val next = (want + needed).coerceAtMost(capacity)
+                if (next == want) break
+                want = next
+                drawn = Kashida.stretchEven(items, want, capPerJoin)
+                got = width(drawn)
+                passes++
+            }
+            return drawn to got
         }
+
+        var (stretched, achieved) = fill(targetPerJoin)
+        if (achieved < pageWidthPx * 0.985f && ceilingPerJoin > targetPerJoin) {
+            val (atCeiling, gotAtCeiling) = fill(ceilingPerJoin)
+            if (gotAtCeiling > achieved) {
+                stretched = atCeiling
+                achieved = gotAtCeiling
+            }
+        }
+        var wanted = stretched.sumOf { word -> word.count { it == '\u0640' } }
         // Shaping is not linear in the number of tatweels: a stretch the
         // arithmetic says fits can still draw a few pixels past the column,
         // because inserting a tatweel reshapes the joins around it. A line that
@@ -222,7 +267,7 @@ object LinePlanner {
         // drawn over the edge is not.
         while (achieved > pageWidthPx && wanted > 1) {
             wanted--
-            stretched = Kashida.stretchEven(items, wanted, maxPerJoin)
+            stretched = Kashida.stretchEven(items, wanted, ceilingPerJoin)
             achieved = width(stretched)
         }
         if (achieved > pageWidthPx) return LinePlan(LineFit.SHORT_BY_CAP, items, 0f)
