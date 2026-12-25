@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.339",
+      "title": "314 cards, and the du'as that quote a verse now match the mushaf",
+      "titleAr": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف",
+      "date": "2026-12-25",
+      "en": "Several du'a cards were showing only part of a verse, or a word it does not have. They now match the mushaf. …",
+      "ar": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف. عدة بطاقات كانت تعرض جزءًا من الآية أو كلمة ليست فيها، وقد صارت الآن مطابقة. وآية واحدة، وهي التي تسأل خير الدنيا والآخرة، مكرّرة تحت ثمانية أبواب، وهكذا يصل إليها القارئ من كل باب. وتسع بطاقات كانت تعرض درجة الحديث في موضع التخريج صارت لا تعرض شيئًا بدل كلمة. ولم تعد صفحات الإعدادات تسألك إن كنت تريد تجاهل تغيير أضفته للتو بمنزلق."
+    },
+    {
       "version": "5.17.338",
       "title": "The editor's discard guard covers every form in the app",
       "titleAr": "كل لوحة في التطبيق تسأل قبل تجاهل ما كتبته",
@@ -32,14 +40,6 @@
       "date": "2026-12-24",
       "en": "A tap that lands just outside a sheet no longer throws away what you typed. It stays open now, on the item, category and library editors. …",
       "ar": "كانت النقرة التي تبدأ في حقل وتنتهي قليلًا خارج اللوحة قد تُغلقها فيضيع ما كتبته، في محرّري العنصر والتصنيف والمكتبة. وصارت اللوحة تبقى مفتوحة. وفي المقابل، كان إيماء يلغيه المتصفح قد يترك لوحة لا تُغلق؛ وصارت تُغلق."
-    },
-    {
-      "version": "5.17.334",
-      "title": "A tap on Save no longer loses what you typed",
-      "titleAr": "النقر على «حفظ» لم يعد يضيع ما كتبته",
-      "date": "2026-12-24",
-      "en": "Tapping Save could close the sheet without keeping what you typed. It saves now, and if it cannot it says so and keeps what you typed. …",
-      "ar": "كان النقر على «حفظ» يُغلق اللوحة دون أن يحفظ ما كتبته. وصار يحفظ، وإن لم يستطع قال ذلك وأبقى ما كتبته. وصارت النقرة بعد إغلاق اللوحة تصل، وصارت حزم الآيات دون اتصال تعرض أسماء السور."
     }
   ]
 }

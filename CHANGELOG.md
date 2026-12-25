@@ -1,3 +1,13 @@
+# v5.17.339 - 314 cards, and the du'as that quote a verse now match the mushaf
+
+- The du'a library is deduplicated and repaired. 460 cards became 314: the Man Yaduni chapter set is gone (its six provable cards re-derived as drv-* ids), 13 duplicate groups merged, and every retired id is named in `js/core/retiredIds.js` so a favourite pointing at one disappears instead of dangling. A duplicate gate records the 54 pairs that remain, with a header that says green is not a cleanliness proof.
+
+- Seventeen content repairs. Nine Qur'anic cards had lost text and were restored from the mushaf page text — including Ayat al-Kursi, which on one card was only the first third of the verse; the salawat restored to both halves from Bukhari 3370; one card that had added words to a verse with those words taken out; one that wrote «اللهم» where the verse says «ربنا»; two whose citation pointed at a different verse than their text; one card removed because its words appear in no narration we hold; and one repair that landed on a merge survivor rather than disappearing with the retired card.
+
+- A reference line now requires a collection or a hadith number. `referencePartsFor` pushed the grading into the line whenever the language was not Arabic, with nothing for it to grade, so nine cards printed a bare "Hasan", "Sahih" or "Athar" where their citation belongs. Verified both shapes: those nine render nothing in either language, and a card with a collection and no number still renders its collection, narrator and grading.
+
+- Settings sheets close silently. The discard guard installed itself on any modal containing an "input", and its selector was a union of exclusion lists, so a range slider counted as a text field: moving the mushaf text size and closing the sheet asked the reader to discard the change they had just made. The selector is now a positive allowlist of the typed input types, and the snapshot reads those fields rather than `FormData`.
+
 # v5.17.338 - The editor's discard guard covers every form in the app
 
 - The guard that asks before a sheet throws away what you typed was installed only when a form carried `data-editor-discard-guard`, which `js/views/editor.js` wrote only for `scope === 'custom'`. `js/app/handlers/content.js` passes `scope: isCustom ? 'custom' : 'builtin'`, so editing a bundled item, category or library opened a fully editable form with no guard at all. It now installs from the presence of a text field (`js/ui/editorDiscardGuard.js`), which is the fact that makes the question worth asking, and the forms that must close silently are one enumerated list, `SILENT_CLOSE_MODALS`, with a reason on each entry (one entry: `form.prompt-dialog`).
