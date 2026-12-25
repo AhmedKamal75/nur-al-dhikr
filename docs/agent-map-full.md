@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 291 — data files: 30 — tests: 410
+- js modules: 291 — data files: 30 — tests: 411
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1370,7 +1370,7 @@ job: Theme-biased selection for the home "verse of the day" card. The card itsel
 
 job: Private dua journal + weekly reflection prompts. Everything stays on the device (this app's whole privacy model); export is a plain-text download the user owns.
 
-- exports: `DUA_JOURNAL_CAP` (const), `REFLECTIONS_CAP` (const), `duaMonthStats` (function), `sanitizeDuaJournal` (function), `sanitizeReflections` (function), `isoWeekKey` (function), `REFLECTION_PROMPTS` (const), `promptForDate` (function), `localDayKey` (function), `journalExportText` (function)
+- exports: `DUA_JOURNAL_CAP` (const), `REFLECTIONS_CAP` (const), `duaMonthStats` (function), `sanitizeDuaJournal` (function), `sanitizeReflections` (function), `isoWeekKey` (function), `weekRangeLabel` (function), `reflectionDateLabel` (function), `REFLECTION_PROMPTS` (const), `promptForDate` (function), `localDayKey` (function), `journalExportText` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4955,6 +4955,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reduceWorship`: `js/core/state/slices/worship.js`
 - `referenceLineFor`: `js/domain/localeContent.js`
 - `referencePartsFor`: `js/domain/localeContent.js`
+- `reflectionDateLabel`: `js/domain/duaJournal.js`
 - `refocusZakatInput`: `js/app/inputs.js`
 - `refreshAppBadge`: `js/services/appBadge.js`
 - `refreshCustomAdhanFlags`: `js/services/prayerSound.js`
@@ -5433,6 +5434,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `watchSystemTheme`: `js/core/theme.js`
 - `weakQuizIds`: `js/domain/quiz.js`
 - `weakTajweedRules`: `js/domain/tajweedPractice.js`
+- `weekRangeLabel`: `js/domain/duaJournal.js`
 - `weekWindow`: `js/domain/statistics.js`
 - `whatsNewHTML`: `js/views/about.js`
 - `wipeAppDataForReset`: `js/app/drawer.js`
@@ -7787,6 +7789,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `referencelinefor`: `js/domain/localeContent.js`
 - `referencepartsfor`: `js/domain/localeContent.js`
 - `reflection`: `js/domain/duaJournal.js`, `js/views/journal.js`
+- `reflectiondatelabel`: `js/domain/duaJournal.js`
 - `reflections`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/journal.js`
 - `refocuszakatinput`: `js/app/inputs.js`
 - `refreshappbadge`: `js/services/appBadge.js`
@@ -8716,6 +8719,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `webp7`: `js/domain/garden.js`
 - `week`: `js/domain/kids.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/kids.js`
 - `weekly`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/ui/calendarModals.js`, `js/views/journal.js`
+- `weekrangelabel`: `js/domain/duaJournal.js`
 - `weekwindow`: `js/domain/statistics.js`
 - `well`: `js/domain/calendar.js`, `js/domain/search.js`
 - `were`: `js/app/offlineProbe.js`, `js/app/rt.js`
@@ -8964,6 +8968,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/item-share-link.test.js` — - (C54) an azkar share carries a link back to it. Pure pieces only: the address builder and the payload it feeds. The handler's behaviour is driven in a real browser by tests/e2e/item-share-link.spec… (pins: `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/router.js`, `../js/services/focusQueue.js`, `../js/services/shareCard.js`)
 - `tests/journalEdit.test.js` — item 6 (journal edit + pagination) gates: 1. DUA_JOURNAL_EDIT / REFLECTION_EDIT update text in place (order and timestamps untouched; empty or unknown edits no-op; caps hold); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`)
 - `tests/journalQuery.test.js` — C70: the Journal filter lives in the session, not in the address. 1. typing a query filters the list and leaves the link, the saved state and (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`, `../js/views/palette.js`)
+- `tests/journalWeekLabel.test.js` — (5.17.337) the journal's week as a reader sees it. The ISO week key is a storage and rotation unit, and it reached the screen: (pins: `../js/core/state/initial.js`, `../js/domain/duaJournal.js`, `../js/views/journal.js`)
 - `tests/khatma-row-5.2.80.test.js` — UP-05: statistics closes the loop with a khatma % line linking back into the Mushaf. Pure render checks. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/statistics.js`)
 - `tests/khatma.test.js` — pure planner math for the Khatma scheduler (pins: `../js/domain/khatma.js`)
 - `tests/kids-degamified.test.js` — (v5.17.58, merged-plan item 11) kids mode degamified, gate kept. Permanent. No-star/level/award pins: the domain exports no level ladder, no week (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/kids.js`, `../js/views/kids.js`)
