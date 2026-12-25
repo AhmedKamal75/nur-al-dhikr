@@ -122,9 +122,7 @@ export function weekRangeLabel(date = new Date(), lang = 'en') {
     sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
   );
   const endText = end.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
-  return sameMonth
-    ? startText + '\u2013' + endText
-    : startText + ' \u2013 ' + endText;
+  return sameMonth ? startText + '\u2013' + endText : startText + ' \u2013 ' + endText;
 }
 
 /** A saved reflection's human date; its ISO week stays in the datetime field. */
