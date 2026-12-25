@@ -42,8 +42,20 @@ const ROOT = new URL('..', import.meta.url).pathname;
 // alef, waqf signs, tatweel. Stripping them leaves the words themselves.
 const MARKS = /[\u064B-\u0652\u0670\u06D6-\u06ED\u0640\u0653-\u0655\u06DF-\u06E8]/g;
 
+// An Arabic letter. A token with none of these is not a word: the page text
+// sets the rub el hizb (U+06DE) and pause signs such as U+06DA in their own
+// space-separated tokens, and the reader glues the rub el hizb to the first
+// word. Counting those tokens as words made 41:47 look like a four-word
+// disagreement when the trees differ by one; counting letter-bearing tokens
+// agrees with the per-word grammar data on all 6236 verses, which is the
+// independent check this metric is held to.
+const LETTER = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06FA-\u06FF]/;
+
 function words(text) {
-  return String(text).replace(MARKS, '').split(/\s+/).filter(Boolean);
+  return String(text)
+    .replace(MARKS, '')
+    .split(/\s+/)
+    .filter((token) => LETTER.test(token));
 }
 
 function readJson(rel) {
@@ -87,9 +99,18 @@ function pageVerses() {
  * 'surah:ayah': [readerWords, pageWords].
  *
  * The debt is six verses. Five are joins in the reader text (15:7, 27:20,
- * 36:22, 37:164, 41:47) and one is a split (2:72). Each is a single space.
- * Fixing them is a Qur'an-text change and waits for the owner's word; until
- * then this list is the register of what is open.
+ * 36:22, 37:164, 41:47), one space each. The sixth, 2:72, is a split - but not
+ * by a space: the reader text breaks the word with U+2009 THIN SPACE, which is
+ * invisible in most renderings and unfindable by a search for a space. The
+ * page keeps the word whole, and the per-word grammar data carries the page's
+ * count on all six, so the reader is the only one of our four witnesses that
+ * segments this way. Fixing them is a Qur'an-text change and waits for the
+ * owner's word; until then this list is the register of what is open.
+ *
+ * The separator matters as much as the count: a comparison that splits on
+ * ASCII space alone cannot see 2:72 and reports five. The second test pins
+ * non-ASCII whitespace separately - the count and the separator are two
+ * different instruments, and this verse is invisible to one of them.
  */
 const KNOWN_DISAGREEMENTS = {
   '2:72': [11, 10],
@@ -127,6 +148,29 @@ describe('reader text and page text agree on word segmentation', () => {
         'A verse that is not in KNOWN_DISAGREEMENTS has appeared (or a pinned ' +
         'one was fixed and the register not updated). Every entry is a Quran text ' +
         'change and needs the owner, not a quiet edit.'
+    );
+  });
+  test('no verse text carries a non-ASCII whitespace separator', () => {
+    const found = {};
+    const scan = (tree) => {
+      for (const [key, text] of tree) {
+        for (const ch of String(text)) {
+          if (/\s/.test(ch) && ch !== ' ') {
+            const cp = `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`;
+            if (!found[key]) found[key] = [];
+            found[key].push(cp);
+          }
+        }
+      }
+    };
+    scan(reader);
+    scan(page);
+    assert.deepEqual(
+      found,
+      { '2:72': ['U+2009'] },
+      'a non-ASCII whitespace character appeared in a verse text, or a pinned one ' +
+        'was fixed and the register not updated. A thin space inside a word reads ' +
+        'as a word break and hides from every search for a space.'
     );
   });
 });
