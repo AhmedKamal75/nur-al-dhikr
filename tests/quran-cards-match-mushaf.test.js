@@ -54,11 +54,12 @@ export function surahOf(reference) {
   const hadith = String((reference && reference.hadith) || '');
   const whole = `${collection} ${hadith}`.trim();
   if (!/qur|surah|surah al|baqarah|imran|ta-ha|furqan|falaq|isra/i.test(collection)) return null;
-  // Only a surah:ayah form names a surah. "25-28" in the hadith field is a
-  // verse range with no surah named - a defect of its own, but not one this
-  // test can resolve without guessing.
-  const m = collection.match(/(\d{1,3})\s*:\s*(\d{1,3})/);
-  if (m) return Number(m[1]);
+  // (v5.18) The number moved out of the collection field: a Qur'anic card now
+  // reads collection "Quran" and hadith "17:80", so the surah is in the number
+  // field. Read it there first, then fall back to the collection for a card that
+  // still carries the pair inline.
+  const pair = (hadith + ' ' + collection).match(/(\d{1,3})\s*:\s*(\d{1,3})/);
+  if (pair) return Number(pair[1]);
   // A reference that names no surah cannot be checked. It is a defect of its
   // own kind - the reader is given "Quran 25-28" with no surah - but it is not
   // this test's subject, and guessing a surah would make the test accuse a
@@ -87,9 +88,12 @@ describe("every Qur'anic card is a substring of its surah", () => {
   }
 
   test('the check sees the cards it claims to see', () => {
+    // (v5.17.342) The branch's floor wins over main's `> 0`: a matcher that has
+    // degraded to finding one card still passes `> 0`, which is the fault this
+    // file exists to catch. The threshold is a floor, not a target.
     assert.ok(
-      cards.length > 0,
-      "no Qur'anic cards found - the reference matcher has stopped matching"
+      cards.length > 20,
+      `only ${cards.length} Qur'anic cards found - the reference matcher has stopped matching`
     );
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
   });
