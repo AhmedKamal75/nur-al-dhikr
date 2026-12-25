@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** The notification copy and the OS-owned channel names follow the active locale. */
+/** Android string resources stay complete across languages and preserve formatting arguments. */
 class PrayerAlertLocalizationTest {
 
     private fun resourceMap(path: String): Map<String, String> {
