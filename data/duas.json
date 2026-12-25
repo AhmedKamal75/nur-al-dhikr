@@ -382,6 +382,46 @@
           "related": [],
           "notes": "",
           "order": 8
+        },
+        {
+          "id": "ex-011",
+          "category_id": "morning-extended",
+          "title": {
+            "en": "Morning and Evening: Originator of the Heavens",
+            "ar": "اللهم فاطر السماوات والأرض"
+          },
+          "arabic": "اللَّهُمَّ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ أَنْتَ رَبُّ كُلِّ شَىْءٍ وَالْمَلاَئِكَةُ يَشْهَدُونَ أَنَّكَ لاَ إِلَهَ إِلاَّ أَنْتَ فَإِنَّا نَعُوذُ بِكَ مِنْ شَرِّ أَنْفُسِنَا وَمِنْ شَرِّ الشَّيْطَانِ الرَّجِيمِ وَشِرْكِهِ وَأَنْ نَقْتَرِفَ سُوءًا عَلَى أَنْفُسِنَا أَوْ نَجُرَّهُ إِلَى مُسْلِمٍ ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "General Behavior (Kitab Al-Adab)",
+            "chapter": "",
+            "hadith": "5083",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The Prophet ﷺ told his companions to say it when they rise, reach the evening, and lie down.",
+          "order": 9
         }
       ]
     },
@@ -1381,6 +1421,46 @@
           "related": [],
           "notes": "Narrated by Abdullah bin Mas'ud.",
           "order": 4
+        },
+        {
+          "id": "ex-007",
+          "category_id": "home-mosque",
+          "title": {
+            "en": "At the Maghrib Adhan",
+            "ar": "اللهم إن هذا إقبال ليلك"
+          },
+          "arabic": "اللَّهُمَّ إِنَّ هَذَا إِقْبَالُ لَيْلِكَ وَإِدْبَارُ نَهَارِكَ وَأَصْوَاتُ دُعَاتِكَ فَاغْفِرْ لِي",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Prayer (Kitab Al-Salat)",
+            "chapter": "",
+            "hadith": "530",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Umm Salamah reported the Prophet ﷺ taught her to say it at the maghrib adhan.",
+          "order": 5
         }
       ]
     },
@@ -3788,6 +3868,46 @@
           "related": [],
           "notes": "",
           "order": 15
+        },
+        {
+          "id": "ex-018",
+          "category_id": "forgiveness",
+          "title": {
+            "en": "Forgive, Have Mercy, Guide, Provide",
+            "ar": "اللهم اغفر لي وارحم واهدني وارزقني"
+          },
+          "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sahih Muslim",
+            "book": "",
+            "chapter": "",
+            "hadith": "6849",
+            "narrator": "",
+            "grading": "Sahih (Sahih Muslim)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The Prophet ﷺ said it; Muslim reports it with the four requests.",
+          "order": 16
         }
       ]
     },
@@ -5204,6 +5324,46 @@
           "related": [],
           "notes": "",
           "order": 11
+        },
+        {
+          "id": "ex-013",
+          "category_id": "sickness-shifa",
+          "title": {
+            "en": "Health in Body and Sight",
+            "ar": "اللهم عافني في جسدي"
+          },
+          "arabic": "اللَّهُمَّ عَافِنِي فِي جَسَدِي وَعَافِنِي فِي بَصَرِي وَاجْعَلْهُ الْوَارِثَ مِنِّي لاَ إِلَهَ إِلاَّ اللَّهُ الْحَلِيمُ الْكَرِيمُ سُبْحَانَ اللَّهِ رَبِّ الْعَرْشِ الْعَظِيمِ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "Chapters on Supplication",
+            "chapter": "",
+            "hadith": "3480",
+            "narrator": "",
+            "grading": "Hasan (Jami’ at-Tirmidhi)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Hasan",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Tirmidhi grades it hasan gharib; Aisha reported he said it.",
+          "order": 12
         }
       ]
     },
@@ -5519,6 +5679,46 @@
           "related": [],
           "notes": "",
           "order": 7
+        },
+        {
+          "id": "ex-008",
+          "category_id": "rain-nature",
+          "title": {
+            "en": "For Rain",
+            "ar": "اللهم اسق عبادك وبهائمك"
+          },
+          "arabic": "اللَّهُمَّ اسْقِ عِبَادَكَ وَبَهَائِمَكَ وَانْشُرْ رَحْمَتَكَ وَأَحْىِ بَلَدَكَ الْمَيِّتَ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "The Book Of The Prayer For Rain (Kitab al-Istisqa')",
+            "chapter": "",
+            "hadith": "1176",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Said when the Prophet ﷺ sought rain.",
+          "order": 8
         }
       ]
     },
@@ -6060,6 +6260,46 @@
           "related": [],
           "notes": "",
           "order": 12
+        },
+        {
+          "id": "ex-010",
+          "category_id": "marriage-family",
+          "title": {
+            "en": "Fairness Between Wives",
+            "ar": "اللهم هذا قسمي فيما أملك"
+          },
+          "arabic": "اللَّهُمَّ هَذَا قَسْمِي فِيمَا أَمْلِكُ فَلاَ تَلُمْنِي فِيمَا تَمْلِكُ وَلاَ أَمْلِكُ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Marriage (Kitab Al-Nikah)",
+            "chapter": "",
+            "hadith": "2134",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Said by the Prophet ﷺ when dividing his time between his wives.",
+          "order": 13
         }
       ]
     },
@@ -8475,6 +8715,46 @@
           "related": [],
           "notes": "",
           "order": 6
+        },
+        {
+          "id": "ex-004",
+          "category_id": "hajj-umrah",
+          "title": {
+            "en": "At the Sacrifice",
+            "ar": "اللهم تقبل من محمد وآل محمد"
+          },
+          "arabic": "بِسْمِ اللَّهِ اللَّهُمَّ تَقَبَّلْ مِنْ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَمِنْ أُمَّةِ مُحَمَّدٍ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Sacrifice (Kitab Al-Dahaya)",
+            "chapter": "",
+            "hadith": "2792",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Said at the udhiyah; the instruction around it stays here.",
+          "order": 7
         }
       ]
     },
@@ -10874,6 +11154,46 @@
           "related": [],
           "notes": "",
           "order": 54
+        },
+        {
+          "id": "ex-002",
+          "category_id": "protection-ruqyah",
+          "title": {
+            "en": "Against the Confederates",
+            "ar": "على الأحزاب: اللهم منزل الكتاب"
+          },
+          "arabic": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ سَرِيعَ الْحِسَابِ، اللَّهُمَّ اهْزِمِ الأَحْزَابَ، اللَّهُمَّ اهْزِمْهُمْ وَزَلْزِلْهُمْ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sahih al-Bukhari",
+            "book": "Fighting for the Cause of Allah (Jihaad)",
+            "chapter": "",
+            "hadith": "2933",
+            "narrator": "",
+            "grading": "Sahih (Sahih al-Bukhari)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Said at the Battle of the Confederates.",
+          "order": 55
         }
       ]
     },
@@ -11347,6 +11667,86 @@
           "related": [],
           "notes": "",
           "order": 11
+        },
+        {
+          "id": "ex-006",
+          "category_id": "death-afterlife",
+          "title": {
+            "en": "In the Funeral Prayer",
+            "ar": "اللهم اغفر له وارحمه"
+          },
+          "arabic": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sahih Muslim",
+            "book": "The Book of Greetings",
+            "chapter": "",
+            "hadith": "2232",
+            "narrator": "",
+            "grading": "Sahih (Sahih Muslim)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The funeral supplication as the Prophet ﷺ said it over the deceased.",
+          "order": 12
+        },
+        {
+          "id": "ex-012",
+          "category_id": "death-afterlife",
+          "title": {
+            "en": "In the Funeral Prayer: Our Living and Our Dead",
+            "ar": "اللهم اغفر لحينا وميتنا"
+          },
+          "arabic": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Jami’ at-Tirmidhi",
+            "book": "The Book on Jana''iz (Funerals)",
+            "chapter": "",
+            "hadith": "1024",
+            "narrator": "",
+            "grading": "Sahih (Jami’ at-Tirmidhi)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The Prophet ﷺ said it when praying over a funeral.",
+          "order": 13
         }
       ]
     },
@@ -11948,6 +12348,86 @@
           "related": [],
           "notes": "",
           "order": 14
+        },
+        {
+          "id": "ex-009",
+          "category_id": "guidance",
+          "title": {
+            "en": "After the Prayer: Lord of Everything",
+            "ar": "اللهم ربنا ورب كل شيء"
+          },
+          "arabic": "اللَّهُمَّ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ أَنَا شَهِيدٌ أَنَّكَ أَنْتَ الرَّبُّ وَحْدَكَ لاَ شَرِيكَ لَكَ اللَّهُمَّ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ أَنَا شَهِيدٌ أَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ اللَّهُمَّ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ أَنَا شَهِيدٌ أَنَّ الْعِبَادَ كُلَّهُمْ إِخْوَةٌ اللَّهُمَّ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ اجْعَلْنِي مُخْلِصًا لَكَ وَأَهْلِي فِي كُلِّ سَاعَةٍ فِي الدُّنْيَا وَالآخِرَةِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ اسْمَعْ وَاسْتَجِبِ اللَّهُ أَكْبَرُ الأَكْبَرُ اللَّهُمَّ نُورَ السَّمَوَاتِ وَالأَرْضِ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+            "chapter": "",
+            "hadith": "1508",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Zayd ibn Arqam heard the Prophet ﷺ say it after his prayer.",
+          "order": 15
+        },
+        {
+          "id": "ex-016",
+          "category_id": "guidance",
+          "title": {
+            "en": "Keep My Heart Firm",
+            "ar": "اللهم ثبت قلبي على دينك"
+          },
+          "arabic": "اللَّهُمَّ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Ibn Majah",
+            "book": "Supplication",
+            "chapter": "",
+            "hadith": "3834",
+            "narrator": "",
+            "grading": "Sahih (Sunan Ibn Majah)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Anas reported the Prophet ﷺ said it often; the exchange that follows stays here.",
+          "order": 16
         }
       ]
     },
@@ -13087,6 +13567,86 @@
           "related": [],
           "notes": "",
           "order": 20
+        },
+        {
+          "id": "ex-015",
+          "category_id": "faith",
+          "title": {
+            "en": "Among Those Who Repent When They Err",
+            "ar": "اللهم اجعلني من الذين إذا أحسنوا استبشروا"
+          },
+          "arabic": "اللَّهُمَّ اجْعَلْنِي مِنَ الَّذِينَ إِذَا أَحْسَنُوا اسْتَبْشَرُوا وَإِذَا أَسَاءُوا اسْتَغْفَرُوا",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Ibn Majah",
+            "book": "Etiquette",
+            "chapter": "",
+            "hadith": "3820",
+            "narrator": "",
+            "grading": "Sahih (Sunan Ibn Majah)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Aisha reported the Prophet ﷺ said it.",
+          "order": 21
+        },
+        {
+          "id": "ex-017",
+          "category_id": "faith",
+          "title": {
+            "en": "That Worship Not Cease on Earth",
+            "ar": "اللهم إنك إن تشأ لا تعبد في الأرض"
+          },
+          "arabic": "اللَّهُمَّ إِنَّكَ إِنْ تَشَأْ لاَ تُعْبَدْ فِي الأَرْضِ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sahih Muslim",
+            "book": "",
+            "chapter": "",
+            "hadith": "4546",
+            "narrator": "",
+            "grading": "Sahih (Sahih Muslim)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "Said by the Prophet ﷺ in a report about the earth not being left without worship.",
+          "order": 22
         }
       ]
     },
@@ -13706,6 +14266,86 @@
           "related": [],
           "notes": "",
           "order": 1
+        },
+        {
+          "id": "ex-005",
+          "category_id": "work-trade",
+          "title": {
+            "en": "Blessing in the Early Morning",
+            "ar": "اللهم بارك لأمتي في بكورها"
+          },
+          "arabic": "اللَّهُمَّ بَارِكْ لأُمَّتِي فِي بُكُورِهَا",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Abi Dawud",
+            "book": "Jihad (Kitab Al-Jihad)",
+            "chapter": "",
+            "hadith": "2606",
+            "narrator": "",
+            "grading": "Sahih (Sunan Abi Dawud)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The Prophet ﷺ would send an expedition or army out at the first of the day.",
+          "order": 2
+        },
+        {
+          "id": "ex-014",
+          "category_id": "work-trade",
+          "title": {
+            "en": "When Giving Zakah",
+            "ar": "اللهم اجعلها مغنمًا ولا مغرمًا"
+          },
+          "arabic": "إِذَا أَعْطَيْتُمُ الزَّكَاةَ فَلاَ تَنْسَوْا ثَوَابَهَا أَنْ تَقُولُوا اللَّهُمَّ اجْعَلْهَا مَغْنَمًا وَلاَ تَجْعَلْهَا مَغْرَمًا",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sunan Ibn Majah",
+            "book": "The Chapters Regarding Zakat",
+            "chapter": "",
+            "hadith": "1797",
+            "narrator": "",
+            "grading": "Sahih (Sunan Ibn Majah)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The instruction \"when you give zakah do not forget its reward\" stays here; the supplication is the card.",
+          "order": 3
         }
       ]
     },
@@ -13991,6 +14631,46 @@
           "related": [],
           "notes": "",
           "order": 6
+        },
+        {
+          "id": "ex-001",
+          "category_id": "etiquette-daily",
+          "title": {
+            "en": "Before Sleep: I Have Surrendered Myself to You",
+            "ar": "قبل النوم: أسلمت وجهي إليك"
+          },
+          "arabic": "إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وَضُوءَكَ لِلصَّلاَةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الأَيْمَنِ، وَقُلِ اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ. فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ، فَاجْعَلْهُنَّ آخِرَ مَا تَقُولُ",
+          "transliteration": "",
+          "translation": {
+            "en": "",
+            "ar": ""
+          },
+          "reference": {
+            "collection": "Sahih al-Bukhari",
+            "book": "Invocations",
+            "chapter": "",
+            "hadith": "6311",
+            "narrator": "",
+            "grading": "Sahih (Sahih al-Bukhari)",
+            "url": "",
+            "notes": ""
+          },
+          "grade": "Sahih",
+          "custom_grade": {
+            "en": "",
+            "ar": ""
+          },
+          "repetitions": 1,
+          "virtues": {
+            "en": "",
+            "ar": ""
+          },
+          "audio": null,
+          "image": null,
+          "tags": [],
+          "related": [],
+          "notes": "The Prophet ﷺ taught it after wudu, lying on the right side; the instruction stays here, the supplication is the card.",
+          "order": 7
         }
       ]
     }
