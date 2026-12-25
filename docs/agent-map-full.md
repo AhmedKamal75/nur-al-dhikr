@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 292 — data files: 30 — tests: 415
+- js modules: 292 — data files: 30 — tests: 416
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9115,6 +9115,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/quran-invalid-route.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quran-last-opened.test.js` — (C66) the surah list marks the last surah that was opened, with a quiet text chip. It reads the bookmark's surah only: no position inside the surah, no number, no extra focus stop, no change to (pins: `../js/core/config.js`, `../js/views/quran.js`)
 - `tests/quran-loading-target.test.js` — (v5.17.243, C46) the loading branch names the verse the reader tapped. A verse link lands on the reader with the skeleton on screen and, before (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
+- `tests/quran-mushaf-segmentation.test.js` — the reader text and the page text must agree on where one word ends and the next begins. WHY THIS EXISTS (pins: —)
 - `tests/quran-window-range.test.js` — (v5.17.253, C53) the reader says which verses it is showing. The header already carries the surah's verse count. When the reader has a (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quranSearch.test.js` — v3.6 — full-text Qur'an search: diacritic-insensitive Arabic matching, translation matching, hostile-input safety, and the bulk reducer. (pins: `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/quranSearch.js`)
 - `tests/quranWordStudyCoverage.test.js` — / Full-corpus Quran word-study coverage gate. (pins: `../js/domain/wordStudy.js`, `./helpers/seedMode.mjs`)
