@@ -275,7 +275,10 @@ fun MushafGridPage(
     // lines of that ayah were DRAWN WITH A NEIGHBOUR'S PLAN, and the counts
     // counted distinct ayahs rather than lines - 7 of 13 on page 534, with six
     // lines that had no reason recorded because they were not in the map at all.
-    val plans = remember(grid, page, fontSizeSp, pageWidth) {
+    // The cap is a key: without it the first composition's plans are reused for
+    // every ceiling, so a ladder of three fractions draws the same page three
+    // times and reports the same numbers three times.
+    val plans = remember(grid, page, fontSizeSp, pageWidth, joinCapEm, joinCapTatweels, runFraction) {
         val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
         val lastAyah = ayahLines.lastOrNull()?.number
         val out = HashMap<Int, LinePlan>()
@@ -313,6 +316,7 @@ fun MushafGridPage(
                     pageHeightPx = pageHeight.toInt(),
                     lineHeightPx = lineHeight,
                     worstLineGapPx = worstLineGapPx,
+                    linesTotal = plans.size,
                     linesFull = plans.values.count { it.fit == LineFit.FULL },
                     linesShortByPrint = plans.values.count { it.fit == LineFit.SHORT_BY_PRINT },
                     linesShortByCap = plans.values.count { it.fit == LineFit.SHORT_BY_CAP },

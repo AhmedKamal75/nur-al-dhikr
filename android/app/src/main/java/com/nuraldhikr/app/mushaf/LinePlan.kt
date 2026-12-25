@@ -98,6 +98,28 @@ object LinePlanner {
      */
     const val MAX_RUN_COLUMN_FRACTION = 0.109f
 
+    /**
+     * THE CAP IS NOT THAT NUMBER, AND THE DIFFERENCE IS A LETTER BASELINE.
+     *
+     * 0.109 is the length of an INK RUN, and an ink run is letters plus
+     * tatweels. A tatweel cap set to 0.109 of the column therefore draws an ink
+     * run of about twice that, because the letters in the run are still there:
+     * measured in the app, an ink run at a 0.109 tatweel allowance came out at
+     * 0.228 of the column - the same value the eighteen-tatweel page had.
+     *
+     * So the print's number has to have the page's own letter baseline taken out
+     * of it first. The baseline is the longest ink run on a line with no stretch
+     * at all: measured in the app's own stills at 0.060 of the column (18
+     * tatweels gave 0.228, 15 gave 0.200, so 0.0093 per tatweel and 0.060 for
+     * the letters). 0.109 - 0.060 = 0.049, which at 0.0093 per tatweel is about
+     * five tatweels - the number the ladder first suggested and then lost.
+     *
+     * The baseline is a property of the app's type size, not of the print, so it
+     * is the one number here that is measured in the app. It is written down
+     * rather than computed because computing it means rendering the page twice.
+     */
+    const val MAX_TATWEEL_COLUMN_FRACTION = 0.049f
+
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
         var longest = 0
@@ -168,7 +190,7 @@ object LinePlanner {
             ?: capEm?.let { (it * fontSizePx / tatweel).toInt() }
             // The column fraction, converted at the size this line is drawn at:
             // no font constant travels into it.
-            ?: (pageWidthPx * (runFraction ?: MAX_RUN_COLUMN_FRACTION) / tatweel).toInt()
+            ?: (pageWidthPx * (runFraction ?: MAX_TATWEEL_COLUMN_FRACTION) / tatweel).toInt()
         ).coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
         var stretched = Kashida.stretchEven(items, wanted, maxPerJoin)

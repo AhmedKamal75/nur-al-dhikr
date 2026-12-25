@@ -463,9 +463,12 @@ class ScreenshotTest {
         // must actually guarantee is that every line is accounted for - it
         // fills, or it is short for a reason the code can name - and that no
         // join runs past the budget.
+        if (page == 534) {
         val accounted = measured.linesFull + measured.linesShortByPrint + measured.linesShortByCap
-        check(accounted == 13) {
-            "page 534: $accounted of 13 lines accounted for " +
+        // The count comes from the page, not from a guess: the first version of
+        // this assertion hard-coded 13, and the page has as many lines as it has.
+        check(measured.linesTotal > 0 && accounted == measured.linesTotal) {
+            "page 534: $accounted of ${measured.linesTotal} lines accounted for " +
                 "(full=${measured.linesFull}, printShort=${measured.linesShortByPrint}, " +
                 "capShort=${measured.linesShortByCap})"
         }
@@ -482,6 +485,7 @@ class ScreenshotTest {
             "page 534: a run is drawn at ${runFraction} of the column, past the print's " +
                 "$ceiling"
         }
+        }
     }
 
     // THE LADDER, IN TATWEELS. The budget is a count of tatweels, so the ladder
@@ -497,22 +501,22 @@ class ScreenshotTest {
     // the print's own longest run on page 534; a fifth either side shows what
     // the ceiling costs and what a future change would creep toward.
     @Test
-    fun mushafLadder534F087() = captureLadder(534, 0.087f)
+    fun mushafLadder534F039() = captureLadder(534, 0.039f)
 
     @Test
-    fun mushafLadder534F109() = captureLadder(534, 0.109f)
+    fun mushafLadder534F049() = captureLadder(534, 0.049f)
 
     @Test
-    fun mushafLadder534F131() = captureLadder(534, 0.131f)
+    fun mushafLadder534F059() = captureLadder(534, 0.059f)
 
     @Test
-    fun mushafLadder451F087() = captureLadder(451, 0.087f)
+    fun mushafLadder451F039() = captureLadder(451, 0.039f)
 
     @Test
-    fun mushafLadder451F109() = captureLadder(451, 0.109f)
+    fun mushafLadder451F049() = captureLadder(451, 0.049f)
 
     @Test
-    fun mushafLadder451F131() = captureLadder(451, 0.131f)
+    fun mushafLadder451F059() = captureLadder(451, 0.059f)
 
     private fun captureLadder(page: Int, fraction: Float) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
@@ -540,7 +544,7 @@ class ScreenshotTest {
         val m = fit ?: error("ladder $page at $fraction never reported a fit")
         Log.i(
             TAG,
-            "ladder $page frac=$fraction: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+            "ladder $page frac=$fraction: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
                 "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
                 "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
         )

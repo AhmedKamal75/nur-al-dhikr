@@ -56,6 +56,8 @@ data class FitResult(
      *  invisible; over about 0.8em the page cannot be justified in this face
      *  without looking strained, and that is a finding rather than a style. */
     val worstJoinEm: Float = 0f,
+    /** How many lines the page has plans for. */
+    val linesTotal: Int = 0,
     /** Joins on the page that carry a stretch: restraint is the property, not
      *  fullness, because a line can be full and combed at the same time. */
     val joinsUsed: Int = 0,
