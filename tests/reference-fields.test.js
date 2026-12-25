@@ -43,6 +43,21 @@ import { readFileSync } from 'node:fs';
 //   making the weaker claim and should say so rather than pretend to one
 //   narration.
 //
+// ONE EXCEPTION, and it is a rule rather than a patch: "first named" is a
+// heuristic for "the one the card was written from", and when the first named
+// source carries no number while the second does, the number is the evidence.
+// glm-topical-me-002 read "Sunan Abi Dawud; Jami' at-Tirmidhi 3391" and the
+// number belongs to at-Tirmidhi, so at-Tirmidhi is the primary and Abu Dawud is
+// in the note. Applied literally the heuristic would have turned a cited card
+// into an uncited one.
+//
+// A card that names NO source at all - no collection, no number - is a different
+// thing and this file does not judge it. Nine cards are in that state and every
+// one of them carries a note saying what its basis is (a scholarly
+// recommendation, a fiqh formula, a compiled method). The empty reference field
+// is the correct representation of "this is not a narration"; the note is what
+// the reader sees in its place.
+//
 // Not a field that holds several. A reference that holds several cannot be
 // swept, and a citation the sweep cannot check is the state this file exists to
 // get out of.
