@@ -466,6 +466,60 @@ class ScreenshotTest {
         }
     }
 
+    // THE LADDER THAT SETS THE STRETCH CEILING. One page, five ceilings, five
+    // stills and five sets of counts in one run - the pages that decide where a
+    // join stops reading as a letter and starts reading as a gap. One setContent
+    // per test, because that is the only shape this harness renders reliably.
+    @Test
+    fun mushafLadder534Cap25() = captureLadder(534, 2.5f)
+
+    @Test
+    fun mushafLadder534Cap30() = captureLadder(534, 3.0f)
+
+    @Test
+    fun mushafLadder534Cap35() = captureLadder(534, 3.5f)
+
+    @Test
+    fun mushafLadder534Cap40() = captureLadder(534, 4.0f)
+
+    @Test
+    fun mushafLadder534Cap45() = captureLadder(534, 4.5f)
+
+    @Test
+    fun mushafLadder1Cap35() = captureLadder(1, 3.5f)
+
+    @Test
+    fun mushafLadder451Cap35() = captureLadder(451, 3.5f)
+
+    private fun captureLadder(page: Int, cap: Float) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafGridPage(
+                        pageNumber = page,
+                        paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                        onFitResult = { fit = it },
+                        joinCapEm = cap,
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val m = fit ?: error("ladder $page at $cap never reported a fit")
+        Log.i(
+            TAG,
+            "ladder $page cap=${cap}em: full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+                "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
+                "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
+        )
+        save("mushaf-ladder-$page-cap$cap.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     @Test
     fun mushafPaperIvory() = capturePaper("ivory", com.nuraldhikr.app.mushaf.MushafPaper.Ivory)
 

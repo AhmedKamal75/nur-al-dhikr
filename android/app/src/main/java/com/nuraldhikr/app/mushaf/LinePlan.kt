@@ -87,6 +87,10 @@ object LinePlanner {
         fontSizePx: Float,
         style: TextStyle,
         measurer: TextMeasurer,
+        // The stretch ceiling, in em. A parameter so the ladder of stills that
+        // sets the ceiling can render one page at several ceilings in one run,
+        // instead of one build per value.
+        capEm: Float = MAX_JOIN_EM,
     ): LinePlan {
         if (items.isEmpty()) return LinePlan(LineFit.SHORT_BY_PRINT, items, 0f)
         fun width(words: List<String>) = measurer.measure(
@@ -113,7 +117,7 @@ object LinePlanner {
         var wanted = (deficit / tatweel).toInt().coerceAtLeast(1)
         // At most this many tatweels at one join: long enough to read as a
         // deliberate stretch, short enough that nobody points at it.
-        val maxPerJoin = (MAX_JOIN_EM * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
+        val maxPerJoin = (capEm * fontSizePx / tatweel).toInt().coerceIn(1, Kashida.MAX_PER_POINT)
         val capacity = points * maxPerJoin
         var stretched = Kashida.stretchFew(items, wanted, maxPerJoin)
         var achieved = width(stretched)
