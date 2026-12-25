@@ -52,7 +52,14 @@ object LinePlanner {
     // the 2.69em the page already drew at 2.5em while still ending short. Above
     // that the extra headroom only lets a single join run away, so 3.5em is
     // where the page fills without any one join being the thing you notice.
-    private const val MAX_JOIN_EM = 3.5f
+    //
+    // That sweep was run against a model of this code, and the app then filled
+    // 5 of 13 lines rather than 13 - the model had no ceiling and this code did.
+    // Measured in the app, 3.5em fills 5 of 13 on page 534 with a worst join of
+    // 3.36em and six lines still short by the cap, so the remaining constraint
+    // is capacity: legal joins per line times the cap. 5.0em is the next step of
+    // the sweep, taken in the app rather than in a model.
+    private const val MAX_JOIN_EM = 5.0f
 
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
