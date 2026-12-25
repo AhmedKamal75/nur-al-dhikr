@@ -151,7 +151,7 @@ test('disclosure: an EN item with nothing to show states the missing translation
   const bare = disclosureHTML({ id: 'x', arabic: 'نص' }, 'en');
   assert.match(bare, /<details class="disclosure /);
   assert.ok(bare.includes('missing-data--translation-missing'), 'honest absence, not silence');
-  assert.ok(bare.includes('No translation available.'));
+  assert.ok(bare.includes('Arabic only.'));
   assert.equal(disclosureHTML({ id: 'x', arabic: 'نص' }, 'ar'), '', 'AR still silent');
   const off = disclosureHTML(ITEM_FULL, 'en', {
     showTransliteration: false,

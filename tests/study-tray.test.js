@@ -326,7 +326,7 @@ describe('study tray absence: the v5.17.53 pattern, not new strings', () => {
     const st = baseState({ quran: { meta: quranMeta, surahs: noTransSurah } });
     const html = buildStudyTray(st, 1, 1, null);
     assert.ok(html.includes('missing-data--translation-missing'), 'one pattern, translation kind');
-    assert.ok(html.includes('No translation available.'), 'honest words, no invented text');
+    assert.ok(html.includes('Arabic only.'), 'honest words, no invented text');
   });
 
   test('AR stays silent on missing translation (strict separation)', () => {

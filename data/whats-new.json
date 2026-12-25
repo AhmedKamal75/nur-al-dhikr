@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.342",
+      "title": "The library is smaller, and every card says where it came from",
+      "titleAr": "المكتبة أصغر، وكل بطاقة تُنسب إلى مصدرها",
+      "date": "2026-12-25",
+      "en": "The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.",
+      "ar": "صارت المكتبة أصغر، وكل بطاقة فيها تُنسب إلى مصدرها: ما خرج منها هو ما لم يُوجد له مصدر، وما بقي يذكر الرواية التي جاء منها، وانضم إليها سبعة عشر دعاءً بإحالاتها. وصارت البطاقات التي لا ترجمة لها تقول «بالعربية فقط» بدل أن تعتذر، وصار لسبع بطاقات ترجمة منشورة باسم مصدرها."
+    },
+    {
       "version": "5.17.341",
       "title": "The tafsir panel fills, and the Arabic citation names its surah",
       "titleAr": "لوحة التفسير تُملأ، والإحالة العربية تذكر السورة",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "The editor's discard guard now covers every form in the app. A tap on the backdrop, a Cancel or an Escape asks before it throws away what you typed, and a save that fails keeps your words on screen.",
       "ar": "لم تعد لوحة في التطبيق تتجاهل ما كتبته دون أن تسأل. فإذا نقرت خارج اللوحة، أو على «إلغاء»، أو على مفتاح Esc، سألك التطبيق قبل أن يضيع ما كتبته؛ والحفظ الذي يفشل يبقي كلماتك على الشاشة."
-    },
-    {
-      "version": "5.17.337",
-      "title": "The journal shows a date, not a week number",
-      "titleAr": "اليوميات تعرض تاريخًا لا رقم أسبوع",
-      "date": "2026-12-25",
-      "en": "The reflection panel shows the week’s dates, not the code \"2026-W52\". Each saved reflection shows the day it was written. …",
-      "ar": "كانت لوحة الخاطرة تكتب أسبوعها رمزًا إلى جانب عنوان يقول أصلًا إنها خاطرة هذا الأسبوع، فلم يكن الرمز يزيد القارئ شيئًا، وكانت كل خاطرة محفوظة تعرض الرمز نفسه بدل التاريخ. صارت اللوحة تعرض تاريخ الأسبوع «٢١–٢٧ ديسمبر»، وصارت كل خاطرة تعرض اليوم الذي كُتبت فيه «الجمعة، ٢٥ ديسمبر»."
     }
   ]
 }

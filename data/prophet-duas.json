@@ -102,11 +102,11 @@
             "en": "Dua for Help",
             "ar": "دعاء الاستغاثة"
           },
-          "arabic": "رَبِّ إِنِّي مَغْلُوبٌ فَانتَصِرْ",
-          "transliteration": "Rabbi inni maghlubun fantasir.",
+          "arabic": "فَدَعَا رَبَّهُ أَنِّي مَغْلُوبٌ فَانتَصِرْ",
+          "transliteration": "Fada'a rabbahu anni maghlubun fantasir.",
           "translation": {
-            "en": "My Lord, I am overcome, so help [me].",
-            "ar": "رب إني مغلوب فانتصر"
+            "en": "So he called upon his Lord: I am overcome, so help [me].",
+            "ar": "فدعا ربه أني مغلوب فانتصر"
           },
           "reference": {
             "collection": "Quran",
@@ -235,7 +235,7 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran 54:10",
+            "collection": "Quran 23:26",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -553,11 +553,11 @@
             "en": "Dua for Protection from Shirk",
             "ar": "دعاء النجاة من الشرك"
           },
-          "arabic": "رَبِّ اجْنُبْنِي وَبَنِيَّ أَن نَّعْبُدَ الْأَصْنَامَ",
-          "transliteration": "Rabbijnubni wa baniyya an na'budal-asnam.",
+          "arabic": "رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَن نَّعْبُدَ الْأَصْنَامَ",
+          "transliteration": "Rabbi-j'al hadha al-balada aminan wa-jnubni wa baniyya an na'budal-asnam.",
           "translation": {
-            "en": "My Lord, keep me and my children away from worshipping idols.",
-            "ar": "رب اجنبني وبني أن نعبد الأصنام"
+            "en": "My Lord, make this city secure, and keep me and my children away from worshipping idols.",
+            "ar": "رب اجعل هذا البلد آمنا واجنبني وبني أن نعبد الأصنام"
           },
           "reference": {
             "collection": "Quran",
@@ -2367,8 +2367,8 @@
             "en": "Du’a of the Believers — Forgiveness for All Believers",
             "ar": "دعاء المؤمنين — غفران للجميع"
           },
-          "arabic": "رَبَّنَا اغْفِرْ لَنَا وَإِخْوَانَنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",
-          "transliteration": "Rabbana-ghfir lana wa-ikhwanana alladheena sabaquna bil-iman",
+          "arabic": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",
+          "transliteration": "Rabbana-ghfir lana wa-li-ikhwanina alladheena sabaquna bil-iman",
           "translation": {
             "en": "Our Lord, forgive us and our brothers who preceded us in faith.",
             "ar": ""

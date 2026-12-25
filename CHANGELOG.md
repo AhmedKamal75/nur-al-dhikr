@@ -1,3 +1,7 @@
+# v5.17.342 - The library is smaller, and every card says where it came from
+
+- The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.
+
 # v5.17.341 - The tafsir panel fills, and the Arabic citation names its surah
 
 - The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.

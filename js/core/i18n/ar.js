@@ -917,7 +917,7 @@ export const ar = {
   // (v5.17.53، البند 6 من الخطة المدمجة) نمط الغياب الصادق الوحيد —
   // انظر المقابل الإنجليزي للتوثيق.
   'missingData.grade-unknown': 'غير محقق',
-  'missingData.translation-missing': 'لا توجد ترجمة متاحة.',
+  'missingData.translation-missing': 'بالعربية فقط.',
   'missingData.audio-missing': 'لا يوجد صوت لهذا العنصر بعد.',
   'missingData.tafsir-missing': 'لا يوجد تعليق لهذا المصدر في هذه الآية.',
   'missingData.location-missing': 'لم يُحدد الموقع — لا يمكن حساب مواقيت الصلاة هنا.',
