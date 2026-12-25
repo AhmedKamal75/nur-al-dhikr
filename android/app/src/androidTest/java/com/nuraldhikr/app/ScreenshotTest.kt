@@ -565,6 +565,38 @@ class ScreenshotTest {
         save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
+    /**
+     * THE CHIP ROW AT THE NARROWEST WIDTH, in both languages.
+     *
+     * A row that scrolls has to say so: a chip cut flush at the screen edge reads as
+     * a broken layout, and whether it does depends on the language (Arabic chip
+     * labels are not the same width as English ones) and on the width. 360dp is the
+     * narrowest phone this app supports, so it is the width where the fault would
+     * appear first.
+     */
+    @Test
+    fun adhkarChipsNarrow() {
+        listOf("ar", "en").forEach { lang ->
+            val (context, config) = localizedContext(lang)
+            val narrow = android.content.res.Configuration(config).apply {
+                screenWidthDp = 360
+                screenHeightDp = 800
+            }
+            rule.setContent {
+                CompositionLocalProvider(
+                    LocalContext provides context,
+                    LocalConfiguration provides narrow,
+                ) {
+                    NurShell(mode = ThemeMode.Dark) {
+                        com.nuraldhikr.app.adhkar.AdhkarScreen(onBack = {})
+                    }
+                }
+            }
+            rule.waitForIdle()
+            save("adhkar-chips-360-$lang.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        }
+    }
+
     // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
     // 1.7em and a longest of 2.7em, so the planner spends toward the first and
     // may only reach the second on a line that cannot otherwise reach the edge.

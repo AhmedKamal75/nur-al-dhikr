@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
+import com.nuraldhikr.app.ui.ScrollEdgeFadeRow
 
 /**
  * The adhkar, in the order the file gives them, with today's progress, the
@@ -106,10 +107,10 @@ fun AdhkarScreen(onBack: () -> Unit) {
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.horizontalScroll(rememberScrollState()).testTag("adhkar-categories"),
-        ) {
+        // A cut chip at the screen edge reads as a fault unless the row says it
+        // continues: padding keeps the row inside the screen and the fade marks the
+        // edge it runs past, in the direction the language reads.
+        ScrollEdgeFadeRow(modifier = Modifier.testTag("adhkar-categories")) {
             categories.forEachIndexed { index, c ->
                 FilterChip(
                     selected = index == categoryIndex,

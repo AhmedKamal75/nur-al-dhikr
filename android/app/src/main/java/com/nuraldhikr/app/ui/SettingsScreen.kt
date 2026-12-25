@@ -90,12 +90,7 @@ fun SettingsScreen(
             text = stringResource(R.string.theme_mode_title),
             style = MaterialTheme.typography.titleSmall,
         )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .testTag("theme-mode-row"),
-        ) {
+        ScrollEdgeFadeRow(modifier = Modifier.testTag("theme-mode-row")) {
             ThemeMode.entries.forEach { option ->
                 FilterChip(
                     selected = option == themeMode,

@@ -116,12 +116,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             text = stringResource(R.string.alerts_method_title),
             style = MaterialTheme.typography.labelLarge,
         )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .testTag("alerts-method-row"),
-        ) {
+        ScrollEdgeFadeRow(modifier = Modifier.testTag("alerts-method-row")) {
             PrayerEngine.methods.take(6).forEach { method ->
                 FilterChip(
                     selected = method.id == current.methodId,

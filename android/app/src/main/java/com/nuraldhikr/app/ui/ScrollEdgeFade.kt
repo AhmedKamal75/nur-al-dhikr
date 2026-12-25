@@ -1,0 +1,72 @@
+package com.nuraldhikr.app.ui
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+
+/**
+ * A horizontally scrolling row that says it continues.
+ *
+ * A chip cut flush at the screen edge reads as a broken layout, not as "there is
+ * more to the right" - the standard affordance only works when the eye can tell the
+ * row has not ended. Two things make that true here: padding so the row starts and
+ * ends inside the screen, and a fade at the edge the row continues past, drawn in
+ * the surface colour and only while there is something to scroll to.
+ *
+ * The fade follows the layout direction, because in Arabic the row continues to the
+ * left and a fade on the right would point at nothing.
+ */
+@Composable
+fun ScrollEdgeFadeRow(
+    modifier: Modifier = Modifier,
+    contentPadding: Int = 20,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val state = rememberScrollState()
+    val layoutDirection = LocalLayoutDirection.current
+    val fadeWidth = 28.dp
+    val surface = MaterialTheme.colorScheme.background
+
+    Box(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .horizontalScroll(state)
+                .padding(horizontal = contentPadding.dp)
+                .drawWithContent {
+                    drawContent()
+                    val px = fadeWidth.toPx()
+                    if (state.canScrollForward && size.width > px) {
+                        val atStart = layoutDirection == LayoutDirection.Rtl
+                        val brush = if (atStart) {
+                            Brush.horizontalGradient(
+                                colors = listOf(surface, surface.copy(alpha = 0f)),
+                                startX = 0f,
+                                endX = px,
+                            )
+                        } else {
+                            Brush.horizontalGradient(
+                                colors = listOf(surface.copy(alpha = 0f), surface),
+                                startX = size.width - px,
+                                endX = size.width,
+                            )
+                        }
+                        drawRect(brush = brush, topLeft = Offset.Zero, size = Size(size.width, size.height))
+                    }
+                },
+            content = content,
+        )
+    }
+}
