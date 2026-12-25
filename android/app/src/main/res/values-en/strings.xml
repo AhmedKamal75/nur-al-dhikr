@@ -36,4 +36,5 @@
     <string name="mushaf_previous">Previous</string>
     <string name="mushaf_stop_at_first_page">This is the first page.</string>
     <string name="mushaf_stop_at_last_page">This is the last page.</string>
+    <string name="mushaf_jump">Surah</string>
 </resources>

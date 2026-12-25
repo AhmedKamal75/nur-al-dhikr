@@ -1,6 +1,11 @@
 package com.nuraldhikr.app.mushaf
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,6 +64,8 @@ fun MushafReaderScreen(
     val atMax = stringResource(R.string.mushaf_stop_at_max)
     val atMin = stringResource(R.string.mushaf_stop_at_min)
     val atFirstPage = stringResource(R.string.mushaf_stop_at_first_page)
+    val surahs = remember { MushafSurahs.all(context) }
+    var jumpOpen by remember { mutableStateOf(false) }
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -83,6 +90,9 @@ fun MushafReaderScreen(
                 selected = mode == MushafMode.FLOW,
                 ink = ink,
             ) { mode = MushafMode.FLOW; notice = null }
+            TextButton(onClick = { jumpOpen = true }) {
+                Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
+            }
             // Turning: in an Arabic mushaf the next page is the one to the left,
             // which is what the reader expects and what the web app does.
             TextButton(onClick = {
@@ -117,6 +127,46 @@ fun MushafReaderScreen(
                 color = ink.copy(alpha = 0.75f),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+            )
+        }
+        if (jumpOpen) {
+            AlertDialog(
+                onDismissRequest = { jumpOpen = false },
+                confirmButton = {
+                    TextButton(onClick = { jumpOpen = false }) {
+                        Text(stringResource(R.string.licences_close))
+                    }
+                },
+                text = {
+                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                        items(surahs) { surah ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .clickable {
+                                        page = surah.firstPage
+                                        position.save(page)
+                                        jumpOpen = false
+                                        notice = null
+                                    }
+                                    .padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = "${surah.number}",
+                                    fontSize = 11.sp,
+                                    color = ink.copy(alpha = 0.6f),
+                                    modifier = Modifier.padding(end = 10.dp),
+                                )
+                                Text(surah.titleAr, fontSize = 14.sp, color = ink, modifier = Modifier.weight(1f))
+                                Text(
+                                    text = stringResource(R.string.mushaf_page, surah.firstPage),
+                                    fontSize = 11.sp,
+                                    color = ink.copy(alpha = 0.6f),
+                                )
+                            }
+                        }
+                    }
+                },
             )
         }
         MushafGridPage(
