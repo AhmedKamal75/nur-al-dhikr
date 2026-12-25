@@ -133,10 +133,14 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
             Text(stringResource(R.string.alerts_use_my_location))
         }
 
-        // THE FALLBACK FOR A READER WHO DECLINED LOCATION. A short list of the
-        // region's places plus a search over the whole directory: refusing a
-        // permission is not the same as wanting to type coordinates, and without a
-        // way to set a place the whole alert layer is dead for that reader.
+        // THE FALLBACK FOR A READER WHO DECLINED LOCATION, BEHIND A TAP.
+        //
+        // The list of places is long - eight rows of city names - and putting it
+        // inline pushed the permission asks, which are the point of this page,
+        // below the fold. So the picker opens on demand: the state line and the two
+        // asks stay where a reader can see them, and the list is one tap away for
+        // the reader who needs it.
+        var pickerOpen by remember { mutableStateOf(false) }
         var query by remember { mutableStateOf("") }
         val cities = remember(query) {
             if (query.isBlank()) {
@@ -145,42 +149,47 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                 CityDirectory.search(context, query, isArabic).take(8)
             }
         }
-        Text(
-            text = stringResource(R.string.alerts_city_title),
-            style = MaterialTheme.typography.labelLarge,
-        )
-        androidx.compose.material3.OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            singleLine = true,
-            label = { Text(stringResource(R.string.alerts_city_search)) },
-            modifier = Modifier.fillMaxWidth().testTag("alerts-city-search"),
-        )
-        cities.forEach { city ->
-            TextButton(
-                onClick = {
-                    PrayerSettings.save(
-                        context,
-                        current.copy(
-                            latitude = city.latitude,
-                            longitude = city.longitude,
-                            zone = city.timezone,
-                            placeName = city.name(isArabic),
-                        ),
-                    )
-                    PrayerAlerts.refresh(context)
-                    refresh++
-                },
-                modifier = Modifier.testTag("alerts-city-${city.id}"),
-            ) {
-                Text(city.name(isArabic))
-            }
+        TextButton(
+            onClick = { pickerOpen = !pickerOpen },
+            modifier = Modifier.testTag("alerts-city-toggle"),
+        ) {
+            Text(stringResource(R.string.alerts_city_title))
         }
-        Text(
-            text = stringResource(R.string.alerts_city_approximate),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (pickerOpen) {
+            androidx.compose.material3.OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                label = { Text(stringResource(R.string.alerts_city_search)) },
+                modifier = Modifier.fillMaxWidth().testTag("alerts-city-search"),
+            )
+            cities.forEach { city ->
+                TextButton(
+                    onClick = {
+                        PrayerSettings.save(
+                            context,
+                            current.copy(
+                                latitude = city.latitude,
+                                longitude = city.longitude,
+                                zone = city.timezone,
+                                placeName = city.name(isArabic),
+                            ),
+                        )
+                        PrayerAlerts.refresh(context)
+                        pickerOpen = false
+                        refresh++
+                    },
+                    modifier = Modifier.testTag("alerts-city-${city.id}"),
+                ) {
+                    Text(city.name(isArabic))
+                }
+            }
+            Text(
+                text = stringResource(R.string.alerts_city_approximate),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
 
         Text(
             text = stringResource(R.string.alerts_method_title),
