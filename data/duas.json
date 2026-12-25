@@ -210,10 +210,10 @@
             "en": "Surah Al-Falaq and An-Nas Morning Protection",
             "ar": "المعوذتان صباحاً"
           },
-          "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِنْ شَرِّ مَا خَلَقَ",
-          "transliteration": "Qul a'udhu birabbil-falaq min sharri ma khalaq.",
+          "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِنْ شَرِّ مَا خَلَقَ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "transliteration": "Qul a'udhu bi rabbil-falaq, min sharri ma khalaq, wa min sharri ghasiqin idha waqab, wa min sharrin-naffathati fil-'uqad, wa min sharri hasidin idha hasad.",
           "translation": {
-            "en": "Say: I seek refuge in the Lord of daybreak from the evil of that which He created.",
+            "en": "Say: I seek refuge in the Lord of the daybreak, from the evil of what He created, and from the evil of darkness when it settles, and from the evil of those who blow on knots, and from the evil of an envier when he envies.",
             "ar": ""
           },
           "reference": {
@@ -3540,10 +3540,10 @@
             "en": "Repentance for Major Sins",
             "ar": "التوبة من الكبائر"
           },
-          "arabic": "رَبِّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
-          "transliteration": "Rabbana-ghfir lana dhunubana wa kaffir anna sayyi-atina wa tawaffana ma'al-abrar.",
+          "arabic": "رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
+          "transliteration": "Rabbana faghfir lana dhunubana wa kaffir 'anna sayyi'atina wa tawaffana ma'a-l-abrar.",
           "translation": {
-            "en": "Our Lord, forgive us our sins and expiate our evil deeds and cause us to die with the righteous.",
+            "en": "Our Lord, forgive us our sins and remove from us our misdeeds and cause us to die with the righteous.",
             "ar": ""
           },
           "reference": {
@@ -4115,14 +4115,14 @@
             "en": "Rabbi-nzilni mawqaran kariman",
             "ar": "رب أنزلني منزلاً مباركاً"
           },
-          "arabic": "رَبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنْتَ خَيْرُ الْمُنزِلِينَ",
-          "transliteration": "Rabbi anzilni munzalan mubarkan wa Anta khayrul-munzileen.",
+          "arabic": "رَبِّ أَنزِلْنِي مُنزَلًا مُبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ",
+          "transliteration": "Rabbi anzilni munzalan mubarakan wa anta khayru-l-munzilin.",
           "translation": {
-            "en": "My Lord, settle me in a blessed landing place, and You are the best of settlers.",
+            "en": "My Lord, settle me in a blessed landing place, and You are the best of those who settle.",
             "ar": ""
           },
           "reference": {
-            "collection": "Quran 14:37",
+            "collection": "Quran 23:29",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -4250,10 +4250,10 @@
             "en": "Dua for Retention of Knowledge",
             "ar": "دعاء تثبيت العلم"
           },
-          "arabic": "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",
-          "transliteration": "Rabbi zidni ilman warzuqni fahman.",
+          "arabic": "رَبِّ زِدْنِي عِلْمًا",
+          "transliteration": "Rabbi zidni ilma.",
           "translation": {
-            "en": "My Lord, increase me in knowledge and grant me understanding.",
+            "en": "My Lord, increase me in knowledge.",
             "ar": ""
           },
           "reference": {
@@ -4430,10 +4430,10 @@
             "en": "O Allah, Open My Chest for Understanding",
             "ar": "اللهم افتح صدري للفهم"
           },
-          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
-          "transliteration": "Rabbi-shrah li sadri wa yassir li amri.",
+          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي",
+          "transliteration": "Rabbi ishrah li sadri wa yassir li amri wahlul uqdatam min lisani yafqahu qawli.",
           "translation": {
-            "en": "My Lord, expand for me my breast and ease for me my task.",
+            "en": "My Lord, expand for me my breast, and ease for me my task, and untie the knot from my tongue, that they may understand my words.",
             "ar": ""
           },
           "reference": {
@@ -4864,10 +4864,10 @@
             "en": "The Quranic Healing Declaration",
             "ar": "آية الشفاء القرآنية"
           },
-          "arabic": "وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ",
-          "transliteration": "Wa nunazzilu minal-Qur'ani ma huwa shifa'un wa rahmatun lil-mu'mineen.",
+          "arabic": "وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِلْمُؤْمِنِينَ وَلَا يَزِيدُ الظَّالِمِينَ إِلَّا خَسَارًا",
+          "transliteration": "Wa nunazzilu minal-Qur'ani ma huwa shifa'un wa rahmatun lil-mu'minin, wa la yaziduz-zalimina illa khasara.",
           "translation": {
-            "en": "And We send down of the Quran that which is healing and a mercy to the believers.",
+            "en": "And We send down of the Qur'an that which is healing and mercy for the believers, and it increases the wrongdoers only in loss.",
             "ar": ""
           },
           "reference": {
@@ -5936,10 +5936,10 @@
             "en": "For Marital Harmony",
             "ar": "دعاء الألفة الزوجية"
           },
-          "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
-          "transliteration": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin.",
+          "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+          "transliteration": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yun, waj'alna lil-muttaqina imama.",
           "translation": {
-            "en": "Our Lord, grant us from among our spouses and offspring comfort to our eyes.",
+            "en": "Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us leaders for the righteous.",
             "ar": "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين"
           },
           "reference": {
@@ -6974,22 +6974,22 @@
           "id": "glm-jum-022",
           "category_id": "jummah-duas",
           "title": {
-            "en": "Friday Charity Dua",
-            "ar": "الدعاء مع الصدقة يوم الجمعة"
+            "en": "Our Lord, Accept From Us (Ibrahim's Du'a)",
+            "ar": "رَبَّنَا تَقَبَّلْ مِنَّا"
           },
-          "arabic": "اَللَّهُمَّ تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
-          "transliteration": "Allahumma taqabbal minna innaka Antas-Sami'ul-'Aleem",
+          "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",
+          "transliteration": "Rabbana taqabbal minna innaka anta as-Sami'u al-'Alim.",
           "translation": {
-            "en": "O Allah, accept from us, indeed You are the Hearing, the Knowing.",
+            "en": "Our Lord, accept from us; indeed You are the Hearing, the Knowing.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari 6464",
+            "collection": "Quran 2:127",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "Quran",
             "url": "",
             "notes": ""
           },
@@ -7006,10 +7006,10 @@
           "audio": null,
           "image": null,
           "tags": [
-            "jummah",
-            "charity",
             "acceptance",
-            "friday"
+            "charity",
+            "worship",
+            "quran"
           ],
           "related": [],
           "notes": "",
@@ -8527,10 +8527,10 @@
             "en": "Salutations Upon the Prophet in Madinah",
             "ar": "الصلاة على النبي في المدينة"
           },
-          "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
-          "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka hamidun majid.",
+          "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammadin kama sallayta 'ala Ibrahima wa 'ala ali Ibrahima innaka Hamidum Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammadin kama barakta 'ala Ibrahima wa 'ala ali Ibrahima innaka Hamidum Majid.",
           "translation": {
-            "en": "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim; indeed You are Praiseworthy, Glorious.",
+            "en": "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and upon the family of Ibrahim; indeed You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; indeed You are Praiseworthy, Glorious.",
             "ar": "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد."
           },
           "reference": {
@@ -8846,10 +8846,10 @@
             "en": "Ayat al-Kursi for Protection",
             "ar": "آية الكرسي للحفظ"
           },
-          "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
-          "transliteration": "Allahu la ilaha illa huwal-hayyul-qayyum, la ta'khudhuhu sinatun wa la nawm.",
+          "arabic": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "transliteration": "Allahu la ilaha illa huwa-l-Hayyu-l-Qayyum, la ta'khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man dhal-ladhi yashfa'u 'indahu illa bi-idhnih, ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bishay'im min 'ilmihi illa bima shaa', wasi'a kursiyyuhu-s-samawati wal-ard, wa la ya'uduhu hifzhuhuma, wa huwa-l-'Aliyyu-l-'Azim.",
           "translation": {
-            "en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep.",
+            "en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
             "ar": ""
           },
           "reference": {
@@ -9591,10 +9591,10 @@
             "en": "Quran 7:155 — Prophet Musa's Dua for Forgiveness and Mercy",
             "ar": "دُعَاءُ مُوسَىٰ عَلَيْهِ السَّلَامُ (الأَعْرَافِ: ١٥٥)"
           },
-          "arabic": "رَبَّنَا لَا تُؤَاخِذْنَا بِمَا فَعَلَ السُّفَهَاءُ مِنَّا وَاغْفِرْ لَنَا عَلَيْهِ رَحْمَتُكَ أَنتَ الْوَلِيُّ الْفَتَّاحُ",
-          "transliteration": "Rabbanā lā tu'ākhidhnā bimā faʿalas-sufahā'u minnā waghfir lanā ʿalayhi raḥmatuka, antal-waliyyul-fatṭāḥ.",
+          "arabic": "رَبِّ لَوْ شِئْتَ أَهْلَكْتَهُم مِّن قَبْلُ وَإِيَّايَ أَتُهْلِكُنَا بِمَا فَعَلَ السُّفَهَاءُ مِنَّا إِنْ هِيَ إِلَّا فِتْنَتُكَ تُضِلُّ بِهَا مَن تَشَاءُ وَتَهْدِي مَن تَشَاءُ أَنتَ وَلِيُّنَا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الْغَافِرِينَ",
+          "transliteration": "Rabbi law shi'ta ahlaktahum min qablu wa iyyaya atuhlikuna bima fa'ala-s-sufaha'u minna in hiya illa fitnatuka tudillu biha man tasha'u wa tahdi man tasha'u anta waliyyuna faghfir lana warhamna wa anta khayru-l-ghafirin.",
           "translation": {
-            "en": "Our Lord, do not hold us accountable for what the foolish among us have done, and forgive us. Upon You is our mercy. You are the Protector, the Bestower.",
+            "en": "My Lord, had You willed, You could have destroyed them before and me as well. Would You destroy us for what the foolish among us have done? It is only Your trial, by which You cause to stray whom You will and guide whom You will. You are our Protector, so forgive us and have mercy on us, and You are the best of forgivers.",
             "ar": ""
           },
           "reference": {
@@ -9686,10 +9686,10 @@
             "en": "Quran 23:118 — Forgiveness and the Best of Mercy",
             "ar": "اغْفِرْ وَارْحَمْ (المُؤْمِنُونَ: ١١٨)"
           },
-          "arabic": "رَبَّنَا اغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ",
-          "transliteration": "Rabbanaghfir lanā warḥamnā wa anta khayrur-rāḥimīn.",
+          "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+          "transliteration": "Rabbi ighfir warham wa anta khayru-r-rahimin.",
           "translation": {
-            "en": "Our Lord, forgive us and have mercy upon us, and You are the best of those who show mercy.",
+            "en": "My Lord, forgive and have mercy, and You are the best of the merciful.",
             "ar": ""
           },
           "reference": {
@@ -11500,51 +11500,6 @@
           "order": 1
         },
         {
-          "id": "glm-topical-gd-003",
-          "category_id": "dua-guidance",
-          "title": {
-            "en": "O Allah, Show Me the Truth in Disputes",
-            "ar": "اللهم أرني الحق في الخلاف"
-          },
-          "arabic": "رَبِّ بَسَطْتَ لِي شَيْئًا وَبِكُلِّ شَيْءٍ قَدِيرٌ",
-          "transliteration": "Rabbi basatta li shay-an wa bikulli shay-in qadeer.",
-          "translation": {
-            "en": "My Lord, You have granted me something and You have power over everything.",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Quran 38:35",
-            "book": "",
-            "chapter": "",
-            "hadith": "",
-            "narrator": "",
-            "grading": "Quran",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Quran",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "The dua of Prophet Dawud. When we face disputes, we should ask Allah to show us the truth and give us the ability to follow it. (Quran 38:35). This dua is for when you need to make a difficult decision.",
-            "ar": "دعاء داود عليه السلام، وعند التنازع نسأل الله أن يرينا الحق ويرزقنا اتباعه. (القرآن 38:35) وهو دعاء القرارات الصعبة."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "guidance",
-            "disputes",
-            "decision",
-            "quran"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 2
-        },
-        {
           "id": "glm-topical-gd-004",
           "category_id": "dua-guidance",
           "title": {
@@ -11587,7 +11542,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 3
+          "order": 2
         },
         {
           "id": "glm-topical-gd-005",
@@ -11632,7 +11587,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 4
+          "order": 3
         },
         {
           "id": "glm-topical-gd-007",
@@ -11641,10 +11596,10 @@
             "en": "O Allah, Open My Heart",
             "ar": "اللهم افتح قلبي"
           },
-          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
-          "transliteration": "Rabbi-shrah li sadri wa yassir li amri.",
+          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي",
+          "transliteration": "Rabbi ishrah li sadri wa yassir li amri wahlul uqdatam min lisani yafqahu qawli.",
           "translation": {
-            "en": "My Lord, expand for me my breast and ease for me my task.",
+            "en": "My Lord, expand for me my breast, and ease for me my task, and untie the knot from my tongue, that they may understand my words.",
             "ar": ""
           },
           "reference": {
@@ -11677,7 +11632,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 5
+          "order": 4
         },
         {
           "id": "glm-topical-gd-008",
@@ -11722,7 +11677,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 6
+          "order": 5
         },
         {
           "id": "glm-yd-002",
@@ -11765,7 +11720,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 7
+          "order": 6
         },
         {
           "id": "glm-yd-003",
@@ -11809,7 +11764,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 8
+          "order": 7
         },
         {
           "id": "glm-yd-029",
@@ -11853,7 +11808,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 9
+          "order": 8
         },
         {
           "id": "drv-009",
@@ -11891,7 +11846,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 10
+          "order": 9
         },
         {
           "id": "drv-010",
@@ -11929,7 +11884,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 11
+          "order": 10
         },
         {
           "id": "drv-011",
@@ -11967,7 +11922,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 12
+          "order": 11
         },
         {
           "id": "drv-012",
@@ -12005,7 +11960,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 13
+          "order": 12
         },
         {
           "id": "drv-013",
@@ -12043,7 +11998,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 14
+          "order": 13
         },
         {
           "id": "drv-014",
@@ -12081,7 +12036,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 15
+          "order": 14
         }
       ]
     },
@@ -12286,10 +12241,10 @@
             "en": "Patience in Waiting",
             "ar": "دعاء الصبر في الانتظار"
           },
-          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
-          "transliteration": "Rabbish-rah li sadri wa yassir li amri.",
+          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي",
+          "transliteration": "Rabbi ishrah li sadri wa yassir li amri wahlul uqdatam min lisani yafqahu qawli.",
           "translation": {
-            "en": "My Lord, expand for me my breast and ease for me my task.",
+            "en": "My Lord, expand for me my breast, and ease for me my task, and untie the knot from my tongue, that they may understand my words.",
             "ar": "رب اشرح لي صدري ويسر لي أمري"
           },
           "reference": {
@@ -12526,10 +12481,10 @@
             "en": "Breaking Bad Habits",
             "ar": "دعاء كسر العادات"
           },
-          "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
-          "transliteration": "Rabbana la tuzigh qulubana ba'da idh hadaytana.",
+          "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+          "transliteration": "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmatan innaka anta al-Wahhab.",
           "translation": {
-            "en": "Our Lord, let not our hearts deviate after You have guided us.",
+            "en": "Our Lord, let not our hearts deviate after You have guided us, and grant us mercy from Yourself; indeed You are the Bestower.",
             "ar": "ربنا لا تزغ قلوبنا بعد إذ هديتنا"
           },
           "reference": {
@@ -12614,10 +12569,10 @@
             "en": "For Humility",
             "ar": "دعاء التواضع"
           },
-          "arabic": "رَبِّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً",
-          "transliteration": "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmah.",
+          "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+          "transliteration": "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmatan innaka anta al-Wahhab.",
           "translation": {
-            "en": "Our Lord, let not our hearts deviate after guidance and grant us mercy from You.",
+            "en": "Our Lord, let not our hearts deviate after You have guided us, and grant us mercy from Yourself; indeed You are the Bestower.",
             "ar": "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة"
           },
           "reference": {
