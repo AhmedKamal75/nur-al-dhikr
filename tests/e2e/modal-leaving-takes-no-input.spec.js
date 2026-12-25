@@ -33,22 +33,46 @@ test('a sheet that is closing does not take the click aimed behind it @geometry'
   await opener.click({ timeout: 15000 });
   await expect(page.locator('#modal-root.is-open .modal')).toBeVisible({ timeout: 8000 });
 
-  // Close it, then look at the layer while it is still leaving.
-  await page.locator('#modal-root [data-action="modal-close"]').first().click({ timeout: 8000 });
-  const leaving = await page.evaluate(() => {
-    const overlay = document.querySelector('#modal-root .modal-overlay.is-leaving');
-    if (!overlay) return { present: false };
-    const r = overlay.getBoundingClientRect();
-    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    return {
-      present: true,
-      pointerEvents: getComputedStyle(overlay).pointerEvents,
-      hitInsideModal: !!hit?.closest?.('#modal-root'),
-      rootOpen: document.getElementById('modal-root')?.classList.contains('is-open'),
+  // Close it, and OBSERVE the layer while it is leaving.
+  //
+  // (5.17.337) This used to click close and then read `.is-leaving` in a
+  // page.evaluate. The class lives for CLOSE_MS (120ms) and the read is a
+  // round trip to the runner, so under load the class was gone before the
+  // first sample and the test reported "the sheet closed without a leaving
+  // phase" on a sheet that left correctly. It reddened gate 51739648817 that
+  // way and passed 5/5 on the same head, serially, on a quiet machine.
+  //
+  // The observer is installed BEFORE the click and captures the layer the
+  // moment the class appears, so the three assertions are made against a
+  // sighting rather than a sample. A class that never appears is still a
+  // failure: "we missed it" and "it never happened" are different facts, and
+  // only the second is the app's fault.
+  await page.evaluate(() => {
+    const root = document.getElementById('modal-root');
+    window.__leaving = { seen: false };
+    const record = () => {
+      if (window.__leaving.seen) return;
+      const overlay = root.querySelector('.modal-overlay.is-leaving');
+      if (!overlay) return;
+      const r = overlay.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      window.__leaving = {
+        seen: true,
+        pointerEvents: getComputedStyle(overlay).pointerEvents,
+        hitInsideModal: !!hit?.closest?.('#modal-root'),
+        rootOpen: root.classList.contains('is-open'),
+      };
     };
+    new MutationObserver(record).observe(root, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['class'],
+    });
   });
+  await page.locator('#modal-root [data-action="modal-close"]').first().click({ timeout: 8000 });
+  const leaving = await page.evaluate(() => window.__leaving);
 
-  expect(leaving.present, 'the sheet closed without a leaving phase, so nothing was measured').toBe(
+  expect(leaving.seen, 'no leaving phase was ever observed, so the sheet closed without one').toBe(
     true
   );
   expect(leaving.pointerEvents, 'the leaving overlay still takes pointer events').toBe('none');
