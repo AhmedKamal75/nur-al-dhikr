@@ -109,4 +109,16 @@
     <!-- A chosen city is not always the reader's city: say which clock the alert is on. -->
     <string name="alerts_zone_mismatch_city">الوقت محسوب لمدينة %1$s (توقيت %2$s)، لا لساعة جهازك.</string>
     <string name="alerts_zone_mismatch">الوقت محسوب لتوقيت %1$s، لا لساعة جهازك.</string>
+
+    <!-- Hijri month names, the web app's own list (js/domain/calendar.js). -->
+    <string-array name="hijri_months">
+        <item>محرم</item><item>صفر</item><item>ربيع الأول</item><item>ربيع الآخر</item>
+        <item>جمادى الأولى</item><item>جمادى الآخرة</item><item>رجب</item><item>شعبان</item>
+        <item>رمضان</item><item>شوال</item><item>ذو القعدة</item><item>ذو الحجة</item>
+    </string-array>
+    <string-array name="hijri_months_en">
+        <item>Muharram</item><item>Safar</item><item>Rabi al-Awwal</item><item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item><item>Jumada al-Akhirah</item><item>Rajab</item><item>Shaban</item>
+        <item>Ramadan</item><item>Shawwal</item><item>Dhu al-Qadah</item><item>Dhu al-Hijjah</item>
+    </string-array>
 </resources>

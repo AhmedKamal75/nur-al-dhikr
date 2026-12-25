@@ -45,7 +45,18 @@ fun OccasionsScreen(
     onBack: () -> Unit,
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
-    val occasions = remember(today) { OccasionPlanner.occasionsBetween(today, days = 400) }
+    // ONE ROW PER OCCASION, NOT ONE PER ALERT. The last ten nights are ten alerts and
+    // one occasion: ten identical cards is a wall, and the reader plans against the
+    // night the ten begin.
+    val occasions = remember(today) {
+        val all = OccasionPlanner.occasionsBetween(today, days = 400)
+        val firstLastTen = all.firstOrNull { it.id.startsWith("ramadan-last-ten") }?.id
+        all.filter { occasion ->
+            !occasion.id.startsWith("ramadan-last-ten") || occasion.id == firstLastTen
+        }
+    }
+    val monthsAr = androidx.compose.ui.res.stringArrayResource(R.array.hijri_months)
+    val monthsEn = androidx.compose.ui.res.stringArrayResource(R.array.hijri_months_en)
     val dateFormat = remember(isArabic) {
         DateTimeFormatter.ofPattern(if (isArabic) "d MMMM yyyy" else "d MMMM yyyy", if (isArabic) Locale("ar") else Locale.ENGLISH)
     }
@@ -91,10 +102,14 @@ fun OccasionsScreen(
                             text = occasion.day.format(dateFormat),
                             style = MaterialTheme.typography.bodyMedium,
                         )
+                        // The property access needs braces: "$hijri.day" interpolates
+                        // the object and then prints ".day" as text, which is how the
+                        // first still came out showing HijriDate(year=1447, ...).day.
                         Text(
-                            text = "$hijri.day / $hijri.month",
+                            text = hijriLabel(hijri, isArabic, monthsAr, monthsEn),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("occasion-hijri-${occasion.id}"),
                         )
                     }
                     if (occasion.contested) {
@@ -112,5 +127,28 @@ fun OccasionsScreen(
         TextButton(onClick = onBack, modifier = Modifier.testTag("occasions-back")) {
             Text(stringResource(R.string.back_home))
         }
+    }
+}
+
+/**
+ * «١ رمضان ١٤٤٧» in Arabic, "1 Ramadan 1447" in English.
+ *
+ * A separate function because the first still showed `HijriDate(year=1447, month=9,
+ * day=1).day` in the list: `"$hijri.day"` interpolates the object and then prints
+ * ".day" as text, and the picture is the only reason anyone noticed. A pure function
+ * can be asserted against, so the next edit cannot quietly bring it back.
+ */
+internal fun hijriLabel(
+    hijri: PrayerEngine.HijriDate,
+    isArabic: Boolean,
+    monthsAr: Array<String>,
+    monthsEn: Array<String>,
+): String {
+    val index = (hijri.month - 1).coerceIn(0, 11)
+    return if (isArabic) {
+        "${com.nuraldhikr.app.mushaf.toArabicDigits(hijri.day)} ${monthsAr[index]} " +
+            com.nuraldhikr.app.mushaf.toArabicDigits(hijri.year)
+    } else {
+        "${hijri.day} ${monthsEn[index]} ${hijri.year}"
     }
 }
