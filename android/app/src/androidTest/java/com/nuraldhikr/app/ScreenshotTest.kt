@@ -515,6 +515,51 @@ class ScreenshotTest {
     @Test
     fun mushafLadder451PrintType() = captureLadder(451, null, 0.0394f)
 
+    // THE READER, WITH ITS DIAL. The bar carries the mode and the size; the page
+    // under it is the same page, and what the dial changes is how much stretch a
+    // line may take - not the line breaks, not the ceiling, not the words.
+    @Test
+    fun mushafReader() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafReaderScreen(pageNumber = 534)
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-reader.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    // FLOW IS FIXED WITH NO STRETCH AT ALL, not a smaller budget: the ceiling at
+    // zero returns before any tatweel is considered, so every line that does not
+    // fill naturally ends where its last word ends.
+    @Test
+    fun mushafFlow534() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafGridPage(
+                        pageNumber = 534,
+                        paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                        joinCapTatweels = 0,
+                        typeface = com.nuraldhikr.app.mushaf.MushafTypeface.UthmanicHafs,
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-flow-534.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     private fun captureLadder(page: Int, fraction: Float?, typeRatio: Float? = null) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
