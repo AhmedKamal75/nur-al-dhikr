@@ -2916,71 +2916,132 @@ and it is recomputed by `tests/cssDesign.test.js`.
 
 ---
 
-## 15. The stills: what is in `evidence/` and `qa/`, indexed
+## 15. The stills: one reference set, dated to one commit
 
-**1,082 PNGs.** They are the project's own visual record, and until now nobody had indexed them. The
-naming convention is the index:
-`<screen>__<state>__<lang>__<theme>__<width>x<height>.png` (and `vX.Y.Z__screen__state__lang__theme__…`
-in the older hostile-review folders). A `BEFORE__` prefix marks a pre-fix capture for a
-before/after pair.
+**752 PNGs in one folder, from one commit.** They are the project's visual record, and until v5.17.341 they
+were 1,082 frames across seven folders, captured on seven different days, covering 25 screens and unevenly
+distributed across the four viewports. That set is superseded: it is still in the tree, and §15.1 says so
+next to each folder, because history is worth keeping and a reference set is worth dating.
+
+The set that supersedes it is `evidence/STILLS-v5.17.341-2c6d828d/`: **47 surface-states × 4 viewports × 2
+languages × 2 themes**, even by construction - 188 frames at each viewport, 376 in each language, 376 in each
+theme, with no surface carrying more frames at one width than another. Every one of the 35 routes in
+`evidence/overhaul-e2e/route-census.json` has a still, and so do the four surfaces that only exist as a state
+inside another screen: the ayah detail modal (S12), the mushaf hifz toolbar (S39), the command palette (S09),
+and the study tray's tafsir panel (S14).
+
+The naming convention is the index:
+`<screen>__<state>__<lang>__<theme>__<width>x<height>.png`. A `BEFORE__` prefix in the older folders marks a
+pre-fix capture for a before/after pair.
+
+The set is **reproducible, not hand-curated**: `scripts/stills-capture.mjs` regenerates it from that commit in
+one run, and refuses to write a frame that is a flat colour, that landed on a different view than the one
+asked for, that logged a console error, or that still has a loading placeholder on it (`.sk`, `.sk-block`,
+`.sk-tile`, `.word-study--loading`, `.tafsir-panel__loading`, `[aria-busy="true"]`). The harness seeds a
+returning reader's own persisted state before the app boots, so each frame shows the screen with content
+rather than its empty half, and it hides only the toast root. `capture-report.json` beside the PNGs carries,
+per frame, the landed route, the text length, the mean luminance and the failure checks.
 
 ### 15.1 Where they are
 
-| Folder                                                                                                | PNGs | What it is                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `evidence/VISUAL-PROOF-v5.17.93/`                                                                     | 416  | The widest sweep: 25 screens × states × EN/AR × light/dark × 4 viewports, `__top` and `__scrolled` variants                  |
-| `evidence/HOSTILE-REVIEW-v5.17.125/`                                                                  | 428  | The same matrix from the hostile review, plus its `FINDINGS.md` and interaction report                                       |
-| `evidence/LOCAL-AGENT-RESULTS/`                                                                       | 194  | The gate matrix plus `SCREENSHOT-INDEX.md` (a written index), `BROWSER-ENVIRONMENT.md`, `OPEN-FINDINGS.md`, `matrix.json`    |
-| `evidence/HOSTILE-RERUN-v5.17.126/`                                                                   | 32   | Home re-captures after fixes, with `home-measurements.json`                                                                  |
-| `evidence/overhaul-orth/`                                                                             | 8    | Mushaf tajweed on/off, desktop and mobile landscape                                                                          |
-| `evidence/wave2/`                                                                                     | 3    | Home baseline: desktop EN/AR, mobile EN                                                                                      |
-| `evidence/browser-v5.17.136/`                                                                         | 1    | One regression proof (audio after walk)                                                                                      |
-| `evidence/bilingual-matrix/`, `evidence/overhaul-e2e/`, `evidence/rendered-language/`, `qa/baseline/` | 0    | **JSON, not images** — layout reports per viewport, the 35-route census, rendered-language audit, and per-viewport baselines |
+| Folder                                                                                                | PNGs | What it is                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `evidence/STILLS-v5.17.341-2c6d828d/`                                                                 | 752  | **The reference set.** 47 surface-states, four viewports, both languages, both themes, from 5.17.341 (`2c6d828d`). `capture-report.json` and `README.md` sit beside the PNGs. |
+| `evidence/VISUAL-PROOF-v5.17.93/`                                                                     | 416  | Superseded. The widest of the old sweeps: 25 screens × states × EN/AR × light/dark × 4 viewports, `__top` and `__scrolled` variants                                           |
+| `evidence/HOSTILE-REVIEW-v5.17.125/`                                                                  | 428  | Superseded. The same matrix from the hostile review, plus its `FINDINGS.md` and interaction report                                                                            |
+| `evidence/LOCAL-AGENT-RESULTS/`                                                                       | 194  | Superseded. The gate matrix plus `SCREENSHOT-INDEX.md`, `BROWSER-ENVIRONMENT.md`, `OPEN-FINDINGS.md`, `matrix.json`                                                           |
+| `evidence/HOSTILE-RERUN-v5.17.126/`                                                                   | 32   | Superseded, and kept because it is a before/after pair: home re-captures after fixes, with `home-measurements.json`                                                           |
+| `evidence/overhaul-orth/`                                                                             | 8    | Superseded. Mushaf tajweed on/off, desktop and mobile landscape                                                                                                               |
+| `evidence/wave2/`                                                                                     | 3    | Superseded. Home baseline: desktop EN/AR, mobile EN                                                                                                                           |
+| `evidence/browser-v5.17.136/`                                                                         | 1    | Superseded. One regression proof (audio after walk)                                                                                                                           |
+| `evidence/bilingual-matrix/`, `evidence/overhaul-e2e/`, `evidence/rendered-language/`, `qa/baseline/` | 0    | **JSON, not images** — layout reports per viewport, the 35-route census, rendered-language audit, and per-viewport baselines                                                  |
 
-### 15.2 Coverage: 25 screens, 25 states, 4 viewports
+### 15.2 The set: 47 surface-states
 
-Viewports: **1440×900, 1024×768, 393×852, 360×800** (desktop, tablet, modern phone, small phone).
-Both languages (536 EN / 534 AR) and both themes (535 light / 535 dark) are covered at every viewport
-for every captured screen.
+Viewports: **1440×900, 1024×768, 393×852, 360×800** (desktop, tablet, modern phone, small phone). `Maps to`
+follows the screen numbering used through this document.
 
-| Still name                                       | States captured                                    | Maps to    |
-| ------------------------------------------------ | -------------------------------------------------- | ---------- |
-| `home`                                           | `landing`, `scrolled`                              | S01        |
-| `azkar-browser`, `azkar`                         | `landing`, `scrolled`, `details-open`              | S02        |
-| `focus`, `focus-mode`                            | `landing`, `counter-0/1/2`                         | S04        |
-| `mushaf`                                         | `reading`, `landing`, `tafsir-open`, `ayah-tapped` | S10        |
-| `mushaf-study-rail`                              | open/closed                                        | S12, S13   |
-| `quran-library`, `quran-reader`, `quran-invalid` | list, reading, error                               | S11        |
-| `tafsir`                                         | `tafsir-open`, `reading`                           | S14        |
-| `roots`                                          | `landing`, `reading`                               | S15        |
-| `tajweed-course`                                 | `landing`, `sections-open`, `secondary-open`       | S17        |
-| `tajweed-practice`                               | `landing`, `picker`                                | S18        |
-| `hadith`                                         | `landing`, `reading`                               | S36, S37   |
-| `prayer`                                         | `landing`, `method-open`, `disclosure-open`        | S20, S21   |
-| `player`, `player-more-open`                     | `landing`, `more-open`, `after-3s`                 | X02, S19   |
-| `settings`                                       | `landing`, `scrolled`, `details-open`              | S44        |
-| `offline`                                        | `landing`, `scrolled`                              | S47        |
-| `statistics`, `stats`                            | `landing`, `scrolled`                              | S29        |
-| `menu`, `main-menu-expanded`, `you`              | `menu-closed`, `menu-open`, `collapsed`, `landing` | PL-01, S28 |
+| Still name       | State             | Route                  | Maps to  | What the reader is looking at                                                                                          |
+| ---------------- | ----------------- | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `tasbih`         | `counting`        | `#/tasbih`             | S27      | the dial mid-count (21 of 33 on SubhanAllah), lifetime count and phrase chips                                          |
+| `checklist`      | `today`           | `#/checklist`          | S28      | today half-logged (fajr in congregation) with the seven-day strip behind it                                            |
+| `calendar`       | `notes`           | `#/calendar`           | S23      | the current Hijri month with two notes ahead and the fasting log behind it                                             |
+| `ramadan`        | `countdown`       | `#/ramadan`            | S24      | before Ramadan: the countdown to 1 Ramadan and Eid, with the days logged last Ramadan                                  |
+| `qibla`          | `located`         | `#/qibla`              | S22      | the compass with a located reader (Cairo)                                                                              |
+| `zakat`          | `filled`          | `#/zakat`              | S33      | prices and holdings filled in, nisab threshold computed from them                                                      |
+| `zakat`          | `result`          | `#/zakat`              | S33      | the same figures scrolled to the result: the due amount, the hawl date and last year behind it                         |
+| `quiz`           | `question`        | `#/quiz`               | S34      | a round in progress: the first question with its four choices                                                          |
+| `quiz`           | `answered`        | `#/quiz`               | S34      | one question answered: the chosen choice marked wrong, the correct one marked, the verdict line and Next               |
+| `quiz`           | `summary`         | `#/quiz`               | S34      | the end of a round: the score, the best score, Try again and Review mistakes                                           |
+| `journal`        | `entries`         | `#/journal`            | S32      | the saved duas: three entries, one marked answered                                                                     |
+| `certificate`    | `awarded`         | `#/certificate`        | S31      | a certificate earned from three memorised surahs and the pages read                                                    |
+| `garden`         | `grown`           | `#/garden`             | S30      | a grown plant from a lifetime of counted dhikr, with the seeds and pages it grew from                                  |
+| `ambient`        | `countdown`       | `#/ambient`            | S25      | the nightstand countdown to the next prayer, located                                                                   |
+| `kids`           | `progress`        | `#/kids`               | S42      | the kids home with a listen count and the short surah tiles                                                            |
+| `collections`    | `list`            | `#/collections`        | S06      | two collections with their counts                                                                                      |
+| `collection`     | `items`           | `#/collection/evening` | S06      | one collection open: its four items and the session launcher                                                           |
+| `favorites`      | `list`            | `#/favorites`          | S05      | four saved items with their categories and counts                                                                      |
+| `mood`           | `browse`          | `#/mood`               | S07      | the browse-by-need list with its live item counts                                                                      |
+| `search`         | `results`         | `#/search?q=mercy`     | S08      | a real query answered across the library and the Qur\u2019an                                                           |
+| `editor`         | `library`         | `#/editor`             | S45      | one custom library with a category and two authored items                                                              |
+| `mutashabihat`   | `drill`           | `#/mutashabihat`       | S16      | a look-alike round: the ayah and its surah choices                                                                     |
+| `my-notes`       | `notes`           | `#/my-notes`           | S40      | three ayah notes and one hadith note, with their references                                                            |
+| `about`          | `about`           | `#/about`              | S43      | the about screen with version and release notes                                                                        |
+| `category`       | `list`            | `#/category/morning`   | S03      | one adhkar category open with its items and per-item counts                                                            |
+| `mushaf`         | `ayah-detail`     | `#/mushaf?page=2`      | S12      | the ayah detail modal, opened on the page it came from (fullscreen tap)                                                |
+| `mushaf`         | `hifz-word`       | `#/mushaf?page=2`      | S39      | the hifz toolbar with a word-level memorise session running on the page                                                |
+| `palette`        | `open`            | `#/home`               | S09      | the command palette open over the home screen, before typing                                                           |
+| `home`           | `landing`         | `#/home`               | S01      | the Today landing for a returning reader: prayers, progress and the next-step cards                                    |
+| `home`           | `scrolled`        | `#/home`               | S01      | the landing scrolled past the fold, to the sections below it                                                           |
+| `library`        | `landing`         | `#/library`            | S02      | the Azkar library: every section with its live count and today progress                                                |
+| `library`        | `scrolled`        | `#/library`            | S02      | the library scrolled to the sections below the first row                                                               |
+| `focus`          | `landing`         | `#/focus`              | S04      | the Focus picker: categories to stay with                                                                              |
+| `mushaf`         | `reading`         | `#/mushaf`             | S10      | the 604-page mushaf open on its first spread                                                                           |
+| `mushaf`         | `ayah-tapped`     | `#/mushaf?page=2`      | S10      | an ayah tapped on the reading surface: the study tray with its translation and word chips                              |
+| `mushaf`         | `ayah-study-tray` | `#/mushaf?page=2`      | S14      | the study tray scrolled to its Tafsir & grammar sources section, filled (first release with a fillable tray: 5.17.341) |
+| `quran`          | `list`            | `#/quran`              | S11      | the classic reader surah list                                                                                          |
+| `quran`          | `reading`         | `#/quran/36`           | S11      | Ya-Sin open in the classic reader with translation and per-ayah controls                                               |
+| `roots`          | `landing`         | `#/roots`              | S15      | the root-families browser with its index                                                                               |
+| `hadith`         | `landing`         | `#/hadith`             | S36      | the hadith library grid: the canonical collections                                                                     |
+| `hadith`         | `reading`         | `#/hadith/bukhari`     | S37      | Sahih al-Bukhari open: its cards, grades and controls                                                                  |
+| `prayer`         | `landing`         | `#/prayer`             | S20, S21 | prayer times for a located reader, with the day log                                                                    |
+| `audio`          | `landing`         | `#/audio`              | X02, S19 | the reciters and audio manager with its catalogue                                                                      |
+| `settings`       | `landing`         | `#/settings`           | S44      | settings from the top: setup, appearance and the sections below                                                        |
+| `offline`        | `landing`         | `#/offline`            | S47      | the offline library and its download groups                                                                            |
+| `statistics`     | `landing`         | `#/statistics`         | S29      | statistics for a reader with history: the review, streaks and heatmap                                                  |
+| `tajweed-course` | `landing`         | `#/tajweed-course`     | S17      | the tajweed course landing with its eight stages                                                                       |
 
-### 15.3 What the stills do **not** cover
+### 15.3 What the stills still do **not** cover
 
-Twenty routes have no capture at all, so a port of those screens has behaviour (from §4) but no
-reference image:
+Nothing by route: all 35 routes have a still, and the four non-route surfaces have their own state.
 
-`tasbih` · `checklist` · `calendar` · `ramadan` · `qibla` · `zakat` · `quiz` · `journal` ·
-`certificate` · `garden` · `ambient` · `kids` · `collections` · `collection` · `favorites` · `mood` ·
-`search` · `palette` · `editor` · `mutashabihat` · `my-notes` · `about` — and the ayah-detail modal and
-the hifz toolbar are only visible as a state inside `mushaf`/`tafsir`.
+What remains uncovered is state that only exists after interaction deeper than one step, which the capture
+does not drive: a Ramadan actually in progress (the set is captured before it, so S24's fasting and taraweeh
+grids are the countdown variant, and the recapture belongs at the start of Ramadan 1448), and a collection
+inside a Focus session.
 
-For those, the reference is the running app plus `evidence/overhaul-e2e/route-census.json` (all 35
-routes with their paths, generated from `views.js`) and the capture scripts in `tests/e2e/`. Capturing
-them is a bounded job: the harness already exists and the naming convention is fixed.
+And **every still is one viewport-height frame, not a full-page capture.** Read the set as what a reader sees
+on arrival at four widths. Whatever sits below the fold on a long screen is not in any image here, and a port
+that treats a frame as the whole screen will drop it; §4 is the reference for the rest of a page.
+
+Three defects were found by this capture, all fixed in the release the set is dated to, so the frames show
+the fixed layout: the quiz's running header wrapped its correct-count badge to two lines at every viewport
+(the second `.view__meta` collapsed to 14×33); AMBIENT at 1440×900 left a 320px dead band on the right because
+`body.is-ambient` lacked the `#main` margin reset that `body.is-mushaf-fullscreen` has; and the study tray's
+Tafsir & grammar sources section painted a loading skeleton that never filled, because the tray opened with
+`tafsirTab: null` and no edition text was ever requested. The set was almost a picture of all three, which is
+why the harness refuses a frame that still carries a loading placeholder.
+
+One defect the set records rather than hides: at 393×852 and 360×800 the filled tafsir panel inside the study
+tray is wider than the tray that holds it, so its Arabic commentary is clipped at the right edge and the second
+edition tab is cut mid-label. It is a mobile-only overflow in the panel the v5.17.341 fix made fill; the
+desktop frames sit inside the tray correctly.
 
 ### 15.4 How to use this section
 
-For a screen that has stills: open the four viewports for `en-light` first (the default theme), then
-`ar-dark` (the hardest case: RTL plus dark), and implement against those eight images. For a screen
-that does not: implement from §4, then capture the result and compare it against the live web app
-before calling it done — which is the same discipline the web project applies to itself
-(`docs/DEVICE-TEST.md`, the four-viewport evidence matrix).
+Open the four viewports for `en-light` first (the default theme), then `ar-dark` (the hardest case: RTL plus
+dark), and implement against those eight images per surface-state. When a screen changes, re-run
+`scripts/stills-capture.mjs` at the new commit into a folder named for that commit rather than editing the
+set in place - the folder name is the set's only provenance, and a set drawn from two commits is a set nobody
+can date. Comparing the result against the live web app is the same discipline the web project applies to
+itself (`docs/DEVICE-TEST.md`, the four-viewport evidence matrix).
