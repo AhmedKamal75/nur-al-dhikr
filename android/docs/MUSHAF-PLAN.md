@@ -22,6 +22,16 @@ that travels between faces, sizes or pages is expressed in a unit the new contex
 also has - tatweels, not em; words, not whitespace tokens; lines accounted for,
 not lines that happen to fill.
 
+### Measure the problem, then one thing you assumed
+
+Four separate stretch measurements were made on this page before anyone checked
+whether the problem was the stretch. The type ratio, the line breaks and the page
+proportion were all downstream of it, and all three went unexamined until the
+stretch numbers had been tuned four times.
+
+The habit that would have found it in the first hour: measure the thing you
+believe is wrong, then measure one thing you have been taking for granted.
+
 ### A number's unit is part of the measurement
 
 A fraction of a column is only the same quantity if it is a fraction of the same
