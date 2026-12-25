@@ -13,6 +13,8 @@
  * — see the synthesized-reminder wiring in boot.js).
  */
 
+import { dateLocale } from '../core/i18n.js';
+
 export const DUA_JOURNAL_CAP = 1000;
 export const REFLECTIONS_CAP = 500;
 
@@ -86,6 +88,77 @@ export function isoWeekKey(date = new Date()) {
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   const week = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
   return `${d.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
+}
+
+/** The Monday of the ISO week a date falls in, in local time (the day the
+ *  reader's own calendar shows). */
+function isoWeekStart(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay() || 7;
+  d.setDate(d.getDate() - (day - 1));
+  return d;
+}
+
+/** A stored '2026-W52' back to the Monday it names, or null for a key that is
+ *  not one (an old or imported record can carry anything). */
+function isoWeekStartFromKey(key) {
+  const m = /^(\d{4})-W(\d{2})$/.exec(String(key || ''));
+  if (!m) return null;
+  const week = Number(m[2]);
+  if (week < 1 || week > 53) return null;
+  const start = isoWeekStart(new Date(Number(m[1]), 0, 4));
+  start.setDate(start.getDate() + (week - 1) * 7);
+  return isoWeekKey(start) === key ? start : null;
+}
+
+/**
+ * (5.17.337) The week's date span, for a reader: "21–27 December" /
+ * «٢١–٢٧ ديسمبر», and "28 December – 3 January" when the week crosses a month
+ * or a year.
+ *
+ * isoWeekKey above is the rotation unit, the storage key and the search
+ * filter — it is not a label. A panel headed "This week's reflection" that
+ * then shows "2026-W52" tells the reader a convention the app never states,
+ * in digits they do not read. The month is written once when both ends share
+ * it, the dash is the en dash journal.pageStatus already uses, and the
+ * formatting goes through dateLocale (C84) so the digits are the interface's
+ * own. English is en-GB so both languages lead with the day and the header
+ * does not change shape between them.
+ */
+export function weekRangeLabel(date = new Date(), lang = 'en') {
+  const at = date instanceof Date && Number.isFinite(date.getTime()) ? date : new Date();
+  const start = isoWeekStart(at);
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+  const locale = dateLocale(lang, 'en-GB');
+  const sameMonth =
+    start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+  const startText = start.toLocaleDateString(
+    locale,
+    sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
+  );
+  const endText = end.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
+  return sameMonth ? `${startText}\u2013${endText}` : `${startText} \u2013 ${endText}`;
+}
+
+/**
+ * (5.17.337) The date a saved reflection is filed under, for the reader:
+ * "Friday 25 December" / «الجمعة، ٢٥ ديسمبر». The row keeps its ISO week in
+ * <time datetime> — that is the machine's copy, where Latin is right — and
+ * shows a date a person can read. A record saved before `ts` existed falls
+ * back to its week's span, so it still says something.
+ */
+export function reflectionDateLabel(entry, lang = 'en') {
+  const ts = Number(entry?.ts);
+  const when = new Date(ts);
+  if (Number.isFinite(ts) && ts > 0 && Number.isFinite(when.getTime())) {
+    return when.toLocaleDateString(dateLocale(lang, 'en-GB'), {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+  }
+  const start = isoWeekStartFromKey(entry?.week);
+  return start ? weekRangeLabel(start, lang) : '';
 }
 
 /**
