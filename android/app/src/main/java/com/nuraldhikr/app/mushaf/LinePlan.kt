@@ -59,7 +59,7 @@ object LinePlanner {
     // 3.36em and six lines still short by the cap, so the remaining constraint
     // is capacity: legal joins per line times the cap. 5.0em is the next step of
     // the sweep, taken in the app rather than in a model.
-    private const val MAX_JOIN_EM = 6.0f
+    private const val MAX_JOIN_EM = 3.5f
 
     /** The longest unbroken run of tatweel in a word. */
     private fun longestRun(word: String): Int {
