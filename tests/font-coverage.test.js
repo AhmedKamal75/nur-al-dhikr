@@ -49,14 +49,31 @@ const isArabic = (cp) => ARABIC_RANGES.some(([lo, hi]) => cp >= lo && cp <= hi);
  *  what the Qur'an uses, and a stale list would quietly shrink it. */
 function corpusArabicCodepoints() {
   const seen = new Set();
-  const dir = join(ROOT, 'data/quran');
-  for (const file of readdirSync(dir)) {
+  // The verse corpus: what the surah reader draws.
+  const verseDir = join(ROOT, 'data/quran');
+  for (const file of readdirSync(verseDir)) {
     if (!/^\d+\.json$/.test(file)) continue;
-    const doc = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    const doc = JSON.parse(readFileSync(join(verseDir, file), 'utf8'));
     for (const ayah of doc.ayahs || []) {
       for (const ch of ayah.text || '') {
         const cp = ch.codePointAt(0);
         if (isArabic(cp)) seen.add(cp);
+      }
+    }
+  }
+  // The page corpus: what the mushaf reader draws, and what the native app
+  // draws byte for byte. A different encoding of the same text, so a face that
+  // serves the mushaf has to be measured against THIS one, not the other.
+  const pageDir = join(ROOT, 'data/mushaf');
+  for (const file of readdirSync(pageDir)) {
+    if (!/^\d+\.json$/.test(file)) continue;
+    const doc = JSON.parse(readFileSync(join(pageDir, file), 'utf8'));
+    for (const chapter of doc.chapters || []) {
+      for (const ayah of chapter.verses || []) {
+        for (const ch of ayah.text || '') {
+          const cp = ch.codePointAt(0);
+          if (isArabic(cp)) seen.add(cp);
+        }
       }
     }
   }
