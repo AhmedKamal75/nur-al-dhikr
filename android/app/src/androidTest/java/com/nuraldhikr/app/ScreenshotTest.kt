@@ -447,6 +447,10 @@ class ScreenshotTest {
                 "joins=${measured.joinsUsed} untouched=${measured.wordsUntouched}/${measured.wordsTotal} " +
                 "sp=${measured.fontSizeSp}",
         )
+        // The still is saved BEFORE the assertions: a run that fails on the
+        // counts is exactly the run whose picture is worth looking at, and the
+        // first version of this test threw before it drew anything.
+        save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
         // The numbers, asserted rather than read off the picture: on page 534 the
         // page is the one whose line filling the whole design was measured on, so
         // a regression there is a regression in what the page is for. The cap is
@@ -460,7 +464,6 @@ class ScreenshotTest {
                 "page 534: worst join ${measured.worstJoinEm}em is past the 3.5em cap"
             }
         }
-        save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test
