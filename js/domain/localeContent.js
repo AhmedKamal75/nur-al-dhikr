@@ -176,6 +176,12 @@ function mapSingleCollection(segment) {
     const refNums = (rest.match(/\d+\s*:\s*\d+(?:\s*[-–]\s*\d+)?/g) || []).join('، ');
     const arabicBits = containsArabic(rest) ? rest.trim() : '';
     const keep = [arabicBits, refNums].filter(Boolean).join(' ');
+    // THE ONE NAME THE MAP DOES NOT CARRY FOR THIS SLOT. The map's `collections`
+    // has no Qur'an entry; it names the Qur'an only as a grade word ("قرآن"),
+    // which is the right word in a citation's head and the wrong one where a
+    // source is named. So this literal stays until the map gains a collection
+    // entry for the Qur'an, and it is recorded in android/docs/CITATIONS.md as
+    // the last name living in this file rather than in the map.
     return keep ? `القرآن الكريم ${keep}` : 'القرآن الكريم';
   }
   for (const [prefix, ar] of COLLECTION_FOLDED) {

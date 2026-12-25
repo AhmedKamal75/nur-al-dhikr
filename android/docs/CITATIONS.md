@@ -48,3 +48,14 @@ same function the mushaf uses for ayah markers and page numbers - one convention
 not a second table. Verses keep their own shape ("3:173" -> "٣:١٧٣"), and a
 collection list with a matching number list pairs each number with its own book
 ("Sahih Muslim; Sunan Abi Dawud" + "2723; 5071").
+
+## The last name that lives outside the map
+
+`js/domain/localeContent.js` still holds one Arabic literal: `القرآن الكريم`, the
+word a Qur'an-sourced collection renders as. The map carries the Qur'an only as a
+grade word (`قرآن`), which is right at the head of a citation and wrong where a
+source is being named, so switching the web to the map's word would change site
+copy from «القرآن الكريم ٢:١٥٢» to «قرآن ٢:١٥٢». That is a copy decision, not a
+refactor, and it stays a literal until the map gains a collection entry for the
+Qur'an. Everything else in that file - `COLLECTION_AR`, `NARRATOR_AR`, the
+prefix table - is gone and read from the map.
