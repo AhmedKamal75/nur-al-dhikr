@@ -15073,43 +15073,6 @@
           "order": 18
         },
         {
-          "id": "drv-045",
-          "category_id": "faith",
-          "title": {
-            "en": "Supplication 4",
-            "ar": "الدعاء 4"
-          },
-          "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَعَافِنِي، وَاهْدِنِي، وَارْزُقْنِي",
-          "transliteration": "Allahummaghfir li, warhamni, wa 'afini, wahdini, warzuqni.",
-          "translation": {
-            "en": "",
-            "ar": ""
-          },
-          "reference": {
-            "collection": "Sahih Muslim",
-            "book": "",
-            "chapter": "",
-            "hadith": "2697",
-            "narrator": "Abu Bakr as-Siddiq (taught by the Prophet)",
-            "grading": "",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "repetitions": 1,
-          "virtues": {
-            "en": "",
-            "ar": ""
-          },
-          "tags": [
-            "general",
-            "comprehensive"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 19
-        },
-        {
           "id": "drv-046",
           "category_id": "faith",
           "title": {
@@ -15144,7 +15107,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 20
+          "order": 19
         },
         {
           "id": "drv-047",
@@ -15181,7 +15144,7 @@
           ],
           "related": [],
           "notes": "",
-          "order": 21
+          "order": 20
         }
       ]
     },
