@@ -50,6 +50,26 @@ that hardcoded a control the change had correctly removed - two things an
 `SKIP_PREPUSH=1 git push` exists so a broken tool cannot trap the work, and it
 prints that the gate will run the check afterwards.
 
+### How a report states a claim
+
+Written after 2026-12-26, when a commit message described an esc-order spec fix
+whose diff contained only the other spec, and the green that followed was for a
+file nobody had touched. A wrong verdict is an over-read of evidence; that was a
+report with no artifact behind it at all. The shape below makes that look wrong
+when it is written rather than hours later:
+
+a claim about a file cites the file and the line
+a claim about a run cites the command, or the run id and the sha
+"fixed" / "green" comes from reading the diff and the output, not from
+having intended the change
+a number comes from the run that produced it, never from an
+earlier run of a different tree
+
+If the artifact cannot be produced, the sentence says so: "not verified",
+"could not reproduce", "claimed but the diff does not contain it". An honest
+gap costs one follow-up; a claim without an artifact costs a gate cycle and the
+reader's trust in every other line of the report.
+
 ### Release notes
 
 Write them in plain language, newest first, under `## vX.Y.Z — a short title`.
