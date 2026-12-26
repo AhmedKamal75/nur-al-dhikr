@@ -49,6 +49,15 @@ object AlertScheduler {
     /** The second pass after a boot: nothing to show, only to re-arm. */
     const val ACTION_RESCHEDULE = "com.nuraldhikr.app.alerts.RESCHEDULE"
     private const val SECOND_PASS_REQUEST = 4711
+
+    /**
+     * A placeholder, not a rule: one number for prayers whose windows differ by
+     * hours. At Oslo near midsummer Fajr's window is 44 minutes, so an alert this
+     * late lands after sunrise; Dhuhr's window is over three hours, so this drops
+     * alerts that were still useful. The limit should be the alert's own window
+     * end, which the timetable already computes. See docs/ALERTS.md, "The late
+     * limit is a placeholder".
+     */
     private const val LATE_LIMIT_MILLIS = 60L * 60L * 1000L
 
     /** The promise this device can keep right now. */

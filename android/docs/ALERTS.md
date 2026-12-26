@@ -126,3 +126,48 @@ is usable:
 
 A "longer vibration pattern" satisfies neither of these and looks like the
 feature is done. It is not.
+
+## The late limit is a placeholder, and this is what it gets wrong
+
+`LATE_LIMIT_MILLIS` is sixty minutes for every prayer (`AlertScheduler.kt`, `LATE_LIMIT_MILLIS`).
+It is not a considered rule. It is the number that was easy to justify, and it
+was written before anyone measured a window.
+
+The app already knows when each window closes, because it computes the timetable
+that closes it. `DaySchedule.instantOf(Prayer.Sunrise)` ends Fajr, and the next
+prayer's instant ends each of the others; `PrayerSchedule.next()` already walks
+that order (`PrayerSchedule.kt`, `DaySchedule.instantOf` and `PrayerSchedule.next`). So the rule the constant should
+express is available in the tree and unused. What is missing is only the carrier:
+an `AlertSpec` does not hold its window's end, so `reschedule()` cannot compare
+against it.
+
+Measured with the app's own engine (MWL, standard Asr, 2026) by
+`PrayerWindowProbeTest`, which fails if these claims stop being true:
+
+| place | shortest Fajr → sunrise in 2026 | on | what a 60-minute limit does |
+| --- | --- | --- | --- |
+| Alexandria 31.2N | 80 min | 21 Feb | nothing wrong; 60 min always lands before sunrise |
+| Cairo 30.0N | 79 min | 22 Feb | same |
+| Istanbul 41.0N | 91 min | 19 Feb | same |
+| London 51.5N | 63 min | 11 Jun | lands 3 minutes before sunrise: passes, barely |
+| Oslo 59.9N | 44 min | 15 Jun | delivers a Fajr alert **16 minutes after sunrise** |
+
+Note the date: the shortest Fajr window is in February, not at the solstice. The
+angle Fajr is computed at and the rate the sun rises move in opposite directions,
+so the intuition "worst at midsummer" is wrong for Fajr at this latitude. The
+table is why the intuition does not get to decide.
+
+The constant errs the other way too. Dhuhr's window is Dhuhr → Asr, 184 to 281
+minutes at these places; Maghrib's is Maghrib → Isha, 44 to 135 minutes; Isha's
+is the whole night to Fajr. A Dhuhr alert two hours late is still inside its
+window and still useful, and the constant drops it as missed. Maghrib at Oslo on
+21 June has the same 44-minute window as Fajr there, so the same defect reaches
+it by the same arithmetic.
+
+**Decision, recorded rather than built** (the release gate comes first): the late
+limit becomes the alert's own window boundary. An alert may be delivered late
+only while its own window is open; past the boundary it is dropped and reported
+as missed, not shown. The optional before-reminder closes at its prayer, not at
+the prayer's window end, because "Dhuhr in twenty minutes" after Dhuhr has begun
+is worse than nothing. Until that lands, the constant stands, and this section is
+why it stands: it is a placeholder with a named failure, not a rule.
