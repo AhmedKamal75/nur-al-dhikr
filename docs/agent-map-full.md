@@ -418,11 +418,11 @@ job: (v5.17.226, C41) controller for the cross-tab strip. Holds the one current 
 
 job: (no header comment)
 
-- exports: `kidsRerouteHash` (function), `resetEphemeralCaches` (function), `resetStaleFetchGuards` (function), `onStateChange` (function)
+- exports: `maybeOpenRoutePanel` (function), `kidsRerouteHash` (function), `resetEphemeralCaches` (function), `resetStaleFetchGuards` (function), `onStateChange` (function)
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.ABOUT`, `VIEWS.AUDIO`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.ABOUT`, `VIEWS.AUDIO`, `VIEWS.CALENDAR`, `VIEWS.CERTIFICATE`, `VIEWS.HADITH`, `VIEWS.HOME`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.OFFLINE`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`, `VIEWS.SETTINGS`, `VIEWS.STATISTICS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/app/surahPlaybackMirror.js`
 
@@ -4724,6 +4724,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybeAutoDownloadEssentials`: `js/app/offlineJobs.js`
 - `maybeFollowRecitation`: `js/app/recitationFollow.js`
 - `maybeMarkNudgeShown`: `js/app/tickers.js`
+- `maybeOpenRoutePanel`: `js/app/stateSub.js`
 - `maybeProbeHadithBooks`: `js/app/offlineProbe.js`
 - `maybeProbeOfflineCache`: `js/app/offlineProbe.js`
 - `maybeProbeStorage`: `js/app/tickers.js`
@@ -7226,6 +7227,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybeautodownloadessentials`: `js/app/offlineJobs.js`
 - `maybefollowrecitation`: `js/app/recitationFollow.js`
 - `maybemarknudgeshown`: `js/app/tickers.js`
+- `maybeopenroutepanel`: `js/app/stateSub.js`
 - `maybeprobehadithbooks`: `js/app/offlineProbe.js`
 - `maybeprobeofflinecache`: `js/app/offlineProbe.js`
 - `maybeprobestorage`: `js/app/tickers.js`
@@ -9063,7 +9065,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/highlight-fold.test.js` — - (v5.17.329, C105) The search matched through a folded string and the highlight marked a literal one, so a row the index found could render with nothing marked in it: «بقره» (pins: `../js/core/utils.js`)
 - `tests/home-backup-invite.test.js` — (C30) the Home backup invitation. Decision reuses describeBackupSummary(state).nudge (one definition of stale + returning), plus real content to lose; dismissal is the existing (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/views/backupSummary.js`, `../js/views/home.js`)
 - `tests/home-design-c4.test.js` — C4 home design pass (HANDOFF §5d, B2.4). The review correction stands: home is 9 sections / 80 category tiles, not 560 items — so this pass ranks sections and tiles instead of (pins: `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/onboardingPanel.js`)
-- `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
+- `tests/home-invites.test.js` — (v5.17.56, merged-plan item 9) permanent. Browse-by-need below the fold + three calm home invitations (Hijri date note, Friday Al-Kahf, Ramadan countdown/companion): (pins: `../js/app/events.js`, `../js/app/handlers/worship.js`, `../js/app/stateSub.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/moods.js`, `../js/domain/ramadan.js`, `../js/domain/reminderPresets.js`, `../js/views/home.js`)
 - `tests/home-resume-names.test.js` — (C50 + CR-82, v5.17.249) the resume panel names what it shows. C50: the continue-reading card names the surah in the reader's language, (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/sessionFlags.js`, `../js/views/home.js`)
 - `tests/home-today-ribbon.test.js` — merged-plan item 3: time-aware Today. The Home hero grows from a next-only strip into a six-prayer ribbon (every prayer taps into the Prayer view; current/next highlighted), (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/router.js`, `../js/core/schema.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`)
 - `tests/homePanels.test.js` — home panel order + visibility: pure resolve/ move helpers and the settings sanitizer boundary. (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/state/initial.js`, `../js/domain/homePanels.js`)

@@ -40,6 +40,7 @@ import { ramadanInfo, nextRamadan } from '../js/domain/ramadan.js';
 import { fridayAnchor, dayKey } from '../js/domain/reminderPresets.js';
 import { adhkarBrowserHTML, homeInvitesHTML } from '../js/views/home.js';
 import { clickHandlers as worshipClick } from '../js/app/handlers/worship.js';
+import { maybeOpenRoutePanel } from '../js/app/stateSub.js';
 import { mergedClickHandlers } from '../js/app/events.js';
 import { en } from '../js/core/i18n/en.js';
 import { ar } from '../js/core/i18n/ar.js';
@@ -609,6 +610,8 @@ describe('a span under way is the card, and its last day says so', () => {
     assert.ok(html.includes(en['home.invite.sixTitleIn']), 'the six days render');
     assert.ok(html.includes(en['home.invite.sixBodyIn']), 'with their own body');
     assert.ok(html.includes(`data-view="${VIEWS.CALENDAR}"`), 'the door is the fasting panel');
+    assert.ok(html.includes('href="#/calendar?open=fasting"'), 'the route names the panel');
+    assert.ok(html.includes('data-query="open=fasting"'), 'the SPA tap carries it too');
     assert.ok(!html.includes('#/ramadan'), 'not the Ramadan companion — Shawwal is outside it');
   });
 
@@ -634,5 +637,26 @@ describe('a span under way is the card, and its last day says so', () => {
     const arHtml = hijriCard(homeInvitesHTML(withContent('ar'), firstHijriDay(9, 22)));
     assert.ok(arHtml.includes(ar['home.invite.lastTenTitleIn']), 'the Arabic span title renders');
     assert.ok(!arHtml.includes(en['home.invite.lastTenTitleIn']), 'and not the English one');
+  });
+});
+
+describe('the route that names a panel opens it, once', () => {
+  test('opens the fasting panel on arrival and never reopens what the reader closed', () => {
+    const el = { tagName: 'DETAILS', open: false, scrollIntoView() {} };
+    const prev = globalThis.document;
+    globalThis.document = { getElementById: (id) => (id === 'calendar-fasting' ? el : null) };
+    try {
+      const state = { activeView: VIEWS.CALENDAR, activeParams: { open: 'fasting' } };
+      maybeOpenRoutePanel(state);
+      assert.equal(el.open, true, 'the panel opens when the route names it');
+      el.open = false; // the reader closes it
+      maybeOpenRoutePanel({ ...state });
+      assert.equal(el.open, false, 'a later state change does not reopen it');
+      maybeOpenRoutePanel({ activeView: VIEWS.HOME, activeParams: {} });
+      maybeOpenRoutePanel(state);
+      assert.equal(el.open, true, 'arriving again opens it again');
+    } finally {
+      globalThis.document = prev;
+    }
   });
 });

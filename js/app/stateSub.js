@@ -92,6 +92,31 @@ import { buildHash } from '../core/router.js';
  * Every other settings change still re-renders normally. */
 const SELF_RENDERED_SETTING_KEYS = new Set(['fontScale', 'arabicFontScale', 'dailyGoal']);
 
+// Opened once per navigation, so a reader who closes the panel keeps it
+// closed; if the element is not painted yet the attempt is retried on the next
+// state change rather than being lost.
+let routePanelOpenedFor = null;
+export function maybeOpenRoutePanel(state) {
+  const wants =
+    state.activeView === VIEWS.CALENDAR && state.activeParams?.open === 'fasting'
+      ? 'calendar-fasting'
+      : null;
+  if (!wants) {
+    routePanelOpenedFor = null;
+    return;
+  }
+  if (routePanelOpenedFor === wants) return;
+  const el = document.getElementById(wants);
+  if (!el) return;
+  routePanelOpenedFor = wants;
+  if (el.tagName === 'DETAILS') el.open = true;
+  try {
+    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  } catch {
+    /* no layout in this environment */
+  }
+}
+
 function isSelfRenderedSettingsUpdate(action) {
   if (!action || action.type !== 'SETTINGS_UPDATE' || !action.patch) return false;
   const keys = Object.keys(action.patch);
@@ -486,6 +511,10 @@ export function onStateChange(stateArg, action) {
       void ensureOccasionContent();
     }
     updateCompassLifecycle(state);
+    // (2026-12-26) a route that names a panel opens it: the six days of
+    // Shawwal's CTA lands on the calendar with the fasting panel open, not a
+    // collapsed row to hunt for.
+    maybeOpenRoutePanel(state);
     updateRamadanLifecycle(state);
     updateHomeTickerLifecycle(state);
     updatePrayerTickerLifecycle(state);

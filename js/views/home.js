@@ -1047,7 +1047,10 @@ export function homeInvitesHTML(state, today = new Date()) {
     },
     sixOfShawwal: {
       view: VIEWS.CALENDAR,
-      params: {},
+      // The fasting panel is a collapsed disclosure on that page; the route
+      // names it so the tap lands with it open (see stateSub's opener).
+      params: { open: 'fasting' },
+      openPanel: 'fasting',
       copy: {
         titleIn: 'home.invite.sixTitleIn',
         bodyIn: 'home.invite.sixBodyIn',
@@ -1076,7 +1079,15 @@ export function homeInvitesHTML(state, today = new Date()) {
           title: escapeHTML(t(last ? span.copy.titleLast : span.copy.titleIn, lang)),
           line: escapeHTML(t(last ? span.copy.bodyLast : span.copy.bodyIn, lang)),
           extra: '',
-          cta: ctaLink(span.view, span.params, escapeHTML(t(span.copy.cta, lang))),
+          // (2026-12-26) the calendar CTA names the panel it opens: the href
+          // carries the param for a fresh load and data-query carries it
+          // through the SPA click handler, which builds params from the DOM.
+          cta: ctaLink(
+            span.view,
+            span.params,
+            escapeHTML(t(span.copy.cta, lang)),
+            span.openPanel ? ` data-query="open=${span.openPanel}"` : ''
+          ),
         });
       }
       const hijriDate = `${digits(st.hijri.day, lang)} ${pickLocale(st.hijri.monthName, lang)} ${digits(st.hijri.year, lang)} ${t('home.hijriOn', lang)}`;
