@@ -43,7 +43,11 @@ class AlertDeliveryProofTest {
         // The time is computed HERE rather than passed in: a runner argument carrying a
         // timestamp is fragile (gradle warns that it fights configuration caching) and
         // the test knows what "seventy-five seconds from now" means.
-        val at = System.currentTimeMillis() + 75_000
+        // The lead time is a plain integer the runner can set; seventy-five seconds is
+        // the kill scenario, and the reboot scenario needs minutes because the phone
+        // has to boot in between.
+        val lead = args.getString("lead")?.toLongOrNull() ?: 75L
+        val at = System.currentTimeMillis() + lead * 1000
         AlertNotifier.ensureChannels(context)
         AlertStore.replaceAll(context, emptyList())
 

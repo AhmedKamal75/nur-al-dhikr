@@ -98,3 +98,67 @@ if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
   exit 1
 fi
 echo "app process still dead when the notification was read: confirmed"
+
+# ---------------------------------------------------------------------------
+# THE SECOND SCENARIO: A REBOOT. Every alarm Android holds is deleted when the
+# device shuts down, so this is the path that decides whether a reader who restarts
+# their phone still gets an alert - and the app claims it re-arms on BOOT_COMPLETED.
+# The alert is armed four minutes out so the phone has time to boot and the receiver
+# has time to re-arm before the time arrives.
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
+adb shell rm -f /data/local/tmp/alert-proof-at.txt || true
+./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
+  -Pandroid.testInstrumentationRunnerArguments.proof=1 \
+  -Pandroid.testInstrumentationRunnerArguments.lead=240
+AT2="$(adb shell cat /data/local/tmp/alert-proof-at.txt | tr -d '\r')"
+if [ -z "$AT2" ]; then
+  echo "::error::the reboot scenario never armed an alert"
+  exit 1
+fi
+echo "reboot scenario: armed for $AT2 (epoch ms)"
+
+adb reboot || true
+adb wait-for-device
+for _ in $(seq 1 60); do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+  sleep 3
+done
+echo "boot completed: $(adb shell getprop sys.boot_completed | tr -d '\r')"
+# The device has just booted; give the receiver a moment to run.
+sleep 20
+adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
+if ! grep -q "$PKG" "$OUT/alarm-after-reboot.txt"; then
+  echo "::error::after a reboot the app holds no alarm: a reader who restarts their phone would get nothing until they open the app"
+  exit 1
+fi
+echo "alarm re-armed after reboot: $(grep -c "$PKG" "$OUT/alarm-after-reboot.txt") line(s)"
+
+NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
+WAIT2_MS=$(( AT2 + 15000 - NOW2_MS ))
+if [ "$WAIT2_MS" -gt 0 ]; then sleep $(( WAIT2_MS / 1000 )); fi
+sleep 5
+adb shell dumpsys notification --noredact > "$OUT/notification-after-reboot.txt"
+if ! grep -q "$PKG" "$OUT/notification-after-reboot.txt"; then
+  echo "::error::no notification after the reboot scenario"
+  exit 1
+fi
+echo "notification after reboot: found"
+adb shell cmd statusbar expand-notifications || true
+sleep 3
+adb exec-out screencap -p > "$OUT/alert-shade-after-reboot.png"
+adb shell cmd statusbar collapse || true
+echo "reboot shade screenshot: $OUT/alert-shade-after-reboot.png"
+
+# ---------------------------------------------------------------------------
+# WHY THERE IS NO SWIPE-FROM-RECENTS SCENARIO. The reader's real action is swiping
+# the card out of recents, and that removal is performed by the system UI, not by a
+# shell verb: `am` has no task-remove command on this API level. Driving it with
+# injected swipes across the recents screen would pass or fail on animation timing
+# rather than on the app, which is the exact shape of bug this file exists to avoid.
+# The two help dumps below are the evidence for that claim, so a later run can check
+# it instead of taking my word.
+adb shell am help > "$OUT/am-help.txt" 2>&1 || true
+adb shell cmd activity help > "$OUT/cmd-activity-help.txt" 2>&1 || true
+echo "task removal: no shell verb, see am-help.txt and cmd-activity-help.txt"
