@@ -31,8 +31,8 @@
     },
     {
       "path": "duas.json",
-      "bytes": 649596,
-      "sha256": "0b990700e24e6d4ab16982ddec9bce682a826ca56b20799aba09f631fde7e59e"
+      "bytes": 631965,
+      "sha256": "56609872f9e07142048c0b08d2d2ba85d917abdc71bea430a3e1aa12e7654f4d"
     },
     {
       "path": "hadith/abudawud.json",
@@ -11796,8 +11796,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4681,
-      "sha256": "8003d0487e80198a1b8bbbd3d7fa6966e1a57b396d1dc46092a81ab91968f671"
+      "bytes": 4572,
+      "sha256": "59a8c73348c81c50213c92e81a1eac37db2524a4927f97812c2430aaf9d63e93"
     },
     {
       "path": "zakat-notes.json",

@@ -20,35 +20,35 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.347 - The Qur'an page is the print's page
+## v5.17.347 - The page keeps its text offline
 
 Date: 2026-12-26
 
-- The Qur'an page now holds the print's own fifteen lines, set at the print's measure with the line ends where the print's are, inside a frame of our own drawing with the page number in the margin.
+- The Mushaf page now opens with its text after a first visit online. A file the page needs to place a verse's words on a printed line was never stored for offline use, so opening the mushaf once online and again without a connection gave you a page with no text on it. Nothing you see moves: page 604 before and after this release is the same image, pixel for pixel.
 
-Arabic title: صفحة المصحف هي صفحة المطبوع
+Arabic title: الصفحة تحتفظ بنصها دون اتصال
 
-Arabic: صفحة المصحف تحمل الآن أسطر المطبوع الخمسة عشر نفسها، بمقاسه، وأواخرها كأواخره، داخل إطار من رسمنا ورقم الصفحة في الهامش.
+Arabic: صفحة المصحف تفتح الآن بنصها بعد أول زيارة متصلة. كان ملف يحتاجه المصحف ليعرف موضع كلمات الآية في السطر المطبوع غير محفوظ للعمل دون اتصال، فكان فتح المصحف مرة متصلًا ثم فتحه دون اتصال يعطيك صفحة بلا نص. ولا شيء مما تراه يتحرك: الصفحة ٦٠٤ قبل هذا الإصدار وبعده صورة واحدة.
 
-## v5.17.346 - The du'a cards' citations hold, and the typeface is two rows
-
-Date: 2026-12-26
-
-- Thirteen du'a cards had a citation their page does not support: eight now cite the page that carries them, and five that had no page to point at no longer claim one. Three cards that never had a citation now say what they are instead of showing an empty space. The Arabic typeface setting is two rows now: the adhkar, the du'a cards and the tasbih follow the first, the Qur'an reader follows the second, and the mushaf page keeps its own face.
-
-Arabic title: إحالات بطاقات الأدعية تسندها صفحاتها، والخط صار صفّين
-
-Arabic: ثلاث عشرة بطاقة أدعية كانت تحمل إحالة لا تسندها صفحتها: ثمانٍ منها تُحيل الآن إلى الصفحة التي تحملها، وخمسٌ لم يكن لها ما تُحال إليه لم تعد تدّعي إحالة. وثلاث بطاقات لم تكن تُحيل إلى شيء صارت تقول ما هي بدل أن تعرض فراغًا. وصار إعداد الخط العربي صفّين: الأذكار وبطاقات الأدعية والمسبحة يتبعن الأول، وقارئ القرآن يتبع الثاني، وصفحة المصحف تبقى على خطها.
-
-## v5.17.345 - The du'a cards' citations are corrected
+## v5.17.346 - The Mushaf page is the printed page
 
 Date: 2026-12-26
 
-- Twelve du'a cards carried a citation their page does not support, whether a wrong book, a wrong number or a number pointing at an unrelated hadith, and each now says what it actually is, while twenty-five more now name the book their page is in.
+- The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. Your saved place follows the ayah you were reading rather than the page number it used to sit on.
 
-Arabic title: إحالات بطاقات الأدعية صُحّحت
+Arabic title: صفحة المصحف هي الصفحة المطبوعة
 
-Arabic: اثنتا عشرة بطاقة أدعية كانت تحمل إحالة لا تسندها صفحتها، بين كتابٍ خاطئ ورقمٍ خاطئ ورقمٍ يشير إلى حديث لا علاقة له بها، وصارت كل واحدة منها الآن تقول ما هي عليه، وخمسٌ وعشرون بطاقة أخرى تسمّي الآن الكتاب الذي هي فيه.
+Arabic: صفحة المصحف ترسم الآن صفحة مصحف المدينة المطبوع نفسها: الأسطر الخمسة عشر ذاتها، وينتهي كل سطر حيث ينتهي سطر المطبوع، على نفس عرض النص، داخل إطار مرسوم على غراره. وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة.
+
+## v5.17.345 - The Mushaf page breaks where the print breaks
+
+Date: 2026-12-26
+
+- Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.
+
+Arabic title: صفحات المصحف كالمطبوع
+
+Arabic: كل صفحة في المصحف تحمل الآن الآيات التي تحملها صفحة مصحف المدينة المطبوع نفسها، وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة التي كانت تحملها.
 
 ## v5.17.344 - The Scheherazade New face is now the full release
 

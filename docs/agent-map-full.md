@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 301 — data files: 34 — tests: 429
+- js modules: 301 — data files: 34 — tests: 428
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -890,7 +890,7 @@ job: settings sanitization (the stored-XSS boundary). (Split from core/config.js
 
 job: routes, Mushaf type/paper choices, hadith grades, theme palettes/shapes and the DEFAULT_SETTINGS tree. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
+- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `ARABIC_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -3159,7 +3159,7 @@ job: Settings reorganized into calm, purposeful sections — one panel per inten
 - exports: `settingsSectionIds` (function), `settingsSlugForSection` (function), `settingsSectionForSlug` (function), `openSettingsSectionFor` (function), `deferredSetupHTML` (function), `settingRow` (function), `SETTINGS_SECTIONS` (const), `SETTINGS_GROUPS` (const), `matchSettingsSection` (function), `renderSettings` (function)
 - emits: `add-preset`, `add-reminder`, `backup-link-file`, `content-restore-all`, `delete-reminder`, `export-backup`, `export-plan`, `export-writing`, `home-panel-move`, `home-panel-toggle`, `import-backup`, `import-plan`, `mushaf-set-tafsir`, `navigate`, `onboarding-reshow`, `profile-create`, `profile-delete`, `profile-switch`, `quick-tile-move`, `quick-tile-toggle`, `reset-all-data`, `restore-auto-backup`, `schedule-open-manager`, `set-setting`, `speech-voice-open`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-reminder`, `toggle-setting`, `verify-backup` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+90 more)
+- i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+87 more)
 - routes: `#/offline`, `VIEWS.AUDIO`, `VIEWS.OFFLINE`
 
 ### `js/views/statistics.js`
@@ -3895,7 +3895,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `QURAN_ROOTS_FULL_URL`: `js/core/config/quran.js`
 - `QURAN_ROOTS_URL`: `js/core/config/quran.js`
 - `QURAN_SURAH_URL`: `js/core/config/quran.js`
-- `QURAN_TEXT_FONTS`: `js/core/config/views.js`
 - `QURAN_WORDS_URL`: `js/core/config/quran.js`
 - `QURAN_WORD_STUDY_URL`: `js/core/config/quran.js`
 - `RAMADAN_COUNTDOWN_DAYS`: `js/domain/homeInvitations.js`
@@ -7897,7 +7896,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `quiet`: `js/app/persistRequest.js`
 - `quiz`: `js/app/quizDeck.js`, `js/core/config/app.js`, `js/domain/kids.js`, `js/domain/quiz.js`, `js/domain/tajweedPractice.js`, `js/views/quiz.js`
 - `quizmissrecords`: `js/domain/quiz.js`
-- `quran`: `js/app/renderer.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/domain/grammarDrill.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/rootAwareSearch.js`, `js/domain/roots.js`, `js/domain/tafsirSearch.js`, `js/services/mushaf.js`, `js/views/palette.js`, `js/views/quran.js`
+- `quran`: `js/app/renderer.js`, `js/core/config/quran.js`, `js/domain/grammarDrill.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/rootAwareSearch.js`, `js/domain/roots.js`, `js/domain/tafsirSearch.js`, `js/services/mushaf.js`, `js/views/palette.js`, `js/views/quran.js`
 - `quranaudiosurahurl`: `js/core/config/quran.js`
 - `quranaudiourl`: `js/core/config/quran.js`
 - `quranbookmark`: `js/domain/lastPosition.js`
@@ -9330,7 +9329,6 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/quiz-memory-5.2.85.test.js` — UP-08 cross-session weak-item memory. Pure domain + reducer + restore checks (no DOM, no network). (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/quiz.js`)
 - `tests/quiz-mistakes-5.2.80.test.js` — UP-08: missed ids feed a review round. Pure reducer + deck-builder checks (randomness only shuffles; membership assertions stay deterministic). (pins: `../js/app/quizDeck.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/quran-cards-match-mushaf.test.js` — every Qur'anic card, in every catalog file, is checked against the mushaf. A card whose reference is a Qur'anic verse must be a substring of that surah, compared by folded skeleton. This is the check… (pins: —)
-- `tests/quran-face-coverage.test.js` — a face offered for Qur'an text must be able to set every mark that text uses. WHY THIS EXISTS (pins: `../js/core/config/views.js`)
 - `tests/quran-invalid-route.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quran-last-opened.test.js` — (C66) the surah list marks the last surah that was opened, with a quiet text chip. It reads the bookmark's surah only: no position inside the surah, no number, no extra focus stop, no change to (pins: `../js/core/config.js`, `../js/views/quran.js`)
 - `tests/quran-loading-target.test.js` — (v5.17.243, C46) the loading branch names the verse the reader tapped. A verse link lands on the reader with the skeleton on screen and, before (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
