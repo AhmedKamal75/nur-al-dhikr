@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 301 — data files: 34 — tests: 431
+- js modules: 301 — data files: 34 — tests: 432
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1664,7 +1664,7 @@ job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exis
 
 job: where a verse's words sit on the page. The page's line grid (data/mushaf/lines.json) names, for every printed line, which words of which ayahs are on it: [surah, ayah, fromUnit, toUnit]. A
 
-- exports: `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function)
+- exports: `rawTokens` (function), `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5083,6 +5083,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ramadanTick`: `js/app/tickers.js`
 - `rankBrowserCategories`: `js/views/home.js`
 - `rankBrowserDocuments`: `js/views/home.js`
+- `rawTokens`: `js/domain/mushafLineRanges.js`
 - `reacquireWakeLockIfFullscreen`: `js/app/fullscreen.js`
 - `readAutoSnapshot`: `js/services/backup.js`
 - `readFileAsText`: `js/services/backup.js`
@@ -7937,6 +7938,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rather`: `js/services/moshafAvailability.js`
 - `ratio`: `js/domain/gestures.js`
 - `rawatib`: `js/domain/sunnah.js`
+- `rawtokens`: `js/domain/mushafLineRanges.js`
 - `reach`: `js/core/migration.js`, `js/views/palette.js`
 - `reaching`: `js/domain/completedCards.js`
 - `reacquirewakelockiffullscreen`: `js/app/fullscreen.js`
@@ -9244,6 +9246,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
 - `tests/mushaf-juz-label.test.js` — (v5.17.314) a medallion with nothing to name. The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the mushaf page's juz medallion on the tablet matrix. A facing page whose (pins: `../js/views/mushafReader.js`)
+- `tests/mushaf-line-coverage.test.js` — every token of every verse reaches the page, exactly once. The grid (data/mushaf/lines.json) names, per printed line, which words of (pins: `../js/domain/mushafLineRanges.js`)
 - `tests/mushaf-lines.test.js` — - the committed page-line grid is checked against the page data it is drawn from. android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V1 (pins: —)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)

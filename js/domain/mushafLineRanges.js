@@ -7,9 +7,15 @@
  * a whitespace token in our text:
  *
  *   - standalone waqf and pause marks are tokens but not words (the layout
- *     never counts them, and a range can never start or end on one);
- *   - 37:130 «إِلْ يَاسِينَ» is one word in the print and two tokens in our
- *     text, so the two tokens are one unit.
+ *     never counts them, and a range can never start or end on one).
+ *
+ * ONE UNIT IS ONE WORD TOKEN. The grid numbers every word, 37:130's
+ * «إِلْ يَاسِينَ» included, which the build learned the hard way (see the ONE ID
+ * PER WORD note in scripts/build-mushaf-lines.mjs: counting that pair as one
+ * unit shortened the sequence by one and misread 154 pages). This module used
+ * to apply the opposite rule - the pair as one unit - so its unit 4 did not
+ * exist, unitRangeToTokens returned null, and 37:130 rendered as nothing at
+ * all on page 451. One numbering, in one place.
  *
  * The renderer slices text by RAW TOKEN (it has to: the tokens are what it
  * emits spans for), so this module is the one place that converts a unit range
@@ -26,27 +32,23 @@ function isWordToken(tok) {
   return false;
 }
 
-/** Pairs our text splits that the print sets as one word. Layout only. */
-const JOINED = new Set(['إِلْ\u0000يَاسِينَ']);
-
 /**
  * The raw token bounds of every unit in a verse, in order.
  * Returns `[{ from, to }, ...]` where from/to are inclusive raw token indices.
  */
-export function unitRawBounds(text) {
-  const raw = String(text || '')
+export function rawTokens(text) {
+  return String(text || '')
     .trim()
     .split(/\s+/)
     .filter(Boolean);
+}
+
+export function unitRawBounds(text) {
+  const raw = rawTokens(text);
   const out = [];
   for (let i = 0; i < raw.length; i++) {
     if (!isWordToken(raw[i])) continue;
-    if (i + 1 < raw.length && JOINED.has(raw[i] + '\u0000' + raw[i + 1])) {
-      out.push({ from: i, to: i + 1 });
-      i++;
-    } else {
-      out.push({ from: i, to: i });
-    }
+    out.push({ from: i, to: i });
   }
   return out;
 }
@@ -74,9 +76,20 @@ export function unitRangeToTokens(text, fromUnit, toUnit) {
   ) {
     return null;
   }
+  // (2026-12-26) The grid names WORDS; the text also carries standalone marks
+  // between them, and a slice that began and ended on its words alone left
+  // every mark that fell at a line break rendered by neither side. 708 marks
+  // across the 604 pages went missing that way, including the rub el-hizb that
+  // opens a verse - the page simply did not carry them.
+  //
+  // A mark belongs to the segment that ends just before it, which is where it
+  // sits in the text and where the print sets it; any marks before a verse's
+  // first word belong to its first segment. Each token is then rendered
+  // exactly once: no mark dropped, no mark doubled, order untouched.
+  const raw = rawTokens(text);
   return {
-    from: units[from - 1].from,
-    to: units[to - 1].to,
+    from: from === 1 ? 0 : units[from - 1].from,
+    to: to === units.length ? raw.length - 1 : units[to].from - 1,
     // Which end of the verse this slice is: the FIRST segment carries the
     // deep-link target mark and the LAST carries the roundel, so a verse split
     // across lines is still one verse to a reader and one element to a query.

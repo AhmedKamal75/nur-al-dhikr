@@ -1,3 +1,7 @@
+# v5.17.349 - The printed marks stay on the page
+
+- Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.
+
 # v5.17.348 - The saved mushaf opens with its text
 
 - The mushaf you saved for offline use now opens with its text on the page.

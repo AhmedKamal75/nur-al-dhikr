@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.349",
+      "title": "The printed marks stay on the page",
+      "titleAr": "علامات الوقف تبقى على الصفحة",
+      "date": "2026-12-26",
+      "en": "Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.",
+      "ar": "كل علامة وقف أو تعليق تحملها الصفحة تظهر الآن حيث يضعها المطبوع. كان القارئ يُسقط العلامات التي تقع عند انتقال السطر، وآية واحدة لم تكن تُرسم أصلًا."
+    },
+    {
       "version": "5.17.348",
       "title": "The saved mushaf opens with its text",
       "titleAr": "المصحف المحفوظ يفتح بنصّه",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.",
       "ar": "كل صفحة في المصحف تحمل الآن الآيات التي تحملها صفحة مصحف المدينة المطبوع نفسها، وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة التي كانت تحملها."
-    },
-    {
-      "version": "5.17.344",
-      "title": "The Scheherazade New face is now the full release",
-      "titleAr": "خط Scheherazade New صار النسخة الكاملة",
-      "date": "2026-12-26",
-      "en": "Nothing you see moves, and the Scheherazade New face you can choose for the Qur'an page is now the complete upstream file, as its licence requires.",
-      "ar": "لا شيء مما تراه يتحرك، وخطُّ Scheherazade New الذي يمكنك اختياره لصفحة المصحف صار الآن الملف الأصلي كاملًا، كما تقتضي رخصته."
     }
   ]
 }

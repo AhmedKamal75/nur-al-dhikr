@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.349 - The printed marks stay on the page
+
+Date: 2026-12-26
+
+- Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.
+
+Arabic title: علامات الوقف تبقى على الصفحة
+
+Arabic: كل علامة وقف أو تعليق تحملها الصفحة تظهر الآن حيث يضعها المطبوع. كان القارئ يُسقط العلامات التي تقع عند انتقال السطر، وآية واحدة لم تكن تُرسم أصلًا.
+
 ## v5.17.348 - The saved mushaf opens with its text
 
 Date: 2026-12-26
