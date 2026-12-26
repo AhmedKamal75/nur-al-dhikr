@@ -16,19 +16,20 @@ shape how an entry has to be written:
   replaces the first. An entry with no `Arabic title:` line falls back to the
   English title rather than to nothing, and `npm run whats-new` names every
   entry that fell back, because the fallback is a safety net and not a design.
+- A note that describes a state rather than a fix commits us to noticing when the state changes. 5.17.351's note says the foot of the page is left as paper; when a later release fills it, that note has to say the foot now fills, or a reader who remembers the paper reads the change as a change of mind.
 - A new entry goes directly under this header, above the previous newest one:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.351 - Fullscreen sets the page to its measure
+## v5.17.351 - The lines in fullscreen sit inside the page
 
 Date: 2026-12-27
 
-- In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. On a phone the lines were 163% of the page's width with their ends cut off and the marks of one row sitting on the letters of the next; they now sit inside the page, with paper left at the foot until the typeface question is settled.
+- In fullscreen each line is now set from the width of the printed line rather than grown until the column filled the screen, and each row is as tall as its own type. On a phone the lines ran past the edge of the page with their ends cut off, and a row's marks sat on the letters of the row below. They now sit inside the page, and the foot of the page is left as paper.
 
-Arabic title: الشاشة الكاملة تضبط الصفحة على عرض السطر
+Arabic title: الأسطر في ملء الشاشة صارت داخل الصفحة
 
-Arabic: في الشاشة الكاملة يُضبط حجم خط الصفحة الآن على عرض السطر المطبوع لا على امتلاء العمود، ويتبع كل سطر حجم خطه. كان السطر على الهاتف ١٦٣٪ من عرض الصفحة وتُقطع نهايته، وتقع علامات السطر على حروف السطر التالي؛ وهو الآن داخل الصفحة، مع ورقة متبقية في أسفلها حتى يُحسم أمر الخط.
+Arabic: في ملء الشاشة يُضبط كل سطر على عرض سطر المطبوع بدل أن يُكبَّر حتى يملأ الشاشة، ويأخذ كل صفٍّ ارتفاعه من خطّه. كان السطر في الهاتف يتجاوز حدّ الصفحة فيُقطع آخره، وتقع علامات الصف على حروف الصف الذي تحته. وصارت الأسطر الآن داخل الصفحة، وأسفلها ورقٌ أبيض كما هو.
 
 ## v5.17.350 - Every mark the page carries is drawn where the print sets it
 

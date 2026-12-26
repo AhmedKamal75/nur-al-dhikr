@@ -1,6 +1,6 @@
-# v5.17.351 - Fullscreen sets the page to its measure
+# v5.17.351 - The lines in fullscreen sit inside the page
 
-- In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. On a phone the lines were 163% of the page's width with their ends cut off and the marks of one row sitting on the letters of the next; they now sit inside the page, with paper left at the foot until the typeface question is settled.
+- In fullscreen each line is now set from the width of the printed line rather than grown until the column filled the screen, and each row is as tall as its own type. On a phone the lines ran past the edge of the page with their ends cut off, and a row's marks sat on the letters of the row below. They now sit inside the page, and the foot of the page is left as paper.
 
 # v5.17.350 - Every mark the page carries is drawn where the print sets it
 

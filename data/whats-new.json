@@ -3,11 +3,11 @@
   "releases": [
     {
       "version": "5.17.351",
-      "title": "Fullscreen sets the page to its measure",
-      "titleAr": "الشاشة الكاملة تضبط الصفحة على عرض السطر",
+      "title": "The lines in fullscreen sit inside the page",
+      "titleAr": "الأسطر في ملء الشاشة صارت داخل الصفحة",
       "date": "2026-12-27",
-      "en": "In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. …",
-      "ar": "في الشاشة الكاملة يُضبط حجم خط الصفحة الآن على عرض السطر المطبوع لا على امتلاء العمود، ويتبع كل سطر حجم خطه. كان السطر على الهاتف ١٦٣٪ من عرض الصفحة وتُقطع نهايته، وتقع علامات السطر على حروف السطر التالي؛ وهو الآن داخل الصفحة، مع ورقة متبقية في أسفلها حتى يُحسم أمر الخط."
+      "en": "In fullscreen each line is now set from the width of the printed line rather than grown until the column filled the screen, and each row is as tall as its own type. …",
+      "ar": "في ملء الشاشة يُضبط كل سطر على عرض سطر المطبوع بدل أن يُكبَّر حتى يملأ الشاشة، ويأخذ كل صفٍّ ارتفاعه من خطّه. كان السطر في الهاتف يتجاوز حدّ الصفحة فيُقطع آخره، وتقع علامات الصف على حروف الصف الذي تحته. وصارت الأسطر الآن داخل الصفحة، وأسفلها ورقٌ أبيض كما هو."
     },
     {
       "version": "5.17.350",
