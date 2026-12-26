@@ -31,6 +31,19 @@ const bare = (t) =>
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
 const BASMALA_MARK = bare('\u0628\u0650\u0633\u0652\u0645\u0650');
 
+/**
+ * (2026-12-26) The banner - and the bismillah guard with it - moved out of
+ * mushafReader.js into views/mushafSurahBanner.js when that file hit its line
+ * cap. These tests read the guard where it now lives, and the caller's
+ * "does this chapter start here" decision separately, because the guard is
+ * split across the two by design: the renderer knows the page, the banner
+ * knows the header.
+ */
+const bannerGuard = () =>
+  src('js/views/mushafSurahBanner.js').match(/const showBismillah\s*=\s*([^;]+);/s)?.[1] ?? '';
+const callerPassesStartsHere = () =>
+  /showBanner:\s*chapter\.startsHere/.test(src('js/views/mushafReader.js'));
+
 /** The chapter that starts on this page, if any. */
 const openerOf = (doc) => doc.chapters.find((c) => c.startsHere) ?? null;
 /** Does this chapter's first verse begin with the Basmala? */
@@ -46,8 +59,8 @@ test('Al-Fatiha prints the Basmala exactly once, as ayah 1', () => {
   );
 
   // And the renderer must therefore not add a header on top of it.
-  const reader = src('js/views/mushafReader.js');
-  const guard = reader.match(/const showBismillah\s*=\s*([^;]+);/s)?.[1] ?? '';
+  const guard = bannerGuard();
+  assert.ok(callerPassesStartsHere(), 'the page renderer still says which chapters start here');
   assert.match(
     guard,
     /chapter\.number\s*!==\s*1/,
@@ -58,17 +71,15 @@ test('Al-Fatiha prints the Basmala exactly once, as ayah 1', () => {
 test('At-Tawbah still prints no Basmala', () => {
   const tawba = openerOf(page(187));
   assert.equal(tawba.number, 9, 'page 187 should open At-Tawbah');
-  const guard = src('js/views/mushafReader.js').match(/const showBismillah\s*=\s*([^;]+);/s)?.[1];
-  assert.match(guard ?? '', /chapter\.number\s*!==\s*9/);
+  assert.match(bannerGuard(), /chapter\.number\s*!==\s*9/);
 });
 
 test('every other surah that starts on a page still gets its header Basmala', () => {
   // The exclusion must stay narrow. A guard that dropped chapter 2 or 3 as
   // collateral would also "pass" the first two tests while silently removing
   // the header from surahs that genuinely need it.
-  const guard = src('js/views/mushafReader.js').match(/const showBismillah\s*=\s*([^;]+);/s)?.[1];
-  assert.match(guard ?? '', /chapter\.startsHere/);
-  const excluded = [...(guard ?? '').matchAll(/chapter\.number\s*!==\s*(\d+)/g)].map((m) =>
+  assert.ok(callerPassesStartsHere(), 'the header is drawn only where a surah starts');
+  const excluded = [...bannerGuard().matchAll(/chapter\.number\s*!==\s*(\d+)/g)].map((m) =>
     Number(m[1])
   );
   assert.deepEqual(

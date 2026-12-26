@@ -63,6 +63,10 @@ describe('accessibility budget (static)', () => {
     // studyTray.js is a tray partial rendered inside ayah rows (v5.17.54),
     // same precedent — exempt, headings live in the hosting view.
     const PARTIALS = new Set([
+      // (2026-12-26) the surah banner is a header band inside the page, not a
+      // view: its heading is the surah name it prints, and the page owns the
+      // document structure. Extracted from mushafReader.js, same precedent.
+      'mushafSurahBanner.js',
       'playerBar.js',
       'installRow.js',
       'studyTray.js',

@@ -312,6 +312,7 @@ const APP_SHELL = [
   'js/views/mushafPageFind.js',
   'js/views/onboardingPanel.js',
   'js/views/mushafReader.js',
+  'js/views/mushafSurahBanner.js',
   'js/views/mutashabihat.js',
   'js/views/myNotes.js',
   'js/views/offline.js',

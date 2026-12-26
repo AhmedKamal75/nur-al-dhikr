@@ -133,10 +133,19 @@ describe('the page draws its own bismillah', () => {
     assert.notEqual(MUSHAF_BISMILLAH, BISMILLAH_AR, 'which is what the reader drew before');
   });
 
-  test('the page reader draws that string and no longer reaches for the verse one', () => {
-    const src = readFileSync(join(ROOT, 'js/views/mushafReader.js'), 'utf8');
-    assert.ok(src.includes('MUSHAF_BISMILLAH'), 'the page draws the page’s bismillah');
-    assert.ok(!/\bBISMILLAH_AR\b/.test(src), 'and no longer imports the verse corpus’s');
+  test('the page banner draws that string and no longer reaches for the verse one', () => {
+    // (2026-12-26) the banner moved out of mushafReader when that file hit its
+    // line cap, so the check follows the code that draws the bismillah.
+    const banner = readFileSync(join(ROOT, 'js/views/mushafSurahBanner.js'), 'utf8');
+    assert.ok(banner.includes('MUSHAF_BISMILLAH'), 'the page draws the page’s bismillah');
+    // The comment above the code names the constant it replaced, so this checks
+    // the import list rather than every mention.
+    assert.ok(
+      !/import\s*\{[^}]*\bBISMILLAH_AR\b/.test(banner),
+      'and no longer imports the verse corpus’s'
+    );
+    const reader = readFileSync(join(ROOT, 'js/views/mushafReader.js'), 'utf8');
+    assert.ok(reader.includes('mushafSurahBannerHTML'), 'the page renders that banner');
   });
 
   test('every surah opens on a page the constant covers', () => {

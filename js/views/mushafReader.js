@@ -57,7 +57,8 @@ import {
 // so the book and the jump drawer's "you are here" cannot drift apart — see
 // mushafRoutePage() there.
 import { mushafRoutePage } from './mushafJump.js';
-import { renderAyahWords, buildBismillahHTML } from './tafsirPanel.js';
+import { renderAyahWords } from './tafsirPanel.js';
+import { mushafSurahBannerHTML } from './mushafSurahBanner.js';
 import * as tafsirPanel from './tafsirPanel.js';
 // (v5.17.54, merged-plan item 7) the inline study tray lives in its own
 // module — this file stays under its 800-line cap (see
@@ -70,7 +71,6 @@ import { sleepSnapshot } from '../services/surahPlayback.js';
 // via actions.setMushafSession — no module setters remain here.
 export { buildMushafBookmarks } from './mushafBookmarks.js';
 import { tajweedPrefsOf } from '../domain/tajweed.js';
-import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
@@ -109,7 +109,6 @@ export { pageChapters, buildMushafPlayPick } from './mushafPlayer.js';
  */
 export { setFlipDirection, setFullscreenAnim } from '../ui/readingTokens.js';
 import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens.js';
-import { ayahCountPhrase } from '../core/i18n/plural.js';
 
 export function renderMushaf(state, { preview = false } = {}) {
   const lang = state.settings.language;
@@ -190,38 +189,9 @@ export function renderMushaf(state, { preview = false } = {}) {
   const chaptersOf = (doc, rov) =>
     doc.chapters
       .map((chapter) => {
-        const showBanner = chapter.startsHere;
-        // The Bismillah is a header for every surah that opens with one, and
-        // that is not every surah. At-Tawbah has none. Al-Fatiha is the case
-        // this guard originally missed: there the Basmala *is* ayah 1, so a
-        // header band plus the numbered verse printed the same words twice on
-        // the most-read page in the mushaf. data/mushaf/1.json has it right —
-        // verse 1 carries the text and there is no separate header entry — so
-        // the renderer was the thing corrupting correct data.
-        const showBismillah = chapter.startsHere && chapter.number !== 9 && chapter.number !== 1;
-        // The printed mushaf announces a new surah with a header band:
-        // an ornament-framed cartouche carrying the surah name, flanked by
-        // decorative diamonds, with the Bismillah in gilded calligraphy
-        // beneath it wherever the surah opens.
-        // The banner doubles as the surah's recite button (tap the cartouche
-        // to listen from its start) — no extra chrome on the paper, just an
-        // affordance with a matching label.
-        const recitingBanner =
-          state.surahPlayback?.active &&
-          Number(state.surahPlayback.surah) === Number(chapter.number);
-        const banner = showBanner
-          ? `
-      <button type="button" class="mushaf-surah-banner" data-action="surah-play" data-surah="${chapter.number}" aria-label="${escapeHTML(chapter.titleAr)} — ${t(recitingBanner ? 'audio.reciteStop' : 'audio.reciteSurah', lang)}" title="${t(recitingBanner ? 'audio.reciteStop' : 'audio.reciteSurah', lang)}">
-        <span class="mushaf-surah-banner__flank" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg></span>
-        <span class="mushaf-surah-banner__frame">
-          <span class="mushaf-surah-banner__name">${escapeHTML(chapter.titleAr)}</span>
-          ${surahAyahCountLine(state, chapter, lang)}
-        </span>
-        <span class="mushaf-surah-banner__flank" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg></span>
-      </button>
-        ${showBismillah ? buildBismillahHTML({ text: MUSHAF_BISMILLAH, surah: chapter.number, style: prefs.bismillahStyle, cls: 'mushaf-bismillah', lang, underline: prefs.wordByWordStudy && prefs.wordUnderline, tajweed: prefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}
-    `
-          : '';
+        const banner = mushafSurahBannerHTML(state, chapter, lang, {
+          showBanner: chapter.startsHere,
+        });
 
         const versesHtml = chapter.verses
           .map((v) => {
@@ -473,20 +443,6 @@ function surahCartoucheCount(state, doc) {
     : null;
   if (!Number.isFinite(n)) return '';
   return ` \u00B7 ${toEasternArabicNumerals(n)}`;
-}
-
-/**
- * (v4.5) The ayah count under a starting surah's banner — the informative
- * line a printed mushaf sets beneath its surah cartouche. quran-meta is
- * loaded by ensureMushafData (audio URLs need it), so this resolves on
- * the first real render; until then the banner simply omits the line.
- */
-function surahAyahCountLine(state, chapter, lang) {
-  const n = state.quran.meta?.surahs?.find(
-    (s) => Number(s.number) === Number(chapter.number)
-  )?.ayahCount;
-  if (!Number.isFinite(n)) return '';
-  return `<span class="mushaf-surah-banner__meta">${escapeHTML(ayahCountPhrase(n, lang))}</span>`;
 }
 
 /** Flip-anim classes vs the fullscreen transition: the --no-anim pref
