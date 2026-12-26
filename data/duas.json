@@ -9044,24 +9044,24 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "2311",
+            "hadith": "2:255",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead."
           },
-          "grade": "Sahih",
+          "grade": "Quran",
           "custom_grade": {
             "en": "",
             "ar": ""
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The Prophet said: Whoever recites Ayat al-Kursi after every obligatory prayer, nothing will prevent him from entering Paradise except death. (Sunan an-Nasa'i 994). It is also said that nothing over you which does not have the permission of Allah if you say it morning and evening.",
-            "ar": "قال النبي ﷺ: من قرأ آية الكرسي دبر كل صلاة مفروضة لم يمنعه من دخول الجنة إلا الموت. (النسائي 994) وقيل: من قالها صباحا ومساء لم يقربه شيء بغير إذن الله."
+            "en": "The Prophet said: whoever recites Ayat al-Kursi when he lies down, a guardian from Allah remains with him and no devil comes near him until morning. (Sahih al-Bukhari 2311)",
+            "ar": "قال النبي ﷺ: من قرأ آية الكرسي حين يأوي إلى فراشه لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح. (صحيح البخاري ٢٣١١)"
           },
           "audio": null,
           "image": null,
@@ -9271,24 +9271,24 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "2311",
+            "hadith": "2:255",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "Quran",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead. Two editorial sentences were removed from the virtue: that its recitation is a powerful protection against jinn and the evil eye, and that scholars make it a core of every ruqyah session. Neither is on the page."
           },
-          "grade": "Sahih",
+          "grade": "Quran",
           "custom_grade": {
             "en": "",
             "ar": ""
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The Prophet ﷺ said: \"Whoever recites Ayat al-Kursi when he lies down, there will remain with him a guardian from Allah, and no devil will approach him until morning.\" Its recitation is a powerful protection against jinn, evil eye, and all forms of spiritual harm. Scholars include it as a core verse in every ruqyah session.",
-            "ar": "قال النبي ﷺ: من قرأ آية الكرسي حين يأوي إلى فراشه لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح. وهي حماية قوية من الجن والعين وكل ضر روحي، ويجعلها العلماء أصلا في كل جلسة رقية."
+            "en": "The Prophet said: whoever recites Ayat al-Kursi when he lies down, a guardian from Allah remains with him and no devil comes near him until morning. (Sahih al-Bukhari 2311)",
+            "ar": "قال النبي ﷺ: من قرأ آية الكرسي حين يأوي إلى فراشه لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح. (صحيح البخاري ٢٣١١)"
           },
           "audio": null,
           "image": null,
