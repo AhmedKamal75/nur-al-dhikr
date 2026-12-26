@@ -208,3 +208,17 @@ has not been shown to make a sound on real hardware.**
 
 That is worth writing down rather than passing off a quiet emulator as a working
 adhan. The next step that changes it is a phone, not another flag.
+
+WHAT THE PLATFORM DOES RECORD is vibration, and the proof now reads it. After the
+alert fired with the app dead, the system's own vibration history for the package
+shows one entry: 2401 ms, segments of 600/300/600/300/600 - the channel's pattern,
+note for note. So the alert did not merely appear in the shade: it reached the
+device's vibration motor, which is the half a reader in a pocket actually feels. On
+a phone the sound is the other half, and it is still the untested one.
+
+The "Silent" section is therefore about sound and not about the app: the shade files
+a notification there when it cannot alert audibly, and this device has no audio to
+alert with. The emulator does not even set `ro.audio.silent`; it simply has no
+output, and a notification with a channel sound and a recorded vibration still lands
+under "Silent" there. That is why the vibration record, not the section header, is
+the evidence.
