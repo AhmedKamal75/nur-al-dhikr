@@ -2993,7 +2993,7 @@ ls js/domain/*.js | wc -l           # 88 domain modules
 ls js/services/*.js | wc -l         # 32 services
 ls assets/css/*.css | wc -l         # 11 stylesheets
 cat assets/css/*.css | wc -l        # 21,884 lines of CSS
-grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (178 distinct names)
+grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (161 distinct names)
 grep -o "^\s\{2\}'[a-z0-9-]*':" js/app/handlers/*.js | wc -l   # 466 handler actions
 ls tests/*.test.js | wc -l          # 420 test files
 ```
@@ -3008,10 +3008,10 @@ If any of these prints a different number from the one in this document, the doc
 21,884 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
 properties the app reads and re-declares the ones that change per theme, so a count of them depends on
 whether a re-declaration counts, and this document states no number it cannot reproduce. The 257 that
-stood here had no definition and no command behind it: the tree holds 240 declarations and 178 distinct
-names (`grep -c '^\s*--[a-z-]*:' assets/css/variables.css`, and the same without `-c` piped through
-`sort -u`), so the sentence names the token file and leaves the number to whoever writes the
-definition. Components use
+stood here had no definition and no command behind it: the tree holds 240 declarations and 161 distinct
+names (`grep -c '^\s*--[a-z-]*:' assets/css/variables.css` for the declarations; the same pattern with
+`-o`, leading space trimmed, through `sort -u` for the names), so the sentence names the token file and
+leaves the number to whoever writes the definition. Components use
 tokens where they can and one-off pixel values where they have not been normalised — that distinction
 is stated below for each axis, because a native port needs to know which parts are a system and which
 are history.
