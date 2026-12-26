@@ -20,27 +20,25 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.344 - The Qur'an typeface is now the full release
+## v5.17.344 - The Scheherazade New face is now the full release
 
 Date: 2026-12-26
 
-- The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. Nothing you see moves: the same characters, the same shapes, the same pages.
+- Nothing you see moves, and the Scheherazade New face you can choose for the Qur'an page is now the complete upstream file, as its licence requires.
 
-Arabic title: خط المصحف صار النسخة الكاملة
+Arabic title: خط Scheherazade New صار النسخة الكاملة
 
-Arabic: الخط الذي تُرسم به صفحة المصحف كان نسخة مختصرة من إصدار Scheherazade New. وصار الآن الملف الأصلي كاملًا. ولا شيء مما تراه يتحرك، فالحروف نفسها والأشكال نفسها والصفحات نفسها.
+Arabic: لا شيء مما تراه يتحرك، وخطُّ Scheherazade New الذي يمكنك اختياره لصفحة المصحف صار الآن الملف الأصلي كاملًا، كما تقتضي رخصته.
 
 ## v5.17.343 - A tap on the page now shows the page
 
 Date: 2026-12-26
 
-- Tap an ayah on a page and the detail now shows that page's own text, letter for letter. Before, it showed the same ayah spelled a different way: on page 416 the page printed the dotless final letter and the tap showed the dotted one. An image shared from a page carried that other spelling too. The bismillah at the head of each surah now comes from the page as well.
-- The dua category count on the About screen is counted from what the app actually holds rather than typed by hand. It used to say 41.
-- The last ten nights and the six days of Shawwal now have a card while they are running, not only before they start. It stays up until the last day, says when it is closing, and opens the Ramadan companion or the voluntary-fasting panel directly.
+- Tap an ayah and the detail now shows that page's own text, the bismillah comes from the page, the dua count is counted from the app rather than typed so it no longer says 41, and the last ten nights and the six days of Shawwal have a card while they run. Before, the tap showed the same ayah spelled a different way: on page 416 the page printed the dotless final letter and the tap showed the dotted one, and an image shared from a page carried that other spelling too. The card stays up until the last day, says when it is closing, and opens the Ramadan companion or the voluntary-fasting panel directly.
 
 Arabic title: النقر على الصفحة يعرض نصّها
 
-Arabic: انقر آيةً في الصفحة فتأتي التفاصيل بنصّ تلك الصفحة نفسها، حرفًا بحرف. كان قبل ذلك يعرض الآية نفسها برسم آخر، ففي الصفحة ٤١٦ طُبع الحرف الأخير بلا نقطة بينما عرض النقر الحرف المنقوط. والصورة المشتركة من الصفحة كانت تحمل ذلك الرسم الآخر أيضًا. والبسملة في أول كل سورة صارت تأتي من الصفحة كذلك. عدد أقسام الأدعية في شاشة «عن التطبيق» يُحصى ممّا يحمله التطبيق فعلًا، لا يُكتب بيد؛ كان يعرض ٤١. وللعشر الأواخر وست من شوال بطاقة أثناء جريانهما لا قبلهما فقط؛ تبقى حتى آخر يوم، وتقول إنها تُطوى، وتفتح رفيق رمضان أو لوحة الصيام التطوعي مباشرة.
+Arabic: انقر آيةً فتأتي التفاصيل بنصّ تلك الصفحة نفسها حرفًا بحرف، والبسملة تأتي من الصفحة، وعدد أقسام الأدعية في شاشة «عن التطبيق» يُحصى ممّا يحمله التطبيق لا يُكتب بيد فلم يعد يعرض ٤١، وللعشر الأواخر وست من شوال بطاقة أثناء جريانهما لا قبلهما فقط. كان قبل ذلك يعرض الآية نفسها برسم آخر، ففي الصفحة ٤١٦ طُبع الحرف الأخير بلا نقطة بينما عرض النقر الحرف المنقوط، والصورة المشتركة من الصفحة كانت تحمل ذلك الرسم الآخر أيضًا. وتبقى البطاقة حتى آخر يوم، وتقول إنها تُطوى، وتفتح رفيق رمضان أو لوحة الصيام التطوعي مباشرة.
 
 ## v5.17.342 - The library is smaller, and every card says where it came from
 
