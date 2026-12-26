@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.351",
+      "title": "Fullscreen sets the page to its measure",
+      "titleAr": "الشاشة الكاملة تضبط الصفحة على عرض السطر",
+      "date": "2026-12-27",
+      "en": "In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. …",
+      "ar": "في الشاشة الكاملة يُضبط حجم خط الصفحة الآن على عرض السطر المطبوع لا على امتلاء العمود، ويتبع كل سطر حجم خطه. كان السطر على الهاتف ١٦٣٪ من عرض الصفحة وتُقطع نهايته، وتقع علامات السطر على حروف السطر التالي؛ وهو الآن داخل الصفحة، مع ورقة متبقية في أسفلها حتى يُحسم أمر الخط."
+    },
+    {
       "version": "5.17.350",
       "title": "Every mark the page carries is drawn where the print sets it",
       "titleAr": "كل علامة تحملها الصفحة تُرسم حيث يضعها المطبوع",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "The Mushaf page now opens with its text after a first visit online. A file the page needs to place a verse's words on a printed line was never stored for offline use, so opening the mushaf once online and again without a connection gave you a page with no text on it. …",
       "ar": "صفحة المصحف تفتح الآن بنصها بعد أول زيارة متصلة. كان ملف يحتاجه المصحف ليعرف موضع كلمات الآية في السطر المطبوع غير محفوظ للعمل دون اتصال، فكان فتح المصحف مرة متصلًا ثم فتحه دون اتصال يعطيك صفحة بلا نص. ولا شيء مما تراه يتحرك: الصفحة ٦٠٤ قبل هذا الإصدار وبعده صورة واحدة."
-    },
-    {
-      "version": "5.17.346",
-      "title": "The Mushaf page is the printed page",
-      "titleAr": "صفحة المصحف هي الصفحة المطبوعة",
-      "date": "2026-12-26",
-      "en": "The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. …",
-      "ar": "صفحة المصحف ترسم الآن صفحة مصحف المدينة المطبوع نفسها: الأسطر الخمسة عشر ذاتها، وينتهي كل سطر حيث ينتهي سطر المطبوع، على نفس عرض النص، داخل إطار مرسوم على غراره. وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة."
     }
   ]
 }

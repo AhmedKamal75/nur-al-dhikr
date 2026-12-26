@@ -1820,6 +1820,20 @@ body.tajweed-underlines-off .tajweed {
    like the printed page. Manual-zoom mode (body.is-mushaf-manual, owned
    by app/renderer.js) is the SOLE exception: the zoomed column scrolls
    internally per the pinch-zoom contract. */
+/* (2026-12-27) THE ROW IS A MULTIPLE OF THE FACE, not a fraction of the
+   container's width. In fullscreen the fit now solves the face from the measure
+   (autoFit.js, widestNaturalWidth), so the face is ~16.8px on a 360x800 phone
+   while 8.05cqw of the container stayed 28.98px: a face 2.4x its own row, which
+   is the collision in Ahmed's screenshot. 2.4em is what the ink measurement says
+   Amiri needs with full tashkeel: at the face this row now carries (13.38px on a
+   360x800 phone) the rows' ink measures 24 to 34px, so 2.4 put the tallest 1.9px
+   into the row below; 2.6 clears it with 0.8px to spare (row 34.8px). The windowed state keeps the container-fraction pitch, and its
+   measurements are the control: face 10.75, row 26.89, measure 280, widest
+   natural 212, fifteen rows 403 in a 411 area. */
+.view--mushaf-fullscreen .mushaf-line {
+  line-height: 2.6;
+}
+
 .view--mushaf-fullscreen .mushaf-page__text {
   flex: 1;
   min-height: 0;

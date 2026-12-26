@@ -85,6 +85,31 @@ function pageWrapEls() {
   return [...any];
 }
 
+/** The widest printed line's NATURAL width: the row's text shaped at its own
+ *  font, spaces included, with no justification applied.
+ *
+ *  (2026-12-27) This is what ties the face to the measure. The height bisection
+ *  below answers "does the page fit the screen", which in a fullscreen session
+ *  on a tall phone answers yes and then keeps scaling the type until the lines
+ *  are 163% of the measure and their tails are cut off by overflow: hidden.
+ *  Measured on page 538 at 360x800: natural 482px against a 296px measure, 332px
+ *  of every line laid out and unreachable. The face is solved from the measure
+ *  instead, and the row follows the face (line-height 2.4 in em), so the page
+ *  cannot decouple from itself. */
+function widestNaturalWidth(textEl) {
+  const rows = [...textEl.querySelectorAll('.mushaf-line')];
+  if (!rows.length) return 0;
+  const ctx = document.createElement('canvas').getContext('2d');
+  let widest = 0;
+  for (const row of rows) {
+    const cs = getComputedStyle(row);
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const w = ctx.measureText(row.textContent).width;
+    if (w > widest) widest = w;
+  }
+  return widest;
+}
+
 /** One honest measurement: write the trial scale as the fit var (the
  *  stylesheet consumes --mushaf-fit-scale FIRST, falling back to the
  *  user's inline scale), then read the natural content height. The
@@ -139,10 +164,20 @@ function fitOneWrap(wrap, fitKey = '') {
       box = Math.min(box, window.innerHeight);
     }
     if (!(box > 40)) continue;
-    const heightAt = (scale) => measureAt(wrap, textEl, scale);
-    if (!(heightAt(1) > 0)) continue;
+    // (2026-12-27) SOLVED FROM THE MEASURE, NOT FROM THE BOX. The scale that
+    // makes the widest line meet the measure is measure / natural-at-1, and
+    // natural width is linear in the scale, so one reading is enough. The box
+    // (clientHeight) stays as a sanity floor only: a scale whose page is taller
+    // than the box is still committed when it is the one that fills the measure,
+    // because a page 81% full and legible beats a page that fits and is clipped.
+    const measure = textEl.clientWidth;
+    const naturalAt1 = (() => {
+      wrap.style.setProperty('--mushaf-fit-scale', '1');
+      return widestNaturalWidth(textEl);
+    })();
+    if (!(measure > 0) || !(naturalAt1 > 0)) continue;
     measured = true;
-    const fit = computeFitScale(box, heightAt, { min: FIT_MIN, max: FIT_MAX });
+    const fit = Math.min(FIT_MAX, Math.max(FIT_MIN, measure / naturalAt1));
     if (fit < tightest) tightest = fit;
   }
   if (!measured) return null;

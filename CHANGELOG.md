@@ -1,3 +1,7 @@
+# v5.17.351 - Fullscreen sets the page to its measure
+
+- In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. On a phone the lines were 163% of the page's width with their ends cut off and the marks of one row sitting on the letters of the next; they now sit inside the page, with paper left at the foot until the typeface question is settled.
+
 # v5.17.350 - Every mark the page carries is drawn where the print sets it
 
 - The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. That was 708 places across the 604 pages, four of them the words of that ayah. Both are fixed, and every mark the print sets now appears where it sets it.

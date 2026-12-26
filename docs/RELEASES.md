@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.351 - Fullscreen sets the page to its measure
+
+Date: 2026-12-27
+
+- In fullscreen the page's type is now set from the width of the printed line rather than grown until the column is full, and each row follows its own type. On a phone the lines were 163% of the page's width with their ends cut off and the marks of one row sitting on the letters of the next; they now sit inside the page, with paper left at the foot until the typeface question is settled.
+
+Arabic title: الشاشة الكاملة تضبط الصفحة على عرض السطر
+
+Arabic: في الشاشة الكاملة يُضبط حجم خط الصفحة الآن على عرض السطر المطبوع لا على امتلاء العمود، ويتبع كل سطر حجم خطه. كان السطر على الهاتف ١٦٣٪ من عرض الصفحة وتُقطع نهايته، وتقع علامات السطر على حروف السطر التالي؛ وهو الآن داخل الصفحة، مع ورقة متبقية في أسفلها حتى يُحسم أمر الخط.
+
 ## v5.17.350 - Every mark the page carries is drawn where the print sets it
 
 Date: 2026-12-26
