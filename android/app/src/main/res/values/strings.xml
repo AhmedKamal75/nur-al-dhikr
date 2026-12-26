@@ -27,8 +27,13 @@
     <string name="licences_fonts">خطوط التطبيق — نصوص التراخيص</string>
     <string name="licences_close">إغلاق</string>
     <string name="mushaf_title">المصحف</string>
-    <string name="mushaf_mode_fixed">ثابت</string>
-    <string name="mushaf_mode_flow">مرن</string>
+    <!-- NAMED BY WHAT THE READER SEES, NOT BY HOW IT IS COMPUTED. These were
+         ثابت and مرن - fixed and flexible - which name the mechanism and teach a
+         reader who has never opened the app nothing. The first is the printed
+         page; the second is the same text set for comfortable reading. Do not
+         rename these back to the mechanism. -->
+    <string name="mushaf_mode_fixed">صفحة المصحف</string>
+    <string name="mushaf_mode_flow">قراءة مريحة</string>
     <string name="mushaf_size_smaller">أصغر</string>
     <string name="mushaf_size_larger">أكبر</string>
     <string name="mushaf_page">صفحة %1$d</string>

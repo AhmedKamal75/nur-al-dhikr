@@ -25,8 +25,8 @@
     <string name="licences_fonts">Fonts in this app — licence texts</string>
     <string name="licences_close">Close</string>
     <string name="mushaf_title">Mushaf</string>
-    <string name="mushaf_mode_fixed">Fixed</string>
-    <string name="mushaf_mode_flow">Flow</string>
+    <string name="mushaf_mode_fixed">Mushaf page</string>
+    <string name="mushaf_mode_flow">Comfortable reading</string>
     <string name="mushaf_size_smaller">Smaller</string>
     <string name="mushaf_size_larger">Larger</string>
     <string name="mushaf_page">Page %1$d</string>
