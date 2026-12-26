@@ -3013,11 +3013,19 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 }
 .tafsir-panel {
   gap: 12px;
-  /* (v5.17.347) The measure is a reading measure, not a width. 78ch alone was
-     694px inside a 337px tray at 393x852, so the panel ran out of its container
-     and the tray scrolled sideways under text nobody could finish reading. The
-     cap is the smaller of the measure and the room it actually has. */
-  max-width: min(78ch, 100%);
+  /* (2026-12-26) NO MEASURE HERE, and that is the fix rather than an omission.
+     This rule used to carry `max-width: min(78ch, 100%)` with a comment saying
+     the cap was what stopped the panel running out of its tray. Measured, that
+     line does nothing: with `max-width: none !important` the panel is still
+     327px inside a 327px tray. What actually fixed the 694px is the structure -
+     the panel is a STRETCHED FLEX CHILD of .mushaf-tray, which is a flex
+     column, and a stretched child already equals its container's inner width,
+     so a max-width above that width can never bind. The transition is one
+     commit: 694.08 at 27c69dec^, 327 at 27c69dec.
+     The property is asserted instead of declared: tests/e2e/tafsir-tray-fit.spec.js
+     requires the panel's width to equal its tray's inner width at 393, 320 and
+     1440, so a tray that becomes a row, or a panel that stops stretching, fails
+     there rather than in a reader's hands. */
   margin-inline: 0;
 }
 .tafsir-panel__author {
