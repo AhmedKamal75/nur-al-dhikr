@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 299 — data files: 33 — tests: 426
+- js modules: 299 — data files: 34 — tests: 426
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -258,7 +258,7 @@ job: (no header comment)
 
 job: the app's data-fetch layer. Extracted from boot.js in v4.1: boot is the composition root AND (as the old home of fetchJSON) was imported by six runtime modules — lazyData,
 
-- exports: `FETCH_TIMEOUT_MS` (re-export), `fetchWithTimeout` (re-export), `fetchJSON` (function), `isMissingResourceError` (function), `isTimeoutError` (function), `isBulkAbortError` (function), `fetchDataResponse` (function), `failedLibraryIds` (const), `resetFailedLibrariesForTests` (function), `buildItemIndex` (function), `loadLibraries` (function), `retryLibraryLoad` (function), `refreshLibraryIndex` (function)
+- exports: `FETCH_TIMEOUT_MS` (re-export), `fetchWithTimeout` (re-export), `fetchJSON` (function), `isMissingResourceError` (function), `isTimeoutError` (function), `isBulkAbortError` (function), `fetchDataResponse` (function), `failedLibraryIds` (const), `resetFailedLibrariesForTests` (function), `buildItemIndex` (function), `loadReferenceLocalisation` (function), `loadLibraries` (function), `retryLibraryLoad` (function), `refreshLibraryIndex` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -830,7 +830,7 @@ _routes (views.js), chrome doors (nav.js), defaults, sanitizer._
 
 job: app identity, storage keys and small global lists. (Split from core/config.js; re-exported by that facade so every existing .../config.js import keeps working.)
 
-- exports: `APP_NAME` (const), `APP_NAME_AR` (const), `SCHEMA_VERSION` (const), `STORAGE_KEY` (const), `DB_NAME` (const), `DB_VERSION` (const), `CATALOG_URL` (const), `WHATS_NEW_URL` (const), `OCCASION_CONTENT_URL` (const), `TASBIH_MILESTONES` (const), `ICON_SIZES` (const), `COLLECTION_SUGGESTIONS` (const), `CHECKLIST_ITEMS` (const), `QUIZ_LENGTH` (const), `QUIZ_CHOICE_COUNT` (const), `QUIZ_LIBRARY_ID` (const), `SUHOOR_OFFSETS` (const)
+- exports: `APP_NAME` (const), `APP_NAME_AR` (const), `SCHEMA_VERSION` (const), `STORAGE_KEY` (const), `DB_NAME` (const), `DB_VERSION` (const), `CATALOG_URL` (const), `REFERENCE_LOCALISATION_URL` (const), `WHATS_NEW_URL` (const), `OCCASION_CONTENT_URL` (const), `TASBIH_MILESTONES` (const), `ICON_SIZES` (const), `COLLECTION_SUGGESTIONS` (const), `CHECKLIST_ITEMS` (const), `QUIZ_LENGTH` (const), `QUIZ_CHOICE_COUNT` (const), `QUIZ_LIBRARY_ID` (const), `SUHOOR_OFFSETS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -1213,6 +1213,12 @@ job: library:quranic (see data/catalog.json)
 job: audio source registry
 
 - shape: `object{kind, version, updated, sources, urlPattern, total, reciters}`
+
+### `data/reference-localisation.json`
+
+job: corpus
+
+- shape: `object{schema_version, purpose, digits, grades, collections, connectives, example, quran_cards +4 more} schema_v1`
 
 ### `data/reflections.json`
 
@@ -1598,7 +1604,7 @@ job: (LEX-01) field-aware lexical provenance states. The lexicon must never fabr
 
 job: Strict language-separation helpers for devotional content rendering. Contract (Content & i18n audit): AR (ar): Arabic matn only. Transliteration and translation are NEVER
 
-- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `sectionNameFor` (function), `virtueFor` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceLineFor` (function), `noteFor` (function)
+- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `sectionNameFor` (function), `virtueFor` (function), `setReferenceLocalisation` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceLineFor` (function), `noteFor` (function)
 - emits: —
 - handles: —
 - i18n: `library.sectionN`
@@ -3877,6 +3883,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `RECOVERY_INDEX_KEY`: `js/core/storage.js`
 - `RECOVERY_PREFIX`: `js/core/storage.js`
 - `RECURRENCE_TYPES`: `js/services/calendarNotes.js`
+- `REFERENCE_LOCALISATION_URL`: `js/core/config/app.js`
 - `REFLECTIONS_CAP`: `js/domain/duaJournal.js`
 - `REFLECTION_PROMPTS`: `js/domain/duaJournal.js`, `js/views/journal.js`
 - `REMIND_TIMES`: `js/domain/fasting.js`
@@ -4737,6 +4744,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loadFaultRescue`: `js/core/storage.js`
 - `loadLibraries`: `js/app/net.js`
 - `loadRecoveryCopies`: `js/core/storage.js`
+- `loadReferenceLocalisation`: `js/app/net.js`
 - `loadState`: `js/core/storage.js`
 - `loadStateRaw`: `js/core/storage.js`
 - `loadSurahDoc`: `js/app/quranData.js`
@@ -5339,6 +5347,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setRate`: `js/services/player.js`
 - `setReciter`: `js/services/surahPlayback.js`
 - `setReciterB`: `js/services/surahPlayback.js`
+- `setReferenceLocalisation`: `js/domain/localeContent.js`
 - `setRepeat`: `js/services/surahPlayback.js`
 - `setSessionFlag`: `js/domain/sessionFlags.js`
 - `setSessionValue`: `js/domain/sessionFlags.js`
@@ -7207,11 +7216,13 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `loading`: `js/app/hadithData.js`, `js/services/hadith.js`
 - `loadlibraries`: `js/app/net.js`
 - `loadrecoverycopies`: `js/core/storage.js`
+- `loadreferencelocalisation`: `js/app/net.js`
 - `loadstate`: `js/core/storage.js`
 - `loadstateraw`: `js/core/storage.js`
 - `loadsurahdoc`: `js/app/quranData.js`
 - `local`: `js/services/appBadge.js`, `js/services/gapTelemetry.js`, `js/services/mediaSession.js`, `js/services/notifications.js`, `js/views/checklist.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`
 - `localdaykey`: `js/domain/duaJournal.js`
+- `localisation`: `js/core/config/app.js`
 - `localizecitationlocator`: `js/domain/tajweedSources.js`
 - `localized`: `js/core/i18n.js`
 - `localstorage`: `js/core/crossTab.js`, `js/core/storage.js`
@@ -7944,7 +7955,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reducer`: `js/app/counterReset.js`, `js/app/quizDeck.js`, `js/core/state/slices/audio.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`, `js/core/state/slices/shell.js`, `js/core/state/slices/worship.js`, `js/core/state/streak.js`
 - `reduceshell`: `js/core/state/slices/shell.js`
 - `reduceworship`: `js/core/state/slices/worship.js`
-- `reference`: `js/domain/garden.js`, `js/domain/surahMeta.js`
+- `reference`: `js/core/config/app.js`, `js/domain/garden.js`, `js/domain/surahMeta.js`
 - `referencelinefor`: `js/domain/localeContent.js`
 - `referencepartsfor`: `js/domain/localeContent.js`
 - `reflection`: `js/domain/duaJournal.js`, `js/views/journal.js`
@@ -8361,6 +8372,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `setrate`: `js/services/player.js`
 - `setreciter`: `js/services/surahPlayback.js`
 - `setreciterb`: `js/services/surahPlayback.js`
+- `setreferencelocalisation`: `js/domain/localeContent.js`
 - `setrepeat`: `js/services/surahPlayback.js`
 - `setsessionflag`: `js/domain/sessionFlags.js`
 - `setsessionvalue`: `js/domain/sessionFlags.js`
@@ -9326,7 +9338,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/search-root-empty.test.js` — (no header comment) (pins: —)
 - `tests/search-saved-scope.test.js` — the Saved scope of global search (C01). The Saved chip narrows the SAME index pass to favorites + collection items via the savedIds option: identical ranking/normalization, never a (pins: `../js/core/config/sanitize.js`, `../js/domain/search.js`)
 - `tests/seedBundle.test.js` — / Seed-bundle contract: the slim archive is intentionally tiny but runnable. (pins: `./helpers/seedMode.mjs`)
-- `tests/separation-renderers.test.js` — template-level language-separation gates (takeover audit A1-A4, A6, B2). The v5.2.31 audit pinned the contract at five renderers; the takeover (pins: `../js/domain/localeContent.js`, `../js/ui/card.js`, `../js/views/editor.js`, `../js/views/hadith.js`, `../js/views/quiz.js`)
+- `tests/separation-renderers.test.js` — (no header comment) (pins: `../js/domain/localeContent.js`, `../js/ui/card.js`, `../js/views/editor.js`, `../js/views/hadith.js`, `../js/views/quiz.js`)
 - `tests/session-start-warm.test.js` — (v5.11.0 A) tap-parallel warm: start() fires the lookahead horizon's probes+preloads synchronously at tap time (concurrent with the first ayah's own storage probe), instead (pins: `../js/services/mushaf.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
 - `tests/settings-deslopification-127.test.js` — (no header comment) (pins: —)
 - `tests/settings-groups.test.js` — (v5.17.63) professional Settings sections. Arrangement only: the same 12 accordions, the same controls, the same contracts — now shelved into seven labelled groups (Setup & about · (pins: `../js/core/i18n.js`, `../js/core/utils.js`, `../js/views/settings.js`)
