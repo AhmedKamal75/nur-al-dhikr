@@ -36,6 +36,9 @@ data class FitResult(
     /** The size the type engine actually drew at, in sp. The scale is a ratio;
      *  this is the number a reader would recognise. */
     val fontSizeSp: Float = 0f,
+    /** The same size in pixels: a ratio of the line box to the type is a ratio
+     *  of like units, and sp is not one. */
+    val fontSizePx: Float = 0f,
     /** The page's own box, which is the print's proportions rather than the screen's. */
     val pageWidthPx: Int = 0,
     val pageHeightPx: Int = 0,
@@ -43,10 +46,40 @@ data class FitResult(
     val lineHeightPx: Float = 0f,
     /** How much of the widest line's width is gap rather than words. */
     val worstLineGapPx: Float = 0f,
+    /** Lines that reach both edges of the page. */
+    val linesFull: Int = 0,
+    /** Lines the print itself leaves short: the last of a page or of a surah. */
+    val linesShortByPrint: Int = 0,
+    /** Lines left short because their joins could not carry the stretch. */
+    val linesShortByCap: Int = 0,
+    /** The worst per-join stretch on the page, in em. Under about 0.4em is
+     *  invisible; over about 0.8em the page cannot be justified in this face
+     *  without looking strained, and that is a finding rather than a style. */
+    val worstJoinEm: Float = 0f,
+    /** How many lines the page has plans for. */
+    val linesTotal: Int = 0,
+    /** Joins on the page that carry a stretch: restraint is the property, not
+     *  fullness, because a line can be full and combed at the same time. */
+    val joinsUsed: Int = 0,
+    /** Words the page leaves untouched. If this is not the large majority, the
+     *  page is stretched all over however full its lines are. */
+    val wordsUntouched: Int = 0,
+    val wordsTotal: Int = 0,
 ) {
-    /** The page is inside the box, nothing is left to scroll to, and every line fits. */
+    /**
+     * Nothing crosses the column, and the page scrolls by exactly the height it
+     * exceeds the surface by.
+     *
+     * A page taller than the screen is the design now: the page fills the width
+     * and keeps the print's proportions, so on a phone it is taller than the
+     * surface and scrolls. What would be a miss is a scroll range that is not the
+     * page's own excess - content clipped without a way to reach it - or a line
+     * over the column.
+     */
     val fits: Boolean
-        get() = contentHeightPx <= boxHeightPx && scrollRangePx == 0 && lineOverflowPx <= 0
+        get() =
+            lineOverflowPx <= 0 &&
+                scrollRangePx == (contentHeightPx - boxHeightPx).coerceAtLeast(0)
 }
 
 object MushafFit {

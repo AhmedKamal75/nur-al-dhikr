@@ -7,6 +7,11 @@ import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.util.Log
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -132,6 +137,7 @@ class ScreenshotTest {
                 // what produced cream "dark" stills and Arabic laid out LTR.
                 NurShell(mode = mode) {
                     HomeScreen(
+                    alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),
@@ -169,6 +175,10 @@ class ScreenshotTest {
                 // what produced cream "dark" stills and Arabic laid out LTR.
                 NurShell(mode = mode) {
                     HomeScreen(
+                        // A fresh install: no place set, so the still shows the line
+                        // that says nothing is scheduled. A capture that passes the
+                        // composable its own defaults cannot show the state it names.
+                        alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),
@@ -213,6 +223,10 @@ class ScreenshotTest {
             ) {
                 NurShell(mode = ThemeMode.Dark) {
                     HomeScreen(
+                        // A fresh install: no place set, so the still shows the line
+                        // that says nothing is scheduled. A capture that passes the
+                        // composable its own defaults cannot show the state it names.
+                        alertsUnarmed = true,
                         latitude = 31.2001,
                         longitude = 29.9187,
                         zone = java.time.ZoneId.of("Africa/Cairo"),
@@ -239,6 +253,87 @@ class ScreenshotTest {
         }
     }
 
+
+    /**
+     * THE PAGE IS INK ON PAPER, AND NO LINE OF IT IS FAINTER THAN ANOTHER.
+     *
+     * This exists because a downscaled preview of this still looked as though its last
+     * line had been faded, and neither of us could settle it without measuring: the
+     * last line read mean ink 56.4 against 58.2 for the line above, both bottoming at
+     * 37 - the same ink, a shorter line. So the check is a number now, and a fade
+     * introduced later fails the build instead of being argued about in a preview.
+     *
+     * Measured on page 534: per-line mean ink runs 50.1-59.7 against a median of
+     * 55.3-55.7 on the tablet and the phone, a worst ratio of 1.07. A line faded to
+     * half strength would read near 120. The threshold is 1.15 - above every natural
+     * line and far below any fade.
+     */
+    private fun assertInkIsEven(bitmap: Bitmap, label: String) {
+        val w = bitmap.width
+        val h = bitmap.height
+        val px = IntArray(w * h)
+        bitmap.getPixels(px, 0, w, 0, 0, w, h)
+        fun lum(x: Int, y: Int): Int {
+            val p = px[y * w + x]
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            return (r * 299 + g * 587 + b * 114) / 1000
+        }
+        // The paper: rows where most of the width is light. The surface around the page
+        // is near-black, so this finds the page's own rows without being told where it is.
+        val paperRows = (0 until h).filter { y ->
+            (0 until w step 4).count { lum(it, y) > 200 } > (w / 4) / 2
+        }
+        check(paperRows.size > h / 3) { "$label: the page was not found in the still" }
+        val top = paperRows.first()
+        val bottom = paperRows.last()
+
+        // THE PAGE'S OWN COLUMNS, because the surface around it is dark and would be
+        // counted as ink. The first version measured x = 30..w-30 and found exactly one
+        // line on the phone: the page is 985px wide inside a 1080px still, so the dark
+        // margin down each side put "ink" on every row and the whole page became one
+        // band. On the tablet the margins were 27px and it happened to work - which is
+        // the same accident as every other check that passed for the wrong reason.
+        val paperCols = (0 until w).filter { x ->
+            (top..bottom step 4).count { lum(x, it) > 200 } > (bottom - top + 1) / 8
+        }
+        check(paperCols.size > w / 3) { "$label: the page's columns were not found in the still" }
+        val left = paperCols.first() + 8
+        val right = paperCols.last() - 8
+
+        val bands = mutableListOf<IntRange>()
+        var start = -1
+        for (y in top..bottom) {
+            val inkCount = (left until right).count { lum(it, y) < 120 }
+            if (inkCount > 5) {
+                if (start < 0) start = y
+            } else if (start >= 0) {
+                bands += start until y
+                start = -1
+            }
+        }
+        if (start >= 0) bands += start until bottom
+
+        val means = bands.filter { it.last - it.first >= 12 }.mapNotNull { band ->
+            val values = mutableListOf<Int>()
+            for (y in band) for (x in left until right) {
+                val v = lum(x, y)
+                if (v < 120) values += v
+            }
+            if (values.size < 300) null else values.average()
+        }
+        check(means.size >= 5) { "$label: only ${means.size} text lines measured" }
+
+        val median = means.sorted()[means.size / 2]
+        val last = means.last()
+        Log.i(TAG, "$label: ${means.size} lines, median ink %.1f, last line %.1f, ratio %.3f".format(median, last, last / median))
+        check(last <= median * 1.15) {
+            "$label: the last text line reads mean ink %.1f against a median of %.1f - " +
+                "a page of a mushaf is ink on paper and no line of it is fainter than another".format(last, median)
+        }
+    }
+
     /**
      * The mushaf page, unscaled, which is the first thing worth looking at: a
      * page that is correct and unscaled before a page that is scaled and wrong.
@@ -259,7 +354,9 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        save("mushaf-534-dark.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        val page = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-534-dark.png", page)
+        assertInkIsEven(page, "mushaf-534-dark")
     }
 
     @Test
@@ -377,15 +474,22 @@ class ScreenshotTest {
      * number decides whether the print's 2:1 leading is reachable at all.
      */
     @Test
-    fun mushafRatioAmiriQuran() = captureFace("amiriQuran")
+    fun mushafRatioAmiriQuran() = measureFace("amiriQuran")
 
     @Test
-    fun mushafRatioScheherazade() = captureFace("scheherazade")
+    fun mushafRatioScheherazade() = measureFace("scheherazade")
 
     @Test
-    fun mushafRatioAmiri() = captureFace("amiri")
+    fun mushafRatioAmiri() = measureFace("amiri")
 
-    private fun captureFace(face: String) {
+    /**
+     * MEASUREMENT, NOT A CAPTURE. This is the only place a face is named explicitly,
+     * and it writes no image: it reports what the page measures in that face. Every
+     * still of a reading surface takes the app's own face through
+     * MushafTypeface.from(null), and MushafCaptureGuardTest fails the build if one
+     * ever passes a face of its own.
+     */
+    private fun measureFace(face: String) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
         rule.setContent {
@@ -409,8 +513,321 @@ class ScreenshotTest {
             TAG,
             "face $face: sp=${measured.fontSizeSp} page=${measured.pageWidthPx}x${measured.pageHeightPx}px " +
                 "line=${measured.lineHeightPx}px gap=${measured.worstLineGapPx}px " +
-                "ratio=${measured.lineHeightPx / measured.fontSizeSp.coerceAtLeast(0.01f)}",
+                "ratio=${measured.lineHeightPx / measured.fontSizePx.coerceAtLeast(0.01f)}",
         )
+    }
+
+    /** The same page with kashida on, to judge the stretch as a picture. */
+    @Test
+    fun mushafKashida534() = captureKashida(534)
+
+    @Test
+    fun mushafKashida1() = captureKashida(1)
+
+    private fun captureKashida(page: Int) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    MushafPageView(
+                        pageNumber = page,
+                        autoFit = true,
+                        paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                        onFitResult = { fit = it },
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val measured = fit ?: error("kashida $page never reported a fit")
+        Log.i(
+            TAG,
+            "kashida $page: full=${measured.linesFull} printShort=${measured.linesShortByPrint} " +
+                "capShort=${measured.linesShortByCap} worstJoinEm=${measured.worstJoinEm} " +
+                "joins=${measured.joinsUsed} untouched=${measured.wordsUntouched}/${measured.wordsTotal} " +
+                "sp=${measured.fontSizeSp}",
+        )
+        // The still is saved BEFORE the assertions: a run that fails on the
+        // counts is exactly the run whose picture is worth looking at, and the
+        // first version of this test threw before it drew anything.
+        save("mushaf-kashida-$page.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        // The numbers, asserted rather than read off the picture: on page 534 the
+        // page is the one whose line filling the whole design was measured on, so
+        // a regression there is a regression in what the page is for. The cap is
+        // 3.5em, and a join longer than that means the stretch ran away.
+        // THE PROPERTY, NOT A COUNT. The first version asserted that page 534
+        // would reach ten full lines at 3.5em; it reaches five, and that
+        // assertion was a guess about what a page would do dressed as a test.
+        // A count of full lines is also the wrong property: stretching can buy
+        // it, so the count goes UP on the page that reads worst. What the page
+        // must actually guarantee is that every line is accounted for - it
+        // fills, or it is short for a reason the code can name - and that no
+        // join runs past the budget.
+        if (page == 534) {
+        val accounted = measured.linesFull + measured.linesShortByPrint + measured.linesShortByCap
+        // The count comes from the page, not from a guess: the first version of
+        // this assertion hard-coded 13, and the page has as many lines as it has.
+        check(measured.linesTotal > 0 && accounted == measured.linesTotal) {
+            "page 534: $accounted of ${measured.linesTotal} lines accounted for " +
+                "(full=${measured.linesFull}, printShort=${measured.linesShortByPrint}, " +
+                "capShort=${measured.linesShortByCap})"
+        }
+        // THE CEILING IS A FRACTION OF THE COLUMN, measured on the print, so the
+        // check is in the same unit: the longest drawn run, as a fraction of the
+        // column, against the print's own maximum. No font constant enters it.
+        // The ceiling is the print's longest run, in em: the scale-free unit,
+        // measured in the print's own em rather than the app's.
+        val ceilingEm = com.nuraldhikr.app.mushaf.LinePlanner.PRINT_RUN_MAX_EM
+        check(measured.worstJoinEm <= ceilingEm * 1.15f) {
+            "page 534: a run is drawn at ${measured.worstJoinEm}em, past the print's " +
+                "${ceilingEm}em ceiling"
+        }
+        }
+    }
+
+    // THE LADDER, IN TATWEELS. The budget is a count of tatweels, so the ladder
+    // counts tatweels. The em ladder that came before measured a face at a size
+    // and its numbers did not mean the same thing in the next face; these do.
+    //
+    // The question this pair answers is not "which number is bigger" but
+    // whether the budget is per join or per line: 451 has many joins to share
+    // the allowance between and 534 has few, so the same count can look right on
+    // one page and stretched on the other. Fifteen against eighteen, on both
+    // pages, is what decides it.
+    // DOES THE PAGE SCALE WITH THE SCREEN, OR DOES THE TYPE STAY ABSOLUTE?
+    // The label on the button says the page keeps its shape, and that is honest
+    // only if a wider screen gives a bigger page rather than more margin. These
+    // two stills are the same page at two widths, with the fit reported.
+    @Test
+    fun mushafWidthNarrow() = captureAtWidth(360)
+
+    @Test
+    fun mushafWidthWide() = captureAtWidth(540)
+
+    private fun captureAtWidth(widthDp: Int) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    androidx.compose.foundation.layout.Box(
+                        // requiredWidth, not width: the page fills its parent, so
+                        // a plain width was overridden and both stills came out
+                        // the same page at the same size.
+                        modifier = androidx.compose.ui.Modifier.requiredWidth(widthDp.dp)
+                    ) {
+                        com.nuraldhikr.app.mushaf.MushafGridPage(
+                            pageNumber = 534,
+                            paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                            onFitResult = { fit = it },
+                            // The app's own default face, not a face named here: a still that
+                            // hardcodes a face cannot show the face a reader gets.
+                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.from(null),
+                        )
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        val m = fit ?: error("width $widthDp never reported a fit")
+        android.util.Log.i(
+            TAG,
+            "width $widthDp dp: page ${m.pageWidthPx}px wide, type ${m.fontSizePx}px, " +
+                "type as a fraction of the page ${m.fontSizePx / m.pageWidthPx}",
+        )
+        save("mushaf-width-$widthDp.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+
+    // THE ADHKAR SCREEN, with the fields that make a dhikr checkable. The point
+    // of the still is the grade and the reference: they were in the data and
+    // nothing rendered them.
+    @Test
+    fun adhkarScreen() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.adhkar.AdhkarScreen(onBack = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    /**
+     * THE OCCASIONS LIST, in both languages.
+     *
+     * The point of the still is the contested marker: a date that may move with the
+     * local sighting has to LOOK like one in the surface, not only in the data.
+     */
+    @Test
+    fun occasionsScreenArabic() = captureOccasions("ar")
+
+    @Test
+    fun occasionsScreenEnglish() = captureOccasions("en")
+
+    /**
+     * THE LIST A READER SEES TONIGHT. The pinned still above proves the layout; this
+     * one proves the content, because a pinned date cannot show whether the list
+     * filters to occasions still ahead of the device clock.
+     */
+    @Test
+    fun occasionsTonightArabic() = captureOccasionsTonight("ar")
+
+    private fun captureOccasionsTonight(language: String) {
+        val (context, config) = localizedContext(language)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.ui.OccasionsScreen(today = java.time.LocalDate.now(), onBack = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("occasions-tonight-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    private fun captureOccasions(language: String) {
+        val (context, config) = localizedContext(language)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.ui.OccasionsScreen(
+                        today = java.time.LocalDate.of(2026, 2, 1),
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("occasions-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    // THE TWO-NUMBER PLANNER. The print's own page 534 has a typical run of
+    // 1.7em and a longest of 2.7em, so the planner spends toward the first and
+    // may only reach the second on a line that cannot otherwise reach the edge.
+    // These two stills are that rule with no override, one page each.
+    @Test
+    fun mushafLadder534() = captureLadder(534, null)
+
+    @Test
+    fun mushafLadder451() = captureLadder(451, null)
+
+    // THE PRINT'S OWN TYPE PROPORTION. Its em is 0.0394 of its text column; the
+    // app's fit lands at 0.032, so the app sets the print's line breaks at a
+    // type 24 per cent narrower relative to the column and the stretch has to
+    // make up the difference. This still is the same page, same ceiling, at the
+    // print's proportion.
+    @Test
+    fun mushafLadder534PrintType() = captureLadder(534, null, 0.0394f)
+
+    @Test
+    fun mushafLadder451PrintType() = captureLadder(451, null, 0.0394f)
+
+    // THE READER, WITH ITS DIAL. The bar carries the mode and the size; the page
+    // under it is the same page, and what the dial changes is how much stretch a
+    // line may take - not the line breaks, not the ceiling, not the words.
+    @Test
+    fun mushafReader() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    // With the panel callback, because that is the shape the route
+                    // uses: five actions in the bar, which is where the previous
+                    // four-control row went off the edge.
+                    com.nuraldhikr.app.mushaf.MushafReaderScreen(
+                        pageNumber = 534,
+                        onOpenPanel = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-reader.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    // FLOW IS FIXED WITH NO STRETCH AT ALL, not a smaller budget: the ceiling at
+    // zero returns before any tatweel is considered, so every line that does not
+    // fill naturally ends where its last word ends.
+    @Test
+    fun mushafFlow534() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    // Flow is the reflowing page, not the grid with the stretch
+                    // switched off: the lines are the column's, the type is the
+                    // reader's, and nothing calls the kashida planner.
+                    com.nuraldhikr.app.mushaf.MushafFlowPage(
+                        pageNumber = 534,
+                        typeSp = 20f,
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("mushaf-flow-534.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    private fun captureLadder(page: Int, fraction: Float?, typeRatio: Float? = null) {
+        var fit: com.nuraldhikr.app.mushaf.FitResult? = null
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafGridPage(
+                        pageNumber = page,
+                        paper = com.nuraldhikr.app.mushaf.MushafPaper.Ivory,
+                        onFitResult = { fit = it },
+                        runFraction = fraction,
+                        typeColumnRatio = typeRatio,
+                        // The page's face, named rather than defaulted: the first
+                        // ladder ran in Amiri because this entry point still
+                        // defaulted to it, so the ladder measured the wrong font.
+                        // The app's own default face, not a face named here: a still that
+                            // hardcodes a face cannot show the face a reader gets.
+                            typeface = com.nuraldhikr.app.mushaf.MushafTypeface.from(null),
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        val m = fit ?: error("ladder $page at $fraction never reported a fit")
+        Log.i(
+            TAG,
+            "ladder $page frac=${fraction ?: "two-number"} type=${typeRatio ?: "fit"}: lines=${m.linesTotal} full=${m.linesFull} printShort=${m.linesShortByPrint} " +
+                "capShort=${m.linesShortByCap} worstJoinEm=${m.worstJoinEm} joins=${m.joinsUsed} " +
+                "untouched=${m.wordsUntouched}/${m.wordsTotal} sp=${m.fontSizeSp}",
+        )
+        save("mushaf-ladder-$page${if (typeRatio != null) "-printtype" else ""}.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test

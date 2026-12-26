@@ -48,8 +48,13 @@
    "confidence": "validated-by-reproduction",
    "evidence": "Compared against the Authority's own table for four months across Cairo, Alexandria, Aswan and Matruh, including both DST transitions: maximum disagreement two minutes.",
    "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority publishes times, never angles. What is unconfirmed is the convention, not the times.",
+   "notes_ar": "زوج ١٩٫٥/١٧٫٥ تنسبه لهذه الهيئة مصادرُ ثانوية فقط؛ والهيئة تنشر المواقيت لا الزوايا. وغير المؤكد هو الاصطلاح، لا المواقيت.",
    "contested": false,
-   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months including both transitions plus four current-era days, not every day of last month."
+   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months of 2027 plus four archived days from its daily page (2025-11-12, 2025-12-23, 2026-02-11, 2026-06-12), not every day of last month.",
+   "evidence_ar": "قُورنت بجدول الهيئة نفسه لأربعة أشهر في القاهرة والإسكندرية وأسوان ومطروح، بما في ذلك انتقالا التوقيت الصيفي؛ وأقصى فرق بلغ دقيقتين.",
+   "evidence_limit_ar": "صفحة الهيئة الشهرية لا تغطي إلا سنة ٢٠٢٧، فالأدلة أربعة أشهر منها ومعها أربعة أيام محفوظة من صفحتها اليومية (٢٠٢٥-١١-١٢، ٢٠٢٥-١٢-٢٣، ٢٠٢٦-٠٢-١١، ٢٠٢٦-٠٦-١٢)، لا كل أيام الشهر الماضي.",
+   "authority_name_ar": "الهيئة المصرية العامة للمساحة — الإدارة العامة للجيودسيا والحساب",
+   "name_status": "asset-name"
   },
   {
    "country_en": "Saudi Arabia",
@@ -80,7 +85,10 @@
    "confidence": "validated-by-reproduction",
    "evidence": "App UmmAlQura (Fajr 18.5, Isha maghrib+90, +120 in Ramadan) matched KACST to 0-1 minute on all six 2026 dates and reproduced the 90/120 flip at the Ramadan boundary.",
    "notes": "The 18.5 angle is attributed by secondary sources; KACST states nothing. The 90/120 rule is the app's own measured claim and is the one that was inverted for eight releases. The MWL's own Fiqh Academy decision 46 specifies a tamkin of +2 minutes on Dhuhr, Asr, Maghrib and Isha and -2 minutes on Fajr and sunrise; the app's MWL entry carries no adjustments, so 'MWL' in this app is the angle pair without the Academy's own offsets.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "تقويم أم القرى — مدينة الملك عبدالعزيز للعلوم والتقنية",
+   "name_status": "asset-name",
+   "notes_ar": "زاوية ١٨٫٥ تنسبها مصادر ثانوية؛ والمدينة لا تصرّح بشيء. وقاعدة ٩٠/١٢٠ دعوى قياسية خاصة بهذا التطبيق، وهي التي قُلبت لثمانية إصدارات. وقرار مجمع الفقه الإسلامي رقم ٤٦ يحدد تمكينًا بدقيقتين تُضاف إلى الظهر والعصر والمغرب والعشاء وتُنقص من الفجر والشروق؛ ومدخل رابطة العالم الإسلامي في التطبيق لا يحمل أي تعديلات، فـ«MWL» هنا زوج الزوايا دون تعديلات المجمع."
   },
   {
    "country_en": "United Arab Emirates",
@@ -111,7 +119,11 @@
    "confidence": "sourced-times",
    "notes": "Isha is 78 minutes after Maghrib here, so the emirate is not applying the 90-minute Umm al-Qura interval. Which angle pair it uses is unstated.",
    "contested": true,
-   "contested_note": "Umm al-Qura is the regional convention but the published times do not follow its Isha interval, so a row that maps the UAE to UmmAlQura would be wrong by about 12 minutes on this date."
+   "contested_note": "Umm al-Qura is the regional convention but the published times do not follow its Isha interval, so a row that maps the UAE to UmmAlQura would be wrong by about 12 minutes on this date.",
+   "authority_name_ar": "الهيئة العامة للشؤون الإسلامية والأوقاف والزكاة",
+   "name_status": "asset-name",
+   "notes_ar": "العشاء هنا بعد المغرب بـ٧٨ دقيقة، فالإمارة لا تطبّق مهلة أم القرى (٩٠ دقيقة). وأي زاويتين تستخدم غير مصرّح به.",
+   "contested_note_ar": "أم القرى هي الاصطلاح الإقليمي، لكن المواقيت المنشورة لا تتبع مهلتها للعشاء؛ فصف يربط الإمارات بأم القرى يخطئ بنحو ١٢ دقيقة في هذا التاريخ."
   },
   {
    "country_en": "Oman",
@@ -141,7 +153,10 @@
    },
    "confidence": "sourced-times",
    "notes": "Times only.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الدينية",
+   "name_status": "asset-name",
+   "notes_ar": "مواقيت فقط."
   },
   {
    "country_en": "Jordan",
@@ -171,7 +186,10 @@
    },
    "confidence": "sourced-times",
    "notes": "Times only.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون والمقدسات الإسلامية",
+   "name_status": "asset-name",
+   "notes_ar": "مواقيت فقط."
   },
   {
    "country_en": "Morocco",
@@ -201,7 +219,10 @@
    },
    "confidence": "sourced-times",
    "notes": "Times only, city by city, which is itself useful: the app can validate a candidate method against it.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
+   "name_status": "asset-name",
+   "notes_ar": "مواقيت فقط، مدينةً مدينة، وهذا مفيد في ذاته: يستطيع التطبيق أن يتحقق من أي طريقة مرشحة عليه."
   },
   {
    "country_en": "Turkey",
@@ -236,7 +257,10 @@
    },
    "confidence": "sourced-parameters",
    "notes": "The adjustments are stated by the authority and are expressible as the app's per-prayer offsets. The Fajr and Isha angles are NOT stated on this page; 18/17 is the common attribution and remains a convention here.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "رئاسة الشؤون الدينية (ديانت)",
+   "name_status": "transliterated",
+   "notes_ar": "التعديلات تصرّح بها الرئاسة ويمكن التعبير عنها بإزاحات التطبيق لكل صلاة. وزاويتا الفجر والعشاء غير مذكورتين في هذه الصفحة؛ و١٨/١٧ هي النسبة الشائعة وتبقى عرفًا هنا."
   },
   {
    "country_en": "Indonesia",
@@ -267,7 +291,11 @@
    "confidence": "sourced-parameters",
    "notes": "Fajr angle sourced to the authority. The Isha angle is not stated in this article; 18 degrees is the common attribution and remains a convention.",
    "contested": true,
-   "contested_note": "The same article records that Muhammadiyah's Majelis Tarjih argued -18 degrees is more accurate. A reader in Indonesia may follow either; the app should say which it uses and let it be changed."
+   "contested_note": "The same article records that Muhammadiyah's Majelis Tarjih argued -18 degrees is more accurate. A reader in Indonesia may follow either; the app should say which it uses and let it be changed.",
+   "authority_name_ar": "وزارة الشؤون الدينية — المديرية العامة للإرشاد الإسلامي",
+   "name_status": "transliterated",
+   "notes_ar": "زاوية الفجر منسوبة إلى الجهة. وزاوية العشاء غير مذكورة في هذا المقال؛ و١٨ درجة هي النسبة الشائعة وتبقى عرفًا.",
+   "contested_note_ar": "يسجّل المقال نفسه أن مجلس الترجيح في المحمدية رأى أن ١٨- درجة أدقّ. وقد يتبع قارئ في إندونيسيا أيّهما؛ فعلى التطبيق أن يبيّن أيّهما يستخدم وأن يتركه قابلًا للتغيير."
   },
   {
    "country_en": "Pakistan",
@@ -298,7 +326,11 @@
    "confidence": "sourced-times",
    "notes": "The 18/18 Karachi attribution comes from the University of Islamic Sciences, not from this ministry. Asr school is the live question here: the Hanafi convention is dominant in the subcontinent while most software computes the Karachi method with the standard shadow factor. No authority statement found either way.",
    "contested": true,
-   "contested_note": "Method and asr school are separate: 18/18 is the method attribution, and Hanafi asr is a fiqh default with no state statement behind it. Guess either and a reader is 40-70 minutes out on Asr."
+   "contested_note": "Method and asr school are separate: 18/18 is the method attribution, and Hanafi asr is a fiqh default with no state statement behind it. Guess either and a reader is 40-70 minutes out on Asr.",
+   "authority_name_ar": "وزارت مذہبی امور",
+   "name_status": "transliterated",
+   "notes_ar": "نسبة ١٨/١٨ الكراتشي تعود إلى جامعة العلوم الإسلامية، لا إلى هذه الوزارة. ومذهب العصر هو السؤال الحقيقي هنا: المذهب الحنفي سائد في شبه القارة، بينما تحسب معظم البرمجيات طريقة كراتشي بمعامل الظل المعتاد. ولم يُعثر على تصريح من أي جهة في أي من الاتجاهين.",
+   "contested_note_ar": "الطريقة ومذهب العصر مسألتان منفصلتان: ١٨/١٨ نسبة الطريقة، وعصر الحنفي افتراض فقهي لا يقف خلفه تصريح دولة. ومن يخمّن أيّهما يخطئ في العصر بنحو ٤٠–٧٠ دقيقة."
   },
   {
    "country_en": "United States",
@@ -328,7 +360,10 @@
    },
    "confidence": "sourced-parameters",
    "notes": "A scholarly body, not a state. It is the closest thing to an authority statement for North America and it is explicit. It also recommends, not requires, and advises caution (delaying Fajr/Isha a few minutes) where a reader can observe twilight.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "المجلس الفقهي لأمريكا الشمالية",
+   "name_status": "transliterated",
+   "notes_ar": "جهة علمية لا دولة. وهي أقرب ما يوجد إلى تصريح جهة لأمريكا الشمالية، وهي صريحة. وهي توصي لا تُلزم، وتنصح بالاحتياط (تأخير الفجر والعشاء دقائق) حيث يستطيع القارئ مشاهدة الشفق."
   },
   {
    "country_en": "Canada",
@@ -358,7 +393,10 @@
    },
    "confidence": "sourced-parameters",
    "notes": "The app has no 13-degree method today, so this row cannot be expressed without adding one.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "المجلس الفقهي لأمريكا الشمالية",
+   "name_status": "transliterated",
+   "notes_ar": "ليس في التطبيق اليوم طريقة بزاوية ١٣ درجة، فهذا الصف لا يمكن التعبير عنه دون إضافتها."
   },
   {
    "country_en": "Malaysia",
@@ -389,7 +427,11 @@
    "confidence": "convention",
    "notes": "20/18 is the widely used pair and 19.5/17.5 (Egyptian) is what FCNA's table attributes to Malaysia. Those two disagree, the state departments set their own criteria, and Selangor changed its Fajr in 2023. This row must ship as a question, not a default.",
    "contested": true,
-   "contested_note": "Two attributions in circulation plus a 2023 state-level change. The authority's own portal publishes times per state, which is the thing to validate against."
+   "contested_note": "Two attributions in circulation plus a 2023 state-level change. The authority's own portal publishes times per state, which is the thing to validate against.",
+   "authority_name_ar": "إدارة التنمية الإسلامية الماليزية (جاكيم) وإدارات الولايات",
+   "name_status": "transliterated",
+   "notes_ar": "٢٠/١٨ هي الزوج الشائع، و١٩٫٥/١٧٫٥ (المصرية) هي ما ينسبه جدول FCNA لماليزيا. والاثنان يتعارضان، وإدارات الولايات تضع معاييرها، وسيلانجور غيّرت فجرها في ٢٠٢٣. فهذا الصف يجب أن يُعرض سؤالًا لا افتراضًا.",
+   "contested_note_ar": "نسبتان متداولتان، مع تغيير على مستوى الولاية في ٢٠٢٣. وبوابة الجهة تنشر مواقيت لكل ولاية، وهي ما يُتحقق منه."
   },
   {
    "country_en": "Singapore",
@@ -419,7 +461,10 @@
    },
    "confidence": "convention",
    "notes": "Attributed in a secondary table; MUIS's own statement not read. 20/18 is the same pair Indonesia uses, and the app has no method with those numbers.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "المجلس الإسلامي الديني السنغافوري (مويس)",
+   "name_status": "transliterated",
+   "notes_ar": "منسوبة في جدول ثانوي؛ ولم يُقرأ تصريح المجلس نفسه. و٢٠/١٨ هي الزوج نفسه الذي تستخدمه إندونيسيا، وليس في التطبيق طريقة بهذين الرقمين."
   },
   {
    "country_en": "France",
@@ -450,7 +495,11 @@
    "confidence": "convention",
    "notes": "No UOIF statement found. Several mosques use 15 or 18 with a seasonal rule instead, so France is genuinely split. The ECFR decision 12/2 names 12 degrees as an accepted alternative for high latitudes, so the French pair has conciliar backing even without a UOIF statement.",
    "contested": true,
-   "contested_note": "12/12 is a high-latitude accommodation, not an observation: it makes Fajr later and Isha earlier than the text's twilight would. Some French mosques reject it."
+   "contested_note": "12/12 is a high-latitude accommodation, not an observation: it makes Fajr later and Isha earlier than the text's twilight would. Some French mosques reject it.",
+   "authority_name_ar": "اتحاد المنظمات الإسلامية في فرنسا",
+   "name_status": "transliterated",
+   "notes_ar": "لم يُعثر على تصريح للاتحاد. وعدة مساجد تستخدم ١٥ أو ١٨ بقاعدة موسمية بدلًا من ذلك، ففرنسا منقسمة فعلًا. وقرار المجلس الأوروبي للبحوث والفتوى ١٢/٢ يسمّي ١٢ درجة بديلًا مقبولًا لخطوط العرض العالية، فالثنائي الفرنسي له سند من مجلس فتوى وإن لم يكن من تصريح الاتحاد.",
+   "contested_note_ar": "١٢/١٢ تسهيل لخطوط العرض العالية لا رصد: فهي تجعل الفجر متأخرًا والعشاء مبكرًا عمّا يقتضيه شفق النص. وبعض المساجد الفرنسية ترفضها."
   },
   {
    "country_en": "Qatar",
@@ -480,7 +529,10 @@
    },
    "confidence": "sourced-times",
    "notes": "Isha here is exactly 90 minutes after Maghrib, which is the Umm al-Qura interval, so UmmAlQura is a defensible candidate for Qatar even though the ministry states no method. The 90-minute reading is mine from the published times, not the ministry's statement.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
+   "name_status": "asset-name",
+   "notes_ar": "العشاء هنا ٩٠ دقيقة بعد المغرب تمامًا، وهي مهلة أم القرى، فأم القرى مرشّح معقول لقطر وإن لم تصرّح الوزارة بأي طريقة. وقراءة التسعين دقيقة قراءتي من المواقيت المنشورة، لا تصريح الوزارة."
   },
   {
    "country_en": "Kuwait",
@@ -505,7 +557,10 @@
    "citation": null,
    "confidence": "unknown",
    "notes": "The ministry's site is the authority (awqaf.gov.kw, read 2026-12-24) but its landing page carries news, not a timetable; the prayer-time service was not located in this pass.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
+   "name_status": "asset-name",
+   "notes_ar": "موقع الوزارة هو الجهة (awqaf.gov.kw، قُرئ في ٢٠٢٦-١٢-٢٤) لكن صفحته الأولى أخبار لا جدول مواقيت؛ ولم تُعثر خدمة المواقيت في هذه الجولة."
   },
   {
    "country_en": "Bahrain",
@@ -535,7 +590,10 @@
    },
    "confidence": "unknown",
    "notes": "The state calendar exists; the prayer times inside it were not extracted.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة العدل والشئون الإسلامية والأوقاف",
+   "name_status": "asset-name",
+   "notes_ar": "التقويم الرسمي موجود؛ ولم تُستخرج مواقيت الصلاة منه."
   },
   {
    "country_en": "Algeria",
@@ -565,7 +623,10 @@
    },
    "confidence": "sourced-times",
    "notes": "Times only.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الشؤون الدينية والأوقاف",
+   "name_status": "asset-name",
+   "notes_ar": "مواقيت فقط."
   },
   {
    "country_en": "Lebanon",
@@ -596,7 +657,11 @@
    "confidence": "convention",
    "notes": "Attribution only, from a North American body's comparison table. No Lebanese statement read.",
    "contested": true,
-   "contested_note": "Lebanon has Sunni, Shia and Druze authorities with different conventions; one national row is an approximation at best."
+   "contested_note": "Lebanon has Sunni, Shia and Druze authorities with different conventions; one national row is an approximation at best.",
+   "authority_name_ar": "دار الفتوى",
+   "name_status": "asset-name",
+   "notes_ar": "نسبة فقط، من جدول مقارنة لجهة أمريكية شمالية. ولم يُقرأ تصريح لبناني.",
+   "contested_note_ar": "في لبنان جهات سنية وشيعية ودرزية باصطلاحات مختلفة؛ فصف وطني واحد تقريب خشن في أفضل الأحوال."
   },
   {
    "country_en": "Syria",
@@ -626,7 +691,10 @@
    },
    "confidence": "convention",
    "notes": "Attribution only; no Syrian statement read.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف",
+   "name_status": "asset-name",
+   "notes_ar": "نسبة فقط؛ ولم يُقرأ تصريح سوري."
   },
   {
    "country_en": "Iraq",
@@ -657,7 +725,11 @@
    "confidence": "convention",
    "notes": "Two awqaf bodies, and the Shia convention differs on maghrib (sunset vs. redness gone). A single row cannot represent Iraq.",
    "contested": true,
-   "contested_note": "Sunni and Shia practice differ on the maghrib criterion, which is 10-15 minutes, before any calculation method is chosen."
+   "contested_note": "Sunni and Shia practice differ on the maghrib criterion, which is 10-15 minutes, before any calculation method is chosen.",
+   "authority_name_ar": "ديوان الوقف السني وديوان الوقف الشيعي",
+   "name_status": "asset-name",
+   "notes_ar": "ديوانا وقف، والاصطلاح الشيعي يختلف في المغرب (الغروب مقابل ذهاب الحمرة). ولا يمكن لصف واحد أن يمثل العراق.",
+   "contested_note_ar": "السني والشيعي يختلفان في معيار المغرب، وهو ١٠–١٥ دقيقة، قبل اختيار أي طريقة حساب."
   },
   {
    "country_en": "Palestine",
@@ -682,7 +754,10 @@
    "citation": null,
    "confidence": "unknown",
    "notes": "No source located in this pass.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الدينية",
+   "name_status": "asset-name",
+   "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
    "country_en": "Tunisia",
@@ -707,7 +782,10 @@
    "citation": null,
    "confidence": "unknown",
    "notes": "No source located in this pass.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الشؤون الدينية",
+   "name_status": "asset-name",
+   "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
    "country_en": "Libya",
@@ -732,7 +810,10 @@
    "citation": null,
    "confidence": "unknown",
    "notes": "No source located in this pass.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
+   "name_status": "asset-name",
+   "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
    "country_en": "India",
@@ -758,7 +839,11 @@
    "confidence": "unknown",
    "notes": "18/18 (Karachi) is the common software attribution and there is no national authority to confirm it. Asr school is the harder question: Hanafi is dominant in practice and most software computes standard.",
    "contested": true,
-   "contested_note": "Method and asr school both unsettled at national level; mosques differ city by city."
+   "contested_note": "Method and asr school both unsettled at national level; mosques differ city by city.",
+   "authority_name_ar": "لا هيئة وطنية واحدة",
+   "name_status": "no-single-body",
+   "notes_ar": "١٨/١٨ (كراتشي) هي نسبة البرمجيات الشائعة، ولا هيئة وطنية تؤكدها. ومذهب العصر هو السؤال الأصعب: الحنفي سائد عمليًا ومعظم البرمجيات تحسب الجمهور.",
+   "contested_note_ar": "الطريقة ومذهب العصر غير مستقرين على المستوى الوطني؛ والمساجد تختلف مدينةً مدينة."
   },
   {
    "country_en": "Bangladesh",
@@ -788,7 +873,10 @@
    },
    "confidence": "unknown",
    "notes": "The timetable exists and is the right thing to validate against; it was not machine-readable in this pass.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "المؤسسة الإسلامية في بنغلاديش",
+   "name_status": "transliterated",
+   "notes_ar": "الجدول موجود وهو ما يُتحقق منه؛ لكنه لم يكن مقروءًا آليًا في هذه الجولة."
   },
   {
    "country_en": "United Kingdom",
@@ -819,7 +907,11 @@
    "confidence": "convention",
    "notes": "The UK sits in the 48-66 band for which the MWL Academy and the ECFR recommend a proportional analogy to 45 degrees. The same decision names two accepted alternatives (12 degrees, or a 1.5-hour interval) and permits combining Maghrib and Isha when the Isha sign is absent. Three defensible answers, materially different times: the app must show which one it uses.",
    "contested": true,
-   "contested_note": "Multiple methods in use and a genuine high-latitude problem; this is the row most likely to be wrong for a reader in June."
+   "contested_note": "Multiple methods in use and a genuine high-latitude problem; this is the row most likely to be wrong for a reader in June.",
+   "authority_name_ar": "لا هيئة وطنية واحدة",
+   "name_status": "no-single-body",
+   "notes_ar": "المملكة المتحدة في النطاق ٤٨–٦٦ الذي يوصي فيه مجمع فقه رابطة العالم الإسلامي والمجلس الأوروبي للبحوث والفتوى بقياس نسبي إلى ٤٥ درجة. والقرار نفسه يسمّي بديلين مقبولين (١٢ درجة، أو مهلة ٩٠ دقيقة) ويجيز الجمع بين المغرب والعشاء عند غياب علامة العشاء. ثلاثة أجوبة مدافَع عنها وأوقات مختلفة ماديًا: فعلى التطبيق أن يبيّن أيّها يستخدم.",
+   "contested_note_ar": "طرق متعددة قيد الاستخدام ومشكلة حقيقية في خطوط العرض العالية؛ وهذا هو الصف الأرجح خطأً لقارئ في يونيو."
   },
   {
    "country_en": "Germany",
@@ -844,7 +936,10 @@
    "citation": null,
    "confidence": "unknown",
    "notes": "18/17 is the common attribution for DITIB; no DITIB statement read, and the high-latitude rule is unsettled.",
-   "contested": false
+   "contested": false,
+   "authority_name_ar": "ديتيب",
+   "name_status": "transliterated",
+   "notes_ar": "١٨/١٧ هي النسبة الشائعة لديتيب؛ ولم يُقرأ تصريح من ديتيب، وقاعدة خطوط العرض العالية غير مستقرة."
   }
  ],
  "high_latitude_rules": [

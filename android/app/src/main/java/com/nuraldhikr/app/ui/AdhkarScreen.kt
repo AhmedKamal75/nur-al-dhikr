@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
+import com.nuraldhikr.app.ui.ScrollEdgeFadeRow
 
 /**
  * The adhkar, in the order the file gives them, with today's progress, the
@@ -47,6 +48,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     val categories = remember { AdhkarRepository.load(context) }
+    val localisation = remember { ReferenceLocalisation.load(context) }
     val progress = remember { AdhkarProgress(context) }
 
     var categoryIndex by remember { mutableIntStateOf(0) }
@@ -105,10 +107,10 @@ fun AdhkarScreen(onBack: () -> Unit) {
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.horizontalScroll(rememberScrollState()).testTag("adhkar-categories"),
-        ) {
+        // A cut chip at the screen edge reads as a fault unless the row says it
+        // continues: padding keeps the row inside the screen and the fade marks the
+        // edge it runs past, in the direction the language reads.
+        ScrollEdgeFadeRow(modifier = Modifier.testTag("adhkar-categories")) {
             categories.forEachIndexed { index, c ->
                 FilterChip(
                     selected = index == categoryIndex,
@@ -134,15 +136,72 @@ fun AdhkarScreen(onBack: () -> Unit) {
             textAlign = TextAlign.Start,
             modifier = Modifier.testTag("adhkar-item-text"),
         )
-        if (!isArabic && item.translation.isNotBlank()) {
-            Text(text = item.translation, style = MaterialTheme.typography.bodyMedium)
+        // Strict language separation, the web app's own rule: the Arabic UI shows
+        // the Arabic matn and the Arabic virtue/source only; transliteration and
+        // translation render in the English UI, with no cross-language fallback.
+        if (!isArabic) {
+            if (item.transliteration.isNotBlank()) {
+                Text(
+                    text = item.transliteration,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("adhkar-transliteration"),
+                )
+            }
+            val translation = item.translationEn
+            if (translation.isNotBlank()) {
+                Text(text = translation, style = MaterialTheme.typography.bodyMedium)
+            }
         }
-        if (item.reference.isNotBlank()) {
+        // THE GRADE AND THE REFERENCE ARE THE POINT OF HAVING GRADED IT. A reader
+        // who cannot see whether a dhikr is sahih, hasan or Qur'an cannot tell a
+        // sound one from a weak one, and the grading was done for nobody.
+        //
+        // Both languages now say it, each in one script. English uses the line the
+        // data already flattens; Arabic is built from the same four pieces through
+        // `assets/reference-localisation.json`, the copy of the web app's own map,
+        // and drops whatever that map cannot name rather than slipping an English
+        // word into an Arabic sentence.
+        val citation = if (isArabic) {
+            localisation.citation(
+                grade = item.grade,
+                collection = item.collection,
+                book = item.book,
+                hadith = item.hadith,
+                narrator = item.narrator,
+                chapter = item.chapter,
+            )
+        } else {
+            listOf(item.grade, item.reference).filter { it.isNotBlank() }.joinToString(" \u00B7 ")
+        }
+        if (citation.isNotBlank()) {
             Text(
-                text = item.reference,
+                text = citation,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.testTag("adhkar-grade-reference"),
             )
+        }
+        // Virtues where the item has them, behind a tap so a long list of adhkar
+        // stays scannable.
+        val virtues = if (isArabic) item.virtuesAr else item.virtuesEn
+        if (virtues.isNotBlank()) {
+            var virtuesOpen by remember(item.id) { mutableStateOf(false) }
+            TextButton(
+                onClick = { virtuesOpen = !virtuesOpen },
+                modifier = Modifier.testTag("adhkar-virtues-toggle"),
+            ) {
+                Text(
+                    text = stringResource(R.string.adhkar_virtues),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+            if (virtuesOpen) {
+                Text(
+                    text = virtues,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("adhkar-virtues"),
+                )
+            }
         }
 
         // The counter. One tap is one repetition; when the repetitions are done it

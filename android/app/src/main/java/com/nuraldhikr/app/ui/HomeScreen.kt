@@ -60,6 +60,8 @@ fun HomeScreen(
     zone: ZoneId,
     locationLabel: String,
     locationIsDevice: Boolean,
+    /** True while no place is set, so the reader learns why nothing will alert. */
+    alertsUnarmed: Boolean = false,
     methodId: String = "Egyptian",
     asr: PrayerEngine.AsrSchool = PrayerEngine.AsrSchool.Standard,
     onOpenReading: () -> Unit = {},
@@ -111,7 +113,15 @@ fun HomeScreen(
             color = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.testTag("location-label"),
         )
-        if (!locationIsDevice) {
+        if (alertsUnarmed) {
+            Text(
+                text = stringResource(R.string.home_alerts_unarmed),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.testTag("home-alerts-unarmed"),
+            )
+        }
+        if (!locationIsDevice && !alertsUnarmed) {
             Text(
                 text = stringResource(R.string.home_location_not_device),
                 style = MaterialTheme.typography.bodySmall,
@@ -263,9 +273,28 @@ private fun PrayerRow(
 @Composable
 private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic: Boolean) {
     val method = PrayerEngine.methods.firstOrNull { it.id == methodId } ?: PrayerEngine.methods.first()
+    // THE METHOD'S NAME IN THE READER'S LANGUAGE, from the app's own words - the
+    // Arabic screen was printing "Egyptian General Authority of Survey" under an
+    // Arabic heading, which is the same fault as an English book name inside an
+    // Arabic citation. The country row's native authority is that word when it has
+    // one; the method chips use prayer.methodRegion.* for the same reason.
+    val methodName = if (isArabic) {
+        val regionLabel = when (method.id) {
+            "MWL" -> R.string.method_region_MWL
+            "ISNA" -> R.string.method_region_ISNA
+            "Egyptian" -> R.string.method_region_Egyptian
+            "Karachi" -> R.string.method_region_Karachi
+            "UmmAlQura" -> R.string.method_region_UmmAlQura
+            "Tehran" -> R.string.method_region_Tehran
+            else -> null
+        }
+        regionLabel?.let { stringResource(it) } ?: method.displayName
+    } else {
+        method.displayName
+    }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
-            text = stringResource(R.string.home_method, method.displayName),
+            text = stringResource(R.string.home_method, methodName),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (country != null) {
@@ -278,7 +307,14 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                 modifier = Modifier.testTag("country-authority"),
             )
             Text(
-                text = if (isArabic) country.authorityNative else country.authorityEn,
+                // The Arabic name is the body's own where that exists and a
+                // transliteration where it does not; name_status says which, and the
+                // asset's name_native is the fallback.
+                text = if (isArabic) {
+                    country.authorityAr ?: country.authorityNative.ifBlank { country.authorityEn }
+                } else {
+                    country.authorityEn
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -292,7 +328,12 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                 },
                 modifier = Modifier.testTag("country-confidence"),
             )
-            country.evidence?.let { evidence ->
+            // THE PROVENANCE SPEAKS THE READER'S LANGUAGE. It was English on the
+            // Arabic screen, which reads as unfinished exactly where the app is
+            // asking to be trusted. The Arabic falls back to the English rather than
+            // to nothing, so a country whose Arabic has not landed yet still shows
+            // the facts.
+            (if (isArabic) country.evidenceAr ?: country.evidence else country.evidence)?.let { evidence ->
                 Text(
                     text = evidence,
                     style = MaterialTheme.typography.bodySmall,
@@ -300,20 +341,32 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                     modifier = Modifier.testTag("country-evidence"),
                 )
             }
-            country.evidenceLimit?.let { limit ->
+            (if (isArabic) country.evidenceLimitAr ?: country.evidenceLimit else country.evidenceLimit)?.let { limit ->
                 Text(
                     text = limit,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
-            country.notes?.let { notes ->
+            (if (isArabic) country.notesAr ?: country.notes else country.notes)?.let { notes ->
                 Text(
                     text = notes,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
+            // A DISPUTED COUNTRY SAYS SO. The asset carried a contested note for nine
+            // rows and nothing rendered it, so a reader could be shown a time the
+            // asset itself calls disputed and never told.
+            (if (isArabic) country.contestedNoteAr ?: country.contestedNote else country.contestedNote)
+                ?.let { note ->
+                    Text(
+                        text = note,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.testTag("country-contested"),
+                    )
+                }
             country.citationUrl?.let { url ->
                 Text(
                     text = url,

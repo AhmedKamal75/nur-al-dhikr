@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 /**
  * separation-renderers.test.js — template-level language-separation gates
  * (takeover audit A1-A4, A6, B2).
@@ -14,11 +15,17 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { collectionFor, contentTitleFor, referenceLineFor } from '../js/domain/localeContent.js';
+import { collectionFor, contentTitleFor, referenceLineFor, setReferenceLocalisation } from '../js/domain/localeContent.js';
 import { cardHTML, miniCardHTML } from '../js/ui/card.js';
 import { renderQuiz } from '../js/views/quiz.js';
 import { renderHadith } from '../js/views/hadith.js';
 import { renderEditor } from '../js/views/editor.js';
+
+// The citation words live in the shared map now; load the real file so the
+// renderers are tested against what the app ships.
+setReferenceLocalisation(
+  JSON.parse(readFileSync(new URL('../data/reference-localisation.json', import.meta.url), 'utf8')),
+);
 
 const LATIN_RE = /[A-Za-z]/;
 

@@ -76,8 +76,33 @@ object CountryMethods {
         val notes: String?,
         /** What was measured, when it was measured. Shown as the claim, not a caveat. */
         val evidence: String?,
+        /** The Arabic of the same three facts, for the Arabic build. The evidence and
+         *  its limit are generated from qa/egypt-esa/compare.json by
+         *  scripts/build-egypt-provenance.py, so a re-fetch of the Authority's table
+         *  moves the sentence with it instead of leaving prose behind. */
+        val evidenceAr: String?,
         /** The limit that belongs to the evidence, shown with it. */
         val evidenceLimit: String?,
+        val evidenceLimitAr: String?,
+        val notesAr: String?,
+        /** The authority's name in Arabic, with `name_status` saying where it came
+         *  from, in words that are honest on their own rather than honest because a
+         *  comment apologises for them:
+         *    asset-name      the body's own Arabic as the asset records it in
+         *                    name_native - taken, not composed, and not verified
+         *                    against the body
+         *    transliterated  rendered into Arabic from the body's own Latin or
+         *                    local-script name
+         *    no-single-body  the English itself says there is no single national
+         *                    body, and the Arabic says that rather than inventing one
+         *  An earlier version said "official", which claims an endorsement nobody
+         *  checked, and "unresolved", which reads as a gap where the data answers. */
+        val authorityAr: String?,
+        val nameStatus: String?,
+        /** Where a country's times are disputed, the note says what the dispute is.
+         *  It was in the asset and rendered nowhere until now. */
+        val contestedNote: String?,
+        val contestedNoteAr: String?,
     )
 
     fun load(context: Context): List<Row> {
@@ -111,6 +136,29 @@ object CountryMethods {
             citationUrl = if (citation.has("url")) citation.optString("url") else null,
             notes = if (o.has("notes") && !o.isNull("notes")) o.optString("notes") else null,
             evidence = if (o.has("evidence") && !o.isNull("evidence")) o.optString("evidence") else null,
+            evidenceAr = if (o.has("evidence_ar") && !o.isNull("evidence_ar")) o.optString("evidence_ar") else null,
+            evidenceLimitAr = if (o.has("evidence_limit_ar") && !o.isNull("evidence_limit_ar")) {
+                o.optString("evidence_limit_ar")
+            } else {
+                null
+            },
+            notesAr = if (o.has("notes_ar") && !o.isNull("notes_ar")) o.optString("notes_ar") else null,
+            authorityAr = if (o.has("authority_name_ar") && !o.isNull("authority_name_ar")) {
+                o.optString("authority_name_ar")
+            } else {
+                null
+            },
+            nameStatus = if (o.has("name_status") && !o.isNull("name_status")) o.optString("name_status") else null,
+            contestedNote = if (o.has("contested_note") && !o.isNull("contested_note")) {
+                o.optString("contested_note")
+            } else {
+                null
+            },
+            contestedNoteAr = if (o.has("contested_note_ar") && !o.isNull("contested_note_ar")) {
+                o.optString("contested_note_ar")
+            } else {
+                null
+            },
             evidenceLimit = if (o.has("evidence_limit") && !o.isNull("evidence_limit")) {
                 o.optString("evidence_limit")
             } else {

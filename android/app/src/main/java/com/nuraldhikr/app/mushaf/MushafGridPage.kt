@@ -1,6 +1,8 @@
 package com.nuraldhikr.app.mushaf
 
 import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -34,6 +36,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -56,6 +59,13 @@ import androidx.compose.ui.unit.sp
  * fit the width at that size - and the fit reports it.
  */
 private const val LINE_HEIGHT_PER_EM = 3.9f
+
+/**
+ * The print's em as a fraction of its text column: 21px of type in a 533px
+ * column on page 534 of the 1405H print. Measured off Ahmed's photograph, whose
+ * text column is 533px wide on all fourteen text lines.
+ */
+private const val PRINT_TYPE_COLUMN_RATIO = 0.0394f
 
 /** The print's page: about 17 wide by 24 tall. */
 private const val PAGE_ASPECT = 24f / 17f
@@ -115,6 +125,28 @@ private fun verseWords(page: MushafPageData, surah: Int, ayah: Int): List<String
 private fun surahTitle(page: MushafPageData, surah: Int?): String =
     page.chapters.firstOrNull { it.number == surah }?.titleAr ?: ""
 
+private fun widestLineWidthSp(
+    grid: PageGrid,
+    page: MushafPageData,
+    measurer: TextMeasurer,
+    typeface: MushafTypeface,
+    fontSizeSp: TextUnit,
+): Float {
+    var widest = 0f
+    val style = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp)
+    for (line in grid.lines) {
+        if (line.type != GridLineType.AYAH) continue
+        val text = lineItems(line, page).joinToString(" ")
+        val width = measurer.measure(
+            text = text,
+            style = style,
+            constraints = Constraints(maxWidth = Int.MAX_VALUE),
+        ).size.width.toFloat()
+        if (width > widest) widest = width
+    }
+    return widest
+}
+
 private fun widestLineWidth(
     grid: PageGrid,
     page: MushafPageData,
@@ -152,11 +184,26 @@ private fun widestLineWidth(
 fun MushafGridPage(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    typeface: MushafTypeface = MushafTypeface.AmiriQuran,
+    // THE PAGE KEEPS ITS OWN FACE. Uthmanic Hafs is the face the page was built to be
+    // read in - it carries the print's letterforms and a real tatweel, so kashida
+    // lands inside the joins - and it is what makes the page look like a mushaf. It
+    // cannot draw U+0622 (alef with madda), which the page corpus uses three times;
+    // that gap is enumerated, named and counted in MushafFontCoverageTest rather than
+    // paid for with a face that would draw the page a fifth smaller. The web app
+    // reversed the same move for the same reason.
+    typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     readerFontScale: Float = 1f,
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
+    // The stretch ceiling, in em. Only the stills that set it change this.
+    joinCapEm: Float? = null,
+    joinCapTatweels: Int? = null,
+    runFraction: Float? = null,
+    // The type size as a fraction of the column, which is how the print was
+    // measured: its em is 0.0394 of its text column. Passing it bypasses the
+    // fit, so a still can show what the print's own proportion looks like.
+    typeColumnRatio: Float? = null,
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
@@ -189,26 +236,117 @@ fun MushafGridPage(
     // boxes. The page is sized from its WIDTH, its height follows from the
     // print's ratio, and what is left of the surface is margin.
     val availableWidth = (box.width - marginPx * 2).coerceAtLeast(1f)
-    val availableHeight = (box.height - marginPx * 2).coerceAtLeast(1f)
-    val pageWidth = minOf(availableWidth, availableHeight / PAGE_ASPECT)
+    val pageWidth = availableWidth
+    // THE PAGE FILLS THE WIDTH AND SCROLLS, and the reason is arithmetic rather
+    // than taste. What a line can gain from kashida is joins x cap x type size;
+    // what it needs is the gap to the column, which is a fraction of the COLUMN
+    // and does not shrink with the type. Squeezing fifteen lines into a phone's
+    // height gives type small enough that the gap outruns every stretch the cap
+    // allows, so the page came out short-lined at every join count. Filling the
+    // width instead makes the type bigger, the gap lands inside the cap, and the
+    // lines fill. The page keeps the print's proportions - it is the same page,
+    // scaled - and what does not fit the screen is scrolled, which is what a
+    // page taller than the screen is for.
     val pageHeight = pageWidth * PAGE_ASPECT
     val lineHeight = pageHeight / rows
 
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
     // overflowed - a printed page does not need eight probes to know its size.
-    val derived = lineHeight / LINE_HEIGHT_PER_EM * readerFontScale
-    val fontSize = if (box.width > 0 && autoFit) {
-        val natural = widestLineWidth(grid, page, measurer, typeface, derived)
-        if (natural > pageWidth && natural > 0f) derived * (pageWidth / natural) else derived
-    } else {
-        derived
+    // THE TYPE COMES FROM THE PRINT'S OWN PROPORTION, NOT FROM THE LINE PITCH.
+    // It used to be lineHeight / LINE_HEIGHT_PER_EM, which sets the type at
+    // 0.222 of the line pitch where the print's page is at 0.296 - the app was
+    // setting type at three quarters of the print's size relative to its lines,
+    // and every line then needed a stretch to reach an edge it could never
+    // reach. Measured on page 534: at the print's proportion the same page fills
+    // 11 of 13 lines with a worst run of 1.24em, against 10 of 13 and 2.69em
+    // fitted. The heaviness was the type, not the stretch.
+    //
+    // The fit below still runs, and it is a correction DOWNWARD only. That is
+    // the fault that hid this for so long: a fit that can only shrink cannot fix
+    // a size that is too small, so a page set too small stayed too small and
+    // every stretch measurement came back looking like a stretch problem.
+    var derived = (pageWidth.takeIf { it > 0f }?.times(PRINT_TYPE_COLUMN_RATIO)
+        ?: (lineHeight / LINE_HEIGHT_PER_EM)) * readerFontScale
+    if (typeColumnRatio != null && pageWidth > 0f) {
+        derived = pageWidth * typeColumnRatio
     }
-    val widest = if (box.width > 0) widestLineWidth(grid, page, measurer, typeface, fontSize) else 0f
+    // THE FIT DOES NOT SHRINK THE TYPE ANY MORE, AND THAT IS THE POINT.
+    //
+    // There were two downward corrections here: one shrinking by
+    // pageWidth / widestLine, another shrinking until the widest line was inside
+    // the column. Together they pulled the print's proportion back down to the
+    // size at which the widest line exactly fills the column - which is the size
+    // that made every line heavy - and because a one-way correction cannot
+    // recover a two-way error, a page set too small stayed too small. It hid a
+    // wrong type size for a day and every stretch measurement inherited it.
+    //
+    // The type is the print's proportion. If a page's widest line does not fit
+    // at that proportion, that is a fault to report and name, not a size to
+    // shrink to silently. Both widths are measured and reported so the answer is
+    // a number rather than a guess.
+    var fontSizeSp = (derived / density.density).sp
+    val widestAtPrintPx = if (box.width > 0) {
+        widestLineWidthSp(grid, page, measurer, typeface, fontSizeSp)
+    } else {
+        0f
+    }
+    val widestAtFitPx = if (box.width > 0) {
+        val fitted = (lineHeight / LINE_HEIGHT_PER_EM) * readerFontScale
+        widestLineWidthSp(
+            grid, page, measurer, typeface,
+            (fitted / density.density).sp,
+        )
+    } else {
+        0f
+    }
+    if (box.width > 0) {
+        android.util.Log.i(
+            "MushafFit",
+            "page $page: widest at the print's proportion ${widestAtPrintPx.toInt()}px, " +
+                "at the old fitted size ${widestAtFitPx.toInt()}px, column ${pageWidth.toInt()}px " +
+                if (widestAtPrintPx > pageWidth) "OVERFLOWS" else "fits",
+        )
+    }
+    val widest = widestAtPrintPx
+    val fontSize = with(density) { fontSizeSp.toPx() }
     val overflow = (widest - pageWidth).coerceAtLeast(0f)
     // How much of the worst line's width is gap rather than words: the measure
     // the parent asked for, because it is what the eye sees as airy spacing.
     val worstLineGapPx = overflow.let { if (widest > 0f) (pageWidth - widest).coerceAtLeast(0f) else 0f }
+
+    val lineStyle = TextStyle(fontFamily = typeface.family, fontSize = fontSizeSp, color = ink)
+    // KEYED BY THE LINE'S POSITION, NOT BY ITS AYAH NUMBER. A long ayah
+    // occupies several lines and every one of them carries the same number, so
+    // a map keyed by number kept only the last plan of each ayah: the earlier
+    // lines of that ayah were DRAWN WITH A NEIGHBOUR'S PLAN, and the counts
+    // counted distinct ayahs rather than lines - 7 of 13 on page 534, with six
+    // lines that had no reason recorded because they were not in the map at all.
+    // The cap is a key: without it the first composition's plans are reused for
+    // every ceiling, so a ladder of three fractions draws the same page three
+    // times and reports the same numbers three times.
+    val plans = remember(grid, page, fontSizeSp, pageWidth, joinCapEm, joinCapTatweels, runFraction) {
+        val ayahLines = grid.lines.filter { it.type == GridLineType.AYAH }
+        val lastAyah = ayahLines.lastOrNull()?.number
+        val out = HashMap<Int, LinePlan>()
+        for ((index, line) in grid.lines.withIndex()) {
+            if (line.type != GridLineType.AYAH) continue
+            val next = grid.lines.getOrNull(index + 1)
+            val printShort = line.number == lastAyah || next?.type == GridLineType.SURAH
+            out[index] = LinePlanner.plan(
+                items = lineItems(line, page),
+                printShort = printShort,
+                pageWidthPx = pageWidth,
+                fontSizePx = fontSize,
+                style = lineStyle,
+                measurer = measurer,
+                capEm = joinCapEm,
+                capTatweels = joinCapTatweels,
+                runFraction = runFraction,
+            )
+        }
+        out
+    }
 
     LaunchedEffect(box, pageNumber, fontSize) {
         if (box.height > 0) {
@@ -216,20 +354,28 @@ fun MushafGridPage(
                 FitResult(
                     scale = fontSize / (lineHeight / LINE_HEIGHT_PER_EM),
                     boxHeightPx = box.height,
-                    contentHeightPx = (lineHeight * rows).toInt(),
-                    scrollRangePx = 0,
+                    contentHeightPx = pageHeight.toInt(),
+                    scrollRangePx = (pageHeight - box.height).coerceAtLeast(0f).toInt(),
                     lineOverflowPx = overflow.toInt(),
                     fontSizeSp = fontSize / density.density / density.fontScale,
+                    fontSizePx = fontSize,
                     pageWidthPx = pageWidth.toInt(),
                     pageHeightPx = pageHeight.toInt(),
                     lineHeightPx = lineHeight,
                     worstLineGapPx = worstLineGapPx,
+                    linesTotal = plans.size,
+                    linesFull = plans.values.count { it.fit == LineFit.FULL },
+                    linesShortByPrint = plans.values.count { it.fit == LineFit.SHORT_BY_PRINT },
+                    linesShortByCap = plans.values.count { it.fit == LineFit.SHORT_BY_CAP },
+                    worstJoinEm = plans.values.maxOfOrNull { it.perJoinEm } ?: 0f,
+                    joinsUsed = plans.values.sumOf { it.joinsUsed },
+                    wordsUntouched = plans.values.sumOf { it.wordsUntouched },
+                    wordsTotal = plans.values.sumOf { it.wordsTotal },
                 ),
             )
         }
     }
 
-    val fontSizeSp = (fontSize / density.density).sp
 
     // Qur'an 1:1 is the basmala. The print sets it on its own ruled line at the
     // head of every surah, so the line's text is that verse, from the corpus.
@@ -241,9 +387,14 @@ fun MushafGridPage(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .onSizeChanged { box = it }
             .transformable(transform),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.TopCenter,
     ) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
         // The page, at the print's proportions, centred in the surface. What is
         // left of the surface is margin, which is where a book's page sits on a
         // table: a page does not stretch to fill the table.
@@ -297,11 +448,45 @@ fun MushafGridPage(
                 corner(inset, size.height - inset, 1f, -1f)
                 corner(size.width - inset, size.height - inset, -1f, -1f)
             }
+            // The print's furniture, in the page's margin: the juz at one end of
+            // the head and the surah the page opens on at the other, the page
+            // number at the foot. Drawn in the margin so the fifteen lines lose
+            // nothing to it.
+            Text(
+                text = toArabicDigits(page.juz),
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 24.dp),
+                maxLines = 1,
+            )
+            Text(
+                text = page.chapters.firstOrNull()?.titleAr ?: "",
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.TopStart).padding(top = 16.dp, start = 24.dp),
+                maxLines = 1,
+            )
+            Text(
+                text = toArabicDigits(pageNumber),
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
+                maxLines = 1,
+            )
             Column(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
                 verticalArrangement = Arrangement.Top,
             ) {
-                for (line in grid.lines) {
+                for ((lineIndex, line) in grid.lines.withIndex()) {
                     Box(
                         modifier = Modifier.fillMaxWidth().height(with(density) { lineHeight.toDp() }),
                         contentAlignment = if (line.centered) Alignment.Center else Alignment.CenterStart,
@@ -327,27 +512,39 @@ fun MushafGridPage(
                                 ),
                                 maxLines = 1,
                             )
-                            GridLineType.AYAH -> Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                for (item in lineItems(line, page)) {
-                                    Text(
-                                        text = item,
-                                        style = TextStyle(
-                                            fontFamily = typeface.family,
-                                            fontSize = fontSizeSp,
-                                            color = ink,
-                                        ),
-                                        maxLines = 1,
-                                    )
-                                }
+                            GridLineType.AYAH -> {
+                                // ONE Text FOR THE WHOLE LINE, and it is not a
+                                // style choice. The planner measures the line as
+                                // words joined by spaces; drawing each word as its
+                                // own Text in a Row dropped those spaces, so the
+                                // line that was measured and the line that was
+                                // drawn were different widths and the drawn one
+                                // came out short of the column every time. One
+                                // Text draws exactly the string that was measured.
+                                val plan = plans[lineIndex]
+                                Text(
+                                    // The DRAWN string, which carries the stretch.
+                                    // plan.items stays canonical for the text
+                                    // layer: copy, search and screen readers see
+                                    // the verse, never the kashida.
+                                    text = plan?.drawn?.joinToString(" ") ?: "",
+                                    style = lineStyle,
+                                    color = ink,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = if (plan?.fit == LineFit.FULL) {
+                                        TextAlign.Start
+                                    } else {
+                                        TextAlign.Center
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
                             }
                         }
                     }
                 }
             }
+        }
         }
     }
 }

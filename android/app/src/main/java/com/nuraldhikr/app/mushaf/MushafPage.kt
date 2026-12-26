@@ -76,13 +76,21 @@ object MushafData {
  * page breaks.
  */
 enum class MushafTypeface(val id: String, val family: FontFamily) {
+    /**
+     * The page's face. Not one of the web app's four: it is the Complex's
+     * Uthmanic text font, chosen for the page because it carries the print's
+     * letterforms and has a real tatweel, so kashida lands inside the joins
+     * rather than between the words. Its file ships unmodified with its licence
+     * text beside it; see `android/docs/SOURCES.md`.
+     */
+    UthmanicHafs("uthmanicHafs", FontFamily(Font(R.font.kfgqpc_hafs_uthmanic_v22))),
     AmiriQuran("amiriQuran", FontFamily(Font(R.font.amiriquran))),
     Scheherazade("scheherazade", FontFamily(Font(R.font.scheherazadenew_regular))),
     Amiri("amiri", FontFamily(Font(R.font.amiri_regular))),
     ;
 
     companion object {
-        fun from(id: String?): MushafTypeface = entries.firstOrNull { it.id == id } ?: AmiriQuran
+        fun from(id: String?): MushafTypeface = entries.firstOrNull { it.id == id } ?: UthmanicHafs
     }
 }
 
@@ -101,7 +109,7 @@ enum class MushafTypeface(val id: String, val family: FontFamily) {
 fun MushafPageView(
     pageNumber: Int,
     modifier: Modifier = Modifier,
-    typeface: MushafTypeface = MushafTypeface.AmiriQuran,
+    typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     baseTextSizeSp: Float = 22f,
     autoFit: Boolean = true,
     readerFontScale: Float = 1f,
@@ -121,9 +129,18 @@ fun MushafPageView(
     )
 }
 
-/** Arabic-Indic digits, the same numbering the rest of the Arabic screen uses. */
-internal fun toArabicDigits(value: Int): String {
+/**
+ * Arabic-Indic digits, the same numbering the rest of the Arabic screen uses.
+ *
+ * The string form exists because a citation carries numbers that are not single
+ * integers - "810", "3:173", "2:285-286", "6/351" - and every one of them takes
+ * the same digits. One function, two entry points, one convention; the adhkar
+ * citation calls this rather than growing a second copy of the table.
+ */
+internal fun toArabicDigits(value: Int): String = toArabicDigits(value.toString())
+
+internal fun toArabicDigits(value: String): String {
     val zero = '\u0660'.code
-    return value.toString().map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }
+    return value.map { if (it in '0'..'9') (zero + (it - '0')).toChar() else it }
         .joinToString("")
 }

@@ -23,4 +23,119 @@
     <string name="adhkar_count">%1$d / %2$d</string>
     <string name="adhkar_tap">اضغط للتسبيح</string>
     <string name="open_adhkar">الأذكار</string>
+    <string name="licences_title">التراخيص</string>
+    <string name="licences_fonts">خطوط التطبيق — نصوص التراخيص</string>
+    <string name="licences_close">إغلاق</string>
+    <string name="mushaf_title">المصحف</string>
+    <string name="mushaf_mode_fixed">ثابت</string>
+    <string name="mushaf_mode_flow">مرن</string>
+    <string name="mushaf_size_smaller">أصغر</string>
+    <string name="mushaf_size_larger">أكبر</string>
+    <string name="mushaf_stop_at_max">لا يزيد حجم الحرف أكثر من هذا. الوضع المرن يترك بعض الأسطر أقصر بدل مدّها.</string>
+    <string name="mushaf_stop_at_min">لا يصغر حجم الحرف أكثر من هذا. الوضع الثابت يمدّ الأسطر حتى تبلغ الطرفين.</string>
+    <string name="mushaf_page">صفحة %1$d</string>
+    <string name="mushaf_next">التالي</string>
+    <string name="mushaf_previous">السابق</string>
+    <string name="mushaf_stop_at_first_page">هذه أول صفحة.</string>
+    <string name="mushaf_stop_at_last_page">هذه آخر صفحة.</string>
+    <string name="mushaf_jump">السورة</string>
+    <!-- The word a citation puts in front of a surah name: «سورة الإخلاص». -->
+    <string name="mushaf_surah_label">سورة</string>
+    <string name="mushaf_bookmark">حفظ</string>
+    <string name="mushaf_bookmarked">محفوظة</string>
+    <string name="reading_web">الويب</string>
+    <string name="reading_native">المصحف</string>
+    <string name="mushaf_panel">الدراسة</string>
+    <string name="reading_close_panel">رجوع إلى الصفحة</string>
+    <string name="adhkar_virtues">الفضائل</string>
+
+    <!-- The alert layer. The channel names are what the reader sees in system settings. -->
+    <string name="alert_channel_prayer">تنبيهات الصلاة</string>
+    <string name="alert_channel_prayer_description">تنبيه عند دخول وقت الصلاة</string>
+    <string name="alert_channel_occasion">المناسبات</string>
+    <!-- What the app may say when the exact-alarm grant is refused. Fifteen minutes
+         is the documented normal worst case in Doze, never a guarantee, and the app
+         may never claim "on time". -->
+    <string name="alert_degraded_sentence">تصل تنبيهات الصلاة خلال نحو خمس عشرة دقيقة من الوقت، وقد تتأخر أكثر عندما يكون الهاتف خاملًا أو في وضع توفير البطارية أو بعد إعادة التشغيل، ويعيد التطبيق جدولتها كلما فُتح.</string>
+    <string name="alert_prayer_title">حان وقت الصلاة</string>
+    <string name="alert_prayer_body">%s</string>
+
+    <!-- The location and alerts section of settings. Each state line is a fact about
+         this device right now, never a promise: see docs/ALERTS.md. -->
+    <string name="alerts_section_title">الموقع وتنبيهات الصلاة</string>
+    <string name="alerts_no_city">لم تُحدَّد مدينة بعد، فلا يوجد تنبيه مجدول. حدِّد موقعك ليبدأ التطبيق بجدولة تنبيهات الصلوات.</string>
+    <string name="alerts_no_notifications">التنبيهات مجدولة، لكن إذن الإشعارات مرفوض، فلن تظهر لك.</string>
+    <string name="alerts_armed">تنبيهات الصلوات مجدولة لهذا الموقع.</string>
+    <string name="alerts_use_my_location">استخدم موقعي</string>
+    <string name="alerts_method_title">طريقة الحساب</string>
+    <string name="alerts_notifications_reason">تنبيه الصلاة لا يُرى بلا إذن الإشعارات.</string>
+    <string name="alerts_allow_notifications">السماح بالإشعارات</string>
+    <string name="alerts_exact_reason">بدون إذن المنبهات الدقيقة تصل التنبيهات في نافذة تقارب خمس عشرة دقيقة، وقد تتأخر أكثر بعد سكون طويل.</string>
+    <string name="alerts_allow_exact">السماح بالمنبهات الدقيقة</string>
+
+    <!-- The method chips in Arabic. The words are the web app's own
+         prayer.methodRegion.* strings, not a second translation: an Arabic screen
+         showing "Muslim World League" is the same fault as an English book name
+         inside an Arabic citation. -->
+    <string name="method_region_MWL">الافتراضي العالمي</string>
+    <string name="method_region_ISNA">أمريكا الشمالية</string>
+    <string name="method_region_Egyptian">مصر والشام</string>
+    <string name="method_region_Karachi">جنوب آسيا</string>
+    <string name="method_region_UmmAlQura">السعودية</string>
+    <string name="method_region_Tehran">إيران</string>
+
+    <!-- Occasions. The contested line is not optional: a tabular Hijri date can move a
+         day with the local sighting, and a reader who is not told treats it as certain. -->
+    <string name="occasion_ramadan_title">يبدأ شهر رمضان</string>
+    <string name="occasion_ramadan_body">غدًا أول أيام رمضان. التاريخ تقديري فقد يتغير بحسب الرؤية المحلية.</string>
+    <string name="occasion_last_ten_title">العشر الأواخر من رمضان</string>
+    <string name="occasion_last_ten_body">تبدأ الليلة العشر الأواخر. التاريخ تقديري بحسب الرؤية المحلية.</string>
+    <string name="occasion_eid_fitr_title">عيد الفطر</string>
+    <string name="occasion_eid_body">غدًا العيد. التاريخ تقديري بحسب الرؤية المحلية.</string>
+    <string name="occasion_eid_adha_title">عيد الأضحى</string>
+    <string name="occasion_arafah_title">يوم عرفة</string>
+    <string name="occasion_arafah_body">غدًا يوم عرفة. التاريخ تقديري بحسب الرؤية المحلية.</string>
+    <string name="occasion_ashura_title">يوم عاشوراء</string>
+    <string name="occasion_ashura_body">غدًا يوم عاشوراء. التاريخ تقديري بحسب الرؤية المحلية.</string>
+
+    <string name="occasions_title">المناسبات</string>
+    <string name="occasions_contested_note">التواريخ تقديرية، فقد يتقدم الشهر أو يتأخر يومًا بحسب الرؤية المحلية.</string>
+    <string name="occasion_contested_marker">تاريخ تقديري</string>
+
+    <string name="alerts_city_title">أو اختر مدينة</string>
+    <string name="alerts_city_current">المدينة: %1$s</string>
+    <string name="alerts_city_search">ابحث عن مدينة</string>
+    <string name="alerts_city_approximate">إحداثيات المدينة تقريبية، والوقت يظل تقديريًا حتى تستخدم موقع الجهاز.</string>
+
+    <!-- A chosen city is not always the reader's city: say which clock the alert is on. -->
+    <string name="alerts_zone_mismatch_city">الوقت محسوب لمدينة %1$s (توقيت %2$s)، لا لساعة جهازك.</string>
+    <string name="alerts_zone_mismatch">الوقت محسوب لتوقيت %1$s، لا لساعة جهازك.</string>
+
+    <!-- Hijri month names, the web app's own list (js/domain/calendar.js). -->
+    <string-array name="hijri_months">
+        <item>محرم</item><item>صفر</item><item>ربيع الأول</item><item>ربيع الآخر</item>
+        <item>جمادى الأولى</item><item>جمادى الآخرة</item><item>رجب</item><item>شعبان</item>
+        <item>رمضان</item><item>شوال</item><item>ذو القعدة</item><item>ذو الحجة</item>
+    </string-array>
+    <string-array name="hijri_months_en">
+        <item>Muharram</item><item>Safar</item><item>Rabi al-Awwal</item><item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item><item>Jumada al-Akhirah</item><item>Rajab</item><item>Shaban</item>
+        <item>Ramadan</item><item>Shawwal</item><item>Dhu al-Qadah</item><item>Dhu al-Hijjah</item>
+    </string-array>
+
+    <string name="home_alerts_unarmed">هذه أوقات الإسكندرية الافتراضية: لم تُحدَّد مدينة بعد، ولا تنبيهات مجدولة. اضبط موقعك من الإعدادات.</string>
+
+    <string name="alerts_before_title">تذكير قبل الوقت</string>
+    <string name="alerts_before_none">بدون</string>
+    <!-- The chips carry a short name; the full name is on the home screen's method
+         line. "Islamic Society of North America" is an organisation name, not a chip
+         label: no chip row holds it at phone width, and a chip cut mid-word reads as a
+         rendering fault rather than as a row that continues. -->
+    <string name="method_short_MWL">العالمي</string>
+    <string name="method_short_ISNA">أمريكا الشمالية</string>
+    <string name="method_short_Karachi">كراتشي</string>
+    <string name="method_short_Tehran">طهران</string>
+    <string name="method_short_UmmAlQura">أم القرى</string>
+    <string name="method_short_MoonsightingCommittee">الرؤية</string>
+    <string name="method_short_Egyptian">مصر</string>
 </resources>

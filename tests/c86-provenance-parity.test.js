@@ -22,8 +22,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { collectionFor, sectionNameFor } from '../js/domain/localeContent.js';
+import { collectionFor, sectionNameFor, setReferenceLocalisation } from '../js/domain/localeContent.js';
 import { generatedSectionName } from '../js/core/migration.js';
+
+// The collection and narrator tables live in data/reference-localisation.json
+// now, shared with the native app. Load the real file: a test that passes here
+// has to pass on the words the app ships.
+setReferenceLocalisation(
+  JSON.parse(readFileSync(new URL('../data/reference-localisation.json', import.meta.url), 'utf8')),
+);
 
 const CORPORA = [
   'adhkar.json',

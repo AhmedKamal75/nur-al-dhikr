@@ -101,71 +101,28 @@ export function virtueFor(item, lang) {
  * An ongoing data migration (reference_{ar,en} pairs) will replace this table;
  * until then it is the single choke point for source localization.
  */
-const COLLECTION_AR = [
-  ['sahih al-bukhari', 'صحيح البخاري'],
-  ['sahih muslim', 'صحيح مسلم'],
-  ['sunan abi dawud', 'سنن أبي داود'],
-  ['sahih abi dawud', 'سنن أبي داود'],
-  ["jami' at-tirmidhi", 'جامع الترمذي'],
-  ['jami’ at-tirmidhi', 'جامع الترمذي'],
-  ['sunan at-tirmidhi', 'سنن الترمذي'],
-  ['sahih at-tirmidhi', 'سنن الترمذي'],
-  ['sunan ibn majah', 'سنن ابن ماجه'],
-  ['sahih ibn majah', 'سنن ابن ماجه'],
-  ["sunan an-nasa'i", 'سنن النسائي'],
-  ["sunan an-nasa'i (al-kubra)", 'سنن النسائي الكبرى'],
-  ['sunan an-nasai (al-kubra)', 'سنن النسائي الكبرى'],
-  ['muwatta malik', 'موطأ مالك'],
-  // (v5.17.308) Classical works whose Arabic already exists in this repo as
-  // reference.reference_ar.collection, copied from data/duas.json rather than
-  // written here: al-Faraj :14339, Hilyat al-Awliya' :14742/:14785/:15405,
-  // Siyar A'lam an-Nubala' :15705, I'lam al-Muwaqqi'in :15788,
-  // Tarikh Dimashq :17325, Majma' az-Zawa'id :17825, Madarij as-Salikin :20415,
-  // ad-Da' wa ad-Dawa' :20457. The backfill is documented at
-  // data/SOURCES.md:229-236. Items that carry reference_ar already resolved
-  // through it; these entries cover the same work named without it.
-  ["hilyat al-awliya'", 'حلية الأولياء'],
-  ["al-faraj ba'd ash-shiddah", 'الفرج بعد الشدة'],
-  ["siyar a'lam an-nubala'", 'سير أعلام النبلاء'],
-  ["i'lam al-muwaqqi'in", 'إعلام الموقعين'],
-  ['tarikh dimashq', 'تاريخ دمشق'],
-  ["majma' az-zawa'id", 'مجمع الزوائد'],
-  ['madarij as-salikin', 'مدارج السالكين'],
-  ["ad-da' wa ad-dawa'", 'الداء والدواء'],
-  ['sunan mālik', 'موطأ مالك'],
-  ['musnad ahmad', 'مسند أحمد'],
-  ['musnad aḥmad', 'مسند أحمد'],
-  ['musnad al-bazzar', 'مسند البزار'],
-  ['musnad al-bazzār', 'مسند البزار'],
-  ["musnad abu ya'la", 'مسند أبي يعلى'],
-  ['mustadrak al-hakim', 'مستدرك الحاكم'],
-  ["mu'jam al-awsat", 'المعجم الأوسط'],
-  ["al-mu'jamul-awsat", 'المعجم الأوسط'],
-  ["mu'jam al-kabir", 'المعجم الكبير'],
-  ["al-mu'jamul-kabir", 'المعجم الكبير'],
-  ['al-mu’jam al-kabir', 'المعجم الكبير'],
-  ["mu'jam as-saghir", 'المعجم الصغير'],
-  ['musannaf ibn abi shaybah', 'مصنف ابن أبي شيبة'],
-  ['al-adab al-mufrad', 'الأدب المفرد'],
-  ['sunan al-bayhaqi', 'سنن البيهقي'],
-  ['sahih al-bayhaqi', 'سنن البيهقي'],
-  ['sahih ibn hibban', 'صحيح ابن حبان'],
-  ['sahih ibn khuzaymah', 'صحيح ابن خزيمة'],
-  ['sahih al-jami', 'صحيح الجامع'],
-  ['sahih at-tabarani', 'الطبراني'],
-  ["'amal al-yawm", 'عمل اليوم والليلة'],
-  ['‘amal al-yawm', 'عمل اليوم والليلة'],
-  ['ibn al-sunni', 'عمل اليوم والليلة لابن السني'],
-  ['ibn as-sunni', 'عمل اليوم والليلة لابن السني'],
-  ['hisn al-muslim', 'حصن المسلم'],
-  ['riyad as-salihin', 'رياض الصالحين'],
-  ['bulugh al-maram', 'بلوغ المرام'],
-  ['mishkat al-masabih', 'مشكاة المصابيح'],
-  ['man yaduni', 'من يدعوني؟'],
-  ['munajat al-muhsinin', 'مناجاة المحسنين'],
-  ['fath al-bari', 'فتح الباري'],
-  ['sahih', 'صحيح'],
-];
+let COLLECTION_FOLDED = [];
+
+/**
+ * THE MAP IS THE TABLE. `data/reference-localisation.json` is read by the web
+ * app and by the native app, and this file keeps no copy of the words it
+ * carries: a second table here is a third table that drifts, which is the thing
+ * the map exists to prevent. The file is loaded at boot (net.js) and handed in
+ * through setReferenceLocalisation.
+ *
+ * Until it arrives, an unmapped Latin name renders as '' rather than as itself:
+ * the strict language rule does not wait for a network request.
+ */
+export function setReferenceLocalisation(map) {
+  LOCALISATION = map && typeof map === 'object' ? map : null;
+  COLLECTION_FOLDED = Object.entries(LOCALISATION?.collections || {})
+    .map(([prefix, ar]) => [foldCollectionSegment(prefix).trim(), ar])
+    // longest-first so full-string entries like "sunan an-nasa'i (al-kubra)"
+    // win over their bare prefix
+    .sort((a, b) => b[0].length - a[0].length);
+}
+
+let LOCALISATION = null;
 
 /**
  * Fold a collection segment for matching: lowercase + NFKD (Ṣaḥīḥ →
@@ -203,14 +160,6 @@ function rawPrefixEnd(raw, foldedPrefixLen) {
   return i;
 }
 
-// Prefix table folded once (diacritic/curly variants collapse onto the
-// same key — harmless duplicates), longest-first so full-string entries
-// like 'sunan an-nasa'i (al-kubra)' win over their bare prefix.
-const COLLECTION_FOLDED = COLLECTION_AR.map(([prefix, ar]) => [
-  foldCollectionSegment(prefix).trim(),
-  ar,
-]).sort((a, b) => b[0].length - a[0].length);
-
 function mapSingleCollection(segment) {
   const raw = String(segment || '').trim();
   if (!raw) return '';
@@ -228,6 +177,12 @@ function mapSingleCollection(segment) {
     const refNums = (rest.match(/\d+\s*:\s*\d+(?:\s*[-–]\s*\d+)?/g) || []).join('، ');
     const arabicBits = containsArabic(rest) ? rest.trim() : '';
     const keep = [arabicBits, refNums].filter(Boolean).join(' ');
+    // THE ONE NAME THE MAP DOES NOT CARRY FOR THIS SLOT. The map's `collections`
+    // has no Qur'an entry; it names the Qur'an only as a grade word ("قرآن"),
+    // which is the right word in a citation's head and the wrong one where a
+    // source is named. So this literal stays until the map gains a collection
+    // entry for the Qur'an, and it is recorded in android/docs/CITATIONS.md as
+    // the last name living in this file rather than in the map.
     return keep ? `القرآن الكريم ${keep}` : 'القرآن الكريم';
   }
   for (const [prefix, ar] of COLLECTION_FOLDED) {
@@ -322,40 +277,9 @@ function narratorKey(name) {
     .trim();
 }
 
-const NARRATOR_AR = Object.entries({
-  'abu hurayrah': 'أبو هريرة',
-  'abdullah ibn umar': 'عبد الله بن عمر',
-  'ibn umar': 'ابن عمر',
-  aisha: 'عائشة رضي الله عنها',
-  'aisha bint abi bakr': 'عائشة رضي الله عنها',
-  'ibn abbas': 'ابن عباس',
-  'anas ibn malik': 'أنس بن مالك',
-  'ali ibn abi talib': 'علي بن أبي طالب',
-  'abu bakr as siddiq': 'أبو بكر الصديق',
-  'abdullah ibn masud': 'عبد الله بن مسعود',
-  'ibn masud': 'ابن مسعود',
-  'umm salamah': 'أم سلمة',
-  'umm salama': 'أم سلمة',
-  'abu musa al ashari': 'أبو موسى الأشعري',
-  'abu musa': 'أبو موسى الأشعري',
-  'umar ibn al khattab': 'عمر بن الخطاب',
-  'abu said al khudri': 'أبو سعيد الخدري',
-  'sad ibn abi waqqas': 'سعد بن أبي وقاص',
-  'abdullah ibn amr ibn al as': 'عبد الله بن عمرو بن العاص',
-  'abu umamah': 'أبو أمامة',
-  'abu masud al ansari': 'أبو مسعود الأنصاري',
-  'jabir ibn abdullah': 'جابر بن عبد الله',
-  'usamah ibn zayd': 'أسامة بن زيد',
-  'hudhaifah bin al yaman': 'حذيفة بن اليمان',
-  hudhayfah: 'حذيفة بن اليمان',
-  'shaddad ibn aws': 'شداد بن أوس',
-  'abu ad darda': 'أبو الدرداء',
-  'abu bakrah': 'أبو بكرة',
-  'muadh ibn jabal': 'معاذ بن جبل',
-  'ubayy ibn kab': 'أبي بن كعب',
-  thawban: 'ثوبان',
-  'al bara ibn azib': 'البراء بن عازب',
-}).map(([k, v]) => [narratorKey(k), v]);
+/* The narrator table moved to the shared map for the same reason the collection
+ * table did. A name the map does not carry is still omitted in Arabic: Latin
+ * letters inside an Arabic line are what this file exists to prevent. */
 
 /** Narrator in the active language ('' in AR when unmapped — no Latin leak).
  *  Real Arabic data (reference_ar.narrator) wins over the normalizer table. */
@@ -366,8 +290,7 @@ export function narratorFor(item, lang) {
   if (!raw) return '';
   if (lang !== 'ar') return raw;
   if (containsArabic(raw)) return raw;
-  const hit = NARRATOR_AR.find(([k]) => k === narratorKey(raw));
-  return hit ? hit[1] : '';
+  return LOCALISATION?.narrators?.[narratorKey(raw)] || '';
 }
 
 /**

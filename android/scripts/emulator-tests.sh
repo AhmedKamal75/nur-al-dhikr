@@ -39,6 +39,17 @@ adb shell wm density 420 || true
 rc=0
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || rc=$?
 
+# THE NARROW PASS, ON A REALLY NARROW DEVICE. Passing a narrow Configuration to the
+# content only tells the composables they are narrow; it does not make the window
+# narrow, and the first attempt at the 360dp still came back byte-identical to the
+# 411dp one. Density 480 on a 1080px-wide screen is 360dp, so the window itself is
+# the narrowest phone the app supports while these two stills are taken.
+adb shell wm density 480 || true
+./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.NarrowAdhkarScreenshotTest \
+  || rc=$?
+adb shell wm density 420 || true
+
 # Evidence, always. Each line swallows its own failure so one missing file does
 # not hide the rest.
 adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' > "$RUNNER_TEMP/focus.txt" || true
@@ -60,12 +71,40 @@ ls -la "$stills" || true
 # is a number the harness can invalidate, and one already did - a run that
 # produced exactly the four stills it was built to produce was marked failed for
 # not producing seven.
-for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night; do
+# THE NARROW STILLS MUST NOT BE THE WIDE ONE UNDER ANOTHER NAME. A capture that
+# claims a different width and comes back byte-identical is a check that cannot
+# fail, and one already did. Compared here because the wide still is written by a
+# different test run and this is where both exist.
+if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-screen.png"; then
+  echo "::error::adhkar-chips-360-ar.png is byte-identical to adhkar-screen.png - the narrow pass did not take"
+  exit 1
+fi
+if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-chips-360-en.png"; then
+  echo "::error::the Arabic and English narrow stills are identical"
+  exit 1
+fi
+
+# EVERY missing still is reported before the step fails, and the test result is
+# printed with them. The first version exited on the first missing file, so the
+# only thing a reader of the workflow saw was "mushaf-534-fitted.png did not reach
+# the runner" while ten instrumented tests had failed above it - the artefact step
+# hiding the failure it was supposed to evidence. A check that cannot report is
+# worse than a check that fails.
+missing=""
+for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en occasions-ar occasions-en occasions-tonight-ar; do
   if [ ! -s "$stills/$name.png" ]; then
-    echo "::error::$name.png did not reach the runner"
-    exit 1
+    missing="$missing $name.png"
   fi
 done
+
+if [ -n "$missing" ]; then
+  echo "::error::stills missing from the runner:$missing"
+  echo "the instrumented run exited with rc=$rc (0 means every test passed and a still was simply not written)"
+  exit 1
+fi
+if [ "$rc" -ne 0 ]; then
+  echo "::error::the instrumented tests failed (rc=$rc); every still reached the runner, so the failure is in the tests and not in the capture"
+fi
 echo "stills pulled from the device: $(find "$stills" -name '*.png' | wc -l)"
 
 exit "$rc"

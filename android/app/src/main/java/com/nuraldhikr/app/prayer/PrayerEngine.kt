@@ -373,7 +373,7 @@ object PrayerEngine {
             floor(y / 100.0).toInt() + floor(y / 400.0).toInt() - 32045
     }
 
-    private data class HijriDate(val year: Int, val month: Int, val day: Int)
+    data class HijriDate(val year: Int, val month: Int, val day: Int)
 
     private fun jdnToHijri(jdn: Int): HijriDate {
         var l = jdn - 1948440 + 10632
@@ -389,6 +389,34 @@ object PrayerEngine {
         return HijriDate(year, month, day)
     }
 
-    internal fun isRamadanDate(date: LocalDate): Boolean =
-        jdnToHijri(gregorianToJdn(date.year, date.monthValue, date.dayOfMonth)).month == 9
+    internal fun isRamadanDate(date: LocalDate): Boolean = hijriOf(date).month == 9
+
+    /**
+     * The Hijri date, tabular, the same arithmetic the web app's calendar.js uses.
+     *
+     * Tabular, not observed: a local sighting can put the first of a month a day
+     * either side of this, which is why every occasion built from it is marked
+     * contested rather than presented as a settled date.
+     */
+    fun hijriOf(date: LocalDate): HijriDate =
+        jdnToHijri(gregorianToJdn(date.year, date.monthValue, date.dayOfMonth))
+
+    /** How long this Hijri month is, measured by walking to the next one. */
+    fun hijriMonthLength(date: LocalDate): Int {
+        val here = hijriOf(date)
+        var length = 0
+        // The month's first day is (day - 1) days back from here, not the first of
+        // the Gregorian month: the two calendars do not line up.
+        var cursor = date.minusDays((here.day - 1).toLong())
+        // Start from the month's first day and count until the month changes.
+        var day = 1
+        while (true) {
+            val next = cursor.plusDays(1)
+            val h = hijriOf(next)
+            if (h.month != here.month || h.year != here.year) return day
+            cursor = next
+            day++
+            if (day > 31) return 30
+        }
+    }
 }

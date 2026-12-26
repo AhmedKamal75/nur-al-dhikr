@@ -35,9 +35,12 @@ class MushafAssetCopyTest {
         // lines.json is generated rather than copied: it is the print's line
         // grid, built by android/scripts/build-mushaf-lines.py from QUL's layout
         // (see android/docs/SOURCES.md), and its property is tested by
-        // tests/mushaf-lines.test.js in the web suite. This test is about the
-        // page files being the web app's own bytes.
-        val copies = copy.listFiles { f -> f.extension == "json" && f.name != "lines.json" }
+        // tests/mushaf-lines.test.js in the web suite. Generated indexes live in
+        // assets/mushaf-index/ so they cannot be mistaken for pages. This test is
+        // about the page files being the web app's own bytes.
+        val copies = copy.listFiles {
+            f -> f.extension == "json" && f.name != "lines.json"
+        }
             ?.map { it.name }?.sorted() ?: emptyList()
 
         assertEquals("the asset set is not the web app's page set", sources, copies)

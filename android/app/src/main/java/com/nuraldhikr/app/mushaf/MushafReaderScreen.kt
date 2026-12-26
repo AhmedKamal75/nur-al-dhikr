@@ -1,0 +1,265 @@
+package com.nuraldhikr.app.mushaf
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nuraldhikr.app.R
+
+/**
+ * The two ways a mushaf line can end, which is the only difference between them.
+ *
+ * FIXED fills every line the stretch rules allow and lets a line that cannot
+ * reach the edge stay short. FLOW never stretches at all. They are a number
+ * apart, not a mechanism apart, and the reader turns type size rather than
+ * stretch: as the size goes up, lines fill with less stretch and fewer end
+ * short; as it goes down, more end short.
+ */
+enum class MushafMode { FIXED, FLOW }
+
+/**
+ * The reader's mushaf: the page, and a bar with the mode and the size.
+ *
+ * The stretch budget is a constant the reader never sees - it is a measurement
+ * of the print, not a preference. What the reader can change is the type, and
+ * the boundary clamps and says which way out of it exists rather than switching
+ * anything on its own.
+ */
+@Composable
+fun MushafReaderScreen(
+    pageNumber: Int,
+    modifier: Modifier = Modifier,
+    // There is no panel handoff. The web app is not bundled into this app -
+    // `assets/reading` is a placeholder - so a handoff would hand the reader to a
+    // route that does not exist. The parameter stays because the bar is built to
+    // hold a variable number of actions and this is where the panel action will
+    // go when the panels are native.
+    onOpenPanel: ((Int) -> Unit)? = null,
+    ink: Color = MaterialTheme.colorScheme.onBackground,
+) {
+    val context = LocalContext.current
+    val position = remember { MushafPosition(context) }
+    var page by remember { mutableStateOf(position.lastPage().let { if (pageNumber > 0) pageNumber else it }) }
+    var mode by remember { mutableStateOf(MushafMode.FIXED) }
+    var scale by remember { mutableStateOf(1f) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    val atMax = stringResource(R.string.mushaf_stop_at_max)
+    val atMin = stringResource(R.string.mushaf_stop_at_min)
+    val atFirstPage = stringResource(R.string.mushaf_stop_at_first_page)
+    val surahs = remember { MushafSurahs.all(context) }
+    val bookmarks = remember { MushafBookmarks(context) }
+    var marked by remember { mutableStateOf(bookmarks.isMarked(page)) }
+    var jumpOpen by remember { mutableStateOf(false) }
+    val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        // A BAR THAT HOLDS A VARIABLE NUMBER OF CONTROLS. Six in one row did not
+        // fit and the plus went off the edge; two rows fixed that and then a fifth
+        // control in row one put it at risk again. A bar sized for exactly N
+        // breaks at N+1, and there will always be an N+1 - so the actions row
+        // scrolls sideways and the page number stays fixed. Nothing silently
+        // disappears off the edge again.
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.mushaf_page, page),
+                fontSize = 12.sp,
+                color = ink.copy(alpha = 0.7f),
+            )
+            Row(
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_fixed),
+                    selected = mode == MushafMode.FIXED,
+                    ink = ink,
+                ) { mode = MushafMode.FIXED; notice = null }
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_flow),
+                    selected = mode == MushafMode.FLOW,
+                    ink = ink,
+                ) { mode = MushafMode.FLOW; notice = null }
+                TextButton(onClick = { jumpOpen = true }) {
+                    Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
+                }
+                if (onOpenPanel != null) {
+                    TextButton(onClick = { onOpenPanel(page) }) {
+                        Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+                    }
+                }
+                TextButton(onClick = { marked = bookmarks.toggle(page) }) {
+                    Text(
+                        text = stringResource(
+                            if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
+                        ),
+                        fontSize = 12.sp,
+                        color = if (marked) ink else ink.copy(alpha = 0.6f),
+                    )
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            // Turning: in an Arabic mushaf the next page is the one to the left,
+            // which is what the reader expects and what the web app does.
+            TextButton(onClick = {
+                if (page >= MushafPosition.LAST_PAGE) {
+                    notice = atLastPage
+                } else {
+                    page += 1
+                    position.save(page)
+                    marked = bookmarks.isMarked(page)
+                    notice = null
+                }
+            }) { Text(stringResource(R.string.mushaf_next), fontSize = 12.sp, color = ink) }
+            TextButton(onClick = {
+                if (page <= MushafPosition.FIRST_PAGE) {
+                    notice = atFirstPage
+                } else {
+                    page -= 1
+                    position.save(page)
+                    marked = bookmarks.isMarked(page)
+                    notice = null
+                }
+            }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
+            Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
+            TextButton(onClick = {
+                if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
+            }) { Text("−", fontSize = 18.sp, color = ink) }
+            TextButton(onClick = {
+                if (scale >= MAX_SCALE) notice = atMax else { scale += STEP; notice = null }
+            }) { Text("+", fontSize = 18.sp, color = ink) }
+        }
+        notice?.let {
+            Text(
+                text = it,
+                fontSize = 11.sp,
+                color = ink.copy(alpha = 0.75f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+            )
+        }
+        if (jumpOpen) {
+            AlertDialog(
+                onDismissRequest = { jumpOpen = false },
+                confirmButton = {
+                    TextButton(onClick = { jumpOpen = false }) {
+                        Text(stringResource(R.string.licences_close))
+                    }
+                },
+                text = {
+                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                        items(surahs) { surah ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .clickable {
+                                        page = surah.firstPage
+                                        position.save(page)
+                                        marked = bookmarks.isMarked(page)
+                                        jumpOpen = false
+                                        notice = null
+                                    }
+                                    .padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = "${surah.number}",
+                                    fontSize = 11.sp,
+                                    color = ink.copy(alpha = 0.6f),
+                                    modifier = Modifier.padding(end = 10.dp),
+                                )
+                                Text(surah.titleAr, fontSize = 14.sp, color = ink, modifier = Modifier.weight(1f))
+                                Text(
+                                    text = stringResource(R.string.mushaf_page, surah.firstPage),
+                                    fontSize = 11.sp,
+                                    color = ink.copy(alpha = 0.6f),
+                                )
+                            }
+                        }
+                    }
+                },
+            )
+        }
+        // THE PAGE IS PLACED, NOT DROPPED. On a phone the page is width-bound - a
+        // mushaf page is proportionally taller than a phone's space under the bar
+        // - so there is always vertical room over, and the only choices are where
+        // it goes and what fills it. It goes BELOW the page, because the top of a
+        // page is where a reader's eye starts and a gap above it reads as a page
+        // that has slid down.
+        Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        if (mode == MushafMode.FLOW) {
+            // Flow gives up the print: the reader's own type size, the lines
+            // reflowed, the page scrolling. The dial moves type here, which is
+            // the thing a mode called flow must do.
+            MushafFlowPage(
+                pageNumber = page,
+                typeSp = FLOW_BASE_TYPE_SP * scale,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+        MushafGridPage(
+            pageNumber = page,
+            modifier = Modifier.fillMaxWidth(),
+            readerFontScale = scale,
+            // Flow mode is fixed mode with no stretch at all: the same page, the
+            // same type, the same line breaks, and the ceiling at zero.
+        )
+        }
+        }
+    }
+}
+
+/** The flow page's base type, before the reader's own scale. */
+private const val FLOW_BASE_TYPE_SP = 20f
+
+private const val MIN_SCALE = 0.85f
+private const val MAX_SCALE = 1.25f
+private const val STEP = 0.05f
+
+@Composable
+private fun ModeChip(label: String, selected: Boolean, ink: Color, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.background(
+            color = if (selected) ink.copy(alpha = 0.12f) else Color.Transparent,
+            shape = RoundedCornerShape(14.dp),
+        ),
+    ) {
+        Text(label, fontSize = 12.sp, color = if (selected) ink else ink.copy(alpha = 0.6f))
+    }
+}
