@@ -23,6 +23,13 @@ from the files that ship — its placement groups and its page records do not
 match theirs — so it did not produce them. Beyond their own header, what print
 the shipped bytes are is **unestablished in this tree**.
 
+One thing the tree does reproduce, checked rather than assumed: running
+`scripts/apply-mushaf-pagination.mjs` against the shipped tree moves nothing -
+6,236 ayahs read, 0 moving, 0 pages touched, 604 left untouched - so the page
+files agree with `data/mushaf/pagination.json`. That is the pagination, not the
+line grid: it says the boundaries are the ones the committed division implies,
+and nothing about which print the line grid came from.
+
 An earlier revision of this file stated the V1 1405H print and carried this
 table:
 
