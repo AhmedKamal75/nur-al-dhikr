@@ -27,6 +27,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.onRoot
@@ -813,7 +814,26 @@ class ScreenshotTest {
         val zoomed = rule.onRoot().captureToImage().asAndroidBitmap()
         save("mushaf-reader-zoomed.png", zoomed)
 
+        // THE FIT CONTROL LIVES IN THE CHROME, AND THE CHROME STARTS HIDDEN, so a
+        // test that reaches for it without revealing it is testing a node that is
+        // not there. Worse, the bar hides itself after four seconds, and a Compose
+        // test's idle clock advances through that delay - so the clock is stopped
+        // here, the page is tapped to slide the bar in, and it stays in long enough
+        // to use. That is the reader's own path, not a shortcut around it.
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("mushaf-page").performTouchInput { click(center) }
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithTag("mushaf-fit-page").assertExists(
+            "the fit control must be reachable from the chrome the reader can open",
+        )
         rule.onNodeWithTag("mushaf-fit-page").performClick()
+        rule.mainClock.advanceTimeBy(600)
+        // The bar, over the fitted page, before it fades: the still that shows the
+        // chrome exists and what is on it.
+        save("mushaf-reader-chrome.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        // Then let the bar go by itself, which is the state the reader is left in.
+        rule.mainClock.advanceTimeBy(4_500)
+        rule.mainClock.autoAdvance = true
         rule.waitForIdle()
         val fitted = rule.onRoot().captureToImage().asAndroidBitmap()
         save("mushaf-reader-fit.png", fitted)
@@ -827,6 +847,17 @@ class ScreenshotTest {
         check(!a.contentEquals(b)) {
             "the pinch changed nothing, so the fit still proves nothing: the gesture " +
                 "never landed on the page"
+        }
+        // THE PAPER HAS TO ZOOM WITH ITS INK, and this is the assertion that says
+        // so. It failed on the first build: the background was drawn before the
+        // transform, so the words grew and the page did not, and the still showed
+        // ink hanging off its own paper. Comparing the paper's own area is the
+        // measure, because it is what a reader sees move.
+        val paperZoomed = paperAreaPx(zoomed)
+        val paperFitted = paperAreaPx(fitted)
+        check(paperZoomed > paperFitted * 1.2f) {
+            "the paper did not grow with the type: $paperFitted px2 fitted, " +
+                "$paperZoomed px2 zoomed - the background is outside the transform"
         }
     }
 
@@ -971,4 +1002,29 @@ class ScreenshotTest {
     // ticker's delay() does not advance under the compose test clock, and a
     // fourth attempt is not worth a run. The stills show the design; the design
     // is the thing he cannot see without installing.
+}
+
+/**
+ * The area of the page's own paper in a still, in square pixels.
+ *
+ * The paper is the only near-white surface on a dark screen, so counting its
+ * pixels is enough to tell whether it scaled - and sampling every fourth pixel
+ * keeps a two-million-pixel bitmap from costing a second.
+ */
+private fun paperAreaPx(bitmap: android.graphics.Bitmap): Long {
+    var count = 0L
+    var y = 0
+    while (y < bitmap.height) {
+        var x = 0
+        while (x < bitmap.width) {
+            val p = bitmap.getPixel(x, y)
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            if (r > 200 && g > 190 && b > 160) count++
+            x += 4
+        }
+        y += 4
+    }
+    return count * 16
 }

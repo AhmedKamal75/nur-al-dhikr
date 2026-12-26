@@ -419,13 +419,19 @@ fun MushafGridPage(
                     width = with(density) { pageWidth.toDp() },
                     height = with(density) { pageHeight.toDp() },
                 )
-                .background(paper.backgroundColor)
+                // THE PAPER ZOOMS WITH ITS INK. Modifier order is the whole
+                // point: a background drawn BEFORE the layer sits outside the
+                // transform, so pinching scaled the words and left the page the
+                // size it was - ink ran off its own paper onto the dark surface,
+                // which is not a book at any size. After the layer, the paper,
+                // the frame and the words are one thing and scale together.
                 .graphicsLayer {
                     scaleX = zoom
                     scaleY = zoom
                     translationX = pan.x
                     translationY = pan.y
-                },
+                }
+                .background(paper.backgroundColor),
         ) {
             // The frame, drawn in the page's margin rather than over the text:
             // the print rules its margins and the text block sits inside the
