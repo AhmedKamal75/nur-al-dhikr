@@ -37,6 +37,25 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow
 echo "notification grant: $(adb shell dumpsys package "$PKG" | grep -c 'android.permission.POST_NOTIFICATIONS: granted=true' || true)"
 echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 
+# THE ALARM'S TAG IS THE INTENT ACTION, NOT THE PACKAGE NAME.
+#
+# `dumpsys alarm` tags a PendingIntent alarm with its intent's action, so ours reads
+# `tag=*walarm*:com.nuraldhikr.app.alerts.FIRE`. That string carries the APP ID, which
+# does not have the `.debug` suffix, so a tag built from $PKG does not exist. A run
+# that built it that way failed with "no alarm with our tag" while the dump three lines
+# below held the alarm, exact, at the armed time - the check could not tell its target
+# from a correctly-named neighbour, which is the seventh shape in HARNESS.md.
+#
+# The action is asserted against the source so this cannot drift: if the constant is
+# renamed, the script says so instead of grepping for a string nothing writes.
+TAG_ACTION=com.nuraldhikr.app.alerts.FIRE
+if ! grep -q "ACTION_FIRE = \"$TAG_ACTION\"" app/src/main/java/com/nuraldhikr/app/alerts/AlertScheduler.kt; then
+  echo "::error::AlertScheduler declares no ACTION_FIRE of \"$TAG_ACTION\"; the alarm tag this script greps for is not the one the app writes"
+  grep -n "ACTION_FIRE" app/src/main/java/com/nuraldhikr/app/alerts/AlertScheduler.kt | head -3 || true
+  exit 1
+fi
+echo "alarm tag under test: *walarm*:$TAG_ACTION"
+
 # THE TEST RUNS THROUGH `am instrument`, NOT THE GRADLE CONNECTED TASK.
 #
 # `connectedDebugAndroidTest` UNINSTALLS the app when it finishes. That cancels the
@@ -101,17 +120,19 @@ adb shell dumpsys alarm > "$OUT/alarm-after-kill.txt"
 # OUR ALARM, NOT OUR PACKAGE NAME SOMEWHERE IN THE DUMP. `dumpsys alarm` mentions the
 # package in stats, history and pending-intent sections whether or not an alarm is
 # registered, so the check names the alarm's own tag and the time it was armed for.
-if ! grep -q "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-kill.txt"; then
+if ! grep -q "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-kill.txt"; then
   echo "::error::no alarm with our tag in dumpsys alarm after the kill - the package name appears in the dump, the alarm does not"
+  echo "the tags our package does own in this dump:"
+  grep -n "tag=\*walarm\*" "$OUT/alarm-after-kill.txt" | head -5 || true
   grep -n "$PKG" "$OUT/alarm-after-kill.txt" | head -5 || true
   exit 1
 fi
 if ! grep -q "origWhen $AT" "$OUT/alarm-after-kill.txt"; then
   echo "::error::an alarm is registered but not for the time the test armed ($AT)"
-  grep -B2 -A4 "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-kill.txt" | head -20 || true
+  grep -B2 -A4 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-kill.txt" | head -20 || true
   exit 1
 fi
-echo "alarm still registered with the app dead, for the armed time: $(grep -c "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-kill.txt") line(s)"
+echo "alarm still registered with the app dead, for the armed time: $(grep -c "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-kill.txt") line(s)"
 
 # THE CLAIM IS THAT NOTHING WAS RUNNING WHEN THE ALARM WAS DUE, and that has to be
 # measured BEFORE the fire rather than after it. Android starts an app's process to
@@ -229,22 +250,22 @@ echo "exact grant after reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALA
 # The device has just booted; give the receiver a moment to run.
 sleep 20
 adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
-if ! grep -q "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt"; then
+if ! grep -q "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt"; then
   echo "::error::after a reboot the app holds no alarm with our tag: a reader who restarts their phone would get nothing until they open the app"
   grep -n "$PKG" "$OUT/alarm-after-reboot.txt" | head -5 || true
   exit 1
 fi
 if ! grep -q "origWhen $AT2" "$OUT/alarm-after-reboot.txt"; then
   echo "::error::after the reboot an alarm exists but not for the time the test armed ($AT2)"
-  grep -B2 -A4 "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt" | head -20 || true
+  grep -B2 -A4 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt" | head -20 || true
   exit 1
 fi
-echo "alarm re-armed after reboot, for the armed time: $(grep -c "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt") line(s)"
+echo "alarm re-armed after reboot, for the armed time: $(grep -c "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt") line(s)"
 # THE WINDOW IS THE PROMISE. window=0 with exactAllowReason=permission is an exact
 # alarm; a window is the app having fallen back to its degraded promise, which can
 # be up to fifteen minutes late - and a proof that waits fifteen seconds cannot see
 # it. Printed here so a failure names which promise the app made.
-grep -A2 "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt" | grep -E "origWhen=|window=" | head -2 || true
+grep -A2 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt" | grep -E "origWhen=|window=" | head -2 || true
 
 # AND NOW KILL IT AGAIN. The boot receiver has just run, so the app's process
 # exists - not because a reader opened it, but because Android started it to deliver
