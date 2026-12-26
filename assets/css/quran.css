@@ -1142,7 +1142,26 @@ body.tajweed-underlines-off .tajweed {
      pitch was right (88.5px = 7.14%, and 7.08% here). The block was 8%
      narrow, which is a measurement we had wrong, not a fitting choice.
      Type stays derived from the print's 3.22% with the page's own fit factor
-     on top (see .mushaf-line). */
+     on top (see .mushaf-line).
+
+     WHY THE TYPE IS 0.83 OF THAT, MEASURED RATHER THAN FITTED (2026-12-26).
+     One line of page 579, probed in the browser at every quarter-pixel, asking
+     for the size where its ink height matches the print's 80px band (23.6px at
+     this page width) and the size where it fills the print's 65.6% measure
+     (240px):
+
+       face                ink-matching em      width-filling em
+       KFGQPC Ver13        13.75 (w 314.8)      10.50 (ink 17.2)
+       Scheherazade New    12.00 (w 295.3)       9.75 (ink 18.8)
+       Amiri Quran          9.00 (w 201.7)      10.75 (ink 27.5)
+
+     No face satisfies both at one size, so no face is metric for the print and
+     the KFGQPC face buys letterforms, not metrics. The width is what the page
+     must honour - the print's line ends - so the size is the width-filling one:
+     9.75px here is 2.66% of the page width, which is 0.83 of the recorded
+     3.22%. The residual difference, named rather than hidden: at the same line
+     width our ink is 80% of the print's, because the print's face stacks its
+     marks taller. */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
   inline-size: 65.6cqw;
   max-inline-size: 65.6cqw;
