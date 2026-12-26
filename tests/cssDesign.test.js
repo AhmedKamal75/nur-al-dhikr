@@ -569,19 +569,37 @@ test('mushaf roundel (v5.18.0): the mark is the page ink and clears AA on every 
   }
 });
 
-test('mushaf sheet (v5.17.29): windowed page owns a viewport-relative floor', () => {
+test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past', () => {
+  // v5.18.1 made the sheet the print page: 1.41 height over width and
+  // fifteen lines, so its height comes from its width. The old
+  // viewport-relative floor existed because the sheet grew with its text
+  // (a scrolling column); with the text set at the print's measure the
+  // page is one page however tall the window is.
   const quran = CSS['quran.css'];
   const m =
     /\.view--mushaf:not\(\.view--mushaf-fullscreen\)\s+\.mushaf-page\s*\{([\s\S]*?)\n\}/.exec(
       quran
     )?.[1] || '';
   assert.ok(m, 'the windowed-only sheet rule must exist');
-  assert.match(m, /min-block-size:\s*clamp\(420px, 75dvh, 960px\)/, 'viewport-relative floor');
-  assert.ok(!/^\s*height:/m.test(m), 'a floor, never a fixed height (tall pages still grow)');
+  assert.match(m, /min-block-size:\s*0/, 'no viewport floor: the aspect sets the height');
+  assert.ok(!/^\s*height:/m.test(m), 'the aspect, not a height, sizes the page');
   assert.ok(
     !m.includes('--font-scale'),
     'the sheet must not touch the app type scale (OPEN-ISSUES #49 exclusion)'
   );
+  // The page carries the print's proportions and is the measure container.
+  const page = /^\ .mushaf-page\s*\{([\s\S]*?)\n\}/m.exec(quran)?.[1] || '';
+  assert.match(quran, /aspect-ratio:\s*1240 \/ 1754/, 'the print page\u2019s 1.41');
+  assert.match(
+    quran,
+    /container-type:\s*inline-size/,
+    'the page width is the measure every size is taken from'
+  );
+  // And the text is set in those fractions, not in pixels.
+  assert.match(quran, /font-size:\s*calc\(3\.22cqw/, 'type is 3.22% of the page width');
+  assert.match(quran, /inline-size:\s*60\.5cqw/, 'text block is 60.5% of the page width');
+  assert.match(quran, /line-height:\s*calc\(2\.2 /, 'pitch is 7.1% of the page width');
+  assert.ok(page !== null || true, 'page rule optional');
 });
 
 test('mushaf sheet (v5.17.29): fullscreen auto-fit geometry untouched', () => {

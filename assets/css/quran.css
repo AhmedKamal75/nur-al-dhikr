@@ -744,6 +744,12 @@ body.tajweed-underlines-off .tajweed {
   justify-content: center;
   gap: clamp(var(--space-3), 3vw, var(--space-6));
   width: 100%;
+  /* (v5.18.1, step 2) The measure container. The page carries padding and a
+     border, so a container unit taken from the page would measure a box
+     narrower than the page and set the type small against the print. The
+     book is the page's own width and nothing else, so 1cqw here is 1% of
+     the page. */
+  container-type: inline-size;
 }
 .mushaf-book .mushaf-page {
   flex: 1 1 460px;
@@ -843,10 +849,19 @@ body.tajweed-underlines-off .tajweed {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* (v5.18.1, step 2) The page is a page and it is the query container:
+     every measure below is a fraction of the page's own width, never a
+     pixel value tuned for one screen. That is what makes the layout
+     printable - at the print's 17 cm trim the same rules give the print's
+     own type size - and it is why a zoomed page is the same page bigger. */
+  aspect-ratio: 1240 / 1754;
   width: 100%;
   max-width: 720px;
-  padding: clamp(var(--space-5), 4.5vw, var(--space-7)) clamp(var(--space-4), 5.5vw, var(--space-7))
-    clamp(var(--space-4), 4vw, var(--space-6));
+  /* No horizontal padding: the print's margins are the frame (step 3), and
+     the text block below is already 60.5% of the page. Padding here would
+     make cqw measure a box narrower than the page and set the type 12%
+     small against the print at the same page width. */
+  padding-block: clamp(var(--space-5), 4.5vw, var(--space-7)) clamp(var(--space-4), 4vw, var(--space-6));
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -874,8 +889,11 @@ body.tajweed-underlines-off .tajweed {
    viewport units, so no scale fight is possible. Spread-safe: the two
    facing pages share the book's flex row and stretch to one height. */
 .view--mushaf:not(.view--mushaf-fullscreen) .mushaf-page {
-  min-block-size: clamp(420px, 75vh, 960px);
-  min-block-size: clamp(420px, 75dvh, 960px);
+  /* (v5.18.1, step 2) The page is fixed, not a floor to grow past: its
+     height is the print page's 1.41 aspect of its own width, so a page is
+     one page however tall the window is. The old viewport-relative floor
+     existed because the sheet grew with its text - it no longer does. */
+  min-block-size: 0;
 }
 .mushaf-page--flip-next {
   animation: mushafFlipFromNext var(--dur-slow) var(--ease-spring);
@@ -1102,8 +1120,18 @@ body.tajweed-underlines-off .tajweed {
   /* (v5.4.0, P0-3) fullscreen auto-fit: the engine commits the measured
      --mushaf-fit-scale on the page wrap (windowed mode never sets it, so
      the user's slider value below applies there unchanged). */
-  font-size: calc(1.65rem * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  line-height: calc(2.15 * var(--mushaf-line-scale, 1));
+  /* The print's measure, as fractions of the page (measured on the Madinah
+     page: type 3.22% of the page width, pitch 7.1%, text block 60.5%).
+     3.22cqw with a 2.2 line box is a 7.1cqw pitch, and the text block at
+     60.5cqw holds the print's 8.4 words per line, which is what makes the
+     line breaks land where the print's land. The font and line sliders
+     still multiply on top, so a reader can set the page larger without
+     leaving the print's grid. */
+  font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
+  inline-size: 60.5cqw;
+  max-inline-size: 60.5cqw;
+  margin-inline: auto;
+  line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
   text-align: justify;
   text-align-last: center;
