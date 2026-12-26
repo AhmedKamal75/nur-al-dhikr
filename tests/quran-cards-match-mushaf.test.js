@@ -214,7 +214,7 @@ describe("every Qur'anic card is a substring of its surah", () => {
     // a number that moved, not as a suite that passes quietly.
     const expected = {
       'data/adhkar.json': 19,
-      'data/duas.json': 49,
+      'data/duas.json': 51,
       'data/quranic.json': 103,
       'data/prophet-duas.json': 54,
       'data/asma.json': 0,
@@ -231,7 +231,7 @@ describe("every Qur'anic card is a substring of its surah", () => {
     }
     assert.equal(
       all.length,
-      251,
+      253,
       `expected 251 Qur'anic cards across the catalog, found ${all.length}`
     );
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
