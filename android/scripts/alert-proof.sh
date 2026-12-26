@@ -191,6 +191,12 @@ fi
   adb shell dumpsys audio | grep -iE "STREAM_NOTIFICATION|streamVolume" | head -5 || true
   adb shell settings get system volume_ring 2>/dev/null | sed 's/^/volume_ring: /' || true
   adb shell settings get system volume_notification 2>/dev/null | sed 's/^/volume_notification: /' || true
+  # THE LAST CANDIDATE FOR A SHADE THAT FILES AN ALERT UNDER "Silent". The channel's
+  # sound is set and the notification stream is not muted, so what is left is the
+  # emulator's audio device: AVDs are built with ro.audio.silent=1, and when the
+  # platform reports the device silent it marks the notification silent with it.
+  echo "audio device silent flag: $(adb shell getprop ro.audio.silent | tr -d '\r')"
+  adb shell getprop | grep -i "audio.silent\|audio.primary" | head -3 || true
   echo "channel:"
   grep -o "NotificationChannel{mId='prayer_alerts'[^}]*}" "$OUT/notification.txt" | head -2 || true
 } > "$OUT/device-state.txt" 2>&1 || true
