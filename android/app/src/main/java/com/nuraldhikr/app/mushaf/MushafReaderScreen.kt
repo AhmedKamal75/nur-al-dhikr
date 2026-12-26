@@ -39,6 +39,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
+import com.nuraldhikr.app.ui.ChromeHide
+import com.nuraldhikr.app.ui.rememberChromeState
 
 /**
  * The two ways a mushaf line can end, which is the only difference between them.
@@ -100,15 +102,11 @@ fun MushafReaderScreen(
     // So the page fills the surface, the controls are an overlay that starts hidden,
     // and the page's own furniture - the number, the surah band, the rosettes, the
     // frame - is the only thing on it.
-    var chromeVisible by remember { mutableStateOf(false) }
-    // The bar goes away by itself, so a reader who taps to look does not have to tap
-    // again to be left alone. The page stays tappable while it is showing.
-    LaunchedEffect(chromeVisible) {
-        if (chromeVisible) {
-            kotlinx.coroutines.delay(4000)
-            chromeVisible = false
-        }
-    }
+    // THE BAR GOES AWAY BY ITSELF: reading is one act, and a reader who tapped to
+    // look does not want to tap again to be left alone. That is the reading policy
+    // of the shared chrome state, not a copy of it - a surface whose chrome holds a
+    // choice uses the other policy instead.
+    val chrome = rememberChromeState(ChromeHide.AfterFourSeconds)
     Box(modifier = modifier.fillMaxSize()) {
         // THE PAGE IS PLACED, NOT DROPPED. On a phone the page is width-bound - a
         // mushaf page is proportionally taller than a phone's space under the bar
@@ -125,7 +123,7 @@ fun MushafReaderScreen(
                 pageNumber = page,
                 typeSp = FLOW_BASE_TYPE_SP,
                 modifier = Modifier.fillMaxWidth(),
-                onTap = { chromeVisible = !chromeVisible },
+                onTap = { chrome.toggle() },
             )
         } else {
         MushafGridPage(
@@ -133,7 +131,7 @@ fun MushafReaderScreen(
             modifier = Modifier.fillMaxWidth(),
             fitRequest = fitRequest,
             onFitResult = { fit = it },
-            onTap = { chromeVisible = !chromeVisible },
+            onTap = { chrome.toggle() },
             // Flow mode is fixed mode with no stretch at all: the same page, the
             // same type, the same line breaks, and the ceiling at zero.
         )
@@ -156,7 +154,7 @@ fun MushafReaderScreen(
         val chromeInBand = bandPx > 0f && (chromeHeightPx == 0 || chromeHeightPx <= bandPx)
         val bandDp = with(density) { bandPx.toDp() }
         AnimatedVisibility(
-            visible = chromeVisible,
+            visible = chrome.visible,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = if (chromeInBand) {

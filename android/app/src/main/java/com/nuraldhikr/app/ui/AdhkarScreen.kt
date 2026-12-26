@@ -34,7 +34,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
+import com.nuraldhikr.app.ui.ChromeHide
 import com.nuraldhikr.app.ui.ScrollEdgeFadeRow
+import com.nuraldhikr.app.ui.chromeTapToggle
+import com.nuraldhikr.app.ui.rememberChromeState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -85,22 +88,20 @@ fun AdhkarScreen(onBack: () -> Unit) {
     // Now: the matn fills the screen, the chrome slides in on a tap, and the
     // counter is pinned at the foot in both states - it is the reason the screen
     // exists, so it is not chrome.
-    var chromeVisible by remember { mutableStateOf(false) }
     val scroll = rememberScrollState()
     // ADHKAR HIDES ITS CHROME ON A SCROLL OR A CHOICE, NOT ON A CLOCK. The reader
     // hides its bar after four seconds because reading is one act; this screen's
     // chrome holds the category chips, which are a browsing control, and a bar
-    // that vanishes mid-decision makes the reader open it again and again.
-    LaunchedEffect(scroll.value) {
-        if (scroll.value > 0 && chromeVisible) chromeVisible = false
-    }
+    // that vanishes mid-decision makes the reader open it again and again. The
+    // policy is the shared one, so this surface cannot drift from the reader's.
+    val chrome = rememberChromeState(ChromeHide.OnScrollOrChoice, scroll)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scroll)
-                .pointerInput(Unit) { detectTapGestures { chromeVisible = !chromeVisible } }
+                .chromeTapToggle(chrome)
                 .padding(horizontal = 20.dp, vertical = 20.dp)
                 // Room for the counter at the foot, so the last line of a dhikr is
                 // never underneath it.
@@ -188,7 +189,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
         }
 
         AnimatedVisibility(
-            visible = chromeVisible,
+            visible = chrome.visible,
             enter = fadeIn() + slideInVertically { -it },
             exit = fadeOut() + slideOutVertically { -it },
             modifier = Modifier.align(androidx.compose.ui.Alignment.TopStart),
