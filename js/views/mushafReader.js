@@ -206,7 +206,12 @@ export function renderMushaf(state, { preview = false } = {}) {
       // The pref now governs the underline hint + tab-stop
       // strategy, not whether a tap does anything.
       tappable: true,
-      underline: prefs.wordByWordStudy && prefs.wordUnderline,
+      // (2026-12-26) The printed page has no study affordance under its
+      // words, so this surface does not draw one: the dotted cue is a
+      // word-study hint (default ON for the classic reader), and on the page
+      // it is the loudest difference from the print. The tap still opens the
+      // study panel.
+      underline: false,
       hifz: hifzOn ? { revealed: hifzSess.revealed?.[v.number] } : null,
       tajweed: prefs.tajweedColoring,
       prefs: tajweedPrefsOf(state),

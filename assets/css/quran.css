@@ -867,7 +867,12 @@ body.tajweed-underlines-off .tajweed {
      the text block below is already 60.5% of the page. Padding here would
      make cqw measure a box narrower than the page and set the type 12%
      small against the print at the same page width. */
-  padding-block: clamp(var(--space-5), 4.5vw, var(--space-7)) clamp(var(--space-4), 4vw, var(--space-6));
+  /* (2026-12-26) The vertical margins belong to the print's proportions, not
+     to a comfortable gap: with the rows drawn from the division, the page's
+     chrome (head + footer + padding + border) plus fifteen rows must equal the
+     print's 141.47cqw, and the padding that used to read as breathing room was
+     16px of the page being 1.46 instead of 1.4147. */
+  padding-block: clamp(var(--space-2), 2vw, var(--space-3));
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -1272,6 +1277,14 @@ body.tajweed-underlines-off .tajweed {
 }
 .mushaf-line {
   display: block;
+  /* One type size for the whole book: the largest at which the worst page's
+     longest line fits the measure. Our faces set those lines wider than the
+     print's face does (page 579's worst row is 31% over the measure at the
+     print's own 3.22% of page width), and a size that changes page to page is
+     worse than one that is uniformly a shade small. The pitch stays the
+     print's: 7.08% of the page width per row. */
+  font-size: calc(1em * var(--mushaf-line-fit, 0.75));
+  line-height: 7.08cqw;
   white-space: nowrap;
   text-align: justify;
   text-align-last: justify;
@@ -1287,6 +1300,13 @@ body.tajweed-underlines-off .tajweed {
   white-space: normal;
   text-align: center;
   text-align-last: center;
+}
+/* The surah band is ONE printed line, like every other row: the band's own
+   padding and its decoupled type must not turn a 26px row into 105px, which
+   is what made a surah-opening page a quarter taller than the print. */
+.mushaf-line--banner {
+  block-size: 7.08cqw;
+  overflow: visible;
 }
 
 .mushaf-ayah {
@@ -4505,4 +4525,17 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-drag-stage .mushaf-page {
   animation: none !important;
   transition: none !important;
+}
+
+/* (2026-12-26) The surah band inside a printed row: it keeps its own capped
+   type size (p0-mushaf-core checks that block by selector) and only its box is
+   bound to the row, so a printed line stays a printed line. Appended last so
+   the band's own rule is still the first `.mushaf-surah-banner {` in the file. */
+.mushaf-line--banner .mushaf-surah-banner {
+  /* The band keeps its own capped type size (p0-mushaf-core's contract); only
+     its box is bound to the row, so a printed line stays a printed line. */
+  block-size: 100%;
+  margin: 0;
+  padding-block: 0;
+  line-height: 1;
 }
