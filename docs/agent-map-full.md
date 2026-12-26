@@ -218,7 +218,7 @@ job: one implementation of "keep this element on screen". (v5.17.323, C119) This
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `isTajweedPoolFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `isTajweedPoolFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureOccasionContent` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: `study-open-in-mushaf`
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -830,7 +830,7 @@ _routes (views.js), chrome doors (nav.js), defaults, sanitizer._
 
 job: app identity, storage keys and small global lists. (Split from core/config.js; re-exported by that facade so every existing .../config.js import keeps working.)
 
-- exports: `APP_NAME` (const), `APP_NAME_AR` (const), `SCHEMA_VERSION` (const), `STORAGE_KEY` (const), `DB_NAME` (const), `DB_VERSION` (const), `CATALOG_URL` (const), `WHATS_NEW_URL` (const), `TASBIH_MILESTONES` (const), `ICON_SIZES` (const), `COLLECTION_SUGGESTIONS` (const), `CHECKLIST_ITEMS` (const), `QUIZ_LENGTH` (const), `QUIZ_CHOICE_COUNT` (const), `QUIZ_LIBRARY_ID` (const), `SUHOOR_OFFSETS` (const)
+- exports: `APP_NAME` (const), `APP_NAME_AR` (const), `SCHEMA_VERSION` (const), `STORAGE_KEY` (const), `DB_NAME` (const), `DB_VERSION` (const), `CATALOG_URL` (const), `WHATS_NEW_URL` (const), `OCCASION_CONTENT_URL` (const), `TASBIH_MILESTONES` (const), `ICON_SIZES` (const), `COLLECTION_SUGGESTIONS` (const), `CHECKLIST_ITEMS` (const), `QUIZ_LENGTH` (const), `QUIZ_CHOICE_COUNT` (const), `QUIZ_LIBRARY_ID` (const), `SUHOOR_OFFSETS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -3781,6 +3781,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `NUDGE_MIN_GAP_DAYS`: `js/domain/nudge.js`
 - `NUDGE_REPEAT_DAYS`: `js/domain/nudge.js`
 - `NUDGE_WARM_DAYS`: `js/domain/nudge.js`
+- `OCCASION_CONTENT_URL`: `js/core/config/app.js`
 - `OFFLINE_GROUPS`: `js/domain/offline.js`
 - `OFFLINE_GROUP_IDS`: `js/domain/offline.js`
 - `OFFSET_PRAYERS`: `js/domain/prayer.js`
@@ -4373,6 +4374,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ensureMushafMeta`: `js/app/lazyData.js`
 - `ensureMushafNavigationPages`: `js/app/lazyData.js`
 - `ensureMushafSurahDocs`: `js/app/lazyData.js`
+- `ensureOccasionContent`: `js/app/lazyData.js`
 - `ensureOfflineQuota`: `js/app/offlineJobs.js`
 - `ensurePersistentStorage`: `js/services/audioStore.js`
 - `ensureQuranCss`: `js/app/renderer.js`
@@ -6133,7 +6135,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `containment`: `js/app/drawer.js`
 - `containsarabic`: `js/domain/localeContent.js`
 - `containssurfaceword`: `js/domain/tajweed.js`
-- `content`: `js/app/boot.js`, `js/app/handlers/content.js`, `js/core/i18n.js`, `js/core/schema.js`, `js/core/state/slices/library.js`, `js/domain/ambient.js`, `js/domain/contentLens.js`, `js/domain/grades.js`, `js/domain/localeContent.js`, `js/domain/occasionContent.js`, `js/domain/offline.js`, `js/services/contentPrefs.js`, `js/services/editor.js`, `js/ui/calendarModals.js`, `js/views/about.js`, `js/views/backupSummary.js`, `js/views/category.js`, `js/views/editor.js`, `js/views/playerBar.js`
+- `content`: `js/app/boot.js`, `js/app/handlers/content.js`, `js/core/config/app.js`, `js/core/i18n.js`, `js/core/schema.js`, `js/core/state/slices/library.js`, `js/domain/ambient.js`, `js/domain/contentLens.js`, `js/domain/grades.js`, `js/domain/localeContent.js`, `js/domain/occasionContent.js`, `js/domain/offline.js`, `js/services/contentPrefs.js`, `js/services/editor.js`, `js/ui/calendarModals.js`, `js/views/about.js`, `js/views/backupSummary.js`, `js/views/category.js`, `js/views/editor.js`, `js/views/playerBar.js`
 - `contentprefs`: `js/app/handlers/content.js`
 - `contentprefsof`: `js/services/contentPrefs.js`
 - `contenttitlefor`: `js/domain/localeContent.js`
@@ -6464,6 +6466,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ensuremushafmeta`: `js/app/lazyData.js`
 - `ensuremushafnavigationpages`: `js/app/lazyData.js`
 - `ensuremushafsurahdocs`: `js/app/lazyData.js`
+- `ensureoccasioncontent`: `js/app/lazyData.js`
 - `ensureofflinequota`: `js/app/offlineJobs.js`
 - `ensurepersistentstorage`: `js/services/audioStore.js`
 - `ensurequrancss`: `js/app/renderer.js`
@@ -7452,6 +7455,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `number`: `js/domain/compass.js`, `js/domain/searchPagination.js`, `js/services/mushaf.js`, `js/views/calendar.js`, `js/views/palette.js`
 - `numbers`: `js/services/gapTelemetry.js`
 - `object`: `js/domain/audioBatch.js`
+- `occasion`: `js/core/config/app.js`
 - `occasioncontentfor`: `js/domain/occasionContent.js`
 - `occasionkeys`: `js/domain/occasionContent.js`
 - `occasionspansforyear`: `js/domain/calendar.js`
@@ -9128,7 +9132,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/notifications.test.js` — reminder catch-up window (pure helper) (pins: `../js/services/notifications.js`)
 - `tests/nudge.test.js` — v3.25.0, the gentle "it's been a while" line. Three layers, mirroring the feature's shape: 1. pure decision logic (js/nudge.js) against hostile shapes; (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/nudge.js`, `../js/views/home.js`)
 - `tests/numeral-rule.test.js` — the app uses two numeral systems on purpose. A reference is Latin and LTR (2:255, #4757): an identifier a reader could carry to another book or another site. A count or a position localizes through (pins: —)
-- `tests/occasionContent.test.js` — the occasions content file can only speak about days the calendar computes, and can only quote the corpus. Two rules, and both exist because of a defect found on 2026-12-26: (pins: `../js/domain/calendar.js`, `../js/domain/occasionContent.js`)
+- `tests/occasionContent.test.js` — the occasions content file can only speak about days the calendar computes, and can only quote the corpus. Two rules, and both exist because of a defect found on 2026-12-26: (pins: `../js/domain/calendar.js`, `../js/domain/homeInvitations.js`, `../js/domain/occasionContent.js`)
 - `tests/offline-data-cache-claim.test.js` — 5.17.288. The clear and the batch both check a flag and then act after an await, so either could start inside the other's window: the clear waits on (pins: `../js/app/offlineJobs.js`, `../js/core/i18n.js`, `../js/core/state.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-data-cache-rule.test.js` — v5.17.285. The probe, the enumeration and the clear each decided what a data cache was, and the clear was the strict one: any cache the probe measured under another (pins: `../js/app/dataCache.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-deslopify.test.js` — (no header comment) (pins: —)

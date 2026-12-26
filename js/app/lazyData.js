@@ -21,6 +21,7 @@ import {
   QURAN_WORD_STUDY_URL,
   ROOTS_MEANING_URL,
   WHATS_NEW_URL,
+  OCCASION_CONTENT_URL,
   TAFSIR_EDITIONS_URL,
   TAFSIR_REMOTE_URL,
   TAFSIR_TEXT_URL,
@@ -42,6 +43,7 @@ import {
 } from '../services/mushaf.js';
 import { getModalGeneration, openModal } from '../ui/modal.js';
 import { cleanWhatsNew } from '../domain/whatsNew.js';
+import { validateEntries } from '../domain/occasionContent.js';
 import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
 import { setSurahMetaList } from '../domain/surahMeta.js';
@@ -88,6 +90,7 @@ const mushafMetaResource = singleton('mushafMetaFetchStarted');
 const wordDictResource = singleton(null);
 const rootsMeaningResource = singleton(null);
 const whatsNewResource = singleton(null);
+const occasionContentResource = singleton(null);
 const quranRootsResource = singleton('quranRootsFetchStarted', 'quranRootsCooldownUntil');
 const quranRootsFullResource = singleton(
   'quranRootsFullFetchStarted',
@@ -557,6 +560,41 @@ export function ensureWordDict() {
  * About first opens, ephemeral. Failure is quiet (About shows a plain
  * line and retries on the next open); nothing is ever sent anywhere.
  */
+/**
+ * (2026-12-26) the content for the days the calendar computes: fetched once when
+ * Home first renders, kept for the session. Validated on arrival - an entry
+ * keyed to a day nobody computes is refused rather than rendered on the wrong
+ * date, which is the loader's side of the rule the tests assert.
+ */
+export function ensureOccasionContent() {
+  const snap = store.getState().occasionContent;
+  if (snap?.entries) return Promise.resolve(true);
+  if (snap?.failed) return Promise.resolve(false);
+  return occasionContentResource.run(
+    async () => {
+      const raw = await fetchJSON(OCCASION_CONTENT_URL);
+      const entries = raw && typeof raw === 'object' ? raw.entries : null;
+      if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+        throw new Error('malformed occasion-content file');
+      }
+      const problems = validateEntries(entries);
+      if (problems.length) throw new Error(`occasion content: ${problems.join('; ')}`);
+      return entries;
+    },
+    {
+      success: (entries) => {
+        store.dispatch(actions.setOccasionContent(entries));
+        return true;
+      },
+      failure: (err) => {
+        console.warn('[occasions] content not available', err);
+        store.dispatch(actions.setOccasionContent(null));
+        return false;
+      },
+    }
+  );
+}
+
 export function ensureWhatsNew() {
   if (store.getState().whatsNew?.releases) return Promise.resolve(true);
   return whatsNewResource.run(async () => cleanWhatsNew(await fetchJSON(WHATS_NEW_URL)), {

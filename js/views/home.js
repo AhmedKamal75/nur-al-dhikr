@@ -1033,7 +1033,7 @@ export function homeInvitesHTML(state, today = new Date()) {
   const builders = {
     hijri: () => {
       if (!shouldShowInvite('hijri', today, dismissed)) return '';
-      const st = hijriInviteState(today);
+      const st = hijriInviteState(today, state.occasionContent?.entries);
       if (!st.eventKey || !st.eventDate) return '';
       const hijriDate = `${digits(st.hijri.day, lang)} ${pickLocale(st.hijri.monthName, lang)} ${digits(st.hijri.year, lang)} ${t('home.hijriOn', lang)}`;
       const eventLabel = EVENT_LABELS[st.eventKey]?.[lang] || EVENT_LABELS[st.eventKey]?.en;

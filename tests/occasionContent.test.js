@@ -29,6 +29,7 @@ import {
   daysInHijriMonth,
   toHijri,
 } from '../js/domain/calendar.js';
+import { hijriInviteState } from '../js/domain/homeInvitations.js';
 import {
   SPAN_KEYS,
   occasionKeys,
@@ -247,4 +248,55 @@ describe('the content file itself', () => {
       }
     }
   );
+});
+
+/**
+ * (2026-12-26) The wiring: the invitation is where this content renders, so the
+ * test drives the invitation, not the lookup. A content file whose keys no
+ * surface ever asks for is dead weight however well-formed it is, and a surface
+ * that asks with its own key (rather than the calendar's) would put the right
+ * words on the wrong day.
+ */
+describe('the invitation carries the content for the day it names', () => {
+  const path = join(ROOT, 'data/occasion-content.json');
+  const entries = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).entries : {};
+
+  /** The first day in a two-year sweep whose next occasion is `key`. */
+  const firstDayWith = (key) => {
+    for (let d = new Date(2026, 0, 1); d < new Date(2028, 0, 1); d.setDate(d.getDate() + 1)) {
+      if (hijriInviteState(new Date(d)).eventKey === key) return new Date(d);
+    }
+    return null;
+  };
+
+  test('a single day: the invitation carries that day’s entry', () => {
+    const day = firstDayWith('arafah');
+    assert.ok(day, 'the calendar names a day of Arafah inside the sweep');
+    const st = hijriInviteState(day, entries);
+    assert.equal(st.eventKey, 'arafah');
+    assert.equal(st.content?.title, entries.arafah.title, 'the invitation carries the entry');
+  });
+
+  test('a span reaches the invitation too — the last ten nights are not dead content', () => {
+    const day = firstDayWith('lastTenNights');
+    assert.ok(day, 'the spans are candidates, so a span can be the next occasion');
+    const st = hijriInviteState(day, entries);
+    assert.equal(st.eventKey, 'lastTenNights');
+    assert.equal(st.content?.title, entries.lastTenNights.title);
+  });
+
+  test('no entries: the day is still named, and nothing is invented for it', () => {
+    const day = firstDayWith('arafah');
+    const st = hijriInviteState(day, null);
+    assert.equal(st.eventKey, 'arafah');
+    assert.equal(st.content, null);
+  });
+
+  test('entries for other days: the invitation shows nothing rather than a neighbour’s words', () => {
+    const day = firstDayWith('sixOfShawwal');
+    assert.ok(day, 'the six of Shawwal is a day the calendar can name');
+    const st = hijriInviteState(day, { arafah: entries.arafah });
+    assert.equal(st.eventKey, 'sixOfShawwal');
+    assert.equal(st.content, null, 'a missing entry is a silent card, not the wrong one');
+  });
 });

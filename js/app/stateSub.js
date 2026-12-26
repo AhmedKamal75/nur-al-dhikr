@@ -33,6 +33,7 @@ import {
   isTajweedPoolFetchInFlight,
   ensureMushafData,
   ensureWhatsNew,
+  ensureOccasionContent,
   ensureMushafMeta,
   ensureQuranData,
   ensureQuranMeta,
@@ -474,6 +475,15 @@ export function onStateChange(stateArg, action) {
       !state.whatsNew?.failed
     ) {
       void ensureWhatsNew();
+    }
+    // (2026-12-26) the occasion content follows the surface that renders it:
+    // the invitation lives on Home, so Home is where the fetch fires.
+    if (
+      state.activeView === VIEWS.HOME &&
+      state.occasionContent?.entries === null &&
+      !state.occasionContent?.failed
+    ) {
+      void ensureOccasionContent();
     }
     updateCompassLifecycle(state);
     updateRamadanLifecycle(state);

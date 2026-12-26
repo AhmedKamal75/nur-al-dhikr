@@ -29,7 +29,7 @@
  * hadith entirely; nothing in the draft could have told anyone that, and a
  * reader would have been shown a report the citation did not name.
  */
-import { EVENT_LABELS, occasionSpansForYear } from './calendar.js';
+import { EVENT_LABELS } from './calendar.js';
 
 /** The three occasion keys that are a span of days rather than a day. */
 export const SPAN_KEYS = Object.freeze(['dayOfDoubt', 'lastTenNights', 'sixOfShawwal']);

@@ -149,6 +149,7 @@ const APP_SHELL = [
   'js/domain/audioQueue.js',
   'js/domain/audioBatch.js',
   'js/domain/calendar.js',
+  'js/domain/occasionContent.js',
   'js/domain/celebrate.js',
   'js/domain/tasbihMeaning.js',
   'js/domain/completedCards.js',

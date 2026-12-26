@@ -164,6 +164,9 @@ export function initialState() {
     // (v5.17.224, C40) last few release notes (data/whats-new.json); ephemeral,
     // fetched when About opens. releases: null until loaded.
     whatsNew: { releases: null, failed: false },
+    // (2026-12-26) occasion content, keyed by the calendar's own event keys.
+    // null until fetched; the invitation renders without it rather than waiting.
+    occasionContent: { entries: null, failed: false },
     // (v5.2.75, UP-01) per-word bookmarks: { "surah:ayah:i": true }.
     // Persisted + restore-sanitized like ayah bookmarks.
     wordBookmarks: {},

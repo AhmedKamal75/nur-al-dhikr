@@ -29,7 +29,8 @@
  * Pure (date/dismissed → decision); the view in js/views/home.js renders.
  */
 
-import { toHijri, islamicEventsForYear } from './calendar.js';
+import { toHijri, islamicEventsForYear, occasionSpansForYear } from './calendar.js';
+import { occasionContentFor } from './occasionContent.js';
 import { ramadanInfo, nextRamadan } from './ramadan.js';
 import { fridayAnchor, dayKey } from './reminderPresets.js';
 import { shouldReofferInstall, INSTALL_INVITE_MIN_ACTIVE_DAYS } from './install.js';
@@ -86,11 +87,11 @@ export function ramadanInviteState(date = new Date()) {
  * Labels stay in EVENT_LABELS (bilingual at render); dates are real
  * Dates, formatted by the view in the reader's locale.
  */
-export function hijriInviteState(date = new Date()) {
+export function hijriInviteState(date = new Date(), occasionEntries = null) {
   const hijri = toHijri(date);
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const upcoming = (year) =>
-    islamicEventsForYear(year)
+    [...islamicEventsForYear(year), ...occasionSpansForYear(year)]
       .filter((e) => e.date >= start)
       .sort((a, b) => a.date - b.date);
   const found = upcoming(date.getFullYear())[0] ?? upcoming(date.getFullYear() + 1)[0] ?? null;
@@ -98,6 +99,11 @@ export function hijriInviteState(date = new Date()) {
     hijri,
     eventKey: found?.key ?? null,
     eventDate: found?.date ?? null,
+    // (2026-12-26) the content for that day, or null. One field, one lookup, no
+    // second path: the day still comes from islamicEventsForYear above, and a
+    // key the calendar does not produce returns null rather than rendering
+    // somebody else's content on the wrong date.
+    content: found ? occasionContentFor(found.key, occasionEntries) : null,
   };
 }
 
