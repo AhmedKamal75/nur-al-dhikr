@@ -21,6 +21,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.352 - Manual zoom no longer pushes the page past its foot
+
+Date: 2026-12-27
+
+- Zooming the page by hand now keeps every line inside the page. In fullscreen the row height follows the page's own type, and at the top of the zoom slider that made fifteen rows taller than the column; the hand-zoom setting keeps the fixed row it had, so nothing runs past the foot.
+
+Arabic title: التكبير اليدوي لا يدفع الصفحة إلى ما بعد أسفلها
+
+Arabic: تكبير الصفحة يدويًا يُبقي كل سطر داخل الصفحة الآن. كان ارتفاع الصف يتبع خطّ الصفحة في ملء الشاشة، وفي أعلى شريط التكبير صار خمسة عشر صفًّا أطول من العمود؛ ووضع التكبير اليدوي يحتفظ بصفّه الثابت، فلا شيء يتجاوز أسفل الصفحة.
+
 ## v5.17.351 - The lines in fullscreen sit inside the page
 
 Date: 2026-12-27

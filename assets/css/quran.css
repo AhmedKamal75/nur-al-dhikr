@@ -1829,8 +1829,12 @@ body.tajweed-underlines-off .tajweed {
    360x800 phone) the rows' ink measures 24 to 34px, so 2.4 put the tallest 1.9px
    into the row below; 2.6 clears it with 0.8px to spare (row 34.8px). The windowed state keeps the container-fraction pitch, and its
    measurements are the control: face 10.75, row 26.89, measure 280, widest
-   natural 212, fifteen rows 403 in a 411 area. */
-.view--mushaf-fullscreen .mushaf-line {
+   natural 212, fifteen rows 403 in a 411 area.   Manual zoom is the exception and keeps the container-fraction pitch: there the
+   person's own slider scale drives the face, nothing re-solves the row, and a
+   2.6em row at the slider's top overflowed the column by 216px - measured by
+   tests/e2e/mushaf-zoom.spec.js, which is why this rule is scoped to the auto
+   fit. */
+body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-line {
   line-height: 2.6;
 }
 

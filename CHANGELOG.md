@@ -1,3 +1,7 @@
+# v5.17.352 - Manual zoom no longer pushes the page past its foot
+
+- Zooming the page by hand now keeps every line inside the page. In fullscreen the row height follows the page's own type, and at the top of the zoom slider that made fifteen rows taller than the column; the hand-zoom setting keeps the fixed row it had, so nothing runs past the foot.
+
 # v5.17.351 - The lines in fullscreen sit inside the page
 
 - In fullscreen each line is now set from the width of the printed line rather than grown until the column filled the screen, and each row is as tall as its own type. On a phone the lines ran past the edge of the page with their ends cut off, and a row's marks sat on the letters of the row below. They now sit inside the page, and the foot of the page is left as paper.

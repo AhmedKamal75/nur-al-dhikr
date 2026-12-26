@@ -144,13 +144,13 @@ against it.
 Measured with the app's own engine (MWL, standard Asr, 2026) by
 `PrayerWindowProbeTest`, which fails if these claims stop being true:
 
-| place | shortest Fajr → sunrise in 2026 | on | what a 60-minute limit does |
-| --- | --- | --- | --- |
-| Alexandria 31.2N | 80 min | 21 Feb | nothing wrong; 60 min always lands before sunrise |
-| Cairo 30.0N | 79 min | 22 Feb | same |
-| Istanbul 41.0N | 91 min | 19 Feb | same |
-| London 51.5N | 63 min | 11 Jun | lands 3 minutes before sunrise: passes, barely |
-| Oslo 59.9N | 44 min | 15 Jun | delivers a Fajr alert **16 minutes after sunrise** |
+| place            | shortest Fajr → sunrise in 2026 | on     | what a 60-minute limit does                        |
+| ---------------- | ------------------------------- | ------ | -------------------------------------------------- |
+| Alexandria 31.2N | 80 min                          | 21 Feb | nothing wrong; 60 min always lands before sunrise  |
+| Cairo 30.0N      | 79 min                          | 22 Feb | same                                               |
+| Istanbul 41.0N   | 91 min                          | 19 Feb | same                                               |
+| London 51.5N     | 63 min                          | 11 Jun | lands 3 minutes before sunrise: passes, barely     |
+| Oslo 59.9N       | 44 min                          | 15 Jun | delivers a Fajr alert **16 minutes after sunrise** |
 
 Note the date: the shortest Fajr window is in February, not at the solstice. The
 angle Fajr is computed at and the rate the sun rises move in opposite directions,
@@ -178,7 +178,7 @@ When the boundary drops an alert, the alert layer's record ends at three facts:
 **not delivered**, **why**, and **the time the window closed**. It stops there on
 purpose.
 
-Whether a prayer was *missed* is not the alert layer's question and must not
+Whether a prayer was _missed_ is not the alert layer's question and must not
 become its second, quieter opinion. The prayer log owns it, because the prayer
 log is the only place that can say a prayer was not owed - it is already working
 through excused days and qada, and a reader who is travelling, ill or excused is
