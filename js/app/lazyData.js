@@ -42,6 +42,7 @@ import {
 } from '../services/mushaf.js';
 import { getModalGeneration, openModal } from '../ui/modal.js';
 import { cleanWhatsNew } from '../domain/whatsNew.js';
+import { ayahTextForSurface } from '../domain/mushafText.js';
 import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
 import { setSurahMetaList } from '../domain/surahMeta.js';
@@ -969,7 +970,13 @@ export async function openAyahStudy(surah, ayah, page = null, { focusSelector = 
   if (!current()) return;
   state = store.getState();
   const surahDoc = state.quran.surahs[String(surah)];
-  const arabicText = surahDoc?.ayahs?.find((a) => String(a.number) === String(ayah))?.text || '';
+  const verseText = surahDoc?.ayahs?.find((a) => String(a.number) === String(ayah))?.text || '';
+  // (2026-12-26) opened FROM a page, the modal shows that page's own bytes: the
+  // two corpora differ on 6,194 of 6,236 ayahs, and one tap used to change the
+  // text under the reader's eye. A context with no page (the classic reader)
+  // keeps the verse corpus it is drawing.
+  const pageDoc = page != null ? state.mushaf.pages?.[String(page)] : null;
+  const arabicText = ayahTextForSurface(pageDoc, surah, ayah, verseText);
   // (v5.2.18) the study panel loads on demand (static import pulled the
   // whole book view into the boot parse).
   const { buildMushafAyahDetail, buildStudyMushafLink } = await import('../views/ayahStudy.js');
