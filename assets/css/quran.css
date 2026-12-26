@@ -803,6 +803,14 @@ body.tajweed-underlines-off .tajweed {
      wrapping the rows to a measure the page cannot hold and overflowing it by
      53px. */
   container-type: inline-size;
+  /* The ornament's painted width, from a column profile of the render: the braid
+     runs from 6px to 19px inside the page edge, so the text starts 20px in and
+     stops 20px short on the other side. Named here rather than written into the
+     text block's calc, so a wider ornament - a tablet, a different frame - moves
+     the frame and the measure together or neither. A hardcoded inset in one
+     place and a different one in the other is how the text came to be drawn on
+     top of the braid. */
+  --mushaf-text-inset: 20px;
 }
 .mushaf-book .mushaf-page {
   flex: 1 1 460px;
@@ -1236,8 +1244,8 @@ body.tajweed-underlines-off .tajweed {
      of clearance: measure 296 px at 360, 326 at 390, 366 at 430, which is
      88-90% of the page and lands on the print's own 87.8% of its sheet. */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  inline-size: calc(100% - 40px);
-  max-inline-size: calc(100% - 40px);
+  inline-size: calc(100% - 2 * var(--mushaf-text-inset, 20px));
+  max-inline-size: calc(100% - 2 * var(--mushaf-text-inset, 20px));
   margin-inline: auto;
   line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
