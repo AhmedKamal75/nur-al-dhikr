@@ -875,7 +875,8 @@ body.tajweed-underlines-off .tajweed {
   /* The head band sits inside the print's top margin: the surah cartouche and
      the juz medallion are part of the border band there, so the header needs
      room above the rule and the foot needs almost none. */
-  padding-block: 13px 2px;
+  /* The head band is 18px deep inside a 5px frame: the header sits in it. */
+  padding-block: 20px 4px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -977,7 +978,10 @@ body.tajweed-underlines-off .tajweed {
    way Madani mushaf margins are ruled. Entirely decorative. */
 .mushaf-page__frame {
   position: absolute;
-  inset: clamp(9px, 2vw, 16px);
+  /* Nearer the edge than before: the band is wider now, and the room comes out
+     of the margin. The text block is 65.6% of the page, so nothing here can
+     reach it. */
+  inset: 5px;
   pointer-events: none;
   border: 1.5px solid color-mix(in srgb, var(--mushaf-gold) 62%, transparent);
   border-radius: 3px;
@@ -4565,6 +4569,16 @@ body.is-mushaf-dragging #main .mushaf-book {
   margin: 0;
   padding-block: 0;
   line-height: 1;
+  /* The print's band is exactly one line, and the rows are the grid: a
+     cartouche taller than a row fights the division and overlaps its
+     neighbours. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mushaf-line--banner .mushaf-surah-banner__name {
+  font-size: 0.62em;
+  line-height: 1;
 }
 
 /* ------------------------------------------------------------------ */
@@ -4598,7 +4612,7 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-page__band--t,
 .mushaf-page__band--b {
   inset-inline: 0;
-  block-size: 10px;
+  block-size: 18px;
 }
 .mushaf-page__band--t {
   inset-block-start: -1px;
@@ -4607,9 +4621,16 @@ body.is-mushaf-dragging #main .mushaf-book {
    sits in that band rather than under it - and the band supplies the rule, so
    the header's own bottom border goes. */
 .mushaf-page__head {
-  margin-block-start: 0;
-  padding-block: 0 var(--space-2);
+  /* Inside the band, on paper: the print's cartouche and juz medallion sit in
+     the illuminated margin as light panels, so the vine reads behind them
+     rather than through them. */
+  position: relative;
+  z-index: 2;
+  margin-block-start: -14px;
+  padding-block: 1px var(--space-1);
   border-block-end: 0;
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  font-size: 0.62em;
 }
 .mushaf-page__band--b {
   inset-block-end: -1px;
@@ -4618,7 +4639,7 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-page__band--l,
 .mushaf-page__band--r {
   inset-block: 0;
-  inline-size: 10px;
+  inline-size: 18px;
   background-size: 100% 26px;
   background-image: var(--frame-vine-vertical);
 }
@@ -4690,6 +4711,25 @@ body.is-mushaf-dragging #main .mushaf-book {
   min-width: 0;
   height: auto;
   background: none;
+}
+/* The print sets the number in the illuminated margin, not in the paper: the
+   footer rides up into the bottom band, on a scrap of paper so the vine reads
+   behind it. */
+.mushaf-page__footer {
+  position: absolute;
+  inset-block-end: 5px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  block-size: 18px;
+  align-items: center;
+  pointer-events: none;
+}
+.mushaf-page__footer .mushaf-page__number {
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  padding-inline: 10px;
+  font-size: 0.62em;
+  line-height: 1;
 }
 
 /* The surah band inside a printed row: the print's band is the surah name in a
