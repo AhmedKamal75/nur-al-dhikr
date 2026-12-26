@@ -1136,16 +1136,16 @@ body.tajweed-underlines-off .tajweed {
   /* (v5.4.0, P0-3) fullscreen auto-fit: the engine commits the measured
      --mushaf-fit-scale on the page wrap (windowed mode never sets it, so
      the user's slider value below applies there unchanged). */
-  /* The print's measure, as fractions of the page (measured on the Madinah
-     page: type 3.22% of the page width, pitch 7.1%, text block 60.5%).
-     3.22cqw with a 2.2 line box is a 7.1cqw pitch, and the text block at
-     60.5cqw holds the print's 8.4 words per line, which is what makes the
-     line breaks land where the print's land. The font and line sliders
-     still multiply on top, so a reader can set the page larger without
-     leaving the print's grid. */
+  /* The print's measure, as fractions of the page. RE-MEASURED FROM THE SCAN
+     (2026-12-26): the text block is 65.6% of the page width, not the 60.5%
+     this used to say - 814px of 1240 on page 579, and 0.656 on page 120. The
+     pitch was right (88.5px = 7.14%, and 7.08% here). The block was 8%
+     narrow, which is a measurement we had wrong, not a fitting choice.
+     Type stays derived from the print's 3.22% with the page's own fit factor
+     on top (see .mushaf-line). */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  inline-size: 60.5cqw;
-  max-inline-size: 60.5cqw;
+  inline-size: 65.6cqw;
+  max-inline-size: 65.6cqw;
   margin-inline: auto;
   line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
@@ -1288,7 +1288,7 @@ body.tajweed-underlines-off .tajweed {
      print's own 3.22% of page width), and a size that changes page to page is
      worse than one that is uniformly a shade small. The pitch stays the
      print's: 7.08% of the page width per row. */
-  font-size: calc(1em * var(--mushaf-line-fit, 0.75));
+  font-size: calc(1em * var(--mushaf-line-fit, 0.83));
   line-height: 7.08cqw;
   white-space: nowrap;
   text-align: justify;
