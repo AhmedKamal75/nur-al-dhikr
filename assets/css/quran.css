@@ -4295,6 +4295,177 @@ body.has-player .reader-immersive-echo {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* (2026-12-26) THE FRAME, DRAWN BY US.                               */
+/*                                                                     */
+/* The print's border is an interlaced vine band in green and gold     */
+/* with rosette medallions at the corners; ours was a thin gold rule.  */
+/* This is a frame of our own drawing - two crossing sine waves in an  */
+/* SVG pattern, repeated along four bands, plus a rosette built from   */
+/* gradients - not a traced or lifted image, because the print's       */
+/* border is not ours to copy.                                         */
+/*                                                                     */
+/* It sits outside the text block and cannot move it: the measure is   */
+/* 65.6cqw and these bands live in the page's own margin.              */
+/* ------------------------------------------------------------------ */
+.mushaf-page__frame {
+  --frame-gold: color-mix(in srgb, var(--mushaf-gold) 82%, transparent);
+  --frame-green: color-mix(in srgb, var(--mushaf-gold) 30%, #1d6b45 70%);
+  /* Two sine waves crossing: one green, one gold, one tile wide. Drawn here,
+     not traced from the print. */
+  --frame-vine-horizontal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='10' viewBox='0 0 26 10'><g fill='none' stroke-width='1.2'><path d='M0 5 C4.3 0 8.7 0 13 5 C17.3 10 21.7 10 26 5' stroke='%231d6b45'/><path d='M0 5 C4.3 10 8.7 10 13 5 C17.3 0 21.7 0 26 5' stroke='%23b08d3f'/></g></svg>");
+  --frame-vine-vertical: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='26' viewBox='0 0 10 26'><g fill='none' stroke-width='1.2'><path d='M5 0 C0 4.3 0 8.7 5 13 C10 17.3 10 21.7 5 26' stroke='%231d6b45'/><path d='M5 0 C10 4.3 10 8.7 5 13 C0 17.3 0 21.7 5 26' stroke='%23b08d3f'/></g></svg>");
+}
+.mushaf-page__band {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 26px 100%;
+  opacity: 0.9;
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  inset-inline: 0;
+  block-size: 18px;
+}
+.mushaf-page__band--t {
+  inset-block-start: -1px;
+}
+/* The head band carries the juz and the surah cartouche in the print, so ours
+   sits in that band rather than under it - and the band supplies the rule, so
+   the header's own bottom border goes. */
+.mushaf-page__head {
+  /* Inside the band, on paper: the print's cartouche and juz medallion sit in
+     the illuminated margin as light panels, so the vine reads behind them
+     rather than through them. */
+  position: relative;
+  z-index: var(--z-raised);
+  margin-block-start: -14px;
+  padding-block: 1px var(--space-1);
+  border-block-end: 0;
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  font-size: 0.62em;
+}
+.mushaf-page__band--b {
+  inset-block-end: -1px;
+  transform: scaleY(-1);
+}
+.mushaf-page__band--l,
+.mushaf-page__band--r {
+  inset-block: 0;
+  inline-size: 18px;
+  background-size: 100% 26px;
+  background-image: var(--frame-vine-vertical);
+}
+.mushaf-page__band--l {
+  inset-inline-start: -1px;
+}
+.mushaf-page__band--r {
+  inset-inline-end: -1px;
+  transform: scaleX(-1);
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  background-image: var(--frame-vine-horizontal);
+}
+.mushaf-page__rosette {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--mushaf-paper-bg, #fff) 0 26%, transparent 27%),
+    conic-gradient(
+      from 22.5deg,
+      var(--frame-green) 0 22.5deg,
+      var(--frame-gold) 22.5deg 45deg,
+      var(--frame-green) 45deg 67.5deg,
+      var(--frame-gold) 67.5deg 90deg,
+      var(--frame-green) 90deg 112.5deg,
+      var(--frame-gold) 112.5deg 135deg,
+      var(--frame-green) 135deg 157.5deg,
+      var(--frame-gold) 157.5deg 180deg,
+      var(--frame-green) 180deg 202.5deg,
+      var(--frame-gold) 202.5deg 225deg,
+      var(--frame-green) 225deg 247.5deg,
+      var(--frame-gold) 247.5deg 270deg,
+      var(--frame-green) 270deg 292.5deg,
+      var(--frame-gold) 292.5deg 315deg,
+      var(--frame-green) 315deg 337.5deg,
+      var(--frame-gold) 337.5deg 360deg
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px var(--frame-gold),
+    0 0 0 3px var(--mushaf-paper-bg, #fff);
+  opacity: 0.95;
+}
+.mushaf-page__rosette--tl {
+  inset-block-start: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--tr {
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+}
+.mushaf-page__rosette--bl {
+  inset-block-end: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--br {
+  inset-block-end: -5px;
+  inset-inline-end: -5px;
+}
+/* The page number is a bare numeral at the foot, as the print has it: the
+   ring around it was ours, not the page's. */
+.mushaf-page__number {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;
+  height: auto;
+  background: none;
+}
+/* The print sets the number in the illuminated margin, not in the paper: the
+   footer rides up into the bottom band, on a scrap of paper so the vine reads
+   behind it. */
+.mushaf-page__footer {
+  position: absolute;
+  inset-block-end: 5px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  block-size: 18px;
+  align-items: center;
+  pointer-events: none;
+}
+.mushaf-page__footer .mushaf-page__number {
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  padding-inline: 10px;
+  font-size: 0.62em;
+  line-height: 1;
+}
+
+/* The surah band inside a printed row: the print's band is the surah name in a
+   cartouche, one line tall. The meta line ("ayahs 4") and the flanking
+   diamonds are this app's furniture, not the page's, and they are what made a
+   26px row 105px tall on a surah-opening page. */
+.mushaf-line--banner .mushaf-surah-banner__meta,
+.mushaf-line--banner .mushaf-surah-banner__flank {
+  display: none;
+}
+.mushaf-line--banner .mushaf-surah-banner__frame,
+.mushaf-line--banner .mushaf-surah-banner {
+  margin: 0;
+  padding-block: 0;
+}
+.mushaf-line--banner .mushaf-bismillah {
+  margin: 0;
+  padding: 0;
+  font-size: 0.62em;
+  line-height: 1;
+}
+
 /* --- (v5.17.54, merged-plan item 7) the inline Qur'an study tray --------
    The same study panel under the tapped ayah row instead of a modal, in
    both readers. Visual contract: the Uthmani line rides the large Arabic
@@ -4581,177 +4752,6 @@ body.is-mushaf-dragging #main .mushaf-book {
   justify-content: center;
 }
 .mushaf-line--banner .mushaf-surah-banner__name {
-  font-size: 0.62em;
-  line-height: 1;
-}
-
-/* ------------------------------------------------------------------ */
-/* (2026-12-26) THE FRAME, DRAWN BY US.                               */
-/*                                                                     */
-/* The print's border is an interlaced vine band in green and gold     */
-/* with rosette medallions at the corners; ours was a thin gold rule.  */
-/* This is a frame of our own drawing - two crossing sine waves in an  */
-/* SVG pattern, repeated along four bands, plus a rosette built from   */
-/* gradients - not a traced or lifted image, because the print's       */
-/* border is not ours to copy.                                         */
-/*                                                                     */
-/* It sits outside the text block and cannot move it: the measure is   */
-/* 65.6cqw and these bands live in the page's own margin.              */
-/* ------------------------------------------------------------------ */
-.mushaf-page__frame {
-  --frame-gold: color-mix(in srgb, var(--mushaf-gold) 82%, transparent);
-  --frame-green: color-mix(in srgb, var(--mushaf-gold) 30%, #1d6b45 70%);
-  /* Two sine waves crossing: one green, one gold, one tile wide. Drawn here,
-     not traced from the print. */
-  --frame-vine-horizontal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='10' viewBox='0 0 26 10'><g fill='none' stroke-width='1.2'><path d='M0 5 C4.3 0 8.7 0 13 5 C17.3 10 21.7 10 26 5' stroke='%231d6b45'/><path d='M0 5 C4.3 10 8.7 10 13 5 C17.3 0 21.7 0 26 5' stroke='%23b08d3f'/></g></svg>");
-  --frame-vine-vertical: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='26' viewBox='0 0 10 26'><g fill='none' stroke-width='1.2'><path d='M5 0 C0 4.3 0 8.7 5 13 C10 17.3 10 21.7 5 26' stroke='%231d6b45'/><path d='M5 0 C10 4.3 10 8.7 5 13 C0 17.3 0 21.7 5 26' stroke='%23b08d3f'/></g></svg>");
-}
-.mushaf-page__band {
-  position: absolute;
-  pointer-events: none;
-  background-repeat: repeat;
-  background-size: 26px 100%;
-  opacity: 0.9;
-}
-.mushaf-page__band--t,
-.mushaf-page__band--b {
-  inset-inline: 0;
-  block-size: 18px;
-}
-.mushaf-page__band--t {
-  inset-block-start: -1px;
-}
-/* The head band carries the juz and the surah cartouche in the print, so ours
-   sits in that band rather than under it - and the band supplies the rule, so
-   the header's own bottom border goes. */
-.mushaf-page__head {
-  /* Inside the band, on paper: the print's cartouche and juz medallion sit in
-     the illuminated margin as light panels, so the vine reads behind them
-     rather than through them. */
-  position: relative;
-  z-index: var(--z-raised);
-  margin-block-start: -14px;
-  padding-block: 1px var(--space-1);
-  border-block-end: 0;
-  background: var(--mushaf-paper-bg, var(--color-surface));
-  font-size: 0.62em;
-}
-.mushaf-page__band--b {
-  inset-block-end: -1px;
-  transform: scaleY(-1);
-}
-.mushaf-page__band--l,
-.mushaf-page__band--r {
-  inset-block: 0;
-  inline-size: 18px;
-  background-size: 100% 26px;
-  background-image: var(--frame-vine-vertical);
-}
-.mushaf-page__band--l {
-  inset-inline-start: -1px;
-}
-.mushaf-page__band--r {
-  inset-inline-end: -1px;
-  transform: scaleX(-1);
-}
-.mushaf-page__band--t,
-.mushaf-page__band--b {
-  background-image: var(--frame-vine-horizontal);
-}
-.mushaf-page__rosette {
-  position: absolute;
-  inline-size: 22px;
-  block-size: 22px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 50%, var(--mushaf-paper-bg, #fff) 0 26%, transparent 27%),
-    conic-gradient(
-      from 22.5deg,
-      var(--frame-green) 0 22.5deg,
-      var(--frame-gold) 22.5deg 45deg,
-      var(--frame-green) 45deg 67.5deg,
-      var(--frame-gold) 67.5deg 90deg,
-      var(--frame-green) 90deg 112.5deg,
-      var(--frame-gold) 112.5deg 135deg,
-      var(--frame-green) 135deg 157.5deg,
-      var(--frame-gold) 157.5deg 180deg,
-      var(--frame-green) 180deg 202.5deg,
-      var(--frame-gold) 202.5deg 225deg,
-      var(--frame-green) 225deg 247.5deg,
-      var(--frame-gold) 247.5deg 270deg,
-      var(--frame-green) 270deg 292.5deg,
-      var(--frame-gold) 292.5deg 315deg,
-      var(--frame-green) 315deg 337.5deg,
-      var(--frame-gold) 337.5deg 360deg
-    );
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1.5px var(--frame-gold),
-    0 0 0 3px var(--mushaf-paper-bg, #fff);
-  opacity: 0.95;
-}
-.mushaf-page__rosette--tl {
-  inset-block-start: -5px;
-  inset-inline-start: -5px;
-}
-.mushaf-page__rosette--tr {
-  inset-block-start: -5px;
-  inset-inline-end: -5px;
-}
-.mushaf-page__rosette--bl {
-  inset-block-end: -5px;
-  inset-inline-start: -5px;
-}
-.mushaf-page__rosette--br {
-  inset-block-end: -5px;
-  inset-inline-end: -5px;
-}
-/* The page number is a bare numeral at the foot, as the print has it: the
-   ring around it was ours, not the page's. */
-.mushaf-page__number {
-  border: 0;
-  box-shadow: none;
-  border-radius: 0;
-  min-width: 0;
-  height: auto;
-  background: none;
-}
-/* The print sets the number in the illuminated margin, not in the paper: the
-   footer rides up into the bottom band, on a scrap of paper so the vine reads
-   behind it. */
-.mushaf-page__footer {
-  position: absolute;
-  inset-block-end: 5px;
-  inset-inline: 0;
-  display: flex;
-  justify-content: center;
-  block-size: 18px;
-  align-items: center;
-  pointer-events: none;
-}
-.mushaf-page__footer .mushaf-page__number {
-  background: var(--mushaf-paper-bg, var(--color-surface));
-  padding-inline: 10px;
-  font-size: 0.62em;
-  line-height: 1;
-}
-
-/* The surah band inside a printed row: the print's band is the surah name in a
-   cartouche, one line tall. The meta line ("ayahs 4") and the flanking
-   diamonds are this app's furniture, not the page's, and they are what made a
-   26px row 105px tall on a surah-opening page. */
-.mushaf-line--banner .mushaf-surah-banner__meta,
-.mushaf-line--banner .mushaf-surah-banner__flank {
-  display: none;
-}
-.mushaf-line--banner .mushaf-surah-banner__frame,
-.mushaf-line--banner .mushaf-surah-banner {
-  margin: 0;
-  padding-block: 0;
-}
-.mushaf-line--banner .mushaf-bismillah {
-  margin: 0;
-  padding: 0;
   font-size: 0.62em;
   line-height: 1;
 }
