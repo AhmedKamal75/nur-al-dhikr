@@ -133,8 +133,16 @@ describe('the key set: content may only speak about a day the calendar computes'
   });
 
   test('an entry that says nothing is a problem, not an empty card', () => {
+    // "Says something" is any reader-facing field, not one named field: a fast
+    // note and a boundary are content for a season, a ruling for a fast, a dua
+    // for Arafah. Requiring a ruling would have rejected the two fullest entries.
     const problems = validateEntries({ arafah: { sources: [] } });
-    assert.ok(problems.some((p) => p.includes('neither a ruling nor a dua')));
+    assert.ok(problems.some((p) => p.includes('carries nothing a reader could read')));
+    assert.deepEqual(validateEntries({ arafah: { fast: { en: 'Ramadan applies.' } } }), []);
+    assert.deepEqual(
+      validateEntries({ arafah: { boundary: { ar: 'من الليلة الحادية والعشرين.' } } }),
+      []
+    );
   });
 
   test('the four occasions entries, re-keyed to the calendar, validate', () => {

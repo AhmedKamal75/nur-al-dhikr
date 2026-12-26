@@ -203,6 +203,12 @@ export const EVENT_LABELS = Object.freeze({
   hajjStart: { en: 'Hajj Begins', ar: 'بداية الحج' },
   arafah: { en: 'Day of Arafah', ar: 'يوم عرفة' },
   eidAdha: { en: 'Eid al-Adha', ar: 'عيد الأضحى' },
+  // (2026-12-26) the two spans that carry content, named from the content's
+  // own titles so one day has one name. dayOfDoubt has no label on purpose:
+  // this engine never produces it (Sha'ban is 29 days in every year), so a
+  // label would be a name for something the app cannot show.
+  lastTenNights: { en: 'The Last Ten Nights', ar: 'العشر الأواخر' },
+  sixOfShawwal: { en: 'The Six Days of Shawwal', ar: 'ست من شوال' },
 });
 
 /** True if the given Hijri day-of-month is one of the three "White Days" (13, 14, 15). */

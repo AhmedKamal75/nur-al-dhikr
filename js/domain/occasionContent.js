@@ -34,9 +34,21 @@ import { EVENT_LABELS, occasionSpansForYear } from './calendar.js';
 /** The three occasion keys that are a span of days rather than a day. */
 export const SPAN_KEYS = Object.freeze(['dayOfDoubt', 'lastTenNights', 'sixOfShawwal']);
 
+/**
+ * The corpus row a source points at. `corpus_key` is the field the content
+ * carries (the row's own `n`); `corpus_row` is accepted as the older name so a
+ * file written before the rename is checked rather than silently skipped.
+ */
+function corpusKeyOf(source) {
+  const value = source && (source.corpus_key ?? source.corpus_row);
+  return value == null || value === '' ? null : String(value);
+}
+
 /** Every key content may be attached to: the calendar's own two lists. */
 export function occasionKeys() {
-  return [...Object.keys(EVENT_LABELS), ...SPAN_KEYS];
+  // A span key may also carry a label (the two that ship do), so the union is
+  // deduped: one key, one entry, one name.
+  return [...new Set([...Object.keys(EVENT_LABELS), ...SPAN_KEYS])];
 }
 
 export function isOccasionKey(key) {
@@ -72,14 +84,21 @@ export function validateEntries(entries) {
       problems.push(`${key}: entry is not an object`);
       continue;
     }
-    const ruling = entry.ruling;
-    const hasRuling = ruling && (ruling.en || ruling.ar);
-    const hasDua = entry.dua && entry.dua.arabic;
-    if (!hasRuling && !hasDua) problems.push(`${key}: neither a ruling nor a dua`);
+    // An entry has to SAY something. Which field it says it in depends on the
+    // day: a ruling for a fast, a dua for Arafah, a fast note and a boundary for
+    // a season. Requiring a ruling would have rejected the two entries that
+    // carry the most content, which is the kind of rule that gets worked around.
+    const said = ['ruling', 'dua', 'fast', 'boundary', 'grading'].some((field) => {
+      const value = entry[field];
+      if (!value) return false;
+      if (typeof value === 'string') return value.trim().length > 0;
+      return Boolean(value.en || value.ar || value.arabic);
+    });
+    if (!said) problems.push(`${key}: carries nothing a reader could read`);
     for (const source of entry.sources || []) {
       if (!source || !source.collection) problems.push(`${key}: a source with no collection`);
-      else if (source.corpus_row == null && source.arabic)
-        problems.push(`${key}: ${source.collection} carries arabic but names no corpus_row`);
+      else if (corpusKeyOf(source) === null && source.arabic)
+        problems.push(`${key}: ${source.collection} carries arabic but names no corpus row`);
     }
   }
   return problems;
@@ -115,7 +134,7 @@ export function verifySourceArabic(entry, rows) {
   for (const source of (entry && entry.sources) || []) {
     const arabic = source && typeof source.arabic === 'string' ? source.arabic.trim() : '';
     if (!arabic) continue;
-    const key = `${source.collection}|${source.corpus_row}`;
+    const key = `${source.collection}|${corpusKeyOf(source)}`;
     if (!Object.hasOwn(rows, key)) {
       problems.push(`${key}: no such corpus row, so the arabic cannot be checked`);
       continue;
