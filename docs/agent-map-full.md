@@ -890,7 +890,7 @@ job: settings sanitization (the stored-XSS boundary). (Split from core/config.js
 
 job: routes, Mushaf type/paper choices, hadith grades, theme palettes/shapes and the DEFAULT_SETTINGS tree. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
+- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `readerQuranFontFamily` (function), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -3159,7 +3159,7 @@ job: Settings reorganized into calm, purposeful sections — one panel per inten
 - exports: `settingsSectionIds` (function), `settingsSlugForSection` (function), `settingsSectionForSlug` (function), `openSettingsSectionFor` (function), `deferredSetupHTML` (function), `settingRow` (function), `SETTINGS_SECTIONS` (const), `SETTINGS_GROUPS` (const), `matchSettingsSection` (function), `renderSettings` (function)
 - emits: `add-preset`, `add-reminder`, `backup-link-file`, `content-restore-all`, `delete-reminder`, `export-backup`, `export-plan`, `export-writing`, `home-panel-move`, `home-panel-toggle`, `import-backup`, `import-plan`, `mushaf-set-tafsir`, `navigate`, `onboarding-reshow`, `profile-create`, `profile-delete`, `profile-switch`, `quick-tile-move`, `quick-tile-toggle`, `reset-all-data`, `restore-auto-backup`, `schedule-open-manager`, `set-setting`, `speech-voice-open`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-reminder`, `toggle-setting`, `verify-backup` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+90 more)
+- i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+91 more)
 - routes: `#/offline`, `VIEWS.AUDIO`, `VIEWS.OFFLINE`
 
 ### `js/views/statistics.js`
@@ -5089,6 +5089,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readListeningPosition`: `js/domain/lastPosition.js`
 - `readScrollTop`: `js/app/renderer.js`
 - `readWindow`: `js/domain/readerWindow.js`
+- `readerQuranFontFamily`: `js/core/config/views.js`
 - `readerShowsTranslation`: `js/domain/ayahClipboard.js`
 - `readingInLastDays`: `js/domain/statistics.js`
 - `readingStreak`: `js/domain/worship.js`
@@ -7942,6 +7943,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `read`: `js/app/renderer.js`, `js/domain/milestones.js`, `js/domain/statistics.js`, `js/domain/tasbihMeaning.js`, `js/services/editor.js`, `js/services/moodSelection.js`, `js/views/favorites.js`
 - `readautosnapshot`: `js/services/backup.js`
 - `reader`: `js/app/keepInView.js`, `js/app/persistRequest.js`, `js/app/staleTab.js`, `js/app/surahPlaybackMirror.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/quran.js`, `js/domain/hadithRef.js`, `js/domain/lastPosition.js`, `js/domain/readerWindow.js`, `js/domain/spokenTime.js`, `js/domain/timezone.js`, `js/domain/translationCompare.js`, `js/domain/whatsNew.js`, `js/services/floatingCounter.js`, `js/services/mushaf.js`, `js/ui/readerNotice.js`, `js/ui/recitationConsole.js`, `js/views/hadith.js`, `js/views/myNotes.js`, `js/views/quran.js`
+- `readerquranfontfamily`: `js/core/config/views.js`
 - `readers`: `js/app/focusWakeLock.js`, `js/app/readingTimer.js`, `js/app/tasbihWakeLock.js`, `js/ui/toast.js`
 - `readershowstranslation`: `js/domain/ayahClipboard.js`
 - `readerwindow`: `js/domain/readerWindow.js`

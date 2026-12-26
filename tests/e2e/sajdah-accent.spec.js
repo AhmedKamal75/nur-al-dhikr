@@ -6,8 +6,14 @@
  * matcher + CSS; this pins the composed page in a real browser.
  */
 import { test, expect } from './fixtures.js';
+// (v5.17.347) Read the list from the app instead of writing it here. This spec
+// hardcoded four ids including 'system', and when the device face came off the
+// mushaf page the spec kept clicking a control that no longer exists and timed
+// out at 180s - a test failing because the app changed correctly. A spec that
+// enumerates a shipped list should ask the list.
+import { MUSHAF_FONTS } from '../../js/core/config/views.js';
 
-const FONTS = ['amiriQuran', 'amiri', 'scheherazade', 'system'];
+const FONTS = MUSHAF_FONTS.map((f) => f.id);
 
 test('sajdah accent renders under every mushaf typeface', async ({ page }) => {
   test.setTimeout(180000);
