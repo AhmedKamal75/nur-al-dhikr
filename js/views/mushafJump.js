@@ -12,7 +12,7 @@
 
 import { t } from '../core/i18n.js';
 import { escapeHTML, pickLocale, toEasternArabicNumerals } from '../core/utils.js';
-import { hizbStartPage, mushafRoutePage } from '../services/mushaf.js';
+import { bookmarkPage, hizbStartPage, mushafRoutePage } from '../services/mushaf.js';
 import { skeletonLines } from '../ui/skeleton.js';
 
 /** Eastern numerals for the mushaf chrome in Arabic, Western in English. */
@@ -114,7 +114,7 @@ export function buildMushafJump(state) {
     <form class="mushaf-jump__page-form" data-form="mushaf-jump-page">
       <label for="mushaf-jump-page-input">${t('mushaf.pageLabel', lang)}</label>
       <div class="mushaf-jump__page-row">
-        <input type="number" id="mushaf-jump-page-input" name="page" min="1" max="604" inputmode="numeric" value="${state.mushafBookmark.page || 1}" />
+        <input type="number" id="mushaf-jump-page-input" name="page" min="1" max="604" inputmode="numeric" value="${bookmarkPage(state)}" />
         <button type="submit" class="btn btn--primary btn--sm">${t('mushaf.go', lang)}</button>
       </div>
     </form>

@@ -627,6 +627,17 @@ export function sanitizeRestoredPayload(payload) {
         Number.isFinite(mb.page) && mb.page >= 1 && mb.page <= MUSHAF_PAGE_COUNT
           ? Math.floor(mb.page)
           : null,
+      // (2026-12-26) the ayah anchor: both halves or neither, ranges as the
+      // reducer enforces them, so a crafted backup cannot inject a pair that
+      // resolves to some other page.
+      ...(Number.isFinite(mb.surah) &&
+      mb.surah >= 1 &&
+      mb.surah <= 114 &&
+      Number.isFinite(mb.ayah) &&
+      mb.ayah >= 1 &&
+      mb.ayah <= 286
+        ? { surah: Math.floor(mb.surah), ayah: Math.floor(mb.ayah) }
+        : { surah: null, ayah: null }),
       ts: Number.isFinite(mb.ts) ? mb.ts : null,
     },
     dailyChecklist: cleanObject(p.dailyChecklist),

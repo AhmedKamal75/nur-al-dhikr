@@ -115,7 +115,17 @@ export function reduceQuran(state, action) {
     }
 
     case 'MUSHAF_META_LOADED':
-      return { ...state, mushaf: { ...state.mushaf, meta: action.meta } };
+      // (2026-12-26) the line grid arrives with the index; a page renders its
+      // printed rows when it is here and falls back to reflow when it is not,
+      // so a failed grid fetch costs the print's line breaks, never the text.
+      return {
+        ...state,
+        mushaf: {
+          ...state.mushaf,
+          meta: action.meta,
+          ...(action.lines ? { lines: action.lines } : {}),
+        },
+      };
 
     case 'MUSHAF_PAGE_LOADED': {
       // (v5.9.0) bounded page cache: the DOM only ever holds 1 spread, but
@@ -135,8 +145,23 @@ export function reduceQuran(state, action) {
       return { ...state, mushaf: { ...state.mushaf, pages, pageOrder: order } };
     }
 
-    case 'MUSHAF_BOOKMARK_SET':
-      return { ...state, mushafBookmark: { page: action.page, ts: Date.now() } };
+    case 'MUSHAF_BOOKMARK_SET': {
+      // (2026-12-26) The bookmark carries the ayah as well as the page: the
+      // page is how the reader was shown their place, the ayah is the place.
+      // Both halves or neither — half a pair resolves nowhere.
+      const surah =
+        Number.isInteger(action.surah) && action.surah >= 1 && action.surah <= 114
+          ? action.surah
+          : null;
+      const ayah =
+        surah != null && Number.isInteger(action.ayah) && action.ayah >= 1 && action.ayah <= 286
+          ? action.ayah
+          : null;
+      return {
+        ...state,
+        mushafBookmark: { page: action.page, surah: ayah ? surah : null, ayah, ts: Date.now() },
+      };
+    }
 
     // (v4.4) TRUE fullscreen Mushaf. Plain boolean — the renderer maps it
     // to body.is-mushaf-fullscreen and the handler owns the native

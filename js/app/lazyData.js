@@ -10,6 +10,7 @@ import {
 } from './quranData.js';
 
 import {
+  MUSHAF_LINES_URL,
   MUSHAF_META_URL,
   MUSHAF_PAGE_COUNT,
   MUSHAF_PAGE_URL,
@@ -33,6 +34,7 @@ import { actions, store } from '../core/state.js';
 import {
   clampPage,
   mushafRoutePage,
+  bookmarkFor,
   prevPage as mushafPrevPage,
   nextPage as mushafNextPage,
   mushafSpreadActive,
@@ -233,12 +235,21 @@ export function ensureMushafMeta() {
   if (store.getState().mushaf.meta) return Promise.resolve(true);
   return mushafMetaResource.run(
     async () => {
-      const meta = await fetchJSON(MUSHAF_META_URL);
-      return meta;
+      // The line grid is fetched with the index: a page cannot render its
+      // printed rows without it, and a per-page fetch would be 604 requests.
+      const [meta, lines] = await Promise.all([
+        fetchJSON(MUSHAF_META_URL),
+        fetchJSON(MUSHAF_LINES_URL).catch((err) => {
+          // A missing grid is a degraded page, not a broken one.
+          console.error('[mushaf] failed to load the line grid', err);
+          return null;
+        }),
+      ]);
+      return { meta, lines };
     },
     {
-      success: (meta, { current }) => {
-        store.dispatch(actions.setMushafMeta(meta));
+      success: ({ meta, lines }, { current }) => {
+        store.dispatch(actions.setMushafMeta(meta, lines));
         if (!current()) return false;
         flagLoad('mushaf-meta', false);
         return true;
@@ -414,8 +425,15 @@ export async function ensureMushafData(state) {
   const leftPage = spreadOn ? spreadLeftPage(rightPage) : null;
   const key = String(rightPage);
 
-  if (state.mushafBookmark.page !== rightPage) {
-    store.dispatch(actions.setMushafBookmark(rightPage));
+  // (2026-12-26) The stamp carries the ayah anchor, and the anchor wins over
+  // the stored page number: a bookmark saved before the print's division moved
+  // 5:77 to page 120 still says page 121, and following the page alone would
+  // land the reader on a page that no longer holds the ayah they were at.
+  // bookmarkFor keeps an anchor that still resolves onto this sheet, so a
+  // re-stamp never silently moves the reader's ayah.
+  const stamp = bookmarkFor(state, rightPage, leftPage != null ? [leftPage] : []);
+  if (state.mushafBookmark.page !== rightPage || state.mushafBookmark.ayah == null) {
+    store.dispatch(actions.setMushafBookmark(stamp.page, { surah: stamp.surah, ayah: stamp.ayah }));
   }
 
   // Khatma progress is recorded only after every page on this spread has

@@ -126,9 +126,16 @@ export const actions = {
     doc,
   }),
   setQuranBookmark: (surah) => ({ type: 'QURAN_BOOKMARK_SET', surah }),
-  setMushafMeta: (meta) => ({ type: 'MUSHAF_META_LOADED', meta }),
+  setMushafMeta: (meta, lines = null) => ({ type: 'MUSHAF_META_LOADED', meta, lines }),
   setMushafPage: (page, doc) => ({ type: 'MUSHAF_PAGE_LOADED', page: String(page), doc }),
-  setMushafBookmark: (page) => ({ type: 'MUSHAF_BOOKMARK_SET', page }),
+  // (2026-12-26) `anchor` is the ayah the reader is at ({surah, ayah}) — the
+  // part of the bookmark that survives a page being repaginated.
+  setMushafBookmark: (page, anchor) => ({
+    type: 'MUSHAF_BOOKMARK_SET',
+    page,
+    surah: anchor?.surah ?? null,
+    ayah: anchor?.ayah ?? null,
+  }),
   // (v4.4) TRUE fullscreen Mushaf — see reducer MUSHAF_FULLSCREEN_SET.
   setMushafFullscreen: (on) => ({ type: 'MUSHAF_FULLSCREEN_SET', on: on === true }),
   // (v4.5) Classic-reader immersive mode — see reducer READER_IMMERSIVE_SET.

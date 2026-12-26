@@ -744,6 +744,12 @@ body.tajweed-underlines-off .tajweed {
   justify-content: center;
   gap: clamp(var(--space-3), 3vw, var(--space-6));
   width: 100%;
+  /* (v5.18.1, step 2) The measure container. The page carries padding and a
+     border, so a container unit taken from the page would measure a box
+     narrower than the page and set the type small against the print. The
+     book is the page's own width and nothing else, so 1cqw here is 1% of
+     the page. */
+  container-type: inline-size;
 }
 .mushaf-book .mushaf-page {
   flex: 1 1 460px;
@@ -843,10 +849,34 @@ body.tajweed-underlines-off .tajweed {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* (v5.18.1, step 2) The page is a page and it is the query container:
+     every measure below is a fraction of the page's own width, never a
+     pixel value tuned for one screen. That is what makes the layout
+     printable - at the print's 17 cm trim the same rules give the print's
+     own type size - and it is why a zoomed page is the same page bigger. */
+  /* The print page's height is a floor, never a clip. aspect-ratio would
+     make the height definite and a flex child taller than it would be cut
+     off - and a clipped line is a lost line of Qur'an. As a minimum the
+     page is the print's 1.4147 ratio of its own width and grows if a page
+     ever needs more, which shows as a page that is visibly too tall
+     rather than as missing text. */
+  min-block-size: 141.47cqw;
   width: 100%;
   max-width: 720px;
-  padding: clamp(var(--space-5), 4.5vw, var(--space-7)) clamp(var(--space-4), 5.5vw, var(--space-7))
-    clamp(var(--space-4), 4vw, var(--space-6));
+  /* No horizontal padding: the print's margins are the frame (step 3), and
+     the text block below is already 60.5% of the page. Padding here would
+     make cqw measure a box narrower than the page and set the type 12%
+     small against the print at the same page width. */
+  /* (2026-12-26) The vertical margins belong to the print's proportions, not
+     to a comfortable gap: with the rows drawn from the division, the page's
+     chrome (head + footer + padding + border) plus fifteen rows must equal the
+     print's 141.47cqw, and the padding that used to read as breathing room was
+     16px of the page being 1.46 instead of 1.4147. */
+  /* The head band sits inside the print's top margin: the surah cartouche and
+     the juz medallion are part of the border band there, so the header needs
+     room above the rule and the foot needs almost none. */
+  /* The head band is 18px deep inside a 5px frame: the header sits in it. */
+  padding-block: 20px 4px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -874,8 +904,16 @@ body.tajweed-underlines-off .tajweed {
    viewport units, so no scale fight is possible. Spread-safe: the two
    facing pages share the book's flex row and stretch to one height. */
 .view--mushaf:not(.view--mushaf-fullscreen) .mushaf-page {
-  min-block-size: clamp(420px, 75vh, 960px);
-  min-block-size: clamp(420px, 75dvh, 960px);
+  /* (v5.18.1, step 2) The page is fixed, not a floor to grow past: its
+     height is the print page's 1.41 aspect of its own width, so a page is
+     one page however tall the window is. The old viewport-relative floor
+     existed because the sheet grew with its text - it no longer does. */
+  /* (2026-12-26) This said 0, and the comment above it claimed the page's
+     height was the print's aspect. It was not: with 0 the floor never applied
+     in the windowed view - the only view a reader uses - so every page was
+     content-driven and page 1, eight rows, drew at 0.909 of the print's
+     ratio. The floor is the print's 1.4147, as a floor and never a clip. */
+  min-block-size: 141.47cqw;
 }
 .mushaf-page--flip-next {
   animation: mushafFlipFromNext var(--dur-slow) var(--ease-spring);
@@ -940,7 +978,10 @@ body.tajweed-underlines-off .tajweed {
    way Madani mushaf margins are ruled. Entirely decorative. */
 .mushaf-page__frame {
   position: absolute;
-  inset: clamp(9px, 2vw, 16px);
+  /* Nearer the edge than before: the band is wider now, and the room comes out
+     of the margin. The text block is 65.6% of the page, so nothing here can
+     reach it. */
+  inset: 5px;
   pointer-events: none;
   border: 1.5px solid color-mix(in srgb, var(--mushaf-gold) 62%, transparent);
   border-radius: 3px;
@@ -1102,8 +1143,37 @@ body.tajweed-underlines-off .tajweed {
   /* (v5.4.0, P0-3) fullscreen auto-fit: the engine commits the measured
      --mushaf-fit-scale on the page wrap (windowed mode never sets it, so
      the user's slider value below applies there unchanged). */
-  font-size: calc(1.65rem * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  line-height: calc(2.15 * var(--mushaf-line-scale, 1));
+  /* The print's measure, as fractions of the page. RE-MEASURED FROM THE SCAN
+     (2026-12-26): the text block is 65.6% of the page width, not the 60.5%
+     this used to say - 814px of 1240 on page 579, and 0.656 on page 120. The
+     pitch was right (88.5px = 7.14%, and 7.08% here). The block was 8%
+     narrow, which is a measurement we had wrong, not a fitting choice.
+     Type stays derived from the print's 3.22% with the page's own fit factor
+     on top (see .mushaf-line).
+
+     WHY THE TYPE IS 0.83 OF THAT, MEASURED RATHER THAN FITTED (2026-12-26).
+     One line of page 579, probed in the browser at every quarter-pixel, asking
+     for the size where its ink height matches the print's 80px band (23.6px at
+     this page width) and the size where it fills the print's 65.6% measure
+     (240px):
+
+       face                ink-matching em      width-filling em
+       KFGQPC Ver13        13.75 (w 314.8)      10.50 (ink 17.2)
+       Scheherazade New    12.00 (w 295.3)       9.75 (ink 18.8)
+       Amiri Quran          9.00 (w 201.7)      10.75 (ink 27.5)
+
+     No face satisfies both at one size, so no face is metric for the print and
+     the KFGQPC face buys letterforms, not metrics. The width is what the page
+     must honour - the print's line ends - so the size is the width-filling one:
+     9.75px here is 2.66% of the page width, which is 0.83 of the recorded
+     3.22%. The residual difference, named rather than hidden: at the same line
+     width our ink is 80% of the print's, because the print's face stacks its
+     marks taller. */
+  font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
+  inline-size: 65.6cqw;
+  max-inline-size: 65.6cqw;
+  margin-inline: auto;
+  line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
   text-align: justify;
   text-align-last: center;
@@ -1154,6 +1224,10 @@ body.tajweed-underlines-off .tajweed {
     var(--mushaf-gold) 45%,
     var(--mushaf-paper-ink, var(--color-text))
   );
+  /* (2026-12-26) The page's constant type size as a fraction of the print's
+     recorded 3.22%: measured as the width-filling size for our face, see the
+     probe above the measure rule. Declared here so the token resolves. */
+  --mushaf-line-fit: 0.83;
 }
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);
@@ -1228,6 +1302,48 @@ body.tajweed-underlines-off .tajweed {
   display: inline;
 }
 
+/* (2026-12-26) The page as the print sets it: one row per printed line, drawn
+   from data/mushaf/lines.json. The row never wraps - its words are the words
+   the print puts on that line - so the row is justified to the measure with
+   word spacing instead of being reflowed. A row that cannot fit its measure
+   is a type-size question, not a wrapping one. */
+.mushaf-lines {
+  display: block;
+}
+.mushaf-line {
+  display: block;
+  /* One type size for the whole book: the largest at which the worst page's
+     longest line fits the measure. Our faces set those lines wider than the
+     print's face does (page 579's worst row is 31% over the measure at the
+     print's own 3.22% of page width), and a size that changes page to page is
+     worse than one that is uniformly a shade small. The pitch stays the
+     print's: 7.08% of the page width per row. */
+  font-size: calc(1em * var(--mushaf-line-fit, 0.83));
+  line-height: 7.08cqw;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+  /* Arabic is never letter-spaced: it breaks the joins. */
+  letter-spacing: normal;
+}
+.mushaf-line--centered {
+  text-align: center;
+  text-align-last: center;
+}
+.mushaf-line--banner,
+.mushaf-line--basmala {
+  white-space: normal;
+  text-align: center;
+  text-align-last: center;
+}
+/* The surah band is ONE printed line, like every other row: the band's own
+   padding and its decoupled type must not turn a 26px row into 105px, which
+   is what made a surah-opening page a quarter taller than the print. */
+.mushaf-line--banner {
+  block-size: 7.08cqw;
+  overflow: visible;
+}
+
 .mushaf-ayah {
   cursor: pointer;
   border-radius: var(--radius-xs);
@@ -1248,18 +1364,48 @@ body.tajweed-underlines-off .tajweed {
 }
 
 .mushaf-ayah__marker {
-  font-size: 0.75em;
-  color: color-mix(in srgb, var(--mushaf-gold) 60%, var(--mushaf-paper-ink, var(--color-text)));
+  color: var(--mushaf-paper-ink, var(--color-text));
   white-space: nowrap;
   /* Arabic script is never letter-spaced (it breaks the joins) — stated
      on the marker itself so no spacing mode (dyslexia, roomy) can ever
      inherit into the roundel and unjoin the numeral's neighbours. */
   letter-spacing: normal;
-  /* The marker glyph is the pointer path to the ayah detail (verse words
+  /* The marker is the pointer path to the ayah detail (verse words
      resolve to word-taps by design) — expand its hitbox invisibly so the
-     12px glyph taps like a 30px+ target without touching the paper. */
+     roundel taps like a 30px+ target without touching the paper. */
   padding: 0.45em 0.55em;
   margin: -0.45em -0.55em;
+}
+
+/* The ayah-end roundel (v5.18.0): the printed mark, drawn — a small circle
+   at the end of the line with the number inside it and nothing else. The
+   Madinah print rings the numeral itself, about one line tall, sitting
+   inline where the ayah ends; there is no pill, no tint and no ornament
+   character, so this is a border and a radius rather than a glyph. The
+   circle is 1.45em of its own 0.5em type (about 0.72em of the page text)
+   and that is smaller than the line box, which is the point: the old
+   tinted pill stood taller than the text and set the line pitch alone. */
+.mushaf-ayah__roundel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 1.9em of the 0.5em numeral = 0.95em of the page text. The print rings
+     its numeral at roughly one em of its own type (58 px ring against a
+     ~60 px face at 1240), so the circle tracks the text and lands at the
+     print's proportion once the page is set to the print's measure. */
+  inline-size: 1.9em;
+  block-size: 1.9em;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: normal;
+  /* Amiri's ascent is far longer than its descent (it carries the Qur'anic
+     marks), so a flex-centred numeral sits low in its line box: measured
+     at 4.5 px low in a 25 px circle with no bias. 0.6em of bottom padding
+     shrinks the centring area until the numeral's ink centres at 0.5 px. */
+  padding-block-end: 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
 }
 .mushaf-ayah__bookmark-flag {
   color: var(--cat-gold-text);
@@ -1284,19 +1430,6 @@ body.tajweed-underlines-off .tajweed {
   text-justify: inter-word;
   word-spacing: 0.13em;
 }
-.mushaf-page-wrap[data-mushaf-paper='madinah'] .mushaf-ayah__marker {
-  /* Tight roundel: the tint paints only behind the glyphs (content-box)
-     and the ring is an inward-offset outline — the marker's padded 30px+
-     hitbox stays untouched, so only the number wears the circle. The
-     inline-start margin is slightly relaxed so the ring never kisses the
-     previous ayah's last letter. */
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
 .mushaf-page-wrap[data-mushaf-paper='madinah'] .mushaf-bismillah {
   /* (v5.5.0) no paper exception: the Bismillah matches the page text on
      every paper. Bold stays as the Madani print-convention flavor. */
@@ -1308,59 +1441,18 @@ body.tajweed-underlines-off .tajweed {
    raw-hex exception for print — this red lives on the cream paper in both
    app themes, never on app surfaces). */
 .mushaf-page-wrap[data-mushaf-paper='cream'] .mushaf-ayah__marker {
-  /* Same tight-roundel technique as the Madinah edition, in print red. */
+  /* The Indo-Pak print marks ayah ends in deep red. The roundel shape is
+     the same circle on every paper now; only the ink is the edition's. */
   color: #b3261e;
-  background: color-mix(in srgb, #b3261e 9%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, #b3261e 45%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
 }
 
-/* --- Roundel on every paper (v5.17.29) ---------------------------------------
-   The tight-roundel technique from the Madinah edition (tint on the
-   content-box only, inward-offset outline ring, pill radius, relaxed
-   inline-start margin) extended to the remaining nine papers. The tint
-   resolves PER PAPER through the wrap-scoped --mushaf-gold (antique gold
-   on the light papers, pale gilding on the night papers — see the gold
-   block above), so each paper wears its own ring while the marker's
-   padded 30px+ hitbox stays untouched. Madinah and cream keep their own
-   rules above (edition green, print red). */
-/* Light papers: ivory, sepia, parchment, pure white, mint, rose. */
-.mushaf-page-wrap[data-mushaf-paper='ivory'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='sepia'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='parchment'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='white'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='mint'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='rose'] .mushaf-ayah__marker {
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
-/* Night papers: night, true black, black & gold (pale gold ring). */
-.mushaf-page-wrap[data-mushaf-paper='night'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='amoled'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='royal-black'] .mushaf-ayah__marker {
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
-/* Forced-colors: the tint cannot survive high contrast, so the roundel
-   falls back to a system-color ring (the SHAPE still marks the ayah end
-   — a non-color cue) with the marker in CanvasText. */
+/* Forced-colors: the roundel is a border in currentColor, so it needs no
+   fallback of its own — the ring follows CanvasText with the numeral, and
+   the shape (a circle round the number) is the non-color cue either way. */
 @media (forced-colors: active) {
   .mushaf-ayah__marker {
     forced-color-adjust: none;
-    background: transparent;
     color: CanvasText;
-    outline: 1px solid CanvasText;
   }
 }
 
@@ -4468,4 +4560,198 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-drag-stage .mushaf-page {
   animation: none !important;
   transition: none !important;
+}
+
+/* (2026-12-26) The surah band inside a printed row: it keeps its own capped
+   type size (p0-mushaf-core checks that block by selector) and only its box is
+   bound to the row, so a printed line stays a printed line. Appended last so
+   the band's own rule is still the first `.mushaf-surah-banner {` in the file. */
+.mushaf-line--banner .mushaf-surah-banner {
+  /* The band keeps its own capped type size (p0-mushaf-core's contract); only
+     its box is bound to the row, so a printed line stays a printed line. */
+  block-size: 100%;
+  margin: 0;
+  padding-block: 0;
+  line-height: 1;
+  /* The print's band is exactly one line, and the rows are the grid: a
+     cartouche taller than a row fights the division and overlaps its
+     neighbours. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mushaf-line--banner .mushaf-surah-banner__name {
+  font-size: 0.62em;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* (2026-12-26) THE FRAME, DRAWN BY US.                               */
+/*                                                                     */
+/* The print's border is an interlaced vine band in green and gold     */
+/* with rosette medallions at the corners; ours was a thin gold rule.  */
+/* This is a frame of our own drawing - two crossing sine waves in an  */
+/* SVG pattern, repeated along four bands, plus a rosette built from   */
+/* gradients - not a traced or lifted image, because the print's       */
+/* border is not ours to copy.                                         */
+/*                                                                     */
+/* It sits outside the text block and cannot move it: the measure is   */
+/* 65.6cqw and these bands live in the page's own margin.              */
+/* ------------------------------------------------------------------ */
+.mushaf-page__frame {
+  --frame-gold: color-mix(in srgb, var(--mushaf-gold) 82%, transparent);
+  --frame-green: color-mix(in srgb, var(--mushaf-gold) 30%, #1d6b45 70%);
+  /* Two sine waves crossing: one green, one gold, one tile wide. Drawn here,
+     not traced from the print. */
+  --frame-vine-horizontal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='10' viewBox='0 0 26 10'><g fill='none' stroke-width='1.2'><path d='M0 5 C4.3 0 8.7 0 13 5 C17.3 10 21.7 10 26 5' stroke='%231d6b45'/><path d='M0 5 C4.3 10 8.7 10 13 5 C17.3 0 21.7 0 26 5' stroke='%23b08d3f'/></g></svg>");
+  --frame-vine-vertical: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='26' viewBox='0 0 10 26'><g fill='none' stroke-width='1.2'><path d='M5 0 C0 4.3 0 8.7 5 13 C10 17.3 10 21.7 5 26' stroke='%231d6b45'/><path d='M5 0 C10 4.3 10 8.7 5 13 C0 17.3 0 21.7 5 26' stroke='%23b08d3f'/></g></svg>");
+}
+.mushaf-page__band {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 26px 100%;
+  opacity: 0.9;
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  inset-inline: 0;
+  block-size: 18px;
+}
+.mushaf-page__band--t {
+  inset-block-start: -1px;
+}
+/* The head band carries the juz and the surah cartouche in the print, so ours
+   sits in that band rather than under it - and the band supplies the rule, so
+   the header's own bottom border goes. */
+.mushaf-page__head {
+  /* Inside the band, on paper: the print's cartouche and juz medallion sit in
+     the illuminated margin as light panels, so the vine reads behind them
+     rather than through them. */
+  position: relative;
+  z-index: var(--z-raised);
+  margin-block-start: -14px;
+  padding-block: 1px var(--space-1);
+  border-block-end: 0;
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  font-size: 0.62em;
+}
+.mushaf-page__band--b {
+  inset-block-end: -1px;
+  transform: scaleY(-1);
+}
+.mushaf-page__band--l,
+.mushaf-page__band--r {
+  inset-block: 0;
+  inline-size: 18px;
+  background-size: 100% 26px;
+  background-image: var(--frame-vine-vertical);
+}
+.mushaf-page__band--l {
+  inset-inline-start: -1px;
+}
+.mushaf-page__band--r {
+  inset-inline-end: -1px;
+  transform: scaleX(-1);
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  background-image: var(--frame-vine-horizontal);
+}
+.mushaf-page__rosette {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--mushaf-paper-bg, #fff) 0 26%, transparent 27%),
+    conic-gradient(
+      from 22.5deg,
+      var(--frame-green) 0 22.5deg,
+      var(--frame-gold) 22.5deg 45deg,
+      var(--frame-green) 45deg 67.5deg,
+      var(--frame-gold) 67.5deg 90deg,
+      var(--frame-green) 90deg 112.5deg,
+      var(--frame-gold) 112.5deg 135deg,
+      var(--frame-green) 135deg 157.5deg,
+      var(--frame-gold) 157.5deg 180deg,
+      var(--frame-green) 180deg 202.5deg,
+      var(--frame-gold) 202.5deg 225deg,
+      var(--frame-green) 225deg 247.5deg,
+      var(--frame-gold) 247.5deg 270deg,
+      var(--frame-green) 270deg 292.5deg,
+      var(--frame-gold) 292.5deg 315deg,
+      var(--frame-green) 315deg 337.5deg,
+      var(--frame-gold) 337.5deg 360deg
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px var(--frame-gold),
+    0 0 0 3px var(--mushaf-paper-bg, #fff);
+  opacity: 0.95;
+}
+.mushaf-page__rosette--tl {
+  inset-block-start: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--tr {
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+}
+.mushaf-page__rosette--bl {
+  inset-block-end: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--br {
+  inset-block-end: -5px;
+  inset-inline-end: -5px;
+}
+/* The page number is a bare numeral at the foot, as the print has it: the
+   ring around it was ours, not the page's. */
+.mushaf-page__number {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;
+  height: auto;
+  background: none;
+}
+/* The print sets the number in the illuminated margin, not in the paper: the
+   footer rides up into the bottom band, on a scrap of paper so the vine reads
+   behind it. */
+.mushaf-page__footer {
+  position: absolute;
+  inset-block-end: 5px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  block-size: 18px;
+  align-items: center;
+  pointer-events: none;
+}
+.mushaf-page__footer .mushaf-page__number {
+  background: var(--mushaf-paper-bg, var(--color-surface));
+  padding-inline: 10px;
+  font-size: 0.62em;
+  line-height: 1;
+}
+
+/* The surah band inside a printed row: the print's band is the surah name in a
+   cartouche, one line tall. The meta line ("ayahs 4") and the flanking
+   diamonds are this app's furniture, not the page's, and they are what made a
+   26px row 105px tall on a surah-opening page. */
+.mushaf-line--banner .mushaf-surah-banner__meta,
+.mushaf-line--banner .mushaf-surah-banner__flank {
+  display: none;
+}
+.mushaf-line--banner .mushaf-surah-banner__frame,
+.mushaf-line--banner .mushaf-surah-banner {
+  margin: 0;
+  padding-block: 0;
+}
+.mushaf-line--banner .mushaf-bismillah {
+  margin: 0;
+  padding: 0;
+  font-size: 0.62em;
+  line-height: 1;
 }

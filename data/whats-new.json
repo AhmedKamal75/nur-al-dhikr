@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.347",
+      "title": "The Qur'an page is the print's page",
+      "titleAr": "صفحة المصحف هي صفحة المطبوع",
+      "date": "2026-12-26",
+      "en": "The Qur'an page now holds the print's own fifteen lines, set at the print's measure with the line ends where the print's are, inside a frame of our own drawing with the page number in the margin.",
+      "ar": "صفحة المصحف تحمل الآن أسطر المطبوع الخمسة عشر نفسها، بمقاسه، وأواخرها كأواخره، داخل إطار من رسمنا ورقم الصفحة في الهامش."
+    },
+    {
       "version": "5.17.346",
       "title": "The du'a cards' citations hold, and the typeface is two rows",
       "titleAr": "إحالات بطاقات الأدعية تسندها صفحاتها، والخط صار صفّين",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "Tap an ayah and the detail now shows that page's own text, the bismillah comes from the page, the dua count is counted from the app rather than typed so it no longer says 41, and the last ten nights and the six days of Shawwal have a card while they run. …",
       "ar": "انقر آيةً فتأتي التفاصيل بنصّ تلك الصفحة نفسها حرفًا بحرف، والبسملة تأتي من الصفحة، وعدد أقسام الأدعية في شاشة «عن التطبيق» يُحصى ممّا يحمله التطبيق لا يُكتب بيد فلم يعد يعرض ٤١، وللعشر الأواخر وست من شوال بطاقة أثناء جريانهما لا قبلهما فقط. كان قبل ذلك يعرض الآية نفسها برسم آخر، ففي الصفحة ٤١٦ طُبع الحرف الأخير بلا نقطة بينما عرض النقر الحرف المنقوط، والصورة المشتركة من الصفحة كانت تحمل ذلك الرسم الآخر أيضًا. وتبقى البطاقة حتى آخر يوم، وتقول إنها تُطوى، وتفتح رفيق رمضان أو لوحة الصيام التطوعي مباشرة."
-    },
-    {
-      "version": "5.17.342",
-      "title": "The library is smaller, and every card says where it came from",
-      "titleAr": "المكتبة أصغر، وكل بطاقة تُنسب إلى مصدرها",
-      "date": "2026-12-25",
-      "en": "The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.",
-      "ar": "صارت المكتبة أصغر، وكل بطاقة فيها تُنسب إلى مصدرها: ما خرج منها هو ما لم يُوجد له مصدر، وما بقي يذكر الرواية التي جاء منها، وانضم إليها سبعة عشر دعاءً بإحالاتها. وصارت البطاقات التي لا ترجمة لها تقول «بالعربية فقط» بدل أن تعتذر، وصار لسبع بطاقات ترجمة منشورة باسم مصدرها."
     }
   ]
 }

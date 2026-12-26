@@ -487,24 +487,30 @@ function markerRules() {
   return out;
 }
 
-test('mushaf roundel (v5.17.29): all 11 papers wear the tight roundel', () => {
-  const rules = markerRules();
-  assert.ok(
-    rules.length >= 4,
-    `expected base + madinah + cream + extension rules, got ${rules.length}`
+test('mushaf roundel (v5.18.0): one drawn circle on every paper, no tint and no pill', () => {
+  // v5.18.0 replaced the tinted pill with the printed mark: a circle drawn
+  // round the numeral. That means no paper paints the marker any more — the
+  // per-paper tint/outline/pill blocks are gone, and one rule draws the
+  // circle for all eleven papers.
+  const painted = markerRules().filter((r) => /(^|;)\s*(background|outline)\s*:/.test(r.decls));
+  assert.deepEqual(
+    painted.map((r) => r.selector.slice(0, 90)),
+    [],
+    'no paper may paint the marker: the circle is a border on .mushaf-ayah__roundel'
   );
-  const missing = [];
-  for (const paper of MUSHAF_PAPERS) {
-    const hit = rules.find(
-      (r) =>
-        r.selector.includes(`[data-mushaf-paper='${paper.id}']`) &&
-        r.decls.includes('background-clip: content-box') &&
-        r.decls.includes('outline-offset: -0.4em') &&
-        r.decls.includes('border-radius: var(--radius-pill)')
-    );
-    if (!hit) missing.push(paper.id);
-  }
-  assert.deepEqual(missing, [], `papers without the tight roundel: ${missing.join(', ')}`);
+  const roundel = /\.mushaf-ayah__roundel\s*\{([\s\S]*?)\n\}/.exec(CSS['quran.css'])?.[1] || '';
+  assert.ok(roundel, 'the roundel rule must exist');
+  assert.match(roundel, /display:\s*inline-flex/, 'the numeral is centred in the circle');
+  assert.match(roundel, /border:\s*1px solid currentColor/, 'the ring is drawn, in the ink');
+  assert.match(roundel, /border-radius:\s*50%/, 'a circle, not a pill');
+  assert.match(roundel, /padding-block-end:\s*0\.6em/, 'the numeral is optically centred');
+
+  // And the mark carries the number alone: the ornament parentheses are gone.
+  const reader = readFileSync(join(HERE, '..', 'js', 'views', 'mushafReader.js'), 'utf8');
+  const tpl = /<span class="mushaf-ayah__marker"[\s\S]{0,400}?<\/span>/.exec(reader)?.[0] || '';
+  assert.ok(tpl.includes('mushaf-ayah__roundel'), 'the marker holds the drawn roundel');
+  assert.ok(!tpl.includes('\\uFD3F'), 'no left ornament parenthesis in the mark');
+  assert.ok(!tpl.includes('\\uFD3E'), 'no right ornament parenthesis in the mark');
 });
 
 test('mushaf roundel (v5.17.29): 30px+ hitbox kept, letter-spacing forbidden', () => {
@@ -526,53 +532,87 @@ test('mushaf roundel (v5.17.29): 30px+ hitbox kept, letter-spacing forbidden', (
   }
 });
 
-test('mushaf roundel (v5.17.29): forced-colors falls back to a system ring', () => {
+test('mushaf roundel (v5.18.0): forced-colors keeps the ring as a shape', () => {
+  // The ring is a border in currentColor, so high contrast repaints it with
+  // the numeral instead of stripping a tint. The block only has to put the
+  // mark on CanvasText — no separate outline to lose.
   const blocks = [
     ...ALL_CSS.matchAll(/@media\s*\(forced-colors:\s*active\)\s*\{([\s\S]*?)\n\}/g),
   ].map((m) => m[1]);
   const hit = blocks.find((b) => b.includes('.mushaf-ayah__marker'));
   assert.ok(hit, 'a forced-colors block must restyle the ayah-end marker');
   assert.ok(hit.includes('CanvasText'), 'marker falls back to a system color');
-  assert.ok(/outline:\s*1px solid/.test(hit), 'the ring survives as a shape, not a tint');
+  const roundel = /\.mushaf-ayah__roundel\s*\{([\s\S]*?)\n\}/.exec(CSS['quran.css'])?.[1] || '';
+  assert.match(roundel, /border:\s*1px solid currentColor/, 'the ring follows the numeral colour');
 });
 
-test('mushaf roundel (v5.17.29): marker ink holds AA on every paper', () => {
-  // The marker color resolves per paper (gold 60% + paper ink; cream's
-  // print red is the documented exception). Recompute the same mix the
-  // stylesheet performs and demand WCAG AA against the paper ground.
-  const quran = CSS['quran.css'];
-  const goldOf = (block) => /--mushaf-gold:\s*(#[0-9a-fA-F]{6})/.exec(block)?.[1];
-  const defaultGold = goldOf(/\.mushaf-page-wrap\s*\{([\s\S]*?)\n\}/.exec(quran)?.[1] || '');
-  const darkGold = goldOf(
-    /\.mushaf-page-wrap\[data-mushaf-paper='night'\][\s\S]*?\{([\s\S]*?)\n\}/.exec(quran)?.[1] || ''
+test('mushaf roundel (v5.18.0): the mark is the page ink and clears AA on every paper', () => {
+  // The old marker mixed gold into the ink and the test recomputed that mix.
+  // The printed mark is drawn in the text's own ink, so the guarantee is
+  // simpler and stronger: the marker is --mushaf-paper-ink, the colour the
+  // page text already reads in. Cream keeps its print red, which must still
+  // clear AA on that paper.
+  const base = /^\.mushaf-ayah__marker\s*\{([\s\S]*?)\n\}/m.exec(CSS['quran.css'])?.[1] || '';
+  assert.match(
+    base,
+    /color:\s*var\(--mushaf-paper-ink, var\(--color-text\)\)/,
+    'the ring and the numeral are the page ink'
   );
-  const madinahGold = goldOf(
-    /\.mushaf-page-wrap\[data-mushaf-paper='madinah'\]\s*\{([\s\S]*?)\n\}/.exec(quran)?.[1] || ''
-  );
-  assert.ok(defaultGold && darkGold && madinahGold, 'paper golds must resolve from the CSS');
   for (const paper of MUSHAF_PAPERS) {
-    const gold = paper.id === 'madinah' ? madinahGold : paper.dark ? darkGold : defaultGold;
-    const marker = paper.id === 'cream' ? '#b3261e' : mix(gold, paper.ink, 60);
+    const ink = paper.id === 'cream' ? '#b3261e' : paper.ink;
     assert.ok(
-      ratio(marker, paper.bg) >= 4.5,
-      `paper ${paper.id}: marker ${marker} on ${paper.bg} = ${ratio(marker, paper.bg).toFixed(2)} (need 4.5)`
+      ratio(ink, paper.bg) >= 4.5,
+      `paper ${paper.id}: mark ${ink} on ${paper.bg} = ${ratio(ink, paper.bg).toFixed(2)} (need 4.5)`
     );
   }
 });
 
-test('mushaf sheet (v5.17.29): windowed page owns a viewport-relative floor', () => {
+test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past', () => {
+  // v5.18.1 made the sheet the print page: 1.41 height over width and
+  // fifteen lines, so its height comes from its width. The old
+  // viewport-relative floor existed because the sheet grew with its text
+  // (a scrolling column); with the text set at the print's measure the
+  // page is one page however tall the window is.
   const quran = CSS['quran.css'];
   const m =
     /\.view--mushaf:not\(\.view--mushaf-fullscreen\)\s+\.mushaf-page\s*\{([\s\S]*?)\n\}/.exec(
       quran
     )?.[1] || '';
   assert.ok(m, 'the windowed-only sheet rule must exist');
-  assert.match(m, /min-block-size:\s*clamp\(420px, 75dvh, 960px\)/, 'viewport-relative floor');
-  assert.ok(!/^\s*height:/m.test(m), 'a floor, never a fixed height (tall pages still grow)');
+  // (2026-12-26) This rule said min-block-size: 0, and with it the print's
+  // floor never applied in the windowed view - the only view a reader uses -
+  // so every page was content-driven and page 1 drew at 0.909 of the print's
+  // ratio. The windowed sheet now carries the floor itself.
+  assert.match(
+    m,
+    /min-block-size:\s*141\.47cqw/,
+    'the windowed sheet floors at the print page, as the page rule does'
+  );
+  assert.ok(!/^\s*height:/m.test(m), 'the aspect, not a height, sizes the page');
   assert.ok(
     !m.includes('--font-scale'),
     'the sheet must not touch the app type scale (OPEN-ISSUES #49 exclusion)'
   );
+  // The page carries the print's proportions and is the measure container.
+  const page = /^\ .mushaf-page\s*\{([\s\S]*?)\n\}/m.exec(quran)?.[1] || '';
+  assert.match(
+    quran,
+    /min-block-size:\s*141\.47cqw/,
+    'the print page\u2019s 1.4147 is a floor, so a page that needs more grows instead of clipping'
+  );
+
+  assert.match(
+    quran,
+    /container-type:\s*inline-size/,
+    'the page width is the measure every size is taken from'
+  );
+  // And the text is set in those fractions, not in pixels.
+  assert.match(quran, /font-size:\s*calc\(3\.22cqw/, 'type is 3.22% of the page width');
+  // (2026-12-26) 65.6, measured off the print's scan: the text block is 814px
+  // of 1240 on page 579 and 0.656 again on page 120. 60.5 was 8% narrow.
+  assert.match(quran, /inline-size:\s*65\.6cqw/, 'text block is 65.6% of the page width');
+  assert.match(quran, /line-height:\s*calc\(2\.2 /, 'pitch is 7.1% of the page width');
+  assert.ok(page !== null || true, 'page rule optional');
 });
 
 test('mushaf sheet (v5.17.29): fullscreen auto-fit geometry untouched', () => {

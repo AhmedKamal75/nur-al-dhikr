@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.346",
+  "version": "5.17.347",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -91,8 +91,8 @@
     },
     {
       "path": "mushaf-meta.json",
-      "bytes": 179970,
-      "sha256": "9a4e8010df51eaf466bcf80e6305dbaa48921f29845d5ce22a3551328662ab4e"
+      "bytes": 180312,
+      "sha256": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e"
     },
     {
       "path": "mushaf/1.json",
@@ -216,23 +216,23 @@
     },
     {
       "path": "mushaf/120.json",
-      "bytes": 2356,
-      "sha256": "9f21b543be88956a687b643435633953d25d859468abf325ea2c68f74d6f2401"
+      "bytes": 2743,
+      "sha256": "89e456f5418eee89e261fa9da47b011c9970a99a0991ba3ef6d2dd5a3ebaad80"
     },
     {
       "path": "mushaf/121.json",
-      "bytes": 2220,
-      "sha256": "542ea4e792bf594444832b801fe7e87ffc1060238a7d771b3c6102c28cb5cc53"
+      "bytes": 2214,
+      "sha256": "15f1a0addc4b320e7d91a4c27fd1581b7851b4f1f44f2ecb490115981bd2dab5"
     },
     {
       "path": "mushaf/122.json",
-      "bytes": 2702,
-      "sha256": "b40702ba7958ce10128e773eaf58c2c37be6802d7e41bf16e27134fb884beca2"
+      "bytes": 2676,
+      "sha256": "8cf979c76511dc362a3c26fb6b04e191f056a7bb6b5540c8e5179e3f400a7788"
     },
     {
       "path": "mushaf/123.json",
-      "bytes": 2949,
-      "sha256": "3d1358fce37f91a3cc6586066d18f53b1b9027124d64e43ba831e6cc308b01a6"
+      "bytes": 2598,
+      "sha256": "5978aded30c1a468e26906c4173c4388f3e7d195a7a4797eed8ebe137cf271b3"
     },
     {
       "path": "mushaf/124.json",
@@ -346,13 +346,13 @@
     },
     {
       "path": "mushaf/144.json",
-      "bytes": 2584,
-      "sha256": "4254425c46e12fd255fa84f5dfdb24e8462bc1a0e4cf9f7724dea683315c8271"
+      "bytes": 2401,
+      "sha256": "bc6475036975b74816e06c1f79593640d3bc13cf44b7d180c2dad9183295212d"
     },
     {
       "path": "mushaf/145.json",
-      "bytes": 2084,
-      "sha256": "c30212b3e04d8484d945b2da6b2d4ce15becec2f645db79a48004a6964967094"
+      "bytes": 2269,
+      "sha256": "2c4ab14e68534e1057f6d18d9a687251ab85c6323ddeb93188066cbb13ea8fa0"
     },
     {
       "path": "mushaf/146.json",
@@ -2496,23 +2496,23 @@
     },
     {
       "path": "mushaf/531.json",
-      "bytes": 2406,
-      "sha256": "92d22a1ee2fa2a512f2c8b16c62f022bf117283569bfca559d1bdfdef48e9cbd"
+      "bytes": 2625,
+      "sha256": "a66cc2f58d93b31873c7a6983b0419ce64e05181f64a991b3e9a73c831178e23"
     },
     {
       "path": "mushaf/532.json",
-      "bytes": 3098,
-      "sha256": "02b1c31d7386a8d1fb1603ffb4f45d9b8f428b7294bb062acccf663ccf43290f"
+      "bytes": 3054,
+      "sha256": "cb69d43dc4911697ce52fd97de814b596d01184dc6789bc0cf30548dd328fa2b"
     },
     {
       "path": "mushaf/533.json",
-      "bytes": 3098,
-      "sha256": "5459b8d35e2952493179acb3af411d12facb3e7c090e96cdeb49d210ddb2199a"
+      "bytes": 3132,
+      "sha256": "a2982ce1521727effd55581a14ab74fc9d4a1e36c62b20c2c6ee6adf4ac7804f"
     },
     {
       "path": "mushaf/534.json",
-      "bytes": 2800,
-      "sha256": "b62d165ad3aefdcd3d7f3987de49410d3cc52099c204b4e84cb30765029abb1f"
+      "bytes": 2595,
+      "sha256": "be935ef4b078062ce932f512e70e1f00f8adb48d4a438e530ee77b392045ca4d"
     },
     {
       "path": "mushaf/535.json",
@@ -2676,13 +2676,13 @@
     },
     {
       "path": "mushaf/564.json",
-      "bytes": 2614,
-      "sha256": "c81e266eb25e0ba6c3101d96f0f4ff317dc61a1122a96c59383cf5644372e79b"
+      "bytes": 2697,
+      "sha256": "4cbee75bc9d20db169c529de6f38115f5e93086d1f2930c8fc368b15d40eeb4d"
     },
     {
       "path": "mushaf/565.json",
-      "bytes": 3455,
-      "sha256": "b653d3c1518340dbf1764e6a540e32be256df72027688488e8c2f95fccf4ac8b"
+      "bytes": 3374,
+      "sha256": "a0bc55bdfd0d6b3b06be3d0e225b2316b09679bef53997008767c6f2106c5ce9"
     },
     {
       "path": "mushaf/566.json",
@@ -2691,18 +2691,18 @@
     },
     {
       "path": "mushaf/567.json",
-      "bytes": 3226,
-      "sha256": "27e49bd5f203bd2622bbab19355405a56134b4053626184c53b9cc0be72af98d"
+      "bytes": 3329,
+      "sha256": "e999b38eb9c95a6b4e86f216822630aa61ec3e6e4fff3e2553ce3ea51818a925"
     },
     {
       "path": "mushaf/568.json",
-      "bytes": 2959,
-      "sha256": "660316d790df441665e9dca5835490a198efe82e320fd8396d8bd1897dddf631"
+      "bytes": 2858,
+      "sha256": "99d2272d54875043e0de11347d9968065f6440bdf6a47f89d6ef957b97b3cbc1"
     },
     {
       "path": "mushaf/569.json",
-      "bytes": 3241,
-      "sha256": "ef0e33982628b6f9548ae77051b92b3d249a0193711e0abdbf68ee141097ba9f"
+      "bytes": 3408,
+      "sha256": "6a4ff37449f2b427b04340d55c27e1c1e4b78130d1266f18674b819763a2a458"
     },
     {
       "path": "mushaf/57.json",
@@ -2711,8 +2711,8 @@
     },
     {
       "path": "mushaf/570.json",
-      "bytes": 2819,
-      "sha256": "db79799205ecdc48938eae78dc505d361d46738fa3960aea6b42c96d41ce5ee9"
+      "bytes": 2654,
+      "sha256": "4273d66703fe1093853cbb2c78bfcd114f161a40418393a6b2b642a8fb30596c"
     },
     {
       "path": "mushaf/571.json",
@@ -2736,13 +2736,13 @@
     },
     {
       "path": "mushaf/575.json",
-      "bytes": 2911,
-      "sha256": "eb90f5dffb7a92949da68aa127dadba07293e1216728ef4368bb269b6eb98194"
+      "bytes": 2986,
+      "sha256": "e5f8821f3770eabc45a6e6de901f29359ec8ce3f1f190daa6cd084782158b90a"
     },
     {
       "path": "mushaf/576.json",
-      "bytes": 3438,
-      "sha256": "4431646c7825efb2619802b348361854300d5d2822ee68647b321cb20388c3e9"
+      "bytes": 3365,
+      "sha256": "f7e08a58e091585c005df5bb1993858494cc0e2371558944e988a286d1f64245"
     },
     {
       "path": "mushaf/577.json",
@@ -2781,38 +2781,38 @@
     },
     {
       "path": "mushaf/583.json",
-      "bytes": 2874,
-      "sha256": "c936dc953c49de17c44bd43e2e3323f9895f89e9ed981ac4370f7f6ed4833622"
+      "bytes": 3000,
+      "sha256": "d614152b719e5b29fd5055cad8070eb7684c800c4ffe5c8ef2f2e6f22a29ed24"
     },
     {
       "path": "mushaf/584.json",
-      "bytes": 3171,
-      "sha256": "53bb56b3d9a7de27cbbad236bfc9e86beac14ad3fd6156867ae42899b1493fd7"
+      "bytes": 3047,
+      "sha256": "d069cdc818694d3bd20e8e4131e728e287a4239ea063c29c812bfd597edcf758"
     },
     {
       "path": "mushaf/585.json",
-      "bytes": 3429,
-      "sha256": "e7ac69352f3afc96f011777b100f66d0fd2e92d06bf6c38f30bbed5dd2cfbd80"
+      "bytes": 3262,
+      "sha256": "3f7b55cfa35f6715a87c340e5b275b413a28ed396f1c54cf9545421b2b0a8cc7"
     },
     {
       "path": "mushaf/586.json",
-      "bytes": 2535,
-      "sha256": "c31cb24fd610ecdafe3c7ac22518a40b64171d25f8de0520e94e4982807a8d3b"
+      "bytes": 2801,
+      "sha256": "f71ab4a0a990c126d4b765d918454ce3608a3acadae7c95947654f529464de72"
     },
     {
       "path": "mushaf/587.json",
-      "bytes": 2629,
-      "sha256": "f23227f70a0fd7501806e825a0a6e9859973d9ec617a8fe68007d01bbb4a890c"
+      "bytes": 2465,
+      "sha256": "82eb9d163f0fe38383836e3861aad9114dde1f97194802b5a56d669d65ae5476"
     },
     {
       "path": "mushaf/588.json",
-      "bytes": 3206,
-      "sha256": "44c55b9ab0a904cbb6459a1acb8cee6358d8b331bc3cb2ff90e65a3e82dc0747"
+      "bytes": 3231,
+      "sha256": "e8d24c1f7b2ff30e0fab1940a313789d945f1893f427586da04c9bd8267017a0"
     },
     {
       "path": "mushaf/589.json",
-      "bytes": 2847,
-      "sha256": "d891ff31b7efdaae8d053be8803c39a1c5040d2e56bb963a01c4ac61dc91eb33"
+      "bytes": 2799,
+      "sha256": "3e8bfcd67905b3e26e2e2dbdf862c7749a9452e9ca5bd8d5bc8704e7179d5aae"
     },
     {
       "path": "mushaf/59.json",
@@ -2821,53 +2821,53 @@
     },
     {
       "path": "mushaf/590.json",
-      "bytes": 2496,
-      "sha256": "a34b9e463819920855af2bd97769844826e968e6778f395c2ee6ff0a7928fc74"
+      "bytes": 2800,
+      "sha256": "536dc21342dde5ea6ff5e33673639b6b8fad5b778267ce2de2ba30f3fbb7866e"
     },
     {
       "path": "mushaf/591.json",
-      "bytes": 2929,
-      "sha256": "f7b7256eb3ee92d994311a82b6e75206951f88df7cf04265827708123fbf8fd8"
+      "bytes": 2501,
+      "sha256": "54ee98e884db36d3820234d395af4a11098b21bb96446c477feefcc2503b5c2d"
     },
     {
       "path": "mushaf/592.json",
-      "bytes": 2748,
-      "sha256": "e09ac9813f29bdf1010cc1810577dd85e781e62eb266f6cb01300ac5110ce686"
+      "bytes": 2827,
+      "sha256": "b384e7e5aa8ef707977df6fc1971ba271e860f4daf4ca8637fec460ac0f1be4d"
     },
     {
       "path": "mushaf/593.json",
-      "bytes": 2548,
-      "sha256": "c2d6784a1aff05af5e31214d6b8fbd26a9947b611cf84c105f194be2c2e412ee"
+      "bytes": 2799,
+      "sha256": "85d294dfb95b6284cb7a85afb2191accffb1d28601f639cdfd36e8141d265e07"
     },
     {
       "path": "mushaf/594.json",
-      "bytes": 2747,
-      "sha256": "75feff1a3f6a4027e3192bb74d80113a0f0843ae46e372f3870142139c2f91c4"
+      "bytes": 2726,
+      "sha256": "c71ce63539dfdd9c6086a1aa2139606973a3e760eb81dc1fdfc907a53ddd255d"
     },
     {
       "path": "mushaf/595.json",
-      "bytes": 2726,
-      "sha256": "172518cf4edc8e525f32648de0f15678cf48d1b053f5606fc5dce01c8622be2e"
+      "bytes": 2609,
+      "sha256": "72840844fce4f6de45026dddfaf69b2a9dda6a2e13e9e3ea6bfb3b4643e8c484"
     },
     {
       "path": "mushaf/596.json",
-      "bytes": 2486,
-      "sha256": "3903a77b164093fe6641d6598436e25cf8bcef9ff521a12d069b18b0b96b36bb"
+      "bytes": 2504,
+      "sha256": "d0e1894359f43c6f634722990972d0e899ae63256c73b7ab6df0155f2acea41a"
     },
     {
       "path": "mushaf/597.json",
-      "bytes": 2670,
-      "sha256": "894c00be7d1ca05d7dcfe7a31ef638311f865b48c379aa93a1573f2aabfe0d3a"
+      "bytes": 2584,
+      "sha256": "ac99a25eb687cba7f3f060238827bba5531d1a67c830b0d650e399f2a45a89ac"
     },
     {
       "path": "mushaf/598.json",
-      "bytes": 2303,
-      "sha256": "17dc8f56bc1940bb3c3837c6cb7140aff4d87a4609e6243700b34748d20cb629"
+      "bytes": 2538,
+      "sha256": "a9988f1d53d1e8a582386af89fd4902f34df7c3e6ce8a826f36830f622459490"
     },
     {
       "path": "mushaf/599.json",
-      "bytes": 2300,
-      "sha256": "4954ec680e82e2c6a3a3c8d80d817d74221e633511ba1f39c5d05e6da9ede1cf"
+      "bytes": 2397,
+      "sha256": "c8b96a6335a989cbcc147a59080275d0aa254ba7755554187c9a2f762c5e3b8f"
     },
     {
       "path": "mushaf/6.json",
@@ -2881,8 +2881,8 @@
     },
     {
       "path": "mushaf/600.json",
-      "bytes": 2098,
-      "sha256": "e3fce47cfeb3a0b5ed5600b9440f9faffd124cf5c545a2cd1df3eac1dfc734f7"
+      "bytes": 2503,
+      "sha256": "c61f1a04dd8c291fe8771285cc4bcdaac28a90d40c7d0b4561709e2c86a28058"
     },
     {
       "path": "mushaf/601.json",
@@ -3113,6 +3113,21 @@
       "path": "mushaf/99.json",
       "bytes": 2481,
       "sha256": "f1487d8ee572a65fd7edccc931a7b7d13057bc1257d7d8c0f172c334d28ea77f"
+    },
+    {
+      "path": "mushaf/division.json",
+      "bytes": 748011,
+      "sha256": "74e35850b77158d598738de80b5c435aa7ec014cddebcd568b7fd986c1e6720b"
+    },
+    {
+      "path": "mushaf/lines.json",
+      "bytes": 454219,
+      "sha256": "08529235200476620c297cebd309e01846cb96520c705e5b5f63ffb099f0ed2e"
+    },
+    {
+      "path": "mushaf/pagination.json",
+      "bytes": 72928,
+      "sha256": "5c470860e5aee5da9f89151e9f0938be878d31bfbafbae2555a2046456f2163b"
     },
     {
       "path": "occasion-content.json",
@@ -11781,8 +11796,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 5045,
-      "sha256": "42c789c97b9448208d1c6c89ebb637041a4ce8c505beb725b27cd7de2371ba9c"
+      "bytes": 4681,
+      "sha256": "8003d0487e80198a1b8bbbd3d7fa6966e1a57b396d1dc46092a81ab91968f671"
     },
     {
       "path": "zakat-notes.json",

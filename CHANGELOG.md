@@ -1,3 +1,7 @@
+# v5.17.347 - The Qur'an page is the print's page
+
+- The Qur'an page now holds the print's own fifteen lines, set at the print's measure with the line ends where the print's are, inside a frame of our own drawing with the page number in the margin.
+
 # v5.17.346 - The du'a cards' citations hold, and the typeface is two rows
 
 - Thirteen du'a cards had a citation their page does not support: eight now cite the page that carries them, and five that had no page to point at no longer claim one. Three cards that never had a citation now say what they are instead of showing an empty space. The Arabic typeface setting is two rows now: the adhkar, the du'a cards and the tasbih follow the first, the Qur'an reader follows the second, and the mushaf page keeps its own face.

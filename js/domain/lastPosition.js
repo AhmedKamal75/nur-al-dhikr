@@ -196,9 +196,26 @@ function readQuranSlot(state) {
 }
 
 function readMushafSlot(state) {
-  const p = Math.floor(Number(state?.mushafBookmark?.page));
+  const bm = state?.mushafBookmark;
+  const stored = Math.floor(Number(bm?.page));
+  // (2026-12-26) The bookmark's ayah anchor, when it has one, decides the page:
+  // the print's division moved 56 ayahs, and a page number saved before that
+  // change points at a page their ayah no longer sits on. The lookup is the
+  // same ayah→page map the reader resolves routes with; nothing is fetched.
+  const s = Math.floor(Number(bm?.surah));
+  const a = Math.floor(Number(bm?.ayah));
+  const anchored =
+    Number.isFinite(s) && s >= 1 && s <= 114 && Number.isFinite(a) && a >= 1 && a <= 286
+      ? Number(state?.mushaf?.meta?.ayahPages?.[`${s}:${a}`])
+      : NaN;
+  const p = Number.isInteger(anchored) && anchored >= 1 && anchored <= 604 ? anchored : stored;
   if (!Number.isFinite(p) || p < 1 || p > 604) return null;
-  return { page: p, ts: asTs(state.mushafBookmark.ts) };
+  const slot = { page: p, ts: asTs(bm.ts) };
+  if (Number.isFinite(s) && Number.isFinite(a) && Number.isInteger(anchored)) {
+    slot.surah = s;
+    slot.ayah = a;
+  }
+  return slot;
 }
 
 function readAdhkarSlot(state) {

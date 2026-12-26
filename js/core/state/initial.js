@@ -146,7 +146,7 @@ export function initialState() {
     // pageOrder tracks load recency for the bounded cache (v5.9.0) —
     // object keys sort integer-like page numbers numerically, so recency
     // cannot ride on key order.
-    mushaf: { meta: null, pages: {}, pageOrder: [] },
+    mushaf: { meta: null, lines: null, pages: {}, pageOrder: [] },
     // Per-word grammar (root/i'rab/sarf/POS) + English gloss, one entry per
     // surah, fetched lazily the first time word study is opened for that
     // surah. { [surahNumber]: { [ayahNumber]: [wordRecord, ...] } }
@@ -203,7 +203,7 @@ export function initialState() {
     quranBookmark: { surah: null, ts: null },
     // Last page opened in the Mushaf (book-style) reader, separate from the
     // classic reader's surah bookmark since they're different browsing modes.
-    mushafBookmark: { page: null, ts: null },
+    mushafBookmark: { page: null, surah: null, ayah: null, ts: null },
     // Per-ayah bookmarks created in the Mushaf reader. Keyed "surah:ayah"
     // with the page recorded at bookmark time (the mushaf page index has no
     // global ayah→page map, so we snapshot it while we know it). Each entry

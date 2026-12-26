@@ -269,6 +269,70 @@ export function resolvePage(ayahPages, surah, ayah) {
 }
 
 /**
+ * (2026-12-26) The page a stored bookmark resolves to NOW.
+ *
+ * From this change on a bookmark carries the ayah the reader was at — the
+ * anchor — as well as the page number. The page is only how we showed them
+ * where they were; the ayah is where they actually were. When the print's
+ * division moved 56 ayahs off the page they used to sit on (16641b36), the
+ * page number a reader saved before that change stopped meaning what it
+ * meant, and following the ayah is the only honest answer: they land on the
+ * page the ayah is printed on now.
+ *
+ * A bookmark that carries only a page number cannot be recovered — nobody
+ * recorded which ayah they were at — so it is treated as what it is: a page
+ * request, resolved exactly as it always was.
+ */
+export function bookmarkPage(state) {
+  const bm = state?.mushafBookmark || {};
+  const anchored = resolvePage(state?.mushaf?.meta?.ayahPages, bm.surah, bm.ayah);
+  if (anchored != null) return anchored;
+  return clampPage(bm.page ?? 1);
+}
+
+/** The ayah printed at the top of a page, or null when it cannot be known. */
+export function pageFirstAyah(state, page) {
+  const pages = state?.mushaf?.pages || {};
+  const doc = pages[page] || pages[String(page)];
+  const chapters = Array.isArray(doc?.chapters) ? doc.chapters : [];
+  for (const ch of chapters) {
+    const first = Array.isArray(ch?.verses) ? ch.verses[0] : null;
+    if (Number.isInteger(ch?.number) && Number.isInteger(first?.number)) {
+      return { surah: ch.number, ayah: first.number };
+    }
+  }
+  const ayahPages = state?.mushaf?.meta?.ayahPages;
+  if (!ayahPages || typeof ayahPages !== 'object') return null;
+  let best = null;
+  for (const key of Object.keys(ayahPages)) {
+    if (ayahPages[key] !== page) continue;
+    const [s, a] = key.split(':').map(Number);
+    if (!Number.isInteger(s) || !Number.isInteger(a)) continue;
+    if (!best || s < best.surah || (s === best.surah && a < best.ayah))
+      best = { surah: s, ayah: a };
+  }
+  return best;
+}
+
+/**
+ * What to store for a page: the anchor the reader already holds when it still
+ * resolves onto that page (a re-stamp must not quietly move their ayah), and
+ * otherwise the ayah printed at the top of the page. `alsoOnPage` carries the
+ * facing page of a spread, so a wide screen does not throw away an anchor
+ * that is still on the sheet in front of them.
+ */
+export function bookmarkFor(state, page, alsoOnPage = []) {
+  const p = clampPage(page);
+  const bm = state?.mushafBookmark || {};
+  const anchored = resolvePage(state?.mushaf?.meta?.ayahPages, bm.surah, bm.ayah);
+  if (anchored != null && (anchored === p || alsoOnPage.includes(anchored))) {
+    return { page: p, surah: bm.surah, ayah: bm.ayah };
+  }
+  const a = pageFirstAyah(state, p);
+  return { page: p, surah: a ? a.surah : null, ayah: a ? a.ayah : null };
+}
+
+/**
  * (v5.17.21) The ONE page a mushaf route resolves to.
  *
  * The route may name a page (`?page=42`), an ayah (`?s=2&ay=255`) or
@@ -312,7 +376,9 @@ export function mushafRoutePage(state) {
   const asked = Number(params.page);
   return {
     page: clampPage(
-      Number.isInteger(asked) && asked > 0 ? asked : (askedPage ?? state.mushafBookmark?.page ?? 1)
+      // No page in the route: the bookmark, resolved through its ayah anchor
+      // when it carries one (see bookmarkPage), else its stored page.
+      Number.isInteger(asked) && asked > 0 ? asked : (askedPage ?? bookmarkPage(state))
     ),
     surah: askedPage ? surah : null,
     ayah: askedPage ? ayah : null,

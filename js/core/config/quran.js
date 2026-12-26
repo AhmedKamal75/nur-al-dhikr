@@ -85,6 +85,9 @@ export function asTranslationEdition(v, fallback = DEFAULT_TRANSLATION_EDITION) 
 }
 
 export const MUSHAF_META_URL = 'data/mushaf-meta.json';
+// (2026-12-26) the print's page-and-line grid: which words sit on which of the
+// fifteen printed lines. Fetched with the page index, not per page.
+export const MUSHAF_LINES_URL = 'data/mushaf/lines.json';
 export const MUSHAF_PAGE_URL = (n) => `data/mushaf/${encodeURIComponent(n)}.json`;
 export const MUSHAF_PAGE_COUNT = 604;
 export const RECITERS_URL = 'data/reciters.json';

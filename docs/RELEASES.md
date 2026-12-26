@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.347 - The Qur'an page is the print's page
+
+Date: 2026-12-26
+
+- The Qur'an page now holds the print's own fifteen lines, set at the print's measure with the line ends where the print's are, inside a frame of our own drawing with the page number in the margin.
+
+Arabic title: صفحة المصحف هي صفحة المطبوع
+
+Arabic: صفحة المصحف تحمل الآن أسطر المطبوع الخمسة عشر نفسها، بمقاسه، وأواخرها كأواخره، داخل إطار من رسمنا ورقم الصفحة في الهامش.
+
 ## v5.17.346 - The du'a cards' citations hold, and the typeface is two rows
 
 Date: 2026-12-26
