@@ -690,6 +690,19 @@
   color: var(--color-text-secondary);
 }
 
+/* (v5.17.347) A section heading needs air above it, not just a label. The last
+   card of the general Arabic list sat flush against the "Qur'an reader
+   typeface" heading with the same border, radius and card styling as the cards
+   below it, so on a phone the device-face card read as the FIRST item of the
+   Qur'an list - the confusion the data change had just removed, reintroduced by
+   arrangement rather than by content. A rule above the heading, and the gap the
+   rule needs, says where one list ends and the next begins. */
+.view--settings .field-label--section {
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
 /* (v5.17.22) The journal's textareas carry BOTH .input and .journal-textarea.
    They used to carry only the second, which matched no rule in any
    stylesheet — so they fell back to the UA's white background while the app

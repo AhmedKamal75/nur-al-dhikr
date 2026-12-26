@@ -662,7 +662,7 @@ export function renderSettings(state, flags = {}) {
            measured for it. Only faces we ship and measured appear here, which
            tests/quran-face-coverage.test.js enforces. The mushaf page is not
            governed by either row; it keeps its own face. -->
-      <p class="field-label" id="quran-typeface-label">${t('settings.quranTypeface', lang)}</p>
+      <p class="field-label field-label--section" id="quran-typeface-label">${t('settings.quranTypeface', lang)}</p>
       <p class="panel__subtext">${t('settings.quranTypefaceHint', lang)}</p>
       <!-- (v5.17.347) One line for the thing that looks like an inconsistency
            and is a choice: the page draws Amiri Quran, the reader draws Amiri.

@@ -227,3 +227,27 @@ describe('the line that explains the page/reader split (v5.17.347)', () => {
     }
   });
 });
+
+/* (v5.17.347) The heading that starts the Qur'an list needs a rule above it.
+ * The last card of the general Arabic list (the device face) sat flush against
+ * this heading with the same border, radius and card styling as the cards
+ * below it, so on a phone it read as the first item of the Qur'an list - the
+ * confusion the data change had just removed, reintroduced by arrangement.
+ * Main caught it by looking at the rendered screen; no unit test would have. */
+describe('the Qur an list is visibly a list of its own (v5.17.347)', () => {
+  test('the heading carries the section modifier and the stylesheet defines it', () => {
+    const out = (() => {
+      const b = initialState();
+      return renderSettings({ ...b, settings: { ...b.settings, language: 'en' } });
+    })();
+    assert.ok(
+      /class="field-label field-label--section" id="quran-typeface-label"/.test(out),
+      'the heading carries the section modifier'
+    );
+    const components = readFileSync(join(ROOT, 'assets/css/components.css'), 'utf8');
+    const rule = components.match(/\.view--settings \.field-label--section\s*\{([^}]*)\}/);
+    assert.ok(rule, 'the modifier is styled');
+    assert.ok(/border-block-start:\s*1px solid/.test(rule[1]), 'a rule, not just margin');
+    assert.ok(/margin-block-start:\s*var\(--space-6\)/.test(rule[1]), 'and the air the rule needs');
+  });
+});
