@@ -3362,13 +3362,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Prophetic Commentary",
+            "book": "Book of Military Expeditions",
             "chapter": "",
             "hadith": "4436",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the number 4436 sits in the Book of Military Expeditions (Al-Maghaazi) on sunnah.com, not in Prophetic Commentary. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4909,13 +4909,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Patients",
+            "book": "Book of Medicine",
             "chapter": "",
             "hadith": "5743",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the number 5743 sits in the Book of Medicine on sunnah.com, not in Patients. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5563,13 +5563,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Invocations",
+            "book": "Book of Prayer for Rain",
             "chapter": "",
             "hadith": "1013",
             "narrator": "Anas ibn Malik",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the number 1013 sits in the Book of Prayer for Rain (Istisqaa) on sunnah.com, not in Invocations. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5607,13 +5607,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Invocations",
+            "book": "Call to Prayers (Adhaan)",
             "chapter": "",
             "hadith": "846",
             "narrator": "Zayd ibn Khalid al-Juhani",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also: al-Bukhari; Muslim 71."
+            "notes": "Also: al-Bukhari; Muslim 71. Corrected 26 Dec 2026: the number 846 sits in the Call to Prayers (Adhaan) book on sunnah.com, not in Invocations. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8686,13 +8686,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Prophetic Commentary",
+            "book": "Book of Prophets",
             "chapter": "",
             "hadith": "3370",
             "narrator": "Ka'b ibn Ujrah (the Ibrahimic salawat)",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the number 3370 sits in the Book of Prophets on sunnah.com, not in Prophetic Commentary. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
