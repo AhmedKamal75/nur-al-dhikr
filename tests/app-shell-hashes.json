@@ -1,10 +1,10 @@
 {
-  "version": "5.17.342",
+  "version": "5.17.343",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "f2d0bcb363f11994a8efa83f3dc59a241d6b12f84ec2947b3629135942face33",
+    "manifest.json": "f0ab3efcc0206d143558ef6e4f698736f06e9e299c25e0f29aa971649b85d49d",
     "assets/css/variables.css": "ac5f0036072fff1806d5cb6a26c651e82f15eb142ce189d3922740ad60e70be0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "9f29f9931a06173ee5b2293723409b28c397248fa3866b75628839226815bd12",
@@ -83,7 +83,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "2369a35d7003ec694f121652b35e4666b5bb993f82dd03d747db035dcd5abaf6",
+    "js/core/config.js": "49d30694c8765afc7509da1c9d6254900ae244dd73516b7524e21ef419c0dac5",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
@@ -335,6 +335,6 @@
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "9a4e8010df51eaf466bcf80e6305dbaa48921f29845d5ce22a3551328662ab4e",
-    "sw.js": "60c95a743b0a4df018101776957624f7c10165a9feb26995da5be82f2fc3a1df"
+    "sw.js": "fc3baef8ad2fe902419145234bd5a3d2ff388965210f63b32ebb07b38784e386"
   }
 }

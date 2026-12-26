@@ -1,3 +1,11 @@
+# v5.17.343 - A tap on the page now shows the page
+
+- Tap an ayah on a page and the detail now shows that page's own text, letter for letter. Before, it showed the same ayah spelled a different way: on page 416 the page printed the dotless final letter and the tap showed the dotted one. An image shared from a page carried that other spelling too. The bismillah at the head of each surah now comes from the page as well.
+
+- The dua category count on the About screen is counted from what the app actually holds rather than typed by hand. It used to say 41.
+
+- The last ten nights and the six days of Shawwal now have a card while they are running, not only before they start. It stays up until the last day, says when it is closing, and opens the Ramadan companion or the voluntary-fasting panel directly.
+
 # v5.17.342 - The library is smaller, and every card says where it came from
 
 - The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.

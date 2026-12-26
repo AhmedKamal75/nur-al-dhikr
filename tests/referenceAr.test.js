@@ -17,7 +17,7 @@ import { normalizeItem } from '../js/core/schema.js';
 // now, shared with the native app. Load the real file: a test that passes here
 // has to pass on the words the app ships.
 setReferenceLocalisation(
-  JSON.parse(readFileSync(new URL('../data/reference-localisation.json', import.meta.url), 'utf8')),
+  JSON.parse(readFileSync(new URL('../data/reference-localisation.json', import.meta.url), 'utf8'))
 );
 
 const ar = (collection, extra = {}) => collectionFor({ reference: { collection, ...extra } }, 'ar');

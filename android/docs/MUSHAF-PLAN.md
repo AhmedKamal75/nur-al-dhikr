@@ -66,10 +66,10 @@ problem.
 
 Measured on page 534, same ceiling and same line breaks, only the type changed:
 
-| | lines filled | worst run |
-| --- | --- | --- |
-| fitted type (0.222 of pitch) | 10 of 13 | 2.69em |
-| print's proportion (0.296) | 11 of 13 | 1.24em |
+|                              | lines filled | worst run |
+| ---------------------------- | ------------ | --------- |
+| fitted type (0.222 of pitch) | 10 of 13     | 2.69em    |
+| print's proportion (0.296)   | 11 of 13     | 1.24em    |
 
 The reason it survived so long is a design fault worth naming: **the fit could
 only correct downward**. It shrank the type when the widest line overflowed and
@@ -487,11 +487,11 @@ and it should not be discovered on the day someone tries.
 Clean builds of `android/` failed on **dependency resolution**, before compiling
 anything, in three separate runs:
 
-| run | head | what failed |
-| --- | --- | --- |
-| 51783201064 | 9474a0f | `org.jetbrains.kotlin:kotlin-reflect:1.9.22` (configuring the project) |
+| run         | head    | what failed                                                                                                                     |
+| ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 51783201064 | 9474a0f | `org.jetbrains.kotlin:kotlin-reflect:1.9.22` (configuring the project)                                                          |
 | 51792152693 | 0eb6dd9 | `kotlin-reflect:1.9.22` and `org.jetbrains:annotations:13.0` (emulator job), plus a Robolectric `android-all` fetch (build job) |
-| 51783091443 | d409155 | `kotlin-reflect:1.9.22` in the Build job while the Emulator job, with a warm Gradle cache, succeeded |
+| 51783091443 | d409155 | `kotlin-reflect:1.9.22` in the Build job while the Emulator job, with a warm Gradle cache, succeeded                            |
 
 The same coordinates returned 200 from Maven Central minutes after the failures,
 and a clean build at 504a5fb resolved them. So this is not a withdrawn version -

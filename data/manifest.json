@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.342",
+  "version": "5.17.343",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -4888,6 +4888,11 @@
       "path": "reciters.json",
       "bytes": 84830,
       "sha256": "5dba13531dc04f2b92d5f831019a7e102676d222b911cf33af6ce8f55721b681"
+    },
+    {
+      "path": "reference-localisation.json",
+      "bytes": 47415,
+      "sha256": "bef7720931e243dc6ec511db4aaad05ff129913412ac1bb2178c58552cfc0c19"
     },
     {
       "path": "reflections.json",
@@ -11776,8 +11781,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4790,
-      "sha256": "0e372c0d456bf6b4c30e2eca95341ad28b371f77c8c1fa51c91e6d1dba25fd20"
+      "bytes": 5427,
+      "sha256": "416f626a9aa79e300e227b10a5026936456a27bcb4c3a862216cbe00e6fc7bce"
     },
     {
       "path": "zakat-notes.json",

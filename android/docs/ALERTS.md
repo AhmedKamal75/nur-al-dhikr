@@ -24,11 +24,11 @@ alert.
 
 From Android's own documentation, not from estimate:
 
-| call | never early | worst case |
-| --- | --- | --- |
-| `set()` | yes | within **one hour** on Android 12+, longer under battery saver or Doze |
-| `setWindow()` | yes | inside the window; the window is clipped to at least **10 minutes** on Android 12+, and the system may add 10 more |
-| `setAndAllowWhileIdle()` | yes | fires during Doze, throttled; in low-power idle the interval "may be significantly longer, such as **15 minutes**" |
+| call                     | never early | worst case                                                                                                         |
+| ------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `set()`                  | yes         | within **one hour** on Android 12+, longer under battery saver or Doze                                             |
+| `setWindow()`            | yes         | inside the window; the window is clipped to at least **10 minutes** on Android 12+, and the system may add 10 more |
+| `setAndAllowWhileIdle()` | yes         | fires during Doze, throttled; in low-power idle the interval "may be significantly longer, such as **15 minutes**" |
 
 So **fifteen minutes is the normal idle worst case, and it is not a guarantee.**
 

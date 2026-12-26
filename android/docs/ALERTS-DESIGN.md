@@ -18,13 +18,13 @@ Rescheduling is "read the store, clear our alarms, re-arm", and it is idempotent
 
 ## 2. Five events re-arm, and each one exists because something deletes
 
-| event | what it deletes or changes |
-| --- | --- |
-| `BOOT_COMPLETED` (and `LOCKED_BOOT_COMPLETED`) | every alarm |
-| `ACTION_TIME_CHANGED` | every trigger instant |
-| `ACTION_TIMEZONE_CHANGED` | every trigger instant, and the day's prayer times |
-| `ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED` | every exact alarm |
-| app open | nothing — but it is the only recovery for a reader who never reboots |
+| event                                                  | what it deletes or changes                                           |
+| ------------------------------------------------------ | -------------------------------------------------------------------- |
+| `BOOT_COMPLETED` (and `LOCKED_BOOT_COMPLETED`)         | every alarm                                                          |
+| `ACTION_TIME_CHANGED`                                  | every trigger instant                                                |
+| `ACTION_TIMEZONE_CHANGED`                              | every trigger instant, and the day's prayer times                    |
+| `ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED` | every exact alarm                                                    |
+| app open                                               | nothing — but it is the only recovery for a reader who never reboots |
 
 The app-open case is not redundant. A reader who denies notifications, then grants
 them, then never restarts the phone has no other path back to a scheduled alert.
@@ -90,11 +90,11 @@ alerts rather than about the app's permissions. Coarse location only.
 
 The section has three states and says which one it is in, in one line:
 
-| state | the line |
-| --- | --- |
-| no city | nothing is armed; set your location and the alerts follow |
-| city, notifications refused | the alerts are scheduled and you will not see them |
-| city, exact refused | within about fifteen minutes at best, later after a long sleep |
+| state                       | the line                                                       |
+| --------------------------- | -------------------------------------------------------------- |
+| no city                     | nothing is armed; set your location and the alerts follow      |
+| city, notifications refused | the alerts are scheduled and you will not see them             |
+| city, exact refused         | within about fifteen minutes at best, later after a long sleep |
 
 The method chips speak the reader's language: English uses the method's own display
 name, Arabic uses the web app's `prayer.methodRegion.*` words. An Arabic settings

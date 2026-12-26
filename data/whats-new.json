@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.343",
+      "title": "A tap on the page now shows the page",
+      "titleAr": "النقر على الصفحة يعرض نصّها",
+      "date": "2026-12-26",
+      "en": "Tap an ayah on a page and the detail now shows that page's own text, letter for letter. Before, it showed the same ayah spelled a different way: on page 416 the page printed the dotless final letter and the tap showed the dotted one. …",
+      "ar": "انقر آيةً في الصفحة فتأتي التفاصيل بنصّ تلك الصفحة نفسها، حرفًا بحرف. كان قبل ذلك يعرض الآية نفسها برسم آخر، ففي الصفحة ٤١٦ طُبع الحرف الأخير بلا نقطة بينما عرض النقر الحرف المنقوط. والصورة المشتركة من الصفحة كانت تحمل ذلك الرسم الآخر أيضًا. والبسملة في أول كل سورة صارت تأتي من الصفحة كذلك. عدد أقسام الأدعية في شاشة «عن التطبيق» يُحصى ممّا يحمله التطبيق فعلًا، لا يُكتب بيد؛ كان يعرض ٤١. وللعشر الأواخر وست من شوال بطاقة أثناء جريانهما لا قبلهما فقط؛ تبقى حتى آخر يوم، وتقول إنها تُطوى، وتفتح رفيق رمضان أو لوحة الصيام التطوعي مباشرة."
+    },
+    {
       "version": "5.17.342",
       "title": "The library is smaller, and every card says where it came from",
       "titleAr": "المكتبة أصغر، وكل بطاقة تُنسب إلى مصدرها",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "Several du'a cards were showing only part of a verse, or a word it does not have. They now match the mushaf. …",
       "ar": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف. عدة بطاقات كانت تعرض جزءًا من الآية أو كلمة ليست فيها، وقد صارت الآن مطابقة. وآية واحدة، وهي التي تسأل خير الدنيا والآخرة، مكرّرة تحت ثمانية أبواب، وهكذا يصل إليها القارئ من كل باب. وتسع بطاقات كانت تعرض درجة الحديث في موضع التخريج صارت لا تعرض شيئًا بدل كلمة. ولم تعد صفحات الإعدادات تسألك إن كنت تريد تجاهل تغيير أضفته للتو بمنزلق."
-    },
-    {
-      "version": "5.17.338",
-      "title": "The editor's discard guard covers every form in the app",
-      "titleAr": "كل لوحة في التطبيق تسأل قبل تجاهل ما كتبته",
-      "date": "2026-12-25",
-      "en": "The editor's discard guard now covers every form in the app. A tap on the backdrop, a Cancel or an Escape asks before it throws away what you typed, and a save that fails keeps your words on screen.",
-      "ar": "لم تعد لوحة في التطبيق تتجاهل ما كتبته دون أن تسأل. فإذا نقرت خارج اللوحة، أو على «إلغاء»، أو على مفتاح Esc، سألك التطبيق قبل أن يضيع ما كتبته؛ والحفظ الذي يفشل يبقي كلماتك على الشاشة."
     }
   ]
 }
