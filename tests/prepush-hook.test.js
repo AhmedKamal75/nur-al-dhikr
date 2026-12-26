@@ -14,7 +14,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
-const hook = readFileSync(join(ROOT, '.githooks/pre-push'), 'utf8');
+const hook = readFileSync(join(ROOT, 'scripts/pre-push.sh'), 'utf8');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
 describe('the push path runs the full local check', () => {
@@ -28,9 +28,9 @@ describe('the push path runs the full local check', () => {
   });
 
   test('the hook is executable and installed by one command', () => {
-    const mode = statSync(join(ROOT, '.githooks/pre-push')).mode;
+    const mode = statSync(join(ROOT, 'scripts/pre-push.sh')).mode;
     assert.ok(mode & 0o111, 'executable');
-    assert.match(pkg.scripts['hooks:install'], /core\.hooksPath\s+\.githooks/);
+    assert.match(pkg.scripts['hooks:install'], /cp scripts\/pre-push\.sh \.git\/hooks\/pre-push/);
   });
 
   test('check:prepush is the full check, not a subset', () => {

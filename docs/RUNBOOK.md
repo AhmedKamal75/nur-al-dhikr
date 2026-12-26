@@ -40,8 +40,8 @@ why, and both gates green before you commit — a red commit is worse than a
 dirty tree because it launders a broken state into history.
 
 **When the owner directs a push, the push goes through the full local check.**
-`npm run hooks:install` once per clone points `core.hooksPath` at `.githooks`,
-whose `pre-push` hook runs `npm run check:prepush` (lint, format, manifest,
+`npm run hooks:install` once per clone copies `scripts/pre-push.sh` into
+`.git/hooks/pre-push`, which runs `npm run check:prepush` (lint, format, manifest,
 whats-new, the full unit suite, then e2e) and refuses the push if any of it
 fails. This is not ceremony: on 2026-12-26 two commits went to a dispatched gate
 on a targeted run, and the gate came back red on a stale agent map and on a spec
