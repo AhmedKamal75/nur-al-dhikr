@@ -854,7 +854,13 @@ body.tajweed-underlines-off .tajweed {
      pixel value tuned for one screen. That is what makes the layout
      printable - at the print's 17 cm trim the same rules give the print's
      own type size - and it is why a zoomed page is the same page bigger. */
-  aspect-ratio: 1240 / 1754;
+  /* The print page's height is a floor, never a clip. aspect-ratio would
+     make the height definite and a flex child taller than it would be cut
+     off - and a clipped line is a lost line of Qur'an. As a minimum the
+     page is the print's 1.4147 ratio of its own width and grows if a page
+     ever needs more, which shows as a page that is visibly too tall
+     rather than as missing text. */
+  min-block-size: 141.47cqw;
   width: 100%;
   max-width: 720px;
   /* No horizontal padding: the print's margins are the frame (step 3), and
