@@ -85,7 +85,11 @@ for (const file of pageFiles) {
 }
 
 const db = new DatabaseSync(DB);
-const rows = db.prepare('select page_number, line_number, line_type, first_word_id, last_word_id, surah_number from pages order by page_number, line_number').all();
+const rows = db
+  .prepare(
+    'select page_number, line_number, line_type, is_centered, first_word_id, last_word_id, surah_number from pages order by page_number, line_number'
+  )
+  .all();
 const info = db.prepare('select * from info').get();
 const maxId = rows.reduce((m, r) => (r.line_type === 'ayah' ? Math.max(m, r.last_word_id) : m), 0);
 
@@ -94,13 +98,19 @@ if (seq.length !== maxId) {
   process.exit(1);
 }
 
-const division = { source: 'KFGQPC V2 1421H print via QUL (CC BY 4.0)', pages: {}, };
+const division = { source: 'KFGQPC V2 1421H print via QUL (CC BY 4.0)', pages: {} };
 const derivedPage = {};
 for (const r of rows) {
   const p = division.pages[r.page_number] || (division.pages[r.page_number] = []);
   p.push({
     line: r.line_number,
     type: r.line_type,
+    // (2026-12-26) is_centered is the print's own flag for a line set centred
+    // on the page (the surah bands and the short opening lines). It is data
+    // from the source, not a rule of ours: the Android renderer reads it as
+    // `c`, and dropping it here is what made the Android grid impossible to
+    // regenerate without inventing the rule.
+    centered: r.is_centered === 1,
     first: r.line_type === 'ayah' ? r.first_word_id : null,
     last: r.line_type === 'ayah' ? r.last_word_id : null,
     surah: r.surah_number || null,
@@ -116,7 +126,9 @@ for (const r of rows) {
 const missing = Object.keys(ayahPage).filter((k) => !derivedPage[k]);
 const moved = Object.keys(derivedPage).filter((k) => derivedPage[k] !== ayahPage[k]);
 
-console.log(`${info.name}: ${info.number_of_pages} pages, ${info.lines_per_page} lines, ${maxId} word ids`);
+console.log(
+  `${info.name}: ${info.number_of_pages} pages, ${info.lines_per_page} lines, ${maxId} word ids`
+);
 console.log(`our sequence: ${seq.length} items (words + ayah markers)`);
 console.log(`ayahs with no derived page: ${missing.length}`);
 console.log(`ayahs whose page changes: ${moved.length}`);
