@@ -138,7 +138,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right. Virtues line removed 26 Dec 2026: it said Allah makes him a quarter of his salvation from the Fire, which is not on 234b or on 234a. The page's promise for this practice is that the eight gates of Paradise are opened for him."
+            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right. The virtue is from Sahih Muslim 234a, the same hadith's first chain: the eight gates of Paradise are opened for him and he enters by whichever he wishes. The line that stood here before said Allah makes him a quarter of his salvation from the Fire, which is on neither 234b nor 234a; it was removed on 26 Dec 2026."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -147,8 +147,8 @@
           },
           "repetitions": 1,
           "virtues": {
-            "en": "",
-            "ar": ""
+            "en": "The eight gates of Paradise are opened for him, and he may enter by whichever of them he wishes.",
+            "ar": "فُتِحَتْ لَهُ أَبْوَابُ الْجَنَّةِ الثَّمَانِيَةُ يَدْخُلُ مِنْ أَيِّهَا شَاءَ"
           },
           "tags": [
             "morning",
