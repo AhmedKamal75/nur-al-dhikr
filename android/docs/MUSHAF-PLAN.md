@@ -80,6 +80,13 @@ two-way error.
 The type is now the print's proportion of the column (0.0394), with the fit kept
 as a downward correction for a page that genuinely overflows.
 
+**0.296 IS A MEASUREMENT OF THE PRINT, NOT A FREE PARAMETER.** It is 21px of type on
+a 71px pitch on the page being reproduced, and it is not free to be re-derived from
+the layout: any code that computes the ratio from the box it has will re-derive it
+from a fit that can only shrink, and land back on 0.222 with the same four stretch
+measurements looking like a stretch problem. If the print changes, measure the new
+print; do not recompute the ratio from the page the app drew.
+
 ## ON A PHONE THE PAGE IS WIDTH-BOUND
 
 A mushaf page is proportionally taller than the space a phone has under its
@@ -514,3 +521,11 @@ What that means:
 A clean-room build with the cache removed, once the app is nearer shipping, is
 what proves the whole dependency set rather than the one artifact that happened to
 fail first.
+
+## The folio is not settled
+
+The page number sits inside the frame at the foot, in the same cartouche the
+print uses. The web page is about to move its folio below the frame and drop its
+chrome pills, and when that lands the native page follows it. Until then this
+position is the current one, not the agreed one: do not build around it, and do
+not treat a still that shows it as a decision.

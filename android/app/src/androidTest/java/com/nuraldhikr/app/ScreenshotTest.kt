@@ -21,9 +21,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -103,7 +110,11 @@ class ScreenshotTest {
      * green one with an empty artifact. That check has already earned its keep:
      * it is what turned two runs red instead of shipping nothing quietly.
      */
-    private fun save(name: String, bitmap: Bitmap) {
+    private fun save(stillName: String, bitmap: Bitmap) {
+        // THE FILENAME CARRIES THE COMMIT, so a still says what it is a picture of.
+        // Judging a photograph of one build as the state of another cost a review
+        // round; a name that cannot be read without the build order cannot do that.
+        val name = stillName.replace(".png", "-${com.nuraldhikr.app.BuildConfig.GIT_SHA}.png")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val resolver = context.contentResolver
         val pending = ContentValues().apply {
@@ -663,7 +674,40 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        // THE MATN IS THE SCREEN AND THE COUNTER NEVER LEAVES IT. Three claims, all
+        // asserted rather than described: the chrome is not there until it is asked
+        // for, the counter is on screen while it is not, and the counter is still on
+        // screen - in the same place - once the bar is open.
+        rule.onNodeWithTag("adhkar-categories").assertDoesNotExist()
+        rule.onNodeWithTag("adhkar-title").assertDoesNotExist()
+        rule.onNodeWithTag("adhkar-counter").assertExists()
+        val counterHidden = rule.onNodeWithTag("adhkar-counter").getBoundsInRoot()
+        val root = rule.onRoot().getBoundsInRoot()
+        check(counterHidden.bottom.value >= root.bottom.value - 20f) {
+            "the counter is not at the foot of the screen: it ends at ${counterHidden.bottom} " +
+                "and the screen ends at ${root.bottom}"
+        }
+        check(counterHidden.top.value > root.bottom.value * 0.6f) {
+            "the counter is not at the bottom of the screen at all: it starts at " +
+                "${counterHidden.top} on a screen ${root.bottom} tall"
+        }
         save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
+
+        // A tap on the matn slides the bar in, which is the reader's own gesture.
+        rule.onNodeWithTag("adhkar-item-text").performTouchInput { click(center) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("adhkar-categories").assertExists()
+        save("adhkar-chrome.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        // The counter is drawn ABOVE the bar, so opening the bar must not take it
+        // away or move it.
+        rule.onNodeWithTag("adhkar-counter").assertExists()
+        val counterShown = rule.onNodeWithTag("adhkar-counter").getBoundsInRoot()
+        check(
+            kotlin.math.abs(counterShown.top.value - counterHidden.top.value) <= 2f &&
+                kotlin.math.abs(counterShown.bottom.value - counterHidden.bottom.value) <= 2f,
+        ) {
+            "opening the chrome moved the counter: $counterHidden -> $counterShown"
+        }
     }
 
     /**
@@ -765,7 +809,138 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        save("mushaf-reader.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        val reader = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader.png", reader)
+        // THE PAGE IS CENTRED, NOT PINNED TO THE TOP. The band above and the band
+        // below are the same surface, so they have to be the same size; a page at
+        // the top with a quarter of the screen dead under it reads as unfinished.
+        // Measured from the paper's own pixels rather than from a layout number,
+        // because the paper is what the reader sees.
+        val bounds = paperBoundsPx(reader)
+        val above = bounds[1]
+        val below = reader.height - 1 - bounds[3]
+        check(kotlin.math.abs(above - below) <= 8) {
+            "the page is not centred: $above px of surface above it and $below px below"
+        }
+    }
+
+    /**
+     * PINCH IN, THEN COME BACK - the two states the reader's size actually has.
+     *
+     * The size dial is gone: a reader who wants a closer look pinches, and one
+     * control takes the page back to the fitted state, which is the only way home
+     * once the page is zoomed and panned. These two stills are that pair, and the
+     * test asserts the pinch MOVED the page - if the two captures are identical the
+     * gesture never landed and the second still would be a picture of nothing.
+     */
+    @Test
+    fun mushafReaderZoomAndFit() {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafReaderScreen(pageNumber = 534, onOpenPanel = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+
+        rule.onNodeWithTag("mushaf-page").performTouchInput {
+            pinch(
+                // Small offsets: the injection fails if a point lands outside the
+                // node, and the first attempt used +-260px on a page whose visible
+                // height is smaller than that. 120px each way is inside any phone page
+                // and still a visible pinch.
+                start0 = center + androidx.compose.ui.geometry.Offset(-40f, -40f),
+                end0 = center + androidx.compose.ui.geometry.Offset(-120f, -120f),
+                start1 = center + androidx.compose.ui.geometry.Offset(40f, 40f),
+                end1 = center + androidx.compose.ui.geometry.Offset(120f, 120f),
+            )
+        }
+        rule.waitForIdle()
+        val zoomed = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-zoomed.png", zoomed)
+
+        // THE FIT CONTROL LIVES IN THE CHROME, AND THE CHROME STARTS HIDDEN, so a
+        // test that reaches for it without revealing it is testing a node that is
+        // not there. Worse, the bar hides itself after four seconds, and a Compose
+        // test's idle clock advances through that delay - so the clock is stopped
+        // here, the page is tapped to slide the bar in, and it stays in long enough
+        // to use. That is the reader's own path, not a shortcut around it.
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("mushaf-page").performTouchInput { click(center) }
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithTag("mushaf-fit-page").assertExists(
+            "the fit control must be reachable from the chrome the reader can open",
+        )
+        rule.onNodeWithTag("mushaf-fit-page").performClick()
+        rule.mainClock.advanceTimeBy(600)
+        // The bar, over the fitted page, before it fades: the still that shows the
+        // chrome exists and what is on it.
+        val chromeShot = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-chrome.png", chromeShot)
+        // Then let the bar go by itself, which is the state the reader is left in.
+        rule.mainClock.advanceTimeBy(4_500)
+        rule.mainClock.autoAdvance = true
+        rule.waitForIdle()
+        val fitted = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-fit.png", fitted)
+
+        val a = java.io.ByteArrayOutputStream().also {
+            zoomed.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        val b = java.io.ByteArrayOutputStream().also {
+            fitted.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        check(!a.contentEquals(b)) {
+            "the pinch changed nothing, so the fit still proves nothing: the gesture " +
+                "never landed on the page"
+        }
+        // THE PAPER HAS TO ZOOM WITH ITS INK, and this is the assertion that says
+        // so. It failed on the first build: the background was drawn before the
+        // transform, so the words grew and the page did not, and the still showed
+        // ink hanging off its own paper. Comparing the paper's own area is the
+        // measure, because it is what a reader sees move.
+        val paperZoomed = paperAreaPx(zoomed)
+        val paperFitted = paperAreaPx(fitted)
+        // AT THIS ZOOM THE PAPER RUNS PAST EVERY EDGE AND THE FRAME IS OFF SCREEN.
+        // That is the zoom working, not the frame missing: the page is bigger than
+        // the window, so its own gold rule is outside the window too. Said here
+        // because the next person to look at mushaf-reader-zoomed.png will see a
+        // page with no frame and call it a bug.
+        val zoomedPaper = paperBoundsPx(zoomed)
+        val fillsWindow = zoomedPaper[0] <= 1 && zoomedPaper[1] <= 1 &&
+            zoomedPaper[2] >= zoomed.width - 2 && zoomedPaper[3] >= zoomed.height - 2
+        // GROWN OR FILLING THE WINDOW, because the window is the ceiling. On a phone
+        // the page is a fifth of the screen and a pinch multiplies its paper area by
+        // 1.5; on a tablet the page already fills most of the screen, so the most it
+        // can grow is 1.16 and a 20% threshold would fail on a correct build. The
+        // claim being tested is that the paper scales with its ink, and a paper that
+        // has reached every edge of the window has scaled as far as it can.
+        check(fillsWindow || paperZoomed > paperFitted * 1.2f) {
+            "the paper neither grew with the type nor reached the window: " +
+                "$paperFitted px2 fitted, $paperZoomed px2 zoomed, bounds " +
+                "${zoomedPaper.toList()} in a ${zoomed.width}x${zoomed.height} still - " +
+                "the background is outside the transform"
+        }
+
+        // THE CHROME COVERS NO PAGE PIXEL. It sits in the empty band above the
+        // centred page, so the page in the open still has to be pixel-identical to
+        // the page in the closed one - same bounds, same pixels inside them. This
+        // fails if the bar overlays the first line of scripture, which is the
+        // thing it must never do.
+        val fittedBounds = paperBoundsPx(fitted)
+        val chromeBounds = paperBoundsPx(chromeShot)
+        check(fittedBounds.contentEquals(chromeBounds)) {
+            "opening the chrome changed the page's bounds: ${fittedBounds.toList()} -> " +
+                "${chromeBounds.toList()}"
+        }
+        check(regionEquals(fitted, chromeShot, fittedBounds)) {
+            "the chrome covers the page: pixels inside the page changed when the bar opened"
+        }
     }
 
     // FLOW IS FIXED WITH NO STRETCH AT ALL, not a smaller budget: the ceiling at
@@ -909,4 +1084,100 @@ class ScreenshotTest {
     // ticker's delay() does not advance under the compose test clock, and a
     // fourth attempt is not worth a run. The stills show the design; the design
     // is the thing he cannot see without installing.
+}
+
+/**
+ * The area of the page's own paper in a still, in square pixels.
+ *
+ * The paper is the only near-white surface on a dark screen, so counting its
+ * pixels is enough to tell whether it scaled - and sampling every fourth pixel
+ * keeps a two-million-pixel bitmap from costing a second.
+ */
+private fun paperAreaPx(bitmap: android.graphics.Bitmap): Long {
+    var count = 0L
+    var y = 0
+    while (y < bitmap.height) {
+        var x = 0
+        while (x < bitmap.width) {
+            val p = bitmap.getPixel(x, y)
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            if (r > 200 && g > 190 && b > 160) count++
+            x += 4
+        }
+        y += 4
+    }
+    return count * 16
+}
+
+/**
+ * The page's own paper in a still: left, top, right, bottom, in pixels.
+ *
+ * The paper is the only near-white surface on the screen, which is what makes it
+ * findable without asking the layout what it thinks it did.
+ */
+private fun paperBoundsPx(bitmap: android.graphics.Bitmap): IntArray {
+    // A PAPER ROW IS MOSTLY PAPER, and that distinction is the point. The first
+    // version asked for "a near-white pixel anywhere", and the chrome's own labels
+    // are cream ink on the dark bar - so opening the bar moved the page's measured
+    // top from 234 px to 56 px and the assertion failed on a build that was right.
+    // A row counts only when the paper covers a good share of the width.
+    val minSamples = bitmap.width / 5
+    var left = bitmap.width
+    var top = -1
+    var right = -1
+    var bottom = -1
+    var y = 0
+    while (y < bitmap.height) {
+        var count = 0
+        var first = -1
+        var last = -1
+        var x = 0
+        while (x < bitmap.width) {
+            val p = bitmap.getPixel(x, y)
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            if (r > 200 && g > 190 && b > 160) {
+                count++
+                if (first < 0) first = x
+                last = x
+            }
+            x += 2
+        }
+        if (count >= minSamples) {
+            if (top < 0) top = y
+            bottom = y
+            if (first < left) left = first
+            if (last > right) right = last
+        }
+        y += 2
+    }
+    if (top < 0) return intArrayOf(0, 0, bitmap.width - 1, bitmap.height - 1)
+    return intArrayOf(left, top, right, bottom)
+}
+
+/**
+ * Whether two stills are identical inside a rectangle.
+ *
+ * Used to say "the bar covers no page pixel" as a fact rather than as a hope: the
+ * page's own bounds are the region, and every pixel in it has to match.
+ */
+private fun regionEquals(
+    a: android.graphics.Bitmap,
+    b: android.graphics.Bitmap,
+    rect: IntArray,
+): Boolean {
+    if (a.width != b.width || a.height != b.height) return false
+    var y = rect[1]
+    while (y <= rect[3]) {
+        var x = rect[0]
+        while (x <= rect[2]) {
+            if (a.getPixel(x, y) != b.getPixel(x, y)) return false
+            x += 2
+        }
+        y += 2
+    }
+    return true
 }

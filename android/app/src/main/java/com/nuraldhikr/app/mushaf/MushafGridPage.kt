@@ -3,6 +3,7 @@ package com.nuraldhikr.app.mushaf
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -30,6 +31,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -193,6 +196,10 @@ fun MushafGridPage(
     // reversed the same move for the same reason.
     typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     readerFontScale: Float = 1f,
+    /** Increments when the reader asks for the fitted page; resets pinch and pan. */
+    fitRequest: Int = 0,
+    /** A tap on the page itself; the reader uses it to show and hide the chrome. */
+    onTap: () -> Unit = {},
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
@@ -219,6 +226,12 @@ fun MushafGridPage(
     // reader can bring the type up without leaving the print's layout.
     var zoom by remember { mutableStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
+    // THE WAY BACK. Pinch and pan are the reader's; this resets them to the fitted
+    // page when the reader asks, and it is the only thing that can.
+    LaunchedEffect(fitRequest) {
+        zoom = 1f
+        pan = Offset.Zero
+    }
     val transform = rememberTransformableState { zoomChange, panChange, _ ->
         zoom = (zoom * zoomChange).coerceIn(1f, 5f)
         pan = if (zoom > 1f) pan + panChange else Offset.Zero
@@ -388,13 +401,34 @@ fun MushafGridPage(
         modifier = modifier
             .fillMaxSize()
             .onSizeChanged { box = it }
-            .transformable(transform),
+            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }) }
+            .transformable(transform)
+            .testTag("mushaf-page"),
         contentAlignment = Alignment.TopCenter,
     ) {
+        // THE PAGE SITS IN THE SURFACE, NOT AT THE TOP OF IT. A page pinned to the
+        // top with a quarter of the screen dead below it reads as unfinished; the
+        // same space split above and below reads as a page with margins. Equal
+        // spacers do it, and because the spacers and the page then add up to the
+        // surface there is no scroll range, so nothing can be scrolled away. A
+        // window shorter than the page still gets no spacer and still scrolls.
+        //
+        // THE BAND IS A CONSEQUENCE, NOT AN INPUT. The page is centred in the
+        // surface and the band above it is whatever is left over, so nothing that
+        // sits in the band - the chrome bar, a caption - can move the page by
+        // changing size. A later change that made the band an input here (padding
+        // the page by the bar's height, say) would tie the page's position to a
+        // control's layout, and the stills would start moving for no reader's
+        // reason. If a bar ever needs more room than the band gives, the bar
+        // changes, not the page.
+        val verticalPad = ((box.height - pageHeight) / 2f).coerceAtLeast(0f)
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+        androidx.compose.foundation.layout.Spacer(
+            Modifier.height(with(density) { verticalPad.toDp() }),
+        )
         // The page, at the print's proportions, centred in the surface. What is
         // left of the surface is margin, which is where a book's page sits on a
         // table: a page does not stretch to fill the table.
@@ -404,13 +438,23 @@ fun MushafGridPage(
                     width = with(density) { pageWidth.toDp() },
                     height = with(density) { pageHeight.toDp() },
                 )
-                .background(paper.backgroundColor)
+                // THE PAPER ZOOMS WITH ITS INK. Modifier order is the whole
+                // point: a background drawn BEFORE the layer sits outside the
+                // transform, so pinching scaled the words and left the page the
+                // size it was - ink ran off its own paper onto the dark surface,
+                // which is not a book at any size. After the layer, the paper,
+                // the frame and the words are one thing and scale together.
                 .graphicsLayer {
                     scaleX = zoom
                     scaleY = zoom
                     translationX = pan.x
                     translationY = pan.y
-                },
+                    // A page laid on a surface casts a little shadow; without one
+                    // the paper reads as a rectangle pasted on the screen rather
+                    // than as a page resting on something.
+                    shadowElevation = with(density) { 6.dp.toPx() }
+                }
+                .background(paper.backgroundColor),
         ) {
             // The frame, drawn in the page's margin rather than over the text:
             // the print rules its margins and the text block sits inside the
@@ -545,6 +589,9 @@ fun MushafGridPage(
                 }
             }
         }
+        androidx.compose.foundation.layout.Spacer(
+            Modifier.height(with(density) { verticalPad.toDp() }),
+        )
         }
     }
 }

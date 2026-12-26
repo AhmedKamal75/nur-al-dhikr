@@ -280,6 +280,16 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
         }
         if (!AlertPermissions.exactGranted(context)) {
             Column {
+                // THE PERMANENT HOME OF A RECURRING FACT. A reboot resets the exact-alarm
+                // app-op, so this state can return every restart; a notification for each
+                // one would be nagging and the reader would learn to swipe it away. Here
+                // it is a state they can find when they care, with the same tap target.
+                Text(
+                    text = stringResource(R.string.alerts_state_approximate),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("alerts-state-approximate"),
+                )
                 Text(
                     text = stringResource(R.string.alerts_exact_reason),
                     style = MaterialTheme.typography.bodySmall,

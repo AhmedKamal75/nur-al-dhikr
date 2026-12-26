@@ -1,5 +1,6 @@
 package com.nuraldhikr.app.mushaf
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -9,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -35,13 +37,14 @@ import androidx.compose.ui.unit.sp
 fun MushafFlowPage(
     pageNumber: Int,
     typeSp: Float,
+    onTap: () -> Unit = {},
     modifier: Modifier = Modifier,
     ink: Color = Color(0xFF2B2517),
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
     Column(
-        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+        modifier = modifier.pointerInput(Unit) { detectTapGestures(onTap = { onTap() }) }.fillMaxWidth().verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
         for (chapter in page.chapters) {

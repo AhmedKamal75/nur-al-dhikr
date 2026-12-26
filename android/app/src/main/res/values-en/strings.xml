@@ -25,12 +25,10 @@
     <string name="licences_fonts">Fonts in this app — licence texts</string>
     <string name="licences_close">Close</string>
     <string name="mushaf_title">Mushaf</string>
-    <string name="mushaf_mode_fixed">Fixed</string>
-    <string name="mushaf_mode_flow">Flow</string>
+    <string name="mushaf_mode_fixed">Mushaf page</string>
+    <string name="mushaf_mode_flow">Comfortable reading</string>
     <string name="mushaf_size_smaller">Smaller</string>
     <string name="mushaf_size_larger">Larger</string>
-    <string name="mushaf_stop_at_max">The type does not go larger than this. Flow mode leaves some lines short instead of stretching them.</string>
-    <string name="mushaf_stop_at_min">The type does not go smaller than this. Fixed mode stretches lines to both edges.</string>
     <string name="mushaf_page">Page %1$d</string>
     <string name="mushaf_next">Next</string>
     <string name="mushaf_previous">Previous</string>
@@ -63,6 +61,16 @@
     <string name="alert_channel_prayer">Prayer alerts</string>
     <string name="alert_channel_prayer_description">An alert when a prayer time begins</string>
     <string name="alert_channel_occasion">Occasions</string>
+    <string name="alert_promise_channel">Alert status</string>
+    <string name="alert_promise_channel_description">A message when the phone cannot keep an alert on time</string>
+    <string name="alert_promise_title">Alerts may be late</string>
+    <string name="alert_promise_body">Exact alerts are not allowed for this app, so prayer alerts can arrive up to fifteen minutes after the time. Tap to open the setting where you allow them.</string>
+    <string name="alert_promise_body_windowed">Exact alerts are not allowed for this app, so prayer alerts can arrive late, and later still while the phone is idle. Tap to open the setting where you allow them.</string>
+    <string name="alert_promise_action">Allow exact alerts</string>
+    <string name="alert_promise_body_again">Prayer alerts are approximate again after this restart, until you allow exact alarms.</string>
+    <string name="alerts_state_approximate">Approximate timing - exact alarms not allowed</string>
+    <string name="alert_promise_short">Tap to allow exact alerts</string>
+    <string name="alert_promise_short_again">Approximate after restart</string>
     <string name="alert_prayer_title">It is time for prayer</string>
     <string name="alert_prayer_body">%s</string>
     <string name="alerts_before_title">Remind me before</string>
@@ -102,4 +110,5 @@
     <string name="method_short_UmmAlQura">Umm al-Qura</string>
     <string name="method_short_MoonsightingCommittee">Moonsighting</string>
     <string name="method_short_Egyptian">Egyptian</string>
+    <string name="mushaf_fit_page">Fit page</string>
 </resources>

@@ -44,6 +44,22 @@ class AlertSchedulerTest {
     )
 
     @Test
+    fun `arming an alert records it even when the device's promise matches the spec`() {
+        // The device in this test allows exact alarms, so the armed spec is identical
+        // to the one handed in. The store must still hold it: the receiver looks the
+        // id up there at fire time, and an unrecorded alarm fires into silence.
+        AlertStore.replaceAll(context, emptyList())
+        val armed = AlertScheduler.arm(context, spec("proof-1", now + 60_000), now)
+        // What the device allows is its own answer - on Android 14+ a fresh install
+        // gets no exact grant - so the test asserts the recording, not the grant.
+        assertEquals(AlertScheduler.delivery(context), armed.delivery)
+        assertNotNull(
+            "the armed alert was not recorded, so it would fire and find nothing",
+            AlertStore.find(context, "proof-1"),
+        )
+    }
+
+    @Test
     fun `a reboot re-arms every alert the store still owes`() {
         AlertStore.replaceAll(context, listOf(spec("a", now + 3_600_000), spec("b", now + 7_200_000)))
         val result = AlertScheduler.reschedule(context, now)
