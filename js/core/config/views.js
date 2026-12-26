@@ -54,6 +54,27 @@ export const VIEWS = Object.freeze({
 export const DEFAULT_VIEW = VIEWS.HOME;
 
 /**
+ * (v5.17.347) Route aliases: names a reader will type or paste that were never
+ * canonical route ids. The nav says "Azkar", a shared link says #/azkar, and
+ * the screen that exists is #/library - so the address bounced to Home with a
+ * "this link points nowhere" toast, while the app was handing out shareable
+ * links for the same screen. An alias is not a redirect: the address the reader
+ * used keeps working and the view they asked for opens.
+ *
+ * A target must be a real VIEWS value - tests/route-alias.test.js asserts it,
+ * because an alias to a typo is a second way to break the same link.
+ */
+export const ROUTE_ALIASES = Object.freeze({
+  azkar: VIEWS.LIBRARY,
+  adhkar: VIEWS.LIBRARY,
+});
+
+/** The canonical view for whatever the address bar said. */
+export function canonicalView(view) {
+  return ROUTE_ALIASES[view] || view || DEFAULT_VIEW;
+}
+
+/**
  * Kids-mode scope (item 22, v5.2.65): while settings.kidsMode is on the
  * app is scoped to the Kids home plus the Tasbih counter. Every other
  * destination reroutes to Kids (reducer backstop in state/slices/shell.js;

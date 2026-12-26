@@ -6,7 +6,7 @@
  */
 
 import { store, actions } from './state.js';
-import { VIEWS } from './config.js';
+import { VIEWS, canonicalView } from './config.js';
 
 /** decodeURIComponent that survives malformed input. A truncated or
  *  mangled deep link (e.g. `#/category/%C3` — percent-escape cut mid-
@@ -35,7 +35,10 @@ export function parseHash() {
   if (hash.startsWith('/')) hash = hash.slice(1);
   const [pathPart, queryPart] = hash.split('?');
   const segments = pathPart.split('/').filter(Boolean);
-  const view = segments[0] || VIEWS.HOME;
+  // (v5.17.347) #/azkar and #/adhkar are names a reader types and shares; they
+  // open the library instead of bouncing to Home with "this link points
+  // nowhere". See ROUTE_ALIASES.
+  const view = canonicalView(segments[0]);
   const params = {};
   if (segments[1]) params.id = safeDecode(segments[1]);
   if (segments[2]) params.subId = safeDecode(segments[2]);

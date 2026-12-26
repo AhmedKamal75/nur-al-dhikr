@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 301 — data files: 34 — tests: 430
+- js modules: 301 — data files: 34 — tests: 431
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -770,7 +770,7 @@ job: Minimal hash router. URL shape: #/view/seg1/seg2?q=foo The router only ever
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.HOME`
+- routes: —
 
 ### `js/core/schema.js`
 
@@ -890,11 +890,11 @@ job: settings sanitization (the stored-XSS boundary). (Split from core/config.js
 
 job: routes, Mushaf type/paper choices, hadith grades, theme palettes/shapes and the DEFAULT_SETTINGS tree. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `readerQuranFontFamily` (function), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
+- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `ROUTE_ALIASES` (const), `canonicalView` (function), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `readerQuranFontFamily` (function), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.HOME`, `VIEWS.KIDS`, `VIEWS.TASBIH`
+- routes: `VIEWS.HOME`, `VIEWS.KIDS`, `VIEWS.LIBRARY`, `VIEWS.TASBIH`
 
 ## core/i18n
 
@@ -3922,6 +3922,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ROOT_EXPANSION_MAX_ROOTS`: `js/domain/rootAwareSearch.js`
 - `ROOT_GROUP_REF_CAP`: `js/domain/roots.js`
 - `ROOT_PREVIEW_CAP`: `js/domain/roots.js`
+- `ROUTE_ALIASES`: `js/core/config/views.js`
 - `ROUTE_CSS`: `js/app/renderer.js`, `js/core/config/routeCss.js`
 - `SADAQAH_AMOUNT_CAP`: `js/domain/worship.js`
 - `SADAQAH_LOG_CAP`: `js/domain/worship.js`
@@ -4204,6 +4205,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `cancelBulkResources`: `js/app/bulkResources.js`
 - `cancelFavoritesSearchDebounce`: `js/app/inputs.js`
 - `cancelJournalSearchDebounce`: `js/app/inputs.js`
+- `canonicalView`: `js/core/config/views.js`
 - `canonicalWordTokens`: `js/domain/tajweed.js`
 - `cardFilename`: `js/services/shareCard.js`
 - `cardHTML`: `js/ui/card.js`
@@ -5702,7 +5704,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `alert`: `js/app/triggers.js`, `js/core/state/slices/shell.js`, `js/services/alertTriggers.js`, `js/services/prayerSound.js`
 - `alerts`: `js/app/triggers.js`, `js/services/alertTriggers.js`, `js/services/prayerSound.js`, `js/views/prayer.js`
 - `alertstatushtml`: `js/views/prayer.js`
-- `aliases`: `js/core/icons.js`
+- `aliases`: `js/core/config/views.js`, `js/core/icons.js`
 - `alike`: `js/app/handlers/journal.js`, `js/domain/mutashabihat.js`, `js/views/mutashabihat.js`
 - `allah`: `js/views/quiz.js`
 - `allim`: `js/services/moshafAvailability.js`
@@ -6038,6 +6040,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `cancelfavoritessearchdebounce`: `js/app/inputs.js`
 - `canceljournalsearchdebounce`: `js/app/inputs.js`
 - `canonical`: `js/domain/tajweedSites.js`
+- `canonicalview`: `js/core/config/views.js`
 - `canonicalwordtokens`: `js/domain/tajweed.js`
 - `canremovebook`: `js/app/handlers/offline.js`
 - `canvas`: `js/services/shareCard.js`
@@ -8235,7 +8238,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rotation`: `js/domain/ambient.js`
 - `round`: `js/domain/tajweedPractice.js`, `js/domain/zakat.js`, `js/views/tajweedPracticeView.js`
 - `rounduptounit`: `js/domain/zakat.js`
-- `route`: `js/app/renderer.js`, `js/core/config/routeCss.js`
+- `route`: `js/app/renderer.js`, `js/core/config/routeCss.js`, `js/core/config/views.js`
 - `router`: `js/app/boot.js`, `js/core/router.js`
 - `routes`: `js/app/renderer.js`, `js/core/config/views.js`, `js/ui/shell.js`
 - `routeworkerreply`: `js/app/hadithData.js`
@@ -9374,6 +9377,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/roots-error-5.2.78.test.js` — BUG-02 completion: the roots tiers render error + Retry (not a forever skeleton) when flagged. Pure string-template checks (no DOM, no network). (pins: `../js/core/state/initial.js`, `../js/views/roots.js`)
 - `tests/roots.test.js` — v3.22.0 root-family browser. Three layers, mirroring the wordStudy split: 1. pure-logic units (folding, search, form grouping, stats, sanitize) (pins: `../js/domain/roots.js`, `../js/views/roots.js`)
 - `tests/rootsBrowse.test.js` — item 13 (roots browser) gates: 1. occurrenceGloss/occurrenceAyah resolve loaded data only (hostile shapes degrade to ''/null — never invented content); (pins: `../js/domain/roots.js`, `../js/views/roots.js`)
+- `tests/route-alias.test.js` — (v5.17.347) the addresses readers actually use. The nav label says Azkar, a shared link says #/azkar, and the screen that exists is #/library - so the link bounced to Home with "this link points (pins: `../js/core/config.js`)
 - `tests/route-css-scope.test.js` — - (C302) route-scoped stylesheets. A route sheet is injected on first entry to a route that needs it and never removed, so a view that renders one of its classes from a route that does not (pins: `../js/core/config/routeCss.js`, `../js/core/config/views.js`)
 - `tests/rtl-mirror.test.js` — F-002/F-006: every hardcoded directional chevron is either mirrored by UI language (isRTL) or explicitly allowlisted with its reason. Book-order page turns (mushaf), surah sequence, (pins: —)
 - `tests/rtlCss.test.js` — RTL discipline gate. User-facing CSS must use logical properties (margin-inline, padding-inline, inset-inline, text-align: start) so Arabic RTL mirrors correctly. Physical (pins: —)
