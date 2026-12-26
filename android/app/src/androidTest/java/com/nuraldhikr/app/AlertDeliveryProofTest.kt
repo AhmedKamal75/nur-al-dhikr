@@ -29,25 +29,36 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class AlertDeliveryProofTest {
 
+    /**
+     * THE KILL SCENARIO: arm, then the script kills the process and waits.
+     *
+     * THE SKIP CONDITION IS THE CLASS FILTER ITSELF, and that is deliberate. The
+     * first version asked for a custom `proof` argument, and the run proved that a
+     * custom instrumentation argument does not reliably reach the runner from
+     * gradle: the test was filtered in correctly and then skipped, one test started
+     * and one finished, no failure anywhere. The class filter demonstrably works -
+     * it is what selected this class - so it is what the test reads. Two named
+     * methods carry the two lead times instead of a second argument for the same
+     * reason.
+     */
     @Test
-    fun armOneExactAlertForTheRunner() {
+    fun armOneExactAlertForTheRunner() = armForTheRunner(75L)
+
+    /** THE REBOOT SCENARIO: four minutes, because the phone boots in between. */
+    @Test
+    fun armOneExactAlertAcrossAReboot() = armForTheRunner(240L)
+
+    private fun armForTheRunner(leadSeconds: Long) {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        // SKIPPED, NOT FAILED, when the suite runs without the proof's argument: this
-        // class lives in the same instrumentation suite as the stills, and a test that
-        // needs the runner to have set something up must not redden every other run.
         val args = InstrumentationRegistry.getArguments()
-        // SKIPPED, NOT FAILED, when the suite runs without the proof's flag: this class
-        // shares the instrumentation suite with the stills, and a test that needs the
-        // runner to have set something up must not redden every other run.
-        org.junit.Assume.assumeTrue("not the proof run", args.getString("proof") == "1")
-        // The time is computed HERE rather than passed in: a runner argument carrying a
-        // timestamp is fragile (gradle warns that it fights configuration caching) and
-        // the test knows what "seventy-five seconds from now" means.
-        // The lead time is a plain integer the runner can set; seventy-five seconds is
-        // the kill scenario, and the reboot scenario needs minutes because the phone
-        // has to boot in between.
-        val lead = args.getString("lead")?.toLongOrNull() ?: 75L
-        val at = System.currentTimeMillis() + lead * 1000
+        // SKIPPED, NOT FAILED, when the suite runs without the class filter: this
+        // class shares the instrumentation suite with the stills, and a test that
+        // needs the runner to have set something up must not redden every other run.
+        org.junit.Assume.assumeTrue(
+            "not the proof run",
+            args.getString("class")?.contains("AlertDeliveryProofTest") == true,
+        )
+        val at = System.currentTimeMillis() + leadSeconds * 1000
         AlertNotifier.ensureChannels(context)
         AlertStore.replaceAll(context, emptyList())
 
@@ -68,15 +79,12 @@ class AlertDeliveryProofTest {
         // Whether the SYSTEM holds the alarm is not assertable from inside the app
         // without a shadow that lies; the script reads `dumpsys alarm` after killing
         // the process, which is the only place that answer is worth anything.
-        // Hand the time to the script, which has to wait for it after killing us.
         //
-        // THE FILE GOES IN THE APP'S OWN DIRECTORY, written with plain file IO. The
-        // first version piped it through `uiAutomation.executeShellCommand` and closed
-        // the descriptor immediately - the run then reported one test started and one
-        // finished, no failure anywhere, and no file at all, so the script failed on a
-        // missing file while the test claimed to have passed. A debug app's own
-        // directory is readable from the runner with `run-as`, which is one command
-        // and no race.
+        // THE TIME GOES IN A FILE, written with plain file IO. The first version piped
+        // it through uiAutomation.executeShellCommand and closed the descriptor at
+        // once, so the write never landed while the test reported success. The file is
+        // also the only signal the script trusts: it does not read stdout, because
+        // instrumentation output is not reliably forwarded into the job log.
         java.io.File(context.filesDir, PROOF_TIME_FILE).writeText(at.toString())
         println("armed ${spec.id} for $at")
     }

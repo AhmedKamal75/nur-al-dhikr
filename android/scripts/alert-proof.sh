@@ -37,16 +37,7 @@ echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | t
 
 adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
-  -Pandroid.testInstrumentationRunnerArguments.proof=1 2>&1 | tee "$OUT/arm.log"
-# THE TWO FAILURES ARE DIFFERENT AND MUST NOT LOOK ALIKE. A test that skipped because
-# the argument never reached it reports one test started and one finished, with no
-# failure anywhere - which is what happened the first time this ran, and it took
-# reading the log to tell it apart from an app that failed to arm.
-if ! grep -q "armed delivery-proof for" "$OUT/arm.log"; then
-  echo "::error::the proof test did not arm anything: it skipped, or the proof argument never reached the runner. See arm.log."
-  exit 1
-fi
+  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertForTheRunner 2>&1 | tee "$OUT/arm.log"
 
 AT="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
 if [ -z "$AT" ]; then
@@ -127,9 +118,7 @@ adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
 adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
-  -Pandroid.testInstrumentationRunnerArguments.proof=1 \
-  -Pandroid.testInstrumentationRunnerArguments.lead=240
+  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertAcrossAReboot
 AT2="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
 if [ -z "$AT2" ]; then
   echo "::error::the reboot scenario never armed an alert: files/alert-proof-at.txt missing after the second run"

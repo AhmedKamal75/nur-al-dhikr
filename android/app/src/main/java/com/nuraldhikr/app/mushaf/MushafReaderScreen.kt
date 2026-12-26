@@ -173,55 +173,27 @@ fun MushafReaderScreen(
                         ),
                     ),
             ) {
+            // ONE ROW, BECAUSE THE BAND IS ONLY SO TALL. Two rows of text buttons are
+            // about 62 dp, and on a tablet the band above a 17:24 page is 59 dp - so
+            // the bar did not fit the band there and fell back to covering the page,
+            // which the tablet still caught. One row fits both, and the row scrolls
+            // when it must; the controls a reader needs without scrolling - the page
+            // number, turning, and the way back from a pinch - come first in the
+            // reading direction.
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
                     text = stringResource(R.string.mushaf_page, page),
                     fontSize = 12.sp,
                     color = ink.copy(alpha = 0.7f),
+                    modifier = Modifier.padding(end = 6.dp),
                 )
-                Row(
-                    modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    ModeChip(
-                        label = stringResource(R.string.mushaf_mode_fixed),
-                        selected = mode == MushafMode.FIXED,
-                        ink = ink,
-                    ) { mode = MushafMode.FIXED; notice = null }
-                    ModeChip(
-                        label = stringResource(R.string.mushaf_mode_flow),
-                        selected = mode == MushafMode.FLOW,
-                        ink = ink,
-                    ) { mode = MushafMode.FLOW; notice = null }
-                    TextButton(onClick = { jumpOpen = true }) {
-                        Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
-                    }
-                    if (onOpenPanel != null) {
-                        TextButton(onClick = { onOpenPanel(page) }) {
-                            Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
-                        }
-                    }
-                    TextButton(onClick = { marked = bookmarks.toggle(page) }) {
-                        Text(
-                            text = stringResource(
-                                if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
-                            ),
-                            fontSize = 12.sp,
-                            color = if (marked) ink else ink.copy(alpha = 0.6f),
-                        )
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
                 // Turning: in an Arabic mushaf the next page is the one to the left,
                 // which is what the reader expects and what the web app does.
                 TextButton(onClick = {
@@ -244,16 +216,40 @@ fun MushafReaderScreen(
                         notice = null
                     }
                 }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
-                Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
-                // ONE CONTROL BACK TO THE FITTED PAGE. After a pinch there is no other way
-                // home: the page is zoomed and panned and nothing returns it. This is that
-                // control, and it is the only thing the reader's size needs - the page's
-                // own size is the print's proportion, which the fit computes.
+                // ONE CONTROL BACK TO THE FITTED PAGE, early in the row: after a pinch
+                // there is no other way home, so it is never the thing that scrolls off.
                 if (mode == MushafMode.FIXED) {
                     TextButton(
                         onClick = { fitRequest += 1; notice = null },
                         modifier = Modifier.testTag("mushaf-fit-page"),
                     ) { Text(stringResource(R.string.mushaf_fit_page), fontSize = 12.sp, color = ink) }
+                }
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_fixed),
+                    selected = mode == MushafMode.FIXED,
+                    ink = ink,
+                ) { mode = MushafMode.FIXED; notice = null }
+                ModeChip(
+                    label = stringResource(R.string.mushaf_mode_flow),
+                    selected = mode == MushafMode.FLOW,
+                    ink = ink,
+                ) { mode = MushafMode.FLOW; notice = null }
+                TextButton(onClick = { jumpOpen = true }) {
+                    Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
+                }
+                if (onOpenPanel != null) {
+                    TextButton(onClick = { onOpenPanel(page) }) {
+                        Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+                    }
+                }
+                TextButton(onClick = { marked = bookmarks.toggle(page) }) {
+                    Text(
+                        text = stringResource(
+                            if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
+                        ),
+                        fontSize = 12.sp,
+                        color = if (marked) ink else ink.copy(alpha = 0.6f),
+                    )
                 }
             }
 
