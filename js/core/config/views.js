@@ -219,6 +219,13 @@ export const ARABIC_TEXT_FONTS = Object.freeze([
  * decides whether a mark survives on text that has them. It is why the device
  * face is offered for the adhkar and never for this text - not distrust of the
  * reader's phone, but a difference we can measure here and cannot measure there.
+ *
+ * CHECKED OUTSIDE THIS REPO (2026-12-26, Main's competitive pass, its report
+ * 344): quran.com offers a general Arabic reading face and does not offer a
+ * device face for the page either. That is not why the split is right - the
+ * coverage gate is - but a decision that has been checked against what the
+ * strongest app in the category does is worth more than one that has only been
+ * reasoned about, and this is where a later reader will look for it.
  */
 export const QURAN_TEXT_FONTS = Object.freeze([
   {
