@@ -166,8 +166,25 @@ it by the same arithmetic.
 
 **Decision, recorded rather than built** (the release gate comes first): the late
 limit becomes the alert's own window boundary. An alert may be delivered late
-only while its own window is open; past the boundary it is dropped and reported
-as missed, not shown. The optional before-reminder closes at its prayer, not at
-the prayer's window end, because "Dhuhr in twenty minutes" after Dhuhr has begun
-is worse than nothing. Until that lands, the constant stands, and this section is
-why it stands: it is a placeholder with a named failure, not a rule.
+only while its own window is open; past the boundary it is not shown. The
+optional before-reminder closes at its prayer, not at the prayer's window end,
+because "Dhuhr in twenty minutes" after Dhuhr has begun is worse than nothing.
+Until that lands, the constant stands, and this section is why it stands: it is a
+placeholder with a named failure, not a rule.
+
+### The alert layer does not decide that a prayer was missed
+
+When the boundary drops an alert, the alert layer's record ends at three facts:
+**not delivered**, **why**, and **the time the window closed**. It stops there on
+purpose.
+
+Whether a prayer was *missed* is not the alert layer's question and must not
+become its second, quieter opinion. The prayer log owns it, because the prayer
+log is the only place that can say a prayer was not owed - it is already working
+through excused days and qada, and a reader who is travelling, ill or excused is
+owed nothing. An alert layer writing "missed" would disagree with the prayer log
+the first time a reader is excused, and it would be the layer with the louder
+voice and the weaker claim.
+
+So the alert layer reports the fact and the prayer log applies the rule. The
+same fact, read by the part that is allowed to interpret it.
