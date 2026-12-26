@@ -103,3 +103,26 @@ that is not written down.
 Every one of them is a claim about the world that only exists in memory. The rule
 that follows: at each layer, ask what is actually written down, and make the
 failure say what it saw.
+
+## Repeat-until-dismissed, and why it is not "a longer pattern"
+
+The prayer channel vibrates once, for two seconds. That is the floor, not the
+answer: a sleeping reader misses one pulse, and the deaf reader who reported a
+competitor's single buzz is describing exactly that.
+
+What is wanted is pulses that repeat until the reader dismisses the alert, and
+that is a different piece of work with two failure modes that decide whether it
+is usable:
+
+- **The dismissal has to cancel the repeats.** If it does not, a reader who has
+  already prayed gets buzzed every half minute until the alert's own window runs
+  out. That is worse than silence, and it is how a reader ends up turning the
+  whole channel off - which costs every later prayer, not just this one.
+- **The repeats outlive the process, so the cancel has to reach them from both
+  directions.** Dismissing from the notification action and opening the app must
+  land on the same cancel. One cancel that only works while the app is running is
+  a cancel that does not work, because the whole point is that the app is not
+  running.
+
+A "longer vibration pattern" satisfies neither of these and looks like the
+feature is done. It is not.
