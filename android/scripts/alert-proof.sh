@@ -158,7 +158,7 @@ fi
   echo "ringer:"
   adb shell dumpsys audio | grep -iE "ringer mode|mRingerMode|mode: " | head -5 || true
   echo "channel:"
-  grep -o "NotificationChannel{mId='prayer'[^}]*}" "$OUT/notification.txt" | head -2 || true
+  grep -o "NotificationChannel{mId='prayer_alerts'[^}]*}" "$OUT/notification.txt" | head -2 || true
 } > "$OUT/device-state.txt" 2>&1 || true
 cat "$OUT/device-state.txt" || true
 
@@ -211,6 +211,13 @@ case "$AT2" in
 esac
 echo "reboot scenario: armed for $AT2 (epoch ms)"
 
+# THE EXACT-ALARM GRANT, RECORDED BEFORE AND AFTER THE REBOOT. The run that found
+# the reboot half undelivered also found why: the alarm re-armed with
+# window=+2m35s instead of window=0 exactAllowReason=permission, so the app had
+# fallen back to its windowed promise - the degraded path, working as designed, but
+# not the path this proof claims to test. Whether the app-op survives a reboot is
+# the fact that decides it, so it is recorded rather than inferred.
+echo "exact grant before reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 adb reboot || true
 adb wait-for-device
 for _ in $(seq 1 60); do
@@ -218,6 +225,7 @@ for _ in $(seq 1 60); do
   sleep 3
 done
 echo "boot completed: $(adb shell getprop sys.boot_completed | tr -d '\r')"
+echo "exact grant after reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 # The device has just booted; give the receiver a moment to run.
 sleep 20
 adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
@@ -232,6 +240,11 @@ if ! grep -q "origWhen $AT2" "$OUT/alarm-after-reboot.txt"; then
   exit 1
 fi
 echo "alarm re-armed after reboot, for the armed time: $(grep -c "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt") line(s)"
+# THE WINDOW IS THE PROMISE. window=0 with exactAllowReason=permission is an exact
+# alarm; a window is the app having fallen back to its degraded promise, which can
+# be up to fifteen minutes late - and a proof that waits fifteen seconds cannot see
+# it. Printed here so a failure names which promise the app made.
+grep -A2 "tag=\*walarm\*:$PKG.alerts.FIRE" "$OUT/alarm-after-reboot.txt" | grep -E "origWhen=|window=" | head -2 || true
 
 # AND NOW KILL IT AGAIN. The boot receiver has just run, so the app's process
 # exists - not because a reader opened it, but because Android started it to deliver
