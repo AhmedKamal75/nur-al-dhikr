@@ -136,6 +136,11 @@ export const ALLOW_LITERALS = [
     reason:
       'the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy.',
   },
+  {
+    text: 'Scheherazade New',
+    reason:
+      'a typeface’s own name, printed in Latin in the Arabic release note for v5.17.344. Transliterating it would hand the reader a word they cannot search for and a name the licence file does not use, which is the same rule already applied to the licence identifiers and to the prayer-method names (MWL, FCNA) in the country notes. Masked as the full name rather than as the bare word, so it cannot cover a different Latin word appearing in a note. It clears when that release note drops out of the five the What’s new generator keeps, at which point the mask matches nothing and can be deleted; a stale literal is harmless, which is why it can expire on its own.',
+  },
 ];
 
 /**
