@@ -4162,7 +4162,8 @@
             "notes": "Citation removed 26 Dec 2026. The card cites Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording. I did not find «بسم الله وعلى بركة الله» on the Ibn Majah or Abu Dawud pages the search returned. No home found.",
             "citation_note": "No narration we can point at for this wording.",
             "reference_ar": {
-              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ."
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ.",
+              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. كانت البطاقة تُحيل إلى صحيح البخاري ٥٣٧٦، وهو الأمر بذكر اسم الله والأكل باليمين، لا هذا اللفظ. ولم أجد «بسم الله وعلى بركة الله» في صفحات ابن ماجه وأبي داود التي أعادها البحث. لا موضع لها."
             }
           },
           "grade": "Unknown",
@@ -5661,7 +5662,10 @@
             "narrator": "Jabir ibn Abdullah & Anas",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Was cited to Bukhari \"1013 / 1014\"; the wording «مغيثًا مريئًا مريعًا» is Abu Dawud 1169 (Book of the Prayer for Rain), and no Bukhari narration we hold carries it."
+            "notes": "Was cited to Bukhari \"1013 / 1014\"; the wording «مغيثًا مريئًا مريعًا» is Abu Dawud 1169 (Book of the Prayer for Rain), and no Bukhari narration we hold carries it.",
+            "reference_ar": {
+              "notes": "كانت الإحالة إلى البخاري «١٠١٣ / ١٠١٤»، واللفظ «مغيثًا مريئًا مريعًا» في سنن أبي داود ١١٦٩، كتاب الاستسقاء، ولا تحمله رواية بخارية بأيدينا."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6617,7 +6621,8 @@
             "notes": "Citation removed 26 Dec 2026. The card is for walking to the Friday mosque. Its words, «اللهم اغفر لي ذنوبي», are on Sahih Muslim 771a, the opening of the Prophet's night prayer. The words are real; walking to Friday prayer is not their occasion on that page.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
-              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
+              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة للمشي إلى المسجد يوم الجمعة، وألفاظها «اللهم اغفر لي ذنوبي» في صحيح مسلم ٧٧١a، في افتتاح صلاة الليل. الألفاظ ثابتة، والمشي إلى الجمعة ليس موضعها في تلك الصفحة."
             }
           },
           "grade": "Unknown",
@@ -6846,7 +6851,8 @@
             "notes": "Citation removed 26 Dec 2026. The card is for the Friday ghusl. Its words, «بسم الله وعلى سنة رسول الله», are on Sunan Abi Dawud 3213, where they are said when the deceased is placed in the grave. The words are real; the Friday ghusl is not their occasion.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
-              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
+              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة لغسل الجمعة، وألفاظها «بسم الله وعلى سنة رسول الله» في سنن أبي داود ٣٢١٣، حيث تُقال عند إدخال الميت في قبره. الألفاظ ثابتة، وغسل الجمعة ليس موضعها."
             }
           },
           "grade": "Unknown",
@@ -7216,7 +7222,8 @@
             "notes": "Citation removed 26 Dec 2026. The card is a du'a for while the imam delivers the khutbah. Its words, «رب اغفر لي وتب علي», are on Sunan Abi Dawud 1516, where Ibn Umar reports the Prophet saying them a hundred times in a gathering. The words are real; the occasion on this card is not on that page, and I found no page that puts them in the khutbah.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
-              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
+              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة دعاء أثناء خطبة الإمام، وألفاظها «رب اغفر لي وتب علي» في سنن أبي داود ١٥١٦، حيث يروي ابن عمر أن النبي ﷺ كان يقولها مائة مرة في المجلس. الألفاظ ثابتة، والموضع الذي في البطاقة ليس في تلك الصفحة، ولم أجد صفحة تجعلها في الخطبة."
             }
           },
           "grade": "Unknown",
@@ -7948,7 +7955,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3513, which I read. It previously cited Sahih al-Bukhari  2024. The page's wording inserts «كريم» before «تحب العفو»; the card keeps the shorter form."
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3513, which I read. It previously cited Sahih al-Bukhari  2024. The page's wording inserts «كريم» before «تحب العفو»; the card keeps the shorter form.",
+            "reference_ar": {
+              "notes": "صُحّحت الإحالة في ٢٦ ديسمبر ٢٠٢٦: الألفاظ في سنن الترمذي ٣٥١٣، وقد قرأتها. وكانت البطاقة تُحيل إلى صحيح البخاري ٢٠٢٤. ولفظ الصفحة يزيد «كريم» قبل «تحب العفو»، والبطاقة تُبقي اللفظ الأقصر."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8547,7 +8557,10 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Opens with Quran 2:158: «إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ»."
+            "notes": "Opens with Quran 2:158: «إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ».",
+            "reference_ar": {
+              "notes": "تُفتتح بالقرآن ٢:١٥٨: «إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ»."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14195,7 +14208,10 @@
             "narrator": "Jabir ibn Abdullah",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Name the specific matter in place of \"هذا الأمر\" (this matter)."
+            "notes": "Name the specific matter in place of \"هذا الأمر\" (this matter).",
+            "reference_ar": {
+              "notes": "سمِّ حاجتك موضع «هذا الأمر»."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14583,7 +14599,10 @@
             "narrator": "Abu Hurayrah",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. The card's wording is a rendering, not a quotation: the narration gives the command «فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ», and the card puts it in the first person «اللهم إني أسألك من فضلك» so it can be recited as a du'a."
+            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. The card's wording is a rendering, not a quotation: the narration gives the command «فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ», and the card puts it in the first person «اللهم إني أسألك من فضلك» so it can be recited as a du'a.",
+            "reference_ar": {
+              "notes": "صُحّح الرقم والكتاب في ٢٦ ديسمبر ٢٠٢٦: حديث صياح الديك ونهيق الحمار في صحيح البخاري ٣٣٠٣، كتاب بدء الخلق (أبو هريرة). وكانت البطاقة تُحيل إلى ٣٣٠٨ باسم «كتاب مناقب الأنصار»، وهو حديث قتل الحية ذات الطفيتين. ولفظ البطاقة صياغة لا اقتباس: الرواية تأمر بـ«فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ»، والبطاقة تصوغه بلفظ المتكلم «اللهم إني أسألك من فضلك» ليُقال دعاءً."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
