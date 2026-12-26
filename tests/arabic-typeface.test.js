@@ -24,6 +24,8 @@ import { join } from 'node:path';
 
 import {
   ARABIC_TEXT_FONTS,
+  MUSHAF_FONTS,
+  readerQuranFontFamily,
   DEFAULT_ARABIC_TEXT_FONT,
   DEFAULT_SETTINGS,
 } from '../js/core/config.js';
@@ -249,5 +251,41 @@ describe('the Qur an list is visibly a list of its own (v5.17.347)', () => {
     assert.ok(rule, 'the modifier is styled');
     assert.ok(/border-block-start:\s*1px solid/.test(rule[1]), 'a rule, not just margin');
     assert.ok(/margin-block-start:\s*var\(--space-6\)/.test(rule[1]), 'and the air the rule needs');
+  });
+});
+
+/* (v5.17.347) The mapping from the mushaf page's face to the reader's face.
+ * A rendered probe proves the surface draws what this returns; this proves what
+ * it returns, for every id the app can store, including ids that are no longer
+ * offered. It is four lines of table and it catches the next person who adds an
+ * id to MUSHAF_FONTS and forgets the reader, which is exactly how the two
+ * surfaces came to disagree in the first place. */
+describe('readerQuranFontFamily maps every stored id', () => {
+  const cases = [
+    ['scheherazade', "'Scheherazade New'"],
+    ['amiri', "'Amiri'"],
+    ['amiriQuran', "'Amiri'"], // the page draws it; the reader may not (no U+065E)
+    ['system', "'Amiri'"], // no longer offered, still in old saved settings
+    [undefined, "'Amiri'"],
+    [null, "'Amiri'"],
+    ['', "'Amiri'"],
+  ];
+
+  test('every offered id, every legacy id, and every absent value', () => {
+    for (const [id, family] of cases) {
+      assert.equal(readerQuranFontFamily(id), family, `${String(id)} -> ${family}`);
+    }
+  });
+
+  test('no offered face maps to itself when it cannot carry the marks', () => {
+    // Amiri Quran has no U+065E. A mapping that returned it would put the
+    // reader's text in a face the coverage gate refuses.
+    for (const f of MUSHAF_FONTS) {
+      assert.notEqual(
+        readerQuranFontFamily(f.id),
+        "'Amiri Quran'",
+        `${f.id} must not map the reader to Amiri Quran`
+      );
+    }
   });
 });
