@@ -1,3 +1,7 @@
+# v5.17.348 - The saved mushaf opens with its text
+
+- The mushaf you saved for offline use now opens with its text on the page.
+
 # v5.17.347 - The page keeps its text offline, and the reader keeps its place
 
 - The Mushaf page now works offline from the first visit. A file the page needs to place a verse's words on a printed line was never precached, so opening the mushaf once online and again offline gave you a page with no text on it.

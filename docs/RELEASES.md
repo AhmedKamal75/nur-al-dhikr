@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.348 - The saved mushaf opens with its text
+
+Date: 2026-12-26
+
+- The mushaf you saved for offline use now opens with its text on the page.
+
+Arabic title: المصحف المحفوظ يفتح بنصّه
+
+Arabic: المصحف الذي حفظته للاستخدام دون إنترنت يفتح الآن بنصّه على الصفحة.
+
 ## v5.17.347 - The page keeps its text offline
 
 Date: 2026-12-26

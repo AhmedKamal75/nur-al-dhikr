@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.348",
+      "title": "The saved mushaf opens with its text",
+      "titleAr": "المصحف المحفوظ يفتح بنصّه",
+      "date": "2026-12-26",
+      "en": "The mushaf you saved for offline use now opens with its text on the page.",
+      "ar": "المصحف الذي حفظته للاستخدام دون إنترنت يفتح الآن بنصّه على الصفحة."
+    },
+    {
       "version": "5.17.347",
       "title": "The page keeps its text offline",
       "titleAr": "الصفحة تحتفظ بنصها دون اتصال",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "Nothing you see moves, and the Scheherazade New face you can choose for the Qur'an page is now the complete upstream file, as its licence requires.",
       "ar": "لا شيء مما تراه يتحرك، وخطُّ Scheherazade New الذي يمكنك اختياره لصفحة المصحف صار الآن الملف الأصلي كاملًا، كما تقتضي رخصته."
-    },
-    {
-      "version": "5.17.343",
-      "title": "A tap on the page now shows the page",
-      "titleAr": "النقر على الصفحة يعرض نصّها",
-      "date": "2026-12-26",
-      "en": "Tap an ayah and the detail now shows that page's own text, the bismillah comes from the page, the dua count is counted from the app rather than typed so it no longer says 41, and the last ten nights and the six days of Shawwal have a card while they run. …",
-      "ar": "انقر آيةً فتأتي التفاصيل بنصّ تلك الصفحة نفسها حرفًا بحرف، والبسملة تأتي من الصفحة، وعدد أقسام الأدعية في شاشة «عن التطبيق» يُحصى ممّا يحمله التطبيق لا يُكتب بيد فلم يعد يعرض ٤١، وللعشر الأواخر وست من شوال بطاقة أثناء جريانهما لا قبلهما فقط. كان قبل ذلك يعرض الآية نفسها برسم آخر، ففي الصفحة ٤١٦ طُبع الحرف الأخير بلا نقطة بينما عرض النقر الحرف المنقوط، والصورة المشتركة من الصفحة كانت تحمل ذلك الرسم الآخر أيضًا. وتبقى البطاقة حتى آخر يوم، وتقول إنها تُطوى، وتفتح رفيق رمضان أو لوحة الصيام التطوعي مباشرة."
     }
   ]
 }

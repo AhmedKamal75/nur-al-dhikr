@@ -32,7 +32,14 @@ const swr =
 describe('precache: the two audio metadata files, and nothing else', () => {
   test('they are in the APP_SHELL literal and still the URLs the app fetches', () => {
     const dataEntries = [...shellLiteral.matchAll(/'(data\/[^']+)'/g)].map((m) => m[1]);
-    assert.deepEqual(dataEntries, ['data/quran-meta.json', 'data/mushaf-meta.json']);
+    // (2026-12-26, 5.17.348) The grid joins them by the same rule: a mushaf page
+    // cannot be drawn without it, it is 63 KB gzipped, and DATA_CACHE is where
+    // the offline batch writes ~1,400 files and evicts the oldest third.
+    assert.deepEqual(dataEntries, [
+      'data/quran-meta.json',
+      'data/mushaf-meta.json',
+      'data/mushaf/lines.json',
+    ]);
     for (const url of dataEntries) {
       assert.ok(quranConfig.includes(`'${url}'`), `${url} must still be the URL the app fetches`);
     }
@@ -40,7 +47,7 @@ describe('precache: the two audio metadata files, and nothing else', () => {
 
   test('the exception stays small: no other data path sneaks into the shell', () => {
     const dataEntries = [...shellLiteral.matchAll(/'(data\/[^']+)'/g)].map((m) => m[1]);
-    assert.ok(dataEntries.length <= 2, 'the /data/* rule is not to be widened by stealth');
+    assert.ok(dataEntries.length <= 3, 'the /data/* rule is not to be widened by stealth');
   });
 
   test('the /data/ handler falls back to the shell copy on a DATA_CACHE miss', () => {

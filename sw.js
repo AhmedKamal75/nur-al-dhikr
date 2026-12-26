@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.347';
+const VERSION = 'nur-al-dhikr-v5.17.348';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -366,6 +366,22 @@ const APP_SHELL = [
   // every mushaf open needs these two before it can render anything.
   'data/quran-meta.json',
   'data/mushaf-meta.json',
+  // (2026-12-26) And the grid, for the same reason with a sharper edge: a mushaf
+  // page cannot be drawn without it at all. The meta says which pages exist, the
+  // grid says which words sit on which printed line, and a page opened without
+  // the grid is the permanent skeleton. 63 KB gzipped. It cannot live only in
+  // DATA_CACHE because the offline batch writes ~1,400 files there and a copy
+  // written at install is the oldest thing in that cache.
+  //
+  // WHY THIS WAS MISSED FOR A RELEASE, recorded because it is the cause and not
+  // the symptom: the offline set is a hand-maintained list of URLs in
+  // js/domain/offline.js, sitting beside the code that reads the same files, and
+  // the list had no way to notice a new one. The count test pinned 605 and was
+  // right; the set was wrong. Deriving the set from what the mushaf actually
+  // requests would make this class of defect impossible - adding a file to the
+  // reader would add it to the download - and that is worth doing the next time
+  // the data paths of the reader change, rather than as a refactor tonight.
+  'data/mushaf/lines.json',
 ];
 // NOTE: assets/audio/adhan/adhan.mp3 (~2.4MB) is intentionally NOT precached —
 // it is cached cache-first on first play (isAdhanRequest below), so install
