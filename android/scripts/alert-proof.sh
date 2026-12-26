@@ -250,6 +250,30 @@ echo "exact grant after reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALA
 # The device has just booted; give the receiver a moment to run.
 sleep 20
 adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
+
+# THE PROMISE THE APP TOOK AT BOOT, AND THE ONE IT TOOK A MINUTE LATER.
+#
+# The boot path can read the exact-alarm app-op before the platform has restored it,
+# so the first arm after a reboot may be windowed even on a device that grants exact
+# alarms. The app answers that with a second pass a minute after boot, and the answer
+# to "did the grant survive" is in these lines: each arm writes the promise it took.
+# Reading them here rather than inferring from one dumpsys keeps the two questions
+# apart - what the boot pass saw, and what the app settled on.
+echo "the app's own arm records after the reboot:"
+adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=[^ ]* at=[0-9]* promise=[A-Z_]* window=[^\"]*" | tail -6 || true
+# WAIT FOR THE SECOND PASS, up to ninety seconds, so the reading covers it. The
+# alert is armed four minutes out, so this finishes before it is due.
+for _ in $(seq 1 30); do
+  ARMS="$(adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -c 'armed id=prayer' || true)"
+  if [ "${ARMS:-0}" -ge 2 ]; then break; fi
+  sleep 3
+done
+echo "arm records once the second pass had its chance (prayer arms: ${ARMS:-0}):"
+adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=prayer[^ ]* at=[0-9]* promise=[A-Z_]* window=[^\"]*" | tail -6 || true
+adb shell dumpsys alarm > "$OUT/alarm-after-second-pass.txt"
+echo "window after the second pass:"
+grep -A2 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-second-pass.txt" | grep -E "origWhen=|window=" | head -2 || true
+
 if ! grep -q "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt"; then
   echo "::error::after a reboot the app holds no alarm with our tag: a reader who restarts their phone would get nothing until they open the app"
   grep -n "$PKG" "$OUT/alarm-after-reboot.txt" | head -5 || true
@@ -283,11 +307,19 @@ echo "app process: dead again after the reboot (pidof returned nothing)"
 NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 PRE2_MS=$(( AT2 - 3000 ))
 if [ "$PRE2_MS" -gt "$NOW2_MS" ]; then sleep $(( (PRE2_MS - NOW2_MS) / 1000 )); fi
-if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
-  echo "::error::after the reboot the app was running three seconds before the alarm was due"
+# NOT "NO PROCESS", BECAUSE THE PLATFORM STARTS ONE ON PURPOSE. The second pass is an
+# alarm of the app's own, so a minute after boot Android starts the process to run the
+# receiver - correct behaviour that would fail a process-absence check. What must be
+# true is that no READER opened the app: no activity of ours is resumed, and nothing
+# of ours is in the foreground. The pid is recorded so the artifact shows which start
+# it was.
+echo "process state three seconds before the rebooted alarm was due: pid=$(adb shell pidof "$PKG" | tr -d '\r')"
+if adb shell dumpsys activity activities | grep -qE "ResumedActivity.*$PKG|mFocusedApp.*$PKG"; then
+  echo "::error::after the reboot an activity of the app was in front three seconds before the alarm was due; a reader opening the app would make the proof worthless"
+  adb shell dumpsys activity activities | grep -E "ResumedActivity|mFocusedApp" | head -3 || true
   exit 1
 fi
-echo "app process: not running three seconds before the rebooted alarm was due"
+echo "no activity of ours in front three seconds before the rebooted alarm was due"
 NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 WAIT2_MS=$(( AT2 + 15000 - NOW2_MS ))
 if [ "$WAIT2_MS" -gt 0 ]; then sleep $(( WAIT2_MS / 1000 )); fi
