@@ -54,7 +54,7 @@
    "evidence_ar": "قُورنت بجدول الهيئة نفسه لأربعة أشهر في القاهرة والإسكندرية وأسوان ومطروح، بما في ذلك انتقالا التوقيت الصيفي؛ وأقصى فرق بلغ دقيقتين.",
    "evidence_limit_ar": "صفحة الهيئة الشهرية لا تغطي إلا سنة ٢٠٢٧، فالأدلة أربعة أشهر منها ومعها أربعة أيام محفوظة من صفحتها اليومية (٢٠٢٥-١١-١٢، ٢٠٢٥-١٢-٢٣، ٢٠٢٦-٠٢-١١، ٢٠٢٦-٠٦-١٢)، لا كل أيام الشهر الماضي.",
    "authority_name_ar": "الهيئة المصرية العامة للمساحة — الإدارة العامة للجيودسيا والحساب",
-   "name_status": "official"
+   "name_status": "asset-name"
   },
   {
    "country_en": "Saudi Arabia",
@@ -87,7 +87,7 @@
    "notes": "The 18.5 angle is attributed by secondary sources; KACST states nothing. The 90/120 rule is the app's own measured claim and is the one that was inverted for eight releases. The MWL's own Fiqh Academy decision 46 specifies a tamkin of +2 minutes on Dhuhr, Asr, Maghrib and Isha and -2 minutes on Fajr and sunrise; the app's MWL entry carries no adjustments, so 'MWL' in this app is the angle pair without the Academy's own offsets.",
    "contested": false,
    "authority_name_ar": "تقويم أم القرى — مدينة الملك عبدالعزيز للعلوم والتقنية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "زاوية ١٨٫٥ تنسبها مصادر ثانوية؛ والمدينة لا تصرّح بشيء. وقاعدة ٩٠/١٢٠ دعوى قياسية خاصة بهذا التطبيق، وهي التي قُلبت لثمانية إصدارات. وقرار مجمع الفقه الإسلامي رقم ٤٦ يحدد تمكينًا بدقيقتين تُضاف إلى الظهر والعصر والمغرب والعشاء وتُنقص من الفجر والشروق؛ ومدخل رابطة العالم الإسلامي في التطبيق لا يحمل أي تعديلات، فـ«MWL» هنا زوج الزوايا دون تعديلات المجمع."
   },
   {
@@ -121,7 +121,7 @@
    "contested": true,
    "contested_note": "Umm al-Qura is the regional convention but the published times do not follow its Isha interval, so a row that maps the UAE to UmmAlQura would be wrong by about 12 minutes on this date.",
    "authority_name_ar": "الهيئة العامة للشؤون الإسلامية والأوقاف والزكاة",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "العشاء هنا بعد المغرب بـ٧٨ دقيقة، فالإمارة لا تطبّق مهلة أم القرى (٩٠ دقيقة). وأي زاويتين تستخدم غير مصرّح به.",
    "contested_note_ar": "أم القرى هي الاصطلاح الإقليمي، لكن المواقيت المنشورة لا تتبع مهلتها للعشاء؛ فصف يربط الإمارات بأم القرى يخطئ بنحو ١٢ دقيقة في هذا التاريخ."
   },
@@ -155,7 +155,7 @@
    "notes": "Times only.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الدينية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "مواقيت فقط."
   },
   {
@@ -188,7 +188,7 @@
    "notes": "Times only.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون والمقدسات الإسلامية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "مواقيت فقط."
   },
   {
@@ -221,7 +221,7 @@
    "notes": "Times only, city by city, which is itself useful: the app can validate a candidate method against it.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "مواقيت فقط، مدينةً مدينة، وهذا مفيد في ذاته: يستطيع التطبيق أن يتحقق من أي طريقة مرشحة عليه."
   },
   {
@@ -531,7 +531,7 @@
    "notes": "Isha here is exactly 90 minutes after Maghrib, which is the Umm al-Qura interval, so UmmAlQura is a defensible candidate for Qatar even though the ministry states no method. The 90-minute reading is mine from the published times, not the ministry's statement.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "العشاء هنا ٩٠ دقيقة بعد المغرب تمامًا، وهي مهلة أم القرى، فأم القرى مرشّح معقول لقطر وإن لم تصرّح الوزارة بأي طريقة. وقراءة التسعين دقيقة قراءتي من المواقيت المنشورة، لا تصريح الوزارة."
   },
   {
@@ -559,7 +559,7 @@
    "notes": "The ministry's site is the authority (awqaf.gov.kw, read 2026-12-24) but its landing page carries news, not a timetable; the prayer-time service was not located in this pass.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "موقع الوزارة هو الجهة (awqaf.gov.kw، قُرئ في ٢٠٢٦-١٢-٢٤) لكن صفحته الأولى أخبار لا جدول مواقيت؛ ولم تُعثر خدمة المواقيت في هذه الجولة."
   },
   {
@@ -592,7 +592,7 @@
    "notes": "The state calendar exists; the prayer times inside it were not extracted.",
    "contested": false,
    "authority_name_ar": "وزارة العدل والشئون الإسلامية والأوقاف",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "التقويم الرسمي موجود؛ ولم تُستخرج مواقيت الصلاة منه."
   },
   {
@@ -625,7 +625,7 @@
    "notes": "Times only.",
    "contested": false,
    "authority_name_ar": "وزارة الشؤون الدينية والأوقاف",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "مواقيت فقط."
   },
   {
@@ -659,7 +659,7 @@
    "contested": true,
    "contested_note": "Lebanon has Sunni, Shia and Druze authorities with different conventions; one national row is an approximation at best.",
    "authority_name_ar": "دار الفتوى",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "نسبة فقط، من جدول مقارنة لجهة أمريكية شمالية. ولم يُقرأ تصريح لبناني.",
    "contested_note_ar": "في لبنان جهات سنية وشيعية ودرزية باصطلاحات مختلفة؛ فصف وطني واحد تقريب خشن في أفضل الأحوال."
   },
@@ -693,7 +693,7 @@
    "notes": "Attribution only; no Syrian statement read.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "نسبة فقط؛ ولم يُقرأ تصريح سوري."
   },
   {
@@ -727,7 +727,7 @@
    "contested": true,
    "contested_note": "Sunni and Shia practice differ on the maghrib criterion, which is 10-15 minutes, before any calculation method is chosen.",
    "authority_name_ar": "ديوان الوقف السني وديوان الوقف الشيعي",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "ديوانا وقف، والاصطلاح الشيعي يختلف في المغرب (الغروب مقابل ذهاب الحمرة). ولا يمكن لصف واحد أن يمثل العراق.",
    "contested_note_ar": "السني والشيعي يختلفان في معيار المغرب، وهو ١٠–١٥ دقيقة، قبل اختيار أي طريقة حساب."
   },
@@ -756,7 +756,7 @@
    "notes": "No source located in this pass.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الدينية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
@@ -784,7 +784,7 @@
    "notes": "No source located in this pass.",
    "contested": false,
    "authority_name_ar": "وزارة الشؤون الدينية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
@@ -812,7 +812,7 @@
    "notes": "No source located in this pass.",
    "contested": false,
    "authority_name_ar": "وزارة الأوقاف والشؤون الإسلامية",
-   "name_status": "official",
+   "name_status": "asset-name",
    "notes_ar": "لم يُعثر على مصدر في هذه الجولة."
   },
   {
@@ -841,7 +841,7 @@
    "contested": true,
    "contested_note": "Method and asr school both unsettled at national level; mosques differ city by city.",
    "authority_name_ar": "لا هيئة وطنية واحدة",
-   "name_status": "unresolved",
+   "name_status": "no-single-body",
    "notes_ar": "١٨/١٨ (كراتشي) هي نسبة البرمجيات الشائعة، ولا هيئة وطنية تؤكدها. ومذهب العصر هو السؤال الأصعب: الحنفي سائد عمليًا ومعظم البرمجيات تحسب الجمهور.",
    "contested_note_ar": "الطريقة ومذهب العصر غير مستقرين على المستوى الوطني؛ والمساجد تختلف مدينةً مدينة."
   },
@@ -909,7 +909,7 @@
    "contested": true,
    "contested_note": "Multiple methods in use and a genuine high-latitude problem; this is the row most likely to be wrong for a reader in June.",
    "authority_name_ar": "لا هيئة وطنية واحدة",
-   "name_status": "unresolved",
+   "name_status": "no-single-body",
    "notes_ar": "المملكة المتحدة في النطاق ٤٨–٦٦ الذي يوصي فيه مجمع فقه رابطة العالم الإسلامي والمجلس الأوروبي للبحوث والفتوى بقياس نسبي إلى ٤٥ درجة. والقرار نفسه يسمّي بديلين مقبولين (١٢ درجة، أو مهلة ٩٠ دقيقة) ويجيز الجمع بين المغرب والعشاء عند غياب علامة العشاء. ثلاثة أجوبة مدافَع عنها وأوقات مختلفة ماديًا: فعلى التطبيق أن يبيّن أيّها يستخدم.",
    "contested_note_ar": "طرق متعددة قيد الاستخدام ومشكلة حقيقية في خطوط العرض العالية؛ وهذا هو الصف الأرجح خطأً لقارئ في يونيو."
   },

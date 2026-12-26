@@ -13,8 +13,8 @@ import org.junit.Test
  * the asset carried a contested note for nine countries that nothing rendered at all.
  * This test holds the asset to what the screen now promises: each row has an Arabic
  * name for its authority and an Arabic note, each contested note has an Arabic
- * counterpart, and each name says where it came from - because "the body's own
- * Arabic" and "a transliteration" are different claims and the screen shows both.
+ * counterpart, and each name says where it came from - asset-name, transliterated or
+ * no-single-body, in words that are honest without a comment explaining them.
  */
 class CountryArabicTest {
 
@@ -39,7 +39,7 @@ class CountryArabicTest {
             .map { it.optString("iso2") }
         assertEquals("Arabic names with no Arabic in them: $notArabic", emptyList<String>(), notArabic)
 
-        val unknown = rows.map { it.optString("name_status") }.toSet() - setOf("official", "transliterated", "unresolved")
+        val unknown = rows.map { it.optString("name_status") }.toSet() - setOf("asset-name", "transliterated", "no-single-body")
         assertEquals("unknown name_status values: $unknown", emptySet<String>(), unknown)
     }
 

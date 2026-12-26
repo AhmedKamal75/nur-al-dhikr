@@ -85,14 +85,18 @@ object CountryMethods {
         val evidenceLimit: String?,
         val evidenceLimitAr: String?,
         val notesAr: String?,
-        /** The authority's name in Arabic. `name_status` says where it came from:
-         *  "official" is the body's own Arabic taken from the asset's name_native,
-         *  "transliterated" is a conversion of the body's own Latin, Turkish,
-         *  Indonesian, Malay or Bengali name and will be replaced if an official
-         *  Arabic form turns up, and "unresolved" is a country with no single
-         *  national body - the Arabic says that rather than inventing one. The
-         *  first is not the same claim as "verified against the body's own site",
-         *  and the comment must not upgrade it. */
+        /** The authority's name in Arabic, with `name_status` saying where it came
+         *  from, in words that are honest on their own rather than honest because a
+         *  comment apologises for them:
+         *    asset-name      the body's own Arabic as the asset records it in
+         *                    name_native - taken, not composed, and not verified
+         *                    against the body
+         *    transliterated  rendered into Arabic from the body's own Latin or
+         *                    local-script name
+         *    no-single-body  the English itself says there is no single national
+         *                    body, and the Arabic says that rather than inventing one
+         *  An earlier version said "official", which claims an endorsement nobody
+         *  checked, and "unresolved", which reads as a gap where the data answers. */
         val authorityAr: String?,
         val nameStatus: String?,
         /** Where a country's times are disputed, the note says what the dispute is.
