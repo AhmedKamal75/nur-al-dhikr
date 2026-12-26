@@ -2212,13 +2212,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "",
+            "book": "Invocations",
             "chapter": "",
-            "hadith": "2991",
+            "hadith": "6385",
             "narrator": "Multiple narrators",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also Ibn Majah 2892"
+            "notes": "Also Ibn Majah 2892 Citation corrected 26 Dec 2026: the words are on sunnah.com/bukhari:6385, which I read. It previously cited Sahih al-Bukhari  2991."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3492,14 +3492,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "",
+            "collection": "Jami' at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "6306",
+            "hadith": "3577",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3577, which I read. It previously cited Sahih al-Bukhari  6306."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5171,14 +5171,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "",
+            "collection": "Sunan Ibn Majah",
+            "book": "Chapters on Medicine",
             "chapter": "",
-            "hadith": "5744",
+            "hadith": "3526",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/ibnmajah:3526, which I read. It previously cited Sahih al-Bukhari  5744."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6648,14 +6648,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "",
+            "collection": "Sahih Muslim",
+            "book": "Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
             "chapter": "",
-            "hadith": "935",
+            "hadith": "2723a",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/muslim:2723a, which I read. It previously cited Sahih al-Bukhari  935."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6693,16 +6693,16 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "935",
+            "hadith": "2:201",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Also: Quran 2:201."
+            "notes": "Also: Quran 2:201. Citation corrected 26 Dec 2026: the card is Qur'an 2:201 and now cites the Qur'an. It previously cited Sahih al-Bukhari 935. The words match the mushaf under the app's own skeleton check."
           },
-          "grade": "Sahih",
+          "grade": "Quran",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7925,14 +7925,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "",
+            "collection": "Jami' at-Tirmidhi",
+            "book": "Chapters on Supplication",
             "chapter": "",
-            "hadith": "2024",
+            "hadith": "3513",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3513, which I read. It previously cited Sahih al-Bukhari  2024. The page's wording inserts «كريم» before «تحب العفو»; the card keeps the shorter form."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10287,7 +10287,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them.",
+            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is derived from multiple authentic hadiths. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing. The Companions performed ruqyah over water for the scorp\"",
             "reference_ar": {
               "notes": "",
               "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
@@ -10300,8 +10300,8 @@
           },
           "repetitions": 1,
           "virtues": {
-            "en": "This method is derived from multiple authentic hadiths. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing. The Companions performed ruqyah over water for the scorpion-bite victim (Bukhari 5749). The Prophet ﷺ himself performed ruqyah by reciting and blowing. Scholars including Ibn al-Qayyim and Ibn Baz have outlined this specific combination of verses for water ruqyah, which the patient then drinks or washes with.",
-            "ar": "هذه الطريقة مأخوذة من أحاديث صحيحة متعددة: كانت عائشة رضي الله عنها تأخذ من وضوء النبي ﷺ تبركا للشفاء، ورقى الصحابة لديغ العقرب على الماء (البخاري 5749)، وكان النبي ﷺ نفسه يرقي بالتلاوة والنفث. وفصل العلماء ومنهم ابن القيم وابن باز هذه التركيبة المخصوصة من الآيات لرقية الماء يشربه المريض أو يغتسل به."
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,
@@ -10388,7 +10388,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749.",
+            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is compiled from the practice of the Salaf (early generations) and documented by Ibn al-Qayyim in Zaad al-Ma'aad. The verses specifically about sihr (7:103-122, 10:79-82, 20:65-69) detail how magic works and \"",
             "reference_ar": {
               "notes": "",
               "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
@@ -10401,8 +10401,8 @@
           },
           "repetitions": 1,
           "virtues": {
-            "en": "This method is compiled from the practice of the Salaf (early generations) and documented by Ibn al-Qayyim in Zaad al-Ma'aad. The verses specifically about sihr (7:103-122, 10:79-82, 20:65-69) detail how magic works and its defeat, making them powerful in treating magic. The Prophet ﷺ himself was affected by sihr (Bukhari 3175) and sought its cure through divine revelation. Olive oil is specifically mentioned in the Quran (24:35) and Sunnah as a blessed substance for ruqyah.",
-            "ar": "هذه الطريقة مجموعة من عمل السلف ودونها ابن القيم في زاد المعاد، وآيات السحر (7:103-122، 10:79-82، 20:65-69) تبين حقيقة السحر وهزيمته فهي قوية في علاجه، وقد أصيب النبي ﷺ نفسه بالسحر (البخاري 3175) وطلب شفاءه بالوحي. وزيت الزيتون مذكور في القرآن (24:35) والسنة مادة مباركة للرقية."
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,
@@ -10434,13 +10434,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "",
+            "book": "Invocations",
             "chapter": "",
-            "hadith": "5671",
+            "hadith": "6345",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also: Sahih Muslim 2193."
+            "notes": "Also: Sahih Muslim 2193. Citation corrected 26 Dec 2026: the words are on sunnah.com/bukhari:6345, which I read. It previously cited Sahih al-Bukhari  5671."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12869,14 +12869,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "",
+            "collection": "Jami' at-Tirmidhi",
+            "book": "Chapters On Al-Qadar",
             "chapter": "",
-            "hadith": "6641",
+            "hadith": "2140",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:2140, which I read. It previously cited Sahih al-Bukhari  6641."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14642,16 +14642,16 @@
             "ar": "السلام عليكم."
           },
           "reference": {
-            "collection": "A greeting, with no specific narration behind it",
+            "collection": "A greeting, with no single narration to cite",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The citation line says what this card is: a greeting, with no specific narration behind it. It previously cited Sahih Muslim, Book of Greetings, 2018, narrated by Anas ibn Malik, and that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Removed 26 Dec 2026.",
+            "notes": "The citation line says what this card is: a greeting, with no single narration to cite. It previously cited Sahih Muslim, Book of Greetings, 2018, narrated by Anas ibn Malik, and that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Removed 26 Dec 2026. Spreading the salam is commanded; what this card has no single narration for is the wording itself.",
             "reference_ar": {
-              "collection": "تحية، لا رواية معيّنة لها"
+              "collection": "تحية، لا روايةَ واحدةً تُحال إليها."
             }
           },
           "grade": "Unknown",
