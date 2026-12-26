@@ -192,9 +192,13 @@ describe('renderMushaf (v4.5)', () => {
     const html = renderMushaf(baseState({ activeParams: { page: 1 } }));
     assert.ok(!html.includes('mushaf-book--spread'));
     assert.equal((html.match(/<article class="mushaf-page /g) || []).length, 1);
-    // (v4.5.2) EN chrome renders Western digits: "Juz 1 · 1/8"; the
-    // Eastern form is the AR mode (see v4.5-flow numeral tests).
-    assert.ok(html.includes('Juz 1 · 1/8'), 'juz label shows the eighth');
+    // (v4.5.2) EN chrome renders Western digits: "Juz 1"; the Eastern form is
+    // the AR mode (see v4.5-flow numeral tests). (2026-12-26) The eighth came
+    // off the head with its "approx." mark - a printed mushaf's head carries
+    // the surah label, the juz label and the folio, and the eighth lives in the
+    // hizb drawer. This fails if the fraction returns.
+    assert.ok(html.includes('Juz 1'), 'juz label names the juz');
+    assert.ok(!html.includes('Juz 1 · '), 'the head carries no fraction');
     assert.ok(!html.includes('mushaf-fs-tap'), 'tap zones are fullscreen-only');
   });
 

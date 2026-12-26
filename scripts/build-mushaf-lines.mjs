@@ -82,7 +82,15 @@ for (let p = 1; p <= 604; p++) {
   for (const ch of doc.chapters) {
     for (const v of ch.verses) {
       const { units, ranges, rawCount } = unitsOf(v.text);
-      units.forEach((_, i) => seq.push({ surah: ch.number, ayah: v.number, unit: i + 1 }));
+      // (2026-12-26) ONE ID PER WORD, NOT PER JOINED UNIT. The print's layout
+      // numbers every word, and 37:130 «إِلْ يَاسِينَ» is two words there even
+      // though our text sets it as one unit: pushing one id per joined unit
+      // shortened the sequence by one from that verse on, so every line on
+      // every page from 451 to 604 was read against an id one place out. 450
+      // pages agreed with the print before this fix and 154 did not. The join
+      // still reaches the renderer through `groups`, which is where it belongs.
+      for (let i = 0; i < rawCount; i++)
+        seq.push({ surah: ch.number, ayah: v.number, unit: i + 1 });
       seq.push({ surah: ch.number, ayah: v.number, unit: 0 }); // the ayah marker
       if (units.length !== rawCount) groups[`${ch.number}:${v.number}`] = ranges;
     }
@@ -138,5 +146,7 @@ if (CHECK) {
   const body = JSON.stringify(grid);
   writeFileSync(OUT, body);
   writeFileSync(ANDROID_OUT, body);
-  console.log(`wrote data/mushaf/lines.json and the android copy: ${Object.keys(pages).length} pages, ${lines} lines`);
+  console.log(
+    `wrote data/mushaf/lines.json and the android copy: ${Object.keys(pages).length} pages, ${lines} lines`
+  );
 }

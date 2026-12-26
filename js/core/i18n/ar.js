@@ -1225,7 +1225,6 @@ export const ar = {
   'mushaf.hizbSection': 'الأحزاب',
   'mushaf.hizbApprox':
     'مواضع الأحزاب تقريبية: تُقدَّر من مدى الصفحات، لا تُقرأ من علامات الهامش المطبوع.',
-  'mushaf.approxMark': ' تقريبًا',
   'mushaf.openInMushaf': 'افتح في المصحف',
   'mushaf.listen': 'استماع',
 

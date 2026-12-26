@@ -74,7 +74,11 @@ test('every word of every verse is on exactly one line, in order', () => {
           text,
           `page ${page} line ${row.n} names ${surah}:${ayah}, which is not on the page`
         );
-        const unitCount = groups[`${surah}:${ayah}`]?.length ?? words(text).length;
+        // (2026-12-26) The grid indexes WORDS, the print's own numbering; the
+        // join in `groups` tells the renderer which words it draws as one unit.
+        // Counting units here made 37:130 one word in the assertion while the
+        // grid carried two, which is what hid the id shift for 154 pages.
+        const unitCount = words(text).length;
         assert.ok(
           to <= unitCount,
           `page ${page} line ${row.n} runs past the end of ${surah}:${ayah}`
@@ -86,7 +90,7 @@ test('every word of every verse is on exactly one line, in order', () => {
       }
     }
     for (const [surah, ayah, text] of verses) {
-      const unitCount = groups[`${surah}:${ayah}`]?.length ?? words(text).length;
+      const unitCount = words(text).length;
       for (let u = 1; u <= unitCount; u += 1) {
         assert.equal(
           seen.get(`${surah}:${ayah}:${u}`) ?? 0,

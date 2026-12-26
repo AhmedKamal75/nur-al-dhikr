@@ -35,7 +35,10 @@ describe('juzLabelFor: a label only when there is something to name', () => {
   test('a real juz still names itself, and never the word undefined', () => {
     const en = juzLabelFor(META, 23, 2, 'en');
     assert.match(en, /2/);
-    assert.match(en, /\//);
+    // (2026-12-26) The head carries the juz and nothing derived: the eighth and
+    // its "approx." mark came off the page, so there is no fraction to match.
+    // The eighth lives in the hizb drawer, where a reader asks that question.
+    assert.ok(!en.includes('/'), `label carries a fraction: ${en}`);
     assert.ok(!en.includes('undefined'), `label leaked "undefined": ${en}`);
     const ar = juzLabelFor(META, 23, 2, 'ar');
     assert.ok(!ar.includes('undefined'), `Arabic label leaked "undefined": ${ar}`);

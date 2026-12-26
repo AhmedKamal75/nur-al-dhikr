@@ -3121,8 +3121,8 @@
     },
     {
       "path": "mushaf/lines.json",
-      "bytes": 454219,
-      "sha256": "08529235200476620c297cebd309e01846cb96520c705e5b5f63ffb099f0ed2e"
+      "bytes": 454187,
+      "sha256": "7a190be31e1afd171bb2e2f6b72d2d87f71cd1f73e57e6b9c7ec1379ea62294b"
     },
     {
       "path": "mushaf/pagination.json",

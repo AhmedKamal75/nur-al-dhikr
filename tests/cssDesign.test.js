@@ -619,10 +619,15 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
   // 99.8% of the frame interior. The block fills the frame less its 11px rule
   // inset, and the assertion follows the measurement rather than the comment
   // that carried it.
+  // (2026-12-26, later again) The inset is the ORNAMENT's painted width, measured
+  // from a column profile of the render: the braid runs 6px to 19px inside the
+  // page edge, so the text starts 20px in. It is named once as
+  // --mushaf-text-inset so a wider ornament moves the frame and the measure
+  // together, rather than a literal 22 that put the text inside the braid.
   assert.match(
     quran,
-    /inline-size:\s*calc\(100% - 22px\)/,
-    'the text block fills the frame, less the 11px the frame rules take each side'
+    /inline-size:\s*calc\(100% - 2 \* var\(--mushaf-text-inset/,
+    'the text block is the page less twice the named ornament inset'
   );
   assert.match(quran, /line-height:\s*calc\(2\.2 /, 'pitch is 7.1% of the page width');
   assert.ok(page !== null || true, 'page rule optional');
