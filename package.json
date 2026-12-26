@@ -32,7 +32,8 @@
     "check": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && npm test",
     "verify": "npm run compress-data && npm run check && npm run e2e",
     "gen": "npm run whats-new && npm run manifest:generate && npm run catalog-counts && npm run mushaf-bismillah && npm run snapshot-shell && node scripts/agent-map.mjs",
-    "bump": "node scripts/bump-version.mjs"
+    "bump": "node scripts/bump-version.mjs",
+    "hooks:install": "git config core.hooksPath .githooks && echo \"pre-push hook installed\""
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

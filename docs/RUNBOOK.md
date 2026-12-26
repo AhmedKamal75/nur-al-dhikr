@@ -39,6 +39,17 @@ history. One logical change per commit, a message that says what changed and
 why, and both gates green before you commit — a red commit is worse than a
 dirty tree because it launders a broken state into history.
 
+**When the owner directs a push, the push goes through the full local check.**
+`npm run hooks:install` once per clone points `core.hooksPath` at `.githooks`,
+whose `pre-push` hook runs `npm run check:prepush` (lint, format, manifest,
+whats-new, the full unit suite, then e2e) and refuses the push if any of it
+fails. This is not ceremony: on 2026-12-26 two commits went to a dispatched gate
+on a targeted run, and the gate came back red on a stale agent map and on a spec
+that hardcoded a control the change had correctly removed - two things an
+85-second check would have caught, bought for 42 minutes of runner time.
+`SKIP_PREPUSH=1 git push` exists so a broken tool cannot trap the work, and it
+prints that the gate will run the check afterwards.
+
 ### Release notes
 
 Write them in plain language, newest first, under `## vX.Y.Z — a short title`.
