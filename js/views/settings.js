@@ -13,6 +13,7 @@ import { onboardingPanelHTML } from './onboardingPanel.js';
 import { escapeHTML, normalizeSearch, pickLocale } from '../core/utils.js';
 import {
   ARABIC_TEXT_FONTS,
+  QURAN_TEXT_FONTS,
   PALETTES,
   SHAPES,
   THEME_MODES,
@@ -639,6 +640,7 @@ export function renderSettings(state, flags = {}) {
            the adhkar, the duas and the reader, and cannot disturb a page of
            the Qur'an. -->
       <p class="field-label" id="arabic-typeface-label">${t('settings.arabicTypeface', lang)}</p>
+      <p class="panel__subtext">${t('settings.arabicTypefaceHint', lang)}</p>
       <!-- (v5.17.127) Specimen cards, not palette swatches: choosing a
            READING typeface is a judgement about how the text looks in a full
            ayah, so each option previews a real phrase at its own family with
@@ -648,6 +650,24 @@ export function renderSettings(state, flags = {}) {
         ${ARABIC_TEXT_FONTS.map(
           (f) => `
         <button type="button" class="typeface-option ${s.arabicFont === f.id ? 'typeface-option--active' : ''}" data-action="set-setting" data-key="arabicFont" data-value="${escapeHTML(f.id)}" role="radio" aria-checked="${s.arabicFont === f.id}" title="${escapeHTML(f.sub[lang] || f.sub.en)}">
+          <span class="typeface-option__preview" lang="ar" dir="rtl" style="font-family:${escapeHTML(f.family)}">سُبْحَانَ اللهِ</span>
+          <span class="typeface-option__name">${escapeHTML(f.name[lang] || f.name.en)}</span>
+          <span class="typeface-option__sub">${escapeHTML(f.sub[lang] || f.sub.en)}</span>
+        </button>`
+        ).join('')}
+      </div>
+      <!-- (v5.17.346) The Qur'an reader's own row. Separate from the one above
+           because a device face cannot be checked against the marks this text
+           uses: the corpus carries U+065E 1,807 times and no device font can be
+           measured for it. Only faces we ship and measured appear here, which
+           tests/quran-face-coverage.test.js enforces. The mushaf page is not
+           governed by either row; it keeps its own face. -->
+      <p class="field-label" id="quran-typeface-label">${t('settings.quranTypeface', lang)}</p>
+      <p class="panel__subtext">${t('settings.quranTypefaceHint', lang)}</p>
+      <div class="typeface-picker" role="radiogroup" aria-labelledby="quran-typeface-label">
+        ${QURAN_TEXT_FONTS.map(
+          (f) => `
+        <button type="button" class="typeface-option ${s.quranFont === f.id ? 'typeface-option--active' : ''}" data-action="set-setting" data-key="quranFont" data-value="${escapeHTML(f.id)}" role="radio" aria-checked="${s.quranFont === f.id}" title="${escapeHTML(f.sub[lang] || f.sub.en)}">
           <span class="typeface-option__preview" lang="ar" dir="rtl" style="font-family:${escapeHTML(f.family)}">سُبْحَانَ اللهِ</span>
           <span class="typeface-option__name">${escapeHTML(f.name[lang] || f.name.en)}</span>
           <span class="typeface-option__sub">${escapeHTML(f.sub[lang] || f.sub.en)}</span>

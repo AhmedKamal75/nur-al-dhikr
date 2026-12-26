@@ -1501,7 +1501,11 @@ export const ar = {
   'settings.shape': 'الشكل',
   'settings.fontSize': 'حجم الخط',
   'settings.arabicFontSize': 'حجم الخط العربي',
-  'settings.arabicTypeface': 'نوع الخط العربي',
+  'settings.arabicTypeface': 'الخط العربي',
+  'settings.arabicTypefaceHint': 'يُستخدم في الأذكار وبطاقات الأدعية والمسبحة.',
+  'settings.quranTypeface': 'خط القارئ',
+  'settings.quranTypefaceHint':
+    'لا تُعرض هنا إلا الخطوط التي ترسم كل علامة من النص بنفسها، فلا تُترك علامة للجهاز.',
   'settings.accessibility': 'إمكانية الوصول',
   'settings.reduceMotion': 'تقليل الحركة',
   'settings.highContrast': 'تباين عالٍ',

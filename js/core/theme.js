@@ -6,7 +6,7 @@
  * this module never writes raw color values, only selects a palette id.
  */
 
-import { ARABIC_TEXT_FONTS, PALETTES, SHAPES } from './config.js';
+import { ARABIC_TEXT_FONTS, PALETTES, QURAN_TEXT_FONTS, SHAPES } from './config.js';
 import { isRTL, t } from './i18n.js';
 
 let mediaQuery = null;
@@ -47,6 +47,13 @@ export function applyTheme(settings) {
     ? settings.arabicFont
     : 'amiri';
   root.setAttribute('data-arabic-font', arabicFontId);
+  // The Qur'an reader's own row. Same guard, narrower set: a value outside
+  // QURAN_TEXT_FONTS degrades to the default rather than leaving the reader on
+  // a family nobody measured against the corpus.
+  const quranFontId = QURAN_TEXT_FONTS.some((f) => f.id === settings.quranFont)
+    ? settings.quranFont
+    : 'amiri';
+  root.setAttribute('data-quran-font', quranFontId);
   root.setAttribute('lang', settings.language);
   root.setAttribute('dir', isRTL(settings.language) ? 'rtl' : 'ltr');
 

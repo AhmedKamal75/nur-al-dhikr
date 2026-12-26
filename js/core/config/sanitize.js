@@ -14,6 +14,7 @@
 
 import {
   ARABIC_TEXT_FONTS,
+  QURAN_TEXT_FONTS,
   DEFAULT_SETTINGS,
   GRADES,
   MUSHAF_FONTS,
@@ -59,6 +60,10 @@ function sanitizeAdhkarReminders(raw, dflt) {
 
 const MUSHAF_FONT_IDS = new Set(MUSHAF_FONTS.map((f) => f.id));
 const ARABIC_TEXT_FONT_IDS = new Set(ARABIC_TEXT_FONTS.map((f) => f.id));
+// The Qur'an row offers only faces we ship and measured, so its stored value is a
+// narrower set than the general row's: a pre-split 'system' or 'amiriQuran' must
+// land on the default rather than carry an unchecked face into Qur'an text.
+const QURAN_TEXT_FONT_IDS = new Set(QURAN_TEXT_FONTS.map((f) => f.id));
 // Kept here rather than imported from domain/tajweedCourse.js because config
 // loads before domain — the same lockstep reason TAJWEED_RULE_ID_SET is
 // duplicated in core/config/quran.js.
@@ -327,6 +332,7 @@ export function sanitizeSettings(raw) {
     // string — a crafted settings blob must not be able to inject an
     // arbitrary font stack into the stylesheet.
     arabicFont: asEnum(s.arabicFont, ARABIC_TEXT_FONT_IDS, d.arabicFont),
+    quranFont: asEnum(s.quranFont, QURAN_TEXT_FONT_IDS, d.quranFont),
     reduceMotion: asBool(s.reduceMotion, d.reduceMotion),
     highContrast: asBool(s.highContrast, d.highContrast),
     dyslexiaFriendly: asBool(s.dyslexiaFriendly, d.dyslexiaFriendly),

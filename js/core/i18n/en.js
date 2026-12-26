@@ -1591,6 +1591,10 @@ export const en = {
   'settings.fontSize': 'Font Size',
   'settings.arabicFontSize': 'Arabic Font Size',
   'settings.arabicTypeface': 'Arabic typeface',
+  'settings.arabicTypefaceHint': 'Used for the adhkar, the du’a cards and the tasbih.',
+  'settings.quranTypeface': 'Qur’an reader typeface',
+  'settings.quranTypefaceHint':
+    'Only faces that draw every mark of the text themselves, so nothing is left to the device.',
   'settings.accessibility': 'Accessibility',
   'settings.reduceMotion': 'Reduce Motion',
   'settings.highContrast': 'High Contrast',

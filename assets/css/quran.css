@@ -248,7 +248,7 @@
 }
 
 .quran-bismillah {
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   /* (v5.5.0) same type as the ayah cards it opens (.ayah-card__arabic):
      the Bismillah carries live tappable words now. */
   font-size: var(--fs-arabic-card);
@@ -336,7 +336,7 @@ body.has-player .ayah-card {
   margin-inline-start: auto;
 }
 .ayah-card__arabic {
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -2413,7 +2413,7 @@ body.mushaf-fs-idle .mushaf-fs-console:hover {
   color: var(--color-primary-text);
 }
 .mushaf-ayah-detail__arabic {
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -2828,7 +2828,7 @@ body.has-player .reader-immersive-echo {
 .word-study__context-text {
   margin: 0;
   color: var(--color-text-secondary);
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: var(--fs-md);
   line-height: var(--lh-arabic);
   text-align: start;
@@ -3360,7 +3360,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-text-secondary);
 }
 .bismillah-sample {
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: var(--fs-md);
 }
 /* v4.1: the Bismillah style options are real buttons — they rendered as
@@ -3641,7 +3641,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-text-muted);
 }
 .practice-ayah {
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: calc(var(--fs-arabic-card) * 0.9);
   line-height: var(--lh-arabic);
   text-align: center;
@@ -4238,7 +4238,7 @@ body.has-player .reader-immersive-echo {
 }
 .study-tray__arabic {
   margin: 0;
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -4409,7 +4409,7 @@ body.has-player .reader-immersive-echo {
 }
 .practice-lesson__ayah {
   margin: 0;
-  font-family: var(--font-arabic-reading, var(--font-arabic));
+  font-family: var(--font-arabic-quran, var(--font-arabic-reading, var(--font-arabic)));
   font-size: clamp(1.35rem, 2.7vw, 1.8rem);
   line-height: 2;
   text-align: center;

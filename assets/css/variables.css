@@ -561,6 +561,21 @@
     sans-serif;
 }
 
+/* ==========================================================================
+   The Qur'an reader's own row (v5.17.346). Set by theme.js from
+   `settings.quranFont`. Only faces we ship AND have measured against every
+   codepoint data/quran uses may appear here — tests/quran-face-coverage.test.js
+   is the gate, and it reads the coverage artifact rather than the font files.
+   No device font: nothing can say whether a device face can set U+065E, and the
+   corpus uses it 1,807 times.
+   ========================================================================== */
+[data-quran-font='amiri'] {
+  --font-arabic-quran: 'Amiri', 'Traditional Arabic', serif;
+}
+[data-quran-font='scheherazade'] {
+  --font-arabic-quran: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+}
+
 @media (max-width: 560px) {
   :root {
     /* The elder-mode Arabic boost (accessibility.css, body.is-elder)

@@ -172,20 +172,26 @@ export const ARABIC_TEXT_FONTS = Object.freeze([
 ]);
 
 /**
- * The faces offered for Qur'an text — the reader's row.
+ * The faces offered for Qur'an text — the reader's own row.
  *
  * Separate from ARABIC_TEXT_FONTS on purpose: that list may include the device
  * font, because the adhkar, the dua cards and the tasbih do not carry the
- * Qur'an's marks. This one may not. A face belongs here only if every codepoint
- * data/quran uses is in its cmap, which tests/quran-face-coverage.test.js
- * asserts from the coverage artifact, and only if we ship it, so the check can
- * be made at all.
+ * Qur'an's marks. This one may not. A face belongs here only if it is one we
+ * ship and have measured, and only if every codepoint data/quran uses is in its
+ * cmap — tests/quran-face-coverage.test.js is the gate, and it reads the
+ * coverage artifact rather than the font files.
  *
- * TEMPORARY, pre-split state: it is the whole list, because the reader still
- * draws with the single setting. The test is expected to fail on this and the
- * split narrows it. Do not ship this state.
+ * Amiri Quran is NOT here. Its cmap has no U+065E, which data/quran uses 1,807
+ * times in 1,241 of 6,350 verses; the option's stack hid it by drawing the mark
+ * from Amiri in the next slot down. The mushaf page still uses it, where the
+ * corpus carries that mark once and every mushaf-only mark is in the face.
+ *
+ * Neither is the device font: nothing can say whether a device face can set
+ * those marks, so nothing can offer it for this text.
  */
-export const QURAN_TEXT_FONTS = Object.freeze(ARABIC_TEXT_FONTS);
+export const QURAN_TEXT_FONTS = Object.freeze(
+  ARABIC_TEXT_FONTS.filter((f) => f.id === 'amiri' || f.id === 'scheherazade')
+);
 export const DEFAULT_ARABIC_TEXT_FONT = 'amiri';
 
 /** Mushaf "paper" color themes — independent of the app's light/dark theme,
@@ -386,6 +392,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // (v5.17.16) Arabic reading-text typeface. Default reproduces the
   // previously hard-coded Amiri stack, so upgrading changes nothing.
   arabicFont: 'amiri',
+  quranFont: 'amiri',
   // (v5.17.147, C01) global-search scope: the whole library + Qur'an +
   // tafsir corpora ('all') or only the saved subset — favorites and
   // collection items ('saved'). Restored across navigation like any pref.
