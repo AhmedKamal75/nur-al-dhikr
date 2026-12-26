@@ -12,12 +12,18 @@ docs/BACKLOG.md
 
 # The native app is its own project, with its own toolchain and its own gate (the android
 # workflow: gradle build, the conformance unit tests, the emulator smoke test and the stills).
-# Named file by file rather than by directory, so a fifth exception has to be added on
+# Named file by file rather than by directory, so a new exception has to be added on
 # purpose with its own reason instead of slipping into an unchecked tree.
 android/app/src/main/assets/prayer-countries.json
 android/app/src/main/assets/adhkar.json
 android/app/src/main/assets/reading/index.html
 android/fixtures/prayer-conformance.json
+# A byte-for-byte copy of data/reference-localisation.json, which is ignored above.
+# The native test `the asset is the web apps own map` asserts exactly that: the two
+# files must be identical byte for byte, because the map is one table shared by the
+# web and the native app. Prettier reformatting the copy is not a style fix - it makes
+# the copy disagree with its own source and turns a correct asset into a red build.
+android/app/src/main/assets/reference-localisation.json
 # The Android mushaf page assets: 604 generated `N.json` files under
 # android/app/src/main/assets/mushaf/, one per printed page, plus `lines.json` -
 # the line layout generated from QUL's KFGQPC V1 layout by

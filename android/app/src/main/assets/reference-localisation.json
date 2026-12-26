@@ -3,7 +3,18 @@
   "purpose": "Arabic rendering of a citation line, shared by the web and the native app so the two cannot drift. Read by both; do not fork it.",
   "digits": {
     "convention": "eastern-arabic",
-    "map": ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"],
+    "map": [
+      "٠",
+      "١",
+      "٢",
+      "٣",
+      "٤",
+      "٥",
+      "٦",
+      "٧",
+      "٨",
+      "٩"
+    ],
     "source": "js/core/utils.js toArabicDigits(); the app already renders counts this way, so a hadith number follows it rather than introducing a second convention",
     "note": "the separator inside a Qur'an pair stays the ASCII colon, as the data stores it"
   },
