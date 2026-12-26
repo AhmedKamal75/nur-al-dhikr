@@ -274,6 +274,27 @@ adb shell dumpsys alarm > "$OUT/alarm-after-second-pass.txt"
 echo "window after the second pass:"
 grep -A2 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-second-pass.txt" | grep -E "origWhen=|window=" | head -2 || true
 
+# SAY WHAT THE TWO READINGS MEAN, IN ONE LINE, RATHER THAN LEAVING IT TO THE EYE.
+# A windowed reading at boot that becomes exact a minute later IS the race proven -
+# the boot pass read the app-op before the platform restored it, and the second pass
+# caught it. Exact at both readings means there was no race to win. And a timeout is
+# its own finding: if the second pass never armed, the artifact must not read like a
+# windowed grant, because those are opposite answers that look the same in a report.
+window_of() { grep -A1 "tag=\*walarm\*:$TAG_ACTION" "$1" 2>/dev/null | grep -o "window=[^ ]*" | head -1 || true; }
+BOOT_WINDOW="$(window_of "$OUT/alarm-after-reboot.txt")"
+LATE_WINDOW="$(window_of "$OUT/alarm-after-second-pass.txt")"
+echo "reading at boot:      ${BOOT_WINDOW:-no alarm with our tag}"
+echo "reading after 2nd pass: ${LATE_WINDOW:-no alarm with our tag}"
+if [ "${ARMS:-0}" -lt 2 ]; then
+  echo "VERDICT: the second pass never armed within the ninety seconds this waited (prayer arm records: ${ARMS:-0}). That is a TIMEOUT, not a windowed grant: nothing was observed to re-arm, so these readings say nothing about whether the app-op came back."
+elif [ "$LATE_WINDOW" = "window=0" ] && [ "$BOOT_WINDOW" != "window=0" ]; then
+  echo "VERDICT: the race is proven. Windowed at boot (${BOOT_WINDOW:-none}), exact after the second pass (window=0) - the boot pass read the app-op before the platform restored it, and the app corrected itself a minute later without a reader doing anything."
+elif [ "$LATE_WINDOW" = "window=0" ]; then
+  echo "VERDICT: exact at both readings (window=0). The grant was already restored when the boot pass read it; there was no race to win, and the second pass changed nothing."
+else
+  echo "VERDICT: still ${LATE_WINDOW:-unknown} after the second pass. The app took the degraded promise twice, so either the app-op did not come back or the app cannot see it - the appops lines above say which."
+fi
+
 if ! grep -q "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt"; then
   echo "::error::after a reboot the app holds no alarm with our tag: a reader who restarts their phone would get nothing until they open the app"
   grep -n "$PKG" "$OUT/alarm-after-reboot.txt" | head -5 || true
