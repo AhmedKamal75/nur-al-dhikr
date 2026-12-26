@@ -112,6 +112,16 @@ object AlertScheduler {
         // notification, no error, nothing to see. reschedule() writes the store itself
         // afterwards, which is why the ordinary path worked and hid this.
         AlertStore.add(context, armed)
+        // RECORD THE PROMISE, NOT ONLY THE ACTION. "Armed" says nothing about whether
+        // the alert is exact or may be up to fifteen minutes late; the promise is the
+        // part a reader would care about and the part a report has to quote. The
+        // proof found this missing after a reboot re-armed windowed and nothing in
+        // the app's own log said so.
+        android.util.Log.i(
+            "AlertScheduler",
+            "armed id=${armed.id} at=$trigger promise=$promise window=" +
+                if (promise == Delivery.EXACT) "0" else "up to 15 min",
+        )
         return armed
     }
 
