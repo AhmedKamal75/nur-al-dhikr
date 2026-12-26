@@ -1,5 +1,12 @@
 # The harness: five ways a check lies
 
+THE METHOD, BEFORE THE TAXONOMY: a failing check has to say what it saw. Every one
+of the six below was found the same way - by making the failure print its own
+evidence (the log line, the file it looked for, the bounds it measured) - and not
+one of them was found by reasoning about the code. You cannot fix a check that
+only knows how to be quiet, so the first property of any check here is that it
+fails loudly and specifically.
+
 Every check in this repo exists to be wrong about the app, never about itself.
 That is not what happened on 26 December 2026: five checks failed on correct
 builds in one afternoon, and they fell into five shapes. The sixth will be one

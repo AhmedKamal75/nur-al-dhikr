@@ -67,12 +67,16 @@ echo "runner: $RUNNER"
 adb logcat -c || true
 adb shell am instrument -w -e class com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertForTheRunner "$RUNNER" 2>&1 | tee "$OUT/arm.log"
 AT="$(adb logcat -d -s AlertProof:I | tr -d '\r' | grep -o 'armed at [0-9]*' | tail -1 | awk '{print $3}' || true)"
-if [ -z "$AT" ]; then
-  echo "::error::the proof test did not arm an alarm: no 'armed at' line in logcat. The test skips unless the class filter names it."
+# AN EMPTY READ THAT CONTINUES IS THE SAME FAULT AS A SKIP REPORTED AS A PASS, so the
+# line has to be there AND be a number before the scenario goes on.
+case "$AT" in
+  ''|*[!0-9]*)
+  echo "::error::the proof test did not arm an alarm: no numeric 'armed at' line in logcat (read: '$AT'). The test skips unless the class filter names it."
   echo "the test's own output:"
   tail -40 "$OUT/arm.log" 2>/dev/null || true
   exit 1
-fi
+  ;;
+esac
 echo "the test armed an alert for $AT (epoch ms)"
 
 # THE APP DIES HERE. Everything after this line is the system's work, not the app's.
@@ -147,11 +151,13 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
 adb logcat -c || true
 adb shell am instrument -w -e class com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertAcrossAReboot "$RUNNER" 2>&1 | tee "$OUT/arm-reboot.log"
 AT2="$(adb logcat -d -s AlertProof:I | tr -d '\r' | grep -o 'armed at [0-9]*' | tail -1 | awk '{print $3}' || true)"
-if [ -z "$AT2" ]; then
-  echo "::error::the reboot scenario never armed an alert: no 'armed at' line in logcat after the second run"
+case "$AT2" in
+  ''|*[!0-9]*)
+  echo "::error::the reboot scenario never armed an alert: no numeric 'armed at' line in logcat after the second run (read: '$AT2')"
   tail -40 "$OUT/arm-reboot.log" 2>/dev/null || true
   exit 1
-fi
+  ;;
+esac
 echo "reboot scenario: armed for $AT2 (epoch ms)"
 
 adb reboot || true
