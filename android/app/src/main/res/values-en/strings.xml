@@ -69,6 +69,8 @@
     <string name="alert_promise_action">Allow exact alerts</string>
     <string name="alert_promise_body_again">Prayer alerts are approximate again after this restart, until you allow exact alarms.</string>
     <string name="alerts_state_approximate">Approximate timing - exact alarms not allowed</string>
+    <string name="alert_promise_short">Tap to allow exact alerts</string>
+    <string name="alert_promise_short_again">Approximate again after a restart</string>
     <string name="alert_prayer_title">It is time for prayer</string>
     <string name="alert_prayer_body">%s</string>
     <string name="alerts_before_title">Remind me before</string>

@@ -51,6 +51,9 @@ object AlertPromiseNotice {
     /** A status channel: this is information, not an alert, so it does not buzz. */
     const val CHANNEL_STATUS = "alert_status"
 
+    /** Its own group, so auto-grouping cannot fold the prayer alert into it. */
+    private const val GROUP_NOTICE = "alert_status_group"
+
     /** Fixed, so a second notice replaces the first instead of stacking. */
     const val NOTIFICATION_ID = 4712
 
@@ -132,18 +135,39 @@ object AlertPromiseNotice {
         // FIRST TIME EXPLAINS, SECOND TIME ONLY REMINDS. A reader who has already
         // tapped through to the system page does not need the paragraph again.
         val first = shown == 0
-        val body = when {
+        // SHORT IN THE COLLAPSED ROW, FULL WHEN EXPANDED. The shade gives a notification
+        // about two lines, and the first version of this put a paragraph in them: the
+        // reboot still read "Prayer alerts may arrive late Exac..." - cut off mid-word,
+        // which does not read as a notice, it reads as a broken app, at the exact moment
+        // the reader is deciding whether to trust the alerts. The row now says the one
+        // thing it must ("Tap to allow exact alerts") and the explanation is there when
+        // the reader expands it or taps through.
+        val full = when {
             first && delivery == Delivery.WINDOWED -> context.getString(R.string.alert_promise_body_windowed)
             first -> context.getString(R.string.alert_promise_body)
             else -> context.getString(R.string.alert_promise_body_again)
+        }
+        val body = when {
+            first -> context.getString(R.string.alert_promise_short)
+            else -> context.getString(R.string.alert_promise_short_again)
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_STATUS)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(context.getString(R.string.alert_promise_title))
             .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(full))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(open)
+            // ITS OWN GROUP, AS A SUMMARY, SO IT CANNOT SWALLOW THE ALERT.
+            //
+            // Without a group, Android auto-groups notifications from one app: the
+            // reboot shade showed the prayer alert and this notice collapsed into a
+            // single "Nur al-Dhikr" row reading "It is time for prayer proof / Prayer
+            // alerts may arrive late...". The alert that matters was sharing a row with
+            // a status message about the alert's own timing. A summary of its own keeps
+            // the two apart, and the notice stays where a reader can find it.
+            .setGroup(GROUP_NOTICE)
+            .setGroupSummary(true)
             // NOT AUTO-CANCEL: the notice is a standing fact until the promise changes,
             // and a reader who taps it lands on the settings page with the notice still
             // there to explain why they are there.

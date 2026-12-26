@@ -188,3 +188,23 @@ voice and the weaker claim.
 
 So the alert layer reports the fact and the prayer log applies the rule. The
 same fact, read by the part that is allowed to interpret it.
+
+## Whether an alert makes a sound is unproven, and that is the honest status
+
+Every proof in this file was taken on an Android emulator. The shade files the
+prayer alert under "Silent" there, and the app is not the reason: the channel's
+`mSound` is the system default, its vibration is enabled with the shipped pattern,
+and the proof records `volume_notification: 5` - the stream is not muted.
+
+The remaining candidate is the device. Emulator images are built with
+`ro.audio.silent=1`, and a platform that reports itself silent marks its
+notifications silent with them. If that is what the artifact shows, it explains the
+run and proves nothing about a phone.
+
+So the sentence to ship with, until a physical device is in the loop:
+
+**A prayer alert has been shown to arrive, with the app dead and after a reboot. It
+has not been shown to make a sound on real hardware.**
+
+That is worth writing down rather than passing off a quiet emulator as a working
+adhan. The next step that changes it is a phone, not another flag.
