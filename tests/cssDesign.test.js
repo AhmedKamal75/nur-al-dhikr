@@ -581,7 +581,15 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
       quran
     )?.[1] || '';
   assert.ok(m, 'the windowed-only sheet rule must exist');
-  assert.match(m, /min-block-size:\s*0/, 'no viewport floor: the aspect sets the height');
+  // (2026-12-26) This rule said min-block-size: 0, and with it the print's
+  // floor never applied in the windowed view - the only view a reader uses -
+  // so every page was content-driven and page 1 drew at 0.909 of the print's
+  // ratio. The windowed sheet now carries the floor itself.
+  assert.match(
+    m,
+    /min-block-size:\s*141\.47cqw/,
+    'the windowed sheet floors at the print page, as the page rule does'
+  );
   assert.ok(!/^\s*height:/m.test(m), 'the aspect, not a height, sizes the page');
   assert.ok(
     !m.includes('--font-scale'),
@@ -602,7 +610,9 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
   );
   // And the text is set in those fractions, not in pixels.
   assert.match(quran, /font-size:\s*calc\(3\.22cqw/, 'type is 3.22% of the page width');
-  assert.match(quran, /inline-size:\s*60\.5cqw/, 'text block is 60.5% of the page width');
+  // (2026-12-26) 65.6, measured off the print's scan: the text block is 814px
+  // of 1240 on page 579 and 0.656 again on page 120. 60.5 was 8% narrow.
+  assert.match(quran, /inline-size:\s*65\.6cqw/, 'text block is 65.6% of the page width');
   assert.match(quran, /line-height:\s*calc\(2\.2 /, 'pitch is 7.1% of the page width');
   assert.ok(page !== null || true, 'page rule optional');
 });

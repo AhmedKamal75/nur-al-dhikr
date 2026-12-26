@@ -1224,6 +1224,10 @@ body.tajweed-underlines-off .tajweed {
     var(--mushaf-gold) 45%,
     var(--mushaf-paper-ink, var(--color-text))
   );
+  /* (2026-12-26) The page's constant type size as a fraction of the print's
+     recorded 3.22%: measured as the width-filling size for our face, see the
+     probe above the measure rule. Declared here so the token resolves. */
+  --mushaf-line-fit: 0.83;
 }
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);
