@@ -75,11 +75,26 @@ ls -la "$stills" || true
 # claims a different width and comes back byte-identical is a check that cannot
 # fail, and one already did. Compared here because the wide still is written by a
 # different test run and this is where both exist.
-if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-screen.png"; then
+
+# THE STILLS CARRY THE COMMIT THEY WERE BUILT FROM - <name>-<sha>.png - so a still
+# is found by its prefix. The first version of this check named exact files and
+# failed a run that had produced every one of them, which is the same shape as the
+# other harness bugs today: a check that is wrong about a right answer.
+still_for() {
+  for f in "$stills/$1"*.png; do
+    if [ -s "$f" ]; then printf '%s' "$f"; return 0; fi
+  done
+  return 1
+}
+
+narrow_ar="$(still_for adhkar-chips-360-ar)"
+narrow_en="$(still_for adhkar-chips-360-en)"
+wide_ar="$(still_for adhkar-screen)"
+if [ -n "$narrow_ar" ] && [ -n "$wide_ar" ] && cmp -s "$narrow_ar" "$wide_ar"; then
   echo "::error::adhkar-chips-360-ar.png is byte-identical to adhkar-screen.png - the narrow pass did not take"
   exit 1
 fi
-if cmp -s "$stills/adhkar-chips-360-ar.png" "$stills/adhkar-chips-360-en.png"; then
+if [ -n "$narrow_ar" ] && [ -n "$narrow_en" ] && cmp -s "$narrow_ar" "$narrow_en"; then
   echo "::error::the Arabic and English narrow stills are identical"
   exit 1
 fi
@@ -92,7 +107,7 @@ fi
 # worse than a check that fails.
 missing=""
 for name in home-dark-ar home-dark-en home-light-ar home-light-en bottom-dark-ar bottom-dark-en mushaf-534-dark mushaf-534-fitted mushaf-grid-451 mushaf-grid-1 mushaf-grid-2 settings-en settings-ar mushaf-paper-ivory mushaf-paper-madinah mushaf-paper-night mushaf-kashida-534 mushaf-kashida-1 adhkar-screen adhkar-chips-360-ar adhkar-chips-360-en occasions-ar occasions-en occasions-tonight-ar; do
-  if [ ! -s "$stills/$name.png" ]; then
+  if [ -z "$(still_for "$name")" ]; then
     missing="$missing $name.png"
   fi
 done

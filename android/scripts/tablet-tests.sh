@@ -73,6 +73,18 @@ ls -la "$stills" || true
 # NarrowAdhkarScreenshotTest writes on a device whose window really is 360dp - this
 # job runs at 800dp and never runs that class, so the requirement could not be met
 # and the job failed for a still it was never going to produce.
+
+# THE STILLS CARRY THE COMMIT THEY WERE BUILT FROM - <name>-<sha>.png - so a still
+# is found by its prefix. The first version of this check named exact files and
+# failed a run that had produced every one of them, which is the same shape as the
+# other harness bugs today: a check that is wrong about a right answer.
+still_for() {
+  for f in "$stills/$1"*.png; do
+    if [ -s "$f" ]; then printf '%s' "$f"; return 0; fi
+  done
+  return 1
+}
+
 missing=""
 for name in mushaf-534-dark mushaf-grid-451 adhkar-screen settings-ar occasions-ar; do
   # Strip the language suffix and any trailing number before grepping: the class builds
@@ -83,7 +95,7 @@ for name in mushaf-534-dark mushaf-grid-451 adhkar-screen settings-ar occasions-
     echo "::error::the tablet list names $name, which ScreenshotTest does not write"
     exit 1
   fi
-  if [ ! -s "$stills/$name.png" ]; then
+  if [ -z "$(still_for "$name")" ]; then
     missing="$missing $name.png"
   fi
 done
