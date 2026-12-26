@@ -810,7 +810,15 @@ body.tajweed-underlines-off .tajweed {
      the frame and the measure together or neither. A hardcoded inset in one
      place and a different one in the other is how the text came to be drawn on
      top of the braid. */
-  --mushaf-text-inset: 20px;
+  /* (2026-12-26, later) THE INSET IS THE BRAID PLUS THE INK'S OWN OVERHANG, not
+     the braid. At 360 the 20px inset put the text box at 33px from the page edge
+     while the braid's inner edge is at 19px from it: 14px of nominal clearance,
+     of which the ink's overhang past its box (2.3px a side, measured from the
+     render's column profile) and the box's own margin left 0.0px. The glyphs sat
+     exactly on the braid on both sides. 27px leaves the ink about 4px inside it
+     at the phone width and keeps the measure at 84% of the page, against the
+     print's 88% - the four points are the price of the overhang, not a taste. */
+  --mushaf-text-inset: 27px;
 }
 .mushaf-book .mushaf-page {
   flex: 1 1 460px;
@@ -1409,7 +1417,16 @@ body.tajweed-underlines-off .tajweed {
      worse than one that is uniformly a shade small. The pitch stays the
      print's: 7.08% of the page width per row. */
   font-size: calc(1em * var(--mushaf-line-fit, 0.83));
-  line-height: 8.05cqw;
+  /* (2026-12-26, later) THE PITCH CARRIES THE FIT SCALE. 8.05cqw of the
+     container is the print's row pitch at the page's own width, and the type
+     above is 3.22cqw TIMES --mushaf-fit-scale. In fullscreen at 360 the fit
+     scales the type 2.18x (the page is the whole 360x1280 viewport) while this
+     pitch stayed at 8.05% of 360: a 21px row face in a 29px row, a ratio of
+     1.38 where the print's is about 2.4. Measured consequences: the ayah ring,
+     sized in em of that face, sat 24px deep in a 29px row and crowded the
+     lines above and below, and fifteen rows of 29px sat in a 1222px column
+     with 700px of dead space under the last one. One scale, both numbers. */
+  line-height: calc(8.05cqw * var(--mushaf-fit-scale, 1));
   white-space: nowrap;
   text-align: justify;
   text-align-last: justify;
@@ -1430,7 +1447,7 @@ body.tajweed-underlines-off .tajweed {
    padding and its decoupled type must not turn a 26px row into 105px, which
    is what made a surah-opening page a quarter taller than the print. */
 .mushaf-line--banner {
-  block-size: 8.05cqw;
+  block-size: calc(8.05cqw * var(--mushaf-fit-scale, 1));
   overflow: visible;
 }
 
