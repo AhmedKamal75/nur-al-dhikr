@@ -125,13 +125,21 @@ if [ "$WAIT_MS" -gt 0 ]; then sleep $(( WAIT_MS / 1000 )); fi
 sleep 5
 
 adb shell dumpsys notification --noredact > "$OUT/notification.txt"
-if ! grep -q "$PKG" "$OUT/notification.txt"; then
-  echo "::error::no notification from $PKG after the alert was due"
+adb logcat -d -v time > "$OUT/logcat-after-fire.txt" || true
+# A NOTIFICATION RECORD, NOT THE PACKAGE NAME ANYWHERE IN THE DUMP. The previous
+# check asked whether the package appeared in `dumpsys notification` at all, and it
+# does - in the channel listing and the app's settings block - so it reported a
+# notification that the shade screenshot shows was never there. A check that
+# matches its target's name rather than the target is the worst kind of pass.
+if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt"; then
+  echo "::error::no notification RECORD for $PKG after the alert was due - the package name appears in the dump, a posted notification does not"
   adb shell dumpsys alarm | grep -A3 "$PKG" | head -20 || true
+  echo "the app's own log lines:"
+  grep -iE "AlertReceiver|AlertNotifier|AlertProof|nuraldhikr" "$OUT/logcat-after-fire.txt" | tail -30 || true
   exit 1
 fi
-echo "notification found:"
-grep -A12 "pkg=$PKG" "$OUT/notification.txt" | head -30 || true
+echo "notification record:"
+grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt" | head -3 || true
 
 # THE PICTURE. The shade, expanded, with the notification in it.
 adb shell cmd statusbar expand-notifications || true
