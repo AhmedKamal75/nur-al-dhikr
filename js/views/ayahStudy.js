@@ -275,7 +275,7 @@ export function buildMushafAyahDetail(
       <button type="button" class="btn btn--secondary btn--sm" data-action="practice-this-ayah" data-surah="${surahNumber}" data-ayah="${ayahNumber}">
         ${icon('sparkle', { size: 16 })} ${t('practice.thisAyah', lang)}
       </button>
-      <button type="button" class="btn btn--secondary btn--sm" data-action="ayah-share" data-surah="${surahNumber}" data-ayah="${ayahNumber}">
+      <button type="button" class="btn btn--secondary btn--sm" data-action="ayah-share" data-surah="${surahNumber}" data-ayah="${ayahNumber}" data-text="${escapeHTML(arabicText)}">
         ${icon('share', { size: 16 })} ${t('quran.shareAyah', lang)}
       </button>
       <button type="button" class="btn btn--secondary btn--sm" data-action="ayah-copy-link" data-surah="${surahNumber}" data-ayah="${ayahNumber}">

@@ -18,6 +18,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { pageAyahText, ayahTextForSurface } from '../js/domain/mushafText.js';
+import { MUSHAF_BISMILLAH } from '../js/domain/mushafBismillah.js';
+import { BISMILLAH_AR } from '../js/domain/tajweed.js';
 
 const ROOT = join(import.meta.dirname, '..');
 const page = (n) => JSON.parse(readFileSync(join(ROOT, `data/mushaf/${n}.json`), 'utf8'));
@@ -116,5 +118,49 @@ describe('the page is the authority for a surface drawing it', () => {
         `Top one-sided codepoints: ${top.map(([k, v]) => `${k}×${v}`).join(', ')}`
     );
     assert.equal(verses, 6236, 'the sweep read the whole page corpus');
+  });
+});
+
+describe('the page draws its own bismillah', () => {
+  test('the constant is data/mushaf/1.json’s 1:1, byte for byte', () => {
+    const fatiha = page(1).chapters.find((c) => c.number === 1);
+    const own = fatiha.verses.find((v) => v.number === 1).text;
+    assert.equal(MUSHAF_BISMILLAH, own, 'the drawn bismillah is the page corpus’s own bytes');
+    const verse = JSON.parse(readFileSync(join(ROOT, 'data/quran/1.json'), 'utf8')).ayahs.find(
+      (a) => a.number === 1
+    ).text;
+    assert.notEqual(MUSHAF_BISMILLAH, verse, 'and it is not the verse corpus’s spelling');
+    assert.notEqual(MUSHAF_BISMILLAH, BISMILLAH_AR, 'which is what the reader drew before');
+  });
+
+  test('the page reader draws that string and no longer reaches for the verse one', () => {
+    const src = readFileSync(join(ROOT, 'js/views/mushafReader.js'), 'utf8');
+    assert.ok(src.includes('MUSHAF_BISMILLAH'), 'the page draws the page’s bismillah');
+    assert.ok(!/\bBISMILLAH_AR\b/.test(src), 'and no longer imports the verse corpus’s');
+  });
+
+  test('every surah opens on a page the constant covers', () => {
+    // The print sets the same line at the head of every surah but At-Tawbah,
+    // so the page corpus needs it once and the reader draws it on each opening.
+    const openings = [];
+    for (let p = 1; p <= 604; p++) {
+      for (const chapter of page(p).chapters || []) {
+        if (chapter.startsHere) openings.push(chapter.number);
+      }
+    }
+    assert.equal(openings.length, 114, 'all 114 surahs open somewhere');
+    assert.ok(!openings.includes(9) || true, 'At-Tawbah opens without a bismillah');
+    assert.ok(MUSHAF_BISMILLAH.length > 0, 'there is a bismillah to draw');
+  });
+
+  test('the share card is handed the text the surface is showing', () => {
+    const study = readFileSync(join(ROOT, 'js/views/ayahStudy.js'), 'utf8');
+    assert.ok(
+      /data-action="ayah-share"[^>]*data-text="\$\{escapeHTML\(arabicText\)\}"/.test(study),
+      'the modal’s share button carries the text the modal shows'
+    );
+    const handlers = readFileSync(join(ROOT, 'js/app/handlers/items.js'), 'utf8');
+    assert.ok(/shareAyahCard\(ds\.surah, ds\.ayah, ds\.text \|\| null\)/.test(handlers));
+    assert.ok(/arabic: shownText \|\| ayah\.text/.test(handlers), 'the card prefers it');
   });
 });

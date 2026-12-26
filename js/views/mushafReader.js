@@ -69,7 +69,8 @@ import { sleepSnapshot } from '../services/surahPlayback.js';
 // Session transients moved to state.mushafSession (v5.2.9) and are set
 // via actions.setMushafSession — no module setters remain here.
 export { buildMushafBookmarks } from './mushafBookmarks.js';
-import { BISMILLAH_AR, tajweedPrefsOf } from '../domain/tajweed.js';
+import { tajweedPrefsOf } from '../domain/tajweed.js';
+import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
@@ -218,7 +219,7 @@ export function renderMushaf(state, { preview = false } = {}) {
         </span>
         <span class="mushaf-surah-banner__flank" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg></span>
       </button>
-        ${showBismillah ? buildBismillahHTML({ text: BISMILLAH_AR, surah: chapter.number, style: prefs.bismillahStyle, cls: 'mushaf-bismillah', lang, underline: prefs.wordByWordStudy && prefs.wordUnderline, tajweed: prefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}
+        ${showBismillah ? buildBismillahHTML({ text: MUSHAF_BISMILLAH, surah: chapter.number, style: prefs.bismillahStyle, cls: 'mushaf-bismillah', lang, underline: prefs.wordByWordStudy && prefs.wordUnderline, tajweed: prefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}
     `
           : '';
 

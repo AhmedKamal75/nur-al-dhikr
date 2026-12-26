@@ -107,7 +107,7 @@ export function triggerRipple(surface, e) {
  * ayah as context (v5.2.75, UP-01). Resolves true when something was
  * shared/saved, false when there was nothing to share.
  */
-export async function shareAyahCard(surahNum, ayahNum) {
+export async function shareAyahCard(surahNum, ayahNum, shownText = null) {
   const state = store.getState();
   // FIX (review v3.26 F2): data-attribute lookups are hostile-input
   // boundaries — coerce and range-check before indexing (a forged
@@ -139,7 +139,10 @@ export async function shareAyahCard(surahNum, ayahNum) {
     ayahNumber: ayah.number,
     surahName: lang === 'ar' ? surah.nameAr : surah.nameTransliteration || surah.nameEn,
     surahNameAr: surah.nameAr,
-    arabic: ayah.text,
+    // (2026-12-26) a card built from a page carries the page's own bytes: the
+    // caller passes the text the surface is showing, and the verse corpus is
+    // only the fallback for surfaces that draw it (the classic reader).
+    arabic: shownText || ayah.text,
     translation: ayah.translation,
     editionName: edition ? edition.author : '',
     editionDir: edition ? edition.dir : 'ltr',
@@ -458,7 +461,9 @@ export const clickHandlers = {
   // (v5.2.75, UP-01) extracted for the word popup's share action, which
   // shares the containing ayah as context for the word.
   'ayah-share': async (ds) => {
-    await shareAyahCard(ds.surah, ds.ayah);
+    // (2026-12-26) a surface that draws a page hands the card that page's text;
+    // surfaces that draw the verse corpus pass nothing and get it back.
+    await shareAyahCard(ds.surah, ds.ayah, ds.text || null);
   },
 
   // (C51) Copy the verse's own address, in the shape the share already uses
