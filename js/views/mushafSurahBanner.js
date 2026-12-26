@@ -40,14 +40,17 @@ export function surahAyahCountLine(state, chapter, lang) {
  * `showBanner` is the caller's decision (the page renderer knows whether the
  * chapter starts here); everything else about the banner lives here.
  */
-export function mushafSurahBannerHTML(state, chapter, lang, { showBanner }) {
+export function mushafSurahBannerHTML(state, chapter, lang, { showBanner, withBismillah = true }) {
   if (!showBanner) return '';
   const prefs = state.settings.mushafPrefs;
   // The Bismillah is a header for every surah that opens with one, and that is
   // not every surah. At-Tawbah has none. Al-Fatiha is the case the old guard
   // missed: there the Basmala *is* ayah 1, so a header band plus the numbered
   // verse printed the same words twice on the most-read page in the mushaf.
-  const showBismillah = chapter.number !== 9 && chapter.number !== 1;
+  // (2026-12-26) `withBismillah: false` is the printed-page caller: the page's
+  // line grid already has a row for the basmala, so the band draws only the
+  // surah name - the print's band is one line, and two basmalas would overlap.
+  const showBismillah = withBismillah && chapter.number !== 9 && chapter.number !== 1;
   const reciting =
     state.surahPlayback?.active && Number(state.surahPlayback.surah) === Number(chapter.number);
   const label = t(reciting ? 'audio.reciteStop' : 'audio.reciteSurah', lang);
@@ -60,5 +63,10 @@ export function mushafSurahBannerHTML(state, chapter, lang, { showBanner }) {
         </span>
         <span class="mushaf-surah-banner__flank" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg></span>
       </button>
-        ${showBismillah ? buildBismillahHTML({ text: MUSHAF_BISMILLAH, surah: chapter.number, style: prefs.bismillahStyle, cls: 'mushaf-bismillah', lang, underline: prefs.wordByWordStudy && prefs.wordUnderline, tajweed: prefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}`;
+        ${showBismillah ? buildBismillahHTML({ text: MUSHAF_BISMILLAH, surah: chapter.number, style: prefs.bismillahStyle, cls: 'mushaf-bismillah', lang, // (2026-12-26) The printed page draws no study cue under its words -
+              // this is the LAST place it survived on the page, because the
+              // banner builds its basmala through the word renderer directly
+              // rather than through the page's verse span. The words stay
+              // tappable.
+              underline: false, tajweed: prefs.tajweedColoring, prefs: tajweedPrefsOf(state) }) : ''}`;
 }

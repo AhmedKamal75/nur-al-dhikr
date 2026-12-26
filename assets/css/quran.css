@@ -872,7 +872,10 @@ body.tajweed-underlines-off .tajweed {
      chrome (head + footer + padding + border) plus fifteen rows must equal the
      print's 141.47cqw, and the padding that used to read as breathing room was
      16px of the page being 1.46 instead of 1.4147. */
-  padding-block: clamp(var(--space-2), 2vw, var(--space-3));
+  /* The head band sits inside the print's top margin: the surah cartouche and
+     the juz medallion are part of the border band there, so the header needs
+     room above the rule and the foot needs almost none. */
+  padding-block: 13px 2px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -4561,5 +4564,150 @@ body.is-mushaf-dragging #main .mushaf-book {
   block-size: 100%;
   margin: 0;
   padding-block: 0;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* (2026-12-26) THE FRAME, DRAWN BY US.                               */
+/*                                                                     */
+/* The print's border is an interlaced vine band in green and gold     */
+/* with rosette medallions at the corners; ours was a thin gold rule.  */
+/* This is a frame of our own drawing - two crossing sine waves in an  */
+/* SVG pattern, repeated along four bands, plus a rosette built from   */
+/* gradients - not a traced or lifted image, because the print's       */
+/* border is not ours to copy.                                         */
+/*                                                                     */
+/* It sits outside the text block and cannot move it: the measure is   */
+/* 65.6cqw and these bands live in the page's own margin.              */
+/* ------------------------------------------------------------------ */
+.mushaf-page__frame {
+  --frame-gold: color-mix(in srgb, var(--mushaf-gold) 82%, transparent);
+  --frame-green: color-mix(in srgb, var(--mushaf-gold) 30%, #1d6b45 70%);
+  /* Two sine waves crossing: one green, one gold, one tile wide. Drawn here,
+     not traced from the print. */
+  --frame-vine-horizontal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='10' viewBox='0 0 26 10'><g fill='none' stroke-width='1.2'><path d='M0 5 C4.3 0 8.7 0 13 5 C17.3 10 21.7 10 26 5' stroke='%231d6b45'/><path d='M0 5 C4.3 10 8.7 10 13 5 C17.3 0 21.7 0 26 5' stroke='%23b08d3f'/></g></svg>");
+  --frame-vine-vertical: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='26' viewBox='0 0 10 26'><g fill='none' stroke-width='1.2'><path d='M5 0 C0 4.3 0 8.7 5 13 C10 17.3 10 21.7 5 26' stroke='%231d6b45'/><path d='M5 0 C10 4.3 10 8.7 5 13 C0 17.3 0 21.7 5 26' stroke='%23b08d3f'/></g></svg>");
+}
+.mushaf-page__band {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 26px 100%;
+  opacity: 0.9;
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  inset-inline: 0;
+  block-size: 10px;
+}
+.mushaf-page__band--t {
+  inset-block-start: -1px;
+}
+/* The head band carries the juz and the surah cartouche in the print, so ours
+   sits in that band rather than under it - and the band supplies the rule, so
+   the header's own bottom border goes. */
+.mushaf-page__head {
+  margin-block-start: 0;
+  padding-block: 0 var(--space-2);
+  border-block-end: 0;
+}
+.mushaf-page__band--b {
+  inset-block-end: -1px;
+  transform: scaleY(-1);
+}
+.mushaf-page__band--l,
+.mushaf-page__band--r {
+  inset-block: 0;
+  inline-size: 10px;
+  background-size: 100% 26px;
+  background-image: var(--frame-vine-vertical);
+}
+.mushaf-page__band--l {
+  inset-inline-start: -1px;
+}
+.mushaf-page__band--r {
+  inset-inline-end: -1px;
+  transform: scaleX(-1);
+}
+.mushaf-page__band--t,
+.mushaf-page__band--b {
+  background-image: var(--frame-vine-horizontal);
+}
+.mushaf-page__rosette {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--mushaf-paper-bg, #fff) 0 26%, transparent 27%),
+    conic-gradient(
+      from 22.5deg,
+      var(--frame-green) 0 22.5deg,
+      var(--frame-gold) 22.5deg 45deg,
+      var(--frame-green) 45deg 67.5deg,
+      var(--frame-gold) 67.5deg 90deg,
+      var(--frame-green) 90deg 112.5deg,
+      var(--frame-gold) 112.5deg 135deg,
+      var(--frame-green) 135deg 157.5deg,
+      var(--frame-gold) 157.5deg 180deg,
+      var(--frame-green) 180deg 202.5deg,
+      var(--frame-gold) 202.5deg 225deg,
+      var(--frame-green) 225deg 247.5deg,
+      var(--frame-gold) 247.5deg 270deg,
+      var(--frame-green) 270deg 292.5deg,
+      var(--frame-gold) 292.5deg 315deg,
+      var(--frame-green) 315deg 337.5deg,
+      var(--frame-gold) 337.5deg 360deg
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px var(--frame-gold),
+    0 0 0 3px var(--mushaf-paper-bg, #fff);
+  opacity: 0.95;
+}
+.mushaf-page__rosette--tl {
+  inset-block-start: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--tr {
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+}
+.mushaf-page__rosette--bl {
+  inset-block-end: -5px;
+  inset-inline-start: -5px;
+}
+.mushaf-page__rosette--br {
+  inset-block-end: -5px;
+  inset-inline-end: -5px;
+}
+/* The page number is a bare numeral at the foot, as the print has it: the
+   ring around it was ours, not the page's. */
+.mushaf-page__number {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;
+  height: auto;
+  background: none;
+}
+
+/* The surah band inside a printed row: the print's band is the surah name in a
+   cartouche, one line tall. The meta line ("ayahs 4") and the flanking
+   diamonds are this app's furniture, not the page's, and they are what made a
+   26px row 105px tall on a surah-opening page. */
+.mushaf-line--banner .mushaf-surah-banner__meta,
+.mushaf-line--banner .mushaf-surah-banner__flank {
+  display: none;
+}
+.mushaf-line--banner .mushaf-surah-banner__frame,
+.mushaf-line--banner .mushaf-surah-banner {
+  margin: 0;
+  padding-block: 0;
+}
+.mushaf-line--banner .mushaf-bismillah {
+  margin: 0;
+  padding: 0;
+  font-size: 0.62em;
   line-height: 1;
 }

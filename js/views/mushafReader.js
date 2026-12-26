@@ -284,7 +284,10 @@ export function renderMushaf(state, { preview = false } = {}) {
       if (row.t === 'surah') {
         const chapter = bySurah.get(Number(row.s));
         const banner = chapter
-          ? mushafSurahBannerHTML(state, chapter, lang, { showBanner: true })
+          ? mushafSurahBannerHTML(state, chapter, lang, {
+              showBanner: true,
+              withBismillah: false,
+            })
           : '';
         rows.push(
           `<div class="mushaf-line mushaf-line--banner" data-line="${row.n}">${banner}</div>`
@@ -376,6 +379,14 @@ export function renderMushaf(state, { preview = false } = {}) {
       <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
         <div class="mushaf-page__frame" aria-hidden="true">
           <span class="mushaf-page__lattice" aria-hidden="true"></span>
+          <span class="mushaf-page__band mushaf-page__band--t"></span>
+          <span class="mushaf-page__band mushaf-page__band--b"></span>
+          <span class="mushaf-page__band mushaf-page__band--l"></span>
+          <span class="mushaf-page__band mushaf-page__band--r"></span>
+          <span class="mushaf-page__rosette mushaf-page__rosette--tl"></span>
+          <span class="mushaf-page__rosette mushaf-page__rosette--tr"></span>
+          <span class="mushaf-page__rosette mushaf-page__rosette--bl"></span>
+          <span class="mushaf-page__rosette mushaf-page__rosette--br"></span>
           <span class="mushaf-page__corner mushaf-page__corner--tl"></span>
           <span class="mushaf-page__corner mushaf-page__corner--tr"></span>
           <span class="mushaf-page__corner mushaf-page__corner--bl"></span>
