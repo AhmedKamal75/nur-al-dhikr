@@ -1228,12 +1228,16 @@ body.tajweed-underlines-off .tajweed {
      a third narrower than the print's is why the lines read loose (justified
      rows need word-spacing to fill a narrow measure) and why the page kept an
      empty band at its foot. Do not restore it from the diff.
-     The frame's double rule sits 5 px in and its inner hairline at about 11 px,
-     so the text block is the page width less 11 px each side and nothing else
-     sets its width. */
+     (2026-12-26, later again) THE MEASURE IS THE ORNAMENT'S INNER EDGE, not the
+     border's. A column profile of the rendered margin puts the braid at 6 px to
+     19 px from the page edge, so 11 px each side put the text INSIDE the
+     ornament - and with each row's ink overhanging its box by 8 px the glyphs
+     were drawn on top of the braid. 20 px each side is the braid plus a pixel
+     of clearance: measure 296 px at 360, 326 at 390, 366 at 430, which is
+     88-90% of the page and lands on the print's own 87.8% of its sheet. */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  inline-size: calc(100% - 22px);
-  max-inline-size: calc(100% - 22px);
+  inline-size: calc(100% - 40px);
+  max-inline-size: calc(100% - 40px);
   margin-inline: auto;
   line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
@@ -1305,7 +1309,7 @@ body.tajweed-underlines-off .tajweed {
    is 1.13, where its widest row (page 578) fills the measure exactly. One number
    cannot serve both, so each face carries the size its own rows allow. */
 .mushaf-page[data-mushaf-font='scheherazade'] {
-  --mushaf-line-fit: 1.10;
+  --mushaf-line-fit: 1.1;
 }
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);
