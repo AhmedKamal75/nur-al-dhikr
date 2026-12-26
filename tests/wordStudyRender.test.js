@@ -316,7 +316,9 @@ test('renderMushaf consumes the flip direction exactly once', () => {
 });
 
 test('renderMushaf shows a loading state when the page has not been fetched yet', () => {
-  const html = renderMushaf(baseState({ mushaf: { meta: mushafMeta, pages: {}, lines: mushafLines } }));
+  const html = renderMushaf(
+    baseState({ mushaf: { meta: mushafMeta, pages: {}, lines: mushafLines } })
+  );
   assertClean(html, 'mushaf page (loading)');
 });
 
