@@ -35,3 +35,12 @@ android/app/src/main/assets/reference-localisation.json
 # file by file because the set is the directory's contents and a new page is not a
 # decision.
 android/app/src/main/assets/mushaf/
+
+# The surah index: generated from the page files themselves (a surah's first page is
+# the page whose chapter carries `startsHere`), by a generator that lives outside this
+# repository. It is read as parsed JSON - MushafSurahs.kt opens it and hands the text to
+# JSONArray - so nothing depends on its shape, and the format check has no business in a
+# file it does not own. Left out of this list it produces the same collision as the
+# citation map did on 26 December: the generator writes a correct single-line file, the
+# format check calls it unformatted, and a correct asset turns a build red.
+android/app/src/main/assets/mushaf-index/surah-pages.json
