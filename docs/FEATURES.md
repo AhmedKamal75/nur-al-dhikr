@@ -2,13 +2,14 @@
 
 **The specification the native Android app implements.**
 
-| Field                  | Value                                                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Source of truth        | this repository, commit `87aa4c7` ("release 5.17.333")                                                                 |
-| App version at capture | `5.17.333` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                |
-| Captured               | 2026-12-24                                                                                                             |
-| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                               |
-| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt. |
+| Field                  | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source of truth        | this repository, commit `09b2b049` (the tree at 5.17.342)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| App version at capture | `5.17.342` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Last drift pass        | 2026-12-26 against `09b2b049`, the tree at 5.17.342. v5.17.334 to v5.17.337 changed the sheet-dismissal rule (twice), the form-submit binding, the leaving overlay, the audio grids, the sadaqah save affordance, how the reveal watch proves a refusal and the journal's date labels; v5.17.338 extended the discard guard to every form holding a text field; v5.17.339 rebuilt the du'a library and retired the ids it dropped; v5.17.340 fixed the quiz score badge and the desktop background edge; v5.17.341 filled the tafsir panel in place and named the surah in an Arabic citation; v5.17.342 cut the library to what has a source and made every card name its narration. All are applied here |
+| Captured               | 2026-12-25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 This file exists because the native app started inventing its own design instead of copying the web
 version. It replaces judgement with a list: every entry below is anchored to a file path, an
@@ -18,14 +19,15 @@ identifier, or a count that can be re-derived from the tree.
 
 ## 0. How to use this document
 
-**STATUS: COMPLETE for version 5.17.333.** §0–§15 are written: the maintenance rules (§0), the build
+**STATUS: COMPLETE for version 5.17.342.** §0–§15 are written: the maintenance rules (§0), the build
 order (§1), the platform contract PL-01…PL-12 (§2), the corpus inventory D-01…D-15 with reproducible
-counts (§3), the screens S01…S49 (§4), the cross-cutting engines X01…X14 (§5), the settings reference
+counts (§3), the screens S01…S50 (§4), the cross-cutting engines X01…X14 (§5), the settings reference
 SET-01…SET-03 with all 145 setting leaves (§6), the reader-facing count audit (§7), the strings
-contract (§8), the limitations and disclosures L-01…L-33 (§9), the observed defects BUG-01…BUG-08
+contract (§8), the limitations and disclosures L-01…L-33 (§9), the observed defects BUG-01…BUG-09
 (§10), the web-only/native matrix (§11), what could not be established (§12), the commands that
 reproduce every number (§13), the design tokens and layout read out of the CSS (§14), and the index of
-the 1,082 reference stills (§15). It goes stale the moment a version marker moves; §0.1 is the procedure
+the reference stills (§15), and the parity audit of the web and the phone (§16). It goes stale the
+moment a version marker moves; §0.1 is the procedure
 and §13 is the check.
 
 **Read it in the order the sections appear.** Section 1 is the build order and says why. Sections
@@ -78,6 +80,10 @@ procedure, in this order:
 6. **Mark removals.** Never delete an entry silently: strike the name, keep the ID, write "removed in
    vX" and what replaced it. A native implementer needs to know a feature was dropped, not discover
    it missing.
+7. **Move the parity row.** A feature added on either side is a row in §16 in the same commit that adds
+   it, and a feature that reaches the other side moves out of §16.1 or §16.2 into §16.3, or off the
+   section. Parity is a fact about two trees today, not a plan, and a row nobody moved is how a gap
+   becomes a surprise.
 
 ## 0.2 What makes this file stale
 
@@ -170,7 +176,8 @@ disclosure machinery in §12 exists to label it honestly.
 ### Phase 6 — Content authority and data safety (S45 … S50, X06, X07)
 
 Editor, manage mode, the content lens, backup and restore, offline library, profiles, kids mode,
-elder mode. Reason: the content lens rewrites what every other screen reads, so it must land once the
+elder mode, and the sadaqah log (S50, the last entry and the one whose data is free text the reader
+typed). Reason: the content lens rewrites what every other screen reads, so it must land once the
 read paths are fixed. Backup must land before the app is trusted with years of a person's counts.
 
 ### Phase 7 — Native-only surfaces (X08 … X12)
@@ -198,7 +205,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
   plus a drawer (hamburger) carrying the same hierarchy plus the app-menu tail: Zakat, Offline,
   Settings, About. Members that need a parameter (category, collection) are **tile-depth only**
   (`direct: false`) and the drawer offers no row for them. Kids mode replaces the chrome with two
-  entries (`kids.title`, `nav.tasbih`) — see S46.
+  entries (`kids.title`, `nav.tasbih`) — see S42.
 - **Data source** `DOORS` and `APP_MENU_GROUPS` in `js/core/config/nav.js`.
 - **Strings** `nav.*` (28 keys), `title.*` (33 keys for document titles).
 - **Native notes** Android: a `BottomNavigationView` with seven items is over the practical limit
@@ -223,8 +230,8 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
   `hadith/:collection`, plus `settings/:slug` for the accordion deep link. Params carried: `page`,
   `spread`, `q`, `ay`, `mem`, `id`, `n`, `sort`, `date`, `proto`. Unknown routes fall back to home.
   Hash changes push history; typing in search **replaces** history instead of pushing.
-- **Data source** `VIEWS` is the single list. `renderer.js` maps each to a view module; 12 views are
-  dynamic `import()` on first visit with skeleton + error/Retry.
+- **Data source** `VIEWS` is the single list. `renderer.js` maps each to a view module; 17 views are
+  dynamic `import()` on first visit (`LAZY_VIEW_LOADERS`) with skeleton + error/Retry.
 - **Strings** `title.*` per route.
 - **Native notes** Model each route as a destination in a single `NavHost` with a deep-link pattern
   per route so that the URL contract survives (I5, PL-03). The web app's deep links are the native
@@ -256,14 +263,42 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 
 ### PL-04 — Layers: modal, drawer, player bar
 
-- **ID** PL-04 · **Where** `js/ui/modal.js`, `js/app/drawer.js`, `js/views/playerBar.js`,
-  `js/ui/viewSheet.js`
+- **ID** PL-04 · **Where** `js/ui/modal.js`, `js/ui/overlayPress.js`, `js/app/drawer.js`,
+  `js/views/playerBar.js`, `js/ui/viewSheet.js`, `js/ui/editorDiscardGuard.js`
 - **What it does** Three overlay types, at most one modal and one drawer at a time.
 - **Behaviours and states** A modal always renders its own close button and a click-away overlay; it is
   the only layer allowed to cover the navigation. A modal may re-open itself (settings panels, the
   practice round) but never stacks a second panel. Every route may own one "⋯" options sheet
   (`view-menu` action → `views/viewSheets.js` builders) — those are layers, never routes, and never
   appear in history. The player bar is a control, not a trap: Esc does not close it.
+  **A typed field is guarded by existing, not by a scope flag** (v5.17.338). The discard guard installs
+  on any modal that holds a text field, whatever its scope: v5.17.334 and v5.17.335 fixed the custom
+  editors, and a bundled item, category or library still opened a fully editable form with no guard, so
+  a backdrop click, Cancel or Escape discarded typed text silently. The opt-out is one enumerated list
+  in `js/ui/editorDiscardGuard.js`, each entry a modal that was looked at, with the reason it closes
+  silently; today it holds only the single-field rename prompt. The programmatic door is closed too:
+  `closeModal()` asks the guard, and a caller that must close regardless says `force: true`. **A submit
+  is not a commit, a successful save is**: a failed save keeps the form open and the guard armed, and
+  the handlers that know a save succeeded close with `closeModal({ force: true })`. A native rewrite
+  that models the modal as a bottom sheet inherits the rule: the sheet's dismiss callback asks the form
+  before it drops typed text.
+  **A backdrop tap dismisses only if the press behind it started on the backdrop** (`js/ui/overlayPress.js`,
+  v5.17.334, refined in v5.17.335). The answer is tri-state: a press that started on the overlay
+  dismisses; a press that started inside the sheet does **not**, because a press that begins on a control
+  and finishes on the backdrop is a mis-aimed tap on that control, and under load the sheet can be
+  replaced under the pointer between press and release; and a click with **no press behind it at all**
+  dismisses, because assistive-technology activation, a synthetic click and a click after `pointercancel`
+  all arrive without a `pointerdown`, and treating those as "not a dismissal" would leave a screen-reader
+  user with a sheet they cannot close. A press answers a click only when the gesture that produced it
+  **completed with a release the app saw** (`pointerdown` arms, `pointerup` completes, `pointercancel`
+  drops): a gesture released outside the window produces no click, and without that rule its press sat
+  pending and answered a later click, so a sheet refused to close. A gesture may take as long as it takes;
+  there is no timer. And **reading is not consuming**: the click-capture listener snapshots the press and
+  clears the pending one at the start of every click, so both call sites (`app/events.js` and
+  `ui/editorDiscardGuard.js`) see the same evidence for the same click and neither can take it from the
+  other. The first version cleared the press when it answered, so the guard declined (its decline does not
+  stop propagation), the app delegation then found no evidence, and the fallback dismissed a sheet with
+  the reader's typing in it.
 - **Data source** `views/viewSheets.js` (17 sheet builders), `app/handlers/viewMenus.js` (24 actions).
 - **Strings** `viewMenu.*` (21), per-sheet keys.
 - **Native notes** `ModalBottomSheet` + `Dialog`; the "one modal, re-opened in place" behaviour is what
@@ -302,7 +337,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 - **ID** PL-06 · **Where** `js/core/i18n.js`, `js/core/i18n/en.js`, `js/core/i18n/ar.js`,
   `js/core/i18n/plural.js`, `js/domain/localeContent.js`
 - **What it does** Two languages, both shipped, both first-class.
-- **Behaviours and states** 2,557 keys per language with exact key parity and placeholder parity,
+- **Behaviours and states** 2,558 keys per language with exact key parity and placeholder parity,
   gated by `tests/contracts.test.js`. `t(key, lang, params)` is synchronous (both dictionaries load
   before first paint, so a language switch never flashes). `dir` is `rtl` for Arabic and applied on
   `<html>`. Plurals go through `core/i18n/plural.js` and numerals through `digits()` (Arabic-Indic
@@ -337,7 +372,10 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
   `duaJournal`, `reflections`, `taraweehLog`, `itikafLog`, `lastTenLog`, `hifzProfileStore`,
   `hifzActiveProfile`, `nudge`, `backupMeta`, `lastPosition`. Everything else (Qur'an text, mushaf
   pages, tafsir, player, quiz session, modes) is ephemeral by rule. A payload stamped with a newer
-  `SCHEMA_VERSION` (currently 3) is **refused** rather than half-read, and a rescue copy is kept.
+  `SCHEMA_VERSION` (currently 3) is **refused** rather than half-read, and a rescue copy is kept. Since
+  v5.17.339 restore also drops the ids in `js/core/retiredIds.js` (258 item ids, 16 category ids) from
+  `favorites` and from the category counts, so a payload written before a corpus rebuild restores clean
+  instead of carrying ids that no longer resolve.
 - **Data source** `PERSISTED_KEYS`; `SCHEMA_VERSION`; `STORAGE_KEY` is an address, not a stamp, and
   deliberately never changes.
 - **Strings** `backup.*`, `error.*`, `stale.*`.
@@ -414,6 +452,14 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
   ayah 1–286), escape everything rendered. Content strings are data, never markup. Custom audio
   servers must be `https` (http allowed only for localhost/LAN). Nothing leaves the device except the
   documented CDN set: recitation audio, on-demand tafsir, and the reciter catalog.
+  **A submitted sheet must never navigate, and a field value must never reach the URL** (v5.17.334).
+  The form-submit delegation is bound beside the click, key and input delegations — before the first
+  paint — not at the end of boot: a sheet opened and submitted inside that window had no listener to
+  stop it, so the browser did what a form does, a `GET` navigation carrying every field, and a note typed
+  into that sheet reached the URL bar and the browser history. That is a private note escaping, not only
+  a lost draft, which is why it is a security rule and not a UI bug. The binding is capture-phase,
+  calls `preventDefault()` before anything else, and is scoped to forms carrying `data-form` or
+  `data-action` (all sixteen forms the app renders carry one).
 - **Data source** `sanitize.js` (1,018 lines) is the contract; §10 quotes its clamps.
 - **Strings** `error.*`.
 - **Native notes** The native app has no DOM to escape, but it has the same three hostile inputs:
@@ -459,33 +505,46 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   `state.library` and indexed for search.
 - **Behaviours and states** Per library, counted as `categories[].items[]`:
 
-  | Library id     | Categories | Items   | What it is                                                                          |
-  | -------------- | ---------- | ------- | ----------------------------------------------------------------------------------- |
-  | `adhkar`       | 8          | 170     | Morning, evening, post-prayer, sleep, wake-up, tasbih formulas, daily supplications |
-  | `duas`         | 25         | 329     | 25-category dua collection (Hisn al-Muslim flow)                                    |
-  | `quranic`      | 1          | 103     | Duas that are Qur'anic verses                                                       |
-  | `prophet-duas` | 12         | 59      | Prophetic supplications by occasion                                                 |
-  | `asma`         | 1          | 99      | The 99 Names (also the quiz corpus)                                                 |
-  | `reflections`  | 9          | 68      | Short reflections                                                                   |
-  | `pdf-duas`     | 6          | 75      | Duas from printed collections                                                       |
-  | `daily-sunnah` | 2          | 69      | Daily Sunnah practices                                                              |
-  | `special-days` | 2          | 23      | Occasion-specific content                                                           |
-  | **Total**      | **66**     | **995** |                                                                                     |
+  | Library id     | Categories | Items   | What it is                                                                                        |
+  | -------------- | ---------- | ------- | ------------------------------------------------------------------------------------------------- |
+  | `adhkar`       | 8          | 170     | Morning, evening, post-prayer, night prayer, sleep, wake-up, tasbih formulas, daily supplications |
+  | `duas`         | 25         | 329     | Topical du'a collection: supplications from many collections, filed by topic                      |
+  | `quranic`      | 1          | 103     | Duas that are Qur'anic verses                                                                     |
+  | `prophet-duas` | 12         | 59      | Prophetic supplications by occasion                                                               |
+  | `asma`         | 1          | 99      | The 99 Names (also the quiz corpus)                                                               |
+  | `reflections`  | 9          | 68      | Short reflections                                                                                 |
+  | `pdf-duas`     | 6          | 75      | Duas from printed collections                                                                     |
+  | `daily-sunnah` | 2          | 69      | Daily Sunnah practices                                                                            |
+  | `special-days` | 2          | 23      | Occasion-specific content                                                                         |
+  | **Total**      | **66**     | **995** |                                                                                                   |
 
-  Every item carries 14 fields: `id`, `category_id`, `title`, `arabic`, `transliteration`,
+  Every item carries thirteen fields: `id`, `category_id`, `title`, `arabic`, `transliteration`,
   `translation`, `reference`, `grade`, `repetitions`, `virtues`, `tags`, `related`, `order`,
-  `notes` on 211 of 995; `custom_grade` on 914; `audio` and `image` keys on 470 items, every one
-  empty; `review` on 17.
+  `notes` on 989 of 995; `custom_grade` on 914; `review` on 17. `audio` and `image` are keys on 470
+  items and every one of them is null, so no card can offer Listen today: the control renders only for
+  a verified recording (`hasVerifiedDhikrAudio`, `js/core/schema.js:105`, called at
+  `js/ui/card.js:276`), and whether per-reciter adhkar audio is permissible is still open (L-25).
 
 - **Data source** `data/catalog.json` (`catalog_version` `3.0.0`, nine `libraries[]` rows, each with
-  `file`, `order`, `builtin`, `enabled`).
+  `file`, `order`, `builtin`, `enabled`). v5.17.339 rebuilt `duas.json`: the 213-card chapter set is
+  gone, the cards that duplicated one the library already held were retired, and the ones that could be
+  re-cited to the collection each one cites were re-derived under new `drv-*` ids. The
+  `catalog_version` did not move, which is why the count is worth re-deriving rather than trusting.
+- **Every card names its narration** (v5.17.342): the reference line names the collection and the number
+  the text was found at, and a card with no translation says "Arabic only" in the reader's language
+  instead of apologising for a missing translation. Seven cards gained published translations in that
+  release, each named to its source.
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
-  treats them as boot-critical (Home shows library content with zero network). The README states the
-  catalogue total, 995 across nine libraries, which is this table's sum. `scripts/measure.mjs` counts a
-  narrower seven-library set that excludes `asma` and `special-days` (170+329+59+75+69+103+68 = 873);
-  use 995 when you mean "everything in the catalog" and 873 only when quoting that set.
-- **Done when** the native app renders all 995 items in the category order the catalog declares,
+  treats them as boot-critical (Home shows library content with zero network). The phone bundles only
+  `adhkar.json` so far, and `tests/android-assets-parity.test.js` asserts that copy is identical to
+  `data/adhkar.json` (and the 604 `mushaf/` page files to their sources), so a corpus edit that is not
+  copied across fails a test instead of reaching a reader through a stale bundle. `mushaf/lines.json`
+  and `prayer-countries.json` exist only in the bundle and have no generator in the repository. The
+  README states the catalogue total, 995 across nine libraries, which is this table's sum.
+  `scripts/measure.mjs` counts a narrower seven-library set that excludes `asma` and `special-days`
+  (170+329+59+75+69+103+68 = 873); use 995 when you mean "everything in the catalog" and 873 only when
+  quoting that set.
   offline, on first launch.
 
 ### D-02 — Grades, honest grading and the review flag
@@ -508,7 +567,7 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **Native notes** Do not "improve" an Unknown into a Sahih. The flag is the feature: an Unknown grade
   beats a confident error, and the same rule must survive the port.
 - **Done when** the count of items rendering an explicit grade equals the count in the data, and the
-  21 flagged items carry the notice on every surface that shows them.
+  17 flagged items carry the notice on every surface that shows them.
 
 ### D-03 — The Qur'an corpus
 
@@ -532,13 +591,26 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   `js/services/mushaf.js`
 - **What it does** A page-faithful Madani mushaf: **604 pages**, with `surahFirstPage`,
   `juzFirstPage`, `chapterNames` and an `ayahPages` index.
-- **Behaviours and states** Pages load lazily per page or per spread; `ayahPages` answers "which page
+- **Behaviours and states** The bundled default face draws every mark the corpus uses (#329): a face
+  that cannot draw a mark the text carries renders a blank or a substitute glyph, so the face is checked
+  against the corpus rather than against a sample. Pages load lazily per page or per spread; `ayahPages` answers "which page
   carries 2:255". Page math is pure: odd pages are right pages; `spreadRightPage`, `spreadLeftPage`,
   `nextSpreadPage`/`prevSpreadPage` return null at the covers.
 - **Data source** `data/mushaf/` (604 files, 1.7 MB), `data/mushaf-meta.json`.
 - **Strings** `mushaf.*` (113).
-- **Native notes** The page model is the whole point: do not reflow the text. Render each page's
-  content as the file holds it, with the paper colours (D-07) applied to the page surface.
+- **Native notes** The page model is the whole point, and there are now two of them. The web page is
+  this file's verse list, flowed into a paragraph and fitted by bisection. The Android build draws
+  each page on the print's own line grid: `android/app/src/main/assets/mushaf/lines.json` carries, for
+  all 604 pages, fifteen ruled lines (eight on pages 1 and 2), each line a line of verse, a centred
+  surah name or a centred bismillah, and a verse line names **word ranges into our own text** rather
+  than carrying text of its own, in placement units with a `groups` map for the one place our
+  tokenisation splits a word the print counts as one (37:130). It is generated by
+  `android/scripts/build-mushaf-lines.py` from the KFGQPC V1 1405H layout, and its provenance, edition
+  comparison and byte hashes are in `android/docs/SOURCES.md`. The web's `data/mushaf/` carries no line
+  data and has not changed, so the two are **different mechanisms serving the same mushaf**, and a port
+  must not assume the web's. The grid is not a facsimile either: it says which words sit on which line
+  and nothing about where they sit, and the bundled faces do not carry the print's line widths. The
+  paper colours (D-07) apply to the page surface in both.
 - **Done when** page N shows exactly what page N shows on the web app, in both single and spread mode.
 
 ### D-05 — Translations: five editions
@@ -808,17 +880,19 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   the onboarding wizard while it is unfinished. Then 13 panels in the saved order
   (`settings.homeOrder`), each individually hideable (`settings.hiddenHome`): `ramadan`, `checklist`,
   `continue`, `progress`, `verse`, `hadith`, `hifz`, `hadithreview`, `review`, `worship`, `recent`,
-  `favorites`, `collections`. A fresh install shows only `continue` and `progress` (plus `ramadan`,
-  which renders nothing off-season) — the density cap is deliberate. Unknown or stale panel ids
-  degrade to the default position or stay visible, so a backup from a newer version can never blank
-  Home. The adhkar window badge appears only inside a real window (Fajr→Dhuhr for morning, Asr→Isha
-  for evening; clock fallback 4:00–12:00 and 15:00–21:00 before a location exists) and shows **no
-  badge** outside both rather than a wrong one. Three below-fold invitations (Hijri date note, Friday
-  Al-Kahf, Ramadan countdown) can be dismissed for the day only (`settings.dismissedInvites`).
+  `favorites`, `collections`. The `worship` panel is today's five rows — prayers n/5, Qur'an pages,
+  dhikr count, fasting, sadaqah — each row opening its own screen, and the sadaqah row carries the
+  one-tap gift log and its same-day undo (S50). A fresh install shows only `continue` and `progress`
+  (plus `ramadan`, which renders nothing off-season) — the density cap is deliberate. Unknown or stale
+  panel ids degrade to the default position or stay visible, so a backup from a newer version can never
+  blank Home. The adhkar window badge appears only inside a real window (Fajr→Dhuhr for morning,
+  Asr→Isha for evening; clock fallback 4:00–12:00 and 15:00–21:00 before a location exists) and shows
+  **no badge** outside both rather than a wrong one. Three below-fold invitations (Hijri date note,
+  Friday Al-Kahf, Ramadan countdown) can be dismissed for the day only (`settings.dismissedInvites`).
   Empty state: a Home with every panel hidden still renders the hero, tiles and a way back in.
 - **Data source** `state.library` (counts and categories), prayer times (D-13), `state.statistics`,
   `state.lastPosition`, `data/reflections.json`.
-- **Strings** `home.*` (91), `nudge.*` (10), `quickTile.*`, `worship.*` (21).
+- **Strings** `home.*` (91), `nudge.*` (10), `quickTile.*`, `worship.*` (22).
 - **Native notes** This screen is a scroll of independent cards; build each panel as its own composable
   with its own empty state so a missing corpus degrades one card, not the screen. The countdown must
   tick from a single ticker (the web app has one for prayer and one for Ramadan) — do not start a
@@ -860,7 +934,12 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   (`play-dhikr-audio`), favorite (`toggle-favorite`), card menu (`open-card-menu`), open focus
   (`open-focus`), and the count pill. A card shows: title, Arabic matn, transliteration and
   translation (per the language rule, PL-06), virtue, reference, grade chip, and the
-  unconfirmed-attribution notice where flagged. Reaching the target completes the cycle, fires the
+  unconfirmed-attribution notice where flagged. **Listen is built and unarmed**: the control renders
+  only when the card carries a verified recording (`hasVerifiedDhikrAudio`, `js/core/schema.js:105`,
+  which `js/ui/card.js:276` calls), and no card does. Every `audio` value in the catalog is null, so the
+  button cannot appear; it stays documented because the next person to add audio should not build it
+  again, and because the reason there is no audio is a scholarly question rather than an engineering
+  one (L-25). Reaching the target completes the cycle, fires the
   completion micro-interaction, and (per `domain/completedCards.js`) the finished card leaves the list
   for the session so the next supplication slides up — session-only memory, deliberately not
   persisted. Manage mode per card: hide, reorder up/down, retarget (`content-target-step`), edit,
@@ -906,7 +985,14 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   falls back to recent and the search box preserves the sort. Per row: move to a collection
   (`open-move-picker`), unfavorite, open. "Unfavorite all" is confirmed before it runs. Empty state:
   the empty-state builder with a way to the library.
-- **Data source** `state.favorites`.
+- **A favourite whose card the corpus retires disappears on restore** (v5.17.339).
+  `js/core/retiredIds.js` lists 258 retired item ids and 16 retired category ids, and
+  `js/core/state/restore.js:390` filters favourites through them (line 712 does the same for the
+  category counts), so a bookmark to a card the library no longer holds vanishes instead of dangling as
+  a row that opens nothing. This is the only thing standing between a corpus rebuild and a reader's
+  saved list silently breaking: keep the filter, and keep it as data rather than a condition in the
+  view.
+- **Data source** `state.favorites`, filtered through `js/core/retiredIds.js` on restore.
 - **Strings** `favorites.*` (10).
 - **Native notes** Keep the sort in the URL so a native deep link reproduces the same view.
 - **Done when** the sort survives a process restart and a deep link, and unfavorite-all requires a
@@ -1030,11 +1116,38 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   their place by eye. That is the behaviour a port copies; verse granularity would be a change to the
   web app first. The two surfaces also share no fit: the auto-fit scale above belongs to this page
   box, and the classic reader reflows with no scale at all.
+- **Deep-link reveal, and the watch that keeps it honest** A deep-linked verse
+  (`#/mushaf?s=2&ay=255`) is marked `.mushaf-ayah--target[data-surah][data-ayah]` and revealed with
+  **one** `scrollIntoView` (`renderer.js` `revealMushafTarget`, which hands the watch to
+  `app/keepInView.js`). Nothing re-runs that on a re-render, so the watch covers the gap: if a
+  re-render leaves the marked verse off screen, the app brings it back — **inside a 3,000 ms window
+  only**. Three rules make it safe, and all three are contract-tested
+  (`tests/e2e/mushaf-reveal-contract.spec.js`): the re-scroll budget is not spent on the reveal's own
+  smooth animation (a slow device used to spend both re-scrolls mid-animation and then stop watching);
+  a **trusted reader gesture ends the watch**, because dragging a reader back to a verse they have
+  started reading is worse than the miss the watch exists to prevent (synthetic scrolls are ignored on
+  purpose); and once the window closes the app does not move the reader at all. A port that re-reveals
+  without the window, or with no gesture disarm, reproduces a worse bug than the one this fixes.
+  **A refusal is proved, not assumed** (v5.17.336). Two identical geometry reads 200 ms apart are a
+  fact about the page only if the scroll was given a chance to move it; under load the smooth scroll
+  had not begun, so the watch ended for good and the verse the reader asked for stayed below the fold.
+  There are three states now: the page moved and came back to the same place is a refusal; the page
+  never moved and an **800 ms start window** has passed means the animation never began, so the scroll
+  is re-issued as an **instant** one; and an instant scroll that leaves the geometry identical is
+  proof, and the watch ends. The contract test makes the starved state permanent rather than
+  load-dependent (smooth scrolls accepted and never move the page, instant ones go through). **One
+  gap is open**: the mushaf reveal passes no `onGiveUp`, so a genuine give-up there is silent while
+  the reader and hadith paths both say so. That is queued, not fixed, and a port should close it
+  rather than copy it.
 - **Strings** `mushaf.*` (113), `khatma.*` (30).
 - **Native notes** Fullscreen becomes immersive mode; wake lock becomes `FLAG_KEEP_SCREEN_ON`; pinch
-  becomes a `transformable` modifier writing the same shared pref. The auto-fit engine must be ported
-  or replaced with an equivalent that measures text height — do not scale by a fixed factor, because
-  the whole point is that the page fits whatever screen it is on.
+  becomes a `transformable` modifier writing the same shared pref. The fit is **not** the web's, and a
+  port that assumes it builds the wrong mechanism. The native page divides a page box of the print's
+  proportions (about 17 wide by 24 tall) into that page's lines and sizes the type from the line box,
+  so what it measures is whether a line's words fit its width; `MushafFit.kt` keeps the web's 0.6–2.2
+  range and its honest behaviour at both ends, and in MANUAL mode the reader's own scale is used
+  without recomputation. The web bisects the page's measured height for the largest scale that fits.
+  D-04 carries the line grid and where it comes from.
 - **Done when** page N fits the screen at the reader's chosen size in both orientations, a swipe turns
   exactly one page (two in spread), and fullscreen always has a visible way out.
 
@@ -1117,7 +1230,9 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   once downloaded it is cached forever. Tafsir search covers one bundled edition at a time, folds with
   the app-wide normaliser (modern Arabic prose, no Uthmani pipeline) and ranks with AND semantics plus
   a whole-phrase bonus. A failed fetch renders error + Retry; a source with no commentary for that ayah
-  renders `missingData.tafsir-missing`.
+  renders `missingData.tafsir-missing`. The panel fills where the reader is (v5.17.341): a source
+  tapped inside it loads into the panel in front of them rather than navigating to the study screen, so
+  the ayah and the commentary stay in one place.
 - **Data source** `data/tafsir/` (D-06), `data/tafsir-editions.json`.
 - **Strings** `tafsir.*` (11), `settings.defaultTafsir`, `settings.compareOff`.
 - **Native notes** Attribution is part of the panel: name and author of the edition must be visible on
@@ -1207,6 +1322,11 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
 - **Behaviours and states** A searchable catalog of **312** mushafs plus the reader's custom reciters.
   Per-surah download grid for the selected voice with Download All, per-file delete, whole-voice wipe,
   and a storage usage bar against `settings.audio.audioCacheMB` (default 200 MiB, slider 50–500).
+  Each cell carries the surah's **name under its number** in both languages (B187, v5.17.333), and the
+  verse-pack grid carries it too (B193, v5.17.334). The name is hidden above 480px, where the hover
+  `title` and the accessible name carry it, and shown at ≤480px, where `.view--audio .dl-grid` drops to
+  **three columns**: 12 columns at desktop width, 8 at ≤900px, 6 at ≤560px, 3 at ≤480px
+  (`assets/css/deslopify.css:2782–2831`), so a name fits on one line at 360px in both languages.
   Downloads go through the app layer only; a batch has a resumable queue persisted in a dedicated
   IndexedDB (`services/audioStore.js`), separate from app state so a broken audio cache can never
   corrupt the reader's data. Playlists: create, rename, delete (confirmed), reorder items, play, and
@@ -1219,6 +1339,11 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
 - **Native notes** This is where native wins: Media3 with a `MediaSessionService` gives real background
   playback, lock-screen controls and gapless queues. Keep the storage budget concept and the
   separate cache, and keep the "learned availability" rule (D-11).
+- **Every grid names its surahs** Both download grids — the surah grid and the **verse-pack grid**,
+  which is the one a fresh visit shows — label all 114 cells with the surah name, not the number alone
+  (`tests/e2e/audio-pack-names.spec.js`, B187). At 360 px the grid is three columns, every name is
+  rendered and on screen, and no name is wider than its cell, in both languages. A port that ships one
+  named grid and one numbered grid repeats the defect the release note claimed to have fixed.
 - **Done when** a downloaded surah plays with the screen off and no network, and the sleep timer fades
   rather than cuts.
 
@@ -1450,15 +1575,23 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
 ### S29 — Statistics (route `statistics`)
 
 - **ID** S29 · **Where** `js/views/statistics.js` (591 lines), `js/domain/statistics.js`,
-  `js/core/state/streak.js`, `js/domain/milestones.js`, `js/domain/review.js`,
+  `js/core/state/streak.js`, `js/domain/milestones.js`, `js/domain/review.js`, `js/domain/hifz.js`,
   `js/services/gapTelemetry.js`, `js/app/readingTimer.js`
-- **What it does** Streaks, a heatmap, reading pace, memorization badges, khatma projection and a
-  review digest.
+- **What it does** Streaks, a heatmap, reading pace, memorization badges, khatma projection, a
+  review-due row and the worship year in review.
 - **Behaviours and states** Current and longest streak, active days, total recitations, average per
   day, a month heatmap with navigation and CSV export, week totals, most-read items, top surahs,
   reading time today, memorization panel (juz' and surah badges from `domain/milestones.js`), khatma
-  progress and projection, and a "review due" digest aggregating the three persisted weak memories
-  (hifz lapses, quiz misses, tajweed weak rules) with a deep link each, silent until something is due.
+  progress and projection, and a review-due row from `domain/hifz.js` (`stats.reviewDue`,
+  `stats.reviewDueLine`, `stats.reviewDueEmpty`: due surahs and ayahs, silent when nothing is due).
+  The three-way digest of hifz lapses, quiz misses and tajweed weak rules is Home's `review` panel
+  (S01), not this screen.
+  **The year-in-review panel comes first on the screen** (`domain/review.js`, `review.*` 22 keys):
+  three windows — last 90 days, the current Hijri year, all time — each a six-card grid (pages,
+  recitations, prayers, jamaah, fasts, sadaqah), then three streak cards (longest dhikr run, longest
+  reading run, current reading run) and three all-time cards (ayah bookmarks, khatmas, mushaf pages),
+  under a "since {date} · {n} days active" line. Every metric counts what happened, never a day
+  missed; an empty review renders an empty state whose action is the Names quiz.
   **Streak rules are explicit**: a day counts when recitations ≥ `settings.dailyGoal` **or** the day
   carries Qur'an activity (pages or reading seconds); mere presence of an entry never counts; today is
   pending (an idle today neither breaks nor inflates the run); and one isolated missed day per run is
@@ -1468,7 +1601,9 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   celebrate what is, never count down what is not, and nothing shames a missed day.
 - **Data source** `state.statistics.dailyHistory` (`{recitations, sessions, itemIds, readingSec, pages,
 pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRead`,
-  `state.quizMissRecords`, `state.tajweedMissRecords`.
+  `state.quizMissRecords`, `state.tajweedMissRecords`, and for the year-in-review panel
+  `state.dailyChecklist`, `state.ramadanLog`, `state.sadaqahLog`, `state.ayahBookmarks` and
+  `state.khatmaHistory`.
 - **Strings** `stats.*` (60), `review.*` (22), `certificate.*` (16).
 - **Native notes** The streak walk compares **calendar days**, not millisecond differences: the web
   app had a DST bug that reset earned streaks at the two transitions a year. Use `LocalDate` and the
@@ -1515,7 +1650,11 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
 - **What it does** The reader's own duas, in their own words, plus weekly reflections.
 - **Behaviours and states** Two tabs. **Duas**: write, edit, delete, and mark answered (with the
   answered timestamp). **Reflections**: a weekly prompt, shown at the top on Fridays, with write/edit/
-  delete. Both are device-local, capped, and paginated (`JOURNAL_PAGE_SIZE`). Export hands the reader a
+  delete. The prompt and every saved reflection show a **date a reader reads**, not a key: the week's
+  span ("21–27 December", or "28 December – 3 January" when the week crosses a month or a year, the
+  month written once when both ends share it) and each reflection's own day ("Friday 25 December"),
+  falling back to the week span for an older record with no `ts` (v5.17.337). The ISO week key stays
+  what it is, the rotation unit, the storage key and the search filter, and is never printed. Both are device-local, capped, and paginated (`JOURNAL_PAGE_SIZE`). Export hands the reader a
   plain-text file they own; a wider "export my writing" gathers journal duas, reflections, ayah notes
   and hadith notes into one text file. The journal search is ephemeral and deliberately **not** put in
   the URL, because a search over private notes can carry sensitive text and must not reach history,
@@ -1562,7 +1701,9 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
   alters content. A direction switch flips the question (name → meaning or meaning → name). A wrong
   answer upserts `quizMissRecords` (`{m: misses, l: last-miss day}`, bounded 200); a later correct
   answer clears it. "Review mistakes" and "practise weak" build decks from those records. A session is
-  ephemeral: a reload restarts the round instead of resuming a stale question.
+  ephemeral: a reload restarts the round instead of resuming a stale question. The score badge sits
+  on one line beside the correct count at every width (v5.17.340); it used to break in two and drop its
+  icon above the number.
 - **Data source** `data/asma.json` (99 items).
 - **Strings** `quiz.*` (22).
 - **Native notes** The deck builder is pure and seeded where it needs to be reproducible for tests;
@@ -1879,6 +2020,55 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
 - **Native notes** Map to Android's own accessibility settings where they exist (font scale, remove
   animations) and keep the app's own where they do not (elder mode, dyslexia stack, roomy spacing).
 - **Done when** 200% text causes no clipped control on any screen, measured, not eyeballed.
+
+### S50 — Sadaqah log (the gift the worship row records)
+
+- **ID** S50 · **Where** `js/views/home.js` (`worshipTodayCardHTML`, `sadaqahHistoryHTML`,
+  `buildSadaqahEditor`), `js/app/handlers/worship.js` (`sadaqah-log`, `sadaqah-open-editor`,
+  `sadaqah-history-more`, `sadaqah-remove`), `js/app/forms.js` (`sadaqah-entry`),
+  `js/domain/worship.js` (`worshipTodayRows`), `js/domain/review.js` (its counts)
+- **What it does** The one gift a reader gave today, recorded in one tap, and the list of every gift
+  before it. It is a row inside Home's worship panel (S01) plus a modal sheet, not a route.
+- **Behaviours and states** The row reads "Given today" once anything is logged today and "not yet"
+  before that. Two controls, and which one is shown depends on today: **Log sadaqah**
+  (`sadaqah-log`) dispatches an entry with an empty note and a 10ms haptic when
+  `settings.hapticsEnabled`, and once there is an entry today the chip is replaced by an undo button
+  (`sadaqah-remove`) carrying the id of the **newest of today's** entries only — so undo is one level
+  and same-day, and it is disabled when there is nothing to undo. The second control opens the sheet
+  (`sadaqah-open-editor`, `buildSadaqahEditor`). The sheet's form (`sadaqah-entry`) takes an optional
+  **amount** (`type=number`, `min=0`, `step=any`, `dir=ltr`) and an optional **note** (≤200 chars).
+  Its **Save starts disabled and follows the two fields** (v5.17.335): the handler that opens the
+  sheet wires `input` and `reset` to a sync that enables Save as soon as either field holds a trimmed
+  value, and a successful save resets the form and disables it again, which is what stops a second
+  press from logging the same gift twice. The submit handler also returns early on an empty form, so
+  the disabled button and the guard agree. On save the entry is dispatched, the history list is
+  re-rendered in place and `worship.sadaqahLogged` is toasted; the sheet stays open. If that re-render
+  throws, the save still happened, so the field resets, the sheet stays with the history on screen and
+  the toast is `worship.sadaqahSavedListStale` ("Saved. This gift is not in the list yet.", assertive)
+  — never an error over a gift that was saved, because that invites a second press and a second entry
+  (v5.17.334). History shows 20 rows, `sadaqah-history-more` adds 20 and restores the sheet's scroll
+  position, a filter box (`list.filterGifts`) matches the note, the amount and the formatted day (AND
+  across terms, through the app's normalizer), and each row carries a delete (`sadaqah-remove`) that
+  rebuilds the sheet in place. The count line is `list.shown` and `list.total`. Empty states: no gifts
+  ever renders `worship.sadaqahEmpty`, a filter with no matches renders `list.noMatches`, never a blank
+  list. The entries are counted in Statistics' year-in-review panel (S29) and the About screen's zakat
+  row claims the log by name.
+- **Data source** `state.sadaqahLog` (`[{id, ts, note, amount?}]`; `amount` is null when blank or
+  unparseable, never 0), persisted (PL-07) and therefore inside the backup. The reducer caps the log at
+  **500 entries** and cuts a note to 200 characters there as well as in the field, so the oldest gifts
+  fall off silently past 500. `SADAQAH_UPDATE` exists in the reducer with no control that dispatches
+  it: the shipped UI creates and deletes, and never edits an entry.
+- **Strings** `worship.*` (11 sadaqah keys: the nine `worship.sadaqah*` plus `worship.row.sadaqah`
+  and `worship.logSadaqah`), `list.*` (7), `common.delete`.
+- **Native notes** The note is free text the reader typed, so it is journal-grade private data: local
+  only, never in a URL, a share, a log or an analytics call. Keep the one-tap log and its same-day
+  single undo — the empty-state copy promises a second, and a form-first native flow breaks that
+  promise. Keep the disabled Save too: a control that does nothing and says nothing is the defect
+  v5.17.335 removed. The amount is a bare number with no currency attached anywhere: do not format it
+  as money you were not given (the rule S33 states).
+- **Done when** one tap logs a gift, the undo removes only the newest of today's entries, Save is
+  unavailable until a field has content, the note survives a backup round trip, and nothing about it
+  leaves the device.
 
 ---
 
@@ -2380,30 +2570,30 @@ checked against the data it describes. "Data" is the file named in §3, counted 
 Arabic values were checked too: a translated count that drifts from the English one is the same defect
 in the other language.
 
-| String key                               | What it claims                      | Claimed            | Data holds                         | Agree |
-| ---------------------------------------- | ----------------------------------- | ------------------ | ---------------------------------- | ----- |
-| `audio.subtitle`                         | full mushafs in the catalog         | 312                | 312 (`data/reciters.json`)         | yes   |
-| `settings.audioManager`                  | reciters                            | 312                | 312                                | yes   |
-| `audio.verseVoicesHint`                  | verse voices in the reader          | 16                 | 16 (`QURAN_RECITERS`)              | yes   |
-| `mushaf.title`                           | pages in the book reader            | 604                | 604 (`mushaf-meta.pageCount`)      | yes   |
-| `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                | yes   |
-| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                          | yes   |
-| `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                         | yes   |
-| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                         | yes   |
-| `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                  | yes   |
-| `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                   | yes   |
-| `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items         | yes   |
-| `search.emptyHint`                       | the Names                           | 99                 | 99                                 | yes   |
-| `about.gd.library`                       | dua categories                      | 41                 | 41 (`duas.json` categories)        | yes   |
-| `zakat.silverStandard`                   | silver nisab                        | 595 g              | `NISAB_SILVER_GRAMS` 595           | yes   |
-| `zakat.hawlNote`                         | the hawl                            | ~354 days          | `HAWL_DAYS` 354                    | yes   |
-| `prayer.methodNote.UmmAlQura`            | Isha interval                       | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120 | yes   |
-| `qibla.declinationModel`                 | WMM validity                        | through 2030       | WMM2025 epoch 2025–2030            | yes   |
-| `mutashabihat.partial`                   | surahs in the corpus                | of 114             | 114                                | yes   |
-| `calendar.whiteDays`                     | White Days                          | 13–15              | 13/14/15 in `domain/fasting.js`    | yes   |
-| `tajweedCourse.intro`                    | course stages                       | eight              | 8 (`tajweed-course.json`)          | yes   |
-| `audio.customHint`                       | file pattern                        | 001…114            | 114 surahs                         | yes   |
-| `mushaf.hizb`, jump drawer               | hizb halves                         | 60                 | 30 juz × 2                         | yes   |
+| String key                               | What it claims                      | Claimed            | Data holds                         | Agree                                                                |
+| ---------------------------------------- | ----------------------------------- | ------------------ | ---------------------------------- | -------------------------------------------------------------------- |
+| `audio.subtitle`                         | full mushafs in the catalog         | 312                | 312 (`data/reciters.json`)         | yes                                                                  |
+| `settings.audioManager`                  | reciters                            | 312                | 312                                | yes                                                                  |
+| `audio.verseVoicesHint`                  | verse voices in the reader          | 16                 | 16 (`QURAN_RECITERS`)              | yes                                                                  |
+| `mushaf.title`                           | pages in the book reader            | 604                | 604 (`mushaf-meta.pageCount`)      | yes                                                                  |
+| `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                | yes                                                                  |
+| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                          | yes                                                                  |
+| `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                         | yes                                                                  |
+| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                         | yes                                                                  |
+| `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                  | yes                                                                  |
+| `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                   | yes                                                                  |
+| `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items         | yes                                                                  |
+| `search.emptyHint`                       | the Names                           | 99                 | 99                                 | yes                                                                  |
+| `about.gd.library`                       | dua categories                      | 41                 | **25** (`duas.json` categories)    | **no**, in the UI: BUG-09. The fix is to compute it, not to write 25 |
+| `zakat.silverStandard`                   | silver nisab                        | 595 g              | `NISAB_SILVER_GRAMS` 595           | yes                                                                  |
+| `zakat.hawlNote`                         | the hawl                            | ~354 days          | `HAWL_DAYS` 354                    | yes                                                                  |
+| `prayer.methodNote.UmmAlQura`            | Isha interval                       | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120 | yes                                                                  |
+| `qibla.declinationModel`                 | WMM validity                        | through 2030       | WMM2025 epoch 2025–2030            | yes                                                                  |
+| `mutashabihat.partial`                   | surahs in the corpus                | of 114             | 114                                | yes                                                                  |
+| `calendar.whiteDays`                     | White Days                          | 13–15              | 13/14/15 in `domain/fasting.js`    | yes                                                                  |
+| `tajweedCourse.intro`                    | course stages                       | eight              | 8 (`tajweed-course.json`)          | yes                                                                  |
+| `audio.customHint`                       | file pattern                        | 001…114            | 114 surahs                         | yes                                                                  |
+| `mushaf.hizb`, jump drawer               | hizb halves                         | 60                 | 30 juz × 2                         | yes                                                                  |
 
 **Estimates, not counts** (labelled as estimates in the copy, so they cannot be "wrong"):
 `offline` group sizes (3 / 6 / 3 / 50 / 51 / 65 MB) against measured raw sizes of 2.5 / 5.1 / 1.7 /
@@ -2415,7 +2605,9 @@ from it: library and category item counts, "N of M downloaded", "N of 114 surahs
 total counters, the certificate's badge list, "Page X of Y" in search. A native app must keep them
 computed, not cached as literals.
 
-**Where a number does disagree, it is not in the UI.** Two places, both documentation:
+**Where a number does disagree.** One of them is in the UI: the About dialog states a du'a-category
+count its data no longer holds (BUG-09). The rest is documentation, and the README's own total has
+already been fixed (BUG-05):
 
 - `README.md` said "1,069 Adhkar and Duas across seven libraries" while the catalog shipped nine
   libraries and 1,192 items. **Defect BUG-05, fixed:** the README now states the catalogue total, which
@@ -2433,7 +2625,7 @@ should generate its string resources from these files rather than retyping anyth
 ### 8.1 The dictionary
 
 - **Files**: `js/core/i18n/en.js` and `js/core/i18n/ar.js`, loaded by `js/core/i18n.js`.
-- **Size**: **2,557 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
+- **Size**: **2,558 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
   (`tests/contracts.test.js`), so a key added in one language and not the other fails the release.
 - **Lookup**: `t(key, lang, params)` is synchronous, because both dictionaries load before first paint;
   a language switch therefore never flashes an untranslated frame. A missing key renders the key
@@ -2452,8 +2644,9 @@ should generate its string resources from these files rather than retyping anyth
 `zakat` 72 · `wordStudy` 67 · `offline` 65 · `ramadan` 62 · `practice` 61 · `stats` 60 · `content` 50 ·
 `editor` 48 · `about` 41 · `tasbih` 37 · `quran` 36 · `onboarding` 35 · `qibla` 34 · `journal` 34 ·
 `title` 33 · `calendar` 31 · `search` 30 · `khatma` 30 · `hifz` 29 · `nav` 28 · `tajweedCourse` 27 ·
-`palette` 25 · `common` 25 · `kids` 25 · `fasting` 23 · `focus` 22 · `review` 22 · `quiz` 22 · `garden`
-21 · `worship` 21 · `viewMenu` 21 · `stale` 21 · `card` 19 · `checklist` 19 · `roots` 19 · `notes` 19 ·
+`palette` 25 · `common` 25 · `kids` 25 · `fasting` 23 · `focus` 22 · `review` 22 · `quiz` 22 ·
+`worship` 22 · `garden` 21 · `viewMenu` 21 · `stale` 21 · `card` 19 · `checklist` 19 · `roots` 19 ·
+`notes` 19 ·
 `study` 18 · `playlist` 18 · `collections` 17 · `qada` 16 · `certificate` 16 · `tajweed` 16 ·
 `mutashabihat` 15 · `library` 13 · `profiles` 13 · `grammar` 13 · `backup` 12 · `plog` 12 · `mood` 12 ·
 `ambient` 12 · `tafsir` 11 · `moods` 11 · `favorites` 10 · `category` 10 · `schedule` 10 · `nudge` 10 ·
@@ -2462,7 +2655,9 @@ should generate its string resources from these files rather than retyping anyth
 `app` 2 · `you` 2 · `sw` 2 · `speech` 2 · `share` 1 · `dhikrAudio` 1 · `storage` 1 · `byheart` 1.
 
 Every entry in §4 and §5 names the namespace(s) it reads, so a native developer can find the copy for a
-screen without opening the web code.
+screen without opening the web code. `worship` gained one key in v5.17.334,
+`worship.sadaqahSavedListStale` ("Saved. This gift is not in the list yet."), which is the sadaqah log
+telling the reader the save landed before the list re-renders.
 
 ### 8.3 The three rules a translator or a native port gets wrong
 
@@ -2632,6 +2827,23 @@ rather than a typo, and who owns the fix.
 - **Why it is listed** Because a native app copying "the look" needs to know which surfaces the project
   itself considers unverified, and this is one.
 
+### BUG-09 — About tells the reader a count its own data contradicts
+
+- **Where** `js/core/i18n/en.js:1770` — "Morning and evening adhkar, 41 dua categories, favorites,
+  collections, focus mode."; `js/core/i18n/ar.js:1672` — "٤١ بابًا من الأدعية" in the same sentence.
+- **What happens** `data/duas.json` holds **25** categories at 5.17.339. The About dialog therefore
+  states a false number to the reader, in both languages, in the paragraph that describes the library.
+  It is the only place in the app where a count the reader can check disagrees with the data.
+- **Why it is a trap** A hardcoded count inside a translated string is the same defect as a hardcoded
+  count in a document, one layer further in: nothing recomputes it when the corpus moves, and no test
+  compares it to the data. §7's audit row for `about.gd.library` compared the string to a data value
+  and marked it "agree: yes", so this document certified the claim while it was already wrong. The fix
+  is to **compute** the number from the loaded catalog and interpolate it, or to drop the count from
+  the sentence; writing "25" into the string only resets the same trap for the next rebuild.
+- **Fix owner** whoever owns the `about.*` strings: interpolate the count from `state.library`, then
+  restore §7's row to a computed comparison.
+- **Found** 2026-12-25 while re-counting the catalog after v5.17.339 rebuilt the du'a library.
+
 ---
 
 ## 11. Web-only by nature, and what the phone can do that the web cannot
@@ -2684,10 +2896,10 @@ look instead of guessing.
 
 1. **Per-component visual detail.** §14 now carries the token layer (type scale, spacing scale,
    radii, shadows, z-order, the dimensions that matter, the honest answer about breakpoints, the RTL
-   layout rules and the colours that survive a palette change), and §15 indexes the 1,082 reference
+   layout rules and the colours that survive a palette change), and §15 indexes the reference
    stills by screen, state, language, theme and viewport. What is still **not** here: per-component
-   padding and sizes beyond the named ones, and any screen for which no still exists (twenty routes,
-   listed in §15.3). For those the reference is the running app, not this file.
+   padding and sizes beyond the named ones, and any screen for which no still exists (twenty-two
+   surfaces, listed in §15.3). For those the reference is the running app, not this file.
 2. **Which of the 466 data-actions each screen actually fires in every state.** The actions are
    enumerated per area in §4/§5 and the handler modules are named, but a per-state map was not built.
    The authoritative source is `js/app/handlers/*.js` plus the view that emits each `data-action`.
@@ -2725,7 +2937,7 @@ grep -n "APP_VERSION\|SCHEMA_VERSION\|STORAGE_KEY" js/core/config/app.js | head 
 node -e "import('./js/core/config/views.js').then(m=>console.log(Object.keys(m.VIEWS).length))"           # 35
 node -e "import('./js/core/state/initial.js').then(m=>console.log(m.PERSISTED_KEYS.length))"              # 60
 node -e "import('./js/core/config/views.js').then(m=>{let n=0;const w=o=>{for(const k of Object.keys(o)){const v=o[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length)w(v);else n++}};w(m.DEFAULT_SETTINGS);console.log(n)})"  # 145
-node -e "import('./js/core/i18n/en.js').then(async m=>{const a=(await import('./js/core/i18n/ar.js')).ar;console.log(Object.keys(m.en).length, Object.keys(a).length)})"  # 2557 2557
+node -e "import('./js/core/i18n/en.js').then(async m=>{const a=(await import('./js/core/i18n/ar.js')).ar;console.log(Object.keys(m.en).length, Object.keys(a).length)})"  # 2558 2558
 
 # Library catalog: categories and items per library, and the totals
 python3 - <<'PY'
@@ -2777,11 +2989,13 @@ c=json.load(open('data/tajweed-course.json')); print('stages', len(c['stages']),
 
 # Module and action counts
 ls js/views/*.js | wc -l            # 54 view modules
-ls js/domain/*.js | wc -l           # 86 domain modules
+ls js/domain/*.js | wc -l           # 88 domain modules
 ls js/services/*.js | wc -l         # 32 services
 ls assets/css/*.css | wc -l         # 11 stylesheets
+cat assets/css/*.css | wc -l        # 21,884 lines of CSS
+grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (178 distinct names)
 grep -o "^\s\{2\}'[a-z0-9-]*':" js/app/handlers/*.js | wc -l   # 466 handler actions
-ls tests/*.test.js | wc -l          # 409 test files
+ls tests/*.test.js | wc -l          # 420 test files
 ```
 
 If any of these prints a different number from the one in this document, the document is stale and
@@ -2791,7 +3005,13 @@ If any of these prints a different number from the one in this document, the doc
 ## 14. Design tokens and layout (the look, from the CSS)
 
 §4 specifies behaviour. This section is the visual contract, read out of `assets/css/` (11 files,
-21,858 lines). The token layer is `assets/css/variables.css`: **257 custom properties**. Components use
+21,884 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
+properties the app reads and re-declares the ones that change per theme, so a count of them depends on
+whether a re-declaration counts, and this document states no number it cannot reproduce. The 257 that
+stood here had no definition and no command behind it: the tree holds 240 declarations and 178 distinct
+names (`grep -c '^\s*--[a-z-]*:' assets/css/variables.css`, and the same without `-c` piped through
+`sort -u`), so the sentence names the token file and leaves the number to whoever writes the
+definition. Components use
 tokens where they can and one-off pixel values where they have not been normalised — that distinction
 is stated below for each axis, because a native port needs to know which parts are a system and which
 are history.
@@ -2905,7 +3125,13 @@ the run does not get isolated, and punctuation lands at the wrong end.
 
 Fixed brand colours that survive every palette: `--color-gold #b8912a`, `--color-gold-soft #e6cf7e`,
 `--fs-bar-gold #d4bd77` (the fullscreen control bar's gold), plus the hero's deep-emerald-and-soft-gold
-gradient. Then two tokenised systems that are **not** palette-driven and have dark-mode variants:
+gradient. The mushaf page's illumination is a fourth fixed colour and it is **scoped to the paper**,
+not to the palette: `--mushaf-gold` is `#a8823a` on the light papers, `#d4bd77` on
+`night`/`amoled`/`royal-black`, `#1e7a5a` on `madinah` (the printed Madinah edition rules its margins
+in green) and `#8f6b1d` on `cream` (the Indo-Pak print), each with a matching `--mushaf-gold-soft` at
+22–26% alpha (`assets/css/quran.css:707–734`). The frame, the corner flourishes, the margin medallions
+and the surah cartouche all read it, so a port that uses one gold gives a gold-framed Madinah page.
+Then two tokenised systems that are **not** palette-driven and have dark-mode variants:
 `--cat-*` (category colours, e.g. `--cat-gold #a16207` with `--cat-gold-text #facc15` in dark) and
 `--tw-*` (tajweed family colours). Grade chips have their own fixed colours (`Quran #0F766E`,
 `Sahih #15803D`, …) mirrored between CSS and `services/shareCard.js`.
@@ -2918,14 +3144,19 @@ and it is recomputed by `tests/cssDesign.test.js`.
 
 ## 15. The stills: one reference set, dated to one commit
 
-**752 PNGs in one folder, from one commit.** They are the project's visual record, and until v5.17.341 they
+**752 frames captured, 47 committed as an index.** They are the project's visual record, and until v5.17.341 they
 were 1,082 frames across seven folders, captured on seven different days, covering 25 screens and unevenly
 distributed across the four viewports. That set is superseded: it is still in the tree, and §15.1 says so
 next to each folder, because history is worth keeping and a reference set is worth dating.
 
 The set that supersedes it is `evidence/STILLS-v5.17.341-2c6d828d/`: **47 surface-states × 4 viewports × 2
-languages × 2 themes**, even by construction - 188 frames at each viewport, 376 in each language, 376 in each
-theme, with no surface carrying more frames at one width than another. Every one of the 35 routes in
+languages × 2 themes, which is 752 frames**, and all 752 were captured at that commit with no failure: every
+frame went through the loading and fingerprint checks, 188 at each viewport and 376 in each language. What the
+repository carries is **47 of those frames, one per surface-state at 1440×900 in English and light**, as a
+browsable index. The full set is reproducible rather than stored: `scripts/stills-capture.mjs` regenerates it
+from the commit into a folder named for the commit, and committing 55 MB per release for images nothing in the
+build reads was a decision not to take. `capture-report.json` beside the PNGs is the index run's report, not
+the full set's. Every one of the 35 routes in
 `evidence/overhaul-e2e/route-census.json` has a still, and so do the four surfaces that only exist as a state
 inside another screen: the ayah detail modal (S12), the mushaf hifz toolbar (S39), the command palette (S09),
 and the study tray's tafsir panel (S14).
@@ -2944,104 +3175,4 @@ per frame, the landed route, the text length, the mean luminance and the failure
 
 ### 15.1 Where they are
 
-| Folder                                                                                                | PNGs | What it is                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `evidence/STILLS-v5.17.341-2c6d828d/`                                                                 | 752  | **The reference set.** 47 surface-states, four viewports, both languages, both themes, from 5.17.341 (`2c6d828d`). `capture-report.json` and `README.md` sit beside the PNGs. |
-| `evidence/VISUAL-PROOF-v5.17.93/`                                                                     | 416  | Superseded. The widest of the old sweeps: 25 screens × states × EN/AR × light/dark × 4 viewports, `__top` and `__scrolled` variants                                           |
-| `evidence/HOSTILE-REVIEW-v5.17.125/`                                                                  | 428  | Superseded. The same matrix from the hostile review, plus its `FINDINGS.md` and interaction report                                                                            |
-| `evidence/LOCAL-AGENT-RESULTS/`                                                                       | 194  | Superseded. The gate matrix plus `SCREENSHOT-INDEX.md`, `BROWSER-ENVIRONMENT.md`, `OPEN-FINDINGS.md`, `matrix.json`                                                           |
-| `evidence/HOSTILE-RERUN-v5.17.126/`                                                                   | 32   | Superseded, and kept because it is a before/after pair: home re-captures after fixes, with `home-measurements.json`                                                           |
-| `evidence/overhaul-orth/`                                                                             | 8    | Superseded. Mushaf tajweed on/off, desktop and mobile landscape                                                                                                               |
-| `evidence/wave2/`                                                                                     | 3    | Superseded. Home baseline: desktop EN/AR, mobile EN                                                                                                                           |
-| `evidence/browser-v5.17.136/`                                                                         | 1    | Superseded. One regression proof (audio after walk)                                                                                                                           |
-| `evidence/bilingual-matrix/`, `evidence/overhaul-e2e/`, `evidence/rendered-language/`, `qa/baseline/` | 0    | **JSON, not images** — layout reports per viewport, the 35-route census, rendered-language audit, and per-viewport baselines                                                  |
-
-### 15.2 The set: 47 surface-states
-
-Viewports: **1440×900, 1024×768, 393×852, 360×800** (desktop, tablet, modern phone, small phone). `Maps to`
-follows the screen numbering used through this document.
-
-| Still name       | State             | Route                  | Maps to  | What the reader is looking at                                                                                          |
-| ---------------- | ----------------- | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `tasbih`         | `counting`        | `#/tasbih`             | S27      | the dial mid-count (21 of 33 on SubhanAllah), lifetime count and phrase chips                                          |
-| `checklist`      | `today`           | `#/checklist`          | S28      | today half-logged (fajr in congregation) with the seven-day strip behind it                                            |
-| `calendar`       | `notes`           | `#/calendar`           | S23      | the current Hijri month with two notes ahead and the fasting log behind it                                             |
-| `ramadan`        | `countdown`       | `#/ramadan`            | S24      | before Ramadan: the countdown to 1 Ramadan and Eid, with the days logged last Ramadan                                  |
-| `qibla`          | `located`         | `#/qibla`              | S22      | the compass with a located reader (Cairo)                                                                              |
-| `zakat`          | `filled`          | `#/zakat`              | S33      | prices and holdings filled in, nisab threshold computed from them                                                      |
-| `zakat`          | `result`          | `#/zakat`              | S33      | the same figures scrolled to the result: the due amount, the hawl date and last year behind it                         |
-| `quiz`           | `question`        | `#/quiz`               | S34      | a round in progress: the first question with its four choices                                                          |
-| `quiz`           | `answered`        | `#/quiz`               | S34      | one question answered: the chosen choice marked wrong, the correct one marked, the verdict line and Next               |
-| `quiz`           | `summary`         | `#/quiz`               | S34      | the end of a round: the score, the best score, Try again and Review mistakes                                           |
-| `journal`        | `entries`         | `#/journal`            | S32      | the saved duas: three entries, one marked answered                                                                     |
-| `certificate`    | `awarded`         | `#/certificate`        | S31      | a certificate earned from three memorised surahs and the pages read                                                    |
-| `garden`         | `grown`           | `#/garden`             | S30      | a grown plant from a lifetime of counted dhikr, with the seeds and pages it grew from                                  |
-| `ambient`        | `countdown`       | `#/ambient`            | S25      | the nightstand countdown to the next prayer, located                                                                   |
-| `kids`           | `progress`        | `#/kids`               | S42      | the kids home with a listen count and the short surah tiles                                                            |
-| `collections`    | `list`            | `#/collections`        | S06      | two collections with their counts                                                                                      |
-| `collection`     | `items`           | `#/collection/evening` | S06      | one collection open: its four items and the session launcher                                                           |
-| `favorites`      | `list`            | `#/favorites`          | S05      | four saved items with their categories and counts                                                                      |
-| `mood`           | `browse`          | `#/mood`               | S07      | the browse-by-need list with its live item counts                                                                      |
-| `search`         | `results`         | `#/search?q=mercy`     | S08      | a real query answered across the library and the Qur\u2019an                                                           |
-| `editor`         | `library`         | `#/editor`             | S45      | one custom library with a category and two authored items                                                              |
-| `mutashabihat`   | `drill`           | `#/mutashabihat`       | S16      | a look-alike round: the ayah and its surah choices                                                                     |
-| `my-notes`       | `notes`           | `#/my-notes`           | S40      | three ayah notes and one hadith note, with their references                                                            |
-| `about`          | `about`           | `#/about`              | S43      | the about screen with version and release notes                                                                        |
-| `category`       | `list`            | `#/category/morning`   | S03      | one adhkar category open with its items and per-item counts                                                            |
-| `mushaf`         | `ayah-detail`     | `#/mushaf?page=2`      | S12      | the ayah detail modal, opened on the page it came from (fullscreen tap)                                                |
-| `mushaf`         | `hifz-word`       | `#/mushaf?page=2`      | S39      | the hifz toolbar with a word-level memorise session running on the page                                                |
-| `palette`        | `open`            | `#/home`               | S09      | the command palette open over the home screen, before typing                                                           |
-| `home`           | `landing`         | `#/home`               | S01      | the Today landing for a returning reader: prayers, progress and the next-step cards                                    |
-| `home`           | `scrolled`        | `#/home`               | S01      | the landing scrolled past the fold, to the sections below it                                                           |
-| `library`        | `landing`         | `#/library`            | S02      | the Azkar library: every section with its live count and today progress                                                |
-| `library`        | `scrolled`        | `#/library`            | S02      | the library scrolled to the sections below the first row                                                               |
-| `focus`          | `landing`         | `#/focus`              | S04      | the Focus picker: categories to stay with                                                                              |
-| `mushaf`         | `reading`         | `#/mushaf`             | S10      | the 604-page mushaf open on its first spread                                                                           |
-| `mushaf`         | `ayah-tapped`     | `#/mushaf?page=2`      | S10      | an ayah tapped on the reading surface: the study tray with its translation and word chips                              |
-| `mushaf`         | `ayah-study-tray` | `#/mushaf?page=2`      | S14      | the study tray scrolled to its Tafsir & grammar sources section, filled (first release with a fillable tray: 5.17.341) |
-| `quran`          | `list`            | `#/quran`              | S11      | the classic reader surah list                                                                                          |
-| `quran`          | `reading`         | `#/quran/36`           | S11      | Ya-Sin open in the classic reader with translation and per-ayah controls                                               |
-| `roots`          | `landing`         | `#/roots`              | S15      | the root-families browser with its index                                                                               |
-| `hadith`         | `landing`         | `#/hadith`             | S36      | the hadith library grid: the canonical collections                                                                     |
-| `hadith`         | `reading`         | `#/hadith/bukhari`     | S37      | Sahih al-Bukhari open: its cards, grades and controls                                                                  |
-| `prayer`         | `landing`         | `#/prayer`             | S20, S21 | prayer times for a located reader, with the day log                                                                    |
-| `audio`          | `landing`         | `#/audio`              | X02, S19 | the reciters and audio manager with its catalogue                                                                      |
-| `settings`       | `landing`         | `#/settings`           | S44      | settings from the top: setup, appearance and the sections below                                                        |
-| `offline`        | `landing`         | `#/offline`            | S47      | the offline library and its download groups                                                                            |
-| `statistics`     | `landing`         | `#/statistics`         | S29      | statistics for a reader with history: the review, streaks and heatmap                                                  |
-| `tajweed-course` | `landing`         | `#/tajweed-course`     | S17      | the tajweed course landing with its eight stages                                                                       |
-
-### 15.3 What the stills still do **not** cover
-
-Nothing by route: all 35 routes have a still, and the four non-route surfaces have their own state.
-
-What remains uncovered is state that only exists after interaction deeper than one step, which the capture
-does not drive: a Ramadan actually in progress (the set is captured before it, so S24's fasting and taraweeh
-grids are the countdown variant, and the recapture belongs at the start of Ramadan 1448), and a collection
-inside a Focus session.
-
-And **every still is one viewport-height frame, not a full-page capture.** Read the set as what a reader sees
-on arrival at four widths. Whatever sits below the fold on a long screen is not in any image here, and a port
-that treats a frame as the whole screen will drop it; §4 is the reference for the rest of a page.
-
-Three defects were found by this capture, all fixed in the release the set is dated to, so the frames show
-the fixed layout: the quiz's running header wrapped its correct-count badge to two lines at every viewport
-(the second `.view__meta` collapsed to 14×33); AMBIENT at 1440×900 left a 320px dead band on the right because
-`body.is-ambient` lacked the `#main` margin reset that `body.is-mushaf-fullscreen` has; and the study tray's
-Tafsir & grammar sources section painted a loading skeleton that never filled, because the tray opened with
-`tafsirTab: null` and no edition text was ever requested. The set was almost a picture of all three, which is
-why the harness refuses a frame that still carries a loading placeholder.
-
-One defect the set records rather than hides: at 393×852 and 360×800 the filled tafsir panel inside the study
-tray is wider than the tray that holds it, so its Arabic commentary is clipped at the right edge and the second
-edition tab is cut mid-label. It is a mobile-only overflow in the panel the v5.17.341 fix made fill; the
-desktop frames sit inside the tray correctly.
-
-### 15.4 How to use this section
-
-Open the four viewports for `en-light` first (the default theme), then `ar-dark` (the hardest case: RTL plus
-dark), and implement against those eight images per surface-state. When a screen changes, re-run
-`scripts/stills-capture.mjs` at the new commit into a folder named for that commit rather than editing the
-set in place - the folder name is the set's only provenance, and a set drawn from two commits is a set nobody
-can date. Comparing the result against the live web app is the same discipline the web project applies to
-itself (`docs/DEVICE-TEST.md`, the four-viewport evidence matrix).
+| `evidence/STILLS-v5.17.341-2c6d828d/` | 47 | **The live set's committed index.** 47 of the 752 frames captured at 5.17.341 (`2c6d828d`), one per surface-state at 1440×900 English light; the full 752 is reproducible with `scripts/stills-capture.mjs`. `capture-report.json` and `README.md` sit beside the PNGs |
