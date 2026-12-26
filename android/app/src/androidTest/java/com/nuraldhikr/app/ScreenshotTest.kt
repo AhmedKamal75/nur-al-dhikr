@@ -799,10 +799,14 @@ class ScreenshotTest {
 
         rule.onNodeWithTag("mushaf-page").performTouchInput {
             pinch(
-                start0 = center + androidx.compose.ui.geometry.Offset(-60f, -60f),
-                end0 = center + androidx.compose.ui.geometry.Offset(-260f, -260f),
-                start1 = center + androidx.compose.ui.geometry.Offset(60f, 60f),
-                end1 = center + androidx.compose.ui.geometry.Offset(260f, 260f),
+                // Small offsets: the injection fails if a point lands outside the
+                // node, and the first attempt used +-260px on a page whose visible
+                // height is smaller than that. 120px each way is inside any phone page
+                // and still a visible pinch.
+                start0 = center + androidx.compose.ui.geometry.Offset(-40f, -40f),
+                end0 = center + androidx.compose.ui.geometry.Offset(-120f, -120f),
+                start1 = center + androidx.compose.ui.geometry.Offset(40f, 40f),
+                end1 = center + androidx.compose.ui.geometry.Offset(120f, 120f),
             )
         }
         rule.waitForIdle()

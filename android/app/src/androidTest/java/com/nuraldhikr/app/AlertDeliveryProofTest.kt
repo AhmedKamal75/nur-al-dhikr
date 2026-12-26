@@ -35,9 +35,15 @@ class AlertDeliveryProofTest {
         // SKIPPED, NOT FAILED, when the suite runs without the proof's argument: this
         // class lives in the same instrumentation suite as the stills, and a test that
         // needs the runner to have set something up must not redden every other run.
-        val at = InstrumentationRegistry.getArguments().getString("alertAt")?.toLongOrNull()
-        org.junit.Assume.assumeTrue("no alertAt argument: this is not the proof run", at != null)
-        at!!
+        val args = InstrumentationRegistry.getArguments()
+        // SKIPPED, NOT FAILED, when the suite runs without the proof's flag: this class
+        // shares the instrumentation suite with the stills, and a test that needs the
+        // runner to have set something up must not redden every other run.
+        org.junit.Assume.assumeTrue("not the proof run", args.getString("proof") == "1")
+        // The time is computed HERE rather than passed in: a runner argument carrying a
+        // timestamp is fragile (gradle warns that it fights configuration caching) and
+        // the test knows what "seventy-five seconds from now" means.
+        val at = System.currentTimeMillis() + 75_000
         AlertNotifier.ensureChannels(context)
         AlertStore.replaceAll(context, emptyList())
 
@@ -58,6 +64,10 @@ class AlertDeliveryProofTest {
         // Whether the SYSTEM holds the alarm is not assertable from inside the app
         // without a shadow that lies; the script reads `dumpsys alarm` after killing
         // the process, which is the only place that answer is worth anything.
+        // Hand the time to the script, which has to wait for it after killing us.
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("echo $at > /data/local/tmp/alert-proof-at.txt")
+            .close()
         println("armed ${spec.id} for $at")
     }
 

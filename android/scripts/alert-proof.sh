@@ -35,16 +35,28 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow
 echo "notification grant: $(adb shell dumpsys package "$PKG" | grep -c 'POST_NOTIFICATIONS: granted=true' || true)"
 echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 
-AT=$(( $(adb shell date +%s | tr -d '\r') * 1000 + 75000 ))
-echo "arming an alert for $AT (epoch ms), seventy-five seconds out"
-
+adb shell rm -f /data/local/tmp/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
-  -Pandroid.testInstrumentationRunnerArguments.alertAt="$AT"
+  -Pandroid.testInstrumentationRunnerArguments.proof=1
+
+AT="$(adb shell cat /data/local/tmp/alert-proof-at.txt | tr -d '\r')"
+if [ -z "$AT" ]; then
+  echo "::error::the test never armed an alert (no /data/local/tmp/alert-proof-at.txt)"
+  exit 1
+fi
+echo "the test armed an alert for $AT (epoch ms)"
 
 # THE APP DIES HERE. Everything after this line is the system's work, not the app's.
-adb shell am force-stop "$PKG"
-sleep 2
+#
+# `am kill`, NOT `am force-stop`: force-stop puts the package in the stopped state and
+# the platform CANCELS its alarms, which is not the condition a reader is in - the
+# reader's app was killed by the system for memory, or swiped away. `am kill` takes the
+# process without touching the alarms, which is the thing this proof is about. The
+# first version used force-stop and the job failed with "no alarm registered after the
+# kill" for exactly that reason.
+adb shell am kill "$PKG" || true
+sleep 3
 if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
   echo "::error::the app process is still alive after force-stop; the proof would be worthless"
   exit 1
