@@ -85,6 +85,20 @@ object CountryMethods {
         val evidenceLimit: String?,
         val evidenceLimitAr: String?,
         val notesAr: String?,
+        /** The authority's name in Arabic. `name_status` says where it came from:
+         *  "official" is the body's own Arabic taken from the asset's name_native,
+         *  "transliterated" is a conversion of the body's own Latin, Turkish,
+         *  Indonesian, Malay or Bengali name and will be replaced if an official
+         *  Arabic form turns up, and "unresolved" is a country with no single
+         *  national body - the Arabic says that rather than inventing one. The
+         *  first is not the same claim as "verified against the body's own site",
+         *  and the comment must not upgrade it. */
+        val authorityAr: String?,
+        val nameStatus: String?,
+        /** Where a country's times are disputed, the note says what the dispute is.
+         *  It was in the asset and rendered nowhere until now. */
+        val contestedNote: String?,
+        val contestedNoteAr: String?,
     )
 
     fun load(context: Context): List<Row> {
@@ -125,6 +139,22 @@ object CountryMethods {
                 null
             },
             notesAr = if (o.has("notes_ar") && !o.isNull("notes_ar")) o.optString("notes_ar") else null,
+            authorityAr = if (o.has("authority_name_ar") && !o.isNull("authority_name_ar")) {
+                o.optString("authority_name_ar")
+            } else {
+                null
+            },
+            nameStatus = if (o.has("name_status") && !o.isNull("name_status")) o.optString("name_status") else null,
+            contestedNote = if (o.has("contested_note") && !o.isNull("contested_note")) {
+                o.optString("contested_note")
+            } else {
+                null
+            },
+            contestedNoteAr = if (o.has("contested_note_ar") && !o.isNull("contested_note_ar")) {
+                o.optString("contested_note_ar")
+            } else {
+                null
+            },
             evidenceLimit = if (o.has("evidence_limit") && !o.isNull("evidence_limit")) {
                 o.optString("evidence_limit")
             } else {

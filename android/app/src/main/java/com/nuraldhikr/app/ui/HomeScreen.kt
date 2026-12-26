@@ -307,7 +307,14 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                 modifier = Modifier.testTag("country-authority"),
             )
             Text(
-                text = if (isArabic) country.authorityNative else country.authorityEn,
+                // The Arabic name is the body's own where that exists and a
+                // transliteration where it does not; name_status says which, and the
+                // asset's name_native is the fallback.
+                text = if (isArabic) {
+                    country.authorityAr ?: country.authorityNative.ifBlank { country.authorityEn }
+                } else {
+                    country.authorityEn
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -348,6 +355,18 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
+            // A DISPUTED COUNTRY SAYS SO. The asset carried a contested note for nine
+            // rows and nothing rendered it, so a reader could be shown a time the
+            // asset itself calls disputed and never told.
+            (if (isArabic) country.contestedNoteAr ?: country.contestedNote else country.contestedNote)
+                ?.let { note ->
+                    Text(
+                        text = note,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.testTag("country-contested"),
+                    )
+                }
             country.citationUrl?.let { url ->
                 Text(
                     text = url,
