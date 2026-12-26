@@ -31,7 +31,6 @@ import { buildHash } from '../core/router.js';
 import {
   isFirstPage,
   isLastPage,
-  isSajdaAyah,
   mushafSpreadActive,
   spreadRightPage,
   spreadLeftPage,
@@ -57,8 +56,8 @@ import {
 // so the book and the jump drawer's "you are here" cannot drift apart — see
 // mushafRoutePage() there.
 import { mushafRoutePage } from './mushafJump.js';
-import { renderAyahWords } from './tafsirPanel.js';
 import { mushafSurahBannerHTML } from './mushafSurahBanner.js';
+import { createVerseMarkup } from './mushafAyahMarkup.js';
 import * as tafsirPanel from './tafsirPanel.js';
 // (v5.17.54, merged-plan item 7) the inline study tray lives in its own
 // module — this file stays under its 800-line cap (see
@@ -70,7 +69,6 @@ import { sleepSnapshot } from '../services/surahPlayback.js';
 // Session transients moved to state.mushafSession (v5.2.9) and are set
 // via actions.setMushafSession — no module setters remain here.
 export { buildMushafBookmarks } from './mushafBookmarks.js';
-import { tajweedPrefsOf } from '../domain/tajweed.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
@@ -94,9 +92,6 @@ const numFor = (lang, n) => (lang === 'ar' ? toEasternArabicNumerals(n) : String
  * printed line-over-word convention. Module scope (not function scope)
  * so the chapter closure below can never read them before init.
  */
-const SAJDA_ACCENT_SURAH = 32;
-const SAJDA_ACCENT_AYAH = 15;
-const SAJDA_ACCENT_WORD = ['سُجَّدًا', 'سَجَدُوا'];
 
 /** Distinct surah chapters + the multi-surah recitation picker live in
  *  the player part (mushafPlayer.js) — re-exported here so the modal
@@ -188,70 +183,16 @@ export function renderMushaf(state, { preview = false } = {}) {
   const headerName = pickLocale({ en: headerChapter.titleEn, ar: headerChapter.titleAr }, lang);
   const juzLabel = juzLabelFor(meta, rightPage, rightDoc.juz, lang);
 
-  /**
-   * One ayah's markup. `tokenRange` slices the verse to the raw tokens the
-   * printed line carries; `showMarker` puts the roundel on the segment that
-   * ends the ayah (a sliced ayah must not repeat its number on every line).
-   */
-  const verseHTML = (chapter, v, rov, { tokenRange = null, showMarker = true } = {}) => {
-    const bmKey = `${chapter.number}:${v.number}`;
-    const isMarked = bookmarkedKeys.has(bmKey);
-    const isReciting = state.surahPlayback?.active && state.recitingAyahKey === bmKey;
-    const isSajda = isSajdaAyah(chapter.number, v.number);
-    const words = state.quranWords[String(chapter.number)]?.[String(v.number)];
-    const hifzOn = hifzWordMode && Number(hifzSess.surah) === Number(chapter.number);
-    const wordsHtml = renderAyahWords(v.text, words, chapter.number, v.number, {
-      // (v4.6.0) words are ALWAYS tappable — a tap answers the
-      // tajweed question even when word-study data hasn't loaded.
-      // The pref now governs the underline hint + tab-stop
-      // strategy, not whether a tap does anything.
-      tappable: true,
-      // (2026-12-26) The printed page has no study affordance under its
-      // words, so this surface does not draw one: the dotted cue is a
-      // word-study hint (default ON for the classic reader), and on the page
-      // it is the loudest difference from the print. The tap still opens the
-      // study panel.
-      underline: false,
-      hifz: hifzOn ? { revealed: hifzSess.revealed?.[v.number] } : null,
-      tajweed: prefs.tajweedColoring,
-      prefs: tajweedPrefsOf(state),
-      lang,
-      tokenRange,
-      // (v5.4.0, P0-2b) the printed horizontal sajdah-line accent
-      // rides ONLY over سُجَّدًا in As-Sajdah 15 — matched
-      // harakat-folded inside renderAyahWords; the fifteen
-      // mawadi' keep their ۩ mark (sajdaMark below).
-      accentWord:
-        Number(chapter.number) === SAJDA_ACCENT_SURAH && Number(v.number) === SAJDA_ACCENT_AYAH
-          ? SAJDA_ACCENT_WORD
-          : null,
-    });
-    // One tab stop per ayah: in reading mode the ayah itself is the
-    // button and the marker is decorative; in word-study mode each
-    // word is tappable, so the ayah span steps aside and the marker
-    // carries the single stop. (Both used to be buttons — a 15-ayah
-    // page meant ~30 Tab stops.)
-    // (v5.12.0 hostile review) roving: only the page's FIRST ayah
-    // holds the stop — Left/Right walk the page in book order and
-    // carry the stop along (events.js), so Tab crosses a 15-ayah
-    // page in a single stop like the tafsir word runs.
-    const rovIdx = rov.n++;
-    const firstStop = rovIdx === 0 ? '0' : '-1';
-    const focusAttrs = prefs.wordByWordStudy ? '' : `tabindex="${firstStop}" role="button"`;
-    const markerAttrs = prefs.wordByWordStudy
-      ? `tabindex="${firstStop}" role="button"`
-      : 'aria-hidden="true"';
-    // The printed sajda mark ۩ rides after the ayah-end marker at
-    // the fifteen places of prostration, in the illumination gold.
-    const sajdaMark = isSajda
-      ? `<span class="mushaf-ayah__sajda" title="${t('mushaf.sajda', lang)}">\u06E9</span>`
-      : '';
-    const isTarget = wantSurah === Number(chapter.number) && wantAyah === Number(v.number);
-    const markerHtml = showMarker
-      ? `<span class="mushaf-ayah__marker" data-action="mushaf-ayah-tap" data-surah="${chapter.number}" data-ayah="${v.number}" ${markerAttrs}><span class="mushaf-ayah__roundel">${toEasternArabicNumerals(v.number)}</span></span>`
-      : '';
-    return `<span class="mushaf-ayah ${isMarked ? 'mushaf-ayah--bookmarked' : ''} ${isReciting ? 'mushaf-ayah--reciting' : ''}${isTarget ? ' mushaf-ayah--target' : ''}" data-action="mushaf-ayah-tap" data-surah="${chapter.number}" data-ayah="${v.number}" ${focusAttrs} aria-label="${t('quran.ayah', lang)} ${toEasternArabicNumerals(v.number)}${isSajda ? ` — ${t('mushaf.sajda', lang)}` : ''}">${wordsHtml}${markerHtml}${sajdaMark}${isMarked ? '<span class="mushaf-ayah__bookmark-flag" aria-hidden="true">\u2726</span>' : ''}</span>`;
-  };
+  const verseHTML = createVerseMarkup({
+    state,
+    prefs,
+    lang,
+    bookmarkedKeys,
+    hifzWordMode,
+    hifzSess,
+    wantSurah,
+    wantAyah,
+  });
 
   const chaptersOf = (doc, rov) =>
     doc.chapters

@@ -36,6 +36,9 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     // (2026-12-26) the surah banner and its bismillah, extracted when the
     // bismillah fix pushed this file to its cap. Extracted, not exempted.
     './mushafSurahBanner.js',
+    // (2026-12-26) one ayah's markup, extracted when the printed line grid
+    // pushed this file past its cap again. Extracted, not exempted.
+    './mushafAyahMarkup.js',
   ];
   const offenders = importsOf(src('js/views/mushafReader.js')).filter(
     (spec) => !allowedPrefixes.some((p) => spec.startsWith(p)) && !allowedViews.includes(spec)
