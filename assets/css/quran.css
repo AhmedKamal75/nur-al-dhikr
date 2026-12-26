@@ -1299,6 +1299,14 @@ body.tajweed-underlines-off .tajweed {
      page. */
   --mushaf-line-fit: 1.19;
 }
+/* (2026-12-26) THE FIT IS PER FACE, because the faces are not the same width.
+   Amiri Quran's widest row across all 604 pages is 0.947 of the measure at 1.19;
+   Scheherazade New's is 1.053 at the same 1.19 - it overflows - and its own fit
+   is 1.13, where its widest row (page 578) fills the measure exactly. One number
+   cannot serve both, so each face carries the size its own rows allow. */
+.mushaf-page[data-mushaf-font='scheherazade'] {
+  --mushaf-line-fit: 1.13;
+}
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);
   font-size: 0.92em;
