@@ -1353,13 +1353,13 @@
           },
           "reference": {
             "collection": "Sahih Muslim",
-            "book": "Book of Prayer",
+            "book": "Book of Prayer - Travellers",
             "chapter": "",
             "hadith": "713",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the number 713 sits in the Book of Prayer - Travellers on sunnah.com. The number is right and the text is on the page; the book label was the wrong word."
           },
           "grade": "Sahih",
           "custom_grade": {
