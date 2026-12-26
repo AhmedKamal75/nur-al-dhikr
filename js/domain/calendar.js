@@ -154,6 +154,45 @@ export function islamicEventsForYear(gregorianYear, adjustDays = 0) {
   return events;
 }
 
+/**
+ * (2026-12-26) The occasions that are a SPAN rather than a day, kept here so the
+ * arithmetic lives with the module that already knows how long a Hijri month is.
+ *
+ * Three things this exists to prevent:
+ *   - the number of nights in Ramadan written into a data file. A 29-day Ramadan
+ *     has nine last-ten nights, not ten, and a hand-written ten invites a reader
+ *     to a twenty-first night that does not exist;
+ *   - the day of doubt emitted in a Sha'ban that is only 29 days long, where
+ *     there is no 30 Sha'ban to warn about;
+ *   - a second calendar: every date below comes from toGregorian, the same
+ *     conversion islamicEventsForYear uses, and a key not produced here or there
+ *     cannot have content (see js/domain/occasionContent.js).
+ *
+ * `days` is the length of the span starting at `date`; a single day would be 1,
+ * and nothing here is a single day.
+ */
+export function occasionSpansForYear(gregorianYear, adjustDays = 0) {
+  const spans = [];
+  const approxHijriYear = toHijri(new Date(gregorianYear, 5, 1)).year;
+  for (const hy of [approxHijriYear - 1, approxHijriYear, approxHijriYear + 1]) {
+    const push = (month, day, key, days) => {
+      const g = toGregorian(hy, month, day, adjustDays);
+      if (g.getFullYear() === gregorianYear)
+        spans.push({ key, date: g, days, hijri: { year: hy, month, day } });
+    };
+    // 30 Sha'ban exists only when Sha'ban reaches thirty days. When it does, it
+    // is the day a reader must not fast as if it were Ramadan.
+    if (daysInHijriMonth(hy, 8) === 30) push(8, 30, 'dayOfDoubt', 1);
+    // The last ten nights: from 21 Ramadan to the night before Eid. The count is
+    // the month's own length minus the twenty days before it.
+    push(9, 21, 'lastTenNights', daysInHijriMonth(hy, 9) - 20);
+    // The six of Shawwal: any six days within the month, starting from the 2nd.
+    push(10, 2, 'sixOfShawwal', 6);
+  }
+  spans.sort((a, b) => a.date - b.date);
+  return spans;
+}
+
 export const EVENT_LABELS = Object.freeze({
   hijriNewYear: { en: 'Islamic New Year', ar: 'رأس السنة الهجرية' },
   ashura: { en: 'Day of Ashura', ar: 'يوم عاشوراء' },
