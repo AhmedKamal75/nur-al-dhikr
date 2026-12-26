@@ -194,17 +194,6 @@ export function renderMushaf(state, { preview = false } = {}) {
     wantAyah,
   });
 
-  const chaptersOf = (doc, rov) =>
-    doc.chapters
-      .map((chapter) => {
-        const banner = mushafSurahBannerHTML(state, chapter, lang, {
-          showBanner: chapter.startsHere,
-        });
-        const versesHtml = chapter.verses.map((v) => verseHTML(chapter, v, rov)).join(' ');
-        return `${banner}<span class="mushaf-verses">${versesHtml}</span>`;
-      })
-      .join(' ');
-
   /**
    * (2026-12-26) The page as the print sets it: one row per printed line, the
    * words the print puts on that line and no others. data/mushaf/lines.json is
@@ -216,9 +205,7 @@ export function renderMushaf(state, { preview = false } = {}) {
    * several .mushaf-ayah spans here - same data attributes, same handlers, one
    * roundel, on the segment that finishes the ayah.
    */
-  const linesOf = (doc, rov, pageNum) => {
-    const grid = state.mushaf?.lines?.pages?.[String(pageNum)];
-    if (!grid) return chaptersOf(doc, rov);
+  const linesOf = (doc, rov, grid) => {
     const bySurah = new Map(doc.chapters.map((c) => [Number(c.number), c]));
     let basmalaSurah = null;
     const rows = [];
@@ -323,6 +310,16 @@ export function renderMushaf(state, { preview = false } = {}) {
   const fontAttr = ` data-mushaf-font="${font.id}"`;
   const pageArticle = (pageNum, doc) => {
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
+    // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
+    // grid are two fetches, and the document usually lands first. Until the grid
+    // is here there is no page to draw: the old continuous-flow renderer used to
+    // stand in for it, which produced the right words in the right order on the
+    // WRONG LINES, with unnumbered roundels and two thirds of the page blank -
+    // Ahmed's screenshot of page 534, and a reader cannot tell that page from a
+    // real one. A skeleton says "wait"; a plausible page says nothing and lies.
+    // The fallback is deleted, not guarded: it was a second renderer for the
+    // Qur'an and nothing else used it.
+    const pageGrid = state.mushaf?.lines?.pages?.[String(pageNum)];
     return `
       <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
         <div class="mushaf-page__frame" aria-hidden="true">
@@ -344,7 +341,11 @@ export function renderMushaf(state, { preview = false } = {}) {
           ${juzLabel ? `<span class="mushaf-page__juz-medallion">${icon('rosette', { size: 11, className: 'mushaf-page__juz-rosette' })}${juzLabel}</span>` : ''}
           <span class="mushaf-page__surah-cartouche">${escapeHTML(doc?.chapters?.[0]?.titleAr ?? '')}${surahCartoucheCount(state, doc)}</span>
         </header>
-        <div class="mushaf-page__text">${doc ? linesOf(doc, { n: 0 }, pageNum) : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])}</div>
+        <div class="mushaf-page__text">${
+          doc && pageGrid
+            ? linesOf(doc, { n: 0 }, pageGrid)
+            : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
+        }</div>
         <footer class="mushaf-page__footer">
           <span class="mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
         </footer>
