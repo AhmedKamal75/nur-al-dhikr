@@ -152,6 +152,11 @@ const APP_SHELL = [
   'js/domain/calendar.js',
   'js/domain/mushafText.js',
   'js/domain/mushafBismillah.js',
+  // (2026-12-26) The printed line grid: where the words of a verse sit on a
+  // page. The page cannot render its rows without it, so a first visit that
+  // installs the service worker without it boots offline into a page with no
+  // text on it.
+  'js/domain/mushafLineRanges.js',
   'js/domain/occasionContent.js',
   'js/domain/celebrate.js',
   'js/domain/tasbihMeaning.js',
