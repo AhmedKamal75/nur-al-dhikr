@@ -31,8 +31,6 @@
     <string name="mushaf_mode_flow">مرن</string>
     <string name="mushaf_size_smaller">أصغر</string>
     <string name="mushaf_size_larger">أكبر</string>
-    <string name="mushaf_stop_at_max">لا يزيد حجم الحرف أكثر من هذا. الوضع المرن يترك بعض الأسطر أقصر بدل مدّها.</string>
-    <string name="mushaf_stop_at_min">لا يصغر حجم الحرف أكثر من هذا. الوضع الثابت يمدّ الأسطر حتى تبلغ الطرفين.</string>
     <string name="mushaf_page">صفحة %1$d</string>
     <string name="mushaf_next">التالي</string>
     <string name="mushaf_previous">السابق</string>
@@ -138,4 +136,5 @@
     <string name="method_short_UmmAlQura">أم القرى</string>
     <string name="method_short_MoonsightingCommittee">الرؤية</string>
     <string name="method_short_Egyptian">مصر</string>
+    <string name="mushaf_fit_page">ملاءمة الصفحة</string>
 </resources>

@@ -69,10 +69,13 @@ fun MushafReaderScreen(
     val position = remember { MushafPosition(context) }
     var page by remember { mutableStateOf(position.lastPage().let { if (pageNumber > 0) pageNumber else it }) }
     var mode by remember { mutableStateOf(MushafMode.FIXED) }
-    var scale by remember { mutableStateOf(1f) }
     var notice by remember { mutableStateOf<String?>(null) }
-    val atMax = stringResource(R.string.mushaf_stop_at_max)
-    val atMin = stringResource(R.string.mushaf_stop_at_min)
+    // THE READER'S SIZE IS THE FIT'S OWN ANSWER. There is no size dial: a reader
+    // who wants a closer look pinches, and one control takes the page back to the
+    // fitted state. The dial that used to be here offered a fifth of a page in each
+    // direction, explained its own limit in a sentence, and had no way home after a
+    // pinch - a control built because it was easy to build.
+    var fitRequest by remember { mutableStateOf(0) }
     val atFirstPage = stringResource(R.string.mushaf_stop_at_first_page)
     val surahs = remember { MushafSurahs.all(context) }
     val bookmarks = remember { MushafBookmarks(context) }
@@ -158,12 +161,16 @@ fun MushafReaderScreen(
                 }
             }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
             Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
-            TextButton(onClick = {
-                if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
-            }, modifier = Modifier.testTag("mushaf-zoom-out")) { Text("−", fontSize = 18.sp, color = ink) }
-            TextButton(onClick = {
-                if (scale >= MAX_SCALE) notice = atMax else { scale += STEP; notice = null }
-            }, modifier = Modifier.testTag("mushaf-zoom-in")) { Text("+", fontSize = 18.sp, color = ink) }
+            // ONE CONTROL BACK TO THE FITTED PAGE. After a pinch there is no other way
+            // home: the page is zoomed and panned and nothing returns it. This is that
+            // control, and it is the only thing the reader's size needs - the page's
+            // own size is the print's proportion, which the fit computes.
+            if (mode == MushafMode.FIXED) {
+                TextButton(
+                    onClick = { fitRequest += 1; notice = null },
+                    modifier = Modifier.testTag("mushaf-fit-page"),
+                ) { Text(stringResource(R.string.mushaf_fit_page), fontSize = 12.sp, color = ink) }
+            }
         }
         notice?.let {
             Text(
@@ -229,14 +236,14 @@ fun MushafReaderScreen(
             // the thing a mode called flow must do.
             MushafFlowPage(
                 pageNumber = page,
-                typeSp = FLOW_BASE_TYPE_SP * scale,
+                typeSp = FLOW_BASE_TYPE_SP,
                 modifier = Modifier.fillMaxWidth(),
             )
         } else {
         MushafGridPage(
             pageNumber = page,
             modifier = Modifier.fillMaxWidth(),
-            readerFontScale = scale,
+            fitRequest = fitRequest,
             // Flow mode is fixed mode with no stretch at all: the same page, the
             // same type, the same line breaks, and the ceiling at zero.
         )
@@ -245,12 +252,11 @@ fun MushafReaderScreen(
     }
 }
 
-/** The flow page's base type, before the reader's own scale. */
+/** The flow page's base type. Flow has no size control: the reader's size is the
+ *  fit's answer, and a size preference belongs in settings if a reader ever asks. */
 private const val FLOW_BASE_TYPE_SP = 20f
 
-private const val MIN_SCALE = 0.85f
-private const val MAX_SCALE = 1.25f
-private const val STEP = 0.05f
+
 
 @Composable
 private fun ModeChip(label: String, selected: Boolean, ink: Color, onClick: () -> Unit) {

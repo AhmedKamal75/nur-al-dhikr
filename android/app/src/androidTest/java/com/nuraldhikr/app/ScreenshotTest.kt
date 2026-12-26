@@ -27,6 +27,8 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -772,19 +774,16 @@ class ScreenshotTest {
     }
 
     /**
-     * THE DIAL AT BOTH ENDS, because a dial that renders in the middle and breaks at
-     * an end is the fault a still of the middle never shows. Each capture walks the
-     * dial to the stop and then ASSERTS the stop's own sentence is on screen, so the
-     * still cannot be a picture of "somewhere near the end": if the notice is not the
-     * at-the-stop string the test fails and no still is written.
+     * PINCH IN, THEN COME BACK - the two states the reader's size actually has.
+     *
+     * The size dial is gone: a reader who wants a closer look pinches, and one
+     * control takes the page back to the fitted state, which is the only way home
+     * once the page is zoomed and panned. These two stills are that pair, and the
+     * test asserts the pinch MOVED the page - if the two captures are identical the
+     * gesture never landed and the second still would be a picture of nothing.
      */
     @Test
-    fun mushafReaderAtMinimum() = captureDialEnd(down = true, still = "mushaf-reader-min.png")
-
-    @Test
-    fun mushafReaderAtMaximum() = captureDialEnd(down = false, still = "mushaf-reader-max.png")
-
-    private fun captureDialEnd(down: Boolean, still: String) {
+    fun mushafReaderZoomAndFit() {
         val (context, config) = localizedContext("ar")
         rule.setContent {
             CompositionLocalProvider(
@@ -797,30 +796,34 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        val button = if (down) "mushaf-zoom-out" else "mushaf-zoom-in"
-        val expected = context.getString(
-            if (down) com.nuraldhikr.app.R.string.mushaf_stop_at_min
-            else com.nuraldhikr.app.R.string.mushaf_stop_at_max,
-        )
-        // Eight steps of 0.05 cover the whole dial from either end; the loop stops as
-        // soon as the stop's sentence appears, and the cap means a dial that never
-        // reaches its stop fails here instead of hanging.
-        var reached = false
-        for (i in 0 until 12) {
-            if (rule.onAllNodesWithTag("mushaf-zoom-notice").fetchSemanticsNodes().isNotEmpty()) {
-                reached = true
-                break
-            }
-            rule.onNodeWithTag(button).performClick()
-            rule.waitForIdle()
+
+        rule.onNodeWithTag("mushaf-page").performTouchInput {
+            pinch(
+                start0 = center + androidx.compose.ui.geometry.Offset(-60f, -60f),
+                end0 = center + androidx.compose.ui.geometry.Offset(-260f, -260f),
+                start1 = center + androidx.compose.ui.geometry.Offset(60f, 60f),
+                end1 = center + androidx.compose.ui.geometry.Offset(260f, 260f),
+            )
         }
-        if (!reached) {
-            reached = rule.onAllNodesWithTag("mushaf-zoom-notice").fetchSemanticsNodes().isNotEmpty()
+        rule.waitForIdle()
+        val zoomed = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-zoomed.png", zoomed)
+
+        rule.onNodeWithTag("mushaf-fit-page").performClick()
+        rule.waitForIdle()
+        val fitted = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-fit.png", fitted)
+
+        val a = java.io.ByteArrayOutputStream().also {
+            zoomed.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        val b = java.io.ByteArrayOutputStream().also {
+            fitted.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        check(!a.contentEquals(b)) {
+            "the pinch changed nothing, so the fit still proves nothing: the gesture " +
+                "never landed on the page"
         }
-        check(reached) { "$still: the dial never reached its stop" }
-        val notice = rule.onNodeWithTag("mushaf-zoom-notice")
-        notice.assertTextEquals(expected)
-        save(still, rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     // FLOW IS FIXED WITH NO STRETCH AT ALL, not a smaller budget: the ceiling at

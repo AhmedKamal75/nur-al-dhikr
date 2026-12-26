@@ -29,8 +29,6 @@
     <string name="mushaf_mode_flow">Flow</string>
     <string name="mushaf_size_smaller">Smaller</string>
     <string name="mushaf_size_larger">Larger</string>
-    <string name="mushaf_stop_at_max">The type does not go larger than this. Flow mode leaves some lines short instead of stretching them.</string>
-    <string name="mushaf_stop_at_min">The type does not go smaller than this. Fixed mode stretches lines to both edges.</string>
     <string name="mushaf_page">Page %1$d</string>
     <string name="mushaf_next">Next</string>
     <string name="mushaf_previous">Previous</string>
@@ -102,4 +100,5 @@
     <string name="method_short_UmmAlQura">Umm al-Qura</string>
     <string name="method_short_MoonsightingCommittee">Moonsighting</string>
     <string name="method_short_Egyptian">Egyptian</string>
+    <string name="mushaf_fit_page">Fit page</string>
 </resources>

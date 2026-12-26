@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -193,6 +194,8 @@ fun MushafGridPage(
     // reversed the same move for the same reason.
     typeface: MushafTypeface = MushafTypeface.UthmanicHafs,
     readerFontScale: Float = 1f,
+    /** Increments when the reader asks for the fitted page; resets pinch and pan. */
+    fitRequest: Int = 0,
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
@@ -219,6 +222,12 @@ fun MushafGridPage(
     // reader can bring the type up without leaving the print's layout.
     var zoom by remember { mutableStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
+    // THE WAY BACK. Pinch and pan are the reader's; this resets them to the fitted
+    // page when the reader asks, and it is the only thing that can.
+    LaunchedEffect(fitRequest) {
+        zoom = 1f
+        pan = Offset.Zero
+    }
     val transform = rememberTransformableState { zoomChange, panChange, _ ->
         zoom = (zoom * zoomChange).coerceIn(1f, 5f)
         pan = if (zoom > 1f) pan + panChange else Offset.Zero
@@ -388,7 +397,8 @@ fun MushafGridPage(
         modifier = modifier
             .fillMaxSize()
             .onSizeChanged { box = it }
-            .transformable(transform),
+            .transformable(transform)
+            .testTag("mushaf-page"),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
