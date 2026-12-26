@@ -66,6 +66,13 @@ const MODES = [
     enter: async (page) => {
       await page.goto('./#/quran?id=112');
       await expect(page.locator('.ayah-card').first()).toBeVisible({ timeout: 25000 });
+      // (5.17.347) The reader's controls moved into the slide-in panel, the
+      // immersive button with them: one control above the page, the rest one
+      // tap away. The mode is reached the way a reader reaches it now.
+      await page.locator('[data-action="reader-controls-toggle"]').first().click();
+      await expect(page.locator('[data-reader-controls].is-open')).toHaveCount(1, {
+        timeout: 8000,
+      });
       await page.locator('[data-action="quran-toggle-immersive"]').first().click();
       await expect(page.locator('body.is-reader-immersive')).toHaveCount(1, { timeout: 8000 });
     },

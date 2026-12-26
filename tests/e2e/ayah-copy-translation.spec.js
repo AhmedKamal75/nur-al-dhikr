@@ -94,6 +94,10 @@ const translationParagraph = (detail) =>
 test.describe('Copy produces what the screen shows', () => {
   test('the ayah card copies the translation while the card is showing it', async ({ page }) => {
     await boot(page);
+    // (5.17.347) The translation is off on a fresh install now, so "shown" has
+    // to be asked for. The case's intent is unchanged: what the copy carries is
+    // what the card is showing - only the way it gets shown moved.
+    await setTranslation(page, true);
     const card = await openReader(page);
     const shown = card.locator('.ayah-card__translation').first();
     await expect(shown, 'the card renders the translation by default').toBeVisible({
@@ -139,6 +143,9 @@ test.describe('Copy produces what the screen shows', () => {
     page,
   }) => {
     await boot(page);
+    // (5.17.347) As above: the detail follows the same setting, which now
+    // starts off, so the case asks for the translation before it opens.
+    await setTranslation(page, true);
     const detail = await openDetail(page);
     const shown = translationParagraph(detail).first();
     await expect(shown, 'the detail renders the translation by default').toBeVisible({

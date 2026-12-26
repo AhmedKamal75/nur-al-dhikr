@@ -73,6 +73,17 @@ async function openDetail(page, clipboardMode) {
   return detail;
 }
 
+/** Flip the real settings switch. (5.17.347) The translation starts off, so a
+ * case that reads the detail's translation has to ask for it first. */
+async function setTranslation(page) {
+  await page.goto('#/settings');
+  await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
+  const input = page.locator('input[data-action="toggle-setting"][data-key="showTranslation"]');
+  await expect(input).toHaveCount(1, { timeout: 20000 });
+  if (!(await input.isChecked())) await input.evaluate((el) => el.click());
+  await expect(input).toBeChecked();
+}
+
 const writes = (page) => page.evaluate(() => window.__writes);
 
 test.describe('Copy link in the ayah detail row', () => {
@@ -121,6 +132,9 @@ test.describe('Copy link in the ayah detail row', () => {
   });
 
   test('the Share button and the plain Copy button are unchanged', async ({ page }) => {
+    // (5.17.347) The translation is off on a fresh install, and this case reads
+    // the translation the detail is showing, so it turns it on first.
+    await setTranslation(page);
     const detail = await openDetail(page, 'ok');
     const copy = detail.locator('[data-action="mushaf-copy-ayah"]');
     const { surah, ayah, text } = await copy.evaluate((el) => ({

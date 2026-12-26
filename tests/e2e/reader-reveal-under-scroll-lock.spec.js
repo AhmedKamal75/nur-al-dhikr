@@ -251,6 +251,11 @@ test('a state change after landing does not drag the reader back @state', async 
   expect(await scrollNow(page)).toBeLessThan(200);
   // One ordinary state change in the same view and the same URL: the follow
   // toggle. `?ay=255` is still in the hash when the view re-renders.
+  // (5.17.347) The toggle lives in the reader's slide-in panel now, so the
+  // reader opens the panel first - the panel is not the state change under
+  // test, the follow toggle is.
+  await page.locator('[data-action="reader-controls-toggle"]').first().click();
+  await expect(page.locator('[data-reader-controls].is-open')).toHaveCount(1, { timeout: 8000 });
   await page.locator(FOLLOW).first().click();
   await page.waitForTimeout(1800);
   expect(await scrollNow(page), 'a re-render must not drag the reader back').toBe(0);

@@ -56,7 +56,17 @@ for (const [lang, width, hash] of CASES) {
     expect(m.head.w, 'head has real width').toBeGreaterThan(40);
     expect(m.head.l, 'head starts inside the screen').toBeGreaterThanOrEqual(-1);
     expect(m.head.r, 'head ends inside the screen').toBeLessThanOrEqual(m.vw + 1);
-    expect(m.actions.length).toBeGreaterThan(0);
+    // (5.17.347) The reader's topbar no longer carries action buttons: the
+    // reader's controls live in the slide-in panel, so there is nothing up
+    // here to cover the heading. The intent is what survived - the heading is
+    // never covered - so the mechanism splits: the list routes still carry
+    // their actions and are still checked against them, the reader routes
+    // assert there are none rather than pretending a button exists to check.
+    if (hash.startsWith('#/quran/')) {
+      expect(m.actions.length, 'the reader header carries no action buttons').toBe(0);
+    } else {
+      expect(m.actions.length, 'the list header still carries its actions').toBeGreaterThan(0);
+    }
     for (const a of m.actions)
       expect(hit(a, m.head), 'an action button covers the head').toBe(false);
     for (const s of m.siblings) expect(hit(s, m.head), 'a chip covers the head').toBe(false);
