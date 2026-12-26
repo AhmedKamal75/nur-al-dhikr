@@ -220,9 +220,11 @@ export function renderMushaf(state, { preview = false } = {}) {
     const grid = state.mushaf?.lines?.pages?.[String(pageNum)];
     if (!grid) return chaptersOf(doc, rov);
     const bySurah = new Map(doc.chapters.map((c) => [Number(c.number), c]));
+    let basmalaSurah = null;
     const rows = [];
     for (const row of grid) {
       if (row.t === 'surah') {
+        basmalaSurah = row.s;
         const chapter = bySurah.get(Number(row.s));
         const banner = chapter
           ? mushafSurahBannerHTML(state, chapter, lang, {
@@ -236,8 +238,12 @@ export function renderMushaf(state, { preview = false } = {}) {
         continue;
       }
       if (row.t === 'basmala') {
+        // The basmala row belongs to the surah whose band precedes it, and the
+        // grid does not repeat that number on the row itself. Carrying it here
+        // is what lets a reader of the DOM - or a test - ask whose basmala this
+        // is, which the old band element answered by nesting.
         rows.push(
-          `<div class="mushaf-line mushaf-line--basmala" data-line="${row.n}"><span class="mushaf-line__basmala">${escapeHTML(MUSHAF_BISMILLAH)}</span></div>`
+          `<div class="mushaf-line mushaf-line--basmala" data-line="${row.n}"${basmalaSurah ? ` data-surah="${basmalaSurah}"` : ''}><span class="mushaf-line__basmala">${escapeHTML(MUSHAF_BISMILLAH)}</span></div>`
         );
         continue;
       }
@@ -252,6 +258,7 @@ export function renderMushaf(state, { preview = false } = {}) {
           verseHTML(chapter, verse, rov, {
             tokenRange: [bounds.from, bounds.to],
             showMarker: bounds.last,
+            markTarget: bounds.first,
           })
         );
       }

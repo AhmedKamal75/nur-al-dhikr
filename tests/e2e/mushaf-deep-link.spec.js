@@ -145,10 +145,13 @@ test.describe('mushaf Basmala', () => {
     page.evaluate(() =>
       [
         ...new Set(
-          [...document.querySelectorAll('.mushaf-bismillah')]
-            .map((b) => b.querySelector('[data-surah]'))
+          // (v5.17.347) The basmala is a row of the print's line grid now, not a
+          // band element, so "whose basmala is this" is answered by the row's own
+          // data-surah rather than by an element inside a band.
+          [...document.querySelectorAll('.mushaf-line--basmala')]
+            .map((b) => b.dataset.surah || b.querySelector('[data-surah]')?.dataset.surah)
             .filter(Boolean)
-            .map((el) => Number(el.dataset.surah))
+            .map(Number)
         ),
       ].sort((a, b) => a - b)
     );
@@ -234,7 +237,12 @@ test.describe('mushaf Basmala', () => {
     // The guard for Al-Fatiha must not have been widened by accident. If the
     // exclusion became "any surah starting with the phrase", this catches it.
     await page.goto('./#/mushaf?page=2');
-    await expect(page.locator('.mushaf-bismillah')).toBeVisible({ timeout: 25000 });
+    // (v5.17.347) The page draws its basmala as the print does - a row of the
+    // line grid, .mushaf-line--basmala - and the surah band now carries only the
+    // surah's name, because the band and the grid were each drawing one and page
+    // 604 showed the basmala twice. The assertion follows the basmala to the row
+    // that renders it; it still fails if page 2 opens without one.
+    await expect(page.locator('.mushaf-line--basmala')).toBeVisible({ timeout: 25000 });
     expect(await headerSurahs(page)).toContain(2);
   });
 });

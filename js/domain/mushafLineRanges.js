@@ -74,5 +74,13 @@ export function unitRangeToTokens(text, fromUnit, toUnit) {
   ) {
     return null;
   }
-  return { from: units[from - 1].from, to: units[to - 1].to, last: to === units.length };
+  return {
+    from: units[from - 1].from,
+    to: units[to - 1].to,
+    // Which end of the verse this slice is: the FIRST segment carries the
+    // deep-link target mark and the LAST carries the roundel, so a verse split
+    // across lines is still one verse to a reader and one element to a query.
+    first: from === 1,
+    last: to === units.length,
+  };
 }

@@ -52,7 +52,7 @@ export function createVerseMarkup({
    * printed line carries; `showMarker` puts the roundel on the segment that
    * ends the ayah (a sliced ayah must not repeat its number on every line).
    */
-  return (chapter, v, rov, { tokenRange = null, showMarker = true } = {}) => {
+  return (chapter, v, rov, { tokenRange = null, showMarker = true, markTarget = true } = {}) => {
     const bmKey = `${chapter.number}:${v.number}`;
     const isMarked = bookmarkedKeys.has(bmKey);
     const isReciting = state.surahPlayback?.active && state.recitingAyahKey === bmKey;
@@ -101,7 +101,14 @@ export function createVerseMarkup({
     const sajdaMark = isSajda
       ? `<span class="mushaf-ayah__sajda" title="${t('mushaf.sajda', lang)}">\u06E9</span>`
       : '';
-    const isTarget = wantSurah === Number(chapter.number) && wantAyah === Number(v.number);
+    // (v5.17.347) A sliced ayah is several spans, so the target mark has to be
+    // given to exactly ONE of them: marking every segment made a deep link to
+    // 2:255 produce six .mushaf-ayah--target elements on page 42, and the reveal
+    // contract (and its spec) asks for the verse to be marked, singular. The
+    // FIRST segment carries it, because that is where the verse begins and where
+    // a reader's eye has to land.
+    const isTarget =
+      wantSurah === Number(chapter.number) && wantAyah === Number(v.number) && markTarget;
     const markerHtml = showMarker
       ? `<span class="mushaf-ayah__marker" data-action="mushaf-ayah-tap" data-surah="${chapter.number}" data-ayah="${v.number}" ${markerAttrs}><span class="mushaf-ayah__roundel">${toEasternArabicNumerals(v.number)}</span></span>`
       : '';
