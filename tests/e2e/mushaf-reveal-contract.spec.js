@@ -14,6 +14,10 @@
  * because no code path puts it back, and it keeps the fix honest afterwards.
  */
 import { test, expect } from './fixtures.js';
+// The reveal's own window, imported rather than copied: a test that waits a
+// different number of milliseconds than the watch runs is testing a number it
+// invented, which is exactly what this spec had been doing.
+import { KEEP_IN_VIEW_ARRIVAL_TIMEOUT_MS } from '../../js/app/keepInView.js';
 
 const TARGET = '.mushaf-ayah--target[data-surah="2"][data-ayah="255"]';
 
@@ -165,8 +169,13 @@ test('after the reveal window closes, the app does not drag the reader back', as
   });
   await expect.poll(async () => (await box(page)).inView, { timeout: 10000 }).toBe(true);
 
-  // Past the window (3000ms from the reveal), plus room to be sure.
-  await page.waitForTimeout(4000);
+  // Past the window, and the window is not 3000ms: it is
+  // KEEP_IN_VIEW_ARRIVAL_TIMEOUT_MS = 15000 in app/keepInView.js, so a watch armed
+  // by this deep link is still alive at four seconds and correctly pulls the verse
+  // back - which is what this test used to read as the app dragging the reader.
+  // The wait is read from the constant rather than typed, so the test cannot drift
+  // from the window it is testing: 15000 plus room for the settle timer.
+  await page.waitForTimeout(KEEP_IN_VIEW_ARRIVAL_TIMEOUT_MS + 1500);
 
   // Scroll as far as the document allows, then require that to be a real
   // position. "The app did not move the scroll" proves nothing at scrollY 0,
