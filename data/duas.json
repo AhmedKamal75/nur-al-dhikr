@@ -3941,13 +3941,13 @@
           },
           "reference": {
             "collection": "Quran",
-            "book": "Ta-Ha",
+            "book": "",
             "chapter": "20",
             "hadith": "25-28",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -3983,13 +3983,13 @@
           },
           "reference": {
             "collection": "Quran",
-            "book": "Ta-Ha",
+            "book": "",
             "chapter": "20",
             "hadith": "114",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -4608,13 +4608,13 @@
           },
           "reference": {
             "collection": "Qur'an",
-            "book": "Surah Ta-Ha",
+            "book": "",
             "chapter": "",
             "hadith": "20:114",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -14457,13 +14457,13 @@
           },
           "reference": {
             "collection": "Qur'an",
-            "book": "Surah an-Nisa",
+            "book": "",
             "chapter": "",
             "hadith": "4:86",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
           },
           "grade": "Quran",
           "custom_grade": {
