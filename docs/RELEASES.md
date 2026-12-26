@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.346 - The du'a cards' citations hold, and the typeface is two rows
+
+Date: 2026-12-26
+
+- Thirteen du'a cards had a citation their page does not support: eight now cite the page that carries them, and five that had no page to point at no longer claim one. Three cards that never had a citation now say what they are instead of showing an empty space. The Arabic typeface setting is two rows now: the adhkar, the du'a cards and the tasbih follow the first, the Qur'an reader follows the second, and the mushaf page keeps its own face.
+
+Arabic title: إحالات بطاقات الأدعية تسندها صفحاتها، والخط صار صفّين
+
+Arabic: ثلاث عشرة بطاقة أدعية كانت تحمل إحالة لا تسندها صفحتها: ثمانٍ منها تُحيل الآن إلى الصفحة التي تحملها، وخمسٌ لم يكن لها ما تُحال إليه لم تعد تدّعي إحالة. وثلاث بطاقات لم تكن تُحيل إلى شيء صارت تقول ما هي بدل أن تعرض فراغًا. وصار إعداد الخط العربي صفّين: الأذكار وبطاقات الأدعية والمسبحة يتبعن الأول، وقارئ القرآن يتبع الثاني، وصفحة المصحف تبقى على خطها.
+
 ## v5.17.345 - The du'a cards' citations are corrected
 
 Date: 2026-12-26
