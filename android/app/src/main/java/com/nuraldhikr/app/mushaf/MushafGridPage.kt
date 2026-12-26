@@ -406,10 +406,20 @@ fun MushafGridPage(
             .testTag("mushaf-page"),
         contentAlignment = Alignment.TopCenter,
     ) {
+        // THE PAGE SITS IN THE SURFACE, NOT AT THE TOP OF IT. A page pinned to the
+        // top with a quarter of the screen dead below it reads as unfinished; the
+        // same space split above and below reads as a page with margins. Equal
+        // spacers do it, and because the spacers and the page then add up to the
+        // surface there is no scroll range, so nothing can be scrolled away. A
+        // window shorter than the page still gets no spacer and still scrolls.
+        val verticalPad = ((box.height - pageHeight) / 2f).coerceAtLeast(0f)
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+        androidx.compose.foundation.layout.Spacer(
+            Modifier.height(with(density) { verticalPad.toDp() }),
+        )
         // The page, at the print's proportions, centred in the surface. What is
         // left of the surface is margin, which is where a book's page sits on a
         // table: a page does not stretch to fill the table.
@@ -430,6 +440,10 @@ fun MushafGridPage(
                     scaleY = zoom
                     translationX = pan.x
                     translationY = pan.y
+                    // A page laid on a surface casts a little shadow; without one
+                    // the paper reads as a rectangle pasted on the screen rather
+                    // than as a page resting on something.
+                    shadowElevation = with(density) { 6.dp.toPx() }
                 }
                 .background(paper.backgroundColor),
         ) {
@@ -566,6 +580,9 @@ fun MushafGridPage(
                 }
             }
         }
+        androidx.compose.foundation.layout.Spacer(
+            Modifier.height(with(density) { verticalPad.toDp() }),
+        )
         }
     }
 }

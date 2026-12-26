@@ -771,7 +771,19 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
-        save("mushaf-reader.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        val reader = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader.png", reader)
+        // THE PAGE IS CENTRED, NOT PINNED TO THE TOP. The band above and the band
+        // below are the same surface, so they have to be the same size; a page at
+        // the top with a quarter of the screen dead under it reads as unfinished.
+        // Measured from the paper's own pixels rather than from a layout number,
+        // because the paper is what the reader sees.
+        val bounds = paperBoundsPx(reader)
+        val above = bounds[1]
+        val below = reader.height - 1 - bounds[3]
+        check(kotlin.math.abs(above - below) <= 8) {
+            "the page is not centred: $above px of surface above it and $below px below"
+        }
     }
 
     /**
@@ -1027,4 +1039,36 @@ private fun paperAreaPx(bitmap: android.graphics.Bitmap): Long {
         y += 4
     }
     return count * 16
+}
+
+/**
+ * The page's own paper in a still: left, top, right, bottom, in pixels.
+ *
+ * The paper is the only near-white surface on the screen, which is what makes it
+ * findable without asking the layout what it thinks it did.
+ */
+private fun paperBoundsPx(bitmap: android.graphics.Bitmap): IntArray {
+    var left = bitmap.width
+    var top = bitmap.height
+    var right = -1
+    var bottom = -1
+    var y = 0
+    while (y < bitmap.height) {
+        var x = 0
+        while (x < bitmap.width) {
+            val p = bitmap.getPixel(x, y)
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            if (r > 200 && g > 190 && b > 160) {
+                if (x < left) left = x
+                if (x > right) right = x
+                if (y < top) top = y
+                if (y > bottom) bottom = y
+            }
+            x += 2
+        }
+        y += 2
+    }
+    return intArrayOf(left, top, right, bottom)
 }

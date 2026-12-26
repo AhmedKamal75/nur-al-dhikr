@@ -100,6 +100,15 @@ fi
 echo "app process still dead when the notification was read: confirmed"
 
 # ---------------------------------------------------------------------------
+# WHY THIS JOB IS DISPATCHED AND NOT PUSHED, AND WHY IT IS DISPATCHED AFTER THE
+# PUSH RUN HAS FINISHED. A workflow_dispatch that lands while another run on the
+# same ref is queued is dropped when a newer run enters the concurrency group -
+# silently, with no failing check anywhere, which is how one round produced no
+# alert proof at all and looked like a green-ish day. So: push, wait for that
+# run to complete, then dispatch. The proof job itself is gated on inputs.alert,
+# so a push never runs it.
+#
+# ---------------------------------------------------------------------------
 # THE SECOND SCENARIO: A REBOOT. Every alarm Android holds is deleted when the
 # device shuts down, so this is the path that decides whether a reader who restarts
 # their phone still gets an alert - and the app claims it re-arms on BOOT_COMPLETED.
