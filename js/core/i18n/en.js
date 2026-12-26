@@ -1965,6 +1965,8 @@ export const en = {
   'hadith.openBook': 'Open the book',
   'hadith.sourceNote':
     'Texts from the six canonical books — Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami\u2019 at-Tirmidhi, Sunan an-Nasa\u2019i and Sunan Ibn Majah — plus the Forty Hadith of an-Nawawi and Forty Hadith Qudsi; classical public-domain collections (see About \u2192 Sources). Chapter headings are shown in English as published by the source dataset.',
+  'about.quranCorpus':
+    "Qur'an: the Uthmani text is the KFGQPC Hafs text, and the mushaf's verse text is Tanzil's Uthmani text. Root, part of speech, i'rab and sarf come from the Quranic Arabic Corpus. Provenance in data/SOURCES.md.",
   'about.hadithSources':
     'Ahadeeth library: the six canonical books (the two Sahihs and the four Sunans) plus the Forty of an-Nawawi and Forty Hadith Qudsi — 34,239 hadith of public-domain texts, obtained via the CC0 hadith-api dataset (full provenance in data/SOURCES.md).',
   'about.scopeSunni':

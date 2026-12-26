@@ -2719,7 +2719,7 @@ job: The About page answers what a person actually asks when they open it: what 
 - exports: `whatsNewHTML` (function), `renderAbout` (function)
 - emits: `navigate`
 - handles: —
-- i18n: `about.builtWith`, `about.capabilities`, `about.guide`, `about.guideHint`, `about.hadithSources`, `about.mission`, `about.offline`, `about.offlineBody`, `about.privacy`, `about.privacyBody`, `about.scopeSunni`, `about.sources`, `about.title`, `about.verifyNote`, `about.version`, `about.whatItIs`, `about.whatItIsBody`, `about.whatsNew`, `about.whatsNewEnglish`, `about.whatsNewLoading` (+3 more)
+- i18n: `about.builtWith`, `about.capabilities`, `about.guide`, `about.guideHint`, `about.hadithSources`, `about.mission`, `about.offline`, `about.offlineBody`, `about.privacy`, `about.privacyBody`, `about.quranCorpus`, `about.scopeSunni`, `about.sources`, `about.title`, `about.verifyNote`, `about.version`, `about.whatItIs`, `about.whatItIsBody`, `about.whatsNew`, `about.whatsNewEnglish` (+4 more)
 - routes: —
 
 ### `js/views/ambient.js`

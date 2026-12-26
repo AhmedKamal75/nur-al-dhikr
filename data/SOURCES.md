@@ -89,8 +89,7 @@ Derived from the **Quranic Arabic Corpus** morphological annotation
 release at [mustafa0x/quran-morphology](https://github.com/mustafa0x/quran-morphology).
 Original corpus data is free to use, copy, and redistribute for any
 non-commercial purpose provided the source is acknowledged — acknowledged
-here. As of 26 December 2026 the app's About screen does not name the corpus;
-this line changes when it does.
+here, and in the in-app About screen.
 
 ## English word-by-word gloss & transliteration
 

@@ -1305,7 +1305,7 @@ body.tajweed-underlines-off .tajweed {
    is 1.13, where its widest row (page 578) fills the measure exactly. One number
    cannot serve both, so each face carries the size its own rows allow. */
 .mushaf-page[data-mushaf-font='scheherazade'] {
-  --mushaf-line-fit: 1.13;
+  --mushaf-line-fit: 1.10;
 }
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);

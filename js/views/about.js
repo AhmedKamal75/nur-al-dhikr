@@ -198,6 +198,7 @@ export function renderAbout(state, flags = {}) {
       <summary class="about-disclosure__summary">${t('about.sources', lang)}</summary>
       <div class="about-disclosure__body">
         <ul class="source-list">${sources}</ul>
+        <p class="panel__subtext">${t('about.quranCorpus', lang)}</p>
         <p class="panel__subtext">${t('about.hadithSources', lang)}</p>
         <p class="panel__subtext">${t('content.aiAssistance', lang)}</p>
         <p class="panel__subtext">${t('content.reviewPendingLong', lang)}</p>
