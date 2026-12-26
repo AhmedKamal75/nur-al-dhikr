@@ -13,19 +13,29 @@ the word ranges it carries, expressed as ranges into our own verse text. It is
 line boundaries only. **No text is taken from it**: the app's Quran text is our
 own and is not changed by this file.
 
-**Which edition, and how that was established.** The KFGQPC V1 layout, the
-1405H print. It was chosen by measurement, not by name. Running each candidate
-edition's page boundaries against our 604 pages in `data/mushaf/`:
+**Which edition, and what this repository can establish.** The shipped files
+name their own source in their header: the KFGQPC V2 1421H print via QUL, CC BY
+4.0. That header is an assertion by whatever produced the files, and this
+repository cannot confirm it. The only builder here,
+`android/scripts/build-mushaf-lines.py`, reads a V1 1405H mirror
+(`qpc-v1-15-lines.db`), writes a header naming V1, and emits a different shape
+from the files that ship — its placement groups and its page records do not
+match theirs — so it did not produce them. Beyond their own header, what print
+the shipped bytes are is **unestablished in this tree**.
+
+An earlier revision of this file stated the V1 1405H print and carried this
+table:
 
 | Edition           | Pages that differ from ours |
 | ----------------- | --------------------------- |
 | KFGQPC V1 (1405H) | 0 of 604                    |
 | KFGQPC V2 (1421H) | 36 of 604                   |
 
-Our pagination is Tanzil's, page for page (0 of 604 differ against
-`tanzil.net/res/text/metadata/quran-data.js`), and the 1405H print agrees with
-it everywhere. The V2 result is reported alongside because a zero on its own
-would not have shown that the comparison can tell two editions apart.
+Both numbers are **unmeasured here**, not measured and stale: neither the QUL
+SQLite nor a Tanzil export is committed, so neither comparison can be repeated
+in this repository, and the run that reported them left no artifact behind.
+Recorded as a past report rather than a standing fact. Nothing in the app
+depends on either number: the app reads the committed files.
 
 **Where the bytes came from.** QUL (the Quranic Universal Library,
 <https://qul.tarteel.ai/>) publishes the layout as a SQLite file at
@@ -44,11 +54,12 @@ and not QUL's own bytes. The hashes record that honestly:
 | QUL's published SQLite | `08dfa14d1099bcd0591925309234fbdc` |
 
 They differ, which means QUL has either republished the file since the mirror
-was taken or the mirror re-exported it. The content still passes the acceptance
-test (0 of 604 pages differ). QUL's own file, obtained with an account, remains
-the preferred provenance and would replace the mirror's bytes if it ever
-arrives; nothing in the app depends on which copy was used, because the
-committed `lines.json` is what the app reads.
+was taken or the mirror re-exported it. Both hashes are of that mirror's SQLite,
+the input the script reads; neither is a hash of the committed JSON. QUL's own
+file, obtained with an account, remains the preferred provenance for the V1
+work and would replace the mirror's bytes if it ever arrives; nothing in the app
+depends on which copy was used, because the committed files are what the app
+reads.
 
 **Terms.** The QUL resource page states the licence as **CC BY 4.0**. That is
 what QUL publishes and it is what we rely on, with attribution to QUL and the
