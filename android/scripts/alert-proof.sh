@@ -39,10 +39,16 @@ adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertForTheRunner 2>&1 | tee "$OUT/arm.log"
 
-AT="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
+# `|| true` IS LOAD-BEARING: the script runs with set -e, and a command
+# substitution that returns non-zero kills it silently - which is what happened
+# when the file was missing, so the run failed with no message at all.
+AT="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r' || true)"
 if [ -z "$AT" ]; then
   echo "::error::no armed time from the test: either the proof argument never reached the runner, or the test skipped. It writes files/alert-proof-at.txt only when it really armed an alarm."
+  echo "run-as says:"
   adb shell run-as "$PKG" ls -l files 2>&1 | head -20 || true
+  echo "the test's own output:"
+  tail -30 "$OUT/arm.log" 2>/dev/null || true
   exit 1
 fi
 echo "the test armed an alert for $AT (epoch ms)"
@@ -119,7 +125,7 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
 adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertAcrossAReboot
-AT2="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
+AT2="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r' || true)"
 if [ -z "$AT2" ]; then
   echo "::error::the reboot scenario never armed an alert: files/alert-proof-at.txt missing after the second run"
   exit 1
