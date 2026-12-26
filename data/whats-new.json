@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.346",
+      "title": "The Mushaf page is the printed page",
+      "titleAr": "صفحة المصحف هي الصفحة المطبوعة",
+      "date": "2026-12-26",
+      "en": "The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. …",
+      "ar": "صفحة المصحف ترسم الآن صفحة مصحف المدينة المطبوع نفسها: الأسطر الخمسة عشر ذاتها، وينتهي كل سطر حيث ينتهي سطر المطبوع، على نفس عرض النص، داخل إطار مرسوم على غراره. وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة."
+    },
+    {
       "version": "5.17.345",
       "title": "The Mushaf page breaks where the print breaks",
       "titleAr": "صفحات المصحف كالمطبوع",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "The library is smaller tonight, and every card left in it says where it came from. What left was what no source could be shown for, what remains names the narration it came from, and seventeen supplications joined it with their citations.",
       "ar": "صارت المكتبة أصغر، وكل بطاقة فيها تُنسب إلى مصدرها: ما خرج منها هو ما لم يُوجد له مصدر، وما بقي يذكر الرواية التي جاء منها، وانضم إليها سبعة عشر دعاءً بإحالاتها. وصارت البطاقات التي لا ترجمة لها تقول «بالعربية فقط» بدل أن تعتذر، وصار لسبع بطاقات ترجمة منشورة باسم مصدرها."
-    },
-    {
-      "version": "5.17.341",
-      "title": "The tafsir panel fills, and the Arabic citation names its surah",
-      "titleAr": "لوحة التفسير تُملأ، والإحالة العربية تذكر السورة",
-      "date": "2026-12-25",
-      "en": "The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.",
-      "ar": "صارت لوحة التفسير تحت الآية تُملأ، وصار النقر على مصدر داخلها يملأ اللوحة التي أمامك بدل أن ينقلك إلى شاشة الدراسة. وفي العربية صارت الإحالة تذكر السورة مع رقم الآية، فتجِد الآية التي يسمّيها النص الإنجليزي."
     }
   ]
 }

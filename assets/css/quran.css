@@ -4625,7 +4625,7 @@ body.is-mushaf-dragging #main .mushaf-book {
      the illuminated margin as light panels, so the vine reads behind them
      rather than through them. */
   position: relative;
-  z-index: 2;
+  z-index: var(--z-raised);
   margin-block-start: -14px;
   padding-block: 1px var(--space-1);
   border-block-end: 0;

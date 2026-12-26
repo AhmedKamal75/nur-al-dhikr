@@ -1,3 +1,7 @@
+# v5.17.346 - The Mushaf page is the printed page
+
+- The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. Your saved place follows the ayah you were reading rather than the page number it used to sit on.
+
 # v5.17.345 - The Mushaf page breaks where the print breaks
 
 - Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.

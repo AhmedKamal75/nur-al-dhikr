@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.345",
+  "version": "5.17.346",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -3116,8 +3116,13 @@
     },
     {
       "path": "mushaf/division.json",
-      "bytes": 594485,
-      "sha256": "65e55875f8ffee5cea7f46d7fb009f7ec394acb94355ada78404889b17f5ecb9"
+      "bytes": 748011,
+      "sha256": "74e35850b77158d598738de80b5c435aa7ec014cddebcd568b7fd986c1e6720b"
+    },
+    {
+      "path": "mushaf/lines.json",
+      "bytes": 454219,
+      "sha256": "08529235200476620c297cebd309e01846cb96520c705e5b5f63ffb099f0ed2e"
     },
     {
       "path": "mushaf/pagination.json",
@@ -11791,8 +11796,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4660,
-      "sha256": "201b089a23cc4e9ab268feafdd15c2cc9972856ddf3629e496dd3c65c8b6230b"
+      "bytes": 4595,
+      "sha256": "a8be1363ba7e44fa56bbd61d31889ddd8c2e0c5223a24a6a7d9804973aa8d121"
     },
     {
       "path": "zakat-notes.json",

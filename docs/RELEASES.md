@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.346 - The Mushaf page is the printed page
+
+Date: 2026-12-26
+
+- The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. Your saved place follows the ayah you were reading rather than the page number it used to sit on.
+
+Arabic title: صفحة المصحف هي الصفحة المطبوعة
+
+Arabic: صفحة المصحف ترسم الآن صفحة مصحف المدينة المطبوع نفسها: الأسطر الخمسة عشر ذاتها، وينتهي كل سطر حيث ينتهي سطر المطبوع، على نفس عرض النص، داخل إطار مرسوم على غراره. وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة.
+
 ## v5.17.345 - The Mushaf page breaks where the print breaks
 
 Date: 2026-12-26
