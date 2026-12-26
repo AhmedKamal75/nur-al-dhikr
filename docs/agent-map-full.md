@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 294 — data files: 31 — tests: 420
+- js modules: 294 — data files: 32 — tests: 421
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1137,6 +1137,12 @@ job: mushaf page inventory
 job: library:pdf-duas (see data/catalog.json)
 
 - shape: `object{schema_version, metadata, categories} schema_v2`
+
+### `data/prayer-countries-ar.json`
+
+job: corpus
+
+- shape: `object{locale, schema_version, countries} schema_v1`
 
 ### `data/prayer-methods.json`
 
@@ -9134,6 +9140,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/player-race.test.js` — B1 regression: concurrent play() calls must be safe. Loser unwinds silently (no ghost error), winner owns the element src, and blob URLs are never leaked. (pins: —)
 - `tests/playlists.test.js` — recitation queues: the reducer contract (create/rename/delete/add/remove with hostile-shape guards) + the restore sanitizer boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/practice-retry-action.test.js` — (no header comment) (pins: —)
+- `tests/prayer-countries-ar.test.js` — the Arabic country rows cover the asset exactly, and each row says how its name was obtained. WHY THIS EXISTS. The country notes a reader sees are English in the Arabic (pins: —)
 - `tests/prayer-method-line.test.js` — merged-plan item 4: the active prayer method in plain text. The method lived only in the calc sheet and onboarding; the prayer hero (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`, `../js/views/prayer.js`)
 - `tests/prayer-methods-unchanged.test.js` — (v5.17.322, C98) the other six methods did not move. C98 replaced the Moonsighting Committee's 18/18 approximation with the rule (pins: `../js/domain/prayer.js`)
 - `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/domain/prayer.js`)
