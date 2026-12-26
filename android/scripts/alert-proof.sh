@@ -356,7 +356,12 @@ NOTIF_WAIT_MAX=960
 NOTIF_ELAPSED=0
 while [ "$NOTIF_ELAPSED" -lt "$NOTIF_WAIT_MAX" ]; do
   adb shell dumpsys notification --noredact > "$OUT/notification-after-reboot.txt"
-  if grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt"; then break; fi
+  # THE LOOP MUST ASK FOR THE SAME THING THE CHECK AFTER IT DOES. It waited on any
+  # notification of ours, and the promise notice from the reboot satisfied that at
+  # once - so the loop broke at zero seconds and the check that followed correctly
+  # found no prayer alert. A wait that accepts the wrong record ends the wait early
+  # and blames the app for the time it did not give it.
+  if grep -qE "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification-after-reboot.txt"; then break; fi
   sleep 10
   NOTIF_ELAPSED=$((NOTIF_ELAPSED + 10))
 done
@@ -368,7 +373,9 @@ adb logcat -d -v time > "$OUT/logcat-after-reboot.txt" || true
 # check called it green. A loose check in one branch of a proof is a hole in the
 # whole proof.
 if ! grep -qE "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification-after-reboot.txt"; then
-  echo "::error::no notification RECORD for $PKG after the reboot scenario - the shade may be empty even though the package name appears in the dump"
+  echo "::error::no PRAYER notification record (channel=$CHANNEL_ALERT) for $PKG after the reboot scenario, after waiting ${NOTIF_ELAPSED}s - the shade may be empty even though the package name appears in the dump"
+  echo "what the app did post after the reboot:"
+  grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt" | head -5 || true
   adb shell dumpsys alarm | grep -A3 "$PKG" | head -20 || true
   echo "the app's own log lines:"
   grep -iE "AlertReceiver|AlertNotifier|AlertProof|nuraldhikr" "$OUT/logcat-after-reboot.txt" | tail -30 || true
