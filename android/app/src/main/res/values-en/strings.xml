@@ -61,6 +61,12 @@
     <string name="alert_channel_prayer">Prayer alerts</string>
     <string name="alert_channel_prayer_description">An alert when a prayer time begins</string>
     <string name="alert_channel_occasion">Occasions</string>
+    <string name="alert_promise_channel">Alert status</string>
+    <string name="alert_promise_channel_description">A message when the phone cannot keep an alert on time</string>
+    <string name="alert_promise_title">Prayer alerts may arrive late</string>
+    <string name="alert_promise_body">Exact alerts are not allowed for this app, so prayer alerts can arrive up to fifteen minutes after the time. Tap to open the setting where you allow them.</string>
+    <string name="alert_promise_body_windowed">Exact alerts are not allowed for this app, so prayer alerts can arrive late, and later still while the phone is idle. Tap to open the setting where you allow them.</string>
+    <string name="alert_promise_action">Allow exact alerts</string>
     <string name="alert_prayer_title">It is time for prayer</string>
     <string name="alert_prayer_body">%s</string>
     <string name="alerts_before_title">Remind me before</string>

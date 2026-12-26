@@ -17,7 +17,7 @@ class AlertReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             ACTION_BOOT -> {
-                AlertScheduler.reschedule(context)
+                rescheduleAndTell(context, "boot")
                 // AND AGAIN IN A MINUTE. A BOOT_COMPLETED receiver can run before the
                 // system has restored app-ops, so the grant can read as missing at
                 // this moment and be there a minute later. The second pass takes the
@@ -25,13 +25,16 @@ class AlertReceiver : BroadcastReceiver() {
                 AlertScheduler.scheduleSecondPass(context)
             }
 
-            AlertScheduler.ACTION_RESCHEDULE -> AlertScheduler.reschedule(context)
+            // THE SECOND PASS TELLS THE READER TOO, and that is the point of it here:
+            // if the boot pass saw a degraded promise and the grant turns out to have
+            // been restored a moment later, this pass withdraws the notice it posted.
+            AlertScheduler.ACTION_RESCHEDULE -> rescheduleAndTell(context, "second pass")
 
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             ACTION_EXACT_ALARM_CHANGED,
-            -> AlertScheduler.reschedule(context)
+            -> rescheduleAndTell(context, "system change")
 
             AlertScheduler.ACTION_FIRE -> {
                 val id = intent.getStringExtra(EXTRA_ID)
@@ -61,6 +64,30 @@ class AlertReceiver : BroadcastReceiver() {
                 AlertNotifier.show(context, spec)
             }
         }
+    }
+
+    /**
+     * Re-arm, then say what promise the app could take - once, and only when it is
+     * worse than the reader asked for.
+     *
+     * The promise comes from the alerts actually armed rather than from the device in
+     * the abstract: a reader with no location set has nothing scheduled, and telling
+     * them about a degraded promise they are not relying on would be noise that makes
+     * the real notice cheaper.
+     */
+    private fun rescheduleAndTell(context: Context, why: String) {
+        val result = AlertScheduler.reschedule(context)
+        val promise = result.armed.firstOrNull()?.delivery
+        val notice = if (promise == null) {
+            "no alerts armed, no notice"
+        } else {
+            AlertPromiseNotice.update(context, promise)
+        }
+        android.util.Log.i(
+            TAG,
+            "rescheduled on $why: armed=${result.armed.size} dropped=${result.dropped.size} " +
+                "promise=${promise ?: "none"} notice=$notice",
+        )
     }
 
     companion object {

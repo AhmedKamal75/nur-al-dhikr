@@ -49,6 +49,12 @@ echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | t
 # The action is asserted against the source so this cannot drift: if the constant is
 # renamed, the script says so instead of grepping for a string nothing writes.
 TAG_ACTION=com.nuraldhikr.app.alerts.FIRE
+# THE ALERT AND THE NOTICE ARE DIFFERENT NOTIFICATIONS AND MUST BE TOLD APART. After a
+# reboot the app now also posts a notice that the promise is degraded, on its own
+# channel. A check that only names the package would call that notice the prayer
+# alert - a false pass on the exact claim this proof exists to make.
+CHANNEL_ALERT=prayer_alerts
+CHANNEL_NOTICE=alert_status
 if ! grep -q "ACTION_FIRE = \"$TAG_ACTION\"" app/src/main/java/com/nuraldhikr/app/alerts/AlertScheduler.kt; then
   echo "::error::AlertScheduler declares no ACTION_FIRE of \"$TAG_ACTION\"; the alarm tag this script greps for is not the one the app writes"
   grep -n "ACTION_FIRE" app/src/main/java/com/nuraldhikr/app/alerts/AlertScheduler.kt | head -3 || true
@@ -163,7 +169,7 @@ adb logcat -d -v time > "$OUT/logcat-after-fire.txt" || true
 # does - in the channel listing and the app's settings block - so it reported a
 # notification that the shade screenshot shows was never there. A check that
 # matches its target's name rather than the target is the worst kind of pass.
-if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt"; then
+if ! grep -qE "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification.txt"; then
   echo "::error::no notification RECORD for $PKG after the alert was due - the package name appears in the dump, a posted notification does not"
   adb shell dumpsys alarm | grep -A3 "$PKG" | head -20 || true
   echo "the app's own log lines:"
@@ -191,7 +197,7 @@ fi
 cat "$OUT/device-state.txt" || true
 
 echo "notification record:"
-grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt" | head -3 || true
+grep -E "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification.txt" | head -3 || true
 
 # THE PICTURE. The shade, expanded, with the notification in it.
 adb shell cmd statusbar expand-notifications || true
@@ -259,6 +265,23 @@ echo "exact grant after reboot: $GRANT_AFTER"
 # The device has just booted; give the receiver a moment to run.
 sleep 20
 adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
+adb shell dumpsys notification --noredact > "$OUT/notification-after-boot.txt"
+
+# DID THE APP TELL THE READER? A reboot resets the exact-alarm app-op to default on
+# Android 14, so the app holds a promise that is worse than the reader asked for. It
+# must say so once, with an action that opens the system page, and it must not stay
+# quiet. This is checked here rather than assumed, because "the app degrades honestly"
+# is a claim about what the reader was shown.
+BOOT_PROMISE_LINE="$(adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o 'promise=[A-Z_]*' | head -1 || true)"
+if grep -qE "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_NOTICE" "$OUT/notification-after-boot.txt"; then
+  echo "promise notice: present after the reboot (boot promise ${BOOT_PROMISE_LINE:-unknown})"
+  grep -E "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_NOTICE" "$OUT/notification-after-boot.txt" | head -1 || true
+elif [ "$BOOT_PROMISE_LINE" = "promise=EXACT" ]; then
+  echo "promise notice: absent, and correctly so - the boot promise was exact"
+else
+  echo "::error::the app took ${BOOT_PROMISE_LINE:-an unknown promise} after the reboot and told the reader nothing: a reader who restarts their phone would believe they have exact prayer alerts when they do not"
+  exit 1
+fi
 
 # THE PROMISE THE APP TOOK AT BOOT, AND THE ONE IT TOOK LATER.
 #
@@ -344,7 +367,7 @@ adb logcat -d -v time > "$OUT/logcat-after-reboot.txt" || true
 # "passed" the reboot had an empty shade - no prayer notification at all - and this
 # check called it green. A loose check in one branch of a proof is a hole in the
 # whole proof.
-if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt"; then
+if ! grep -qE "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification-after-reboot.txt"; then
   echo "::error::no notification RECORD for $PKG after the reboot scenario - the shade may be empty even though the package name appears in the dump"
   adb shell dumpsys alarm | grep -A3 "$PKG" | head -20 || true
   echo "the app's own log lines:"
@@ -352,7 +375,7 @@ if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.t
   exit 1
 fi
 echo "notification after reboot: record found"
-grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt" | head -2 || true
+grep -E "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification-after-reboot.txt" | head -2 || true
 
 # NOW THE SECOND PASS HAS CERTAINLY HAD ITS CHANCE, so the records can be read again
 # and the question answered from them rather than from a dumpsys timed by guesswork.

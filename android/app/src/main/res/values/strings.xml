@@ -60,6 +60,12 @@
          is the documented normal worst case in Doze, never a guarantee, and the app
          may never claim "on time". -->
     <string name="alert_degraded_sentence">تصل تنبيهات الصلاة خلال نحو خمس عشرة دقيقة من الوقت، وقد تتأخر أكثر عندما يكون الهاتف خاملًا أو في وضع توفير البطارية أو بعد إعادة التشغيل، ويعيد التطبيق جدولتها كلما فُتح.</string>
+    <string name="alert_promise_channel">حالة التنبيهات</string>
+    <string name="alert_promise_channel_description">رسالة عندما لا يستطيع الهاتف الالتزام بوقت التنبيه</string>
+    <string name="alert_promise_title">تنبيهات الصلاة قد تتأخر</string>
+    <string name="alert_promise_body">لم يُسمح لهذا التطبيق بالتنبيهات الدقيقة، فقد تصل تنبيهات الصلاة حتى خمس عشرة دقيقة بعد الوقت. اضغط لفتح الإعداد الذي تسمح به.</string>
+    <string name="alert_promise_body_windowed">لم يُسمح لهذا التطبيق بالتنبيهات الدقيقة، فقد تصل تنبيهات الصلاة متأخرة، وأكثر من ذلك عندما يكون الهاتف خاملًا. اضغط لفتح الإعداد الذي تسمح به.</string>
+    <string name="alert_promise_action">السماح بالتنبيهات الدقيقة</string>
     <string name="alert_prayer_title">حان وقت الصلاة</string>
     <string name="alert_prayer_body">%s</string>
 
