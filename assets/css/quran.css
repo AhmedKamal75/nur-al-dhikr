@@ -904,7 +904,12 @@ body.tajweed-underlines-off .tajweed {
      height is the print page's 1.41 aspect of its own width, so a page is
      one page however tall the window is. The old viewport-relative floor
      existed because the sheet grew with its text - it no longer does. */
-  min-block-size: 0;
+  /* (2026-12-26) This said 0, and the comment above it claimed the page's
+     height was the print's aspect. It was not: with 0 the floor never applied
+     in the windowed view - the only view a reader uses - so every page was
+     content-driven and page 1, eight rows, drew at 0.909 of the print's
+     ratio. The floor is the print's 1.4147, as a floor and never a clip. */
+  min-block-size: 141.47cqw;
 }
 .mushaf-page--flip-next {
   animation: mushafFlipFromNext var(--dur-slow) var(--ease-spring);
