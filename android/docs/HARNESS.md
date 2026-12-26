@@ -56,10 +56,24 @@ branches ever spoke: the job was red with no message in it.
 and one that passes silently are the same problem, and the fix is always to make
 the failure say what it saw.
 
+## 6. A check whose target the check itself destroys
+
+The alert proof armed an alarm and then read the app's files to get the time it
+was armed for. It ran the test through the gradle connected task, which
+UNINSTALLS the app when it finishes - so the alarm was cancelled and the files
+were gone before anything could read them. The test passed, the read failed, and
+the app was never there.
+
+**Ask: does anything in this check's own pipeline undo what the check just set
+up?** A proof that tears down its own evidence looks exactly like a proof of
+nothing, and it will keep looking like one until someone reads the log line that
+says the package is unknown.
+
 ## What the app did while all five were red
 
 Nothing wrong. Every one of these was a check that could not tell its own target
-from something adjacent to it, and none of them was a statement about the reader.
+from something adjacent to it - or, in the sixth case, from its own teardown -
+and none of them was a statement about the reader.
 
 ## The rule that follows
 
