@@ -3125,6 +3125,11 @@
       "sha256": "5dd8c39298f071fb1a5659148629dac230f80ce6c434046662b8efe85f160875"
     },
     {
+      "path": "prayer-countries-ar.json",
+      "bytes": 18346,
+      "sha256": "be97d47d89a9043bbceaed19067e9f859f0e104e00af44917635bd74fa0139e8"
+    },
+    {
       "path": "prayer-methods.json",
       "bytes": 5585,
       "sha256": "65927a7895a487c37f92224fffecb9398ae596f97a0e2125a7b353df8e9af7ba"
