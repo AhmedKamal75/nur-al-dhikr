@@ -122,3 +122,24 @@ The two idgham groups use rule-level facts from LPMQ, _Pedoman Tajwid Sistem War
 Location leads adapted from cpfair/quran-tajweed contributors (https://github.com/cpfair/quran-tajweed), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: mapped to the bundled corpora using letter-skeleton coordinates and checked raw token indexes. No Quran text was imported or edited. The table contains 71 leads; 70 nonconflicted leads are enabled for LPMQ only. All per-site LPMQ visual verification remains Unknown. 11:42 is excluded, not silently assigned a different rule. The cited source has an internal Chapter I/II disagreement, disclosed in the app. Its teacher clause is Bab I D.2, printed page 2 (PDF page 11).
 
 Dar Al-Ma'arifah is referenced observationally only: https://archive.org/details/Tajweed-Quran-Arabic-114638. No publisher palette or layout is copied. Pending observations remain pending. This is a partial teaching-scope extension, not a complete implementation of either printed color scheme.
+
+## Mushaf page and line division (v5.18.2)
+
+The page and line division of the mushaf page — which words sit on each of the
+fifteen lines of each of the 604 pages, and which lines are a surah heading or a
+basmala — is the **KFGQPC V2 (1421H print)** layout, published by the
+[Quranic Universal Library](https://qul.tarteel.ai/resources/mushaf-layout/kfgqpc-v2-layout-1421h-print)
+(Tarteel) under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/), and
+vendored at `data/qpc/qpc-v2-15-lines.db`.
+
+- Attribution: Quranic Universal Library (QUL), Tarteel — publisher; King Fahd
+  Glorious Qur'an Printing Complex — the printed edition the layout describes.
+- Chain: QUL publishes the layout under CC BY 4.0; this copy was taken from a
+  mirror of that publication (blueheron786/quranic-universal-library-mushaf-layouts).
+  A copyist cannot strip a CC BY licence, so the licence travels with the work;
+  the attribution above is what it asks for.
+- Changes: none to the layout itself. It is expressed in word ids, which
+  `scripts/build-mushaf-division.mjs` maps onto this project's own word
+  sequence; the proprietary QPC font is not used and is not shipped.
+- No Qur'an text was imported or edited by this. The division is layout: where
+  a word sits on a page, not what the word is.
