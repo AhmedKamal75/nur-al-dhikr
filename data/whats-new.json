@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.350",
+      "title": "Every mark the page carries is drawn where the print sets it",
+      "titleAr": "كل علامة تحملها الصفحة تُرسم حيث يضعها المطبوع",
+      "date": "2026-12-26",
+      "en": "The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. …",
+      "ar": "كان القارئ يُسقط ٧٠٨ مواضع من الصفحة. ٧٠٤ منها علامات: ٥٠٥ تقع عند انتقال السطر، و١٩٩ قبل أول كلمة في الآية، وهي علامات ربع الحزب، وفي العلامات كلها ١٥ سجدة. والأربعة الباقية كانت كلمات آية الصافات ١٣٠ في صفحة ٤٥١، لم تُرسم أصلًا. وقد صُحّح الأمر كله، فصار كل ما يضعه المطبوع يظهر حيث يضعه."
+    },
+    {
       "version": "5.17.349",
       "title": "The printed marks stay on the page",
       "titleAr": "علامات الوقف تبقى على الصفحة",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "The Mushaf page now draws the printed Madinah page itself: the same fifteen lines, each ending where the print's line ends, at the print's own measure, inside a border drawn to match it. …",
       "ar": "صفحة المصحف ترسم الآن صفحة مصحف المدينة المطبوع نفسها: الأسطر الخمسة عشر ذاتها، وينتهي كل سطر حيث ينتهي سطر المطبوع، على نفس عرض النص، داخل إطار مرسوم على غراره. وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة."
-    },
-    {
-      "version": "5.17.345",
-      "title": "The Mushaf page breaks where the print breaks",
-      "titleAr": "صفحات المصحف كالمطبوع",
-      "date": "2026-12-26",
-      "en": "Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.",
-      "ar": "كل صفحة في المصحف تحمل الآن الآيات التي تحملها صفحة مصحف المدينة المطبوع نفسها، وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة التي كانت تحملها."
     }
   ]
 }

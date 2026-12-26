@@ -1,3 +1,7 @@
+# v5.17.350 - Every mark the page carries is drawn where the print sets it
+
+- The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. That was 708 places across the 604 pages, four of them the words of that ayah. Both are fixed, and every mark the print sets now appears where it sets it.
+
 # v5.17.349 - The printed marks stay on the page
 
 - Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.

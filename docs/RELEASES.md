@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.350 - Every mark the page carries is drawn where the print sets it
+
+Date: 2026-12-26
+
+- The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. That was 708 places across the 604 pages, four of them the words of that ayah. Both are fixed, and every mark the print sets now appears where it sets it.
+
+Arabic title: كل علامة تحملها الصفحة تُرسم حيث يضعها المطبوع
+
+Arabic: كان القارئ يُسقط ٧٠٨ مواضع من الصفحة. ٧٠٤ منها علامات: ٥٠٥ تقع عند انتقال السطر، و١٩٩ قبل أول كلمة في الآية، وهي علامات ربع الحزب، وفي العلامات كلها ١٥ سجدة. والأربعة الباقية كانت كلمات آية الصافات ١٣٠ في صفحة ٤٥١، لم تُرسم أصلًا. وقد صُحّح الأمر كله، فصار كل ما يضعه المطبوع يظهر حيث يضعه.
+
 ## v5.17.349 - The printed marks stay on the page
 
 Date: 2026-12-26
