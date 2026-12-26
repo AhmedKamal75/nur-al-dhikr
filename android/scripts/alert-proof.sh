@@ -178,6 +178,13 @@ fi
   echo "zen_mode: $(adb shell settings get global zen_mode | tr -d '\r')"
   echo "ringer:"
   adb shell dumpsys audio | grep -iE "ringer mode|mRingerMode|mode: " | head -5 || true
+  # THE SHADE FILES A NOTIFICATION UNDER "Silent" WHEN IT MAKES NO SOUND, and the
+  # screenshot cannot say whether that was the app or the emulator's audio. The
+  # stream's own volume and mute state are the facts that separate them.
+  echo "notification stream:"
+  adb shell dumpsys audio | grep -iE "STREAM_NOTIFICATION|streamVolume" | head -5 || true
+  adb shell settings get system volume_ring 2>/dev/null | sed 's/^/volume_ring: /' || true
+  adb shell settings get system volume_notification 2>/dev/null | sed 's/^/volume_notification: /' || true
   echo "channel:"
   grep -o "NotificationChannel{mId='prayer_alerts'[^}]*}" "$OUT/notification.txt" | head -2 || true
 } > "$OUT/device-state.txt" 2>&1 || true
@@ -238,7 +245,8 @@ echo "reboot scenario: armed for $AT2 (epoch ms)"
 # fallen back to its windowed promise - the degraded path, working as designed, but
 # not the path this proof claims to test. Whether the app-op survives a reboot is
 # the fact that decides it, so it is recorded rather than inferred.
-echo "exact grant before reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
+GRANT_BEFORE="$(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
+echo "exact grant before reboot: $GRANT_BEFORE"
 adb reboot || true
 adb wait-for-device
 for _ in $(seq 1 60); do
@@ -246,54 +254,25 @@ for _ in $(seq 1 60); do
   sleep 3
 done
 echo "boot completed: $(adb shell getprop sys.boot_completed | tr -d '\r')"
-echo "exact grant after reboot: $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
+GRANT_AFTER="$(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
+echo "exact grant after reboot: $GRANT_AFTER"
 # The device has just booted; give the receiver a moment to run.
 sleep 20
 adb shell dumpsys alarm > "$OUT/alarm-after-reboot.txt"
 
-# THE PROMISE THE APP TOOK AT BOOT, AND THE ONE IT TOOK A MINUTE LATER.
+# THE PROMISE THE APP TOOK AT BOOT, AND THE ONE IT TOOK LATER.
 #
 # The boot path can read the exact-alarm app-op before the platform has restored it,
-# so the first arm after a reboot may be windowed even on a device that grants exact
-# alarms. The app answers that with a second pass a minute after boot, and the answer
-# to "did the grant survive" is in these lines: each arm writes the promise it took.
-# Reading them here rather than inferring from one dumpsys keeps the two questions
-# apart - what the boot pass saw, and what the app settled on.
-echo "the app's own arm records after the reboot:"
-adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=[^ ]* at=[0-9]* promise=[A-Z_]* window=[^\"]*" | tail -6 || true
-# WAIT FOR THE SECOND PASS, up to ninety seconds, so the reading covers it. The
-# alert is armed four minutes out, so this finishes before it is due.
-for _ in $(seq 1 30); do
-  ARMS="$(adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -c 'armed id=prayer' || true)"
-  if [ "${ARMS:-0}" -ge 2 ]; then break; fi
-  sleep 3
-done
-echo "arm records once the second pass had its chance (prayer arms: ${ARMS:-0}):"
-adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=prayer[^ ]* at=[0-9]* promise=[A-Z_]* window=[^\"]*" | tail -6 || true
-adb shell dumpsys alarm > "$OUT/alarm-after-second-pass.txt"
-echo "window after the second pass:"
-grep -A2 "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-second-pass.txt" | grep -E "origWhen=|window=" | head -2 || true
-
-# SAY WHAT THE TWO READINGS MEAN, IN ONE LINE, RATHER THAN LEAVING IT TO THE EYE.
-# A windowed reading at boot that becomes exact a minute later IS the race proven -
-# the boot pass read the app-op before the platform restored it, and the second pass
-# caught it. Exact at both readings means there was no race to win. And a timeout is
-# its own finding: if the second pass never armed, the artifact must not read like a
-# windowed grant, because those are opposite answers that look the same in a report.
-window_of() { grep -A1 "tag=\*walarm\*:$TAG_ACTION" "$1" 2>/dev/null | grep -o "window=[^ ]*" | head -1 || true; }
-BOOT_WINDOW="$(window_of "$OUT/alarm-after-reboot.txt")"
-LATE_WINDOW="$(window_of "$OUT/alarm-after-second-pass.txt")"
-echo "reading at boot:      ${BOOT_WINDOW:-no alarm with our tag}"
-echo "reading after 2nd pass: ${LATE_WINDOW:-no alarm with our tag}"
-if [ "${ARMS:-0}" -lt 2 ]; then
-  echo "VERDICT: the second pass never armed within the ninety seconds this waited (prayer arm records: ${ARMS:-0}). That is a TIMEOUT, not a windowed grant: nothing was observed to re-arm, so these readings say nothing about whether the app-op came back."
-elif [ "$LATE_WINDOW" = "window=0" ] && [ "$BOOT_WINDOW" != "window=0" ]; then
-  echo "VERDICT: the race is proven. Windowed at boot (${BOOT_WINDOW:-none}), exact after the second pass (window=0) - the boot pass read the app-op before the platform restored it, and the app corrected itself a minute later without a reader doing anything."
-elif [ "$LATE_WINDOW" = "window=0" ]; then
-  echo "VERDICT: exact at both readings (window=0). The grant was already restored when the boot pass read it; there was no race to win, and the second pass changed nothing."
-else
-  echo "VERDICT: still ${LATE_WINDOW:-unknown} after the second pass. The app took the degraded promise twice, so either the app-op did not come back or the app cannot see it - the appops lines above say which."
-fi
+# so its first arm may be windowed on a device that grants exact alarms. The app
+# answers that with a second pass a minute after boot. Each arm writes the promise it
+# took, so the two records answer "did the grant survive" without inference.
+#
+# THE SECOND PASS IS AN INEXACT ALARM AND MAY LAND MINUTES LATER, so this does not
+# wait a fixed ninety seconds for it and call the absence a finding: the records are
+# read at boot here and again once the alert has actually fired, which is minutes
+# later and always after the second pass had its chance.
+echo "the app's own arm records after the reboot (boot pass):"
+adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=[^ ]* at=[0-9]* promise=[A-Z_]* window=[0-9a-zA-Z ]*" | tail -6 || true
 
 if ! grep -q "tag=\*walarm\*:$TAG_ACTION" "$OUT/alarm-after-reboot.txt"; then
   echo "::error::after a reboot the app holds no alarm with our tag: a reader who restarts their phone would get nothing until they open the app"
@@ -345,7 +324,20 @@ NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 WAIT2_MS=$(( AT2 + 15000 - NOW2_MS ))
 if [ "$WAIT2_MS" -gt 0 ]; then sleep $(( WAIT2_MS / 1000 )); fi
 sleep 5
-adb shell dumpsys notification --noredact > "$OUT/notification-after-reboot.txt"
+# WAIT WITHIN THE PROMISE THE APP TOOK, NOT WITHIN FIFTEEN SECONDS. After a reboot the
+# app may have fallen back to its windowed promise, and the platform may then hold the
+# alarm for up to fifteen minutes. The first version of this waited fifteen seconds and
+# failed a correct app for having degraded honestly - a check accusing the thing it was
+# protecting. The wait follows the documented window and records how long it took.
+NOTIF_WAIT_MAX=960
+NOTIF_ELAPSED=0
+while [ "$NOTIF_ELAPSED" -lt "$NOTIF_WAIT_MAX" ]; do
+  adb shell dumpsys notification --noredact > "$OUT/notification-after-reboot.txt"
+  if grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt"; then break; fi
+  sleep 10
+  NOTIF_ELAPSED=$((NOTIF_ELAPSED + 10))
+done
+echo "notification after reboot: waited ${NOTIF_ELAPSED}s of a possible ${NOTIF_WAIT_MAX}s (a windowed promise may take up to 15 minutes)"
 adb logcat -d -v time > "$OUT/logcat-after-reboot.txt" || true
 # THE SAME CHECK AS THE KILL SCENARIO, and it was not there before: this branch kept
 # the loose `grep "$PKG"`, which passes on the channel listing alone. The run that
@@ -361,6 +353,27 @@ if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.t
 fi
 echo "notification after reboot: record found"
 grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt" | head -2 || true
+
+# NOW THE SECOND PASS HAS CERTAINLY HAD ITS CHANCE, so the records can be read again
+# and the question answered from them rather than from a dumpsys timed by guesswork.
+arm_records() { adb logcat -d -s AlertScheduler:I | tr -d '\r' | grep -o "armed id=[^ ]* at=[0-9]* promise=[A-Z_]* window=[0-9a-zA-Z ]*" || true; }
+echo "the app's own arm records once the alert had fired:"
+arm_records | tail -6 || true
+ARMS="$(arm_records | wc -l | tr -d ' ')"
+BOOT_PROMISE="$(arm_records | head -1 | grep -o 'promise=[A-Z_]*' || true)"
+LATE_PROMISE="$(arm_records | tail -1 | grep -o 'promise=[A-Z_]*' || true)"
+echo "arm records: $ARMS (boot pass: ${BOOT_PROMISE:-none}; latest: ${LATE_PROMISE:-none})"
+if [ "${ARMS:-0}" -lt 2 ]; then
+  echo "VERDICT: only $ARMS arm record after the reboot. That is a TIMEOUT - the second pass never ran inside this window - and it is not the same finding as a degraded grant."
+elif [ "$LATE_PROMISE" = "promise=EXACT" ] && [ "$BOOT_PROMISE" != "promise=EXACT" ]; then
+  echo "VERDICT: the race is proven. The boot pass took ${BOOT_PROMISE}, the second pass took promise=EXACT - the app-op was restored after the boot read, and the app corrected itself with no reader involved."
+elif [ "$LATE_PROMISE" = "promise=EXACT" ]; then
+  echo "VERDICT: exact at both arms. The grant was already there when the boot pass read it; there was no race to win."
+elif [ "$GRANT_BEFORE" != "$GRANT_AFTER" ]; then
+  echo "VERDICT: the reboot changed the app-op ($GRANT_BEFORE -> $GRANT_AFTER), and both arms took ${LATE_PROMISE}. The app degraded honestly and the second pass had nothing to catch up to: the grant is gone rather than late. The reader has to be told - no further pass can fix this."
+else
+  echo "VERDICT: both arms took ${LATE_PROMISE} and the app-op read the same before and after the reboot ($GRANT_AFTER). Either the app cannot see a grant it holds or the op is not what it appears; the appops lines above are the evidence."
+fi
 adb shell cmd statusbar expand-notifications || true
 sleep 3
 adb exec-out screencap -p > "$OUT/alert-shade-after-reboot.png"
