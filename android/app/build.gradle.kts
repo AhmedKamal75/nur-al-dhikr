@@ -14,6 +14,16 @@ val packageJsonFile = rootProject.file("../package.json")
 val webVersion: String = (JsonSlurper().parse(packageJsonFile) as Map<*, *>)["version"] as String
 val versionParts = webVersion.split(".").map { it.toInt() }
 
+// THE STILLS CARRY THE COMMIT THEY WERE BUILT FROM, in their filenames. A
+// photograph that does not say which build it is a photograph of invites exactly
+// the mistake that cost a review round: a still from before a fix judged as the
+// state after it. CI passes GITHUB_SHA; a local build asks git; neither is
+// guessed, and a tree without git says "local" rather than pretending.
+val gitSha: String = (System.getenv("GITHUB_SHA") ?: runCatching {
+    providers.exec { commandLine("git", "rev-parse", "--short=7", "HEAD") }
+        .standardOutput.asText.get().trim()
+}.getOrNull())?.take(7)?.takeIf { it.isNotBlank() } ?: "local"
+
 android {
     namespace = "com.nuraldhikr.app"
     compileSdk = 34
@@ -25,6 +35,7 @@ android {
         versionName = webVersion
         versionCode = versionParts[0] * 1_000_000 + versionParts[1] * 1_000 + versionParts[2]
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
         resourceConfigurations += listOf("ar", "en")
     }
 

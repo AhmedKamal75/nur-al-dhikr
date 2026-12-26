@@ -110,7 +110,11 @@ class ScreenshotTest {
      * green one with an empty artifact. That check has already earned its keep:
      * it is what turned two runs red instead of shipping nothing quietly.
      */
-    private fun save(name: String, bitmap: Bitmap) {
+    private fun save(stillName: String, bitmap: Bitmap) {
+        // THE FILENAME CARRIES THE COMMIT, so a still says what it is a picture of.
+        // Judging a photograph of one build as the state of another cost a review
+        // round; a name that cannot be read without the build order cannot do that.
+        val name = stillName.replace(".png", "-${com.nuraldhikr.app.BuildConfig.GIT_SHA}.png")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val resolver = context.contentResolver
         val pending = ContentValues().apply {

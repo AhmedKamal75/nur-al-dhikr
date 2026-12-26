@@ -44,7 +44,11 @@ class NarrowAdhkarScreenshotTest {
     private val TAG = "SCREENSHOT"
 
     /** The same MediaStore path the other stills use, so the job can pull them all. */
-    private fun save(name: String, bitmap: Bitmap) {
+    private fun save(stillName: String, bitmap: Bitmap) {
+        // THE FILENAME CARRIES THE COMMIT, so a still says what it is a picture of.
+        // Judging a photograph of one build as the state of another cost a review
+        // round; a name that cannot be read without the build order cannot do that.
+        val name = stillName.replace(".png", "-${com.nuraldhikr.app.BuildConfig.GIT_SHA}.png")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val resolver = context.contentResolver
         val pending = android.content.ContentValues().apply {
