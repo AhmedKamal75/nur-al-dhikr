@@ -331,6 +331,18 @@ export function referencePartsFor(item, lang, narratedByLabel = '') {
   const ref = item?.reference || {};
   const parts = [];
   const collection = collectionFor(item, lang);
+  // (26 Dec 2026) A card with no source at all says what it is, in the slot the
+  // citation would occupy. The sentence is its own field, never the collection,
+  // so a card without a source can still be grouped by one and a reader never
+  // reads a sentence where a book's name belongs.
+  if (!collection && !String(ref.hadith || '').trim()) {
+    const note =
+      lang === 'ar'
+        ? String(ref.reference_ar?.citation_note || '').trim() ||
+          (containsArabic(ref.citation_note) ? String(ref.citation_note).trim() : '')
+        : String(ref.citation_note || '').trim();
+    return note ? [note] : [];
+  }
   // (v5.18) A reference line needs a collection or a hadith number. A grading, a
   // narrator or a book name on its own is not a reference, and rendering one made
   // a card with an empty collection print a bare "Hasan" where its citation goes.

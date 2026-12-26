@@ -742,6 +742,7 @@ function sanitizeUserItem(raw) {
             narrator: asText(p.reference.narrator, '', 200),
             grading: asText(p.reference.grading, '', 200),
             notes: asText(p.reference.notes, '', 2000),
+            citation_note: asText(p.reference.citation_note, '', 200),
             ...(p.reference.reference_ar && typeof p.reference.reference_ar === 'object'
               ? {
                   reference_ar: {
@@ -749,6 +750,7 @@ function sanitizeUserItem(raw) {
                     narrator: asText(p.reference.reference_ar.narrator, '', 200),
                     grading: asText(p.reference.reference_ar.grading, '', 200),
                     notes: asText(p.reference.reference_ar.notes, '', 2000),
+                    citation_note: asText(p.reference.reference_ar.citation_note, '', 200),
                   },
                 }
               : {}),

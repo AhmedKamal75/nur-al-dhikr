@@ -43,8 +43,13 @@ function normalizeReference(ref) {
     narrator: '',
     grading: '',
     notes: '',
+    // (26 Dec 2026) The line the card shows where a citation goes when it has
+    // none: a card with no collection and no number must say what it is rather
+    // than render an empty space that reads as a fault. Not a source, so it
+    // never enters the collection slot and a card can still be grouped by one.
+    citation_note: '',
   };
-  const baseAr = { collection: '', narrator: '', grading: '', notes: '' };
+  const baseAr = { collection: '', narrator: '', grading: '', notes: '', citation_note: '' };
   if (ref == null) return base;
   if (typeof ref === 'string') return { ...base, collection: ref };
   const out = { ...base };

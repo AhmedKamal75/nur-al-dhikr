@@ -4152,16 +4152,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "5376",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation removed 26 Dec 2026. The card cites Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording. I did not find «بسم الله وعلى بركة الله» on the Ibn Majah or Abu Dawud pages the search returned. No home found.",
+            "citation_note": "No narration we can point at for this wording.",
+            "reference_ar": {
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ."
+            }
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -6603,16 +6607,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "881",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation removed 26 Dec 2026. The card is for walking to the Friday mosque. Its words, «اللهم اغفر لي ذنوبي», are on Sahih Muslim 771a, the opening of the Prophet's night prayer. The words are real; walking to Friday prayer is not their occasion on that page.",
+            "citation_note": "No narration we can point at for this occasion.",
+            "reference_ar": {
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+            }
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -6828,16 +6836,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "881",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation removed 26 Dec 2026. The card is for the Friday ghusl. Its words, «بسم الله وعلى سنة رسول الله», are on Sunan Abi Dawud 3213, where they are said when the deceased is placed in the grave. The words are real; the Friday ghusl is not their occasion.",
+            "citation_note": "No narration we can point at for this occasion.",
+            "reference_ar": {
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+            }
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7194,16 +7206,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "783",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation removed 26 Dec 2026. The card is a du'a for while the imam delivers the khutbah. Its words, «رب اغفر لي وتب علي», are on Sunan Abi Dawud 1516, where Ibn Umar reports the Prophet saying them a hundred times in a gathering. The words are real; the occasion on this card is not on that page, and I found no page that puts them in the khutbah.",
+            "citation_note": "No narration we can point at for this occasion.",
+            "reference_ar": {
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع."
+            }
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -10280,18 +10296,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "A practice, not a supplication",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is derived from multiple authentic hadiths. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing. The Companions performed ruqyah over water for the scorp\"",
+            "notes": "No citation is stated for this card. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is derived from multiple authentic hadiths. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing. The Companions performed ruqyah over water for the scorp\"",
             "reference_ar": {
               "notes": "",
-              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
-            }
+              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال",
+              "citation_note": "عملٌ يُفعل، لا دعاءٌ يُقال."
+            },
+            "citation_note": "A practice, not a supplication."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -10381,18 +10399,20 @@
             "ar": ""
           },
           "reference": {
-            "collection": "A practice, not a supplication",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is compiled from the practice of the Salaf (early generations) and documented by Ibn al-Qayyim in Zaad al-Ma'aad. The verses specifically about sihr (7:103-122, 10:79-82, 20:65-69) detail how magic works and \"",
+            "notes": "No citation is stated for this card. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is compiled from the practice of the Salaf (early generations) and documented by Ibn al-Qayyim in Zaad al-Ma'aad. The verses specifically about sihr (7:103-122, 10:79-82, 20:65-69) detail how magic works and \"",
             "reference_ar": {
               "notes": "",
-              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
-            }
+              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال",
+              "citation_note": "عملٌ يُفعل، لا دعاءٌ يُقال."
+            },
+            "citation_note": "A practice, not a supplication."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -12958,16 +12978,20 @@
             "ar": "اللهم إني أعوذ بك من أن أشرك بك شيئا وأنا أعلم وأستغفرك لما لا أعلم"
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "2547",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation removed 26 Dec 2026. The card cites Sahih al-Bukhari 2547, which is about manumitting and marrying a slave-girl and has nothing to do with these words. The du'a is reported from Abu Bakr, but I did not find it on Bukhari 6376, 6365 or 6374, and Sunan Abi Dawud 4859 is a different du'a. No home found.",
+            "citation_note": "No narration we can point at for this wording.",
+            "reference_ar": {
+              "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ."
+            }
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -14642,7 +14666,7 @@
             "ar": "السلام عليكم."
           },
           "reference": {
-            "collection": "A greeting, with no single narration to cite",
+            "collection": "",
             "book": "",
             "chapter": "",
             "hadith": "",
@@ -14651,8 +14675,10 @@
             "url": "",
             "notes": "The citation line says what this card is: a greeting, with no single narration to cite. It previously cited Sahih Muslim, Book of Greetings, 2018, narrated by Anas ibn Malik, and that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Removed 26 Dec 2026. Spreading the salam is commanded; what this card has no single narration for is the wording itself.",
             "reference_ar": {
-              "collection": "تحية، لا روايةَ واحدةً تُحال إليها."
-            }
+              "collection": "تحية، لا روايةَ واحدةً تُحال إليها.",
+              "citation_note": "تحية، لا روايةَ واحدةً تُحال إليها."
+            },
+            "citation_note": "A greeting, with no single narration to cite."
           },
           "grade": "Unknown",
           "custom_grade": {
