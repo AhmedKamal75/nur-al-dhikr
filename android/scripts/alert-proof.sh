@@ -242,11 +242,21 @@ WAIT2_MS=$(( AT2 + 15000 - NOW2_MS ))
 if [ "$WAIT2_MS" -gt 0 ]; then sleep $(( WAIT2_MS / 1000 )); fi
 sleep 5
 adb shell dumpsys notification --noredact > "$OUT/notification-after-reboot.txt"
-if ! grep -q "$PKG" "$OUT/notification-after-reboot.txt"; then
-  echo "::error::no notification after the reboot scenario"
+adb logcat -d -v time > "$OUT/logcat-after-reboot.txt" || true
+# THE SAME CHECK AS THE KILL SCENARIO, and it was not there before: this branch kept
+# the loose `grep "$PKG"`, which passes on the channel listing alone. The run that
+# "passed" the reboot had an empty shade - no prayer notification at all - and this
+# check called it green. A loose check in one branch of a proof is a hole in the
+# whole proof.
+if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt"; then
+  echo "::error::no notification RECORD for $PKG after the reboot scenario - the shade may be empty even though the package name appears in the dump"
+  adb shell dumpsys alarm | grep -A3 "$PKG" | head -20 || true
+  echo "the app's own log lines:"
+  grep -iE "AlertReceiver|AlertNotifier|AlertProof|nuraldhikr" "$OUT/logcat-after-reboot.txt" | tail -30 || true
   exit 1
 fi
-echo "notification after reboot: found"
+echo "notification after reboot: record found"
+grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification-after-reboot.txt" | head -2 || true
 adb shell cmd statusbar expand-notifications || true
 sleep 3
 adb exec-out screencap -p > "$OUT/alert-shade-after-reboot.png"
