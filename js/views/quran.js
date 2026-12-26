@@ -11,6 +11,7 @@ import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
 import { escapeHTML, highlightMatch, toEasternArabicNumerals } from '../core/utils.js';
 import { VIEWS, TRANSLATION_EDITIONS } from '../core/config.js';
+import { readerQuranFontFamily } from '../core/config/views.js';
 import { selectors } from '../core/state.js';
 import { ayahTranslit } from '../domain/wordStudy.js';
 import { readerShowsTranslation } from '../domain/ayahClipboard.js';
@@ -779,7 +780,7 @@ export function renderQuran(state) {
     : '';
 
   return `
-  <section class="view view--quran">
+  <section class="view view--quran" style="--font-arabic-quran:${readerQuranFontFamily(state.settings.mushafPrefs?.font)}">
     <header class="view-header view-header--row quran-topbar">
       <div class="quran-topbar__start">
         ${id ? `<a class="back-link" href="${buildHash(VIEWS.QURAN)}" data-action="navigate" data-view="${VIEWS.QURAN}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('quran.backToList', lang)}</a>` : `<h1 class="view__title">${t('quran.title', lang)}</h1>`}

@@ -108,14 +108,32 @@ export const MUSHAF_FONTS = Object.freeze([
     sub: { en: 'Classic Naskh typeface', ar: 'خط نسخ كلاسيكي' },
     family: "'Amiri', 'Traditional Arabic', serif",
   },
-  {
-    id: 'system',
-    name: { en: 'System Arabic', ar: 'خط النظام' },
-    sub: { en: "Your device's own Arabic font", ar: 'الخط العربي المثبت على جهازك' },
-    family: "'Traditional Arabic', 'Noto Naskh Arabic', 'Scheherazade New', serif",
-  },
+  // (2026-12-26) No 'system' entry. A device face varies by device, so the font
+  // gate cannot cover it: it would ship a Qur'an surface nothing can verify.
+  // That was decided when the coverage gate was built and never landed; it has
+  // landed here. The named compromise is unchanged: page 24 at 2:156 draws
+  // U+065E from Amiri because Amiri Quran has no glyph for it.
 ]);
 export const DEFAULT_MUSHAF_FONT = 'amiriQuran';
+
+/**
+ * (2026-12-26) The surah reader's face, from the typeface the reader chose.
+ *
+ * The setting reached the mushaf page and nothing else: the reader's Arabic came
+ * from a static `--font-arabic-quran` token in variables.css that no JavaScript
+ * wrote, so at the default alone the page drew Amiri Quran and the reader drew
+ * Amiri, and a reader who picked Scheherazade still got Amiri.
+ *
+ * Amiri Quran is deliberately NOT a reader face. It has no U+065E, and
+ * data/quran carries that mark in 96 of its 114 files - a reader drawing it
+ * would lose a mark on real Qur'an text. So a reader who chose Amiri Quran on
+ * the page gets Amiri here, which covers the whole corpus, and the setting says
+ * so rather than swapping the face in silence.
+ */
+export function readerQuranFontFamily(mushafFontId) {
+  if (mushafFontId === 'scheherazade') return "'Scheherazade New'";
+  return "'Amiri'";
+}
 
 /**
  * (v5.17.16) Typeface choice for the ARABIC READING TEXT — the adhkar, the
