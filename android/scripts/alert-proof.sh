@@ -35,20 +35,42 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow
 echo "notification grant: $(adb shell dumpsys package "$PKG" | grep -c 'POST_NOTIFICATIONS: granted=true' || true)"
 echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 
-adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
-./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertForTheRunner 2>&1 | tee "$OUT/arm.log"
+# THE TEST RUNS THROUGH `am instrument`, NOT THE GRADLE CONNECTED TASK.
+#
+# `connectedDebugAndroidTest` UNINSTALLS the app when it finishes. That cancels the
+# alarm and deletes the app's files, so a proof built on it can never work - and the
+# symptom is a puzzle until you know it: the test reported one started and one
+# finished, and the next command said "run-as: unknown package". The app was gone.
+#
+# So: build both APKs, install them by hand, run the one test method with the
+# runner's own command, and the app stays installed with its alarm armed.
+./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --stacktrace
+adb install -r -t app/build/outputs/apk/debug/app-debug.apk
+adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+# The reinstall above can reset the grants, so they are made again here. Idempotent,
+# and cheap: a proof of an alert that arrives because a permission was quietly lost
+# is not a proof of anything.
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
+RUNNER="$(adb shell pm list instrumentation | tr -d '\r' | grep "$PKG" | head -1 | sed 's/^instrumentation://' | awk '{print $1}')"
+if [ -z "$RUNNER" ]; then
+  echo "::error::no instrumentation runner for $PKG after installing the test APK"
+  adb shell pm list instrumentation | tr -d '\r' | head -10 || true
+  exit 1
+fi
+echo "runner: $RUNNER"
 
-# `|| true` IS LOAD-BEARING: the script runs with set -e, and a command
-# substitution that returns non-zero kills it silently - which is what happened
-# when the file was missing, so the run failed with no message at all.
-AT="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r' || true)"
+# THE ARMED TIME COMES OUT OF LOGCAT, because logcat outlives the process. The
+# first two versions handed it over in a file - through a shell command that was
+# closed before it wrote, then into the app's own directory - and both failed for
+# different reasons. A log line is the one channel here that has been seen to work.
+adb logcat -c || true
+adb shell am instrument -w -e class com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertForTheRunner "$RUNNER" 2>&1 | tee "$OUT/arm.log"
+AT="$(adb logcat -d -s AlertProof:I | tr -d '\r' | grep -o 'armed at [0-9]*' | tail -1 | awk '{print $3}' || true)"
 if [ -z "$AT" ]; then
-  echo "::error::no armed time from the test: either the proof argument never reached the runner, or the test skipped. It writes files/alert-proof-at.txt only when it really armed an alarm."
-  echo "run-as says:"
-  adb shell run-as "$PKG" ls -l files 2>&1 | head -20 || true
+  echo "::error::the proof test did not arm an alarm: no 'armed at' line in logcat. The test skips unless the class filter names it."
   echo "the test's own output:"
-  tail -30 "$OUT/arm.log" 2>/dev/null || true
+  tail -40 "$OUT/arm.log" 2>/dev/null || true
   exit 1
 fi
 echo "the test armed an alert for $AT (epoch ms)"
@@ -122,12 +144,12 @@ echo "app process still dead when the notification was read: confirmed"
 # has time to re-arm before the time arrives.
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
-adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
-./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertAcrossAReboot
-AT2="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r' || true)"
+adb logcat -c || true
+adb shell am instrument -w -e class com.nuraldhikr.app.AlertDeliveryProofTest#armOneExactAlertAcrossAReboot "$RUNNER" 2>&1 | tee "$OUT/arm-reboot.log"
+AT2="$(adb logcat -d -s AlertProof:I | tr -d '\r' | grep -o 'armed at [0-9]*' | tail -1 | awk '{print $3}' || true)"
 if [ -z "$AT2" ]; then
-  echo "::error::the reboot scenario never armed an alert: files/alert-proof-at.txt missing after the second run"
+  echo "::error::the reboot scenario never armed an alert: no 'armed at' line in logcat after the second run"
+  tail -40 "$OUT/arm-reboot.log" 2>/dev/null || true
   exit 1
 fi
 echo "reboot scenario: armed for $AT2 (epoch ms)"

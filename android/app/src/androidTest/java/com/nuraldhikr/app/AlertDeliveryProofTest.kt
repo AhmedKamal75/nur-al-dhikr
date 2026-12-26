@@ -85,7 +85,12 @@ class AlertDeliveryProofTest {
         // once, so the write never landed while the test reported success. The file is
         // also the only signal the script trusts: it does not read stdout, because
         // instrumentation output is not reliably forwarded into the job log.
-        java.io.File(context.filesDir, PROOF_TIME_FILE).writeText(at.toString())
+        // THE ARMED TIME GOES TO LOGCAT, because logcat outlives the process and the
+        // app. The first version handed it over through a shell command that was
+        // closed before it wrote; the second wrote it into the app's own directory,
+        // which the gradle task deleted when it uninstalled the app at the end of the
+        // run. A log line survives both.
+        android.util.Log.i("AlertProof", "armed at $at")
         println("armed ${spec.id} for $at")
     }
 
