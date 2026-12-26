@@ -504,8 +504,13 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // rule from the Tier-2 sound-design item: opt-in, never imposed).
   pageTurnSound: false,
   khatmaChimeSound: false,
-  showTransliteration: true,
-  showTranslation: true,
+  // (v5.17.347) Off for a new install, on the reader and everywhere else these
+  // two reach: a Latin pronunciation guide and a translation under the first
+  // ayah are neither the Qur'an nor the paper, and Ahmed's instruction is that
+  // the Qur'an is what you see. A reader who wants them turns them on - from the
+  // reader's own layer, one tap away - and the choice is stored.
+  showTransliteration: false,
+  showTranslation: false,
   // (v5.0.0) Hadith reader display: the Arabic text toggle (the English
   // one is showTranslation above — shared with the azkar cards).
   showHadithArabic: true,

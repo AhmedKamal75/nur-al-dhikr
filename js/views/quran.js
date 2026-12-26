@@ -76,6 +76,14 @@ function readerControlsHTML(state, number, lang, navActions = '') {
       <div class="quran-reader__controls" data-reader-controls>
         ${recitationToolbarHTML(state, number, lang, { omitPlay: true })}
         ${hifzToolbarHTML(state, number, lang)}
+        <div class="quran-reader__toolbar">
+          <button type="button" class="chip ${state.settings.showTranslation ? 'chip--active' : ''}" data-action="toggle-setting" data-key="showTranslation" aria-pressed="${state.settings.showTranslation === true}">
+            ${t('settings.showTranslation', lang)}
+          </button>
+          <button type="button" class="chip ${state.settings.showTransliteration ? 'chip--active' : ''}" data-action="toggle-setting" data-key="showTransliteration" aria-pressed="${state.settings.showTransliteration === true}">
+            ${t('settings.showTransliteration', lang)}
+          </button>
+        </div>
         ${navActions ? `<div class="quran-reader__toolbar">${navActions}</div>` : ''}
       </div>`;
 }

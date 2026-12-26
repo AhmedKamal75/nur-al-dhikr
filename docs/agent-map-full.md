@@ -3097,9 +3097,9 @@ job: A short multiple-choice quiz for memorizing the 99 Names of Allah (al-Asma 
 job: The complete Qur'an: a searchable list of all 114 surahs, and a per-surah reader (Arabic + Sahih International translation). Data is fetched lazily by app.js (never at boot) and cached in state.quran…
 
 - exports: `joinTranslitLine` (function), `hifzToolbarHTML` (function), `hifzHeatmapHTML` (function), `ayahCardMemoStats` (object), `resetAyahCardMemoForTests` (function), `renderQuran` (function), `buildAyahQuickSheet` (function)
-- emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `reader-controls-toggle`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
+- emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `reader-controls-toggle`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref`, `toggle-setting` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `card.more`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode` (+34 more)
+- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `card.more`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode` (+36 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/ramadan.js`
@@ -3640,7 +3640,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `toggle-prayer-quiet-cancel`: emitted by `js/app/handlers/worship.js`, `js/views/prayer.js`; handled in `js/app/handlers/worship.js`
 - `toggle-ramadan-alert`: emitted by `js/views/ramadan.js`; handled in `js/app/handlers/worship.js`
 - `toggle-reminder`: emitted by `js/app/handlers/system.js`, `js/views/settings.js`; handled in `js/app/handlers/system.js`
-- `toggle-setting`: emitted by `js/app/handlers/system.js`, `js/ui/viewSheet.js`, `js/views/settings.js`, `js/views/statistics.js`; handled in `js/app/handlers/system.js`
+- `toggle-setting`: emitted by `js/app/handlers/system.js`, `js/ui/viewSheet.js`, `js/views/quran.js`, `js/views/settings.js`, `js/views/statistics.js`; handled in `js/app/handlers/system.js`
 - `toggle-speech`: emitted by `js/ui/card.js`, `js/ui/menus.js`, `js/views/focus.js`; handled in `js/app/handlers/items.js`
 - `unfavorite-all`: emitted by `js/views/favorites.js`; handled in `js/app/handlers/items.js`
 - `verify-backup`: emitted by `js/views/settings.js`; handled in `js/app/handlers/system.js`
