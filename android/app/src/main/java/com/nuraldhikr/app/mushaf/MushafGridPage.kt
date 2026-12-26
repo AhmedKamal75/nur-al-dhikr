@@ -412,6 +412,15 @@ fun MushafGridPage(
         // spacers do it, and because the spacers and the page then add up to the
         // surface there is no scroll range, so nothing can be scrolled away. A
         // window shorter than the page still gets no spacer and still scrolls.
+        //
+        // THE BAND IS A CONSEQUENCE, NOT AN INPUT. The page is centred in the
+        // surface and the band above it is whatever is left over, so nothing that
+        // sits in the band - the chrome bar, a caption - can move the page by
+        // changing size. A later change that made the band an input here (padding
+        // the page by the bar's height, say) would tie the page's position to a
+        // control's layout, and the stills would start moving for no reader's
+        // reason. If a bar ever needs more room than the band gives, the bar
+        // changes, not the page.
         val verticalPad = ((box.height - pageHeight) / 2f).coerceAtLeast(0f)
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
