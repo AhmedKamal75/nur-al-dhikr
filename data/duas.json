@@ -138,7 +138,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right."
+            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right. Virtues line removed 26 Dec 2026: it said Allah makes him a quarter of his salvation from the Fire, which is not on 234b or on 234a. The page's promise for this practice is that the eight gates of Paradise are opened for him."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -147,8 +147,8 @@
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The eight gates of Paradise are opened for him, and he may enter by whichever of them he wishes.",
-            "ar": "فُتِحَتْ لَهُ أَبْوَابُ الْجَنَّةِ الثَّمَانِيَةُ يَدْخُلُ مِنْ أَيِّهَا شَاءَ"
+            "en": "",
+            "ar": ""
           },
           "tags": [
             "morning",
@@ -3243,7 +3243,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Number and book corrected 26 Dec 2026: the istighfar is on Sahih Muslim 483, Book of Prayers, chapter on what is said in bowing and prostration (Abu Hurayrah). The card previously cited 771 as \"Book of Mosques\", which is not this text."
+            "notes": "Number and book corrected 26 Dec 2026: the istighfar is on Sahih Muslim 483, Book of Prayers, chapter on what is said in bowing and prostration (Abu Hurayrah). The card previously cited 771 as \"Book of Mosques\", which is not this text. Virtues line removed 26 Dec 2026: \"the most comprehensive dua for forgiveness\" was an editorial claim about the whole corpus, not something the page says."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14518,7 +14518,7 @@
             "narrator": "Abu Hurayrah",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. Wording flag: the narration gives the command \"فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ\" (ask Allah of His bounty). The card carries the first-person form \"اللهم إني أسألك من فضلك\", which is a rendering of that command, not a quotation of it."
+            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. The card's wording is a rendering, not a quotation: the narration gives the command «فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ», and the card puts it in the first person «اللهم إني أسألك من فضلك» so it can be recited as a du'a."
           },
           "grade": "Sahih",
           "custom_grade": {
