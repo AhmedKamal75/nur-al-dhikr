@@ -3886,11 +3886,12 @@
             "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "6849",
+            "hadith": "2697",
+            "hadith_abd_albaqi": "6849",
             "narrator": "",
             "grading": "Sahih (Sahih Muslim)",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the card cited 6849, the Abd al-Baqi number of this report. 2697 is its Dar al-Salam number, the one sunnah.com uses and the one a reader can check. Both numbers are the same report."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8512,11 +8513,12 @@
             "collection": "Sahih Muslim",
             "book": "Book of Hajj",
             "chapter": "",
-            "hadith": "3423",
+            "hadith": "1218",
+            "hadith_abd_albaqi": "2951",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Opens with Quran 2:158: «إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ»."
+            "notes": "Opens with Quran 2:158: «إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ». Corrected 26 Dec 2026: the card cited 3423, which is a different hadith in both editions. This supplication is Muslim 1218 (Abd al-Baqi 2951)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -13625,11 +13627,12 @@
             "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "4546",
+            "hadith": "1743",
+            "hadith_abd_albaqi": "4546",
             "narrator": "",
             "grading": "Sahih (Sahih Muslim)",
             "url": "",
-            "notes": ""
+            "notes": "Corrected 26 Dec 2026: the card cited 4546, the Abd al-Baqi number of this report. 1743 is its Dar al-Salam number, the one sunnah.com uses. Both numbers are the same report."
           },
           "grade": "Sahih",
           "custom_grade": {
