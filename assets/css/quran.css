@@ -791,16 +791,37 @@ body.tajweed-underlines-off .tajweed {
   justify-content: center;
   gap: clamp(var(--space-3), 3vw, var(--space-6));
   width: 100%;
-  /* (v5.18.1, step 2) The measure container. The page carries padding and a
-     border, so a container unit taken from the page would measure a box
-     narrower than the page and set the type small against the print. The
-     book is the page's own width and nothing else, so 1cqw here is 1% of
-     the page. */
+  /* (v5.18.1, step 2) The container for the PAGE's own measures, and only
+     those. The page cannot query itself, so its min-block-size (141.47cqw,
+     the print's ratio of the page's width) resolves here - which is the page's
+     width while the book holds one page. In a spread the book is two pages
+     wide, so that floor is twice the page's height; that is a known defect,
+     recorded in the spec as EXPECTED_DEFECTS, and it is its own change. The
+     text's measures are NOT taken from here: they resolve against the page
+     (see .mushaf-page), because at 1280 in fullscreen the book is 1280 wide
+     and 65.6cqw of the book put an 839.7px text column inside a 640px page,
+     wrapping the rows to a measure the page cannot hold and overflowing it by
+     53px. */
   container-type: inline-size;
 }
 .mushaf-book .mushaf-page {
   flex: 1 1 460px;
   min-width: 0;
+}
+/* (2026-12-26) A spread's page floor, measured from the page and not the book.
+   min-block-size: 141.47cqw on .mushaf-page resolves against .mushaf-book (a
+   page cannot query itself), and in a spread the book is two pages wide, so
+   each facing page was TWICE the print page's height - 1364.9 against 665 at
+   1280, a ratio of 2.9 where the print's is 1.4147. The book is two pages plus
+   the gutter, so the page is (book - gap) / 2 and its print height is
+   0.70735 of the book's width minus 0.70735 of the gutter. Same units, same
+   container, correct measure. */
+/* Specificity matters here: the windowed floor below is
+   `.view--mushaf:not(.view--mushaf-fullscreen) .mushaf-page` (three classes),
+   so a two-class spread rule never applied - measured, 1364.9 before and
+   after it. This one outranks it and only in a spread. */
+.view--mushaf:not(.view--mushaf-fullscreen) .mushaf-book--spread .mushaf-page {
+  min-block-size: calc(70.735cqw - 0.70735 * clamp(var(--space-3), 3vw, var(--space-6)));
 }
 /* A spread's two sheets share the flex row; on a single-page render the
    one article grows to the same 720px cap it always had. */
@@ -896,6 +917,12 @@ body.tajweed-underlines-off .tajweed {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* (2026-12-26) The measure container, as the comment below always claimed.
+     cqw is 1% of THIS page's content box, so every measure on the page holds
+     in a single page, a spread and fullscreen alike. The inline border costs
+     the units 2px of basis (364 against a 366 border box at 390 wide), which
+     is the price of measuring the box the text is actually laid out in. */
+  container-type: inline-size;
   /* (v5.18.1, step 2) The page is a page and it is the query container:
      every measure below is a fraction of the page's own width, never a
      pixel value tuned for one screen. That is what makes the layout

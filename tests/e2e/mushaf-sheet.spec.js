@@ -9,6 +9,28 @@
  */
 import { test, expect } from './fixtures.js';
 
+/**
+ * (5.17.347) The print's page, and the one surface where it does not hold.
+ *
+ * 141.47cqw on .mushaf-page resolves against .mushaf-book - the page cannot
+ * query itself - and the book is the page's width only while it holds one
+ * page. In a spread the book is two pages wide, so the page's height floor is
+ * twice the print page's and each facing page measures 2.9 against the print's
+ * 1.4147. That is a known defect with its own change; this list is the same
+ * instrument as the font gate's EXPECTED_COMPROMISES and carries the same
+ * rule: a NEW deviation fails, and so does CLOSING this one without deleting
+ * the line - so the list cannot become a transcript of whatever is true today.
+ */
+const PRINT_RATIO = 1.4147;
+const EXPECTED_DEFECTS = [
+  // (2026-12-26) EMPTY, and the line that used to be here was deleted when its
+  // fix landed: mushaf-spread measured 2.9015 (1364.9 / 470.4 at 1280) because
+  // 141.47cqw on the page resolved against the two-page book. The spread's
+  // floor is now measured from the page - (book - gutter) / 2 - and measures
+  // 1.4148, so the case asserts the contract. The list stays so the next
+  // surface that cannot hold it has somewhere to be recorded honestly.
+];
+
 test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geometry', async ({
   page,
 }) => {
@@ -70,20 +92,18 @@ test('desktop spread: both facing sheets share the sheet height @geometry', asyn
   });
   // Spread is pref-on and viewport-wide: two facing sheets, same height.
   expect(m.count).toBe(2);
-  // (5.17.347) The print's ratio, measured against the measure the CSS uses.
-  // 141.47cqw resolves against the book, not the single page: measured at
-  // 1280, the book is 964.8 wide and each facing page 470.4 wide and 1364.9
-  // tall - 1.4147 x the BOOK's width. So each page's own ratio is 2.9, not
-  // 1.41, and the spread is a portrait book with two narrow columns rather
-  // than two portrait pages side by side. That is reported, not blessed: this
-  // assertion covers what the page work guarantees (one print page's height
-  // for the book, shared by both facing pages) and the per-page proportion is
-  // a separate finding awaiting a decision.
-  const PRINT_RATIO = 1.4147;
-  for (const h of m.heights) {
-    expect(Math.abs(h / m.bookWidth - PRINT_RATIO), 'the book is one print page tall').toBeLessThan(
-      0.02
-    );
+  // Each facing page is the print page: height / width = 1.4147. Measured at
+  // 1280: 470.4 x 665.5 per page, book 964.8 x 665.5. This used to be 1364.9
+  // tall - twice the print's height - because the page's floor resolved
+  // against the two-page book; the spread's floor is measured from the page
+  // now, and the EXPECTED_DEFECTS line that recorded it was deleted when it
+  // closed, which is the rule that list carries.
+  for (let i = 0; i < m.count; i += 1) {
+    const ratio = m.heights[i] / m.widths[i];
+    expect(
+      Math.abs(ratio - PRINT_RATIO),
+      `a facing page is the print page: ${ratio.toFixed(4)}`
+    ).toBeLessThan(0.02);
   }
   expect(Math.abs(m.heights[0] - m.heights[1])).toBeLessThanOrEqual(2);
   expect(pageErrors).toEqual([]);

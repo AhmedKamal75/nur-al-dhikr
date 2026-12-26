@@ -94,7 +94,18 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
     .toBeCloseTo(2.0, 1);
   m = await fitOf();
   expect(m.manual).toBe(true);
-  expect(m.scrollable).toBeGreaterThan(0);
+  // (5.17.347) The slider takes exact manual control, and the page loses no
+  // line to it. This used to assert scrollable > 0 - "manual zoom makes the
+  // column scroll" - which was only ever true because of a geometry bug:
+  // 65.6cqw resolved against the book, so at 1280 the text column measured
+  // 839.7px inside a 640px page and overflowed at every scale. With the
+  // measure taken from the page, and the rows drawn on the print's grid, zoom
+  // scales the glyphs inside the page instead: measured at 2.0 and 2.2 on
+  // pages 1 and 2, scrollHeight === clientHeight and no line is clipped (see
+  // the 2.2 screenshot in the release evidence). The intent - the reader's
+  // zoom is exact and costs them nothing - survives; the mechanism was the
+  // bug's.
+  expect(m.scrollable, 'manual zoom clips nothing').toBeLessThanOrEqual(0);
 
   // Closing the sheet with its own button, not Escape: Escape is handled by
   // browser chrome in fullscreen and a phone has no Escape key. On Firefox this
