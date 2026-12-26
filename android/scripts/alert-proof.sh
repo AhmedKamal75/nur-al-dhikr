@@ -35,14 +35,23 @@ adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow
 echo "notification grant: $(adb shell dumpsys package "$PKG" | grep -c 'POST_NOTIFICATIONS: granted=true' || true)"
 echo "exact alarm appop:  $(adb shell appops get "$PKG" SCHEDULE_EXACT_ALARM | tr -d '\r')"
 
-adb shell rm -f /data/local/tmp/alert-proof-at.txt || true
+adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
-  -Pandroid.testInstrumentationRunnerArguments.proof=1
+  -Pandroid.testInstrumentationRunnerArguments.proof=1 2>&1 | tee "$OUT/arm.log"
+# THE TWO FAILURES ARE DIFFERENT AND MUST NOT LOOK ALIKE. A test that skipped because
+# the argument never reached it reports one test started and one finished, with no
+# failure anywhere - which is what happened the first time this ran, and it took
+# reading the log to tell it apart from an app that failed to arm.
+if ! grep -q "armed delivery-proof for" "$OUT/arm.log"; then
+  echo "::error::the proof test did not arm anything: it skipped, or the proof argument never reached the runner. See arm.log."
+  exit 1
+fi
 
-AT="$(adb shell cat /data/local/tmp/alert-proof-at.txt | tr -d '\r')"
+AT="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
 if [ -z "$AT" ]; then
-  echo "::error::the test never armed an alert (no /data/local/tmp/alert-proof-at.txt)"
+  echo "::error::no armed time from the test: either the proof argument never reached the runner, or the test skipped. It writes files/alert-proof-at.txt only when it really armed an alarm."
+  adb shell run-as "$PKG" ls -l files 2>&1 | head -20 || true
   exit 1
 fi
 echo "the test armed an alert for $AT (epoch ms)"
@@ -116,14 +125,14 @@ echo "app process still dead when the notification was read: confirmed"
 # has time to re-arm before the time arrives.
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM allow || true
-adb shell rm -f /data/local/tmp/alert-proof-at.txt || true
+adb shell run-as "$PKG" rm -f files/alert-proof-at.txt || true
 ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace \
   -Pandroid.testInstrumentationRunnerArguments.class=com.nuraldhikr.app.AlertDeliveryProofTest \
   -Pandroid.testInstrumentationRunnerArguments.proof=1 \
   -Pandroid.testInstrumentationRunnerArguments.lead=240
-AT2="$(adb shell cat /data/local/tmp/alert-proof-at.txt | tr -d '\r')"
+AT2="$(adb shell run-as "$PKG" cat files/alert-proof-at.txt 2>/dev/null | tr -d '\r')"
 if [ -z "$AT2" ]; then
-  echo "::error::the reboot scenario never armed an alert"
+  echo "::error::the reboot scenario never armed an alert: files/alert-proof-at.txt missing after the second run"
   exit 1
 fi
 echo "reboot scenario: armed for $AT2 (epoch ms)"

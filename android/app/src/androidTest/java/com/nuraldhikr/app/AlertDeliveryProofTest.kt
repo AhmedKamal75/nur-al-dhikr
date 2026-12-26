@@ -69,13 +69,20 @@ class AlertDeliveryProofTest {
         // without a shadow that lies; the script reads `dumpsys alarm` after killing
         // the process, which is the only place that answer is worth anything.
         // Hand the time to the script, which has to wait for it after killing us.
-        InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("echo $at > /data/local/tmp/alert-proof-at.txt")
-            .close()
+        //
+        // THE FILE GOES IN THE APP'S OWN DIRECTORY, written with plain file IO. The
+        // first version piped it through `uiAutomation.executeShellCommand` and closed
+        // the descriptor immediately - the run then reported one test started and one
+        // finished, no failure anywhere, and no file at all, so the script failed on a
+        // missing file while the test claimed to have passed. A debug app's own
+        // directory is readable from the runner with `run-as`, which is one command
+        // and no race.
+        java.io.File(context.filesDir, PROOF_TIME_FILE).writeText(at.toString())
         println("armed ${spec.id} for $at")
     }
 
     companion object {
         const val PROOF_ID = "delivery-proof"
+        const val PROOF_TIME_FILE = "alert-proof-at.txt"
     }
 }
