@@ -24,8 +24,18 @@ class AlertReceiver : BroadcastReceiver() {
             -> AlertScheduler.reschedule(context)
 
             AlertScheduler.ACTION_FIRE -> {
-                val id = intent.getStringExtra(EXTRA_ID) ?: return
-                val spec = AlertStore.find(context, id) ?: return
+                val id = intent.getStringExtra(EXTRA_ID)
+                if (id == null) {
+                    android.util.Log.w(TAG, "fired with no id; nothing to show")
+                    return
+                }
+                // SAY WHY, ALWAYS: a silent return here is what made an alarm that
+                // fired into silence indistinguishable from one that never fired.
+                val spec = AlertStore.find(context, id)
+                if (spec == null) {
+                    android.util.Log.w(TAG, "fired for id=$id but the store has no such alert")
+                    return
+                }
                 AlertNotifier.show(context, spec)
                 AlertStore.remove(context, id)
             }
@@ -33,6 +43,7 @@ class AlertReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        private const val TAG = "AlertReceiver"
         const val EXTRA_ID = "spec_id"
         const val ACTION_BOOT = Intent.ACTION_BOOT_COMPLETED
         const val ACTION_EXACT_ALARM_CHANGED =

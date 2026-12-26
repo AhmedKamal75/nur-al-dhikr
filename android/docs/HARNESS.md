@@ -12,6 +12,22 @@ That is not what happened on 26 December 2026: five checks failed on correct
 builds in one afternoon, and they fell into five shapes. The sixth will be one
 of these wearing a new hat, so the shapes are named here.
 
+## 0. A check that matches its target's NAME rather than the target
+
+The worst of the seven, and the only one that would have cost trust rather than
+time. The alert proof asked whether the app's package name appeared anywhere in
+`dumpsys notification`. It does - in the notification channel listing and in the
+app's own settings block - so the check went green on a dump containing no posted
+notification at all, and the sentence it would have put in front of Ahmed ("the
+alert arrives with the app dead") was false in the one place he could not check.
+
+The other six fail loudly or fail on something visible. This one passes, and a
+check that passes for the wrong reason is worse than no check at all.
+
+**Ask: does this check match the THING, or merely a string that appears wherever
+the thing is configured?** `NotificationRecord(... pkg=ours)` is the thing.
+`grep "$PKG"` is the furniture.
+
 ## 1. A check on the wrong channel
 
 The alert proof read a custom instrumentation argument to decide whether to arm

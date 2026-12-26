@@ -49,9 +49,19 @@ object AlertNotifier {
         }
     }
 
+    private const val TAG = "AlertNotifier"
+
     fun show(context: Context, spec: AlertSpec) {
         ensureChannels(context)
-        if (!AlertPermissions.notificationsGranted(context)) return
+        // SAY WHY, ALWAYS. This returned silently when the permission was missing, so
+        // an alarm that fired with no notification and an alarm that never fired
+        // looked identical from outside - which is exactly the shape of the arm() bug
+        // that started this. A reader-facing failure the log does not name is a
+        // failure nobody can find.
+        if (!AlertPermissions.notificationsGranted(context)) {
+            android.util.Log.w(TAG, "not posted: POST_NOTIFICATIONS is not granted (id=${spec.id})")
+            return
+        }
 
         val title = context.getString(context.resources.getIdentifier(spec.titleKey, "string", context.packageName))
         val bodyTemplate = context.getString(context.resources.getIdentifier(spec.bodyKey, "string", context.packageName))
@@ -75,5 +85,9 @@ object AlertNotifier {
             .setAutoCancel(true)
             .build()
         NotificationManagerCompat.from(context).notify(spec.requestCode, notification)
+        android.util.Log.i(
+            TAG,
+            "posted id=${spec.id} channel=$channel at=${spec.triggerAtMillis} delivery=${spec.delivery}",
+        )
     }
 }
