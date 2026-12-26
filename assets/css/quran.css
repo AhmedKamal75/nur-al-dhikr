@@ -1248,18 +1248,48 @@ body.tajweed-underlines-off .tajweed {
 }
 
 .mushaf-ayah__marker {
-  font-size: 0.75em;
-  color: color-mix(in srgb, var(--mushaf-gold) 60%, var(--mushaf-paper-ink, var(--color-text)));
+  color: var(--mushaf-paper-ink, var(--color-text));
   white-space: nowrap;
   /* Arabic script is never letter-spaced (it breaks the joins) — stated
      on the marker itself so no spacing mode (dyslexia, roomy) can ever
      inherit into the roundel and unjoin the numeral's neighbours. */
   letter-spacing: normal;
-  /* The marker glyph is the pointer path to the ayah detail (verse words
+  /* The marker is the pointer path to the ayah detail (verse words
      resolve to word-taps by design) — expand its hitbox invisibly so the
-     12px glyph taps like a 30px+ target without touching the paper. */
+     roundel taps like a 30px+ target without touching the paper. */
   padding: 0.45em 0.55em;
   margin: -0.45em -0.55em;
+}
+
+/* The ayah-end roundel (v5.18.0): the printed mark, drawn — a small circle
+   at the end of the line with the number inside it and nothing else. The
+   Madinah print rings the numeral itself, about one line tall, sitting
+   inline where the ayah ends; there is no pill, no tint and no ornament
+   character, so this is a border and a radius rather than a glyph. The
+   circle is 1.45em of its own 0.5em type (about 0.72em of the page text)
+   and that is smaller than the line box, which is the point: the old
+   tinted pill stood taller than the text and set the line pitch alone. */
+.mushaf-ayah__roundel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 1.9em of the 0.5em numeral = 0.95em of the page text. The print rings
+     its numeral at roughly one em of its own type (58 px ring against a
+     ~60 px face at 1240), so the circle tracks the text and lands at the
+     print's proportion once the page is set to the print's measure. */
+  inline-size: 1.9em;
+  block-size: 1.9em;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: normal;
+  /* Amiri's ascent is far longer than its descent (it carries the Qur'anic
+     marks), so a flex-centred numeral sits low in its line box: measured
+     at 4.5 px low in a 25 px circle with no bias. 0.6em of bottom padding
+     shrinks the centring area until the numeral's ink centres at 0.5 px. */
+  padding-block-end: 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
 }
 .mushaf-ayah__bookmark-flag {
   color: var(--cat-gold-text);
@@ -1284,19 +1314,6 @@ body.tajweed-underlines-off .tajweed {
   text-justify: inter-word;
   word-spacing: 0.13em;
 }
-.mushaf-page-wrap[data-mushaf-paper='madinah'] .mushaf-ayah__marker {
-  /* Tight roundel: the tint paints only behind the glyphs (content-box)
-     and the ring is an inward-offset outline — the marker's padded 30px+
-     hitbox stays untouched, so only the number wears the circle. The
-     inline-start margin is slightly relaxed so the ring never kisses the
-     previous ayah's last letter. */
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
 .mushaf-page-wrap[data-mushaf-paper='madinah'] .mushaf-bismillah {
   /* (v5.5.0) no paper exception: the Bismillah matches the page text on
      every paper. Bold stays as the Madani print-convention flavor. */
@@ -1308,59 +1325,18 @@ body.tajweed-underlines-off .tajweed {
    raw-hex exception for print — this red lives on the cream paper in both
    app themes, never on app surfaces). */
 .mushaf-page-wrap[data-mushaf-paper='cream'] .mushaf-ayah__marker {
-  /* Same tight-roundel technique as the Madinah edition, in print red. */
+  /* The Indo-Pak print marks ayah ends in deep red. The roundel shape is
+     the same circle on every paper now; only the ink is the edition's. */
   color: #b3261e;
-  background: color-mix(in srgb, #b3261e 9%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, #b3261e 45%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
 }
 
-/* --- Roundel on every paper (v5.17.29) ---------------------------------------
-   The tight-roundel technique from the Madinah edition (tint on the
-   content-box only, inward-offset outline ring, pill radius, relaxed
-   inline-start margin) extended to the remaining nine papers. The tint
-   resolves PER PAPER through the wrap-scoped --mushaf-gold (antique gold
-   on the light papers, pale gilding on the night papers — see the gold
-   block above), so each paper wears its own ring while the marker's
-   padded 30px+ hitbox stays untouched. Madinah and cream keep their own
-   rules above (edition green, print red). */
-/* Light papers: ivory, sepia, parchment, pure white, mint, rose. */
-.mushaf-page-wrap[data-mushaf-paper='ivory'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='sepia'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='parchment'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='white'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='mint'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='rose'] .mushaf-ayah__marker {
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
-/* Night papers: night, true black, black & gold (pale gold ring). */
-.mushaf-page-wrap[data-mushaf-paper='night'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='amoled'] .mushaf-ayah__marker,
-.mushaf-page-wrap[data-mushaf-paper='royal-black'] .mushaf-ayah__marker {
-  background: color-mix(in srgb, var(--mushaf-gold) 13%, transparent);
-  background-clip: content-box;
-  outline: 1px solid color-mix(in srgb, var(--mushaf-gold) 50%, transparent);
-  outline-offset: -0.4em;
-  border-radius: var(--radius-pill);
-  margin-inline-start: -0.4em;
-}
-/* Forced-colors: the tint cannot survive high contrast, so the roundel
-   falls back to a system-color ring (the SHAPE still marks the ayah end
-   — a non-color cue) with the marker in CanvasText. */
+/* Forced-colors: the roundel is a border in currentColor, so it needs no
+   fallback of its own — the ring follows CanvasText with the numeral, and
+   the shape (a circle round the number) is the non-color cue either way. */
 @media (forced-colors: active) {
   .mushaf-ayah__marker {
     forced-color-adjust: none;
-    background: transparent;
     color: CanvasText;
-    outline: 1px solid CanvasText;
   }
 }
 
