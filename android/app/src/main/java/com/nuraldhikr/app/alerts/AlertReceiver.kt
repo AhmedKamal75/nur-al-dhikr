@@ -46,8 +46,19 @@ class AlertReceiver : BroadcastReceiver() {
                     android.util.Log.w(TAG, "fired for id=$id but the store has no such alert")
                     return
                 }
-                AlertNotifier.show(context, spec)
+                // REMOVE BEFORE SHOWING, so a second pass cannot fire it again.
+                //
+                // The spec is what says "this alert is still owed". If the process
+                // dies between showing and removing - and it can, this is a
+                // background process the system may reclaim at any moment - the
+                // store still holds an alert whose time has passed, and the next
+                // reschedule re-arms it with a past trigger, which the platform
+                // fires immediately. That is a prayer notification arriving twice,
+                // and twice is worse than late: late is the platform's fault, twice
+                // is ours. The window is milliseconds wide, which is exactly the
+                // width of the window that cost four rounds earlier today.
                 AlertStore.remove(context, id)
+                AlertNotifier.show(context, spec)
             }
         }
     }
