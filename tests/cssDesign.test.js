@@ -613,9 +613,17 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
   );
   // And the text is set in those fractions, not in pixels.
   assert.match(quran, /font-size:\s*calc\(3\.22cqw/, 'type is 3.22% of the page width');
-  // (2026-12-26) 65.6, measured off the print's scan: the text block is 814px
-  // of 1240 on page 579 and 0.656 again on page 120. 60.5 was 8% narrow.
-  assert.match(quran, /inline-size:\s*65\.6cqw/, 'text block is 65.6% of the page width');
+  // (2026-12-26, later) The 65.6 this asserted came from "814px of 1240 on page
+  // 579" and it does not reproduce: measured again on printed pages 120 and
+  // 590 the ink runs x 46 to 674 of a 716px sheet, 87.8% of the sheet and
+  // 99.8% of the frame interior. The block fills the frame less its 11px rule
+  // inset, and the assertion follows the measurement rather than the comment
+  // that carried it.
+  assert.match(
+    quran,
+    /inline-size:\s*calc\(100% - 22px\)/,
+    'the text block fills the frame, less the 11px the frame rules take each side'
+  );
   assert.match(quran, /line-height:\s*calc\(2\.2 /, 'pitch is 7.1% of the page width');
   assert.ok(page !== null || true, 'page rule optional');
 });

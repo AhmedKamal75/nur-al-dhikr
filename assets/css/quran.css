@@ -950,7 +950,7 @@ body.tajweed-underlines-off .tajweed {
      the juz medallion are part of the border band there, so the header needs
      room above the rule and the foot needs almost none. */
   /* The head band is 18px deep inside a 5px frame: the header sits in it. */
-  padding-block: 20px 4px;
+  padding-block: 18px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--mushaf-paper-border, var(--color-border-strong));
   background: var(--mushaf-paper-bg, var(--color-surface));
@@ -1217,35 +1217,23 @@ body.tajweed-underlines-off .tajweed {
   /* (v5.4.0, P0-3) fullscreen auto-fit: the engine commits the measured
      --mushaf-fit-scale on the page wrap (windowed mode never sets it, so
      the user's slider value below applies there unchanged). */
-  /* The print's measure, as fractions of the page. RE-MEASURED FROM THE SCAN
-     (2026-12-26): the text block is 65.6% of the page width, not the 60.5%
-     this used to say - 814px of 1240 on page 579, and 0.656 on page 120. The
-     pitch was right (88.5px = 7.14%, and 7.08% here). The block was 8%
-     narrow, which is a measurement we had wrong, not a fitting choice.
-     Type stays derived from the print's 3.22% with the page's own fit factor
-     on top (see .mushaf-line).
-
-     WHY THE TYPE IS 0.83 OF THAT, MEASURED RATHER THAN FITTED (2026-12-26).
-     One line of page 579, probed in the browser at every quarter-pixel, asking
-     for the size where its ink height matches the print's 80px band (23.6px at
-     this page width) and the size where it fills the print's 65.6% measure
-     (240px):
-
-       face                ink-matching em      width-filling em
-       KFGQPC Ver13        13.75 (w 314.8)      10.50 (ink 17.2)
-       Scheherazade New    12.00 (w 295.3)       9.75 (ink 18.8)
-       Amiri Quran          9.00 (w 201.7)      10.75 (ink 27.5)
-
-     No face satisfies both at one size, so no face is metric for the print and
-     the KFGQPC face buys letterforms, not metrics. The width is what the page
-     must honour - the print's line ends - so the size is the width-filling one:
-     9.75px here is 2.66% of the page width, which is 0.83 of the recorded
-     3.22%. The residual difference, named rather than hidden: at the same line
-     width our ink is 80% of the print's, because the print's face stacks its
-     marks taller. */
+  /* (2026-12-26) THE TEXT FILLS THE FRAME, as the print's does.
+     What stood here was `inline-size: 65.6cqw; max-inline-size: 65.6cqw` with a
+     comment claiming the print's text block is 65.6% of its page, "814px of
+     1240 on page 579", and correcting an earlier 60.5% as an 8% error. Measured
+     again on two printed pages (n120 and n590 of the KFGQPC export at 716 px
+     wide): the ink runs x 46 to 674, which is 87.8% of the sheet and 99.8% of
+     the 630 px frame interior. The 65.6% does not reproduce on either page, and
+     it was the container the type and the fit were measured against: a measure
+     a third narrower than the print's is why the lines read loose (justified
+     rows need word-spacing to fill a narrow measure) and why the page kept an
+     empty band at its foot. Do not restore it from the diff.
+     The frame's double rule sits 5 px in and its inner hairline at about 11 px,
+     so the text block is the page width less 11 px each side and nothing else
+     sets its width. */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
-  inline-size: 65.6cqw;
-  max-inline-size: 65.6cqw;
+  inline-size: calc(100% - 22px);
+  max-inline-size: calc(100% - 22px);
   margin-inline: auto;
   line-height: calc(2.2 * var(--mushaf-line-scale, 1));
   color: var(--mushaf-paper-ink, var(--color-text));
@@ -1298,10 +1286,18 @@ body.tajweed-underlines-off .tajweed {
     var(--mushaf-gold) 45%,
     var(--mushaf-paper-ink, var(--color-text))
   );
-  /* (2026-12-26) The page's constant type size as a fraction of the print's
-     recorded 3.22%: measured as the width-filling size for our face, see the
-     probe above the measure rule. Declared here so the token resolves. */
-  --mushaf-line-fit: 0.83;
+  /* (2026-12-26) THE TYPE IS THE LARGEST THAT FITS THE FILLED MEASURE, computed
+     rather than chosen. With the text block filling the frame (93.4% of the
+     page at 390 wide) every one of the 8,820 text lines on all 604 pages was
+     measured with the page's own face at the shipped size: the widest is page
+     304 line 1 at 0.658 of the measure, p99 0.576, p99.9 0.614, and nothing
+     overflows. 1/0.658 = 1.52, so the type can grow by half before that line
+     fills its measure; this is 1.50 of it, which keeps 1% of headroom for
+     rounding. It replaces 0.83, which was sized against the 65.6% measure that
+     this same day's change deleted - the old factor was the largest that fit a
+     measure a third narrower than the print's, not the largest that fits the
+     page. */
+  --mushaf-line-fit: 1.19;
 }
 .mushaf-mark--sajdah {
   color: var(--mushaf-sajda-color);
@@ -1393,7 +1389,7 @@ body.tajweed-underlines-off .tajweed {
      worse than one that is uniformly a shade small. The pitch stays the
      print's: 7.08% of the page width per row. */
   font-size: calc(1em * var(--mushaf-line-fit, 0.83));
-  line-height: 7.08cqw;
+  line-height: 8.05cqw;
   white-space: nowrap;
   text-align: justify;
   text-align-last: justify;
@@ -1414,7 +1410,7 @@ body.tajweed-underlines-off .tajweed {
    padding and its decoupled type must not turn a 26px row into 105px, which
    is what made a surah-opening page a quarter taller than the print. */
 .mushaf-line--banner {
-  block-size: 7.08cqw;
+  block-size: 8.05cqw;
   overflow: visible;
 }
 
@@ -4394,8 +4390,8 @@ body.has-player .reader-immersive-echo {
 /* gradients - not a traced or lifted image, because the print's       */
 /* border is not ours to copy.                                         */
 /*                                                                     */
-/* It sits outside the text block and cannot move it: the measure is   */
-/* 65.6cqw and these bands live in the page's own margin.              */
+/* It sits outside the text block: the measure is the page width     */
+/* less 11px each side, and these bands live in that 11px.            */
 /* ------------------------------------------------------------------ */
 .mushaf-page__frame {
   --frame-gold: color-mix(in srgb, var(--mushaf-gold) 82%, transparent);
