@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 299 — data files: 32 — tests: 424
+- js modules: 299 — data files: 32 — tests: 425
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9081,6 +9081,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/e2e-tiering.test.js` — - the coverage assertion for the viewport tiering. The tiering moves tests off projects, which is the one thing that can narrow coverage silently: a test that stops running somewhere fails nothing, i… (pins: —)
 - `tests/editor-discard.test.js` — (no header comment) (pins: `../js/ui/editorDiscardGuard.js`, `../js/views/editor.js`)
 - `tests/editorReference.test.js` — audit rank 7 (v5.2.71) gates: 1. the item form carries book/chapter/reference-notes/Arabic-source inputs prefilled from the item (both languages render labels); (pins: `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/localeContent.js`, `../js/views/editor.js`)
+- `tests/egypt-esa-evidence.test.js` — - the confidence line's numbers, recomputed. The app tells an Egyptian reader that its times match the Egyptian Authority's own table on 504 city-days, 3,024 times, never more than two (pins: —)
 - `tests/en-count-agreement.test.js` — (v5.17.307) counts agree with their number, in both languages. The Arabic interface went through the count table in 5.17.301, so a counted (pins: `../js/core/i18n.js`, `../js/core/i18n/plural.js`)
 - `tests/error-screen-a11y-v130.test.js` — (no header comment) (pins: —)
 - `tests/event-registries.test.js` — Blueprint D gates: the change/input arms moved out of events.js into feature-owned { sel, run } registries. Pins completeness (no arm lost in the move), selector uniqueness (pins: `../js/app/events.js`, `../js/core/state.js`)
