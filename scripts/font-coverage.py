@@ -81,6 +81,37 @@ def reading_face():
     return _first_family(block.group(1))
 
 
+def js_string(rel, name):
+    """The value of an exported string constant, escapes decoded.
+
+    Two constants are read from the tree rather than restated here, because a
+    corpus that restates what the app renders is a second copy that can drift.
+    """
+    src = open(f'{ROOT}/{rel}', encoding='utf-8').read()
+    raw = re.search(r"export const %s =\s*'((?:[^'\\]|\\.)*)'" % name, src)
+    if not raw:
+        raise SystemExit(f'font-coverage: {name} not found in {rel}')
+    return re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), raw.group(1))
+
+
+def surface_extras(surface, doc):
+    """What one file of a corpus renders BESIDES its verse text.
+
+    The corpus is everything the surface draws, not just the verses: the reader
+    prints its surah's name in the header and a basmala above the text, and the
+    mushaf page prints a banner per surah and its own basmala. A verse-only
+    corpus is one codepoint narrower than the surface - the reader's «آل عمران»
+    draws U+0622 - so a face without it would pass the gate and box the header.
+    """
+    if surface == 'mushaf-page':
+        return [ch.get('titleAr') or '' for ch in doc.get('chapters') or []] + [
+            js_string('js/domain/mushafBismillah.js', 'MUSHAF_BISMILLAH')
+        ]
+    if surface == 'surah-reader':
+        return [doc.get('nameAr') or '', js_string('js/domain/tajweed.js', 'BISMILLAH_AR')]
+    return []
+
+
 SURFACES = [
     (
         'mushaf-page',
@@ -99,8 +130,12 @@ SURFACES = [
 ]
 
 
-def corpus_counts(directory):
-    """Codepoint -> occurrence count for one corpus, Arabic block only."""
+def corpus_counts(directory, surface=None):
+    """Codepoint -> occurrence count for one corpus, Arabic block only.
+
+    Includes everything the surface renders, verse text plus whatever
+    SURFACE_EXTRAS lists for it.
+    """
     counts = {}
     pattern = f'{ROOT}/{directory}/*.json'
     for path in sorted(glob.glob(pattern)):
@@ -116,6 +151,7 @@ def corpus_counts(directory):
                 for ch in doc.get('chapters') or []
                 for v in ch.get('verses') or []
             ]
+        texts.extend(surface_extras(surface, doc))
         for text in texts:
             for ch in text:
                 cp = ord(ch)
@@ -135,7 +171,7 @@ def main():
         'surfaces': {},
         'faces': {},
     }
-    corpora = {d: corpus_counts(d) for _, d, _, _ in SURFACES}
+    corpora = {name: corpus_counts(d, name) for name, d, _, _ in SURFACES}
 
     for name, rel in FACES:
         path = f'{ROOT}/{rel}'
@@ -150,7 +186,7 @@ def main():
 
     for surface, directory, face_fn, why in SURFACES:
         face = face_fn()
-        counts = corpora[directory]
+        counts = corpora[surface]
         payload['surfaces'][surface] = {
             'corpus': directory,
             'face': face,
@@ -181,7 +217,7 @@ def main():
 
     for surface, directory, face_fn, _ in SURFACES:
         face = face_fn()
-        counts = corpora[directory]
+        counts = corpora[surface]
         cmap = TTFont(f'{ROOT}/{payload["faces"][face]["file"]}').getBestCmap()
         missing = {cp: n for cp, n in counts.items() if cp not in cmap}
         head = f'{surface:14s} {directory:12s} {face:14s} {len(counts):3d} codepoints'

@@ -147,7 +147,7 @@ export function sanitizeMushafPrefs(raw) {
     lineSpacing: asNumber(p.lineSpacing, 1, 0.85, 1.3),
     pageFlipAnimation: asBool(p.pageFlipAnimation, true),
     wordByWordStudy: asBool(p.wordByWordStudy, true),
-    wordUnderline: asBool(p.wordUnderline, true),
+    wordUnderline: asBool(p.wordUnderline, false),
     tajweedColoring: asBool(p.tajweedColoring, false),
     // (v5.9.0) tajweed underline cue toggle — hostile values coerce to on.
     tajweedUnderlines: asBool(p.tajweedUnderlines, true),

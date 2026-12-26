@@ -2544,7 +2544,7 @@ hiddenHadiths}`. Every map is keyed by a sanitized id; every value is shape-chec
 | `lineSpacing`       | `1`          | 0.85–1.3                                                                                            |
 | `pageFlipAnimation` | `true`       | bool                                                                                                |
 | `wordByWordStudy`   | `true`       | bool                                                                                                |
-| `wordUnderline`     | `true`       | bool                                                                                                |
+| `wordUnderline`     | `false`      | bool                                                                                                |
 | `tajweedColoring`   | `false`      | bool (off by default for first-time readers)                                                        |
 | `tajweedUnderlines` | `true`       | bool                                                                                                |
 | `bismillahStyle`    | `auto`       | `auto` \| `gold` \| `accent` (no "hidden" — omitting the Bismillah would normalise a textless page) |
