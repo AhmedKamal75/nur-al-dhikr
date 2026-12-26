@@ -20,7 +20,12 @@ const configs = [
     'quranMetaFetchStarted',
     {},
   ],
-  ['MushafMeta', 'mushaf-meta', 'mushaf', 'meta', null, null, {}],
+  // (2026-12-26) Two documents per attempt: the index and the book-wide line
+  // grid. The grid is 604 pages of printed rows, so it is fetched once with
+  // the index rather than per page - and the 2 below is what the dedupe
+  // assertions mean by "one attempt": the same number of requests whether one
+  // caller asks or five do, and none at all once the slice is ready.
+  ['MushafMeta', 'mushaf-meta', 'mushaf', 'meta', null, null, {}, 2],
   ['WordDict', 'word-dict', 'wordDict', 'index', null, null, { entries: {} }],
   ['RootsMeaning', 'roots-meaning', 'rootsMeaning', 'index', null, null, { entries: {} }],
   [
@@ -65,7 +70,7 @@ const reset = () => {
   lazy.invalidateLazyFetches();
   for (const [, , , , c] of configs) if (c) rt[c] = 0;
 };
-for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
+for (const [name, tier, slice, prop, cooldown, latch, doc, docs = 1] of configs) {
   test(`${name}: dedupe, valid empty ready, failure return/cooldown parity`, async () => {
     const fetch = globalThis.fetch,
       now = Date.now,
@@ -95,17 +100,18 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
       d.resolve();
       assert.equal(await a, true);
       assert.equal(await b, true);
-      assert.equal(calls, 1);
+      assert.equal(calls, docs, 'one attempt, one fetch per document');
       assert.equal(await run(), true);
-      assert.equal(calls, 1, 'empty cached document ready');
+      assert.equal(calls, docs, 'empty cached document ready');
       reset();
       globalThis.fetch = async () => {
         calls++;
         return new Response('', { status: 404 });
       };
       const before = calls;
-      // One request per attempt: with the probe off there is no .gz to try.
-      const failureCalls = 1;
+      // One request per document per attempt: with the probe off there is no
+      // .gz to try.
+      const failureCalls = docs;
       if (name === 'MushafMeta') await assert.rejects(run());
       else assert.equal(await run(), false);
       assert.equal(store.getState().loadErrors[tier], true);
@@ -120,14 +126,14 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
           return json(doc);
         };
         assert.equal(await run(), true);
-        assert.equal(calls, before + failureCalls + 1);
+        assert.equal(calls, before + failureCalls + docs);
       } else {
         globalThis.fetch = async () => {
           calls++;
           return json(doc);
         };
         assert.equal(await run(), true);
-        assert.equal(calls, before + failureCalls + 1);
+        assert.equal(calls, before + failureCalls + docs);
       }
       assert.equal(store.getState().loadErrors[tier], undefined);
       const ready = prop ? store.getState()[slice][prop] : store.getState()[slice];
@@ -145,10 +151,13 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
       const fetch = globalThis.fetch;
       try {
         reset();
+        // One gate per attempt, shared by that attempt's documents: resolving
+        // a gate settles the whole attempt, which is what the ordering under
+        // test depends on.
         const gates = [deferred(), deferred()];
         let calls = 0;
         globalThis.fetch = async () => {
-          const d = gates[calls++];
+          const d = gates[Math.floor(calls++ / docs)];
           await d.promise;
           return json(doc);
         };
@@ -160,7 +169,7 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
           gates[0].resolve();
           assert.equal(await old, false);
           assert.equal(run() instanceof Promise, true);
-          assert.equal(calls, 2);
+          assert.equal(calls, 2 * docs);
           gates[1].resolve();
         } else {
           gates[1].resolve();
@@ -169,7 +178,7 @@ for (const [name, tier, slice, prop, cooldown, latch, doc] of configs) {
         }
         assert.equal(await fresh, true);
         assert.equal(await old, false);
-        assert.equal(calls, 2);
+        assert.equal(calls, 2 * docs);
       } finally {
         reset();
         globalThis.fetch = fetch;
