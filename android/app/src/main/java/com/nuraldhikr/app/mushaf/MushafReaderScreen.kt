@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -86,6 +87,12 @@ fun MushafReaderScreen(
     val bookmarks = remember { MushafBookmarks(context) }
     var marked by remember { mutableStateOf(bookmarks.isMarked(page)) }
     var jumpOpen by remember { mutableStateOf(false) }
+    // THE BAND. The page is centred, so on a phone there is empty surface above it
+    // - about a fifth of the screen - and the chrome belongs there rather than over
+    // the first line of the page. The grid reports the two numbers that make the
+    // band: the box it was given and the page it drew.
+    var fit by remember { mutableStateOf<FitResult?>(null) }
+    var chromeHeightPx by remember { mutableStateOf(0) }
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
     // THE PAGE IS THE SCREEN. Ahmed's sentence: display like only the Qur'an is
@@ -125,21 +132,48 @@ fun MushafReaderScreen(
             pageNumber = page,
             modifier = Modifier.fillMaxWidth(),
             fitRequest = fitRequest,
+            onFitResult = { fit = it },
             onTap = { chromeVisible = !chromeVisible },
             // Flow mode is fixed mode with no stretch at all: the same page, the
             // same type, the same line breaks, and the ceiling at zero.
         )
         }
         }
+        // THE BAR SITS IN THE BAND, NOT OVER SCRIPTURE.
+        //
+        // A translucent bar over the page is right on any other screen; here the
+        // first line of the page is Qur'an, and a reader who opens the bar to change
+        // a setting loses the line they were reading. The centring left empty
+        // surface above the page, so the bar goes there: it covers no verse, and
+        // because the band is outside the page nothing on the page shifts when it
+        // appears. Only a window too short to have a band falls back to overlaying
+        // with the fade.
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val bandPx = (((fit?.boxHeightPx ?: 0) - (fit?.contentHeightPx ?: 0)) / 2f).coerceAtLeast(0f)
+        // The bar's own height is measured rather than assumed: if it does not fit
+        // the band, the next frame puts it back over the page instead of letting it
+        // spill past the band onto the first line.
+        val chromeInBand = bandPx > 0f && (chromeHeightPx == 0 || chromeHeightPx <= bandPx)
+        val bandDp = with(density) { bandPx.toDp() }
         AnimatedVisibility(
             visible = chromeVisible,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier.align(Alignment.TopStart),
+            modifier = if (chromeInBand) {
+                Modifier.align(Alignment.TopStart).fillMaxWidth().heightIn(max = bandDp)
+            } else {
+                Modifier.align(Alignment.TopStart)
+            },
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.96f)),
+                    .onSizeChanged { chromeHeightPx = it.height }
+                    .testTag("mushaf-chrome")
+                    .background(
+                        MaterialTheme.colorScheme.background.copy(
+                            alpha = if (chromeInBand) 1f else 0.96f,
+                        ),
+                    ),
             ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),

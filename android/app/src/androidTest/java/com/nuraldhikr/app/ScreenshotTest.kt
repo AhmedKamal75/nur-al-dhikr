@@ -876,7 +876,8 @@ class ScreenshotTest {
         rule.mainClock.advanceTimeBy(600)
         // The bar, over the fitted page, before it fades: the still that shows the
         // chrome exists and what is on it.
-        save("mushaf-reader-chrome.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        val chromeShot = rule.onRoot().captureToImage().asAndroidBitmap()
+        save("mushaf-reader-chrome.png", chromeShot)
         // Then let the bar go by itself, which is the state the reader is left in.
         rule.mainClock.advanceTimeBy(4_500)
         rule.mainClock.autoAdvance = true
@@ -904,6 +905,31 @@ class ScreenshotTest {
         check(paperZoomed > paperFitted * 1.2f) {
             "the paper did not grow with the type: $paperFitted px2 fitted, " +
                 "$paperZoomed px2 zoomed - the background is outside the transform"
+        }
+        // AT THIS ZOOM THE PAPER RUNS PAST BOTH EDGES AND THE FRAME IS OFF SCREEN.
+        // That is the zoom working, not the frame missing: the page is bigger than
+        // the window, so its own gold rule is outside the window too. Said here
+        // because the next person to look at mushaf-reader-zoomed.png will see a
+        // page with no frame and call it a bug.
+        val zoomedPaper = paperBoundsPx(zoomed)
+        check(zoomedPaper[0] == 0 && zoomedPaper[2] == zoomed.width - 1) {
+            "the zoomed paper does not reach both edges: ${zoomedPaper.toList()} on a " +
+                "${zoomed.width} px still - the zoom is not filling the window"
+        }
+
+        // THE CHROME COVERS NO PAGE PIXEL. It sits in the empty band above the
+        // centred page, so the page in the open still has to be pixel-identical to
+        // the page in the closed one - same bounds, same pixels inside them. This
+        // fails if the bar overlays the first line of scripture, which is the
+        // thing it must never do.
+        val fittedBounds = paperBoundsPx(fitted)
+        val chromeBounds = paperBoundsPx(chromeShot)
+        check(fittedBounds.contentEquals(chromeBounds)) {
+            "opening the chrome changed the page's bounds: ${fittedBounds.toList()} -> " +
+                "${chromeBounds.toList()}"
+        }
+        check(regionEquals(fitted, chromeShot, fittedBounds)) {
+            "the chrome covers the page: pixels inside the page changed when the bar opened"
         }
     }
 
@@ -1105,4 +1131,28 @@ private fun paperBoundsPx(bitmap: android.graphics.Bitmap): IntArray {
         y += 2
     }
     return intArrayOf(left, top, right, bottom)
+}
+
+/**
+ * Whether two stills are identical inside a rectangle.
+ *
+ * Used to say "the bar covers no page pixel" as a fact rather than as a hope: the
+ * page's own bounds are the region, and every pixel in it has to match.
+ */
+private fun regionEquals(
+    a: android.graphics.Bitmap,
+    b: android.graphics.Bitmap,
+    rect: IntArray,
+): Boolean {
+    if (a.width != b.width || a.height != b.height) return false
+    var y = rect[1]
+    while (y <= rect[3]) {
+        var x = rect[0]
+        while (x <= rect[2]) {
+            if (a.getPixel(x, y) != b.getPixel(x, y)) return false
+            x += 2
+        }
+        y += 2
+    }
+    return true
 }
