@@ -18,6 +18,18 @@ import { test, expect } from './fixtures.js';
 
 async function openDetail(page, clipboardMode) {
   await page.addInitScript((mode) => {
+    // (5.17.347) The translation starts off on a fresh install and this case
+    // reads the translation the detail is showing, so the seed asks for it the
+    // way the app persists it. fixtures.js merges this over the suite's
+    // shipped settings, so the prefetch flag survives.
+    try {
+      const KEY = 'nurAlDhikr:v2:state';
+      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      s.settings = { ...(s.settings || {}), showTranslation: true };
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch {
+      /* a malformed seed is the spec's problem, not this stub's */
+    }
     window.__writes = [];
     window.__shared = [];
     // Every toast that ever appeared, by text. Opening a dialog clears the live
@@ -73,17 +85,6 @@ async function openDetail(page, clipboardMode) {
   return detail;
 }
 
-/** Flip the real settings switch. (5.17.347) The translation starts off, so a
- * case that reads the detail's translation has to ask for it first. */
-async function setTranslation(page) {
-  await page.goto('#/settings');
-  await expect(page.locator('html[data-booted="true"]')).toHaveCount(1, { timeout: 20000 });
-  const input = page.locator('input[data-action="toggle-setting"][data-key="showTranslation"]');
-  await expect(input).toHaveCount(1, { timeout: 20000 });
-  if (!(await input.isChecked())) await input.evaluate((el) => el.click());
-  await expect(input).toBeChecked();
-}
-
 const writes = (page) => page.evaluate(() => window.__writes);
 
 test.describe('Copy link in the ayah detail row', () => {
@@ -132,9 +133,6 @@ test.describe('Copy link in the ayah detail row', () => {
   });
 
   test('the Share button and the plain Copy button are unchanged', async ({ page }) => {
-    // (5.17.347) The translation is off on a fresh install, and this case reads
-    // the translation the detail is showing, so it turns it on first.
-    await setTranslation(page);
     const detail = await openDetail(page, 'ok');
     const copy = detail.locator('[data-action="mushaf-copy-ayah"]');
     const { surah, ayah, text } = await copy.evaluate((el) => ({
