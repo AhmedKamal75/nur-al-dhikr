@@ -46,7 +46,8 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
 
 - Morphology (root, part of speech, i'rab, sarf): Quranic Arabic Corpus
   (corpus.quran.com, Kais Dukes et al.) — non-commercial use with
-  acknowledgement, recorded here and in the in-app About screen.
+  acknowledgement, recorded here. As of 26 December 2026 the app's About
+  screen does not name the corpus; this line changes when it does.
 - English word-by-word glosses and transliteration: quranwbw.com dataset.
   The exact redistributed dataset snapshot and its licence/permission chain
   are not currently established in this repository; do not infer data rights

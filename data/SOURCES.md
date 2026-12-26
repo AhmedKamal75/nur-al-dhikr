@@ -18,8 +18,12 @@ The corpus is byte-identical to the rn0x/Quran-Data dataset on all 6,236
 verses, and its inline English (Sahih International) is byte-identical to that
 dataset's 6,236 translations. rn0x records no upstream for its text, so the
 KFGQPC attribution rests on the marks plus 6,232 of 6,236 agreement with
-api.quran.com's `qpc_hafs` edition. The licence basis for the Arabic text is
-not established in this repository and stays an open provenance item.
+api.quran.com's `qpc_hafs` edition.
+
+**Terms.** The licence basis is the open item, not a cleared one. The King Fahd
+Complex publishes no grant for this text as a redistributable dataset, and
+silence is not permission. This repository is public, so the position is
+recorded here as unresolved rather than assumed settled.
 
 One file per surah, `data/quran/<n>.json`: the surah's number, names,
 transliteration, revelation type, and its `ayahs` with `number`, `text` and the
@@ -39,6 +43,40 @@ the app reproduces the pagination but not a facsimile of the printed sheet.
 `data/mushaf-meta.json` carries `pageCount`, `pages`, `surahFirstPage`,
 `juzFirstPage`, `chapterNames` and `ayahPages`.
 
+**The verse text in these files is Tanzil's Uthmani text**, which is not the
+same corpus as `data/quran/`: that file carries the KFGQPC (QPC) Hafs text, and
+the two differ in their marks. Established 2026-12-26 by byte comparison against
+Tanzil's own export at these download options: text type Uthmani, with pause
+marks, sajdah marks, rub el hizb, tatweel below superscript alefs and alef wasla
+included, and sequential tanweens off. Result: 6,224 of 6,236 verses
+byte-identical, with the counts agreeing (U+06E2 510, waqf marks 4,366). The
+pagination is Tanzil's too: 0 of 604 pages differ from
+`tanzil.net/res/text/metadata/quran-data.js`, the same comparison recorded in
+`android/docs/SOURCES.md`.
+
+**Terms.** Tanzil grants verbatim redistribution with the source named (Tanzil
+Project) and a link to tanzil.net, and does not allow the text to be changed
+(tanzil.net/download).
+
+**The residue, and it is a decision rather than a cleanup.** Ten verses differ
+from Tanzil by one character each, and six of those characters are ones Tanzil
+never writes. Whether to align them or to document them belongs to Ahmed and is
+still open; nothing in this file changes until he decides.
+
+**The line division and the page map are a third provenance.** `division.json`,
+`lines.json` and `pagination.json`, added to this directory with the 5.17.347
+mushaf work, each name their own source in their header: the KFGQPC V2 1421H
+print via QUL, CC BY 4.0. They carry line boundaries and a verse-to-page map,
+not text; `lines.json` says so itself, and the words it ranges into are the
+app's own. The native app's line layout is a different file from a different
+print, KFGQPC V1, the 1405H print, documented in `android/docs/SOURCES.md`. Each
+file's header names its print; they are not the same edition.
+
+**Known gap.** The QUL download for the native app's line layout needs an
+account, which would mean registering in his name and accepting their terms for
+him, so it was not done and the copy in the repository came from a public
+mirror. Recorded in `android/docs/SOURCES.md` with the hashes of both.
+
 The native app's line-level layout is a separate file with its own provenance:
 `android/app/src/main/assets/mushaf/lines.json`, documented in
 `android/docs/SOURCES.md` (KFGQPC V1, the 1405H print, from a QUL mirror, CC BY
@@ -51,7 +89,8 @@ Derived from the **Quranic Arabic Corpus** morphological annotation
 release at [mustafa0x/quran-morphology](https://github.com/mustafa0x/quran-morphology).
 Original corpus data is free to use, copy, and redistribute for any
 non-commercial purpose provided the source is acknowledged — acknowledged
-here, and in the in-app Settings → About screen.
+here. As of 26 December 2026 the app's About screen does not name the corpus;
+this line changes when it does.
 
 ## English word-by-word gloss & transliteration
 

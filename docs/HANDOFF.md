@@ -4,7 +4,7 @@
 > `AGENTS.md` (machine rules) and `MEMORY.md` (what will bite you).
 >
 > **This is a snapshot, not the current state.** It was true at v5.17.27 and has
-> not been re-verified since; the tree is now v5.17.337. For current state read
+> not been re-verified since; the tree has moved on. For current state read
 > `docs/BACKLOG.md` and `docs/OPEN-ISSUES.md`.
 >
 > **Snapshot version:** v5.17.27 · **Last scored:** 8.7/10 · **Owner gate:** 9.1

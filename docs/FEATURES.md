@@ -2,14 +2,14 @@
 
 **The specification the native Android app implements.**
 
-| Field                  | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source of truth        | this repository, commit `09b2b049` (the tree at 5.17.342)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| App version at capture | `5.17.342` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Last drift pass        | 2026-12-26 against `09b2b049`, the tree at 5.17.342. v5.17.334 to v5.17.337 changed the sheet-dismissal rule (twice), the form-submit binding, the leaving overlay, the audio grids, the sadaqah save affordance, how the reveal watch proves a refusal and the journal's date labels; v5.17.338 extended the discard guard to every form holding a text field; v5.17.339 rebuilt the du'a library and retired the ids it dropped; v5.17.340 fixed the quiz score badge and the desktop background edge; v5.17.341 filled the tafsir panel in place and named the surah in an Arabic citation; v5.17.342 cut the library to what has a source and made every card name its narration. All are applied here |
-| Captured               | 2026-12-25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Field                  | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source of truth        | this repository, commit `c0b47a65` (the tree at 5.17.346)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| App version at capture | `5.17.346` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Last drift pass        | 2026-12-26 against `c0b47a65`, the tree at 5.17.346. v5.17.334 to v5.17.337 changed the sheet-dismissal rule (twice), the form-submit binding, the leaving overlay, the audio grids, the sadaqah save affordance, how the reveal watch proves a refusal and the journal's date labels; v5.17.338 extended the discard guard to every form holding a text field; v5.17.339 rebuilt the du'a library and retired the ids it dropped; v5.17.340 fixed the quiz score badge and the desktop background edge; v5.17.341 filled the tafsir panel in place and named the surah in an Arabic citation; v5.17.342 cut the library to what has a source and made every card name its narration; v5.17.343 to v5.17.346 corrected the du'a citations card by card, made the About count computed, and split the Arabic typeface into two rows. All are applied here |
+| Captured               | 2026-12-25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 This file exists because the native app started inventing its own design instead of copying the web
 version. It replaces judgement with a list: every entry below is anchored to a file path, an
@@ -19,10 +19,10 @@ identifier, or a count that can be re-derived from the tree.
 
 ## 0. How to use this document
 
-**STATUS: COMPLETE for version 5.17.342.** §0–§15 are written: the maintenance rules (§0), the build
+**STATUS: COMPLETE for version 5.17.346.** §0–§15 are written: the maintenance rules (§0), the build
 order (§1), the platform contract PL-01…PL-12 (§2), the corpus inventory D-01…D-15 with reproducible
 counts (§3), the screens S01…S50 (§4), the cross-cutting engines X01…X14 (§5), the settings reference
-SET-01…SET-03 with all 145 setting leaves (§6), the reader-facing count audit (§7), the strings
+SET-01…SET-03 with all 146 setting leaves (§6), the reader-facing count audit (§7), the strings
 contract (§8), the limitations and disclosures L-01…L-33 (§9), the observed defects BUG-01…BUG-09
 (§10), the web-only/native matrix (§11), what could not be established (§12), the commands that
 reproduce every number (§13), the design tokens and layout read out of the CSS (§14), and the index of
@@ -337,7 +337,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 - **ID** PL-06 · **Where** `js/core/i18n.js`, `js/core/i18n/en.js`, `js/core/i18n/ar.js`,
   `js/core/i18n/plural.js`, `js/domain/localeContent.js`
 - **What it does** Two languages, both shipped, both first-class.
-- **Behaviours and states** 2,558 keys per language with exact key parity and placeholder parity,
+- **Behaviours and states** 2,571 keys per language with exact key parity and placeholder parity,
   gated by `tests/contracts.test.js`. `t(key, lang, params)` is synchronous (both dictionaries load
   before first paint, so a language switch never flashes). `dir` is `rtl` for Arabic and applied on
   `<html>`. Plurals go through `core/i18n/plural.js` and numerals through `digits()` (Arabic-Indic
@@ -533,7 +533,10 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **Every card names its narration** (v5.17.342): the reference line names the collection and the number
   the text was found at, and a card with no translation says "Arabic only" in the reader's language
   instead of apologising for a missing translation. Seven cards gained published translations in that
-  release, each named to its source.
+  release, each named to its source. v5.17.345 and v5.17.346 carried that rule through the citation
+  line: a card with no page to point at no longer claims a citation, a card whose citation pointed at
+  the wrong book, number or narration now says what it actually is, and three cards that never had one
+  say what they are instead of showing an empty space.
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
   treats them as boot-critical (Home shows library content with zero network). The phone bundles only
@@ -554,8 +557,8 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **What it does** Renders an authenticity grade only where the source states one, and labels an
   unconfirmed attribution in every surface.
 - **Behaviours and states** The grade vocabulary is closed: `Quran`, `Sahih`, `Hasan`, `Daif`,
-  `Athar`, `Custom`, `Unknown` (`GRADES`). Measured distribution across the 995 items: Sahih 481,
-  Quran 369, Hasan 115, Daif 10, Custom 5, Unknown 13, Athar 2. `Unknown` renders
+  `Athar`, `Custom`, `Unknown` (`GRADES`). Measured distribution across the 995 items: Sahih 472,
+  Quran 372, Hasan 115, Daif 10, Custom 5, Unknown 19, Athar 2. `Unknown` renders
   `missingData.grade-unknown` ("Unverified") rather than a claim. A `Custom` grade renders its
   `custom_grade` text. **17 items** carry a non-empty `review` string; those render
   `content.reviewPending` ("Unconfirmed attribution — verify before relying on it") on the card, in
@@ -664,9 +667,12 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   sepia `#F1E4C6`, parchment `#EFE6D3`, white `#FFFFFF`, madinah `#FDFDF6`, cream `#F7E6A2`,
   royal-black `#101010` (dark), mint `#EEF6EF`, rose `#FBEEEE`, night `#1B2420` (dark), amoled
   `#000000` (dark). 4 mushaf typefaces: `amiriQuran` (default), `scheherazade`, `amiri`, `system`.
-  4 Arabic reading-text typefaces (`amiri` default, `amiriQuran`, `scheherazade`, `system`) that apply
-  to adhkar, dua cards, the reader and the tasbih stage but **never** to the mushaf, which keeps its
-  own preference.
+  The Arabic typeface is **two settings, not one** (v5.17.346), and the split is by what the reader is
+  reading. `arabicFont` (`amiri` default) is the first row: the adhkar, the du'a cards and the tasbih
+  follow it. `quranFont` (`amiri` default) is the second row: the Qur'an reader follows that one, so a
+  reader who picks a face for the Qur'an page does not change the adhkar with it, and the reverse is
+  also true. Each offers `amiri`, `amiriQuran`, `scheherazade` and `system`, and **neither** applies to
+  the mushaf, which keeps its own face (`mushafPrefs.font`).
 - **Data source** the three frozen arrays; the fonts are bundled (OFL) and precached.
 - **Strings** `mushaf.paper.*`, `mushaf.font.*`, `settings.arabicFont*`.
 - **Native notes** Ship Amiri, Amiri Quran and Scheherazade New as assets; "system" must resolve to
@@ -2403,7 +2409,7 @@ visit. Slugs are `language`, `appearance`, `content`, `cardfields`, `reciter`, `
 
 ### SET-02 — Every setting, its default, and its clamp
 
-145 leaves under `DEFAULT_SETTINGS`. "Clamp" is what `sanitizeSettings` actually does; a value that
+146 leaves under `DEFAULT_SETTINGS`. "Clamp" is what `sanitizeSettings` actually does; a value that
 fails the clamp is replaced by the default, never kept as typed.
 
 **Root**
@@ -2570,30 +2576,30 @@ checked against the data it describes. "Data" is the file named in §3, counted 
 Arabic values were checked too: a translated count that drifts from the English one is the same defect
 in the other language.
 
-| String key                               | What it claims                      | Claimed            | Data holds                         | Agree                                                                |
-| ---------------------------------------- | ----------------------------------- | ------------------ | ---------------------------------- | -------------------------------------------------------------------- |
-| `audio.subtitle`                         | full mushafs in the catalog         | 312                | 312 (`data/reciters.json`)         | yes                                                                  |
-| `settings.audioManager`                  | reciters                            | 312                | 312                                | yes                                                                  |
-| `audio.verseVoicesHint`                  | verse voices in the reader          | 16                 | 16 (`QURAN_RECITERS`)              | yes                                                                  |
-| `mushaf.title`                           | pages in the book reader            | 604                | 604 (`mushaf-meta.pageCount`)      | yes                                                                  |
-| `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                | yes                                                                  |
-| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                          | yes                                                                  |
-| `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                         | yes                                                                  |
-| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                         | yes                                                                  |
-| `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                  | yes                                                                  |
-| `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                   | yes                                                                  |
-| `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items         | yes                                                                  |
-| `search.emptyHint`                       | the Names                           | 99                 | 99                                 | yes                                                                  |
-| `about.gd.library`                       | dua categories                      | 41                 | **25** (`duas.json` categories)    | **no**, in the UI: BUG-09. The fix is to compute it, not to write 25 |
-| `zakat.silverStandard`                   | silver nisab                        | 595 g              | `NISAB_SILVER_GRAMS` 595           | yes                                                                  |
-| `zakat.hawlNote`                         | the hawl                            | ~354 days          | `HAWL_DAYS` 354                    | yes                                                                  |
-| `prayer.methodNote.UmmAlQura`            | Isha interval                       | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120 | yes                                                                  |
-| `qibla.declinationModel`                 | WMM validity                        | through 2030       | WMM2025 epoch 2025–2030            | yes                                                                  |
-| `mutashabihat.partial`                   | surahs in the corpus                | of 114             | 114                                | yes                                                                  |
-| `calendar.whiteDays`                     | White Days                          | 13–15              | 13/14/15 in `domain/fasting.js`    | yes                                                                  |
-| `tajweedCourse.intro`                    | course stages                       | eight              | 8 (`tajweed-course.json`)          | yes                                                                  |
-| `audio.customHint`                       | file pattern                        | 001…114            | 114 surahs                         | yes                                                                  |
-| `mushaf.hizb`, jump drawer               | hizb halves                         | 60                 | 30 juz × 2                         | yes                                                                  |
+| String key                               | What it claims                      | Claimed            | Data holds                                            | Agree                 |
+| ---------------------------------------- | ----------------------------------- | ------------------ | ----------------------------------------------------- | --------------------- |
+| `audio.subtitle`                         | full mushafs in the catalog         | 312                | 312 (`data/reciters.json`)                            | yes                   |
+| `settings.audioManager`                  | reciters                            | 312                | 312                                                   | yes                   |
+| `audio.verseVoicesHint`                  | verse voices in the reader          | 16                 | 16 (`QURAN_RECITERS`)                                 | yes                   |
+| `mushaf.title`                           | pages in the book reader            | 604                | 604 (`mushaf-meta.pageCount`)                         | yes                   |
+| `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                                   | yes                   |
+| `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                                             | yes                   |
+| `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                                            | yes                   |
+| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                                            | yes                   |
+| `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                                     | yes                   |
+| `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                                      | yes                   |
+| `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items                            | yes                   |
+| `search.emptyHint`                       | the Names                           | 99                 | 99                                                    | yes                   |
+| `about.gd.library`                       | dua categories                      | {n} = 53           | **53**, computed from the data (`DUA_CATEGORY_COUNT`) | yes, computed: BUG-09 |
+| `zakat.silverStandard`                   | silver nisab                        | 595 g              | `NISAB_SILVER_GRAMS` 595                              | yes                   |
+| `zakat.hawlNote`                         | the hawl                            | ~354 days          | `HAWL_DAYS` 354                                       | yes                   |
+| `prayer.methodNote.UmmAlQura`            | Isha interval                       | 90, 120 in Ramadan | `ishaMinutesAfterMaghrib` 90 / 120                    | yes                   |
+| `qibla.declinationModel`                 | WMM validity                        | through 2030       | WMM2025 epoch 2025–2030                               | yes                   |
+| `mutashabihat.partial`                   | surahs in the corpus                | of 114             | 114                                                   | yes                   |
+| `calendar.whiteDays`                     | White Days                          | 13–15              | 13/14/15 in `domain/fasting.js`                       | yes                   |
+| `tajweedCourse.intro`                    | course stages                       | eight              | 8 (`tajweed-course.json`)                             | yes                   |
+| `audio.customHint`                       | file pattern                        | 001…114            | 114 surahs                                            | yes                   |
+| `mushaf.hizb`, jump drawer               | hizb halves                         | 60                 | 30 juz × 2                                            | yes                   |
 
 **Estimates, not counts** (labelled as estimates in the copy, so they cannot be "wrong"):
 `offline` group sizes (3 / 6 / 3 / 50 / 51 / 65 MB) against measured raw sizes of 2.5 / 5.1 / 1.7 /
@@ -2605,9 +2611,9 @@ from it: library and category item counts, "N of M downloaded", "N of 114 surahs
 total counters, the certificate's badge list, "Page X of Y" in search. A native app must keep them
 computed, not cached as literals.
 
-**Where a number does disagree.** One of them is in the UI: the About dialog states a du'a-category
-count its data no longer holds (BUG-09). The rest is documentation, and the README's own total has
-already been fixed (BUG-05):
+**Where a number did disagree.** Two did, both now fixed and both kept here as the record: the About
+dialog's du'a-category count, which is computed from the data now (BUG-09), and the README's total
+(BUG-05). What remains is documentation:
 
 - `README.md` said "1,069 Adhkar and Duas across seven libraries" while the catalog shipped nine
   libraries and 1,192 items. **Defect BUG-05, fixed:** the README now states the catalogue total, which
@@ -2625,7 +2631,7 @@ should generate its string resources from these files rather than retyping anyth
 ### 8.1 The dictionary
 
 - **Files**: `js/core/i18n/en.js` and `js/core/i18n/ar.js`, loaded by `js/core/i18n.js`.
-- **Size**: **2,558 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
+- **Size**: **2,571 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
   (`tests/contracts.test.js`), so a key added in one language and not the other fails the release.
 - **Lookup**: `t(key, lang, params)` is synchronous, because both dictionaries load before first paint;
   a language switch therefore never flashes an untranslated frame. A missing key renders the key
@@ -2827,22 +2833,29 @@ rather than a typo, and who owns the fix.
 - **Why it is listed** Because a native app copying "the look" needs to know which surfaces the project
   itself considers unverified, and this is one.
 
-### BUG-09 — About tells the reader a count its own data contradicts
+### BUG-09 — About told the reader a count its own data contradicted (fixed)
 
-- **Where** `js/core/i18n/en.js:1770` — "Morning and evening adhkar, 41 dua categories, favorites,
-  collections, focus mode."; `js/core/i18n/ar.js:1672` — "٤١ بابًا من الأدعية" in the same sentence.
-- **What happens** `data/duas.json` holds **25** categories at 5.17.339. The About dialog therefore
-  states a false number to the reader, in both languages, in the paragraph that describes the library.
-  It is the only place in the app where a count the reader can check disagrees with the data.
+- **Where** `js/core/i18n/en.js` and `js/core/i18n/ar.js`, the `about.gd.library` sentence. It read
+  "41 dua categories" in English and "٤١ بابًا من الأدعية" in Arabic, and `data/duas.json` holds 25.
+- **What happened** The About dialog stated a false number to the reader, in both languages, in the
+  paragraph that describes the library, and it was the only place in the app where a count the reader
+  can check disagreed with the data.
 - **Why it is a trap** A hardcoded count inside a translated string is the same defect as a hardcoded
   count in a document, one layer further in: nothing recomputes it when the corpus moves, and no test
   compares it to the data. §7's audit row for `about.gd.library` compared the string to a data value
   and marked it "agree: yes", so this document certified the claim while it was already wrong. The fix
   is to **compute** the number from the loaded catalog and interpolate it, or to drop the count from
   the sentence; writing "25" into the string only resets the same trap for the next rebuild.
-- **Fix owner** whoever owns the `about.*` strings: interpolate the count from `state.library`, then
-  restore §7's row to a computed comparison.
-- **Found** 2026-12-25 while re-counting the catalog after v5.17.339 rebuilt the du'a library.
+- **Fixed** as the entry said it had to be: computed, not retyped. `scripts/catalog-counts.mjs` derives
+  the number from the data and writes `js/core/config/counts.js`, which exports `DUA_CATEGORY_COUNT`;
+  both sentences carry `{n}` and render it in the reader's own numerals, and no figure is typed
+  anywhere. A dua category is defined where the number is produced: a category of a catalogue library
+  whose declared English name contains "Dua", which is five libraries at 5.17.346 (Duas 25, Quranic
+  Duas 1, Duas of the Prophets 12, Duas from Islamic Literature 6, Reflections & Duas 9) and **53** in
+  total. `tests/catalog-counts.test.js` recomputes the figure with its own loop rather than importing
+  the generator, so a data change with a stale counts file reddens instead of agreeing with itself.
+- **Found** 2026-12-25 while re-counting the catalog after v5.17.339 rebuilt the du'a library; fixed
+  2026-12-26.
 
 ---
 
@@ -2988,14 +3001,15 @@ print('tajweed rules', len(json.load(open('data/tajweed-rules.json'))['rules']))
 c=json.load(open('data/tajweed-course.json')); print('stages', len(c['stages']), 'sessions', sum(len(s.get('sessions',[])) for s in c['stages']))"
 
 # Module and action counts
-ls js/views/*.js | wc -l            # 54 view modules
-ls js/domain/*.js | wc -l           # 88 domain modules
+ls js/views/*.js | wc -l            # 55 view modules
+ls js/domain/*.js | wc -l           # 91 domain modules
 ls js/services/*.js | wc -l         # 32 services
 ls assets/css/*.css | wc -l         # 11 stylesheets
-cat assets/css/*.css | wc -l        # 21,884 lines of CSS
+cat assets/css/*.css | wc -l        # 21,899 lines of CSS
 grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (161 distinct names)
 grep -o "^\s\{2\}'[a-z0-9-]*':" js/app/handlers/*.js | wc -l   # 466 handler actions
-ls tests/*.test.js | wc -l          # 420 test files
+ls tests/*.test.js | wc -l          # 427 at this commit: what `npm test` runs (node --test tests/*.test.js)
+                                    # a count of files moves when one is added, so a different head is not drift
 ```
 
 If any of these prints a different number from the one in this document, the document is stale and
@@ -3005,7 +3019,7 @@ If any of these prints a different number from the one in this document, the doc
 ## 14. Design tokens and layout (the look, from the CSS)
 
 §4 specifies behaviour. This section is the visual contract, read out of `assets/css/` (11 files,
-21,884 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
+21,899 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
 properties the app reads and re-declares the ones that change per theme, so a count of them depends on
 whether a re-declaration counts, and this document states no number it cannot reproduce. The 257 that
 stood here had no definition and no command behind it: the tree holds 240 declarations and 161 distinct
