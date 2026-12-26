@@ -13,6 +13,8 @@ import { APP_VERSION, VIEWS } from '../core/config.js';
 import { buildHash } from '../core/router.js';
 import { installRowHTML } from './installRow.js';
 import { entryForLang } from '../domain/whatsNew.js';
+import { digits } from '../core/i18n/plural.js';
+import { DUA_CATEGORY_COUNT } from '../core/config/counts.js';
 import { keyToDate } from '../domain/review.js';
 
 /** A "what you can do" row — icon + plain sentence. */
@@ -60,6 +62,14 @@ const GUIDE_ROWS = [
   },
 ];
 
+/**
+ * (2026-12-26) The library row states a count, so the count is handed to it
+ * from the derived constant rather than written into the sentence.
+ */
+function guideRowVars(row, lang) {
+  return row.descKey === 'about.gd.library' ? { n: digits(DUA_CATEGORY_COUNT, lang) } : undefined;
+}
+
 function guideRow(row, lang) {
   const view = VIEWS[row.view];
   return `
@@ -67,7 +77,7 @@ function guideRow(row, lang) {
     <span class="guide-row__icon">${icon(row.iconName, { size: 20 })}</span>
     <span class="guide-row__text">
       <span class="guide-row__title">${t(row.titleKey, lang)}</span>
-      <span class="guide-row__desc">${t(row.descKey, lang)}</span>
+      <span class="guide-row__desc">${t(row.descKey, lang, guideRowVars(row, lang))}</span>
     </span>
     <span class="guide-row__go">${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 16 })}</span>
   </a>`;

@@ -108,6 +108,7 @@ const APP_SHELL = [
   'js/app/triggers.js',
   'js/core/config.js',
   'js/core/config/app.js',
+  'js/core/config/counts.js',
   'js/core/config/nav.js',
   'js/core/config/quran.js',
   'js/core/config/sanitize.js',

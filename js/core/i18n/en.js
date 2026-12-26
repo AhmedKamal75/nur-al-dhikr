@@ -1766,8 +1766,10 @@ export const en = {
   'about.gd.quran':
     'Study reader: word-by-word tags, tafsir, translation compare, recitation with follow-along.',
   'about.gd.hadith': 'Eight books, 34,239 narrations, offline search, bookmarks, copy and listen.',
+  // (2026-12-26) {n} is derived from the data by scripts/catalog-counts.mjs - the
+  // 41 that stood here outlived whatever it counted and nothing recomputed it.
   'about.gd.library':
-    'Morning and evening adhkar, 41 dua categories, favorites, collections, focus mode.',
+    'Morning and evening adhkar, {n} dua categories, favorites, collections, focus mode.',
   'about.gd.prayer':
     'Astronomical prayer times, next-prayer countdown, full-day timeline, .ics export.',
   'about.gd.qibla': 'Compass corrected for magnetic declination, nearby-mosque map link.',

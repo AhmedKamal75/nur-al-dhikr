@@ -21,13 +21,15 @@
     "compress-data": "node scripts/compress-data.mjs",
     "manifest:generate": "node scripts/data-manifest.mjs --write",
     "manifest:check": "node scripts/data-manifest.mjs --check",
+    "catalog-counts": "node scripts/catalog-counts.mjs --write",
+    "catalog-counts:check": "node scripts/catalog-counts.mjs --check",
     "whats-new": "node scripts/whats-new.mjs --write",
     "whats-new:check": "node scripts/whats-new.mjs --check",
     "measure": "node scripts/measure.mjs",
     "audit:tajweed-rasm": "node scripts/audit-tajweed-rasm.mjs",
     "check": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && npm test",
     "verify": "npm run compress-data && npm run check && npm run e2e",
-    "gen": "npm run whats-new && npm run manifest:generate && npm run snapshot-shell && node scripts/agent-map.mjs",
+    "gen": "npm run whats-new && npm run manifest:generate && npm run catalog-counts && npm run snapshot-shell && node scripts/agent-map.mjs",
     "bump": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
