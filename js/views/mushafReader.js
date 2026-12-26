@@ -339,7 +339,7 @@ export function renderMushaf(state, { preview = false } = {}) {
         </div>
         <header class="mushaf-page__head" aria-hidden="true">
           ${juzLabel ? `<span class="mushaf-page__juz-medallion">${icon('rosette', { size: 11, className: 'mushaf-page__juz-rosette' })}${juzLabel}</span>` : ''}
-          <span class="mushaf-page__surah-cartouche">${escapeHTML(doc?.chapters?.[0]?.titleAr ?? '')}${surahCartoucheCount(state, doc)}</span>
+          <span class="mushaf-page__surah-cartouche">${escapeHTML(doc?.chapters?.[0]?.titleAr ?? '')}</span>
         </header>
         <div class="mushaf-page__text">${
           doc && pageGrid
@@ -454,22 +454,6 @@ export function juzLabelFor(meta, page, juz, lang) {
   // approximate. One convention, applied twice: the fraction is marked as
   // estimated here too, and the raw number stays available on hover/tap.
   return `${t('mushaf.juz', lang)} ${numFor(lang, j)} \u00B7 ${numFor(lang, eighth)}/${numFor(lang, 8)}${t('mushaf.approxMark', lang)}`;
-}
-
-/**
- * (v4.5) "٧" beside the surah name in the page's top-margin cartouche —
- * the printed mushaf prints the ayah count with every surah head. The
- * cartouche itself is aria-hidden margin ornament; this line shares
- * quran-meta with the in-flow banner's count (surahAyahCountLine below)
- * and is elided the same way while meta is still in flight.
- */
-function surahCartoucheCount(state, doc) {
-  const n = doc?.chapters?.[0]
-    ? state.quran.meta?.surahs?.find((s) => Number(s.number) === Number(doc.chapters[0].number))
-        ?.ayahCount
-    : null;
-  if (!Number.isFinite(n)) return '';
-  return ` \u00B7 ${toEasternArabicNumerals(n)}`;
 }
 
 /** Flip-anim classes vs the fullscreen transition: the --no-anim pref

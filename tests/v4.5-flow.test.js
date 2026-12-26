@@ -294,7 +294,14 @@ describe('mushaf cartouche ayah count (v4.5 info line)', () => {
     });
     // The cartouche is the page-head span; the count renders as U+00B7 + ٧
     // (Eastern Arabic numeral 7) after the surah name.
-    assert.match(html, /mushaf-page__surah-cartouche">الفاتحة · ٧</);
+    // The cartouche is the page-head span and carries the surah name alone.
+    // (2026-12-26) It used to append the surah's ayah count after a middot, and on
+    // page 24 that printed «البقرة · ٢٨٦» at the head while the foot carried ٢٤ - a
+    // bare Arabic-Indic number in a corner reads as a folio, and the folio's only
+    // job is to say which page of the paper the reader is on. The print's head
+    // carries the surah name and the juz, not a count.
+    assert.match(html, /mushaf-page__surah-cartouche">الفاتحة</);
+    assert.doesNotMatch(html, /mushaf-page__surah-cartouche">الفاتحة · /);
     // The in-flow banner keeps its own count line (regression guard).
     assert.match(html, /mushaf-surah-banner__meta">\s*7 ayahs/);
   });
