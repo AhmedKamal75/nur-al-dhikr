@@ -45,6 +45,10 @@ import android.os.Build
 object AlertScheduler {
 
     const val ACTION_FIRE = "com.nuraldhikr.app.alerts.FIRE"
+
+    /** The second pass after a boot: nothing to show, only to re-arm. */
+    const val ACTION_RESCHEDULE = "com.nuraldhikr.app.alerts.RESCHEDULE"
+    private const val SECOND_PASS_REQUEST = 4711
     private const val LATE_LIMIT_MILLIS = 60L * 60L * 1000L
 
     /** The promise this device can keep right now. */
@@ -123,6 +127,34 @@ object AlertScheduler {
                 if (promise == Delivery.EXACT) "0" else "up to 15 min",
         )
         return armed
+    }
+
+    /**
+     * ARM AGAIN A MINUTE AFTER BOOT, because the first pass can be too early.
+     *
+     * A BOOT_COMPLETED receiver can run before the system has restored app-ops, so
+     * `canScheduleExactAlarms()` can answer false at that moment and true a minute
+     * later - the app would then hold the windowed promise for the whole day without
+     * anyone having chosen it. Whether that race is what happened after a reboot is
+     * undocumented and unprovable from here; this removes the dependency on the
+     * answer. It is one inexact alarm that shows nothing and costs nothing.
+     */
+    fun scheduleSecondPass(context: Context, delayMillis: Long = 60_000L) {
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        val intent = Intent(context, AlertReceiver::class.java).apply {
+            action = ACTION_RESCHEDULE
+        }
+        val pending = PendingIntent.getBroadcast(
+            context,
+            SECOND_PASS_REQUEST,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        manager.set(AlarmManager.RTC, System.currentTimeMillis() + delayMillis, pending)
+        android.util.Log.i(
+            "AlertScheduler",
+            "second pass scheduled in ${delayMillis}ms: the first pass after a boot can run before app-ops are restored",
+        )
     }
 
     fun cancel(context: Context, spec: AlertSpec) {

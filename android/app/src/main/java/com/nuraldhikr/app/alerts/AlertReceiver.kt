@@ -16,7 +16,17 @@ class AlertReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            ACTION_BOOT,
+            ACTION_BOOT -> {
+                AlertScheduler.reschedule(context)
+                // AND AGAIN IN A MINUTE. A BOOT_COMPLETED receiver can run before the
+                // system has restored app-ops, so the grant can read as missing at
+                // this moment and be there a minute later. The second pass takes the
+                // best promise available then, and arm() logs which one it took.
+                AlertScheduler.scheduleSecondPass(context)
+            }
+
+            AlertScheduler.ACTION_RESCHEDULE -> AlertScheduler.reschedule(context)
+
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
