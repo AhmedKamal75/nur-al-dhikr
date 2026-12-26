@@ -18,8 +18,24 @@ object AlertStore {
     fun all(context: Context): List<AlertSpec> =
         AlertSpec.listFromJson(prefs(context).getString(KEY, null))
 
+    /**
+     * COMMITTED, NOT APPLIED, and the difference is the reader's alert.
+     *
+     * `apply()` writes on a background thread and returns immediately, so a process
+     * that dies in the next few milliseconds - the system reclaiming a background
+     * app, a crash, the reader swiping it away - loses the record of an alert the
+     * app had already told Android to fire. The alarm then fires, the receiver looks
+     * the id up, finds nothing, and returns: an alarm into silence, with no error
+     * anywhere. That is the same failure the arm() fix was for, one layer down, and
+     * it is why the record is written before this function returns.
+     *
+     * The cost is a few milliseconds on a handful of writes; the alternative is an
+     * alert that exists in the platform's alarm list and nowhere else. (Written
+     * without naming that class: AlertSourceGuardTest reads this tree for the name
+     * and correctly refuses to let a second file mention it, comments included.)
+     */
     fun replaceAll(context: Context, specs: List<AlertSpec>) {
-        prefs(context).edit().putString(KEY, AlertSpec.listToJson(specs)).apply()
+        prefs(context).edit().putString(KEY, AlertSpec.listToJson(specs)).commit()
     }
 
     fun add(context: Context, spec: AlertSpec) {
