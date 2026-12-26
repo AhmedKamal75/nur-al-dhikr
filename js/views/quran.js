@@ -71,9 +71,10 @@ function surahPlayButtonHTML(state, number, lang) {
  * control, and fades four seconds after the last touch. Same behaviour as the
  * Android reader's bar, so a reader moving between them meets one idea.
  */
-function readerControlsHTML(state, number, lang, navActions = '') {
+function readerControlsHTML(state, number, lang, navActions = '', metaLine = '') {
   return `
       <div class="quran-reader__controls" data-reader-controls>
+        ${metaLine}
         ${recitationToolbarHTML(state, number, lang, { omitPlay: true })}
         ${hifzToolbarHTML(state, number, lang)}
         <div class="quran-reader__toolbar">
@@ -470,11 +471,10 @@ function surahReaderHTML(state, number, navActions = '') {
       : '';
   const header = surahMeta
     ? `
-    <header class="quran-reader__header">
-      <p class="quran-reader__eyebrow">${t('quran.surah', lang)} ${surahMeta.number}</p>
+    <header class="quran-reader__header quran-reader__header--line">
       <h1 class="quran-reader__name-ar" dir="rtl" lang="ar">${escapeHTML(surahMeta.nameAr)}</h1>
-      ${lang !== 'ar' ? `<p class="quran-reader__name-en">${escapeHTML(surahMeta.nameTransliteration)}${escapeHTML(nameEn)}</p>` : ''}
-      <p class="quran-reader__meta">${escapeHTML(ayahCountText)} \u2022 ${t(surahMeta.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</p>
+      <span class="quran-reader__number" dir="ltr">${escapeHTML(String(surahMeta.number))}</span>
+      ${lang !== 'ar' ? `<span class="quran-reader__name-en">${escapeHTML(surahMeta.nameTransliteration)}${escapeHTML(nameEn)}</span>` : ''}
       <div class="quran-reader__identity-actions">
         ${surahPlayButtonHTML(state, number, lang)}
         <button type="button" class="icon-btn quran-reader__controls-toggle" data-action="reader-controls-toggle" aria-expanded="false" aria-controls="quran-reader-controls" aria-label="${t('card.more', lang)}" title="${t('card.more', lang)}">
@@ -482,7 +482,16 @@ function surahReaderHTML(state, number, navActions = '') {
         </button>
       </div>
     </header>
-    ${readerControlsHTML(state, number, lang, navActions)}`
+    ${readerControlsHTML(
+      state,
+      number,
+      lang,
+      navActions,
+      // The count and the range live in the layer now: they are information a
+      // reader asks for, not furniture that earns the first screen. One instance,
+      // still above the list, so nothing was duplicated to make this fit.
+      `<p class="quran-reader__meta">${escapeHTML(ayahCountText)} \u2022 ${t(surahMeta.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</p>`
+    )}`
     : '';
 
   // (v5.17.243, C46) The loading branch names where the reader tapped. A verse

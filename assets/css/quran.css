@@ -180,6 +180,53 @@
   text-align: center;
   padding-block: var(--space-2) var(--space-1);
 }
+
+/* (v5.17.347) THE SURAH HEADER IS ONE LINE. Ahmed: the Qur'an is what you see.
+   Measured before: on a 390x852 phone the basmala's ink began at 663px (78% of the
+   screen) and the first ayah's text at 828px (97%), running 33px past the bottom -
+   a reader who opened a surah did not see a verse of it. The eyebrow, the separate
+   transliteration line and the verses-and-Meccan line are gone from the flow; the
+   name, its number and (where it fits) the transliteration share one row with the
+   play control and the panel's handle. */
+.quran-reader__header--line {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 8px 6px;
+  text-align: center;
+}
+.quran-reader__header--line .quran-reader__name-ar {
+  font-size: clamp(1.35rem, 5.4vw, 1.7rem);
+  line-height: 1.5;
+  margin: 0;
+}
+.quran-reader__header--line .quran-reader__number {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.quran-reader__header--line .quran-reader__name-en {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 9ch;
+}
+@media (max-width: 430px) {
+  .quran-reader__header--line .quran-reader__name-en {
+    display: none;
+  }
+}
+.quran-reader__header--line .quran-reader__identity-actions {
+  margin-block-start: 0;
+}
+
 .quran-reader__eyebrow {
   font-size: var(--fs-caption);
   font-weight: 700;
