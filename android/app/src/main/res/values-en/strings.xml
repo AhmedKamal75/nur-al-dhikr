@@ -67,6 +67,8 @@
     <string name="alert_promise_body">Exact alerts are not allowed for this app, so prayer alerts can arrive up to fifteen minutes after the time. Tap to open the setting where you allow them.</string>
     <string name="alert_promise_body_windowed">Exact alerts are not allowed for this app, so prayer alerts can arrive late, and later still while the phone is idle. Tap to open the setting where you allow them.</string>
     <string name="alert_promise_action">Allow exact alerts</string>
+    <string name="alert_promise_body_again">Prayer alerts are approximate again after this restart, until you allow exact alarms.</string>
+    <string name="alerts_state_approximate">Approximate timing - exact alarms not allowed</string>
     <string name="alert_prayer_title">It is time for prayer</string>
     <string name="alert_prayer_body">%s</string>
     <string name="alerts_before_title">Remind me before</string>

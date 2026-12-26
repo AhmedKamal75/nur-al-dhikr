@@ -66,6 +66,8 @@
     <string name="alert_promise_body">لم يُسمح لهذا التطبيق بالتنبيهات الدقيقة، فقد تصل تنبيهات الصلاة حتى خمس عشرة دقيقة بعد الوقت. اضغط لفتح الإعداد الذي تسمح به.</string>
     <string name="alert_promise_body_windowed">لم يُسمح لهذا التطبيق بالتنبيهات الدقيقة، فقد تصل تنبيهات الصلاة متأخرة، وأكثر من ذلك عندما يكون الهاتف خاملًا. اضغط لفتح الإعداد الذي تسمح به.</string>
     <string name="alert_promise_action">السماح بالتنبيهات الدقيقة</string>
+    <string name="alert_promise_body_again">تنبيهات الصلاة تقريبية مرة أخرى بعد إعادة التشغيل، حتى تسمح بالمنبهات الدقيقة.</string>
+    <string name="alerts_state_approximate">التوقيت تقريبي - المنبهات الدقيقة غير مسموحة</string>
     <string name="alert_prayer_title">حان وقت الصلاة</string>
     <string name="alert_prayer_body">%s</string>
 

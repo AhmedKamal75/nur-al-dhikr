@@ -25,9 +25,20 @@ import com.nuraldhikr.app.R
  * with the app's own package opens the page where the reader allows exact alarms; a
  * notice that only tells them to go looking is a notice they will not act on.
  *
- * ONCE PER DEGRADATION. The promise last described to the reader is remembered, so
- * three reboots in a week do not produce three notices - but a reader who grants the
- * permission and later loses it is told again, because that is a new degradation.
+ * ONCE PER DEGRADATION, AND THEN AT MOST TWICE EVER. The promise last described to the
+ * reader is remembered, so three reboots in a week do not produce three notices - but a
+ * reader who grants the permission and later loses it is told again, because that is a
+ * new degradation.
+ *
+ * AND THEN IT STOPS, BECAUSE THE OP IS RESET BY EVERY REBOOT. A reader who grants the
+ * permission will lose it again at their next restart, and a notice every restart is
+ * nagging: the same sentence a fourth time teaches them to swipe it away, which costs
+ * the next alert that matters. The first degradation gets the full notice with the
+ * button; the second gets the shorter true sentence; after that the notice stops and
+ * the state lives in the prayer settings row instead - permanently visible, with the
+ * same tap target, where a reader looks when they care. A state is a better home for a
+ * recurring fact than a notification; the notification is for the reader who does not
+ * know yet.
  *
  * AND IT IS WITHDRAWN IF IT TURNS OUT TO BE WRONG. The boot pass can read the app-op
  * before the platform has restored it, so it may see a degraded promise on a device
@@ -45,6 +56,12 @@ object AlertPromiseNotice {
 
     private const val PREFS = "alert_promise_notice"
     private const val KEY_TOLD = "promise_told"
+
+    /** How many notices this reader has ever been shown. Never reset by a grant. */
+    private const val KEY_NOTICES = "notices_shown"
+
+    /** After this many, the state is the settings row's job, not a notification's. */
+    const val MAX_NOTICES = 2
 
     private const val TAG = "AlertPromiseNotice"
 
@@ -82,15 +99,27 @@ object AlertPromiseNotice {
             return "withdrawn"
         }
 
-        if (!AlertPermissions.notificationsGranted(context)) {
-            android.util.Log.w(TAG, "not posted: POST_NOTIFICATIONS is not granted")
-            return "not posted, no notification permission"
-        }
-
         val told = prefs(context).getString(KEY_TOLD, null)
         if (told == delivery.name) {
             android.util.Log.i(TAG, "already told the reader about ${delivery.name}; not repeating it")
             return "already told"
+        }
+
+        val shown = prefs(context).getInt(KEY_NOTICES, 0)
+        if (shown >= MAX_NOTICES) {
+            // Remembered anyway, so this decision is made once per degradation rather
+            // than at every reschedule.
+            prefs(context).edit().putString(KEY_TOLD, delivery.name).commit()
+            android.util.Log.i(
+                TAG,
+                "notice capped at $MAX_NOTICES; the prayer settings row carries the state now",
+            )
+            return "capped: the prayer settings row carries the state"
+        }
+
+        if (!AlertPermissions.notificationsGranted(context)) {
+            android.util.Log.w(TAG, "not posted: POST_NOTIFICATIONS is not granted")
+            return "not posted, no notification permission"
         }
 
         ensureChannel(context)
@@ -100,10 +129,13 @@ object AlertPromiseNotice {
             AlertPermissions.exactAlarmSettingsIntent(context),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val body = if (delivery == Delivery.WINDOWED) {
-            context.getString(R.string.alert_promise_body_windowed)
-        } else {
-            context.getString(R.string.alert_promise_body)
+        // FIRST TIME EXPLAINS, SECOND TIME ONLY REMINDS. A reader who has already
+        // tapped through to the system page does not need the paragraph again.
+        val first = shown == 0
+        val body = when {
+            first && delivery == Delivery.WINDOWED -> context.getString(R.string.alert_promise_body_windowed)
+            first -> context.getString(R.string.alert_promise_body)
+            else -> context.getString(R.string.alert_promise_body_again)
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_STATUS)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
@@ -121,9 +153,12 @@ object AlertPromiseNotice {
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
         // commit(), not apply(): a notice the reader was shown must be recorded before
         // the process can die, or the next boot tells them again.
-        prefs(context).edit().putString(KEY_TOLD, delivery.name).commit()
-        android.util.Log.i(TAG, "posted the late-alert notice for ${delivery.name}")
-        return "posted for ${delivery.name}"
+        prefs(context).edit()
+            .putString(KEY_TOLD, delivery.name)
+            .putInt(KEY_NOTICES, shown + 1)
+            .commit()
+        android.util.Log.i(TAG, "posted the late-alert notice (${shown + 1} of $MAX_NOTICES) for ${delivery.name}")
+        return if (first) "posted: first notice" else "posted: short notice"
     }
 
     private fun prefs(context: Context) =
