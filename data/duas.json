@@ -14601,14 +14601,17 @@
             "ar": "السلام عليكم."
           },
           "reference": {
-            "collection": "",
+            "collection": "A greeting, with no specific narration behind it",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No hadith number is cited for this card: it is the greeting itself. The card previously cited Sahih Muslim Book of Greetings, 2018, narrated by Anas ibn Malik - but that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Grade set to Unknown: the card carries no citation, so there is no grading to state."
+            "notes": "The citation line says what this card is: a greeting, with no specific narration behind it. It previously cited Sahih Muslim, Book of Greetings, 2018, narrated by Anas ibn Malik, and that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Removed 26 Dec 2026.",
+            "reference_ar": {
+              "collection": "تحية، لا رواية معيّنة لها"
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
