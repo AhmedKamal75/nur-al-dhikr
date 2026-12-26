@@ -67,6 +67,11 @@ describe('accessibility budget (static)', () => {
       // view: its heading is the surah name it prints, and the page owns the
       // document structure. Extracted from mushafReader.js, same precedent.
       'mushafSurahBanner.js',
+      // (2026-12-26) the per-ayah markup module is a fragment builder: it
+      // returns one ayah's span and never a document, same precedent as the
+      // banner above. Extracted from mushafReader.js when that file crossed
+      // its 800-line cap, not a view.
+      'mushafAyahMarkup.js',
       'playerBar.js',
       'installRow.js',
       'studyTray.js',

@@ -506,7 +506,14 @@ test('mushaf roundel (v5.18.0): one drawn circle on every paper, no tint and no 
   assert.match(roundel, /padding-block-end:\s*0\.6em/, 'the numeral is optically centred');
 
   // And the mark carries the number alone: the ornament parentheses are gone.
-  const reader = readFileSync(join(HERE, '..', 'js', 'views', 'mushafReader.js'), 'utf8');
+  // (v5.17.347) The mark's markup moved with the ayah it belongs to, into
+  // views/mushafAyahMarkup.js, when mushafReader.js crossed its 800-line cap.
+  // The assertion follows the code: what must be true is that the marker the
+  // renderer emits holds the roundel and no ornament parentheses, not that a
+  // particular file emits it.
+  const reader =
+    readFileSync(join(HERE, '..', 'js', 'views', 'mushafReader.js'), 'utf8') +
+    readFileSync(join(HERE, '..', 'js', 'views', 'mushafAyahMarkup.js'), 'utf8');
   const tpl = /<span class="mushaf-ayah__marker"[\s\S]{0,400}?<\/span>/.exec(reader)?.[0] || '';
   assert.ok(tpl.includes('mushaf-ayah__roundel'), 'the marker holds the drawn roundel');
   assert.ok(!tpl.includes('\\uFD3F'), 'no left ornament parenthesis in the mark');

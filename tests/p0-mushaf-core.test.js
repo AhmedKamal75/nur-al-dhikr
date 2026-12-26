@@ -148,7 +148,11 @@ describe('P0-2: orthography, sajdah accent, waqf system', () => {
     // now deleted, and these assertions read the LIVE sources instead: the
     // accent constant the renderer actually uses, and the rule ids the
     // underline implementation actually consults.
-    const readerSrc = read('js/views/mushafReader.js');
+    // (v5.17.347) The accent constants moved with the ayah markup they belong
+    // to, from mushafReader.js into views/mushafAyahMarkup.js. The assertion
+    // follows the code rather than the file it used to live in: what has to be
+    // true is that the RENDERER accents 32:15, not that a particular file does.
+    const readerSrc = read('js/views/mushafReader.js') + read('js/views/mushafAyahMarkup.js');
     assert.match(readerSrc, /const SAJDA_ACCENT_SURAH = 32;/, 'the renderer accents 32');
     assert.match(readerSrc, /const SAJDA_ACCENT_AYAH = 15;/, 'the renderer accents verse 15');
     // Both written forms must be covered, because the Uthmani surface differs
