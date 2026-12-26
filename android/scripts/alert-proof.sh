@@ -138,6 +138,19 @@ if ! grep -qE "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt"; then
   grep -iE "AlertReceiver|AlertNotifier|AlertProof|nuraldhikr" "$OUT/logcat-after-fire.txt" | tail -30 || true
   exit 1
 fi
+# WHAT THE DEVICE WOULD HAVE DONE WITH IT, recorded because a notification that
+# arrives silently is half an alert: the ringer and DND state decide whether the
+# shade files it under "Silent", and the channel decides whether it makes a sound
+# at all. Both are facts the run should carry rather than leave to a guess.
+{
+  echo "zen_mode: $(adb shell settings get global zen_mode | tr -d '\r')"
+  echo "ringer:"
+  adb shell dumpsys audio | grep -iE "ringer mode|mRingerMode|mode: " | head -5 || true
+  echo "channel:"
+  grep -o "NotificationChannel{mId='prayer'[^}]*}" "$OUT/notification.txt" | head -2 || true
+} > "$OUT/device-state.txt" 2>&1 || true
+cat "$OUT/device-state.txt" || true
+
 echo "notification record:"
 grep -E "NotificationRecord\(.*pkg=$PKG" "$OUT/notification.txt" | head -3 || true
 
