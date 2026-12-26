@@ -12,6 +12,8 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import {
   calculateTimes,
@@ -332,11 +334,58 @@ test('formatClock renders 12h and 24h forms from wrapped hours', () => {
 test('nextPrayer: normal-latitude day walks in order and wraps to tomorrow fajr', () => {
   const times = { fajr: 5, sunrise: 6.2, dhuhr: 12.5, asr: 15.7, maghrib: 18.4, isha: 19.9 };
   assert.equal(nextPrayer(times, new Date(2025, 0, 1, 3, 0)).name, 'fajr');
-  assert.equal(nextPrayer(times, new Date(2025, 0, 1, 5, 30)).name, 'sunrise');
+  // 05:30 is after Fajr and before sunrise. The next PRAYER is Dhuhr: sunrise
+  // is the end of Fajr, not one of the five, and prayerLog.js has never let a
+  // reader log it. This asserted 'sunrise' until 2026-12-26, which is what put
+  // "Next prayer: Sunrise" on the card above the log buttons.
+  assert.equal(nextPrayer(times, new Date(2025, 0, 1, 5, 30)).name, 'dhuhr');
   assert.equal(nextPrayer(times, new Date(2025, 0, 1, 13, 0)).name, 'asr');
   const last = nextPrayer(times, new Date(2025, 0, 1, 23, 0));
   assert.equal(last.name, 'fajr');
   assert.equal(last.tomorrow, true);
+});
+
+test('nextPrayer never lands on sunrise, at any minute of the day', () => {
+  // The defect this pins was not a wrong branch, it was a wrong list: the walk
+  // included sunrise, so between Fajr and sunrise the card said "Next prayer:
+  // Sunrise" above a row with no log button. Sweeping the clock is the only
+  // check that would have caught it, because every individual case looked
+  // right - sunrise IS the next time of day.
+  const times = { fajr: 5, sunrise: 6.2, dhuhr: 12.5, asr: 15.7, maghrib: 18.4, isha: 19.9 };
+  const seen = new Set();
+  for (let minutes = 0; minutes < 24 * 60; minutes += 1) {
+    const at = new Date(2025, 0, 1, 0, minutes);
+    const next = nextPrayer(times, at);
+    assert.notEqual(next.name, 'sunrise', `next prayer at ${at.toTimeString().slice(0, 5)}`);
+    seen.add(next.name);
+  }
+  assert.deepEqual([...seen].sort(), ['asr', 'dhuhr', 'fajr', 'isha', 'maghrib']);
+});
+
+test('every surface that says "next prayer" asks the domain, none walks its own list', () => {
+  // The defect was a duplicated order list: prayerTimeline.js had its own six
+  // names, so the fix in domain/prayer.js would have left the ambient countdown
+  // still pointing at sunrise. A surface that answers "which prayer is next"
+  // must import the answer, not re-derive it.
+  const root = new URL('..', import.meta.url).pathname;
+  const surfaces = {
+    'js/views/prayer.js': ['nextPrayer'],
+    'js/views/home.js': ['nextPrayer'],
+    'js/views/ambient.js': ['nextPrayerCountdown'],
+    'js/app/tickers.js': ['nextPrayer', 'nextPrayerCountdown'],
+  };
+  for (const [file, names] of Object.entries(surfaces)) {
+    const src = readFileSync(join(root, file), 'utf8');
+    for (const name of names) {
+      assert.ok(
+        new RegExp(`\\b${name}\\b[^\\n]*from\\s+'[^']*domain/prayer`).test(src) ||
+          new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*'[^']*domain/prayer`).test(
+            src
+          ),
+        `${file} must import ${name} from the domain module`
+      );
+    }
+  }
 });
 
 test('METHODS table is frozen and every method defines fajr + one isha rule', () => {

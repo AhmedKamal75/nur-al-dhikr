@@ -49,6 +49,19 @@ test('nextPrayerCountdown picks the coming prayer with floored parts', () => {
   assert.equal(cd.totalSec, 2 * 3600 + 30 * 60);
 });
 
+test('the countdown counts to a fard, never to sunrise', () => {
+  // Same sweep as nextPrayer: the bug lived in the one window where sunrise is
+  // the next TIME of day - between Fajr and sunrise - and the card called it the
+  // next prayer. A single 10:00 case passes while the defect is live.
+  const at = (h, m) => new Date(2026, 8, 4, h, m, 0);
+  for (let minutes = 0; minutes < 24 * 60; minutes += 1) {
+    const cd = nextPrayerCountdown(TIMES, at(0, minutes));
+    assert.notEqual(cd.name, 'sunrise', `countdown target at minute ${minutes}`);
+  }
+  // And the window that used to be wrong now points at Dhuhr.
+  assert.equal(nextPrayerCountdown(TIMES, at(6, 0)).name, 'dhuhr');
+});
+
 test('nextPrayerCountdown rolls past midnight to fajr', () => {
   const at = (h, m = 0) => new Date(2026, 8, 4, h, m, 0);
   const cd = nextPrayerCountdown(TIMES, at(21));

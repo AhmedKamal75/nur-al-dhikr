@@ -143,6 +143,17 @@ export const PRAYER_ORDER = Object.freeze(['fajr', 'sunrise', 'dhuhr', 'asr', 'm
 export const OFFSET_PRAYERS = Object.freeze(['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']);
 
 /**
+ * The five fard. Sunrise is in PRAYER_ORDER because the day has six times a
+ * reader reads off the page, but it is not a prayer: it is the end of Fajr.
+ * prayerLog.js has always excluded it from what can be logged, so anything
+ * that says "next prayer" has to use this list — otherwise the screen where a
+ * reader logs the five tells them the next one is a time they cannot log.
+ * (Found 2026-12-26: the next-prayer card counted down to sunrise between Fajr
+ * and sunrise and highlighted that row like a fard.)
+ */
+export const FARD_PRAYERS = Object.freeze(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+
+/**
  * (v5.2.75, UP-06) apply manual minute offsets ({ name: −60..60 }) onto
  * computed times. Out-of-range/hostile entries are ignored, never
  * clamped into surprise — clamping lives in the settings handler and
@@ -527,7 +538,9 @@ export function formatClock(decimalHours, hour12 = true, amPm = null, lang = nul
  */
 export function nextPrayer(times, now = new Date()) {
   const nowHours = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-  for (const name of PRAYER_ORDER) {
+  // FARD_PRAYERS, not PRAYER_ORDER: sunrise is a time of day, not a prayer, and
+  // a countdown that lands on it promises something the reader cannot log.
+  for (const name of FARD_PRAYERS) {
     if (Number.isFinite(times[name]) && times[name] > nowHours) {
       return { name, hours: times[name] };
     }

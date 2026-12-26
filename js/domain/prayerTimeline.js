@@ -9,6 +9,7 @@
  * fallbacks / non-finite entries are omitted, never plotted as gospel.
  */
 import { PRAYER_EXPORT_ORDER } from './prayerExport.js';
+import { FARD_PRAYERS } from './prayer.js';
 
 /** Normalize day-relative hours into [0, 24). Non-finite → null. */
 export function stripPosition(decimalHours) {
@@ -48,7 +49,9 @@ export function spanBetween(fromAt, toAt) {
  * the target, rolling past midnight) without touching the DOM.
  */
 export function nextPrayerCountdown(times, now = new Date()) {
-  const order = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  // FARD_PRAYERS: the countdown counts to a prayer, and sunrise is the end of
+  // Fajr, not one of the five (prayerLog.js excludes it for the same reason).
+  const order = FARD_PRAYERS;
   const nowHours = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
   let pick = null;
   for (const name of order) {
