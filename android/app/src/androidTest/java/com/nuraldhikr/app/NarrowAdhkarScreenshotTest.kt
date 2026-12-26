@@ -5,6 +5,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -112,6 +115,14 @@ class NarrowAdhkarScreenshotTest {
         check(widthDp in 350f..370f) {
             "this still claims 360dp and the window is ${widthDp}dp - the narrow pass did not take"
         }
+
+        // The chips live in the chrome now, and the chrome starts hidden, so the
+        // still that exists to show them at 360dp has to open the bar the way a
+        // reader does. Without this the capture would be a picture of a screen with
+        // no chips on it, under a name that claims otherwise.
+        rule.onNodeWithTag("adhkar-item-text").performTouchInput { click(center) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("adhkar-categories").assertExists()
 
         val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
         save("adhkar-chips-360-$language.png", bitmap)

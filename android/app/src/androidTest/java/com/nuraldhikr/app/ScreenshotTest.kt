@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertTextEquals
@@ -669,7 +670,40 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        // THE MATN IS THE SCREEN AND THE COUNTER NEVER LEAVES IT. Three claims, all
+        // asserted rather than described: the chrome is not there until it is asked
+        // for, the counter is on screen while it is not, and the counter is still on
+        // screen - in the same place - once the bar is open.
+        rule.onNodeWithTag("adhkar-categories").assertDoesNotExist()
+        rule.onNodeWithTag("adhkar-title").assertDoesNotExist()
+        rule.onNodeWithTag("adhkar-counter").assertExists()
+        val counterHidden = rule.onNodeWithTag("adhkar-counter").getBoundsInRoot()
+        val root = rule.onRoot().getBoundsInRoot()
+        check(counterHidden.bottom.value >= root.bottom.value - 20f) {
+            "the counter is not at the foot of the screen: it ends at ${counterHidden.bottom} " +
+                "and the screen ends at ${root.bottom}"
+        }
+        check(counterHidden.top.value > root.bottom.value * 0.6f) {
+            "the counter is not at the bottom of the screen at all: it starts at " +
+                "${counterHidden.top} on a screen ${root.bottom} tall"
+        }
         save("adhkar-screen.png", rule.onRoot().captureToImage().asAndroidBitmap())
+
+        // A tap on the matn slides the bar in, which is the reader's own gesture.
+        rule.onNodeWithTag("adhkar-item-text").performTouchInput { click(center) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("adhkar-categories").assertExists()
+        save("adhkar-chrome.png", rule.onRoot().captureToImage().asAndroidBitmap())
+        // The counter is drawn ABOVE the bar, so opening the bar must not take it
+        // away or move it.
+        rule.onNodeWithTag("adhkar-counter").assertExists()
+        val counterShown = rule.onNodeWithTag("adhkar-counter").getBoundsInRoot()
+        check(
+            kotlin.math.abs(counterShown.top.value - counterHidden.top.value) <= 2f &&
+                kotlin.math.abs(counterShown.bottom.value - counterHidden.bottom.value) <= 2f,
+        ) {
+            "opening the chrome moved the counter: $counterHidden -> $counterShown"
+        }
     }
 
     /**
