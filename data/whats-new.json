@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.344",
+      "title": "The Qur'an typeface is now the full release",
+      "titleAr": "خط المصحف صار النسخة الكاملة",
+      "date": "2026-12-26",
+      "en": "The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. …",
+      "ar": "الخط الذي تُرسم به صفحة المصحف كان نسخة مختصرة من إصدار Scheherazade New. وصار الآن الملف الأصلي كاملًا. ولا شيء مما تراه يتحرك، فالحروف نفسها والأشكال نفسها والصفحات نفسها."
+    },
+    {
       "version": "5.17.343",
       "title": "A tap on the page now shows the page",
       "titleAr": "النقر على الصفحة يعرض نصّها",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did.",
       "ar": "كان عدّاد الإجابات الصحيحة في الاختبار ينكسر إلى سطرين فتقع أيقونته فوق الرقم، وصار في سطر واحد. وكانت الخلفية تتوقف قبل حافة الشاشة على الشاشات العريضة فتترك شريطًا فارغًا في الجانب، وصارت تبلغ الحافة، ولم تتغيّر الشاشة الضيقة."
-    },
-    {
-      "version": "5.17.339",
-      "title": "314 cards, and the du'as that quote a verse now match the mushaf",
-      "titleAr": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف",
-      "date": "2026-12-25",
-      "en": "Several du'a cards were showing only part of a verse, or a word it does not have. They now match the mushaf. …",
-      "ar": "الأدعية التي تقتبس آية أصبحت مطابقة للمصحف. عدة بطاقات كانت تعرض جزءًا من الآية أو كلمة ليست فيها، وقد صارت الآن مطابقة. وآية واحدة، وهي التي تسأل خير الدنيا والآخرة، مكرّرة تحت ثمانية أبواب، وهكذا يصل إليها القارئ من كل باب. وتسع بطاقات كانت تعرض درجة الحديث في موضع التخريج صارت لا تعرض شيئًا بدل كلمة. ولم تعد صفحات الإعدادات تسألك إن كنت تريد تجاهل تغيير أضفته للتو بمنزلق."
     }
   ]
 }

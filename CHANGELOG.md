@@ -1,3 +1,7 @@
+# v5.17.344 - The Qur'an typeface is now the full release
+
+- The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. Nothing you see moves: the same characters, the same shapes, the same pages.
+
 # v5.17.343 - A tap on the page now shows the page
 
 - Tap an ayah on a page and the detail now shows that page's own text, letter for letter. Before, it showed the same ayah spelled a different way: on page 416 the page printed the dotless final letter and the tap showed the dotted one. An image shared from a page carried that other spelling too. The bismillah at the head of each surah now comes from the page as well.

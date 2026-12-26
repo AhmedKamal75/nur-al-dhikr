@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.344 - The Qur'an typeface is now the full release
+
+Date: 2026-12-26
+
+- The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. Nothing you see moves: the same characters, the same shapes, the same pages.
+
+Arabic title: خط المصحف صار النسخة الكاملة
+
+Arabic: الخط الذي تُرسم به صفحة المصحف كان نسخة مختصرة من إصدار Scheherazade New. وصار الآن الملف الأصلي كاملًا. ولا شيء مما تراه يتحرك، فالحروف نفسها والأشكال نفسها والصفحات نفسها.
+
 ## v5.17.343 - A tap on the page now shows the page
 
 Date: 2026-12-26
