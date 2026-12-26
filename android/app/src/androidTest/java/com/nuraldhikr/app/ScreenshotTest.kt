@@ -23,7 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -766,6 +769,58 @@ class ScreenshotTest {
         }
         rule.waitForIdle()
         save("mushaf-reader.png", rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    /**
+     * THE DIAL AT BOTH ENDS, because a dial that renders in the middle and breaks at
+     * an end is the fault a still of the middle never shows. Each capture walks the
+     * dial to the stop and then ASSERTS the stop's own sentence is on screen, so the
+     * still cannot be a picture of "somewhere near the end": if the notice is not the
+     * at-the-stop string the test fails and no still is written.
+     */
+    @Test
+    fun mushafReaderAtMinimum() = captureDialEnd(down = true, still = "mushaf-reader-min.png")
+
+    @Test
+    fun mushafReaderAtMaximum() = captureDialEnd(down = false, still = "mushaf-reader-max.png")
+
+    private fun captureDialEnd(down: Boolean, still: String) {
+        val (context, config) = localizedContext("ar")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = ThemeMode.Dark) {
+                    com.nuraldhikr.app.mushaf.MushafReaderScreen(pageNumber = 534, onOpenPanel = {})
+                }
+            }
+        }
+        rule.waitForIdle()
+        val button = if (down) "mushaf-zoom-out" else "mushaf-zoom-in"
+        val expected = context.getString(
+            if (down) com.nuraldhikr.app.R.string.mushaf_stop_at_min
+            else com.nuraldhikr.app.R.string.mushaf_stop_at_max,
+        )
+        // Eight steps of 0.05 cover the whole dial from either end; the loop stops as
+        // soon as the stop's sentence appears, and the cap means a dial that never
+        // reaches its stop fails here instead of hanging.
+        var reached = false
+        for (i in 0 until 12) {
+            if (rule.onAllNodesWithTag("mushaf-zoom-notice").fetchSemanticsNodes().isNotEmpty()) {
+                reached = true
+                break
+            }
+            rule.onNodeWithTag(button).performClick()
+            rule.waitForIdle()
+        }
+        if (!reached) {
+            reached = rule.onAllNodesWithTag("mushaf-zoom-notice").fetchSemanticsNodes().isNotEmpty()
+        }
+        check(reached) { "$still: the dial never reached its stop" }
+        val notice = rule.onNodeWithTag("mushaf-zoom-notice")
+        notice.assertTextEquals(expected)
+        save(still, rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
     // FLOW IS FIXED WITH NO STRETCH AT ALL, not a smaller budget: the ceiling at

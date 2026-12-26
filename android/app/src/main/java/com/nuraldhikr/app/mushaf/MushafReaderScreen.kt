@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuraldhikr.app.R
@@ -159,10 +160,10 @@ fun MushafReaderScreen(
             Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
             TextButton(onClick = {
                 if (scale <= MIN_SCALE) notice = atMin else { scale -= STEP; notice = null }
-            }) { Text("−", fontSize = 18.sp, color = ink) }
+            }, modifier = Modifier.testTag("mushaf-zoom-out")) { Text("−", fontSize = 18.sp, color = ink) }
             TextButton(onClick = {
                 if (scale >= MAX_SCALE) notice = atMax else { scale += STEP; notice = null }
-            }) { Text("+", fontSize = 18.sp, color = ink) }
+            }, modifier = Modifier.testTag("mushaf-zoom-in")) { Text("+", fontSize = 18.sp, color = ink) }
         }
         notice?.let {
             Text(
@@ -170,7 +171,8 @@ fun MushafReaderScreen(
                 fontSize = 11.sp,
                 color = ink.copy(alpha = 0.75f),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp)
+                    .testTag("mushaf-zoom-notice"),
             )
         }
         if (jumpOpen) {
