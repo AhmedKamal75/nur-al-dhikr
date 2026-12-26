@@ -292,6 +292,44 @@ describe('the invitation carries the content for the day it names', () => {
     assert.equal(st.content, null);
   });
 
+  /** The first day whose Hijri date is month/day in the sweep. */
+  const firstHijriDay = (month, day) => {
+    for (let d = new Date(2026, 0, 1); d < new Date(2028, 0, 1); d.setDate(d.getDate() + 1)) {
+      const h = toHijri(new Date(d));
+      if (h.month === month && h.day === day) return new Date(d);
+    }
+    return null;
+  };
+
+  test('inside a span, the card names the span rather than the next day event', () => {
+    // 22 Ramadan: the twenty-seventh night is five days away and Eid is eight.
+    // A card that advertises Eid in the middle of the last ten nights is worse
+    // than no card.
+    const day = firstHijriDay(9, 22);
+    assert.ok(day, 'the sweep reaches 22 Ramadan');
+    const st = hijriInviteState(day, entries);
+    assert.equal(st.eventKey, 'lastTenNights');
+    assert.deepEqual(st.active, { day: 2, days: 10 });
+    assert.equal(st.content?.title, entries.lastTenNights.title);
+  });
+
+  test('the span holds through its last day and is gone the day after', () => {
+    const first = firstHijriDay(9, 21);
+    assert.ok(first, 'the sweep reaches 21 Ramadan');
+    // The day it starts is still "begins": the span is not yet running.
+    assert.equal(hijriInviteState(first, entries).active, null);
+    assert.equal(hijriInviteState(first, entries).eventKey, 'lastTenNights');
+    const last = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 9);
+    const st = hijriInviteState(last, entries);
+    assert.equal(st.eventKey, 'lastTenNights', 'the tenth night still holds the card');
+    assert.equal(st.active?.day, 10);
+    const after = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 10);
+    const gone = hijriInviteState(after, entries);
+    assert.notEqual(gone.eventKey, 'lastTenNights', 'Eid is not inside the span');
+    assert.equal(gone.active, null);
+    assert.equal(gone.eventKey, 'eidFitr');
+  });
+
   test('entries for other days: the invitation shows nothing rather than a neighbour’s words', () => {
     const day = firstDayWith('sixOfShawwal');
     assert.ok(day, 'the six of Shawwal is a day the calendar can name');

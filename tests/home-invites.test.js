@@ -559,3 +559,80 @@ describe('item 9: budgets that must not move', () => {
     assert.ok(!view.includes('profile'), 'view renders no personal data');
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* 4. the span card: the days a reader is inside (2026-12-26)          */
+/* ------------------------------------------------------------------ */
+
+describe('a span under way is the card, and its last day says so', () => {
+  const entries = JSON.parse(
+    readFileSync(join(ROOT, 'data/occasion-content.json'), 'utf8')
+  ).entries;
+  const withContent = (lang = 'en') => ({
+    ...inviteState({ lang }),
+    occasionContent: { entries, failed: false },
+  });
+  const hijriCard = (html) => {
+    const at = html.indexOf('data-home-invite="hijri"');
+    return at < 0 ? '' : html.slice(at, html.indexOf('</aside>', at));
+  };
+  const firstHijriDay = (month, day) => {
+    for (let d = new Date(2026, 0, 1); d < new Date(2028, 0, 1); d.setDate(d.getDate() + 1)) {
+      const h = toHijri(new Date(d));
+      if (h.month === month && h.day === day) return new Date(d);
+    }
+    return null;
+  };
+
+  test('22 Ramadan: the last ten nights, not the Eid card', () => {
+    const html = hijriCard(homeInvitesHTML(withContent(), firstHijriDay(9, 22)));
+    assert.ok(html.includes(en['home.invite.lastTenTitleIn']), 'the span title renders');
+    assert.ok(html.includes(en['home.invite.lastTenBodyIn']), 'the span body renders');
+    assert.ok(!html.includes(en['home.invite.hijriTitle']), 'not the plain date card');
+    assert.ok(html.includes('#/ramadan'), 'the door is the Ramadan companion');
+  });
+
+  test('the last night says the span closes today, then the date card returns', () => {
+    const first = firstHijriDay(9, 21);
+    const last = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 9);
+    const lastHtml = hijriCard(homeInvitesHTML(withContent(), last));
+    assert.ok(lastHtml.includes(en['home.invite.lastTenTitleLast']), 'closing title');
+    assert.ok(lastHtml.includes(en['home.invite.lastTenBodyLast']), 'closing body');
+    const after = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 10);
+    const afterHtml = hijriCard(homeInvitesHTML(withContent(), after));
+    assert.ok(!afterHtml.includes(en['home.invite.lastTenTitleLast']), 'the span is gone on Eid');
+    assert.ok(afterHtml.includes(en['home.invite.hijriTitle']), 'the date card is back');
+  });
+
+  test('3 Shawwal: the six days, opening voluntary fasting rather than Ramadan', () => {
+    const html = hijriCard(homeInvitesHTML(withContent(), firstHijriDay(10, 3)));
+    assert.ok(html.includes(en['home.invite.sixTitleIn']), 'the six days render');
+    assert.ok(html.includes(en['home.invite.sixBodyIn']), 'with their own body');
+    assert.ok(html.includes(`data-view="${VIEWS.CALENDAR}"`), 'the door is the fasting panel');
+    assert.ok(!html.includes('#/ramadan'), 'not the Ramadan companion — Shawwal is outside it');
+  });
+
+  test('no counter in any span string, and both languages carry all ten', () => {
+    const keys = [
+      'lastTenTitleIn',
+      'lastTenBodyIn',
+      'lastTenCta',
+      'lastTenTitleLast',
+      'lastTenBodyLast',
+      'sixTitleIn',
+      'sixBodyIn',
+      'sixCta',
+      'sixTitleLast',
+      'sixBodyLast',
+    ];
+    for (const key of keys) {
+      const k = `home.invite.${key}`;
+      assert.ok(en[k], `en has ${k}`);
+      assert.ok(ar[k], `ar has ${k}`);
+      assert.ok(!/\{n\}/.test(en[k]) && !/\{n\}/.test(ar[k]), `${k} carries no counter`);
+    }
+    const arHtml = hijriCard(homeInvitesHTML(withContent('ar'), firstHijriDay(9, 22)));
+    assert.ok(arHtml.includes(ar['home.invite.lastTenTitleIn']), 'the Arabic span title renders');
+    assert.ok(!arHtml.includes(en['home.invite.lastTenTitleIn']), 'and not the English one');
+  });
+});

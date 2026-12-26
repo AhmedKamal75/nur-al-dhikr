@@ -2142,6 +2142,19 @@ export const ar = {
   'home.invite.ramadanTitleNear': 'رمضان يقترب',
   'home.invite.ramadanBodyNear': '{n} حتى أول رمضان (تقديرًا) — لا استعداد مطلوب، الباب مفتوح.',
   'home.invite.ramadanCta': 'افتح رفيق رمضان',
+  // (2026-12-26) العشر والست: بلا عدّاد وبلا {n} — الشريحة تعطي يومًا لا ليلة.
+  'home.invite.lastTenTitleIn': 'العشر الأواخر هنا',
+  'home.invite.lastTenBodyIn':
+    'تُلتمس في هذه الليالي ليلة القدر، ولا ليلة بعينها. رفيق العشر جاهز متى أردت.',
+  'home.invite.lastTenCta': 'افتح رفيق رمضان',
+  'home.invite.lastTenTitleLast': 'الليلة الأخيرة من العشر',
+  'home.invite.lastTenBodyLast':
+    'تُطوى الليالي العشر اليوم — تُلتمس فيها ليلة القدر، ولا ليلة بعينها.',
+  'home.invite.sixTitleIn': 'ست من شوال هنا',
+  'home.invite.sixBodyIn': 'ستة أيام في شوال — بأي ترتيب يتيسر لك. رفيق الصيام جاهز متى أردت.',
+  'home.invite.sixCta': 'افتح الصيام التطوعي',
+  'home.invite.sixTitleLast': 'آخر الست',
+  'home.invite.sixBodyLast': 'هذا آخر الست — ستة أيام في شوال، بأي ترتيب يتيسر لك.',
   'home.invite.installTitle': 'على بُعد نقرة من شاشتك الرئيسية',
   'home.invite.installBody':
     'ثبّت نور الذكر على جهازك — يفتح كتطبيق ويعمل دون اتصال بالكامل. مجانًا ودون حساب.',
