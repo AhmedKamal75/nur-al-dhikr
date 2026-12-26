@@ -23,6 +23,7 @@ import {
   prayerMethodLine,
   prayerZoneName,
   compactPrayerMethodLine,
+  methodSourceLabel,
   METHODS,
   ASR_FACTORS,
   OFFSET_PRAYERS,
@@ -754,7 +755,10 @@ export function calcPanelHTML(state) {
   // (mirroring data/prayer-methods.json), rendered through the bilingual
   // prayer.methodSource label — same explainer area as the note, no new UI.
   // (v5.17.41) the label carries its own "(unverified)" qualifier, so an
-  // unverified body can never read as an endorsement. The body itself is an
+  // unverified body can never read as an endorsement - and (2026-12-26) that
+  // qualifier is chosen per method from source.verified rather than applied to
+  // every method, which told a reader on a verified method the opposite of
+  // what the data says. The body itself is an
   // institution proper noun rendered verbatim in both languages — the
   // deliberate MEMORY.md §4 exception (surah/reciter names), not a leak:
   // transliterating an official body name would invent a translation, which
@@ -790,7 +794,7 @@ export function calcPanelHTML(state) {
       <summary>${t('prayer.methodDetails', lang)}</summary>
       <div class="prayer-calc-panel__details-body">
         <p class="panel__subtext">${escapeHTML(angleBits.join(' · '))}</p>
-        ${sourceBody ? `<p class="panel__subtext">${t('prayer.methodSource', lang, { body: sourceBody })}</p>` : ''}
+        ${sourceBody ? `<p class="panel__subtext">${methodSourceLabel(lang, m.source, sourceBody)}</p>` : ''}
         <p class="panel__subtext">${t('prayer.calculationBasis', lang)}</p>
       </div>
     </details>

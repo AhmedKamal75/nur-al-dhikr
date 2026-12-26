@@ -309,3 +309,49 @@ describe('Prayer calc surface: detail belongs in the deliberate settings sheet',
     assert.ok(html.includes(en['prayer.iqamaDetails']));
   });
 });
+
+describe('the prayer source label follows the method, not a blanket assumption', () => {
+  // (2026-12-26) A religious-accuracy defect: 'prayer.methodSource' rendered
+  // "Source (unverified)" for EVERY method, while data/prayer-methods.json and
+  // domain METHODS carry verified:true for MoonsightingCommittee. A reader on
+  // that method was told their calculation was unverified when the app's own
+  // data said otherwise, and three comments asserting "verified:false
+  // throughout" are what made the label look correct.
+  const cases = [
+    ['MoonsightingCommittee', true],
+    ['MWL', false],
+    ['Egyptian', false],
+  ];
+
+  for (const [method, verified] of cases) {
+    test(`${method} reads its own verified flag (${verified}) in both languages`, () => {
+      const enLine = prayerMethodLine({ method }, 'en');
+      const arLine = prayerMethodLine({ method }, 'ar');
+      if (verified) {
+        assert.ok(!enLine.includes('unverified'), `no unverified claim for ${method}: ${enLine}`);
+        assert.ok(!arLine.includes('غير مؤكد'), `no unverified claim for ${method}: ${arLine}`);
+        assert.ok(enLine.includes('Source: '), `the verified label: ${enLine}`);
+        assert.ok(arLine.includes('المصدر: '), `the verified label: ${arLine}`);
+      } else {
+        assert.ok(enLine.includes('Source (unverified): '), `the qualifier stays: ${enLine}`);
+        assert.ok(arLine.includes('غير مؤكد'), `the qualifier stays: ${arLine}`);
+      }
+    });
+  }
+
+  test('the calc sheet and the hero both read the flag, not a fixed label', async () => {
+    const { calcPanelHTML, renderPrayer } = await import('../js/views/prayer.js');
+    const verifiedState = viewState({
+      prayer: { method: 'MoonsightingCommittee', asr: 'Standard' },
+    });
+    const sheet = calcPanelHTML(verifiedState);
+    const hero = renderPrayer(verifiedState);
+    assert.ok(!sheet.includes('Source (unverified):'), 'the calc sheet does not claim unverified');
+    assert.ok(!hero.includes('Source (unverified):'), 'the hero does not claim unverified');
+    const plain = viewState({ prayer: { method: 'MWL', asr: 'Standard' } });
+    assert.ok(
+      calcPanelHTML(plain).includes('Source (unverified):'),
+      'an unverified method keeps it'
+    );
+  });
+});

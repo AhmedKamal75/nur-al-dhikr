@@ -1754,10 +1754,10 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `methodSourceLabel` (function), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
-- i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
+- i18n: `prayer.asrMethod`, `prayer.offsetsNone`, `units.m`
 - routes: —
 
 ### `js/domain/prayerExport.js`
@@ -3089,7 +3089,7 @@ job: (v4.6.0) The Prayer page is FOCUSED: the next-prayer hero, the day's times,
 - exports: `PRAYER_ICONS` (object), `prayerPlaceName` (function), `alertStatusHTML` (function), `renderPrayer` (function), `sunnahPanelHTML` (function), `qadaPanelHTML` (function), `adhanPanelHTML` (function), `monthTimetableContext` (function), `buildMonthModal` (function), `calcPanelHTML` (function), `profilesPanelHTML` (function)
 - emits: `location-profile-apply`, `location-profile-save`, `plog-month-shift`, `plog-month-today`, `prayer-adhan-clear`, `prayer-adhan-import`, `prayer-enable-notifications`, `prayer-log-cycle`, `prayer-manual-location`, `prayer-month-ics`, `prayer-month-nav`, `prayer-month-print`, `prayer-request-location`, `prayer-set-alert-mode`, `prayer-test-sound`, `prayer-use-city`, `qada-add`, `qada-clear-prayer`, `qada-complete`, `sunnah-toggle`, `toggle-prayer-alert`, `toggle-prayer-quiet`, `toggle-prayer-quiet-cancel`
 - handles: —
-- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.monthCount`, `plog.mostMissed`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled`, `prayer.adhanClear`, `prayer.adhanCustomSet` (+84 more)
+- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.monthCount`, `plog.mostMissed`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled`, `prayer.adhanClear`, `prayer.adhanCustomSet` (+83 more)
 - routes: —
 
 ### `js/views/qibla.js`
@@ -4823,6 +4823,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mergeQuranHits`: `js/domain/rootAwareSearch.js`
 - `mergeStudyContextParams`: `js/views/studyContext.js`
 - `mergedClickHandlers`: `js/app/events.js`
+- `methodSourceLabel`: `js/domain/prayer.js`
 - `migrate`: `js/core/migration.js`
 - `migrateFocusAutoAdvanceSetting`: `js/core/state/store.js`
 - `milestoneBadges`: `js/domain/milestones.js`
@@ -7371,6 +7372,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `metal`: `js/views/zakat.js`
 - `meter`: `js/views/offline.js`
 - `methods`: `js/domain/prayer.js`
+- `methodsourcelabel`: `js/domain/prayer.js`
 - `micro`: `js/domain/celebrate.js`
 - `migrate`: `js/core/migration.js`
 - `migratefocusautoadvancesetting`: `js/core/state/store.js`

@@ -1136,11 +1136,17 @@ export const en = {
   'prayer.methodNote.Tehran': 'Maghrib at 4.5° below the horizon, per Iranian convention.',
   'prayer.methodNote.MoonsightingCommittee':
     'The full rule, not an approximation: the 18° time compared with a latitude- and season-dependent value.',
-  // v5.17.40 prayer-method provenance: label for the source body carried
-  // per method in data/prayer-methods.json (verified:false throughout).
-  // (v5.17.41) the unverified qualifier rides the label itself, so an
-  // unverified body can never render as an endorsement.
+  // v5.17.40 prayer-method provenance: label for the source body carried per
+  // method in data/prayer-methods.json. (v5.17.41) the unverified qualifier
+  // rides the label itself, so an unverified body can never render as an
+  // endorsement. (2026-12-26) It was NOT true that every method is unverified -
+  // MoonsightingCommittee carries verified:true - and this label said
+  // "unverified" for it too, telling a reader their calculation was unverified
+  // when the app's own data said otherwise. The label is chosen from the
+  // method's own flag now (domain/prayer.js methodSourceLabel), so this key is
+  // the unverified one and the key below is what a verified source renders.
   'prayer.methodSource': 'Source (unverified): {body}',
+  'prayer.methodSourceVerified': 'Source: {body}',
   'prayer.offsetsTitle': 'Fine-tune times (minutes)',
   'prayer.offsetsHint':
     'Shift any prayer ±60 minutes — e.g. to match your local mosque. Applies everywhere: the timetable, alerts and fasting.',

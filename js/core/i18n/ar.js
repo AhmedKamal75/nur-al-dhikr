@@ -1064,10 +1064,13 @@ export const ar = {
   'prayer.methodNote.Tehran': 'المغرب عند 4.5° تحت الأفق حسب العرف الإيراني.',
   'prayer.methodNote.MoonsightingCommittee':
     'الطريقة الكاملة لا تقريب لها: وقت ١٨° يُقارَن بقيمة تعتمد على خط العرض والفصل.',
-  // v5.17.40 prayer-method provenance: label for the source body carried
-  // per method in data/prayer-methods.json (verified:false throughout).
-  // (v5.17.41) the unverified qualifier rides the label itself — see en.js.
+  // v5.17.40 prayer-method provenance: label for the source body carried per
+  // method in data/prayer-methods.json. (v5.17.41) the unverified qualifier
+  // rides the label itself — see en.js. (2026-12-26) "verified:false
+  // throughout" was false: MoonsightingCommittee is verified, and this label
+  // told its readers otherwise. The label follows the method's own flag now.
   'prayer.methodSource': 'المصدر (غير مؤكد): {body}',
+  'prayer.methodSourceVerified': 'المصدر: {body}',
   'prayer.offsetsTitle': 'ضبط دقيق للأوقات (بالدقائق)',
   'prayer.offsetsHint':
     'أزح أي صلاة ±60 دقيقة — مثلًا لمطابقة مسجدك المحلي. يُطبَّق في كل مكان: الجدول والتنبيهات والصيام.',

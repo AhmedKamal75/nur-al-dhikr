@@ -31,8 +31,13 @@ export const METHODS = Object.freeze({
     fajr: 18,
     isha: 17,
     // (v5.17.40) provenance mirrors data/prayer-methods.json `source`.
-    // verified:false throughout: SOURCES.md prayer section cites only
-    // secondary corroboration, so no method claims official status.
+    // (2026-12-26) NOT "verified:false throughout", which is what this comment
+    // used to say and what made the unverified label look correct for every
+    // method: six methods are unverified and MoonsightingCommittee carries
+    // verified:true, because its document IS the institution's own how-we
+    // page. The label reads the flag per method (methodSourceLabel below);
+    // a comment that asserts one value for a field with two is how the label
+    // ended up contradicting the data.
     source: {
       body: 'Muslim World League',
       document: 'Fajr 18°, Isha 17° convention',
@@ -134,6 +139,21 @@ export const METHODS = Object.freeze({
 });
 
 export const ASR_FACTORS = Object.freeze({ Standard: 1, Hanafi: 2 });
+
+/**
+ * (2026-12-26) The prayer-source label, chosen from the method's own
+ * `source.verified`. The label used to be the unverified one for every method,
+ * so a reader on MoonsightingCommittee was told their calculation was
+ * unverified while the app's own data said it was - a religious-accuracy
+ * defect, not a wording preference. A verified source renders without the
+ * qualifier; an unverified one keeps it, so silence never reads as an
+ * endorsement.
+ */
+export function methodSourceLabel(lang, source, body) {
+  const key =
+    source && source.verified === true ? 'prayer.methodSourceVerified' : 'prayer.methodSource';
+  return t(key, lang, { body });
+}
 
 /** Canonical prayer order, sun-up to night. Views render from this
  *  single list instead of pinning their own copy (rule 6). */
@@ -575,7 +595,8 @@ export function decimalHoursToDate(baseDate, decimalHours) {
  *
  * Single source of truth (rule 6): both views call this, so the tree
  * cannot drift from itself. Reuses the existing localized method/region
- * names and the prayer.methodSource (unverified) qualifier — the source
+ * names and the prayer.methodSource label, whose unverified qualifier rides
+ * only the methods whose own source.verified is false — the source
  * body is an institution proper noun rendered verbatim in both languages
  * (the deliberate MEMORY.md §4 exception, as in the calc sheet). The Asr
  * token renders raw ('Standard'/'Hanafi'), exactly as the existing Asr
@@ -604,7 +625,7 @@ export function compactPrayerMethodLine(prefs, lang) {
   // card cited its own source in the wrong language; it reads the same key the
   // method name does, so there is one name per institution, not two.
   const sourceBody = t(methodKey, lang) === methodKey ? '' : methodName;
-  const sourceBit = sourceBody ? t('prayer.methodSource', lang, { body: sourceBody }) : '';
+  const sourceBit = sourceBody ? methodSourceLabel(lang, METHODS[methodId].source, sourceBody) : '';
   return [
     `${methodName} · ${t('prayer.asrMethod', lang)}: ${t(`prayer.asr.${asrId}`, lang)}`,
     sourceBit,
@@ -662,6 +683,6 @@ export function prayerMethodLine(prefs, lang) {
   // (B170) same defect as compactPrayerMethodLine: the body is the English
   // institution name. Reuse the resolved, localized name.
   const body = named === nameKey ? '' : named;
-  if (body) segments.push(t('prayer.methodSource', lang, { body }));
+  if (body) segments.push(methodSourceLabel(lang, m.source, body));
   return segments.join(' · ');
 }
