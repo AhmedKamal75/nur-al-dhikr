@@ -71,3 +71,75 @@ describe("every face offered for Qur'an text can set every mark of that text", (
     });
   }
 });
+
+/**
+ * A stack is not a face.
+ *
+ * The Amiri Quran option named "'Amiri Quran', 'Amiri', 'Traditional Arabic',
+ * serif" and the mark it could not draw was drawn by the second slot, at a
+ * different weight and position, for months. A coverage test on the FACE cannot
+ * see that if the surface is allowed to name several: the face passes, the stack
+ * covers for it, and the page looks right. So the row itself is held to one
+ * family, in both places the family is written — the option the picker shows and
+ * the custom property the reader draws with.
+ */
+const GENERIC_FAMILIES = new Set([
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+  'fantasy',
+  'system-ui',
+  'ui-serif',
+  'ui-sans-serif',
+]);
+
+/** The named families in a CSS font-family value, in order. */
+function namedFamilies(value) {
+  return String(value)
+    .split(',')
+    .map((part) =>
+      part
+        .trim()
+        .replace(/^['"]|['"]$/g, '')
+        .trim()
+    )
+    .filter((part) => part && !GENERIC_FAMILIES.has(part.toLowerCase()));
+}
+
+describe("a Qur'an row option names exactly one family, so nothing can cover for it", () => {
+  test('the rule sees a stack for what it is', () => {
+    assert.deepEqual(namedFamilies("'Amiri Quran', 'Amiri', 'Traditional Arabic', serif"), [
+      'Amiri Quran',
+      'Amiri',
+      'Traditional Arabic',
+    ]);
+    assert.deepEqual(namedFamilies("'Amiri'"), ['Amiri']);
+  });
+
+  for (const entry of QURAN_TEXT_FONTS) {
+    test(`${entry.id} names one family in the config`, () => {
+      const families = namedFamilies(entry.family);
+      assert.deepEqual(
+        families,
+        families.slice(0, 1),
+        `${entry.id} is offered for Qur'an text but its family names ${families.length} ` +
+          `faces (${families.join(', ')}). A second face can draw a mark the first one ` +
+          'lacks without anyone seeing it, which is the fault this row exists to prevent.'
+      );
+    });
+
+    test(`${entry.id} names the same one family in the CSS token`, () => {
+      const css = readFileSync(`${ROOT}assets/css/variables.css`, 'utf8');
+      const block = css.match(new RegExp(`\\[data-quran-font='${entry.id}'\\]\\s*\\{([^}]*)\\}`));
+      assert.ok(block, `variables.css has a [data-quran-font='${entry.id}'] block`);
+      const value = (block[1].match(/--font-arabic-quran:\s*([^;]+);/) || [])[1];
+      assert.ok(value, `that block sets --font-arabic-quran`);
+      assert.deepEqual(
+        namedFamilies(value),
+        namedFamilies(entry.family),
+        `--font-arabic-quran for ${entry.id} must name the same one family the option does`
+      );
+    });
+  }
+});

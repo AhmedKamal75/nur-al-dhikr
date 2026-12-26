@@ -88,6 +88,12 @@ export const MUSHAF_FONTS = Object.freeze([
     id: 'amiriQuran',
     name: { en: 'Amiri Quran', ar: 'أميري قرآن' },
     sub: { en: 'Traditional, Quran-specific Naskh', ar: 'نسخ تقليدي مخصص للمصحف' },
+    // The stack is load-bearing, not a fallback of convenience. Amiri Quran has
+    // no U+065E, and data/mushaf carries it once, at 2:156: the shipped page
+    // draws that mark from Amiri in the next slot and a reader sees the right
+    // mark in the wrong face. Cut the stack to a single family and the same
+    // window becomes a .notdef box. If this ever needs tidying, the mark has to
+    // move with it.
     family: "'Amiri Quran', 'Amiri', 'Traditional Arabic', serif",
   },
   {
@@ -188,10 +194,40 @@ export const ARABIC_TEXT_FONTS = Object.freeze([
  *
  * Neither is the device font: nothing can say whether a device face can set
  * those marks, so nothing can offer it for this text.
+ *
+ * The same dua text sets in 237 glyphs in Scheherazade New and 232 in a device
+ * face: the device face composes five marks into their bases. That composition
+ * is harmless on text with no Qur'an marks and is the same mechanism that
+ * decides whether a mark survives on text that has them. It is why the device
+ * face is offered for the adhkar and never for this text - not distrust of the
+ * reader's phone, but a difference we can measure here and cannot measure there.
  */
-export const QURAN_TEXT_FONTS = Object.freeze(
-  ARABIC_TEXT_FONTS.filter((f) => f.id === 'amiri' || f.id === 'scheherazade')
-);
+export const QURAN_TEXT_FONTS = Object.freeze([
+  {
+    id: 'amiri',
+    name: { en: 'Amiri', ar: 'أميري' },
+    sub: {
+      en: 'Classic Naskh, and the face the reader draws in today',
+      ar: 'نسخ كلاسيكي، وهو الخط الذي يرسمه القارئ اليوم',
+    },
+    // ONE family, and no fallback behind it. That is the rule for this row: a
+    // stack with a second face in it can draw a mark the first one lacks, at a
+    // different weight and position, and nobody sees it happen. Amiri Quran's
+    // stack did exactly that for U+065E for months. If a face here cannot draw
+    // a codepoint the corpus uses, tests/quran-face-coverage.test.js says so
+    // before it ships.
+    family: "'Amiri'",
+  },
+  {
+    id: 'scheherazade',
+    name: { en: 'Scheherazade New', ar: 'شهرزاد الجديد' },
+    sub: {
+      en: 'Closest free Naskh to the Medina print',
+      ar: 'أقرب خط نسخ حر إلى طبعة المدينة',
+    },
+    family: "'Scheherazade New'",
+  },
+]);
 export const DEFAULT_ARABIC_TEXT_FONT = 'amiri';
 
 /** Mushaf "paper" color themes — independent of the app's light/dark theme,
@@ -468,8 +504,13 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // rule from the Tier-2 sound-design item: opt-in, never imposed).
   pageTurnSound: false,
   khatmaChimeSound: false,
-  showTransliteration: true,
-  showTranslation: true,
+  // (v5.17.347) Off for a new install, on the reader and everywhere else these
+  // two reach: a Latin pronunciation guide and a translation under the first
+  // ayah are neither the Qur'an nor the paper, and Ahmed's instruction is that
+  // the Qur'an is what you see. A reader who wants them turns them on - from the
+  // reader's own layer, one tap away - and the choice is stored.
+  showTransliteration: false,
+  showTranslation: false,
   // (v5.0.0) Hadith reader display: the Arabic text toggle (the English
   // one is showTranslation above — shared with the azkar cards).
   showHadithArabic: true,

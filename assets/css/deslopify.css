@@ -3013,8 +3013,12 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 }
 .tafsir-panel {
   gap: 12px;
-  max-width: 78ch;
-  margin-inline: auto;
+  /* (v5.17.347) The measure is a reading measure, not a width. 78ch alone was
+     694px inside a 337px tray at 393x852, so the panel ran out of its container
+     and the tray scrolled sideways under text nobody could finish reading. The
+     cap is the smaller of the measure and the room it actually has. */
+  max-width: min(78ch, 100%);
+  margin-inline: 0;
 }
 .tafsir-panel__author {
   padding-block-start: 2px;

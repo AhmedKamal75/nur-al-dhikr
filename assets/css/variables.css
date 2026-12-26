@@ -570,10 +570,10 @@
    corpus uses it 1,807 times.
    ========================================================================== */
 [data-quran-font='amiri'] {
-  --font-arabic-quran: 'Amiri', 'Traditional Arabic', serif;
+  --font-arabic-quran: 'Amiri';
 }
 [data-quran-font='scheherazade'] {
-  --font-arabic-quran: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  --font-arabic-quran: 'Scheherazade New';
 }
 
 @media (max-width: 560px) {

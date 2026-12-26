@@ -323,7 +323,13 @@ describe('study tray absence: the v5.17.53 pattern, not new strings', () => {
     },
   };
   test('missing translation states absence in EN through missingDataHTML', () => {
-    const st = baseState({ quran: { meta: quranMeta, surahs: noTransSurah } });
+    // Translation ASKED FOR and absent: the premise of this suite. Since v5.17.347
+    // a new install asks for none, so the request is stated here rather than
+    // inherited from a default that no longer exists.
+    const st = baseState({
+      quran: { meta: quranMeta, surahs: noTransSurah },
+      settings: { showTranslation: true },
+    });
     const html = buildStudyTray(st, 1, 1, null);
     assert.ok(html.includes('missing-data--translation-missing'), 'one pattern, translation kind');
     assert.ok(html.includes('Arabic only.'), 'honest words, no invented text');
@@ -332,7 +338,7 @@ describe('study tray absence: the v5.17.53 pattern, not new strings', () => {
   test('AR stays silent on missing translation (strict separation)', () => {
     const st = baseState({
       quran: { meta: quranMeta, surahs: noTransSurah },
-      settings: { language: 'ar' },
+      settings: { language: 'ar', showTranslation: true },
     });
     const html = buildStudyTray(st, 1, 1, null);
     assert.ok(
