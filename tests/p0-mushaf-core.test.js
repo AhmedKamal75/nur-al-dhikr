@@ -33,6 +33,11 @@ import { MUSHAF_FONTS, MUSHAF_PAPERS, DEFAULT_SETTINGS } from '../js/core/config
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
+
+// (v5.17.347) A page is drawn from the print's line grid or not at all, so a
+// state without one renders a skeleton. A test that renders a PAGE supplies it.
+const mushafLines = JSON.parse(read('data/mushaf/lines.json'));
+
 const readJSON = (rel) => JSON.parse(read(rel));
 
 const quranCss = read('assets/css/quran.css');
@@ -376,7 +381,7 @@ describe('P0-4: surah header & Bismillah proportional rhythm', () => {
         mushafPrefs: { font: 'amiriQuran', paper: 'ivory' },
       },
       activeParams: { page: 1 },
-      mushaf: { meta, pages: { 1: page } },
+      mushaf: { meta, pages: { 1: page }, lines: mushafLines },
       mushafBookmark: { page: 1 },
       quran: { meta, surahs: { 1: surah1 } },
       quranWords: {},
@@ -444,7 +449,11 @@ describe('mushaf deep link: `?s=2&ay=255` opens THAT ayah (v5.17.21 fix)', () =>
   const state = (activeParams, over = {}) => ({
     settings: { ...DEFAULT_SETTINGS, language: 'en' },
     activeParams,
-    mushaf: { meta, pages: Object.fromEntries(pages.map((n) => [n, pageDoc(n)])) },
+    mushaf: {
+      meta,
+      pages: Object.fromEntries(pages.map((n) => [n, pageDoc(n)])),
+      lines: mushafLines,
+    },
     mushafBookmark: { page: BOOKMARK },
     quran: { meta: null, surahs: {} },
     quranWords: {},

@@ -32,6 +32,10 @@ import { DEFAULT_SETTINGS } from '../js/core/config.js';
 import { reduce } from '../js/core/state/reducer.js';
 import { initialState } from '../js/core/state/initial.js';
 
+// (v5.17.347) A page is drawn from the print's line grid or not at all.
+const mushafLines = JSON.parse(
+  readFileSync(new URL('../data/mushaf/lines.json', import.meta.url), 'utf8')
+);
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const readJSON = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const quranMeta = readJSON('data/quran-meta.json');
@@ -275,7 +279,7 @@ describe('mushaf cartouche ayah count (v4.5 info line)', () => {
       activeParams: { page: 1 },
       activeView: 'mushaf',
       quran: { meta: quranMeta, surahs: {} },
-      mushaf: { meta: mushafMeta, pages: { 1: page1 } },
+      mushaf: { meta: mushafMeta, pages: { 1: page1 }, lines: mushafLines },
       mushafBookmark: { page: 1 },
       ayahBookmarks: [],
       quranWords: {},
@@ -306,7 +310,7 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
     activeParams: { page: 1 },
     activeView: 'mushaf',
     quran: { meta: quranMeta, surahs: {} },
-    mushaf: { meta: mushafMeta, pages: { 1: page1 } },
+    mushaf: { meta: mushafMeta, pages: { 1: page1 }, lines: mushafLines },
     mushafBookmark: { page: 1 },
     ayahBookmarks: [],
     quranWords: {},
@@ -339,23 +343,19 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
   });
 
   test('Arabic singular for 11+ ("آية" not "آيات") — Al-Kahf has 110', () => {
-    // page 282 starts within Al-Kahf (18) per mushaf-meta; craft a page doc.
-    const kahfPage = {
-      page: 283,
-      juz: 18,
-      chapters: [
-        {
-          number: 18,
-          titleAr: 'الكهف',
-          startsHere: true,
-          verses: [{ number: 1, text: 'ٱلْحَمْدُ لِلَّهِ' }],
-        },
-      ],
-    };
+    // (v5.17.347) A REAL page whose grid opens a surah: 293 carries Al-Kahf's
+    // band on row 10. This test used to craft a fake page 283 with a synthetic
+    // chapter that claimed to start there - which the grid says it does not, so
+    // the banner never rendered once the page was drawn from the print's rows.
+    // A fixture that contradicts the data is not a fixture.
     const html = renderMushaf({
       ...mushafState('ar'),
-      activeParams: { page: 283 },
-      mushaf: { meta: mushafMeta, pages: { 283: kahfPage } },
+      activeParams: { page: 293 },
+      mushaf: {
+        meta: mushafMeta,
+        pages: { 293: readJSON('data/mushaf/293.json') },
+        lines: mushafLines,
+      },
     });
     // (v5.17.301) the 11+ form is the accusative singular with its tanween,
     // «آيةً», per creativity's four-form table; the banner used to hand-build
@@ -364,22 +364,14 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
   });
 
   test('English keeps "110 ayahs" for the same surah head', () => {
-    const kahfPage = {
-      page: 283,
-      juz: 18,
-      chapters: [
-        {
-          number: 18,
-          titleAr: 'الكهف',
-          startsHere: true,
-          verses: [{ number: 1, text: 'ٱلْحَمْدُ لِلَّهِ' }],
-        },
-      ],
-    };
     const html = renderMushaf({
       ...mushafState('en'),
-      activeParams: { page: 283 },
-      mushaf: { meta: mushafMeta, pages: { 283: kahfPage } },
+      activeParams: { page: 293 },
+      mushaf: {
+        meta: mushafMeta,
+        pages: { 293: readJSON('data/mushaf/293.json') },
+        lines: mushafLines,
+      },
     });
     assert.match(html, /mushaf-surah-banner__meta">\s*110 ayahs/);
   });

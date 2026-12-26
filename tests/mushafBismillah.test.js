@@ -44,6 +44,13 @@ const bannerGuard = () =>
 const callerPassesStartsHere = () =>
   /showBanner:\s*chapter\.startsHere/.test(src('js/views/mushafReader.js'));
 
+/** The print's own rows for a page: which lines are a surah band, which are a
+ * header Basmala. Since v5.17.347 the page is drawn from this grid or not at
+ * all, so "does a surah start here" and "does a header Basmala print here" are
+ * questions about the grid rather than about a caller's flag. */
+const gridRows = (n, t) =>
+  JSON.parse(src('data/mushaf/lines.json')).pages[String(n)].filter((r) => r.t === t);
+
 /** The chapter that starts on this page, if any. */
 const openerOf = (doc) => doc.chapters.find((c) => c.startsHere) ?? null;
 /** Does this chapter's first verse begin with the Basmala? */
@@ -60,7 +67,12 @@ test('Al-Fatiha prints the Basmala exactly once, as ayah 1', () => {
 
   // And the renderer must therefore not add a header on top of it.
   const guard = bannerGuard();
-  assert.ok(callerPassesStartsHere(), 'the page renderer still says which chapters start here');
+  assert.equal(gridRows(1, 'surah').length, 1, 'page 1 carries Al-Fatiha\u2019s band');
+  assert.equal(
+    gridRows(1, 'basmala').length,
+    0,
+    'and NO header Basmala row: on this page the Basmala IS verse 1'
+  );
   assert.match(
     guard,
     /chapter\.number\s*!==\s*1/,
@@ -78,7 +90,8 @@ test('every other surah that starts on a page still gets its header Basmala', ()
   // The exclusion must stay narrow. A guard that dropped chapter 2 or 3 as
   // collateral would also "pass" the first two tests while silently removing
   // the header from surahs that genuinely need it.
-  assert.ok(callerPassesStartsHere(), 'the header is drawn only where a surah starts');
+  assert.equal(gridRows(2, 'basmala').length, 1, 'Al-Baqarah prints a header Basmala');
+  assert.equal(gridRows(187, 'basmala').length, 0, 'At-Tawbah prints none');
   const excluded = [...bannerGuard().matchAll(/chapter\.number\s*!==\s*(\d+)/g)].map((m) =>
     Number(m[1])
   );

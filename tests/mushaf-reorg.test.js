@@ -37,6 +37,13 @@ import { renderPlayerBar } from '../js/views/playerBar.js';
 import { DEFAULT_SETTINGS } from '../js/core/config.js';
 import { mergedClickHandlers } from '../js/app/events.js';
 
+// (v5.17.347) A page is drawn from the print's line grid or not at all, so a
+// state without one renders a skeleton. Tests that render a PAGE need the real
+// grid - the same data the app fetches.
+const mushafLines = JSON.parse(
+  readFileSync(new URL('../data/mushaf/lines.json', import.meta.url), 'utf8')
+);
+
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const readJSON = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const mushafMeta = readJSON('data/mushaf-meta.json');
@@ -60,7 +67,7 @@ function baseState(overrides = {}) {
     activeParams: { page: 1 },
     activeView: 'mushaf',
     quran: { meta: quranMeta, surahs: { 1: surah1, 2: surah2 } },
-    mushaf: { meta: mushafMeta, pages: pageDocs },
+    mushaf: { meta: mushafMeta, pages: pageDocs, lines: mushafLines },
     mushafBookmark: { page: 1 },
     ayahBookmarks: [{ key: '1:1', surah: 1, ayah: 1, page: 1, ts: 1, note: '', folderId: null }],
     ayahBookmarkFolders: [{ id: 'f1', name: 'F1', createdAt: 1 }],
