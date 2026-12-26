@@ -2,6 +2,7 @@
  * views/home.js
  */
 import { collectionReadableCount } from '../services/focusQueue.js';
+import { bookmarkPage } from '../services/mushaf.js';
 import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
@@ -425,10 +426,16 @@ export function nudgeCardHTML(state, today = new Date()) {
   const view = views[nudge.kind] ?? VIEWS.HOME;
   // The quran CTA lands on the bookmark itself when one exists — "your
   // place is saved" must mean it literally.
-  const bookmarkPage = nudge.kind === 'quran' ? state.mushafBookmark?.page : null;
+  // (2026-12-26) resolved through the bookmark's ayah anchor, not the stored
+  // page number, so a repaginated page cannot send the reader somewhere their
+  // ayah is not printed.
+  // A reader who has never saved a place gets the book itself, not page 1:
+  // there is no place to resume, and saying so is the honest link.
+  const hasPlace = state.mushafBookmark?.page != null || state.mushafBookmark?.ayah != null;
+  const resumePage = nudge.kind === 'quran' && hasPlace ? bookmarkPage(state) : null;
   const href =
     nudge.kind === 'quran'
-      ? buildHash(VIEWS.MUSHAF, bookmarkPage ? { page: String(bookmarkPage) } : {})
+      ? buildHash(VIEWS.MUSHAF, resumePage ? { page: String(resumePage) } : {})
       : buildHash(view);
 
   return `
@@ -437,7 +444,7 @@ export function nudgeCardHTML(state, today = new Date()) {
     <div class="panel--nudge__text">
       <p class="panel--nudge__title">${t(`nudge.title.${nudge.tier}`, lang)}</p>
       <p class="panel--nudge__line">${t(`nudge.line.${nudge.kind}`, lang)}</p>
-      <a class="panel--nudge__cta" href="${href}" data-action="navigate" data-view="${view}"${bookmarkPage != null ? ` data-page="${escapeHTML(String(bookmarkPage))}"` : ''}>${t(`nudge.cta.${nudge.kind}`, lang)} ${goIcon(lang, 12)}</a>
+      <a class="panel--nudge__cta" href="${href}" data-action="navigate" data-view="${view}"${resumePage != null ? ` data-page="${escapeHTML(String(resumePage))}"` : ''}>${t(`nudge.cta.${nudge.kind}`, lang)} ${goIcon(lang, 12)}</a>
     </div>
     <button type="button" class="icon-btn icon-btn--sm panel--nudge__dismiss" data-action="nudge-dismiss" aria-label="${t('nudge.dismiss', lang)}" title="${t('nudge.dismiss', lang)}">${icon('close', { size: 13 })}</button>
   </aside>`;

@@ -1,3 +1,7 @@
+# v5.17.345 - The Mushaf page breaks where the print breaks
+
+- Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.
+
 # v5.17.344 - The Qur'an typeface is now the full release
 
 - The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. Nothing you see moves: the same characters, the same shapes, the same pages.

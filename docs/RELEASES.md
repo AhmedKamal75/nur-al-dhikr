@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.345 - The Mushaf page breaks where the print breaks
+
+Date: 2026-12-26
+
+- Every Mushaf page now holds exactly the ayahs the printed Madinah mushaf holds on that page, and the place you saved follows the ayah you were reading rather than the page number that used to carry it.
+
+Arabic title: صفحات المصحف كالمطبوع
+
+Arabic: كل صفحة في المصحف تحمل الآن الآيات التي تحملها صفحة مصحف المدينة المطبوع نفسها، وموضعك المحفوظ يتبع الآية التي كنت تقرأها لا رقم الصفحة التي كانت تحملها.
+
 ## v5.17.344 - The Scheherazade New face is now the full release
 
 Date: 2026-12-26

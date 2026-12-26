@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 299 — data files: 34 — tests: 426
+- js modules: 299 — data files: 34 — tests: 428
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2408,7 +2408,7 @@ job: learned per-surah availability. Catalog servers are assumed to host 001–1
 
 job: Pure helpers for the 604-page Madani Mushaf reader: page bounds/navigation and the "global ayah number" (1-6236) that Quran audio CDNs key recitation files by. No DOM, no state.js — data comes in as …
 
-- exports: `clampPage` (function), `nextPage` (function), `prevPage` (function), `isFirstPage` (function), `isLastPage` (function), `setMushafWideLayout` (function), `mushafSpreadActive` (function), `spreadRightPage` (function), `spreadLeftPage` (function), `nextSpreadPage` (function), `prevSpreadPage` (function), `juzEighth` (function), `hizbStartPage` (function), `juzPageRanges` (function), `juzReadStates` (function), `globalAyahNumber` (function), `ayahAudioUrl` (function), `surahStartPage` (function), `juzStartPage` (function), `SAJDA_AYAHS` (const), `isSajdaAyah` (function), `resolvePage` (function), `mushafRoutePage` (function)
+- exports: `clampPage` (function), `nextPage` (function), `prevPage` (function), `isFirstPage` (function), `isLastPage` (function), `setMushafWideLayout` (function), `mushafSpreadActive` (function), `spreadRightPage` (function), `spreadLeftPage` (function), `nextSpreadPage` (function), `prevSpreadPage` (function), `juzEighth` (function), `hizbStartPage` (function), `juzPageRanges` (function), `juzReadStates` (function), `globalAyahNumber` (function), `ayahAudioUrl` (function), `surahStartPage` (function), `juzStartPage` (function), `SAJDA_AYAHS` (const), `isSajdaAyah` (function), `resolvePage` (function), `bookmarkPage` (function), `pageFirstAyah` (function), `bookmarkFor` (function), `mushafRoutePage` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4081,6 +4081,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `blankItem`: `js/core/schema.js`
 - `blankItemTemplate`: `js/services/editor.js`
 - `bookStanding`: `js/services/hadith.js`
+- `bookmarkFor`: `js/services/mushaf.js`
+- `bookmarkPage`: `js/services/mushaf.js`
 - `boot`: `js/app/boot.js`
 - `buildAnswerKey`: `js/domain/tajweedPractice.js`
 - `buildAyahCardPayload`: `js/services/shareCard.js`
@@ -4935,6 +4937,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pageChapters`: `js/views/mushafPlayer.js`, `js/views/mushafReader.js`
 - `pageCount`: `js/core/i18n/plural.js`, `js/services/hadith.js`
 - `pageCountFor`: `js/domain/searchPagination.js`
+- `pageFirstAyah`: `js/services/mushaf.js`
 - `pageForNumber`: `js/services/hadith.js`
 - `pageSizeFor`: `js/domain/searchPagination.js`
 - `pagesReadToday`: `js/domain/worship.js`
@@ -5862,6 +5865,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `book`: `js/app/hadithData.js`, `js/core/config/quran.js`, `js/core/retiredIds.js`, `js/core/state/slices/hadith.js`, `js/domain/gestures.js`, `js/domain/hadithSearch.js`, `js/domain/hadithStudy.js`, `js/domain/homePanels.js`, `js/domain/offline.js`, `js/domain/surahMeta.js`, `js/services/hadith.js`, `js/views/hadith.js`
 - `bookkeeping`: `js/core/state/slices/audio.js`, `js/domain/ramadan.js`
 - `bookmark`: `js/views/mushafBookmarks.js`
+- `bookmarkfor`: `js/services/mushaf.js`
+- `bookmarkpage`: `js/services/mushaf.js`
 - `bookmarks`: `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`
 - `books`: `js/core/state/slices/hadith.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/palette.js`
 - `bookstanding`: `js/services/hadith.js`
@@ -7608,6 +7613,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pagechapters`: `js/views/mushafPlayer.js`, `js/views/mushafReader.js`
 - `pagecount`: `js/core/i18n/plural.js`, `js/services/hadith.js`
 - `pagecountfor`: `js/domain/searchPagination.js`
+- `pagefirstayah`: `js/services/mushaf.js`
 - `pagefornumber`: `js/services/hadith.js`
 - `pages`: `js/ui/skeleton.js`, `js/views/mushafPageFind.js`
 - `pagesize`: `js/domain/searchPagination.js`
@@ -9191,6 +9197,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mood-selection.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/moodSelection.js`, `../js/views/mood.js`)
 - `tests/moods.test.js` — "Browse by need" cross-library matcher (pins: `../js/domain/moods.js`)
 - `tests/motion.test.js` — v3.12 UI/UX Phase B gates. Three layers are pinned here: 1. js/celebrate.js — the transient celebration registry (behavioral). (pins: `../js/app/renderer.js`, `../js/domain/celebrate.js`, `../js/domain/khatma.js`)
+- `tests/mushaf-bookmark-anchor.test.js` — 2026-12-26, the reader's place survives repagination. The page files now hold the print's ayah boundaries (16641b36): 56 ayahs (pins: `../js/core/state/restore.js`, `../js/core/state/slices/quran.js`, `../js/domain/lastPosition.js`, `../js/services/mushaf.js`)
 - `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
 - `tests/mushaf-juz-label.test.js` — (v5.17.314) a medallion with nothing to name. The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the mushaf page's juz medallion on the tablet matrix. A facing page whose (pins: `../js/views/mushafReader.js`)
@@ -9204,6 +9211,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-study-rail.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf.test.js` — (no header comment) (pins: `../js/services/mushaf.js`)
 - `tests/mushafBismillah.test.js` — the Bismillah is a header for every surah that opens with one, and that is not every surah. The guard that decides this used to exclude only At-Tawbah, so Al-Fatiha (pins: `../js/domain/tajweed.js`)
+- `tests/mushafDivision.test.js` — the page-and-line division is the print's, and it covers the book exactly once. The division (data/mushaf/division.json) comes from the KFGQPC V2 1421H (pins: —)
 - `tests/mushafFit.test.js` — (no header comment) (pins: `../js/domain/mushafFit.js`)
 - `tests/mushafHizb.test.js` — item 15 (Mushaf parity) gates: 1. hizbStartPage maps 1..60 onto juz halves monotonically, never overtaking the next juz, degrading to null on hostile input; (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/views/mushafReader.js`, `../js/views/search.js`)
 - `tests/mushafMemorize.test.js` — v5.17.186 (C17) memorize mode ON the Mushaf page, first slice: word-level hide in place. 1. hidden words keep the .qword span, data-action="word-tap" and (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/views/mushafReader.js`)

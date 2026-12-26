@@ -15,7 +15,7 @@ import { actions, store } from '../core/state.js';
 import { pinDisclosure } from '../ui/disclosurePins.js';
 import { vibrate, clamp, escapeHTML } from '../core/utils.js';
 import { takeoverManualZoom } from './autoFit.js';
-import { mushafRoutePage, setMushafWideLayout } from '../services/mushaf.js';
+import { bookmarkFor, mushafRoutePage, setMushafWideLayout } from '../services/mushaf.js';
 import { closeModal, isModalOpen, openLazyModal, openModal, cycleTabFocus } from '../ui/modal.js';
 import { settingsSlugForSection } from '../views/settings.js';
 import {
@@ -875,7 +875,10 @@ export function bindGlobalEvents() {
           // wrote page 1 into the persisted bookmark: rotate a phone mid
           // deep link and the reader's remembered position silently jumped
           // back to Al-Fatihah.
-          store.dispatch(actions.setMushafBookmark(mushafRoutePage(state).page));
+          const stamp = bookmarkFor(state, mushafRoutePage(state).page);
+          store.dispatch(
+            actions.setMushafBookmark(stamp.page, { surah: stamp.surah, ayah: stamp.ayah })
+          );
         }
       };
       if (typeof wideMQ.addEventListener === 'function')

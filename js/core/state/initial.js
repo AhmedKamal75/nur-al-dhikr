@@ -203,7 +203,7 @@ export function initialState() {
     quranBookmark: { surah: null, ts: null },
     // Last page opened in the Mushaf (book-style) reader, separate from the
     // classic reader's surah bookmark since they're different browsing modes.
-    mushafBookmark: { page: null, ts: null },
+    mushafBookmark: { page: null, surah: null, ayah: null, ts: null },
     // Per-ayah bookmarks created in the Mushaf reader. Keyed "surah:ayah"
     // with the page recorded at bookmark time (the mushaf page index has no
     // global ayah→page map, so we snapshot it while we know it). Each entry

@@ -33,6 +33,7 @@ import { actions, store } from '../core/state.js';
 import {
   clampPage,
   mushafRoutePage,
+  bookmarkFor,
   prevPage as mushafPrevPage,
   nextPage as mushafNextPage,
   mushafSpreadActive,
@@ -414,8 +415,15 @@ export async function ensureMushafData(state) {
   const leftPage = spreadOn ? spreadLeftPage(rightPage) : null;
   const key = String(rightPage);
 
-  if (state.mushafBookmark.page !== rightPage) {
-    store.dispatch(actions.setMushafBookmark(rightPage));
+  // (2026-12-26) The stamp carries the ayah anchor, and the anchor wins over
+  // the stored page number: a bookmark saved before the print's division moved
+  // 5:77 to page 120 still says page 121, and following the page alone would
+  // land the reader on a page that no longer holds the ayah they were at.
+  // bookmarkFor keeps an anchor that still resolves onto this sheet, so a
+  // re-stamp never silently moves the reader's ayah.
+  const stamp = bookmarkFor(state, rightPage, leftPage != null ? [leftPage] : []);
+  if (state.mushafBookmark.page !== rightPage || state.mushafBookmark.ayah == null) {
+    store.dispatch(actions.setMushafBookmark(stamp.page, { surah: stamp.surah, ayah: stamp.ayah }));
   }
 
   // Khatma progress is recorded only after every page on this spread has

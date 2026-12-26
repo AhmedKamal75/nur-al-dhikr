@@ -26,7 +26,7 @@ import { derivedStreak } from '../core/state/streak.js';
 import { viewMenuButton } from '../ui/viewSheet.js';
 import { dueCounts, dueSurahs, dueAyahs } from '../domain/hifz.js';
 import { planStatus } from '../domain/khatma.js';
-import { juzReadStates } from '../services/mushaf.js';
+import { bookmarkPage, juzReadStates } from '../services/mushaf.js';
 import { stats as gapStats } from '../services/gapTelemetry.js';
 import { pageCount, digits, sampleCount } from '../core/i18n/plural.js';
 
@@ -133,7 +133,9 @@ export function memorizationPanel(state, lang) {
     const khatma = planStatus({ pagesRead: state.mushafPagesRead, plan: state.khatmaPlan });
     // Hostile-input discipline: the bookmark is sanitized upstream, but the
     // href still interpolates a clamped number only — never raw state.
-    const page = Math.min(604, Math.max(1, Math.floor(Number(state.mushafBookmark?.page)) || 1));
+    // (2026-12-26) the resolved place: the bookmark's ayah anchor decides the
+    // page when it carries one, so this link keeps landing on their ayah.
+    const page = bookmarkPage(state);
     const href = buildHash(VIEWS.MUSHAF, { page: String(page) });
     // (v5.17.302) the same sentence the mushaf panel writes: every number in it
     // is a quantity, and Arabic percentages carry ٪ rather than %.

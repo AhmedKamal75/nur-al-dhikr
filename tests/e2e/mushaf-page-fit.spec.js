@@ -18,7 +18,7 @@ import { test, expect } from '@playwright/test';
  * (the print's line division is not in our data yet), and this test's job
  * is to make sure the overflow is visible instead of silent.
  */
-test('no page of the mushaf loses a line to the page edge', async ({ page }) => {
+test('no page of the mushaf loses a line to the page edge @geometry', async ({ page }) => {
   test.setTimeout(600_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/mushaf?page=1');

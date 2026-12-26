@@ -71,7 +71,9 @@ for (const a of ayah.values()) {
 let rewritten = 0;
 let unchanged = 0;
 const problems = [];
-for (const page of Object.keys(byPage).map(Number).sort((x, y) => x - y)) {
+for (const page of Object.keys(byPage)
+  .map(Number)
+  .sort((x, y) => x - y)) {
   const list = byPage[page].sort((x, y) => x.surah - y.surah || x.number - y.number);
   const chapters = [];
   for (const a of list) {
@@ -108,7 +110,11 @@ for (const page of Object.keys(byPage).map(Number).sort((x, y) => x - y)) {
 }
 
 // the boundary-only invariant, stated as a check
-const words = (s) => s.trim().split(/\s+/).filter((t) => /[\u0621-\u064a]/.test(t)).length;
+const words = (s) =>
+  s
+    .trim()
+    .split(/\s+/)
+    .filter((t) => /[\u0621-\u064a]/.test(t)).length;
 let before = 0;
 let after = 0;
 for (const a of ayah.values()) {
