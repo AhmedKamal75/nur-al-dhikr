@@ -1114,12 +1114,21 @@ private fun paperAreaPx(bitmap: android.graphics.Bitmap): Long {
  * findable without asking the layout what it thinks it did.
  */
 private fun paperBoundsPx(bitmap: android.graphics.Bitmap): IntArray {
+    // A PAPER ROW IS MOSTLY PAPER, and that distinction is the point. The first
+    // version asked for "a near-white pixel anywhere", and the chrome's own labels
+    // are cream ink on the dark bar - so opening the bar moved the page's measured
+    // top from 234 px to 56 px and the assertion failed on a build that was right.
+    // A row counts only when the paper covers a good share of the width.
+    val minSamples = bitmap.width / 5
     var left = bitmap.width
-    var top = bitmap.height
+    var top = -1
     var right = -1
     var bottom = -1
     var y = 0
     while (y < bitmap.height) {
+        var count = 0
+        var first = -1
+        var last = -1
         var x = 0
         while (x < bitmap.width) {
             val p = bitmap.getPixel(x, y)
@@ -1127,15 +1136,21 @@ private fun paperBoundsPx(bitmap: android.graphics.Bitmap): IntArray {
             val g = (p shr 8) and 0xFF
             val b = p and 0xFF
             if (r > 200 && g > 190 && b > 160) {
-                if (x < left) left = x
-                if (x > right) right = x
-                if (y < top) top = y
-                if (y > bottom) bottom = y
+                count++
+                if (first < 0) first = x
+                last = x
             }
             x += 2
         }
+        if (count >= minSamples) {
+            if (top < 0) top = y
+            bottom = y
+            if (first < left) left = first
+            if (last > right) right = last
+        }
         y += 2
     }
+    if (top < 0) return intArrayOf(0, 0, bitmap.width - 1, bitmap.height - 1)
     return intArrayOf(left, top, right, bottom)
 }
 
