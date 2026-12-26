@@ -203,6 +203,19 @@ if ! grep -q "$PKG" "$OUT/alarm-after-reboot.txt"; then
 fi
 echo "alarm re-armed after reboot: $(grep -c "$PKG" "$OUT/alarm-after-reboot.txt") line(s)"
 
+# AND NOW KILL IT AGAIN. The boot receiver has just run, so the app's process
+# exists - not because a reader opened it, but because Android started it to deliver
+# BOOT_COMPLETED. Asserting "not running" without taking it down again failed a
+# correct build, so the reboot scenario repeats the kill: the claim is that an alarm
+# re-armed across a reboot survives the process being taken away a second time.
+adb shell am kill "$PKG" || true
+sleep 3
+if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
+  echo "::error::the app is still running after the post-boot kill; the reboot proof would be worthless"
+  exit 1
+fi
+echo "app process: dead again after the reboot (pidof returned nothing)"
+
 NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 PRE2_MS=$(( AT2 - 3000 ))
 if [ "$PRE2_MS" -gt "$NOW2_MS" ]; then sleep $(( (PRE2_MS - NOW2_MS) / 1000 )); fi
