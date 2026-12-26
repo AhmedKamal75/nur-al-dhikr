@@ -12,6 +12,7 @@ import {
   TRANSLATION_EDITIONS,
   TRANSLATION_URL,
   MUSHAF_META_URL,
+  MUSHAF_LINES_URL,
   MUSHAF_PAGE_URL,
   MUSHAF_PAGE_COUNT,
   HADITH_INDEX_URL,
@@ -55,7 +56,21 @@ export function translationUrls() {
 }
 
 export function mushafUrls() {
-  return [MUSHAF_META_URL, ...range(1, MUSHAF_PAGE_COUNT).map((n) => MUSHAF_PAGE_URL(n))];
+  // (2026-12-26) THE GRID IS PART OF THE MUSHAAF, and leaving it out was a
+  // defect in what shipped: a reader who downloaded the mushaf for offline got
+  // 605 files and not the one that makes a page drawable, so every page opened
+  // as the permanent skeleton - frame, cartouche, folio, eight grey bars, no
+  // text, no retry. 347's own bug, surviving its fix by another route.
+  // The grid goes LAST on purpose. The batch writes these into DATA_CACHE in
+  // order and putWithEviction drops the oldest third when a put hits quota, so
+  // the last file written is the one least likely to be dropped by the batch
+  // that is writing it. The durable answer is the shell - see the note in sw.js
+  // - and that waits for a release note in Main's words.
+  return [
+    MUSHAF_META_URL,
+    ...range(1, MUSHAF_PAGE_COUNT).map((n) => MUSHAF_PAGE_URL(n)),
+    MUSHAF_LINES_URL,
+  ];
 }
 
 export function wordsUrls() {

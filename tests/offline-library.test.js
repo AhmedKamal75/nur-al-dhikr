@@ -29,7 +29,17 @@ test('inventory: six groups with honest file counts', (t) => {
   );
   assert.equal(quranUrls().length, 116);
   assert.equal(translationUrls().length, 456);
-  assert.equal(mushafUrls().length, 605);
+  // (2026-12-26) This asserted 605, and 605 was right and the SET was wrong:
+  // the grid was missing, so a complete offline download could not draw a page.
+  // A count cannot see that, so the assertion is coverage - every URL a page
+  // needs to draw, named one by one.
+  const mushaf = mushafUrls();
+  assert.ok(mushaf.includes('data/mushaf-meta.json'), 'the page index is downloaded');
+  assert.ok(mushaf.includes('data/mushaf/lines.json'), 'the line grid is downloaded');
+  for (const n of [1, 2, 120, 552, 604]) {
+    assert.ok(mushaf.includes(`data/mushaf/${n}.json`), `page ${n} is downloaded`);
+  }
+  assert.equal(new Set(mushaf).size, mushaf.length, 'no URL is listed twice');
   assert.equal(wordsUrls().length, 233);
   assert.ok(wordsUrls().includes('data/quran-word-study/114.json'));
   assert.ok(wordsUrls().includes('data/quran-dict.json'));
