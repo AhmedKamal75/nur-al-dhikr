@@ -32,8 +32,12 @@ class AlertDeliveryProofTest {
     @Test
     fun armOneExactAlertForTheRunner() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        // SKIPPED, NOT FAILED, when the suite runs without the proof's argument: this
+        // class lives in the same instrumentation suite as the stills, and a test that
+        // needs the runner to have set something up must not redden every other run.
         val at = InstrumentationRegistry.getArguments().getString("alertAt")?.toLongOrNull()
-            ?: error("the runner must pass -e alertAt <epoch millis>")
+        org.junit.Assume.assumeTrue("no alertAt argument: this is not the proof run", at != null)
+        at!!
         AlertNotifier.ensureChannels(context)
         AlertStore.replaceAll(context, emptyList())
 

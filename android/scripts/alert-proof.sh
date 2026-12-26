@@ -22,6 +22,11 @@ adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell wm dismiss-keyguard || true
 adb shell settings put secure lockscreen.disabled 1 || true
 
+# INSTALL FIRST. A grant needs the app's UID to exist, and on a clean emulator it does
+# not: the first run of this script died with "No UID for com.nuraldhikr.app.debug in
+# user 0" because it tried to grant a permission to an app that was not installed yet.
+./gradlew :app:installDebug --no-daemon
+
 # THE TWO GRANTS, made the way a reader makes them, from the outside: the runtime
 # notification permission and the exact-alarm app-op that Android 14 denies by
 # default to a freshly installed app.

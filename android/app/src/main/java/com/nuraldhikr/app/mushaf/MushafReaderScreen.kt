@@ -13,12 +13,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,93 +88,143 @@ fun MushafReaderScreen(
     var jumpOpen by remember { mutableStateOf(false) }
     val atLastPage = stringResource(R.string.mushaf_stop_at_last_page)
 
-    Column(modifier = modifier.fillMaxWidth()) {
-        // A BAR THAT HOLDS A VARIABLE NUMBER OF CONTROLS. Six in one row did not
-        // fit and the plus went off the edge; two rows fixed that and then a fifth
-        // control in row one put it at risk again. A bar sized for exactly N
-        // breaks at N+1, and there will always be an N+1 - so the actions row
-        // scrolls sideways and the page number stays fixed. Nothing silently
-        // disappears off the edge again.
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.mushaf_page, page),
-                fontSize = 12.sp,
-                color = ink.copy(alpha = 0.7f),
+    // THE PAGE IS THE SCREEN. Ahmed's sentence: display like only the Qur'an is
+    // viewed, to the edges of the screen, and the other options slide in when needed.
+    // So the page fills the surface, the controls are an overlay that starts hidden,
+    // and the page's own furniture - the number, the surah band, the rosettes, the
+    // frame - is the only thing on it.
+    var chromeVisible by remember { mutableStateOf(false) }
+    // The bar goes away by itself, so a reader who taps to look does not have to tap
+    // again to be left alone. The page stays tappable while it is showing.
+    LaunchedEffect(chromeVisible) {
+        if (chromeVisible) {
+            kotlinx.coroutines.delay(4000)
+            chromeVisible = false
+        }
+    }
+    Box(modifier = modifier.fillMaxSize()) {
+        // THE PAGE IS PLACED, NOT DROPPED. On a phone the page is width-bound - a
+        // mushaf page is proportionally taller than a phone's space under the bar
+        // - so there is always vertical room over, and the only choices are where
+        // it goes and what fills it. It goes BELOW the page, because the top of a
+        // page is where a reader's eye starts and a gap above it reads as a page
+        // that has slid down.
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (mode == MushafMode.FLOW) {
+            // Flow gives up the print: the reader's own type size, the lines
+            // reflowed, the page scrolling. The dial moves type here, which is
+            // the thing a mode called flow must do.
+            MushafFlowPage(
+                pageNumber = page,
+                typeSp = FLOW_BASE_TYPE_SP,
+                modifier = Modifier.fillMaxWidth(),
+                onTap = { chromeVisible = !chromeVisible },
             )
-            Row(
-                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+        } else {
+        MushafGridPage(
+            pageNumber = page,
+            modifier = Modifier.fillMaxWidth(),
+            fitRequest = fitRequest,
+            onTap = { chromeVisible = !chromeVisible },
+            // Flow mode is fixed mode with no stretch at all: the same page, the
+            // same type, the same line breaks, and the ceiling at zero.
+        )
+        }
+        }
+        AnimatedVisibility(
+            visible = chromeVisible,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopStart),
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.96f)),
             ) {
-                ModeChip(
-                    label = stringResource(R.string.mushaf_mode_fixed),
-                    selected = mode == MushafMode.FIXED,
-                    ink = ink,
-                ) { mode = MushafMode.FIXED; notice = null }
-                ModeChip(
-                    label = stringResource(R.string.mushaf_mode_flow),
-                    selected = mode == MushafMode.FLOW,
-                    ink = ink,
-                ) { mode = MushafMode.FLOW; notice = null }
-                TextButton(onClick = { jumpOpen = true }) {
-                    Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
-                }
-                if (onOpenPanel != null) {
-                    TextButton(onClick = { onOpenPanel(page) }) {
-                        Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.mushaf_page, page),
+                    fontSize = 12.sp,
+                    color = ink.copy(alpha = 0.7f),
+                )
+                Row(
+                    modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    ModeChip(
+                        label = stringResource(R.string.mushaf_mode_fixed),
+                        selected = mode == MushafMode.FIXED,
+                        ink = ink,
+                    ) { mode = MushafMode.FIXED; notice = null }
+                    ModeChip(
+                        label = stringResource(R.string.mushaf_mode_flow),
+                        selected = mode == MushafMode.FLOW,
+                        ink = ink,
+                    ) { mode = MushafMode.FLOW; notice = null }
+                    TextButton(onClick = { jumpOpen = true }) {
+                        Text(stringResource(R.string.mushaf_jump), fontSize = 12.sp, color = ink)
+                    }
+                    if (onOpenPanel != null) {
+                        TextButton(onClick = { onOpenPanel(page) }) {
+                            Text(stringResource(R.string.mushaf_panel), fontSize = 12.sp, color = ink)
+                        }
+                    }
+                    TextButton(onClick = { marked = bookmarks.toggle(page) }) {
+                        Text(
+                            text = stringResource(
+                                if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
+                            ),
+                            fontSize = 12.sp,
+                            color = if (marked) ink else ink.copy(alpha = 0.6f),
+                        )
                     }
                 }
-                TextButton(onClick = { marked = bookmarks.toggle(page) }) {
-                    Text(
-                        text = stringResource(
-                            if (marked) R.string.mushaf_bookmarked else R.string.mushaf_bookmark,
-                        ),
-                        fontSize = 12.sp,
-                        color = if (marked) ink else ink.copy(alpha = 0.6f),
-                    )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                // Turning: in an Arabic mushaf the next page is the one to the left,
+                // which is what the reader expects and what the web app does.
+                TextButton(onClick = {
+                    if (page >= MushafPosition.LAST_PAGE) {
+                        notice = atLastPage
+                    } else {
+                        page += 1
+                        position.save(page)
+                        marked = bookmarks.isMarked(page)
+                        notice = null
+                    }
+                }) { Text(stringResource(R.string.mushaf_next), fontSize = 12.sp, color = ink) }
+                TextButton(onClick = {
+                    if (page <= MushafPosition.FIRST_PAGE) {
+                        notice = atFirstPage
+                    } else {
+                        page -= 1
+                        position.save(page)
+                        marked = bookmarks.isMarked(page)
+                        notice = null
+                    }
+                }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
+                Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
+                // ONE CONTROL BACK TO THE FITTED PAGE. After a pinch there is no other way
+                // home: the page is zoomed and panned and nothing returns it. This is that
+                // control, and it is the only thing the reader's size needs - the page's
+                // own size is the print's proportion, which the fit computes.
+                if (mode == MushafMode.FIXED) {
+                    TextButton(
+                        onClick = { fitRequest += 1; notice = null },
+                        modifier = Modifier.testTag("mushaf-fit-page"),
+                    ) { Text(stringResource(R.string.mushaf_fit_page), fontSize = 12.sp, color = ink) }
                 }
             }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 0.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            // Turning: in an Arabic mushaf the next page is the one to the left,
-            // which is what the reader expects and what the web app does.
-            TextButton(onClick = {
-                if (page >= MushafPosition.LAST_PAGE) {
-                    notice = atLastPage
-                } else {
-                    page += 1
-                    position.save(page)
-                    marked = bookmarks.isMarked(page)
-                    notice = null
-                }
-            }) { Text(stringResource(R.string.mushaf_next), fontSize = 12.sp, color = ink) }
-            TextButton(onClick = {
-                if (page <= MushafPosition.FIRST_PAGE) {
-                    notice = atFirstPage
-                } else {
-                    page -= 1
-                    position.save(page)
-                    marked = bookmarks.isMarked(page)
-                    notice = null
-                }
-            }) { Text(stringResource(R.string.mushaf_previous), fontSize = 12.sp, color = ink) }
-            Text(" ", fontSize = 1.sp, modifier = Modifier.weight(1f))
-            // ONE CONTROL BACK TO THE FITTED PAGE. After a pinch there is no other way
-            // home: the page is zoomed and panned and nothing returns it. This is that
-            // control, and it is the only thing the reader's size needs - the page's
-            // own size is the print's proportion, which the fit computes.
-            if (mode == MushafMode.FIXED) {
-                TextButton(
-                    onClick = { fitRequest += 1; notice = null },
-                    modifier = Modifier.testTag("mushaf-fit-page"),
-                ) { Text(stringResource(R.string.mushaf_fit_page), fontSize = 12.sp, color = ink) }
+
             }
         }
         notice?.let {
@@ -182,6 +237,8 @@ fun MushafReaderScreen(
                     .testTag("mushaf-zoom-notice"),
             )
         }
+
+    }
         if (jumpOpen) {
             AlertDialog(
                 onDismissRequest = { jumpOpen = false },
@@ -223,33 +280,7 @@ fun MushafReaderScreen(
                 },
             )
         }
-        // THE PAGE IS PLACED, NOT DROPPED. On a phone the page is width-bound - a
-        // mushaf page is proportionally taller than a phone's space under the bar
-        // - so there is always vertical room over, and the only choices are where
-        // it goes and what fills it. It goes BELOW the page, because the top of a
-        // page is where a reader's eye starts and a gap above it reads as a page
-        // that has slid down.
-        Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        if (mode == MushafMode.FLOW) {
-            // Flow gives up the print: the reader's own type size, the lines
-            // reflowed, the page scrolling. The dial moves type here, which is
-            // the thing a mode called flow must do.
-            MushafFlowPage(
-                pageNumber = page,
-                typeSp = FLOW_BASE_TYPE_SP,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else {
-        MushafGridPage(
-            pageNumber = page,
-            modifier = Modifier.fillMaxWidth(),
-            fitRequest = fitRequest,
-            // Flow mode is fixed mode with no stretch at all: the same page, the
-            // same type, the same line breaks, and the ceiling at zero.
-        )
-        }
-        }
-    }
+
 }
 
 /** The flow page's base type. Flow has no size control: the reader's size is the

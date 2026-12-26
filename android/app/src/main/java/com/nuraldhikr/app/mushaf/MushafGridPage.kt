@@ -3,6 +3,7 @@ package com.nuraldhikr.app.mushaf
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -196,6 +198,8 @@ fun MushafGridPage(
     readerFontScale: Float = 1f,
     /** Increments when the reader asks for the fitted page; resets pinch and pan. */
     fitRequest: Int = 0,
+    /** A tap on the page itself; the reader uses it to show and hide the chrome. */
+    onTap: () -> Unit = {},
     autoFit: Boolean = true,
     paper: MushafPaper = MushafPaper.Ivory,
     onFitResult: (FitResult) -> Unit = {},
@@ -397,6 +401,7 @@ fun MushafGridPage(
         modifier = modifier
             .fillMaxSize()
             .onSizeChanged { box = it }
+            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }) }
             .transformable(transform)
             .testTag("mushaf-page"),
         contentAlignment = Alignment.TopCenter,
