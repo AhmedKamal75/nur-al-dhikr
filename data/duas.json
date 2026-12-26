@@ -134,11 +134,11 @@
             "collection": "Sahih Muslim",
             "book": "Book of Purification",
             "chapter": "",
-            "hadith": "390",
+            "hadith": "234b",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3237,13 +3237,13 @@
           },
           "reference": {
             "collection": "Sahih Muslim",
-            "book": "Book of Mosques",
+            "book": "Book of Prayers",
             "chapter": "",
-            "hadith": "771",
+            "hadith": "483",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Number and book corrected 26 Dec 2026: the istighfar is on Sahih Muslim 483, Book of Prayers, chapter on what is said in bowing and prostration (Abu Hurayrah). The card previously cited 771 as \"Book of Mosques\", which is not this text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14512,13 +14512,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of the Merits of the Ansar",
+            "book": "Beginning of Creation",
             "chapter": "",
-            "hadith": "3308",
+            "hadith": "3303",
             "narrator": "Abu Hurayrah",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": ""
+            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. Wording flag: the narration gives the command \"فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ\" (ask Allah of His bounty). The card carries the first-person form \"اللهم إني أسألك من فضلك\", which is a rendering of that command, not a quotation of it."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14601,16 +14601,16 @@
             "ar": "السلام عليكم."
           },
           "reference": {
-            "collection": "Sahih Muslim",
-            "book": "Book of Greetings",
+            "collection": "",
+            "book": "",
             "chapter": "",
-            "hadith": "2018",
-            "narrator": "Anas ibn Malik",
-            "grading": "Sahih (Muslim)",
+            "hadith": "",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "No hadith number is cited for this card: it is the greeting itself. The card previously cited Sahih Muslim Book of Greetings, 2018, narrated by Anas ibn Malik - but that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Grade set to Unknown: the card carries no citation, so there is no grading to state."
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
