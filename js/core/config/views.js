@@ -673,7 +673,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     lineSpacing: 1, // 0.85 .. 1.3 multiplier on the base 2.35 line-height
     pageFlipAnimation: true,
     wordByWordStudy: true, // tap a word for grammar/i'rab/sarf/meaning
-    wordUnderline: true, // subtle per-word affordance dots/underline
+    wordUnderline: false, // study cue: opt-in, never drawn on a fresh install
     tajweedColoring: false, // color-code Qalqalah/Ghunnah/Madd/etc. — off by default so first-time readers see plain text
     tajweedUnderlines: true, // non-color cue: distinct underline per tajweed family (toggleable for a plain page)
     bismillahStyle: 'auto', // v3.7: 'auto' (paper-contrast ink) | 'gold' | 'accent' — no 'hidden': omitting the Bismillah normalizes a textless page

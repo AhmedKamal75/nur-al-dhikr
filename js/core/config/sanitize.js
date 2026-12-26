@@ -147,7 +147,12 @@ export function sanitizeMushafPrefs(raw) {
     lineSpacing: asNumber(p.lineSpacing, 1, 0.85, 1.3),
     pageFlipAnimation: asBool(p.pageFlipAnimation, true),
     wordByWordStudy: asBool(p.wordByWordStudy, true),
-    wordUnderline: asBool(p.wordUnderline, true),
+    // (v5.17.347) Off for a new install. This is the tap-a-word study cue, and
+    // on the reader it drew a coloured dotted line under every word of every
+    // ayah - 376 of 376 on the first screen - which is the opposite of a printed
+    // page and the loudest thing on the reading surface. A stored choice is
+    // kept, so a reader who turned it on still has it.
+    wordUnderline: asBool(p.wordUnderline, false),
     tajweedColoring: asBool(p.tajweedColoring, false),
     // (v5.9.0) tajweed underline cue toggle — hostile values coerce to on.
     tajweedUnderlines: asBool(p.tajweedUnderlines, true),
