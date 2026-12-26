@@ -321,7 +321,12 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                 },
                 modifier = Modifier.testTag("country-confidence"),
             )
-            country.evidence?.let { evidence ->
+            // THE PROVENANCE SPEAKS THE READER'S LANGUAGE. It was English on the
+            // Arabic screen, which reads as unfinished exactly where the app is
+            // asking to be trusted. The Arabic falls back to the English rather than
+            // to nothing, so a country whose Arabic has not landed yet still shows
+            // the facts.
+            (if (isArabic) country.evidenceAr ?: country.evidence else country.evidence)?.let { evidence ->
                 Text(
                     text = evidence,
                     style = MaterialTheme.typography.bodySmall,
@@ -329,14 +334,14 @@ private fun MethodLine(methodId: String, country: CountryMethods.Row?, isArabic:
                     modifier = Modifier.testTag("country-evidence"),
                 )
             }
-            country.evidenceLimit?.let { limit ->
+            (if (isArabic) country.evidenceLimitAr ?: country.evidenceLimit else country.evidenceLimit)?.let { limit ->
                 Text(
                     text = limit,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
-            country.notes?.let { notes ->
+            (if (isArabic) country.notesAr ?: country.notes else country.notes)?.let { notes ->
                 Text(
                     text = notes,
                     style = MaterialTheme.typography.labelSmall,

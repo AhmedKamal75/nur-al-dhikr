@@ -48,8 +48,11 @@
    "confidence": "validated-by-reproduction",
    "evidence": "Compared against the Authority's own table for four months across Cairo, Alexandria, Aswan and Matruh, including both DST transitions: maximum disagreement two minutes.",
    "notes": "The 19.5/17.5 pair is attributed to this authority by secondary sources only; the authority publishes times, never angles. What is unconfirmed is the convention, not the times.",
+   "notes_ar": "زوج ١٩٫٥/١٧٫٥ يُنسب إلى هذه الهيئة في مصادر ثانوية فقط؛ والهيئة تنشر الأوقات ولا تنشر الزوايا قط. وغير المؤكد هو الاصطلاح، لا الأوقات.",
    "contested": false,
-   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months including both transitions plus four current-era days, not every day of last month."
+   "evidence_limit": "The Authority's monthly page serves 2027 only, so the evidence is four months of 2027 plus four archived days from its daily page (2025-11-12, 2025-12-23, 2026-02-11, 2026-06-12), not every day of last month.",
+   "evidence_ar": "قُورنت بجدول الهيئة نفسه لأربعة أشهر في القاهرة والإسكندرية وأسوان ومطروح، بما في ذلك انتقالا التوقيت الصيفي؛ وأقصى فرق بلغ دقيقتين.",
+   "evidence_limit_ar": "صفحة الهيئة الشهرية لا تغطي إلا سنة ٢٠٢٧، فالأدلة أربعة أشهر منها ومعها أربعة أيام محفوظة من صفحتها اليومية (٢٠٢٥-١١-١٢، ٢٠٢٥-١٢-٢٣، ٢٠٢٦-٠٢-١١، ٢٠٢٦-٠٦-١٢)، لا كل أيام الشهر الماضي."
   },
   {
    "country_en": "Saudi Arabia",

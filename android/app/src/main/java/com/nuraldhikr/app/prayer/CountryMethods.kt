@@ -76,8 +76,15 @@ object CountryMethods {
         val notes: String?,
         /** What was measured, when it was measured. Shown as the claim, not a caveat. */
         val evidence: String?,
+        /** The Arabic of the same three facts, for the Arabic build. The evidence and
+         *  its limit are generated from qa/egypt-esa/compare.json by
+         *  scripts/build-egypt-provenance.py, so a re-fetch of the Authority's table
+         *  moves the sentence with it instead of leaving prose behind. */
+        val evidenceAr: String?,
         /** The limit that belongs to the evidence, shown with it. */
         val evidenceLimit: String?,
+        val evidenceLimitAr: String?,
+        val notesAr: String?,
     )
 
     fun load(context: Context): List<Row> {
@@ -111,6 +118,13 @@ object CountryMethods {
             citationUrl = if (citation.has("url")) citation.optString("url") else null,
             notes = if (o.has("notes") && !o.isNull("notes")) o.optString("notes") else null,
             evidence = if (o.has("evidence") && !o.isNull("evidence")) o.optString("evidence") else null,
+            evidenceAr = if (o.has("evidence_ar") && !o.isNull("evidence_ar")) o.optString("evidence_ar") else null,
+            evidenceLimitAr = if (o.has("evidence_limit_ar") && !o.isNull("evidence_limit_ar")) {
+                o.optString("evidence_limit_ar")
+            } else {
+                null
+            },
+            notesAr = if (o.has("notes_ar") && !o.isNull("notes_ar")) o.optString("notes_ar") else null,
             evidenceLimit = if (o.has("evidence_limit") && !o.isNull("evidence_limit")) {
                 o.optString("evidence_limit")
             } else {
