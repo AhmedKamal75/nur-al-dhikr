@@ -589,7 +589,12 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
   );
   // The page carries the print's proportions and is the measure container.
   const page = /^\ .mushaf-page\s*\{([\s\S]*?)\n\}/m.exec(quran)?.[1] || '';
-  assert.match(quran, /aspect-ratio:\s*1240 \/ 1754/, 'the print page\u2019s 1.41');
+  assert.match(
+    quran,
+    /min-block-size:\s*141\.47cqw/,
+    'the print page\u2019s 1.4147 is a floor, so a page that needs more grows instead of clipping'
+  );
+
   assert.match(
     quran,
     /container-type:\s*inline-size/,
