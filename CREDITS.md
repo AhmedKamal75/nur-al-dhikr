@@ -74,25 +74,37 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
 
 - Amiri Regular + Bold + Amiri Quran (Arabic-subset woff2), SIL Open Font
   License 1.1 (`assets/fonts/OFL.txt`).
-- Scheherazade New Regular + Bold (Arabic-subset woff2), SIL Open Font
+- Scheherazade New Regular + Bold (woff2, unmodified upstream), SIL Open Font
   License 1.1 (`assets/fonts/ScheherazadeNew-OFL.txt`) — the closest
   freely-licensed Naskh to the Medina print hand, and from 5.17.343 the face
   every reader gets in the Mushaf by default.
 
-  **The shipped file is a Modified Version and its name does not say so.** It
-  is a subset: 1,774 glyphs against upstream v4.500's 1,822 — 97% of it, with the
-  cmap intact at the same 800 entries and the 48 unreachable alternates removed —
-  and the OFL it carries declares Reserved
-  Font Names "Scheherazade" and "SIL". OFL 1.1 section 3 forbids a Modified
-  Version from carrying a Reserved Font Name, and the file's own name table
-  still reads "Scheherazade New". This was true from the day the face was
-  bundled as a selectable choice; 5.17.343 makes it the default, which is what
-  brought it into the light. It is recorded here rather than fixed here: the
-  repair is either the unmodified upstream from SIL with its provenance and hash
-  verified and its coverage measured, or this subset renamed in the name table
-  and everywhere it is named, with a NOTICE recording it as a Modified Version.
-  Tracked as its own work item; Amiri is not interchangeable with it, because
-  `assets/fonts/OFL.txt` carries no Reserved Font Name and this file does.
+  **Unmodified upstream, and the reserved name is legitimate because of it.**
+  These are SIL's Scheherazade New v4.500, converted from TTF to WOFF2 with
+  fontTools and nothing else changed: Regular 1,822 glyphs and Bold 1,805, both
+  with the same 800 cmap entries as before, and every table the TTF carries
+  (`GDEF`, `GPOS`, `GSUB`, `JSTF`, `Silt`, `OS/2`, `cmap`, `gasp`, `glyf`, `head`,
+  `hhea`, `hmtx`, `loca`, `maxp`, `name`, `post`, `prep`). OFL-FAQ 2.2.1 permits
+  a WOFF version to keep the name when the font data is unchanged except for
+  compression, which is this case exactly.
+
+  Until this change the shipped files were subsets — 1,774 glyphs for Regular
+  against 1,822 upstream, 1,756 for Bold against 1,805 — with the cmap intact at
+  the same 800 entries. The 48 missing Regular glyphs (49 for Bold) are
+  unreachable alternates such as `_damma.filled`, `uni0647.fina.hooked` and
+  `uni0652.leftOpen`; the subsetter had also dropped `JSTF` and `Silt`. Removing
+  glyphs is a Modified Version, and OFL 1.1 section 3 forbids a Modified Version
+  from carrying a Reserved Font Name, which "Scheherazade" and "SIL" are. The
+  earlier note in this file recorded that breach rather than fixing it; this
+  replaces the files instead of renaming them, because the cmap is identical and
+  no reader-visible glyph changes.
+
+  Provenance: `https://github.com/silnrsi/font-scheherazade/releases/tag/v4.500`,
+  asset `ScheherazadeNew-4.500.zip`, size 2,996,290 bytes, SHA-512
+  `4ff5d859618b884e89d8a4a0c93c1823eec471b101bf6e3c4548e2493863b25e843a7ce63a12be772ac305b2dee49c2f7b1609ecea4a5208b6b5fa88198cd19c`
+  — matching the `SHA512SUMS.txt` published in the same release. Upstream
+  `ScheherazadeNew-Regular.ttf` SHA-256
+  `794bac8dc9e83d1d620bc471ea694f5f31d0965ce8006490a79dfc51a2d283b3`.
 
 - Bundled adhan recording: public-domain (CC0); provenance in
   `assets/audio/adhan/CREDITS.md`.
