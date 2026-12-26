@@ -107,7 +107,7 @@
 }
 
 .surah-tile__name-ar {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   color: var(--color-text-secondary);
   flex-shrink: 0;
@@ -188,7 +188,7 @@
   color: var(--color-text-muted);
 }
 .quran-reader__name-ar {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: var(--lh-arabic);
@@ -248,7 +248,7 @@
 }
 
 .quran-bismillah {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   /* (v5.5.0) same type as the ayah cards it opens (.ayah-card__arabic):
      the Bismillah carries live tappable words now. */
   font-size: var(--fs-arabic-card);
@@ -336,7 +336,7 @@ body.has-player .ayah-card {
   margin-inline-start: auto;
 }
 .ayah-card__arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -471,7 +471,7 @@ body:not(.tajweed-underlines-off)
    the Arabic face, gold like the printed page. Text (never background)
    so forced-colors keeps every row readable with no extra fallback. */
 .waqf-mark {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-lg);
   line-height: 1;
   min-inline-size: 28px;
@@ -1074,7 +1074,7 @@ body.tajweed-underlines-off .tajweed {
   border: 1px solid color-mix(in srgb, var(--mushaf-gold) 55%, transparent);
   background: color-mix(in srgb, var(--mushaf-gold) 8%, transparent);
   color: color-mix(in srgb, var(--mushaf-gold) 72%, var(--mushaf-paper-ink, var(--color-text)));
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-caption);
   font-weight: 700;
   white-space: nowrap;
@@ -1091,7 +1091,7 @@ body.tajweed-underlines-off .tajweed {
   border: 1px solid color-mix(in srgb, var(--mushaf-gold) 42%, transparent);
   border-radius: var(--radius-sm);
   color: color-mix(in srgb, var(--mushaf-gold) 58%, var(--mushaf-paper-ink, var(--color-text)));
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-caption);
   letter-spacing: 0.04em;
 }
@@ -1524,7 +1524,7 @@ body.tajweed-underlines-off .tajweed {
     inset 0 0 0 3px color-mix(in srgb, var(--mushaf-gold) 35%, transparent);
 }
 .mushaf-surah-banner__meta {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   /* A real floor, not a ratio. At 0.62em of the banner this measured 9.4px
      on a real page and did not move for Elder Mode or 200% type — the one
      place on this screen a reader must squint. Sized off the mushaf's own
@@ -1854,7 +1854,7 @@ body.mushaf-fs-idle .mushaf-fs-console:hover {
 .mushaf-pick-row__name {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   overflow-wrap: anywhere;
   word-break: normal;
   white-space: normal;
@@ -2413,7 +2413,7 @@ body.mushaf-fs-idle .mushaf-fs-console:hover {
   color: var(--color-primary-text);
 }
 .mushaf-ayah-detail__arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -2828,7 +2828,7 @@ body.has-player .reader-immersive-echo {
 .word-study__context-text {
   margin: 0;
   color: var(--color-text-secondary);
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   line-height: var(--lh-arabic);
   text-align: start;
@@ -2988,7 +2988,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-primary-text);
 }
 .word-study__arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-xl);
   line-height: var(--lh-arabic);
 }
@@ -3050,7 +3050,7 @@ body.has-player .reader-immersive-echo {
   margin-inline-start: auto;
 }
 .word-study__root-text {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-lg);
 }
 /* (v5.6.0) the root's core conceptual meaning: Arabic sense first,
@@ -3063,7 +3063,7 @@ body.has-player .reader-immersive-echo {
 }
 .word-study__root-letters {
   margin: 0.2rem 0;
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   letter-spacing: 0.08em;
 }
 .word-study__antonym-note {
@@ -3072,7 +3072,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-text-muted);
 }
 .word-study__root-meaning {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   margin: 0;
 }
@@ -3148,7 +3148,7 @@ body.has-player .reader-immersive-echo {
   overflow-wrap: anywhere;
 }
 .word-study__dict-ar {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   margin: 0;
 }
@@ -3186,7 +3186,7 @@ body.has-player .reader-immersive-echo {
   line-height: 1.25;
 }
 .word-study__tajweed-arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-lg);
   line-height: var(--lh-arabic);
 }
@@ -3272,7 +3272,7 @@ body.has-player .reader-immersive-echo {
 .wti-letters {
   display: block;
   margin-top: var(--space-1);
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
 }
 .wti-name {
@@ -3360,7 +3360,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-text-secondary);
 }
 .bismillah-sample {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
 }
 /* v4.1: the Bismillah style options are real buttons — they rendered as
@@ -3641,7 +3641,7 @@ body.has-player .reader-immersive-echo {
   color: var(--color-text-muted);
 }
 .practice-ayah {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: calc(var(--fs-arabic-card) * 0.9);
   line-height: var(--lh-arabic);
   text-align: center;
@@ -3774,7 +3774,7 @@ body.has-player .reader-immersive-echo {
   box-shadow: var(--shadow-sm);
 }
 .root-tile__name {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-lg);
 }
 .root-tile__meta {
@@ -3794,7 +3794,7 @@ body.has-player .reader-immersive-echo {
   flex-wrap: wrap;
 }
 .root-detail__name {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-xl);
 }
 .root-detail__stats {
@@ -3823,7 +3823,7 @@ body.has-player .reader-immersive-echo {
   background: var(--color-surface);
 }
 .root-confusable__arabic {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   margin: 0;
 }
@@ -3853,7 +3853,7 @@ body.has-player .reader-immersive-echo {
   gap: var(--space-2);
 }
 .root-form__text {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
 }
 .root-form__refs {
@@ -3903,7 +3903,7 @@ body.has-player .reader-immersive-echo {
   font-variant-numeric: tabular-nums;
 }
 .root-preview__text {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   line-height: 2;
 }
@@ -4238,7 +4238,7 @@ body.has-player .reader-immersive-echo {
 }
 .study-tray__arabic {
   margin: 0;
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-arabic-card);
   line-height: var(--lh-arabic);
 }
@@ -4290,7 +4290,7 @@ body.has-player .reader-immersive-echo {
 }
 .study-tray__word-ar {
   margin: 0;
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: var(--fs-md);
   line-height: var(--lh-arabic);
 }
@@ -4409,7 +4409,7 @@ body.has-player .reader-immersive-echo {
 }
 .practice-lesson__ayah {
   margin: 0;
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-reading, var(--font-arabic));
   font-size: clamp(1.35rem, 2.7vw, 1.8rem);
   line-height: 2;
   text-align: center;
