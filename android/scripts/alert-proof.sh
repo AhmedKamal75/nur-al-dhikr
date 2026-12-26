@@ -102,7 +102,23 @@ if ! grep -q "$PKG" "$OUT/alarm-after-kill.txt"; then
 fi
 echo "alarm still registered with the app dead: $(grep -c "$PKG" "$OUT/alarm-after-kill.txt") line(s)"
 
-# Wait past the trigger, then read the notification out of the system.
+# THE CLAIM IS THAT NOTHING WAS RUNNING WHEN THE ALARM WAS DUE, and that has to be
+# measured BEFORE the fire rather than after it. Android starts an app's process to
+# run the broadcast receiver that posts the notification, so a process necessarily
+# exists at the moment the notification does - that is the platform delivering an
+# alarm, not a reader opening the app. The first version checked the process after
+# the notification and failed itself for doing exactly what an alarm is supposed to
+# do; this checks the moment that decides the question.
+NOW_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
+PRE_MS=$(( AT - 3000 ))
+if [ "$PRE_MS" -gt "$NOW_MS" ]; then sleep $(( (PRE_MS - NOW_MS) / 1000 )); fi
+if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
+  echo "::error::the app was running again three seconds before the alarm was due; the proof would be worthless"
+  exit 1
+fi
+echo "app process: still dead three seconds before the alarm was due"
+
+# Then wait past the trigger and read the notification out of the system.
 NOW_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 WAIT_MS=$(( AT + 15000 - NOW_MS ))
 if [ "$WAIT_MS" -gt 0 ]; then sleep $(( WAIT_MS / 1000 )); fi
@@ -124,12 +140,15 @@ adb exec-out screencap -p > "$OUT/alert-shade.png"
 adb shell cmd statusbar collapse || true
 echo "shade screenshot: $OUT/alert-shade.png ($(stat -c%s "$OUT/alert-shade.png") bytes)"
 
-# And the process is still dead at the moment the notification exists.
-if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
-  echo "::error::the app started itself to show the notification; the proof is weaker than claimed"
-  exit 1
-fi
-echo "app process still dead when the notification was read: confirmed"
+# WHAT THE PROCESS LOOKS LIKE AFTERWARDS, recorded rather than asserted: the
+# receiver ran, so a process exists now, and the artifact says when it appeared so
+# a reader can see it was the alarm that woke it and not a person.
+{
+  echo "pid now: $(adb shell pidof "$PKG" | tr -d '\r')"
+  adb shell dumpsys activity processes | grep -A4 "$PKG" | head -12 || true
+} > "$OUT/process-after-fire.txt" 2>&1 || true
+echo "process after the fire (started by the broadcast, not by a reader):"
+head -4 "$OUT/process-after-fire.txt" || true
 
 # ---------------------------------------------------------------------------
 # WHY THIS JOB IS DISPATCHED AND NOT PUSHED, AND WHY IT IS DISPATCHED AFTER THE
@@ -176,6 +195,14 @@ if ! grep -q "$PKG" "$OUT/alarm-after-reboot.txt"; then
 fi
 echo "alarm re-armed after reboot: $(grep -c "$PKG" "$OUT/alarm-after-reboot.txt") line(s)"
 
+NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
+PRE2_MS=$(( AT2 - 3000 ))
+if [ "$PRE2_MS" -gt "$NOW2_MS" ]; then sleep $(( (PRE2_MS - NOW2_MS) / 1000 )); fi
+if adb shell pidof "$PKG" | tr -d '\r' | grep -q .; then
+  echo "::error::after the reboot the app was running three seconds before the alarm was due"
+  exit 1
+fi
+echo "app process: not running three seconds before the rebooted alarm was due"
 NOW2_MS=$(( $(adb shell date +%s | tr -d '\r') * 1000 ))
 WAIT2_MS=$(( AT2 + 15000 - NOW2_MS ))
 if [ "$WAIT2_MS" -gt 0 ]; then sleep $(( WAIT2_MS / 1000 )); fi
