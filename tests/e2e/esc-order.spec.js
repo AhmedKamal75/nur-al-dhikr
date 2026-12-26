@@ -28,7 +28,18 @@ test('esc: modal closes, immersive reading survives, next esc leaves it', async 
   await expect(page.locator('.ayah-card').first()).toBeVisible({ timeout: 20000 });
 
   // Enter immersive reading (chrome-free column, CSS-only — no native API).
-  await page.locator('[data-action="quran-toggle-immersive"]').first().click();
+  // (v5.17.347) The immersive control lives inside the reader's controls panel,
+  // which is `visibility: hidden` until the panel opens - so at some widths the
+  // button resolves in the DOM and is never visible, and the click waits
+  // forever. The previous attempt at this spec assumed a fixed layout; this
+  // asks the page instead, and asserts the state it needs before clicking.
+  // The panel is not what this spec is about; the escape order is.
+  const immersive = page.locator('[data-action="quran-toggle-immersive"]').first();
+  if (!(await immersive.isVisible())) {
+    await page.locator('[data-action="reader-controls-toggle"]').first().click();
+    await expect(immersive).toBeVisible({ timeout: 10000 });
+  }
+  await immersive.click();
   await expect(page.locator('body.is-reader-immersive')).toHaveCount(1, { timeout: 5000 });
 
   // Open the quick sheet over it with a real press-hold.
