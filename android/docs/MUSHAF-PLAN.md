@@ -521,3 +521,11 @@ What that means:
 A clean-room build with the cache removed, once the app is nearer shipping, is
 what proves the whole dependency set rather than the one artifact that happened to
 fail first.
+
+## The folio is not settled
+
+The page number sits inside the frame at the foot, in the same cartouche the
+print uses. The web page is about to move its folio below the frame and drop its
+chrome pills, and when that lands the native page follows it. Until then this
+position is the current one, not the agreed one: do not build around it, and do
+not treat a still that shows it as a decision.
