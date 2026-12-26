@@ -20,6 +20,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.345 - The du'a cards' citations are corrected
+
+Date: 2026-12-26
+
+- Twelve du'a cards carried a citation their page does not support, whether a wrong book, a wrong number or a number pointing at an unrelated hadith, and each now says what it actually is, while twenty-five more now name the book their page is in.
+
+Arabic title: إحالات بطاقات الأدعية صُحّحت
+
+Arabic: اثنتا عشرة بطاقة أدعية كانت تحمل إحالة لا تسندها صفحتها، بين كتابٍ خاطئ ورقمٍ خاطئ ورقمٍ يشير إلى حديث لا علاقة له بها، وصارت كل واحدة منها الآن تقول ما هي عليه، وخمسٌ وعشرون بطاقة أخرى تسمّي الآن الكتاب الذي هي فيه.
+
 ## v5.17.344 - The Scheherazade New face is now the full release
 
 Date: 2026-12-26

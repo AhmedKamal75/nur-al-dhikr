@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.345",
+      "title": "The du'a cards' citations are corrected",
+      "titleAr": "إحالات بطاقات الأدعية صُحّحت",
+      "date": "2026-12-26",
+      "en": "Twelve du'a cards carried a citation their page does not support, whether a wrong book, a wrong number or a number pointing at an unrelated hadith, and each now says what it actually is, while twenty-five more now name the book their page is in.",
+      "ar": "اثنتا عشرة بطاقة أدعية كانت تحمل إحالة لا تسندها صفحتها، بين كتابٍ خاطئ ورقمٍ خاطئ ورقمٍ يشير إلى حديث لا علاقة له بها، وصارت كل واحدة منها الآن تقول ما هي عليه، وخمسٌ وعشرون بطاقة أخرى تسمّي الآن الكتاب الذي هي فيه."
+    },
+    {
       "version": "5.17.344",
       "title": "The Scheherazade New face is now the full release",
       "titleAr": "خط Scheherazade New صار النسخة الكاملة",
@@ -32,14 +40,6 @@
       "date": "2026-12-25",
       "en": "The tafsir panel under an ayah fills, and a source opens where you tapped it. In Arabic, a Qur'an citation now names the surah beside the verse number, so the passage the English names is the one you can turn to.",
       "ar": "صارت لوحة التفسير تحت الآية تُملأ، وصار النقر على مصدر داخلها يملأ اللوحة التي أمامك بدل أن ينقلك إلى شاشة الدراسة. وفي العربية صارت الإحالة تذكر السورة مع رقم الآية، فتجِد الآية التي يسمّيها النص الإنجليزي."
-    },
-    {
-      "version": "5.17.340",
-      "title": "The quiz count sits on one line and the background reaches the edge",
-      "titleAr": "عدّاد الاختبار في سطر واحد، والخلفية تبلغ حافة الشاشة",
-      "date": "2026-12-25",
-      "en": "The quiz score stays on one line and the background reaches the edge of the screen. The badge beside the correct count no longer breaks in two, and the empty strip down the right side at desktop widths is gone, while narrow screens look as they did.",
-      "ar": "كان عدّاد الإجابات الصحيحة في الاختبار ينكسر إلى سطرين فتقع أيقونته فوق الرقم، وصار في سطر واحد. وكانت الخلفية تتوقف قبل حافة الشاشة على الشاشات العريضة فتترك شريطًا فارغًا في الجانب، وصارت تبلغ الحافة، ولم تتغيّر الشاشة الضيقة."
     }
   ]
 }

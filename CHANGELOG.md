@@ -1,3 +1,7 @@
+# v5.17.345 - The du'a cards' citations are corrected
+
+- Twelve du'a cards carried a citation their page does not support, whether a wrong book, a wrong number or a number pointing at an unrelated hadith, and each now says what it actually is, while twenty-five more now name the book their page is in.
+
 # v5.17.344 - The Qur'an typeface is now the full release
 
 - The face the Qur'an page is drawn in was a trimmed copy of the Scheherazade New release. It is now the complete upstream file, as its licence requires. Nothing you see moves: the same characters, the same shapes, the same pages.
