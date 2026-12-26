@@ -124,6 +124,35 @@ describe('ribbon render: six prayers, current/next highlighted, tap → prayer t
     );
   });
 
+  test('the ribbon never calls sunrise the next prayer, in the window where it is next in time', () => {
+    // 06:00 on the fixture is after Fajr (5) and before sunrise (6.5), so
+    // sunrise is the next TIME of day and Dhuhr is the next PRAYER. The card
+    // said "Next prayer: Sunrise" here until 2026-12-26, above a row the log
+    // will not accept. Sunrise is still a cell in the strip - it is the end of
+    // Fajr and worth reading - it just cannot be the answer to "next".
+    const html = prayerRibbonHTML(ribbonState(), 'en', TIMES, at(6));
+    const head = html.slice(
+      html.indexOf('home-prayer-ribbon__next'),
+      html.indexOf('home-prayer-ribbon__method')
+    );
+    assert.ok(head.includes(en['prayer.dhuhr']), 'the head names Dhuhr as the next prayer');
+    assert.ok(
+      !head.includes(en['prayer.sunrise']),
+      'the head never names sunrise as the next prayer'
+    );
+    const cells = [...html.matchAll(/<a class="home-prayer-ribbon__cell[^"]*"[\s\S]*?<\/a>/g)].map(
+      (m) => m[0]
+    );
+    assert.equal(cells.length, 6, `six cells, saw ${cells.length}`);
+    const sunriseCell = cells.find((cell) => cell.includes(en['prayer.sunrise']));
+    assert.ok(sunriseCell, 'sunrise has a cell');
+    assert.ok(
+      !sunriseCell.includes('home-prayer-ribbon__cell--next'),
+      'sunrise is not marked next'
+    );
+    assert.ok(!sunriseCell.includes(en['home.nextBadge']), 'sunrise carries no Next badge');
+  });
+
   test('every cell is navigate-only into the unchanged #/prayer deep link', () => {
     const html = prayerRibbonHTML(ribbonState(), 'en', TIMES, at(10));
     assert.deepEqual([...actionsOf(html)], ['navigate'], 'no new data-action');
