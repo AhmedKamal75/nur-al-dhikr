@@ -31,17 +31,27 @@ class MushafAssetCopyTest {
         org.junit.Assume.assumeTrue("no web source at ${source.path}", source.isDirectory)
         assertTrue("no assets at ${copy.path}", copy.isDirectory)
 
-        val sources = source.listFiles { f -> f.extension == "json" }?.map { it.name }?.sorted() ?: emptyList()
-        // lines.json is generated rather than copied: it is the print's line
-        // grid, built by android/scripts/build-mushaf-lines.py from QUL's layout
-        // (see android/docs/SOURCES.md), and its property is tested by
-        // tests/mushaf-lines.test.js in the web suite. Generated indexes live in
-        // assets/mushaf-index/ so they cannot be mistaken for pages. This test is
-        // about the page files being the web app's own bytes.
-        val copies = copy.listFiles {
-            f -> f.extension == "json" && f.name != "lines.json"
-        }
-            ?.map { it.name }?.sorted() ?: emptyList()
+        // A page is the file the corpus names by number, and nothing else.
+        //
+        // This test used to take "every json in the folder" as the page set and
+        // subtract names it knew were not pages - lines.json first, and the
+        // subtraction was applied to the copies and not to the sources, which
+        // was already wrong and went unnoticed while data/mushaf had no
+        // lines.json. When the folder gained lines.json, division.json and
+        // pagination.json, the two sides stopped being comparable and this test
+        // reported the copy as the fault. The copy was sound: 604 pages and the
+        // three indexes, byte-identical, nothing missing. Selecting by number
+        // cannot rot the next time an index is added.
+        fun pageSet(dir: File): List<String> =
+            dir.listFiles { f -> f.extension == "json" && f.nameWithoutExtension.toIntOrNull() != null }
+                ?.map { it.name }?.sorted() ?: emptyList()
+
+        fun indexSet(dir: File): List<String> =
+            dir.listFiles { f -> f.extension == "json" && f.nameWithoutExtension.toIntOrNull() == null }
+                ?.map { it.name }?.sorted() ?: emptyList()
+
+        val sources = pageSet(source)
+        val copies = pageSet(copy)
 
         assertEquals("the asset set is not the web app's page set", sources, copies)
         assertEquals("expected the whole book", 604, copies.size)
@@ -50,5 +60,17 @@ class MushafAssetCopyTest {
             !source.resolve(name).readBytes().contentEquals(copy.resolve(name).readBytes())
         }
         assertTrue("page assets drifted from the web app's data: $drifted", drifted.isEmpty())
+
+        // The indexes ship too - lines.json is the print's line grid the reader
+        // draws from, division.json and pagination.json are the web app's. They
+        // are not pages, but a copy of them that drifts is the same defect as a
+        // drifted page, so they get the same byte check.
+        val indexes = indexSet(source)
+        assertTrue("the web data has no indexes at all", indexes.isNotEmpty())
+        assertEquals("the index set is not the web app's", indexes, indexSet(copy))
+        val driftedIndexes = indexes.filter { name ->
+            !source.resolve(name).readBytes().contentEquals(copy.resolve(name).readBytes())
+        }
+        assertTrue("index assets drifted from the web app's data: $driftedIndexes", driftedIndexes.isEmpty())
     }
 }

@@ -73,6 +73,46 @@ class NoScriptureLiteralsTest {
         return out
     }
 
+    /**
+     * The page files, and only them: the corpus names a page by its number.
+     *
+     * `assets/mushaf/` also holds the generated indexes - lines.json, division.json,
+     * pagination.json - and a rule of "every json here is a page" reads them as
+     * pages. It did: `getJSONArray("chapters")` on division.json throws, and the
+     * two checks below then failed as a JSONException, which reads on the board
+     * exactly like a verse found in the source. Neither check had compared a
+     * single literal for the hours that stood. Selecting by the name the corpus
+     * guarantees keeps that from needing a list of what to skip, which would rot
+     * the next time an index is added.
+     */
+    private fun pageFiles(): List<File> =
+        assets
+            .listFiles { f -> f.extension == "json" && f.nameWithoutExtension.toIntOrNull() != null }
+            ?.sortedBy { it.nameWithoutExtension.toInt() }
+            ?: emptyList()
+
+    /** Every verse of the corpus long enough to be quoted, diacritics stripped. */
+    private fun corpusVerses(): List<String> {
+        assertTrue("the corpus is missing: $assets", assets.isDirectory)
+        val pages = pageFiles()
+        assertEquals("the corpus is not the whole book", 604, pages.size)
+        val verses = mutableListOf<String>()
+        for (file in pages) {
+            val chapters = JSONObject(file.readText()).getJSONArray("chapters")
+            for (c in 0 until chapters.length()) {
+                val versesJson = chapters.getJSONObject(c).getJSONArray("verses")
+                for (v in 0 until versesJson.length()) {
+                    val text = versesJson.getJSONObject(v).getString("text").trim()
+                    // Short verses ("الٓمٓ") are two letters and would match a label
+                    // by accident; the rule is about text long enough to be quoted.
+                    if (text.length >= 12) verses.add(bare(text))
+                }
+            }
+        }
+        assertTrue("no verses were read from the corpus", verses.isNotEmpty())
+        return verses
+    }
+
     @Test
     fun `the mushaf package holds no Arabic literal`() {
         val findings = arabicLiterals()
@@ -88,22 +128,7 @@ class NoScriptureLiteralsTest {
 
     @Test
     fun `no Arabic literal anywhere in the source matches a verse`() {
-        assertTrue("the corpus is missing: $assets", assets.isDirectory)
-        val verses = mutableListOf<String>()
-        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" }?.forEach { file ->
-            val root = JSONObject(file.readText())
-            val chapters = root.getJSONArray("chapters")
-            for (c in 0 until chapters.length()) {
-                val versesJson = chapters.getJSONObject(c).getJSONArray("verses")
-                for (v in 0 until versesJson.length()) {
-                    val text = versesJson.getJSONObject(v).getString("text").trim()
-                    // Short verses ("الٓمٓ") are two letters and would match a label
-                    // by accident; the rule is about text long enough to be quoted.
-                    if (text.length >= 12) verses.add(bare(text))
-                }
-            }
-        }
-        assertTrue("no verses were read from the corpus", verses.isNotEmpty())
+        val verses = corpusVerses()
 
         val findings = arabicLiterals()
             .filter { (_, _, literal) ->
@@ -121,18 +146,7 @@ class NoScriptureLiteralsTest {
     @Test
     fun `no UI string carries a verse of the corpus`() {
         assertTrue("strings.xml is missing: $strings", strings.isFile)
-        val verses = mutableListOf<String>()
-        assets.listFiles { f -> f.extension == "json" && f.name != "lines.json" }?.forEach { file ->
-            val root = JSONObject(file.readText())
-            val chapters = root.getJSONArray("chapters")
-            for (c in 0 until chapters.length()) {
-                val versesJson = chapters.getJSONObject(c).getJSONArray("verses")
-                for (v in 0 until versesJson.length()) {
-                    val text = versesJson.getJSONObject(v).getString("text").trim()
-                    if (text.length >= 12) verses.add(bare(text))
-                }
-            }
-        }
+        val verses = corpusVerses()
         val values = Regex("<string[^>]*>([\\s\\S]*?)</string>").findAll(strings.readText())
             .map { it.groupValues[1] }
             .filter { arabic.containsMatchIn(it) }
