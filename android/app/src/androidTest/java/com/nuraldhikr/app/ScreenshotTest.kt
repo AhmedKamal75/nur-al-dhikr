@@ -902,19 +902,25 @@ class ScreenshotTest {
         // measure, because it is what a reader sees move.
         val paperZoomed = paperAreaPx(zoomed)
         val paperFitted = paperAreaPx(fitted)
-        check(paperZoomed > paperFitted * 1.2f) {
-            "the paper did not grow with the type: $paperFitted px2 fitted, " +
-                "$paperZoomed px2 zoomed - the background is outside the transform"
-        }
-        // AT THIS ZOOM THE PAPER RUNS PAST BOTH EDGES AND THE FRAME IS OFF SCREEN.
+        // AT THIS ZOOM THE PAPER RUNS PAST EVERY EDGE AND THE FRAME IS OFF SCREEN.
         // That is the zoom working, not the frame missing: the page is bigger than
         // the window, so its own gold rule is outside the window too. Said here
         // because the next person to look at mushaf-reader-zoomed.png will see a
         // page with no frame and call it a bug.
         val zoomedPaper = paperBoundsPx(zoomed)
-        check(zoomedPaper[0] == 0 && zoomedPaper[2] == zoomed.width - 1) {
-            "the zoomed paper does not reach both edges: ${zoomedPaper.toList()} on a " +
-                "${zoomed.width} px still - the zoom is not filling the window"
+        val fillsWindow = zoomedPaper[0] <= 1 && zoomedPaper[1] <= 1 &&
+            zoomedPaper[2] >= zoomed.width - 2 && zoomedPaper[3] >= zoomed.height - 2
+        // GROWN OR FILLING THE WINDOW, because the window is the ceiling. On a phone
+        // the page is a fifth of the screen and a pinch multiplies its paper area by
+        // 1.5; on a tablet the page already fills most of the screen, so the most it
+        // can grow is 1.16 and a 20% threshold would fail on a correct build. The
+        // claim being tested is that the paper scales with its ink, and a paper that
+        // has reached every edge of the window has scaled as far as it can.
+        check(fillsWindow || paperZoomed > paperFitted * 1.2f) {
+            "the paper neither grew with the type nor reached the window: " +
+                "$paperFitted px2 fitted, $paperZoomed px2 zoomed, bounds " +
+                "${zoomedPaper.toList()} in a ${zoomed.width}x${zoomed.height} still - " +
+                "the background is outside the transform"
         }
 
         // THE CHROME COVERS NO PAGE PIXEL. It sits in the empty band above the
