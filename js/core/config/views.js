@@ -170,6 +170,22 @@ export const ARABIC_TEXT_FONTS = Object.freeze([
       "system-ui, -apple-system, 'Segoe UI', 'Noto Naskh Arabic', 'Geeza Pro', 'Al Bayan', 'Damascus', sans-serif",
   },
 ]);
+
+/**
+ * The faces offered for Qur'an text — the reader's row.
+ *
+ * Separate from ARABIC_TEXT_FONTS on purpose: that list may include the device
+ * font, because the adhkar, the dua cards and the tasbih do not carry the
+ * Qur'an's marks. This one may not. A face belongs here only if every codepoint
+ * data/quran uses is in its cmap, which tests/quran-face-coverage.test.js
+ * asserts from the coverage artifact, and only if we ship it, so the check can
+ * be made at all.
+ *
+ * TEMPORARY, pre-split state: it is the whole list, because the reader still
+ * draws with the single setting. The test is expected to fail on this and the
+ * split narrows it. Do not ship this state.
+ */
+export const QURAN_TEXT_FONTS = Object.freeze(ARABIC_TEXT_FONTS);
 export const DEFAULT_ARABIC_TEXT_FONT = 'amiri';
 
 /** Mushaf "paper" color themes — independent of the app's light/dark theme,
