@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
- * scripts/build-android-mushaf-grid.mjs — the Android bundle's line grid,
- * generated from the print's division instead of copied from an older print.
+ * scripts/build-mushaf-lines.mjs — the page's line grid, as data.
+ *
+ * One grid, two readers: the web page renders its rows from it, and the
+ * Android bundle draws from the same file (copied, because the bundle carries
+ * a copy of every data/mushaf JSON).
  *
  * WHY THIS EXISTS (2026-12-26). android/app/src/main/assets/mushaf/lines.json
  * was the QUL V1 (1405H) line division, generated outside this tree. The page
@@ -31,7 +34,10 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const MUSHAF = join(ROOT, 'data', 'mushaf');
-const OUT = join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'mushaf', 'lines.json');
+const OUT = join(ROOT, 'data', 'mushaf', 'lines.json');
+// The Android bundle carries a copy of every data/mushaf JSON (the parity test
+// requires it), so the grid is written twice from the same generation.
+const ANDROID_OUT = join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'mushaf', 'lines.json');
 const CHECK = process.argv.includes('--check');
 
 /** Tokens that are not words: standalone waqf and pause marks. */
@@ -129,6 +135,8 @@ if (CHECK) {
   );
   console.log('check only: nothing written');
 } else {
-  writeFileSync(OUT, JSON.stringify(grid));
-  console.log(`wrote ${OUT}: ${Object.keys(pages).length} pages, ${lines} lines`);
+  const body = JSON.stringify(grid);
+  writeFileSync(OUT, body);
+  writeFileSync(ANDROID_OUT, body);
+  console.log(`wrote data/mushaf/lines.json and the android copy: ${Object.keys(pages).length} pages, ${lines} lines`);
 }
