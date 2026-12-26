@@ -9,7 +9,7 @@
 import { t, isRTL, dateLocale } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { buildHash } from '../core/router.js';
-import { escapeHTML, highlightMatch } from '../core/utils.js';
+import { escapeHTML, highlightMatch, toEasternArabicNumerals } from '../core/utils.js';
 import { VIEWS, TRANSLATION_EDITIONS } from '../core/config.js';
 import { selectors } from '../core/state.js';
 import { ayahTranslit } from '../domain/wordStudy.js';
@@ -473,7 +473,11 @@ function surahReaderHTML(state, number, navActions = '') {
     ? `
     <header class="quran-reader__header quran-reader__header--line">
       <h1 class="quran-reader__name-ar" dir="rtl" lang="ar">${escapeHTML(surahMeta.nameAr)}</h1>
-      <span class="quran-reader__number" dir="ltr">${escapeHTML(String(surahMeta.number))}</span>
+      <span class="quran-reader__number" dir="ltr">${escapeHTML(
+        // The Arabic UI writes its numerals in Arabic digits; this number is the
+        // surah's, and the rendered-language gate is right to refuse a Latin one.
+        lang === 'ar' ? toEasternArabicNumerals(surahMeta.number) : String(surahMeta.number)
+      )}</span>
       ${lang !== 'ar' ? `<span class="quran-reader__name-en">${escapeHTML(surahMeta.nameTransliteration)}${escapeHTML(nameEn)}</span>` : ''}
       <div class="quran-reader__identity-actions">
         ${surahPlayButtonHTML(state, number, lang)}
