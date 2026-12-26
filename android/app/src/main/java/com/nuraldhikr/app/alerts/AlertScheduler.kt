@@ -7,6 +7,21 @@ import android.content.Intent
 import android.os.Build
 
 /**
+ * THE SHAPE OF THIS DEFECT FAMILY, because it has now appeared three times at three
+ * layers and each looked different:
+ *
+ *   1. arm() believed an alarm existed that it had not recorded, so the receiver
+ *      looked up an id, found nothing and returned - an alarm into silence.
+ *   2. A proof claimed the notification arrived when it had only found the package
+ *      name in a dump: the app said a thing was true that was not on disk.
+ *   3. The store wrote with apply(), so a process that died in the next sixteen
+ *      milliseconds lost the record - the alarm fired on time and found nothing.
+ *
+ * The sentence that covers all three: THE APP MUST NOT SAY SOMETHING IS TRUE THAT
+ * IS NOT WRITTEN DOWN. Every layer here - the record, the scheduler, the proof -
+ * has to be able to show the thing itself, not a trace of it. A fourth layer will
+ * look different and mean the same.
+ *
  * THE ONLY PLACE IN THE APP THAT TOUCHES AlarmManager.
  *
  * Every reminder goes through here - prayer times, occasions, anything later -

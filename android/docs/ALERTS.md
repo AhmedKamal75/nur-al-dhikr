@@ -83,3 +83,23 @@ ten minutes.
   for something.
 - Boot, time change, timezone change and the permission-state broadcast all
   reschedule through the scheduler, never through feature code.
+
+## The shape of this defect family
+
+Three defects, three layers, one sentence: the app must not say something is true
+that is not written down.
+
+1. **The scheduler believed itself.** `arm()` recorded an alert only when the
+   device's promise differed from the spec's, so arming an exact alert on a device
+   that allows exact alarms left no record. The alarm fired, the receiver looked
+   the id up, found nothing and returned: an alarm into silence, no error anywhere.
+2. **The proof believed a name.** It asked whether the package appeared anywhere in
+   `dumpsys notification`, which it does in the channel listing, and reported a
+   notification that was never posted.
+3. **The store believed the flush would happen.** It wrote with `apply()`, which
+   returns before the bytes reach disk. A process killed sixteen milliseconds later
+   lost the record, and the alarm fired on time with nothing to show.
+
+Every one of them is a claim about the world that only exists in memory. The rule
+that follows: at each layer, ask what is actually written down, and make the
+failure say what it saw.
