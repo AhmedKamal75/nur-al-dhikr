@@ -117,6 +117,11 @@ export const ALLOW_LITERALS = [
   { text: 'JavaScript', reason: 'a technology’s own name' },
   { text: 'hadith-api', reason: 'a dataset’s own name, cited in the provenance' },
   {
+    text: 'Quranic Arabic Corpus',
+    reason:
+      'the corpus’s own name, printed in Latin by its owner, cited beside its Arabic name in the About provenance line (about.quranCorpus). Same shape as Arabic101 and hadith-api: a proper noun the reader may want to look up, and translating it would make it unlookupable.',
+  },
+  {
     text: 'تذكير زكاة الفطر (28 رمضان)',
     reason:
       'static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in.',
