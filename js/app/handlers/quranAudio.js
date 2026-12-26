@@ -247,6 +247,32 @@ export const clickHandlers = {
     openModal(buildReciterPick(store.getState()), { labelledBy: 'modal-title-reciter' });
   },
 
+  // (v5.17.347) The reader's control layer. Closed when the reader opens, shown
+  // from one control, and gone four seconds after the last touch - the Android
+  // reader's behaviour, so the two surfaces do not hold two ideas of where the
+  // controls live. Tapping inside the layer re-arms the timer rather than
+  // closing it mid-use.
+  'reader-controls-toggle': (ds, e, target) => {
+    const layer = target?.closest?.('.view--quran')?.querySelector?.('[data-reader-controls]');
+    if (!layer) return;
+    const open = !layer.classList.contains('is-open');
+    const close = () => {
+      layer.classList.remove('is-open');
+      target?.setAttribute?.('aria-expanded', 'false');
+      rt.readerControlsTimer = null;
+    };
+    clearTimeout(rt.readerControlsTimer);
+    rt.readerControlsTimer = null;
+    layer.classList.toggle('is-open', open);
+    target?.setAttribute?.('aria-expanded', String(open));
+    if (!open) return;
+    layer.onpointerdown = () => {
+      clearTimeout(rt.readerControlsTimer);
+      rt.readerControlsTimer = setTimeout(close, 4000);
+    };
+    rt.readerControlsTimer = setTimeout(close, 4000);
+  },
+
   'recite-follow-toggle': () => {
     const next = !(store.getState().settings.audio.ayahFollow ?? true);
     store.dispatch(

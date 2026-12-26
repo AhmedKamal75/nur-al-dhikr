@@ -624,7 +624,7 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 - exports: `startVerseSurah` (function), `echoPauseOptions` (function), `clickHandlers` (object), `buildReciterPick` (function), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `modal-close`, `navigate`, `playlist-save-range`, `recite-pick-moshaf`, `recite-voice-b`, `set-setting`
-- handles: `quran-range-open`, `recite-ayah-next`, `recite-ayah-prev`, `recite-compare-swap`, `recite-compare-toggle`, `recite-echo-toggle`, `recite-follow-toggle`, `recite-listen-toggle`, `recite-loop-toggle`, `recite-mode-ayah`, `recite-mode-surah`, `recite-more-toggle`, `recite-pause-toggle`, `recite-pick-moshaf`, `recite-repeat-toggle`, `recite-sleep-cycle`, `recite-speed-cycle`, `recite-stop`, `recite-voice-b`, `recite-voice-open`, `surah-play`
+- handles: `quran-range-open`, `reader-controls-toggle`, `recite-ayah-next`, `recite-ayah-prev`, `recite-compare-swap`, `recite-compare-toggle`, `recite-echo-toggle`, `recite-follow-toggle`, `recite-listen-toggle`, `recite-loop-toggle`, `recite-mode-ayah`, `recite-mode-surah`, `recite-more-toggle`, `recite-pause-toggle`, `recite-pick-moshaf`, `recite-repeat-toggle`, `recite-sleep-cycle`, `recite-speed-cycle`, `recite-stop`, `recite-voice-b`, `recite-voice-open`, `surah-play`
 - i18n: `audio.browseAllMoshafs`, `audio.chooseReciter`, `audio.compareNeedB`, `audio.echoNeedsRepeat`, `audio.echoPause`, `audio.echoPauseHint`, `audio.echoPauseOpt`, `audio.fileModeNote`, `audio.fileVoices`, `audio.loopOnce`, `audio.moshafShown`, `audio.noSecondVoice`, `audio.rangeFrom`, `audio.rangeLoop`, `audio.rangePlay`, `audio.rangeTitle`, `audio.rangeTo`, `audio.rangeToSurah`, `audio.reciteStartFailed`, `audio.searchPh` (+12 more)
 - routes: `#/audio`, `view:audio`
 
@@ -3097,9 +3097,9 @@ job: A short multiple-choice quiz for memorizing the 99 Names of Allah (al-Asma 
 job: The complete Qur'an: a searchable list of all 114 surahs, and a per-surah reader (Arabic + Sahih International translation). Data is fetched lazily by app.js (never at boot) and cached in state.quran…
 
 - exports: `joinTranslitLine` (function), `hifzToolbarHTML` (function), `hifzHeatmapHTML` (function), `ayahCardMemoStats` (object), `resetAyahCardMemoForTests` (function), `renderQuran` (function), `buildAyahQuickSheet` (function)
-- emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
+- emits: `ayah-share`, `copy-ayah`, `hifz-level`, `hifz-mark`, `hifz-mcq-new`, `hifz-mcq-pick`, `hifz-rehide`, `hifz-review`, `hifz-test`, `hifz-toggle`, `mushaf-open-at-surah`, `navigate`, `play-ayah`, `player-min-toggle`, `quran-play-surah`, `quran-range-open`, `quran-toggle-immersive`, `quran-window-expand`, `reader-controls-toggle`, `recite-follow-toggle`, `study-tray-toggle`, `surah-play`, `tafsir-open`, `tajweed-open-settings`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode`, `hifz.memorizedBadge` (+33 more)
+- i18n: `audio.follow`, `audio.minimizeHint`, `audio.playerMinimize`, `audio.rangeShort`, `audio.rangeTitle`, `audio.reciteStop`, `audio.reciteSurah`, `card.more`, `common.copy`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.levelAyah`, `hifz.levelWord`, `hifz.markMemorized`, `hifz.mcqDealing`, `hifz.mcqNew`, `hifz.mcqTitle`, `hifz.memorizeMode` (+34 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.MUSHAF`, `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/ramadan.js`
@@ -3558,6 +3558,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ramadan-enable-notifications`: emitted by `js/views/calendar.js`, `js/views/ramadan.js`; handled in `js/app/handlers/worship.js`
 - `ramadan-planner-toggle`: emitted by `js/views/ramadan.js`; handled in `js/app/handlers/worship.js`
 - `ramadan-toggle-fast`: emitted by `js/views/calendar.js`, `js/views/ramadan.js`; handled in `js/app/handlers/worship.js`
+- `reader-controls-toggle`: emitted by `js/views/quran.js`; handled in `js/app/handlers/quranAudio.js`
 - `recite-ayah-next`: emitted by `js/views/ambient.js`; handled in `js/app/handlers/quranAudio.js`
 - `recite-ayah-prev`: emitted by `js/views/ambient.js`; handled in `js/app/handlers/quranAudio.js`
 - `recite-follow-toggle`: emitted by `js/views/quran.js`; handled in `js/app/handlers/quranAudio.js`

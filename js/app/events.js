@@ -354,6 +354,33 @@ function armKidsExitHold() {
   });
 }
 
+/**
+ * (v5.17.347) A tap on an ayah shows that ayah's row of actions, and only that
+ * one. The five icons used to sit under every verse at once, which is the same
+ * fault as the control panel one level up: correct controls shown everywhere
+ * rather than where the reader is. Taps on a button, a link or a word keep
+ * their own meaning (a word opens the study panel), and a tap anywhere else
+ * closes the row again.
+ */
+function armAyahActionReveal() {
+  const closeAll = () => {
+    for (const card of document.querySelectorAll('.ayah-card--actions-open')) {
+      card.classList.remove('ayah-card--actions-open');
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const card = e.target?.closest?.('.ayah-card');
+    if (!card) {
+      closeAll();
+      return;
+    }
+    if (e.target?.closest?.('button, a, input, select, textarea, .quran-word')) return;
+    const open = !card.classList.contains('ayah-card--actions-open');
+    closeAll();
+    card.classList.toggle('ayah-card--actions-open', open);
+  });
+}
+
 /** Arm the press-and-hold detector for classic-reader ayah text. */
 function armAyahLongPress() {
   document.addEventListener(
@@ -926,6 +953,7 @@ export function bindGlobalEvents() {
   // (buttons/links/inputs) are excluded — their own tap still wins.
   // Movement beyond 12px cancels (scrolls stay scrolls).
   armAyahLongPress();
+  armAyahActionReveal();
   // Kids-mode hold-to-exit (2s press on the exit button; taps never exit).
   armKidsExitHold();
   // Command palette (Ctrl/⌘K) from anywhere.

@@ -50,7 +50,37 @@ import { previousAyahCount, moreAyahCount, verseCount } from '../core/i18n/plura
  * "Recite surah" (ayah-by-ayah with auto-advance), a live ayah counter
  * while reciting, and the follow-highlight toggle.
  */
-function recitationToolbarHTML(state, number, lang) {
+function surahPlayButtonHTML(state, number, lang) {
+  const sp = state.surahPlayback || { active: false, surah: null, ayah: null, total: 0 };
+  const active = sp.active && Number(sp.surah) === Number(number);
+  const num = String(parseInt(number, 10) || 0);
+  return `<button type="button" class="btn btn--sm ${active ? 'btn--primary' : 'btn--secondary'}" data-action="surah-play" data-surah="${num}">
+          ${icon(active ? 'stop' : 'play', { size: 14 })}
+          ${active ? t('audio.reciteStop', lang) : t('audio.reciteSurah', lang)}
+        </button>`;
+}
+
+/**
+ * (v5.17.347) The reader's control layer.
+ *
+ * Ahmed's instruction: the Qur'an is what you see, and the options slide in when
+ * needed. The reader used to open on a panel of seven controls above the basmala,
+ * before a single ayah - correct controls on the surface whose job is to be the
+ * text. They live here now: the identity and one play control stay, everything
+ * that is an action lives in this layer, which starts closed, opens from one
+ * control, and fades four seconds after the last touch. Same behaviour as the
+ * Android reader's bar, so a reader moving between them meets one idea.
+ */
+function readerControlsHTML(state, number, lang, navActions = '') {
+  return `
+      <div class="quran-reader__controls" data-reader-controls>
+        ${recitationToolbarHTML(state, number, lang, { omitPlay: true })}
+        ${hifzToolbarHTML(state, number, lang)}
+        ${navActions ? `<div class="quran-reader__toolbar">${navActions}</div>` : ''}
+      </div>`;
+}
+
+function recitationToolbarHTML(state, number, lang, { omitPlay = false } = {}) {
   const sp = state.surahPlayback || { active: false, surah: null, ayah: null, total: 0 };
   const active = sp.active && Number(sp.surah) === Number(number);
   const follow = state.settings.audio?.ayahFollow ?? true;
@@ -63,10 +93,7 @@ function recitationToolbarHTML(state, number, lang) {
   const num = String(parseInt(number, 10) || 0);
   return `
       <div class="quran-reader__toolbar">
-        <button type="button" class="btn btn--sm ${active ? 'btn--primary' : 'btn--secondary'}" data-action="surah-play" data-surah="${num}">
-          ${icon(active ? 'stop' : 'play', { size: 14 })}
-          ${active ? t('audio.reciteStop', lang) : t('audio.reciteSurah', lang)}
-        </button>
+        ${omitPlay ? '' : surahPlayButtonHTML(state, number, lang)}
         ${
           active || count > 1
             ? `<button type="button" class="btn btn--sm btn--ghost" data-action="quran-range-open" data-surah="${num}" title="${t('audio.rangeTitle', lang)}">
@@ -374,7 +401,7 @@ function sameMemoDeps(prev, next) {
   return prev.length === next.length && prev.every((d, i) => d === next[i]);
 }
 
-function surahReaderHTML(state, number) {
+function surahReaderHTML(state, number, navActions = '') {
   const lang = state.settings.language;
   const num = numberToInt(number);
 
@@ -440,9 +467,14 @@ function surahReaderHTML(state, number) {
       <h1 class="quran-reader__name-ar" dir="rtl" lang="ar">${escapeHTML(surahMeta.nameAr)}</h1>
       ${lang !== 'ar' ? `<p class="quran-reader__name-en">${escapeHTML(surahMeta.nameTransliteration)}${escapeHTML(nameEn)}</p>` : ''}
       <p class="quran-reader__meta">${escapeHTML(ayahCountText)} \u2022 ${t(surahMeta.revelationType === 'Meccan' ? 'quran.meccan' : 'quran.medinan', lang)}</p>
-      ${recitationToolbarHTML(state, number, lang)}
-      ${hifzToolbarHTML(state, number, lang)}
-    </header>`
+      <div class="quran-reader__identity-actions">
+        ${surahPlayButtonHTML(state, number, lang)}
+        <button type="button" class="icon-btn quran-reader__controls-toggle" data-action="reader-controls-toggle" aria-expanded="false" aria-controls="quran-reader-controls" aria-label="${t('card.more', lang)}" title="${t('card.more', lang)}">
+          ${icon('menu', { size: 18 })}
+        </button>
+      </div>
+    </header>
+    ${readerControlsHTML(state, number, lang, navActions)}`
     : '';
 
   // (v5.17.243, C46) The loading branch names where the reader tapped. A verse
@@ -732,13 +764,13 @@ export function renderQuran(state) {
         ${id ? `<a class="back-link" href="${buildHash(VIEWS.QURAN)}" data-action="navigate" data-view="${VIEWS.QURAN}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('quran.backToList', lang)}</a>` : `<h1 class="view__title">${t('quran.title', lang)}</h1>`}
       </div>
       <div class="quran-topbar__actions">
-        ${mushafLink}
-        ${recitersLink}
-        ${immersiveBtn}
+        ${id ? '' : mushafLink}
+        ${id ? '' : recitersLink}
+        ${id ? '' : immersiveBtn}
       </div>
     </header>
     ${!id ? `<p class="view__subtitle">${t('quran.subtitle', lang)}</p>${studyLinks}` : ''}
-    ${id ? surahReaderHTML(state, id) : surahListHTML(state)}
+    ${id ? surahReaderHTML(state, id, `${mushafLink}${recitersLink}${immersiveBtn}`) : surahListHTML(state)}
     ${immersiveExit}
   </section>`;
 }
