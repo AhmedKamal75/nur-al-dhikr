@@ -197,7 +197,13 @@ fun AdhkarScreen(onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.96f))
+                    // OPAQUE, NOT TRANSLUCENT. The bar sits over the matn, and at
+                    // 0.96 the matn ghosted through it - for Ayat al-Kursi that is
+                    // Qur'an showing through the chrome that is covering it, which
+                    // reads as a rendering fault rather than as a fade. The content
+                    // scrolls, so there is nothing to keep an eye on underneath: the
+                    // bar is solid and the reader scrolls it away.
+                    .background(MaterialTheme.colorScheme.background)
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
