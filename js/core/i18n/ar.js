@@ -1509,6 +1509,9 @@ export const ar = {
   'settings.quranTypeface': 'خط القارئ',
   'settings.quranTypefaceHint':
     'لا تُعرض هنا إلا الخطوط التي ترسم كل علامة من النص بنفسها، فلا تُترك علامة للجهاز.',
+  // (v5.17.347) Main's sentence, placed verbatim.
+  'settings.quranTypefaceNote':
+    'صفحة المصحف بخط أميري قرآن، ونصُّ القراءة بخط أميري لأنه يغطي كل العلامات.',
   'settings.accessibility': 'إمكانية الوصول',
   'settings.reduceMotion': 'تقليل الحركة',
   'settings.highContrast': 'تباين عالٍ',

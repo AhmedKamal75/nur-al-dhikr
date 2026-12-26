@@ -664,6 +664,13 @@ export function renderSettings(state, flags = {}) {
            governed by either row; it keeps its own face. -->
       <p class="field-label" id="quran-typeface-label">${t('settings.quranTypeface', lang)}</p>
       <p class="panel__subtext">${t('settings.quranTypefaceHint', lang)}</p>
+      <!-- (v5.17.347) One line for the thing that looks like an inconsistency
+           and is a choice: the page draws Amiri Quran, the reader draws Amiri.
+           The reason stays here rather than in the reader's line - Amiri
+           Quran's character map has no U+065E, and the corpus carries that
+           mark 1,807 times across 1,241 of 6,350 verses. A reader needs to
+           know the text is fully marked; he does not need a codepoint. -->
+      <p class="panel__subtext settings-typeface-note">${t('settings.quranTypefaceNote', lang)}</p>
       <div class="typeface-picker" role="radiogroup" aria-labelledby="quran-typeface-label">
         ${QURAN_TEXT_FONTS.map(
           (f) => `

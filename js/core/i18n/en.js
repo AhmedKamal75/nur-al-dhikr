@@ -1601,6 +1601,11 @@ export const en = {
   'settings.quranTypeface': 'Qur’an reader typeface',
   'settings.quranTypefaceHint':
     'Only faces that draw every mark of the text themselves, so nothing is left to the device.',
+  // (v5.17.347) Main's sentence, placed verbatim. The reason it explains stays
+  // in the code, not in the reader's line: Amiri Quran has no U+065E and the
+  // corpus carries that mark 1,807 times across 1,241 of 6,350 verses.
+  'settings.quranTypefaceNote':
+    'Amiri Quran is used on the mushaf page. The reading view uses Amiri, which covers every mark in the text.',
   'settings.accessibility': 'Accessibility',
   'settings.reduceMotion': 'Reduce Motion',
   'settings.highContrast': 'High Contrast',

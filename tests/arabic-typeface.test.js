@@ -173,3 +173,57 @@ describe('the control is reachable and bilingual', () => {
     );
   });
 });
+
+/* (v5.17.347) The line that explains the split. The reader draws Amiri Quran
+ * on the page and Amiri in the reading view, and until this line existed the
+ * only place that reasoning lived was a commit message. Two surfaces drawing
+ * two faces looks like a bug; it is a choice, and a choice a reader is not told
+ * about is a lie by omission. Main owns the words; this test keeps them the
+ * words Main ruled rather than a paraphrase that drifted in a later edit. */
+describe('the line that explains the page/reader split (v5.17.347)', () => {
+  const NOTE_EN =
+    'Amiri Quran is used on the mushaf page. The reading view uses Amiri, which covers every mark in the text.';
+  const NOTE_AR = 'صفحة المصحف بخط أميري قرآن، ونصُّ القراءة بخط أميري لأنه يغطي كل العلامات.';
+
+  const page = (lang) => {
+    const b = initialState();
+    return renderSettings({ ...b, settings: { ...b.settings, language: lang } });
+  };
+
+  test('both dictionaries carry the ruled sentence, verbatim', () => {
+    assert.equal(en['settings.quranTypefaceNote'], NOTE_EN);
+    assert.equal(ar['settings.quranTypefaceNote'], NOTE_AR);
+  });
+
+  test('it renders inside the Qur an reader group, between the hint and the picker', () => {
+    for (const [lang, sentence] of [
+      ['en', NOTE_EN],
+      ['ar', NOTE_AR],
+    ]) {
+      const out = page(lang);
+      const at = out.indexOf(sentence);
+      assert.ok(at > 0, `${lang}: the line is rendered`);
+      assert.ok(
+        at > out.indexOf('id="quran-typeface-label"'),
+        `${lang}: it comes after the group's label`
+      );
+      assert.ok(
+        at < out.indexOf('data-key="quranFont"'),
+        `${lang}: it comes before the picker it explains`
+      );
+      assert.ok(
+        at > out.indexOf('data-key="arabicFont"'),
+        `${lang}: it sits in the Qur an group, not the general Arabic one`
+      );
+    }
+  });
+
+  test('the reader gets the choice, not the codepoint', () => {
+    // Amiri Quran's character map has no U+065E and the corpus uses it 1,807
+    // times. That belongs in the code beside the mapping, where the next person
+    // to touch it will read it - not in a settings line a reader skims.
+    for (const sentence of [NOTE_EN, NOTE_AR]) {
+      assert.ok(!/065E|U\+/i.test(sentence), 'no codepoint in the reader-facing line');
+    }
+  });
+});
