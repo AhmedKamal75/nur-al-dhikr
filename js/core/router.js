@@ -6,7 +6,7 @@
  */
 
 import { store, actions } from './state.js';
-import { VIEWS, canonicalView } from './config.js';
+import { canonicalView } from './config.js';
 
 /** decodeURIComponent that survives malformed input. A truncated or
  *  mangled deep link (e.g. `#/category/%C3` — percent-escape cut mid-

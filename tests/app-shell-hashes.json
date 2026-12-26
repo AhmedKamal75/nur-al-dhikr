@@ -98,7 +98,7 @@
     "js/core/i18n/plural.js": "f016f92cf8c68d500e8523bcb7e9e8b06a5cbc174ab0ca7469bddaa54c86e2c3",
     "js/core/icons.js": "34684317dfdefc743b9f0f300201341f85a7743598a61d2f352107490b0b2bf8",
     "js/core/migration.js": "b2d1305f3ebaf821abace353e0c06d915b7b3c895bba21ed6b27c69cbb8449fc",
-    "js/core/router.js": "3d4577f757e8243c728260bb7277b1135a21b2599c21893127d620bec936a604",
+    "js/core/router.js": "26d5421feae72d10d38054c1fb63653e3be2a6fb5669fcda12c720f2e874073c",
     "js/core/schema.js": "b772a83677044843b4404859b8010f7e5377a4c6539f61caf04cef4c8e536ada",
     "js/core/state.js": "d44f3758cbdcd3603338a493c6169163eb1e592d0f2c3f9390607c4f1ebf123d",
     "js/core/state/actions.js": "f453654972cbce497e1d293b8076962349691ffd9d0208fdb94bf8842a079b33",
