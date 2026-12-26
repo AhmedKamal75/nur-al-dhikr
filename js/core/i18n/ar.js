@@ -1546,6 +1546,7 @@ export const ar = {
   'settings.content': 'عرض المحتوى',
   'settings.showTransliteration': 'إظهار النطق',
   'settings.showTranslation': 'إظهار الترجمة',
+  'settings.showTranslationSub': 'يُستخدم في الأذكار وبطاقات الأدعية.',
   'settings.quranTranslationHint':
     'تُحمَّل كل ترجمة عند فتحها ثم تعمل دون اتصال، ويبحث النص الكامل داخل الترجمة المختارة. الترجمة الأردية تُقرأ من اليمين إلى اليسار.',
   'settings.compareTranslation': 'ترجمة للمقارنة',
@@ -1836,7 +1837,7 @@ export const ar = {
   'hadith.grade.mawdu': 'موضوع: مكذوب منسوب — لا يُروى كحديث أبدًا.',
   'hadith.grade.mawduShort': 'موضوع',
   'hadith.allChapters': 'كل الأبواب',
-  'hadith.searchBook': 'ابحث داخل هذا الكتاب (عربي أو إنجليزي)…',
+  'hadith.searchBook': 'ابحث في هذا الكتاب (بالعربية أو بالرقم)',
   'hadith.searchAll': 'ابحث في كل الكتب (عربي أو إنجليزي)…',
   'hadith.searchScope': 'البحث في {a} من {b} كتب',
   // v5.2.75 cross-book search consent (BUG-09): bulk-fetching is explicit.

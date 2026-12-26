@@ -54,10 +54,12 @@ export function sheetLinkRow(labelKey, iconName, view, params = {}, lang = {}) {
 }
 
 /** A toggle row bound to a top-level settings boolean (CHANGE pipeline). */
-export function sheetToggleRow(settingsKey, labelKey, iconName, lang, checked) {
+export function sheetToggleRow(settingsKey, labelKey, iconName, lang, checked, subKey = '') {
   return `
   <label class="view-sheet__row view-sheet__row--toggle">
-    ${icon(iconName, { size: 18 })}<span class="view-sheet__label">${t(labelKey, lang)}</span>
+    ${icon(iconName, { size: 18 })}<span class="view-sheet__label">${t(labelKey, lang)}${
+      subKey ? `<span class="view-sheet__sub">${t(subKey, lang)}</span>` : ''
+    }</span>
     <span class="switch">
       <input type="checkbox" data-action="toggle-setting" data-key="${escapeHTML(settingsKey)}" ${checked ? 'checked' : ''} />
       <span class="switch__track"></span>

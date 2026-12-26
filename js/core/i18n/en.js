@@ -1640,6 +1640,10 @@ export const en = {
   'settings.content': 'Content Display',
   'settings.showTransliteration': 'Show Transliteration',
   'settings.showTranslation': 'Show Translation',
+  // The switch still governs adhkar and du'a cards; the six hadith collections ship
+  // Arabic only, so a reader who turns it on in a collection sees nothing change and
+  // is told the scope here rather than left to guess.
+  'settings.showTranslationSub': "Used in adhkar and du'a cards.",
   'settings.quranTranslationHint':
     'Each edition loads as you open it and then works offline; full-text search follows the edition you are reading. Urdu reads right-to-left.',
   'settings.compareTranslation': 'Compare translation',
@@ -1943,7 +1947,7 @@ export const en = {
   'hadith.grade.mawdu': 'Fabricated: falsely attributed — never quoted as hadith.',
   'hadith.grade.mawduShort': "Mawdu'",
   'hadith.allChapters': 'All chapters',
-  'hadith.searchBook': 'Search within this book (Arabic or English)\u2026',
+  'hadith.searchBook': 'Search within this book (Arabic or number)',
   'hadith.searchAll': 'Search all books (Arabic or English)\u2026',
   'hadith.searchScope': 'Searching {a} of {b} books',
   // v5.2.75 cross-book search consent (BUG-09): bulk-fetching is explicit.

@@ -3389,6 +3389,16 @@ a.view-sheet__row {
   flex: 1;
   min-width: 0;
 }
+/* A one-line description under a toggle's label (v5.17.348): the translation
+   switch still governs adhkar and du'a cards but no longer reaches the hadith
+   collections, so the row states its own scope. */
+.view-sheet__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
 .view-sheet__value {
   font-size: var(--fs-caption);
   color: var(--color-text-muted);

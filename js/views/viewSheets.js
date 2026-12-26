@@ -156,7 +156,8 @@ export function buildLibrarySheet(state) {
             'library.sheet.translation',
             'list',
             lang,
-            state.settings.showTranslation
+            state.settings.showTranslation,
+            'settings.showTranslationSub'
           ),
           sheetToggleRow(
             'showTransliteration',
@@ -236,7 +237,8 @@ export function buildCategorySheet(state) {
             'library.sheet.translation',
             'list',
             lang,
-            state.settings.showTranslation
+            state.settings.showTranslation,
+            'settings.showTranslationSub'
           ),
           sheetToggleRow(
             'showTransliteration',
@@ -291,7 +293,8 @@ export function buildHadithSheet(state) {
             'hadith.sheet.translation',
             'list',
             lang,
-            state.settings.showTranslation
+            state.settings.showTranslation,
+            'settings.showTranslationSub'
           ),
         ],
       },
@@ -346,7 +349,8 @@ export function buildHadithBookSheet(state) {
             'hadith.sheet.translation',
             'list',
             lang,
-            state.settings.showTranslation
+            state.settings.showTranslation,
+            'settings.showTranslationSub'
           ),
         ],
       },
