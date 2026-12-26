@@ -205,6 +205,18 @@ cat "$OUT/device-state.txt" || true
 echo "notification record:"
 grep -E "NotificationRecord\(.*pkg=$PKG.*channel=$CHANNEL_ALERT" "$OUT/notification.txt" | head -3 || true
 
+# DID IT ALERT AT ALL, OR ONLY APPEAR? The shade files it under "Silent" and this
+# emulator does not report itself silent (ro.audio.silent is empty), so the sound
+# question is open. Vibration is the other half and it is recorded by the platform
+# rather than heard by a person: if our package has a vibration in the system's own
+# history, the alert reached the reader's pocket even where no audio device exists.
+{
+  echo "vibration history for our package:"
+  adb shell dumpsys vibrator_manager 2>/dev/null | grep -iE "nuraldhikr|Vibration\{" | tail -5 || true
+  adb shell dumpsys vibrator 2>/dev/null | grep -iE "nuraldhikr" | tail -5 || true
+} > "$OUT/vibration.txt" 2>&1 || true
+cat "$OUT/vibration.txt" || true
+
 # THE PICTURE. The shade, expanded, with the notification in it.
 adb shell cmd statusbar expand-notifications || true
 sleep 3
