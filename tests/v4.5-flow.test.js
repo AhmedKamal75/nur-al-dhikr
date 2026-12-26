@@ -331,20 +331,26 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
     recitingAyahKey: null,
   });
 
-  test('English: "Juz 1 · 1/8", Western digits, "7 ayahs"', () => {
+  test('English: "Juz 1", Western digits, "7 ayahs" - and no fraction', () => {
     const html = renderMushaf(mushafState('en'));
-    // The topbar title reads the spread's juz label with Western digits.
-    assert.match(html, /mushaf-topbar__title[^>]*>\s*[^<]*Juz 1 · 1\/8/);
-    // The juz medallion inside the page head matches the same convention.
-    assert.match(html, /mushaf-page__juz-medallion">.*Juz 1 · 1\/8.*<\/span>/s);
+    // (2026-12-26) The head carries the juz and nothing derived: the eighth and
+    // its "approx." mark came off the page, because a printed mushaf's head has
+    // the surah label, the juz label and the folio. The eighth lives in the hizb
+    // drawer. These assertions fail if the fraction comes back.
+    assert.match(html, /mushaf-topbar__title[^>]*>\s*[^<]*Juz 1/);
+    assert.doesNotMatch(html, /Juz 1 · /, 'no fraction after the juz');
+    assert.doesNotMatch(html, /approx\./, 'and no approximate mark on the page');
+    assert.match(html, /mushaf-page__juz-medallion">.*Juz 1.*<\/span>/s);
     assert.match(html, /mushaf-surah-banner__meta">\s*7 ayahs/);
     // The page ORNAMENTS stay Eastern — they are the mushaf, not the chrome.
     assert.match(html, /mushaf-page__number">١</);
   });
 
-  test('Arabic: "الجزء ١ · ١/٨", Eastern digits, "٧ آيات" (plural 3-10)', () => {
+  test('Arabic: "الجزء ١", Eastern digits, "٧ آيات" (plural 3-10)', () => {
     const html = renderMushaf(mushafState('ar'));
-    assert.match(html, /mushaf-topbar__title[^>]*>\s*[^<]*الجزء ١ · ١\/٨/);
+    assert.match(html, /mushaf-topbar__title[^>]*>\s*[^<]*الجزء ١/);
+    assert.doesNotMatch(html, /الجزء ١ · /, 'no fraction after the juz');
+    assert.doesNotMatch(html, /تقريبًا/, 'and no approximate mark on the page');
     assert.match(html, /mushaf-surah-banner__meta">\s*٧ آيات/);
     assert.match(html, /mushaf-page__number">١/);
   });

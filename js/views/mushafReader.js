@@ -36,7 +36,6 @@ import {
   spreadLeftPage,
   nextSpreadPage,
   prevSpreadPage,
-  juzEighth,
 } from '../services/mushaf.js';
 import {
   VIEWS,
@@ -442,18 +441,18 @@ export function renderMushaf(state, { preview = false } = {}) {
  */
 export function juzLabelFor(meta, page, juz, lang) {
   const j = Number(juz);
-  const eighth = juzEighth(meta?.juzFirstPage, page, j);
   // (v5.17.314) A pending page has no juz; this used to print "undefined".
   // Absence is not a value: return empty, render nothing (null/'' coerce to 0).
   if (juz == null || juz === '' || !Number.isFinite(j) || j < 1) return '';
-  if (!Number.isFinite(Number(eighth))) return '';
-  // (v5.17.21) The eighth is derived by dividing the juz's page span, not read
-  // from a margin. Printing it as "1/8" in the page header gave an
-  // approximation the visual authority of printed data — while the hizb
-  // drawer, one screen away, carried an honest note saying positions are
-  // approximate. One convention, applied twice: the fraction is marked as
-  // estimated here too, and the raw number stays available on hover/tap.
-  return `${t('mushaf.juz', lang)} ${numFor(lang, j)} \u00B7 ${numFor(lang, eighth)}/${numFor(lang, 8)}${t('mushaf.approxMark', lang)}`;
+  // (2026-12-26) THE HEAD CARRIES WHAT THE PRINT CARRIES: the juz, and nothing
+  // derived. The eighth (juzEighth(), the juz's page span divided into eight)
+  // used to print here as "Juz 6 - 8/8 approx.": a number we computed, in a
+  // head that is otherwise a facsimile, marked approximate so it would not
+  // borrow the authority of printed data. The mark was honest and the number
+  // still did not belong - a printed mushaf's head carries the surah label, the
+  // juz label and the folio. The eighth stays where a reader asks that
+  // question, in the hizb drawer, and comes off the page.
+  return `${t('mushaf.juz', lang)} ${numFor(lang, j)}`;
 }
 
 /** Flip-anim classes vs the fullscreen transition: the --no-anim pref
