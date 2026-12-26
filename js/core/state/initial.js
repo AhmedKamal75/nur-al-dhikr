@@ -146,7 +146,7 @@ export function initialState() {
     // pageOrder tracks load recency for the bounded cache (v5.9.0) —
     // object keys sort integer-like page numbers numerically, so recency
     // cannot ride on key order.
-    mushaf: { meta: null, pages: {}, pageOrder: [] },
+    mushaf: { meta: null, lines: null, pages: {}, pageOrder: [] },
     // Per-word grammar (root/i'rab/sarf/POS) + English gloss, one entry per
     // surah, fetched lazily the first time word study is opened for that
     // surah. { [surahNumber]: { [ayahNumber]: [wordRecord, ...] } }

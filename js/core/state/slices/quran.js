@@ -115,7 +115,17 @@ export function reduceQuran(state, action) {
     }
 
     case 'MUSHAF_META_LOADED':
-      return { ...state, mushaf: { ...state.mushaf, meta: action.meta } };
+      // (2026-12-26) the line grid arrives with the index; a page renders its
+      // printed rows when it is here and falls back to reflow when it is not,
+      // so a failed grid fetch costs the print's line breaks, never the text.
+      return {
+        ...state,
+        mushaf: {
+          ...state.mushaf,
+          meta: action.meta,
+          ...(action.lines ? { lines: action.lines } : {}),
+        },
+      };
 
     case 'MUSHAF_PAGE_LOADED': {
       // (v5.9.0) bounded page cache: the DOM only ever holds 1 spread, but

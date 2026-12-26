@@ -108,6 +108,10 @@ export function renderAyahWords(
     // into the classic reader's reveal) and gain a display-only hide
     // class; bytes and structure are identical, tajweed markup included.
     hifz = null,
+    // (2026-12-26) the printed page's line grid names a slice of this verse:
+    // [fromRaw, toRaw] inclusive raw token indices. The words are the same
+    // words, split where the print splits them; nothing is reordered.
+    tokenRange = null,
   } = {}
 ) {
   const rawTokens = String(officialText || '')
@@ -138,8 +142,13 @@ export function renderAyahWords(
 
   // (v5.2.74, BUG-06) roving-tabindex anchor: the first tappable word.
   let firstTappable = null;
-  return rawTokens
-    .map((tok, rawIdx) => {
+  const sliceIdx =
+    Array.isArray(tokenRange) && tokenRange.length === 2
+      ? rawTokens.map((_, i) => i).filter((i) => i >= tokenRange[0] && i <= tokenRange[1])
+      : rawTokens.map((_, i) => i);
+  return sliceIdx
+    .map((rawIdx) => {
+      const tok = rawTokens[rawIdx];
       const canonIdx = canonIdxByRaw.get(rawIdx);
       // (v5.4.0, P0-2b) the printed horizontal sajdah-line accent rides
       // ONLY over سُجَّدًا in As-Sajdah 15 — matched harakat-folded (the

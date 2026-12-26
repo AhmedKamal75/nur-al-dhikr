@@ -1262,6 +1262,33 @@ body.tajweed-underlines-off .tajweed {
   display: inline;
 }
 
+/* (2026-12-26) The page as the print sets it: one row per printed line, drawn
+   from data/mushaf/lines.json. The row never wraps - its words are the words
+   the print puts on that line - so the row is justified to the measure with
+   word spacing instead of being reflowed. A row that cannot fit its measure
+   is a type-size question, not a wrapping one. */
+.mushaf-lines {
+  display: block;
+}
+.mushaf-line {
+  display: block;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+  /* Arabic is never letter-spaced: it breaks the joins. */
+  letter-spacing: normal;
+}
+.mushaf-line--centered {
+  text-align: center;
+  text-align-last: center;
+}
+.mushaf-line--banner,
+.mushaf-line--basmala {
+  white-space: normal;
+  text-align: center;
+  text-align-last: center;
+}
+
 .mushaf-ayah {
   cursor: pointer;
   border-radius: var(--radius-xs);
