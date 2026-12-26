@@ -1686,10 +1686,10 @@ job: (v5.12.0) keyboard drills for the players: Space = play/pause, m = mute, Ar
 
 job: Fully offline prayer time calculation from latitude/longitude/date using standard low-precision solar position astronomy (no network calls, no UI). (v4.3) DAY-RELATIVE HOURS: calculateTimes returns e…
 
-- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
+- exports: `METHODS` (const), `ASR_FACTORS` (const), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `FARD_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `methodAngleBits` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
-- i18n: `prayer.asrMethod`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
+- i18n: `prayer.asr`, `prayer.asrMethod`, `prayer.fajr`, `prayer.isha`, `prayer.maghrib`, `prayer.methodSource`, `prayer.offsetsNone`, `units.m`
 - routes: —
 
 ### `js/domain/prayerExport.js`
@@ -3001,7 +3001,7 @@ job: (v4.6.0) The Prayer page is FOCUSED: the next-prayer hero, the day's times,
 - exports: `PRAYER_ICONS` (object), `prayerPlaceName` (function), `alertStatusHTML` (function), `renderPrayer` (function), `sunnahPanelHTML` (function), `qadaPanelHTML` (function), `adhanPanelHTML` (function), `monthTimetableContext` (function), `buildMonthModal` (function), `calcPanelHTML` (function), `profilesPanelHTML` (function)
 - emits: `location-profile-apply`, `location-profile-save`, `plog-month-shift`, `plog-month-today`, `prayer-adhan-clear`, `prayer-adhan-import`, `prayer-enable-notifications`, `prayer-log-cycle`, `prayer-manual-location`, `prayer-month-ics`, `prayer-month-nav`, `prayer-month-print`, `prayer-request-location`, `prayer-set-alert-mode`, `prayer-test-sound`, `prayer-use-city`, `qada-add`, `qada-clear-prayer`, `qada-complete`, `sunnah-toggle`, `toggle-prayer-alert`, `toggle-prayer-quiet`, `toggle-prayer-quiet-cancel`
 - handles: —
-- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.monthCount`, `plog.mostMissed`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled`, `prayer.adhanClear`, `prayer.adhanCustomSet` (+84 more)
+- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.monthCount`, `plog.mostMissed`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled`, `prayer.adhanClear`, `prayer.adhanCustomSet` (+83 more)
 - routes: —
 
 ### `js/views/qibla.js`
@@ -3668,6 +3668,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `EVENING_WINDOW`: `js/domain/adhkarTiming.js`
 - `EVENT_LABELS`: `js/domain/calendar.js`
 - `FADE_SECONDS`: `js/domain/sleepTimer.js`
+- `FARD_PRAYERS`: `js/domain/prayer.js`
 - `FASTING_CATEGORIES`: `js/domain/fasting.js`
 - `FASTING_HORIZON_DAYS`: `js/domain/fasting.js`
 - `FAULT_RESCUE_PREFIX`: `js/core/storage.js`
@@ -4717,6 +4718,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mergeQuranHits`: `js/domain/rootAwareSearch.js`
 - `mergeStudyContextParams`: `js/views/studyContext.js`
 - `mergedClickHandlers`: `js/app/events.js`
+- `methodAngleBits`: `js/domain/prayer.js`
 - `migrate`: `js/core/migration.js`
 - `migrateFocusAutoAdvanceSetting`: `js/core/state/store.js`
 - `milestoneBadges`: `js/domain/milestones.js`
@@ -6526,7 +6528,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `families`: `js/domain/tajweed.js`
 - `family`: `js/app/fileImports.js`, `js/core/config/quran.js`, `js/domain/planExport.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/views/mushafReader.js`, `js/views/roots.js`, `js/views/tajweedSettings.js`
 - `fans`: `js/core/state/reducer.js`
-- `fard`: `js/domain/qada.js`, `js/domain/sunnah.js`
+- `fard`: `js/domain/prayer.js`, `js/domain/qada.js`, `js/domain/sunnah.js`
 - `fast`: `js/app/handlers/speech.js`
 - `fastedtoday`: `js/domain/worship.js`
 - `fasting`: `js/core/state/slices/worship.js`, `js/domain/fasting.js`, `js/domain/ramadan.js`, `js/views/ramadan.js`
@@ -7233,6 +7235,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `metadata`: `js/domain/ayahStep.js`, `js/services/mediaSession.js`
 - `metal`: `js/views/zakat.js`
 - `meter`: `js/views/offline.js`
+- `methodanglebits`: `js/domain/prayer.js`
 - `methods`: `js/domain/prayer.js`
 - `micro`: `js/domain/celebrate.js`
 - `migrate`: `js/core/migration.js`
@@ -9141,7 +9144,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/prayer-umm-al-qura-external.test.js` — (v5.17.320, C97a) the one prayer expectation in this repository that comes from outside it. Every other prayer test either computes an interval with the app and asserts (pins: `../js/domain/prayer.js`)
 - `tests/prayer.test.js` — the prayer-time engine's first direct test file (v4.3). The engine had ZERO tests through v4.2 despite being the app's daily-critical computation, which is exactly how the wrapped-midnight (pins: `../js/domain/adhkarTiming.js`, `../js/domain/prayer.js`, `../js/domain/ramadan.js`)
 - `tests/prayerAlert.test.js` — v3.8 real-Adhan alert logic: the pure source-resolution matrix, user-file validation, and the sanitized adhanMode setting. Playback itself (HTMLAudio/AudioContext) (pins: `../js/core/config.js`, `../js/services/audioStore.js`, `../js/services/prayerSound.js`)
-- `tests/prayerAlerts.test.js` — item 17 (prayer alerts, honest path) gates: 1. every ICS event carries an at-time VALARM (both builders, one shared definition — the calendar fallback must actually alert); (pins: `../js/domain/prayerExport.js`, `../js/views/prayer.js`)
+- `tests/prayerAlerts.test.js` — item 17 (prayer alerts, honest path) gates: 1. every ICS event carries an at-time VALARM (both builders, one shared definition — the calendar fallback must actually alert); (pins: `../js/core/i18n/en.js`, `../js/domain/prayerExport.js`, `../js/views/prayer.js`)
 - `tests/prayerExport.test.js` — .ics prayer-times export (v5.2.0). Pure domain: event counts, midnight-wrap dates, escaping, filenames. (pins: `../js/domain/prayerExport.js`)
 - `tests/prayerInsights.test.js` — (v5.10.1) prayer-log analytics (best streak, 30-day insights) plus the iqama-wait sanitizer allowlist. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/prayerLog.js`)
 - `tests/prayerLog.test.js` — tri-state five-prayer log (pure module) (pins: `../js/domain/prayerLog.js`)

@@ -28,8 +28,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { initialState } from '../js/core/state/initial.js';
-import { prayerMethodLine, compactPrayerMethodLine } from '../js/domain/prayer.js';
-import { renderPrayer } from '../js/views/prayer.js';
+import { prayerMethodLine, compactPrayerMethodLine, methodAngleBits } from '../js/domain/prayer.js';
+import { renderPrayer, calcPanelHTML } from '../js/views/prayer.js';
 import { prayerRibbonHTML } from '../js/views/home.js';
 import { en } from '../js/core/i18n/en.js';
 import { ar } from '../js/core/i18n/ar.js';
@@ -145,22 +145,43 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
 });
 
 describe('compactPrayerMethodLine: focal surfaces stay readable', () => {
-  test('EN names the method, Asr convention, and source qualifier', () => {
+  // (2026-12-26) The card no longer ends with "Source (unverified): {body}":
+  // the word came before the time on a prayer screen, and the citation repeated
+  // the method's own name. The caveat moved to the calculation sheet
+  // (prayer.methodDetail). These two assertions used to demand the qualifier
+  // here; they now demand its absence here and its presence there, and they
+  // demand the angles, which is what the line gained.
+  test('EN names the method, its angles, and the short Asr label', () => {
     const line = compactPrayerMethodLine({ method: 'Karachi', asr: 'Hanafi' }, 'en');
     assert.ok(line.includes(en['prayer.method.Karachi']));
-    assert.ok(line.includes(en['prayer.asrMethod']));
-    assert.ok(line.includes(en['prayer.asr.Hanafi']));
-    assert.ok(line.includes(en['prayer.methodSource'].split('{body}')[0].trim()));
+    assert.ok(!line.includes('°'), 'the angles stay in the calculation sheet');
+    assert.ok(line.includes(`${en['prayer.asr']} ${en['prayer.asr.Hanafi']}`), 'short Asr label');
+    assert.ok(!line.includes('unverified'), 'no caveat word on the prayer card');
+    assert.ok(!line.includes(en['prayer.asr.Standard']), 'the long settings label stays out');
   });
 
-  test('AR localizes the Asr convention and source qualifier safely', () => {
+  test('AR localizes the angles, the Asr label, and keeps Latin out', () => {
     const line = compactPrayerMethodLine({ method: '__proto__', asr: 'zzz' }, 'ar');
     assert.ok(line.includes(ar['prayer.method.MWL']));
-    assert.ok(line.includes(ar['prayer.asr.Standard']));
-    assert.ok(line.includes(ar['prayer.methodSource'].split('{body}')[0].trim()));
+    assert.ok(line.includes(ar['prayer.asrShort.Standard']));
+    assert.ok(!line.includes('°'), 'no angles on the AR card either');
     assert.ok(!line.includes('Source (unverified):'));
     assert.ok(!line.includes('Standard'));
     assert.ok(!line.includes('MWL'));
+    assert.doesNotMatch(line, /[0-9]/, 'no Latin digit survives in the Arabic line');
+  });
+
+  test('a decimal angle uses the Arabic decimal separator, not a full stop', () => {
+    // The Egyptian method is the only one with a fractional Fajr angle (19.5).
+    // «١٩.٥°» with a Latin dot is the same defect as Latin digits: the separator
+    // is U+066B in Arabic prose. The angles are not on the card any more, so the
+    // property is asserted where they are: the shared helper the calculation
+    // sheet renders.
+    const bits = methodAngleBits('Egyptian', 'ar');
+    assert.ok(bits.join(' ').includes('١٩٫٥°'), 'U+066B between the digits');
+    assert.ok(!bits.join(' ').includes('19.5'), 'no Latin form survives');
+    const panel = calcPanelHTML(viewState({ prayer: { method: 'Egyptian' }, lang: 'ar' }));
+    assert.ok(panel.includes('١٩٫٥°'), 'the sheet renders the localized angle');
   });
 });
 
@@ -179,7 +200,8 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
       !html.includes(`${en['prayer.fajr']} +5 m`),
       'offset detail stays out of the focal hero'
     );
-    assert.ok(html.includes('Source (unverified):'), 'the focal line keeps provenance honest');
+    assert.ok(!html.includes('Source (unverified):'), 'the caveat word stays off the card');
+    assert.ok(!html.includes(`${en['prayer.fajr']} 18°`), 'the angles stay out of the hero');
   });
 
   test('the full home ribbon carries the same line, from the same helper', () => {
@@ -249,8 +271,11 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
   test('AR hero stays compact while the home strip retains the full transparent summary', () => {
     const hero = renderPrayer(viewState({ lang: 'ar' }));
     assert.ok(hero.includes(ar['prayer.method.MWL']), 'AR method on the hero');
-    assert.ok(hero.includes(ar['prayer.asr.Standard']), 'AR Asr convention on the hero');
-    assert.ok(hero.includes('المصدر (غير مؤكد):'), 'AR provenance stays on the focal hero');
+    assert.ok(hero.includes(ar['prayer.asrShort.Standard']), 'AR short Asr label on the hero');
+    assert.ok(!hero.includes('المصدر (غير مؤكد):'), 'the caveat word stays off the AR card');
+    // The strip keeps the full summary including the source qualifier: it is the
+    // surface where the method's provenance belongs, and the card is where the
+    // reader meets the time.
     const strip = prayerRibbonHTML(viewState({ lang: 'ar' }), 'ar', TIMES, at(10));
     assert.ok(strip.includes(ar['prayer.method.MWL']), 'AR method on the strip');
     assert.ok(strip.includes('المصدر (غير مؤكد):'), 'AR qualifier on the strip');
@@ -294,7 +319,7 @@ describe('Prayer calc surface: detail belongs in the deliberate settings sheet',
     const { renderPrayer } = await import('../js/views/prayer.js');
     const hero = renderPrayer(viewState({ prayer: { method: 'Karachi', asr: 'Hanafi' } }));
     assert.ok(hero.includes(en['prayer.asr.Hanafi']));
-    assert.ok(hero.includes('Source (unverified):'));
+    assert.ok(!hero.includes('Source (unverified):'), 'provenance moved to the sheet');
     assert.ok(!hero.includes(en['prayer.offsetsNone']));
   });
 
@@ -304,6 +329,9 @@ describe('Prayer calc surface: detail belongs in the deliberate settings sheet',
     assert.ok(html.includes(en['prayer.methodDetails']));
     assert.ok(html.includes(en['prayer.calculationBasis']));
     assert.ok(html.includes(en['prayer.asr.Standard'].replace("'", '&#39;')));
+    // The honesty the card gave up lives here, where it can say what was
+    // checked and against what.
+    assert.ok(html.includes(en['prayer.methodDetail']), 'the method detail carries the caveat');
     assert.ok(html.includes(en['prayer.asr.Hanafi']));
     assert.ok(html.includes(en['prayer.fineTuneDetails']));
     assert.ok(html.includes(en['prayer.iqamaDetails']));

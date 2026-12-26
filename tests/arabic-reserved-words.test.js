@@ -49,6 +49,11 @@ const ALLOWED = new Set([
   'onboarding.notificationsPrime',
   'prayer.adhanVolume',
   'prayer.alertMode',
+  // (2026-12-26) the alert notice itself: the lead and the condition line
+  // that says what else has to be true for an alert to arrive. These are
+  // about notifications, which is what the two words are reserved for.
+  'prayer.alertNoticeDetail',
+  'prayer.alertNoticeLead',
   'prayer.alertOff',
   'prayer.alertOffNote',
   'prayer.alertOn',

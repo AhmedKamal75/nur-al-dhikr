@@ -23,6 +23,7 @@ import {
   prayerMethodLine,
   prayerZoneName,
   compactPrayerMethodLine,
+  methodAngleBits,
   METHODS,
   ASR_FACTORS,
   OFFSET_PRAYERS,
@@ -56,6 +57,17 @@ import {
 import { digits, prayerCount } from '../core/i18n/plural.js';
 
 const PRAYER_ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+/**
+ * Methods whose angles have been compared against the authority's own timetable
+ * for a city, rather than only against the convention the method publishes.
+ * The distinction matters because prayer.methodDetail states that no monthly
+ * table was compared: true for six of the seven, false for this one, whose
+ * provenance (four months across Cairo, Alexandria, Aswan and Matruh, maximum
+ * disagreement two minutes) is written for the home screen instead.
+ */
+const METHODS_COMPARED_WITH_TABLE = new Set(['Egyptian']);
+
 export const PRAYER_ICONS = {
   fajr: 'sunrise',
   sunrise: 'sun',
@@ -86,14 +98,21 @@ export function prayerPlaceName(p, lang) {
 export function alertStatusHTML(status, lang) {
   const mode = status && typeof status.mode === 'string' ? status.mode : 'unknown';
   const count = Math.floor(Number(status?.count)) || 0;
+  // (2026-12-26) The condition, not just the permission. An alert on the web
+  // needs the reader's browser to run the app in the background, the browser
+  // decides when that happens, it stops when the reader stops using the app,
+  // and on Safari and Firefox an alert only fires while a tab is open. The
+  // permission line alone was true and not enough: a reader could grant it,
+  // close the tab, get nothing, and have been told nothing false.
+  const conditionLine = `<p class="panel__subtext prayer-reliability__condition">${t('prayer.alertNoticeDetail', lang)}</p>`;
   if (mode === 'triggers' && count > 0) {
-    return `<p class="panel__subtext prayer-reliability">${icon('bell', { size: 14 })} ${t('prayer.reliabilityArmed', lang, { n: count })}</p>`;
+    return `<p class="panel__subtext prayer-reliability">${icon('bell', { size: 14 })} ${t('prayer.reliabilityArmed', lang, { n: count })}</p>${conditionLine}`;
   }
   if (mode === 'tab') {
     return `<p class="panel__subtext prayer-reliability">${icon('bell', { size: 14 })} ${t('prayer.reliabilityTab', lang)} <button type="button" class="link-btn link-btn--sm" data-action="prayer-month-ics">${icon('calendar', { size: 13 })} ${t('prayer.addToCalendar', lang)}</button></p>`;
   }
   if (mode === 'permission') {
-    return `<p class="panel__subtext prayer-reliability">${icon('bell', { size: 14 })} ${t('prayer.reliabilityPermission', lang)} <button type="button" class="link-btn link-btn--sm" data-action="prayer-enable-notifications">${t('prayer.enableNotifications', lang)}</button></p>`;
+    return `<p class="panel__subtext prayer-reliability">${icon('bell', { size: 14 })} ${t('prayer.alertNoticeLead', lang)} <button type="button" class="link-btn link-btn--sm" data-action="prayer-enable-notifications">${t('prayer.enableNotifications', lang)}</button></p>${conditionLine}`;
   }
   return '';
 }
@@ -321,13 +340,21 @@ export function renderPrayer(state) {
         <span class="next-prayer-card__label">${t('prayer.next', lang)}</span>
         <span class="next-prayer-card__name">${icon(PRAYER_ICONS[next.name] || 'sun', { size: 22 })} ${t('prayer.' + next.name, lang)}</span>
         <span class="next-prayer-card__countdown">${t('prayer.in', lang)} <span data-prayer-countdown dir="ltr">${hrsUntil > 0 ? t('units.h', lang, { n: digits(hrsUntil, lang) }) + ' ' : ''}${t('units.m', lang, { n: digits(remMins, lang) })}</span></span>
-        <span class="next-prayer-card__method">${compactPrayerMethodLine(p, lang)}</span>
       </div>
       <div class="next-prayer-card__place">
         ${icon('location', { size: 13 })}
         <span>${placeName}</span>${clock.timeZone ? ` <span class="next-prayer-card__tz">${escapeHTML(prayerZoneName(clock.timeZone))}</span>` : ''}
         <button type="button" class="link-btn link-btn--sm next-prayer-card__change" data-action="prayer-manual-location">${t('prayer.changeLocation', lang)}</button>
       </div>
+      ${
+        /* (2026-12-26) The method line is a card-wide row, not a column inside
+           the main block. Inside it, the line had 188-210px at 360dp because
+           the place rail takes the rest of the row, so it wrapped in both
+           languages no matter how short the string was. Measured on the real
+           element: it needs 230-360px on one line and the card's inner width is
+           304px, so the row has to be the card's width. */ ''
+      }
+      <span class="next-prayer-card__method">${compactPrayerMethodLine(p, lang)}</span>
     </div>
 
     <section class="panel panel--times">
@@ -736,20 +763,11 @@ export function calcPanelHTML(state) {
   // Explainer for the active method: defining angles + region + note.
   const m = METHODS[p.method] || METHODS.MWL;
   const methodId = METHODS[p.method] ? p.method : 'MWL';
-  const angleBits = [];
-  if (Number.isFinite(m.fajr)) angleBits.push(`${t('prayer.fajr', lang)} ${m.fajr}°`);
-  if (Number.isFinite(m.isha)) angleBits.push(`${t('prayer.isha', lang)} ${m.isha}°`);
-  else if (m.ishaMinutesAfterMaghrib)
-    // (v5.17.320, C97) The interval reads in the reader's numerals and the
-    // app's own minute unit. It printed "+120 min" on an Arabic page — a Latin
-    // numeral and a Latin unit, on the same screen the 318 release made
-    // Arabic-Indic everywhere else, and the language sweep walked past it. The
-    // plus sign stays: it is notation, the same way the degree sign beside a
-    // qibla bearing is, and the number beside it is what localizes.
-    angleBits.push(
-      `${t('prayer.isha', lang)} +${t('units.m', lang, { n: digits(m.ishaMinutesAfterMaghrib, lang) })}`
-    );
-  if (m.maghribAngle) angleBits.push(`${t('prayer.maghrib', lang)} ${m.maghribAngle}°`);
+  // One definition of "the angles this method publishes", shared with the
+  // next-prayer card so the two surfaces cannot print different numbers for the
+  // same method. It also localizes the digits: this line printed "فجر 19.5°"
+  // on an Arabic page until 2026-12-26, while the card beside it read ١٩٫٥.
+  const angleBits = methodAngleBits(methodId, lang);
   // (v5.17.40) provenance: the source body rides the domain METHODS entry
   // (mirroring data/prayer-methods.json), rendered through the bilingual
   // prayer.methodSource label — same explainer area as the note, no new UI.
@@ -790,6 +808,17 @@ export function calcPanelHTML(state) {
       <summary>${t('prayer.methodDetails', lang)}</summary>
       <div class="prayer-calc-panel__details-body">
         <p class="panel__subtext">${escapeHTML(angleBits.join(' · '))}</p>
+        ${
+          // (2026-12-26) The caveat the card used to open with ("Source
+          // (unverified)") lives here now, where it can say what was checked and
+          // against what. Not shown for a method whose angles HAVE been compared
+          // against an authority's own timetable - the paragraph would be false
+          // for it. Only the Egyptian method has, and its detail is the
+          // provenance paragraph written for the home screen.
+          METHODS_COMPARED_WITH_TABLE.has(methodId)
+            ? ''
+            : `<p class="panel__subtext">${t('prayer.methodDetail', lang)}</p>`
+        }
         ${sourceBody ? `<p class="panel__subtext">${t('prayer.methodSource', lang, { body: sourceBody })}</p>` : ''}
         <p class="panel__subtext">${t('prayer.calculationBasis', lang)}</p>
       </div>

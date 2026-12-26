@@ -1751,6 +1751,7 @@ a.worship-row:hover {
    ========================================================================== */
 .next-prayer-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-5) var(--space-5);
@@ -1801,6 +1802,12 @@ a.worship-row:hover {
    than a surface token. Logical properties only. */
 .next-prayer-card__method {
   display: block;
+  /* (2026-12-26) A card-wide row of its own: inside the main column the line
+     got 188-210px at 360dp and wrapped in every language, while the card's
+     inner width is 304px and the longest line needs 360. flex-basis:100% puts
+     it on the next row of the wrapped card, under both the countdown and the
+     place rail. */
+  flex-basis: 100%;
   margin: 0;
   margin-block-start: 2px;
   font-size: var(--fs-caption);

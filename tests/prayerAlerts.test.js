@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 
 import { buildMonthICS, buildMonthTimetable, buildPrayerICS } from '../js/domain/prayerExport.js';
 import { alertStatusHTML, renderPrayer } from '../js/views/prayer.js';
+import { en } from '../js/core/i18n/en.js';
 
 const TIMES = { fajr: 5.5, sunrise: 7, dhuhr: 12.5, asr: 15.75, maghrib: 18.25, isha: 19.75 };
 const DAY = new Date(2026, 8, 4, 12, 0, 0);
@@ -53,10 +54,25 @@ describe('alertStatusHTML: honest modes, silent otherwise', () => {
     assert.ok(html.includes('Add to calendar'), 'CTA labeled');
   });
 
-  test('permission mode offers the one-tap ask', () => {
+  test('permission mode offers the one-tap ask and states the whole condition', () => {
+    // (2026-12-26) The line used to say permission alone, which was true and not
+    // enough: a reader could grant it, close the tab, get nothing, and have been
+    // told nothing false. The lead names the ask; the detail says what else has
+    // to be true and who decides when it runs.
     const html = alertStatusHTML({ mode: 'permission', count: 0 }, 'en');
-    assert.ok(html.includes('need notification permission'), 'ask context stated');
+    assert.ok(html.includes(en['prayer.alertNoticeLead']), 'the ask is stated');
+    assert.ok(html.includes(en['prayer.alertNoticeDetail']), 'the condition is stated');
+    assert.ok(html.includes('browser decides when it runs'), 'the deciding is named');
+    assert.ok(html.includes('Safari and Firefox'), 'the case where it cannot work is named');
     assert.ok(html.includes('data-action="prayer-enable-notifications"'), 'enable CTA rides along');
+  });
+
+  test('armed mode states the condition beside the pre-scheduled count', () => {
+    const html = alertStatusHTML({ mode: 'triggers', count: 4 }, 'en');
+    assert.ok(
+      html.includes(en['prayer.alertNoticeDetail']),
+      'the condition rides the armed state too'
+    );
   });
 
   test('off, unknown and hostile states render nothing', () => {

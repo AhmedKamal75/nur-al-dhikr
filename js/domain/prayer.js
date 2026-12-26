@@ -605,25 +605,69 @@ export function decimalHoursToDate(baseDate, decimalHours) {
  * adjustment detail out of the next-prayer hero; the full calculation sheet
  * remains the deliberate place for that information.
  */
+/**
+ * The defining angles of a method as parts: Fajr below the horizon, Isha below
+ * the horizon or as a fixed interval where the method gives minutes, and
+ * Maghrib's angle where one is published.
+ *
+ * Shared by the next-prayer card and the calculation sheet so the two cannot
+ * print different numbers for the same method. Arabic sentences read
+ * Arabic-Indic digits and U+066B as the decimal separator, like every other
+ * quantity in the interface; the degree sign and the plus sign are notation
+ * and stay.
+ */
+export function methodAngleBits(methodId, lang) {
+  const m = Object.hasOwn(METHODS, methodId) ? METHODS[methodId] : METHODS.MWL;
+  const num = (value) =>
+    lang === 'ar' ? digits(String(value), lang).replace('.', '\u066b') : String(value);
+  const bits = [];
+  if (Number.isFinite(m.fajr)) bits.push(`${t('prayer.fajr', lang)} ${num(m.fajr)}°`);
+  if (Number.isFinite(m.isha)) bits.push(`${t('prayer.isha', lang)} ${num(m.isha)}°`);
+  else if (m.ishaMinutesAfterMaghrib)
+    bits.push(
+      `${t('prayer.isha', lang)} +${t('units.m', lang, { n: digits(m.ishaMinutesAfterMaghrib, lang) })}`
+    );
+  if (m.maghribAngle) bits.push(`${t('prayer.maghrib', lang)} ${num(m.maghribAngle)}°`);
+  return bits;
+}
+
+/**
+ * Compact method summary for focal prayer surfaces: the method's name, the
+ * angles that define it, and the Asr juristic method in its short form.
+ *
+ * (2026-12-26) This used to end with "Source (unverified): {body}" - the word
+ * "unverified" was the first thing a reader met on a prayer time, before the
+ * time itself, and the citation repeated the method's own name. The caveat is
+ * not dropped: it moves to the calculation sheet, where prayer.methodDetail
+ * says what was checked, against what, and what was not. The Asr label is the
+ * short form (Standard / المعتاد) because the settings label
+ * "Standard (Shafi'i / Maliki / Hanbali)" alone made the line wrap at 360dp.
+ *
+ * Hostile prefs degrade like the engine: unknown method → MWL, unknown Asr →
+ * Standard. Pure (prefs/lang → string).
+ */
 export function compactPrayerMethodLine(prefs, lang) {
   const p = prefs && typeof prefs === 'object' ? prefs : {};
   const methodId =
     typeof p.method === 'string' && Object.hasOwn(METHODS, p.method) ? p.method : 'MWL';
   const asrId = typeof p.asr === 'string' && Object.hasOwn(ASR_FACTORS, p.asr) ? p.asr : 'Standard';
   const methodKey = `prayer.method.${methodId}`;
-  const methodName = t(methodKey, lang) === methodKey ? METHODS[methodId].name : t(methodKey, lang);
-  // (B170) the citation read the English `source.body` while the dictionary has
-  // carried the institution's Arabic name all along (prayer.method.<id>). The
-  // card cited its own source in the wrong language; it reads the same key the
-  // method name does, so there is one name per institution, not two.
-  const sourceBody = t(methodKey, lang) === methodKey ? '' : methodName;
-  const sourceBit = sourceBody ? t('prayer.methodSource', lang, { body: sourceBody }) : '';
-  return [
-    `${methodName} · ${t('prayer.asrMethod', lang)}: ${t(`prayer.asr.${asrId}`, lang)}`,
-    sourceBit,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const named = t(methodKey, lang);
+  // (B170) the dictionary carries each institution's name in both languages;
+  // the English body in METHODS is the fallback, not the source of truth.
+  const methodName = named === methodKey ? METHODS[methodId].name : named;
+  // The short Asr label exists only where the settings label is long (Standard);
+  // Hanafi is already one word in both languages, so it falls through to it.
+  const shortKey = `prayer.asrShort.${asrId}`;
+  const shortNamed = t(shortKey, lang);
+  const asrShort = shortNamed === shortKey ? t(`prayer.asr.${asrId}`, lang) : shortNamed;
+  // (2026-12-26) The angles are NOT on the card. Measured on the real element
+  // at 360dp the card's inner width is 304px, and the line with the angles needs
+  // 304-360px in English - every method but one would wrap. Without them the
+  // longest English form is ~250px and the longest Arabic ~200px, which fits
+  // with room. The angles are one tap away in the calculation sheet, which
+  // renders the same methodAngleBits() this file exports.
+  return [methodName, `${t('prayer.asr', lang)} ${asrShort}`].filter(Boolean).join(' · ');
 }
 
 /**

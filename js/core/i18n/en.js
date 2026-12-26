@@ -1066,6 +1066,7 @@ export const en = {
   'prayer.asrMethod': 'Asr Juristic Method',
   'prayer.asr.Standard': "Standard (Shafi'i / Maliki / Hanbali)",
   'prayer.asr.Hanafi': 'Hanafi',
+  'prayer.asrShort.Standard': 'Standard',
   'prayer.methodDetails': 'How this calculation is defined',
   'prayer.calculationBasis':
     'Times are calculated on this device from the saved coordinates, date, selected method and Asr convention. Different local authorities may use different conventions.',
@@ -1141,6 +1142,8 @@ export const en = {
   // (v5.17.41) the unverified qualifier rides the label itself, so an
   // unverified body can never render as an endorsement.
   'prayer.methodSource': 'Source (unverified): {body}',
+  'prayer.methodDetail':
+    "This time comes from the angles the method publishes: Fajr and Isha below the horizon, and Asr at the shadow ratio the juristic method gives. The angles were checked against the method's published convention, not against an authority's timetable for a city — for this method no monthly table was compared, and no local sighting or mosque timetable is reflected here. Where a body publishes times and never angles, what is unconfirmed is the convention the angles are attributed to, not the arithmetic or the times themselves.",
   'prayer.offsetsTitle': 'Fine-tune times (minutes)',
   'prayer.offsetsHint':
     'Shift any prayer ±60 minutes — e.g. to match your local mosque. Applies everywhere: the timetable, alerts and fasting.',
@@ -1161,6 +1164,10 @@ export const en = {
   'prayer.reliabilityTab':
     'Adhan alerts fire only while the app is open. This browser cannot pre-schedule them in the background.',
   'prayer.reliabilityPermission': 'Adhan alerts need notification permission to fire.',
+  'prayer.alertNoticeLead':
+    'An alert needs permission to notify, and a browser willing to run it in the background.',
+  'prayer.alertNoticeDetail':
+    'That means the app on your home screen and opened often; the browser decides when it runs, and it stops if you stop. In Safari and Firefox an alert fires only while a tab is open.',
   'prayer.addToCalendar': 'Add to calendar',
   'prayer.enableNotifications': 'Enable notifications',
   'prayer.notifGranted': 'Notifications enabled — alerts can now fire.',
