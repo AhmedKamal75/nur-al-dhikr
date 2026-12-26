@@ -1028,13 +1028,68 @@ export function homeInvitesHTML(state, today = new Date()) {
   const ctaLink = (view, params, label, extraAttrs = '') => `
         <a class="panel--nudge__cta" href="${buildHash(view, params)}" data-action="navigate" data-view="${view}"${extraAttrs}>${label} ${goIcon(lang, 12)}</a>`;
 
+  // (2026-12-26) the two spans that run over days: which copy prefix says it and
+  // where its CTA leads. Rendering instruction, so it lives with the surface;
+  // the span's own day count comes from hijriInviteState, never from here.
+  // The keys are written out rather than built from a prefix: a key assembled
+  // at runtime is a key no one can grep, and the i18n audit calls it an orphan.
+  const SPAN_INVITE = {
+    lastTenNights: {
+      view: VIEWS.RAMADAN,
+      params: {},
+      copy: {
+        titleIn: 'home.invite.lastTenTitleIn',
+        bodyIn: 'home.invite.lastTenBodyIn',
+        titleLast: 'home.invite.lastTenTitleLast',
+        bodyLast: 'home.invite.lastTenBodyLast',
+        cta: 'home.invite.lastTenCta',
+      },
+    },
+    sixOfShawwal: {
+      view: VIEWS.CALENDAR,
+      // The fasting panel is a collapsed disclosure on that page; the route
+      // names it so the tap lands with it open (see stateSub's opener).
+      params: { open: 'fasting' },
+      openPanel: 'fasting',
+      copy: {
+        titleIn: 'home.invite.sixTitleIn',
+        bodyIn: 'home.invite.sixBodyIn',
+        titleLast: 'home.invite.sixTitleLast',
+        bodyLast: 'home.invite.sixBodyLast',
+        cta: 'home.invite.sixCta',
+      },
+    },
+  };
+
   // One builder per invitation; INVITE_IDS (domain/homeInvitations.js) is
   // the render order, so the order lives in exactly one place.
   const builders = {
     hijri: () => {
       if (!shouldShowInvite('hijri', today, dismissed)) return '';
-      const st = hijriInviteState(today);
+      const st = hijriInviteState(today, state.occasionContent?.entries);
       if (!st.eventKey || !st.eventDate) return '';
+      const span = st.active ? SPAN_INVITE[st.eventKey] : null;
+      if (span) {
+        // The last day says the span is closing rather than showing its
+        // highest day and letting the reader work out that tomorrow it is gone.
+        const last = st.active.day >= st.active.days;
+        return card({
+          id: 'hijri',
+          iconName: 'calendar',
+          title: escapeHTML(t(last ? span.copy.titleLast : span.copy.titleIn, lang)),
+          line: escapeHTML(t(last ? span.copy.bodyLast : span.copy.bodyIn, lang)),
+          extra: '',
+          // (2026-12-26) the calendar CTA names the panel it opens: the href
+          // carries the param for a fresh load and data-query carries it
+          // through the SPA click handler, which builds params from the DOM.
+          cta: ctaLink(
+            span.view,
+            span.params,
+            escapeHTML(t(span.copy.cta, lang)),
+            span.openPanel ? ` data-query="open=${span.openPanel}"` : ''
+          ),
+        });
+      }
       const hijriDate = `${digits(st.hijri.day, lang)} ${pickLocale(st.hijri.monthName, lang)} ${digits(st.hijri.year, lang)} ${t('home.hijriOn', lang)}`;
       const eventLabel = EVENT_LABELS[st.eventKey]?.[lang] || EVENT_LABELS[st.eventKey]?.en;
       const gdate = st.eventDate.toLocaleDateString(dateLocale(lang, 'en-US'), {

@@ -2271,6 +2271,23 @@ export const en = {
   'home.invite.ramadanBodyNear':
     '{n} until 1 Ramadan (estimated) — no preparation needed, the door is open.',
   'home.invite.ramadanCta': 'Open the Ramadan companion',
+  // (2026-12-26) the two spans that run over days. No counter and no {n}: the
+  // span hands a day, and a day-derived night count is off by one for exactly
+  // the evening hours the card exists for (see js/domain/ramadan.js qadrNightFor).
+  'home.invite.lastTenTitleIn': 'The last ten nights are here',
+  'home.invite.lastTenBodyIn':
+    'Laylat al-Qadr is sought in these nights, and no night is named. The last-ten companion is here whenever you are.',
+  'home.invite.lastTenCta': 'Open the Ramadan companion',
+  'home.invite.lastTenTitleLast': 'The last of the ten nights',
+  'home.invite.lastTenBodyLast':
+    'The ten nights close today — Laylat al-Qadr is sought in them, and no night is named.',
+  'home.invite.sixTitleIn': 'The six days of Shawwal are here',
+  'home.invite.sixBodyIn':
+    'Six days within Shawwal — any days you can manage, in any order. The fasting companion is here whenever you are.',
+  'home.invite.sixCta': 'Open voluntary fasting',
+  'home.invite.sixTitleLast': 'The last of the six days',
+  'home.invite.sixBodyLast':
+    "Today is the last of Shawwal's six — any six days count, in any order.",
   'home.invite.installTitle': 'One tap from your home screen',
   'home.invite.installBody':
     'Install Nur al-Dhikr on this device — it opens like an app and keeps working fully offline. Free, no account.',

@@ -33,6 +33,7 @@ import {
   isTajweedPoolFetchInFlight,
   ensureMushafData,
   ensureWhatsNew,
+  ensureOccasionContent,
   ensureMushafMeta,
   ensureQuranData,
   ensureQuranMeta,
@@ -90,6 +91,31 @@ import { buildHash } from '../core/router.js';
  * view re-render: the control keeps its element, its drag, and its caret.
  * Every other settings change still re-renders normally. */
 const SELF_RENDERED_SETTING_KEYS = new Set(['fontScale', 'arabicFontScale', 'dailyGoal']);
+
+// Opened once per navigation, so a reader who closes the panel keeps it
+// closed; if the element is not painted yet the attempt is retried on the next
+// state change rather than being lost.
+let routePanelOpenedFor = null;
+export function maybeOpenRoutePanel(state) {
+  const wants =
+    state.activeView === VIEWS.CALENDAR && state.activeParams?.open === 'fasting'
+      ? 'calendar-fasting'
+      : null;
+  if (!wants) {
+    routePanelOpenedFor = null;
+    return;
+  }
+  if (routePanelOpenedFor === wants) return;
+  const el = document.getElementById(wants);
+  if (!el) return;
+  routePanelOpenedFor = wants;
+  if (el.tagName === 'DETAILS') el.open = true;
+  try {
+    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  } catch {
+    /* no layout in this environment */
+  }
+}
 
 function isSelfRenderedSettingsUpdate(action) {
   if (!action || action.type !== 'SETTINGS_UPDATE' || !action.patch) return false;
@@ -475,7 +501,20 @@ export function onStateChange(stateArg, action) {
     ) {
       void ensureWhatsNew();
     }
+    // (2026-12-26) the occasion content follows the surface that renders it:
+    // the invitation lives on Home, so Home is where the fetch fires.
+    if (
+      state.activeView === VIEWS.HOME &&
+      state.occasionContent?.entries === null &&
+      !state.occasionContent?.failed
+    ) {
+      void ensureOccasionContent();
+    }
     updateCompassLifecycle(state);
+    // (2026-12-26) a route that names a panel opens it: the six days of
+    // Shawwal's CTA lands on the calendar with the fasting panel open, not a
+    // collapsed row to hunt for.
+    maybeOpenRoutePanel(state);
     updateRamadanLifecycle(state);
     updateHomeTickerLifecycle(state);
     updatePrayerTickerLifecycle(state);

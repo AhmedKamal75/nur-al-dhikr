@@ -152,6 +152,7 @@ const APP_SHELL = [
   'js/domain/calendar.js',
   'js/domain/mushafText.js',
   'js/domain/mushafBismillah.js',
+  'js/domain/occasionContent.js',
   'js/domain/celebrate.js',
   'js/domain/tasbihMeaning.js',
   'js/domain/completedCards.js',

@@ -29,7 +29,8 @@
  * Pure (date/dismissed → decision); the view in js/views/home.js renders.
  */
 
-import { toHijri, islamicEventsForYear } from './calendar.js';
+import { toHijri, islamicEventsForYear, occasionSpansForYear } from './calendar.js';
+import { occasionContentFor } from './occasionContent.js';
 import { ramadanInfo, nextRamadan } from './ramadan.js';
 import { fridayAnchor, dayKey } from './reminderPresets.js';
 import { shouldReofferInstall, INSTALL_INVITE_MIN_ACTIVE_DAYS } from './install.js';
@@ -86,19 +87,54 @@ export function ramadanInviteState(date = new Date()) {
  * Labels stay in EVENT_LABELS (bilingual at render); dates are real
  * Dates, formatted by the view in the reader's locale.
  */
-export function hijriInviteState(date = new Date()) {
+export function hijriInviteState(date = new Date(), occasionEntries = null) {
   const hijri = toHijri(date);
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const upcoming = (year) =>
-    islamicEventsForYear(year)
+    [...islamicEventsForYear(year), ...occasionSpansForYear(year)]
       .filter((e) => e.date >= start)
       .sort((a, b) => a.date - b.date);
-  const found = upcoming(date.getFullYear())[0] ?? upcoming(date.getFullYear() + 1)[0] ?? null;
+  // A span already under way is the card's subject, ahead of any upcoming day:
+  // on 22 Ramadan a reader is inside the last ten nights, and advertising Eid
+  // instead would be worse than saying nothing. The span keeps the card until
+  // its own last day ends - the day it starts is still "begins".
+  const running = spanRunningOn(start);
+  const found =
+    running ?? upcoming(date.getFullYear())[0] ?? upcoming(date.getFullYear() + 1)[0] ?? null;
   return {
     hijri,
     eventKey: found?.key ?? null,
     eventDate: found?.date ?? null,
+    // (2026-12-26) the day of a running span, and how long it runs, so the copy
+    // can say where in it a reader is; null when the card is about a day.
+    active: running
+      ? { day: Math.round((start - running.date) / 86400000) + 1, days: running.days }
+      : null,
+    // (2026-12-26) the content for that day, or null. One field, one lookup, no
+    // second path: the day still comes from islamicEventsForYear above, and a
+    // key the calendar does not produce returns null rather than rendering
+    // somebody else's content on the wrong date.
+    content: found ? occasionContentFor(found.key, occasionEntries) : null,
   };
+}
+
+/**
+ * The span `day` falls inside, or null: one that began before it and has not
+ * ended. Its last day is the start plus `days` - 1, so a span of ten nights
+ * starting on the 21st holds the card through the 30th and is gone on Eid.
+ */
+function spanRunningOn(day) {
+  for (const year of [day.getFullYear() - 1, day.getFullYear()]) {
+    for (const span of occasionSpansForYear(year)) {
+      const last = new Date(
+        span.date.getFullYear(),
+        span.date.getMonth(),
+        span.date.getDate() + span.days - 1
+      );
+      if (span.date < day && day <= last) return span;
+    }
+  }
+  return null;
 }
 
 /**

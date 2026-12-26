@@ -45,6 +45,11 @@ export function reduceShell(state, action) {
         ...state,
         whatsNew: { releases: action.releases ?? null, failed: action.releases == null },
       };
+    case 'OCCASION_CONTENT_READY':
+      return {
+        ...state,
+        occasionContent: { entries: action.entries ?? null, failed: action.entries == null },
+      };
     case 'BOOT_COMPLETE': {
       // (v5.0.0) The library slice keeps BOTH shapes: `raw` = the immutable
       // bundled documents as fetched (the restore-to-default source of

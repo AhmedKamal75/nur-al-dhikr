@@ -172,6 +172,7 @@ export const actions = {
   // (v5.6.0) root-meaning readiness (ephemeral, same tier as wordDict).
   // (v5.17.224, C40) the bundled release notes for About (ephemeral).
   setWhatsNew: (releases) => ({ type: 'WHATS_NEW_READY', releases }),
+  setOccasionContent: (entries) => ({ type: 'OCCASION_CONTENT_READY', entries }),
   setRootsMeaning: (index) => ({ type: 'ROOTS_MEANING_READY', index }),
   toggleWordBookmark: (key) => ({ type: 'WORD_BOOKMARK_TOGGLE', key }),
   removeWordBookmark: (key) => ({ type: 'WORD_BOOKMARK_REMOVE', key }),
