@@ -18,13 +18,41 @@ import { test, expect } from '@playwright/test';
  * (the print's line division is not in our data yet), and this test's job
  * is to make sure the overflow is visible instead of silent.
  */
+/**
+ * (2026-12-26) Wait for THE PAGE, not for a page.
+ *
+ * The old wait was "an ayah exists on screen", which the previous page's
+ * content satisfies on its face - a measurement that could land on the page
+ * before the one it asked for. Measured before believing it: seven hash
+ * navigations, polling at 1ms, reading the resolved page the instant the old
+ * wait returned - zero stale reads, because this renderer tears the book down
+ * before it draws the next page, so there is no window in which old ayahs are
+ * on screen. So the race was not observed, and this is not a fix for a defect
+ * that was happening.
+ *
+ * It is still the right wait: `.mushaf-book[data-mushaf-page]` carries the page
+ * the renderer RESOLVED to, so the wait cannot be satisfied by content that was
+ * already there even if that teardown ever changes - and if the page does not
+ * arrive, this times out and says so instead of measuring the wrong page
+ * quietly.
+ */
+async function settled(page, n) {
+  await page.waitForFunction(
+    (want) => {
+      const book = document.querySelector('.mushaf-book');
+      if (!book || book.dataset.mushafPage !== String(want)) return false;
+      return document.querySelectorAll('.mushaf-page__text .mushaf-ayah').length > 0;
+    },
+    n,
+    { timeout: 30_000 }
+  );
+}
+
 test('no page of the mushaf loses a line to the page edge @geometry', async ({ page }) => {
   test.setTimeout(600_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/mushaf?page=1');
-  await page.waitForFunction(
-    () => document.querySelectorAll('.mushaf-page__text .mushaf-ayah').length > 0
-  );
+  await settled(page, 1);
   await page.evaluate(() => document.fonts.ready);
 
   const failures = [];
@@ -33,9 +61,7 @@ test('no page of the mushaf loses a line to the page edge @geometry', async ({ p
     await page.evaluate((n) => {
       location.hash = `#/mushaf?page=${n}`;
     }, p);
-    await page.waitForFunction(
-      () => document.querySelectorAll('.mushaf-page__text .mushaf-ayah').length > 0
-    );
+    await settled(page, p);
     const m = await page.evaluate(() => {
       const art = document.querySelector('.mushaf-page');
       const artR = art.getBoundingClientRect();
