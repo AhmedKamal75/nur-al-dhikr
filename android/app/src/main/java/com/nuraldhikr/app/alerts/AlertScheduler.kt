@@ -89,7 +89,14 @@ object AlertScheduler {
                 manager.set(AlarmManager.RTC_WAKEUP, trigger, pending)
             }
         }
-        if (armed != spec) AlertStore.add(context, armed)
+        // RECORD IT, ALWAYS. The comment above has promised "and records it" since
+        // this was written, and the code only recorded when the device's promise
+        // differed from the spec's - so arming an EXACT spec on a device that allows
+        // exact alarms left no record, and at fire time AlertReceiver looked the id up
+        // in the store, found nothing and returned. The alarm fired into silence: no
+        // notification, no error, nothing to see. reschedule() writes the store itself
+        // afterwards, which is why the ordinary path worked and hid this.
+        AlertStore.add(context, armed)
         return armed
     }
 

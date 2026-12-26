@@ -1,0 +1,63 @@
+package com.nuraldhikr.app
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.nuraldhikr.app.alerts.AlertKind
+import com.nuraldhikr.app.alerts.AlertNotifier
+import com.nuraldhikr.app.alerts.AlertScheduler
+import com.nuraldhikr.app.alerts.AlertSpec
+import com.nuraldhikr.app.alerts.AlertStore
+import com.nuraldhikr.app.alerts.Delivery
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * THE ARRANGEMENT HALF OF THE DELIVERY PROOF.
+ *
+ * This test does not check that a notification appears - it cannot, because the
+ * notification has to arrive while THIS PROCESS IS DEAD. It arms one exact alert at
+ * a time the runner passes in, asserts the alarm is really registered and really
+ * recorded, and returns; scripts/alert-proof.sh then force-stops the app, confirms
+ * the process is gone, waits for the time, and reads the notification out of the
+ * system with the app still dead. The proof is the script's, and this is the part
+ * that has to be true before it means anything.
+ */
+@RunWith(AndroidJUnit4::class)
+class AlertDeliveryProofTest {
+
+    @Test
+    fun armOneExactAlertForTheRunner() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val at = InstrumentationRegistry.getArguments().getString("alertAt")?.toLongOrNull()
+            ?: error("the runner must pass -e alertAt <epoch millis>")
+        AlertNotifier.ensureChannels(context)
+        AlertStore.replaceAll(context, emptyList())
+
+        val spec = AlertSpec(
+            id = PROOF_ID,
+            kind = AlertKind.PRAYER,
+            triggerAtMillis = at,
+            titleKey = "alert_prayer_title",
+            bodyKey = "alert_prayer_body",
+            bodyArg = "proof",
+        )
+        val armed = AlertScheduler.arm(context, spec)
+
+        // The proof is of the EXACT path: a windowed alert arriving fifteen minutes
+        // late would prove nothing about an alert that has to arrive on time.
+        assertEquals("the device did not grant exact alarms; the proof needs it", Delivery.EXACT, armed.delivery)
+        assertNotNull("the armed alert was not recorded", AlertStore.find(context, PROOF_ID))
+        // Whether the SYSTEM holds the alarm is not assertable from inside the app
+        // without a shadow that lies; the script reads `dumpsys alarm` after killing
+        // the process, which is the only place that answer is worth anything.
+        println("armed ${spec.id} for $at")
+    }
+
+    companion object {
+        const val PROOF_ID = "delivery-proof"
+    }
+}
