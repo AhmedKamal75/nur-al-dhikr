@@ -2398,7 +2398,7 @@
             "chapter": "",
             "hadith": "17:80",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -2752,7 +2752,7 @@
             "chapter": "",
             "hadith": "3:173",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -3063,7 +3063,7 @@
             "chapter": "",
             "hadith": "12:87",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -3407,7 +3407,7 @@
             "chapter": "",
             "hadith": "71:28",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -3452,7 +3452,7 @@
             "chapter": "",
             "hadith": "7:23",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -3542,7 +3542,7 @@
             "chapter": "",
             "hadith": "3:147",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -3632,7 +3632,7 @@
             "chapter": "",
             "hadith": "3:193",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4247,7 +4247,7 @@
             "chapter": "",
             "hadith": "23:29",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4337,7 +4337,7 @@
             "chapter": "",
             "hadith": "20:25-28",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4382,7 +4382,7 @@
             "chapter": "",
             "hadith": "20:114",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4562,7 +4562,7 @@
             "chapter": "",
             "hadith": "20:25-28",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4607,7 +4607,7 @@
             "chapter": "",
             "hadith": "20:114",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4696,7 +4696,7 @@
             "chapter": "",
             "hadith": "26:83",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -4996,7 +4996,7 @@
             "chapter": "",
             "hadith": "17:82",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -5883,7 +5883,10 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice, not a supplication.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -5923,7 +5926,7 @@
             "chapter": "",
             "hadith": "25:74",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6013,7 +6016,7 @@
             "chapter": "",
             "hadith": "14:41",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6058,7 +6061,7 @@
             "chapter": "",
             "hadith": "14:40",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6148,7 +6151,7 @@
             "chapter": "",
             "hadith": "25:74",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6192,7 +6195,7 @@
             "chapter": "",
             "hadith": "37:100",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6236,7 +6239,7 @@
             "chapter": "",
             "hadith": "17:24",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -6407,10 +6410,10 @@
             "en": "Surah Al-Kahf on Friday",
             "ar": "قراءة سورة الكهف يوم الجمعة"
           },
-          "arabic": "سُورَةُ الْكَهْفِ",
+          "arabic": "قِرَاءَةُ سُورَةِ الْكَهْفِ يَوْمَ الْجُمُعَةِ",
           "transliteration": "Surah Al-Kahf",
           "translation": {
-            "en": "Surah Al-Kahf (The Cave)",
+            "en": "Reciting Surah Al-Kahf on Friday.",
             "ar": ""
           },
           "reference": {
@@ -6421,7 +6424,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة الكهف\") instead of words a reader could use.",
+            "reference_ar": {
+              "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورة وحده."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6542,10 +6548,10 @@
             "en": "Reciting Surah Al-Jumu'ah and Al-Munafiqun",
             "ar": "قراءة سورة الجمعة والمنافقين"
           },
-          "arabic": "سُورَةُ الْجُمُعَةِ وَسُورَةُ الْمُنَافِقِينَ",
+          "arabic": "قِرَاءَةُ سُورَةِ الْجُمُعَةِ وَسُورَةِ الْمُنَافِقِينَ",
           "transliteration": "Surah Al-Jumu'ah and Surah Al-Munafiqun",
           "translation": {
-            "en": "Surah Al-Jumu'ah and Surah Al-Munafiqun",
+            "en": "Reciting Surah Al-Jumu'ah and Surah Al-Munafiqun in the Friday prayer.",
             "ar": ""
           },
           "reference": {
@@ -6556,7 +6562,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة الجمعة وسورة المنافقين\") instead of words a reader could use.",
+            "reference_ar": {
+              "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة في صلاة الجمعة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورتين وحده."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7051,7 +7060,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:1985, whose page carries this du'a in its text."
+            "notes": "This is a practice, not a supplication. Book derived 26 Dec 2026 from sunnah.com/bukhari:1985, whose page carries this du'a in its text.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7082,10 +7094,10 @@
             "en": "Surah Al-Kahf: Last 10 Verses",
             "ar": "عشر آيات من سورة الكهف"
           },
-          "arabic": "آيَاتُ سُورَةِ الْكَهْفِ الْعَشْرُ الْأُخَرُ",
+          "arabic": "قِرَاءَةُ عَشْرِ آيَاتٍ مِنْ سُورَةِ الْكَهْفِ",
           "transliteration": "The last ten verses of Surah Al-Kahf",
           "translation": {
-            "en": "The last ten verses of Surah Al-Kahf",
+            "en": "Reciting ten verses of Surah Al-Kahf.",
             "ar": ""
           },
           "reference": {
@@ -7096,7 +7108,10 @@
             "narrator": "",
             "grading": "Hasan",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"آيات سورة الكهف العشر الأخر\") instead of words a reader could use.",
+            "reference_ar": {
+              "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة، والفضل يسمّي الرواية. كان حقل النص يحمل وصف الآيات وحده."
+            }
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7555,7 +7570,7 @@
             "chapter": "",
             "hadith": "2:201",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": "Also: Sahih Muslim 2721."
           },
@@ -8275,7 +8290,7 @@
             "chapter": "",
             "hadith": "3:38",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -8556,7 +8571,7 @@
             "chapter": "",
             "hadith": "1218",
             "narrator": "Abdullah ibn Sa'ib",
-            "grading": "Established (recited by the Prophet ﷺ in tawaf; Muslim)",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9049,7 +9064,7 @@
             "chapter": "",
             "hadith": "2:255",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead."
           },
@@ -9276,7 +9291,7 @@
             "chapter": "",
             "hadith": "2:255",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead. Two editorial sentences were removed from the virtue: that its recitation is a powerful protection against jinn and the evil eye, and that scholars make it a core of every ruqyah session. Neither is on the page."
           },
@@ -9358,10 +9373,10 @@
             "en": "Reciting Surah Al-Baqarah — Driving Away the Devil",
             "ar": "تِلَاوَةُ سُورَةِ البَقَرَةِ كَامِلَةً — طَرْدُ الشَّيْطَانِ"
           },
-          "arabic": "سُورَةُ البَقَرَةِ كَامِلَةً",
+          "arabic": "تِلَاوَةُ سُورَةِ الْبَقَرَةِ كَامِلَةً",
           "transliteration": "Sūratul-Baqarah kāmilah.",
           "translation": {
-            "en": "Surah Al-Baqarah in its entirety (286 verses).",
+            "en": "Reciting Surah Al-Baqarah in full.",
             "ar": ""
           },
           "reference": {
@@ -9372,7 +9387,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة البقرة كاملة\") instead of words a reader could use.",
+            "reference_ar": {
+              "notes": "بطاقة عمل لا دعاء: النص يذكر التلاوة كاملة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورة وحده."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9562,7 +9580,7 @@
             "chapter": "",
             "hadith": "17:82",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9608,7 +9626,7 @@
             "chapter": "",
             "hadith": "26:80",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9655,7 +9673,7 @@
             "chapter": "",
             "hadith": "41:44",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9701,7 +9719,7 @@
             "chapter": "",
             "hadith": "10:57",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9748,7 +9766,7 @@
             "chapter": "",
             "hadith": "6:17",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9794,7 +9812,7 @@
             "chapter": "",
             "hadith": "7:155",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9841,7 +9859,7 @@
             "chapter": "",
             "hadith": "21:83",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9889,7 +9907,7 @@
             "chapter": "",
             "hadith": "23:118",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -9935,7 +9953,7 @@
             "chapter": "",
             "hadith": "16:69",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -10219,7 +10237,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also: Sahih Muslim 2192. Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text."
+            "notes": "This is a practice, not a supplication. Also: Sahih Muslim 2192. Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10259,14 +10280,18 @@
             "ar": ""
           },
           "reference": {
-            "collection": "",
+            "collection": "A practice, not a supplication",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them."
+            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them.",
+            "reference_ar": {
+              "notes": "",
+              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -10313,7 +10338,10 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also graded Sahih by al-Albani."
+            "notes": "This is a practice, not a supplication. Also graded Sahih by al-Albani.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10353,14 +10381,18 @@
             "ar": ""
           },
           "reference": {
-            "collection": "",
+            "collection": "A practice, not a supplication",
             "book": "",
             "chapter": "",
             "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749."
+            "notes": "No citation is stated for this card, and its virtue says \"derived from Sahih al-Bukhari 5749 and 5748\", which I have not verified and which the two pages I read do not carry. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749.",
+            "reference_ar": {
+              "notes": "",
+              "collection": "عملٌ يُفعل، لا دعاءٌ يُقال"
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -10453,7 +10485,7 @@
             "chapter": "",
             "hadith": "3:8",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -11446,7 +11478,10 @@
             "narrator": "Uthman ibn Affan",
             "grading": "Sahih (authenticated by al-Albani)",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice, not a supplication.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11489,7 +11524,7 @@
             "chapter": "",
             "hadith": "2:201",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -11784,7 +11819,7 @@
             "chapter": "",
             "hadith": "1:6",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -11874,7 +11909,7 @@
             "chapter": "",
             "hadith": "20:114",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -11919,7 +11954,7 @@
             "chapter": "",
             "hadith": "20:25-28",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -11964,7 +11999,7 @@
             "chapter": "",
             "hadith": "25:74",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12096,7 +12131,7 @@
             "chapter": "",
             "hadith": "7:89",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12555,7 +12590,7 @@
             "chapter": "",
             "hadith": "21:83",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12644,7 +12679,7 @@
             "chapter": "",
             "hadith": "20:25-28",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12688,7 +12723,7 @@
             "chapter": "",
             "hadith": "2:216",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12884,7 +12919,7 @@
             "chapter": "",
             "hadith": "3:8",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -12972,7 +13007,7 @@
             "chapter": "",
             "hadith": "3:8",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -13236,7 +13271,7 @@
             "chapter": "",
             "hadith": "2:201",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -13684,7 +13719,7 @@
             "chapter": "",
             "hadith": "1:2",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": "Also: Sahih Muslim 2735."
           },
@@ -14179,7 +14214,7 @@
             "chapter": "",
             "hadith": "2690",
             "narrator": "Anas ibn Malik",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
             "notes": "Also: al-Bukhari 6389, Muslim 2690."
           },
@@ -14328,7 +14363,10 @@
             "narrator": "",
             "grading": "Sahih (Sunan Ibn Majah)",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice, not a supplication.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14383,7 +14421,7 @@
             "chapter": "",
             "hadith": "4:86",
             "narrator": "",
-            "grading": "Quran",
+            "grading": "",
             "url": "",
             "notes": ""
           },
@@ -14474,7 +14512,10 @@
             "narrator": "Abu Sa'id al-Khudri",
             "grading": "Sahih (authenticated by al-Albani)",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice, not a supplication.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14656,7 +14697,10 @@
             "narrator": "",
             "grading": "Sahih (Sahih al-Bukhari)",
             "url": "",
-            "notes": ""
+            "notes": "This is a practice, not a supplication.",
+            "reference_ar": {
+              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
+            }
           },
           "grade": "Sahih",
           "custom_grade": {
