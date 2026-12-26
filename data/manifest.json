@@ -36,33 +36,33 @@
     },
     {
       "path": "hadith/abudawud.json",
-      "bytes": 7491989,
-      "sha256": "07509bf16a866e7f61c39ded5ee9192b70e87a82fc8de821319dd36c295a2ce2"
+      "bytes": 5317067,
+      "sha256": "6e1110af7007e6c4b051ed89d3bd05a0beab10bc4562e8733c58ede016c9d09c"
     },
     {
       "path": "hadith/bukhari.json",
-      "bytes": 12970701,
-      "sha256": "5387f6fecdaccf6a0c0afdb10bac8a2d8ed1e04d658cf886dd28371e800682f2"
+      "bytes": 8859608,
+      "sha256": "f66616426c8883d7cff633a8f43fd2d16c3566f131152ac8f188e143771eb82a"
     },
     {
       "path": "hadith/ibnmajah.json",
-      "bytes": 5405710,
-      "sha256": "985d186cbab161249a412bd2ca2378681f272466b2e398f52146262e547cba7b"
+      "bytes": 3918426,
+      "sha256": "12976118c8c5d8314bbf9314ba14ea66a3ff56181a8f2216f3ac8e548feef6c6"
     },
     {
       "path": "hadith/index.json",
-      "bytes": 5658,
-      "sha256": "fc0df1e5b54860f0b3420b424865925c1b8d6e4087cc2c8632a5fc5ff8b4c531"
+      "bytes": 5656,
+      "sha256": "d683b3b077c30c051e93f5622ca2d58b2d5995240ecd679dcbebdec9edde6cdd"
     },
     {
       "path": "hadith/muslim.json",
-      "bytes": 10962736,
-      "sha256": "997f67c2fe4a7c9b5bf2b542c472de43a0160e594923427c12f8d4d3c4f9284e"
+      "bytes": 7751341,
+      "sha256": "dda00cb5351342e10351fa12e8d30fe4ada4ebfefca9406afb771f202bebc0a4"
     },
     {
       "path": "hadith/nasai.json",
-      "bytes": 7410510,
-      "sha256": "5b2a05d19440d9b98ff90297e9dab8138054622a294ae008ef71c732e7236b16"
+      "bytes": 5323247,
+      "sha256": "f33e178093a7acf12073451be967e7cbda281664aec35023ed052b0188632239"
     },
     {
       "path": "hadith/nawawi.json",
@@ -76,8 +76,8 @@
     },
     {
       "path": "hadith/tirmidhi.json",
-      "bytes": 7250274,
-      "sha256": "e8a6fa1c0eaca5f809cd8737ee1b6f71be26230ee78df9a7ee7f71ee2b60eac9"
+      "bytes": 5666014,
+      "sha256": "77cc5ea82c764b3ef442951c5dfc67ee2c2937d94e87189e7639f004d39ac940"
     },
     {
       "path": "lexical-provenance-schema.json",
