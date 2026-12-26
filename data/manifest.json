@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.345",
+  "version": "5.17.344",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -31,8 +31,8 @@
     },
     {
       "path": "duas.json",
-      "bytes": 638234,
-      "sha256": "73ec1cdac72ab12b54ec44a8d937b31d4d04f8259112688bfb1549e1d8c8ac69"
+      "bytes": 634328,
+      "sha256": "fbb6d76db11223d34add776ebf08463e229396d1a7753885e43c6819ff4d7ffd"
     },
     {
       "path": "hadith/abudawud.json",
@@ -11781,8 +11781,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4822,
-      "sha256": "71682cdd46186d19e7a405f9b13976a1cee5cb6cf11c98cac6ffb70ff0af5e2f"
+      "bytes": 4926,
+      "sha256": "20c5cfd906ea2cf93996410480e1db1a9c11c662d8a6e4118783f7d0d15d0480"
     },
     {
       "path": "zakat-notes.json",
