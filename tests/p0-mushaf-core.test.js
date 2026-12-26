@@ -148,10 +148,9 @@ describe('P0-2: orthography, sajdah accent, waqf system', () => {
     // now deleted, and these assertions read the LIVE sources instead: the
     // accent constant the renderer actually uses, and the rule ids the
     // underline implementation actually consults.
-    // (v5.17.347) The accent constants moved with the ayah markup they belong
-    // to, from mushafReader.js into views/mushafAyahMarkup.js. The assertion
-    // follows the code rather than the file it used to live in: what has to be
-    // true is that the RENDERER accents 32:15, not that a particular file does.
+    // (2026-12-26) the accent constants moved with the ayah markup into
+    // views/mushafAyahMarkup.js; read both so the assertion follows the
+    // code that renders, not the file it used to live in.
     const readerSrc = read('js/views/mushafReader.js') + read('js/views/mushafAyahMarkup.js');
     assert.match(readerSrc, /const SAJDA_ACCENT_SURAH = 32;/, 'the renderer accents 32');
     assert.match(readerSrc, /const SAJDA_ACCENT_AYAH = 15;/, 'the renderer accents verse 15');
@@ -217,11 +216,7 @@ describe('P0-2: orthography, sajdah accent, waqf system', () => {
       'forced-colors fallback'
     );
     // Same surface matching tolerates ornament gluing (۩ on the last word).
-    assert.equal(
-      sameSurfaceWord('يَسْتَكْبِرُونَ ۩', 'يَسْتَكْبِرُونَ'),
-      false,
-      'glued mark is its own token'
-    );
+    assert.equal(sameSurfaceWord('يَسْتَكْبِرُونَ ۩', 'يَسْتَكْبِرُونَ'), false, 'glued mark is its own token');
   });
 
   test('P0-2c: the marks legend ships in the mushaf settings panel (EN + AR)', () => {
