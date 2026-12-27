@@ -28,6 +28,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -44,17 +45,23 @@ const ALLOWED_DOT_ENTRIES = new Set([
 ]);
 
 /**
- * (v5.17.373) Dot directories the gate creates at run time, so they exist on a
- * machine that has pushed or been reviewed and do not exist in a fresh clone or
- * in CI. `.review` holds reviewer verdicts, one file per reviewed head, written
- * by scripts/review-marker.mjs; `.prepush` holds proof that each piece of the
- * full check passed for a head, written by scripts/prepush-proof.mjs. Both are
- * gitignored: a marker committed to the repo would need a reviewed push to land,
- * so the gate could never open the first time. They are allowed at the root and
- * they are the one exception to "an allowlisted name must exist", because
- * requiring them to exist would fail every clone that has never pushed.
+ * (v5.17.373) A gitignored path is not an entry at all, so it needs no place on
+ * the allowlist and must never be a required one. `.review` (reviewer verdicts)
+ * and `.prepush` (proof that each piece of the full check passed) are created at
+ * run time and gitignored by design; requiring them to exist is how this test
+ * went red in CI on 56423098 while passing on the machine that had them.
+ *
+ * The general rule: what git ignores, this test ignores. A check that passes only
+ * where the author's state lives is not a check.
  */
-const RUNTIME_DOT_ENTRIES = new Set(['.review', '.prepush']);
+const isGitIgnored = (name) => {
+  try {
+    execFileSync('git', ['check-ignore', '-q', name], { cwd: ROOT, stdio: 'pipe' });
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Root-level JavaScript that legitimately lives at the root: the service worker
@@ -71,7 +78,7 @@ describe('repository root', () => {
     const entries = readdirSync(ROOT).sort();
     const offenders = entries.filter(
       (name) =>
-        (isDotEntry(name) && !ALLOWED_DOT_ENTRIES.has(name) && !RUNTIME_DOT_ENTRIES.has(name)) ||
+        (isDotEntry(name) && !ALLOWED_DOT_ENTRIES.has(name) && !isGitIgnored(name)) ||
         (isRootScript(name) && !ALLOWED_ROOT_SCRIPTS.has(name))
     );
     assert.deepEqual(
@@ -95,7 +102,7 @@ describe('repository root', () => {
     // `.git` belongs to the checkout, not to the repository: a source tarball
     // or an export has no .git and must not fail this test.
     const stale = [...ALLOWED_DOT_ENTRIES, ...ALLOWED_ROOT_SCRIPTS].filter(
-      (name) => name !== '.git' && !RUNTIME_DOT_ENTRIES.has(name) && !entries.has(name)
+      (name) => name !== '.git' && !entries.has(name)
     );
     assert.deepEqual(stale, [], `Allowlist names that no longer exist: ${stale.join(', ')}`);
   });
