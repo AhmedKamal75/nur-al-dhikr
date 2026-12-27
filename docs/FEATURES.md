@@ -537,8 +537,7 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   a card with no page to point at no longer claims a citation, a card whose citation pointed at the
   wrong book, number or narration now says what it actually is, and three cards that never had one say
   what they are instead of showing an empty space.
-- **The card note says what the words are.** Every item carries a `notes` field (989 of the 995 items
-  have text in it) and the card renders it as its attribution line (`js/ui/card.js:219`, printed at
+- **The card note says what the words are.** Every item carries a `notes` field, and most items have text in it; the card renders it as its attribution line (`js/ui/card.js:219`, printed at
   `:334`). For most cards it names the narration ("Narrated by Aisha."); for six of the 329 du'a cards
   it says the entry is not a du'a to recite at all - four describe a practice the Arabic names (the
   Friday-prayer recitation, a ruqyah method, wudu for the evil eye, reciting al-Baqarah in full), one
