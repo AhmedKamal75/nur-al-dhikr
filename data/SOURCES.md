@@ -61,7 +61,8 @@ Project) and a link to tanzil.net, and does not allow the text to be changed
 **The residue, and it is a decision rather than a cleanup.** Ten verses differ
 from Tanzil by one character each, and six of those characters are ones Tanzil
 never writes. Whether to align them or to document them belongs to Ahmed and is
-still open; nothing in this file changes until he decides.
+still open. Nothing has been aligned in the meantime: the ten verses stand as
+they are in `data/mushaf/`, and nothing in this file changes until he decides.
 
 **The line division and the page map are a third provenance.** `division.json`,
 `lines.json` and `pagination.json`, added to this directory with the 5.17.347

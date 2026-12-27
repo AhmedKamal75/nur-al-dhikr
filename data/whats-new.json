@@ -4,10 +4,10 @@
     {
       "version": "5.17.359",
       "title": "An update is one version, not two",
-      "titleAr": null,
+      "titleAr": "التحديث إصدار واحد، لا إصداران",
       "date": "2026-12-27",
       "en": "Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network, so a page of the Qur'an could draw with its letters unjoined beside a page…",
-      "ar": null
+      "ar": "- كان التحديث مع فتح التطبيق يترك القارئ على إصدارين في وقت واحد: القديم ما زال يجيب عن الصفحة وخطّها، وكل ما أضافه الجديد يأتي من الشبكة مباشرة، فقد تُرسم صفحة من القرآن بحروف غير متصلة بجانب صفحة تُرسم صحيحة، والتطبيق يعرض رقم الإصدار الجديد. والآن يتم التحديث في خطوة واحدة: الإصدار الجديد يخزّن كل ما يحتاجه قبل أن يتولّى، وملفات الإصدار القديم تُحذف في اللحظة نفسها."
     },
     {
       "version": "5.17.358",
