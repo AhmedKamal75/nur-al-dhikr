@@ -105,7 +105,7 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
           '--relayed-by',
           'test',
           '--verdict-id',
-          'agentmsg-test',
+          'agentmsg-01MAWXJ7DF73JQ5JWYJKJSC15J',
           ...extra,
         ],
         {
@@ -136,7 +136,7 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
           '--verdict',
           'looks fine to me',
           '--verdict-id',
-          'agentmsg-test',
+          'agentmsg-01MAWXJ7DF73JQ5JWYJKJSC15J',
         ],
         {
           cwd: ROOT,
@@ -188,7 +188,7 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
         '--relayed-by',
         'test',
         '--verdict-id',
-        'agentmsg-test',
+        'agentmsg-01MAWXJ7DF73JQ5JWYJKJSC15J',
       ],
       {
         env: { ...process.env, REVIEW_DIR: dir },
