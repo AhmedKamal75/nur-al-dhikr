@@ -11,6 +11,54 @@
 # The override exists because a broken tool must not be able to trap the work,
 # and it is loud and named so that a skipped check is a recorded decision
 # rather than a habit: SKIP_PREPUSH=1 git push
+#
+# (v5.17.372) A RELEASE IS READ BEFORE IT SHIPS.
+# 5.17.368, 5.17.370 and 5.17.371 each went to main before Main had relayed the
+# reviewer's verdict on the head being pushed, and the last one went out twenty
+# minutes after the rule was written in plain words. Each time the fix was a
+# sentence in a message; a sentence does not survive a run ending. This does: a
+# push to main needs a review marker for the exact commit being pushed,
+# .review/<full-head-sha>, written by scripts/review-marker.mjs only after the
+# verdict arrives. No marker, no push.
+#
+# The marker is local and gitignored on purpose. A marker committed to the repo
+# would itself need a reviewed push to land, so the gate could never open the
+# first time.
+#
+# The one bypass is git's own: `git push --no-verify` skips this hook entirely.
+# Use it only for an emergency you can name, and put the reason in the first
+# line of the message that reports it. A bypass that is not reported is worse
+# than a late release.
+
+# The refs git is about to push arrive on stdin - "<local ref> <local sha>
+# <remote ref> <remote sha>", one per line - and must be read before anything
+# else can consume them.
+refs=$(cat)
+
+blocked=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$local_sha" ] || continue
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  if [ ! -s ".review/$local_sha" ]; then
+    echo "pre-push: BLOCKED. Nothing was pushed: $local_sha has no review marker." >&2
+    echo "pre-push: a push to main needs .review/$local_sha, written by scripts/review-marker.mjs" >&2
+    echo "pre-push: once the reviewer's verdict on this exact head has been relayed." >&2
+    blocked=1
+  else
+    echo "pre-push: reviewed - $(sed -n '2p' ".review/$local_sha")" >&2
+  fi
+done <<REFS
+$refs
+REFS
+
+if [ "$blocked" -ne 0 ]; then
+  echo "pre-push: SKIP_PREPUSH does not open the review gate; only a marker does." >&2
+  exit 1
+fi
+
 if [ -n "$SKIP_PREPUSH" ]; then
   echo "pre-push: SKIPPING the full local check because SKIP_PREPUSH is set." >&2
   echo "pre-push: the gate will run it for you, 42 minutes later, after the push." >&2

@@ -1,3 +1,8 @@
+# v5.17.372 - The Sources page says exactly what it compared, and against what
+
+- The line about our Qur'an text names everything the comparison sets aside - spacing, verse markers, tatweel and the hizb mark - and names the other side as the Complex's digital edition as published by Quran.com, so a reader who runs his own comparison gets the same figure we do.
+- A push to main now needs a reviewer's verdict on the exact head being pushed, written to .review/<head> after the verdict arrives; without it the push refuses.
+
 # v5.17.371 - The Sources page can be checked, and a word that will not load says why
 
 - The Sources page's sentence about how our Qur'an text compares with the Mushaf's digital edition is now computed by the repository's own test from a copy of the reference text that sits in the tree with its address and fetch date, so the figure can be re-run instead of taken on trust.

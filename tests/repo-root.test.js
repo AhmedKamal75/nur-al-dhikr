@@ -41,6 +41,11 @@ const ALLOWED_DOT_ENTRIES = new Set([
   '.gitignore',
   '.prettierignore',
   '.prettierrc.json',
+  // (v5.17.372) Reviewer verdicts, one file per reviewed head. Owned by
+  // scripts/review-marker.mjs, read by scripts/pre-push.sh and
+  // scripts/push-reviewed.mjs. Gitignored: a marker committed to the repo would
+  // need a reviewed push to land, so the gate could never open the first time.
+  '.review',
 ]);
 
 /**

@@ -30,7 +30,15 @@ describe('the push path runs the full local check', () => {
   test('the hook is executable and installed by one command', () => {
     const mode = statSync(join(ROOT, 'scripts/pre-push.sh')).mode;
     assert.ok(mode & 0o111, 'executable');
-    assert.match(pkg.scripts['hooks:install'], /cp scripts\/pre-push\.sh \.git\/hooks\/pre-push/);
+    // (v5.17.372) `.git/hooks` is wrong in a worktree, where .git is a file
+    // pointing at the real git dir. The old form failed with "Not a directory"
+    // and the hook was never installed - which is how three releases reached
+    // main with no push-path check at all.
+    assert.match(
+      pkg.scripts['hooks:install'],
+      /git rev-parse --git-common-dir/,
+      'install where git actually keeps its hooks, worktree or not'
+    );
   });
 
   test('check:prepush is the full check, not a subset', () => {

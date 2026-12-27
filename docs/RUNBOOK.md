@@ -146,3 +146,22 @@ called out in audit, and it is wired.
 When something breaks in the field, record it in `docs/RELEASES.md` under the
 fix, with: what the reader saw, the root cause, and the pin that would have
 caught it. An incident without a new pin is an incident that can recur.
+
+## A release is read before it ships (v5.17.372)
+
+`npm run hooks:install` installs `scripts/pre-push.sh`, which now does two
+things. It runs the full local check, as before, and it refuses any push to
+`main` whose head has no review marker.
+
+A marker is `.review/<full head sha>`, written by
+
+    node scripts/review-marker.mjs --verdict "what the reviewer said"
+
+and only after that verdict has been relayed. Writing one on your own judgement
+that the diff looks fine is what shipped 5.17.368, 5.17.370 and 5.17.371
+unread. The directory is gitignored: a committed marker would need a reviewed
+push to land, so the gate could never open the first time.
+
+`SKIP_PREPUSH=1` skips the local check and does not open the review gate. The
+only bypass of the gate is git's own `git push --no-verify`, for an emergency
+you can name, with the reason in the first line of the message that reports it.

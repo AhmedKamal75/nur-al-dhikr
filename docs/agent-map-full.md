@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 440
+- js modules: 304 — data files: 34 — tests: 441
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9429,6 +9429,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/rendered-language-allowlist.test.js` — (no header comment) (pins: —)
 - `tests/rendered-text-integrity.test.js` — nothing renders as source code (v5.17.22) A hostile review found two things reaching the screen as literal markup: (pins: —)
 - `tests/repo-root.test.js` — the root of the repository is a surface no other gate can see. Twice now a blanket git add -A during a rebase has swept a scratch file (pins: —)
+- `tests/review-gate.test.js` — (v5.17.372) a release is read before it ships. Three releases in a row went to main before Main had relayed the reviewer's verdict on the head being pushed: 5.17.368, 5.17.370 and 5.17.371, the last (pins: —)
 - `tests/review-v3.21-fixes.test.js` — adversarial pass over v3.17–v3.20 (the 4-feature hostile review). Every test here pins a real finding: stored XSS via the quran bookmark, a mirror-drift the marker-grep test (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/domain/fasting.js`, `../js/services/alertTriggers.js`, `../js/services/notifications.js`, `../js/views/home.js`)
 - `tests/review-v3.3-fixes.test.js` — Regression tests for the v3.3.0 adversarial-review fixes (see REVIEW-v3.3.0.md): settings sanitization, zakat symbol escaping, router malformed-hash resilience, and the service-worker precache (pins: `../js/core/config.js`, `../js/core/router.js`, `../js/core/state/initial.js`, `../js/domain/zakat.js`, `../js/views/settings.js`)
 - `tests/review-v3.4-fixes.test.js` — Regression tests for the v3.4.0 live-walkthrough fixes (see REVIEW-v3.4.0.md): the completed-cycle counter badge, the zakat nisab-threshold double-escape, and reminder-time validation at the (pins: `../js/core/state.js`, `../js/domain/zakat.js`, `../js/services/notifications.js`, `../js/ui/card.js`, `../js/views/zakat.js`)

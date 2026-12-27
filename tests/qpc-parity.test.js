@@ -63,18 +63,36 @@ test('the sentence in both languages carries the computed numbers', () => {
   assert.match(en['about.attribRow1'], /6,234 of 6,236/, 'EN states the computed count');
   assert.match(ar['about.attribRow1'], /٦٬٢٣٤/, 'AR states the same count');
   assert.match(ar['about.attribRow1'], /٦٬٢٣٦/, 'AR states the same denominator');
-  // The page must say what the comparison ignores, or a reader running his own
-  // diff finds 6,232 and reads the page as a lie.
-  assert.match(
-    en['about.attribRow1'],
-    /ignoring spacing and verse markers/i,
-    'EN names the normalisation'
-  );
-  assert.match(
-    ar['about.attribRow1'],
-    /بإغفال المسافات وعلامات الآيات/,
-    'AR names the same normalisation'
-  );
+  // The page must say what the comparison ignores. What is pinned here are the
+  // four things the script actually ignores - spacing, the verse marker,
+  // tatweel and the hizb mark - not the words chosen to say them: pinning a
+  // phrase holds an incomplete description in place, which is how the first
+  // version of this sentence came to name two of the four.
+  const ignored = [
+    { fact: 'spacing', en: /spacing|whitespace/i, ar: /المسافات/ },
+    { fact: 'the verse marker', en: /verse marker/i, ar: /علامات الآيات/ },
+    { fact: 'tatweel', en: /tatweel/i, ar: /التطويل/ },
+    { fact: 'the hizb mark', en: /hizb/i, ar: /علامة الحزب/ },
+  ];
+  for (const item of ignored) {
+    assert.match(
+      en['about.attribRow1'],
+      item.en,
+      `EN names ${item.fact}, which the script ignores`
+    );
+    assert.match(
+      ar['about.attribRow1'],
+      item.ar,
+      `AR names ${item.fact}, which the script ignores`
+    );
+  }
+  // And where the reference text came from: the row's own standard is that the
+  // text is identified by its marks, so the reference side names its publisher
+  // too rather than borrowing the Complex's authority for a file we fetched
+  // from Quran.com.
+  assert.match(en['about.attribRow1'], /published by Quran\.com/, 'EN names the route');
+  assert.match(ar['about.attribRow1'], /تنشرها Quran\.com/, 'AR names the route');
+
   // And it must name the verses, from the computation rather than from the
   // sentence: a reader who cannot locate the two cannot check them, and a wrong
   // verse key is worse than none.

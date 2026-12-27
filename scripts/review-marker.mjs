@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * scripts/review-marker.mjs — write the marker that lets a head be pushed.
+ *
+ * (v5.17.372) scripts/pre-push.sh refuses a push to main unless .review/<head>
+ * exists. This is the only thing that writes one, and it exists so that writing
+ * it is one deliberate command with the verdict in it rather than a `touch` an
+ * agent can talk itself into.
+ *
+ * WHO RUNS IT: the reviewer's verdict reaches the agent through Main. The agent
+ * writes the marker after that relay - not on its own judgement that the diff
+ * looks fine, which is exactly the judgement that shipped 5.17.368, 5.17.370 and
+ * 5.17.371 unread.
+ *
+ * Usage:
+ *   node scripts/review-marker.mjs --verdict "Reviewed 5.17.371: no findings." [--head <sha>]
+ *
+ * The file is .review/<full sha>, gitignored: a marker committed to the repo
+ * would need a reviewed push to land, and the gate could never open the first
+ * time.
+ */
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+function arg(name) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i === -1 ? '' : (process.argv[i + 1] ?? '');
+}
+
+const verdict = arg('verdict').trim();
+if (!verdict) {
+  console.error(
+    'review-marker: a marker needs the verdict it records. Pass --verdict "<what the reviewer said>".'
+  );
+  console.error('review-marker: there is no way to write an empty one, on purpose.');
+  process.exit(1);
+}
+
+const head =
+  arg('head').trim() ||
+  execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+if (!/^[0-9a-f]{40}$/.test(head)) {
+  console.error(`review-marker: "${head}" is not a full commit hash.`);
+  process.exit(1);
+}
+
+const dir = process.env.REVIEW_DIR || join(ROOT, '.review');
+mkdirSync(dir, { recursive: true });
+const path = join(dir, head);
+const when = new Date().toISOString();
+writeFileSync(path, `head: ${head}\nverdict: ${verdict}\nwritten: ${when}\n`, 'utf8');
+console.log(`review-marker: wrote ${path}`);
+console.log(`review-marker: ${head} may now be pushed to main.`);

@@ -25,3 +25,7 @@ AUDIT-REPORT*
 mushaf_reader_part.txt
 *.sha256
 *:Zone.Identifier
+
+# Reviewer verdicts, one file per reviewed head (scripts/pre-push.sh reads them).
+# Local on purpose: a committed marker would need a reviewed push to land.
+.review/

@@ -22,15 +22,21 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.372 - The Sources page says exactly what it compared, and against what
+
+Date: 2026-12-27
+
+- The line about our Qur'an text now names everything the comparison sets aside - spacing, verse markers, tatweel and the hizb mark - and names the other side as the Complex's digital edition as published by Quran.com. So if you run the comparison yourself, you get the same figure we print.
+
 ## v5.17.371 - The Sources page can be checked, and a word that will not load says why
 
 Date: 2026-12-27
 
 - The Sources page says how our Qur'an text compares with the Mushaf's digital edition. That comparison is now made by the app's own test from a copy of the reference text kept in the repository with the address it came from and the date it was fetched, so the sentence can be re-run rather than taken on trust. And when a word's data will not load, the word sheet now says it could not load and offers Retry, instead of telling you the data has not loaded yet over a failure.
 
-Arabic title: صفحة المصادر صارت قابلة للتحقّق، والكلمة التي لا تُحمَّل تقول لماذا
+Arabic title: المصادر تسمّي الآيتين، وبطاقة الكلمة تقول حين لا تُحمَّل بياناتها
 
-Arabic: صفحة المصادر تقول كيف يوافق نصّ القرآن نسخة المجمع الرقمية، وقد صار هذا القياس يجري في اختبار التطبيق نفسه على نسخةٍ من النصّ المرجعي محفوظةٍ في المستودع مع عنوانها وتاريخ جلبها، فصار السطر قابلًا لإعادة التشغيل لا للتسليم به. والكلمة التي لا تُحمَّل بياناتها تقول الآن إنّها لم تُحمَّل وتعرض «إعادة المحاولة»، بدل أن تقول فوق الخطأ إنّ البيانات لم تُحمَّل بعد.
+Arabic: صار في صفحة المصادر ما يمكنك التحقّق منه بنفسك: نصّ القرآن يوافق نسخة المجمع الرقمية في ٦٬٢٣٤ آية من ٦٬٢٣٦، بإغفال المسافات وعلامات الآيات، والآيتان اللتان تفترقان فيهما هما ٢:٧٢ و١١:٤١، بعلامةٍ واحدة في كلٍّ منهما. وحين لا تُحمَّل بيانات الكلمة، تقول البطاقة ذلك وتعرض «إعادة المحاولة»، بدل أن تصف لك عملاً عاديًّا.
 
 ## v5.17.370 - The app now says where its content comes from
 
