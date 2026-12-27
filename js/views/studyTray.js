@@ -125,11 +125,14 @@ function selectedWordDetail(state, lang, surah, ayah) {
   const rootMeaning = rootStudyEntryFor(state.rootsMeaning, word.root);
   const study = materializeWordStudy(word, word.study, dict, rootMeaning);
   const { count } = rootOccurrences(state.quranRoots, word.root, surah, ayah, 8);
+  // (v5.17.366) no count until the roots index answers; the chip keeps the
+  // root itself, which is the part the reader came for.
+  const countKnown = Number.isFinite(count);
   const lemmaChip = word.lemma
     ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.lemma)}</span>`
     : '';
   const rootChip = word.root
-    ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.root)} · ${escapeHTML(t('wordStudy.rootCount', lang, { n: timeCount(count, lang) }))}</span>`
+    ? `<span class="chip chip--basis chip--sm" dir="rtl" lang="ar">${escapeHTML(word.root)}${countKnown ? ` · ${escapeHTML(t('wordStudy.rootCount', lang, { n: timeCount(count, lang) }))}` : ''}</span>`
     : `<span class="chip chip--basis chip--sm">${escapeHTML(t('wordStudy.rootNotApplicable', lang))}</span>`;
   const grammar = wordGrammarSummary(word, lang);
   const grammarChip = grammar

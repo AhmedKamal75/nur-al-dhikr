@@ -8,7 +8,7 @@ import { startCompassIfNeeded } from '../compassRuntime.js';
 import { locationPermissionGuidanceHTML, manualLocationFormHTML } from '../forms.js';
 import { t } from '../../core/i18n.js';
 import { actions, store } from '../../core/state.js';
-import { openModal } from '../../ui/modal.js';
+import { closeModal, isModalOpen, openModal } from '../../ui/modal.js';
 import { showToast } from '../../ui/toast.js';
 import * as compass from '../../domain/compass.js';
 import { CITY_PRESETS } from '../../domain/locations.js';
@@ -50,25 +50,21 @@ export const clickHandlers = {
       button.innerHTML = label;
     };
 
-    // A refused permission cannot be granted by asking again: the browser
-    // fails the call immediately and the reader gets nothing but a prompt
-    // that will not appear. Read the answer the browser already holds (no
-    // new storage key, nothing sent anywhere) and answer a refusal with the
-    // unblock steps instead of a doomed call. No Permissions API, or a
-    // browser that refuses this query, proceeds exactly as before.
-    let permission = null;
-    try {
-      permission = await navigator.permissions?.query({ name: 'geolocation' });
-    } catch {
-      permission = null;
-    }
-    if (permission?.state === 'denied') {
-      restore();
-      openModal(locationPermissionGuidanceHTML(lang), {
-        labelledBy: 'modal-title-location-help',
-      });
-      return;
-    }
+    // (v5.17.366, video walk) Two things stopped this request reaching the
+    // browser, and between them the whole Prayer tab was unreachable on a
+    // phone. First, the button that starts it sits inside a sheet, and a
+    // browser will not raise its permission prompt over an overlay the page
+    // is holding open: Chrome answers "This site can't ask for your
+    // permission. Close any bubbles or overlays from other apps", which tells
+    // the reader to close something the app itself put there. The sheet has
+    // done its job by the time the button is pressed, so it closes first.
+    // Second, a permission request is only answered when it goes out on the
+    // reader's own tap. The refused-permission pre-check below used to be
+    // awaited BEFORE the request, and that await spent the activation, so
+    // even an unobstructed page could not prompt. The check now happens in
+    // the failure path instead, where it decides what to tell the reader
+    // rather than whether to ask at all.
+    if (isModalOpen()) closeModal({ force: true });
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -90,17 +86,37 @@ export const clickHandlers = {
           })
         );
       },
-      (err) => {
+      async (err) => {
         restore();
-        // (C90a) Branch on WHY. Code 1 (PERMISSION_DENIED) is the only
-        // failure the unblock steps answer. A timeout (3) or an unavailable
-        // position (2) is not a permission problem, and showing "Location
-        // access was blocked" with four steps to unblock it sent the reader
-        // to fix something that was never broken.
+        // (C90a) Branch on WHY. A timeout (3) or an unavailable position (2)
+        // is not a permission problem, and showing "Location access was
+        // blocked" with four steps to unblock it sent the reader to fix
+        // something that was never broken.
         if (err && err.code === 1) {
-          openModal(locationPermissionGuidanceHTML(lang), {
-            labelledBy: 'modal-title-location-help',
-          });
+          // (v5.17.366) Code 1 covers two different situations and they need
+          // opposite advice. Ask the browser what it actually holds: a real
+          // denial reads 'denied', and the unblock steps are the answer. A
+          // request that never reached the browser also fails with code 1
+          // while the answer is still 'prompt' - and telling that reader to
+          // open site information sends them to a setting that already says
+          // Ask, so the next attempt deadlocks the same way. That reader gets
+          // the sheet that works: cities first, coordinates below them.
+          let state = null;
+          try {
+            state = (await navigator.permissions?.query({ name: 'geolocation' }))?.state ?? null;
+          } catch {
+            state = null;
+          }
+          if (state === 'denied') {
+            openModal(locationPermissionGuidanceHTML(lang), {
+              labelledBy: 'modal-title-location-help',
+            });
+          } else {
+            showToast(t('home.locationFailed', lang));
+            openModal(manualLocationFormHTML(lang, store.getState().settings.prayer), {
+              labelledBy: 'modal-title-location',
+            });
+          }
         } else {
           showToast(t('home.locationFailed', lang));
         }

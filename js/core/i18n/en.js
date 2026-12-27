@@ -1457,6 +1457,9 @@ export const en = {
   'wordStudy.sources': 'Sources & review',
   'wordStudy.sourceUrl': 'Link',
   'wordStudy.loading': 'Loading word study…',
+  'wordStudy.failedTitle': "Word Study didn't load",
+  'wordStudy.failedHint':
+    'The word, its grammar and its sources did not arrive. Try again, or open the tafsir for this ayah instead.',
   'wordStudy.loadingHint': 'Preparing meaning, grammar, and source layers…',
   'wordStudy.title': 'Word Study',
   'wordStudy.noData': "Grammar data isn't available for this word yet.",

@@ -3099,6 +3099,14 @@ body.has-player .reader-immersive-echo {
   padding-block: var(--space-1);
   border-block: 1px solid var(--color-border);
 }
+/* (v5.17.366, video walk) the action row is sticky at the foot of the sheet
+   and the sheet's own content ran underneath it, so the last line - the
+   provenance note, the English gloss - ended behind the bar that was meant
+   to take the reader further. The sheet reserves the bar's height, so its
+   last line comes to rest above the bar instead of under it. */
+.word-study {
+  padding-bottom: calc(var(--touch-target) + var(--space-5));
+}
 .word-study__cta {
   position: sticky;
   bottom: 0;
@@ -4922,4 +4930,12 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-line--banner .mushaf-surah-banner__name {
   font-size: 0.62em;
   line-height: 1;
+}
+/* (v5.17.366) the sheet's failure state: a sentence where the layers would
+   have been, and the retry below it in the same bar every other state uses. */
+.word-study__failed-hint {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
 }

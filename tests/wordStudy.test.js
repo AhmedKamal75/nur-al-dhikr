@@ -134,9 +134,17 @@ describe('rootOccurrences', () => {
     assert.ok(!sample.some((o) => o.s === 1 && o.a === 1));
   });
 
-  test('unknown root returns zero/empty, never throws', () => {
-    assert.deepEqual(rootOccurrences(roots, 'xxx', 1, 1), { count: 0, sample: [] });
-    assert.deepEqual(rootOccurrences(null, '\u0631\u062D\u0645', 1, 1), { count: 0, sample: [] });
+  // (v5.17.366) an absent count is null, not zero. Zero used to be printed to
+  // the reader as "0 in the Qur'an" whenever the roots index had not loaded,
+  // and no Qur'anic root occurs zero times - so the number was never true
+  // there. Null is what "we do not have this" looks like.
+  test('an index or root we do not have yields no count, and never throws', () => {
+    assert.deepEqual(rootOccurrences(roots, 'xxx', 1, 1), { count: null, sample: [] });
+    assert.deepEqual(rootOccurrences(null, '\u0631\u062D\u0645', 1, 1), {
+      count: null,
+      sample: [],
+    });
+    assert.deepEqual(rootOccurrences(roots, '', 1, 1), { count: null, sample: [] });
   });
 
   test('respects the limit', () => {

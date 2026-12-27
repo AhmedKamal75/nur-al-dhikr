@@ -85,6 +85,7 @@ import {
 } from '../fullscreen.js';
 import {
   buildMushafSettingsPanel,
+  buildWordStudyFailedPanel,
   buildWordStudyLoadingPanel,
   buildWordStudyPanel,
   buildSavedWordsPanel,
@@ -268,6 +269,12 @@ function wordStudyRequestIsCurrent(request) {
   );
 }
 
+/** (v5.17.366) How long the sheet may say "preparing" before it says what
+ *  happened instead. The layers normally land in well under a second; this is
+ *  long enough that a slow phone on a slow connection is not accused, and
+ *  short enough that a reader is not left holding a skeleton. */
+const WORD_STUDY_SLOW_MS = 12000;
+
 async function openWordStudy(request) {
   const requestId = rt.wordStudyRequestId + 1;
   rt.wordStudyRequestId = requestId;
@@ -282,6 +289,20 @@ async function openWordStudy(request) {
     openModal(buildWordStudyLoadingPanel(initial), { labelledBy: 'modal-title-word-study' });
   }
   const modalGeneration = getModalGeneration();
+  // (v5.17.366, video walk) the skeleton had no end. Past the point where a
+  // load should have finished, the sheet stops saying "preparing" and says
+  // what happened, with a retry. If the layers arrive after that, the real
+  // panel still replaces this one - the failure state is an answer, not a
+  // verdict on the data.
+  let timedOut = false;
+  const slowTimer = setTimeout(() => {
+    timedOut = true;
+    if (getModalGeneration() !== modalGeneration || !isModalOpen()) return;
+    if (!wordStudyRequestIsCurrent(trackedRequest)) return;
+    openModal(buildWordStudyFailedPanel(store.getState(), trackedRequest), {
+      labelledBy: 'modal-title-word-study',
+    });
+  }, WORD_STUDY_SLOW_MS);
   const surahReady = store.getState().quran.surahs[String(request.surah)]
     ? Promise.resolve()
     : dispatchSurahDoc(String(request.surah)).catch((err) => {
@@ -294,12 +315,12 @@ async function openWordStudy(request) {
     ensureRootsMeaning(),
     surahReady,
   ]);
-  if (
-    !wordStudyRequestIsCurrent(trackedRequest) ||
-    getModalGeneration() !== modalGeneration ||
-    !isModalOpen()
-  )
-    return;
+  clearTimeout(slowTimer);
+  if (!wordStudyRequestIsCurrent(trackedRequest) || !isModalOpen()) return;
+  // A generation change means someone else owns the modal now - unless it was
+  // this handler's own timeout, in which case the data that finally arrived
+  // is what the reader asked for and it takes the sheet back.
+  if (!timedOut && getModalGeneration() !== modalGeneration) return;
   openModal(buildWordStudyPanel(store.getState()), { labelledBy: 'modal-title-word-study' });
 }
 
@@ -769,6 +790,21 @@ export const clickHandlers = {
   // Word chips inside the tray: select the word in place (the tray shows
   // its lemma/root/grammar chips + sources). Never a modal — the modal
   // word path above only runs when no tray is open for this ayah.
+  // (v5.17.366) the retry on the sheet's failure state. It re-runs the same
+  // open the tap ran, so a reader who presses it gets exactly what the first
+  // attempt would have given them, including a second attempt at the loads
+  // that did not finish.
+  'word-study-retry': async (ds) => {
+    const surah = Number(ds.surah);
+    const ayah = Number(ds.ayah);
+    const i = Number(ds.i);
+    if (!Number.isFinite(surah) || !Number.isFinite(ayah) || !Number.isFinite(i)) return;
+    const surface = ds.surface || null;
+    const view = store.getState().activeView;
+    store.dispatch(actions.openWordStudy(surah, ayah, i, surface));
+    await openWordStudy({ view, surah, ayah, i, surface });
+  },
+
   'word-study-from-tray': async (ds, e, target) => {
     const surah = parseInt(ds.surah, 10);
     const ayah = parseInt(ds.ayah, 10);

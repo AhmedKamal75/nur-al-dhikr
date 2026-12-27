@@ -1368,6 +1368,9 @@ export const ar = {
   'wordStudy.sources': 'المصادر والمراجعة',
   'wordStudy.sourceUrl': 'الرابط',
   'wordStudy.loading': 'جارٍ تحميل دراسة الكلمة…',
+  'wordStudy.failedTitle': 'لم تُحمَّل دراسة الكلمة',
+  'wordStudy.failedHint':
+    'لم يصل شرح الكلمة ولا إعرابها ولا مصادرها. أعد المحاولة، أو افتح تفسير هذه الآية.',
   'wordStudy.loadingHint': 'نجهّز المعنى والنحو وطبقات المصدر…',
   'wordStudy.title': 'دراسة الكلمة',
   'wordStudy.noData': 'لا تتوفر بيانات نحوية لهذه الكلمة بعد.',

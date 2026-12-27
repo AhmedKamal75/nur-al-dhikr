@@ -454,7 +454,6 @@ function wordStudyHeader(state, lang, surah, ayah, i) {
     : `${t('quran.surah', lang)} ${surah}`;
   return `
     <header class="word-study__header">
-      <p class="word-study__kicker">${t('wordStudy.kicker', lang)}</p>
       <h2 id="modal-title-word-study" class="word-study__title">${t('wordStudy.title', lang)}</h2>
       <div class="word-study__header-meta">
         <span>${escapeHTML(String(surahName || ''))} · ${escapeHTML(String(surah))}:${escapeHTML(String(ayah))}</span>
@@ -558,6 +557,34 @@ export function buildWordStudyLoadingPanel(state) {
     </div>`;
 }
 
+/**
+ * (v5.17.366, video walk) Every deferred load needs a terminal state, and this
+ * one had none: the sheet could sit on its skeleton - "Preparing meaning,
+ * grammar, and source layers…" - for as long as the reader was willing to
+ * wait, with no error, no retry and no way to tell slow from failed. The
+ * layers do arrive eventually, so the fault was the absence of an answer, not
+ * the load. This is the answer, and it carries a control to press.
+ */
+export function buildWordStudyFailedPanel(state, ref = {}) {
+  const lang = state?.settings?.language || 'en';
+  const surface = ref?.surface || '';
+  return `
+    <div class="word-study word-study--failed">
+      <header class="word-study__header">
+        <h2 id="modal-title-word-study" class="word-study__title">${t('wordStudy.failedTitle', lang)}</h2>
+      </header>
+      <section class="word-study__hero" aria-label="${t('wordStudy.heroLabel', lang)}">
+        ${surface ? `<div class="word-study__arabic" dir="rtl" lang="ar">${escapeHTML(surface)}</div>` : ''}
+        <p class="word-study__failed-hint" role="status">${t('wordStudy.failedHint', lang)}</p>
+      </section>
+      <div class="word-study__cta">
+        <button type="button" class="btn btn--primary btn--sm" data-action="word-study-retry" data-surah="${escapeHTML(String(ref.surah ?? ''))}" data-ayah="${escapeHTML(String(ref.ayah ?? ''))}" data-i="${escapeHTML(String(ref.i ?? ''))}" data-surface="${escapeHTML(surface)}">
+          ${t('common.retry', lang)}
+        </button>
+      </div>
+    </div>`;
+}
+
 function provenanceStateLabel(record, lang) {
   if (record?.state === 'TAFSIR') return t('wordStudy.sourceTafsir', lang);
   if (record?.state === 'CLASSICAL_LEXICON') return t('wordStudy.sourceClassical', lang);
@@ -636,7 +663,7 @@ export function wordSourcesHTML(study, lang) {
  *  (v5.5.0) the corpus gloss renders in BOTH languages: suppressing it
  *  in Arabic left the Definition block permanently empty for the ~88%
  *  of words the 54-lemma study dictionary does not cover. */
-function wordDefinitionBody(state, lang, word) {
+function wordDefinitionBody(state, lang, word, { hideContextualLabel = false } = {}) {
   const dict = dictEntryFor(state.wordDict, word.lemma);
   const study = materializeWordStudy(word, word.study, dict);
   const contextual = study?.contextualMeaning || null;
@@ -646,7 +673,10 @@ function wordDefinitionBody(state, lang, word) {
       contextual.provenance?.state === 'TAFSIR'
         ? 'wordStudy.contextualMeaning'
         : 'wordStudy.corpusMeaning';
-    parts.push(`<p class="word-study__study-label">${t(labelKey, lang)}</p>`);
+    // (v5.17.366) when the block itself is already titled with this label,
+    // printing it again one line down is the same words twice.
+    if (!hideContextualLabel)
+      parts.push(`<p class="word-study__study-label">${t(labelKey, lang)}</p>`);
     parts.push(
       `<p class="word-study__dict-ar" dir="rtl" lang="ar">${escapeHTML(contextual.ar)}</p>`
     );
@@ -697,6 +727,10 @@ function rootMeaningBody(rootData, lang, cited) {
 
 function wordRootBody(state, lang, word, surah, ayah) {
   const { count, sample } = rootOccurrences(state.quranRoots, word.root, surah, ayah, 8);
+  // (v5.17.366) a count is drawn only when the roots index answered. The
+  // browse button goes with it: it prints the same number, and without the
+  // index it has nothing to browse either.
+  const countKnown = Number.isFinite(count);
   const meaning = rootStudyEntryFor(state.rootsMeaning, word.root);
   const study = materializeWordStudy(word, word.study, null, meaning);
   const et = study?.etymology || null;
@@ -708,7 +742,7 @@ function wordRootBody(state, lang, word, surah, ayah) {
   return `
       <div class="word-study__root-head">
         <span class="word-study__root-text" dir="rtl" lang="ar">${escapeHTML(rootLabel)}</span>
-        ${word.root ? `<span class="word-study__root-count">${t('wordStudy.rootCount', lang, { n: timeCount(count, lang) })}</span>` : ''}
+        ${word.root && countKnown ? `<span class="word-study__root-count">${t('wordStudy.rootCount', lang, { n: timeCount(count, lang) })}</span>` : ''}
       </div>
       ${meaningHtml}
       ${
@@ -729,9 +763,11 @@ function wordRootBody(state, lang, word, surah, ayah) {
           : ''
       }
       ${
-        word.root
+        word.root && countKnown
           ? `<button type="button" class="btn btn--secondary btn--sm word-study__root-browse" data-action="roots-open" data-root="${escapeHTML(word.root)}">${t('wordStudy.rootBrowse', lang, { n: digits(count, lang) })}</button>`
-          : `<p class="word-study__state-hint">${t('wordStudy.stateNotApplicable', lang)}</p>`
+          : word.root
+            ? ''
+            : `<p class="word-study__state-hint">${t('wordStudy.stateNotApplicable', lang)}</p>`
       }`;
 }
 
@@ -816,10 +852,14 @@ export function buildWordStudyPanel(state) {
     dictForCard &&
     (dictForCard.ar || dictForCard.en || dictForCard.syn.length || dictForCard.ant.length)
   );
+  // (v5.17.366, video walk) "Definition" is the name of the lemma dictionary
+  // tier. With that tier absent the block still drew its heading over the
+  // corpus gloss, which is a heading naming a layer the sheet does not have.
+  // Without the tier the block is titled with what it actually holds.
   const definitionBlock = wordStudyBlock({
-    labelKey: 'wordStudy.definition',
+    labelKey: hasMeanings ? 'wordStudy.definition' : 'wordStudy.corpusMeaning',
     lang,
-    bodyHTML: wordDefinitionBody(state, lang, word),
+    bodyHTML: wordDefinitionBody(state, lang, word, { hideContextualLabel: !hasMeanings }),
     emptyKey: 'wordStudy.noMeaningData',
     extraClass: hasMeanings ? 'word-study__meanings' : '',
   });

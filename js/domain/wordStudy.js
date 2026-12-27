@@ -129,12 +129,20 @@ export function wordAffixLabels(word, lang = 'en') {
  * invented sentence — real Qur'anic usage of the same root.
  */
 export function rootOccurrences(quranRoots, root, excludeSurah, excludeAyah, limit = 8) {
-  if (!root || !quranRoots || !quranRoots[root]) return { count: 0, sample: [] };
+  // (v5.17.366, video walk) `count: 0` stood in for two different facts: the
+  // root really occurs nowhere, and the roots index has not loaded yet. The
+  // word sheet printed the second as the first, so a reader was told "0 in
+  // the Qur'an" beside a real root while the index was still on its way.
+  // Every Qur'anic root occurs at least once, so zero was never the true
+  // answer there. Absence is null now, and the renderers draw no count at
+  // all rather than a number they do not have.
+  if (!root || !quranRoots) return { count: null, sample: [] };
   const entry = quranRoots[root];
+  if (!entry) return { count: null, sample: [] };
   const sample = (entry.occ || [])
     .filter((o) => !(String(o.s) === String(excludeSurah) && String(o.a) === String(excludeAyah)))
     .slice(0, limit);
-  return { count: entry.count || 0, sample };
+  return { count: Number.isFinite(entry.count) ? entry.count : null, sample };
 }
 
 /** True when the current tafsir edition's cached text for this surah has

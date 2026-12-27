@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 303 — data files: 34 — tests: 437
+- js modules: 303 — data files: 34 — tests: 438
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9351,6 +9351,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/playlists.test.js` — recitation queues: the reducer contract (create/rename/delete/add/remove with hostile-shape guards) + the restore sanitizer boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
 - `tests/practice-retry-action.test.js` — (no header comment) (pins: —)
 - `tests/prayer-countries-ar.test.js` — the Arabic country rows cover the asset exactly, and each row says how its name was obtained. WHY THIS EXISTS. The country notes a reader sees are English in the Arabic (pins: —)
+- `tests/prayer-location-request.test.js` — (v5.17.366, video walk) The Prayer tab's one control was unreachable on a phone: the permission prompt never appeared, the browser told the reader to close an overlay the app had opened, and the mess… (pins: —)
 - `tests/prayer-method-line.test.js` — merged-plan item 4: the active prayer method in plain text. The method lived only in the calc sheet and onboarding; the prayer hero (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`, `../js/views/prayer.js`)
 - `tests/prayer-methods-unchanged.test.js` — (v5.17.322, C98) the other six methods did not move. C98 replaced the Moonsighting Committee's 18/18 approximation with the rule (pins: `../js/domain/prayer.js`)
 - `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/domain/prayer.js`)
