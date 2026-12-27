@@ -13,7 +13,18 @@ npm install        # dev-only: eslint + prettier (+ playwright for e2e)
 npm run check      # lint + format:check + unit tests — must be green
 npm run e2e        # browser smoke + race specs (needs: npx playwright install chromium)
 npm run check:prepush  # everything above, in one go — run this before a push, not after
+npm run push:green     # suite + format:check, then push, then PROVE it landed
 ```
+
+### Pushing
+
+Push only through `npm run push:green`. It runs the suite and `format:check`
+under `set -euo pipefail`, pushes, and then checks that `HEAD` equals
+`origin/main`. If the branch did not move it exits non-zero and prints both
+hashes, so a refused push can never be mistaken for a landed one — including
+when the caller pipes its output somewhere and the exit status is lost.
+
+Never pipe it. If you do, read `${PIPESTATUS[0]}`, not the pipe's status.
 
 The repo root **is** the deployable site (GitHub Pages). `node_modules/`
 never ships; `data/` and `assets/icons/` are git-ignored build/packaging
