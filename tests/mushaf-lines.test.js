@@ -2,8 +2,8 @@
  * tests/mushaf-lines.test.js - the committed page-line grid is checked against
  * the page data it is drawn from.
  *
- * android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V1
- * 1405H layout, see android/docs/SOURCES.md) and generated files are excluded
+ * android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V2
+ * 1421H layout, see android/docs/SOURCES.md) and generated files are excluded
  * from the format gate by path. What is checked instead is the property that
  * makes it usable: every word of every verse on a page appears on exactly one
  * line, in order, and each page carries the number of lines the layout says.

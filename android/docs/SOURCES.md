@@ -13,62 +13,51 @@ the word ranges it carries, expressed as ranges into our own verse text. It is
 line boundaries only. **No text is taken from it**: the app's Quran text is our
 own and is not changed by this file.
 
-**Which edition, and what this repository can establish.** The shipped files
-name their own source in their header: the KFGQPC V2 1421H print via QUL, CC BY
-4.0. That header is an assertion by whatever produced the files, and this
-repository cannot confirm it. The only builder here,
-`android/scripts/build-mushaf-lines.py`, reads a V1 1405H mirror
-(`qpc-v1-15-lines.db`), writes a header naming V1, and emits a different shape
-from the files that ship — its placement groups and its page records do not
-match theirs — so it did not produce them. Beyond their own header, what print
-the shipped bytes are is **unestablished in this tree**.
+**Which edition.** The shipped grid is the **KFGQPC V2 (1421H print)**
+layout, published by the Quranic Universal Library (QUL) under CC BY 4.0. That
+is established in this tree now, not asserted by the file's own header: the grid
+is generated from `data/mushaf/division.json`, which is generated from the
+layout SQLite vendored at `data/qpc/qpc-v2-15-lines.db`, whose bytes are hashed
+below. The chain is three files inside the repository and no step outside it.
 
-One thing the tree does reproduce, checked rather than assumed: running
+An earlier revision of this file said the opposite - that the shipped bytes'
+print was **unestablished in this tree**, that the only builder here was
+`android/scripts/build-mushaf-lines.py` reading a V1 1405H mirror, and it carried
+a V1-versus-V2 comparison table whose numbers it admitted it could not reproduce.
+That was true of the tree it described and none of it is true of this one: the
+builder of the shipped file is `scripts/build-mushaf-lines.mjs`, the V1 Python
+script remains as history and produces a different shape, and the comparison is
+a test rather than a past report - `tests/mushaf-line-division.test.js` rebuilds
+the grid from the division and fails if the committed file has drifted from it.
+
+One thing the tree still reproduces, checked rather than assumed: running
 `scripts/apply-mushaf-pagination.mjs` against the shipped tree moves nothing -
 6,236 ayahs read, 0 moving, 0 pages touched, 604 left untouched - so the page
-files agree with `data/mushaf/pagination.json`. That is the pagination, not the
-line grid: it says the boundaries are the ones the committed division implies,
-and nothing about which print the line grid came from.
+files agree with `data/mushaf/pagination.json`.
 
-An earlier revision of this file stated the V1 1405H print and carried this
-table:
-
-| Edition           | Pages that differ from ours |
-| ----------------- | --------------------------- |
-| KFGQPC V1 (1405H) | 0 of 604                    |
-| KFGQPC V2 (1421H) | 36 of 604                   |
-
-Both numbers are **unmeasured here**, not measured and stale: neither the QUL
-SQLite nor a Tanzil export is committed, so neither comparison can be repeated
-in this repository, and the run that reported them left no artifact behind.
-Recorded as a past report rather than a standing fact. Nothing in the app
-depends on either number: the app reads the committed files.
-
-**Where the bytes came from.** QUL (the Quranic Universal Library,
-<https://qul.tarteel.ai/>) publishes the layout as a SQLite file at
-<https://qul.tarteel.ai/resources/mushaf-layout/kfgqpc-v1-layout-1405h-print>,
+**Where the bytes came from.** QUL publishes the layout as a SQLite file at
+<https://qul.tarteel.ai/resources/mushaf-layout/kfgqpc-v2-layout-1421h-print>,
 schema `pages(page_number, line_number, line_type, is_centered, first_word_id,
-last_word_id, surah_number)`. Its download is behind an account: the URL
-redirects to a sign-in page, and QUL's API is marked "coming soon". The file we
-hold came from a public mirror instead —
+last_word_id, surah_number)`: 604 pages, 9,046 line rows, and an `info` table
+naming it "QCF V2 ( 1421H print )". QUL's own download sits behind an account,
+so the copy we hold came from the public mirror
 <https://github.com/blueheron786/quranic-universal-library-mushaf-layouts>,
-file `qpc-v1-15-lines.db.zip`, dated May 2025 — so it is a mirror of QUL's data
-and not QUL's own bytes. The hashes record that honestly:
+file `qpc-v2-15-lines.db.zip`, a mirror of QUL's data rather than QUL's own
+bytes. The hashes record that honestly:
 
-| Bytes                  | MD5                                |
-| ---------------------- | ---------------------------------- |
-| the mirror's SQLite    | `d43cf1cfc2c860b59b863ef313f12ed5` |
-| QUL's published SQLite | `08dfa14d1099bcd0591925309234fbdc` |
+| Bytes                               | SHA-256                                                            |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| the mirror's zip, 99,450 bytes      | `29941fa5e8504bc50a3007e2d1ef2f65280c483ea8b465662141f2ce7cdaed3d` |
+| the SQLite inside it, 241,664 bytes | `26f1afbe0417bb9a724780a5f6ffb2a19d58a442836fc74b29f88c364667d6cf` |
 
-They differ, which means QUL has either republished the file since the mirror
-was taken or the mirror re-exported it. Both hashes are of that mirror's SQLite,
-the input the script reads; neither is a hash of the committed JSON. QUL's own
-file, obtained with an account, remains the preferred provenance for the V1
-work and would replace the mirror's bytes if it ever arrives; nothing in the app
-depends on which copy was used, because the committed files are what the app
-reads.
+The second row is `data/qpc/qpc-v2-15-lines.db` byte for byte, so the vendored
+file can be checked against the published one without downloading anything. An
+earlier revision of this section recorded the V1 (1405H) mirror's MD5s here,
+because it believed the shipped grid was V1; those hashes are of a file the app
+no longer draws from.
 
-**Terms.** The QUL resource page states the licence as **CC BY 4.0**. That is
+**Terms.** The QUL resource page for this layout states the licence as
+**CC BY 4.0**, re-read on 27 December 2026 (page updated 18 November 2025). That is
 what QUL publishes and it is what we rely on, with attribution to QUL and the
 King Fahad Glorious Quran Printing Complex. It is recorded here with its
 uncertainty rather than as settled fact: two open issues on QUL's own
@@ -86,18 +75,29 @@ licensing is genuinely unsettled — #1222 asks whether the King Fahd Complex's
 own permission is needed for them. The app renders Unicode text in its own
 typeface, so it takes none of them.
 
-**Regenerating it.** The conversion is `android/scripts/build-mushaf-lines.py`,
-run against the layout SQLite and our `data/mushaf/*.json`. The committed file
-is generated, so it is excluded from the format gate by path and its property
-is tested instead: `tests/mushaf-lines.test.js` asserts that all 604 pages carry
-the print's line count and that every word of every verse on a page sits on
-exactly one line.
+**Regenerating it.** `node scripts/build-mushaf-lines.mjs`, or the same command
+with `--check` to compare the committed files against a fresh build without
+writing. It reads `data/mushaf/division.json` and the page text and writes both
+copies. The build refuses to run if its id sequence is not exactly as long as
+the layout's last word id: one id per printed word is the whole contract, and a
+sequence of any other length reads every boundary after the first disagreement
+against the wrong word without anything on screen saying so. The committed file
+is generated, so it is excluded from the format gate by path;
+`tests/mushaf-lines.test.js` checks its properties and
+`tests/mushaf-line-division.test.js` checks that it is a fresh build of the
+division.
 
-**One placement grouping.** Our text splits إِلْ يَاسِينَ (37:130) into two
-tokens where the print counts one word. For line placement only, those two
-tokens are one unit, recorded in the file's `groups` map. The text is not
-changed and neither is its rendering; the line break lands where the print puts
-it, on page 451, line 2.
+**One placement grouping, and two numberings.** Our text splits إِلْ يَاسِينَ
+(37:130) into two tokens where the print counts one word. The text is not
+changed and neither is its rendering. But the layout's word **ids** count
+printed words, so that verse is one id there, while the grid's **ranges** count
+written tokens, so they name units 3 and 4 - the pair the renderer slices. The
+two are kept apart on purpose. A build that collapses them either drops
+«يَاسِينَ» from the page or moves every line boundary after page 451 by one
+word; both happened here, on 26 and 27 December 2026, and the second is why
+2,069 lines on 154 pages were wrong until the correction of 27 December 2026.
+The line break lands where the print puts it, on page 451 line 2, and the
+sequence length is asserted so the two numberings cannot drift apart again.
 
 ## The text face: KFGQPC Uthmanic Script HAFS v2.2
 

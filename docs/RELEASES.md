@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.356 - The page breaks its lines where the printed page breaks them
+
+Date: 2026-12-27
+
+- On the pages where a line ended a word early, it now ends where the printed Madinah page ends it. From page 451 to the end of the book our line breaks sat one word behind the print, on a hundred and fifty-four pages; the words, the verses and the surah headings are unchanged, and what moved is only where a line stops.
+
+Arabic title: الصفحة تقطع أسطرها حيث يقطعها المطبوع
+
+Arabic: في الصفحات التي كان السطر فيها ينتهي قبل كلمة، ينتهي السطر الآن حيث ينتهي في صفحة المصحف المدني المطبوعة. كانت فواصل الأسطر في مئة وأربع وخمسين صفحة، من الصفحة ٤٥١ إلى آخر المصحف، تتأخّر عن المطبوع بكلمة؛ والكلمات والآيات وعناوين السور كما هي، ولم يتغيّر إلا موضع انتهاء السطر.
+
 ## v5.17.355 - The page is set a little larger
 
 Date: 2026-12-27

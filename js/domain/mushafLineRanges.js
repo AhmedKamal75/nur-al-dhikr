@@ -9,13 +9,23 @@
  *   - standalone waqf and pause marks are tokens but not words (the layout
  *     never counts them, and a range can never start or end on one).
  *
- * ONE UNIT IS ONE WORD TOKEN. The grid numbers every word, 37:130's
- * «إِلْ يَاسِينَ» included, which the build learned the hard way (see the ONE ID
- * PER WORD note in scripts/build-mushaf-lines.mjs: counting that pair as one
- * unit shortened the sequence by one and misread 154 pages). This module used
- * to apply the opposite rule - the pair as one unit - so its unit 4 did not
- * exist, unitRangeToTokens returned null, and 37:130 rendered as nothing at
- * all on page 451. One numbering, in one place.
+ * ONE UNIT IS ONE WORD TOKEN. The grid numbers every written word, 37:130's
+ * «إِلْ يَاسِينَ» included, because that is what this module slices: it applies
+ * the same rule, so unit 4 exists and resolves.
+ *
+ * (2026-12-27) THE PARENTHESIS THAT STOOD HERE WAS WRONG, and it is kept in the
+ * record rather than deleted, because it sent a build round the loop. It said
+ * that "counting that pair as one unit shortened the sequence by one and misread
+ * 154 pages". The grid carries two numberings and that note collapsed them: the
+ * layout's word IDS count printed words, and 37:130 is ONE word there, while this
+ * module and the grid's ranges count written tokens, where it is two. Counting
+ * the pair once in the id sequence is correct, and it is what the print's ids
+ * do; the 154 pages were misread because the sequence was one LONGER than those
+ * ids, which is what the 2026-12-26 fix introduced. The real fault before it was
+ * narrower: one range ended at unit 3, so unit 4 never reached this module. The
+ * build now keeps the two numberings apart, checks the sequence length against
+ * the layout's last id, and tests/mushaf-line-division.test.js compares the file
+ * on disk to a fresh build.
  *
  * The renderer slices text by RAW TOKEN (it has to: the tokens are what it
  * emits spans for), so this module is the one place that converts a unit range

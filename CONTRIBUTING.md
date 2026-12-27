@@ -66,6 +66,19 @@ inputs — don't commit them.
    uncommitted edits while the files claimed v5.17.2 and the history
    still said v5.12.1. Agents: commit while you are working.
 
+6. **Anything that touches the Qur'an's layout carries its proof in the
+   commit.** A change to page data, line boundaries, pagination or a verse's
+   words is not a normal data change: a wrong one moves scripture, and nothing
+   on screen would show it. Before it lands, the change must show, over all 604
+   pages rather than a sample: the same words in the same order, none dropped,
+   doubled, or moved between verses; the same 6,236 verses and the same surah
+   boundaries; every token of every verse still reaching the page exactly once,
+   counted through the reader's own slicing function rather than by eye; and one
+   check that does not share the code being changed, such as a column of the
+   source data the build never reads. State what was checked and what was not.
+   `tests/mushaf-line-division.test.js` is the pattern: it rebuilds the grid
+   from the print's division and fails if the file on disk has drifted from it.
+
 ## Pull requests
 
 - Keep them small and single-purpose; one feature or fix per PR.

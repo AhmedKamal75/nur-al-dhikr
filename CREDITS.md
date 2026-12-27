@@ -138,8 +138,14 @@ vendored at `data/qpc/qpc-v2-15-lines.db`.
   mirror of that publication (blueheron786/quranic-universal-library-mushaf-layouts).
   A copyist cannot strip a CC BY licence, so the licence travels with the work;
   the attribution above is what it asks for.
-- Changes: none to the layout itself. It is expressed in word ids, which
+- Changes: the layout's own ids are unchanged, and no Qur'an text was imported
+  or edited. It is expressed in word ids, which
   `scripts/build-mushaf-division.mjs` maps onto this project's own word
-  sequence; the proprietary QPC font is not used and is not shipped.
+  sequence. (2026-12-27) That mapping into the page grid was corrected: the
+  layout counts 37:130 «إِلْ يَاسِينَ» as one word while the grid numbers it as
+  two written tokens, and earlier builds collapsed the two numberings, which
+  moved line boundaries on the 154 pages from 451 onward. What changed is where
+  the print's lines end on those pages. The words, the verses and the surah
+  boundaries did not. The proprietary QPC font is not used and is not shipped.
 - No Qur'an text was imported or edited by this. The division is layout: where
   a word sits on a page, not what the word is.

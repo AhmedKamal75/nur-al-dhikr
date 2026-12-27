@@ -6,6 +6,10 @@
 
 - Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. A card could previously take its Arabic from what was on the page, so a surface that drew the verse differently could put its version into a share.
 
+# v5.17.356 - The page breaks its lines where the printed page breaks them
+
+- On the pages where a line ended a word early, it now ends where the printed Madinah page ends it. From page 451 to the end of the book our line breaks sat one word behind the print, on a hundred and fifty-four pages; the words, the verses and the surah headings are unchanged, and what moved is only where a line stops.
+
 # v5.17.353 - The page keeps the print's shape, and the typeface is Scheherazade
 
 - In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which sets closer to the print than Amiri did, with rounder letters and less space between the words. It also carries every mark the text uses, where the old face borrowed one from a fallback.

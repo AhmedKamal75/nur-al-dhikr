@@ -24,21 +24,47 @@
  *     print and two tokens in our text. `groups` records that verse's units as
  *     word ranges, exactly as the hand-made file did.
  *
- *   node scripts/build-android-mushaf-grid.mjs           # write
- *   node scripts/build-android-mushaf-grid.mjs --check   # report, write nothing
+ * THE TWO NUMBERINGS (2026-12-27). The layout's word ids count PRINTED words;
+ * the grid's unit numbers count WRITTEN word tokens. 37:130 «إِلْ يَاسِينَ» is
+ * one printed word written as two pieces, so the id sequence carries it once
+ * while the grid numbers it as units 3 and 4 — the pair the renderer slices.
+ * Two earlier builds each collapsed the two numberings into one and broke the
+ * other half:
+ *
+ *   - one id per joined unit kept every boundary right, but emitted unit 3 as
+ *     the verse's end, so the renderer (which numbers four tokens) left
+ *     «يَاسِينَ» out;
+ *   - one id per raw token restored unit 4 by lengthening the sequence by one,
+ *     which put every id from page 451 onward one place out: 154 pages and
+ *     2,069 lines drew the print's line breaks shifted by a word.
+ *
+ * The sequence now follows the print and the ranges follow the text, and the
+ * sequence length is checked against the layout's last id, so the two cannot
+ * drift apart again without the build failing.
+ *
+ *   node scripts/build-mushaf-lines.mjs           # write
+ *   node scripts/build-mushaf-lines.mjs --check   # compare, write nothing
  */
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const MUSHAF = join(ROOT, 'data', 'mushaf');
-const OUT = join(ROOT, 'data', 'mushaf', 'lines.json');
+export const OUT = join(MUSHAF, 'lines.json');
 // The Android bundle carries a copy of every data/mushaf JSON (the parity test
 // requires it), so the grid is written twice from the same generation.
-const ANDROID_OUT = join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'mushaf', 'lines.json');
-const CHECK = process.argv.includes('--check');
+export const ANDROID_OUT = join(
+  ROOT,
+  'android',
+  'app',
+  'src',
+  'main',
+  'assets',
+  'mushaf',
+  'lines.json'
+);
 
 /** Tokens that are not words: standalone waqf and pause marks. */
 function isWord(tok) {
@@ -53,8 +79,8 @@ function isWord(tok) {
  *  grid has to index the sequence the division's word ids point into. */
 const JOINED = new Set(['إِلْ\u0000يَاسِينَ']);
 
-/** The verse's units: words with the print's joins applied, plus, for a verse
- *  that was joined, the raw word range each unit covers. */
+/** The verse's units: words with the print's joins applied, plus, for every
+ *  unit, the raw word range it covers (1-based, inclusive). */
 function unitsOf(text) {
   const raw = text.split(/\s+/).filter(isWord);
   const units = [];
@@ -72,81 +98,122 @@ function unitsOf(text) {
   return { units, ranges, rawCount: raw.length };
 }
 
-const division = JSON.parse(readFileSync(join(MUSHAF, 'division.json'), 'utf8'));
+/** The grid, built from the division and the page text. Pure: reads the tree,
+ *  writes nothing, so a test can compare the committed file to a fresh build. */
+export function buildGrid() {
+  const division = JSON.parse(readFileSync(join(MUSHAF, 'division.json'), 'utf8'));
 
-// The sequence the division's word ids index: every word, then the ayah marker.
-const seq = [];
-const groups = {};
-for (let p = 1; p <= 604; p++) {
-  const doc = JSON.parse(readFileSync(join(MUSHAF, `${p}.json`), 'utf8'));
-  for (const ch of doc.chapters) {
-    for (const v of ch.verses) {
-      const { units, ranges, rawCount } = unitsOf(v.text);
-      // (2026-12-26) ONE ID PER WORD, NOT PER JOINED UNIT. The print's layout
-      // numbers every word, and 37:130 «إِلْ يَاسِينَ» is two words there even
-      // though our text sets it as one unit: pushing one id per joined unit
-      // shortened the sequence by one from that verse on, so every line on
-      // every page from 451 to 604 was read against an id one place out. 450
-      // pages agreed with the print before this fix and 154 did not. The join
-      // still reaches the renderer through `groups`, which is where it belongs.
-      for (let i = 0; i < rawCount; i++)
-        seq.push({ surah: ch.number, ayah: v.number, unit: i + 1 });
-      seq.push({ surah: ch.number, ayah: v.number, unit: 0 }); // the ayah marker
-      if (units.length !== rawCount) groups[`${ch.number}:${v.number}`] = ranges;
+  // The sequence the division's word ids index: one item per PRINTED word, in
+  // book order, then one per ayah marker. Each word item carries the raw word
+  // range it covers, which is what a range in the grid has to name.
+  const seq = [];
+  const groups = {};
+  for (let p = 1; p <= 604; p++) {
+    const doc = JSON.parse(readFileSync(join(MUSHAF, `${p}.json`), 'utf8'));
+    for (const ch of doc.chapters) {
+      for (const v of ch.verses) {
+        const { units, ranges, rawCount } = unitsOf(v.text);
+        for (let i = 0; i < units.length; i++)
+          seq.push({
+            surah: ch.number,
+            ayah: v.number,
+            from: ranges[i][0],
+            to: ranges[i][1],
+            marker: false,
+          });
+        seq.push({ surah: ch.number, ayah: v.number, marker: true });
+        if (units.length !== rawCount) groups[`${ch.number}:${v.number}`] = ranges;
+      }
     }
   }
-}
 
-const pages = {};
-for (let p = 1; p <= 604; p++) {
-  const rows = division.pages[String(p)];
-  if (!rows) throw new Error(`division has no page ${p}`);
-  const out = [];
-  for (const row of rows) {
-    const c = row.centered ? 1 : 0;
-    if (row.type === 'surah_name') {
-      out.push({ n: row.line, c, t: 'surah', s: row.surah });
-      continue;
-    }
-    if (row.type === 'basmallah') {
-      out.push({ n: row.line, c, t: 'basmala' });
-      continue;
-    }
-    // An ayah line: the words between first and last, grouped into ranges, in
-    // order. The ayah marker that ends a verse is not a unit of the verse and
-    // is dropped here; the renderer draws it from the text itself.
-    const r = [];
-    for (let id = row.first; id <= row.last; id++) {
-      const item = seq[id - 1];
-      if (!item) throw new Error(`page ${p} line ${row.line}: word id ${id} is past the sequence`);
-      if (item.unit === 0) continue;
-      const last = r[r.length - 1];
-      if (last && last[0] === item.surah && last[1] === item.ayah) last[3] = item.unit;
-      else r.push([item.surah, item.ayah, item.unit, item.unit]);
-    }
-    out.push({ n: row.line, c, t: 'ayah', r });
+  // THE GUARD. One id per printed word is the whole contract: if the sequence
+  // is a different length from the layout's last id, every line boundary after
+  // the first disagreement is read against the wrong word, and nothing on
+  // screen says so. Fail the build instead.
+  let lastId = 0;
+  for (const rows of Object.values(division.pages))
+    for (const row of rows) if (row.last != null && row.last > lastId) lastId = row.last;
+  if (seq.length !== lastId) {
+    throw new Error(
+      `the id sequence is ${seq.length} long but the layout's last word id is ${lastId}: ` +
+        'one id per printed word, or every boundary after the first mismatch is wrong'
+    );
   }
-  pages[String(p)] = out;
+
+  const pages = {};
+  for (let p = 1; p <= 604; p++) {
+    const rows = division.pages[String(p)];
+    if (!rows) throw new Error(`division has no page ${p}`);
+    const out = [];
+    for (const row of rows) {
+      const c = row.centered ? 1 : 0;
+      if (row.type === 'surah_name') {
+        out.push({ n: row.line, c, t: 'surah', s: row.surah });
+        continue;
+      }
+      if (row.type === 'basmallah') {
+        out.push({ n: row.line, c, t: 'basmala' });
+        continue;
+      }
+      // An ayah line: the words between first and last, grouped into ranges, in
+      // order. The ayah marker that ends a verse is not a unit of the verse and
+      // is dropped here; the renderer draws it from the text itself.
+      const r = [];
+      for (let id = row.first; id <= row.last; id++) {
+        const item = seq[id - 1];
+        if (!item)
+          throw new Error(`page ${p} line ${row.line}: word id ${id} is past the sequence`);
+        if (item.marker) continue;
+        const last = r[r.length - 1];
+        if (last && last[0] === item.surah && last[1] === item.ayah) last[3] = item.to;
+        else r.push([item.surah, item.ayah, item.from, item.to]);
+      }
+      out.push({ n: row.line, c, t: 'ayah', r });
+    }
+    pages[String(p)] = out;
+  }
+
+  const grid = {
+    source: 'KFGQPC V2 1421H print via QUL (CC BY 4.0), generated from data/mushaf/division.json',
+    note: 'Line boundaries only, expressed as ranges into our own verse words. The text is ours and unchanged.',
+    groups,
+    pages,
+  };
+  const lines = Object.values(pages).reduce((n, rows) => n + rows.length, 0);
+  return { grid, body: JSON.stringify(grid), lines, lastId, seqLength: seq.length };
 }
 
-const grid = {
-  source: 'KFGQPC V2 1421H print via QUL (CC BY 4.0), generated from data/mushaf/division.json',
-  note: 'Line boundaries only, expressed as ranges into our own verse words. The text is ours and unchanged.',
-  groups,
-  pages,
-};
+const isMain = (() => {
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+})();
 
-const lines = Object.values(pages).reduce((n, rows) => n + rows.length, 0);
-if (CHECK) {
-  console.log(
-    `pages ${Object.keys(pages).length}, lines ${lines}, joined verses ${Object.keys(groups).length}`
-  );
-  console.log('check only: nothing written');
-} else {
-  const body = JSON.stringify(grid);
-  writeFileSync(OUT, body);
-  writeFileSync(ANDROID_OUT, body);
-  console.log(
-    `wrote data/mushaf/lines.json and the android copy: ${Object.keys(pages).length} pages, ${lines} lines`
-  );
+if (isMain) {
+  const { grid, body, lines } = buildGrid();
+  if (process.argv.includes('--check')) {
+    const drift = [OUT, ANDROID_OUT].filter((f) => {
+      let onDisk = null;
+      try {
+        onDisk = readFileSync(f, 'utf8');
+      } catch {
+        return true;
+      }
+      return onDisk !== body;
+    });
+    if (drift.length) {
+      console.error(`the committed grid is not what this build produces: ${drift.join(', ')}`);
+      process.exit(1);
+    }
+    console.log('check only: the committed grid is what this build produces');
+  } else {
+    writeFileSync(OUT, body);
+    writeFileSync(ANDROID_OUT, body);
+    console.log(
+      `wrote data/mushaf/lines.json and the android copy: ${Object.keys(grid.pages).length} pages, ${lines} lines`
+    );
+  }
 }
