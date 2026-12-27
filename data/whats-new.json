@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.362",
+      "title": "One page for the whole Qur'an",
+      "titleAr": "صفحة واحدة للقرآن كلّه",
+      "date": "2026-12-27",
+      "en": "Pages 537 and 538 were drawn as pictures of the printed mushaf, which made two pages of the Qur'an look like a different book from the other six hundred and two. …",
+      "ar": "كانت الصفحتان ٥٣٧ و٥٣٨ تُرسمان صورةً عن المصحف المطبوع، فبدت صفحتان من القرآن كتابًا آخر بين ستمائة واثنتين. صارتا الآن تُرسمان كسائر الصفحات."
+    },
+    {
       "version": "5.17.361",
       "title": "The page repairs its own stored copy",
       "titleAr": "الصفحة تصلح نسختها المحفوظة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. …",
       "ar": "- إذا أدرتَ الجهاز على جانبه، صارت صفحة المصحف بطول الشاشة المتاح، في الوسط، وورقٌ على الجانبين، ولا تمرير فيها. والكلمات ما زالت تملأ الصفحة، وحجم الخط يتغيّر معها."
-    },
-    {
-      "version": "5.17.357",
-      "title": "Two pages are the printed page itself",
-      "titleAr": "صفحتان صارتا الصفحة المطبوعة نفسها",
-      "date": "2026-12-27",
-      "en": "Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. …",
-      "ar": "الصفحتان ٥٣٨ و٥٣٧ صارتا الآن الصفحة المدنية المطبوعة نفسها لا رسمًا لها: حروف المجمع نفسها، وإطارها، وخرطوشتا العنوان، وأوسمة الآيات، على عرض السطر المطبوع. والكلمات ما زالت قابلة للتحديد، والنقر على الكلمة يفتح دراستها، وسائر صفحات المصحف لم تتغيّر."
     }
   ]
 }

@@ -2758,6 +2758,18 @@ rather than a typo, and who owns the fix.
 - **Fix owner** whoever owns the theme pipeline. It needs the dark value available to the view (today
   the dark values live only in CSS), so the real fix is to derive both values from one source.
 
+### BUG-01b — Three tajweed records cite a page in an edition nobody named
+
+- **Where** `data/tajweed-rules.json` and `data/tajweed-sites.json`, the `locator` field:
+  "Bab II A.a, printed p.6 (PDF p.15)".
+- **What happens** The page number is given without the edition it belongs to, and the editions of
+  that book are differently paginated, so the reference cannot be followed by a reader who has
+  another printing.
+- **Why it is a trap** It looks like a citation and behaves like a guess. The same rule now applies to
+  the du'a library, where a page reference without its edition was recorded as a defect when the
+  waqf licence was narrowed (5.17.362).
+- **Fix owner** the content track, with the three records named rather than searched for.
+
 ### BUG-02 — Latin runs are unisolated inside Arabic paragraphs
 
 - **Where** every surface that renders Latin data inside an Arabic paragraph: prayer method names
@@ -3188,5 +3200,10 @@ rather than its empty half, and it hides only the toast root. `capture-report.js
 per frame, the landed route, the text length, the mean luminance and the failure checks.
 
 ### 15.1 Where they are
+
+**One surface changed shape since these were captured.** Pages 537 and 538 of the mushaf were drawn as
+pictures of the printed page until 5.17.362; they are drawn like every other page now, and the printed
+page survives as the `facsimilePages` setting. A still of those two pages from before that release
+shows the mode, not the default.
 
 | `evidence/STILLS-v5.17.341-2c6d828d/` | 47 | **The live set's committed index.** 47 of the 752 frames captured at 5.17.341 (`2c6d828d`), one per surface-state at 1440×900 English light; the full 752 is reproducible with `scripts/stills-capture.mjs`. `capture-report.json` and `README.md` sit beside the PNGs |

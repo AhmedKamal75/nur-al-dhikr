@@ -1,3 +1,7 @@
+# v5.17.362 - One page for the whole Qur'an
+
+- Pages 537 and 538 are drawn like every other page; the printed page stays as a setting.
+
 # v5.17.361 - The page repairs its own stored copy
 
 - Opening a page now checks the copy the app keeps of itself and replaces whatever is missing before drawing, and a copy that had to be repaired is counted.

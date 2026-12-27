@@ -22,6 +22,21 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.362 - One page for the whole Qur'an
+
+Date: 2026-12-27
+
+- Pages 537 and 538 were drawn as pictures of the printed mushaf, which made two pages of the Qur'an look like a different book from the other six hundred and two. They are now drawn like every other page. The printed page is still there for a reader who wants it, as a setting rather than as the page.
+
+Arabic title: صفحة واحدة للقرآن كلّه
+
+Arabic: كانت الصفحتان ٥٣٧ و٥٣٨ تُرسمان صورةً عن المصحف المطبوع، فبدت صفحتان من القرآن كتابًا آخر بين ستمائة واثنتين. صارتا الآن تُرسمان كسائر الصفحات.
+
+Corrections carried by this change:
+
+- The visual QA sweep's fingerprint reference was last regenerated at 5.17.245 and the sweep only reports a changed state, so for 116 releases it has been a current-looking answer about pages that no longer exist. It is regenerated on the runner as part of the release from now on, and a stale reference is a finding rather than a chore.
+- Three tajweed records cite "printed p.6 (PDF p.15)" without naming the edition. The editions are differently paginated, so that reference cannot be followed; it is recorded with the known defects rather than silently repaired.
+
 ## v5.17.361 - The page repairs its own stored copy
 
 Date: 2026-12-27

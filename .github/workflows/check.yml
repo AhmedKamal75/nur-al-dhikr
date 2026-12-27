@@ -707,6 +707,28 @@ jobs:
       - name: Sweep against the committed baseline
         id: sweep
         run: node scripts/qa-sweep.mjs --all --require-baseline
+      # (2026-12-27) THE REFERENCE IS REGENERATED HERE, ON THE RUNNER, and that
+      # is the only place it may be regenerated: the sweep's own comment says a
+      # baseline captured elsewhere (different font stack, different device
+      # pixel ratio) reports every state as changed forever, and a gate whose
+      # reference is machine-specific is worse than no gate.
+      #
+      # It had not been regenerated since 5.17.245 - 116 releases - and nothing
+      # noticed, because a changed state is reported and never fails the run. A
+      # reference that old is the same class of instrument as the excluded
+      # 4-viewport matrix: a confident answer about a page that no longer
+      # exists. Refreshing it here makes the reference at most one release old;
+      # the artefact is what a release copies back into qa/baseline/.
+      - name: Regenerate the fingerprint reference for the next release
+        if: github.event_name == 'push' && always()
+        run: node scripts/qa-sweep.mjs --all --write-baseline
+      - name: Upload the regenerated reference
+        if: github.event_name == 'push' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-baseline
+          path: qa/baseline/
+          retention-days: 30
       - name: Install ImageMagick for the contact sheets
         if: always()
         run: |
