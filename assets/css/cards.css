@@ -1008,6 +1008,17 @@ a.home-today__cell:hover {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
+.home-prayer-ribbon__time {
+  /* (v5.17.370) A time is one token. At 360px the row broke after "6:23", so
+     "PM" sat alone under it - the same class as a number without separators.
+     The label and the separator give way before the time does. */
+  white-space: nowrap;
+}
+.home-prayer-ribbon__method {
+  /* one line, or the name wraps rather than the sentence: the row is a label
+     and a method name, not a paragraph. */
+  line-height: 1.35;
+}
 .home-prayer-strip__countdown:empty {
   /* (v5.17.370) A dash standing in for a value that is about to exist is the
      case this app ruled against: the pill is not drawn until the ticker has a
@@ -1223,6 +1234,10 @@ a.home-today__cell:hover {
 .home-prayer-ribbon__time {
   font-size: var(--fs-sm);
   font-weight: 700;
+  /* (v5.17.370) A time is one token. At 360px the row broke after "6:23" and
+     "PM" sat alone under it - the same class as a number without separators.
+     The label and the separator give way before the time does. */
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   /* A 12-hour clock is wider than a phone cell. Wrap at the AM/PM
      space rather than painting over the neighboring prayer time. */

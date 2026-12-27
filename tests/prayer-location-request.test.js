@@ -23,15 +23,28 @@ const source = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 const handlerStart = source.indexOf("'prayer-request-location'");
 const requestAt = source.indexOf('navigator.geolocation.getCurrentPosition(', handlerStart);
 
-test('the location request is issued before any await spends the tap', () => {
+test('the location request is issued without a permission query spending the tap', () => {
+  // (v5.17.370) THE RULE IS "NO AWAIT ON A KNOWN ANSWER", not "no await at all".
+  // A permissions query awaited here is what made the Prayer tab a dead loop: it
+  // spends the activation the browser needs to prompt. One await is permitted
+  // and only one - the read already in flight at boot, which a tap in the first
+  // milliseconds waits for instead of guessing "ask". It must be guarded, so a
+  // known answer is always used synchronously.
   assert.ok(handlerStart > -1, 'the handler exists');
   assert.ok(requestAt > handlerStart, 'the handler issues a request');
   const before = source.slice(handlerStart, requestAt);
-  assert.equal(
-    /\bawait\b/.test(before),
-    false,
-    'nothing is awaited between the tap and the request: an awaited permissions query consumes the activation the browser needs to prompt'
+  const awaits = before.match(/await\s+[A-Za-z_$][\w$]*/g) || [];
+  assert.deepEqual(
+    awaits,
+    ['await geoPermissionPending'],
+    'the only await before the request is the in-flight boot read'
   );
+  assert.match(
+    before,
+    /if \(geoPermission === null && geoPermissionPending\)/,
+    'and it is guarded: a known answer never waits'
+  );
+  assert.doesNotMatch(before, /permissions\.query/, 'no permissions query is awaited in the tap');
 });
 
 test('an open sheet is closed before the request goes out', () => {

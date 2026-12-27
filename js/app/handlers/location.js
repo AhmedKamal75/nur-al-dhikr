@@ -40,15 +40,36 @@ let locating = false;
  */
 let geoPermission = null;
 
+/** (v5.17.370) The read in flight, so a tap that arrives before the first
+ *  answer can WAIT for it instead of guessing. `null` in the cache means "not
+ *  known yet", and not known yet must not mean "ask the browser": a tap in the
+ *  first milliseconds of boot used to see null, treat it as permission to call,
+ *  and fire getCurrentPosition at a site that had already refused. */
+let geoPermissionPending = null;
+
 export function refreshGeoPermission() {
   const query = navigator.permissions?.query?.({ name: 'geolocation' });
   if (!query || typeof query.then !== 'function') return;
-  query
+  geoPermissionPending = query
     .then((status) => {
       geoPermission = status?.state ?? null;
+      // (v5.17.370, reviewer) THE EVENT, NOT A RE-READ. A reader who grants
+      // permission in another window or in desktop site settings and comes
+      // straight back used to be told to unblock what he had already granted,
+      // because the cache was only refreshed on visibilitychange and that never
+      // fires when the tab stayed visible. The browser tells us when its own
+      // answer changes; this costs nothing and spends no gesture.
+      if (status && typeof status.onchange === 'function' && !status.__nurWatched) {
+        status.__nurWatched = true;
+        status.onchange = () => {
+          geoPermission = status.state ?? null;
+        };
+      }
+      return geoPermission;
     })
     .catch(() => {
       geoPermission = null;
+      return null;
     });
 }
 
@@ -91,6 +112,14 @@ export const clickHandlers = {
     // call goes out. This is the invariant the first fix traded away: the old
     // code awaited the same query here, which spent the tap; the cache spends
     // nothing and still refuses to ask a browser that has already said no.
+    // (v5.17.370) A tap that arrives before the first answer waits for it: the
+    // read is already in flight and it costs no gesture to let it land, while
+    // guessing "ask" is the one thing the invariant forbids. This only happens
+    // in the first milliseconds of a boot, where no permission prompt could be
+    // raised on this gesture anyway.
+    if (geoPermission === null && geoPermissionPending) {
+      await geoPermissionPending;
+    }
     if (geoPermission === 'denied') {
       restore();
       openModal(locationPermissionGuidanceHTML(lang), {

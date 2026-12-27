@@ -201,7 +201,7 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(!html.includes('Source (unverified):'), 'no provenance qualifier on the hero');
   });
 
-  test('the home ribbon carries the method name and nothing else', () => {
+  test('the home ribbon names the method and says what the name is', () => {
     // (v5.17.370) It carried method, region, the Asr clause naming three
     // schools, offsets and the source - three lines tall at 360px on the card
     // the app leads with. Then it carried the method and the "unverified"
@@ -217,8 +217,11 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(!html.includes(en['prayer.offsetsNone']), 'no offsets clause there either');
     assert.ok(!html.includes(en['prayer.methodRegion.MWL']), 'no region clause');
     assert.ok(!html.includes('nverified'), 'no unverified qualifier on the ribbon');
+    // (v5.17.370) the name alone was a grey caption with nothing saying what it
+    // named; the label comes from the existing prayer.method key, so a reader
+    // who has never seen it knows this is where the times come from.
     const line = html.split('home-prayer-ribbon__method">')[1].split('</p>')[0];
-    assert.equal(line, en['prayer.method.MWL'], `the line is the name alone: ${line}`);
+    assert.equal(line, `${en['prayer.method']}: ${en['prayer.method.MWL']}`, `the line: ${line}`);
   });
 
   test('the no-location ribbon states no method — and still fakes no time', () => {
@@ -289,6 +292,10 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     // (v5.17.370) the strip carries the name alone; the qualifier and the
     // convention stay on the screen where the method can be changed.
     assert.ok(!strip.includes(ar['prayer.methodSourceUnverified']), 'no AR qualifier on the strip');
+    assert.ok(
+      strip.includes(`${ar['prayer.method']}: ${ar['prayer.method.MWL']}`),
+      'AR line labels the name with the same key'
+    );
     assert.ok(!strip.includes(ar['prayer.asr.Standard']), 'no AR Asr clause on the strip');
     assert.ok(!strip.includes('Source (unverified):'), 'no EN qualifier leaks into AR chrome');
   });
