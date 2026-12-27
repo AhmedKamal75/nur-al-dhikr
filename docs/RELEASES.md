@@ -22,6 +22,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.365 - The way out of the page keeps your place
+
+Date: 2026-12-27
+
+- From a page of the mushaf, Reader view now opens the surah you were reading rather than the list of surahs. A reader who left the page to make the type bigger came back to the beginning of the book instead of to their place.
+
+Arabic: من صفحةٍ في المصحف، يفتح عرض القارئ الآن السورة التي كنت تقرأها لا قائمة السور. كان القارئ يخرج من الصفحة ليكبّر الخط فيعود إلى أول الكتاب لا إلى موضعه.
+
 ## v5.17.364 - A page that cannot be filled says so
 
 Date: 2026-12-27

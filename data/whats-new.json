@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.365",
+      "title": "The way out of the page keeps your place",
+      "titleAr": null,
+      "date": "2026-12-27",
+      "en": "From a page of the mushaf, Reader view now opens the surah you were reading rather than the list of surahs. …",
+      "ar": "من صفحةٍ في المصحف، يفتح عرض القارئ الآن السورة التي كنت تقرأها لا قائمة السور. كان القارئ يخرج من الصفحة ليكبّر الخط فيعود إلى أول الكتاب لا إلى موضعه."
+    },
+    {
       "version": "5.17.364",
       "title": "A page that cannot be filled says so",
       "titleAr": "الصفحة التي لا تكتمل تقول ذلك",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The app keeps a copy of itself on your phone so it opens without a connection, and a phone short of space can take parts of that copy back. …",
       "ar": "يحفظ التطبيق نسخةً من نفسه على الجهاز ليفتح دون اتصال، وقد يستعيد الهاتف جزءًا من هذه النسخة إذا ضاقت مساحته، وعندها كان التطبيق قد يرسم الصفحة من نسختين. صار فتح الصفحة يتحقق من النسخة المحفوظة ويجلب ما نقص منها قبل أن يُرسم شيء، وما احتاج إلى إصلاح يُحصى ولا يُصلَح في صمت."
-    },
-    {
-      "version": "5.17.360",
-      "title": "The legend names the marks it draws",
-      "titleAr": "أسماء العلامات تطابق ما ترسمه الصفحة",
-      "date": "2026-12-27",
-      "en": "The waqf legend now names the marks it actually draws: the rub el-hizb mark is called a quarter mark and says what it marks, the sajdah row asks for the prostration instead of only naming the place, and the legend's own title names the hizb and the sajdah rather than the thirty…",
-      "ar": "أسماء علامات الوقف والحزب والسجدة صارت تطابق ما ترسمه الصفحة."
     }
   ]
 }

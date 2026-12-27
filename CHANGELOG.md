@@ -1,3 +1,7 @@
+# v5.17.365 - The way out of the page keeps your place
+
+- Reader view from a mushaf page opens that surah instead of the list of surahs.
+
 # v5.17.364 - A page that cannot be filled says so
 
 - A page whose data arrived incomplete now shows the retry card instead of fifteen empty lines.
