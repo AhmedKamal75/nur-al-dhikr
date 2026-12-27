@@ -26,11 +26,11 @@ shape how an entry has to be written:
 
 Date: 2026-12-27
 
-- The printed-page mode from the last release came with its pictures attached to the app itself, so every phone downloaded them whether or not anyone asked for that page. They are fetched the first time the mode is opened instead, and the page the app opens on costs nothing extra.
+- The app used to carry copies of the printed mushaf's pages that most readers never see. They are now fetched only when they are needed, so the first open is lighter and the page itself is unchanged.
 
-Arabic title: PLACEHOLDER
+Arabic title: التطبيق أخفّ عند أول فتح
 
-Arabic: PLACEHOLDER
+Arabic: كان التطبيق يحمل معه نسخًا من صفحات المصحف المطبوع لا يراها أكثر القرّاء، فصارت تُجلب عند الحاجة إليها وحدها. أول فتح صار أخفّ، والصفحة كما هي.
 
 ## v5.17.362 - One page for the whole Qur'an
 

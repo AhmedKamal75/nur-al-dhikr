@@ -1,6 +1,6 @@
 # v5.17.363 - The printed page costs nothing until it is asked for
 
-- The printed-page mode's pictures are fetched when the mode is opened instead of with every install.
+- The printed mushaf's page copies are fetched only when they are needed, so the first open is lighter.
 
 # v5.17.362 - One page for the whole Qur'an
 

@@ -4,10 +4,10 @@
     {
       "version": "5.17.363",
       "title": "The printed page costs nothing until it is asked for",
-      "titleAr": "PLACEHOLDER",
+      "titleAr": "التطبيق أخفّ عند أول فتح",
       "date": "2026-12-27",
-      "en": "The printed-page mode from the last release came with its pictures attached to the app itself, so every phone downloaded them whether or not anyone asked for that page. …",
-      "ar": "PLACEHOLDER"
+      "en": "The app used to carry copies of the printed mushaf's pages that most readers never see. They are now fetched only when they are needed, so the first open is lighter and the page itself is unchanged.",
+      "ar": "كان التطبيق يحمل معه نسخًا من صفحات المصحف المطبوع لا يراها أكثر القرّاء، فصارت تُجلب عند الحاجة إليها وحدها. أول فتح صار أخفّ، والصفحة كما هي."
     },
     {
       "version": "5.17.362",
