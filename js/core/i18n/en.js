@@ -1937,6 +1937,14 @@ export const en = {
   'hadith.coverage': 'Coverage',
   'hadith.sourceProvenance':
     'hadith-api dataset; full provenance and source-rights notes are recorded in About → Sources.',
+  // (v5.17.370) The two forties keep their English while the six collections
+  // are Arabic-only, because a selection is read as a short text rather than
+  // searched as a corpus. Nobody in this repository can name whose translation
+  // it is - CREDITS.md and data/SOURCES.md both say the rights chain is a
+  // provenance item - so the collection says so once, quietly, instead of
+  // carrying 82 qualifiers or dropping the text a reader came for.
+  'hadith.translationProvenance':
+    'The source of this collection\u2019s English translation is not established in our records.',
   'hadith.details': 'Details',
   'hadith.bookDetails': 'About this book',
   'hadith.author': 'Author',

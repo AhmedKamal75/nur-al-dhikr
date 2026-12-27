@@ -486,6 +486,17 @@ function renderBookReader(state, lang) {
       </dl>
     </details>`;
 
+  // (v5.17.370) The two forties carry an English translation whose source this
+  // repository cannot name. The label is one quiet line at the top of the
+  // collection, not a qualifier on each of the 82 cards: a reader meets it where
+  // he learns what he is about to read, and it says something about our records
+  // rather than about the text. The six collections carry no English at all, so
+  // they carry no line.
+  const UNSOURCED_TRANSLATION_BOOKS = new Set(['nawawi', 'qudsi']);
+  const translationProvenance = UNSOURCED_TRANSLATION_BOOKS.has(bookId)
+    ? `<p class="empty-hint hadith-provenance">${escapeHTML(t('hadith.translationProvenance', lang))}</p>`
+    : '';
+
   const header = `
     <header class="view-header">
       <a class="back-link" href="${buildHash(VIEWS.HADITH)}" data-action="navigate" data-view="${VIEWS.HADITH}">${icon(isRTL(lang) ? 'chevronRight' : 'chevronLeft', { size: 18 })} ${t('hadith.title', lang)}</a>
@@ -642,6 +653,7 @@ function renderBookReader(state, lang) {
   <section class="view view--hadith-book">
     ${revealFailedNoticeHTML(lang, 'hadith')}
     ${header}
+    ${translationProvenance}
     ${bookDetails}
     ${deepMissed ? `<div class="panel"><p class="empty-hint" role="status">${t('hadith.unknownNumber', lang, { n: deepTarget })}</p></div>` : ''}
 

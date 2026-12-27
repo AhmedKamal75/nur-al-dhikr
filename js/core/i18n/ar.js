@@ -1818,6 +1818,8 @@ export const ar = {
   'hadith.coverage': 'المحتوى',
   'hadith.sourceProvenance':
     'مجموعة بيانات hadith-api؛ تفاصيل المصدر وملاحظات حقوق النشر موثقة في «حول → المصادر».',
+  // (v5.17.370) بيانٌ عن سجلاتنا لا تحذيرٌ من النصّ.
+  'hadith.translationProvenance': 'ترجمة الحديث هنا لم يُثبَت مصدرها في سجلاتنا.',
   'hadith.details': 'التفاصيل',
   'hadith.bookDetails': 'عن هذا الكتاب',
   'hadith.author': 'المؤلف',
