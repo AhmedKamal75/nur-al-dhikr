@@ -291,11 +291,12 @@
     "js/views/mood.js": "ee2216d4adf10ee0bf725c233027a26a50eace0e3186db5c21c1fb9d8eb9a934",
     "js/views/mushafBookmarks.js": "7d843511fd3644977b6a51955aaf0d6daeb73a4d70f462fd85eb109178e684ad",
     "js/views/mushafAyahMarkup.js": "79e5b114fa94f00a909340e86fd3c5ea61fed580c16c9204f859ef6ab65fa395",
+    "js/views/mushafSheet.js": "ed3303123fd7c1f088a89ba572d097d4588098ddc056ac6ed466ac0ad509cd27",
     "js/views/mushafJump.js": "8392be129018f2f4b6a67b0cc3feb21ef4034a58774e7593c2458140bcb914e8",
     "js/views/mushafPlayer.js": "e852a1d86eff88698aa1ff70817f3189136cd5c509b3c97627ac5a8b536e7681",
     "js/views/mushafPageFind.js": "2200934bebcdf6074c6225cebc00d143d78c8f1b8aa4fa0d1961df3d81d6e52e",
     "js/views/onboardingPanel.js": "07996229639a03762072666c4f199dd620415457c79e42a0f6a1f7b670e7ea39",
-    "js/views/mushafReader.js": "5e45a4edef4441273e7dbcfc39668b0612d83544ee0a45680e2696ff77c52fa4",
+    "js/views/mushafReader.js": "c2bb48d9ea41b8a4dd74180bee323a05670e01fe2a87808b7af68fa831aa1bc6",
     "js/views/mushafSurahBanner.js": "7665dcdb9efe1ae94742748d84bd438298b98281b234c6ba82f79530830eab52",
     "js/views/mutashabihat.js": "b9ad3a202a9f3d1eaa247590e1a0ec35bf7cce62eb7cd13f1aa779f915a92129",
     "js/views/myNotes.js": "0bde65ee1b8dd335e024a49684bd9be3142c366735a79bfb5bef3c621823bdea",
@@ -341,6 +342,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "0dbaeb28ae26eb6c611a9f530bbad9170540992f1c00390b09901ddeb7caf673"
+    "sw.js": "4fe4f93c5fd657d80b86dd6d75b0011fb4124e4346fd5b0a5b3b1be9860bd075"
   }
 }

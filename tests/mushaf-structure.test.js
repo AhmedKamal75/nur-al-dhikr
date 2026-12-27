@@ -43,6 +43,9 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     // (2026-12-26) one ayah's markup, extracted when the printed line grid
     // pushed this file past its cap again. Extracted, not exempted.
     './mushafAyahMarkup.js',
+    // (v5.17.368) the action sheet, extracted at the cap: it is the part that
+    // grows whenever the book gains a tool, and the reader draws the page.
+    './mushafSheet.js',
   ];
   const offenders = importsOf(src('js/views/mushafReader.js')).filter(
     (spec) =>
