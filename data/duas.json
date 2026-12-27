@@ -5974,14 +5974,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran",
+            "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "17:24",
+            "hadith": "1631",
             "narrator": "",
-            "grading": "",
+            "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 17:24 and it now cites the Qur'an; it previously cited Sahih Muslim 1631, which is «إذا مات الإنسان انقطع عمله». The opening «اللهم اغفر لي ولوالدي» is not in the ayah and was not found in any narration of the six collections when searched (Sahih Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form only). That clause is marked as not attested in the narration; the Arabic is unchanged."
+            "notes": ""
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7025,14 +7025,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran",
+            "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "2:128",
+            "hadith": "482",
             "narrator": "",
-            "grading": "",
+            "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:128 and it now cites the Qur'an. It previously cited Sahih Muslim 482. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": ""
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7853,14 +7853,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Quran",
+            "collection": "Sunan at-Tirmidhi",
             "book": "",
             "chapter": "",
-            "hadith": "2:128",
+            "hadith": "3598",
             "narrator": "",
-            "grading": "",
+            "grading": "Hasan",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:128 and it now cites the Qur'an. It previously cited Sunan at-Tirmidhi 3598. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": ""
           },
           "grade": "Hasan",
           "custom_grade": {
