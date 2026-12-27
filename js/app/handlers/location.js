@@ -58,12 +58,16 @@ export const clickHandlers = {
     // permission. Close any bubbles or overlays from other apps", which tells
     // the reader to close something the app itself put there. The sheet has
     // done its job by the time the button is pressed, so it closes first.
-    // Second, a permission request is only answered when it goes out on the
-    // reader's own tap. The refused-permission pre-check below used to be
-    // awaited BEFORE the request, and that await spent the activation, so
-    // even an unobstructed page could not prompt. The check now happens in
-    // the failure path instead, where it decides what to tell the reader
-    // rather than whether to ask at all.
+    // Second, the refused-permission pre-check used to be awaited BEFORE the
+    // request, which put an await between the tap and the call. A permission
+    // prompt belongs to the reader's own gesture, so the request now goes out
+    // synchronously from the tap and the pre-check has moved to the failure
+    // path, where it decides what to tell the reader rather than whether to
+    // ask at all. Measured in Chromium: with the pre-check in place the call
+    // was made while the sheet was still open (modal-open on the body, overlay
+    // in the DOM); with it gone the sheet is closed by then. The activation
+    // itself still read active in both builds, so the sheet is the part this
+    // measurement proves - see the release note for what is not proven.
     if (isModalOpen()) closeModal({ force: true });
 
     navigator.geolocation.getCurrentPosition(

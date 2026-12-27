@@ -22,11 +22,27 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.365 - The way out of the page keeps your place
+## v5.17.366 - The Prayer tab can ask for a location again
+
+Date: 2026-12-27
+
+- The Prayer tab's one control could not complete: the app held a sheet over the browser's prompt, so a reader was told to close an overlay the app had put there and then sent to a setting that already said Ask. The sheet closes first now, and the request goes out on the reader's tap.
+
+- The Word Study sheet stops drawing what it does not have: no count until the roots index has loaded, no Definition heading over a layer the sheet does not have, one name instead of two, a failure state with something to press when the layers do not arrive, and its action row is a footer now, so no line of its content ends underneath it.
+
+Arabic title: موضع الصلاة ودراسة الكلمة
+
+Arabic: تبويب الصلاة: كان فيه زرٌّ واحد لم يكن يتمّ. كان التطبيق يُبقي لوحته مفتوحة فوق نافذة الإذن، فيمتنع المتصفح من السؤال، فيُقال للقارئ إن عليه أن يُغلق طبقةً فوقية هي من صنع التطبيق، ثم يُوجَّه إلى إعدادٍ لا شيء فيه يُغيَّر. صار الإغلاق قبل الطلب، وصار الطلب يخرج مع اللمسة، ومن لم يبلغ طلبُه المتصفحَ وجد قائمة المدن بدل خطواتٍ لا تنفع.
+
+ودراسة الكلمة لم تعد ترسم ما ليس عندها: لا عددَ قبل تحميل فهرس الجذور، ولا عنوانَ «تعريف» فوق طبقةٍ فارغة، وحالةَ تعثّرٍ فيها ما يُضغط، وشريطُ أوامرها لم يعد فوق نصِّها.
+
+## v5.17.365 - Reader view opens the surah from the page
 
 Date: 2026-12-27
 
 - From a page of the mushaf, Reader view now opens the surah you were reading rather than the list of surahs. A reader who left the page to make the type bigger came back to the beginning of the book instead of to their place.
+
+Arabic title: عرض القارئ يفتح السورة من صفحة المصحف
 
 Arabic: من صفحةٍ في المصحف، يفتح عرض القارئ الآن السورة التي كنت تقرأها لا قائمة السور. كان القارئ يخرج من الصفحة ليكبّر الخط فيعود إلى أول الكتاب لا إلى موضعه.
 

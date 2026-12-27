@@ -614,7 +614,7 @@ job: (no header comment)
 
 - exports: `applyTajweedColors` (function), `navigateMushafPage` (function), `runAyahStep` (function), `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `ayah-note-delete`, `ayah-step`, `modal-close`, `tajweed-course-mode`, `word-bookmark`
-- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-tap`, `tajweed-course-mode` (change/input)
+- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
 - i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `editor.cancel`, `khatma.planCleared`, `mushaf.khatmaResetDone`, `mushaf.loadFailed`, `notes.deleted`, `notes.field`, `notes.modalTitle`, `notes.placeholder`, `practice.nearestAyah`, `practice.nothingHere`, `speech.noArabicVoice`, `tajweed.resetDone`, `wordStudy.savedWordRemoved`, `wordStudy.soundOff` (+2 more)
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
@@ -3216,10 +3216,10 @@ job: (v5.17.54, merged-plan item 7) the inline Qur'an study tray. Tapping an aya
 
 job: (no header comment)
 
-- exports: `buildMushafHifzRow` (function), `buildMushafHifzBar` (function), `renderAyahWords` (function), `BISMILLAH_AYAH_REF` (const), `buildBismillahHTML` (function), `buildSavedWordsPanel` (function), `buildWordStudyLoadingPanel` (function), `wordSourcesHTML` (function), `buildWordStudyPanel` (function), `formatArabicCommentary` (function), `formatEnglishCommentary` (function), `isEnglishEdition` (function), `editionBodyHTML` (function), `buildTafsirPanel` (function), `buildAyahStudyExtras` (function), `buildMushafSettingsPanel` (function)
-- emits: `ayah-share`, `hifz-rehide`, `modal-close`, `mushaf-hifz-toggle`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `navigate`, `practice-open`, `root-jump`, `roots-open`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-open-settings`, `toggle-mushaf-pref`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-tap`
+- exports: `buildMushafHifzRow` (function), `buildMushafHifzBar` (function), `renderAyahWords` (function), `BISMILLAH_AYAH_REF` (const), `buildBismillahHTML` (function), `buildSavedWordsPanel` (function), `buildWordStudyLoadingPanel` (function), `buildWordStudyFailedPanel` (function), `wordSourcesHTML` (function), `buildWordStudyPanel` (function), `formatArabicCommentary` (function), `formatEnglishCommentary` (function), `isEnglishEdition` (function), `editionBodyHTML` (function), `buildTafsirPanel` (function), `buildAyahStudyExtras` (function), `buildMushafSettingsPanel` (function)
+- emits: `ayah-share`, `hifz-rehide`, `modal-close`, `mushaf-hifz-toggle`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `navigate`, `practice-open`, `root-jump`, `roots-open`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-open-settings`, `toggle-mushaf-pref`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-retry`, `word-tap`
 - handles: —
-- i18n: `common.close`, `common.delete`, `hifz.endSession`, `hifz.memorizeMode`, `hifz.rehide`, `hifz.reveal`, `mushaf.behavior`, `mushaf.bismillahStyle`, `mushaf.font`, `mushaf.lineSpacing`, `mushaf.marksHizb`, `mushaf.marksLegend`, `mushaf.marksSajda`, `mushaf.marksWaqf`, `mushaf.paper`, `mushaf.settingsTitle`, `mushaf.studyAids`, `mushaf.tajweedCoverage`, `mushaf.tajweedLegend`, `mushaf.tajweedSettings` (+58 more)
+- i18n: `common.close`, `common.delete`, `common.retry`, `hifz.endSession`, `hifz.memorizeMode`, `hifz.rehide`, `hifz.reveal`, `mushaf.behavior`, `mushaf.bismillahStyle`, `mushaf.font`, `mushaf.lineSpacing`, `mushaf.marksHizb`, `mushaf.marksLegend`, `mushaf.marksSajda`, `mushaf.marksWaqf`, `mushaf.paper`, `mushaf.settingsTitle`, `mushaf.studyAids`, `mushaf.tajweedCoverage`, `mushaf.tajweedLegend` (+60 more)
 - routes: `VIEWS.TAJWEED_COURSE`
 
 ### `js/views/tajweedConvention.js`
@@ -3693,6 +3693,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `word-share`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `word-speak`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `word-study-from-tray`: emitted by `js/views/studyTray.js`; handled in `js/app/handlers/quran.js`
+- `word-study-retry`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `word-tap`: emitted by `js/app/events.js`, `js/domain/playerShortcuts.js`, `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `zakat-clear-inputs`: emitted by `js/views/zakat.js`; handled in `js/app/handlers/zakat.js`
 - `zakat-delete-snapshot`: emitted by `js/views/zakat.js`; handled in `js/app/handlers/zakat.js`
@@ -4216,6 +4217,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildWeekSummary`: `js/domain/statistics.js`
 - `buildWhatsNew`: `js/domain/whatsNew.js`
 - `buildWordAnswerKey`: `js/domain/tajweedPractice.js`
+- `buildWordStudyFailedPanel`: `js/views/tafsirPanel.js`
 - `buildWordStudyLoadingPanel`: `js/views/tafsirPanel.js`
 - `buildWordStudyPanel`: `js/views/tafsirPanel.js`
 - `buildWritingExport`: `js/domain/writingExport.js`
@@ -6033,6 +6035,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `buildweeksummary`: `js/domain/statistics.js`
 - `buildwhatsnew`: `js/domain/whatsNew.js`
 - `buildwordanswerkey`: `js/domain/tajweedPractice.js`
+- `buildwordstudyfailedpanel`: `js/views/tafsirPanel.js`
 - `buildwordstudyloadingpanel`: `js/views/tafsirPanel.js`
 - `buildwordstudypanel`: `js/views/tafsirPanel.js`
 - `buildwritingexport`: `js/domain/writingExport.js`

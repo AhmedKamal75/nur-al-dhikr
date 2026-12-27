@@ -2,9 +2,17 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.366",
+      "title": "The Prayer tab can ask for a location again",
+      "titleAr": "موضع الصلاة ودراسة الكلمة",
+      "date": "2026-12-27",
+      "en": "The Prayer tab's one control could not complete: the app held a sheet over the browser's prompt, so a reader was told to close an overlay the app had put there and then sent to a setting that already said Ask. …",
+      "ar": "تبويب الصلاة: كان فيه زرٌّ واحد لم يكن يتمّ. كان التطبيق يُبقي لوحته مفتوحة فوق نافذة الإذن، فيمتنع المتصفح من السؤال، فيُقال للقارئ إن عليه أن يُغلق طبقةً فوقية هي من صنع التطبيق، ثم يُوجَّه إلى إعدادٍ لا شيء فيه يُغيَّر. صار الإغلاق قبل الطلب، وصار الطلب يخرج مع اللمسة، ومن لم يبلغ طلبُه المتصفحَ وجد قائمة المدن بدل خطواتٍ لا تنفع."
+    },
+    {
       "version": "5.17.365",
-      "title": "The way out of the page keeps your place",
-      "titleAr": null,
+      "title": "Reader view opens the surah from the page",
+      "titleAr": "عرض القارئ يفتح السورة من صفحة المصحف",
       "date": "2026-12-27",
       "en": "From a page of the mushaf, Reader view now opens the surah you were reading rather than the list of surahs. …",
       "ar": "من صفحةٍ في المصحف، يفتح عرض القارئ الآن السورة التي كنت تقرأها لا قائمة السور. كان القارئ يخرج من الصفحة ليكبّر الخط فيعود إلى أول الكتاب لا إلى موضعه."
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "Pages 537 and 538 were drawn as pictures of the printed mushaf, which made two pages of the Qur'an look like a different book from the other six hundred and two. …",
       "ar": "كانت الصفحتان ٥٣٧ و٥٣٨ تُرسمان صورةً عن المصحف المطبوع، فبدت صفحتان من القرآن كتابًا آخر بين ستمائة واثنتين. صارتا الآن تُرسمان كسائر الصفحات."
-    },
-    {
-      "version": "5.17.361",
-      "title": "The page repairs its own stored copy",
-      "titleAr": "الصفحة تصلح نسختها المحفوظة",
-      "date": "2026-12-27",
-      "en": "The app keeps a copy of itself on your phone so it opens without a connection, and a phone short of space can take parts of that copy back. …",
-      "ar": "يحفظ التطبيق نسخةً من نفسه على الجهاز ليفتح دون اتصال، وقد يستعيد الهاتف جزءًا من هذه النسخة إذا ضاقت مساحته، وعندها كان التطبيق قد يرسم الصفحة من نسختين. صار فتح الصفحة يتحقق من النسخة المحفوظة ويجلب ما نقص منها قبل أن يُرسم شيء، وما احتاج إلى إصلاح يُحصى ولا يُصلَح في صمت."
     }
   ]
 }

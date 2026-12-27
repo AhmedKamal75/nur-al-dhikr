@@ -3029,14 +3029,6 @@ body.has-player .reader-immersive-echo {
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--color-border);
 }
-.word-study__kicker {
-  margin: 0;
-  color: var(--color-primary-text);
-  font-size: var(--fs-caption);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-}
 .word-study__title {
   margin: 0;
   color: var(--color-text);
@@ -3099,22 +3091,37 @@ body.has-player .reader-immersive-echo {
   padding-block: var(--space-1);
   border-block: 1px solid var(--color-border);
 }
-/* (v5.17.366, video walk) the action row is sticky at the foot of the sheet
-   and the sheet's own content ran underneath it, so the last line - the
-   provenance note, the English gloss - ended behind the bar that was meant
-   to take the reader further. The sheet reserves the bar's height, so its
-   last line comes to rest above the bar instead of under it. */
+/* (v5.17.366, video walk) the action row was sticky inside the sheet's own
+   scroll box, so content passed underneath it and the last line - the
+   provenance note, the English gloss - ended behind the control meant to take
+   the reader further. The sheet is a column now: header, a scroll region, and
+   the action as a footer that shares no space with the content it belongs to.
+   Scoped to the word sheet, so every other modal keeps its own scrolling. */
+.modal__body:has(> .word-study) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
 .word-study {
-  padding-bottom: calc(var(--touch-target) + var(--space-5));
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.word-study__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .word-study__cta {
-  position: sticky;
-  bottom: 0;
+  position: static;
   z-index: var(--z-raised);
   display: flex;
   justify-content: stretch;
   margin-inline: calc(-1 * var(--space-5));
-  padding: var(--space-3) var(--space-5) var(--space-1);
+  padding: var(--space-3) var(--space-5) var(--space-5);
   background: var(--color-surface);
   box-shadow: 0 -10px 18px color-mix(in srgb, var(--color-bg) 82%, transparent);
 }
@@ -4934,8 +4941,8 @@ body.is-mushaf-dragging #main .mushaf-book {
 /* (v5.17.366) the sheet's failure state: a sentence where the layers would
    have been, and the retry below it in the same bar every other state uses. */
 .word-study__failed-hint {
-  margin: var(--space-4) 0 0;
+  margin-block-start: var(--space-4);
   color: var(--color-text-secondary);
   font-size: var(--fs-sm);
-  line-height: var(--lh-body);
+  line-height: var(--lh-normal);
 }

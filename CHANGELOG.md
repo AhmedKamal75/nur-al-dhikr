@@ -1,3 +1,8 @@
+# v5.17.366 - The Prayer tab can ask for a location again
+
+- The location sheet closes before the browser is asked, so the prompt can appear.
+- The Word Study sheet draws no count, heading or name it does not have, and its action row no longer sits over its content.
+
 # v5.17.365 - The way out of the page keeps your place
 
 - Reader view from a mushaf page opens that surah instead of the list of surahs.

@@ -61,7 +61,7 @@ export function manualLocationFormHTML(lang, p) {
   }).join('');
   return `
   <form class="editor-form" data-form="prayer-location">
-    <h2 id="modal-title-location">${t('prayer.manualLocation', lang)}</h2>
+    <h2 id="modal-title-location">${t('prayer.setLocation', lang)}</h2>
     <label class="field">${t('prayer.chooseCityShort', lang)}
       <select class="input" name="cityPreset">
         <option value="">${t('prayer.chooseCityPlaceholder', lang)}</option>

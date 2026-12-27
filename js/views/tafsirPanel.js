@@ -882,9 +882,17 @@ export function buildWordStudyPanel(state) {
     emptyKey: 'wordStudy.noIrabData',
   });
 
+  // (v5.17.366, video walk) the action row used to be sticky INSIDE the
+  // sheet's own scroll box, so content passed underneath it and the last
+  // line a reader needed - the provenance note, the English gloss - ended
+  // up behind the control meant to take them further. The sheet is a column
+  // now: a fixed header, a scroll region with the content, and the action as
+  // a footer below it. Nothing can be covered because nothing shares space
+  // with the bar.
   return `
   <div class="word-study">
     ${header}
+    <div class="word-study__scroll">
     ${hero}
     ${wordActionsRow(state, lang, surah, ayah, i)}
     ${definitionBlock}
@@ -896,6 +904,7 @@ export function buildWordStudyPanel(state) {
     ${wordTajweedSection(state, surah, ayah, i, lang)}
     ${wordSourcesHTML(studyForCard, lang)}
     ${lookalike ? `<div class="word-study__lookalike">${lookalike}</div>` : ''}
+    </div>
     <div class="word-study__cta">
       <button type="button" class="btn btn--primary btn--sm" data-action="tafsir-open" data-surah="${surah}" data-ayah="${ayah}">
         ${icon('book', { size: 15 })} ${t('wordStudy.openTafsir', lang)} ${icon(isRTL(lang) ? 'chevronLeft' : 'chevronRight', { size: 15 })}
