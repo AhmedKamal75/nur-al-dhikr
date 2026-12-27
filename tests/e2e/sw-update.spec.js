@@ -78,28 +78,48 @@ test.describe('the update path is wired and proven', () => {
     expect(posted, 'the refresh must hand the worker SKIP_WAITING').toContain('SKIP_WAITING');
   });
 
-  test('the deferral itself is still deliberate', () => {
-    // If someone "fixes" the staleness by adding skipWaiting() to the install
-    // handler, a reader mid-recitation gets the shell swapped under them. That
-    // trade is the entire reason the toast exists.
+  test('the swap is atomic: one call in install, one on request', () => {
+    // (2026-12-27) THIS TEST USED TO ASSERT THAT skipWaiting WAS CALLED FROM
+    // EXACTLY ONE PLACE - the message handler - because the only way to update
+    // was to ask. On 5.17.357 that deferral was serving a reader TWO VERSIONS AT
+    // ONCE: the old worker answered for the shell and the stylesheet out of its
+    // own cache while the files the new release had added missed and came back
+    // fresh from the network, so one page of the Qur'an was drawn by one release
+    // beside a page drawn by another, with the version number claiming the new
+    // one. The contract is now: precache completely, then take over, and keep
+    // the request path as the fallback for a claim that could not happen.
     //
-    // Asserted as a RULE rather than by pattern-matching the install block:
-    // comments are stripped (sw.js:304 literally reads "No skipWaiting() here,
-    // deliberately", and a grep matches its own explanation of the absence),
-    // and the claim is that skipWaiting is reachable ONLY on explicit request.
-    const code = read('sw.js')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/(^|[^:])\/\/.*$/gm, '$1');
+    // So the rule is restated rather than deleted. What it protects is still
+    // real - a shell swapped under a reader mid-recitation - and the answer is
+    // that the swap is only safe because it is atomic: the new worker holds a
+    // complete copy before it claims, and activate deletes the old caches in the
+    // same breath, so no client can be left reading one release's files while
+    // fetching another's.
+    // Asserted on the RAW source, not on a comment-stripped copy: stripping
+    // comments with a regex is what broke this assertion the first time it was
+    // restated, because a block comment earlier in the file swallowed the
+    // install handler with it. The comments in sw.js say "skipWaiting()" and
+    // never "self.skipWaiting()", so the call form is unambiguous in the raw
+    // text and needs no stripping at all.
+    const code = read('sw.js');
     const calls = code.match(/self\.skipWaiting\(\)/g) || [];
-    expect(calls.length, 'skipWaiting must be callable from exactly one place').toBe(1);
-    // That one place is the message handler, not install or activate.
-    const msgIdx = code.indexOf("event.data === 'SKIP_WAITING'");
-    const callIdx = code.indexOf('self.skipWaiting()');
-    expect(msgIdx, 'the SKIP_WAITING branch should exist').toBeGreaterThan(-1);
     expect(
-      callIdx - msgIdx,
-      'the only skipWaiting call must be the SKIP_WAITING branch'
-    ).toBeLessThan(80);
+      calls.length,
+      'skipWaiting belongs in install, in the precache retry and in the request branch, nowhere else'
+    ).toBe(3);
+
+    // One of them takes over only after the precache has completed: a worker
+    // that claims before its cache is whole is the same fault wearing a new hat.
+    expect(
+      /precacheShell\(\)\.then\(\(\) => self\.skipWaiting\(\)\)/.test(code),
+      'install must precache and only then take over'
+    ).toBe(true);
+
+    // The other stays the explicit request path, so a page can still hand over.
+    const msgIdx = code.indexOf("event.data === 'SKIP_WAITING'");
+    expect(msgIdx, 'the SKIP_WAITING branch should exist').toBeGreaterThan(-1);
+    const requestCall = code.indexOf('self.skipWaiting()', msgIdx);
+    expect(requestCall - msgIdx, 'the request branch must still call it').toBeLessThan(80);
   });
 
   test('the message the worker answers is the message the app sends', () => {
