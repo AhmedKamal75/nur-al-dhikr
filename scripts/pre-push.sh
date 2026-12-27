@@ -44,7 +44,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   esac
   missing=""
   for piece in gate unit e2e-1 e2e-2 e2e-3 e2e-4; do
-    [ -s ".prepush/$local_sha/$piece" ] || missing="$missing $piece"
+    proof=".prepush/$local_sha/$piece"
+    # A proof is a record about this head, not an empty file that exists.
+    if [ ! -s "$proof" ] || ! grep -qx "head: $local_sha" "$proof" || ! grep -qx "exit: 0" "$proof"; then
+      missing="$missing $piece"
+    fi
   done
   if [ -n "$missing" ]; then
     echo "pre-push: BLOCKED. Nothing was pushed: $local_sha has no proof for:$missing" >&2

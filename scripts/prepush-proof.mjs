@@ -78,7 +78,24 @@ try {
   process.exit(1);
 }
 
+// (v5.17.373, reviewer G2) A proof is a record, not a marker file: `echo ok >
+// .prepush/<sha>/gate` used to satisfy the hook for every piece. It now carries
+// the head it is about, the piece, the exit status, the tree it ran against and
+// when, and the hook verifies that content rather than the file's existence. It
+// still will not stop an agent determined to forge one; it stops the accidental
+// and the lazy, and it leaves something to read.
+const tree = git(['rev-parse', 'HEAD^{tree}']);
 const dir = join(ROOT, '.prepush', head);
 mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, name), `${new Date().toISOString()}\n`, 'utf8');
+const record = `head: ${head}\npiece: ${name}\nexit: 0\ntree: ${tree}\nwritten: ${new Date().toISOString()}\n`;
+// A single-shard run is the whole e2e piece: record every shard name, because
+// an honest implementer who runs the suite whole must not be left with three
+// proofs missing and a `touch` in reach.
+const names =
+  piece === 'e2e' && name === 'e2e-1' && extra.includes('--shard=1/1')
+    ? ['e2e-1', 'e2e-2', 'e2e-3', 'e2e-4']
+    : [name];
+for (const one of names) {
+  writeFileSync(join(dir, one), record.replace(`piece: ${name}`, `piece: ${one}`), 'utf8');
+}
 console.log(`prepush-proof: ${name} passed for ${head}`);
