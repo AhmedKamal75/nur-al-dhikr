@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.354 - A shared verse is the mushaf's own text
+
+Date: 2026-12-27
+
+- Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. A card could previously take its Arabic from what was on the page, so a surface that drew the verse differently could put its version into a share.
+
+Arabic title: الآية المشتركة هي نصّ المصحف نفسه
+
+Arabic: مشاركة الآية أو نسخها تُرسل الآن كلمات المصحف نفسها دائمًا، أيًّا كان ما تعرضه الشاشة. كان يمكن للبطاقة أن تأخذ نصّها العربي مما على الصفحة، فتُدرج نسخة السطح التي رسمتها على غيرها في المشاركة.
+
 ## v5.17.353 - The page keeps the print's shape, and the typeface is Scheherazade
 
 Date: 2026-12-27

@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.354",
+      "title": "A shared verse is the mushaf's own text",
+      "titleAr": "الآية المشتركة هي نصّ المصحف نفسه",
+      "date": "2026-12-27",
+      "en": "Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. …",
+      "ar": "مشاركة الآية أو نسخها تُرسل الآن كلمات المصحف نفسها دائمًا، أيًّا كان ما تعرضه الشاشة. كان يمكن للبطاقة أن تأخذ نصّها العربي مما على الصفحة، فتُدرج نسخة السطح التي رسمتها على غيرها في المشاركة."
+    },
+    {
       "version": "5.17.353",
       "title": "The page keeps the print's shape, and the typeface is Scheherazade",
       "titleAr": "الصفحة تحتفظ بهيئة المطبوع، والخط شهرزاد الجديد",
@@ -32,14 +40,6 @@
       "date": "2026-12-26",
       "en": "The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. …",
       "ar": "كان القارئ يُسقط ٧٠٨ مواضع من الصفحة. ٧٠٤ منها علامات: ٥٠٥ تقع عند انتقال السطر، و١٩٩ قبل أول كلمة في الآية، وهي علامات ربع الحزب، وفي العلامات كلها ١٥ سجدة. والأربعة الباقية كانت كلمات آية الصافات ١٣٠ في صفحة ٤٥١، لم تُرسم أصلًا. وقد صُحّح الأمر كله، فصار كل ما يضعه المطبوع يظهر حيث يضعه."
-    },
-    {
-      "version": "5.17.349",
-      "title": "The printed marks stay on the page",
-      "titleAr": "علامات الوقف تبقى على الصفحة",
-      "date": "2026-12-26",
-      "en": "Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.",
-      "ar": "كل علامة وقف أو تعليق تحملها الصفحة تظهر الآن حيث يضعها المطبوع. كان القارئ يُسقط العلامات التي تقع عند انتقال السطر، وآية واحدة لم تكن تُرسم أصلًا."
     }
   ]
 }

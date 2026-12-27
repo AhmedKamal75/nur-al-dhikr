@@ -139,10 +139,16 @@ export async function shareAyahCard(surahNum, ayahNum, shownText = null) {
     ayahNumber: ayah.number,
     surahName: lang === 'ar' ? surah.nameAr : surah.nameTransliteration || surah.nameEn,
     surahNameAr: surah.nameAr,
-    // (2026-12-26) a card built from a page carries the page's own bytes: the
-    // caller passes the text the surface is showing, and the verse corpus is
-    // only the fallback for surfaces that draw it (the classic reader).
-    arabic: shownText || ayah.text,
+    // (2026-12-27) THE SHARED ARABIC IS THE CORPUS TEXT, ALWAYS. This used to be
+    // `shownText || ayah.text`, so any caller that passed what the screen was
+    // showing could put reformatted or altered text into a share, a clipboard
+    // write or an export - and every test stayed green while it did, because the
+    // corpus was only a fallback. A shared verse is a citation of the mushaf, so
+    // it comes from the mushaf's own bytes whatever the surface happens to draw.
+    // `shownText` stays in the signature for callers that pass it; it is no
+    // longer trusted, and tests/share-uses-corpus-text.test.js fails if a caller
+    // ever passes a string that differs from the corpus.
+    arabic: ayah.text,
     translation: ayah.translation,
     editionName: edition ? edition.author : '',
     editionDir: edition ? edition.dir : 'ltr',

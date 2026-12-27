@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 301 — data files: 34 — tests: 432
+- js modules: 301 — data files: 34 — tests: 433
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9402,6 +9402,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/settings-reciter-overflow.test.js` — (no header comment) (pins: —)
 - `tests/settingsSection.test.js` — item 5 (settings accordion persistence + deep links) gates: 1. the sanitize allowlist mirrors the view's section slugs exactly (no (pins: `../js/core/config.js`, `../js/views/palette.js`, `../js/views/settings.js`)
 - `tests/shahada-banner.test.js` — Home sacred-text contract. The Shahada is content, not decorative Home chrome. Home must not render it as a banner/footer/separator. (pins: `../js/core/state/initial.js`, `../js/views/home.js`)
+- `tests/share-uses-corpus-text.test.js` — a shared verse is the corpus's verse. shareAyahCard() used to build its payload as shownText ayah.text: any caller passing what the surface was showing could put reformatted or altered (pins: —)
 - `tests/shareCard.test.js` — pure pieces of the image-card renderer (pins: `../js/services/shareCard.js`)
 - `tests/shell-chrome.test.js` — static-shell + sheet-host contracts (v5.12.0 hostile review): 1. the skip link exists and the renderer localizes it on boot (H1 — (pins: `../js/ui/viewSheet.js`)
 - `tests/shell-version-guard.test.js` — the rule that a shipped byte cannot move without the worker version moving with it. Pure-function tests only: the git side is exercised by the CI job and by the two historical pairs (pins: —)
