@@ -768,6 +768,13 @@ export const DEFAULT_SETTINGS = Object.freeze({
     autoFit: true,
     lineSpacing: 1, // 0.85 .. 1.3 multiplier on the base 2.35 line-height
     pageFlipAnimation: true,
+    // (2026-12-27) The printed-page facsimile, as a MODE a reader can ask for.
+    // Off by default: the owner read the reproduced plate and called it a copy
+    // of poor quality, and the brief is now the print's DATA (its letterforms,
+    // its line and verse divisions, its marks) rather than its paper. A reader
+    // who memorised from that exact print can still ask for that page, so the
+    // work is kept rather than deleted - it is a mode, not a mistake.
+    facsimilePages: false,
     wordByWordStudy: true, // tap a word for grammar/i'rab/sarf/meaning
     wordUnderline: false, // study cue: opt-in, never drawn on a fresh install
     tajweedColoring: false, // color-code Qalqalah/Ghunnah/Madd/etc. — off by default so first-time readers see plain text

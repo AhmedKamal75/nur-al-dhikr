@@ -73,6 +73,24 @@ test('a precached asset missing from the precache is reported, not fetched over 
   assert.match(sw, /type: 'shell-miss'/);
 });
 
+test('the shell heals itself before a page is drawn, and on activate', () => {
+  // (2026-12-27) A complete precache is not a permanent one. The browser
+  // reclaims cache storage under pressure, and a shell that has lost entries
+  // serves a page that is half this version and half the network's - the state
+  // that drew one mushaf page in the wrong face beside a correct neighbour.
+  assert.match(sw, /async function healShell\(\)/, 'the worker must be able to heal its own shell');
+  const nav = sw.slice(sw.indexOf('async function cachedShellNavigation'));
+  assert.ok(
+    nav.indexOf('healShell(') > -1 &&
+      nav.indexOf('healShell(') < nav.indexOf("shellMatch('index.html')"),
+    'the navigation must heal BEFORE it serves the cached page'
+  );
+  const activate = sw.slice(sw.indexOf("self.addEventListener('activate'"));
+  assert.ok(activate.indexOf('healShell(') > -1, 'activate must heal as well');
+  // The report stays: a shell that had to heal is a fact worth counting.
+  assert.match(sw, /'healed ' \+ healed/, 'a healed shell is reported, not mended in silence');
+});
+
 test('the page can still ask a waiting worker to take over', () => {
   // The install-time skipWaiting is the route now; this stays as the fallback
   // for a claim that could not happen, so a reader is told rather than left

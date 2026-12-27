@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.360';
+const VERSION = 'nur-al-dhikr-v5.17.361';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -1033,6 +1033,7 @@ self.addEventListener('activate', (event) => {
           keys.filter((k) => k !== SHELL_CACHE && k !== DATA_CACHE).map((k) => caches.delete(k))
         );
       })
+      .then(() => healShell().catch(() => {}))
       .then(() => self.clients.claim())
   );
 });
@@ -1259,7 +1260,56 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(cacheFirst(request));
 });
 
+/**
+ * (2026-12-27) THE SHELL HEALS ITSELF. A complete precache is not a permanent
+ * one: the browser reclaims cache storage under pressure, and a shell that has
+ * lost entries serves a page that is half this version and half the network's -
+ * which is how a reader came to see one mushaf page drawn in the wrong face
+ * while its neighbour was right, with the app still reporting the new version.
+ *
+ * Every navigation now checks the shell against the list this version promises
+ * and refetches what is missing, before the page needs it. A page that can be
+ * half-old is impossible rather than merely reported; the report stays, because
+ * a shell that had to heal is a fact worth counting.
+ */
+async function healShell() {
+  let cache;
+  try {
+    cache = await caches.open(SHELL_CACHE);
+  } catch {
+    return { missing: 0, healed: 0 };
+  }
+  const present = new Set();
+  try {
+    for (const req of await cache.keys()) present.add(shellRelativePath(req));
+  } catch {
+    return { missing: 0, healed: 0 };
+  }
+  const missing = APP_SHELL.filter((rel) => !present.has(rel));
+  if (!missing.length) return { missing: 0, healed: 0 };
+  let healed = 0;
+  for (const rel of missing) {
+    try {
+      const response = await fetch(new Request(rel, { cache: 'reload' }));
+      if (response && response.status === 200) {
+        await cache.put(rel, response);
+        healed += 1;
+      }
+    } catch {
+      /* offline: the next navigation tries again */
+    }
+  }
+  reportShellMiss(
+    'healed ' + healed + '/' + missing.length + ': ' + missing.slice(0, 8).join(', ')
+  );
+  return { missing: missing.length, healed };
+}
+
 async function cachedShellNavigation(request, event) {
+  // (2026-12-27) Heal before serving: the navigation is the moment the reader
+  // is about to draw a page, so it is the moment a half-filled shell must not
+  // be handed one.
+  if (event) event.waitUntil(healShell().catch(() => {}));
   const cached = await shellMatch('index.html');
   const networkFetch = fetch(request)
     .then(async (response) => {

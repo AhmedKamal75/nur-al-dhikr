@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.361 - The page repairs its own stored copy
+
+Date: 2026-12-27
+
+- The app keeps a copy of itself on the device so it opens without a connection, and a phone short of space can take parts of that copy back. When that happened the app could draw a page from a mix of the two: a page of the Qur'an in the wrong letterforms beside a page that was right, while the app still showed the current version. Opening a page now checks the stored copy first and refetches whatever is missing before anything is drawn, and a copy that had to be repaired is counted rather than mended in silence.
+
+Arabic title: PLACEHOLDER
+
+Arabic: PLACEHOLDER
+
 ## v5.17.360 - The legend names the marks it draws
 
 Date: 2026-12-27

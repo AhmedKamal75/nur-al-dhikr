@@ -1,3 +1,7 @@
+# v5.17.361 - The page repairs its own stored copy
+
+- Opening a page now checks the app's stored copy of itself and refetches whatever is missing before drawing, and a copy that had to be repaired is counted.
+
 # v5.17.360 - The legend names the marks it draws
 
 - The waqf legend now names the marks it actually draws.

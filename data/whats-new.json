@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.361",
+      "title": "The page repairs its own stored copy",
+      "titleAr": "PLACEHOLDER",
+      "date": "2026-12-27",
+      "en": "The app keeps a copy of itself on the device so it opens without a connection, and a phone short of space can take parts of that copy back. …",
+      "ar": "PLACEHOLDER"
+    },
+    {
       "version": "5.17.360",
       "title": "The legend names the marks it draws",
       "titleAr": "أسماء العلامات تطابق ما ترسمه الصفحة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. …",
       "ar": "الصفحتان ٥٣٨ و٥٣٧ صارتا الآن الصفحة المدنية المطبوعة نفسها لا رسمًا لها: حروف المجمع نفسها، وإطارها، وخرطوشتا العنوان، وأوسمة الآيات، على عرض السطر المطبوع. والكلمات ما زالت قابلة للتحديد، والنقر على الكلمة يفتح دراستها، وسائر صفحات المصحف لم تتغيّر."
-    },
-    {
-      "version": "5.17.356",
-      "title": "The page breaks its lines where the printed page breaks them",
-      "titleAr": "الصفحة تقطع أسطرها حيث يقطعها المطبوع",
-      "date": "2026-12-27",
-      "en": "On the pages where a line ended a word early, it now ends where the printed Madinah page ends it. …",
-      "ar": "في الصفحات التي كان السطر فيها ينتهي قبل كلمة، ينتهي السطر الآن حيث ينتهي في صفحة المصحف المدني المطبوعة. كانت فواصل الأسطر في مئة وأربع وخمسين صفحة، من الصفحة ٤٥١ إلى آخر المصحف، تتأخّر عن المطبوع بكلمة؛ والكلمات والآيات وعناوين السور كما هي، ولم يتغيّر إلا موضع انتهاء السطر."
     }
   ]
 }
