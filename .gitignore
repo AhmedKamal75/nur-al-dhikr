@@ -29,3 +29,6 @@ mushaf_reader_part.txt
 # Reviewer verdicts, one file per reviewed head (scripts/pre-push.sh reads them).
 # Local on purpose: a committed marker would need a reviewed push to land.
 .review/
+
+# Proof that each piece of the full check passed for a head (scripts/prepush-proof.mjs).
+.prepush/

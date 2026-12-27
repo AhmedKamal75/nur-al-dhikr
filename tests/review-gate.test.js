@@ -60,11 +60,15 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
   test('a second write is refused, so a verdict cannot be replaced quietly', () => {
     const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
     const write = (verdict, extra = []) =>
-      execFileSync('node', ['scripts/review-marker.mjs', '--verdict', verdict, ...extra], {
-        cwd: ROOT,
-        encoding: 'utf8',
-        env: { ...process.env, REVIEW_DIR: dir },
-      });
+      execFileSync(
+        'node',
+        ['scripts/review-marker.mjs', '--verdict', verdict, '--relayed-by', 'test', ...extra],
+        {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: { ...process.env, REVIEW_DIR: dir },
+        }
+      );
     write('reviewer: yes');
     let refused = false;
     try {
@@ -74,6 +78,22 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     }
     assert.ok(refused, 'the second write is refused');
     assert.match(write('reviewer: yes, again', ['--force']), /wrote/);
+  });
+
+  test("a verdict with no relayed-by is refused: the verdict is not the agent's to write", () => {
+    const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
+    let failed = false;
+    try {
+      execFileSync('node', ['scripts/review-marker.mjs', '--verdict', 'looks fine to me'], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: 'pipe',
+        env: { ...process.env, REVIEW_DIR: dir },
+      });
+    } catch {
+      failed = true;
+    }
+    assert.ok(failed, 'no relayed-by, no marker');
   });
 
   test('the marker writer refuses an empty verdict', () => {
@@ -104,16 +124,25 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     const before = existsSync(join(ROOT, '.review', headBefore))
       ? readFileSync(join(ROOT, '.review', headBefore), 'utf8')
       : null;
-    const out = execFileSync('node', ['scripts/review-marker.mjs', '--verdict', 'test: reviewed'], {
-      env: { ...process.env, REVIEW_DIR: dir },
-      cwd: ROOT,
-      encoding: 'utf8',
-    });
+    const out = execFileSync(
+      'node',
+      ['scripts/review-marker.mjs', '--verdict', 'test: reviewed', '--relayed-by', 'test'],
+      {
+        env: { ...process.env, REVIEW_DIR: dir },
+        cwd: ROOT,
+        encoding: 'utf8',
+      }
+    );
     const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
     const path = join(dir, head);
     assert.ok(existsSync(path), 'the marker is named for the full head hash');
     assert.match(out, /may now be pushed/);
     assert.match(readFileSync(path, 'utf8'), /verdict: test: reviewed/);
+    assert.match(
+      readFileSync(path, 'utf8'),
+      /relayed_by: test/,
+      'the marker records who relayed the verdict, not only the verdict'
+    );
     // Nothing in the repository: a test that writes a real marker is a review
     // nobody gave, and it can overwrite one that was. HEAD may already carry a
     // real marker, so the check is that it is unchanged, not that it is absent.
@@ -123,5 +152,27 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
       before,
       'the test left the repository marker untouched'
     );
+  });
+});
+
+describe('the full check is split into pieces, and each leaves proof', () => {
+  test('the hook refuses a head with no proof for every piece', () => {
+    assert.match(hook, /for piece in gate unit e2e/, 'all three pieces are required');
+    assert.match(hook, /\.prepush\/\$local_sha\/\$piece/, 'the proof is per head and per piece');
+    assert.match(hook, /has no proof for/, 'and it names what is missing');
+  });
+
+  test('a piece refuses a dirty tree, because a pass would be about other bytes', () => {
+    const script = readFileSync(join(ROOT, 'scripts/prepush-proof.mjs'), 'utf8');
+    assert.match(script, /status', '--porcelain'/, 'it looks at the tree');
+    assert.match(script, /dirty/, 'and says why it will not record');
+  });
+
+  test('the pieces are the ones the check has always been', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    assert.match(pkg.scripts['check:gate'], /format:check/);
+    assert.match(pkg.scripts['check:gate'], /manifest:check/);
+    assert.match(pkg.scripts['check:gate'], /whats-new:check/);
+    assert.equal(pkg.scripts['check:e2e'], 'playwright test --project=chromium');
   });
 });

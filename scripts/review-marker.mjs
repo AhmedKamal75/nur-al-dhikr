@@ -32,6 +32,17 @@ function arg(name) {
 }
 
 const verdict = arg('verdict').trim();
+const relayedBy = arg('relayed-by').trim();
+if (!relayedBy) {
+  console.error(
+    'review-marker: a marker records who relayed the verdict. Pass --relayed-by "<who>".'
+  );
+  console.error("review-marker: the verdict is the reviewer's text, passed through unchanged;");
+  console.error(
+    'review-marker: an agent composing its own verdict is what let "test: reviewed" in.'
+  );
+  process.exit(1);
+}
 if (!verdict) {
   console.error(
     'review-marker: a marker needs the verdict it records. Pass --verdict "<what the reviewer said>".'
@@ -63,6 +74,6 @@ if (existsSync(path) && !process.argv.includes('--force')) {
   process.exit(1);
 }
 const when = new Date().toISOString();
-writeFileSync(path, `head: ${head}\nverdict: ${verdict}\nwritten: ${when}\n`, 'utf8');
+writeFileSync(path, `head: ${head}\nverdict: ${verdict}\nrelayed_by: ${relayedBy}\nwritten: ${when}\n`, 'utf8');
 console.log(`review-marker: wrote ${path}`);
 console.log(`review-marker: ${head} may now be pushed to main.`);

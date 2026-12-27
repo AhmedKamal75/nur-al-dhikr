@@ -46,6 +46,10 @@ const ALLOWED_DOT_ENTRIES = new Set([
   // scripts/push-reviewed.mjs. Gitignored: a marker committed to the repo would
   // need a reviewed push to land, so the gate could never open the first time.
   '.review',
+  // (v5.17.373) Proof that each piece of the full check passed for a head, so a
+  // check too long for one command can still gate a push. Owned by
+  // scripts/prepush-proof.mjs and read by scripts/pre-push.sh.
+  '.prepush',
 ]);
 
 /**

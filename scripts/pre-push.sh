@@ -42,6 +42,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in
     0000000000000000000000000000000000000000) continue ;;
   esac
+  missing=""
+  for piece in gate unit e2e; do
+    [ -s ".prepush/$local_sha/$piece" ] || missing="$missing $piece"
+  done
+  if [ -n "$missing" ]; then
+    echo "pre-push: BLOCKED. Nothing was pushed: $local_sha has no proof for:$missing" >&2
+    echo "pre-push: the full check is split so each piece fits in one command. Run each:" >&2
+    echo "pre-push:   node scripts/prepush-proof.mjs --piece gate|unit|e2e" >&2
+    blocked=1
+  fi
   if [ ! -s ".review/$local_sha" ]; then
     echo "pre-push: BLOCKED. Nothing was pushed: $local_sha has no review marker." >&2
     echo "pre-push: a push to main needs .review/$local_sha, written by scripts/review-marker.mjs" >&2
