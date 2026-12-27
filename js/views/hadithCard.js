@@ -172,5 +172,14 @@ export function dailyHadithCardHTML(state) {
         memDue: (state.hadithMemRecords || {})[key]?.due || '',
       });
     })()}
+    ${
+      // (v5.17.370) The daily card is one hadith shown on its own, drawn from
+      // nawawi or qudsi (HADITH_DAILY_BOOKS), so there is no collection header
+      // to carry the plural line and the reader sees English with no source
+      // named. Under the card, not over it: the reader came for the text.
+      ['nawawi', 'qudsi'].includes(daily.bookId)
+        ? `<p class="empty-hint hadith-provenance">${escapeHTML(t('hadith.translationProvenanceOne', lang))}</p>`
+        : ''
+    }
   </section>`;
 }

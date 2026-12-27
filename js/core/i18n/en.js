@@ -1945,6 +1945,10 @@ export const en = {
   // carrying 82 qualifiers or dropping the text a reader came for.
   'hadith.translationProvenance':
     'The source of this collection\u2019s English translation is not established in our records.',
+  // (v5.17.370) The singular form, for one hadith shown on its own - the daily
+  // card, where there is no collection header to carry the plural line.
+  'hadith.translationProvenanceOne':
+    'The source of this hadith\u2019s English translation is not established in our records.',
   'hadith.details': 'Details',
   'hadith.bookDetails': 'About this book',
   'hadith.author': 'Author',
