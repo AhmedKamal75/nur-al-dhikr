@@ -1,3 +1,7 @@
+# v5.17.358 - The page fits the screen it is given
+
+- Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. The words still fill the page and the type still scales with it.
+
 # v5.17.357 - Two pages are the printed page itself
 
 - Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. The words are still selectable and a tap still opens its word study, and every other page of the mushaf is unchanged.

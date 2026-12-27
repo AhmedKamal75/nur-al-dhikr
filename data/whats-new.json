@@ -4,10 +4,10 @@
     {
       "version": "5.17.358",
       "title": "The page fits the screen it is given",
-      "titleAr": null,
+      "titleAr": "الصفحة تتّسع للشاشة التي تُعرض عليها",
       "date": "2026-12-27",
       "en": "Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. …",
-      "ar": null
+      "ar": "- إذا أدرتَ الجهاز على جانبه، صارت صفحة المصحف بطول الشاشة المتاح، في الوسط، وورقٌ على الجانبين، ولا تمرير فيها. والكلمات ما زالت تملأ الصفحة، وحجم الخط يتغيّر معها."
     },
     {
       "version": "5.17.357",

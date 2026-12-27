@@ -30,6 +30,12 @@ Date: 2026-12-27
 
 - The suite that checks this had been red since 5.17.352 and nothing ever read it, because it was excluded by name. A check which runs and is never listened to is worse than no check. Both faults it held are fixed: the page now fits the height it is given rather than overflowing it, and the tap test aims at the paper the page actually draws instead of at a point fixed for a taller screen.
 
+Arabic title: الصفحة تتّسع للشاشة التي تُعرض عليها
+
+Arabic: - إذا أدرتَ الجهاز على جانبه، صارت صفحة المصحف بطول الشاشة المتاح، في الوسط، وورقٌ على الجانبين، ولا تمرير فيها. والكلمات ما زالت تملأ الصفحة، وحجم الخط يتغيّر معها.
+
+- والاختبار الذي يفحص هذا ظلّ أحمر منذ 5.17.352 ولم يقرأه أحد، لأنه مستبعد بالاسم. والفحص الذي يعمل ولا يُصغى إليه أسوأ من لا فحص. وقد أُصلح الخطأان اللذان كان يحملهما: الصفحة الآن تتّسع للارتفاع المعطى لها بدل أن تفيض عنه، واختبار اللمس يصوّب على الورق الذي ترسمه الصفحة فعلًا، لا على نقطة ثابتة كُتبت لشاشة أطول.
+
 ## v5.17.357 - Two pages are the printed page itself
 
 Date: 2026-12-27
