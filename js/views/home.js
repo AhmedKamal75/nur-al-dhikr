@@ -621,7 +621,7 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
              as unfinished; now the row is "Next prayer · Isha" and the time
              follows whole, on its own line at 360px. */
           ''
-        }<span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} <span class="home-prayer-ribbon__time" dir="ltr" style="white-space: nowrap">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
+        }<span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} <span class="home-prayer-ribbon__next-time" dir="ltr">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
         <span class="home-prayer-strip__countdown" dir="auto" data-home-countdown></span>
       </p>
     </div>

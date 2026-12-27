@@ -142,6 +142,64 @@ export const ALLOW_LITERALS = [
       'the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy.',
   },
   {
+    text: 'QUL',
+    reason:
+      'the Quranic Universal Library’s own name, printed in Latin by its owner and cited in the Sources row for the Madinah mushaf’s page and line division. Same shape as Arabic101 and hadith-api: a proper noun the reader may want to look up, and transliterating it would make it unlookupable.',
+  },
+  {
+    text: 'Tanzil',
+    reason:
+      'a translation provider’s own name, cited in the Sources row for the Urdu, French and Turkish translations. Same shape as QUL: a proper noun the reader may want to look up.',
+  },
+  {
+    text: 'quranenc',
+    reason:
+      'a translation provider’s own name, cited beside Tanzil in the same Sources row. Printed in Latin by its owner.',
+  },
+  {
+    text: 'Kais Dukes et al.',
+    reason:
+      'the authors of the Quranic Arabic Corpus, cited as a citation in the Sources row for the grammar and morphology. A citation names its authors as they published them.',
+  },
+  {
+    text: 'cpfair/quran-tajweed',
+    reason:
+      'a repository’s own name, cited as the source of the tajweed rules in the Sources row. A repository name is a locator: the reader can search it and an Arabicised form would not resolve.',
+  },
+  {
+    text: 'Amiri Quran',
+    reason:
+      'a typeface’s own family name, printed in Latin in the Sources row for the fonts. Listed separately from Amiri because the longer name is the one that appears in the row.',
+  },
+  {
+    text: 'Amiri',
+    reason:
+      'a typeface’s own name, printed in Latin in the Sources row for the fonts, as Scheherazade New already is.',
+  },
+  {
+    text: 'SIL OFL 1.1',
+    reason: 'a licence identifier the reader may want to look up, like CC0 and Unlicense above.',
+  },
+  {
+    text: 'CC BY 4.0',
+    reason:
+      'a licence identifier the reader may want to look up, like CC0 and Unlicense above. The version is part of the identifier.',
+  },
+  {
+    text: 'CC BY 3.0',
+    reason: 'the same licence identifier at the version Tanzil publishes under.',
+  },
+  {
+    text: 'Regular',
+    reason:
+      'the style name inside the Amiri family as the font file prints it. This is a copy decision for the Arabic row rather than a formatting one - whether to write «عادي» and «عريض» - and it is listed here so the sweep measures the app rather than that open question.',
+  },
+  {
+    text: 'Bold',
+    reason:
+      'the second style name inside the Amiri family, same cause and same open copy question as Regular above.',
+  },
+  {
     text: 'Scheherazade New',
     reason:
       'a typeface’s own name, printed in Latin in the Arabic release note for v5.17.344. Transliterating it would hand the reader a word they cannot search for and a name the licence file does not use, which is the same rule already applied to the licence identifiers and to the prayer-method names (MWL, FCNA) in the country notes. Masked as the full name rather than as the bare word, so it cannot cover a different Latin word appearing in a note. It clears when that release note drops out of the five the What’s new generator keeps, at which point the mask matches nothing and can be deleted; a stale literal is harmless, which is why it can expire on its own.',

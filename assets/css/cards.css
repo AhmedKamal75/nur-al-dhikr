@@ -1008,10 +1008,14 @@ a.home-today__cell:hover {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
-.home-prayer-ribbon__time {
+.home-prayer-ribbon__time,
+.home-prayer-ribbon__next-time {
   /* (v5.17.370) A time is one token. At 360px the row broke after "6:23", so
      "PM" sat alone under it - the same class as a number without separators.
-     The label and the separator give way before the time does. */
+     The label and the separator give way before the time does.
+     (v5.17.373) The next-prayer time is not one of the six cell times: it has
+     its own class so that ".home-prayer-ribbon__time" means the six, which is
+     what the geometry test counts. It shares the rule. */
   white-space: nowrap;
 }
 .home-prayer-ribbon__method {

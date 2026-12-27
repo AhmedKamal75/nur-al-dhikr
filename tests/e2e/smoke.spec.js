@@ -110,7 +110,18 @@ test('smoke: picking a city states the active method on the hero and the home st
   await page.goto('#/home');
   const strip = page.locator('.home-prayer-ribbon__method');
   await expect(strip).toBeVisible({ timeout: 20000 });
-  await expect(strip).toContainText('Source unverified');
+  // (v5.17.373) The strip names the method and stops. v5.17.369 took the
+  // provenance qualifier off this line deliberately - tests/prayer-method-line
+  // pins its absence in both languages, with the reason: the qualifier beside
+  // the reader's own prayer times read as a verdict on his times rather than as
+  // a note about the calculation, and the full summary with the qualifier is in
+  // Calculation settings. This assertion still expected the old text and was
+  // the only place the two disagreed; it now asserts what shipped. Whether the
+  // home screen should say anywhere that the source is unverified is a copy
+  // question for Main, not a formatting one, and it is asked rather than
+  // settled here.
+  await expect(strip).not.toContainText('Source unverified');
+  await expect(strip).toContainText('Muslim World League');
 });
 
 test('smoke: category session entry opens Focus with collapsed disclosure and progress', async ({

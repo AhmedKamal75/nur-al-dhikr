@@ -52,7 +52,12 @@ on:
         type: string
         required: false
   push:
-    branches: [main]
+    # (v5.17.373) review/** is a branch a release is READ on before it reaches
+    # main: the head is pushed there, the reviewer fetches it, and CI builds it.
+    # Without this line a push to review/<version> triggered nothing, so the
+    # e2e proof had nowhere to live and the only way to test a release was to
+    # ship it.
+    branches: [main, 'review/**']
   pull_request:
 
 concurrency:
