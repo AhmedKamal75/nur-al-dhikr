@@ -2028,13 +2028,13 @@
           },
           "reference": {
             "collection": "Sahih Muslim",
-            "book": "",
+            "book": "Book of Pilgrimage",
             "chapter": "",
-            "hadith": "2717",
-            "narrator": "Abu Hurairah",
-            "grading": "Sahih",
+            "hadith": "2718",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are Muslim 2718, the next narration in the same chapter (100% of content words verified at the page). It previously cited 2717."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4202,14 +4202,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
-            "book": "",
+            "collection": "Sunan an-Nasa'i",
+            "book": "Book of Seeking Refuge",
             "chapter": "",
-            "hadith": "1545",
+            "hadith": "5468",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are an-Nasa'i 5468 (92% of the card's content words verified at the page). It previously cited Sunan Abi Dawud 1545, which is «أعوذ بك من زوال نعمتك»."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4874,11 +4874,11 @@
             "collection": "Sahih al-Bukhari",
             "book": "Book of Patients",
             "chapter": "",
-            "hadith": "5661",
+            "hadith": "3616",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are Bukhari 3616 (100% of content words verified at the page). It previously cited 5661, which is Abdullah visiting the Prophet in his illness."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5221,14 +5221,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
-            "book": "",
+            "collection": "Sunan Abi Dawud",
+            "book": "Book of Medicine",
             "chapter": "",
-            "hadith": "971",
+            "hadith": "3890",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are Abu Dawud 3890 (100% of content words verified at the page). It previously cited Jami' at-Tirmidhi 971."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6374,8 +6374,8 @@
           "id": "dua-fri-002",
           "category_id": "friday-special",
           "title": {
-            "en": "Friday Answered Hour",
-            "ar": "ساعة الإجابة"
+            "en": "The Hundred-Times Dhikr",
+            "ar": "الذكر مائة مرة"
           },
           "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
           "transliteration": "La ilaha illa-llahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir.",
@@ -6384,14 +6384,14 @@
             "ar": "لا إله إلا الله وحده لا شريك له..."
           },
           "reference": {
-            "collection": "Sunan an-Nasa'i",
-            "book": "Book of Friday",
+            "collection": "Sahih al-Bukhari",
+            "book": "Book of Supplications",
             "chapter": "",
-            "hadith": "1434",
+            "hadith": "6403",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are Bukhari 6403, «من قال لا إله إلا الله وحده لا شريك له... في يوم مئة مرة» (verified at the page). It previously cited Sunan an-Nasa'i 1434, which is Ibn Umar on the travel prayer. The card was titled as a Friday du'a; Bukhari 6403 and Muslim 2691 say «في يوم» and none of the carriers (also Hisn al-Muslim 93, Mishkat 2598) mentions Friday, so the weekday claim was removed. Hisn al-Muslim 93 carries the same formula as a dhikr."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -6404,11 +6404,10 @@
             "ar": "فيه ساعة لا يوافقها عبد مسلم يسأل الله فيها خيراً إلا أعطاه."
           },
           "tags": [
-            "friday",
             "dua"
           ],
           "related": [],
-          "notes": "Narrated by Jabir.",
+          "notes": "The formula is the hundred-times dhikr of Bukhari 6403 and Muslim 2691, and Hisn al-Muslim 93 carries it as a dhikr. No source attaches it to Friday; the earlier Friday attribution was removed on 27 Dec 2026.",
           "order": 2
         },
         {
@@ -7167,14 +7166,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "879",
+            "hadith": "17:14",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 17:14 and it now cites the Qur'an. It previously cited Sahih Muslim 879. The card's title still says reciting Qur'an on Friday, which its Arabic does not support; that title is flagged for a decision and was not changed here."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10292,7 +10291,7 @@
             "self-ruqyah"
           ],
           "related": [],
-          "notes": "",
+          "notes": "This entry is a practice (a method of ruqyah), not a du'a to recite: it describes reciting al-Ikhlas, al-Falaq and an-Nas three times, blowing into the hands and wiping the body, which is what Bukhari 5748 reports. The citation is to the narration that describes the practice. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
           "order": 32
         },
         {
