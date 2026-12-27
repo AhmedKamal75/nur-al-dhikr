@@ -135,7 +135,16 @@ export const MUSHAF_FONTS = Object.freeze([
   // landed here. The named compromise is unchanged: page 24 at 2:156 draws
   // U+065E from Amiri because Amiri Quran has no glyph for it.
 ]);
-export const DEFAULT_MUSHAF_FONT = 'amiriQuran';
+// (2026-12-27) Scheherazade New, on measurement rather than taste. At page 538,
+// 360x800, with the print's line breaks fixed, each face was sized so its
+// WIDEST row exactly fills the 296px measure and the rest of the page measured
+// against that size: Scheherazade's median row fills 0.873 of the measure and
+// its worst 0.702, Amiri 0.867/0.699, Amiri Quran identical to Amiri to three
+// decimals (they are one option, not two), Hafs 0.841/0.663, Noto Naskh 0.834/
+// 0.693. Every face needs 12.7-13.7px to fill its widest row, so the row never
+// constrains the size; what separates them is how much of the remaining rows'
+// width has to be paid in inter-word space, and Scheherazade pays least.
+export const DEFAULT_MUSHAF_FONT = 'scheherazade';
 
 /**
  * (2026-12-26) The surah reader's face, from the typeface the reader chose.

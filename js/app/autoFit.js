@@ -177,7 +177,17 @@ function fitOneWrap(wrap, fitKey = '') {
     })();
     if (!(measure > 0) || !(naturalAt1 > 0)) continue;
     measured = true;
-    const fit = Math.min(FIT_MAX, Math.max(FIT_MIN, measure / naturalAt1));
+    // The measure sets the target, the column sets the ceiling: with the page
+    // drawn at the print's own proportion the fifteen rows have to fit inside
+    // it, so the smaller of the two wins. Below the ceiling the lines are a few
+    // percent short of the measure, which is the stretch the kashida work
+    // closes; above it they would be clipped, which is what 5.17.351 shipped.
+    const byMeasure = measure / naturalAt1;
+    const byHeight = computeFitScale(box, (scale) => measureAt(wrap, textEl, scale), {
+      min: FIT_MIN,
+      max: FIT_MAX,
+    });
+    const fit = Math.min(FIT_MAX, Math.max(FIT_MIN, Math.min(byMeasure, byHeight)));
     if (fit < tightest) tightest = fit;
   }
   if (!measured) return null;

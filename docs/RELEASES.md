@@ -21,6 +21,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.353 - The page keeps the print's shape, and the typeface is Scheherazade
+
+Date: 2026-12-27
+
+- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which measured closest to the print's own line fills: at the size where its longest line meets the measure, its middle line fills 87% against Amiri's 86% and Noto's 83%.
+
+Arabic title: الصفحة تحتفظ بهيئة المطبوع، والخط شهرزاد الجديد
+
+Arabic: تُرسم الصفحة في ملء الشاشة الآن بهيئة الصفحة المطبوعة نفسها وتُوسَّط، بدل إطار يُمَدّ إلى ارتفاع الشاشة، فيملأ النص صفحته ويبقى من الشاشة ورقٌ حول صفحة. وخط المصحف صار شهرزاد الجديد، وهو أقرب الخطوط قياسًا إلى امتلاء أسطر المطبوع: عند الحجم الذي يبلغ فيه أطول سطر عرض العمود يبلغ سطره الأوسط ٨٧٪ مقابل ٨٦٪ لأميري و٨٣٪ لنوتو.
+
 ## v5.17.352 - Manual zoom no longer pushes the page past its foot
 
 Date: 2026-12-27

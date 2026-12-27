@@ -1,3 +1,7 @@
+# v5.17.353 - The page keeps the print's shape, and the typeface is Scheherazade
+
+- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which measured closest to the print's own line fills: at the size where its longest line meets the measure, its middle line fills 87% against Amiri's 86% and Noto's 83%.
+
 # v5.17.352 - Manual zoom no longer pushes the page past its foot
 
 - Zooming the page by hand now keeps every line inside the page. In fullscreen the row height follows the page's own type, and at the top of the zoom slider that made fifteen rows taller than the column; the hand-zoom setting keeps the fixed row it had, so nothing runs past the foot.

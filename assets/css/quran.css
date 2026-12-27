@@ -1804,14 +1804,31 @@ body.tajweed-underlines-off .tajweed {
 .view--mushaf-fullscreen .mushaf-book--spread .mushaf-page + .mushaf-page {
   box-shadow: inset -18px 0 34px -24px rgba(0, 0, 0, 0.5);
 }
-.view--mushaf-fullscreen .mushaf-page {
-  flex: 1;
+/* Scoped to the auto fit, like the row rule: manual zoom hands the scale to the
+   person and lets the column scroll, so the page keeps the screen's height there.
+   With the print's shape applied to manual too, the zoomed column overflowed the
+   shorter page by 233px and tests/e2e/mushaf-zoom.spec.js said so. */
+body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
+  /* (2026-12-27) THE FRAME HUGS THE TEXT: the page keeps the print's own
+     proportion instead of being stretched to the screen's height. On a phone
+     the screen is 2.4 times taller than a page's shape, so a frame stretched to
+     it enclosed 208px of paper the print never has, and Ahmed read that as the
+     words not filling the height. The page is now as tall as its width makes it
+     (642:908, the print's), centred, and what is left of the screen is paper
+     around a page rather than empty space inside one. */
+  flex: 0 0 auto;
   min-height: 0;
   max-width: none;
   width: 100%;
+  aspect-ratio: 642 / 908;
+  max-block-size: 100%;
+  margin-block: auto;
   border-radius: 0;
   border: none;
   box-shadow: none;
+}
+.view--mushaf-fullscreen .mushaf-page-wrap {
+  align-items: center;
 }
 /* In fullscreen the text column never scrolls vertically — the auto-fit
    engine (js/app/autoFit.js) scales the type so the whole page fits the

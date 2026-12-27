@@ -132,9 +132,14 @@ function faceForSurface(surface) {
  * fails if a NEW codepoint appears, if the count GROWS, or if the face named here
  * is not the face that surface actually draws.
  */
-const KNOWN_GAPS = {
-  'mushaf-page': { face: 'Amiri Quran', missing: { 'U+065E': 1 } },
-};
+// (2026-12-27) EMPTY, and that is the finding, not a relaxation. The one gap
+// recorded here was U+065E on the mushaf page: Amiri Quran has no glyph for it
+// and the corpus uses it once, so a fallback face drew that mark at a different
+// weight - the defect that started the tashkeel complaint on 25 December. The
+// mushaf's default face is now Scheherazade New, which has the glyph, and the
+// generator reports the surface COVERS ALL 72 codepoints. An exception that no
+// longer applies is deleted, never left standing.
+const KNOWN_GAPS = {};
 
 describe('every surface’s face can draw every mark its own corpus uses', () => {
   const surfaces = artifact.surfaces;
