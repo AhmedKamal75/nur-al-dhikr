@@ -1,3 +1,8 @@
+# v5.17.367 - The word sheet reaches its definition once
+
+- The Definition block shows the lemma dictionary's own entry, and the corpus meaning is drawn only when it differs (53,923 of 77,429 tokens carried the dictionary gloss as their contextual meaning).
+- docs/OPEN-ISSUES.md row 15: the stray pipe is escaped so the row keeps four columns.
+
 # v5.17.366 - The Prayer tab can ask for a location again
 
 - The location sheet closes before the browser is asked, so the prompt can appear.

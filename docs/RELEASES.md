@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.367 - The word sheet reaches its definition once
+
+Date: 2026-12-27
+
+- The Word Study sheet had a dictionary behind it all along, keyed to the words in the book, and never reached it: the corpus gloss was read first and exists for every word, so for most of the book the same sentence was printed twice under two names. The definition now sits under its own heading, and the corpus meaning is drawn only when it says something different.
+
+Arabic title: دراسة الكلمة تُظهر التعريف مرةً واحدة
+
+Arabic: كان في التطبيق معجمٌ مربوطٌ بكلمات الكتاب ولم تكن دراسة الكلمة تبلغه، لأن المعنى السياقي كان يُقرأ أولًا وهو موجودٌ لكل كلمة، وهو في معظم الكتاب نفس جملة المعجم، فكانت الجملة الواحدة تُطبع مرتين تحت اسمين. صار التعريف تحت عنوانه، ولا يُرسم المعنى السياقي إلا حين يختلف عن التعريف.
+
 ## v5.17.366 - The Prayer tab can ask for a location again
 
 Date: 2026-12-27

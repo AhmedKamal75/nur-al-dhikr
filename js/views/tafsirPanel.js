@@ -668,34 +668,54 @@ function wordDefinitionBody(state, lang, word, { hideContextualLabel = false } =
   const study = materializeWordStudy(word, word.study, dict);
   const contextual = study?.contextualMeaning || null;
   const parts = [];
-  if (contextual?.ar) {
+  // (v5.17.367) The dictionary entry comes FIRST, and that is the fix for the
+  // heading that had nothing under it. The lemma dictionary has always been
+  // loaded - 4,763 entries, every lemma in the book keyed exactly - but the
+  // token's corpus contextual meaning was tested first and always exists, so
+  // the dictionary's own gloss was shadowed for every word in the Qur'an and
+  // "Definition" sat over a corpus gloss that already had a label of its own.
+  // The block now shows the definition it has, and the corpus meaning keeps
+  // its own labelled place underneath.
+  if (dict?.ar) {
+    parts.push(`<p class="word-study__dict-ar" dir="rtl" lang="ar">${escapeHTML(dict.ar)}</p>`);
+  }
+  if (dict?.en) {
+    parts.push(`<p class="word-study__study-label">${t('wordStudy.englishTranslation', lang)}</p>`);
+    parts.push(`<p class="word-study__dict-en" dir="auto" lang="en">${escapeHTML(dict.en)}</p>`);
+  }
+  // (v5.17.367) For 70% of the book's tokens the corpus tier's "contextual
+  // meaning" IS the lemma dictionary gloss, copied in at build time - 53,923
+  // of 77,429 tokens name 'lemma-dictionary' as their source. Printing both
+  // would show the same sentence twice under two labels, which is its own kind
+  // of untrue. When the two say the same thing, the definition stands alone.
+  const corpusRepeatsDefinition = Boolean(dict?.ar && contextual?.ar && contextual.ar === dict.ar);
+  if (contextual?.ar && !corpusRepeatsDefinition) {
     const labelKey =
       contextual.provenance?.state === 'TAFSIR'
         ? 'wordStudy.contextualMeaning'
         : 'wordStudy.corpusMeaning';
-    // (v5.17.366) when the block itself is already titled with this label,
-    // printing it again one line down is the same words twice.
+    // when the block itself is already titled with this label, printing it
+    // again one line down is the same words twice.
     if (!hideContextualLabel)
       parts.push(`<p class="word-study__study-label">${t(labelKey, lang)}</p>`);
     parts.push(
       `<p class="word-study__dict-ar" dir="rtl" lang="ar">${escapeHTML(contextual.ar)}</p>`
     );
-  } else if (dict?.ar) {
-    parts.push(`<p class="word-study__dict-ar" dir="rtl" lang="ar">${escapeHTML(dict.ar)}</p>`);
   }
-  const en = study?.englishTranslation || contextual?.en || dict?.en || word.en || '';
-  if (en) {
-    parts.push(`<p class="word-study__study-label">${t('wordStudy.englishTranslation', lang)}</p>`);
-    parts.push(`<p class="word-study__dict-en" dir="auto" lang="en">${escapeHTML(en)}</p>`);
+  // The English gloss falls back the way it always did when the dictionary
+  // has none of its own, so a word with no dictionary entry still reads.
+  if (!dict?.en) {
+    const en = study?.englishTranslation || contextual?.en || word.en || '';
+    if (en) {
+      parts.push(
+        `<p class="word-study__study-label">${t('wordStudy.englishTranslation', lang)}</p>`
+      );
+      parts.push(`<p class="word-study__dict-en" dir="auto" lang="en">${escapeHTML(en)}</p>`);
+    }
   }
   return parts.join('');
 }
 
-/**
- * (LEX-05) Synonym/antonym block with field-aware applicability states.
- * Lists render as chips; NOT_ATTESTED / NOT_APPLICABLE render as explicit
- * provenance notes — never blank, never invented.
- */
 function wordSynAntBody(state, lang, word) {
   const dict = dictEntryFor(state.wordDict, word.lemma);
   const study = materializeWordStudy(word, word.study, dict);

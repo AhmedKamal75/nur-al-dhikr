@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.367",
+      "title": "The word sheet reaches its definition once",
+      "titleAr": "دراسة الكلمة تُظهر التعريف مرةً واحدة",
+      "date": "2026-12-27",
+      "en": "The Word Study sheet had a dictionary behind it all along, keyed to the words in the book, and never reached it: the corpus gloss was read first and exists for every word, so for most of the book the same sentence was printed twice under two names. …",
+      "ar": "كان في التطبيق معجمٌ مربوطٌ بكلمات الكتاب ولم تكن دراسة الكلمة تبلغه، لأن المعنى السياقي كان يُقرأ أولًا وهو موجودٌ لكل كلمة، وهو في معظم الكتاب نفس جملة المعجم، فكانت الجملة الواحدة تُطبع مرتين تحت اسمين. صار التعريف تحت عنوانه، ولا يُرسم المعنى السياقي إلا حين يختلف عن التعريف."
+    },
+    {
       "version": "5.17.366",
       "title": "The Prayer tab can ask for a location again",
       "titleAr": "موضع الصلاة ودراسة الكلمة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The app used to carry copies of the printed mushaf's pages that most readers never see. They are now fetched only when they are needed, so the first open is lighter and the page itself is unchanged.",
       "ar": "كان التطبيق يحمل معه نسخًا من صفحات المصحف المطبوع لا يراها أكثر القرّاء، فصارت تُجلب عند الحاجة إليها وحدها. أول فتح صار أخفّ، والصفحة كما هي."
-    },
-    {
-      "version": "5.17.362",
-      "title": "One page for the whole Qur'an",
-      "titleAr": "صفحة واحدة للقرآن كلّه",
-      "date": "2026-12-27",
-      "en": "Pages 537 and 538 were drawn as pictures of the printed mushaf, which made two pages of the Qur'an look like a different book from the other six hundred and two. …",
-      "ar": "كانت الصفحتان ٥٣٧ و٥٣٨ تُرسمان صورةً عن المصحف المطبوع، فبدت صفحتان من القرآن كتابًا آخر بين ستمائة واثنتين. صارتا الآن تُرسمان كسائر الصفحات."
     }
   ]
 }
