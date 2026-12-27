@@ -26,9 +26,18 @@ const VERSION = SW_SRC.match(/const VERSION = '([^']+)'/)[1];
 const SCOPE = 'https://app.test/nur-al-dhikr/';
 const SHELL_NAME = SW_SRC.match(/const SHELL_CACHE = `([^`]+)`/)[1].replace('${VERSION}', VERSION);
 const OLD_SHELL = 'nur-al-dhikr-v0.0.0-shell';
-const APP_SHELL = [
-  ...SW_SRC.slice(SW_SRC.indexOf('const APP_SHELL = [')).matchAll(/'([^']+)'/g),
-].map((m) => m[1]);
+// (2026-12-27) The array literal only, up to its own closing bracket. This
+// used to slice to the END of the file and scrape every quoted string in it,
+// which worked while nothing quoted lived below APP_SHELL. The cache contract
+// added a worker message type and a log line further down, both quoted, and
+// the scraper started seeding the fake cache with '' and a log prefix - so the
+// tests failed on a URL that was never in the shell. The array is what this
+// constant means, so the slice is bounded to it.
+const APP_SHELL_LITERAL = SW_SRC.slice(
+  SW_SRC.indexOf('const APP_SHELL = ['),
+  SW_SRC.indexOf('\n];', SW_SRC.indexOf('const APP_SHELL = [')) + 3
+);
+const APP_SHELL = [...APP_SHELL_LITERAL.matchAll(/'([^']+)'/g)].map((m) => m[1]);
 
 function makeWorker() {
   const stores = new Map();

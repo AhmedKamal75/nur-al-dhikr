@@ -72,9 +72,13 @@ describe('precache: the two audio metadata files, and nothing else', () => {
       false,
       'a DATA_CACHE seed is the bug: the download batch evicts the oldest entries first'
     );
+    // (2026-12-27) install now takes over as soon as the precache completes
+    // (the cache contract), so the statement carries a tail. What this test is
+    // about is unchanged: install waits on the SHELL precache, which is what
+    // carries the two audio metadata files.
     assert.ok(
-      sw.includes('event.waitUntil(precacheShell());'),
-      'install waits on the shell, which now carries the two files'
+      /event\.waitUntil\(precacheShell\(\)\.then\(\(\) => self\.skipWaiting\(\)\)\)/.test(sw),
+      'install waits on the shell, which now carries the two files, then takes over'
     );
   });
 

@@ -1,3 +1,7 @@
+# v5.17.359 - An update is one version, not two
+
+- Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network. An update now completes in one step.
+
 # v5.17.358 - The page fits the screen it is given
 
 - Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. The words still fill the page and the type still scales with it.

@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.358';
+const VERSION = 'nur-al-dhikr-v5.17.359';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -474,7 +474,18 @@ self.addEventListener('install', (event) => {
   // the download on the next navigation — instead of a "successfully"
   // installed worker with an empty shell whose activate would delete the
   // old, working shell cache and leave the app offline-dead.
-  event.waitUntil(precacheShell());
+  // (2026-12-27) THE SWAP IS ATOMIC, AND IT IS THE WHOLE CONTRACT.
+  // Until tonight the new worker waited here until a page asked it to take
+  // over (SKIP_WAITING) or until the last old tab closed. On 5.17.357 that
+  // served a reader TWO VERSIONS AT ONCE: the old worker answered for the
+  // shell and the stylesheet out of its own cache while the composite pages'
+  // assets - not in the old version's APP_SHELL at all - missed and came
+  // back fresh from the network. Page 537 drew correctly beside page 536
+  // drawn by a stylesheet from another version, with the version number in
+  // the app still claiming the new release. Precache first, then take over:
+  // a worker only claims once its cache is provably whole (precacheShell
+  // throws on failure, so this line never runs on a partial shell).
+  event.waitUntil(precacheShell().then(() => self.skipWaiting()));
 });
 
 /**
@@ -624,18 +635,20 @@ self.addEventListener('message', (event) => {
     // (v4.3) the page's "precache failed → Retry" toast gives the failed
     // install another attempt at filling this worker's shell cache.
     event.waitUntil(
-      precacheShell().catch(() => {
-        try {
-          self.clients
-            .matchAll({ includeUncontrolled: true })
-            .then((clientList) => {
-              for (const client of clientList) client.postMessage({ type: 'precache-failed' });
-            })
-            .catch(() => {});
-        } catch {
-          /* nothing more we can do */
-        }
-      })
+      precacheShell()
+        .then(() => self.skipWaiting())
+        .catch(() => {
+          try {
+            self.clients
+              .matchAll({ includeUncontrolled: true })
+              .then((clientList) => {
+                for (const client of clientList) client.postMessage({ type: 'precache-failed' });
+              })
+              .catch(() => {});
+          } catch {
+            /* nothing more we can do */
+          }
+        })
     );
   } else if (event.data && event.data.type === 'schedule-prayer-triggers') {
     // Prayer-alert reliability (v3.20): the page hands over the next 24h of
@@ -1273,9 +1286,42 @@ async function cachedShellNavigation(request, event) {
   return fresh || (await shellMatch('offline.html')) || Response.error();
 }
 
+/** Is this relative path one this version promises to precache? */
+function isPrecachedShellPath(rel) {
+  return typeof rel === 'string' && rel !== '' && APP_SHELL.includes(rel);
+}
+
+/**
+ * (2026-12-27) Say it once, on the console and to the page, when a precached
+ * asset is not in the precache. Silence here is what let a mixed-version
+ * session look like a broken page rather than a broken worker.
+ */
+const shellMissReported = new Set();
+function reportShellMiss(rel) {
+  if (shellMissReported.has(rel)) return;
+  shellMissReported.add(rel);
+  console.error('[sw] shell asset missing from the precache of ' + VERSION + ': ' + rel);
+  self.clients
+    .matchAll({ includeUncontrolled: true })
+    .then((clientList) => {
+      for (const client of clientList) client.postMessage({ type: 'shell-miss', path: rel });
+    })
+    .catch(() => {});
+}
+
 async function cacheFirst(request) {
   const cached = await shellMatch(request);
   if (cached) return cached;
+  // (2026-12-27) A file this version precaches must never be missing from
+  // this version's cache: if it is, the worker and its cache disagree about
+  // which version is running, which is exactly the state that drew one page
+  // of the Qur'an from two different releases. Serving it from the network
+  // would paper that over, so it is reported instead - loudly, once per
+  // path, and the request still completes so a reader is never blocked by
+  // our own bookkeeping.
+  if (isPrecachedShellPath(shellRelativePath(request))) {
+    reportShellMiss(shellRelativePath(request));
+  }
   try {
     const response = await fetch(request);
     // (v4.3) status 200 only before caching: 206 responses are ok:true but

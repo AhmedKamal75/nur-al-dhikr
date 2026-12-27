@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.359",
+      "title": "An update is one version, not two",
+      "titleAr": null,
+      "date": "2026-12-27",
+      "en": "Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network, so a page of the Qur'an could draw with its letters unjoined beside a page…",
+      "ar": null
+    },
+    {
       "version": "5.17.358",
       "title": "The page fits the screen it is given",
       "titleAr": "الصفحة تتّسع للشاشة التي تُعرض عليها",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. …",
       "ar": "صار خط صفحة المصحف أكبر بنحو ثمانية بالمئة، وهو ما يقلّل بعض المسافة بين الكلمات. وتبقى الأسطر على فواصل الصفحة المطبوعة نفسها، وتبقى الصفحة على هيئتها."
-    },
-    {
-      "version": "5.17.354",
-      "title": "A shared verse is the mushaf's own text",
-      "titleAr": "الآية المشتركة هي نصّ المصحف نفسه",
-      "date": "2026-12-27",
-      "en": "Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. …",
-      "ar": "مشاركة الآية أو نسخها تُرسل الآن كلمات المصحف نفسها دائمًا، أيًّا كان ما تعرضه الشاشة. كان يمكن للبطاقة أن تأخذ نصّها العربي مما على الصفحة، فتُدرج نسخة السطح التي رسمتها على غيرها في المشاركة."
     }
   ]
 }

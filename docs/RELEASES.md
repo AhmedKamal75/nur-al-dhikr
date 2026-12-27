@@ -22,6 +22,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.359 - An update is one version, not two
+
+Date: 2026-12-27
+
+- Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network, so a page of the Qur'an could draw with its letters unjoined beside a page that drew correctly - and the app still showed the new version number. An update now completes in one step: the new version stores everything it needs before it takes over, and the old version's files are cleared in the same moment.
+
+- If a stored file a version promised is ever missing, the app now says so in its diagnostics instead of quietly fetching a different version's copy over the top.
+
 ## v5.17.358 - The page fits the screen it is given
 
 Date: 2026-12-27
