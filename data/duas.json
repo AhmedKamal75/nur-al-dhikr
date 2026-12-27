@@ -1310,14 +1310,14 @@
             "ar": "بسم الله توكلت على الله..."
           },
           "reference": {
-            "collection": "Hisn al-Muslim",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "17",
+            "hadith": "5094-5095",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 17 (verified at the entry). It previously cited Sunan Abi Dawud 5095. Hisn's own reference for this entry: Abu Dawud, Ibn Majah, an-Nasa'i, at-Tirmidhi; see al-Albani, Sahih at-Tirmidhi 3/152 and Sahih Ibn Majah 2/336."
+            "notes": "Reference completed 27 Dec 2026. The card joins two narrations Abu Dawud records one after the other: its first line «بسم الله توكلت على الله...» is Sunan Abi Dawud 5095 (Anas; Sahih, al-Albani) and its second «اللهم إني أعوذ بك أن أضل...» is Sunan Abi Dawud 5094 (Umm Salamah; Sahih, al-Albani). Hisn al-Muslim prints the same two as separate entries, 16 and 17, and the card previously cited Hisn 17 alone, which is only the second half."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2264,7 +2264,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 207 (verified at the entry). It previously cited Sahih Muslim 1342. Hisn's own reference for this entry: Muslim 2/978."
+            "notes": "COMPOSITE, flagged 27 Dec 2026 and awaiting a decision. The body, from «اللهم إني أسألك في سفري هذا» to the end, is Hisn al-Muslim 207 verbatim (Hisn's own reference for the entry: Muslim 2/978). The opening «بسم الله، مشينا بسم الله، وصلينا على نبينا محمد» is in no narration of any collection searched, and no source is invented for it here. The card is a sourced body with an unsourced opening, not a quotation of Hisn 207. It previously cited Sahih Muslim 1342, which carries none of it."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8552,7 +8552,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 2 (verified at the entry). It previously cited Sahih Muslim 3423. Hisn's own reference for this entry: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3."
+            "notes": "Citation completed 27 Dec 2026. The tahlil is Hisn al-Muslim 2 (Hisn's own reference: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3). The line before it is Qur'an 2:158, which is recited at as-Safa before this tahlil. The verse is named here rather than in the collection field because the card is the practice at as-Safa, not the verse: only its opening line is Qur'anic. It previously cited Sahih Muslim 3423."
           },
           "grade": "Sahih",
           "custom_grade": {
