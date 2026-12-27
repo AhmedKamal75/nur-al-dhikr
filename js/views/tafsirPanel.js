@@ -876,23 +876,26 @@ export function buildWordStudyPanel(state) {
   const header = wordStudyHeader(state, lang, surah, ayah, i);
   const hero = wordStudyHero(state, lang, word, ref, surah, ayah);
 
-  if (!word) {
-    // (v5.17.368, reviewer) Two different things land here and they used to
-    // read the same. If the word index FAILED to load, the sheet kept its
-    // title, the word and the verse, dropped every heading and printed a
-    // sentence describing normal operation - "grammar and roots appear when
-    // word data has loaded" - with no Retry anywhere, so a reader could not
-    // tell a failure from a word that simply has no study entry. A failed tier
-    // now gets the same load-failure card as everywhere else, with the action
-    // that fixes it.
-    if (state.loadErrors?.['quran-words']) {
-      return `
+  // (v5.17.370, reviewer) A FAILED TIER IS CHECKED BEFORE THE WORD IS.
+  // v5.17.368 put this check inside `if (!word)`, so it only fired when no word
+  // object existed at all. With every word-study file blocked the word index
+  // still answered, the sheet went down its normal path, dropped the
+  // transliteration, the counts, every heading and half the icons, and printed
+  // "Tap any word for its tajweed rules - grammar and roots appear when word
+  // data has loaded": a description of normal operation over a failure, with
+  // no Retry anywhere. A reader on a poor connection could not tell a failure
+  // from a word that has no study entry. The failure is a property of the tier,
+  // not of the word, so it is decided here, once, for both paths.
+  if (state.loadErrors?.['quran-words']) {
+    return `
     <div class="word-study word-study--failed">
       ${header}
       ${hero}
       ${loadErrorStateHTML({ lang, tierKey: 'quran-words', t })}
     </div>`;
-    }
+  }
+
+  if (!word) {
     const doc = state.quran.surahs[String(surah)];
     const ayahText = doc?.ayahs?.find((x) => String(x.number) === String(ayah))?.text;
     const token = ayahText ? resolvePopupToken(ayahText, i, ref.surface || null).token : null;
