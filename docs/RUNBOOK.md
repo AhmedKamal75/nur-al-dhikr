@@ -165,3 +165,26 @@ push to land, so the gate could never open the first time.
 `SKIP_PREPUSH=1` skips the local check and does not open the review gate. The
 only bypass of the gate is git's own `git push --no-verify`, for an emergency
 you can name, with the reason in the first line of the message that reports it.
+
+### What the push path needs, learned on 2026-12-27 (v5.17.373)
+
+- **A head is not reviewable until it is reachable.** Push it to
+  `review/<version>` first: a sha in a message is not a transport, and the
+  reviewer's clone answered "Not a valid object name" for a head that existed
+  only in the agent's worktree.
+- **Hooks have never run in this clone.** The environment sets
+  `GIT_CONFIG_PARAMETERS` with `core.hookspath=/dev/null`, so no git hook has
+  fired here - not the review gate and not the 5.17.347 local check. The path
+  that can refuse is `npm run push:reviewed`, which checks the marker and hands
+  git a hooks path that exists.
+- **Every push report names the exact command.** `npm run push:reviewed` if it
+  was that; `git push`, and why, if it was that. A push whose command is not
+  named is treated as unreviewed whatever the marker says.
+- **The full check is pieces, and each leaves proof.** `node
+scripts/prepush-proof.mjs --piece gate|unit` and `--piece e2e --shard i/4`.
+  A proof is for one head and for committed bytes; a dirty tree records
+  nothing. The hook refuses a push to main unless every proof exists.
+- **A test that runs git asserts its toplevel before its first write.** Use
+  `tests/helpers/git-fixture.mjs`; it checks both `--show-toplevel` and
+  `--absolute-git-dir`, because `GIT_DIR` makes the first answer look right
+  while the commits go to another repository.

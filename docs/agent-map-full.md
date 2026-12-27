@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 441
+- js modules: 304 — data files: 34 — tests: 442
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9224,6 +9224,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/garden.test.js` — v4.5.2, the Garden. The growth computation (thresholds, spans, achievements) and the view contract: positive framing, both languages, locale-aware numerals, and (pins: `../js/core/config.js`, `../js/domain/garden.js`, `../js/views/garden.js`)
 - `tests/gentle-ledger.test.js` — (v5.17.57, merged-plan item 10) the gentle memorization queue + private practice ledger. The contract, in one place: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/khatma.js`, `../js/views/statistics.js`)
 - `tests/gestures.test.js` — v5.2.22 bug-report wave, permanent. 1. RTL swipe pin: the Mushaf swipe emulates a physical Arabic book, so left-to-right travel (dx > 0) is ALWAYS the next page and (pins: `../js/domain/gestures.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/settings.js`)
+- `tests/git-fixture.test.js` — (v5.17.373) the rule that a test cannot commit into the repository it is testing. The rule is only worth having if it bites, so this test proves both halves: (pins: `./helpers/git-fixture.mjs`)
 - `tests/grade-consistency.test.js` — grade must not deny what the record itself cites. The failure this pins was not subtle to a reader and was invisible to the suite. 61 records carried grade: "Unknown" next to a reference reading (pins: `../js/core/config.js`)
 - `tests/grades.test.js` — (no header comment) (pins: `../js/domain/grades.js`)
 - `tests/grammarDrill.test.js` — grammar flashcards: pure deck building (deterministic shuffle, candidate filtering, caps) + the ephemeral session reducer walk. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/grammarDrill.js`)
@@ -9422,7 +9423,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/recovery-gift-lists.test.js` — (no header comment) (pins: `../js/views/hadith.js`, `../js/views/home.js`)
 - `tests/reference-fields.test.js` — a number belongs in the number field. A reference is collection, number, note. When the number is typed into the collection field, nothing reads it: the card looks cited and the citation is (pins: —)
 - `tests/referenceAr.test.js` — audit §5.4 first light (v5.2.70) gates: 1. collection matching folds diacritics + curly quotes (Ṣaḥīḥ, Aḥmad, Tirmidhī, Jami’, Qur’an) with byte-identical remainders from RAW; (pins: `../js/core/schema.js`, `../js/domain/localeContent.js`)
-- `tests/release-order-guard.test.js` — the bump must be the tip. A branch that gains a commit after its bump has two trees, and the gate cannot tell them apart: it reddens somewhere unrelated an hour later. (pins: —)
+- `tests/release-order-guard.test.js` — the bump must be the tip. A branch that gains a commit after its bump has two trees, and the gate cannot tell them apart: it reddens somewhere unrelated an hour later. (pins: `./helpers/git-fixture.mjs`)
 - `tests/reminder-settings.test.js` — B-2: the first-class clock settings (Jumu'ah, daily verse, Zakat al-Fitr) persisted since v4.4 now fire through the scheduler. Firing is observed two ways: captured (pins: `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/services/notifications.js`)
 - `tests/reminderPresets.test.js` — Jumu'ah + daily-verse presets (v5.2.0). Date math, recurrence shape, dedupe, and null-safety. Pure domain. (pins: `../js/domain/reminderPresets.js`, `../js/services/calendarNotes.js`)
 - `tests/renderPatch.test.js` — (no header comment) (pins: `../js/app/renderer.js`)

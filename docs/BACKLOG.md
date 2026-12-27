@@ -1,4 +1,15 @@
 - **v5.17.86:** tightened Home to a true daily landing, added an Azkar search doorway + featured daily categories, shortened Focus completion handoff, and collapsed secondary Player controls behind native disclosure.
+
+## The deploy workflow refuses a commit with no verdict (after the video queue's first item)
+
+Main, 2026-12-27: the marker check cannot stay in a git hook, because this
+environment disables hooks (`core.hookspath=/dev/null`). A plain `git push` in
+this sandbox goes through with no marker and no verdict, including one run by a
+run that ends and leaves a shell. The check has to move to where the push
+happens by construction - the deploy workflow, which can refuse to publish a
+commit that has no verdict behind it. Tonight's guard is the marker plus the
+named command, which is visibility rather than enforcement.
+
 - **v5.17.84:** Restored the intended collapsible worship hierarchy, made Zakat/Offline/Settings/About standalone menu-tail destinations, and reordered Home so Today and actions precede reflections/supporting content.
 
 # BACKLOG.md — what the owner asked for, and what is actually true

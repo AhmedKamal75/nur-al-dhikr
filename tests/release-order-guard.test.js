@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { judgeOrder } from '../scripts/release-order-guard.mjs';
+import { initTempRepo } from './helpers/git-fixture.mjs';
 
 const c = (subject, sha = subject) => ({ sha, subject });
 
@@ -55,19 +56,14 @@ test('the LAST bump is the one that matters', () => {
 });
 
 test('the script exits 1 on a bump followed by a commit, and 0 when the bump is the tip', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'release-order-'));
-  const env = {
-    ...process.env,
-    GIT_AUTHOR_NAME: 't',
-    GIT_AUTHOR_EMAIL: 't@example.invalid',
-    GIT_COMMITTER_NAME: 't',
-    GIT_COMMITTER_EMAIL: 't@example.invalid',
-  };
-  const git = (args) => execFileSync('git', args, { cwd: dir, env, stdio: 'pipe' });
+  // (v5.17.373) A helper that asserts the temp repo is really a temp repo
+  // before anything is written: three commits once landed in the working clone
+  // from a run of this test.
+  const repo = initTempRepo('release-order-');
+  const { dir, env, git } = repo;
   const script = new URL('../scripts/release-order-guard.mjs', import.meta.url).pathname;
   try {
-    git(['init', '-q']);
-    writeFileSync(join(dir, 'a.txt'), 'one\n');
+    repo.write('a.txt', 'one\n');
     git(['add', '.']);
     git(['commit', '-q', '-m', 'fix: before the bump']);
     const before = execFileSync('git', ['rev-parse', 'HEAD'], {
@@ -75,7 +71,7 @@ test('the script exits 1 on a bump followed by a commit, and 0 when the bump is 
       env,
       encoding: 'utf8',
     }).trim();
-    writeFileSync(join(dir, 'b.txt'), 'two\n');
+    repo.write('b.txt', 'two\n');
     git(['add', '.']);
     git(['commit', '-q', '-m', 'release 5.17.340: a fix']);
     // the bump is the tip: pass
@@ -85,7 +81,7 @@ test('the script exits 1 on a bump followed by a commit, and 0 when the bump is 
       stdio: 'pipe',
     });
     // now one more commit after it: fail, exit 1
-    writeFileSync(join(dir, 'c.txt'), 'three\n');
+    repo.write('c.txt', 'three\n');
     git(['add', '.']);
     git(['commit', '-q', '-m', 'fix: one more thing']);
     let code = 0;
