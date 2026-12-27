@@ -17,7 +17,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, existsSync } from 'node:fs';
+import { readFileSync, mkdtempSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -25,36 +25,72 @@ const ROOT = join(import.meta.dirname, '..');
 const hook = readFileSync(join(ROOT, 'scripts/pre-push.sh'), 'utf8');
 
 describe('a push to main needs a reviewer marker for the exact head', () => {
-  test('the hook reads the refs on stdin and looks for .review/<head>', () => {
-    assert.match(hook, /refs=\$\(cat\)/, 'it reads the refs git sends on stdin');
-    assert.match(hook, /refs\/heads\/main/, 'it knows which pushes reach main');
-    assert.match(hook, /\.review\/\$local_sha/, 'the marker is named for the head being pushed');
-    assert.match(hook, /no review marker/, 'and it says why it refused');
-  });
+  /**
+   * (v5.17.373, reviewer G5) THE HOOK IS RUN, NOT READ.
+   *
+   * These tests used to assert the hook's source text with regexes. The
+   * reviewer deleted `exit 1` from the refusal branch - so the gate printed
+   * BLOCKED and let the push through - and all eleven tests still passed. A
+   * test that reads the code it is testing is not a test; it is the same shape
+   * as the sentence-pinning test and the allowlist that only held where the
+   * author's state lived.
+   */
+  // SKIP_PREPUSH in every refusal case: without it, a hook that fails to refuse
+  // goes on to run the whole local check, and the test hangs instead of failing.
+  // With it, a hook that does not refuse exits 0 and the assertion fails in a
+  // second, which is the difference between a test and a wait.
+  const runHook = (refLine, env = { SKIP_PREPUSH: '1' }) => {
+    try {
+      const out = execFileSync('sh', [join(ROOT, 'scripts/pre-push.sh')], {
+        cwd: ROOT,
+        input: `${refLine}\n`,
+        encoding: 'utf8',
+        env: { ...process.env, ...env },
+        stdio: ['pipe', 'pipe', 'pipe'],
+      });
+      return { status: 0, output: out };
+    } catch (err) {
+      return { status: err.status, output: `${err.stdout ?? ''}${err.stderr ?? ''}` };
+    }
+  };
 
-  test('the refusal happens before the heavy local check', () => {
-    assert.ok(
-      hook.indexOf('blocked=1') < hook.indexOf('npm run --silent check:prepush'),
-      'a missing marker is decided before the check runs, not after'
+  test('the hook refuses a push to main with no marker and no proofs, and exits 1', () => {
+    const sha = 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef';
+    const result = runHook(
+      `refs/heads/x ${sha} refs/heads/main 0000000000000000000000000000000000000000`
     );
+    assert.equal(result.status, 1, 'a refused push must fail the hook, not just say so');
+    assert.match(result.output, /BLOCKED/);
+    assert.match(result.output, /no review marker/);
   });
 
-  test('SKIP_PREPUSH does not open the review gate', () => {
-    assert.match(hook, /SKIP_PREPUSH does not open the review gate/);
-    // The gate must be decided before the SKIP_PREPUSH branch is reached.
-    assert.ok(hook.indexOf('blocked=1') < hook.indexOf('SKIP_PREPUSH is set'));
+  test('the hook refuses when the proofs exist but are empty files', () => {
+    // G2: `echo ok > .prepush/<sha>/gate` used to satisfy the hook.
+    const sha = 'deadbeefdeadbeefdeadbeefdeadbeefdeadbee1';
+    const dir = join(ROOT, '.prepush', sha);
+    mkdirSync(dir, { recursive: true });
+    try {
+      for (const piece of ['gate', 'unit', 'e2e-1', 'e2e-2', 'e2e-3', 'e2e-4']) {
+        writeFileSync(join(dir, piece), 'ok\n');
+      }
+      const result = runHook(
+        `refs/heads/x ${sha} refs/heads/main 0000000000000000000000000000000000000000`
+      );
+      assert.equal(result.status, 1);
+      assert.match(result.output, /has no proof for/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
-  test('the push command itself refuses, because hooks are off in this sandbox', () => {
-    // GIT_CONFIG_PARAMETERS carries core.hookspath=/dev/null here, so the hook
-    // never runs for a push made from this box. The guard that can run is the
-    // command, and it must carry the same refusal.
-    const script = readFileSync(join(ROOT, 'scripts/push-reviewed.mjs'), 'utf8');
-    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    assert.equal(pkg.scripts['push:reviewed'], 'node scripts/push-reviewed.mjs');
-    assert.match(script, /has no review marker/, 'it refuses without a marker');
-    assert.match(script, /core\.hooksPath=/, 'and it turns the hook back on for the push');
-    assert.match(script, /origin\/main differ/, 'and it verifies the push landed');
+  test('the hook does not gate a push that is not to main', () => {
+    const result = runHook(
+      'refs/heads/x deadbeefdeadbeefdeadbeefdeadbeefdeadbee2 refs/heads/review/1 0'.repeat(1),
+      {
+        SKIP_PREPUSH: '1',
+      }
+    );
+    assert.equal(result.status, 0, 'a branch push is not a release');
   });
 
   test('a second write is refused, so a verdict cannot be replaced quietly', () => {
@@ -62,7 +98,16 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     const write = (verdict, extra = []) =>
       execFileSync(
         'node',
-        ['scripts/review-marker.mjs', '--verdict', verdict, '--relayed-by', 'test', ...extra],
+        [
+          'scripts/review-marker.mjs',
+          '--verdict',
+          verdict,
+          '--relayed-by',
+          'test',
+          '--verdict-id',
+          'agentmsg-test',
+          ...extra,
+        ],
         {
           cwd: ROOT,
           encoding: 'utf8',
@@ -84,12 +129,22 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
     let failed = false;
     try {
-      execFileSync('node', ['scripts/review-marker.mjs', '--verdict', 'looks fine to me'], {
-        cwd: ROOT,
-        encoding: 'utf8',
-        stdio: 'pipe',
-        env: { ...process.env, REVIEW_DIR: dir },
-      });
+      execFileSync(
+        'node',
+        [
+          'scripts/review-marker.mjs',
+          '--verdict',
+          'looks fine to me',
+          '--verdict-id',
+          'agentmsg-test',
+        ],
+        {
+          cwd: ROOT,
+          encoding: 'utf8',
+          stdio: 'pipe',
+          env: { ...process.env, REVIEW_DIR: dir },
+        }
+      );
     } catch {
       failed = true;
     }
@@ -126,7 +181,15 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
       : null;
     const out = execFileSync(
       'node',
-      ['scripts/review-marker.mjs', '--verdict', 'test: reviewed', '--relayed-by', 'test'],
+      [
+        'scripts/review-marker.mjs',
+        '--verdict',
+        'test: reviewed',
+        '--relayed-by',
+        'test',
+        '--verdict-id',
+        'agentmsg-test',
+      ],
       {
         env: { ...process.env, REVIEW_DIR: dir },
         cwd: ROOT,
