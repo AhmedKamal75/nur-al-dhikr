@@ -63,6 +63,29 @@ test('the sentence in both languages carries the computed numbers', () => {
   assert.match(en['about.attribRow1'], /6,234 of 6,236/, 'EN states the computed count');
   assert.match(ar['about.attribRow1'], /٦٬٢٣٤/, 'AR states the same count');
   assert.match(ar['about.attribRow1'], /٦٬٢٣٦/, 'AR states the same denominator');
+  // The page must say what the comparison ignores, or a reader running his own
+  // diff finds 6,232 and reads the page as a lie.
+  assert.match(
+    en['about.attribRow1'],
+    /ignoring spacing and verse markers/i,
+    'EN names the normalisation'
+  );
+  assert.match(
+    ar['about.attribRow1'],
+    /بإغفال المسافات وعلامات الآيات/,
+    'AR names the same normalisation'
+  );
+  // And it must name the verses, from the computation rather than from the
+  // sentence: a reader who cannot locate the two cannot check them, and a wrong
+  // verse key is worse than none.
+  const arabicDigits = (s) => s.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+  for (const verse of result.differing.map((d) => d.verse)) {
+    assert.ok(en['about.attribRow1'].includes(verse), `EN names ${verse}`);
+    assert.ok(
+      ar['about.attribRow1'].includes(arabicDigits(verse)),
+      `AR names ${verse} in Arabic digits`
+    );
+  }
   // And the two verses the script names are the two the sentence implies: if a
   // later edit names a third, or names none, this is where it stops.
   assert.equal(result.differing.length, 2, 'the sentence says two verses and there are two');

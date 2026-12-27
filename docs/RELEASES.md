@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.371 - The Sources page can be checked, and a word that will not load says why
+
+Date: 2026-12-27
+
+- The Sources page says how our Qur'an text compares with the Mushaf's digital edition. That comparison is now made by the app's own test from a copy of the reference text kept in the repository with the address it came from and the date it was fetched, so the sentence can be re-run rather than taken on trust. And when a word's data will not load, the word sheet now says it could not load and offers Retry, instead of telling you the data has not loaded yet over a failure.
+
+Arabic title: صفحة المصادر صارت قابلة للتحقّق، والكلمة التي لا تُحمَّل تقول لماذا
+
+Arabic: صفحة المصادر تقول كيف يوافق نصّ القرآن نسخة المجمع الرقمية، وقد صار هذا القياس يجري في اختبار التطبيق نفسه على نسخةٍ من النصّ المرجعي محفوظةٍ في المستودع مع عنوانها وتاريخ جلبها، فصار السطر قابلًا لإعادة التشغيل لا للتسليم به. والكلمة التي لا تُحمَّل بياناتها تقول الآن إنّها لم تُحمَّل وتعرض «إعادة المحاولة»، بدل أن تقول فوق الخطأ إنّ البيانات لم تُحمَّل بعد.
+
 ## v5.17.370 - The app now says where its content comes from
 
 Date: 2026-12-27

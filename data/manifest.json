@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "5.17.370",
+  "version": "5.17.371",
   "mode": "full",
   "algorithm": "sha256",
   "files": [
@@ -3153,6 +3153,11 @@
       "path": "prophet-duas.json",
       "bytes": 104516,
       "sha256": "97d28fdb4018b15d1ae3334dd91ed055b746c623826ababd93421cc8c49353ce"
+    },
+    {
+      "path": "qpc/qpc-hafs-ayah-by-ayah.json",
+      "bytes": 1445281,
+      "sha256": "0f99a8df1a507caf6dbab5c827b5c46b0fa3fa1c9aa8ad4ca2fb4f57eff5d76e"
     },
     {
       "path": "quran-dict.json",
@@ -11796,8 +11801,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 6166,
-      "sha256": "80dd28229a52a5a37cff758585c4832507068fed61c62b5f1514575d815f4c83"
+      "bytes": 6511,
+      "sha256": "935e1d3f48e77dcfaaa4834a9a1f72cdd89524a144c1fd15dbe39e60cde011d5"
     },
     {
       "path": "zakat-notes.json",

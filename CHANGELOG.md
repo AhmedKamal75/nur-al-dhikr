@@ -1,3 +1,8 @@
+# v5.17.371 - The Sources page can be checked, and a word that will not load says why
+
+- The Sources page's sentence about how our Qur'an text compares with the Mushaf's digital edition is now computed by the repository's own test from a copy of the reference text that sits in the tree with its address and fetch date, so the figure can be re-run instead of taken on trust.
+- The word sheet says it could not load the word data and offers Retry when a data tier fails, instead of printing the 'appears when word data has loaded' sentence over a failure.
+
 # v5.17.370 - The app now says where its content comes from
 
 - About's Sources section is a visible page now, not a folded one: an intro sentence, the AI-assistance line above it, and nine numbered rows naming what the app relies on, who made it and the state of its licence - two of them saying plainly that terms are not established.

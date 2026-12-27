@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 439
+- js modules: 304 — data files: 34 — tests: 440
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9394,6 +9394,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/protoGuard.test.js` — prototype-pollution regression tests (S3). A crafted backup / hand-edited localStorage passes through sanitizeRestoredPayload, sanitizeSettings (contentPrefs) and (pins: `../js/app/net.js`, `../js/core/config.js`, `../js/core/schema.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/domain/contentLens.js`)
 - `tests/provenance.test.js` — (no header comment) (pins: —)
 - `tests/qibla.test.js` — (no header comment) (pins: `../js/domain/qibla.js`)
+- `tests/qpc-parity.test.js` — the figure on the attribution page is computed, not typed. (v5.17.371, reviewer) The page stated that our Qur'an text "agrees with the (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/quickTiles.test.js` — item 11 (home quick-actions) gates: 1. the registry holds the 8 historic tiles (ids, destinations, icons, labels resolving EN + AR, accents); (pins: `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/quickTiles.js`, `../js/views/home.js`, `../js/views/settings.js`)
 - `tests/quiz-memory-5.2.85.test.js` — UP-08 cross-session weak-item memory. Pure domain + reducer + restore checks (no DOM, no network). (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/quiz.js`)
 - `tests/quiz-mistakes-5.2.80.test.js` — UP-08: missed ids feed a review round. Pure reducer + deck-builder checks (randomness only shuffles; membership assertions stay deterministic). (pins: `../js/app/quizDeck.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)

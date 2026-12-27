@@ -1,10 +1,10 @@
 {
-  "version": "5.17.370",
+  "version": "5.17.371",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "9e98d1925cdd63523a5352313bc0d57ba4cfa90f248abd53e6bb6d30a0c0deaa",
+    "manifest.json": "c28e9eb81a64913aa7e31a2d857004e2bc1329e22b147a449441c1bf51aadb23",
     "assets/css/variables.css": "b36473c541bed1ba541b604a8381e6460df42e04d3502ee32366866fc872bea1",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "9f29f9931a06173ee5b2293723409b28c397248fa3866b75628839226815bd12",
@@ -86,7 +86,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "d0883c1d459a53cfb57746ca4e820aaba7995416016db3294622ad382d360604",
+    "js/core/config.js": "c2fb52f4f88c559079589fb46365042e513b62dcf7115770c91ac21dd5afcd9a",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
@@ -96,8 +96,8 @@
     "js/core/config/routeCss.js": "08bdc623e174420595c544c86e506ea0e8cdcf0ad68c4d32d540feaf7e90bf45",
     "js/core/fetch.js": "ad1e97518b73c69e3fd88af18941d0387a74960fa13104cd4e11903553494faf",
     "js/core/i18n.js": "586de5bd9de02b0721b63c3110502df2ea8953d6467c6cef064188702d1a8ec7",
-    "js/core/i18n/ar.js": "47cf749748c67e4ecba12e915168e80e123e285f464efd88ac2ec9df00a42eeb",
-    "js/core/i18n/en.js": "7473b9637048882e1d71205d2720495b3d1ded96f6a5397b20620db67cfb41eb",
+    "js/core/i18n/ar.js": "958a6952f282a2bfd392a3607098960243e9de2dcdeefc49880004365f83bf50",
+    "js/core/i18n/en.js": "4ed4ce7dee5e447450c1ee3a472973acb66e533cbf8e98c1011e86c0e11f07ba",
     "js/core/i18n/plural.js": "f016f92cf8c68d500e8523bcb7e9e8b06a5cbc174ab0ca7469bddaa54c86e2c3",
     "js/core/icons.js": "34684317dfdefc743b9f0f300201341f85a7743598a61d2f352107490b0b2bf8",
     "js/core/migration.js": "b2d1305f3ebaf821abace353e0c06d915b7b3c895bba21ed6b27c69cbb8449fc",
@@ -314,7 +314,7 @@
     "js/views/settings.js": "f5635ca68274ef92ddd81a0c6adbe820ca41423a42be6bc4eb575176c67826a2",
     "js/views/statistics.js": "8b7267bce0d36564e1688acd0476f3d9347eaf009dbf9f154b34f879901867a5",
     "js/views/studyTray.js": "500e6d505a20467ef44c7caf715ac814b425d30514f2a519db0afb6746b19b22",
-    "js/views/tafsirPanel.js": "68a624b83e6eff8a1c745b10e144fa9b4d65c242991049d1e0536762d01884da",
+    "js/views/tafsirPanel.js": "a50a551f83aaa542f981bb6bc056616117a71e5d8eff96f0f82a564ff2edb50a",
     "js/views/tajweedSettings.js": "6cfe3367ef7fede71ec12079eba83e754924b463567d30161b7f8295aaf4598a",
     "js/views/tajweedConvention.js": "72333a2e04c20d2abcffc2eb09aeba186187249f8f0a4013a9cf71bb8102a1c3",
     "js/views/tajweedPracticeView.js": "103bcd394d61b058d9994dd2b918de9618790bb498f898f604b8a2b60efd3c0a",
@@ -342,6 +342,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "793bfacaf3c211434e3c6ead4230c84975c7ef4a0ef23fa3c0e7db6e77bc70a1"
+    "sw.js": "f75b55189fa091e9a3707e90d6751462e4b518d7d24e7bfb6972cab4a3d58b80"
   }
 }

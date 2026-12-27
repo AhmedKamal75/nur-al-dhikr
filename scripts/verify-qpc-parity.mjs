@@ -96,9 +96,18 @@ export function compare() {
     while (i < Math.min(a.length, b.length) && a[i] === b[i]) i += 1;
     differing.push({
       verse: key,
-      ours: i < a.length ? { char: a[i], codepoint: `U+${a[i].codePointAt(0).toString(16).toUpperCase()}` } : null,
-      reference: i < b.length ? { char: b[i], codepoint: `U+${b[i].codePointAt(0).toString(16).toUpperCase()}` } : null,
-      context: { ours: a.slice(Math.max(0, i - 6), i + 6), reference: b.slice(Math.max(0, i - 6), i + 6) },
+      ours:
+        i < a.length
+          ? { char: a[i], codepoint: `U+${a[i].codePointAt(0).toString(16).toUpperCase()}` }
+          : null,
+      reference:
+        i < b.length
+          ? { char: b[i], codepoint: `U+${b[i].codePointAt(0).toString(16).toUpperCase()}` }
+          : null,
+      context: {
+        ours: a.slice(Math.max(0, i - 6), i + 6),
+        reference: b.slice(Math.max(0, i - 6), i + 6),
+      },
     });
   }
   return { total: Object.keys(ref.verses).length, agree, differing, reference: ref };
@@ -107,7 +116,13 @@ export function compare() {
 if (process.argv[1] && process.argv[1].endsWith('verify-qpc-parity.mjs')) {
   const result = compare();
   if (process.argv.includes('--json')) {
-    console.log(JSON.stringify({ total: result.total, agree: result.agree, differing: result.differing }, null, 2));
+    console.log(
+      JSON.stringify(
+        { total: result.total, agree: result.agree, differing: result.differing },
+        null,
+        2
+      )
+    );
   } else {
     console.log(
       `qpc parity: ${result.agree} of ${result.total} verses are the same text after normalising the ayah marker, tatweel, the hizb mark and whitespace`
@@ -120,6 +135,8 @@ if (process.argv[1] && process.argv[1].endsWith('verify-qpc-parity.mjs')) {
       console.log(`    ours: ${d.context.ours}`);
       console.log(`    ref : ${d.context.reference}`);
     }
-    console.log(`qpc parity: reference ${result.reference.source}, fetched ${result.reference.fetched_at}`);
+    console.log(
+      `qpc parity: reference ${result.reference.source}, fetched ${result.reference.fetched_at}`
+    );
   }
 }
