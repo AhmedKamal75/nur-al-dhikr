@@ -1008,6 +1008,12 @@ a.home-today__cell:hover {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
+.home-prayer-strip__countdown:empty {
+  /* (v5.17.370) A dash standing in for a value that is about to exist is the
+     case this app ruled against: the pill is not drawn until the ticker has a
+     number to put in it. One tick, then it appears. */
+  display: none;
+}
 .home-prayer-strip__cta {
   font-size: var(--fs-sm);
 }
@@ -4015,6 +4021,34 @@ body.has-player .hadith-card {
 .about-builtwith {
   font-size: var(--fs-caption);
   color: var(--color-text-muted);
+}
+/* (v5.17.370) The attribution page. Nine numbered rows, each a sentence rather
+   than a label, so the list reads as prose with numbers beside it: generous line
+   height, the number set in the muted colour, and no card chrome between rows. */
+.about-sources__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding-inline-start: var(--space-6);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  list-style: decimal;
+}
+.about-sources__rows li::marker {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.about-sources__files {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+.about-sources__files-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-md);
+  color: var(--color-text);
 }
 .source-list {
   display: flex;

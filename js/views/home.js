@@ -93,6 +93,7 @@ import {
   formatClock,
   resolveHour12,
   prayerMethodLine,
+  compactPrayerMethodLine,
 } from '../domain/prayer.js';
 import { prayerClock } from '../domain/timezone.js';
 import { dailyHadithCardHTML } from './hadithCard.js';
@@ -615,10 +616,10 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
       ${title}
       <p class="home-prayer-ribbon__next">
         <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span dir="ltr">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
-        <span class="home-prayer-strip__countdown" dir="auto" data-home-countdown>—</span>
+        <span class="home-prayer-strip__countdown" dir="auto" data-home-countdown></span>
       </p>
     </div>
-    <p class="home-prayer-ribbon__method">${prayerMethodLine(p, lang)}</p>
+    <p class="home-prayer-ribbon__method">${compactPrayerMethodLine(p, lang)}</p>
     <div class="home-prayer-ribbon__cells" dir="ltr">${cells}
     </div>
   </section>`;

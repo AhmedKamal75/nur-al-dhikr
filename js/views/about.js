@@ -142,6 +142,23 @@ function releaseDateLabel(iso, lang) {
   });
 }
 
+// (v5.17.370) The nine rows of the attribution page, in order. Each names what
+// the app relies on and its state in one word; rows 1 and 9 say in plain words
+// that a licence is not settled, because it is not. The Arabic is Main's,
+// verbatim; the English is written from it. One row per key so a missing
+// translation is visible as a key rather than as a blank line.
+const ATTRIBUTION_ROWS = [
+  'about.attribRow1',
+  'about.attribRow2',
+  'about.attribRow3',
+  'about.attribRow4',
+  'about.attribRow5',
+  'about.attribRow6',
+  'about.attribRow7',
+  'about.attribRow8',
+  'about.attribRow9',
+];
+
 export function renderAbout(state, flags = {}) {
   const lang = state.settings.language;
   const docs = Object.values(state.library.documents);
@@ -194,18 +211,21 @@ export function renderAbout(state, flags = {}) {
       <div class="about-disclosure__body"><p>${t('about.privacyBody', lang)}</p></div>
     </details>
 
-    <details class="panel about-disclosure">
-      <summary class="about-disclosure__summary">${t('about.sources', lang)}</summary>
-      <div class="about-disclosure__body">
+    <section class="panel about-sources">
+      <div class="panel__header"><h2>${t('about.sources', lang)}</h2></div>
+      <p>${t('about.attribIntro', lang)}</p>
+      <p class="panel__subtext">${t('content.aiAssistance', lang)}</p>
+      <ol class="about-sources__rows">
+        ${ATTRIBUTION_ROWS.map((key) => `<li>${t(key, lang)}</li>`).join('')}
+      </ol>
+      <div class="about-sources__files">
+        <h3 class="about-sources__files-title">${t('about.attribFilesTitle', lang)}</h3>
+        <p class="panel__subtext">${t('about.attribFilesBody', lang)}</p>
         <ul class="source-list">${sources}</ul>
-        <p class="panel__subtext">${t('about.quranCorpus', lang)}</p>
-        <p class="panel__subtext">${t('about.hadithSources', lang)}</p>
-        <p class="panel__subtext">${t('content.aiAssistance', lang)}</p>
-        <p class="panel__subtext">${t('content.reviewPendingLong', lang)}</p>
-        <p class="panel__subtext">${t('about.scopeSunni', lang)}</p>
-        <p class="panel__subtext">${t('about.verifyNote', lang)}</p>
       </div>
-    </details>
+      <p class="panel__subtext">${t('about.scopeSunni', lang)}</p>
+      <p class="panel__subtext">${t('about.verifyNote', lang)}</p>
+    </section>
 
     <details class="panel about-disclosure">
       <summary class="about-disclosure__summary">${t('about.offline', lang)}</summary>

@@ -201,16 +201,24 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(!html.includes('Source (unverified):'), 'no provenance qualifier on the hero');
   });
 
-  test('the full home ribbon carries the same line, from the same helper', () => {
+  test('the home ribbon carries the method name and nothing else', () => {
+    // (v5.17.370) It carried method, region, the Asr clause naming three
+    // schools, offsets and the source - three lines tall at 360px on the card
+    // the app leads with. Then it carried the method and the "unverified"
+    // qualifier, which is the same fault one line lower: a reader's own prayer
+    // times labelled unverified in smaller type. Now it is the method's name,
+    // and the convention, the juristic method, the offsets and the source live
+    // on the screen where the method can be changed, which renders the full
+    // labelled line from prayerMethodLine.
     const html = prayerRibbonHTML(viewState(), 'en', TIMES, at(10));
     assert.ok(html.includes('home-prayer-ribbon__method'), 'the strip carries the method line');
     assert.ok(html.includes(en['prayer.method.MWL']), 'method named on the strip');
-    assert.ok(html.includes('Standard'), 'Asr convention on the strip');
-    assert.ok(html.includes(en['prayer.offsetsNone']), 'absence label on the strip');
-    assert.ok(
-      html.includes(en['prayer.methodSourceUnverified']),
-      'unverified qualifier on the strip'
-    );
+    assert.ok(!html.includes('Standard'), 'no Asr clause on the card the app leads with');
+    assert.ok(!html.includes(en['prayer.offsetsNone']), 'no offsets clause there either');
+    assert.ok(!html.includes(en['prayer.methodRegion.MWL']), 'no region clause');
+    assert.ok(!html.includes('nverified'), 'no unverified qualifier on the ribbon');
+    const line = html.split('home-prayer-ribbon__method">')[1].split('</p>')[0];
+    assert.equal(line, en['prayer.method.MWL'], `the line is the name alone: ${line}`);
   });
 
   test('the no-location ribbon states no method — and still fakes no time', () => {
@@ -268,7 +276,7 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(gps.includes('30.04, 31.24'), 'no cityId keeps the coordinates fallback');
   });
 
-  test('AR hero stays compact while the home strip retains the full transparent summary', () => {
+  test('AR hero and strip both name the method and stop there', () => {
     const hero = renderPrayer(viewState({ lang: 'ar' }));
     // (v5.17.369) the method came off the hero in both languages.
     assert.ok(!hero.includes(ar['prayer.method.MWL']), 'AR method not named on the hero');
@@ -278,7 +286,10 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(!hero.includes('المصدر (غير مؤكد):'), 'no AR provenance on the hero');
     const strip = prayerRibbonHTML(viewState({ lang: 'ar' }), 'ar', TIMES, at(10));
     assert.ok(strip.includes(ar['prayer.method.MWL']), 'AR method on the strip');
-    assert.ok(strip.includes(ar['prayer.methodSourceUnverified']), 'AR qualifier on the strip');
+    // (v5.17.370) the strip carries the name alone; the qualifier and the
+    // convention stay on the screen where the method can be changed.
+    assert.ok(!strip.includes(ar['prayer.methodSourceUnverified']), 'no AR qualifier on the strip');
+    assert.ok(!strip.includes(ar['prayer.asr.Standard']), 'no AR Asr clause on the strip');
     assert.ok(!strip.includes('Source (unverified):'), 'no EN qualifier leaks into AR chrome');
   });
 });

@@ -25,12 +25,21 @@ test('About keeps identity and capabilities visible while secondary material is 
   const html = renderAbout(state, { install: { platform: 'desktop' } });
   assert.match(html, /class="about-hero"/);
   assert.match(html, /What you can do here/);
-  assert.equal((html.match(/class="panel about-disclosure"/g) || []).length, 5);
+  // (v5.17.370) SOURCES IS NO LONGER A DISCLOSURE. The attribution page is a
+  // promise to the reader - where the text, the hadith, the tafsir and the type
+  // came from, and which of them has no settled licence - so it sits visible,
+  // with the trust lines that used to be folded away inside it. Four
+  // disclosures remain, and the assertions below check that the page is
+  // visible and that all nine rows and the reader's-files block render.
+  assert.equal((html.match(/class="panel about-disclosure"/g) || []).length, 4);
   assert.match(html, /<summary class="about-disclosure__summary">What.s new/);
   assert.match(html, /<summary class="about-disclosure__summary">Feature guide/);
   assert.match(html, /<summary class="about-disclosure__summary">Privacy/);
-  assert.match(html, /<summary class="about-disclosure__summary">Sources/);
   assert.match(html, /<summary class="about-disclosure__summary">Offline/);
+  assert.match(html, /class="panel about-sources"/, 'the attribution page is visible');
+  assert.match(html, /class="about-sources__rows"/);
+  assert.equal((html.match(/<li>/g) || []).length >= 9, true, 'the nine attribution rows render');
+  assert.match(html, /Your own files/, 'the reader\u2019s files are labelled as theirs');
 });
 
 test('About secondary disclosures are collapsed by default in Arabic too', () => {
@@ -38,7 +47,8 @@ test('About secondary disclosures are collapsed by default in Arabic too', () =>
     { ...state, settings: { language: 'ar' } },
     { install: { platform: 'desktop' } }
   );
-  assert.equal((ar.match(/class="panel about-disclosure"/g) || []).length, 5);
+  // (v5.17.370) four disclosures, as in English: Sources is visible now.
+  assert.equal((ar.match(/class="panel about-disclosure"/g) || []).length, 4);
   assert.doesNotMatch(ar, /<details[^>]* open/);
   assert.match(ar, /المصادر|الخصوصية|غير متصل/);
   assert.match(CSS, /:root\[dir='rtl'\] \.view--about \.about-disclosure__summary::before/);

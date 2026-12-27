@@ -2739,7 +2739,7 @@ job: The About page answers what a person actually asks when they open it: what 
 - exports: `whatsNewHTML` (function), `renderAbout` (function)
 - emits: `navigate`
 - handles: —
-- i18n: `about.builtWith`, `about.capabilities`, `about.guide`, `about.guideHint`, `about.hadithSources`, `about.mission`, `about.offline`, `about.offlineBody`, `about.privacy`, `about.privacyBody`, `about.quranCorpus`, `about.scopeSunni`, `about.sources`, `about.title`, `about.verifyNote`, `about.version`, `about.whatItIs`, `about.whatItIsBody`, `about.whatsNew`, `about.whatsNewEnglish` (+4 more)
+- i18n: `about.attribFilesBody`, `about.attribFilesTitle`, `about.attribIntro`, `about.builtWith`, `about.capabilities`, `about.guide`, `about.guideHint`, `about.mission`, `about.offline`, `about.offlineBody`, `about.privacy`, `about.privacyBody`, `about.scopeSunni`, `about.sources`, `about.title`, `about.verifyNote`, `about.version`, `about.whatItIs`, `about.whatItIsBody`, `about.whatsNew` (+4 more)
 - routes: —
 
 ### `js/views/ambient.js`
@@ -2889,7 +2889,7 @@ job: The Ahadeeth screens — one module, two faces: • no params.id → the bo
 - exports: `renderHadith` (function)
 - emits: `hadith-book-move`, `hadith-delete-book`, `hadith-grid-next`, `hadith-grid-prev`, `hadith-hide-book`, `hadith-index-all`, `hadith-page-next`, `hadith-page-prev`, `hadith-recovery-more`, `hadith-retry`, `hadith-retry-index`, `hadith-section`, `hadith-unhide-item`, `navigate`, `offline-download-book`, `offline-remove-book`, `offline-stop` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll`, `hadith.indexAllHint` (+29 more)
+- i18n: `common.next`, `common.prev`, `common.retry`, `content.hiddenCount`, `content.hideSection`, `content.moveDown`, `content.moveUp`, `editor.delete`, `hadith.aboutBook`, `hadith.allChapters`, `hadith.author`, `hadith.backToLibrary`, `hadith.bookDetails`, `hadith.bookmarked`, `hadith.contents`, `hadith.coverage`, `hadith.downloadBook`, `hadith.grading`, `hadith.indexAll`, `hadith.indexAllHint` (+30 more)
 - routes: `VIEWS.HADITH`
 
 ### `js/views/hadithCard.js`
@@ -2899,7 +2899,7 @@ job: shared hadith card builders. (v5.2.18) Extracted from views/hadith.js so Ho
 - exports: `sectionLabel` (function), `hadithCardHTML` (function), `dailyHadithCardHTML` (function)
 - emits: `hadith-bookmark`, `hadith-copy`, `hadith-daily-shuffle`, `hadith-hide-item`, `hadith-mem-reveal`, `hadith-mem-review`, `hadith-memorize`, `hadith-note-open`, `hadith-share`, `hadith-speak`, `navigate`
 - handles: —
-- i18n: `common.copy`, `content.hideItem`, `hadith.cardListen`, `hadith.cardShare`, `hadith.chapter`, `hadith.collection`, `hadith.dailyShuffle`, `hadith.dailyTitle`, `hadith.details`, `hadith.gradeLabel`, `hadith.narrator`, `hadith.note`, `hadith.openBook`, `hadith.reference`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.memorizedBadge`, `hifz.recalled` (+2 more)
+- i18n: `common.copy`, `content.hideItem`, `hadith.cardListen`, `hadith.cardShare`, `hadith.chapter`, `hadith.collection`, `hadith.dailyShuffle`, `hadith.dailyTitle`, `hadith.details`, `hadith.gradeLabel`, `hadith.narrator`, `hadith.note`, `hadith.openBook`, `hadith.reference`, `hadith.translationProvenanceOne`, `hifz.again`, `hifz.easy`, `hifz.good`, `hifz.hard`, `hifz.memorizedBadge` (+3 more)
 - routes: `VIEWS.HADITH`
 
 ### `js/views/home.js`

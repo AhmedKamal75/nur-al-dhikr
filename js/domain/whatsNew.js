@@ -96,7 +96,16 @@ function parseEntries(markdown, limit) {
       title: cur.title,
       titleAr: cur.titleAr,
       date: cur.date,
-      en: firstSentences(body),
+      // (v5.17.370) THE ENGLISH IS THE WHOLE BULLET. It used to be
+      // firstSentences(body) - the first sentence, plus a second when the first
+      // was short, capped at 280 and closed with a no-break space and an
+      // ellipsis - so every one of the five entries the list can show was cut
+      // in English while the Arabic line was stored whole: an English reader got
+      // half a sentence, an Arabic reader got the thought. The sentence cut is
+      // gone. What remains is the one rule this file has always had: the app
+      // shows the first bullet, and when the note carries more than one the mark
+      // says so rather than the text stopping without a sign.
+      en: cur.bullets.length > 1 ? `${body}\u00a0\u2026` : body,
       ar: cur.ar,
       body,
       fullBody,

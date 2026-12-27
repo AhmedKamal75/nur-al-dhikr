@@ -76,9 +76,15 @@ describe('parsing', () => {
     assert.equal(r[0].title, 'Newest');
     assert.equal(r[0].ar, 'ملخص عربي');
     assert.equal(r[0].date, '2026-12-09');
-    // (v5.17.228) the dropped third sentence is marked, so the reader can see
-    // the note continues
-    assert.equal(r[0].en, 'First sentence is short. Second sentence follows.\u00a0\u2026');
+    // (v5.17.370) THE WHOLE BULLET, not its first sentence. The sentence cut
+    // is gone: every entry the list could show used to stop mid-thought in
+    // English while the Arabic line was stored whole. What is left is the
+    // bullet rule - the app shows the first bullet, and a note with more than
+    // one says so with a mark rather than stopping without a sign.
+    assert.equal(
+      r[0].en,
+      'First sentence is short. Second sentence follows. Third is dropped.\u00a0\u2026'
+    );
     assert.equal(r[1].ar, null);
     assert.equal(r[1].date, null);
     assert.equal(r[1].en, 'A note with no Arabic and no date, code and bold words stripped.');
@@ -424,8 +430,11 @@ describe('review pins (C40 delta)', () => {
     assert.equal(e.en, 'Note one.');
   });
   test('only the first bullet is the note, later bullets never leak in', () => {
+    // (v5.17.370) the first bullet is the whole note, and a note that carries
+    // more bullets is marked as continuing rather than cut mid-sentence.
     const md = '## v1.0.2 - T\n- First note.\n- Second bullet detail.\n- Third.\n';
-    assert.equal(parseReleases(md)[0].en, 'First note.');
+    assert.equal(parseReleases(md)[0].en, 'First note.\u00a0\u2026');
+    assert.ok(!parseReleases(md)[0].en.includes('Second bullet detail'));
   });
   test('title and date are isolated LTR so Arabic lines keep their order', () => {
     const html = whatsNewHTML(
@@ -477,7 +486,11 @@ describe('(B168) the audit sees every bullet and every Arabic line', () => {
 
   test('the parse keeps the whole block while the entry keeps its shape', () => {
     const [entry] = parseReleases(TWO_BULLETS, 1);
-    assert.equal(entry.en, 'First bullet.', 'the in-app English is still the start of the note');
+    assert.equal(
+      entry.en,
+      'First bullet.\u00a0\u2026',
+      'the in-app English is the whole first bullet, marked as continuing'
+    );
     assert.equal(entry.ar, 'ملخص عربي');
   });
 });

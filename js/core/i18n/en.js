@@ -839,8 +839,6 @@ export const en = {
   'mushaf.waqf_sajdah_d': 'One of the fifteen prostration places.',
   'content.done': 'Done',
   'content.reviewPending': 'Unconfirmed attribution — verify before relying on it',
-  'content.reviewPendingLong':
-    'This entry carries an open editorial check: its attribution or grade has not been confirmed against a citable source. The text is unchanged and nothing has been invented. Verify with a qualified teacher before relying on it.',
   'content.aiAssistance':
     'Parts of the translations, explanations and review metadata were prepared with AI assistance and checked with automated integrity tests. AI assistance is not religious certification; entries with unconfirmed attribution are labelled.',
   'content.manageHint':
@@ -1823,6 +1821,33 @@ export const en = {
   'about.privacyBody':
     'Nothing you do in this app ever leaves your device. There is no analytics, no tracking, and no account required.',
   'about.sources': 'Sources',
+  // (v5.17.370) THE ATTRIBUTION PAGE. Nine rows, each naming what the app relies
+  // on and its state in one word, plus the reader's own files last. Two rows say
+  // in plain words that something is not settled, because it is not: a
+  // provenance page exists to be true, not tidy. The Arabic is Main's, verbatim;
+  // this English is written from it and reviewed before it ships.
+  'about.attribIntro':
+    'What this app carries is not ours. The Qur\u2019an text is the Hafs text as printed in the Madinah mushaf; the tafsir editions are their authors\u2019; the hadith are the books with their chains; the adhkar are their compilations\u2019; the type is its makers\u2019. Each one is named below, so you know where what you read came from, and can go back to it if you want.',
+  'about.attribRow1':
+    'Qur\u2019an text: the Hafs text as in the Madinah mushaf, identified by its marks rather than by its supplier\u2019s claim - it agrees with the Complex\u2019s digital edition in 6,234 of 6,236 verses, and they differ in two verses by one mark each. Licence not settled.',
+  'about.attribRow2':
+    'The Madinah mushaf, its pages and its line division: the 1421H print, from the King Fahd Complex for the Printing of the Holy Qur\u2019an; the page and its division from QUL. CC BY 4.0.',
+  'about.attribRow3':
+    'Translations: Urdu, French and Turkish from Tanzil, Indonesian from quranenc; the translators are named in the app where a translation is shown. CC BY 3.0.',
+  'about.attribRow4':
+    'Tafsir: eight editions, each with its author named in the tafsir panel in the app. Credited to its author.',
+  'about.attribRow5':
+    'Hadith: the six books - Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami\u2019 at-Tirmidhi, Sunan an-Nasa\u2019i, Sunan Ibn Majah - 34,157 hadith in Arabic alone: the English translation was removed, so these books carry no hadith translation and no English search. The Forty of an-Nawawi and the Forty Hadith Qudsi are selections rather than collections, which is why their English translation stays; the source of the translation in them is not established in our records. What we changed: the English was removed from the six, and each record was reduced to a number, a book and a text. Credited to its source.',
+  'about.attribRow6':
+    'Du\u2019as and adhkar: from Hisn al-Muslim and from the named compilations, each card with its attribution. Credited to its author.',
+  'about.attribRow7':
+    'Grammar and morphology for every word: the Quranic Arabic Corpus (Kais Dukes et al.), from its cleaned edition. Credited to its authors.',
+  'about.attribRow8': 'Tajweed rules: cpfair/quran-tajweed. CC BY 4.0.',
+  'about.attribRow9':
+    'Type: Amiri (Regular, Bold and Amiri Quran) and Scheherazade New under the SIL OFL 1.1 licence. The Complex\u2019s Uthmani Hafs face in the Android build: licence not settled.',
+  'about.attribFilesTitle': 'Your own files',
+  'about.attribFilesBody':
+    'These are files you added to your library. They are not the source of anything the app provides.',
   'about.version': 'Version',
   'about.builtWith':
     'Built with vanilla HTML, CSS, and JavaScript \u2014 no frameworks, no dependencies, no tracking.',
@@ -1992,10 +2017,6 @@ export const en = {
   'hadith.openBook': 'Open the book',
   'hadith.sourceNote':
     'Texts from the six canonical books — Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami\u2019 at-Tirmidhi, Sunan an-Nasa\u2019i and Sunan Ibn Majah — plus the Forty Hadith of an-Nawawi and Forty Hadith Qudsi; classical public-domain collections (see About \u2192 Sources). Chapter headings are shown in English as published by the source dataset.',
-  'about.quranCorpus':
-    "Qur'an: the Uthmani text is the KFGQPC Hafs text, and the mushaf's verse text is Tanzil's Uthmani text. Root, part of speech, i'rab and sarf come from the Quranic Arabic Corpus. Provenance in data/SOURCES.md.",
-  'about.hadithSources':
-    'Ahadeeth library: the six canonical books (the two Sahihs and the four Sunans) plus the Forty of an-Nawawi and Forty Hadith Qudsi — 34,239 hadith of public-domain texts, obtained via the CC0 hadith-api dataset (full provenance in data/SOURCES.md).',
   'about.scopeSunni':
     'Scope: this library follows the Sunni canonical collections; Shia collections are out of scope for v5.x.',
   'common.error': 'Something went wrong.',
