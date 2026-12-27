@@ -217,14 +217,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "3575",
+            "hadith": "113",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 113 and now cites the Qur'an. It previously cited Sunan at-Tirmidhi 3575, which is the narration reporting the practice rather than the words. The narration stays the virtue: Tirmidhi 3575 is the report of reciting al-Falaq and an-Nas as ruqyah."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -4956,13 +4956,13 @@
           },
           "reference": {
             "collection": "Sunan Ibn Majah",
-            "book": "Book of Jana'iz",
+            "book": "Book of Etiquette",
             "chapter": "",
-            "hadith": "1628",
+            "hadith": "3861",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are on Ibn Majah 3861, all six content words verified at the page. It previously cited Ibn Majah 1628, the burial narration."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -5974,14 +5974,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "1631",
+            "hadith": "17:24",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 17:24 and it now cites the Qur'an; it previously cited Sahih Muslim 1631, which is «إذا مات الإنسان انقطع عمله». The opening «اللهم اغفر لي ولوالدي» is not in the ayah and was not found in any narration of the six collections when searched (Sahih Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form only). That clause is marked as not attested in the narration; the Arabic is unchanged."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9268,14 +9268,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Medicine",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "5749",
+            "hadith": "1",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5749, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 1 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5749, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5749 is the ruqyah by al-Fatihah."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9462,14 +9462,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Medicine",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "5748",
+            "hadith": "112",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 112 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9508,14 +9508,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Medicine",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "5748",
+            "hadith": "113",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 113 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9556,14 +9556,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Medicine",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "5748",
+            "hadith": "114",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 114 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
