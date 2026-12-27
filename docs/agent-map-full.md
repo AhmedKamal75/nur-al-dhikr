@@ -3039,7 +3039,7 @@ job: Mushaf action sheet — the "everything this book does" drawer behind the �
 - exports: `buildMushafSheet` (function)
 - emits: `navigate`, `toggle-mushaf-pref` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `mushaf.more`, `mushaf.sectionDisplay`, `mushaf.sectionGo`, `mushaf.sectionListen`, `mushaf.sectionStudy`, `mushaf.sectionTrack`
+- i18n: `mushaf.more`, `mushaf.sectionDisplay`, `mushaf.sectionGo`, `mushaf.sectionListen`, `mushaf.sectionStudy`, `mushaf.sectionTrack`, `mushaf.spreadNarrow`
 - routes: `VIEWS.AUDIO`, `VIEWS.MUTASHABIHAT`, `VIEWS.QURAN`, `VIEWS.ROOTS`, `VIEWS.SEARCH`
 
 ### `js/views/mushafSurahBanner.js`

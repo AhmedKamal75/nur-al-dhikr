@@ -1320,6 +1320,7 @@ export const en = {
   'mushaf.fullscreenExit': 'Leave fullscreen',
   'mushaf.more': 'More',
   'mushaf.translation': 'Translation',
+  'mushaf.spreadNarrow': 'Shows two pages side by side on wide screens. This screen is too narrow.',
   'mushaf.spread': 'Two-page spread',
   'mushaf.openInStudy': 'Open in study reader',
   // (NF01-STUDY) named Study Mode surface + honest hadith text matches.

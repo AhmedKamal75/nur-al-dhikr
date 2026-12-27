@@ -78,6 +78,14 @@ export function buildMushafSheet(state) {
       ${row('mushaf-open-settings', 'mushaf.settingsTitle', 'settings')}
       ${row('tajweed-open-settings', 'mushaf.tajweedSettings', 'sparkle')}
       ${toggleRow('spread', 'mushaf.spread', 'book')}
+      ${
+        /* (v5.17.368) The switch keeps showing the reader's setting on a screen
+           that cannot honour it - what must not happen is the switch implying
+           this screen has two pages. The line is always in the markup and CSS
+           hides it from 900px up, so the template stays a pure function of
+           state and the copy lives in one place. */ ''
+      }
+      <p class="mushaf-sheet__note mushaf-sheet__note--narrow">${t('mushaf.spreadNarrow', lang)}</p>
       ${toggleRow('translationPanel', 'mushaf.translation', 'book')}
       ${toggleRow('tajweedColoring', 'mushaf.tajweed', 'sparkle')}
       ${toggleRow('wordByWordStudy', 'mushaf.wordStudy', 'quran')}

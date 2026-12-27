@@ -1237,6 +1237,7 @@ export const ar = {
   'mushaf.fullscreenExit': 'الخروج من ملء الشاشة',
   'mushaf.more': 'المزيد',
   'mushaf.translation': 'الترجمة',
+  'mushaf.spreadNarrow': 'يعرض صفحتين جنباً إلى جنب على الشاشات العريضة. هذه الشاشة أضيق.',
   'mushaf.spread': 'عرض صفحتين',
   'mushaf.openInStudy': 'افتح في القارئ الدراسي',
   // (NF01-STUDY) named Study Mode surface + honest hadith text matches.
