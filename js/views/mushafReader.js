@@ -729,7 +729,7 @@ export function buildMushafSheet(state) {
        ${row('mushaf-open-bookmarks', 'mushaf.bookmarks', 'bookmark')}
        ${row('word-bookmarks-open', 'wordStudy.savedWords', 'bookmark')}
        ${linkRow('quran.searchShortcut', 'search', VIEWS.SEARCH)}
-      ${linkRow('quran.viewInReader', 'list', VIEWS.QURAN)}
+      ${linkRow('quran.viewInReader', 'list', VIEWS.QURAN, surah ? { id: surah } : {})}
     </div>
     <div class="mushaf-sheet__group">
       <h3 class="mushaf-jump__heading">${t('mushaf.sectionDisplay', lang)}</h3>
