@@ -214,7 +214,7 @@ describe("every Qur'anic card is a substring of its surah", () => {
     // a number that moved, not as a suite that passes quietly.
     const expected = {
       'data/adhkar.json': 19,
-      'data/duas.json': 52,
+      'data/duas.json': 59,
       'data/quranic.json': 103,
       'data/prophet-duas.json': 54,
       'data/asma.json': 0,
@@ -231,8 +231,8 @@ describe("every Qur'anic card is a substring of its surah", () => {
     }
     assert.equal(
       all.length,
-      254,
-      `expected 251 Qur'anic cards across the catalog, found ${all.length}`
+      261,
+      `expected 261 Qur'anic cards across the catalog, found ${all.length}`
     );
     assert.ok(bySurah.size > 0, 'no mushaf surahs loaded');
     assert.ok(
@@ -307,9 +307,15 @@ describe("every Qur'anic card is a substring of its surah", () => {
         /[\u0660-\u0669]/g,
         (d) => String(d.charCodeAt(0) - 0x0660)
       );
+      // (v5.17.369) Two title shapes name a verse: "Qur'an 17:14" and a
+      // parenthesised "(al-Isra 17:14)". The second pattern used to capture
+      // only the number AFTER the colon and read it as the surah, so
+      // "(Qur'an 17:14)" was checked against surah 14 and reported as
+      // "14:undefined" - a defect in the check, not in the card. Both
+      // patterns now read chapter first, verse second.
       const m =
-        title.match(/Quran\s*(\d{1,3})\s*:\s*(\d{1,3})/i) ||
-        title.match(/\((?:[^)]*?):\s*(\d{1,3})\)/);
+        title.match(/Qur'?an\s*(\d{1,3})\s*:\s*(\d{1,3})/i) ||
+        title.match(/\([^)]*?(\d{1,3})\s*:\s*(\d{1,3})\)/);
       if (!m) continue;
       const surah = skeleton(bySurah.get(Number(m[1])) || '');
       if (!surah) continue;
