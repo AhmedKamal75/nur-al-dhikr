@@ -604,7 +604,13 @@ export const en = {
   'qibla.cardinal.w': 'W',
   'qibla.bearingSentence': 'Qibla is {deg} degrees from North.',
   'quran.ayah': 'Ayah',
-  'common.loadFailed': 'Couldn\u2019t load this. Check your connection, then try again.',
+  // (v5.17.368, reviewer) The shared failure card is used for a failed fetch
+  // AND for data that arrived and does not fit what asked for it. It used to
+  // assert a cause - "Check your connection" - so a reader with a perfect
+  // connection was told to fix their network and given a Retry that could not
+  // help. The default names no cause; connection wording belongs where a
+  // fetch actually failed.
+  'common.loadFailed': 'Couldn\u2019t load this. Try again.',
   'error.screen.title': 'Something went wrong',
   'error.screen.body':
     'This usually means saved data on this device became corrupted (for example, from a bad backup import). Your favorites and settings are still on disk — reloading the page may fix it. If not, resetting will restore the app to a clean working state.',

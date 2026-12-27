@@ -73,7 +73,11 @@ export { buildMushafBookmarks } from './mushafBookmarks.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
-import { unitRangeToTokens, gridRowsTheDocumentCannotFill } from '../domain/mushafLineRanges.js';
+import {
+  unitRangeToTokens,
+  gridRowsTheDocumentCannotFill,
+  versesTheGridCannotPlace,
+} from '../domain/mushafLineRanges.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
 
@@ -211,6 +215,11 @@ export function renderMushaf(state, { preview = false } = {}) {
     // document, before a row is drawn, and the same Retry card a failed fetch
     // gets. In linesOf so every renderer inherits it.
     if (gridRowsTheDocumentCannotFill(grid, doc).length)
+      return loadErrorStateHTML({ lang, tierKey: 'mushaf-page', t });
+    // (v5.17.368, reviewer) and the other direction: a document carrying verses
+    // this page has no row for is the same disagreement, and it used to draw
+    // silently and drop them.
+    if (versesTheGridCannotPlace(grid, doc).length)
       return loadErrorStateHTML({ lang, tierKey: 'mushaf-page', t });
     const bySurah = new Map(doc.chapters.map((c) => [Number(c.number), c]));
     let basmalaSurah = null;
@@ -383,6 +392,22 @@ export function renderMushaf(state, { preview = false } = {}) {
       </article>`;
   };
 
+  // (v5.17.368, reviewer) A page that failed still carried the swipe hint
+  // underneath it - "Drag right for the next page, left for the previous" - so
+  // a reader was invited to move on from a page that drew nothing. The hint is
+  // part of the furniture-around-nothing fault, one layer out. It goes when a
+  // drawn page cannot be drawn.
+  const pageCannotDraw = (num, docForPage) => {
+    const g = state.mushaf?.lines?.pages?.[String(num)];
+    if (!docForPage || !g) return false;
+    return (
+      gridRowsTheDocumentCannotFill(g, docForPage).length > 0 ||
+      versesTheGridCannotPlace(g, docForPage).length > 0
+    );
+  };
+  const anyPageFailed =
+    pageCannotDraw(rightPage, rightDoc) || (leftPage != null && pageCannotDraw(leftPage, leftDoc));
+
   const bookHTML = `
     <div data-mushaf-page="${rightPage}" class="mushaf-book ${spread ? 'mushaf-book--spread' : ''}">
       ${pageArticle(rightPage, rightDoc)}
@@ -458,7 +483,7 @@ export function renderMushaf(state, { preview = false } = {}) {
       <button type="button" class="icon-btn mushaf-nav__btn" data-action="mushaf-prev" ${canPrev ? '' : 'disabled'} aria-label="${isRTL(lang) ? t('mushaf.prevPage', lang) : `${t('mushaf.prevPage', lang)}. ${t('mushaf.bookOrderNote', lang)}`}" title="${t('mushaf.prevPage', lang)}">
         ${icon('chevronRight', { size: 22 })}
       </button>
-      <p class="mushaf-nav__hint">${t('mushaf.swipeHint', lang)}</p>
+      ${anyPageFailed ? '' : `<p class="mushaf-nav__hint">${t('mushaf.swipeHint', lang)}</p>`}
       <button type="button" class="icon-btn mushaf-nav__btn" data-action="mushaf-next" ${canNext ? '' : 'disabled'} aria-label="${isRTL(lang) ? t('mushaf.nextPage', lang) : `${t('mushaf.nextPage', lang)}. ${t('mushaf.bookOrderNote', lang)}`}" title="${t('mushaf.nextPage', lang)}">
         ${icon('chevronLeft', { size: 22 })}
       </button>

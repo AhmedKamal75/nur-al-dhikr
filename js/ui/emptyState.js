@@ -27,6 +27,10 @@ import { icon } from '../core/icons.js';
  * @param {string} [o.className] extra classes for the .empty-state root
  * @returns {string} HTML
  */
+// (v5.17.368, reviewer) dir="auto" on the two text paragraphs. An English
+// sentence inside an RTL block wrapped with its full stop at the start of the
+// second line, which is the first thing the eye lands on in a failure state.
+// The paragraph now takes its direction from its own text.
 export function emptyStateHTML({
   iconName,
   title,
@@ -38,8 +42,8 @@ export function emptyStateHTML({
   return `
   <div class="empty-state${className ? ` ${className}` : ''}">
     <span class="empty-state__medallion" aria-hidden="true">${icon(iconName, { size: 26 })}</span>
-    <p class="empty-state__title">${escapeHTML(title)}</p>
-    ${hint ? `<p class="empty-state__hint">${escapeHTML(hint)}</p>` : ''}
+    <p class="empty-state__title" dir="auto">${escapeHTML(title)}</p>
+    ${hint ? `<p class="empty-state__hint" dir="auto">${escapeHTML(hint)}</p>` : ''}
     ${extraHTML}
     ${actionHTML}
   </div>`;

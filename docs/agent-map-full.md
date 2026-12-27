@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 438
+- js modules: 304 — data files: 34 — tests: 439
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -572,7 +572,7 @@ job: Feature-scoped controller module for the private journal (duas + weekly ref
 
 job: app/handlers — feature-scoped controller modules. Each exports a partial click-handler map (pure (dataset, element, event) functions); app/events.js merges them into the single delegation table.
 
-- exports: `clickHandlers` (object), `changeHandlers` (const)
+- exports: `refreshGeoPermission` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: —
 - handles: `prayer-manual-location`, `prayer-request-location`, `prayer-use-city`, `qibla-enable-compass`
 - i18n: `home.locating`, `home.locationFailed`, `prayer.locationSet`, `prayer.locationUnavailable`, `qibla.permissionDenied`
@@ -1684,7 +1684,7 @@ job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exis
 
 job: where a verse's words sit on the page. The page's line grid (data/mushaf/lines.json) names, for every printed line, which words of which ayahs are on it: [surah, ayah, fromUnit, toUnit]. A
 
-- exports: `rawTokens` (function), `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function), `gridRowsTheDocumentCannotFill` (function)
+- exports: `rawTokens` (function), `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function), `gridRowsTheDocumentCannotFill` (function), `versesTheGridCannotPlace` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5156,6 +5156,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refocusZakatInput`: `js/app/inputs.js`
 - `refreshAppBadge`: `js/services/appBadge.js`
 - `refreshCustomAdhanFlags`: `js/services/prayerSound.js`
+- `refreshGeoPermission`: `js/app/handlers/location.js`
 - `refreshHadithOfflineProbe`: `js/app/offlineProbe.js`
 - `refreshLibraryIndex`: `js/app/net.js`
 - `refreshMushafFit`: `js/app/autoFit.js`
@@ -5622,6 +5623,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `verseDownloadCandidates`: `js/services/surahPlayback.js`
 - `verseKey`: `js/services/audioStore.js`
 - `verseMetadata`: `js/services/mediaSession.js`
+- `versesTheGridCannotPlace`: `js/domain/mushafLineRanges.js`
 - `versionFromCacheName`: `js/app/updatePrompt.js`
 - `vibrate`: `js/core/utils.js`
 - `viewKeyOf`: `js/app/renderer.js`
@@ -8057,6 +8059,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `refocuszakatinput`: `js/app/inputs.js`
 - `refreshappbadge`: `js/services/appBadge.js`
 - `refreshcustomadhanflags`: `js/services/prayerSound.js`
+- `refreshgeopermission`: `js/app/handlers/location.js`
 - `refreshhadithofflineprobe`: `js/app/offlineProbe.js`
 - `refreshlibraryindex`: `js/app/net.js`
 - `refreshmushaffit`: `js/app/autoFit.js`
@@ -8957,6 +8960,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `versekey`: `js/services/audioStore.js`
 - `versemetadata`: `js/services/mediaSession.js`
 - `verses`: `js/domain/hadithClipboard.js`
+- `versesthegridcannotplace`: `js/domain/mushafLineRanges.js`
 - `version`: `js/app/updatePrompt.js`, `js/core/config/app.js`, `js/core/config.js`, `js/core/schema.js`, `js/domain/planExport.js`
 - `versionfromcachename`: `js/app/updatePrompt.js`
 - `vibrate`: `js/core/utils.js`
@@ -9523,6 +9527,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/view-boundary.test.js` — F-013 prerequisite, permanent. The Mushaf view is the heaviest module in the app, and five app-layer modules used to import it just to set two one-shot animation tokens — (pins: `../js/ui/readingTokens.js`)
 - `tests/whats-new.test.js` — C40 (v5.17.224): the What's new surface. data/whats-new.json is generated from docs/RELEASES.md (staleness is a test failure), About lists the last five passively, Arabic shows the (pins: `../js/app/lazyData.js`, `../js/app/updatePrompt.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/whatsNew.js`, `../js/views/about.js`)
 - `tests/word-follow-spike.test.js` — (v5.11.0 B) pins the pure shapes behind the word-follow spike: segment normalization (drop hostile rows, never repair), audio URL validation, and the feasibility verdict. The live (pins: —)
+- `tests/word-study-failure-state.test.js` — (v5.17.368, reviewer) The word sheet's failure state. With every word-study file blocked the sheet kept its title, the word and the verse, dropped every heading, and printed "grammar and roots appear… (pins: `../js/core/i18n/en.js`, `../js/views/tafsirPanel.js`)
 - `tests/wordStudy.test.js` — (no header comment) (pins: `../js/domain/wordStudy.js`)
 - `tests/wordStudyRender.test.js` — integration smoke test for the Qur'an word-study + multi-tafsir + Mushaf-settings templates. Unlike wordStudy.test.js (pure logic), this exercises the actual HTML-template (pins: `../js/core/config.js`, `../js/domain/tajweedPractice.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`)
 - `tests/worship.test.js` — (no header comment) (pins: `../js/core/state/slices/worship.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/worship.js`, `../js/views/home.js`)

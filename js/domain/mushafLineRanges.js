@@ -147,3 +147,34 @@ export function gridRowsTheDocumentCannotFill(grid, doc) {
   }
   return missing;
 }
+
+/**
+ * (v5.17.368, reviewer) The same disagreement, the other way round: verses the
+ * document carries that the grid has no row for. The guard above is
+ * one-directional - a document with MORE than the page places drew fifteen
+ * rows and silently dropped the extra verse, no error and nothing said. For the
+ * shipped data that is the right outcome, because the grid IS the page; but a
+ * document that over-fills is the same disagreement as one that under-fills,
+ * and it was the one direction that could not be noticed.
+ *
+ * Returns the "surah:ayah" references the grid cannot place. Empty means the
+ * document says nothing the page does not draw.
+ */
+export function versesTheGridCannotPlace(grid, doc) {
+  const placed = new Set();
+  for (const row of grid || []) {
+    if (!row || !Array.isArray(row.r)) continue;
+    for (const ref of row.r) {
+      const [surahNum, ayahNum] = ref || [];
+      placed.add(`${Number(surahNum)}:${Number(ayahNum)}`);
+    }
+  }
+  const extra = [];
+  for (const chapter of (doc && doc.chapters) || []) {
+    for (const verse of chapter.verses || []) {
+      const key = `${Number(chapter.number)}:${Number(verse.number)}`;
+      if (!placed.has(key)) extra.push(key);
+    }
+  }
+  return extra;
+}

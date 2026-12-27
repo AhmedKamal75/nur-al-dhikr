@@ -739,10 +739,46 @@ function wordSynAntBody(state, lang, word) {
   return `${chips(synonyms, 'wordStudy.synonyms', synState, synNote)}${chips(antonyms, 'wordStudy.antonyms', antState, antNote)}`;
 }
 
-function rootMeaningBody(rootData, lang, cited) {
+/**
+ * (v5.17.368, reviewer) The root block's "Qur'anic semantic bridge" printed the
+ * contextual meaning unconditionally, so for the 53,923 tokens whose corpus
+ * meaning IS the dictionary gloss the sheet said the same sentence twice under
+ * two labels - the repetition 5.17.367 was released to stop, one block lower.
+ *
+ * Equality is not the test. The reviewer's case is a bridge reading «العدد ستة»
+ * under a Definition reading «من معنى الجذر: العدد ستة»: the same sentence with
+ * the definition's own prefix in front of it, which a string comparison sees as
+ * two different sentences. The question is whether the bridge tells the reader
+ * anything the definition has not already said, so the comparison strips the
+ * shared prefix and asks containment in both directions.
+ */
+function saysNothingNew(candidate, already) {
+  const norm = (value) =>
+    String(value || '')
+      .replace(/^\s*من\s+معنى\s+الجذر\s*[:：]\s*/, '')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\s\u00A0]+/g, ' ')
+      .trim();
+  const a = norm(candidate);
+  const b = norm(already);
+  if (!a || !b) return false;
+  return a === b || b.includes(a) || a.includes(b);
+}
+
+function rootMeaningBody(rootData, lang, cited, definitionText = '') {
   if (!rootData) return `<p class="empty-hint">${t('wordStudy.noRootMeaningData', lang)}</p>`;
   const labelKey = cited ? 'wordStudy.classicalUsage' : 'wordStudy.rootCore';
-  return `${rootData.rootLetters?.length ? `<p class="word-study__root-letters" dir="rtl" lang="ar">${escapeHTML(rootData.rootLetters.join(' · '))}</p>` : ''}${rootData.classicalUsageAr ? `<p class="word-study__study-label">${t(labelKey, lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.classicalUsageAr)}</p>` : rootData.ar ? `<p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.ar)}</p>` : ''}${rootData.classicalUsageEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.classicalUsageEn)}</p>` : rootData.en ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.en)}</p>` : ''}${rootData.quranicBridgeAr ? `<p class="word-study__study-label">${t('wordStudy.quranicBridge', lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.quranicBridgeAr)}</p>` : ''}${rootData.quranicBridgeEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.quranicBridgeEn)}</p>` : ''}`;
+  return `${rootData.rootLetters?.length ? `<p class="word-study__root-letters" dir="rtl" lang="ar">${escapeHTML(rootData.rootLetters.join(' · '))}</p>` : ''}${rootData.classicalUsageAr ? `<p class="word-study__study-label">${t(labelKey, lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.classicalUsageAr)}</p>` : rootData.ar ? `<p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.ar)}</p>` : ''}${rootData.classicalUsageEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.classicalUsageEn)}</p>` : rootData.en ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.en)}</p>` : ''}${rootData.quranicBridgeAr && !saysNothingNew(rootData.quranicBridgeAr, definitionText) ? `<p class="word-study__study-label">${t('wordStudy.quranicBridge', lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.quranicBridgeAr)}</p>` : ''}${rootData.quranicBridgeEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.quranicBridgeEn)}</p>` : ''}`;
+}
+
+/** The Arabic sentence the Definition block shows for this word, so the root's
+ *  bridge can tell whether it would repeat it. One resolver, used by both
+ *  blocks: the definition's own precedence, not a second copy of it. */
+function definitionArabicFor(state, word) {
+  const dict = dictEntryFor(state.wordDict, word.lemma);
+  const study = materializeWordStudy(word, word.study, dict);
+  const contextual = study?.contextualMeaning || null;
+  return String(dict?.ar || contextual?.ar || '').trim();
 }
 
 function wordRootBody(state, lang, word, surah, ayah) {
@@ -758,7 +794,7 @@ function wordRootBody(state, lang, word, surah, ayah) {
   const rootLabel = et?.root || word.root || t('wordStudy.rootNotApplicable', lang);
   const rootData = et || meaning;
   const cited = study?.provenance?.root?.state === 'CLASSICAL_LEXICON';
-  const meaningHtml = rootMeaningBody(rootData, lang, cited);
+  const meaningHtml = rootMeaningBody(rootData, lang, cited, definitionArabicFor(state, word));
   return `
       <div class="word-study__root-head">
         <span class="word-study__root-text" dir="rtl" lang="ar">${escapeHTML(rootLabel)}</span>
@@ -828,6 +864,22 @@ export function buildWordStudyPanel(state) {
   const hero = wordStudyHero(state, lang, word, ref, surah, ayah);
 
   if (!word) {
+    // (v5.17.368, reviewer) Two different things land here and they used to
+    // read the same. If the word index FAILED to load, the sheet kept its
+    // title, the word and the verse, dropped every heading and printed a
+    // sentence describing normal operation - "grammar and roots appear when
+    // word data has loaded" - with no Retry anywhere, so a reader could not
+    // tell a failure from a word that simply has no study entry. A failed tier
+    // now gets the same load-failure card as everywhere else, with the action
+    // that fixes it.
+    if (state.loadErrors?.['quran-words']) {
+      return `
+    <div class="word-study word-study--failed">
+      ${header}
+      ${hero}
+      ${loadErrorStateHTML({ lang, tierKey: 'quran-words', t })}
+    </div>`;
+    }
     const doc = state.quran.surahs[String(surah)];
     const ayahText = doc?.ayahs?.find((x) => String(x.number) === String(ayah))?.text;
     const token = ayahText ? resolvePopupToken(ayahText, i, ref.surface || null).token : null;
