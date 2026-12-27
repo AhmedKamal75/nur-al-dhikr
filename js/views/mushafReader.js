@@ -323,7 +323,15 @@ export function renderMushaf(state, { preview = false } = {}) {
     // and that the resolved keys are exactly the corpus's words for the page.
     // The grid was wrong on 154 pages until 5.17.356, so the check is not
     // ceremony - it is the thing that keeps the two in step.
-    const composite = MUSHAF_COMPOSITE_PAGES[String(pageNum)];
+    // (2026-12-27) THE FACSIMILE IS A MODE, NOT THE PAGE. The owner read the
+    // reproduced plate and called it a copy of poor quality, and the brief is
+    // now the print's DATA - its letterforms, its line and verse divisions, its
+    // marks - rather than its paper. So the plate is behind mushafPrefs
+    // .facsimilePages, off by default: a reader who memorised from that exact
+    // print can still ask for that page, and the work is kept rather than
+    // deleted. Everything it taught us (the glyph text, the line grid, the
+    // verse keys) stays in the data either way.
+    const composite = prefs.facsimilePages ? MUSHAF_COMPOSITE_PAGES[String(pageNum)] : null;
     if (composite) {
       return `
       <article class="mushaf-page mushaf-page--composite ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'}" data-composite-page="${pageNum}" dir="rtl" lang="ar">
