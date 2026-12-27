@@ -1,3 +1,12 @@
+# v5.17.369 - The prayer card says less, and 88 du'as name the page they came from
+
+- The prayer hero carries the prayer, the countdown, the city and Change, and no method line; the method and its source are on the home prayer strip and in Calculation settings.
+- The home strip names the method once instead of twice in one sentence, and states the source's status once, from a new body-less key in both languages.
+- 88 du'as in the library were re-cited to the page that carries their words: 26 to Hisn al-Muslim, 15 to the Qur'an, 23 to another collection or number, 2 retitled, 5 labelled as practices rather than du'as, and 2 with a clause marked as not attested. No Arabic changed.
+- Two references that named no verse at all (one a bare "25-28", one a surah number in a verse field) now name their ayah; two cards are marked as composites for the owner to decide.
+- The mushaf title check reads a title that names a verse as chapter then verse, so "(Qur'an 17:14)" is checked against surah 17 rather than surah 14.
+- docs/FEATURES.md cut at 5.17.352 lands here, 21 releases behind the tree; a second cut for 5.17.353 to 5.17.367 follows.
+
 # v5.17.368 - The app stops asking for a location it was refused
 
 - The browser's geolocation answer is read at start-up and remembered, so a refused site is not asked again while a first request still leaves on the reader's tap.

@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.369 - The prayer card says less, and 88 du'as name the page they came from
+
+Date: 2026-12-27
+
+- The calculation line used to sit under the countdown on the prayer card, where nothing said what it was for. It is now on the home prayer strip and in the settings, and the strip names the method once instead of twice in one sentence. Also in this version, 88 du'as in the library were pointing at narrations that do not carry their words; they now point at the page that does. The Arabic text did not change.
+
+Arabic title: بطاقة الصلاة أنظف، ومراجع الأدعية إلى مواضعها
+
+Arabic: كان سطر طريقة الحساب يجلس تحت العدّاد في بطاقة الصلاة، لا يعرف القارئ بما يتّصل؛ صار في مكانه: شريط الصلاة في الرئيسية والإعدادات، وصار الشريط نفسه يسمّي الطريقة مرة واحدة بعد أن كان يسمّيها مرتين في سطر واحد. وفي هذه النسخة صُحّحت مراجع ٨٨ دعاءً في المكتبة: كانت تشير إلى حديث لا يحمل الدعاء، وصارت تشير إلى الصفحة التي تحمله. والنص العربي لم يتغيّر حرفًا.
+
 ## v5.17.368 - The app stops asking for a location it was refused
 
 Date: 2026-12-27

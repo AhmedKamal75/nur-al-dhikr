@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.369",
+      "title": "The prayer card says less, and 88 du'as name the page they came from",
+      "titleAr": "بطاقة الصلاة أنظف، ومراجع الأدعية إلى مواضعها",
+      "date": "2026-12-27",
+      "en": "The calculation line used to sit under the countdown on the prayer card, where nothing said what it was for. …",
+      "ar": "كان سطر طريقة الحساب يجلس تحت العدّاد في بطاقة الصلاة، لا يعرف القارئ بما يتّصل؛ صار في مكانه: شريط الصلاة في الرئيسية والإعدادات، وصار الشريط نفسه يسمّي الطريقة مرة واحدة بعد أن كان يسمّيها مرتين في سطر واحد. وفي هذه النسخة صُحّحت مراجع ٨٨ دعاءً في المكتبة: كانت تشير إلى حديث لا يحمل الدعاء، وصارت تشير إلى الصفحة التي تحمله. والنص العربي لم يتغيّر حرفًا."
+    },
+    {
       "version": "5.17.368",
       "title": "The app stops asking for a location it was refused",
       "titleAr": "التطبيق لا يسأل عن الموقع من رفضه مرة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "From a page of the mushaf, Reader view now opens the surah you were reading rather than the list of surahs. …",
       "ar": "من صفحةٍ في المصحف، يفتح عرض القارئ الآن السورة التي كنت تقرأها لا قائمة السور. كان القارئ يخرج من الصفحة ليكبّر الخط فيعود إلى أول الكتاب لا إلى موضعه."
-    },
-    {
-      "version": "5.17.364",
-      "title": "A page that cannot be filled says so",
-      "titleAr": "الصفحة التي لا تكتمل تقول ذلك",
-      "date": "2026-12-27",
-      "en": "A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. …",
-      "ar": "تُجلب صفحة المصحف على مرحلتين، وكانت الصفحة إذا وصلت مرحلتها الثانية ناقصة ترسم إطارها ورقمها وخمسة عشر سطرًا فارغًا، بلا رسالة ولا إعادة، ويُدعى القارئ إلى الانتقال من صفحة بيضاء. صار الجزآن يُقارنان قبل أن يُرسم شيء، والصفحة التي لا تكتمل تُظهر إعادة المحاولة نفسها التي يُظهرها فشل التنزيل."
     }
   ]
 }
