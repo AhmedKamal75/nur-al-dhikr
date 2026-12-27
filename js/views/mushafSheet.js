@@ -81,11 +81,16 @@ export function buildMushafSheet(state) {
       ${
         /* (v5.17.368) The switch keeps showing the reader's setting on a screen
            that cannot honour it - what must not happen is the switch implying
-           this screen has two pages. The line is always in the markup and CSS
-           hides it from 900px up, so the template stays a pure function of
-           state and the copy lives in one place. */ ''
+           this screen has two pages. (v5.17.370, reviewer) The line explains
+           why the two-page setting is not in force, so it is drawn only when
+           the setting is ON: with the switch off there is no absence to
+           explain, and a note about something the reader never asked for is
+           noise. The copy is unchanged and the CSS still hides it from 900px
+           up, where two pages can be shown. */
+        prefs.spread
+          ? `<p class="mushaf-sheet__note mushaf-sheet__note--narrow">${t('mushaf.spreadNarrow', lang)}</p>`
+          : ''
       }
-      <p class="mushaf-sheet__note mushaf-sheet__note--narrow">${t('mushaf.spreadNarrow', lang)}</p>
       ${toggleRow('translationPanel', 'mushaf.translation', 'book')}
       ${toggleRow('tajweedColoring', 'mushaf.tajweed', 'sparkle')}
       ${toggleRow('wordByWordStudy', 'mushaf.wordStudy', 'quran')}

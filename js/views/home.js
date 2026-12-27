@@ -615,7 +615,13 @@ export function prayerRibbonHTML(state, lang, times, now = new Date()) {
     <div class="home-prayer-ribbon__head">
       ${title}
       <p class="home-prayer-ribbon__next">
-        <span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} · <span class="home-prayer-ribbon__time" dir="ltr" style="white-space: nowrap">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
+        ${
+          /* (v5.17.370) The separator sits only between the two labels. It used
+             to hang at the end of the line when the time wrapped, which reads
+             as unfinished; now the row is "Next prayer · Isha" and the time
+             follows whole, on its own line at 360px. */
+          ''
+        }<span>${t('home.nextPrayer', lang)} · ${t('prayer.' + next.name, lang)} <span class="home-prayer-ribbon__time" dir="ltr" style="white-space: nowrap">${formatClock(next.hours, hour12, amPm, lang)}</span></span>
         <span class="home-prayer-strip__countdown" dir="auto" data-home-countdown></span>
       </p>
     </div>
