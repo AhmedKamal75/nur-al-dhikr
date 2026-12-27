@@ -4107,14 +4107,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "2721",
+            "hadith": "2:201",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 2721. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5842,14 +5842,14 @@
             "ar": "أعيذها بك وذريتها من الشيطان الرجيم"
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Book of Prophets",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "3329",
+            "hadith": "3:36",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 3:36 and it now cites the Qur'an. It previously cited Sahih al-Bukhari 3329. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7026,14 +7026,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "482",
+            "hadith": "2:128",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:128 and it now cites the Qur'an. It previously cited Sahih Muslim 482. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7858,14 +7858,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "3598",
+            "hadith": "2:128",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:128 and it now cites the Qur'an. It previously cited Sunan at-Tirmidhi 3598. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -8595,14 +8595,14 @@
             "ar": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار."
           },
           "reference": {
-            "collection": "Sahih Muslim",
-            "book": "Book of Hajj",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "1218",
-            "narrator": "Abdullah ibn Sa'ib",
+            "hadith": "2:201",
+            "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 1218. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -9362,14 +9362,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)",
+            "collection": "Quran",
+            "book": "",
             "chapter": "",
-            "hadith": "4008",
+            "hadith": "2:285-286",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:4008, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:285-286 and it now cites the Qur'an. It previously cited Sahih al-Bukhari 4008. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check. Bukhari 4008 is kept here as the virtue rather than the citation: that narration names the last two verses of al-Baqarah as a practice for the night and does not quote them."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11892,14 +11892,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "2721",
+            "hadith": "2:201",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 2721. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12528,14 +12528,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Quran",
             "book": "",
             "chapter": "",
-            "hadith": "5019",
+            "hadith": "9:129",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 9:129 and it now cites the Qur'an. It previously cited Sunan Abi Dawud 5019. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
