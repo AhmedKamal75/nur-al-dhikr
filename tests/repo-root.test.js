@@ -41,16 +41,20 @@ const ALLOWED_DOT_ENTRIES = new Set([
   '.gitignore',
   '.prettierignore',
   '.prettierrc.json',
-  // (v5.17.372) Reviewer verdicts, one file per reviewed head. Owned by
-  // scripts/review-marker.mjs, read by scripts/pre-push.sh and
-  // scripts/push-reviewed.mjs. Gitignored: a marker committed to the repo would
-  // need a reviewed push to land, so the gate could never open the first time.
-  '.review',
-  // (v5.17.373) Proof that each piece of the full check passed for a head, so a
-  // check too long for one command can still gate a push. Owned by
-  // scripts/prepush-proof.mjs and read by scripts/pre-push.sh.
-  '.prepush',
 ]);
+
+/**
+ * (v5.17.373) Dot directories the gate creates at run time, so they exist on a
+ * machine that has pushed or been reviewed and do not exist in a fresh clone or
+ * in CI. `.review` holds reviewer verdicts, one file per reviewed head, written
+ * by scripts/review-marker.mjs; `.prepush` holds proof that each piece of the
+ * full check passed for a head, written by scripts/prepush-proof.mjs. Both are
+ * gitignored: a marker committed to the repo would need a reviewed push to land,
+ * so the gate could never open the first time. They are allowed at the root and
+ * they are the one exception to "an allowlisted name must exist", because
+ * requiring them to exist would fail every clone that has never pushed.
+ */
+const RUNTIME_DOT_ENTRIES = new Set(['.review', '.prepush']);
 
 /**
  * Root-level JavaScript that legitimately lives at the root: the service worker
@@ -67,7 +71,7 @@ describe('repository root', () => {
     const entries = readdirSync(ROOT).sort();
     const offenders = entries.filter(
       (name) =>
-        (isDotEntry(name) && !ALLOWED_DOT_ENTRIES.has(name)) ||
+        (isDotEntry(name) && !ALLOWED_DOT_ENTRIES.has(name) && !RUNTIME_DOT_ENTRIES.has(name)) ||
         (isRootScript(name) && !ALLOWED_ROOT_SCRIPTS.has(name))
     );
     assert.deepEqual(
@@ -91,7 +95,7 @@ describe('repository root', () => {
     // `.git` belongs to the checkout, not to the repository: a source tarball
     // or an export has no .git and must not fail this test.
     const stale = [...ALLOWED_DOT_ENTRIES, ...ALLOWED_ROOT_SCRIPTS].filter(
-      (name) => name !== '.git' && !entries.has(name)
+      (name) => name !== '.git' && !RUNTIME_DOT_ENTRIES.has(name) && !entries.has(name)
     );
     assert.deepEqual(stale, [], `Allowlist names that no longer exist: ${stale.join(', ')}`);
   });
