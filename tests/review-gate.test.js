@@ -157,7 +157,7 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
 
 describe('the full check is split into pieces, and each leaves proof', () => {
   test('the hook refuses a head with no proof for every piece', () => {
-    assert.match(hook, /for piece in gate unit e2e/, 'all three pieces are required');
+    assert.match(hook, /for piece in gate unit e2e-1/, 'all three pieces are required');
     assert.match(hook, /\.prepush\/\$local_sha\/\$piece/, 'the proof is per head and per piece');
     assert.match(hook, /has no proof for/, 'and it names what is missing');
   });
@@ -174,5 +174,10 @@ describe('the full check is split into pieces, and each leaves proof', () => {
     assert.match(pkg.scripts['check:gate'], /manifest:check/);
     assert.match(pkg.scripts['check:gate'], /whats-new:check/);
     assert.equal(pkg.scripts['check:e2e'], 'playwright test --project=chromium');
+    assert.match(
+      readFileSync(join(ROOT, 'scripts/prepush-proof.mjs'), 'utf8'),
+      /--shard=/,
+      'e2e is sharded so a shard fits in one command'
+    );
   });
 });

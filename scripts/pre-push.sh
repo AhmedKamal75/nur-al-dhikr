@@ -43,7 +43,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     0000000000000000000000000000000000000000) continue ;;
   esac
   missing=""
-  for piece in gate unit e2e; do
+  for piece in gate unit e2e-1 e2e-2 e2e-3 e2e-4; do
     [ -s ".prepush/$local_sha/$piece" ] || missing="$missing $piece"
   done
   if [ -n "$missing" ]; then

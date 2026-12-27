@@ -30,7 +30,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PIECES = {
   gate: ['npm', ['run', '--silent', 'check:gate']],
   unit: ['npm', ['run', '--silent', 'test']],
-  e2e: ['npm', ['run', '--silent', 'check:e2e']],
+  e2e: ['npx', ['playwright', 'test', '--project=chromium']],
 };
 
 const i = process.argv.indexOf('--piece');
@@ -38,6 +38,21 @@ const piece = i === -1 ? '' : (process.argv[i + 1] ?? '');
 if (!PIECES[piece]) {
   console.error(`prepush-proof: --piece must be one of ${Object.keys(PIECES).join(', ')}.`);
   process.exit(1);
+}
+
+// e2e is the piece that does not fit in one command here, so it is sharded and
+// each shard leaves its own proof. --shard 2/4 records e2e-2.
+let name = piece;
+let extra = [];
+if (piece === 'e2e') {
+  const j = process.argv.indexOf('--shard');
+  const shard = j === -1 ? '1/1' : (process.argv[j + 1] ?? '');
+  if (!/^[1-9]\d*\/[1-9]\d*$/.test(shard)) {
+    console.error('prepush-proof: --piece e2e needs --shard i/n, e.g. --shard 1/4.');
+    process.exit(1);
+  }
+  name = `e2e-${shard.split('/')[0]}`;
+  extra = [`--shard=${shard}`];
 }
 
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -51,15 +66,15 @@ if (git(['status', '--porcelain'])) {
 }
 
 const [cmd, args] = PIECES[piece];
-console.error(`prepush-proof: ${piece} for ${head}`);
+console.error(`prepush-proof: ${name} for ${head}`);
 try {
-  execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
+  execFileSync(cmd, [...args, ...extra], { cwd: ROOT, stdio: 'inherit' });
 } catch {
-  console.error(`prepush-proof: ${piece} FAILED. Nothing recorded.`);
+  console.error(`prepush-proof: ${name} FAILED. Nothing recorded.`);
   process.exit(1);
 }
 
 const dir = join(ROOT, '.prepush', head);
 mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, piece), `${new Date().toISOString()}\n`, 'utf8');
-console.log(`prepush-proof: ${piece} passed for ${head}`);
+writeFileSync(join(dir, name), `${new Date().toISOString()}\n`, 'utf8');
+console.log(`prepush-proof: ${name} passed for ${head}`);
