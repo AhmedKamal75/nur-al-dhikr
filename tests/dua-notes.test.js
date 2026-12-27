@@ -82,7 +82,12 @@ const SHAPES = [
     en: /(Bukhari|Muslim|Abu Dawud|Abi Dawud|Tirmidhi|Nasa'i|Nasai|Ibn Majah|Ahmad|Malik|Tabarani|Hakim|Ibn Hibban|Bayhaqi|Hisn al-Muslim|Mishkat|al-Albani|Qur'?an\s+(reference:\s*)?\d|sunnah\.com)/i,
     ar: /(البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه|أحمد|مالك|الطبراني|الحاكم|ابن حبان|البيقهي|حصن المسلم|مشكاة|الألباني|القرآن \d|sunnah\.com)/,
     // Additional conditions for this shape only.
-    extra: (text) => !/\b(we|our|I)\b|\b(نحن|تحققنا|راجعنا)\b/.test(text) && !DATE.test(text),
+    // No `extra`: the first-person guard is global now, in permitted(). It was
+    // attached to this shape alone, so dua-anx-010's "Bukhari 832 carries the
+    // wording in our corpus" passed on the word "wording" in another shape, and
+    // an injected "This is a practice; we moved it here from the travel
+    // category" passed all four tests. A guard that covers one shape is a guard
+    // with a door in it.
   },
   {
     name: 'the occasion it is said on, or who reported it',
@@ -144,11 +149,28 @@ const SHAPES = [
 // A note passes if it matches a permitted shape in EITHER language: a note that
 // quotes Arabic inside an English sentence is still an English note, and an
 // Arabic note naming a collection in Latin is still an Arabic one.
+/**
+ * (v5.17.374, reviewer) THE FIRST-PERSON GUARD IS GLOBAL, AND THE DATE RULE
+ * BESIDE IT.
+ *
+ * A note is the app talking about the words to the reader. The moment it says
+ * "we", "our", "us" or their Arabic equivalents it is us talking about our own
+ * work, whatever shape it otherwise has. Neither guard needs to anticipate a
+ * phrasing: they reject a voice and a date, and the shapes reject everything
+ * else.
+ */
+// "I" is matched case-sensitively and on its own: with the i flag it matches the
+// "i" inside "an-Nasa'i", which is a collection and not a narrator's voice.
+const FIRST_PERSON = /\b(we|our|us)\b/i;
+const FIRST_PERSON_I = /\bI\b/;
+const FIRST_PERSON_AR = /\b(نحن|لنا|تحققنا|راجعنا)\b/;
+const firstPerson = (text) =>
+  FIRST_PERSON.test(text) || FIRST_PERSON_I.test(text) || FIRST_PERSON_AR.test(text);
+
 const permitted = (text) =>
-  SHAPES.some(
-    (shape) =>
-      (shape.en.test(text) || shape.ar.test(text)) && (shape.extra ? shape.extra(text) : true)
-  );
+  !firstPerson(text) &&
+  !DATE.test(text) &&
+  SHAPES.some((shape) => shape.en.test(text) || shape.ar.test(text));
 
 describe('a du’a card’s note carries the words, not our changelog', () => {
   // (v5.17.374, reviewer) THE DATE RULE IS BACK, AS ITS OWN TEST. The allow-list
@@ -163,6 +185,17 @@ describe('a du’a card’s note carries the words, not our changelog', () => {
       [],
       'a date in a note is our record, not the reader’s'
     );
+  });
+
+  // The two strings the reviewer used to walk in, kept as the matcher's own test:
+  // a guard that is only checked against the data it cleaned cannot show that it
+  // would refuse the next phrasing.
+  test('the matcher refuses the two ways in the reviewer found', () => {
+    const an010 =
+      'Was "832; Muslim 589". Bukhari 832 carries the wording in our corpus; the Muslim half stays in this note, not in the number field.';
+    const injected = 'This is a practice; we moved it here from the travel category.';
+    assert.equal(permitted(an010), false, 'our own editorial record is not a note');
+    assert.equal(permitted(injected), false, 'a first-person aside is not a note');
   });
 
   test('every note is one of the permitted shapes', () => {
