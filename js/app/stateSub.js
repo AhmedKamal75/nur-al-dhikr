@@ -43,6 +43,7 @@ import {
 import { applyTranslationEdition } from './quranData.js';
 import {
   maybeScrollToFocusAyah,
+  rearmFocusAyah,
   maybeStartHifzFromParam,
   maybeStartQuranSearchBuild,
 } from './quranSearch.js';
@@ -145,6 +146,13 @@ function syncReaderWindow(state) {
   const next = computeReaderWindow(state.readerWindow, { key, ayParam, recitingAyah, total });
   if (!next) return false;
   store.dispatch(actions.setReaderWindow(next));
+  // (v5.17.373, reviewer) A deep link lands on the full list first and the slice
+  // second, so the verse moves after the scroll that put it in view. Landing
+  // again on the list that is actually there is the difference between 1.9px
+  // and 146px off centre. Only when the window actually changed.
+  if (ayParam && next.ayParam === ayParam && state.readerWindow?.ayParam !== ayParam) {
+    rearmFocusAyah(store.getState());
+  }
   return true;
 }
 

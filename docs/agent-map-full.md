@@ -348,7 +348,7 @@ job: (no header comment)
 
 job: (no header comment)
 
-- exports: `ensureQuranSearchData` (function), `maybeScrollToFocusAyah` (function), `maybeStartHifzFromParam` (function), `maybeStartQuranSearchBuild` (function)
+- exports: `ensureQuranSearchData` (function), `maybeScrollToFocusAyah` (function), `rearmFocusAyah` (function), `maybeStartHifzFromParam` (function), `maybeStartQuranSearchBuild` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5131,6 +5131,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readerShowsTranslation`: `js/domain/ayahClipboard.js`
 - `readingInLastDays`: `js/domain/statistics.js`
 - `readingStreak`: `js/domain/worship.js`
+- `rearmFocusAyah`: `js/app/quranSearch.js`
 - `recentHistory`: `js/services/checklist.js`
 - `recentVoluntaryFasts`: `js/domain/fasting.js`
 - `recitationChipsHTML`: `js/ui/recitationConsole.js`
@@ -8014,6 +8015,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readwindow`: `js/domain/readerWindow.js`
 - `ready`: `js/app/updatePrompt.js`
 - `real`: `js/app/updatePrompt.js`, `js/domain/install.js`, `js/views/mushafReader.js`
+- `rearmfocusayah`: `js/app/quranSearch.js`
 - `reason`: `js/domain/qada.js`
 - `rebuild`: `js/core/retiredIds.js`
 - `recall`: `js/domain/mutashabihat.js`

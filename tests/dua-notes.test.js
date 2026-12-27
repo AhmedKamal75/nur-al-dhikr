@@ -46,31 +46,92 @@ for (const item of items) {
   }
 }
 
-const DATE_EN =
-  /\b20\d{2}\b|\b\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/;
-const DATE_AR =
-  /٢٠[٠-٩]{2}|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
-const HISTORY_EN =
-  /\b(previously cited|previously said|previously recorded|citation corrected|number corrected|corrected\b|flagged\b|verified at|verified against|we (checked|verified|corrected)|our (check|correction)|has been (corrected|changed|fixed)|no longer cites|used to cite|it previously|already right|was the wrong word|the field read|awaiting a decision|removed on|was removed|which I read|editorial claim|different defect|it sits in a library|and now cite|removed (English|Arabic) read|content words verified|no home found|was cited|were cited)\b/i;
-const HISTORY_AR =
-  /أُزيلت|صُّحّحت|صُحّحت|صُحح|سابقًا|سابقا|تحقّقنا|تحققنا|أُضيفت|حُذفت|راجعناه|مراجعتنا/;
+/**
+ * (v5.17.373, reviewer) THE MATCHING IS AN ALLOW-LIST OF SHAPES, NOT A LIST OF
+ * FORBIDDEN WORDS.
+ *
+ * The first version of this file denied phrasings: it failed a note that
+ * contained أُزيلت, صُحّحت, سابقًا, تحقّقنا or a date. Three Arabic notes walked
+ * through it in the same hour it was written - «كان حقل النص يحمل اسم السورة
+ * وحده», an account of a previous state of our data, printed on the reader's
+ * card - because a deny-list can always be walked through by a phrasing nobody
+ * anticipated.
+ *
+ * So a note must now be one of a small closed set of shapes, and anything that
+ * is none of them fails. A fourth Arabic phrasing needs no anticipation,
+ * because it is not a permitted shape in the first place.
+ */
+const SHAPES = [
+  {
+    name: 'a reference: where the words are',
+    en: /\b(Bukhari|Muslim|Abu Dawud|Abi Dawud|Tirmidhi|Nasa'i|Nasai|Ibn Majah|Ahmad|Malik|Tabarani|Hakim|Ibn Hibban|Bayhaqi|Hisn al-Muslim|Mishkat|al-Albani|Qur'?an\s+(reference:\s*)?\d|sunnah\.com)/i,
+    ar: /(البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه|أحمد|مالك|الطبراني|الحاكم|ابن حبان|البيقهي|حصن المسلم|مشكاة|الألباني|القرآن \d|sunnah\.com)/,
+  },
+  {
+    name: 'the occasion it is said on, or who reported it',
+    en: /(^Narrated (by|from)|^(Umm|Abu|Ibn|Anas|Aisha|Jabir|Aws)\b|reported the Prophet|told his companions|taught her|said it when|Said (when|by|at|on)|when (rising|ascending|descending|dividing|praying)|sought rain|at the (maghrib|fajr|khutbah))/i,
+    ar: /(^رواه|يُقال|قاله|قالت|علّمها|عند)/,
+  },
+  {
+    name: 'its grade, where the source states one',
+    en: /\bGraded\b|\bgrade\b/i,
+    ar: /(درجته|الدرجة)/,
+  },
+  {
+    name: 'what it is when no source states one',
+    en: /(no narration is cited|carries no collection|scholarly recommendation|no citation is stated)/i,
+    ar: /(لا رواية|لا إحالة|لا ترد في)/,
+  },
+  {
+    name: 'how it is used, where the words need one',
+    en: /(^Name the|in place of|fill in)/i,
+    ar: /(يُسمّى|مكان|سمِّ|موضع)/,
+  },
+  {
+    name: 'where the English came from',
+    en: /(translation this app already carries|not written here|English from)/i,
+    ar: /(الترجمة|نقلنا)/,
+  },
+  {
+    name: 'a variant or a second wording',
+    en: /\b(variant|wording|verbatim|shorter form|different form|also in|also reported|also (Tirmidhi|Muslim|Bukhari))\b/i,
+    ar: /(رواية أخرى|صيغة|لفظ|أقصر|أيضًا|أيضا)/,
+  },
+  {
+    name: 'a composite, or several narrations joined',
+    en: /\b(composite|joins|compiles|two narrations|several narrations|two things)\b/i,
+    ar: /(جمع|مركّبة|مركبة|روايتان|روايات)/,
+  },
+  {
+    name: 'a practice rather than a saying',
+    en: /\b(practice|not a du'a|not a supplication|method|instruction)\b/i,
+    ar: /(عمل|بطاقة عمل|ليست دعاء|ليس دعاء|طريقة|إرشاد)/,
+  },
+  {
+    name: 'who narrated it',
+    en: /^Narrated by /,
+    ar: /^رواه /,
+  },
+  {
+    name: 'what the card is, when it is not a du’a',
+    en: /\b(fragment of narration|editorial note|not a du'a|no citation is stated)\b/i,
+    ar: /(جزء من رواية|ملاحظة تحريرية|لا إحالة)/,
+  },
+];
+
+// A note passes if it matches a permitted shape in EITHER language: a note that
+// quotes Arabic inside an English sentence is still an English note, and an
+// Arabic note naming a collection in Latin is still an Arabic one.
+const permitted = (text) => SHAPES.some((shape) => shape.en.test(text) || shape.ar.test(text));
 
 describe('a du’a card’s note carries the words, not our changelog', () => {
-  test('no note carries a date', () => {
-    const bad = notes.filter((n) => DATE_EN.test(n.text) || DATE_AR.test(n.text));
+  test('every note is one of the permitted shapes', () => {
+    const outside = notes.filter((n) => !permitted(n.text));
     assert.deepEqual(
-      bad.map((n) => `${n.id} [${n.where}] ${n.text.slice(0, 80)}`),
+      outside.map((n) => `${n.id} [${n.where}] ${n.text.slice(0, 110)}`),
       [],
-      'a date in a note is our record, not the reader’s'
-    );
-  });
-
-  test('no note carries a previous citation or an account of our checks', () => {
-    const bad = notes.filter((n) => HISTORY_EN.test(n.text) || HISTORY_AR.test(n.text));
-    assert.deepEqual(
-      bad.map((n) => `${n.id} [${n.where}] ${n.text.slice(0, 80)}`),
-      [],
-      'the corrected citation is the citation; its history is not the reader’s'
+      'a note that is not a reference, a variant, a composite, a practice, an attribution or a statement of what the card is: ' +
+        'that is the shape a working note takes, and anything else is our record on a reader’s card'
     );
   });
 

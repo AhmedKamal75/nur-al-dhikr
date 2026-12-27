@@ -157,6 +157,30 @@ export function maybeScrollToFocusAyah(state, action = null) {
   requestAnimationFrame(revealPendingAyah);
 }
 
+/**
+ * (v5.17.373, reviewer) RE-ARM AFTER THE WINDOW IS APPLIED.
+ *
+ * A deep link into a long surah lands in two steps: the surah document arrives
+ * and renders, then the reader window is computed from the ?ay= parameter and
+ * the list re-renders as a slice. The landing watch stops the moment the verse
+ * is on screen, which is right, so the scroll it made was against the FULL list
+ * and the re-render then moved the verse - measured at 146.13px off the window
+ * centre on one run, and 1.89 to 2.34px on four viewports when the slice was
+ * already in place. Same code, two timings: a race, not a layout fault.
+ *
+ * So the window applying is a reason to land again, once, on the list that is
+ * actually there.
+ */
+export function rearmFocusAyah(state) {
+  const ay = state?.activeParams?.ay;
+  if (ay == null || state.activeView !== VIEWS.QURAN) return;
+  const key = `${state.activeParams.id}:${ay}`;
+  rt.ayahSettledKey = null;
+  rt.pendingAyahScroll = { ay: String(ay), queryKey: key };
+  rt.ayahRevealDeadline = Date.now() + AYAH_REVEAL_WAIT_MS;
+  requestAnimationFrame(revealPendingAyah);
+}
+
 function cancelPendingAyahReveal() {
   rt.pendingAyahScroll = null;
   if (rt.ayahRetryTimer) {
