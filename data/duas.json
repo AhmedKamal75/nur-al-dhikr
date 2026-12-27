@@ -926,14 +926,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Sunan Ibn Majah",
             "book": "",
             "chapter": "",
-            "hadith": "3783",
+            "hadith": "3322",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3322, verified at the page. It previously cited Sunan Abi Dawud 3783."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1069,14 +1069,14 @@
             "ar": "بسم الله"
           },
           "reference": {
-            "collection": "Sunan Ibn Majah",
-            "book": "Book of Etiquette",
+            "collection": "Sahih al-Bukhari",
+            "book": "",
             "chapter": "",
-            "hadith": "3465",
+            "hadith": "5046",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Ibn Majah 3465."
           },
           "grade": "Daif",
           "custom_grade": {
@@ -1535,14 +1535,14 @@
             "ar": "آيبون تائبون عابدون لربنا حامدون"
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Book of Jihad",
+            "collection": "Sahih Muslim",
+            "book": "",
             "chapter": "",
-            "hadith": "2984",
+            "hadith": "1345",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 1345, verified at the page. It previously cited Sahih al-Bukhari 2984."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1981,14 +1981,14 @@
             "ar": "الله أكبر."
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Fighting for the Cause of Allah (Jihaad)",
+            "collection": "Sahih Muslim",
+            "book": "",
             "chapter": "",
-            "hadith": "2993",
-            "narrator": "Jabir ibn Abdullah",
-            "grading": "Sahih",
+            "hadith": "385",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": "When ascending: Allahu Akbar. When descending: Subhan Allah. Book derived 26 Dec 2026 from sunnah.com/bukhari:2993, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 385, verified at the page. It previously cited Sahih al-Bukhari 2993."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2303,14 +2303,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Jami' at-Tirmidhi",
             "book": "",
             "chapter": "",
-            "hadith": "1342",
+            "hadith": "3439",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3439, verified at the page. It previously cited Sahih Muslim 1342."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4517,14 +4517,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Hisn al-Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "3583",
+            "hadith": "136",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 136 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Jami' at-Tirmidhi 3583."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4778,14 +4778,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "2713",
-            "narrator": "Fatima (daughter of the Prophet ﷺ)",
+            "hadith": "5051",
+            "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 5051, verified at the page. It previously cited Sahih Muslim 2713."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -5041,14 +5041,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Ibn Majah",
             "book": "",
             "chapter": "",
-            "hadith": "2192",
+            "hadith": "3523",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3523, verified at the page. It previously cited Sahih Muslim 2192."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7406,14 +7406,14 @@
             "ar": "اللهم إنك عفو كريم تحب العفو فاعف عني"
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
-            "book": "Book of Supplications",
+            "collection": "Jami' at-Tirmidhi",
+            "book": "",
             "chapter": "",
-            "hadith": "3547",
+            "hadith": "3513",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3513, verified at the page. It previously cited Sunan at-Tirmidhi 3547."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8261,14 +8261,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "2734",
+            "hadith": "3850",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 3850, verified at the page. It previously cited Sahih Muslim 2734."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8441,14 +8441,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Ibn Majah",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "3873",
+            "hadith": "5074",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 5074, verified at the page. It previously cited Sunan Ibn Majah 3873."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10157,14 +10157,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Sunan Ibn Majah",
             "book": "",
             "chapter": "",
-            "hadith": "3858",
+            "hadith": "3522",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Also graded Sahih by al-Albani."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3522, verified at the page. It previously cited Sunan Abi Dawud 3858."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -13339,14 +13339,14 @@
             "ar": "اللهم إني أسألك حبك وحب من يحبك والعمل الذي يبلغني حبك"
           },
           "reference": {
-            "collection": "Sahih at-Tirmidhi",
+            "collection": "Jami' at-Tirmidhi",
             "book": "",
             "chapter": "",
-            "hadith": "3239",
+            "hadith": "3490",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3490, verified at the page. It previously cited Sunan at-Tirmidhi 3239."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -14581,17 +14581,14 @@
             "ar": "اللهم إني أسألك من فضلك."
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Beginning of Creation",
+            "collection": "Hisn al-Muslim",
+            "book": "",
             "chapter": "",
-            "hadith": "3303",
-            "narrator": "Abu Hurayrah",
-            "grading": "Sahih (al-Bukhari)",
+            "hadith": "21",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": "Number and book corrected 26 Dec 2026: the rooster and donkey hadith is Sahih al-Bukhari 3303, Book 59 Beginning of Creation (Abu Hurayrah). The card previously cited 3308 as \"Book of the Merits of the Ansar\", which is the hadith about killing the snake with two white lines. The card's wording is a rendering, not a quotation: the narration gives the command «فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ», and the card puts it in the first person «اللهم إني أسألك من فضلك» so it can be recited as a du'a.",
-            "reference_ar": {
-              "notes": "صُحّح الرقم والكتاب في ٢٦ ديسمبر ٢٠٢٦: حديث صياح الديك ونهيق الحمار في صحيح البخاري ٣٣٠٣، كتاب بدء الخلق (أبو هريرة). وكانت البطاقة تُحيل إلى ٣٣٠٨ باسم «كتاب مناقب الأنصار»، وهو حديث قتل الحية ذات الطفيتين. ولفظ البطاقة صياغة لا اقتباس: الرواية تأمر بـ«فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ»، والبطاقة تصوغه بلفظ المتكلم «اللهم إني أسألك من فضلك» ليُقال دعاءً."
-            }
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 21 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Sahih al-Bukhari 3303."
           },
           "grade": "Sahih",
           "custom_grade": {
