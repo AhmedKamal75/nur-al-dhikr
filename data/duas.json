@@ -864,7 +864,7 @@
             "ramadan"
           ],
           "related": [],
-          "notes": "",
+          "notes": "Flagged 27 Dec 2026: this is a fragment of narration (a fasting man, so break your fast with us), not a du'a to recite. Its citation to Jami' at-Tirmidhi 807 does not carry these words as a supplication. It sits in a library of du'as; it is a different defect from a du'a whose source cannot be found.",
           "order": 10
         },
         {
@@ -5912,7 +5912,7 @@
             "sunnah"
           ],
           "related": [],
-          "notes": "Narrated by Abu Rafi'.",
+          "notes": "Narrated by Abu Rafi'. Flagged 27 Dec 2026: this is an editorial note in brackets describing what is done at a birth, not a text to recite and not a du'a. It sits in a library of du'as; it is a different defect from a du'a whose source cannot be found.",
           "order": 4
         },
         {
@@ -6593,7 +6593,7 @@
             "sunnah"
           ],
           "related": [],
-          "notes": "",
+          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Jumu'ah and Surat al-Munafiqun in the Friday prayer), and the citation to Sahih Muslim 879 is the narration that reports it. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
           "order": 6
         },
         {
@@ -9437,7 +9437,7 @@
             "home"
           ],
           "related": [],
-          "notes": "",
+          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Baqarah in full), and the citation to Sahih Muslim 780 is the narration that reports it. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
           "order": 14
         },
         {
