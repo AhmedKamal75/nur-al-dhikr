@@ -15,7 +15,7 @@
       "en": "Multiple authentic Islamic books",
       "ar": "مصادر إسلامية موثوقة"
     },
-    "license": "Various",
+    "license": "Various. The Man Yaduni material (pdf-yaduni-*) is waqf: its title page carries «هذه النسخة وقف لكل من نشرها», the author's grant to whoever publishes it. Edition read: «من يدعوني؟ أدعية شاملة جامعة», د. تركي بن عبد الله بن صالح الميمان, second edition 1443H/2022, 94 pages, the copy IslamHouse hosts.",
     "homepage": "",
     "authors": [],
     "updated": "2026-08-07"
@@ -1359,7 +1359,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Text from «من يدعوني؟ أدعية شاملة جامعة» (د. تركي بن عبد الله بن صالح الميمان), second edition 1443H/2022, 94 pages, the copy IslamHouse hosts. That edition's title page carries «هذه النسخة وقف لكل من نشرها»."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1400,7 +1400,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Classed Hasan."
+            "notes": "Classed Hasan. Text from «من يدعوني؟ أدعية شاملة جامعة» (د. تركي بن عبد الله بن صالح الميمان), second edition 1443H/2022, 94 pages, the copy IslamHouse hosts. That edition's title page carries «هذه النسخة وقف لكل من نشرها»."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -1442,7 +1442,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Text from «من يدعوني؟ أدعية شاملة جامعة» (د. تركي بن عبد الله بن صالح الميمان), second edition 1443H/2022, 94 pages, the copy IslamHouse hosts. That edition's title page carries «هذه النسخة وقف لكل من نشرها»."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1484,7 +1484,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Text from «من يدعوني؟ أدعية شاملة جامعة» (د. تركي بن عبد الله بن صالح الميمان), second edition 1443H/2022, 94 pages, the copy IslamHouse hosts. That edition's title page carries «هذه النسخة وقف لكل من نشرها»."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1526,7 +1526,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Text from «من يدعوني؟ أدعية شاملة جامعة» (د. تركي بن عبد الله بن صالح الميمان), second edition 1443H/2022, 94 pages, the copy IslamHouse hosts. That edition's title page carries «هذه النسخة وقف لكل من نشرها»."
           },
           "grade": "Hasan",
           "custom_grade": {
