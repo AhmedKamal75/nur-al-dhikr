@@ -2,14 +2,14 @@
 
 **The specification the native Android app implements.**
 
-| Field                  | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source of truth        | this repository, commit `c0b47a65` (the tree at 5.17.346)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| App version at capture | `5.17.346` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Last drift pass        | 2026-12-26 against `c0b47a65`, the tree at 5.17.346. v5.17.334 to v5.17.337 changed the sheet-dismissal rule (twice), the form-submit binding, the leaving overlay, the audio grids, the sadaqah save affordance, how the reveal watch proves a refusal and the journal's date labels; v5.17.338 extended the discard guard to every form holding a text field; v5.17.339 rebuilt the du'a library and retired the ids it dropped; v5.17.340 fixed the quiz score badge and the desktop background edge; v5.17.341 filled the tafsir panel in place and named the surah in an Arabic citation; v5.17.342 cut the library to what has a source and made every card name its narration; v5.17.343 to v5.17.346 corrected the du'a citations card by card, made the About count computed, and split the Arabic typeface into two rows. All are applied here |
-| Captured               | 2026-12-25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Field                  | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source of truth        | this repository, commit `77825131` (the tree at 5.17.352)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| App version at capture | `5.17.352` (package.json, `APP_VERSION`, `sw.js` `VERSION`, `manifest.json` `version` + `version_name`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Last drift pass        | 2026-12-26 against `c0b47a65`, the tree at 5.17.346. v5.17.334 to v5.17.337 changed the sheet-dismissal rule (twice), the form-submit binding, the leaving overlay, the audio grids, the sadaqah save affordance, how the reveal watch proves a refusal and the journal's date labels; v5.17.338 extended the discard guard to every form holding a text field; v5.17.339 rebuilt the du'a library and retired the ids it dropped; v5.17.340 fixed the quiz score badge and the desktop background edge; v5.17.341 filled the tafsir panel in place and named the surah in an Arabic citation; v5.17.342 cut the library to what has a source and made every card name its narration; the citation repairs corrected the du'a citations card by card, the About count became computed, the Arabic typeface split into two rows, and the mushaf page learned to keep its text offline, to draw every mark the print sets, to set its fullscreen lines from the printed line and to keep them inside the page under manual zoom. All are applied here |
+| Captured               | 2026-12-25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Scope                  | every route, view, layer, sheet, panel, setting, corpus and disclosure the web app ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| What this is not       | not a design document, not a native plan, not a redesign. It describes what exists, in the order it should be rebuilt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 This file exists because the native app started inventing its own design instead of copying the web
 version. It replaces judgement with a list: every entry below is anchored to a file path, an
@@ -19,7 +19,7 @@ identifier, or a count that can be re-derived from the tree.
 
 ## 0. How to use this document
 
-**STATUS: COMPLETE for version 5.17.346.** §0–§15 are written: the maintenance rules (§0), the build
+**STATUS: COMPLETE for version 5.17.352.** §0–§15 are written: the maintenance rules (§0), the build
 order (§1), the platform contract PL-01…PL-12 (§2), the corpus inventory D-01…D-15 with reproducible
 counts (§3), the screens S01…S50 (§4), the cross-cutting engines X01…X14 (§5), the settings reference
 SET-01…SET-03 with all 146 setting leaves (§6), the reader-facing count audit (§7), the strings
@@ -337,7 +337,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 - **ID** PL-06 · **Where** `js/core/i18n.js`, `js/core/i18n/en.js`, `js/core/i18n/ar.js`,
   `js/core/i18n/plural.js`, `js/domain/localeContent.js`
 - **What it does** Two languages, both shipped, both first-class.
-- **Behaviours and states** 2,571 keys per language with exact key parity and placeholder parity,
+- **Behaviours and states** 2,574 keys per language with exact key parity and placeholder parity,
   gated by `tests/contracts.test.js`. `t(key, lang, params)` is synchronous (both dictionaries load
   before first paint, so a language switch never flashes). `dir` is `rtl` for Arabic and applied on
   `<html>`. Plurals go through `core/i18n/plural.js` and numerals through `digits()` (Arabic-Indic
@@ -533,10 +533,10 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **Every card names its narration** (v5.17.342): the reference line names the collection and the number
   the text was found at, and a card with no translation says "Arabic only" in the reader's language
   instead of apologising for a missing translation. Seven cards gained published translations in that
-  release, each named to its source. v5.17.345 and v5.17.346 carried that rule through the citation
-  line: a card with no page to point at no longer claims a citation, a card whose citation pointed at
-  the wrong book, number or narration now says what it actually is, and three cards that never had one
-  say what they are instead of showing an empty space.
+  release, each named to its source. The citation repairs carried that rule through the citation line:
+  a card with no page to point at no longer claims a citation, a card whose citation pointed at the
+  wrong book, number or narration now says what it actually is, and three cards that never had one say
+  what they are instead of showing an empty space.
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
   treats them as boot-critical (Home shows library content with zero network). The phone bundles only
@@ -594,7 +594,14 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   `js/services/mushaf.js`
 - **What it does** A page-faithful Madani mushaf: **604 pages**, with `surahFirstPage`,
   `juzFirstPage`, `chapterNames` and an `ayahPages` index.
-- **Behaviours and states** The bundled default face draws every mark the corpus uses (#329): a face
+- **Behaviours and states** **Every mark the print sets is drawn where it sets it.** The reader was
+  dropping the waqf, hizb and sajdah marks that fall at a line break or before a verse's first word, and
+  one ayah was not drawn at all (As-Saffat 130, page 451): 708 places across the 604 pages, four of them
+  the words of that ayah. Both are fixed, and every mark the print sets now appears where it sets it.
+  **The page keeps its text offline.** A file the page needs to place a verse's words on a printed line
+  was never stored for offline use, so opening the mushaf once online and again without a connection
+  gave a page with no text on it; it is stored now, and a saved mushaf opens with its text.
+  The bundled default face draws every mark the corpus uses (#329): a face
   that cannot draw a mark the text carries renders a blank or a substitute glyph, so the face is checked
   against the corpus rather than against a sample. Pages load lazily per page or per spread; `ayahPages` answers "which page
   carries 2:255". Page math is pure: odd pages are right pages; `spreadRightPage`, `spreadLeftPage`,
@@ -1110,7 +1117,12 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   line spacing, page-flip animation, word study, underlines, tajweed colouring, Bismillah style,
   default tafsir, translation tray, spread), khatma track, and "view in reader". Hizb positions are
   approximate and labelled as such (`mushaf.hizbApprox`). Empty/error states: a failed page fetch
-  renders error + Retry, never a blank page.
+  renders error + Retry, never a blank page. **In fullscreen, each line is set from the width of the
+  printed line** rather than grown until the column fills the screen, and each row is as tall as its own
+  type: on a phone the lines used to run past the edge with their ends cut off, and a row's marks sat on
+  the letters of the row below. The foot of the page is left as paper. **Manual zoom keeps every line
+  inside the page**: at the top of the zoom slider the rows used to grow past the foot, and the hand-zoom
+  setting keeps its own fixed row while the automatic fit follows the page's type.
 - **Data source** `data/mushaf/` + `data/mushaf-meta.json` (D-04), `settings.mushafPrefs`.
 - **Switching to the classic reader, and the place it keeps** The mushaf and S11 are two surfaces
   over the same book, and the switch between them is a control in each view, not a setting:
@@ -2631,7 +2643,7 @@ should generate its string resources from these files rather than retyping anyth
 ### 8.1 The dictionary
 
 - **Files**: `js/core/i18n/en.js` and `js/core/i18n/ar.js`, loaded by `js/core/i18n.js`.
-- **Size**: **2,571 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
+- **Size**: **2,574 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
   (`tests/contracts.test.js`), so a key added in one language and not the other fails the release.
 - **Lookup**: `t(key, lang, params)` is synchronous, because both dictionaries load before first paint;
   a language switch therefore never flashes an untranslated frame. A missing key renders the key
@@ -3013,14 +3025,14 @@ print('tajweed rules', len(json.load(open('data/tajweed-rules.json'))['rules']))
 c=json.load(open('data/tajweed-course.json')); print('stages', len(c['stages']), 'sessions', sum(len(s.get('sessions',[])) for s in c['stages']))"
 
 # Module and action counts
-ls js/views/*.js | wc -l            # 55 view modules
-ls js/domain/*.js | wc -l           # 91 domain modules
+ls js/views/*.js | wc -l            # 56 view modules
+ls js/domain/*.js | wc -l           # 92 domain modules
 ls js/services/*.js | wc -l         # 32 services
 ls assets/css/*.css | wc -l         # 11 stylesheets
-cat assets/css/*.css | wc -l        # 21,899 lines of CSS
+cat assets/css/*.css | wc -l        # 22,415 lines of CSS
 grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (161 distinct names)
 grep -o "^\s\{2\}'[a-z0-9-]*':" js/app/handlers/*.js | wc -l   # 466 handler actions
-ls tests/*.test.js | wc -l          # 427 at this commit: what `npm test` runs (node --test tests/*.test.js)
+ls tests/*.test.js | wc -l          # 432 at this commit: what `npm test` runs (node --test tests/*.test.js)
                                     # a count of files moves when one is added, so a different head is not drift
 ```
 
@@ -3031,7 +3043,7 @@ If any of these prints a different number from the one in this document, the doc
 ## 14. Design tokens and layout (the look, from the CSS)
 
 §4 specifies behaviour. This section is the visual contract, read out of `assets/css/` (11 files,
-21,899 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
+22,415 lines). The token layer is `assets/css/variables.css` (570 lines): it declares the custom
 properties the app reads and re-declares the ones that change per theme, so a count of them depends on
 whether a re-declaration counts, and this document states no number it cannot reproduce. The 257 that
 stood here had no definition and no command behind it: the tree holds 240 declarations and 161 distinct
@@ -3207,3 +3219,144 @@ page survives as the `facsimilePages` setting. A still of those two pages from b
 shows the mode, not the default.
 
 | `evidence/STILLS-v5.17.341-2c6d828d/` | 47 | **The live set's committed index.** 47 of the 752 frames captured at 5.17.341 (`2c6d828d`), one per surface-state at 1440×900 English light; the full 752 is reproducible with `scripts/stills-capture.mjs`. `capture-report.json` and `README.md` sit beside the PNGs |
+
+## 16. Parity: the web and the phone, feature by feature
+
+Ahmed's rule, in his words: "if a feature in one it has to exist in the other." This section audits that
+rule. A **feature** is something a reader can do or see, named in a reader's words; a module, a file and
+an implementation are not features. The two lists compared are the web's screens (§4) and its
+reader-facing engines (§5) against the Android app's own surfaces — the screens it ships, its manifest
+and the assets it bundles — and every row was checked in the code to see whether a reader can actually
+reach it.
+
+**The phone on 2026-12-27, at `77825131`.** Six surfaces, 41 Kotlin files in the app and 32 in its
+tests. **Home** shows the next prayer with a live countdown, the day's six times, the calculation method
+with the country authority behind it and how confident that attribution is, and a way into Occasions.
+**Adhkar** reads the 168-item adhkar library one dhikr at a time, with a tap counter that advances at the
+target, today's progress and a streak. **Occasions** lists the calendar's observances. **Settings** holds
+the theme mode and the prayer-alert section. **Reading** is a placeholder page that proves the WebView
+plumbing. The **mushaf reader** is built, drawn on the print's line grid, with page bookmarks, a saved
+position and surah jump, and it is **built and not reachable**: it sits behind `BuildConfig.DEBUG` at
+`MainActivity:148`, which is compiled out of release builds, so no reader can open it until that flag
+comes off. **Prayer alerts are built**: exact alarms, notification channels, a receiver for boot and
+time-zone changes, and the permission flow for `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM` and
+`RECEIVE_BOOT_COMPLETED`, so an alert fires with the app closed. There is no widget, no audio, no share
+target and no deep link: the manifest declares one launcher activity and one receiver.
+
+### 16.1 One side only, and it is a gap
+
+**The web has it, the phone does not.** This is the defect the rule is about.
+
+_Reading the Qur'an_
+
+- Read a surah with translation and the per-ayah actions: play, copy, share, tafsir, study, note,
+  bookmark, hifz, practise (S11).
+- Read the 604-page mushaf with page turn, the two-page spread, jump to a page, surah, juz' or hizb,
+  bookmarks with folders, page find and the display settings (S10).
+- Study one ayah: tafsir from 16 editions with two compare sources, then word-by-word grammar and the
+  roots (S12–S15).
+- Drill the verses that look alike (S16).
+- Take the tajweed course and its classify drills, and colour the rules on the text (S17, S18).
+- Listen to a reciter, download surahs for offline, build playlists and follow the verse being recited
+  (S19, X02).
+- Mark a surah or an ayah for memorisation and review what is due (S39).
+- Track a khatma and stamp each juz' as it is finished (S41).
+
+_Adhkar, counting and practice_
+
+- Browse all nine libraries, 979 items in 65 categories, not the adhkar library alone (S02, S03).
+- Count one dhikr at a time in focus mode, with undo, by-heart reveal and a wake toggle (S04).
+- Favourites, collections and browse by need (S05–S07).
+- Search everything, and jump anywhere from the palette (S08, S09).
+- Count with the tasbih's six presets, custom phrases, milestone ping and floating counter (S27).
+- Tick the daily checklist of eight habits (S28).
+- See statistics, streaks, the heatmap, the garden and the certificate (S29–S31).
+- Write duas and reflections in the journal (S32).
+- Calculate zakat from the nisab, seven asset lines and a saved snapshot with a hawl reminder (S33).
+- Take the 99 Names quiz (S34).
+- Log a gift in the sadaqah log (S50).
+
+_The worship clock_
+
+- The prayer screen's five-prayer log, full-day timeline, iqama waits, per-prayer offsets and month
+  timetable (S20).
+- Log sunnah and qada', set the adhan and its quiet hours, and keep saved places (S21).
+- Find the qibla with a declination-corrected compass (S22).
+- Read the dual calendar with notes, recurrence and fasting occasions (S23).
+- Follow the Ramadan countdown, fast log, last-ten nights and planner (S24).
+- Leave the phone on the nightstand as an ambient display (S25).
+- Set reminders and adhan alerts (S26).
+
+_Hadith and notes_
+
+- Browse eight books, read a narration with chapter filter and search, bookmark it, note it, memorise
+  it (S36–S38).
+- See every note in one list, each opening back at its source (S40).
+
+_Trust, data and the shell_
+
+- Change anything beyond the theme: 145 settings across 13 sections (S44, S49).
+- Be walked through the first run (S35).
+- Back up and restore, with a health check (PL-08).
+- Download the corpora with per-group sizes, and see what is downloaded (S47).
+- Keep several progress profiles on a shared phone (S48).
+- Hand the phone to a child in kids mode (S42).
+- Edit and manage content: hide, reorder, retarget, add (S45, S46).
+- Read About, What's new and the feature guide (S43).
+- Share a card as an image, copy it, or copy a link (X05).
+- Hear a card read aloud (X06).
+- Take data out: prayer `.ics`, statistics CSV, plan JSON, writing text (X07).
+- Print the certificate and the month timetable (X14).
+- Open the app from a link, or share into it (X11).
+- Keep counts in the store a backup crosses: the phone keeps its adhkar counts in its own preferences,
+  so a web backup cannot carry them and the phone cannot restore one (PL-07, PL-08).
+
+**The phone has it, the web does not.**
+
+- See what a country's prayer authority actually publishes — parameters, a timetable, or nothing — with
+  a confidence per country: 28 rows, 4 sourced parameters, 2 validated by reproduction, 7 sourced times,
+  7 convention, 8 unknown. The web has seven methods and one verified flag (D-13).
+
+### 16.2 Cannot exist on the other side yet
+
+**Blocked on data.** One side holds the data and the other does not, so the work is a copy rather than
+a rebuild. The first row is the exception: it exists on neither side as something a reader can
+open. On the phone it is built and unreachable; on the web it is not built at all.
+
+| Feature                                                                   | Has it                           | Missing from                         | What closes it                                                                                                                                                                                                                                                              | Size                                                                                                                                                                                      |
+| ------------------------------------------------------------------------- | -------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A mushaf page drawn on the print's line grid                              | neither, built but not reachable | both, as a surface a reader can open | on the phone, take `BuildConfig.DEBUG` off `MainActivity:148` and finish turning, last position, surah jump and page bookmarks on a device; on the web, build it from the same spec, which means carrying `lines.json` (453 KB) and the grid layout across with their tests | a week for the web half; on the phone it is a flag and a device pass. The phone has the page, the fit, eleven papers, the line grid, bookmarks and a screenshot test; the web has nothing |
+| The authority behind a country's prayer times                             | phone                            | web                                  | copy `prayer-countries.json` and render the row on the calculation panel                                                                                                                                                                                                    | a day or two                                                                                                                                                                              |
+| Word study, tafsir, hadith and the four translation overlays on the phone | web                              | phone                                | bundle or download 65 MB, 51 MB, 50 MB and 5 MB                                                                                                                                                                                                                             | the packaging is days; the size is the reader's choice                                                                                                                                    |
+
+**Blocked on the platform.** The web cannot do these at all. On the phone they are possible and unbuilt,
+which makes them a gap rather than a difference.
+
+| Feature                                     | What closes it on the phone                                                 | Size                     |
+| ------------------------------------------- | --------------------------------------------------------------------------- | ------------------------ |
+| A home-screen widget                        | `AppWidgetProvider` reading the values the app wrote, never a second engine | days                     |
+| An ongoing countdown notification           | one promoted notification the system advances itself                        | a day                    |
+| Lock-screen and background playback         | Media3 `MediaSessionService`, audio focus, a foreground service             | weeks                    |
+| A counter over other apps                   | an overlay window and its permission                                        | days                     |
+| Downloads that continue with the app closed | a foreground service around the batch queue                                 | days, after audio exists |
+
+**Built on the phone, and it cannot exist on the web.** Prayer alerts that fire with the app closed
+used to sit in the table above as an unbuilt gap. They are built: exact alarms, notification channels, a
+receiver for boot and time-zone changes, and the permission flow that asks for all three. A browser tab
+cannot fire an alarm while it is closed, so the web will not have this, and the row is not a gap to
+close: it is the asymmetry worth naming, because it is the one place where the phone can do something
+the web cannot and a reader can feel the difference.
+
+### 16.3 Deliberate differences
+
+Parity here would be wrong. These are listed so nobody later "fixes" them.
+
+| Difference                                                | Why parity would be wrong                                                                                                                                                                  |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The seven-door chrome becomes fewer doors in a bottom bar | a phone cannot hold seven labelled items at the 12px floor; PL-01 already says the deviation gets recorded rather than faked                                                               |
+| No desktop rail, no ≥960px layout, no window to resize    | a phone does not widen; §14.6's breakpoints are a desktop ladder and the two that change layout are the rail and the mushaf spread                                                         |
+| No install row, no update prompt, no stale-tab banner     | Play owns install and update, and a phone runs one instance per app (X12)                                                                                                                  |
+| Accessibility maps to the platform first                  | Android's own font scale, remove-animations and high-contrast settings take precedence; elder mode, the dyslexia stack and roomy spacing stay because the platform has no equivalent (S49) |
+
+A feature is a gap until it appears here with a reason, and a feature that reaches the other side leaves
+§16.1 and §16.2. A row nobody moved is how a gap becomes a surprise (§0.1 step 7).
