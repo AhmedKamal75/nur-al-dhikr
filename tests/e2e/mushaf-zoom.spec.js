@@ -200,7 +200,28 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
 
   // One tap on the paper, by coordinate: an ayah locator is the wrong tool here,
   // because the thing being measured is a plain tap landing on the paper.
-  await page.mouse.click(200, 300);
+  //
+  // The point is DERIVED from the page's own box, not fixed. A hardcoded
+  // (200, 300) assumed a screen tall enough for 300px to be paper; on a 390px
+  // landscape viewport the chrome bar owns the lower third, so the "paper" tap
+  // landed on the bar, the second tap opened nothing, and the spec failed on a
+  // product that was right. A fraction of the text block's own height is paper
+  // on every viewport the suite runs, and it is the page that defines it.
+  const tapPoint = await page.evaluate(() => {
+    const text = document.querySelector('[data-mushaf-fs] .mushaf-page__text');
+    const box = text.getBoundingClientRect();
+    // A line, not a fraction, so the tap lands on a verse rather than in the
+    // leading between two: the nearest line box to 30% down the text block.
+    const target = box.top + box.height * 0.3;
+    let best = null;
+    for (const line of text.querySelectorAll('.mushaf-line')) {
+      const b = line.getBoundingClientRect();
+      const d = Math.abs(b.top + b.height / 2 - target);
+      if (!best || d < best.d) best = { d, x: b.left + b.width / 2, y: b.top + b.height / 2 };
+    }
+    return best ? { x: best.x, y: best.y } : { x: box.left + box.width / 2, y: target };
+  });
+  await page.mouse.click(tapPoint.x, tapPoint.y);
 
   // The bar is back...
   await expect
@@ -218,6 +239,7 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
   // The second tap is the reader's, and by then they can see what they aimed at.
   // A plain coordinate on the paper, not a locator: the bar has just come back
   // and covers the lower third, so aiming at "the first ayah" lands on the bar.
-  await page.mouse.click(200, 300);
+  // The same derived point as the first tap, for the same reason.
+  await page.mouse.click(tapPoint.x, tapPoint.y);
   await expect(page.locator('#modal-root.is-open')).toHaveCount(1, { timeout: 10000 });
 });

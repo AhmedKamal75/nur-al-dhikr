@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.358",
+      "title": "The page fits the screen it is given",
+      "titleAr": null,
+      "date": "2026-12-27",
+      "en": "Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. …",
+      "ar": null
+    },
+    {
       "version": "5.17.357",
       "title": "Two pages are the printed page itself",
       "titleAr": "صفحتان صارتا الصفحة المطبوعة نفسها",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. …",
       "ar": "مشاركة الآية أو نسخها تُرسل الآن كلمات المصحف نفسها دائمًا، أيًّا كان ما تعرضه الشاشة. كان يمكن للبطاقة أن تأخذ نصّها العربي مما على الصفحة، فتُدرج نسخة السطح التي رسمتها على غيرها في المشاركة."
-    },
-    {
-      "version": "5.17.353",
-      "title": "The page keeps the print's shape, and the typeface is Scheherazade",
-      "titleAr": "الصفحة تحتفظ بهيئة المطبوع، والخط شهرزاد الجديد",
-      "date": "2026-12-27",
-      "en": "In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. …",
-      "ar": "تُرسم الصفحة في ملء الشاشة الآن بهيئة الصفحة المطبوعة نفسها وتُوسَّط، بدل إطار يُمَدّ إلى ارتفاع الشاشة، فيملأ النص صفحته ويبقى من الشاشة ورقٌ حول صفحة. وخط المصحف صار شهرزاد الجديد، وهو أقرب إلى المطبوع من أميري، بحروف أكثر استدارة ومسافة أقل بين الكلمات. ويحمل كل علامات النص، بينما كان الخط القديم يستعير إحداها من خط احتياطي."
     }
   ]
 }

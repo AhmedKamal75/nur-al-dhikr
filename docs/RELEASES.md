@@ -22,6 +22,14 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.358 - The page fits the screen it is given
+
+Date: 2026-12-27
+
+- Turned on its side, the mushaf page now fits the screen it is given: it is as tall as the screen allows, centred, with paper at the sides, and it does not scroll. The words still fill the page and the type still scales with it.
+
+- The suite that checks this had been red since 5.17.352 and nothing ever read it, because it was excluded by name. A check which runs and is never listened to is worse than no check. Both faults it held are fixed: the page now fits the height it is given rather than overflowing it, and the tap test aims at the paper the page actually draws instead of at a point fixed for a taller screen.
+
 ## v5.17.357 - Two pages are the printed page itself
 
 Date: 2026-12-27
