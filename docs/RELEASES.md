@@ -22,7 +22,7 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.373 - The du'a cards say what the words are, not what we changed
+## v5.17.374 - The du'a cards say what the words are, not what we changed
 
 Date: 2026-12-27
 

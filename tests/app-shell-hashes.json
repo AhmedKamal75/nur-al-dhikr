@@ -1,10 +1,10 @@
 {
-  "version": "5.17.373",
+  "version": "5.17.374",
   "files": {
     "index.html": "fb7741ae58391b597cfb84d72726296749c6d9f99e2b386a327928c850830ad2",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "1701eaba5ed26515dfddb581231a3363fb16b80ef81a4d82119b878cbceb3f2a",
+    "manifest.json": "161b4272a0204fede8ae7ac8ba32a1c3d68b319b0e35759e11a56d62690c8ba1",
     "assets/css/variables.css": "b36473c541bed1ba541b604a8381e6460df42e04d3502ee32366866fc872bea1",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "9f29f9931a06173ee5b2293723409b28c397248fa3866b75628839226815bd12",
@@ -86,7 +86,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "ea2cd36210454900c0e790eb38d6d8daacbdef83818d7553f1d89cc007f46c47",
+    "js/core/config.js": "d3e60f1bc79538d79b496fe89442f141673c7aba81488dabd3e75107e92054e1",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "f99b7b186d231f6f1e749e3aadfa3492336af8ae25ac5d4b0718f607b67078c9",
@@ -342,6 +342,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "b4884e5b988cc361fc9983584ccc0421cb6db760302a1c97d09913a4deb69bdf"
+    "sw.js": "eb8eb2620bc4432189c0a01d829f568a38a3f255790ee1556053356876f34207"
   }
 }

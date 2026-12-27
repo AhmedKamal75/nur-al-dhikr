@@ -1,4 +1,4 @@
-# v5.17.373 - The du'a cards say what the words are, not what we changed
+# v5.17.374 - The du'a cards say what the words are, not what we changed
 
 - The note under a du'a card carried our own record: the date a citation was corrected, what the card used to cite, that a line had been removed. It now says only what the words are - a variant, a composite, a practice rather than a saying - and where they are, in both languages.
 - A push to main needs a reviewer's verdict relayed for the exact head, and proof that each piece of the full check passed for those bytes.
