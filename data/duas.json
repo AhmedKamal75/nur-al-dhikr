@@ -7156,8 +7156,8 @@
           "id": "glm-jum-020",
           "category_id": "jummah-duas",
           "title": {
-            "en": "Reciting Quran on Friday",
-            "ar": "قراءة القرآن يوم الجمعة"
+            "en": "Read Your Book (Qur'an 17:14)",
+            "ar": "اقرأ كتابك (الإسراء ١٧:١٤)"
           },
           "arabic": "اقْرَأْ كِتَابَكَ",
           "transliteration": "Iqra kitabak",
@@ -7188,13 +7188,12 @@
           "audio": null,
           "image": null,
           "tags": [
-            "jummah",
             "quran",
             "recitation",
             "reward"
           ],
           "related": [],
-          "notes": "",
+          "notes": "Retitled 27 Dec 2026: the Arabic is Qur'an 17:14 («اقرأ كتابك كفى بنفسك اليوم عليك حسيبا»), which is what the card carries. The previous title claimed reciting Qur'an on Friday, which the Arabic does not support and no source in the card carried.",
           "order": 19
         },
         {
