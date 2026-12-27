@@ -107,3 +107,43 @@ export function unitRangeToTokens(text, fromUnit, toUnit) {
     last: to === units.length,
   };
 }
+
+/**
+ * (2026-12-27) THE GRID AND THE DOCUMENT MUST AGREE BEFORE ANYTHING IS DRAWN.
+ *
+ * A page is two fetches: the line grid (which words the print puts on each of
+ * the fifteen lines) and the page document (the verses themselves). With valid
+ * but PARTIAL data - the grid intact, one verse in the document - the reader
+ * used to draw its frame, its folio, its swipe hint and fifteen rows with
+ * nothing in them: no error, no skeleton, no retry, and a reader invited to
+ * swipe on from a blank mushaf page. The grid said there were fifteen rows, the
+ * document could fill one, and nothing compared the two.
+ *
+ * So the comparison lives here, beside the grid, rather than in the renderer:
+ * the next renderer inherits it. A page it cannot fill is a page it did not
+ * load, and the reader gets the same load-failure card with Retry that a failed
+ * fetch already gives.
+ *
+ * Returns the numbers of the grid rows whose verses the document cannot supply.
+ * An empty array means the page can be drawn.
+ */
+export function gridRowsTheDocumentCannotFill(grid, doc) {
+  const bySurah = new Map(((doc && doc.chapters) || []).map((c) => [Number(c.number), c]));
+  const missing = [];
+  for (const row of grid || []) {
+    if (!row || !Array.isArray(row.r)) continue; // a surah band or a basmala row names no verse
+    for (const ref of row.r) {
+      const [surahNum, ayahNum] = ref || [];
+      const chapter = bySurah.get(Number(surahNum));
+      const verse =
+        chapter && chapter.verses
+          ? chapter.verses.find((v) => Number(v.number) === Number(ayahNum))
+          : null;
+      if (!chapter || !verse) {
+        missing.push(row.n);
+        break;
+      }
+    }
+  }
+  return missing;
+}

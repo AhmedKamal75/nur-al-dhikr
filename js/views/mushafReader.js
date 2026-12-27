@@ -73,7 +73,7 @@ export { buildMushafBookmarks } from './mushafBookmarks.js';
 import { resolveCompareTexts } from '../domain/translationCompare.js';
 import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
-import { unitRangeToTokens } from '../domain/mushafLineRanges.js';
+import { unitRangeToTokens, gridRowsTheDocumentCannotFill } from '../domain/mushafLineRanges.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
 
@@ -207,6 +207,11 @@ export function renderMushaf(state, { preview = false } = {}) {
    * roundel, on the segment that finishes the ayah.
    */
   const linesOf = (doc, rov, grid) => {
+    // (2026-12-27) A page it cannot fill is a page it did not load: grid against
+    // document, before a row is drawn, and the same Retry card a failed fetch
+    // gets. In linesOf so every renderer inherits it.
+    if (gridRowsTheDocumentCannotFill(grid, doc).length)
+      return loadErrorStateHTML({ lang, tierKey: 'mushaf-page', t });
     const bySurah = new Map(doc.chapters.map((c) => [Number(c.number), c]));
     let basmalaSurah = null;
     const rows = [];
@@ -324,14 +329,9 @@ export function renderMushaf(state, { preview = false } = {}) {
     // and that the resolved keys are exactly the corpus's words for the page.
     // The grid was wrong on 154 pages until 5.17.356, so the check is not
     // ceremony - it is the thing that keeps the two in step.
-    // (2026-12-27) THE FACSIMILE IS A MODE, NOT THE PAGE. The owner read the
-    // reproduced plate and called it a copy of poor quality, and the brief is
-    // now the print's DATA - its letterforms, its line and verse divisions, its
-    // marks - rather than its paper. So the plate is behind mushafPrefs
-    // .facsimilePages, off by default: a reader who memorised from that exact
-    // print can still ask for that page, and the work is kept rather than
-    // deleted. Everything it taught us (the glyph text, the line grid, the
-    // verse keys) stays in the data either way.
+    // (2026-12-27) THE FACSIMILE IS A MODE, NOT THE PAGE: the brief is the
+    // print's DATA, not its paper, so the plate sits behind
+    // mushafPrefs.facsimilePages, off by default and kept rather than deleted.
     const composite = prefs.facsimilePages ? MUSHAF_COMPOSITE_PAGES[String(pageNum)] : null;
     if (composite) ensureFacsimileStylesheet();
     if (composite) {

@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.364 - A page that cannot be filled says so
+
+Date: 2026-12-27
+
+- A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. The two parts are now compared before anything is drawn, and a page that cannot be filled shows the same retry a failed download shows.
+
+Arabic title: PLACEHOLDER
+
+Arabic: PLACEHOLDER
+
 ## v5.17.363 - The printed page costs nothing until it is asked for
 
 Date: 2026-12-27

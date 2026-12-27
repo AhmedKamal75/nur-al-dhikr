@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 303 — data files: 34 — tests: 436
+- js modules: 303 — data files: 34 — tests: 437
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1684,7 +1684,7 @@ job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exis
 
 job: where a verse's words sit on the page. The page's line grid (data/mushaf/lines.json) names, for every printed line, which words of which ayahs are on it: [surah, ayah, fromUnit, toUnit]. A
 
-- exports: `rawTokens` (function), `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function)
+- exports: `rawTokens` (function), `unitRawBounds` (function), `unitCount` (function), `unitRangeToTokens` (function), `gridRowsTheDocumentCannotFill` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4596,6 +4596,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gradeChipHTML`: `js/domain/grades.js`
 - `gradeStateOf`: `js/domain/grades.js`
 - `gradeStep`: `js/domain/hifz.js`
+- `gridRowsTheDocumentCannotFill`: `js/domain/mushafLineRanges.js`
 - `groupUrlsFromCatalogs`: `js/app/offlineProbe.js`
 - `h`: `js/core/utils.js`
 - `hadithBookCachedBytes`: `js/app/offlineJobs.js`
@@ -6880,6 +6881,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `green`: `js/views/mushafReader.js`
 - `gregorian`: `js/domain/calendar.js`, `js/views/calendar.js`
 - `grid`: `js/domain/mushafLineRanges.js`, `js/views/calendar.js`, `js/views/hadith.js`, `js/views/mushafAyahMarkup.js`
+- `gridrowsthedocumentcannotfill`: `js/domain/mushafLineRanges.js`
 - `ground`: `js/domain/ambient.js`
 - `group`: `js/domain/offline.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/views/offline.js`
 - `grouped`: `js/ui/viewSheet.js`, `js/views/roots.js`
@@ -9284,6 +9286,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-line-division.test.js` — the committed grid is what the build produces from the print's own division, and the two numberings stay apart. The grid has two numbers in it and they are not the same number: (pins: —)
 - `tests/mushaf-lines.test.js` — - the committed page-line grid is checked against the page data it is drawn from. android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V2 (pins: —)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
+- `tests/mushaf-partial-page.test.js` — (no header comment) (pins: `../js/domain/mushafLineRanges.js`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf-search.test.js` — the mushaf-search gap (v5.17.28): 1. resolvePage lives ONLY in services/mushaf.js — search.js imports it from there (v5.17.41 removed the deprecated surahPlayback re-export, (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/services/surahPlayback.js`, `../js/views/search.js`)

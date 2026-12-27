@@ -1,3 +1,7 @@
+# v5.17.364 - A page that cannot be filled says so
+
+- A page whose data arrived incomplete now shows the retry card instead of fifteen empty lines.
+
 # v5.17.363 - The printed page costs nothing until it is asked for
 
 - The printed mushaf's page copies are fetched only when they are needed, so the first open is lighter.

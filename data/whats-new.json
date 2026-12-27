@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.364",
+      "title": "A page that cannot be filled says so",
+      "titleAr": "PLACEHOLDER",
+      "date": "2026-12-27",
+      "en": "A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. …",
+      "ar": "PLACEHOLDER"
+    },
+    {
       "version": "5.17.363",
       "title": "The printed page costs nothing until it is asked for",
       "titleAr": "التطبيق أخفّ عند أول فتح",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The waqf legend now names the marks it actually draws: the rub el-hizb mark is called a quarter mark and says what it marks, the sajdah row asks for the prostration instead of only naming the place, and the legend's own title names the hizb and the sajdah rather than the thirty…",
       "ar": "أسماء علامات الوقف والحزب والسجدة صارت تطابق ما ترسمه الصفحة."
-    },
-    {
-      "version": "5.17.359",
-      "title": "An update is one version, not two",
-      "titleAr": "التحديث إصدار واحد، لا إصداران",
-      "date": "2026-12-27",
-      "en": "Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network, so a page of the Qur'an could draw with its letters unjoined beside a page…",
-      "ar": "- كان التحديث مع فتح التطبيق يترك القارئ على إصدارين في وقت واحد: القديم ما زال يجيب عن الصفحة وخطّها، وكل ما أضافه الجديد يأتي من الشبكة مباشرة، فقد تُرسم صفحة من القرآن بحروف غير متصلة بجانب صفحة تُرسم صحيحة، والتطبيق يعرض رقم الإصدار الجديد. والآن يتم التحديث في خطوة واحدة: الإصدار الجديد يخزّن كل ما يحتاجه قبل أن يتولّى، وملفات الإصدار القديم تُحذف في اللحظة نفسها."
     }
   ]
 }
