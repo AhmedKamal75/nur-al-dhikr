@@ -2837,14 +2837,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "1554",
+            "hadith": "6369",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Bukhari 6369 (verified at the page: «اللهم إني أعوذ بك من الهم والحزن والعجز والكسل والجبن والبخل وضلع الدين وغلبة الرجال»). The card repeats «وأعوذ بك» between the clauses; the narration joins them. It previously cited Sunan Abi Dawud 1554."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3672,14 +3672,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Hisn al-Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "763",
+            "hadith": "19",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card is the shorter form of the light du'a at Hisn al-Muslim 19 (verified at the entry), which is Bukhari 6316's narration. The card carries five of the entry's clauses, with «ونورا في بشري» where the entry has «وفي لساني نورا». It previously cited Sahih Muslim 763."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11367,13 +11367,13 @@
           },
           "reference": {
             "collection": "Sahih Muslim",
-            "book": "Book of Jana'iz",
+            "book": "",
             "chapter": "",
             "hadith": "920",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation confirmed and annotated 27 Dec 2026: the first three clauses are Muslim 920 verbatim («اللهم اغفر لأبي سلمة وارفع درجته في المهديين واخلفه في عقبه في الغابرين»), the card saying «له» for «لأبي سلمة». The closing clause «اللهم اجعل قبره روضة من رياض الجنة» is not in that narration and was not found in it; it is marked as not attested here. The Arabic is unchanged."
           },
           "grade": "Sahih",
           "custom_grade": {
