@@ -117,9 +117,10 @@ test('smoke: picking a city states the active method on the hero and the home st
   // a note about the calculation, and the full summary with the qualifier is in
   // Calculation settings. This assertion still expected the old text and was
   // the only place the two disagreed; it now asserts what shipped. Whether the
-  // home screen should say anywhere that the source is unverified is a copy
-  // question for Main, not a formatting one, and it is asked rather than
-  // settled here.
+  // home screen should say anywhere that the source is unverified was asked of
+  // Main, who decided on 2026-12-27 that it should not: home names the method
+  // and stops, and the qualifier is on Calculation settings. The reasoning is
+  // recorded in tests/prayer-method-line.test.js.
   await expect(strip).not.toContainText('Source unverified');
   await expect(strip).toContainText('Muslim World League');
 });

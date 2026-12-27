@@ -190,16 +190,6 @@ export const ALLOW_LITERALS = [
     reason: 'the same licence identifier at the version Tanzil publishes under.',
   },
   {
-    text: 'Regular',
-    reason:
-      'the style name inside the Amiri family as the font file prints it. This is a copy decision for the Arabic row rather than a formatting one - whether to write «عادي» and «عريض» - and it is listed here so the sweep measures the app rather than that open question.',
-  },
-  {
-    text: 'Bold',
-    reason:
-      'the second style name inside the Amiri family, same cause and same open copy question as Regular above.',
-  },
-  {
     text: 'Scheherazade New',
     reason:
       'a typeface’s own name, printed in Latin in the Arabic release note for v5.17.344. Transliterating it would hand the reader a word they cannot search for and a name the licence file does not use, which is the same rule already applied to the licence identifiers and to the prayer-method names (MWL, FCNA) in the country notes. Masked as the full name rather than as the bare word, so it cannot cover a different Latin word appearing in a note. It clears when that release note drops out of the five the What’s new generator keeps, at which point the mask matches nothing and can be deleted; a stale literal is harmless, which is why it can expire on its own.',

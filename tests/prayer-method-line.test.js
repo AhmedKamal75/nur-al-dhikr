@@ -9,6 +9,17 @@
  * (domain/prayer.js, rule 6) reusing the existing prayer.method-family and
  * methodRegion i18n plus the prayer.methodSource (unverified) qualifier.
  *
+ * (v5.17.373) WHERE THE UNVERIFIED QUALIFIER LIVES, DECIDED BY MAIN ON
+ * 2026-12-27: THE HOME SCREEN DOES NOT SAY THE SOURCE IS UNVERIFIED. Home names
+ * the method and stops; the qualifier is on Calculation settings, where the
+ * reader is choosing the method and a full sentence belongs. The reason is the
+ * reader's own complaint: a qualifier beside a countdown reads as a verdict on
+ * his prayer times rather than as information about a setting, and the prayer
+ * card telling him his own source is unverified was the thing he flagged. It
+ * stays findable one tap away, which is honest without putting a warning label
+ * on his day. Do not re-add the qualifier to the hero or the strip; if you are
+ * reading this because a test told you to, the test is wrong and this is why.
+ *
  * What it pins:
  *  1. Line content: localized method + region, the Asr label with the
  *     active convention, the offsets bit, and the unverified qualifier —
