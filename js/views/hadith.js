@@ -198,6 +198,14 @@ function renderGridSearch(state, lang, q) {
       if (!h) return '';
       const meta = books.find((b) => b.id === hit.bookId);
       const sectionName = sectionLabel(doc.sections?.find((s) => s.id === h.b)?.name, lang);
+      // (v5.17.370) THE FORTIES' TRANSLATION LABEL IS DELIBERATELY NOT RENDERED
+      // HERE. These are search hits, one card per result from possibly several
+      // collections, and the label is a statement about a collection or about
+      // one hadith read on its own. Per card it would repeat on every row and a
+      // reader would stop seeing it; one plural line above a mixed list would be
+      // slightly untrue. The gap is chosen: the card carries it on the daily
+      // surface, the collection header carries it on the book page, and a reader
+      // who taps a result lands where it is shown.
       return `
       <div class="hadith-hit">
         <p class="hadith-hit__meta">

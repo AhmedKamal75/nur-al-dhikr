@@ -89,6 +89,9 @@ export function buildStudyHadithSection(state, surahNumber, ayahNumber, arabicTe
       const h = doc?.hadiths?.find((x) => x && Number(x.n) === Number(hit.n));
       if (!h) return '';
       const sectionName = sectionLabel(doc.sections?.find((s) => s.id === h.b)?.name, lang);
+      // (v5.17.370) THE FORTIES' TRANSLATION LABEL IS DELIBERATELY NOT RENDERED
+      // HERE either - a list of several cards, same reason as the search hits:
+      // per card it repeats, and a mixed list cannot carry one true plural line.
       return hadithCardHTML(h, {
         lang,
         sectionName,

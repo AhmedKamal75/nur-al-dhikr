@@ -768,7 +768,20 @@ function saysNothingNew(candidate, already) {
 function rootMeaningBody(rootData, lang, cited, definitionText = '') {
   if (!rootData) return `<p class="empty-hint">${t('wordStudy.noRootMeaningData', lang)}</p>`;
   const labelKey = cited ? 'wordStudy.classicalUsage' : 'wordStudy.rootCore';
-  return `${rootData.rootLetters?.length ? `<p class="word-study__root-letters" dir="rtl" lang="ar">${escapeHTML(rootData.rootLetters.join(' · '))}</p>` : ''}${rootData.classicalUsageAr ? `<p class="word-study__study-label">${t(labelKey, lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.classicalUsageAr)}</p>` : rootData.ar ? `<p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.ar)}</p>` : ''}${rootData.classicalUsageEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.classicalUsageEn)}</p>` : rootData.en ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.en)}</p>` : ''}${rootData.quranicBridgeAr && !saysNothingNew(rootData.quranicBridgeAr, definitionText) ? `<p class="word-study__study-label">${t('wordStudy.quranicBridge', lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.quranicBridgeAr)}</p>` : ''}${rootData.quranicBridgeEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.quranicBridgeEn)}</p>` : ''}`;
+  // (v5.17.370) THE PAIR IS RENDERED OR SUPPRESSED TOGETHER. v5.17.367 put the
+  // saysNothingNew guard on the Arabic bridge alone, so for a word whose bridge
+  // repeated the definition the label and the Arabic sentence disappeared while
+  // the English sentence stayed on screen with nothing over it - the repetition
+  // the guard exists to remove, now unlabelled, and in the Arabic UI an English
+  // paragraph with no Arabic above it. The condition belongs where the pair is
+  // rendered, not on each string separately: this is the second fault in two
+  // days of the same shape, a fix landing on one of two places that needed it.
+  const showBridge =
+    !!rootData.quranicBridgeAr && !saysNothingNew(rootData.quranicBridgeAr, definitionText);
+  const bridge = showBridge
+    ? `<p class="word-study__study-label">${t('wordStudy.quranicBridge', lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.quranicBridgeAr)}</p>${rootData.quranicBridgeEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.quranicBridgeEn)}</p>` : ''}`
+    : '';
+  return `${rootData.rootLetters?.length ? `<p class="word-study__root-letters" dir="rtl" lang="ar">${escapeHTML(rootData.rootLetters.join(' · '))}</p>` : ''}${rootData.classicalUsageAr ? `<p class="word-study__study-label">${t(labelKey, lang)}</p><p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.classicalUsageAr)}</p>` : rootData.ar ? `<p class="word-study__root-meaning" dir="rtl" lang="ar">${escapeHTML(rootData.ar)}</p>` : ''}${rootData.classicalUsageEn ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.classicalUsageEn)}</p>` : rootData.en ? `<p class="word-study__root-meaning-en" dir="ltr" lang="en">${escapeHTML(rootData.en)}</p>` : ''}${bridge}`;
 }
 
 /** The Arabic sentence the Definition block shows for this word, so the root's
