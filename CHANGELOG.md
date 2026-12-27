@@ -1,6 +1,6 @@
 # v5.17.353 - The page keeps the print's shape, and the typeface is Scheherazade
 
-- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which measured closest to the print's own line fills: at the size where its longest line meets the measure, its middle line fills 87% against Amiri's 86% and Noto's 83%.
+- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which sets closer to the print than Amiri did, with rounder letters and less space between the words. It also carries every mark the text uses, where the old face borrowed one from a fallback.
 
 # v5.17.352 - Manual zoom no longer pushes the page past its foot
 

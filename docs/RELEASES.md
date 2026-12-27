@@ -16,6 +16,7 @@ shape how an entry has to be written:
   replaces the first. An entry with no `Arabic title:` line falls back to the
   English title rather than to nothing, and `npm run whats-new` names every
   entry that fell back, because the fallback is a safety net and not a design.
+- A note describes what the reader gets. Never a ratio, a pixel count or a percentage: if a sentence needs a measurement to be true, the measurement belongs in the docs and the note says what the reader sees. 5.17.353 first shipped citing 87% against 86%, which were the numbers of the taller page and not of the page it was shipping.
 - A note that describes a state rather than a fix commits us to noticing when the state changes. 5.17.351's note says the foot of the page is left as paper; when a later release fills it, that note has to say the foot now fills, or a reader who remembers the paper reads the change as a change of mind.
 - A new entry goes directly under this header, above the previous newest one:
   the file is newest-first, and anything cutting a release by hand should not
@@ -25,11 +26,11 @@ shape how an entry has to be written:
 
 Date: 2026-12-27
 
-- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which measured closest to the print's own line fills: at the size where its longest line meets the measure, its middle line fills 87% against Amiri's 86% and Noto's 83%.
+- In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. The mushaf's typeface is Scheherazade New, which sets closer to the print than Amiri did, with rounder letters and less space between the words. It also carries every mark the text uses, where the old face borrowed one from a fallback.
 
 Arabic title: الصفحة تحتفظ بهيئة المطبوع، والخط شهرزاد الجديد
 
-Arabic: تُرسم الصفحة في ملء الشاشة الآن بهيئة الصفحة المطبوعة نفسها وتُوسَّط، بدل إطار يُمَدّ إلى ارتفاع الشاشة، فيملأ النص صفحته ويبقى من الشاشة ورقٌ حول صفحة. وخط المصحف صار شهرزاد الجديد، وهو أقرب الخطوط قياسًا إلى امتلاء أسطر المطبوع: عند الحجم الذي يبلغ فيه أطول سطر عرض العمود يبلغ سطره الأوسط ٨٧٪ مقابل ٨٦٪ لأميري و٨٣٪ لنوتو.
+Arabic: تُرسم الصفحة في ملء الشاشة الآن بهيئة الصفحة المطبوعة نفسها وتُوسَّط، بدل إطار يُمَدّ إلى ارتفاع الشاشة، فيملأ النص صفحته ويبقى من الشاشة ورقٌ حول صفحة. وخط المصحف صار شهرزاد الجديد، وهو أقرب إلى المطبوع من أميري، بحروف أكثر استدارة ومسافة أقل بين الكلمات. ويحمل كل علامات النص، بينما كان الخط القديم يستعير إحداها من خط احتياطي.
 
 ## v5.17.352 - Manual zoom no longer pushes the page past its foot
 
