@@ -17,6 +17,14 @@ describe('route aliases', () => {
     assert.equal(canonicalView('adhkar'), VIEWS.LIBRARY);
   });
 
+  test('the name the Practise label carries opens the screen that label opens', () => {
+    // (2026-12-27) #/practise bounced to Home with a "points nowhere" toast
+    // while the nav entry labelled Practise opened the tasbih counter. The
+    // alias follows the label; whether the label should mean the counter is
+    // a naming question and is not decided here.
+    assert.equal(canonicalView('practise'), VIEWS.TASBIH);
+  });
+
   test('a canonical view is untouched, and an empty address is Home', () => {
     for (const view of Object.values(VIEWS)) {
       assert.equal(canonicalView(view), view, `${view} passes through`);

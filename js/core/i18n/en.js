@@ -815,7 +815,7 @@ export const en = {
   // v5.2.89 waqf & portion-marks legend in the Mushaf settings (P0-2).
   // Standard Uthmani print signs (same reference class as the tajweed
   // legend above): what each mark asks the reciter to do at the stop.
-  'mushaf.waqfLegend': 'Waqf & portion marks',
+  'mushaf.waqfLegend': 'Waqf, hizb and sajdah marks',
   'mushaf.waqfIntro': 'Print signs of the Uthmani page — what to do at each stop.',
   'mushaf.waqf_lazim': 'Lazim · must stop',
   'mushaf.waqf_lazim_d': 'A required stop.',
@@ -827,8 +827,8 @@ export const en = {
   'mushaf.waqf_qila_d': 'Stopping is better.',
   'mushaf.waqf_murakhkhas': 'Murakhkhas · licensed stop',
   'mushaf.waqf_murakhkhas_d': 'Stopping is allowed either way.',
-  'mushaf.waqf_hizb': 'Hizb · portion mark',
-  'mushaf.waqf_hizb_d': 'Marks a Juz / Hizb division — not a prostration.',
+  'mushaf.waqf_hizb': 'Rub el-hizb · quarter mark',
+  'mushaf.waqf_hizb_d': 'Marks a quarter of a Hizb.',
   'mushaf.waqf_sajdah': 'Sajdah · prostrate here',
   'mushaf.waqf_sajdah_d': 'One of the fifteen prostration places.',
   'content.done': 'Done',
