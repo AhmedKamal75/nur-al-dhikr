@@ -3942,12 +3942,12 @@
           "reference": {
             "collection": "Quran",
             "book": "",
-            "chapter": "20",
-            "hadith": "25-28",
+            "chapter": "",
+            "hadith": "20:25-28",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
+            "notes": "Reference corrected 27 Dec 2026: the card is Qur'an 20:25-28 (the du'a of Musa). The field read «25-28» with no surah, which named no verse. The Arabic matches 20:25-28."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -3984,12 +3984,12 @@
           "reference": {
             "collection": "Quran",
             "book": "",
-            "chapter": "20",
-            "hadith": "114",
+            "chapter": "",
+            "hadith": "20:114",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
+            "notes": "Reference corrected 27 Dec 2026: the card is Qur'an 20:114 («رب زدني علما»). The field read «114», which named a surah rather than a verse."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -5979,9 +5979,9 @@
             "chapter": "",
             "hadith": "1631",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "COMPOSITE, flagged 27 Dec 2026 and awaiting a decision. The card joins two things: «اللهم اغفر لي ولوالدي» (not in Qur'an 17:24 and not found in any narration of the six collections; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي») and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24, «رب ارحمهما كما ربياني صغيرا»). It was briefly cited to Qur'an 17:24 on 27 Dec and the app's mushaf check rejected it, correctly: only the tail is the verse. The previous citation, Muslim 1631, is «إذا مات الإنسان انقطع عمله» and does not carry these words either. This card needs a decision, not a citation."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7025,14 +7025,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "482",
+            "hadith": "1516",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026, second correction. The words are the hundred-times formula of Abu Dawud 1516 («رب اغفر لي وتب علي إنك أنت التواب الرحيم», verified at the page); the card opens «اللهم اغفر لي» where the narration has «رب اغفر لي», a one-word variant. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7853,14 +7853,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "3598",
+            "hadith": "1516",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026, second correction. The words are the Prophet's hundred-times formula of Abu Dawud 1516 («رب اغفر لي وتب علي إنك أنت التواب الرحيم», verified at the page), which matches the card exactly, including «الرحيم». Tirmidhi 3434 and Hisn 195 carry the same formula ending «التواب الغفور» instead. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse, and the app's own mushaf check caught it."
           },
           "grade": "Hasan",
           "custom_grade": {
