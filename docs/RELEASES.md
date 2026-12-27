@@ -26,11 +26,11 @@ shape how an entry has to be written:
 
 Date: 2026-12-27
 
-- The app keeps a copy of itself on the device so it opens without a connection, and a phone short of space can take parts of that copy back. When that happened the app could draw a page from a mix of the two: a page of the Qur'an in the wrong letterforms beside a page that was right, while the app still showed the current version. Opening a page now checks the stored copy first and refetches whatever is missing before anything is drawn, and a copy that had to be repaired is counted rather than mended in silence.
+- The app keeps a copy of itself on your phone so it opens without a connection, and a phone short of space can take parts of that copy back. When that happened a page could be drawn from a mix of the two. Opening a page now checks that copy and replaces whatever is missing before anything is drawn, and a copy that had to be repaired is counted rather than mended quietly.
 
-Arabic title: PLACEHOLDER
+Arabic title: الصفحة تصلح نسختها المحفوظة
 
-Arabic: PLACEHOLDER
+Arabic: يحفظ التطبيق نسخةً من نفسه على الجهاز ليفتح دون اتصال، وقد يستعيد الهاتف جزءًا من هذه النسخة إذا ضاقت مساحته، وعندها كان التطبيق قد يرسم الصفحة من نسختين. صار فتح الصفحة يتحقق من النسخة المحفوظة ويجلب ما نقص منها قبل أن يُرسم شيء، وما احتاج إلى إصلاح يُحصى ولا يُصلَح في صمت.
 
 ## v5.17.360 - The legend names the marks it draws
 

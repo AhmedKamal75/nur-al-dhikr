@@ -4,10 +4,10 @@
     {
       "version": "5.17.361",
       "title": "The page repairs its own stored copy",
-      "titleAr": "PLACEHOLDER",
+      "titleAr": "الصفحة تصلح نسختها المحفوظة",
       "date": "2026-12-27",
-      "en": "The app keeps a copy of itself on the device so it opens without a connection, and a phone short of space can take parts of that copy back. …",
-      "ar": "PLACEHOLDER"
+      "en": "The app keeps a copy of itself on your phone so it opens without a connection, and a phone short of space can take parts of that copy back. …",
+      "ar": "يحفظ التطبيق نسخةً من نفسه على الجهاز ليفتح دون اتصال، وقد يستعيد الهاتف جزءًا من هذه النسخة إذا ضاقت مساحته، وعندها كان التطبيق قد يرسم الصفحة من نسختين. صار فتح الصفحة يتحقق من النسخة المحفوظة ويجلب ما نقص منها قبل أن يُرسم شيء، وما احتاج إلى إصلاح يُحصى ولا يُصلَح في صمت."
     },
     {
       "version": "5.17.360",
