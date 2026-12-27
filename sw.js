@@ -47,6 +47,7 @@ const APP_SHELL = [
   // weight.
   'assets/css/mushaf-composite.css',
   'js/data/mushafComposite.js',
+  'js/domain/mushafFacsimile.js',
   'assets/css/tajweed-course.css',
   'assets/css/animations.css',
   'assets/css/desktop.css',

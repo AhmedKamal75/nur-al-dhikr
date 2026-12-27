@@ -13,6 +13,7 @@
     "assets/css/quran.css": "dd28056ae91cb2ba3ea14efb18c6ada400f4f743e278812e094a903b3a4d98f3",
     "assets/css/mushaf-composite.css": "add8d67f26b27eff40b8999a5fd27defe3c93a5e4ad66aad5b85db3cb9ae7fd8",
     "js/data/mushafComposite.js": "e8ee7864c7742c218092fe2e46e20c01298feaa82267d9c1f7fb61b4d20f4794",
+    "js/domain/mushafFacsimile.js": "5d7dba2238ddd8ee5cd652ae7ef93401b452c967982a25a40f463412d574b980",
     "assets/css/tajweed-course.css": "357219a9aba8c38657e92c446fb970fb71afa97fe8e304a26dbcf4fff98f7ca1",
     "assets/css/animations.css": "248895a7e5f93fe108af454b1bc068c340d19d430dae2136e3639e77a1c87aea",
     "assets/css/desktop.css": "eb200d865341ddb6287f2d4800796279b6ac792dbcf4f290d11cb8d0e281729f",
@@ -340,6 +341,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "1232fe6a91f877f032971c2544808c1d9acf6369bd3c55ede9e58e8a901c7f96"
+    "sw.js": "bbce9a92f2bb91a68df198303261fd8a28dc1fadf75e4fb2d173257c6145b4d7"
   }
 }
