@@ -4,10 +4,10 @@
     {
       "version": "5.17.373",
       "title": "The du'a cards say what the words are, not what we changed",
-      "titleAr": null,
+      "titleAr": "بطاقة الدعاء تقول ما هي الكلمات، لا ما غيّرناه",
       "date": "2026-12-27",
       "en": "The note under a du'a card used to carry our own record - the date we corrected a citation, what the card used to cite, that a line had been removed. It now says only what the words are, a variant or a composite or a practice rather than a saying, and where they are. This covers both languages, and nothing was removed that told you about the words themselves.",
-      "ar": null
+      "ar": "كانت الملاحظة تحت بطاقة الدعاء تحمل سجلّنا نحن: تاريخ تصحيح الإحالة، وما كانت البطاقة تُحيل إليه، وأنّ سطرًا أُزيل. وصارت الآن تقول ما هي الكلمات فقط - روايةٌ أخرى، أو جمعٌ بين روايتين، أو عملٌ يُفعل لا دعاءٌ يُقال - وأين هي. وهذا في اللغتين، ولم يُحذف شيء كان يدلّك على الكلمات نفسها."
     },
     {
       "version": "5.17.372",

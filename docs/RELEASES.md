@@ -28,6 +28,10 @@ Date: 2026-12-27
 
 - The note under a du'a card used to carry our own record - the date we corrected a citation, what the card used to cite, that a line had been removed. It now says only what the words are, a variant or a composite or a practice rather than a saying, and where they are. This covers both languages, and nothing was removed that told you about the words themselves.
 
+Arabic title: بطاقة الدعاء تقول ما هي الكلمات، لا ما غيّرناه
+
+Arabic: كانت الملاحظة تحت بطاقة الدعاء تحمل سجلّنا نحن: تاريخ تصحيح الإحالة، وما كانت البطاقة تُحيل إليه، وأنّ سطرًا أُزيل. وصارت الآن تقول ما هي الكلمات فقط - روايةٌ أخرى، أو جمعٌ بين روايتين، أو عملٌ يُفعل لا دعاءٌ يُقال - وأين هي. وهذا في اللغتين، ولم يُحذف شيء كان يدلّك على الكلمات نفسها.
+
 ## v5.17.372 - The Sources page says exactly what it compared, and against what
 
 Date: 2026-12-27
