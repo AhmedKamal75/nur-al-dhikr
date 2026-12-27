@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.368 - The app stops asking for a location it was refused
+
+Date: 2026-12-27
+
+- A request used to go out to a browser that had already refused the permission: it failed with nothing to show for it, and the reader was left where they started. The app now reads the browser's answer when it starts and remembers it, so it does not ask again unless you allow it. Also in this version: the Prayer card names its calculation method once, and the two-page line appears only where two pages can be shown.
+
+Arabic title: التطبيق لا يسأل عن الموقع من رفضه مرة
+
+Arabic: كان الطلب يذهب إلى متصفح رفض الإذن من قبل، فيضيع بلا فائدة ولا يظهر شيء. صار التطبيق يقرأ جواب المتصفح عند الإقلاع ويتذكّره، فلا يسأل مرة أخرى إلا إذا أذنت أنت. وفي هذه النسخة أيضًا: بطاقة الصلاة تسمّي طريقة الحساب مرة واحدة، وسطر الصفحتين لا يظهر إلا حيث ينفع.
+
 ## v5.17.367 - The word sheet reaches its definition once
 
 Date: 2026-12-27

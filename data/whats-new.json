@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.368",
+      "title": "The app stops asking for a location it was refused",
+      "titleAr": "التطبيق لا يسأل عن الموقع من رفضه مرة",
+      "date": "2026-12-27",
+      "en": "A request used to go out to a browser that had already refused the permission: it failed with nothing to show for it, and the reader was left where they started. …",
+      "ar": "كان الطلب يذهب إلى متصفح رفض الإذن من قبل، فيضيع بلا فائدة ولا يظهر شيء. صار التطبيق يقرأ جواب المتصفح عند الإقلاع ويتذكّره، فلا يسأل مرة أخرى إلا إذا أذنت أنت. وفي هذه النسخة أيضًا: بطاقة الصلاة تسمّي طريقة الحساب مرة واحدة، وسطر الصفحتين لا يظهر إلا حيث ينفع."
+    },
+    {
       "version": "5.17.367",
       "title": "The word sheet reaches its definition once",
       "titleAr": "دراسة الكلمة تُظهر التعريف مرةً واحدة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. …",
       "ar": "تُجلب صفحة المصحف على مرحلتين، وكانت الصفحة إذا وصلت مرحلتها الثانية ناقصة ترسم إطارها ورقمها وخمسة عشر سطرًا فارغًا، بلا رسالة ولا إعادة، ويُدعى القارئ إلى الانتقال من صفحة بيضاء. صار الجزآن يُقارنان قبل أن يُرسم شيء، والصفحة التي لا تكتمل تُظهر إعادة المحاولة نفسها التي يُظهرها فشل التنزيل."
-    },
-    {
-      "version": "5.17.363",
-      "title": "The printed page costs nothing until it is asked for",
-      "titleAr": "التطبيق أخفّ عند أول فتح",
-      "date": "2026-12-27",
-      "en": "The app used to carry copies of the printed mushaf's pages that most readers never see. They are now fetched only when they are needed, so the first open is lighter and the page itself is unchanged.",
-      "ar": "كان التطبيق يحمل معه نسخًا من صفحات المصحف المطبوع لا يراها أكثر القرّاء، فصارت تُجلب عند الحاجة إليها وحدها. أول فتح صار أخفّ، والصفحة كما هي."
     }
   ]
 }

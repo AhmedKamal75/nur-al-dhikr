@@ -1,3 +1,10 @@
+# v5.17.368 - The app stops asking for a location it was refused
+
+- The browser's geolocation answer is read at start-up and remembered, so a refused site is not asked again while a first request still leaves on the reader's tap.
+- The Prayer card names its calculation method once; the Asr convention and the source stay in Calculation settings.
+- The two-page spread line shows only on screens narrower than 900px, where the switch cannot be honoured.
+- Internal: the mushaf action sheet moved into its own module (no behaviour change); the word sheet's root bridge stops repeating its definition, a failed word-data tier shows the load-failure card with Retry, and the mushaf page guard now catches a document that carries verses the grid cannot place.
+
 # v5.17.367 - The word sheet reaches its definition once
 
 - The Definition block shows the lemma dictionary's own entry, and the corpus meaning is drawn only when it differs (53,923 of 77,429 tokens carried the dictionary gloss as their contextual meaning).
