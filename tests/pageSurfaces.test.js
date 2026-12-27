@@ -44,8 +44,8 @@ const PAGE_SURFACES = [
   {
     name: 'the share card payload',
     file: 'js/app/handlers/items.js',
-    draws: /arabic: shownText \|\| ayah\.text/,
-    proof: 'the card prefers the surface’s text and falls back only when none is given',
+    draws: /arabic: ayah\.text,/,
+    proof: 'the card takes the corpus text, never what the surface was showing',
   },
 ];
 

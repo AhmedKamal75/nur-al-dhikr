@@ -162,14 +162,22 @@ describe('the page draws its own bismillah', () => {
     assert.ok(MUSHAF_BISMILLAH.length > 0, 'there is a bismillah to draw');
   });
 
-  test('the share card is handed the text the surface is showing', () => {
+  test('the share card is handed the corpus text, whatever the surface shows', () => {
+    // (2026-12-27) This used to assert the opposite - that the card preferred
+    // `shownText` and fell back to the corpus - which is how a reformatted or
+    // altered screen string could reach a share. The rule is now the corpus,
+    // unconditionally; tests/share-uses-corpus-text.test.js holds the detail.
     const study = readFileSync(join(ROOT, 'js/views/ayahStudy.js'), 'utf8');
     assert.ok(
       /data-action="ayah-share"[^>]*data-text="\$\{escapeHTML\(arabicText\)\}"/.test(study),
-      'the modal’s share button carries the text the modal shows'
+      'the modal’s share button still carries the text the modal shows'
     );
     const handlers = readFileSync(join(ROOT, 'js/app/handlers/items.js'), 'utf8');
     assert.ok(/shareAyahCard\(ds\.surah, ds\.ayah, ds\.text \|\| null\)/.test(handlers));
-    assert.ok(/arabic: shownText \|\| ayah\.text/.test(handlers), 'the card prefers it');
+    assert.ok(/arabic: ayah\.text,/.test(handlers), 'the card takes the corpus text');
+    assert.ok(
+      !/arabic: shownText \|\| ayah\.text/.test(handlers),
+      'and never prefers what the surface was showing'
+    );
   });
 });
