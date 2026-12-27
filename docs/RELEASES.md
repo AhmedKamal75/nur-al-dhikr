@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.370 - The app now says where its content comes from
+
+Date: 2026-12-27
+
+- The Sources section in About listed your own files and said nothing about where the text, the hadith, the tafsir and the type came from. It now says: nine lines, each naming what the app relies on and who made it, and the state of its licence - including what has no settled licence, said plainly. And at the head of both the Forty of an-Nawawi and the Forty Hadith Qudsi there is now a line saying the source of their English translation is not established in our records.
+
+Arabic title: التطبيق يقول من أين جاء ما فيه
+
+Arabic: كان في صفحة «عن» قسمٌ للمصادر، لكنه كان يعرض ملفّاتك أنت وحدها ولا يقول من أين جاء النصّ والحديث والتفسير والخطّ. صار يقول: تسعة أسطر، كلّ سطر يسمّي ما يعتمد عليه التطبيق ومن جاء به، وحالُ ترخيصه - ومنه ما لم يُحرَّر ترخيصه بعد، وقيل ذلك بصراحة. وصار في أوّل كلٍّ من الأربعين النووية والأربعين القدسية سطرٌ يقول إنّ مصدر ترجمتهما الإنجليزية لم يُثبَت في سجلاتنا.
+
 ## v5.17.369 - The prayer card says less, and 88 du'as name the page they came from
 
 Date: 2026-12-27

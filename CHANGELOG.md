@@ -1,3 +1,14 @@
+# v5.17.370 - The app now says where its content comes from
+
+- About's Sources section is a visible page now, not a folded one: an intro sentence, the AI-assistance line above it, and nine numbered rows naming what the app relies on, who made it and the state of its licence - two of them saying plainly that terms are not established.
+- The reader's own files are listed last under their own label, and the trust lines that used to be folded away are visible without a tap.
+- The Forty of an-Nawawi and the Forty Hadith Qudsi say once, at the head of the collection, that the source of their English translation is not established in our records; the daily hadith card carries the singular form.
+- The word sheet's root bridge renders its label, Arabic and English as a pair or not at all.
+- The home prayer card carries "Calculation Method: <name>" on one line, the time never breaks across a line, and the countdown pill is not drawn until it has a value.
+- Release notes are stored whole in English: the sentence cut that truncated every entry the list could show is gone.
+- The permission cache follows the browser's own change event, and a tap before the first answer waits for it instead of asking a site that may already have refused.
+- The mushaf spread note is drawn only when the two-page setting is on.
+
 # v5.17.369 - The prayer card says less, and 88 du'as name the page they came from
 
 - The prayer hero carries the prayer, the countdown, the city and Change, and no method line; the method and its source are on the home prayer strip and in Calculation settings.
