@@ -28,6 +28,10 @@ Date: 2026-12-27
 
 - The line about our Qur'an text now names everything the comparison sets aside - spacing, verse markers, tatweel and the hizb mark - and names the other side as the Complex's digital edition as published by Quran.com. So if you run the comparison yourself, you get the same figure we print.
 
+Arabic title: صفحة المصادر تسمّي ما أُغفل في المقارنة وما قوبل به النصّ
+
+Arabic: السطر الذي يقارن نصّ القرآن بنسخة المجمع الرقمية صار يسمّي كلّ ما تُغفله المقارنة: المسافات، وعلامات الآيات، والتطويل، وعلامة الحزب؛ ويسمّي الطرف الآخر: نسخة المجمع الرقمية كما تنشرها Quran.com. فإن أجريت المقابلة بنفسك، خرج لك الرقم نفسه الذي نطبعه.
+
 ## v5.17.371 - The Sources page can be checked, and a word that will not load says why
 
 Date: 2026-12-27
