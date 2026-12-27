@@ -337,7 +337,7 @@ Every screen inherits these. If a screen contradicts one of them, the screen is 
 - **ID** PL-06 · **Where** `js/core/i18n.js`, `js/core/i18n/en.js`, `js/core/i18n/ar.js`,
   `js/core/i18n/plural.js`, `js/domain/localeContent.js`
 - **What it does** Two languages, both shipped, both first-class.
-- **Behaviours and states** 2,574 keys per language with exact key parity and placeholder parity,
+- **Behaviours and states** 2,589 keys per language with exact key parity and placeholder parity,
   gated by `tests/contracts.test.js`. `t(key, lang, params)` is synchronous (both dictionaries load
   before first paint, so a language switch never flashes). `dir` is `rtl` for Arabic and applied on
   `<html>`. Plurals go through `core/i18n/plural.js` and numerals through `digits()` (Arabic-Indic
@@ -537,6 +537,12 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   a card with no page to point at no longer claims a citation, a card whose citation pointed at the
   wrong book, number or narration now says what it actually is, and three cards that never had one say
   what they are instead of showing an empty space.
+- **The card note says what the words are.** Every item carries a `notes` field (989 of the 995 items
+  have text in it) and the card renders it as its attribution line (`js/ui/card.js:219`, printed at
+  `:334`). For most cards it names the narration ("Narrated by Aisha."); for six of the 329 du'a cards
+  it says the entry is not a du'a to recite at all - four describe a practice the Arabic names (the
+  Friday-prayer recitation, a ruqyah method, wudu for the evil eye, reciting al-Baqarah in full), one
+  is a fragment of narration, and one is an editorial note about what is done at a birth.
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
   treats them as boot-critical (Home shows library content with zero network). The phone bundles only
@@ -708,13 +714,18 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   | `qudsi`    | 40         |
   | **Total**  | **34,239** |
 
+  **The six collections ship Arabic alone.** The English translation was removed, so they carry no
+  hadith translation and no English search; the two forties keep their English, with a line saying
+  the source of that translation is not established (`hadith.translationProvenance`, singular
+  `hadith.translationProvenanceOne`). 34,157 of the 34,239 rows are in the six.
+
   Books load on demand (50 MB total). Text is data and is escaped before rendering. Chapter names in
   Arabic and per-hadith grades/narrators ship **only where a graded source exists**: until it does,
   the Two Sahihs badge is the only grade in the UI (D-09, L-03).
 
 - **Data source** the eight files plus `index.json` (which carries `books[].count`, the cross-check
   for the total).
-- **Strings** `hadith.*` (89), `hadith.grade.*`.
+- **Strings** `hadith.*` (91), `hadith.grade.*`.
 - **Native notes** 50 MB of text: store in Room or ship as compressed assets, and page it — the web
   app paginates and never renders a whole book at once.
 - **Done when** the book grid, a book reader and cross-book search all work offline for a downloaded
@@ -752,9 +763,13 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   index (`quran-roots.json`) and the uncapped full index (`quran-roots-full.json`). Coverage is
   contract-pinned in both directions: every corpus lemma has an entry and every entry has a lemma.
   Every lexical field resolves to a sourced list or an explicit applicability state rather than a
-  fabricated synonym; an empty array renders nothing.
+  fabricated synonym; an empty array renders nothing. A study that fails to load says so instead of
+  showing an empty sheet: `buildWordStudyFailedPanel` (`js/views/tafsirPanel.js:568`) renders
+  `wordStudy.failedTitle` ("Word Study didn't load") and `wordStudy.failedHint` ("The word, its
+  grammar and its sources did not arrive. Try again, or open the tafsir for this ayah instead.") with
+  a Retry button (`data-action="word-study-retry"`).
 - **Data source** the six files above (65 MB for the words tier).
-- **Strings** `wordStudy.*` (67), `roots.*` (19).
+- **Strings** `wordStudy.*` (68), `roots.*` (19).
 - **Native notes** The lexicon notes are **app-authored study notes**, not corpus data and not fatwa;
   keep the disclaimer and keep the "no entry → say nothing" behaviour.
 - **Done when** tapping any word in any surah yields either sourced detail or an honest empty state,
@@ -905,7 +920,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   Empty state: a Home with every panel hidden still renders the hero, tiles and a way back in.
 - **Data source** `state.library` (counts and categories), prayer times (D-13), `state.statistics`,
   `state.lastPosition`, `data/reflections.json`.
-- **Strings** `home.*` (91), `nudge.*` (10), `quickTile.*`, `worship.*` (22).
+- **Strings** `home.*` (101), `nudge.*` (10), `quickTile.*`, `worship.*` (22).
 - **Native notes** This screen is a scroll of independent cards; build each panel as its own composable
   with its own empty state so a missing corpus degrades one card, not the screen. The countdown must
   tick from a single ticker (the web app has one for prayer and one for Ramadan) — do not start a
@@ -930,7 +945,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   (`library-field-toggles`). A "restore all" path exists (`confirm-content-restore-library`). Empty
   state: a fully hidden catalog renders the empty state with a route back to restore.
 - **Data source** `state.library.documents` (the **lensed** documents, not `library.raw` — see X06).
-- **Strings** `library.*` (13), `content.*` (50), `mood.*` (12).
+- **Strings** `library.*` (13), `content.*` (49), `mood.*` (12).
 - **Native notes** Manage mode is a per-surface editing gesture, not a screen: it must not survive a
   navigation, and it must not be reachable by deep link.
 - **Done when** hiding a whole library in manage mode removes it from the browser and from search, and
@@ -960,7 +975,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   to the library (invariant I1). Empty state: a category whose items are all hidden renders the
   empty-state builder, not a blank list.
 - **Data source** lensed library documents; `state.counters` for progress.
-- **Strings** `category.*` (10), `card.*` (19), `count.*` (249), `content.*` (50).
+- **Strings** `category.*` (10), `card.*` (19), `count.*` (249), `content.*` (49).
 - **Native notes** The whole-card tap target is the most important detail on this screen. In Compose,
   put the counter on the card's own clickable and let the inner buttons consume their own clicks —
   a tap that misses a 33px pill by 4dp is the bug this rule exists to prevent.
@@ -1211,7 +1226,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   to the text, instead of relying on history luck. One tap switches between the two readers at the same
   ayah (`mushaf-open-in-study`, `study-open-in-mushaf`).
 - **Data source** the surah document plus the lazily loaded word/tafsir tiers.
-- **Strings** `study.*` (18), `wordStudy.*` (67), `tafsir.*` (11).
+- **Strings** `study.*` (18), `wordStudy.*` (68), `tafsir.*` (11).
 - **Native notes** One composable, two hosts (modal sheet and inline). Do not build two panels: the web
   app had to extract this module precisely because two copies drifted.
 - **Done when** the same ayah shows the same content in both hosts and the return path lands on the
@@ -1230,7 +1245,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   morphology. Missing data renders an honest empty state per block, never a fabricated gloss.
 - **Data source** `data/quran-words/`, `data/quran-word-study/`, `data/quran-dict.json`,
   `data/quran-roots*.json`.
-- **Strings** `wordStudy.*` (67), `study.wordSources`.
+- **Strings** `wordStudy.*` (68), `study.wordSources`.
 - **Native notes** 65 MB of word data: ship it as a downloadable tier with an explicit size, or bundle
   it. The popover must not block the reader while it loads — the web app shows a loading panel.
 - **Done when** any tapped word yields sourced detail or an explicit empty state, and the root list
@@ -1384,7 +1399,7 @@ screen (a full-screen mode, a sheet that owns a whole task). Order is the build 
   The month timetable opens as a modal with month navigation, `.ics` export and print. The "⋯" sheet
   hosts the sub-panels (S21). Empty state: no location renders the location chooser, not an error.
 - **Data source** the engine (D-13), `settings.prayer.*`, `state.dailyChecklist` for the log.
-- **Strings** `prayer.*` (140), `plog.*` (12), `traveler.*` (6).
+- **Strings** `prayer.*` (143), `plog.*` (12), `traveler.*` (6).
 - **Native notes** Use the device timezone but honour a saved city's IANA zone — the web app had a
   defect where times silently followed the phone's clock while the stored zone sat unused (fixed in
   v5.17.143). Request location once and reuse it for prayer and qibla.
@@ -1764,7 +1779,7 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
   layered: index failure (`hadith-retry-index`), book failure (`hadith-retry`), and a recovery list
   when some books fail (`hadith-recovery-more`).
 - **Data source** `data/hadith/index.json` + book files (D-08).
-- **Strings** `hadith.*` (89).
+- **Strings** `hadith.*` (91).
 - **Native notes** The grid must render with the index alone (a few KB), and a book must load only
   when opened — 50 MB of text cannot be eager.
 - **Done when** the grid renders offline from the index, and a failed book shows Retry rather than an
@@ -1888,20 +1903,24 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
 
 ### S43 — About, What's new and the feature guide
 
-- **ID** S43 · **Where** `js/views/about.js` (210 lines), `js/domain/whatsNew.js`,
+- **ID** S43 · **Where** `js/views/about.js` (240 lines), `js/domain/whatsNew.js`,
   `data/whats-new.json`, `js/app/updatePrompt.js`
 - **What it does** Answers what a person actually asks when they open About: what is this, what can it
   do for me, does it respect me, where does the content come from, how do I keep it.
 - **Behaviours and states** Sections: what it is; what you can do here (Qur'an, prayer, adhkar, manage,
   schedules, progress); What's new (tap to open, shows the beginning of each entry with an ellipsis
   when cut, and states that the notes are English for now); a feature guide whose rows open the
-  feature where it lives; offline and backup; privacy ("nothing you do leaves your device"); sources;
-  a verify note ("this app is a companion, not a scholar"); the version; and "built with vanilla HTML,
-  CSS and JavaScript". The hadith scope is stated in the sources block (Sunni canonical collections;
-  Shia collections out of scope). What's new can fail to load and says so
+  feature where it lives; offline and backup; privacy ("nothing you do leaves your device"); a sources
+  page; a verify note ("this app is a companion, not a scholar"); the version; and "built with vanilla
+  HTML, CSS and JavaScript". The sources page is a full section, not a disclosure
+  (`section.about-sources`): an intro (`about.attribIntro`), nine attribution rows
+  (`about.attribRow1`-`9` - the Qur'an and its mushaf line division, translations, tafsir, hadith,
+  du'as and adhkar, grammar and morphology, tajweed, and the type), then `about.attribFilesTitle`/`about.attribFilesBody` with
+  the reader's own files listed under it, then the hadith scope (`about.scopeSunni`: Sunni canonical
+  collections, Shia out of scope) and the verify note. What's new can fail to load and says so
   (`about.whatsNewUnavailable`) rather than showing a blank.
 - **Data source** `data/whats-new.json` (generated from `docs/RELEASES.md`), `APP_VERSION`.
-- **Strings** `about.*` (41).
+- **Strings** `about.*` (52).
 - **Native notes** Keep every disclosure sentence: privacy, sources, verify note, hadith scope. They
   are the app's trust surface, and a native rewrite that shortens them to "Made with ❤" removes the
   reason a careful reader trusts it.
@@ -1927,7 +1946,7 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
   path for content.
 - **Data source** `DEFAULT_SETTINGS`, `sanitizeSettings`, `PALETTES`, `SHAPES`, `THEME_MODES`,
   `CLOCK_FORMATS`, `SPEECH_RATES`, `ARABIC_TEXT_FONTS`, `TRANSLATION_EDITIONS`.
-- **Strings** `settings.*` (146), `backup.*` (12), `a11y.*` (8).
+- **Strings** `settings.*` (151), `backup.*` (12), `a11y.*` (8).
 - **Native notes** The accordion is one long screen with sections, not 13 screens: a reader who wants
   "the sound setting" scrolls and searches. Keep the deep link per section, it is how support answers
   "where is that switch".
@@ -1973,7 +1992,7 @@ pagesVisited}` per local day), totals, `state.hifzRecords`, `state.mushafPagesRe
   route. Scheduling a section or book (`content-schedule`) creates a recurring reminder.
 - **Data source** `settings.contentPrefs`; `library.raw` is the immutable source, `library.documents`
   the lensed output.
-- **Strings** `content.*` (50), `editor.*` (48).
+- **Strings** `content.*` (49), `editor.*` (48).
 - **Native notes** This is the most dangerous feature to port because it rewrites what every other
   screen reads. Keep the two-choke-point design: one function derives the lensed list, everything
   downstream reads only that. Anything that reads `raw` for display will show a deleted card.
@@ -2597,7 +2616,7 @@ in the other language.
 | `about.gd.mushaf`                        | Madani pages                        | 604                | 604                                                   | yes                   |
 | `mushaf.pageLabel`, `mushaf.jumpInvalid` | page bounds                         | 1–604              | 604 pages                                             | yes                   |
 | `about.gd.hadith`                        | books and narrations                | eight / 34,239     | 8 / 34,239                                            | yes                   |
-| `about.hadithSources`                    | six canonical + two forties; 34,239 | 8 books, 34,239    | 8 / 34,239                                            | yes                   |
+| `about.attribRow5`                       | the hadith row: six books, Arabic alone, 34,157 | 8 books, 34,239 | 8 / 34,239 | yes |
 | `hadith.sourceNote`                      | six canonical + two forties         | 8 books            | 8                                                     | yes                   |
 | `title.quiz`, `quiz.title`               | the Names                           | 99                 | 99 (`asma.json`)                                      | yes                   |
 | `quiz.intro`                             | rounds drawn from the 99            | {n} = 10 of 99     | `QUIZ_LENGTH` 10, 99 items                            | yes                   |
@@ -2643,7 +2662,7 @@ should generate its string resources from these files rather than retyping anyth
 ### 8.1 The dictionary
 
 - **Files**: `js/core/i18n/en.js` and `js/core/i18n/ar.js`, loaded by `js/core/i18n.js`.
-- **Size**: **2,574 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
+- **Size**: **2,589 keys each**, exactly. Parity of key sets **and** placeholder sets is a build gate
   (`tests/contracts.test.js`), so a key added in one language and not the other fails the release.
 - **Lookup**: `t(key, lang, params)` is synchronous, because both dictionaries load before first paint;
   a language switch therefore never flashes an untranslated frame. A missing key renders the key
@@ -2658,9 +2677,9 @@ should generate its string resources from these files rather than retyping anyth
 
 ### 8.2 The 85 namespaces, with key counts
 
-`count` 249 · `settings` 146 · `audio` 144 · `prayer` 140 · `mushaf` 113 · `home` 91 · `hadith` 89 ·
-`zakat` 72 · `wordStudy` 67 · `offline` 65 · `ramadan` 62 · `practice` 61 · `stats` 60 · `content` 50 ·
-`editor` 48 · `about` 41 · `tasbih` 37 · `quran` 36 · `onboarding` 35 · `qibla` 34 · `journal` 34 ·
+`count` 249 · `settings` 151 · `audio` 144 · `prayer` 143 · `mushaf` 113 · `home` 101 · `hadith` 91 ·
+`zakat` 72 · `wordStudy` 68 · `offline` 65 · `ramadan` 62 · `practice` 61 · `stats` 60 · `content` 49 ·
+`editor` 48 · `about` 52 · `tasbih` 37 · `quran` 36 · `onboarding` 35 · `qibla` 34 · `journal` 34 ·
 `title` 33 · `calendar` 31 · `search` 30 · `khatma` 30 · `hifz` 29 · `nav` 28 · `tajweedCourse` 27 ·
 `palette` 25 · `common` 25 · `kids` 25 · `fasting` 23 · `focus` 22 · `review` 22 · `quiz` 22 ·
 `worship` 22 · `garden` 21 · `viewMenu` 21 · `stale` 21 · `card` 19 · `checklist` 19 · `roots` 19 ·

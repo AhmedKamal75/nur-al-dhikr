@@ -208,7 +208,7 @@ until they exist, the Two-Sahihs badge stays the only grade in the UI.
 
 ## Ahadeeth library (data/hadith/)
 
-The Ahadeeth texts (Arabic + English) are sourced through the
+The Ahadeeth texts are sourced through the
 [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) dataset
 pipeline (edition dumps, cached in scripts/cache/hadith/ outside the app dir
 and transformed by scripts/build-hadith.mjs). The source repository publishes
@@ -225,9 +225,15 @@ works in the public domain.
   through the same gates, restoring content built on the parallel
   v3.15.0 line — the library totals 34,239 hadith, locked by a permanent
   test gate.
-- The build enforces 1:1 Arabic↔English alignment by hadith number and
-  drops sunnah.com's non-hadith book-introduction placeholders (203 rows
-  in Muslim, 9 in Bukhari).
+- **The six collections ship Arabic alone.** The English translation was
+  removed, so they carry no hadith translation and no English search; the Forty
+  of an-Nawawi and the Forty Hadith Qudsi keep their English, and the source of
+  that translation is not established in our records. The 34,239 rows above are
+  unchanged; 34,157 of them are in the six collections.
+- The build's 1:1 Arabic↔English alignment gate was written when all eight books
+  carried English; since the removal only the two forties have an English side to
+  align. The build also drops sunnah.com's non-hadith book-introduction
+  placeholders (203 rows in Muslim, 9 in Bukhari).
 - Chapter (book) headings were shipped in English only until v5.17.309;
   their Arabic names are sourced and recorded in the section below.
 - (v5.17.310) Section membership comes from sunnah.com's published book ranges

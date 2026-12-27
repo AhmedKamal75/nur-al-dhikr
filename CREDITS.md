@@ -10,6 +10,9 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
   Sunan Abu Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah —
   plus the Forty Hadith of an-Nawawi and Forty Hadith Qudsi — classical
   public-domain works (13th century and earlier). 34,239 hadith total.
+- The six collections ship **Arabic alone**: the English translation was removed,
+  so they carry no hadith translation and no English search. The two forties keep
+  their English, whose source is not established in our records.
 - Machine-readable editions: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
   The repository publishes a public-domain/Unlicense dedication, but that does
   not by itself settle the redistribution terms of every upstream translation
