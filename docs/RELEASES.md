@@ -22,6 +22,12 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.373 - The du'a cards say what the words are, not what we changed
+
+Date: 2026-12-27
+
+- The note under a du'a card used to carry our own record - the date we corrected a citation, what the card used to cite, that a line had been removed. It now says only what the words are, a variant or a composite or a practice rather than a saying, and where they are. This covers both languages, and nothing was removed that told you about the words themselves.
+
 ## v5.17.372 - The Sources page says exactly what it compared, and against what
 
 Date: 2026-12-27

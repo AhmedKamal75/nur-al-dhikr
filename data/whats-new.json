@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.373",
+      "title": "The du'a cards say what the words are, not what we changed",
+      "titleAr": null,
+      "date": "2026-12-27",
+      "en": "The note under a du'a card used to carry our own record - the date we corrected a citation, what the card used to cite, that a line had been removed. It now says only what the words are, a variant or a composite or a practice rather than a saying, and where they are. This covers both languages, and nothing was removed that told you about the words themselves.",
+      "ar": null
+    },
+    {
       "version": "5.17.372",
       "title": "The Sources page says exactly what it compared, and against what",
       "titleAr": "صفحة المصادر تسمّي ما أُغفل في المقارنة وما قوبل به النصّ",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The calculation line used to sit under the countdown on the prayer card, where nothing said what it was for. It is now on the home prayer strip and in the settings, and the strip names the method once instead of twice in one sentence. Also in this version, 88 du'as in the library were pointing at narrations that do not carry their words; they now point at the page that does. The Arabic text did not change.",
       "ar": "كان سطر طريقة الحساب يجلس تحت العدّاد في بطاقة الصلاة، لا يعرف القارئ بما يتّصل؛ صار في مكانه: شريط الصلاة في الرئيسية والإعدادات، وصار الشريط نفسه يسمّي الطريقة مرة واحدة بعد أن كان يسمّيها مرتين في سطر واحد. وفي هذه النسخة صُحّحت مراجع ٨٨ دعاءً في المكتبة: كانت تشير إلى حديث لا يحمل الدعاء، وصارت تشير إلى الصفحة التي تحمله. والنص العربي لم يتغيّر حرفًا."
-    },
-    {
-      "version": "5.17.368",
-      "title": "The app stops asking for a location it was refused",
-      "titleAr": "التطبيق لا يسأل عن الموقع من رفضه مرة",
-      "date": "2026-12-27",
-      "en": "A request used to go out to a browser that had already refused the permission: it failed with nothing to show for it, and the reader was left where they started. The app now reads the browser's answer when it starts and remembers it, so it does not ask again unless you allow it. Also in this version: the Prayer card names its calculation method once, and the two-page line appears only where two pages can be shown.",
-      "ar": "كان الطلب يذهب إلى متصفح رفض الإذن من قبل، فيضيع بلا فائدة ولا يظهر شيء. صار التطبيق يقرأ جواب المتصفح عند الإقلاع ويتذكّره، فلا يسأل مرة أخرى إلا إذا أذنت أنت. وفي هذه النسخة أيضًا: بطاقة الصلاة تسمّي طريقة الحساب مرة واحدة، وسطر الصفحتين لا يظهر إلا حيث ينفع."
     }
   ]
 }
