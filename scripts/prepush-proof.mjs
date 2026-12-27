@@ -53,6 +53,10 @@ if (piece === 'e2e') {
   }
   name = `e2e-${shard.split('/')[0]}`;
   extra = [`--shard=${shard}`];
+  // The suite has killed this box twice at full parallelism; a worker count is
+  // part of the run, not a detail.
+  const w = process.argv.indexOf('--workers');
+  if (w !== -1) extra.push(`--workers=${process.argv[w + 1]}`);
 }
 
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
