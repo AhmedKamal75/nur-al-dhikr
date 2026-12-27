@@ -1827,7 +1827,7 @@ export const en = {
   // provenance page exists to be true, not tidy. The Arabic is Main's, verbatim;
   // this English is written from it and reviewed before it ships.
   'about.attribIntro':
-    'What this app carries is not ours. The Qur\u2019an text is the Hafs text as printed in the Madinah mushaf; the tafsir editions are their authors\u2019; the hadith are the books with their chains; the adhkar are their compilations\u2019; the type belongs to its makers. Each one is named below, so you know where what you read came from, and can go back to it if you want.',
+    'What this app carries is not ours. The Qur\u2019an text is the Hafs text as printed in the Madinah mushaf; the tafsir editions are their authors\u2019; the hadith are from their books, as those books transmit them, with the number and the book named on every card; the adhkar are their compilations\u2019; the type belongs to its makers. Each one is named below, so you know where what you read came from, and can go back to it if you want.',
   'about.attribRow1':
     'Qur\u2019an text: the Hafs text as in the Madinah mushaf, identified by its marks rather than by its supplier\u2019s claim - ignoring spacing, verse markers, tatweel and the hizb mark, it agrees with the Complex\u2019s digital edition as published by Quran.com in 6,234 of 6,236 verses; the two that differ, 2:72 and 11:41, differ by one mark each. Terms of reuse not established.',
   'about.attribRow2':
