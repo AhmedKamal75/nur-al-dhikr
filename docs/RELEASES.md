@@ -28,9 +28,9 @@ Date: 2026-12-27
 
 - A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. The two parts are now compared before anything is drawn, and a page that cannot be filled shows the same retry a failed download shows.
 
-Arabic title: PLACEHOLDER
+Arabic title: الصفحة التي لا تكتمل تقول ذلك
 
-Arabic: PLACEHOLDER
+Arabic: تُجلب صفحة المصحف على مرحلتين، وكانت الصفحة إذا وصلت مرحلتها الثانية ناقصة ترسم إطارها ورقمها وخمسة عشر سطرًا فارغًا، بلا رسالة ولا إعادة، ويُدعى القارئ إلى الانتقال من صفحة بيضاء. صار الجزآن يُقارنان قبل أن يُرسم شيء، والصفحة التي لا تكتمل تُظهر إعادة المحاولة نفسها التي يُظهرها فشل التنزيل.
 
 ## v5.17.363 - The printed page costs nothing until it is asked for
 

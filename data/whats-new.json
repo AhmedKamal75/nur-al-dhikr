@@ -4,10 +4,10 @@
     {
       "version": "5.17.364",
       "title": "A page that cannot be filled says so",
-      "titleAr": "PLACEHOLDER",
+      "titleAr": "الصفحة التي لا تكتمل تقول ذلك",
       "date": "2026-12-27",
       "en": "A mushaf page is fetched in two parts, and when the second part arrived incomplete the page still drew its frame, its page number and its fifteen lines with nothing in them: no message, no retry, and a reader invited to turn on from a blank page. …",
-      "ar": "PLACEHOLDER"
+      "ar": "تُجلب صفحة المصحف على مرحلتين، وكانت الصفحة إذا وصلت مرحلتها الثانية ناقصة ترسم إطارها ورقمها وخمسة عشر سطرًا فارغًا، بلا رسالة ولا إعادة، ويُدعى القارئ إلى الانتقال من صفحة بيضاء. صار الجزآن يُقارنان قبل أن يُرسم شيء، والصفحة التي لا تكتمل تُظهر إعادة المحاولة نفسها التي يُظهرها فشل التنزيل."
     },
     {
       "version": "5.17.363",
