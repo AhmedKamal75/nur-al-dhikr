@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 443
+- js modules: 304 — data files: 34 — tests: 444
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -418,7 +418,7 @@ job: (v5.17.226, C41) controller for the cross-tab strip. Holds the one current 
 
 job: (no header comment)
 
-- exports: `maybeOpenRoutePanel` (function), `kidsRerouteHash` (function), `resetEphemeralCaches` (function), `resetStaleFetchGuards` (function), `onStateChange` (function)
+- exports: `maybeOpenRoutePanel` (function), `syncReaderWindow` (function), `kidsRerouteHash` (function), `resetEphemeralCaches` (function), `resetStaleFetchGuards` (function), `onStateChange` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5540,6 +5540,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncPlayerIdleArmed`: `js/app/audioEngine.js`
 - `syncPlayingState`: `js/services/mediaSession.js`
 - `syncPrayerRibbonStack`: `js/views/home.js`
+- `syncReaderWindow`: `js/app/stateSub.js`
 - `syncReadingTimer`: `js/app/readingTimer.js`
 - `syncTasbihWake`: `js/app/tasbihWakeLock.js`
 - `t`: `js/core/i18n.js`
@@ -8751,6 +8752,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncplayeridlearmed`: `js/app/audioEngine.js`
 - `syncplayingstate`: `js/services/mediaSession.js`
 - `syncprayerribbonstack`: `js/views/home.js`
+- `syncreaderwindow`: `js/app/stateSub.js`
 - `syncreadingtimer`: `js/app/readingTimer.js`
 - `synctasbihwake`: `js/app/tasbihWakeLock.js`
 - `synonyms`: `js/domain/lexicalProvenance.js`
@@ -9403,6 +9405,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/quiz-memory-5.2.85.test.js` — UP-08 cross-session weak-item memory. Pure domain + reducer + restore checks (no DOM, no network). (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/quiz.js`)
 - `tests/quiz-mistakes-5.2.80.test.js` — UP-08: missed ids feed a review round. Pure reducer + deck-builder checks (randomness only shuffles; membership assertions stay deterministic). (pins: `../js/app/quizDeck.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/quran-cards-match-mushaf.test.js` — every Qur'anic card, in every catalog file, is checked against the mushaf. A card whose reference is a Qur'anic verse must be a substring of that surah, compared by folded skeleton. This is the check… (pins: —)
+- `tests/quran-deeplink-rearm.test.js` — (v5.17.374, reviewer) the deep-link fix has a test, because a fix with no test lasts until the next refactor. A deep link into a long surah lands in two steps: the surah renders, then the (pins: `../js/app/rt.js`, `../js/app/stateSub.js`, `../js/core/config.js`)
 - `tests/quran-face-coverage.test.js` — a face offered for Qur'an text must be able to set every mark that text uses. WHY THIS EXISTS (pins: `../js/core/config/views.js`)
 - `tests/quran-invalid-route.test.js` — (no header comment) (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quran-last-opened.test.js` — (C66) the surah list marks the last surah that was opened, with a quiet text chip. It reads the bookmark's surah only: no position inside the surah, no number, no extra focus stop, no change to (pins: `../js/core/config.js`, `../js/views/quran.js`)

@@ -34,14 +34,17 @@ function arg(name) {
 const verdict = arg('verdict').trim();
 const relayedBy = arg('relayed-by').trim();
 const verdictId = arg('verdict-id').trim();
-if (!verdictId) {
+if (!/^[a-z]+-[A-Za-z0-9]{10,}$/.test(verdictId)) {
   console.error(
     "review-marker: a marker records the reviewer's message id, so the verdict can be looked up."
   );
   console.error(
     'review-marker: pass --verdict-id "<the id of the message the verdict arrived in>".'
   );
-  console.error('review-marker: without it the verdict is a free string the pushing agent typed.');
+  console.error(
+    'review-marker: it must look like a message id (agentmsg-..., chatmsg-...), because an'
+  );
+  console.error('review-marker: anchor an agent types and the tool discards is not an anchor.');
   process.exit(1);
 }
 if (!relayedBy) {
@@ -87,7 +90,7 @@ if (existsSync(path) && !process.argv.includes('--force')) {
 const when = new Date().toISOString();
 writeFileSync(
   path,
-  `head: ${head}\nverdict: ${verdict}\nrelayed_by: ${relayedBy}\nwritten: ${when}\n`,
+  `head: ${head}\nverdict: ${verdict}\nverdict_id: ${verdictId}\nrelayed_by: ${relayedBy}\nwritten: ${when}\n`,
   'utf8'
 );
 console.log(`review-marker: wrote ${path}`);

@@ -132,7 +132,7 @@ function isSelfRenderedSettingsUpdate(action) {
  * data-gated on the loaded surah doc, so pre-load skeletons never arm
  * a window for a surah with no ayahs yet.
  */
-function syncReaderWindow(state) {
+export function syncReaderWindow(state) {
   const number = state.activeParams?.id;
   if (number == null || number === '') return false;
   const surah = state.quran?.surahs?.[number];
@@ -151,7 +151,7 @@ function syncReaderWindow(state) {
   // again on the list that is actually there is the difference between 1.9px
   // and 146px off centre. Only when the window actually changed.
   if (ayParam && next.ayParam === ayParam && state.readerWindow?.ayParam !== ayParam) {
-    rearmFocusAyah(store.getState());
+    rearmFocusAyah(state);
   }
   return true;
 }

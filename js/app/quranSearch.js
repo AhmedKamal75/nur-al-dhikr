@@ -178,7 +178,10 @@ export function rearmFocusAyah(state) {
   rt.ayahSettledKey = null;
   rt.pendingAyahScroll = { ay: String(ay), queryKey: key };
   rt.ayahRevealDeadline = Date.now() + AYAH_REVEAL_WAIT_MS;
-  requestAnimationFrame(revealPendingAyah);
+  // A browser has requestAnimationFrame; a test process does not, and the
+  // re-arm has to be observable there or nothing would catch its removal.
+  const next = globalThis.requestAnimationFrame ?? ((fn) => setTimeout(fn, 0));
+  next(revealPendingAyah);
 }
 
 function cancelPendingAyahReveal() {

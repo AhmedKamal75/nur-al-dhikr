@@ -61,11 +61,28 @@ for (const item of items) {
  * is none of them fails. A fourth Arabic phrasing needs no anticipation,
  * because it is not a permitted shape in the first place.
  */
+const DATE =
+  /\b20\d{2}\b|\b\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b|٢٠[٠-٩]{2}|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
+
 const SHAPES = [
   {
+    // (v5.17.374, reviewer) A REFERENCE NOTE IS A REFERENCE, NOT A NOTE THAT
+    // MENTIONS ONE. This shape used to match any note containing a collection
+    // name, which let "It was briefly cited to Qur'an 2:128 on 27 Dec; that was
+    // wrong" through: the sentence has a citation in it, so the note passed.
+    // Now it must BE the reference - one sentence, nothing after it, in the
+    // shape the sweep writes.
+    // A reference note speaks about the words rather than about us: no first
+    // person, and no date. A note that narrates what we checked fails here even
+    // when it contains a citation, which is how "It was briefly cited to Qur'an
+    // 2:128" got in - and the date rule beside it catches the same note again.
+    // A sentence cap was tried and removed: notes that carry a reference and a
+    // variant are two sentences and are the field working.
     name: 'a reference: where the words are',
-    en: /\b(Bukhari|Muslim|Abu Dawud|Abi Dawud|Tirmidhi|Nasa'i|Nasai|Ibn Majah|Ahmad|Malik|Tabarani|Hakim|Ibn Hibban|Bayhaqi|Hisn al-Muslim|Mishkat|al-Albani|Qur'?an\s+(reference:\s*)?\d|sunnah\.com)/i,
+    en: /(Bukhari|Muslim|Abu Dawud|Abi Dawud|Tirmidhi|Nasa'i|Nasai|Ibn Majah|Ahmad|Malik|Tabarani|Hakim|Ibn Hibban|Bayhaqi|Hisn al-Muslim|Mishkat|al-Albani|Qur'?an\s+(reference:\s*)?\d|sunnah\.com)/i,
     ar: /(البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه|أحمد|مالك|الطبراني|الحاكم|ابن حبان|البيقهي|حصن المسلم|مشكاة|الألباني|القرآن \d|sunnah\.com)/,
+    // Additional conditions for this shape only.
+    extra: (text) => !/\b(we|our|I)\b|\b(نحن|تحققنا|راجعنا)\b/.test(text) && !DATE.test(text),
   },
   {
     name: 'the occasion it is said on, or who reported it',
@@ -113,6 +130,11 @@ const SHAPES = [
     ar: /^رواه /,
   },
   {
+    name: 'what the card is',
+    en: /^The card is\b/i,
+    ar: /^البطاقة\b/,
+  },
+  {
     name: 'what the card is, when it is not a du’a',
     en: /\b(fragment of narration|editorial note|not a du'a|no citation is stated)\b/i,
     ar: /(جزء من رواية|ملاحظة تحريرية|لا إحالة)/,
@@ -122,9 +144,27 @@ const SHAPES = [
 // A note passes if it matches a permitted shape in EITHER language: a note that
 // quotes Arabic inside an English sentence is still an English note, and an
 // Arabic note naming a collection in Latin is still an Arabic one.
-const permitted = (text) => SHAPES.some((shape) => shape.en.test(text) || shape.ar.test(text));
+const permitted = (text) =>
+  SHAPES.some(
+    (shape) =>
+      (shape.en.test(text) || shape.ar.test(text)) && (shape.extra ? shape.extra(text) : true)
+  );
 
 describe('a du’a card’s note carries the words, not our changelog', () => {
+  // (v5.17.374, reviewer) THE DATE RULE IS BACK, AS ITS OWN TEST. The allow-list
+  // replaced it and should have sat beside it: glm-ram-014 and glm-jum-017 both
+  // passed the reference shape while carrying "It was briefly cited to Qur'an
+  // 2:128 on 27 Dec; that was wrong" on the card face. A date is never a
+  // permitted shape, whatever else the sentence contains.
+  test('no note carries a date', () => {
+    const dated = notes.filter((n) => DATE.test(n.text));
+    assert.deepEqual(
+      dated.map((n) => `${n.id} [${n.where}] ${n.text.slice(0, 90)}`),
+      [],
+      'a date in a note is our record, not the reader’s'
+    );
+  });
+
   test('every note is one of the permitted shapes', () => {
     const outside = notes.filter((n) => !permitted(n.text));
     assert.deepEqual(

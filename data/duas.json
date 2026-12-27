@@ -5981,7 +5981,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The card joins two things: «اللهم اغفر لي ولوالدي» (not in Qur'an 17:24 and not found in any narration of the six collections; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي») and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24, «رب ارحمهما كما ربياني صغيرا»). It was briefly cited to Qur'an 17:24 on 27 Dec and the app's mushaf check rejected it, correctly: only the tail is the verse. The previous citation, Muslim 1631, is «إذا مات الإنسان انقطع عمله» and does not carry these words either. This card needs a decision, not a citation."
+            "notes": "The card joins two things: «اللهم اغفر لي ولوالدي» and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24). Only the tail is the verse; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي». This card needs a decision, not a citation."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6712,7 +6712,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Also: Quran 2:201. The card is Qur'an 2:201. The words match the mushaf under the app's own skeleton check."
+            "notes": "Also: Quran 2:201."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -7032,7 +7032,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse."
+            "notes": "The card is not a verse."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7860,7 +7860,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Tirmidhi 3434 and Hisn 195 carry the same formula ending «التواب الغفور» instead. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse, and the app's own mushaf check caught it."
+            "notes": "Tirmidhi 3434 and Hisn 195 carry the same formula ending «التواب الغفور» instead. The card is not a verse."
           },
           "grade": "Hasan",
           "custom_grade": {
