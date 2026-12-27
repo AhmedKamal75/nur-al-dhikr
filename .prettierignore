@@ -44,3 +44,8 @@ android/app/src/main/assets/mushaf/
 # citation map did on 26 December: the generator writes a correct single-line file, the
 # format check calls it unformatted, and a correct asset turns a build red.
 android/app/src/main/assets/mushaf-index/surah-pages.json
+
+# (5.17.357) the composite pages ship exactly as the page agent built them;
+# scripts/build-mushaf-composite.mjs reads these files and must see their
+# bytes unchanged.
+assets/mushaf-pages/

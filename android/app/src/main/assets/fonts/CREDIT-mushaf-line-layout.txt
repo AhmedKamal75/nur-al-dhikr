@@ -1,24 +1,25 @@
 Mushaf line layout — Quranic Universal Library (QUL)
 
-The native mushaf page keeps the line breaks of a printed Madinah mushaf: which
-words of each page sit on which of its fifteen lines (eight on the first two
-pages). That layout is not ours and it is not computed by this app. It is
-transcribed from the King Fahd Glorious Quran Printing Complex's 1405H edition
-by the Quranic Universal Library, and used here under the Creative Commons
+The mushaf page keeps the line breaks of the printed Madinah page: which words
+of each page sit on which of its fifteen lines (eight on the first two pages).
+That layout is not ours and it is not computed by this app. It is the King Fahd
+Glorious Quran Printing Complex's own 1421H (V2) edition division, published by
+the Quranic Universal Library, and used here under the Creative Commons
 Attribution 4.0 licence (CC BY 4.0).
 
-- Source of the transcription: Quranic Universal Library, mushaf layouts
-  (KFGQPC V1, 15 lines, 1405H print), https://qul.tarteel.ai/
-- Edition transcribed: King Fahd Glorious Quran Printing Complex, Al-Madinah
-  al-Munawwarah, 1405H
+- Source of the layout: Quranic Universal Library, QCF V2 (1421H print),
+  15 lines, https://qul.tarteel.ai/
+- Edition: King Fahd Glorious Quran Printing Complex, Al-Madinah al-Munawwarah,
+  1421H (V2)
 - Licence: Creative Commons Attribution 4.0 International,
   https://creativecommons.org/licenses/by/4.0/
 
+Correction, 27 December 2026. This file used to credit the 1405H (V1) print. That
+was wrong for the page it describes: the shipped division is V2's, the per-page
+glyph fonts are V2's, and the plate the page's art is cut from is a V2 page. The
+old line credited an edition the page is not, and it went unnoticed because
+nothing compared the credit against the data it was describing.
+
 What is ours: the Qur'an text on the page. The words come from this app's own
 corpus, unchanged, and the layout is applied to them as word ranges - the
-transcription carries line boundaries, not text.
-
-What is not exact: the transcription is a transcription. Compared against a
-photograph of page 534 of the printed edition, two of the twelve visible lines
-break one or two words earlier than the print does. So the page follows a
-published Madinah print's line breaks; it does not claim to be the print.
+layout carries line boundaries, not text.

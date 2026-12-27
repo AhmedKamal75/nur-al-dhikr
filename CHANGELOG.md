@@ -1,3 +1,11 @@
+# v5.17.357 - Two pages are the printed page itself
+
+- Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. The words are still selectable and a tap still opens its word study, and every other page of the mushaf is unchanged.
+
+# v5.17.356 - The page breaks its lines where the printed page breaks them
+
+- On the pages where a line ended a word early, it now ends where the printed Madinah page ends it. From page 451 to the end of the book our line breaks sat one word behind the print, on a hundred and fifty-four pages; the words, the verses and the surah headings are unchanged, and what moved is only where a line stops.
+
 # v5.17.355 - The page is set a little larger
 
 - The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. The lines keep the printed page's own breaks and the page keeps its shape.

@@ -26,6 +26,11 @@ when the caller pipes its output somewhere and the exit status is lost.
 
 Never pipe it. If you do, read `${PIPESTATUS[0]}`, not the pipe's status.
 
+Any change to `data/mushaf` requires `npm run compress-data` before the suite: a
+stale `.gz` twin fails the parity test, whose diff of two ~450KB strings is large
+enough to kill the test runner, and it presents as a memory fault in the machine
+rather than as a data file out of date.
+
 The repo root **is** the deployable site (GitHub Pages). `node_modules/`
 never ships; `data/` and `assets/icons/` are git-ignored build/packaging
 inputs — don't commit them.

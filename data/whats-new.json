@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.357",
+      "title": "Two pages are the printed page itself",
+      "titleAr": "صفحتان صارتا الصفحة المطبوعة نفسها",
+      "date": "2026-12-27",
+      "en": "Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. …",
+      "ar": "الصفحتان ٥٣٨ و٥٣٧ صارتا الآن الصفحة المدنية المطبوعة نفسها لا رسمًا لها: حروف المجمع نفسها، وإطارها، وخرطوشتا العنوان، وأوسمة الآيات، على عرض السطر المطبوع. والكلمات ما زالت قابلة للتحديد، والنقر على الكلمة يفتح دراستها، وسائر صفحات المصحف لم تتغيّر."
+    },
+    {
       "version": "5.17.356",
       "title": "The page breaks its lines where the printed page breaks them",
       "titleAr": "الصفحة تقطع أسطرها حيث يقطعها المطبوع",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "In fullscreen the page is now drawn at the printed page's own shape and centred, instead of a frame stretched to the height of the screen, so the text fills its page and what is left of the screen is paper around a page. …",
       "ar": "تُرسم الصفحة في ملء الشاشة الآن بهيئة الصفحة المطبوعة نفسها وتُوسَّط، بدل إطار يُمَدّ إلى ارتفاع الشاشة، فيملأ النص صفحته ويبقى من الشاشة ورقٌ حول صفحة. وخط المصحف صار شهرزاد الجديد، وهو أقرب إلى المطبوع من أميري، بحروف أكثر استدارة ومسافة أقل بين الكلمات. ويحمل كل علامات النص، بينما كان الخط القديم يستعير إحداها من خط احتياطي."
-    },
-    {
-      "version": "5.17.352",
-      "title": "Manual zoom no longer pushes the page past its foot",
-      "titleAr": "التكبير اليدوي لا يدفع الصفحة إلى ما بعد أسفلها",
-      "date": "2026-12-27",
-      "en": "Zooming the page by hand now keeps every line inside the page. In fullscreen the row height follows the page's own type, and at the top of the zoom slider that made fifteen rows taller than the column; the hand-zoom setting keeps the fixed row it had, so nothing runs past the…",
-      "ar": "تكبير الصفحة يدويًا يُبقي كل سطر داخل الصفحة الآن. كان ارتفاع الصف يتبع خطّ الصفحة في ملء الشاشة، وفي أعلى شريط التكبير صار خمسة عشر صفًّا أطول من العمود؛ ووضع التكبير اليدوي يحتفظ بصفّه الثابت، فلا شيء يتجاوز أسفل الصفحة."
     }
   ]
 }

@@ -18,6 +18,13 @@ export const ROUTE_CSS = Object.freeze({
     views: Object.freeze([VIEWS.MUSHAF, VIEWS.QURAN, VIEWS.ROOTS]),
     href: 'assets/css/quran.css',
   }),
+  // (2026-12-27) the two composite pages' own styles, scoped under
+  // .mushaf-page--composite. Same views as quran.css: it can only match a
+  // mushaf page, and every one of its selectors is scoped, so it cannot leak.
+  mushafComposite: Object.freeze({
+    views: Object.freeze([VIEWS.MUSHAF, VIEWS.QURAN, VIEWS.ROOTS]),
+    href: 'assets/css/mushaf-composite.css',
+  }),
   tajweedCourse: Object.freeze({
     views: Object.freeze([VIEWS.TAJWEED_COURSE]),
     href: 'assets/css/tajweed-course.css',

@@ -22,6 +22,23 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.357 - Two pages are the printed page itself
+
+Date: 2026-12-27
+
+- Pages 538 and 537 are now the printed Madinah page itself rather than a drawing of it: the Complex's own letterforms, its frame, its heading cartouches and its ayah medallions, at the printed measure. The words are still selectable and a tap still opens its word study, and every other page of the mushaf is unchanged.
+
+Arabic title: صفحتان صارتا الصفحة المطبوعة نفسها
+
+Arabic: الصفحتان ٥٣٨ و٥٣٧ صارتا الآن الصفحة المدنية المطبوعة نفسها لا رسمًا لها: حروف المجمع نفسها، وإطارها، وخرطوشتا العنوان، وأوسمة الآيات، على عرض السطر المطبوع. والكلمات ما زالت قابلة للتحديد، والنقر على الكلمة يفتح دراستها، وسائر صفحات المصحف لم تتغيّر.
+
+Corrections carried by this change:
+
+- The credit for the line division named the 1405H (V1) print. The page ships V2 1421H - its glyph fonts, its division and its plate - so the credit now names V2, and says why the old line was wrong.
+- The re-pagination cost attached to the 1441 edition is withdrawn: on the pages measured, that edition has the same fifteen-line division as the 1421 print, so what differs is the setting and the ornaments, not the page breaks.
+- The claim that the 1441 vector outlines would land on the plate without per-line fitting is withdrawn. Measured, they do not: the text block and the pitch do not match the plate and no single scale lands them on it.
+- The selectable layer had still been built as per-word absolute boxes in the build, which lays each word out independently and copies a line with no spaces between its words. It is now normal flow, one block per line, a real space inside every word span, and the copy carries the words apart.
+
 ## v5.17.356 - The page breaks its lines where the printed page breaks them
 
 Date: 2026-12-27
