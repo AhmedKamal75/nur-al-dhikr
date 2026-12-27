@@ -42,6 +42,9 @@ import org.robolectric.annotation.Config
  * that agrees with what actually rendered. A third surface, shorter than the
  * page, proves the final line is reachable and still inside the margin at
  * maximum scroll.
+ *
+ * The page BOX carries mushaf-page-box; the root surface's mushaf-page tag
+ * belongs to the capture tests that tap and pinch the reader's surface.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34], qualifiers = "w440dp-h760dp-xxhdpi")
@@ -81,7 +84,7 @@ class MushafGridGeometryTest {
 
         val tol = tolerance()
         val margin = marginPx()
-        val page = rule.onNodeWithTag("mushaf-page").fetchSemanticsNode().boundsInRoot
+        val page = rule.onNodeWithTag("mushaf-page-box").fetchSemanticsNode().boundsInRoot
         val column = rule.onNodeWithTag("mushaf-column").fetchSemanticsNode().boundsInRoot
 
         // The column is the page inset by the margin on all four sides.
