@@ -144,23 +144,27 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
   });
 });
 
-describe('compactPrayerMethodLine: focal surfaces stay readable', () => {
-  test('EN names the method, Asr convention, and source qualifier', () => {
+// (v5.17.369, video walk) The hero line was three method facts in the most
+// prominent line on the Prayer tab: the institution twice, the Asr clause
+// naming three schools, and "Source (unverified)" on the worldwide default.
+// It names the method once now; everything else stays in prayerMethodLine,
+// which Calculation settings renders. These assertions were restated to that
+// ruling, not narrowed to reach green: the full summary is still asserted in
+// the block above, unchanged.
+describe('compactPrayerMethodLine: the hero names the method once', () => {
+  test('EN names the method and nothing else', () => {
     const line = compactPrayerMethodLine({ method: 'Karachi', asr: 'Hanafi' }, 'en');
-    assert.ok(line.includes(en['prayer.method.Karachi']));
-    assert.ok(line.includes(en['prayer.asrMethod']));
-    assert.ok(line.includes(en['prayer.asr.Hanafi']));
-    assert.ok(line.includes(en['prayer.methodSource'].split('{body}')[0].trim()));
+    assert.equal(line, en['prayer.method.Karachi']);
+    assert.ok(!line.includes(en['prayer.asrMethod']));
+    assert.ok(!line.includes(en['prayer.asr.Hanafi']));
+    assert.ok(!line.includes(en['prayer.methodSource'].split('{body}')[0].trim()));
   });
 
-  test('AR localizes the Asr convention and source qualifier safely', () => {
+  test('AR names the method once, degrades hostile prefs, and says nothing about provenance', () => {
     const line = compactPrayerMethodLine({ method: '__proto__', asr: 'zzz' }, 'ar');
-    assert.ok(line.includes(ar['prayer.method.MWL']));
-    assert.ok(line.includes(ar['prayer.asr.Standard']));
-    assert.ok(line.includes(ar['prayer.methodSource'].split('{body}')[0].trim()));
-    assert.ok(!line.includes('Source (unverified):'));
-    assert.ok(!line.includes('Standard'));
-    assert.ok(!line.includes('MWL'));
+    assert.equal(line, ar['prayer.method.MWL']);
+    assert.ok(!line.includes(ar['prayer.asr.Standard']));
+    assert.ok(!line.includes(ar['prayer.methodSource'].split('{body}')[0].trim()));
   });
 });
 
@@ -174,12 +178,14 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
       'the hero carries the compact method line'
     );
     assert.ok(html.includes(en['prayer.method.Karachi']), 'method named on the hero');
-    assert.ok(html.includes(en['prayer.asr.Hanafi']), 'Asr convention on the hero');
+    // (v5.17.369) the hero names the method once; the Asr convention and the
+    // source qualifier are Calculation settings' business.
+    assert.ok(!html.includes(en['prayer.asr.Hanafi']), 'no Asr clause on the hero');
     assert.ok(
       !html.includes(`${en['prayer.fajr']} +5 m`),
       'offset detail stays out of the focal hero'
     );
-    assert.ok(html.includes('Source (unverified):'), 'the focal line keeps provenance honest');
+    assert.ok(!html.includes('Source (unverified):'), 'no provenance qualifier on the hero');
   });
 
   test('the full home ribbon carries the same line, from the same helper', () => {
@@ -249,8 +255,10 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
   test('AR hero stays compact while the home strip retains the full transparent summary', () => {
     const hero = renderPrayer(viewState({ lang: 'ar' }));
     assert.ok(hero.includes(ar['prayer.method.MWL']), 'AR method on the hero');
-    assert.ok(hero.includes(ar['prayer.asr.Standard']), 'AR Asr convention on the hero');
-    assert.ok(hero.includes('المصدر (غير مؤكد):'), 'AR provenance stays on the focal hero');
+    // (v5.17.369) one name on the hero; the Asr clause and the source
+    // qualifier belong to Calculation settings, which still render them.
+    assert.ok(!hero.includes(ar['prayer.asr.Standard']), 'no AR Asr clause on the hero');
+    assert.ok(!hero.includes('المصدر (غير مؤكد):'), 'no AR provenance on the hero');
     const strip = prayerRibbonHTML(viewState({ lang: 'ar' }), 'ar', TIMES, at(10));
     assert.ok(strip.includes(ar['prayer.method.MWL']), 'AR method on the strip');
     assert.ok(strip.includes('المصدر (غير مؤكد):'), 'AR qualifier on the strip');
@@ -293,8 +301,10 @@ describe('Prayer calc surface: detail belongs in the deliberate settings sheet',
   test('hero uses the compact method line with honest provenance, while offsets stay in calc', async () => {
     const { renderPrayer } = await import('../js/views/prayer.js');
     const hero = renderPrayer(viewState({ prayer: { method: 'Karachi', asr: 'Hanafi' } }));
-    assert.ok(hero.includes(en['prayer.asr.Hanafi']));
-    assert.ok(hero.includes('Source (unverified):'));
+    // (v5.17.369) method once on the hero, detail in Calculation settings.
+    assert.ok(hero.includes(en['prayer.method.Karachi']));
+    assert.ok(!hero.includes(en['prayer.asr.Hanafi']));
+    assert.ok(!hero.includes('Source (unverified):'));
     assert.ok(!hero.includes(en['prayer.offsetsNone']));
   });
 

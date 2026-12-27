@@ -617,21 +617,16 @@ export function compactPrayerMethodLine(prefs, lang) {
   const p = prefs && typeof prefs === 'object' ? prefs : {};
   const methodId =
     typeof p.method === 'string' && Object.hasOwn(METHODS, p.method) ? p.method : 'MWL';
-  const asrId = typeof p.asr === 'string' && Object.hasOwn(ASR_FACTORS, p.asr) ? p.asr : 'Standard';
   const methodKey = `prayer.method.${methodId}`;
-  const methodName = t(methodKey, lang) === methodKey ? METHODS[methodId].name : t(methodKey, lang);
-  // (B170) the citation read the English `source.body` while the dictionary has
-  // carried the institution's Arabic name all along (prayer.method.<id>). The
-  // card cited its own source in the wrong language; it reads the same key the
-  // method name does, so there is one name per institution, not two.
-  const sourceBody = t(methodKey, lang) === methodKey ? '' : methodName;
-  const sourceBit = sourceBody ? methodSourceLabel(lang, METHODS[methodId].source, sourceBody) : '';
-  return [
-    `${methodName} · ${t('prayer.asrMethod', lang)}: ${t(`prayer.asr.${asrId}`, lang)}`,
-    sourceBit,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  // (v5.17.369, video walk) The hero names the method once and nothing else.
+  // It used to append the Asr convention and a source qualifier, which put
+  // three method facts in the most prominent line on the Prayer tab - the
+  // institution's name twice, a juristic-method clause naming three schools,
+  // and, on the worldwide default, the word "unverified" beside the reader's
+  // own prayer times. The full summary (method, region, Asr, offsets,
+  // provenance) is prayerMethodLine, which is what Calculation settings
+  // renders, and that is the place a reader goes to check the calculation.
+  return t(methodKey, lang) === methodKey ? METHODS[methodId].name : t(methodKey, lang);
 }
 
 /**
