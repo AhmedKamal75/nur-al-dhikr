@@ -21,6 +21,43 @@ import { CITY_PRESETS } from '../../domain/locations.js';
  */
 let locating = false;
 
+/**
+ * (v5.17.369, red on main) The browser's own answer about geolocation, kept
+ * where it can be read WITHOUT an await.
+ *
+ * Two facts pull against each other. A permission prompt is only answered when
+ * the request leaves on the reader's own tap, so nothing may be awaited between
+ * the tap and getCurrentPosition - that await is what made the Prayer tab's one
+ * control a dead loop. And a site whose permission is already refused must not
+ * be asked again: the call cannot succeed, and the reader belongs in the
+ * unblock steps instead.
+ *
+ * Reading the state at the tap cannot satisfy both, because reading it is the
+ * await. So it is read where the answer is cheap - at boot, on returning to the
+ * tab, and after every failure - and the tap consults the cached answer
+ * synchronously. Denied short-circuits without a call; prompt or unknown goes
+ * out on the gesture exactly as before.
+ */
+let geoPermission = null;
+
+export function refreshGeoPermission() {
+  const query = navigator.permissions?.query?.({ name: 'geolocation' });
+  if (!query || typeof query.then !== 'function') return;
+  query
+    .then((status) => {
+      geoPermission = status?.state ?? null;
+    })
+    .catch(() => {
+      geoPermission = null;
+    });
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshGeoPermission();
+  });
+}
+
 export const clickHandlers = {
   'prayer-request-location': async (_ds, _event, element) => {
     const lang = store.getState().settings.language;
@@ -49,6 +86,18 @@ export const clickHandlers = {
       button.disabled = false;
       button.innerHTML = label;
     };
+
+    // (v5.17.369) A refused site is answered from the cached state, before any
+    // call goes out. This is the invariant the first fix traded away: the old
+    // code awaited the same query here, which spent the tap; the cache spends
+    // nothing and still refuses to ask a browser that has already said no.
+    if (geoPermission === 'denied') {
+      restore();
+      openModal(locationPermissionGuidanceHTML(lang), {
+        labelledBy: 'modal-title-location-help',
+      });
+      return;
+    }
 
     // (v5.17.366, video walk) Two things stopped this request reaching the
     // browser, and between them the whole Prayer tab was unreachable on a
@@ -111,6 +160,7 @@ export const clickHandlers = {
           } catch {
             state = null;
           }
+          geoPermission = state;
           if (state === 'denied') {
             openModal(locationPermissionGuidanceHTML(lang), {
               labelledBy: 'modal-title-location-help',

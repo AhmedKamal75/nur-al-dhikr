@@ -27,6 +27,7 @@ import { actions, store } from '../core/state.js';
 import { lastWrittenSnapshot, loadStateRaw } from '../core/storage.js';
 import { applyTheme, watchSystemTheme } from '../core/theme.js';
 import { applyTajweedColors } from './handlers/quran.js';
+import { refreshGeoPermission } from './handlers/location.js';
 import { handleImportFile } from './fileImports.js';
 import { isBackupFile, parseProtocolLaunch, parseShareTarget } from '../domain/launchIntents.js';
 import { loadLibraries, loadReferenceLocalisation, refreshLibraryIndex } from './net.js';
@@ -83,6 +84,10 @@ export async function boot() {
     // because module scripts never load under file://. If boot ever runs,
     // the context is module-capable — drop the notice before first paint.
     document.getElementById('file-protocol-notice')?.remove();
+    // (v5.17.369) Read the browser's geolocation answer once, where an await is
+    // free, so the Prayer tab's button can consult it at the tap without
+    // spending the gesture. See handlers/location.js.
+    refreshGeoPermission();
 
     // (v4.1) mountShell lives INSIDE the try: a throw here used to escape
     // boot() entirely — an unhandled rejection and a blank screen instead
