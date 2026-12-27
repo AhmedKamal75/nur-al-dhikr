@@ -20,7 +20,7 @@
  * time.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -51,6 +51,17 @@ if (!/^[0-9a-f]{40}$/.test(head)) {
 const dir = process.env.REVIEW_DIR || join(ROOT, '.review');
 mkdirSync(dir, { recursive: true });
 const path = join(dir, head);
+// A marker is a record of what the reviewer said about this head. Overwriting
+// one silently would let a later, weaker verdict replace a stronger one - and
+// on 2026-12-27 a test that wrote to the real directory did exactly that,
+// replacing the reviewer's verdict with "test: reviewed". So a second write
+// needs --force, which is a visible thing to type.
+if (existsSync(path) && !process.argv.includes('--force')) {
+  console.error(`review-marker: ${path} already exists and records a verdict:`);
+  console.error(`  ${readFileSync(path, 'utf8').split('\n')[1] ?? ''}`);
+  console.error('review-marker: not overwriting it. Pass --force to replace it deliberately.');
+  process.exit(1);
+}
 const when = new Date().toISOString();
 writeFileSync(path, `head: ${head}\nverdict: ${verdict}\nwritten: ${when}\n`, 'utf8');
 console.log(`review-marker: wrote ${path}`);

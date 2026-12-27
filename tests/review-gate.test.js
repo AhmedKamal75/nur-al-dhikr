@@ -57,6 +57,25 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     assert.match(script, /origin\/main differ/, 'and it verifies the push landed');
   });
 
+  test('a second write is refused, so a verdict cannot be replaced quietly', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
+    const write = (verdict, extra = []) =>
+      execFileSync('node', ['scripts/review-marker.mjs', '--verdict', verdict, ...extra], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        env: { ...process.env, REVIEW_DIR: dir },
+      });
+    write('reviewer: yes');
+    let refused = false;
+    try {
+      write('test: reviewed');
+    } catch {
+      refused = true;
+    }
+    assert.ok(refused, 'the second write is refused');
+    assert.match(write('reviewer: yes, again', ['--force']), /wrote/);
+  });
+
   test('the marker writer refuses an empty verdict', () => {
     const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
     let failed = false;
@@ -74,14 +93,35 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
   });
 
   test('the marker writer records the verdict for HEAD', () => {
+    // A temp directory, like the test above: a suite that writes to .review/
+    // can replace a reviewer's verdict with a test's own words, and on
+    // 2026-12-27 it did.
+    const dir = mkdtempSync(join(tmpdir(), 'review-gate-'));
+    const headBefore = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim();
+    const before = existsSync(join(ROOT, '.review', headBefore))
+      ? readFileSync(join(ROOT, '.review', headBefore), 'utf8')
+      : null;
     const out = execFileSync('node', ['scripts/review-marker.mjs', '--verdict', 'test: reviewed'], {
+      env: { ...process.env, REVIEW_DIR: dir },
       cwd: ROOT,
       encoding: 'utf8',
     });
     const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
-    const path = join(ROOT, '.review', head);
+    const path = join(dir, head);
     assert.ok(existsSync(path), 'the marker is named for the full head hash');
     assert.match(out, /may now be pushed/);
     assert.match(readFileSync(path, 'utf8'), /verdict: test: reviewed/);
+    // Nothing in the repository: a test that writes a real marker is a review
+    // nobody gave, and it can overwrite one that was. HEAD may already carry a
+    // real marker, so the check is that it is unchanged, not that it is absent.
+    const real = join(ROOT, '.review', head);
+    assert.equal(
+      existsSync(real) ? readFileSync(real, 'utf8') : null,
+      before,
+      'the test left the repository marker untouched'
+    );
   });
 });
