@@ -22,7 +22,6 @@ import {
   nextPrayer,
   prayerMethodLine,
   prayerZoneName,
-  compactPrayerMethodLine,
   methodSourceLabel,
   METHODS,
   ASR_FACTORS,
@@ -322,7 +321,13 @@ export function renderPrayer(state) {
         <span class="next-prayer-card__label">${t('prayer.next', lang)}</span>
         <span class="next-prayer-card__name">${icon(PRAYER_ICONS[next.name] || 'sun', { size: 22 })} ${t('prayer.' + next.name, lang)}</span>
         <span class="next-prayer-card__countdown">${t('prayer.in', lang)} <span data-prayer-countdown dir="ltr">${hrsUntil > 0 ? t('units.h', lang, { n: digits(hrsUntil, lang) }) + ' ' : ''}${t('units.m', lang, { n: digits(remMins, lang) })}</span></span>
-        <span class="next-prayer-card__method">${compactPrayerMethodLine(p, lang)}</span>
+        <!-- (v5.17.369) THE HERO CARRIES NO METHOD LINE. It carried a compact
+             method line, then a compact line with the provenance qualifier
+             (OPEN-ISSUES 63), and either way it put a calculation fact on the
+             one card whose subject is a countdown. The method and its source
+             live on the home ribbon and in Calculation settings, which is
+             where a reader goes to check the calculation; a bare method name
+             here was a caption attached to nothing. -->
       </div>
       <div class="next-prayer-card__place">
         ${icon('location', { size: 13 })}

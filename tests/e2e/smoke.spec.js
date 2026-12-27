@@ -99,13 +99,18 @@ test('smoke: picking a city states the active method on the hero and the home st
     .locator('[data-action="prayer-use-city"]')
     .first()
     .click();
-  const hero = page.locator('.next-prayer-card__method');
-  await expect(hero).toBeVisible({ timeout: 20000 });
-  await expect(hero).toContainText('Source (unverified):');
+  // (v5.17.369) THE HERO CARRIES NO METHOD LINE AT ALL. It carried the compact
+  // method line with its provenance qualifier until this release; the card's
+  // subject is a countdown, and a bare method name under it read as a caption
+  // attached to nothing. The method and its source are on the home ribbon and
+  // in Calculation settings. This asserts the absence rather than the old text,
+  // so a method line creeping back onto the hero fails here.
+  await expect(page.locator('.next-prayer-card__method')).toHaveCount(0);
+  await expect(page.locator('.next-prayer-card__countdown')).toBeVisible({ timeout: 20000 });
   await page.goto('#/home');
   const strip = page.locator('.home-prayer-ribbon__method');
   await expect(strip).toBeVisible({ timeout: 20000 });
-  await expect(strip).toContainText('Source (unverified):');
+  await expect(strip).toContainText('Source unverified');
 });
 
 test('smoke: category session entry opens Focus with collapsed disclosure and progress', async ({

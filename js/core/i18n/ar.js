@@ -1070,6 +1070,8 @@ export const ar = {
   // rides the label itself — see en.js. (2026-12-26) "verified:false
   // throughout" was false: MoonsightingCommittee is verified, and this label
   // told its readers otherwise. The label follows the method's own flag now.
+  // (v5.17.369) الشكل بلا جسم: الشريط يسمّي الطريقة مرة واحدة ثم يقول حالة المصدر.
+  'prayer.methodSourceUnverified': 'المصدر غير مؤكد',
   'prayer.methodSource': 'المصدر (غير مؤكد): {body}',
   'prayer.methodSourceVerified': 'المصدر: {body}',
   'prayer.offsetsTitle': 'ضبط دقيق للأوقات (بالدقائق)',

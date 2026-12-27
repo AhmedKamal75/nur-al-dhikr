@@ -1777,7 +1777,7 @@ job: Fully offline prayer time calculation from latitude/longitude/date using st
 - exports: `METHODS` (const), `ASR_FACTORS` (const), `methodSourceLabel` (function), `PRAYER_ORDER` (const), `OFFSET_PRAYERS` (const), `applyPrayerOffsets` (function), `seasonalMinutes` (function), `calculateTimes` (function), `hoursToClock` (function), `detectDeviceHour12` (function), `resolveHour12` (function), `formatClockHHMM` (function), `formatClock` (function), `nextPrayer` (function), `currentPrayer` (function), `decimalHoursToDate` (function), `compactPrayerMethodLine` (function), `prayerZoneName` (function), `prayerMethodLine` (function)
 - emits: —
 - handles: —
-- i18n: `prayer.asrMethod`, `prayer.offsetsNone`, `units.m`
+- i18n: `prayer.asrMethod`, `prayer.methodSourceUnverified`, `prayer.offsetsNone`, `units.m`
 - routes: —
 
 ### `js/domain/prayerExport.js`

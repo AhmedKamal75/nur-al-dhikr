@@ -1152,6 +1152,12 @@ export const en = {
   // when the app's own data said otherwise. The label is chosen from the
   // method's own flag now (domain/prayer.js methodSourceLabel), so this key is
   // the unverified one and the key below is what a verified source renders.
+  // (v5.17.369) THE BODY-LESS FORM. The body is the institution the method
+  // line has already named, so the home ribbon ended "Muslim World League ...
+  // Source (unverified): Muslim World League" - the method named twice in one
+  // sentence. The ribbon states the qualifier alone; the body stays in the
+  // labelled form above, which Calculation settings still renders.
+  'prayer.methodSourceUnverified': 'Source unverified',
   'prayer.methodSource': 'Source (unverified): {body}',
   'prayer.methodSourceVerified': 'Source: {body}',
   'prayer.offsetsTitle': 'Fine-tune times (minutes)',

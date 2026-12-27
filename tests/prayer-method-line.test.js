@@ -76,11 +76,20 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
     assert.ok(line.includes('Standard'), 'active Asr convention named');
     assert.ok(line.includes(en['prayer.offsetsNone']), 'zero offsets read as absence');
     assert.ok(!line.includes('+0'), 'never a "+0"');
+    // (v5.17.369) The ribbon names the method once and states the qualifier
+    // once. The labelled body form ("Source (unverified): Muslim World League")
+    // repeated the institution the line had already named, so it stays in
+    // Calculation settings, which renders it from the same flag.
     assert.ok(
-      line.includes(en['prayer.methodSource'].split('{body}')[0].trim()),
+      line.includes(en['prayer.methodSourceUnverified']),
       'the unverified qualifier rides the line'
     );
-    assert.ok(line.includes('Muslim World League'), 'source body quoted verbatim');
+    assert.ok(!line.includes('Source (unverified):'), 'no labelled body on the ribbon');
+    assert.equal(
+      line.split('Muslim World League').length - 1,
+      1,
+      `the method is named once: ${line}`
+    );
   });
 
   test('AR renders the twin labels with the AR qualifier, never raw EN chrome', () => {
@@ -89,7 +98,7 @@ describe('prayerMethodLine: one plain-text summary of the active prefs', () => {
     assert.ok(line.includes(ar['prayer.methodRegion.MWL']), 'AR region');
     assert.ok(line.includes(ar['prayer.asrMethod']), 'AR Asr label');
     assert.ok(line.includes(ar['prayer.offsetsNone']), 'AR absence label');
-    assert.ok(line.includes('المصدر (غير مؤكد):'), 'AR unverified qualifier');
+    assert.ok(line.includes(ar['prayer.methodSourceUnverified']), 'AR unverified qualifier');
     assert.ok(!line.includes('Source (unverified):'), 'no EN qualifier in AR chrome');
     assert.ok(!line.includes('No offsets'), 'no EN absence label in AR chrome');
     assert.ok(!line.includes('Worldwide default'), 'no EN region in AR chrome');
@@ -169,15 +178,19 @@ describe('compactPrayerMethodLine: the hero names the method once', () => {
 });
 
 describe('render: focal hero is compact; home strip keeps the full summary', () => {
-  test('the prayer hero names the active method and Asr convention without advanced metadata', () => {
+  // (v5.17.369) THE HERO CARRIES NO METHOD LINE AT ALL. It carried a compact
+  // method line, then a compact line with the provenance qualifier
+  // (OPEN-ISSUES 63); either way it put a calculation fact on the one card
+  // whose subject is a countdown, and a bare method name under it read as a
+  // caption attached to nothing. The method and its source live on the home
+  // ribbon and in Calculation settings. Restated to that ruling, not narrowed:
+  // the ribbon and the settings sheet still assert the full line below.
+  test('the prayer hero carries no method line at all, and no advanced metadata', () => {
     const html = renderPrayer(
       viewState({ prayer: { offsets: { fajr: 5 }, asr: 'Hanafi', method: 'Karachi' } })
     );
-    assert.ok(
-      html.includes('next-prayer-card__method'),
-      'the hero carries the compact method line'
-    );
-    assert.ok(html.includes(en['prayer.method.Karachi']), 'method named on the hero');
+    assert.ok(!html.includes('next-prayer-card__method'), 'the hero carries no method line');
+    assert.ok(!html.includes(en['prayer.method.Karachi']), 'method not named on the hero');
     // (v5.17.369) the hero names the method once; the Asr convention and the
     // source qualifier are Calculation settings' business.
     assert.ok(!html.includes(en['prayer.asr.Hanafi']), 'no Asr clause on the hero');
@@ -194,7 +207,10 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
     assert.ok(html.includes(en['prayer.method.MWL']), 'method named on the strip');
     assert.ok(html.includes('Standard'), 'Asr convention on the strip');
     assert.ok(html.includes(en['prayer.offsetsNone']), 'absence label on the strip');
-    assert.ok(html.includes('Source (unverified):'), 'unverified qualifier on the strip');
+    assert.ok(
+      html.includes(en['prayer.methodSourceUnverified']),
+      'unverified qualifier on the strip'
+    );
   });
 
   test('the no-location ribbon states no method — and still fakes no time', () => {
@@ -254,14 +270,15 @@ describe('render: focal hero is compact; home strip keeps the full summary', () 
 
   test('AR hero stays compact while the home strip retains the full transparent summary', () => {
     const hero = renderPrayer(viewState({ lang: 'ar' }));
-    assert.ok(hero.includes(ar['prayer.method.MWL']), 'AR method on the hero');
+    // (v5.17.369) the method came off the hero in both languages.
+    assert.ok(!hero.includes(ar['prayer.method.MWL']), 'AR method not named on the hero');
     // (v5.17.369) one name on the hero; the Asr clause and the source
     // qualifier belong to Calculation settings, which still render them.
     assert.ok(!hero.includes(ar['prayer.asr.Standard']), 'no AR Asr clause on the hero');
     assert.ok(!hero.includes('المصدر (غير مؤكد):'), 'no AR provenance on the hero');
     const strip = prayerRibbonHTML(viewState({ lang: 'ar' }), 'ar', TIMES, at(10));
     assert.ok(strip.includes(ar['prayer.method.MWL']), 'AR method on the strip');
-    assert.ok(strip.includes('المصدر (غير مؤكد):'), 'AR qualifier on the strip');
+    assert.ok(strip.includes(ar['prayer.methodSourceUnverified']), 'AR qualifier on the strip');
     assert.ok(!strip.includes('Source (unverified):'), 'no EN qualifier leaks into AR chrome');
   });
 });
@@ -302,7 +319,8 @@ describe('Prayer calc surface: detail belongs in the deliberate settings sheet',
     const { renderPrayer } = await import('../js/views/prayer.js');
     const hero = renderPrayer(viewState({ prayer: { method: 'Karachi', asr: 'Hanafi' } }));
     // (v5.17.369) method once on the hero, detail in Calculation settings.
-    assert.ok(hero.includes(en['prayer.method.Karachi']));
+    // (v5.17.369) the hero states no method; the sheet states it with its source.
+    assert.ok(!hero.includes(en['prayer.method.Karachi']));
     assert.ok(!hero.includes(en['prayer.asr.Hanafi']));
     assert.ok(!hero.includes('Source (unverified):'));
     assert.ok(!hero.includes(en['prayer.offsetsNone']));
@@ -343,7 +361,10 @@ describe('the prayer source label follows the method, not a blanket assumption',
         assert.ok(enLine.includes('Source: '), `the verified label: ${enLine}`);
         assert.ok(arLine.includes('المصدر: '), `the verified label: ${arLine}`);
       } else {
-        assert.ok(enLine.includes('Source (unverified): '), `the qualifier stays: ${enLine}`);
+        assert.ok(
+          enLine.includes(en['prayer.methodSourceUnverified']),
+          `the qualifier stays: ${enLine}`
+        );
         assert.ok(arLine.includes('غير مؤكد'), `the qualifier stays: ${arLine}`);
       }
     });

@@ -678,6 +678,17 @@ export function prayerMethodLine(prefs, lang) {
   // (B170) same defect as compactPrayerMethodLine: the body is the English
   // institution name. Reuse the resolved, localized name.
   const body = named === nameKey ? '' : named;
-  if (body) segments.push(methodSourceLabel(lang, m.source, body));
+  // (v5.17.369) The body is the institution this line has already named, so
+  // appending the labelled body repeated it: "Muslim World League ...
+  // Source (unverified): Muslim World League". The ribbon states the qualifier
+  // once and stops; the body stays in the labelled form, which Calculation
+  // settings still renders.
+  if (body) {
+    segments.push(
+      m.source && m.source.verified === true
+        ? methodSourceLabel(lang, m.source, body)
+        : t('prayer.methodSourceUnverified', lang)
+    );
+  }
   return segments.join(' · ');
 }
