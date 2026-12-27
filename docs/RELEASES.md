@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.360 - The legend names the marks it draws
+
+Date: 2026-12-27
+
+- The waqf legend now names the marks it actually draws: the rub el-hizb mark is called a quarter mark and says what it marks, the sajdah row asks for the prostration instead of only naming the place, and the legend's own title names the hizb and the sajdah rather than the thirty ajza'.
+
+Arabic title: أسماء العلامات تطابق ما ترسمه الصفحة
+
+Arabic: أسماء علامات الوقف والحزب والسجدة صارت تطابق ما ترسمه الصفحة.
+
 ## v5.17.359 - An update is one version, not two
 
 Date: 2026-12-27

@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.360",
+      "title": "The legend names the marks it draws",
+      "titleAr": "أسماء العلامات تطابق ما ترسمه الصفحة",
+      "date": "2026-12-27",
+      "en": "The waqf legend now names the marks it actually draws: the rub el-hizb mark is called a quarter mark and says what it marks, the sajdah row asks for the prostration instead of only naming the place, and the legend's own title names the hizb and the sajdah rather than the thirty…",
+      "ar": "أسماء علامات الوقف والحزب والسجدة صارت تطابق ما ترسمه الصفحة."
+    },
+    {
       "version": "5.17.359",
       "title": "An update is one version, not two",
       "titleAr": "التحديث إصدار واحد، لا إصداران",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "On the pages where a line ended a word early, it now ends where the printed Madinah page ends it. …",
       "ar": "في الصفحات التي كان السطر فيها ينتهي قبل كلمة، ينتهي السطر الآن حيث ينتهي في صفحة المصحف المدني المطبوعة. كانت فواصل الأسطر في مئة وأربع وخمسين صفحة، من الصفحة ٤٥١ إلى آخر المصحف، تتأخّر عن المطبوع بكلمة؛ والكلمات والآيات وعناوين السور كما هي، ولم يتغيّر إلا موضع انتهاء السطر."
-    },
-    {
-      "version": "5.17.355",
-      "title": "The page is set a little larger",
-      "titleAr": "الصفحة تُضبط أكبر قليلًا",
-      "date": "2026-12-27",
-      "en": "The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. …",
-      "ar": "صار خط صفحة المصحف أكبر بنحو ثمانية بالمئة، وهو ما يقلّل بعض المسافة بين الكلمات. وتبقى الأسطر على فواصل الصفحة المطبوعة نفسها، وتبقى الصفحة على هيئتها."
     }
   ]
 }

@@ -67,12 +67,6 @@ export const DEFAULT_VIEW = VIEWS.HOME;
 export const ROUTE_ALIASES = Object.freeze({
   azkar: VIEWS.LIBRARY,
   adhkar: VIEWS.LIBRARY,
-  // (2026-12-27) The nav's sixth entry is labelled "Practise" and opens the
-  // tasbih counter, so #/practise opens the same screen its label does. The
-  // question of whether "Practise" SHOULD mean the counter is a naming
-  // judgement that is not this file's to make: an alias follows the label,
-  // it does not decide what the label ought to mean.
-  practise: VIEWS.TASBIH,
 });
 
 /** The canonical view for whatever the address bar said. */

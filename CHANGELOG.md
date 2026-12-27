@@ -1,3 +1,7 @@
+# v5.17.360 - The legend names the marks it draws
+
+- The waqf legend now names the marks it actually draws.
+
 # v5.17.359 - An update is one version, not two
 
 - Updating with the app open used to leave a reader on two versions at once: the old one still answered for the page and its type, while everything the new one had added came straight from the network. An update now completes in one step.
