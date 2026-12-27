@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.362';
+const VERSION = 'nur-al-dhikr-v5.17.363';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -34,47 +34,19 @@ const APP_SHELL = [
   'assets/css/components.css',
   'assets/css/cards.css',
   'assets/css/quran.css',
+  // (2026-12-27) THE PLATE IS NOT PRECACHED. The two pages, the frame, the
+  // strips and the per-page glyph fonts - 39 files, the bulk of the facsimile -
+  // used to sit in APP_SHELL, so every fresh install downloaded them for a mode
+  // that is off by default (mushafPrefs.facsimilePages). They are fetched at
+  // runtime the first time a reader turns the mode on: a mode can afford one
+  // fetch, every reader should not pay for it.
+  //
+  // Its stylesheet and its module stay precached, because every CSS file and the
+  // entry module are part of what "the app opens offline" means, and the
+  // contracts test asserts it. They are 66 KB between them; the plate is the
+  // weight.
   'assets/css/mushaf-composite.css',
   'js/data/mushafComposite.js',
-  'assets/mushaf-pages/537/art/ros_537_10_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_10_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_10_2.webp',
-  'assets/mushaf-pages/537/art/ros_537_13_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_14_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_15_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_1_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_1_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_2_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_2_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_3_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_3_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_4_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_4_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_5_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_6_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_6_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_7_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_7_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_8_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_8_1.webp',
-  'assets/mushaf-pages/537/art/ros_537_9_0.webp',
-  'assets/mushaf-pages/537/art/ros_537_9_1.webp',
-  'assets/mushaf-pages/537/p537.woff2',
-  'assets/mushaf-pages/537/strip_bot_537.webp',
-  'assets/mushaf-pages/537/strip_top_537.webp',
-  'assets/mushaf-pages/538/art/ros_538_11_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_14_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_15_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_4_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_5_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_6_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_7_0.webp',
-  'assets/mushaf-pages/538/art/ros_538_9_0.webp',
-  'assets/mushaf-pages/538/p538.woff2',
-  'assets/mushaf-pages/538/strip_bot_538.webp',
-  'assets/mushaf-pages/538/strip_top_538.webp',
-  'assets/mushaf-pages/KFGQPC-Hafs-V30.ttf',
-  'assets/mushaf-pages/frame.webp',
   'assets/css/tajweed-course.css',
   'assets/css/animations.css',
   'assets/css/desktop.css',

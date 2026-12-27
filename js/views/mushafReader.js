@@ -56,6 +56,7 @@ import {
 // mushafRoutePage() there.
 import { mushafRoutePage } from './mushafJump.js';
 import { MUSHAF_COMPOSITE_PAGES } from '../data/mushafComposite.js';
+import { ensureFacsimileStylesheet } from '../domain/mushafFacsimile.js';
 import { mushafSurahBannerHTML } from './mushafSurahBanner.js';
 import { createVerseMarkup } from './mushafAyahMarkup.js';
 import * as tafsirPanel from './tafsirPanel.js';
@@ -332,6 +333,7 @@ export function renderMushaf(state, { preview = false } = {}) {
     // deleted. Everything it taught us (the glyph text, the line grid, the
     // verse keys) stays in the data either way.
     const composite = prefs.facsimilePages ? MUSHAF_COMPOSITE_PAGES[String(pageNum)] : null;
+    if (composite) ensureFacsimileStylesheet();
     if (composite) {
       return `
       <article class="mushaf-page mushaf-page--composite ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'}" data-composite-page="${pageNum}" dir="rtl" lang="ar">

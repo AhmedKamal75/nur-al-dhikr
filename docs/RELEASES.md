@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.363 - The printed page costs nothing until it is asked for
+
+Date: 2026-12-27
+
+- The printed-page mode from the last release came with its pictures attached to the app itself, so every phone downloaded them whether or not anyone asked for that page. They are fetched the first time the mode is opened instead, and the page the app opens on costs nothing extra.
+
+Arabic title: PLACEHOLDER
+
+Arabic: PLACEHOLDER
+
 ## v5.17.362 - One page for the whole Qur'an
 
 Date: 2026-12-27

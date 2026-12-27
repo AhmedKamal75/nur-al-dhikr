@@ -1,3 +1,7 @@
+# v5.17.363 - The printed page costs nothing until it is asked for
+
+- The printed-page mode's pictures are fetched when the mode is opened instead of with every install.
+
 # v5.17.362 - One page for the whole Qur'an
 
 - Pages 537 and 538 are drawn like every other page; the printed page stays as a setting.
