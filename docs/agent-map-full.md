@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 442
+- js modules: 304 — data files: 34 — tests: 443
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9199,6 +9199,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/dhikr-audio.test.js` — per-dhikr recitation INFRA ONLY (v5.17.30, OPEN-ISSUES #15 + #37). Zero real clips ship and none are fetched here: every case uses fixture (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/schema.js`, `../js/services/dhikrAudio.js`, `../js/ui/card.js`, `../js/views/focus.js`)
 - `tests/digits-call-shape.test.js` — (v5.17.301) every digits( call is well-formed. A mechanical pass over call sites (wrapping n: in the helper) stopped at (pins: —)
 - `tests/docs-honesty.test.js` — F-003: docs must never hardcode a passing claim the tree cannot prove. Counts live in ARCHITECTURE/README tables, regenerated from actual runs per the release protocol; the badge and (pins: —)
+- `tests/dua-notes.test.js` — a du'a card's note tells the reader about the words, not about our corrections log. (v5.17.373) reference.notes is printed on the card face (js/ui/card.js), in (pins: —)
 - `tests/duplicate-cards.test.js` — the library must not duplicate itself. Instrument, in two steps so that neither alone can accuse wrongly: 1. CANDIDATE — the opening six words of each card, normalised (honourifics, (pins: —)
 - `tests/e2e-tiering.test.js` — - the coverage assertion for the viewport tiering. The tiering moves tests off projects, which is the one thing that can narrow coverage silently: a test that stops running somewhere fails nothing, i… (pins: —)
 - `tests/editor-discard.test.js` — (no header comment) (pins: `../js/ui/editorDiscardGuard.js`, `../js/views/editor.js`)

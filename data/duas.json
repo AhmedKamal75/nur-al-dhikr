@@ -97,7 +97,7 @@
             "narrator": "Abu al-Darda (via Talq ibn Habib)",
             "grading": "",
             "url": "",
-            "notes": "Also in al-Tabarani, al-Du'a (343). Corrected 2026-09: this is not Abu Dawud 5050 (the bed-dusting dua)."
+            "notes": "Also in al-Tabarani, al-Du'a (343)."
           },
           "grade": "Daif",
           "custom_grade": {
@@ -138,7 +138,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Number corrected 26 Dec 2026: the shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The card previously cited 390, which is not this text. Book unchanged - it was already right. The virtue is from Sahih Muslim 234a, the same hadith's first chain: the eight gates of Paradise are opened for him and he enters by whichever he wishes. The line that stood here before said Allah makes him a quarter of his salvation from the Fire, which is on neither 234b nor 234a; it was removed on 26 Dec 2026."
+            "notes": "The shahada formula is on Sahih Muslim 234b (Book of Purification, chapter on dhikr after wudu). The virtue is from Sahih Muslim 234a, the same hadith's first chain: the eight gates of Paradise are opened for him and he enters by whichever he wishes."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -224,7 +224,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 113 and now cites the Qur'an. It previously cited Sunan at-Tirmidhi 3575, which is the narration reporting the practice rather than the words. The narration stays the virtue: Tirmidhi 3575 is the report of reciting al-Falaq and an-Nas as ruqyah."
+            "notes": "The card quotes Qur'an 113. The narration stays the virtue: Tirmidhi 3575 is the report of reciting al-Falaq and an-Nas as ruqyah."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -864,7 +864,7 @@
             "ramadan"
           ],
           "related": [],
-          "notes": "Flagged 27 Dec 2026: this is a fragment of narration (a fasting man, so break your fast with us), not a du'a to recite. Its citation to Jami' at-Tirmidhi 807 does not carry these words as a supplication. It sits in a library of du'as; it is a different defect from a du'a whose source cannot be found.",
+          "notes": "Its citation to Jami' at-Tirmidhi 807 does not carry these words as a supplication.",
           "order": 10
         },
         {
@@ -888,7 +888,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 179 (verified at the entry). It previously cited Sunan at-Tirmidhi 1887. Hisn's own reference for this entry: At-Tirmidhi 5/506; see al-Albani, Sahih at-Tirmidhi 3/158."
+            "notes": "The words are Hisn al-Muslim 179. Hisn's own reference for this entry: At-Tirmidhi 5/506; see al-Albani, Sahih at-Tirmidhi 3/158."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -933,7 +933,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3322, verified at the page. It previously cited Sunan Abi Dawud 3783."
+            "notes": "The words are Sunan Ibn Majah 3322."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1076,7 +1076,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Ibn Majah 3465."
+            "notes": "The words are Sahih al-Bukhari 5046."
           },
           "grade": "Daif",
           "custom_grade": {
@@ -1317,7 +1317,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Reference completed 27 Dec 2026. The card joins two narrations Abu Dawud records one after the other: its first line «بسم الله توكلت على الله...» is Sunan Abi Dawud 5095 (Anas; Sahih, al-Albani) and its second «اللهم إني أعوذ بك أن أضل...» is Sunan Abi Dawud 5094 (Umm Salamah; Sahih, al-Albani). Hisn al-Muslim prints the same two as separate entries, 16 and 17, and the card previously cited Hisn 17 alone, which is only the second half."
+            "notes": "The card joins two narrations Abu Dawud records one after the other: its first line «بسم الله توكلت على الله...» is Sunan Abi Dawud 5095 (Anas; Sahih, al-Albani) and its second «اللهم إني أعوذ بك أن أضل...» is Sunan Abi Dawud 5094 (Umm Salamah; Sahih, al-Albani)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1359,7 +1359,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Corrected 26 Dec 2026: the number 713 sits in the Book of Prayer - Travellers on sunnah.com. The number is right and the text is on the page; the book label was the wrong word."
+            "notes": "The number 713 sits in the Book of Prayer - Travellers on sunnah.com."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1542,7 +1542,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 1345, verified at the page. It previously cited Sahih al-Bukhari 2984."
+            "notes": "The words are Sahih Muslim 1345."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1759,7 +1759,7 @@
             "narrator": "Aisha bint Abu Bakr",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also Muslim 2769, Ibn Majah 2994 Book derived 26 Dec 2026 from sunnah.com/bukhari:3085, whose page carries this du'a in its text."
+            "notes": ""
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1804,7 +1804,7 @@
             "narrator": "Abdullah ibn Umar",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:3085, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:3085, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1850,7 +1850,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 212 (verified at the entry). It previously cited Sunan Abi Dawud 2597. Hisn's own reference for this entry: Ahmad 2/7, at-Tirmidhi 5/499; see al-Albani, Sahih at-Tirmidhi 2/155."
+            "notes": "The words are Hisn al-Muslim 212. Hisn's own reference for this entry: Ahmad 2/7, at-Tirmidhi 5/499; see al-Albani, Sahih at-Tirmidhi 2/155."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1896,7 +1896,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 208 (verified at the entry). It previously cited Sunan Abi Dawud 2574. Hisn's own reference for this entry: al-Hakim 2/100, who graded it authentic and adh-Dhahabi agreed; Ibn as-Sunni no. 524; Ibn Baz, Tuhfat al-Akhyar p. 37. Hisn names no narration from the six collections for this entry."
+            "notes": "The words are Hisn al-Muslim 208. Hisn's own reference for this entry: al-Hakim 2/100, who graded it authentic and adh-Dhahabi agreed; Ibn as-Sunni no. 524; Ibn Baz, Tuhfat al-Akhyar p. 37. Hisn names no narration from the six collections for this entry."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -1988,7 +1988,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 385, verified at the page. It previously cited Sahih al-Bukhari 2993."
+            "notes": "The words are Sahih Muslim 385."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2034,7 +2034,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are Muslim 2718, the next narration in the same chapter (100% of content words verified at the page). It previously cited 2717."
+            "notes": "The words are Muslim 2718, the next narration in the same chapter."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2218,7 +2218,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 2 (verified at the entry). It previously cited Sahih al-Bukhari 6385. Hisn's own reference for this entry: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3."
+            "notes": "The words are Hisn al-Muslim 2. Hisn's own reference for this entry: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2264,7 +2264,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "COMPOSITE, flagged 27 Dec 2026 and awaiting a decision. The body, from «اللهم إني أسألك في سفري هذا» to the end, is Hisn al-Muslim 207 verbatim (Hisn's own reference for the entry: Muslim 2/978). The opening «بسم الله، مشينا بسم الله، وصلينا على نبينا محمد» is in no narration of any collection searched, and no source is invented for it here. The card is a sourced body with an unsourced opening, not a quotation of Hisn 207. It previously cited Sahih Muslim 1342, which carries none of it."
+            "notes": "The body, from «اللهم إني أسألك في سفري هذا» to the end, is Hisn al-Muslim 207 verbatim (Hisn's own reference for the entry: Muslim 2/978). The opening «بسم الله، مشينا بسم الله، وصلينا على نبينا محمد» is in no narration of any collection searched, and no source is invented for it here. The card is a sourced body with an unsourced opening, not a quotation of Hisn 207."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2310,7 +2310,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3439, verified at the page. It previously cited Sahih Muslim 1342."
+            "notes": "The words are Jami' at-Tirmidhi 3439."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2713,7 +2713,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 139 (verified at the entry). It previously cited Sunan Ibn Majah 3434. Hisn's own reference for this entry: Ibn Hibban, Sahih no. 2427; Ibn as-Sunni no. 351; graded authentic by Ibn Hajar and by al-Arna'ut. Hisn names no narration from the six collections for this entry."
+            "notes": "The words are Hisn al-Muslim 139. Hisn's own reference for this entry: Ibn Hibban, Sahih no. 2427; Ibn as-Sunni no. 351; graded authentic by Ibn Hajar and by al-Arna'ut. Hisn names no narration from the six collections for this entry."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -2844,7 +2844,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Bukhari 6369 (verified at the page: «اللهم إني أعوذ بك من الهم والحزن والعجز والكسل والجبن والبخل وضلع الدين وغلبة الرجال»). The card repeats «وأعوذ بك» between the clauses; the narration joins them. It previously cited Sunan Abi Dawud 1554."
+            "notes": "The words are Bukhari 6369. The card repeats «وأعوذ بك» between the clauses; the narration joins them."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3243,7 +3243,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Number and book corrected 26 Dec 2026: the istighfar is on Sahih Muslim 483, Book of Prayers, chapter on what is said in bowing and prostration (Abu Hurayrah). The card previously cited 771 as \"Book of Mosques\", which is not this text. Virtues line removed 26 Dec 2026: \"the most comprehensive dua for forgiveness\" was an editorial claim about the whole corpus, not something the page says."
+            "notes": "The istighfar is on Sahih Muslim 483, Book of Prayers, chapter on what is said in bowing and prostration (Abu Hurayrah)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3368,7 +3368,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 57 (verified at the entry). It previously cited Sahih al-Bukhari 4436. Hisn's own reference for this entry: al-Bukhari 8/168, Muslim 4/2078."
+            "notes": "The words are Hisn al-Muslim 57."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3499,7 +3499,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3577, which I read. It previously cited Sahih al-Bukhari  6306."
+            "notes": "The words are sunnah.com/tirmidhi:3577."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3679,7 +3679,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card is the shorter form of the light du'a at Hisn al-Muslim 19 (verified at the entry), which is Bukhari 6316's narration. The card carries five of the entry's clauses, with «ونورا في بشري» where the entry has «وفي لساني نورا». It previously cited Sahih Muslim 763."
+            "notes": "The card is the shorter form of the light du'a at Hisn al-Muslim 19, which is Bukhari 6316's narration. The card carries five of the entry's clauses, with «ونورا في بشري» where the entry has «وفي لساني نورا»."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3852,7 +3852,7 @@
             "narrator": "Abu Hurayrah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:744, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:744, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -3890,7 +3890,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 262 (verified at the entry). It previously cited Sahih Muslim 6849. Hisn's own reference for this entry: Muslim 4/2072; Abu Dawud 1/220 with the addition."
+            "notes": "The words are Hisn al-Muslim 262."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3947,7 +3947,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Reference corrected 27 Dec 2026: the card is Qur'an 20:25-28 (the du'a of Musa). The field read «25-28» with no surah, which named no verse. The Arabic matches 20:25-28."
+            "notes": "The card is Qur'an 20:25-28 (the du'a of Musa). The Arabic matches 20:25-28."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -3989,7 +3989,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Reference corrected 27 Dec 2026: the card is Qur'an 20:114 («رب زدني علما»). The field read «114», which named a surah rather than a verse."
+            "notes": "The card is Qur'an 20:114 («رب زدني علما»)."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -4114,7 +4114,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 2721. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": "The words are Qur'an 2:201 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4159,11 +4159,11 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation removed 26 Dec 2026. The card cites Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording. I did not find «بسم الله وعلى بركة الله» on the Ibn Majah or Abu Dawud pages the search returned. No home found.",
+            "notes": "The card cites Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording.",
             "citation_note": "No narration we can point at for this wording.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ.",
-              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. كانت البطاقة تُحيل إلى صحيح البخاري ٥٣٧٦، وهو الأمر بذكر اسم الله والأكل باليمين، لا هذا اللفظ. ولم أجد «بسم الله وعلى بركة الله» في صفحات ابن ماجه وأبي داود التي أعادها البحث. لا موضع لها."
+              "notes": ""
             }
           },
           "grade": "Unknown",
@@ -4209,7 +4209,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are an-Nasa'i 5468 (92% of the card's content words verified at the page). It previously cited Sunan Abi Dawud 1545, which is «أعوذ بك من زوال نعمتك»."
+            "notes": "The words are an-Nasa'i 5468."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4524,7 +4524,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 136 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Jami' at-Tirmidhi 3583."
+            "notes": "The words are Hisn al-Muslim 136, the same repair as the other Hisn-sourced cards."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4614,7 +4614,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
+            "notes": ""
           },
           "grade": "Quran",
           "custom_grade": {
@@ -4785,7 +4785,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 5051, verified at the page. It previously cited Sahih Muslim 2713."
+            "notes": "The words are Sunan Abi Dawud 5051."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -4823,7 +4823,7 @@
             "narrator": "Aisha",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:6377, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:6377, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -4878,7 +4878,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are Bukhari 3616 (100% of content words verified at the page). It previously cited 5661, which is Abdullah visiting the Prophet in his illness."
+            "notes": "The words are Bukhari 3616."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4920,7 +4920,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Corrected 26 Dec 2026: the number 5743 sits in the Book of Medicine on sunnah.com, not in Patients. The number is right; the book label was wrong."
+            "notes": "The number 5743 sits in the Book of Medicine on sunnah.com, not in Patients. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -4962,7 +4962,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are on Ibn Majah 3861, all six content words verified at the page. It previously cited Ibn Majah 1628, the burial narration."
+            "notes": "The words are Ibn Majah 3861."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -5048,7 +5048,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3523, verified at the page. It previously cited Sahih Muslim 2192."
+            "notes": "The words are Sunan Ibn Majah 3523."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5138,7 +5138,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sahih Muslim 2192. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
+            "notes": "The words are Sahih al-Bukhari 5046. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5183,7 +5183,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 2075, verified at the page. It previously cited Sunan Ibn Majah 3526."
+            "notes": ""
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5228,7 +5228,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are Abu Dawud 3890 (100% of content words verified at the page). It previously cited Jami' at-Tirmidhi 971."
+            "notes": "The words are Abu Dawud 3890."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5408,7 +5408,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 172 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Sahih al-Bukhari 1032."
+            "notes": "The words are Hisn al-Muslim 172, the same repair as the other Hisn-sourced cards."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5449,7 +5449,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 168 (verified at the entry). It previously cited Sunan at-Tirmidhi 3450. Hisn's own reference for this entry: al-Muwatta' 2/992; graded authentic by al-Albani as the statement of Abdullah ibn az-Zubayr. Hisn names no narration from the six collections for this entry."
+            "notes": "The words are Hisn al-Muslim 168. Hisn's own reference for this entry: al-Muwatta' 2/992; graded authentic by al-Albani as the statement of Abdullah ibn az-Zubayr. Hisn names no narration from the six collections for this entry."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -5491,7 +5491,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 166 (verified at the entry). It previously cited Sunan Ibn Majah 3727. Hisn's own reference for this entry: Abu Dawud 4/326, Ibn Majah 2/1228; see al-Albani, Sahih Ibn Majah 2/305."
+            "notes": "The words are Hisn al-Muslim 166. Hisn's own reference for this entry: Abu Dawud 4/326, Ibn Majah 2/1228; see al-Albani, Sahih Ibn Majah 2/305."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -5533,7 +5533,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 175 (verified at the entry). It previously cited Sunan at-Tirmidhi 3451. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
+            "notes": "The words are Hisn al-Muslim 175. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -5574,7 +5574,7 @@
             "narrator": "Anas ibn Malik",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Corrected 26 Dec 2026: the number 1013 sits in the Book of Prayer for Rain (Istisqaa) on sunnah.com, not in Invocations. The number is right; the book label was wrong."
+            "notes": "The number 1013 sits in the Book of Prayer for Rain (Istisqaa) on sunnah.com, not in Invocations. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5618,7 +5618,7 @@
             "narrator": "Zayd ibn Khalid al-Juhani",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also: al-Bukhari; Muslim 71. Corrected 26 Dec 2026: the number 846 sits in the Call to Prayers (Adhaan) book on sunnah.com, not in Invocations. The number is right; the book label was wrong."
+            "notes": "Also: al-Bukhari; Muslim 71. The number 846 sits in the Call to Prayers (Adhaan) book on sunnah.com, not in Invocations. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5662,7 +5662,7 @@
             "narrator": "Jabir ibn Abdullah & Anas",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Was cited to Bukhari \"1013 / 1014\"; the wording «مغيثًا مريئًا مريعًا» is Abu Dawud 1169 (Book of the Prayer for Rain), and no Bukhari narration we hold carries it.",
+            "notes": "",
             "reference_ar": {
               "notes": "كانت الإحالة إلى البخاري «١٠١٣ / ١٠١٤»، واللفظ «مغيثًا مريئًا مريعًا» في سنن أبي داود ١١٦٩، كتاب الاستسقاء، ولا تحمله رواية بخارية بأيدينا."
             }
@@ -5807,7 +5807,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 192 (verified at the entry). It previously cited Sahih al-Bukhari 5165. Hisn's own reference for this entry: al-Bukhari 6/141, Muslim 2/1028."
+            "notes": "The words are Hisn al-Muslim 192. Hisn's own reference for this entry: al-Bukhari 6/141, Muslim 2/1028."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5849,7 +5849,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 3:36 and it now cites the Qur'an. It previously cited Sahih al-Bukhari 3329. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": "The words are Qur'an 3:36 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5912,7 +5912,7 @@
             "sunnah"
           ],
           "related": [],
-          "notes": "Narrated by Abu Rafi'. Flagged 27 Dec 2026: this is an editorial note in brackets describing what is done at a birth, not a text to recite and not a du'a. It sits in a library of du'as; it is a different defect from a du'a whose source cannot be found.",
+          "notes": "Narrated by Abu Rafi'.",
           "order": 4
         },
         {
@@ -5981,7 +5981,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "COMPOSITE, flagged 27 Dec 2026 and awaiting a decision. The card joins two things: «اللهم اغفر لي ولوالدي» (not in Qur'an 17:24 and not found in any narration of the six collections; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي») and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24, «رب ارحمهما كما ربياني صغيرا»). It was briefly cited to Qur'an 17:24 on 27 Dec and the app's mushaf check rejected it, correctly: only the tail is the verse. The previous citation, Muslim 1631, is «إذا مات الإنسان انقطع عمله» and does not carry these words either. This card needs a decision, not a citation."
+            "notes": "The card joins two things: «اللهم اغفر لي ولوالدي» (not in Qur'an 17:24 and not found in any narration of the six collections; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي») and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24, «رب ارحمهما كما ربياني صغيرا»). It was briefly cited to Qur'an 17:24 on 27 Dec and the app's mushaf check rejected it, correctly: only the tail is the verse. The previous citation, Muslim 1631, is «إذا مات الإنسان انقطع عمله» and does not carry these words either. This card needs a decision, not a citation."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6116,7 +6116,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6391,7 +6391,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are Bukhari 6403, «من قال لا إله إلا الله وحده لا شريك له... في يوم مئة مرة» (verified at the page). It previously cited Sunan an-Nasa'i 1434, which is Ibn Umar on the travel prayer. The card was titled as a Friday du'a; Bukhari 6403 and Muslim 2691 say «في يوم» and none of the carriers (also Hisn al-Muslim 93, Mishkat 2598) mentions Friday, so the weekday claim was removed. Hisn al-Muslim 93 carries the same formula as a dhikr."
+            "notes": "The words are Bukhari 6403, «من قال لا إله إلا الله وحده لا شريك له... في يوم مئة مرة». Hisn al-Muslim 93 carries the same formula as a dhikr."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -6407,7 +6407,7 @@
             "dua"
           ],
           "related": [],
-          "notes": "The formula is the hundred-times dhikr of Bukhari 6403 and Muslim 2691, and Hisn al-Muslim 93 carries it as a dhikr. No source attaches it to Friday; the earlier Friday attribution was removed on 27 Dec 2026.",
+          "notes": "The formula is the hundred-times dhikr of Bukhari 6403 and Muslim 2691, and Hisn al-Muslim 93 carries it as a dhikr.",
           "order": 2
         },
         {
@@ -6431,7 +6431,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة الكهف\") instead of words a reader could use.",
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration.",
             "reference_ar": {
               "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورة وحده."
             }
@@ -6524,7 +6524,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 25 (verified at the entry). It previously cited Sunan at-Tirmidhi 212. Hisn's own reference for this entry: al-Bukhari 1/152; the bracketed addition from al-Bayhaqi 1/410."
+            "notes": "The words are Hisn al-Muslim 25. Hisn's own reference for this entry: al-Bukhari 1/152; the bracketed addition from al-Bayhaqi 1/410."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6569,7 +6569,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة الجمعة وسورة المنافقين\") instead of words a reader could use.",
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration.",
             "reference_ar": {
               "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة في صلاة الجمعة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورتين وحده."
             }
@@ -6593,7 +6593,7 @@
             "sunnah"
           ],
           "related": [],
-          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Jumu'ah and Surat al-Munafiqun in the Friday prayer), and the citation to Sahih Muslim 879 is the narration that reports it. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
+          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Jumu'ah and Surat al-Munafiqun in the Friday prayer), and the citation to Sahih Muslim 879 is the narration that reports it.",
           "order": 6
         },
         {
@@ -6617,11 +6617,11 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation removed 26 Dec 2026. The card is for walking to the Friday mosque. Its words, «اللهم اغفر لي ذنوبي», are on Sahih Muslim 771a, the opening of the Prophet's night prayer. The words are real; walking to Friday prayer is not their occasion on that page.",
+            "notes": "The card is for walking to the Friday mosque. Its words, «اللهم اغفر لي ذنوبي», are on Sahih Muslim 771a, the opening of the Prophet's night prayer. The words are real; walking to Friday prayer is not their occasion on that page.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
-              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة للمشي إلى المسجد يوم الجمعة، وألفاظها «اللهم اغفر لي ذنوبي» في صحيح مسلم ٧٧١a، في افتتاح صلاة الليل. الألفاظ ثابتة، والمشي إلى الجمعة ليس موضعها في تلك الصفحة."
+              "notes": ""
             }
           },
           "grade": "Unknown",
@@ -6667,7 +6667,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/muslim:2723a, which I read. It previously cited Sahih al-Bukhari  935."
+            "notes": "The words are sunnah.com/muslim:2723a."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6712,7 +6712,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Also: Quran 2:201. Citation corrected 26 Dec 2026: the card is Qur'an 2:201 and now cites the Qur'an. It previously cited Sahih al-Bukhari 935. The words match the mushaf under the app's own skeleton check."
+            "notes": "Also: Quran 2:201. The card is Qur'an 2:201. The words match the mushaf under the app's own skeleton check."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -6802,7 +6802,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:614, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:614, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -6847,11 +6847,11 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation removed 26 Dec 2026. The card is for the Friday ghusl. Its words, «بسم الله وعلى سنة رسول الله», are on Sunan Abi Dawud 3213, where they are said when the deceased is placed in the grave. The words are real; the Friday ghusl is not their occasion.",
+            "notes": "The card is for the Friday ghusl. Its words, «بسم الله وعلى سنة رسول الله», are on Sunan Abi Dawud 3213, where they are said when the deceased is placed in the grave. The words are real; the Friday ghusl is not their occasion.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
-              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة لغسل الجمعة، وألفاظها «بسم الله وعلى سنة رسول الله» في سنن أبي داود ٣٢١٣، حيث تُقال عند إدخال الميت في قبره. الألفاظ ثابتة، وغسل الجمعة ليس موضعها."
+              "notes": ""
             }
           },
           "grade": "Unknown",
@@ -6897,7 +6897,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 180 (verified at the entry). It previously cited Sunan Abi Dawud 1050. Hisn's own reference for this entry: at-Tirmidhi, Abu Dawud, Ibn Majah; see al-Albani, Sahih at-Tirmidhi 3/159."
+            "notes": "The words are Hisn al-Muslim 180. Hisn's own reference for this entry: at-Tirmidhi, Abu Dawud, Ibn Majah; see al-Albani, Sahih at-Tirmidhi 3/159."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -6942,7 +6942,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 256 (verified at the entry). It previously cited Sahih Muslim 2692. Hisn's own reference for this entry: al-Bukhari 7/168, Muslim 4/2072."
+            "notes": "The words are Hisn al-Muslim 256."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7032,7 +7032,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026, second correction. The words are the hundred-times formula of Abu Dawud 1516 («رب اغفر لي وتب علي إنك أنت التواب الرحيم», verified at the page); the card opens «اللهم اغفر لي» where the narration has «رب اغفر لي», a one-word variant. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse."
+            "notes": "It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7077,7 +7077,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "This is a practice, not a supplication. Book derived 26 Dec 2026 from sunnah.com/bukhari:1985, whose page carries this du'a in its text.",
+            "notes": "This is a practice, not a supplication. Book from sunnah.com/bukhari:1985, whose page carries this du'a in its text.",
             "reference_ar": {
               "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
             }
@@ -7125,7 +7125,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 4323, verified at the page. It previously cited Sahih Muslim 809."
+            "notes": "The words are Sunan Abi Dawud 4323."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7190,7 +7190,7 @@
             "reward"
           ],
           "related": [],
-          "notes": "Retitled 27 Dec 2026: the Arabic is Qur'an 17:14 («اقرأ كتابك كفى بنفسك اليوم عليك حسيبا»), which is what the card carries. The previous title claimed reciting Qur'an on Friday, which the Arabic does not support and no source in the card carried.",
+          "notes": "The previous title claimed reciting Qur'an on Friday, which the Arabic does not support and no source in the card carried.",
           "order": 19
         },
         {
@@ -7214,11 +7214,11 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation removed 26 Dec 2026. The card is a du'a for while the imam delivers the khutbah. Its words, «رب اغفر لي وتب علي», are on Sunan Abi Dawud 1516, where Ibn Umar reports the Prophet saying them a hundred times in a gathering. The words are real; the occasion on this card is not on that page, and I found no page that puts them in the khutbah.",
+            "notes": "The card is a du'a for while the imam delivers the khutbah. Its words, «رب اغفر لي وتب علي», are on Sunan Abi Dawud 1516, where Ibn Umar reports the Prophet saying them a hundred times in a gathering.",
             "citation_note": "No narration we can point at for this occasion.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا الموضع.",
-              "notes": "أُزيلت الإحالة في ٢٦ ديسمبر ٢٠٢٦. البطاقة دعاء أثناء خطبة الإمام، وألفاظها «رب اغفر لي وتب علي» في سنن أبي داود ١٥١٦، حيث يروي ابن عمر أن النبي ﷺ كان يقولها مائة مرة في المجلس. الألفاظ ثابتة، والموضع الذي في البطاقة ليس في تلك الصفحة، ولم أجد صفحة تجعلها في الخطبة."
+              "notes": ""
             }
           },
           "grade": "Unknown",
@@ -7372,7 +7372,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 175 (verified at the entry). It previously cited Sunan at-Tirmidhi 3451. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
+            "notes": "The words are Hisn al-Muslim 175. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7413,7 +7413,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3513, verified at the page. It previously cited Sunan at-Tirmidhi 3547."
+            "notes": "The words are Jami' at-Tirmidhi 3513."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7455,7 +7455,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 175 (verified at the entry). It previously cited Sunan at-Tirmidhi 3451. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
+            "notes": "The words are Hisn al-Muslim 175. Hisn's own reference for this entry: at-Tirmidhi 5/504, ad-Darimi 1/336; see al-Albani, Sahih at-Tirmidhi 3/157."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7500,7 +7500,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Abi Dawud 2356. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
+            "notes": "The words are Sahih al-Bukhari 5046. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7635,7 +7635,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 84 (verified at the entry). It previously cited Sunan Ibn Majah 3873. Hisn's own reference for this entry: Abu Dawud; Sahih Ibn Majah 2/332."
+            "notes": "The words are Hisn al-Muslim 84. Hisn's own reference for this entry: Abu Dawud; Sahih Ibn Majah 2/332."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7770,7 +7770,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 1540, verified at the page. It previously cited Sahih al-Bukhari 6367."
+            "notes": "The words are Sunan Abi Dawud 1540."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7815,7 +7815,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "A supplication before recitation carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
+            "notes": "A supplication before recitation carried by scholarly recommendation; no narration is cited for it, so it carries no collection."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -7860,7 +7860,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026, second correction. The words are the Prophet's hundred-times formula of Abu Dawud 1516 («رب اغفر لي وتب علي إنك أنت التواب الرحيم», verified at the page), which matches the card exactly, including «الرحيم». Tirmidhi 3434 and Hisn 195 carry the same formula ending «التواب الغفور» instead. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse, and the app's own mushaf check caught it."
+            "notes": "Tirmidhi 3434 and Hisn 195 carry the same formula ending «التواب الغفور» instead. It was briefly cited to Qur'an 2:128 on 27 Dec; that was wrong - the card is not a verse, and the app's own mushaf check caught it."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7950,9 +7950,9 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:3513, which I read. It previously cited Sahih al-Bukhari  2024. The page's wording inserts «كريم» before «تحب العفو»; the card keeps the shorter form.",
+            "notes": "The words are sunnah.com/tirmidhi:3513. The page's wording inserts «كريم» before «تحب العفو»; the card keeps the shorter form.",
             "reference_ar": {
-              "notes": "صُحّحت الإحالة في ٢٦ ديسمبر ٢٠٢٦: الألفاظ في سنن الترمذي ٣٥١٣، وقد قرأتها. وكانت البطاقة تُحيل إلى صحيح البخاري ٢٠٢٤. ولفظ الصفحة يزيد «كريم» قبل «تحب العفو»، والبطاقة تُبقي اللفظ الأقصر."
+              "notes": ""
             }
           },
           "grade": "Sahih",
@@ -8043,7 +8043,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "A greeting attributed to the practice of the Companions; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly practice from Sahabah."
+            "notes": "A greeting attributed to the practice of the Companions; no narration is cited for it, so it carries no collection."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -8088,7 +8088,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
+            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -8178,7 +8178,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 61 (verified at the entry). It previously cited Sunan at-Tirmidhi 2572. Hisn's own reference for this entry: Abu Dawud; see al-Albani, Sahih Ibn Majah 2/328."
+            "notes": "The words are Hisn al-Muslim 61. Hisn's own reference for this entry: Abu Dawud; see al-Albani, Sahih Ibn Majah 2/328."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -8268,7 +8268,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 3850, verified at the page. It previously cited Sahih Muslim 2734."
+            "notes": "The words are Sunan Abi Dawud 3850."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8358,7 +8358,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 7442, verified at the page. It previously cited Sahih al-Bukhari 1120."
+            "notes": "The words are Sahih al-Bukhari 7442."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8403,7 +8403,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection. Previously recorded as: Scholarly recommendation."
+            "notes": "A supplication carried by scholarly recommendation; no narration is cited for it, so it carries no collection."
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -8448,7 +8448,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 5074, verified at the page. It previously cited Sunan Ibn Majah 3873."
+            "notes": "The words are Sunan Abi Dawud 5074."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8552,7 +8552,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation completed 27 Dec 2026. The tahlil is Hisn al-Muslim 2 (Hisn's own reference: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3). The line before it is Qur'an 2:158, which is recited at as-Safa before this tahlil. The verse is named here rather than in the collection field because the card is the practice at as-Safa, not the verse: only its opening line is Qur'anic. It previously cited Sahih Muslim 3423."
+            "notes": "The tahlil is Hisn al-Muslim 2 (Hisn's own reference: al-Bukhari; cf. al-Asqalani, Fath al-Bari 3). The line before it is Qur'an 2:158, which is recited at as-Safa before this tahlil. The verse is named here rather than in the collection field because the card is the practice at as-Safa, not the verse: only its opening line is Qur'anic."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8594,7 +8594,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 1218. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": "The words are Qur'an 2:201 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -8684,7 +8684,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 385, verified at the page. It previously cited Sahih al-Bukhari 1685."
+            "notes": "The words are Sahih Muslim 385."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8728,7 +8728,7 @@
             "narrator": "Ka'b ibn Ujrah (the Ibrahimic salawat)",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "Corrected 26 Dec 2026: the number 3370 sits in the Book of Prophets on sunnah.com, not in Prophetic Commentary. The number is right; the book label was wrong."
+            "notes": "The number 3370 sits in the Book of Prophets on sunnah.com, not in Prophetic Commentary. The number is right; the book label was wrong."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8914,7 +8914,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 1551, verified at the page. It previously cited Sunan Abi Dawud 1554."
+            "notes": "The words are Sunan Abi Dawud 1551."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -8955,7 +8955,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 2823, verified at the page. It previously cited Sahih al-Bukhari 2822."
+            "notes": "The words are Sahih al-Bukhari 2823."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9042,7 +9042,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9087,7 +9087,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead."
+            "notes": "The words are Qur'an 2:255."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -9132,7 +9132,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5017, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:5017, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9222,7 +9222,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Number corrected 26 Dec 2026 from 6375 to 1377 and the book derived with it: the page at 6375 carries a longer du'a containing these refuges, while the card's own words are on 1377."
+            "notes": "The page at 6375 carries a longer du'a containing these refuges, while the card's own words are on 1377."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9267,7 +9267,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 1 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5749, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5749 is the ruqyah by al-Fatihah."
+            "notes": "The card quotes Qur'an 1. The narration stays the virtue: Bukhari 5749 is the ruqyah by al-Fatihah."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9314,7 +9314,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the card's words are Qur'an 2:255 and now cite the Qur'an. It previously cited Sahih al-Bukhari 2311, which is the narration behind the practice, not the verse; that narration is named in the virtue instead. Two editorial sentences were removed from the virtue: that its recitation is a powerful protection against jinn and the evil eye, and that scholars make it a core of every ruqyah session. Neither is on the page."
+            "notes": "The words are Qur'an 2:255. Neither is on the page."
           },
           "grade": "Quran",
           "custom_grade": {
@@ -9361,7 +9361,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:285-286 and it now cites the Qur'an. It previously cited Sahih al-Bukhari 4008. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check. Bukhari 4008 is kept here as the virtue rather than the citation: that narration names the last two verses of al-Baqarah as a practice for the night and does not quote them."
+            "notes": "The words are Qur'an 2:285-286 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check. Bukhari 4008 is kept here as the virtue rather than the citation: that narration names the last two verses of al-Baqarah as a practice for the night and does not quote them."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9408,7 +9408,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"سورة البقرة كاملة\") instead of words a reader could use.",
+            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration.",
             "reference_ar": {
               "notes": "بطاقة عمل لا دعاء: النص يذكر التلاوة كاملة، والفضل يسمّي الرواية. كان حقل النص يحمل اسم السورة وحده."
             }
@@ -9437,7 +9437,7 @@
             "home"
           ],
           "related": [],
-          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Baqarah in full), and the citation to Sahih Muslim 780 is the narration that reports it. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
+          "notes": "This entry is a practice, not a du'a to recite: its Arabic names the practice (reciting Surat al-Baqarah in full), and the citation to Sahih Muslim 780 is the narration that reports it.",
           "order": 14
         },
         {
@@ -9461,7 +9461,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 112 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
+            "notes": "The card quotes Qur'an 112. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9507,7 +9507,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 113 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
+            "notes": "The card quotes Qur'an 113. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -9555,7 +9555,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card quotes Qur'an 114 and now cites the Qur'an. It previously cited Sahih al-Bukhari 5748, which is the narration reporting the practice rather than the words. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
+            "notes": "The card quotes Qur'an 114. The narration stays the virtue: Bukhari 5748 is the Prophet reciting the mu'awwidhat and blowing over himself."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10023,7 +10023,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 148 (verified at the entry). It previously cited Sahih Muslim 2191. Hisn's own reference for this entry: at-Tirmidhi, Abu Dawud; see al-Albani, Sahih at-Tirmidhi 2/210."
+            "notes": "The words are Hisn al-Muslim 148. Hisn's own reference for this entry: at-Tirmidhi, Abu Dawud; see al-Albani, Sahih at-Tirmidhi 2/210."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10069,7 +10069,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5743, verified at the page. It previously cited Sahih al-Bukhari 5675."
+            "notes": "The words are Sahih al-Bukhari 5743."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10116,7 +10116,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Also: Sahih Muslim 2709. Number corrected 26 Dec 2026 from 3191 to 3371 and the book derived with it: the page at 3371 carries this du'a, the page at 3191 does not."
+            "notes": "Also: Sahih Muslim 2709. The page at 3371 carries this du'a, the page at 3191 does not."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10164,7 +10164,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 3522, verified at the page. It previously cited Sunan Abi Dawud 3858."
+            "notes": "The words are Sunan Ibn Majah 3522."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10211,7 +10211,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:3371, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10258,7 +10258,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "This is a practice, not a supplication. Also: Sahih Muslim 2192. Book derived 26 Dec 2026 from sunnah.com/bukhari:5748, whose page carries this du'a in its text.",
+            "notes": "This is a practice, not a supplication. Also: Sahih Muslim 2192. Book from sunnah.com/bukhari:5748, whose page carries this du'a in its text.",
             "reference_ar": {
               "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
             }
@@ -10284,7 +10284,7 @@
             "self-ruqyah"
           ],
           "related": [],
-          "notes": "This entry is a practice (a method of ruqyah), not a du'a to recite: it describes reciting al-Ikhlas, al-Falaq and an-Nas three times, blowing into the hands and wiping the body, which is what Bukhari 5748 reports. The citation is to the narration that describes the practice. Flagged 27 Dec 2026: the card schema has no field for practice-versus-du'a.",
+          "notes": "This entry is a practice (a method of ruqyah), not a du'a to recite: it describes reciting al-Ikhlas, al-Falaq and an-Nas three times, blowing into the hands and wiping the body, which is what Bukhari 5748 reports. The citation is to the narration that describes the practice.",
           "order": 32
         },
         {
@@ -10308,7 +10308,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is derived from multiple authentic hadiths. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing. The Companions performed ruqyah over water for the scorp\"",
+            "notes": "No citation is stated for this card. Derived from Sahih al-Bukhari 5749 and 5748; Sahih Muslim 2192. The card compiles several narrations, so it makes no claim to be one of them. Aisha (may Allah be pleased with her) used to take water from the Prophet's wudu as a blessing for healing.",
             "reference_ar": {
               "notes": "",
               "collection": "عملٌ يُفعل، لا دعاءٌ يُقال",
@@ -10387,7 +10387,7 @@
             "hasad"
           ],
           "related": [],
-          "notes": "This entry is a practice, not a du'a to recite: its Arabic describes the instruction (the one who gave the eye performs wudu and the afflicted washes with that water), which is what Abu Dawud 3880 reports. Flagged 27 Dec 2026.",
+          "notes": "This entry is a practice, not a du'a to recite: its Arabic describes the instruction (the one who gave the eye performs wudu and the afflicted washes with that water), which is what Abu Dawud 3880 reports.",
           "order": 34
         },
         {
@@ -10411,7 +10411,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "No citation is stated for this card. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection. Previously recorded as: Method from Zaad al-Ma'aad (Ibn al-Qayyim); based on Sahih al-Bukhari 3175, 5749. Virtues removed 26 Dec 2026: the paragraph was an editorial compilation. I searched for a narration behind the water method and found none: sunnah.com's hits for blowing into water are Bukhari 6319, which is Aisha on blowing on the hands at bedtime, and 5748, which is the same practice without water. The removed English read: \"This method is compiled from the practice of the Salaf (early generations) and documented by Ibn al-Qayyim in Zaad al-Ma'aad. The verses specifically about sihr (7:103-122, 10:79-82, 20:65-69) detail how magic works and \"",
+            "notes": "No citation is stated for this card. A method taken from Zad al-Ma'ad (Ibn al-Qayyim); it is a practice, not a narration, so it carries no collection.",
             "reference_ar": {
               "notes": "",
               "collection": "عملٌ يُفعل، لا دعاءٌ يُقال",
@@ -10465,7 +10465,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 122 (verified at the entry). It previously cited Sahih al-Bukhari 6345. Hisn's own reference for this entry: al-Bukhari 8/154, Muslim 4/2092."
+            "notes": "The words are Hisn al-Muslim 122."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10688,7 +10688,7 @@
             "narrator": "Abdullah ibn Abi Awfa",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:4115, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:4115, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -10921,7 +10921,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan an-Nasa'i 5470, verified at the page. It previously cited Sahih Muslim 2722."
+            "notes": "The words are Sunan an-Nasa'i 5470."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11077,7 +11077,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan an-Nasa'i 2060, verified at the page. It previously cited Sahih al-Bukhari 1377."
+            "notes": ""
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11155,7 +11155,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 6616, verified at the page. It previously cited Sahih Muslim 2707."
+            "notes": "The words are Sahih al-Bukhari 6616."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11331,7 +11331,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 6376, verified at the page. It previously cited Sahih al-Bukhari 2822."
+            "notes": "The words are Sahih al-Bukhari 6376."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11373,7 +11373,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation confirmed and annotated 27 Dec 2026: the first three clauses are Muslim 920 verbatim («اللهم اغفر لأبي سلمة وارفع درجته في المهديين واخلفه في عقبه في الغابرين»), the card saying «له» for «لأبي سلمة». The closing clause «اللهم اجعل قبره روضة من رياض الجنة» is not in that narration and was not found in it; it is marked as not attested here. The Arabic is unchanged."
+            "notes": "The closing clause «اللهم اجعل قبره روضة من رياض الجنة» is not in that narration and was not found in it; it is marked as not attested here. The Arabic is unchanged."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11595,7 +11595,7 @@
             "narrator": "Aisha",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:6377, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:6377, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11673,7 +11673,7 @@
             "narrator": "Anas ibn Malik",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:5671, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:5671, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11749,7 +11749,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 156 (verified at the entry). It previously cited Sahih Muslim 2232. Hisn's own reference for this entry: Muslim 2/663."
+            "notes": "The words are Hisn al-Muslim 156. Hisn's own reference for this entry: Muslim 2/663."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -11891,7 +11891,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 2:201 and it now cites the Qur'an. It previously cited Sahih Muslim 2721. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": "The words are Qur'an 2:201 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12114,7 +12114,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:6316, whose page carries this du'a in its text."
+            "notes": "Book from sunnah.com/bukhari:6316, whose page carries this du'a in its text."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12527,7 +12527,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Qur'an 9:129 and it now cites the Qur'an. It previously cited Sunan Abi Dawud 5019. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
+            "notes": "The words are Qur'an 9:129 and it now cites the Qur'an. The Arabic is unchanged; the words match the mushaf under the app's own skeleton check."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12901,7 +12901,7 @@
             "narrator": "",
             "grading": "Sahih",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/tirmidhi:2140, which I read. It previously cited Sahih al-Bukhari  6641."
+            "notes": "The words are sunnah.com/tirmidhi:2140."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -12990,7 +12990,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation removed 26 Dec 2026. The card cites Sahih al-Bukhari 2547, which is about manumitting and marrying a slave-girl and has nothing to do with these words. The du'a is reported from Abu Bakr, but I did not find it on Bukhari 6376, 6365 or 6374, and Sunan Abi Dawud 4859 is a different du'a. No home found.",
+            "notes": "The card cites Sahih al-Bukhari 2547, which is about manumitting and marrying a slave-girl and has nothing to do with these words.",
             "citation_note": "No narration we can point at for this wording.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ."
@@ -13346,7 +13346,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 3490, verified at the page. It previously cited Sunan at-Tirmidhi 3239."
+            "notes": "The words are Jami' at-Tirmidhi 3490."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -14093,7 +14093,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Abi Dawud 101. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
+            "notes": "The words are Sahih al-Bukhari 5046. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14138,7 +14138,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 13 (verified at the entry). It previously cited Sahih Muslim 234. Hisn's own reference for this entry: Muslim 1/209."
+            "notes": "The words are Hisn al-Muslim 13. Hisn's own reference for this entry: Muslim 1/209."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14455,7 +14455,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Book field cleared 26 Dec 2026: it held the surah name, which the citation already carries; a book slot is for a book of hadith."
+            "notes": ""
           },
           "grade": "Quran",
           "custom_grade": {
@@ -14544,7 +14544,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 968, verified at the page. It previously cited Sunan Abi Dawud 5028."
+            "notes": "The words are Sunan Ibn Majah 968."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14588,7 +14588,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 21 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Sahih al-Bukhari 3303."
+            "notes": "The words are Hisn al-Muslim 21, the same repair as the other Hisn-sourced cards."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14678,7 +14678,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The citation line says what this card is: a greeting, with no single narration to cite. It previously cited Sahih Muslim, Book of Greetings, 2018, narrated by Anas ibn Malik, and that page is in the Book of Drinks, is narrated by Jabir ibn Abdullah, and is about mentioning Allah's name on entering the house, not the salam greeting. Removed 26 Dec 2026. Spreading the salam is commanded; what this card has no single narration for is the wording itself.",
+            "notes": "The citation line says what this card is: a greeting, with no single narration to cite. Spreading the salam is commanded; what this card has no single narration for is the wording itself.",
             "reference_ar": {
               "collection": "تحية، لا روايةَ واحدةً تُحال إليها.",
               "citation_note": "تحية، لا روايةَ واحدةً تُحال إليها."
