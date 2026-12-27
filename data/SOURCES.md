@@ -69,19 +69,27 @@ they are in `data/mushaf/`, and nothing in this file changes until he decides.
 mushaf work, each name their own source in their header: the KFGQPC V2 1421H
 print via QUL, CC BY 4.0. They carry line boundaries and a verse-to-page map,
 not text; `lines.json` says so itself, and the words it ranges into are the
-app's own. The native app's line layout is a different file from a different
-print, KFGQPC V1, the 1405H print, documented in `android/docs/SOURCES.md`. Each
-file's header names its print; they are not the same edition.
+app's own.
+
+**Corrected 2026-12-27.** This paragraph used to say the native app's line
+layout was a different file from a different print - KFGQPC V1, the 1405H print
+- which contradicted `android/docs/SOURCES.md` and the file itself. Read from
+the file: `android/app/src/main/assets/mushaf/lines.json` carries its own header,
+"KFGQPC V2 1421H print via QUL (CC BY 4.0), generated from
+data/mushaf/division.json", and it is 454,219 bytes of the same V2 division as
+the web files, generated from the same source inside this tree. So both copies
+are the V2 1421H edition, there is no second print, and the 1405H line here was
+stale.
 
 **Known gap.** The QUL download for the native app's line layout needs an
 account, which would mean registering in his name and accepting their terms for
 him, so it was not done and the copy in the repository came from a public
 mirror. Recorded in `android/docs/SOURCES.md` with the hashes of both.
 
-The native app's line-level layout is a separate file with its own provenance:
-`android/app/src/main/assets/mushaf/lines.json`, documented in
-`android/docs/SOURCES.md` (KFGQPC V1, the 1405H print, from a QUL mirror, CC BY
-4.0 as QUL publishes it).
+The native app's line-level layout is a separate FILE with the same provenance:
+`android/app/src/main/assets/mushaf/lines.json`, generated from
+`data/mushaf/division.json`, KFGQPC V2 1421H via QUL, CC BY 4.0. It is not a
+second edition; see the correction above.
 
 ## Per-word grammar (root, i'rab, sarf, part of speech)
 
