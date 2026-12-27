@@ -1,3 +1,7 @@
+# v5.17.355 - The page is set a little larger
+
+- The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. The lines keep the printed page's own breaks and the page keeps its shape.
+
 # v5.17.354 - A shared verse is the mushaf's own text
 
 - Sharing or copying a verse now always sends the mushaf's own words, whatever the screen happens to be showing. A card could previously take its Arabic from what was on the page, so a surface that drew the verse differently could put its version into a share.

@@ -1844,7 +1844,14 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
    is the collision in Ahmed's screenshot. 2.4em is what the ink measurement says
    Amiri needs with full tashkeel: at the face this row now carries (13.38px on a
    360x800 phone) the rows' ink measures 24 to 34px, so 2.4 put the tallest 1.9px
-   into the row below; 2.6 clears it with 0.8px to spare (row 34.8px). The windowed state keeps the container-fraction pitch, and its
+   into the row below; 2.6 cleared it with 0.8px to spare at the old page shape.
+   (2026-12-27, later) 2.4 SHIPS: with the page at the print's proportion the
+   column is 452px, and the row sets the face - 2.6 gave 11.28px, 2.4 gives
+   12.22px, the median line's fill goes 77.0% -> 82.8% and the worst 61.5% ->
+   67.9%, while the row stays 29.31px against today's 29.33, so it carries no new
+   collision risk. 2.2 would buy 12.73px and a 28.02px row, but page 538's
+   tallest row needs 32.3px of ink at that face, so it waits for the pixel
+   profile across all 604 pages rather than for judgement. The windowed state keeps the container-fraction pitch, and its
    measurements are the control: face 10.75, row 26.89, measure 280, widest
    natural 212, fifteen rows 403 in a 411 area.   Manual zoom is the exception and keeps the container-fraction pitch: there the
    person's own slider scale drives the face, nothing re-solves the row, and a
@@ -1852,7 +1859,7 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
    tests/e2e/mushaf-zoom.spec.js, which is why this rule is scoped to the auto
    fit. */
 body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-line {
-  line-height: 2.6;
+  line-height: 2.4;
 }
 
 .view--mushaf-fullscreen .mushaf-page__text {

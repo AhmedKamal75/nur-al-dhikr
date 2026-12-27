@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.355",
+      "title": "The page is set a little larger",
+      "titleAr": "الصفحة تُضبط أكبر قليلًا",
+      "date": "2026-12-27",
+      "en": "The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. …",
+      "ar": "صار خط صفحة المصحف أكبر بنحو ثمانية بالمئة، وهو ما يقلّل بعض المسافة بين الكلمات. وتبقى الأسطر على فواصل الصفحة المطبوعة نفسها، وتبقى الصفحة على هيئتها."
+    },
+    {
       "version": "5.17.354",
       "title": "A shared verse is the mushaf's own text",
       "titleAr": "الآية المشتركة هي نصّ المصحف نفسه",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "In fullscreen each line is now set from the width of the printed line rather than grown until the column filled the screen, and each row is as tall as its own type. …",
       "ar": "في ملء الشاشة يُضبط كل سطر على عرض سطر المطبوع بدل أن يُكبَّر حتى يملأ الشاشة، ويأخذ كل صفٍّ ارتفاعه من خطّه. كان السطر في الهاتف يتجاوز حدّ الصفحة فيُقطع آخره، وتقع علامات الصف على حروف الصف الذي تحته. وصارت الأسطر الآن داخل الصفحة، وأسفلها ورقٌ أبيض كما هو."
-    },
-    {
-      "version": "5.17.350",
-      "title": "Every mark the page carries is drawn where the print sets it",
-      "titleAr": "كل علامة تحملها الصفحة تُرسم حيث يضعها المطبوع",
-      "date": "2026-12-26",
-      "en": "The reader was dropping every waqf, hizb and sajdah mark that fell at a line break or before a verse's first word, and one ayah was not drawn at all: As-Saffat 130, on page 451. …",
-      "ar": "كان القارئ يُسقط ٧٠٨ مواضع من الصفحة. ٧٠٤ منها علامات: ٥٠٥ تقع عند انتقال السطر، و١٩٩ قبل أول كلمة في الآية، وهي علامات ربع الحزب، وفي العلامات كلها ١٥ سجدة. والأربعة الباقية كانت كلمات آية الصافات ١٣٠ في صفحة ٤٥١، لم تُرسم أصلًا. وقد صُحّح الأمر كله، فصار كل ما يضعه المطبوع يظهر حيث يضعه."
     }
   ]
 }

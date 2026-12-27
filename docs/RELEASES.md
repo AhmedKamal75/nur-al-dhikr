@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.355 - The page is set a little larger
+
+Date: 2026-12-27
+
+- The type on the mushaf page is now about eight percent larger, which closes some of the space between the words. The lines keep the printed page's own breaks and the page keeps its shape.
+
+Arabic title: الصفحة تُضبط أكبر قليلًا
+
+Arabic: صار خط صفحة المصحف أكبر بنحو ثمانية بالمئة، وهو ما يقلّل بعض المسافة بين الكلمات. وتبقى الأسطر على فواصل الصفحة المطبوعة نفسها، وتبقى الصفحة على هيئتها.
+
 ## v5.17.354 - A shared verse is the mushaf's own text
 
 Date: 2026-12-27
