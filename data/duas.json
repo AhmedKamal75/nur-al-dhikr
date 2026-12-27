@@ -5131,14 +5131,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "2192",
+            "hadith": "5046",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sahih Muslim 2192. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5176,14 +5176,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Ibn Majah",
-            "book": "Chapters on Medicine",
+            "collection": "Jami' at-Tirmidhi",
+            "book": "",
             "chapter": "",
-            "hadith": "3526",
+            "hadith": "2075",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Citation corrected 26 Dec 2026: the words are on sunnah.com/ibnmajah:3526, which I read. It previously cited Sahih al-Bukhari  5744."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Jami' at-Tirmidhi 2075, verified at the page. It previously cited Sunan Ibn Majah 3526."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -5401,14 +5401,14 @@
             "ar": "اللهم صيباً نافعاً"
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Book of Prayer for Rain",
+            "collection": "Hisn al-Muslim",
+            "book": "",
             "chapter": "",
-            "hadith": "1032",
+            "hadith": "172",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the card's words are Hisn al-Muslim 172 (verified at the entry), the same repair as the other Hisn-sourced cards. It previously cited Sahih al-Bukhari 1032."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7118,17 +7118,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "809",
+            "hadith": "4323",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": "This is a practice card, not a supplication: the text states the practice and the virtue names the narration. Changed 26 Dec 2026, when the text field held a title (\"آيات سورة الكهف العشر الأخر\") instead of words a reader could use.",
-            "reference_ar": {
-              "notes": "بطاقة عمل لا دعاء: النص يذكر القراءة، والفضل يسمّي الرواية. كان حقل النص يحمل وصف الآيات وحده."
-            }
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 4323, verified at the page. It previously cited Sahih Muslim 809."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7496,14 +7493,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "2356",
+            "hadith": "5046",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Abi Dawud 2356. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -7766,14 +7763,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Invocations",
+            "collection": "Sunan Abi Dawud",
+            "book": "",
             "chapter": "",
-            "hadith": "6367",
+            "hadith": "1540",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:6367, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 1540, verified at the page. It previously cited Sahih al-Bukhari 6367."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8355,13 +8352,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Prayer at Night (Tahajjud)",
+            "book": "",
             "chapter": "",
-            "hadith": "1120",
+            "hadith": "7442",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:1120, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 7442, verified at the page. It previously cited Sahih al-Bukhari 1120."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8680,14 +8677,14 @@
             "ar": "الله أكبر."
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Book of Hajj",
+            "collection": "Sahih Muslim",
+            "book": "",
             "chapter": "",
-            "hadith": "1685",
-            "narrator": "Ibn Umar / Abu Hurayrah reports",
-            "grading": "Sahih (established practice)",
+            "hadith": "385",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih Muslim 385, verified at the page. It previously cited Sahih al-Bukhari 1685."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -8911,13 +8908,13 @@
           },
           "reference": {
             "collection": "Sunan Abi Dawud",
-            "book": "Book of Adab",
+            "book": "",
             "chapter": "",
-            "hadith": "1554",
+            "hadith": "1551",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Abi Dawud 1551, verified at the page. It previously cited Sunan Abi Dawud 1554."
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -8952,13 +8949,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Jihad",
+            "book": "",
             "chapter": "",
-            "hadith": "2822",
+            "hadith": "2823",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 2823, verified at the page. It previously cited Sahih al-Bukhari 2822."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10066,13 +10063,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Patients",
+            "book": "",
             "chapter": "",
-            "hadith": "5675",
+            "hadith": "5743",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Also: Sahih Muslim 2191. Book derived 26 Dec 2026 from sunnah.com/bukhari:5675, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5743, verified at the page. It previously cited Sahih al-Bukhari 5675."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10917,14 +10914,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan an-Nasa'i",
             "book": "",
             "chapter": "",
-            "hadith": "2722",
-            "narrator": "The Prophet ﷺ (variant of Muslim)",
+            "hadith": "5470",
+            "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan an-Nasa'i 5470, verified at the page. It previously cited Sahih Muslim 2722."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11073,14 +11070,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih al-Bukhari",
-            "book": "Funerals (Al-Janaa'iz)",
+            "collection": "Sunan an-Nasa'i",
+            "book": "",
             "chapter": "",
-            "hadith": "1377",
-            "narrator": "Abu Hurayrah",
-            "grading": "Sahih",
+            "hadith": "2060",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": "Book derived 26 Dec 2026 from sunnah.com/bukhari:1377, whose page carries this du'a in its text."
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan an-Nasa'i 2060, verified at the page. It previously cited Sahih al-Bukhari 1377."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11151,14 +11148,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "2707",
-            "narrator": "Abu Hurayrah",
-            "grading": "Sahih",
+            "hadith": "6616",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 6616, verified at the page. It previously cited Sahih Muslim 2707."
           },
           "grade": "Sahih",
           "repetitions": 1,
@@ -11328,13 +11325,13 @@
           },
           "reference": {
             "collection": "Sahih al-Bukhari",
-            "book": "Book of Jihad",
+            "book": "",
             "chapter": "",
-            "hadith": "2822",
+            "hadith": "6376",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 6376, verified at the page. It previously cited Sahih al-Bukhari 2822."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14089,14 +14086,14 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "101",
+            "hadith": "5046",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sahih al-Bukhari 5046, verified at the page. It previously cited Sunan Abi Dawud 101. This is the same narration three cards cited three different ways (also glm-topical-hs-003 and glm-ram-003); the library had one narration recorded under three citations."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -14540,17 +14537,14 @@
             "ar": "إذا تثاءب أحدكم فليضع يده على فيه."
           },
           "reference": {
-            "collection": "Sunan Abi Dawud",
-            "book": "Book of Adab",
+            "collection": "Sunan Ibn Majah",
+            "book": "",
             "chapter": "",
-            "hadith": "5028",
-            "narrator": "Abu Sa'id al-Khudri",
-            "grading": "Sahih (authenticated by al-Albani)",
+            "hadith": "968",
+            "narrator": "",
+            "grading": "",
             "url": "",
-            "notes": "This is a practice, not a supplication.",
-            "reference_ar": {
-              "notes": "هذا عملٌ يُفعل، لا دعاءٌ يُقال."
-            }
+            "notes": "Citation corrected 27 Dec 2026: the words are at Sunan Ibn Majah 968, verified at the page. It previously cited Sunan Abi Dawud 5028."
           },
           "grade": "Sahih",
           "custom_grade": {
