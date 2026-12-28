@@ -775,12 +775,35 @@ function pitchEachPage(wrap) {
     if (!pitchEl) continue;
     const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
     if (!rowEls.length) continue;
+    // (2026-12-28, 5.17.377) THE PITCH IS THE PRINT'S, NOT THE PAGE'S ROW COUNT'S.
+    // The print sets every page on the same pitch: fifteen rows fill the block
+    // whatever the page carries, and a page with eight rows (al-Fatihah) sits
+    // inside that pitch rather than stretching to it. Dividing the block by THIS
+    // page's rows made al-Fatihah's eight rows take the whole height and gave a
+    // fifteen-row page a different pitch from its neighbour in a spread.
+    const DESIGN_ROWS = 15;
+    // The face's ink extent: measured on this build at 1.78-1.80 times the row's
+    // font size (48px of ink at 26.97px on page 1, 41px at 22.9 on 339, 29px at
+    // 16.28 on 538). The type is capped by it so that two rows can never touch,
+    // whatever page, face or window width arrives later.
+    const INK_EXTENT = 1.8;
     const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
-    const fittedPitch = (pitchEl.clientHeight - 2) / rowEls.length;
-    const LEADING_CAP = 1.5;
-    const floor = Math.min(printPitch, fittedPitch);
-    const ceiling = Math.min(fittedPitch, printPitch * LEADING_CAP);
-    let pitch = Math.max(floor, ceiling);
+    const fittedPitch = (pitchEl.clientHeight - 2) / DESIGN_ROWS;
+    let pitch = fittedPitch;
+    // the type ceiling the pitch implies, applied to the page's own scale
+    const typeCeiling = (pitchEl.clientHeight - 2) / (DESIGN_ROWS * INK_EXTENT);
+    const typeNow = parseFloat(getComputedStyle(pitchEl).fontSize) || 0;
+    if (typeNow > typeCeiling && typeNow > 0) {
+      const scaleEl = pageEl;
+      const scaleWas =
+        parseFloat(getComputedStyle(scaleEl).getPropertyValue('--mushaf-fit-scale')) ||
+        parseFloat(wrap.style.getPropertyValue('--mushaf-fit-scale')) ||
+        1;
+      scaleEl.style.setProperty(
+        '--mushaf-fit-scale',
+        String(Math.max(0.2, scaleWas * (typeCeiling / typeNow)))
+      );
+    }
     pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
     for (let pass = 0; pass < 3; pass += 1) {
       const rects = rowEls.map((r) => r.getBoundingClientRect());
@@ -817,16 +840,13 @@ function pitchEachPage(wrap) {
         '--mushaf-fit-scale',
         String(Math.max(0.2, scaleNow * (pitchEl.clientHeight / spanNow)))
       );
-      const printNow = (pitchEl.clientWidth / 0.878) * 0.0805;
-      const fitNow = (pitchEl.clientHeight - 2) / rowEls.length;
-      pitch = Math.max(Math.min(printNow, fitNow), Math.min(fitNow, printNow * LEADING_CAP));
+      pitch = (pitchEl.clientHeight - 2) / DESIGN_ROWS;
       pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
     }
     const rects = rowEls.map((r) => r.getBoundingClientRect());
     const span = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
     const fills = span >= pitchEl.clientHeight - 3;
-    const capped = pitch < ceiling - 0.05;
-    pageEl.dataset.mushafBind = fills ? 'measure' : capped ? 'height' : 'measure';
+    pageEl.dataset.mushafBind = fills ? 'measure' : 'height';
   }
 }
 
