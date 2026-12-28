@@ -499,7 +499,6 @@ function fitOneWrap(wrap, fitKey = '') {
         afterPaint(() => settle(pass));
         return;
       }
-      restretch();
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
@@ -529,7 +528,18 @@ function fitOneWrap(wrap, fitKey = '') {
             lo = 0;
             hi = 0;
             afterPaint(() => settle(0));
+            return;
           }
+          // (2026-12-28, 5.17.377) THE STRETCH IS TERMINAL, AND IT RUNS HERE.
+          // Not at the commit: a stretched row fills at every scale, so an ink
+          // check that sees one has no signal to choose a type, and the fit was
+          // settling on a leftover 19.46px instead of the print's ~21. The fit
+          // therefore solves on the NATURAL rows - the true bound is the widest
+          // natural row, since kashida can only add width, never remove it - and
+          // the stretch is applied once, after the last confirmation, to a scale
+          // that is already settled. Nothing measures the page afterwards, so a
+          // generation cannot spawn another.
+          if (confirms + 1 >= 3) restretch();
         }, 120);
       }
       return;
