@@ -565,6 +565,9 @@ function fitOneWrap(wrap, fitKey = '') {
 // reader has touched the control, so neither can answer "what did this box fit
 // at before the zoom". One number, written on every auto commit.
 let lastAutoFit = 0;
+/** The scale the sheet FITS at, captured when manual mode takes over. Kept in
+ *  module memory as well as on the node, because a render can replace the node. */
+let manualBase = 0;
 
 export function refreshMushafFit() {
   if (!active) return;
@@ -592,16 +595,41 @@ export function refreshMushafFit() {
       // fault this whole change exists to remove. The base is captured where it
       // is known: at the moment manual mode takes over (takeoverManualZoom), or
       // from the fit this box last committed while auto-fit was on.
-      let base = Number(wrap.dataset.mushafManualBase || 0);
+      let base = Number(wrap.dataset.mushafManualBase || manualBase || 0);
       if (!(base > 0)) {
         base =
           Number(committedFitScale(mushafFitKey({ autoFit: true }, wrapBox(wrap)))) ||
           lastAutoFit ||
           manual;
-        wrap.dataset.mushafManualBase = String(base);
       }
+      // (2026-12-28) THE BASE IS CAPTURED ONCE. A render can replace the wrap and
+      // take its dataset with it; the base was then re-captured from a fit measured
+      // inside the ZOOMED box, which moved it 1.31 -> 1.344 and made the type grow
+      // 2.2% where the sheet grew 2.0%. Module memory outlives the node.
+      manualBase = base;
+      wrap.dataset.mushafManualBase = String(base);
       wrap.style.setProperty('--mushaf-fit-scale', String(base));
-      wrap.style.setProperty('--mushaf-page-zoom', String(manual / base));
+      // (2026-12-28) THE PITCH GROWS WITH THE SHEET. The auto fit caps the row
+      // pitch in PIXELS against the fitted box's height (a wide screen would
+      // otherwise need 1546px of rows in a 720px page). That cap is a fact about
+      // the FITTED page, so leaving it on a sheet the reader has zoomed to twice
+      // the width held the rows at 49px while the type doubled - the block then
+      // hid 44px of the last row. Manual mode drops the cap: the sheet is taller
+      // than the screen and the wrap scrolls, so the stylesheet's own 8.05cqw -
+      // a fraction of the page's width - is the honest pitch.
+      // The pitch is the print's 8.05cqw TIMES the scale the page is set at: the
+      // type is 3.22cqw times that same scale, and the print's 2.5:1 relation
+      // between pitch and type only holds at 1. Page 1 fits at 2.124, so at zoom
+      // 2.0 its type was 49.24px on a 57.8px pitch - every row's glyphs 44px
+      // taller than the row they were drawn in.
+      wrap.style.setProperty('--mushaf-row-pitch', 'calc(8.05cqw * var(--mushaf-fit-scale, 1))');
+      // (2026-12-28) THE SLIDER IS A ZOOM, NOT AN ABSOLUTE SCALE. It read
+      // slider / fitted, so on a page that fits at 2.124 the slider's own 2.0
+      // asked for a sheet 0.94 times the fitted one - the control said bigger and
+      // the sheet SHRANK (measured: 360 -> 338.97 wide, type 14.8262 -> 14.7438).
+      // The slider's 1.0 is "the page as it lands", 2.0 is twice that sheet, and
+      // the fitted scale stays the base the type is solved at.
+      wrap.style.setProperty('--mushaf-page-zoom', String(manual));
       wrap.dataset.mushafFit = 'committed';
       rememberMushafFit(manual, mushafFitKey(prefs, wrapBox(wrap)));
       // A zoomed sheet is wider than the screen, and the page's own start is its
@@ -622,6 +650,7 @@ export function refreshMushafFit() {
     return;
   }
   for (const wrap of wraps) {
+    manualBase = 0;
     delete wrap.dataset.mushafManualBase;
     wrap.style.removeProperty('--mushaf-page-zoom');
     // Re-observe the live node every pass: the string→DOM patch may have

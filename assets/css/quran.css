@@ -1983,10 +1983,18 @@ body.is-mushaf-fullscreen .mushaf-page__text {
   padding-inline: 0;
   overscroll-behavior: contain;
 }
+/* (2026-12-28) THE MANUAL SHEET SCROLLS AS A SHEET, not as a column inside one.
+   This rule made the text block its own scroll container with a stable gutter and
+   16px of padding - so at zoom 2.0 the block reported 26px of hidden content
+   (the rows all fitted: 886 of 887) and the padding took 32px of the measure the
+   type is solved against, which made the type grow 2.2% where the sheet grew
+   2.0%. The wrap owns the scrolling; the block is its content's height. */
 body.is-mushaf-fullscreen.is-mushaf-manual .view--mushaf-fullscreen .mushaf-page__text {
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  padding-inline: var(--space-4);
+  overflow: visible;
+  scrollbar-gutter: auto;
+  padding-inline: 0;
+  flex: 0 0 auto;
+  min-block-size: 0;
 }
 
 .mushaf-fs-exit {

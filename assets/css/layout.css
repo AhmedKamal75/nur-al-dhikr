@@ -813,12 +813,39 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page {
      The height is the screen's times the zoom, so a step makes the sheet taller
      than the screen and the wrap scrolls, with the type and the pitch growing
      together because every measure on the page is a fraction of its width. */
+  /* (2026-12-28) THE SHEET GROWS IN BOTH DIRECTIONS, AND THE TYPE WITH IT. Only
+     the height carried the zoom here, and the width is what every measure on the
+     page is a fraction of (the frame bands, the 8.05cqw pitch, the 3.22cqw type,
+     the cartouches, the page number). So the slider at 2.0 wrote
+     --mushaf-page-zoom = 1.56 and nothing on the screen grew a letter: the sheet
+     stayed 360 wide, its height DROPPED to 730, and the type went 14.8262 ->
+     14.7438 - 0.6% SMALLER under a control that says "bigger". The page's own
+     width now carries the zoom, so the sheet is 1.56 sheets wide and tall and the
+     type scales with the sheet; the wrap scrolls both ways, which is the manual
+     contract. */
+  flex: 0 0 auto;
+  width: calc(100% * var(--mushaf-page-zoom, 1));
   max-width: none;
-  block-size: calc(100% * var(--mushaf-page-zoom, 1));
-  min-block-size: 0;
+  min-inline-size: 0;
+  /* the height is the CONTENT's, and never less than the sheet the reader fitted:
+     a zoomed sheet is a page, not a strip. A page with eight rows (Al-Fatihah) at
+     zoom 2.0 measured 611 tall against the 800 it fitted at, so the sheet SHRANK
+     under a control that says bigger. min-block-size keeps it at least the fitted
+     sheet's height at that zoom, and the content can make it taller. */
+  block-size: auto;
+  min-block-size: calc(100% * var(--mushaf-page-zoom, 1));
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page__text {
-  overflow-y: auto;
+  /* (2026-12-28) NOTHING IS CLIPPED ON A ZOOMED SHEET. With the sheet's height
+     its content's, the block takes its own content height too and the wrap owns
+     the scrolling; `overflow-y: auto` here made the block a second scroll
+     container that reported 26px of hidden content at zoom 2.0 - the rows all
+     fitted (886 of 887) and the block still claimed to hide one. A reader scrolls
+     the sheet, not a column inside it. */
+  flex: 0 0 auto;
+  block-size: auto;
+  min-block-size: 0;
+  overflow: visible;
   overscroll-behavior: contain;
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
