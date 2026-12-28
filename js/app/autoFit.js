@@ -411,61 +411,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // page 42 at 1280x720, the marked ayah's rect was outside the block entirely.
   // A clipped line is a lost line of Qur'an, so the pitch is the smaller of the
   // print's and the height the rows actually have.
-  const pitchEl = wrap.querySelector('.mushaf-page__text');
-  if (pitchEl) {
-    const rows = pitchEl.querySelectorAll('.mushaf-line').length;
-    if (rows) {
-      const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
-      // (2026-12-28, 5.17.376) THE LEFTOVER HEIGHT GOES INTO THE LEADING.
-      // The type is solved against the MEASURE, so on a fifteen-line page the
-      // width is the binding constraint and the type cannot grow: on page 538 it
-      // lands at 15.07px with the widest row already at the full width. The rows
-      // were then set at the print's pitch and whatever height was left became
-      // margin above and below - the owner looked at the page and said there is
-      // empty space at the top and the bottom that has to be used, and he was
-      // right. Nothing measured it: the walk asked whether a row's ink left the
-      // box sideways and what fraction of the MEASURE the widest row filled, and
-      // a block floating in the middle of the sheet answered both perfectly.
-      //
-      // So the print's pitch is now the FLOOR, not the value: after the fit, the
-      // rows are re-pitched to fill the head-to-foot box, two pixels short of the
-      // edge so the last row's ink is not on the boundary. The pitch never
-      // exceeds the box (fittedPitch) and never exceeds LEADING_CAP times the
-      // print's, because a short page - al-Fatihah is eight rows - would
-      // otherwise set two lines with a hand's width of air between them. The cap
-      // is 1.5: at it the leading is 3.75 times the type, where the print's own
-      // is 2.5, and beyond that the rows stop reading as a page of lines.
-      const fittedPitch = (pitchEl.clientHeight - 2) / rows;
-      const LEADING_CAP = 1.5;
-      const floor = Math.min(printPitch, fittedPitch);
-      const ceiling = Math.min(fittedPitch, printPitch * LEADING_CAP);
-      let pitch = Math.max(floor, ceiling);
-      wrap.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
-      // (2026-12-28, 5.17.376) A ROW IS TALLER THAN ITS LINE BOX WHERE THE MARKS
-      // NEED IT. Dividing the box by the row COUNT therefore overshoots: at
-      // 1280x900 in a spread the fifteen rows came out 22.3px taller than the box
-      // and the block's own overflow cut the first and last lines, which is the
-      // fault the owner measured as 264px before the fill was in. So the pitch is
-      // corrected against the height the rows ACTUALLY take, twice - the second
-      // pass is the one that lands, because shrinking the pitch can change a
-      // row's excess by a fraction of a pixel.
-      // The span of the ROWS, not the container's scrollHeight: `.mushaf-lines` is
-      // block-size:100%, so it reports no overflow while the rows themselves run
-      // past the box - which is exactly how the first correction pass measured
-      // zero and changed nothing at 1280.
-      const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
-      for (let pass = 0; pass < 3 && rowEls.length; pass += 1) {
-        const tops = rowEls.map((r) => r.getBoundingClientRect());
-        const span = Math.max(...tops.map((r) => r.bottom)) - Math.min(...tops.map((r) => r.top));
-        const over = span - pitchEl.clientHeight;
-        if (over <= 0) break;
-        const next = Math.max(floor, pitch - over / rows);
-        if (Math.abs(next - pitch) < 0.05) break;
-        pitch = next;
-        wrap.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
-      }
-    }
-  }
+  pitchEachPage(wrap);
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress. 'settling' becomes 'committed'
@@ -578,6 +524,12 @@ function fitOneWrap(wrap, fitKey = '') {
       // fits the page; if the page is still over when the passes run out, it is
       // reported as 'floor' with both numbers and the reader is told the truth by
       // the data rather than by the label.
+      // (2026-12-28, 5.17.376) THE PITCH IS SOLVED AGAIN HERE, on the scale that is
+      // about to be committed. Inside the bisection it runs at trial scales, and a
+      // row's excess over its line box changes with the type: measured at 1280x900
+      // the spread's second page still ran 38.1px past its box with the pitch
+      // solved at a trial scale, and -3.9px once solved at the committed one.
+      pitchEachPage(wrap);
       wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
@@ -763,6 +715,62 @@ function scheduleFitRefresh() {
     rafPending = false;
     refreshMushafFit();
   });
+}
+
+function pitchEachPage(wrap) {
+  // (2026-12-28, 5.17.376) THE PITCH IS PER PAGE, BECAUSE THE PAGES ARE NOT THE
+  // SAME. In a spread both pages live in one wrap, so a pitch written on the wrap
+  // is one page's solution applied to another page's rows: measured at 1280x900
+  // on page 538 the first page's block was 849px in an 842 box and the second's
+  // 880.5, with every row in the spread reporting the same computed line-height.
+  // A pitch that fits the first page leaves the second over by its own margin and
+  // the page's overflow:hidden cuts the lines instead of showing it.
+  //
+  // So each page solves its own: the print's pitch is the FLOOR, the box is the
+  // ceiling, growth is capped at 1.5 times the print's (at that cap the leading is
+  // 3.75 times the type where the print's own is 2.5, beyond which eight lines of
+  // al-Fatihah stop reading as a page), and the result is corrected against the
+  // height the rows ACTUALLY take - a row is taller than its line box where the
+  // marks need the room, so dividing the box by the row count overshoots.
+  //
+  // Each page also records which constraint bound it: 'measure' when the type is
+  // as large as the width allows and the pitch filled the box, 'height' when the
+  // growth cap stopped the pitch short of the box. A page bound by height is a
+  // page whose type is smaller than the width would allow, and the walk reports
+  // that distribution rather than leaving it to be inferred.
+  for (const pageEl of wrap.querySelectorAll('.mushaf-page')) {
+    const pitchEl = pageEl.querySelector('.mushaf-page__text');
+    if (!pitchEl) continue;
+    const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
+    if (!rowEls.length) continue;
+    const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
+    const fittedPitch = (pitchEl.clientHeight - 2) / rowEls.length;
+    const LEADING_CAP = 1.5;
+    const floor = Math.min(printPitch, fittedPitch);
+    const ceiling = Math.min(fittedPitch, printPitch * LEADING_CAP);
+    let pitch = Math.max(floor, ceiling);
+    pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+    for (let pass = 0; pass < 3; pass += 1) {
+      const rects = rowEls.map((r) => r.getBoundingClientRect());
+      const span = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
+      const over = span - pitchEl.clientHeight;
+      if (over <= 0) break;
+      // (2026-12-28) The correction may go BELOW the box-derived pitch: the floor
+      // above is the floor for GROWTH, and when the rows are taller than their
+      // line boxes the only way to fit is a smaller pitch than the box divided by
+      // the row count. Clamping to `floor` here made the loop a no-op at 1280,
+      // where the first page was 6.6px over and the second 38.1.
+      const next = Math.max(fittedPitch * 0.7, pitch - over / rowEls.length);
+      if (Math.abs(next - pitch) < 0.05) break;
+      pitch = next;
+      pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+    }
+    const rects = rowEls.map((r) => r.getBoundingClientRect());
+    const span = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
+    const fills = span >= pitchEl.clientHeight - 3;
+    const capped = pitch < ceiling - 0.05;
+    pageEl.dataset.mushafBind = fills ? 'measure' : capped ? 'height' : 'measure';
+  }
 }
 
 export function activateMushafAutoFit() {
