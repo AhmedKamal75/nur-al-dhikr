@@ -56,7 +56,7 @@ test('a windowed surah states its range; expanding changes the words and nothing
 test('a deep link into a long surah states the slice it landed in, and still centres', async ({
   page,
 }) => {
-  test.setTimeout(120000);
+  test.setTimeout(300000);
   await page.addInitScript(() => {
     localStorage.setItem(
       'nurAlDhikr:v2:state',
@@ -65,12 +65,15 @@ test('a deep link into a long surah states the slice it landed in, and still cen
       })
     );
   });
-  // (v5.17.375) THE SPEC NEVER SET A VIEWPORT, so it ran at Playwright's default
-  // 1280x720 and the failure was 146.13 there - bit-identical across six runs and
-  // five releases since 62a59857, while four phone and desktop viewports measured
-  // 1.89 to 2.34px. That is a deterministic desktop-width fault, not a race, and
-  // the diagnostic below prints the rects at both widths so the difference is the
-  // answer rather than a guess about it.
+  // (v5.17.375) THE FAILURE IS NOT A VIEWPORT FAULT, which is what the runs say
+  // rather than what the number looked like. It has failed at 1440x900 (368),
+  // 1280x720 (374, shard 3/3), 1024x768 (372) and Pixel 5 393x851 (374), and it
+  // has passed at 1440x900, 1024x768 and 844x390 in other runs - same spec, same
+  // code. When it fails, the reported offset is 146.1328125 every time, whatever
+  // the viewport, so the number is not a function of the window. The poll does
+  // not converge for 20s and the card is not where the deep link promised.
+  // So this measures at two widths in one run and prints the rects, the window
+  // height and the elements that actually scroll, on the failing path too.
   const measure = async () =>
     page.evaluate(() => {
       const el = document.getElementById('ayah-255');
@@ -104,32 +107,41 @@ test('a deep link into a long surah states the slice it landed in, and still cen
       };
     });
 
-  for (const [width, height] of [
-    [1280, 720],
-    [360, 800],
-  ]) {
+  const round = async (width, height) => {
     await page.setViewportSize({ width, height });
     await page.goto('#/quran/2?ay=255');
     await expect(page.locator('.quran-reader__meta')).toContainText('Verses 245\u2013274 of 286', {
       timeout: 40000,
     });
     await expect(page.locator('#ayah-255')).toBeInViewport({ timeout: 20000 });
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() => {
-            const el = document.getElementById('ayah-255');
-            if (!el) return null;
-            const r = el.getBoundingClientRect();
-            return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
-          }),
-        { timeout: 20000 }
-      )
-      .toBeLessThan(120);
-    // The number, printed at both widths: this is the diagnostic, and it is the
-    // only thing that can say whether the fault is the card, the container or the
-    // scroller. Remove it once the cause is known and fixed.
+    let stuck = null;
+    try {
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() => {
+              const el = document.getElementById('ayah-255');
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
+            }),
+          { timeout: 20000 }
+        )
+        .toBeLessThan(120);
+    } catch (e) {
+      stuck = e;
+    }
+    // The number, at both widths and whether it converged or not. When the poll
+    // fails the rects are the evidence, so they print on the failing path too.
     console.log(`[quran-window] ${width}x${height} ${JSON.stringify(await measure())}`);
+    if (stuck) throw stuck;
+  };
+
+  for (const [width, height] of [
+    [1280, 720],
+    [360, 800],
+  ]) {
+    await round(width, height);
   }
 });
 
