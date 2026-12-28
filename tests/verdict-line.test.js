@@ -17,7 +17,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { newestEntry, verdictIdOf } from '../scripts/verdict-gate.mjs';
+import { newestEntry, verdictIdOf, versionOf } from '../scripts/verdict-gate.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -46,6 +46,25 @@ describe('the release note cites the verdict it was reviewed under', () => {
   test('an entry with no verdict line has no id', () => {
     const withoutLine = ENTRY.replace(/\nReviewed before the merge: [^\n]+\n/, '\n');
     assert.equal(verdictIdOf(newestEntry(withoutLine)), '');
+  });
+
+  // (2026-12-28, reviewer) A MALFORMED ID IS NOT AN ID. The gate's whole value is
+  // that the id can be looked up; "Reviewed before the merge: yes" or a truncated
+  // id would pass a looser check and anchor nothing.
+  test('a malformed id is refused', () => {
+    const malformed = ENTRY.replace('agentmsg-01ABCDEFGHJKMNPQRSTVWXYZ01', 'yes');
+    assert.equal(verdictIdOf(newestEntry(malformed)), '');
+    const short = ENTRY.replace('agentmsg-01ABCDEFGHJKMNPQRSTVWXYZ01', 'agentmsg-01AB');
+    assert.equal(verdictIdOf(newestEntry(short)), '');
+  });
+
+  // (2026-12-28, reviewer) AND THE NOTE MUST BE THE RELEASE AT THIS HEAD. A note
+  // for an older version cites a verdict for bytes that are no longer shipping,
+  // which is how a stale note passes for the push.
+  test('the note is the release sw.js says it is shipping', () => {
+    assert.equal(versionOf(newestEntry(ENTRY)), 'v9.9.9');
+    assert.notEqual(versionOf(newestEntry(ENTRY)), 'v9.9.8', 'a stale entry must not match');
+    assert.equal(versionOf('# Release notes\n\nno entries here\n'), '');
   });
 
   test('the push path runs the gate before it pushes', () => {

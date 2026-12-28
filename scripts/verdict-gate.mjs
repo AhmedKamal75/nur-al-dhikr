@@ -40,6 +40,11 @@ export function newestEntry(markdown) {
   return next === -1 ? rest : rest.slice(0, next + 3);
 }
 
+/** The release version the newest entry is for, or '' when it names none. */
+export function versionOf(entry) {
+  return (entry.match(/^## (v[\d.]+)/m) || [])[1] || '';
+}
+
 /** The verdict id the newest entry cites, or '' when it cites none. */
 export function verdictIdOf(entry) {
   const match = entry.match(/^Reviewed before the merge:\s*(\S+)\s*$/m);
@@ -67,7 +72,7 @@ function main() {
 
   const entry = newestEntry(readFileSync(join(ROOT, 'docs/RELEASES.md'), 'utf8'));
   const id = verdictIdOf(entry);
-  const version = (entry.match(/^## (v[\d.]+)/m) || [])[1] || 'the newest entry';
+  const version = versionOf(entry) || 'the newest entry';
 
   // (2026-12-28, reviewer item 3) THE NOTE MUST BE THE RELEASE THAT SHIPPED. A gate
   // that reads the newest entry passes on a STALE note: leave 5.17.370's entry at
