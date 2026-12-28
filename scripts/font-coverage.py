@@ -38,6 +38,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 
 from fontTools.ttLib import TTFont
 
@@ -176,15 +177,36 @@ def main():
     }
     corpora = {name: corpus_counts(d, name) for name, d, _, _ in SURFACES}
 
+    corpus_cps = set()
+    for counts in corpora.values():
+        corpus_cps.update(counts)
+
     for name, rel in FACES:
         path = f'{ROOT}/{rel}'
         with open(path, 'rb') as handle:
             digest = hashlib.sha256(handle.read()).hexdigest()
         cmap = TTFont(path).getBestCmap()
+        # (2026-12-28) A CODEPOINT THE CMAP LACKS CAN STILL BE DRAWN. U+0622 (alef
+        # with madda) is not in the Hafs face's cmap at all, and the face draws it
+        # perfectly: U+0622 has a canonical decomposition to alef + madda, and a
+        # shaper applies it, so the letter is set in the face's own hand with the
+        # face's own madda over it. Measured, not assumed: rendered at 60px the
+        # face's آ differs from its bare alef (the madda is drawn) and differs from
+        # Amiri Quran's آ (it is not the fallback's shape). A cmap-only check called
+        # that a gap and would have flipped the face decision on a false report.
+        composed = {}
+        for cp in sorted(corpus_cps):
+            if cp in cmap:
+                continue
+            parts = [ord(c) for c in unicodedata.normalize('NFKD', chr(cp))]
+            if len(parts) > 1 and all(part in cmap for part in parts):
+                composed[cp] = parts
+        covered = sorted(cp for cp in set(cmap) | set(composed) if is_arabic(cp))
         payload['faces'][name] = {
             'file': rel,
             'sha256': digest,
-            'arabicCovered': [f'U+{cp:04X}' for cp in sorted(cp for cp in cmap if is_arabic(cp))],
+            'arabicCovered': [f'U+{cp:04X}' for cp in covered],
+            'composed': {f'U+{cp:04X}': [f'U+{part:04X}' for part in parts] for cp, parts in composed.items()},
         }
 
     for surface, directory, face_fn, why in SURFACES:
@@ -222,7 +244,10 @@ def main():
         face = face_fn()
         counts = corpora[surface]
         cmap = TTFont(f'{ROOT}/{payload["faces"][face]["file"]}').getBestCmap()
-        missing = {cp: n for cp, n in counts.items() if cp not in cmap}
+        # a codepoint the cmap lacks but whose canonical decomposition the face
+        # covers is DRAWN by the face (U+0622 -> alef + madda), so it is not a gap
+        composed_here = {int(k[2:], 16) for k in payload['faces'][face].get('composed', {})}
+        missing = {cp: n for cp, n in counts.items() if cp not in cmap and cp not in composed_here}
         head = f'{surface:14s} {directory:12s} {face:14s} {len(counts):3d} codepoints'
         if not missing:
             print(f'{head}  COVERS ALL')

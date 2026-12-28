@@ -371,7 +371,6 @@ const APP_SHELL = [
   'assets/icons/icon-maskable-512.png',
   'assets/icons/apple-touch-icon.png',
   'assets/fonts/Amiri-Regular.woff2',
-  'assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf',
   'assets/fonts/Amiri-Bold.woff2',
   'assets/fonts/AmiriQuran.woff2',
   'assets/fonts/ScheherazadeNew-Regular.woff2',

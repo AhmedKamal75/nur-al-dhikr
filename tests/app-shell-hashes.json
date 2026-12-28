@@ -333,7 +333,6 @@
     "assets/icons/icon-maskable-512.png": "9ddf7df6d9d2b0251884795b65cf3b1a815ee999302143e517f073eb3ed378e0",
     "assets/icons/apple-touch-icon.png": "2e568589ec59e8ee15938d70bbcf2076aa893c1f4cebe2eff97e9be9e1b205b8",
     "assets/fonts/Amiri-Regular.woff2": "0d23e3fcdadc995db12650b30c3dcdedafc57e8daf4fbd016b6dae17bc59348d",
-    "assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf": "a6e59510dcaf3ec99db49427321a035ed94af555ffc7d27e7f430b5fd5e179f8",
     "assets/fonts/Amiri-Bold.woff2": "eb6e352c9a2f2d75a8971059cbf1da90053b20e57edb6c6ac1170ed166f17517",
     "assets/fonts/AmiriQuran.woff2": "a6d63f4d7ca7740f174ec98881c229735b0ce4265a4b66accbe1c6c4c0a6ed91",
     "assets/fonts/ScheherazadeNew-Regular.woff2": "b277b8fdc3be7893c0ef663d43d9690ea60e11f8dd85e4ffa0cd8b66db307ae0",
@@ -343,6 +342,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "8a51d6d035c8f1711df2c3b3b90a54cdfa45ceabfd010b88a4a593e3c2057d12"
+    "sw.js": "eb8eb2620bc4432189c0a01d829f568a38a3f255790ee1556053356876f34207"
   }
 }

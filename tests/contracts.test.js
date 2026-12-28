@@ -292,7 +292,17 @@ describe('contract: APP_SHELL precaches the core shell', () => {
       if (f.endsWith('.css')) required.push(`assets/css/${f}`);
     }
     // fonts + icons referenced by index/manifest
-    for (const f of readdirSync(ROOT + 'assets/fonts')) required.push(`assets/fonts/${f}`);
+    // (2026-12-28) EXCEPT THE MUSHAF'S OWN FACE, on purpose. It is 291KB and only
+    // the mushaf page uses it, so it is not an install-time download: the service
+    // worker's default path is cacheFirst, so the first time the reader opens the
+    // mushaf it is fetched once and kept, and an offline reader who has opened the
+    // mushaf before gets it. Precaching it would spend the whole cost on every
+    // reader at install, on a build that already opens slowly on a poor
+    // connection. tests/mushaf-face-cache.test.js asserts both halves of that.
+    const ON_DEMAND_FONTS = new Set(['assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf']);
+    for (const f of readdirSync(ROOT + 'assets/fonts')) {
+      if (!ON_DEMAND_FONTS.has(`assets/fonts/${f}`)) required.push(`assets/fonts/${f}`);
+    }
     const manifest = JSON.parse(readProject('manifest.json'));
     for (const icon of manifest.icons || []) required.push(icon.src.replace(/^\.\//, ''));
     // offline fallback must itself be precached

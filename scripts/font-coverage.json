@@ -286,7 +286,8 @@
         "U+FD3F",
         "U+FDFA",
         "U+FDFD"
-      ]
+      ],
+      "composed": {}
     },
     "Amiri": {
       "file": "assets/fonts/Amiri-Regular.woff2",
@@ -784,7 +785,8 @@
         "U+FEFA",
         "U+FEFB",
         "U+FEFC"
-      ]
+      ],
+      "composed": {}
     },
     "Scheherazade New": {
       "file": "assets/fonts/ScheherazadeNew-Regular.woff2",
@@ -1221,7 +1223,8 @@
         "U+FDFE",
         "U+FDFF",
         "U+FEFF"
-      ]
+      ],
+      "composed": {}
     },
     "KFGQPC Hafs": {
       "file": "assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf",
@@ -1261,6 +1264,7 @@
         "U+061F",
         "U+0620",
         "U+0621",
+        "U+0622",
         "U+0623",
         "U+0624",
         "U+0625",
@@ -1814,7 +1818,13 @@
         "U+FD7B",
         "U+FD7C",
         "U+FD7D"
-      ]
+      ],
+      "composed": {
+        "U+0622": [
+          "U+0627",
+          "U+0653"
+        ]
+      }
     }
   }
 }
