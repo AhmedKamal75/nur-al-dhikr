@@ -175,9 +175,20 @@ jobs:
       - name: Did this change touch anything but docs
         id: paths
         run: |
+          # (2026-12-28, reviewer item 4) MEASURED FROM THE BRANCH'S OWN BASE, not
+          # from the last push. On a review branch `github.base_ref` is empty and
+          # this used `github.event.before`, so a branch that had been pushed a few
+          # times was judged on its LAST push alone: a docs-only commit at the tip
+          # marked the whole branch docs-only and skipped every browser leg while the
+          # branch was changing the mushaf. The merge base with main is what the
+          # branch actually changes - the release-order guard above already reads it
+          # that way, and the two must not disagree about the same range.
           base="${{ github.base_ref }}"
           from=""
           if [ -n "$base" ]; then from=$(git merge-base "origin/$base" HEAD || true); fi
+          if [ -z "$from" ] && git rev-parse --verify -q origin/main >/dev/null; then
+            from=$(git merge-base origin/main HEAD || true)
+          fi
           if [ -z "$from" ]; then from="${{ github.event.before }}"; fi
           if [ "$from" = "0000000000000000000000000000000000000000" ]; then from=""; fi
           if [ -z "$from" ]; then from=$(git rev-parse HEAD^ 2>/dev/null || true); fi
