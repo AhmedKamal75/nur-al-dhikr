@@ -96,8 +96,39 @@ function pageWrapEls() {
  *  of every line laid out and unreachable. The face is solved from the measure
  *  instead, and the row follows the face (line-height 2.4 in em), so the page
  *  cannot decouple from itself. */
+/** (2026-12-28) THE ROWS THAT ARE LINES OF QUR'AN. The surah banner and the
+ *  basmala are CENTRED bands with their own type: the banner draws the surah's
+ *  name inside a decorative frame, and at 360x800 on page 560 it measured 397px
+ *  against the 334px block - so the engine, reading it as "the widest row",
+ *  reported a fill of 1.189 on every surah-opening page and shrank the type to
+ *  make room for a band that is not justified to the measure at all. 114 pages
+ *  open a surah, so 114 pages were solved against their own heading. The
+ *  measure is a property of the justified rows; the bands are centred by
+ *  construction and are not evidence about the type. */
+function mushafTextRows(textEl) {
+  return [...textEl.querySelectorAll('.mushaf-line')].filter(
+    (r) =>
+      !r.classList.contains('mushaf-line--banner') &&
+      !r.classList.contains('mushaf-line--basmala') &&
+      !r.classList.contains('mushaf-line--centered') &&
+      r.textContent.trim().length > 0
+  );
+}
+
+/** The width the justified rows are laid out in. It is NOT the text block's
+ *  clientWidth: the block is 334px at 360 wide and `.mushaf-lines` gives the
+ *  rows 302, so dividing by the block handed the engine 32px - 10.6% - of
+ *  allowance the rows never get, and a row that filled 334 was 11% outside the
+ *  box it was drawn in. */
+function mushafRowsMeasure(textEl) {
+  const lines = textEl.querySelector('.mushaf-lines');
+  const rows = mushafTextRows(textEl);
+  const w = lines?.clientWidth || rows[0]?.getBoundingClientRect().width || 0;
+  return w > 0 ? w : textEl.clientWidth;
+}
+
 function widestNaturalWidth(textEl) {
-  const rows = [...textEl.querySelectorAll('.mushaf-line')];
+  const rows = mushafTextRows(textEl);
   if (!rows.length) return 0;
   const ctx = document.createElement('canvas').getContext('2d');
   let widest = 0;
@@ -170,7 +201,7 @@ function fitOneWrap(wrap, fitKey = '') {
     // (clientHeight) stays as a sanity floor only: a scale whose page is taller
     // than the box is still committed when it is the one that fills the measure,
     // because a page 81% full and legible beats a page that fits and is clipped.
-    const measure = textEl.clientWidth;
+    const measure = mushafRowsMeasure(textEl);
     const naturalAt1 = (() => {
       wrap.style.setProperty('--mushaf-fit-scale', '1');
       return widestNaturalWidth(textEl);
@@ -213,9 +244,15 @@ function fitOneWrap(wrap, fitKey = '') {
     // the measure - and a row that overflowed would read as fitting. This is the
     // same measurement the engine's own byMeasure does, applied to the committed
     // page.
+    // (2026-12-28) ONLY THE JUSTIFIED ROWS, and against the box they are drawn
+    // in: the banner read as the widest row on every surah-opening page (397px in
+    // a 334px block) and the block is 32px wider than the rows. Both are the same
+    // correction the solve above got; this pass is the check that the commit
+    // landed, so it has to measure the same thing the commit was solved for.
+    const rowMeasure = mushafRowsMeasure(textEl);
     const ctx = document.createElement('canvas').getContext('2d');
     let widest = 0;
-    for (const row of textEl.querySelectorAll('.mushaf-line')) {
+    for (const row of mushafTextRows(textEl)) {
       const cs = getComputedStyle(row);
       ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       widest = Math.max(widest, ctx.measureText(row.textContent).width);
@@ -225,13 +262,11 @@ function fitOneWrap(wrap, fitKey = '') {
     // (14.177 where the measure allows 16.41 on page 538 in the Hafs face), so the
     // widest row is driven to the measure from either side.
     if (!widest) break;
-    if (widest <= textEl.clientWidth + 0.5) {
+    if (widest <= rowMeasure + 0.5) {
       const grown = Math.min(
         FIT_MAX,
         Math.round(
-          Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) *
-            (textEl.clientWidth / widest) *
-            1000
+          Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) * (rowMeasure / widest) * 1000
         ) / 1000
       );
       if (Math.abs(grown - Number(wrap.style.getPropertyValue('--mushaf-fit-scale'))) < 0.002)
@@ -243,13 +278,60 @@ function fitOneWrap(wrap, fitKey = '') {
     const corrected = Math.max(
       FIT_MIN,
       Math.round(
-        Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) *
-          (textEl.clientWidth / widest) *
-          1000
+        Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) * (rowMeasure / widest) * 1000
       ) / 1000
     );
     wrap.style.setProperty('--mushaf-fit-scale', String(corrected));
     effective = corrected;
+  }
+  // (2026-12-28) THE LAST PASS MEASURES THE INK, because that is what the reader
+  // loses. The canvas above shapes the row itself, and it reads ~5% narrow against
+  // the page: after the canvas pass settled at a fill of 1.000, a Range over the
+  // same rows reported 1.048 on page 538 with three rows outside the box. A Range
+  // over a justified nowrap row returns the DRAWN extent - the box when the row
+  // fits, the row's own width when it overflows - so this pass can only shrink,
+  // and it shrinks exactly the amount the drawn line hangs over the edge.
+  for (let pass = 0; pass < 6; pass += 1) {
+    const inkEl = wrap.querySelector('.mushaf-page__text');
+    if (!inkEl) break;
+    const box = mushafRowsMeasure(inkEl);
+    let ink = 0;
+    for (const row of mushafTextRows(inkEl)) {
+      const rg = document.createRange();
+      rg.selectNodeContents(row);
+      const w = rg.getBoundingClientRect().width;
+      if (w > ink) ink = w;
+    }
+    if (!(ink > 0) || ink <= box + 0.5) break;
+    const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
+    const next = Math.max(FIT_MIN, Math.round(current * (box / ink) * 1000) / 1000);
+    if (!(next < current)) break;
+    wrap.style.setProperty('--mushaf-fit-scale', String(next));
+    effective = next;
+  }
+  // (2026-12-28) AND THE BANDS STILL HAVE TO FIT - on their own rule, not by
+  // dragging the Qur'an's type down with them. The banner measured 397px in the
+  // 302px row box, which is why the engine was shrinking the page to 11.5px; the
+  // 397 was NOT the cartouche on screen, it was the banner's `display:none` meta
+  // line ("Makkan, 12 ayat") counted as text, so the rendered band was always
+  // inside the box. Measured as drawn - the row's scrollWidth, which is the
+  // rendered content, not its textContent - a band that really is wider than the
+  // rows gets its own scale and the rows keep theirs.
+  const bandFit = wrap.querySelector('.mushaf-page__text');
+  if (bandFit) {
+    const rowMeasure = mushafRowsMeasure(bandFit);
+    let bandRatio = 1;
+    for (const row of bandFit.querySelectorAll(
+      '.mushaf-line--banner, .mushaf-line--centered, .mushaf-line--basmala'
+    )) {
+      const w = row.scrollWidth;
+      if (w > rowMeasure + 0.5 && rowMeasure > 0) bandRatio = Math.min(bandRatio, rowMeasure / w);
+    }
+    if (bandRatio < 1) {
+      wrap.style.setProperty('--mushaf-banner-fit', String(Math.round(bandRatio * 1000) / 1000));
+    } else {
+      wrap.style.removeProperty('--mushaf-banner-fit');
+    }
   }
   lastAutoFit = effective;
   // (2026-12-28) THE ROW PITCH IS THE PRINT'S, UNLESS THE PRINT'S DOES NOT FIT.

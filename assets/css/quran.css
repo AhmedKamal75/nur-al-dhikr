@@ -1499,6 +1499,15 @@ body.is-mushaf-fullscreen .mushaf-lines {
   block-size: 8.05cqw;
   overflow: visible;
 }
+/* (2026-12-28) THE BAND'S OWN SCALE, decided in js/app/autoFit.js against the
+   rows' box. The surah banner is decoration with its own type size: it must not
+   decide the Qur'an's type (its hidden meta line measured 397px in a 302px row
+   box and the engine read that as a line of Qur'an), and it must not be clipped
+   either. It is measured as drawn, and only a band that really is wider than the
+   rows gets this var. */
+body.is-mushaf-fullscreen .mushaf-line--banner .mushaf-surah-banner {
+  font-size: calc(0.95rem * min(var(--mushaf-font-scale, 1), 1.25) * var(--mushaf-banner-fit, 1));
+}
 
 .mushaf-ayah {
   cursor: pointer;
@@ -1947,7 +1956,13 @@ body.is-mushaf-fullscreen .mushaf-page__text {
      floor (0.6) and drew 6.9552px type in a 360px page. The width is the constraint
      the reader asked for, so the scale is floored at 1 - the print's own 3.22% of
      the page's width - and the measure below shows the widest row inside the box. */
-  font-size: calc(3.22cqw * max(1, var(--mushaf-fit-scale, 1)));
+  /* (2026-12-28) NO FLOOR. The clamp at 1 was a stopgap from the fill work and it
+     was the bug: on pages whose rows are wider than the measure at the print scale
+     the engine wanted a scale below 1 and the clamp forbade it, so the rows ran
+     19-23% past the measure on most of the book - measured on pages 560, 580, 600
+     and 604 at 360x800. The engine now solves the type both ways (up to the measure
+     and down to it) and this is its answer, whatever it is. */
+  font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
 }
 .view--mushaf-fullscreen .mushaf-page__text {
   flex: 1;
