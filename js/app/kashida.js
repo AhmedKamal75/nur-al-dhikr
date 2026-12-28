@@ -200,21 +200,45 @@ export function stretchRow(row, measure) {
   const gaps = plainGaps || Math.max(1, words.length - 1);
   const fs = parseFloat(getComputedStyle(row).fontSize) || 16;
   const baseEm = parseFloat(row.style.wordSpacing) || 0;
-  let residual = measure - 0.5 - inkWidth(row);
-  if (residual > 0.5) {
-    let em = baseEm + residual / (gaps * fs);
-    row.style.wordSpacing = `${em.toFixed(3)}em`;
-    // the browser rounds spacing to whole device pixels, so one correction
-    const over = inkWidth(row) - (measure - 0.5);
-    if (over > 1) {
-      em -= over / (gaps * fs);
+  const target = measure - 0.5;
+  let short = target - inkWidth(row);
+  if (short > 0.3) {
+    // BISECT, DO NOT SOLVE. A linear guess from the same reading is off by
+    // whatever the same-frame disagreement is, so the pass sets a spacing,
+    // reads the drawn span again, and narrows - three iterations, every one of
+    // them measured in the paint it will ship in. Word-spacing is linear in the
+    // gaps, so two or three steps land inside 0.3px.
+    let em = baseEm + short / (gaps * fs);
+    let knownShort = baseEm;
+    let knownLong = null;
+    for (let i = 0; i < 3; i += 1) {
       row.style.wordSpacing = `${em.toFixed(3)}em`;
+      const diff = target - inkWidth(row);
+      short = diff;
+      if (Math.abs(diff) <= 0.3) break;
+      if (diff > 0) knownShort = em;
+      else knownLong = em;
+      em =
+        knownLong === null
+          ? em + diff / (gaps * fs)
+          : (knownShort + knownLong) / 2;
     }
-    residual = measure - 0.5 - inkWidth(row);
-    if (residual > 1) {
-      row.dataset.kashidaSlack = residual.toFixed(1);
-      result.slack = +residual.toFixed(1);
-    }
+    row.style.wordSpacing = `${em.toFixed(3)}em`;
+    short = target - inkWidth(row);
+  }
+  const finalMin = minGap(row);
+  result.min = finalMin;
+  if (finalMin !== null && finalMin < GAP_FLOOR_PX) {
+    // the floor and the fill cannot both be served: the floor keeps the row,
+    // and the shortfall is reported rather than closed
+    row.dataset.kashidaFloorBound = finalMin.toFixed(2);
+    result.floorBound = true;
+  }
+  if (short > 0.3) {
+    row.dataset.kashidaSlack = short.toFixed(1);
+    result.slack = +short.toFixed(1);
+  } else {
+    delete row.dataset.kashidaSlack;
   }
   return result;
 }
@@ -244,6 +268,14 @@ export function stretchAll(root) {
   // what the page actually chose, for the harness and for a reader report
   for (const page of root.querySelectorAll('.mushaf-page')) {
     page.dataset.kashidaSpacings = JSON.stringify(spacings);
+    // how many rows the floor kept short - the honest description of the page,
+    // and the number that says whether the page is as tight as the print
+    page.dataset.kashidaFloorBound = String(
+      page.querySelectorAll('[data-kashida-floor-bound]').length
+    );
+    page.dataset.kashidaSlackRows = String(
+      page.querySelectorAll('[data-kashida-slack]').length
+    );
   }
   return total;
 }

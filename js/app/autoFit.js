@@ -446,6 +446,18 @@ function fitOneWrap(wrap, fitKey = '') {
   // fit and narrows toward it, so it terminates on both kinds of page.
   let lo = 0;
   let hi = 0;
+  // (2026-12-28, 5.17.377) THE STRETCH IS REDONE WHEN THE FIT COMMITS, and only
+  // then. It cannot run inside the bisection - the stretch is scale-dependent,
+  // so a pass inside the loop changes the ink that decided the pass and the page
+  // never commits (measured: 339 cycled 1.487 -> 1.702, still 'settling' after
+  // 25s). At the commit the scale is settled, so one stretch is measured at the
+  // type that will be drawn; it cannot overflow the box because stretchRow only
+  // ever removes tatweel to stay under the measure.
+  const restretch = () => {
+    if (!wrap.isConnected) return;
+    if (store.getState().settings?.mushafPrefs?.kashida === false) unstretch(wrap);
+    else stretchAll(wrap);
+  };
   const settle = (pass) => {
     if (!wrap.isConnected) return;
     if (wrap.dataset.mushafFitGen !== String(gen)) return; // superseded by a later fit
@@ -487,6 +499,7 @@ function fitOneWrap(wrap, fitKey = '') {
         afterPaint(() => settle(pass));
         return;
       }
+      restretch();
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
