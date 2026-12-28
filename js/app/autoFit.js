@@ -235,6 +235,15 @@ function widestInk(textEl) {
     const clone = row.cloneNode(true);
     clone.style.cssText =
       'position:absolute;left:-99999px;top:0;width:max-content;max-width:none;text-align:start;text-align-last:start;display:block;visibility:hidden;';
+    // (2026-12-28, 5.17.377) THE CLONE MUST BE THE ROW THE PRINT SET. A clone of a
+    // live row copies its kashida and its residual spacing, so at max-content it
+    // measures the STRETCHED line - which fills the measure by construction and
+    // reads 343.8 against glyphs that draw 337.4. The bound is the print's row, so
+    // the clone is put back to clean bytes and the face's own spacing first.
+    for (const w of clone.querySelectorAll('.qword')) {
+      if (w.dataset.clean) w.textContent = w.dataset.clean;
+    }
+    clone.style.wordSpacing = 'normal';
     row.parentElement.appendChild(clone);
     const w = clone.getBoundingClientRect().width;
     clone.remove();
@@ -458,6 +467,36 @@ function fitOneWrap(wrap, fitKey = '') {
     if (store.getState().settings?.mushafPrefs?.kashida === false) unstretch(wrap);
     else stretchAll(wrap);
   };
+  // (2026-12-28, 5.17.377) THE STRETCH FOLLOWS THE SCALE UNTIL IT STOPS MOVING.
+  // A commit can still be followed by a scale write (the `lo` correction), and the
+  // two commit branches that skip confirmation never reached the terminal stretch
+  // at all - so the page drew at 1.82 rows that were stretched for 1.829, 0.5%
+  // short, which is the 2 to 8.6px of left-edge wander. Stretching after every
+  // scale write inside the loop runs away (measured: 2.2 and rows 396 in a 344
+  // box), so the stretch is applied once per commit and then re-applied only if
+  // the scale actually moved, at most six times.
+  const settleStretch = (n = 0) => {
+    if (!wrap.isConnected) return;
+    if (wrap.dataset.mushafFitGen !== String(gen)) return;
+    // A STRETCH MUST NOT LOOK LIKE A REASON TO REFIT. Widening the rows moves the
+    // wrap's own scroll width by a few px, the ResizeObserver sees a change, and
+    // the page gets a new generation - which on 538 settled 7.6% smaller than the
+    // one before it (15.83 against 14.70 on five cold loads). The busy flag the
+    // observer already honours is held for the stretch and released a frame later.
+    wrap.dataset.mushafBusy = '1';
+    restretch();
+    const before = wrap.style.getPropertyValue('--mushaf-fit-scale');
+    const again = () => {
+      if (!wrap.isConnected) return;
+      if (wrap.dataset.mushafFitGen !== String(gen)) return;
+      delete wrap.dataset.mushafBusy;
+      if (wrap.style.getPropertyValue('--mushaf-fit-scale') === before) return;
+      if (n >= 6) return;
+      settleStretch(n + 1);
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(again);
+    else setTimeout(again, 16);
+  };
   const settle = (pass) => {
     if (!wrap.isConnected) return;
     if (wrap.dataset.mushafFitGen !== String(gen)) return; // superseded by a later fit
@@ -502,6 +541,7 @@ function fitOneWrap(wrap, fitKey = '') {
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      settleStretch();
       if (ink > box + INK_TOLERANCE) {
         // (2026-12-28) AN OVERHANG THAT DOES NOT SHRINK IS NOT A FIT FAILURE. On
         // page 225 the widest row read 345.06 against a 344 box at scale 1.412,
@@ -575,6 +615,7 @@ function fitOneWrap(wrap, fitKey = '') {
       wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      if (fits) settleStretch();
       if (!lo) {
         wrap.dataset.mushafOverflow = String(out);
         wrap.dataset.mushafOverhang = (ink - box).toFixed(2);
@@ -607,6 +648,7 @@ function fitOneWrap(wrap, fitKey = '') {
       wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      if (fits) settleStretch();
       if (!fits) {
         wrap.dataset.mushafOverflow = String(out);
         wrap.dataset.mushafOverhang = (ink - box).toFixed(2);

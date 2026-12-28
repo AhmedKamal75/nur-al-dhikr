@@ -285,6 +285,29 @@ export function stretchAll(root) {
     page.dataset.kashidaSlackRows = String(
       page.querySelectorAll('[data-kashida-slack]').length
     );
+    // (2026-12-28, 5.17.377) THE PAGE REPORTS ITS OWN EDGE. Every row's drawn span
+    // is measured against the target it was given, and the worst shortfall on the
+    // page is written where a walk can read it: a page whose left edge wanders
+    // says so in a number instead of looking filled.
+    const textEl = page.querySelector('.mushaf-page__text');
+    if (textEl) {
+      const target = textEl.clientWidth - 2.5;
+      let worst = 0;
+      for (const row of page.querySelectorAll('.mushaf-line')) {
+        if (!row.querySelector('.qword')) continue;
+        const els = [...row.children].filter((e) => e.getBoundingClientRect().width > 0);
+        if (!els.length) continue;
+        const rects = els.map((e) => e.getBoundingClientRect());
+        const span =
+          Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+        worst = Math.max(worst, target - span);
+      }
+      page.dataset.kashidaWorstSlack = worst.toFixed(1);
+      const wrapEl = page.closest('.mushaf-page-wrap');
+      page.dataset.kashidaScaleAtStretch = wrapEl
+        ? wrapEl.style.getPropertyValue('--mushaf-fit-scale') || '(none)'
+        : '(no wrap)';
+    }
   }
   return total;
 }
