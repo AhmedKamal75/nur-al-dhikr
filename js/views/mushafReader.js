@@ -368,8 +368,11 @@ export function renderMushaf(state, { preview = false } = {}) {
         <header class="mushaf-page__strip" aria-hidden="true">
           ${stripJuz ? `<span class="mushaf-page__strip-juz">${stripJuz}</span>` : '<span></span>'}
           ${stripSurah ? `<span class="mushaf-page__strip-surah">${stripSurah}</span>` : '<span></span>'}
-          <span class="mushaf-page__strip-page">${toEasternArabicNumerals(pageNum)}</span>
+          <span class="mushaf-page__strip-page" aria-hidden="true"></span>
         </header>
+        <footer class="mushaf-page__footer">
+          <span class="mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
+        </footer>
         <div class="mushaf-page__text">${
           doc && pageGrid
             ? linesOf(doc, { n: 0 }, pageGrid)

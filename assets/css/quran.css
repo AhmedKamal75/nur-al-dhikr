@@ -5185,3 +5185,18 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-line {
   word-spacing: -0.1em;
 }
+
+/* The page number sits at the foot, as the reference has it. A bare numeral at
+   the top-left of the strip read as a stray mark beside the surah and the juz;
+   at the foot it is the print's own place for it, quiet and out of the way. */
+.mushaf-page__footer {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 2px;
+}
+.mushaf-page__number {
+  font-size: 12px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-variant-numeric: tabular-nums;
+}
