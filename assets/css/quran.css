@@ -5154,7 +5154,7 @@ body.is-mushaf-dragging #main .mushaf-book {
   margin-block-end: 4px;
   border-block-end: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
-  font-size: 11px;
+  font-size: 12px; /* the accessibility floor */
   line-height: 1.4;
   font-weight: 500;
 }
