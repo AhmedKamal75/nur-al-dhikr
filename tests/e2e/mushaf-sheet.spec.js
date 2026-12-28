@@ -31,6 +31,44 @@ const EXPECTED_DEFECTS = [
   // surface that cannot hold it has somewhere to be recorded honestly.
 ];
 
+/**
+ * (2026-12-28) THE WINDOWED VIEW IS NO LONGER THE LANDING STATE. The reader now
+ * arrives in fullscreen, because a reading surface that opens at 60% of itself
+ * with 175.2px of shell above the sheet is what the person using it complained
+ * about. The windowed contract below is unchanged and still worth asserting, so
+ * the spec leaves fullscreen first instead of assuming it starts outside it.
+ */
+const leaveFullscreen = async (page) => {
+  if (await page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen'))) {
+    await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+    await expect
+      .poll(
+        async () => page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')),
+        {
+          timeout: 15000,
+        }
+      )
+      .toBe(false);
+    // The sheet's max-width transitions on the way out of fullscreen, so the
+    // class flipping is not the layout settling: poll until the sheet fills its
+    // wrap again, or the first read lands mid-transition 5.25px short.
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() => {
+            const sheet = document.querySelector('.mushaf-page');
+            const wrap = sheet && sheet.closest('.mushaf-page-wrap');
+            if (!sheet || !wrap) return 999;
+            return Math.abs(
+              sheet.getBoundingClientRect().width - wrap.getBoundingClientRect().width
+            );
+          }),
+        { timeout: 15000 }
+      )
+      .toBeLessThanOrEqual(1);
+  }
+};
+
 test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geometry', async ({
   page,
 }) => {
@@ -40,6 +78,7 @@ test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geome
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
+  await leaveFullscreen(page);
 
   const m = await page.evaluate(() => {
     const sheet = document.querySelector('.mushaf-page');
@@ -118,7 +157,9 @@ test('fullscreen keeps its own geometry: the windowed floor does not leak in @ge
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  // (2026-12-28) no toggle click: arriving IS fullscreen now, and clicking the
+  // toggle would leave it. The contract asserted here - the windowed floor does
+  // not leak into the fullscreen geometry - is unchanged.
   await expect
     .poll(
       async () => page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')),

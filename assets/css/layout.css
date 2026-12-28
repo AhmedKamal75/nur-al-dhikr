@@ -760,20 +760,18 @@ body.is-mushaf-fullscreen .mushaf-page {
   /* the zoom lives on the BOOK, which is the page's flex container: the page is
      100% of it, so one number widens the sheet and every measure on it */
   width: 100%;
-  aspect-ratio: 1 / 1.4147;
+  /* the print's shape, as a FLOOR and never a clip: aspect-ratio would make the
+     height definite and cut a row off by a few pixels when the content rounds
+     past it (measured: 4px of the last row clipped at 375.7 wide). 141.47cqw
+     resolves against the book, which is exactly one page wide, so this is the
+     same number and a page that needs two more pixels gets them. */
+  min-block-size: 141.47cqw;
   flex: 0 0 auto;
   margin-block: auto;
   margin-inline: 0;
   min-block-size: 0;
 }
-body.is-mushaf-fullscreen .mushaf-book {
-  /* (2026-12-28) the book carries the manual zoom (app/autoFit.js writes
-     --mushaf-page-zoom as slider / fitted scale). At 1 the sheet is exactly the
-     box it fits in, so nothing changes for a reader who never touches the
-     control; above 1 the sheet is wider than the screen and the wrap scrolls. */
-  width: calc(100% * var(--mushaf-page-zoom, 1));
-  flex: 0 0 auto;
-}
+
 body.is-mushaf-fullscreen .mushaf-page__text {
   min-block-size: 0;
   overflow: hidden;
@@ -782,6 +780,22 @@ body.is-mushaf-fullscreen .mushaf-page__text {
 /* (v5.9.0) manual zoom: the text column scrolls internally (the v5.2.87
    pinch-zoom contract) — the only axis that ever scrolls in fullscreen.
    Pan vertically inside the text, flip pages horizontally. */
+body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page {
+  /* (2026-12-28) THE ZOOM IS THE PAGE'S OWN WIDTH, and its width cap moves with
+     it. app/autoFit.js writes --mushaf-page-zoom as slider / fitted scale, so 1
+     is the sheet exactly as it fits and everything above it is a bigger sheet.
+     The cap repeats the auto rule's `100dvh * 642/908` times the zoom, because on
+     a landscape screen the fitted sheet is narrowed by the HEIGHT, not the width:
+     without it the zoom widened the sheet to the wrap's 1280 and the sheet came
+     out 1808 wide and short instead of 719 wide and 1013 tall.
+     The height is the content's, not the print's ratio as a floor: the ratio left
+     the rows 4-6px short at 375.7 and 683 wide, and a clipped line is a lost line
+     of Qur'an. Every measure on the page is a fraction of its width, so the
+     height the content asks for is the same proportion of the width at any zoom. */
+  width: calc(100% * var(--mushaf-page-zoom, 1));
+  max-width: calc(100dvh * 642 / 908 * var(--mushaf-page-zoom, 1));
+  min-block-size: 0;
+}
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page__text {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -814,6 +828,14 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-book {
      its top edge at a negative offset with scrollTop already 0, so the top band,
      the surah cartouche and the juz medallion could not be reached at all */
   margin-block: 0;
+}
+body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page__text {
+  /* (2026-12-28) the text block must not absorb the page's shortfall. With
+     flex: 1 and overflow: hidden it shrank to the page's floor and clipped the
+     last row by 4-6px at 375.7 and 683 wide - a clipped line is a lost line of
+     Qur'an. Here the block is its own height, so the page grows to hold it. */
+  flex: 0 0 auto;
+  overflow: visible;
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
   /* room to scroll the page's foot clear of the floating controls: the page

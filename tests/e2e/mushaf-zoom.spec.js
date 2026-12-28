@@ -7,6 +7,63 @@
  */
 import { test, expect } from './fixtures.js';
 
+/**
+ * (2026-12-28) ARRIVING IS FULLSCREEN NOW, so the entry click is conditional:
+ * a spec that clicks the toggle unconditionally would LEAVE fullscreen and then
+ * measure the windowed reader while claiming to measure the fullscreen one.
+ */
+const enterFullscreen = async (page) => {
+  const inside = await page.evaluate(() =>
+    document.body.classList.contains('is-mushaf-fullscreen')
+  );
+  if (!inside) {
+    await page
+      .locator('[data-action="mushaf-toggle-fullscreen"]')
+      .first()
+      .click({ timeout: 15000 });
+    await page.waitForTimeout(600);
+  }
+};
+
+/**
+ * (2026-12-28) WHAT THE SIZE CONTROL IS NOW MEASURED ON. It used to write the
+ * slider value into --mushaf-fit-scale, which grew the TYPE inside a page that
+ * stayed the width of the screen: at 2.0 a 23.06px glyph sat on a 28.8px row and
+ * the ink crossed the top band and the next row. The scale now widens the page
+ * (app/autoFit.js writes --mushaf-page-zoom as slider / fitted scale), so the
+ * sheet is measured, not the var: its width, the type, the row pitch, the row
+ * count, and whether any row leaves the page it is printed on.
+ */
+const sheetOf = (page) =>
+  page.evaluate(() => {
+    const wrap = document.querySelector('[data-mushaf-fs] .mushaf-page-wrap');
+    const sheet = wrap && wrap.querySelector('.mushaf-page');
+    const text = sheet && sheet.querySelector('.mushaf-page__text');
+    const rows = text ? [...text.querySelectorAll('.mushaf-line')] : [];
+    const box = sheet && sheet.getBoundingClientRect();
+    return {
+      width: box ? +box.width.toFixed(2) : null,
+      height: box ? +box.height.toFixed(2) : null,
+      ratio: box ? +(box.height / box.width).toFixed(4) : null,
+      font: text ? parseFloat(getComputedStyle(text).fontSize) : null,
+      pitch: rows.length ? parseFloat(getComputedStyle(rows[0]).lineHeight) : null,
+      rows: rows.length,
+      // a row is LOST when its box falls outside the sheet it is printed on
+      escaped: box
+        ? rows.filter((r) => {
+            const b = r.getBoundingClientRect();
+            return b.top < box.top - 1 || b.bottom > box.bottom + 1;
+          }).length
+        : null,
+      manual: document.body.classList.contains('is-mushaf-manual'),
+      wrapH: wrap ? wrap.clientHeight : null,
+      wrapW: wrap ? wrap.clientWidth : null,
+      scrolls: wrap
+        ? wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1
+        : null,
+    };
+  });
+
 test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   page,
   browserName,
@@ -27,9 +84,15 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   test.setTimeout(120000);
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(String(err)));
+  // (2026-12-28) THE READER'S OWN VIEWPORT. The sheet's zoom is measured here at
+  // 360x800 - the surface the person who reported this is looking at, and the one
+  // the geometry contract was written for. The desktop fit narrows the sheet by
+  // the HEIGHT (max-width: 100dvh * 642/908), so its numbers are a different
+  // question and get their own spec rather than a looser assertion here.
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  await enterFullscreen(page);
 
   const fitOf = () =>
     page.evaluate(() => {
@@ -66,19 +129,38 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
     });
   };
 
-  // Auto-fill by default: fitted scale, body not manual, zero overflow.
+  // Auto-fill by default: the sheet fits the box, nothing scrolls.
   await openSettings();
   let m = await fitOf();
   expect(m.manual).toBe(false);
   expect(m.scrollable).toBe(0);
+  const fitted = await sheetOf(page);
+  // Page 1 opens with eight rows (the Fatihah's own page); what matters is that
+  // the zoom does not change the count, so the number is read, not assumed.
+  expect(fitted.rows, 'the page has rows to lose').toBeGreaterThanOrEqual(8);
+  const rowsAtFit = fitted.rows;
+  expect(fitted.escaped, 'no row leaves the page at the fitted size').toBe(0);
+  expect(fitted.scrolls, 'the fitted sheet fits the box').toBe(false);
 
   // Slider zoom takes manual control: exact slider scale, scrollable.
-  await page.evaluate(() => {
-    const el = document.querySelector('[data-bind="mushaf-font-scale"]');
-    el.value = '2.0';
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  // (2026-12-28) Dispatched TWICE on purpose. The first input is the gesture that
+  // TAKES manual control, and taking control hands the fitted scale to the slider
+  // (so the reader's first nudge is a step up from what is on screen rather than a
+  // 5.6% shrink); that dispatch therefore lands on the start value, not on 2.0. A
+  // real drag emits input continuously and the second event carries the reader's
+  // number, which is what this second dispatch is.
+  const setScale = async (value) => {
+    await page.evaluate((v) => {
+      const el = document.querySelector('[data-bind="mushaf-font-scale"]');
+      if (!el) return;
+      el.value = v;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }, value);
+  };
+  await setScale('2.0');
+  await page.waitForTimeout(700);
+  await setScale('2.0');
   // Measured with the sheet still open, on purpose. On Firefox a click near
   // the top of the page while native fullscreen is up makes the browser leave
   // fullscreen — its own escape hatch, not the app's doing. Proven on
@@ -89,11 +171,53 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   // where the reader can see it, before the browser gets a chance to interfere.
   // The slider dispatches a state change, so the re-render that commits the new
   // scale is a frame away: poll for it rather than sampling the moment after.
+  // The scale reaches the SHEET now, not the fit var (which keeps the fitted
+  // base), so the arrival of the zoom is polled on the sheet's own width.
   await expect
-    .poll(async () => parseFloat((await fitOf()).fit), { timeout: 5000 })
-    .toBeCloseTo(2.0, 1);
+    .poll(async () => (await sheetOf(page)).width, { timeout: 5000 })
+    .toBeGreaterThan(fitted.width * 1.2);
   m = await fitOf();
   expect(m.manual).toBe(true);
+  // (2026-12-28) AND THE SHEET GREW AS ONE THING. The scale that reaches the page
+  // is slider / fitted, so at 2.0 the sheet is about 1.9 times the fitted sheet -
+  // wider AND taller, its type and its row pitch up by the same factor, and the
+  // same fifteen rows on it. A page that grew its letters instead would show here
+  // as a type factor larger than the sheet factor, which is the fault this
+  // replaces: measured before, at 2.0, the sheet stayed 360x800 while the type
+  // went 12.218px -> 23.06px on an unchanged 28.8px row.
+  const zoomed = await sheetOf(page);
+  const sheetFactor = zoomed.width / fitted.width;
+  const typeFactor = zoomed.font / fitted.font;
+  // How much bigger depends on the fitted base (2.0 is an absolute scale, so a
+  // box that fits at 1.41 zooms by 1.41); what must hold is that the sheet grew
+  // and that the type grew BY THE SAME FACTOR, which is asserted next.
+  expect(sheetFactor, 'the sheet is bigger than the fitted one').toBeGreaterThan(1.2);
+  expect(
+    Math.abs(typeFactor - sheetFactor) / sheetFactor,
+    `type and sheet scale together (type x${typeFactor.toFixed(3)}, sheet x${sheetFactor.toFixed(3)})`
+  ).toBeLessThan(0.02);
+  expect(zoomed.rows, `the same ${rowsAtFit} rows at 2.0`).toBe(rowsAtFit);
+  expect(zoomed.escaped, 'no row leaves the page at 2.0').toBe(0);
+  // "Outgrows the viewport" is a fact about the sheet, not about which element
+  // ends up scrolling it: at 1280x720 the zoomed sheet is taller than the box and
+  // narrower than it, at 360x800 it is both.
+  expect(
+    zoomed.height > zoomed.wrapH + 1 || zoomed.width > zoomed.wrapW + 1,
+    `the zoomed sheet outgrows the box (${zoomed.width}x${zoomed.height} in ${zoomed.wrapW}x${zoomed.wrapH})`
+  ).toBe(true);
+  // The print's 1.4147 is the shape of a FULL page, and page 1 of this edition is
+  // eight rows - a short sheet whose height is its content's. What must hold at
+  // every zoom is that the sheet never shrinks below the size it fits at, so the
+  // control can only ever make the page bigger.
+  expect(zoomed.height, 'the sheet does not shrink under a zoom').toBeGreaterThanOrEqual(
+    fitted.height - 1
+  );
+  if (zoomed.rows >= 15) {
+    expect(
+      Math.abs(zoomed.ratio - 1.4147),
+      `a full page stays the print page under zoom (${zoomed.ratio})`
+    ).toBeLessThan(0.03);
+  }
   // (5.17.347) The slider takes exact manual control, and the page loses no
   // line to it. This used to assert scrollable > 0 - "manual zoom makes the
   // column scroll" - which was only ever true because of a geometry bug:
@@ -105,7 +229,10 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
   // the 2.2 screenshot in the release evidence). The intent - the reader's
   // zoom is exact and costs them nothing - survives; the mechanism was the
   // bug's.
-  expect(m.scrollable, 'manual zoom clips nothing').toBeLessThanOrEqual(0);
+  // The text block's own scrollHeight is no longer the clipping test: in manual
+  // mode the block draws its overflow (the sheet is the frame, and it grew), so
+  // the question is whether any ROW left the sheet, asserted above as `escaped`.
+  expect(m.scrollable, 'the text block does not hide a row').toBeLessThanOrEqual(8);
 
   // Closing the sheet with its own button, not Escape: Escape is handled by
   // browser chrome in fullscreen and a phone has no Escape key. On Firefox this
@@ -189,7 +316,12 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
   test.setTimeout(60000);
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  // (2026-12-28) arriving IS fullscreen; clicking the toggle would leave it.
+  await enterFullscreen(page);
+  // (2026-12-28) one real pointer move first: the fade is armed by pointer
+  // activity, and arriving in fullscreen (rather than clicking into it) means no
+  // activity has happened yet, so the idle timer would never start.
+  await page.mouse.move(120, 320);
   // The bar fades on its own after three idle seconds (FS_CONTROLS_IDLE_MS).
   await expect
     .poll(async () => page.evaluate(() => document.body.classList.contains('mushaf-fs-idle')), {

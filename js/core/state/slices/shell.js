@@ -132,7 +132,20 @@ export function reduceShell(state, action) {
         // (v4.4) fullscreen Mushaf is a reading gesture tied to THIS view —
         // leaving the Mushaf (to any other view, incl. back/forward history)
         // must restore the normal shell, exactly like focus-mode does.
-        mushafFullscreen: view === VIEWS.MUSHAF ? !!state.mushafFullscreen : false,
+        // (2026-12-28) AND ARRIVING LANDS IN THE PAGE. The reader's words: the
+        // mushaf "does not use the whole screen", and the measurement agreed -
+        // landing in the windowed reader put 175.2px of shell above the sheet and
+        // drew the type at 10.7548px, with the whole screen one button-press away.
+        // A reading surface that opens at 60% of itself is not a reading surface,
+        // so the page IS the landing state. Only an ARRIVAL changes the mode: a
+        // page turn or a parameter change while the reader is already here keeps
+        // whatever they chose, including leaving fullscreen.
+        mushafFullscreen:
+          view === VIEWS.MUSHAF
+            ? state.activeView === VIEWS.MUSHAF
+              ? !!state.mushafFullscreen
+              : true
+            : false,
         // (v4.5) reader immersive is likewise a reading gesture tied to
         // THIS view — leaving the classic reader restores the shell.
         readerImmersive: view === VIEWS.QURAN ? !!state.readerImmersive : false,
