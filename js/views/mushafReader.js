@@ -332,12 +332,14 @@ export function renderMushaf(state, { preview = false } = {}) {
     const juzDigits = (String(juzLabel ?? '').match(/[0-9٠-٩]+/) || [])[0];
     const stripJuz = juzDigits ? `الجزء ${toEasternArabicNumerals(Number(juzDigits))}` : '';
     const surah = doc?.chapters?.[0];
-    const stripSurah =
-      surah && !surah.startsHere
-        ? `${escapeHTML(surah.titleAr ?? '')}${
-            surah.verseCount ? ` · ${toEasternArabicNumerals(surah.verseCount)}` : ''
-          }`
-        : '';
+    // The print's left cell carries the surah three ways: its name, its verse
+    // count in brackets, and its number - «الحج (٧٨) ٢٢». The name is dropped on a
+    // surah's first page, where the print's own header band already carries it.
+    const stripSurah = surah
+      ? `${surah.startsHere ? '' : `${escapeHTML(surah.titleAr ?? '')} `}${
+          surah.verseCount ? `(${toEasternArabicNumerals(surah.verseCount)}) ` : ''
+        }${surah.number ? toEasternArabicNumerals(surah.number) : ''}`.trim()
+      : '';
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
@@ -367,12 +369,9 @@ export function renderMushaf(state, { preview = false } = {}) {
         </div>
         <header class="mushaf-page__strip" aria-hidden="true">
           ${stripJuz ? `<span class="mushaf-page__strip-juz">${stripJuz}</span>` : '<span></span>'}
+          <span class="mushaf-page__strip-page">${toEasternArabicNumerals(pageNum)}</span>
           ${stripSurah ? `<span class="mushaf-page__strip-surah">${stripSurah}</span>` : '<span></span>'}
-          <span class="mushaf-page__strip-page" aria-hidden="true"></span>
         </header>
-        <footer class="mushaf-page__footer">
-          <span class="mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
-        </footer>
         <div class="mushaf-page__text">${
           doc && pageGrid
             ? linesOf(doc, { n: 0 }, pageGrid)

@@ -5200,3 +5200,33 @@ body.is-mushaf-dragging #main .mushaf-book {
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
   font-variant-numeric: tabular-nums;
 }
+
+/* --- The band and the one-line frame (5.17.377) ---------------------------
+   Measured off the reader's reference image at 1.6 image px per CSS px: the
+   header is a FILLED band 20 CSS px tall, spanning the width inside the frame,
+   median colour rgb(250,248,234) - a pale warm cream, not the hairline we drew.
+   And the page carries a THIN FRAME 10 CSS px in from the sheet edge: one line,
+   not the double rule, braid and rosettes that came off. The frame was never the
+   slop; the ornament on it was.
+
+   The band carries what the print puts there: the juz on the right, the page in
+   the centre, the surah with its verse count and number on the left. The rub'
+   and hizb markers the reference also shows are not in our data, so the band is
+   three groups rather than four until there is a source for them. */
+.mushaf-page__frame {
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--mushaf-gold) 45%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+}
+.mushaf-page__strip {
+  min-height: 20px;
+  padding: 2px 6px;
+  background: #faf8ea;
+  border-block-end: 1px solid color-mix(in srgb, var(--mushaf-gold) 30%, transparent);
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.mushaf-page__strip-page {
+  flex: 0 0 auto;
+  text-align: center;
+}
