@@ -853,6 +853,12 @@ body.tajweed-underlines-off .tajweed {
 }
 /* A still-loading facing page holds the sheet's place as quiet skeleton
    lines on paper — never a blank hole, never a layout jump when it lands. */
+.mushaf-page__head,
+.mushaf-page__footer {
+  /* (2026-12-28) the cartouches and the page number sit INSIDE the frame's new
+     inset, so the window's cut at a zoom takes paper and not the page's name. */
+  padding-inline: 3%;
+}
 .mushaf-page--pending .mushaf-page__text {
   opacity: 0.55;
 }
@@ -1071,7 +1077,13 @@ body.tajweed-underlines-off .tajweed {
   /* Nearer the edge than before: the band is wider now, and the room comes out
      of the margin. The text block is 65.6% of the page, so nothing here can
      reach it. */
-  inset: 5px;
+  /* (2026-12-28) THE FRAME IS DRAWN INSIDE THE SHEET, by its own inset, so a
+     sheet wider than the window still shows its whole frame: at 3% of a 378px
+     sheet the frame sits 11.3px in, the window cuts 18px off the side, and what
+     the cut takes is the sheet's outer margin rather than the braid, the corner
+     rosettes or the cartouches. Measured before this, at one step: a 375.7px sheet
+     in a 360px window with «الحديد» and «Juz 27» both sliced by the screen edge. */
+  inset: max(5px, 3%);
   pointer-events: none;
   border: 1.5px solid color-mix(in srgb, var(--mushaf-gold) 62%, transparent);
   border-radius: 3px;
@@ -1826,12 +1838,9 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
      with paper at the sides instead of being stretched to 844 wide and
      scrolled. A max on the width, not the height, because the height is the
      dimension that must not be exceeded. */
-  /* (2026-12-28) AND THE LANDING LEAVES ONE STEP OF HEADROOM: 95% of the width
-     unless the height cap is smaller (on a landscape screen it is), so the size
-     control's first nudge grows the type to the window's edge rather than pushing
-     the frame's cartouches off it. Measured at 360x800: landing 342 wide, one step
-     359 - inside the 360 window - where before the step put 15.7px off screen. */
-  max-width: min(94%, calc(100dvh * 642 / 908));
+  /* (2026-12-28) Full width: the headroom for the first zoom step is bought by
+     drawing the frame inside the sheet, not by narrowing the page. */
+  max-width: calc(100dvh * 642 / 908);
   aspect-ratio: 642 / 908;
   max-block-size: 100%;
   margin-block: auto;
@@ -1954,6 +1963,7 @@ body.is-mushaf-fullscreen.is-mushaf-manual .view--mushaf-fullscreen .mushaf-page
 }
 body.mushaf-fs-idle .mushaf-fs-controls,
 body.mushaf-fs-idle .mushaf-fs-console,
+body.mushaf-fs-idle .mushaf-fs-exit,
 body.mushaf-fs-idle .mushaf-fs-echo {
   /* True immersive state: remove the reading chrome from the viewport,
      rather than leaving a translucent strip over sacred text. A plain tap
