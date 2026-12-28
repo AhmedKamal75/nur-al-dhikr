@@ -760,16 +760,22 @@ body.is-mushaf-fullscreen .mushaf-page {
   /* the zoom lives on the BOOK, which is the page's flex container: the page is
      100% of it, so one number widens the sheet and every measure on it */
   width: 100%;
-  /* the print's shape, as a FLOOR and never a clip: aspect-ratio would make the
-     height definite and cut a row off by a few pixels when the content rounds
-     past it (measured: 4px of the last row clipped at 375.7 wide). 141.47cqw
-     resolves against the book, which is exactly one page wide, so this is the
-     same number and a page that needs two more pixels gets them. */
-  min-block-size: 141.47cqw;
   flex: 0 0 auto;
-  margin-block: auto;
+  /* (2026-12-28) top-aligned, not centred: the page starts where the screen
+     starts, so the band the sheet does not use is below the page (where the
+     controls float) rather than split above and below it. A reader opening the
+     mushaf sees paper at the top edge, not 145px of nothing. */
+  margin-block: 0;
   margin-inline: 0;
   min-block-size: 0;
+}
+body.is-mushaf-fullscreen .mushaf-book {
+  /* (2026-12-28) the book is as wide as the zoomed page, so a page wider than the
+     screen overflows to ONE side and the wrap can scroll to it. Centred, half the
+     overflow sat at a negative offset no scroll reaches (scrollWidth read 360 for
+     a 375.7px sheet). */
+  width: calc(100% * var(--mushaf-page-zoom, 1));
+  flex: 0 0 auto;
 }
 
 body.is-mushaf-fullscreen .mushaf-page__text {
@@ -792,7 +798,9 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page {
      the rows 4-6px short at 375.7 and 683 wide, and a clipped line is a lost line
      of Qur'an. Every measure on the page is a fraction of its width, so the
      height the content asks for is the same proportion of the width at any zoom. */
-  width: calc(100% * var(--mushaf-page-zoom, 1));
+  /* the BOOK is the zoomed box, so the page is 100% of it (the base fullscreen
+     rule); the cap repeats the auto rule's height-derived width times the zoom,
+     because on a landscape screen the fitted sheet is narrowed by the HEIGHT */
   max-width: calc(100dvh * 642 / 908 * var(--mushaf-page-zoom, 1));
   min-block-size: 0;
 }
