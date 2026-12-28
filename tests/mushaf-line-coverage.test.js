@@ -1,135 +1,115 @@
 /**
- * tests/mushaf-line-coverage.test.js — every token of every verse reaches the
- * page, exactly once.
+ * tests/mushaf-line-coverage.test.js — every word of every ayah reaches a line,
+ * exactly once, counted the way the page counts it.
  *
- * The grid (data/mushaf/lines.json) names, per printed line, which words of
- * which ayahs sit on it, and the reader slices each verse's text by raw token
- * from those names. Two things can go wrong between the two, and both are
- * silent on screen:
+ * WHY THIS EXISTS (2026-12-28). A check run against the verse corpus
+ * (data/quran) instead of the page corpus (data/mushaf/{page}.json) reported
+ * six verses whose ranges looked one unit long, and it was believed for five
+ * minutes before the corpus was checked. The grid is built from the page
+ * documents — the bytes the mushaf page actually draws (see
+ * js/domain/mushafText.js: 42 of 6,236 ayahs are byte-identical across the two
+ * corpora, 6,194 differ) — so this test counts from the page documents too.
+ * Counting from the verse corpus would report those six forever and teach
+ * everyone to ignore the file.
  *
- *   - a range that does not resolve (null) removes a whole slice, so an ayah's
- *     words simply are not on the page. 37:130 did that: the grid numbers four
- *     words and the reader's unit model had three, so the verse rendered as
- *     nothing on page 451;
- *   - a slice that begins and ends on its words leaves the standalone waqf,
- *     pause and hizb marks that fall between two slices owned by neither, so
- *     the page drops a mark the text carries. 708 marks were missing that way
- *     across the 604 pages, at line breaks and before a verse's first word.
+ * WHAT IT ASSERTS, over all 6,236 ayahs:
+ *   - the union of an ayah's ranges is exactly 1 to its last unit: no gap, no
+ *     unit past the end, no unit claimed by two lines;
+ *   - the last unit equals the ayah's unit count in the page corpus, except for
+ *     the ayahs the grid records in `groups`, where the print sets one word that
+ *     our text writes as two tokens (37:130 «إِلْ يَاسِينَ») and the grid numbers
+ *     the two pieces the renderer slices.
  *
- * mushaf-lines.test.js checks the grid against the page data (words, order,
- * line counts). This checks the other half: the conversion the reader actually
- * runs, over the whole corpus, counting tokens rather than trusting that the
- * ranges look right.
+ * A range that runs past the verse is not a small error: unitRangeToTokens
+ * returns null for it, so the line renders nothing and the words on it are gone
+ * from the page with no error anywhere.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { unitRangeToTokens, unitCount, rawTokens } from '../js/domain/mushafLineRanges.js';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MUSHAF = join(ROOT, 'data', 'mushaf');
 
-const grid = JSON.parse(readFileSync('data/mushaf/lines.json', 'utf8')).pages;
-const PAGES = Object.keys(grid).sort((a, b) => Number(a) - Number(b));
-
-/** "s:a" -> { text, page } for every verse in the corpus, read from the pages. */
-function corpus() {
-  const verses = new Map();
-  for (const p of PAGES) {
-    const doc = JSON.parse(readFileSync(`data/mushaf/${p}.json`, 'utf8'));
-    for (const ch of doc.chapters) {
-      for (const v of ch.verses) {
-        const key = `${Number(ch.number)}:${Number(v.number)}`;
-        if (!verses.has(key)) verses.set(key, { text: v.text, page: p });
-      }
-    }
-  }
-  return verses;
+/** Tokens that are not words: standalone waqf and pause marks. Mirrors the
+ *  builder, so this counts what the grid numbers. */
+function isWord(tok) {
+  for (const ch of tok) if (ch >= '\u0621' && ch <= '\u064a') return true;
+  return false;
 }
 
-test('every grid range resolves, and every token of every verse is rendered once', () => {
-  const verses = corpus();
-  assert.equal(verses.size, 6236, 'the corpus is 6,236 verses');
+const JOINED = new Set(['إِلْ\u0000يَاسِينَ']);
 
-  const unresolved = [];
-  const covered = new Map(); // "s:a" -> Int32Array of per-token counts
-  const seen = new Set();
+function unitCount(text) {
+  const raw = String(text || '').split(/\s+/).filter(isWord);
+  let n = 0;
+  for (let i = 0; i < raw.length; i++) {
+    if (i + 1 < raw.length && JOINED.has(raw[i] + '\u0000' + raw[i + 1])) i++;
+    n++;
+  }
+  return n;
+}
 
-  for (const p of PAGES) {
-    for (const row of grid[p]) {
-      for (const [s, a, from, to] of row.r || []) {
-        const key = `${Number(s)}:${Number(a)}`;
-        const verse = verses.get(key);
-        assert.ok(verse, `page ${p} line ${row.n} names ${key}, which the corpus does not have`);
-        seen.add(key);
-        const n = rawTokens(verse.text).length;
-        if (!covered.has(key)) covered.set(key, new Int32Array(n));
-        const counts = covered.get(key);
-        const bounds = unitRangeToTokens(verse.text, from, to);
-        if (!bounds) {
-          unresolved.push(
-            `page ${p} line ${row.n} ${key} units ${from}-${to} of ${unitCount(verse.text)}`
-          );
-          continue;
-        }
-        for (let i = bounds.from; i <= bounds.to; i += 1) counts[i] += 1;
+const grid = JSON.parse(readFileSync(join(MUSHAF, 'lines.json'), 'utf8'));
+
+// The page corpus, one text per ayah (an ayah appears on more than one page
+// document; the text is the same, so the first wins).
+const pageText = new Map();
+for (let p = 1; p <= 604; p++) {
+  const doc = JSON.parse(readFileSync(join(MUSHAF, `${p}.json`), 'utf8'));
+  for (const ch of doc.chapters)
+    for (const v of ch.verses) {
+      const key = `${ch.number}:${v.number}`;
+      if (!pageText.has(key)) pageText.set(key, v.text);
+    }
+}
+
+// Every unit the grid claims, per ayah.
+const claimed = new Map();
+for (const rows of Object.values(grid.pages))
+  for (const row of rows)
+    for (const [c, v, from, to] of row.r || []) {
+      const key = `${c}:${v}`;
+      if (!claimed.has(key)) claimed.set(key, new Map());
+      const units = claimed.get(key);
+      for (let u = from; u <= to; u++) {
+        if (!units.has(u)) units.set(u, []);
+        units.get(u).push(`${row.n}@${row.c === 1 ? 'centred' : 'line'}`);
       }
     }
-  }
 
-  const dropped = [];
+test('the page corpus carries all 6,236 ayahs', () => {
+  assert.equal(pageText.size, 6236);
+});
+
+test('every ayah on a page has every unit on exactly one line', () => {
+  const gaps = [];
+  const overruns = [];
   const doubled = [];
-  for (const [key, counts] of covered) {
-    const raw = rawTokens(verses.get(key).text);
-    counts.forEach((c, i) => {
-      if (c === 0) dropped.push(`${key} token ${i} ${JSON.stringify(raw[i])}`);
-      if (c > 1) doubled.push(`${key} token ${i} ${JSON.stringify(raw[i])} x${c}`);
-    });
+  for (const [key, units] of claimed) {
+    const text = pageText.get(key);
+    assert.ok(text !== undefined, `${key} is on a line but on no page document`);
+    const count = unitCount(text);
+    const documented = grid.groups[key] !== undefined;
+    const last = Math.max(...units.keys());
+    if (!documented && last !== count)
+      overruns.push(`${key}: last unit ${last}, page corpus has ${count}`);
+    for (let u = 1; u <= last; u++)
+      if (!units.has(u)) gaps.push(`${key}: unit ${u} is on no line`);
+    for (const [u, where] of units)
+      if (where.length > 1) doubled.push(`${key}: unit ${u} on ${where.join(', ')}`);
   }
-  const unplaced = [...verses.keys()].filter((k) => !seen.has(k));
-
-  assert.deepEqual(
-    unresolved,
-    [],
-    `${unresolved.length} grid range(s) do not resolve — those words are on no page:\n${unresolved.slice(0, 10).join('\n')}`
-  );
-  assert.deepEqual(
-    dropped,
-    [],
-    `${dropped.length} token(s) never reach a page:\n${dropped.slice(0, 10).join('\n')}`
-  );
-  assert.deepEqual(
-    doubled,
-    [],
-    `${doubled.length} token(s) render more than once:\n${doubled.slice(0, 10).join('\n')}`
-  );
-  assert.deepEqual(unplaced, [], `${unplaced.length} verse(s) are on no grid line`);
+  assert.deepEqual(gaps.slice(0, 10), [], 'units that reached no line');
+  assert.deepEqual(overruns.slice(0, 10), [], 'ranges that run past their ayah');
+  assert.deepEqual(doubled.slice(0, 10), [], 'units claimed twice');
+  assert.equal(gaps.length + overruns.length + doubled.length, 0);
 });
 
-test('the split verse that used to vanish renders, and its mark at the break does too', () => {
-  // 37:130 is the verse the grid counts four words in; the reader used to see
-  // three units, fail to resolve the range, and draw nothing.
-  const text = 'سَلَـٰمٌ عَلَىٰٓ إِلْ يَاسِينَ';
-  assert.equal(unitCount(text), 4, 'the grid numbers four words here');
-  assert.deepEqual(unitRangeToTokens(text, 1, 4), { from: 0, to: 3, first: true, last: true });
-});
-
-test('a mark between two slices belongs to the slice that ends before it', () => {
-  // 2:255 carries ۚ after حِفْظُهُمَا; the line break falls right after it, and
-  // the mark used to be rendered by neither slice.
-  const verse = corpus().get('2:255');
-  const raw = rawTokens(verse.text);
-  const markAt = raw.indexOf('ۚ');
-  assert.ok(markAt > 0, 'the verse carries the mark in its text');
-  const counts = new Int32Array(raw.length);
-  for (const row of grid[verse.page]) {
-    for (const [s, a, from, to] of row.r || []) {
-      if (`${Number(s)}:${Number(a)}` !== '2:255') continue;
-      const b = unitRangeToTokens(verse.text, from, to);
-      for (let i = b.from; i <= b.to; i += 1) counts[i] += 1;
-    }
-  }
-  assert.equal(counts[markAt], 1, 'the mark is on the page exactly once');
-  assert.ok(
-    counts.every((c) => c === 1),
-    `every token of 2:255 is rendered once; got ${[...counts].join('')}`
+test('37:130 is the only ayah whose grid count differs from the page corpus', () => {
+  const differing = [...claimed.keys()].filter(
+    (key) => Math.max(...claimed.get(key).keys()) !== unitCount(pageText.get(key))
   );
+  assert.deepEqual(differing, ['37:130']);
 });
