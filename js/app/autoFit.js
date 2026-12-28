@@ -106,12 +106,24 @@ function pageWrapEls() {
  *  measure is a property of the justified rows; the bands are centred by
  *  construction and are not evidence about the type. */
 function mushafTextRows(textEl) {
-  return [...textEl.querySelectorAll('.mushaf-line')].filter(
+  const all = [...textEl.querySelectorAll('.mushaf-line')];
+  const justified = all.filter(
     (r) =>
       !r.classList.contains('mushaf-line--banner') &&
       !r.classList.contains('mushaf-line--basmala') &&
       !r.classList.contains('mushaf-line--centered') &&
       r.textContent.trim().length > 0
+  );
+  if (justified.length) return justified;
+  // (2026-12-28) AND A PAGE WHOSE EVERY ROW IS CENTRED. Pages 1 and 2 - Al-Fatihah
+  // and Al-Baqarah's opening - are set centred in the print, so with the filter
+  // above they had no rows at all, the engine found nothing to solve and returned
+  // without committing: measured cold at 360x800 they drew the print's base 11.59px
+  // in a 344px measure while page 3 drew 17.28, and the two pages a reader opens
+  // first were the only two the fit never touched. On such a page the centred rows
+  // ARE the page's text, and the widest of them is what has to fit the measure.
+  return all.filter(
+    (r) => !r.classList.contains('mushaf-line--banner') && r.textContent.trim().length > 0
   );
 }
 
@@ -328,7 +340,10 @@ function fitOneWrap(wrap, fitKey = '') {
       '.mushaf-line--banner, .mushaf-line--centered, .mushaf-line--basmala'
     )) {
       const w = row.scrollWidth;
-      if (w > rowMeasure + 0.5 && rowMeasure > 0) bandRatio = Math.min(bandRatio, rowMeasure / w);
+      // +2px: the cartouche is `width: 100%` and carries a 1px outline with a
+      // 2px offset, so its scrollWidth reads a couple of px past the box when it is
+      // not overflowing at all. A real overhang is bigger than that.
+      if (w > rowMeasure + 2 && rowMeasure > 0) bandRatio = Math.min(bandRatio, rowMeasure / w);
     }
     if (bandRatio < 1) {
       wrap.style.setProperty('--mushaf-banner-fit', String(Math.round(bandRatio * 1000) / 1000));
