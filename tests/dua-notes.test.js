@@ -22,17 +22,48 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
-const doc = JSON.parse(readFileSync(join(ROOT, 'data/duas.json'), 'utf8'));
+
+/**
+ * (2026-12-28, 5.17.376) EVERY LIBRARY THAT CARRIES A NOTE, not just the du'as.
+ *
+ * This walked data/duas.json alone, so four adhkar notes kept our working record
+ * on the reader's card with the suite green: the rule had been applied to one
+ * library and the test could not see the others. The list is the libraries that
+ * ship a `notes` field today.
+ */
+const LIBRARIES = [
+  'adhkar',
+  'duas',
+  'pdf-duas',
+  'reflections',
+  'quranic',
+  'daily-sunnah',
+  'prophet-duas',
+  'asma',
+  'special-days',
+];
 
 const items = [];
-const walk = (node) => {
-  if (Array.isArray(node)) return node.forEach(walk);
+const walk = (node, lib) => {
+  if (Array.isArray(node)) return node.forEach((n) => walk(n, lib));
   if (node && typeof node === 'object') {
-    if (node.arabic || node.reference) items.push(node);
-    Object.values(node).forEach(walk);
+    if (node.arabic || node.reference) items.push({ ...node, lib });
+    Object.values(node).forEach((n) => walk(n, lib));
   }
 };
-walk(doc);
+const walked = [];
+for (const lib of LIBRARIES) {
+  const file = join(ROOT, `data/${lib}.json`);
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    continue; // a library that is not in this tree is not a library to police
+  }
+  const before = items.length;
+  walk(doc, lib);
+  walked.push({ lib, cards: items.length - before });
+}
 
 /** Every note on every card, with where it lives. */
 const notes = [];
@@ -42,7 +73,8 @@ for (const item of items) {
     ['reference.notes', item.reference?.notes],
     ['reference.reference_ar.notes', item.reference?.reference_ar?.notes],
   ]) {
-    if (value && value.trim()) notes.push({ id: item.id, where, text: value.trim() });
+    if (value && value.trim())
+      notes.push({ id: item.id, lib: item.lib, where, text: value.trim() });
   }
 }
 
@@ -133,6 +165,25 @@ const SHAPES = [
     name: 'who narrated it',
     en: /^Narrated by /,
     ar: /^رواه /,
+  },
+  {
+    // (2026-12-28, 5.17.376) WHAT THE WORDS ARE AND WHEN THEY ARE SAID. Widening
+    // this walk to the other eight libraries showed the shapes had been tuned on
+    // data/duas.json: "The Prophet's ﷺ words when he went to bed", "upon waking
+    // from sleep" and "'The most beloved of speech to Allah are four'" are the
+    // card doing its job - they say what the dhikr is and when it is said - and
+    // none of the old shapes could see them.
+    name: 'the occasion it is said on, or the wording it names',
+    en: /(\bwords (when|upon|before|after|at)\b|^The Prophet['’]?s?\s.*\bwords\b|^['“«].*['”»]\.?$|\bwhen he (went|woke|rose|slept|entered|left)\b|\bupon (waking|sleeping|rising)\b)/i,
+    ar: /(كلماته|قوله عند|عند (النوم|الاستيقاظ))|^«.*»\.?$/,
+  },
+  {
+    // (2026-12-28, 5.17.376) WHERE THE CARD CAME FROM. "Theme from A Du'a Away
+    // series (Yaqeen Institute)" is provenance - the same job as "Narrated by
+    // Aisha", which this library already allows - and not an account of our work.
+    name: 'where the card came from',
+    en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b)/i,
+    ar: /(من سلسلة|مقتبس)/,
   },
   {
     name: 'what the card is',
