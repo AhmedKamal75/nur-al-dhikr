@@ -32,6 +32,7 @@ const m = async (label) => {
       number: r(pg && pg.querySelector('.mushaf-page__number')),
       controls: r(document.querySelector('[data-fs-controls]')),
       docOverflowX: document.scrollingElement.scrollWidth - document.scrollingElement.clientWidth,
+      widest: (() => { const t = document.querySelector('.mushaf-page__text'); if (!t) return null; const rows = [...t.querySelectorAll('.mushaf-line')]; let w = 0; for (const r of rows) w = Math.max(w, r.scrollWidth, r.getBoundingClientRect().width); return { widestRow: +w.toFixed(1), measure: t.clientWidth, over: +(w - t.clientWidth).toFixed(1) }; })(),
       textBox: (() => { const t = document.querySelector('.mushaf-page__text'); if (!t) return null; const cs = getComputedStyle(t); const rows = [...t.querySelectorAll('.mushaf-line')]; const sum = rows.reduce((a, r) => a + r.getBoundingClientRect().height, 0); const last = rows[rows.length - 1]; return { clientH: t.clientHeight, scrollH: t.scrollHeight, rectH: +t.getBoundingClientRect().height.toFixed(1), rowsSum: +sum.toFixed(1), padB: cs.paddingBottom, lastMB: last ? getComputedStyle(last).marginBlockEnd : null, lastRect: last ? +last.getBoundingClientRect().bottom.toFixed(1) : null }; })(),
     };
   });

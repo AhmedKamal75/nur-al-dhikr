@@ -105,7 +105,21 @@ export function resetFsControlsIdleTimer() {
  *  a microtask defers to the next frame). Called from the state
  *  subscription in app/stateSub.js. */
 export function armFsControlsAfterEnter() {
-  queueMicrotask(() => requestAnimationFrame(() => resetFsControlsIdleTimer()));
+  queueMicrotask(() =>
+    requestAnimationFrame(() => {
+      // (2026-12-28) AT REST: THE PAGE AND NOTHING ELSE. The reader's rule for the
+      // mushaf is that nothing is drawn on top of the page, and the still that
+      // proved it wrong showed the bar over the last row and the page number, with
+      // the exit circle on the surah cartouche - because "rest" still meant three
+      // seconds of visible chrome. The mushaf opens with the chrome gone; a touch
+      // brings it, and the idle timer or a second touch takes it away again.
+      if (store.getState().activeView === VIEWS.MUSHAF) {
+        setFsControlsVisible(false);
+        return;
+      }
+      resetFsControlsIdleTimer();
+    })
+  );
 }
 
 /** Request the browser's own fullscreen on the document (user-gesture

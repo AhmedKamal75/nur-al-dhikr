@@ -191,13 +191,39 @@ function fitOneWrap(wrap, fitKey = '') {
     if (fit < tightest) tightest = fit;
   }
   if (!measured) return null;
-  const effective = Math.min(
+  let effective = Math.min(
     FIT_MAX,
     Math.max(FIT_MIN, Math.round((tightest - FIT_STEP_DOWN) * 1000) / 1000)
   );
   // Commit: the fit var wins over the user var in fullscreen (min()
   // semantics deliberately NOT applied here — see the header contract).
   wrap.style.setProperty('--mushaf-fit-scale', String(effective));
+  // (2026-12-28) THE WIDEST ROW MUST FIT THE MEASURE, checked on the laid-out
+  // page rather than inferred from the bisection. With the sheet now the screen,
+  // the height stopped binding and the engine settled on a scale whose widest row
+  // measured 307px in a 296px measure - 11px of a line of Qur'an outside the box,
+  // hidden by the text block's overflow. One corrective pass: the row widths are
+  // linear in the scale, so the ratio of the measure to the widest row is the
+  // factor, and the check runs until it holds or the scale reaches its floor.
+  for (let pass = 0; pass < 3; pass += 1) {
+    const textEl = wrap.querySelector('.mushaf-page__text');
+    if (!textEl) break;
+    let widest = 0;
+    for (const row of textEl.querySelectorAll('.mushaf-line')) {
+      widest = Math.max(widest, row.scrollWidth);
+    }
+    if (!widest || widest <= textEl.clientWidth + 0.5) break;
+    const corrected = Math.max(
+      FIT_MIN,
+      Math.round(
+        Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) *
+          (textEl.clientWidth / widest) *
+          1000
+      ) / 1000
+    );
+    wrap.style.setProperty('--mushaf-fit-scale', String(corrected));
+    effective = corrected;
+  }
   lastAutoFit = effective;
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a

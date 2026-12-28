@@ -981,7 +981,19 @@ export function render(state) {
   // (v4.4) TRUE fullscreen Mushaf: the body-level class that hides every
   // piece of chrome and lets the book claim the whole viewport. The
   // renderer owns body classes because views are pure string templates.
+  // (2026-12-28) THE MUCHAF OPENS WITH ITS CHROME GONE. Arriving in fullscreen is
+  // the landing state now, so there is no transition for the idle timer to arm
+  // from - the reader's first look was a bar over the last row and an exit circle
+  // on the surah cartouche, which is exactly what he said must not happen. On the
+  // CHANGE into fullscreen (including the first paint) the chrome starts hidden; a
+  // touch reveals it and the idle timer or a second touch takes it away.
+  const wasMushafFullscreen = document.body.classList.contains('is-mushaf-fullscreen');
   document.body.classList.toggle('is-mushaf-fullscreen', state.mushafFullscreen === true);
+  if (state.mushafFullscreen === true && !wasMushafFullscreen) {
+    document.body.classList.add('mushaf-fs-idle');
+  } else if (state.mushafFullscreen !== true) {
+    document.body.classList.remove('mushaf-fs-idle');
+  }
   // (v5.9.0) manual zoom in fullscreen: the text column scrolls
   // internally (the old pinch-zoom contract) instead of fitting.
   document.body.classList.toggle(

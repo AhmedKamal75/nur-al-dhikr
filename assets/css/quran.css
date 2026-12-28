@@ -1424,7 +1424,13 @@ body.is-mushaf-fullscreen .mushaf-lines {
      fit engine, which now finds the measure binding instead of the height. */
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* (2026-12-28) THE BLOCK, CENTRED, NOT THE ROWS SPREAD. Spreading the fifteen
+     rows over an 800px sheet put ~53px between rows of 11.6px type and turned the
+     page into a table - Main's words, and the still agreed. The print's own
+     leading is kept (the rows' 8.05cqw line boxes) and the height the screen adds
+     becomes margin INSIDE the frame, split evenly above and below the block: a
+     page with generous margins is a page. */
+  justify-content: center;
   block-size: 100%;
 }
 .mushaf-line {
