@@ -1969,12 +1969,24 @@ body.is-mushaf-fullscreen .mushaf-page__text {
   min-height: 0;
   overflow: hidden;
   scrollbar-width: thin;
-  scrollbar-gutter: stable;
-  padding-inline: clamp(var(--space-4), 4vw, var(--space-7));
+  /* (2026-12-28) THE 32PX THE ROWS NEVER GOT. `padding-inline: clamp(16px, 4vw,
+     24px)` put 16px each side of the rows at 360 wide, and `scrollbar-gutter:
+     stable` held another 10px for a scrollbar this mode never shows, so the rows
+     were laid out in 302px of a 344px block. The padding was there to keep the
+     glyphs off the vertical braid bands - and in fullscreen those bands are
+     `display: none`, so it cleared nothing but the reader's type size. Measured:
+     rows 302 -> 344, +13.9% of the measure, which is 95.6% of the sheet against
+     the print's own 87.8% - the print's proportion no longer binds the paper,
+     which is the ruling this page is built to. The gutter stays where a scrollbar
+     can actually appear: manual mode, below. */
+  scrollbar-gutter: auto;
+  padding-inline: 0;
   overscroll-behavior: contain;
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .view--mushaf-fullscreen .mushaf-page__text {
   overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-inline: var(--space-4);
 }
 
 .mushaf-fs-exit {
