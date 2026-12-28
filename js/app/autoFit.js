@@ -416,11 +416,31 @@ function fitOneWrap(wrap, fitKey = '') {
     const rows = pitchEl.querySelectorAll('.mushaf-line').length;
     if (rows) {
       const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
-      const fittedPitch = pitchEl.clientHeight / rows;
-      wrap.style.setProperty(
-        '--mushaf-row-pitch',
-        `${Math.min(printPitch, fittedPitch).toFixed(2)}px`
-      );
+      // (2026-12-28, 5.17.376) THE LEFTOVER HEIGHT GOES INTO THE LEADING.
+      // The type is solved against the MEASURE, so on a fifteen-line page the
+      // width is the binding constraint and the type cannot grow: on page 538 it
+      // lands at 15.07px with the widest row already at the full width. The rows
+      // were then set at the print's pitch and whatever height was left became
+      // margin above and below - the owner looked at the page and said there is
+      // empty space at the top and the bottom that has to be used, and he was
+      // right. Nothing measured it: the walk asked whether a row's ink left the
+      // box sideways and what fraction of the MEASURE the widest row filled, and
+      // a block floating in the middle of the sheet answered both perfectly.
+      //
+      // So the print's pitch is now the FLOOR, not the value: after the fit, the
+      // rows are re-pitched to fill the head-to-foot box, two pixels short of the
+      // edge so the last row's ink is not on the boundary. The pitch never
+      // exceeds the box (fittedPitch) and never exceeds LEADING_CAP times the
+      // print's, because a short page - al-Fatihah is eight rows - would
+      // otherwise set two lines with a hand's width of air between them. The cap
+      // is 1.5: at it the leading is 3.75 times the type, where the print's own
+      // is 2.5, and beyond that the rows stop reading as a page of lines.
+      const fittedPitch = (pitchEl.clientHeight - 2) / rows;
+      const LEADING_CAP = 1.5;
+      const floor = Math.min(printPitch, fittedPitch);
+      const ceiling = Math.min(fittedPitch, printPitch * LEADING_CAP);
+      const pitch = Math.max(floor, ceiling);
+      wrap.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
     }
   }
   // Test-visible proof that the COMMIT happened: measureAt() also writes

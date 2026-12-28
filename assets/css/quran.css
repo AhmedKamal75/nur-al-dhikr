@@ -1492,6 +1492,15 @@ body.is-mushaf-fullscreen .mushaf-lines {
   justify-content: center;
   block-size: 100%;
 }
+body.is-mushaf-fullscreen .mushaf-lines > .mushaf-line {
+  /* (2026-12-28, 5.17.376) A ROW KEEPS THE HEIGHT THE PITCH GIVES IT. As a flex
+     item it was SHRINKABLE, so on a page whose glyphs are tall the container
+     squashed fifteen 47.31px rows into 28.97px each and the block covered 484 of
+     742 pixels while the pitch on the wrap said it had filled the sheet. Measured
+     on page 604. No grow, no shrink: the row is its line box, and the block's
+     height is the sum of them. */
+  flex: 0 0 auto;
+}
 .mushaf-line {
   display: block;
   /* One type size for the whole book: the largest at which the worst page's
@@ -1972,7 +1981,15 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
    tests/e2e/mushaf-zoom.spec.js, which is why this rule is scoped to the auto
    fit. */
 body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-line {
-  line-height: 2.4;
+  /* (2026-12-28, 5.17.376) THE ENGINE'S PITCH, NOT A FIXED 2.4. This rule set a
+     flat 2.4 and it OUTRANKS `body.is-mushaf-fullscreen .mushaf-line` (three
+     classes against two), so the --mushaf-row-pitch the fit writes never reached
+     a row: measured on page 538 the wrap carried 47.31px while the rows computed
+     39.06px, which is 2.4 times the row's own font size. The pitch is the one
+     number the vertical fill is made of, so a rule that quietly overrode it would
+     have made the fill look broken while the engine was doing exactly what it was
+     told. The 2.4 stays as the fallback for a shell that has not run the fit yet. */
+  line-height: var(--mushaf-row-pitch, 2.4);
 }
 
 body.is-mushaf-fullscreen .mushaf-page__text {
