@@ -439,8 +439,31 @@ function fitOneWrap(wrap, fitKey = '') {
       const LEADING_CAP = 1.5;
       const floor = Math.min(printPitch, fittedPitch);
       const ceiling = Math.min(fittedPitch, printPitch * LEADING_CAP);
-      const pitch = Math.max(floor, ceiling);
+      let pitch = Math.max(floor, ceiling);
       wrap.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+      // (2026-12-28, 5.17.376) A ROW IS TALLER THAN ITS LINE BOX WHERE THE MARKS
+      // NEED IT. Dividing the box by the row COUNT therefore overshoots: at
+      // 1280x900 in a spread the fifteen rows came out 22.3px taller than the box
+      // and the block's own overflow cut the first and last lines, which is the
+      // fault the owner measured as 264px before the fill was in. So the pitch is
+      // corrected against the height the rows ACTUALLY take, twice - the second
+      // pass is the one that lands, because shrinking the pitch can change a
+      // row's excess by a fraction of a pixel.
+      // The span of the ROWS, not the container's scrollHeight: `.mushaf-lines` is
+      // block-size:100%, so it reports no overflow while the rows themselves run
+      // past the box - which is exactly how the first correction pass measured
+      // zero and changed nothing at 1280.
+      const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
+      for (let pass = 0; pass < 3 && rowEls.length; pass += 1) {
+        const tops = rowEls.map((r) => r.getBoundingClientRect());
+        const span = Math.max(...tops.map((r) => r.bottom)) - Math.min(...tops.map((r) => r.top));
+        const over = span - pitchEl.clientHeight;
+        if (over <= 0) break;
+        const next = Math.max(floor, pitch - over / rows);
+        if (Math.abs(next - pitch) < 0.05) break;
+        pitch = next;
+        wrap.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+      }
     }
   }
   // Test-visible proof that the COMMIT happened: measureAt() also writes
