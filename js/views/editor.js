@@ -109,7 +109,7 @@ export function buildItemForm(item, { libraryId, categoryId, lang = 'en', scope 
     <label class="field">${t('editor.fieldReferenceNotes', lang)}<input class="input" name="referenceNotes" value="${escapeHTML(item.reference?.notes || '')}" /></label>
     <label class="field">${t('editor.fieldGrade', lang)}<select class="select" name="grade">${gradeOptions}</select></label>
     <label class="field">${t('editor.fieldCustomGrade', lang)}<input class="input" name="customGradeEn" value="${escapeHTML(item.custom_grade?.en || '')}" /></label>
-    <label class="field">${t('editor.fieldRepetitions', lang)}<input class="input" type="number" min="1" name="repetitions" value="${item.repetitions || 1}" /></label>
+    <label class="field">${t('editor.fieldRepetitions', lang)}<input class="input" type="number" min="1" name="repetitions" value="${item.repetitions ?? ''}" placeholder="1" /></label>
     <label class="field">${t('editor.fieldVirtues', lang)}<textarea class="textarea" name="virtuesEn" rows="2">${escapeHTML(item.virtues?.en || '')}</textarea></label>
     <label class="field">${t('editor.fieldTags', lang)}<input class="input" name="tags" value="${escapeHTML((item.tags || []).join(', '))}" /></label>
     <label class="field">${t('editor.fieldAttribution', lang)}<input class="input" name="notes" value="${escapeHTML(item.notes || '')}" placeholder="${t('editor.fieldAttributionPlaceholder', lang)}" /></label>

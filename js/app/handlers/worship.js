@@ -719,7 +719,7 @@ export const clickHandlers = {
     store.dispatch(actions.qadaAdd(prayer, n));
     const lang = store.getState().settings.language;
     showToast(t('qada.added', lang, { n: digits(n, lang) }));
-    if (countInput) countInput.value = '1';
+    if (countInput) countInput.value = '';
   },
 
   'qada-complete': (ds) => {

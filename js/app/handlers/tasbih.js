@@ -114,7 +114,7 @@ export const clickHandlers = {
     const target = Math.min(100000, Math.max(1, parseInt(targetEl?.value, 10) || 33));
     store.dispatch(actions.tasbihCustomAdd(text, target));
     if (textEl) textEl.value = '';
-    if (targetEl) targetEl.value = '33';
+    if (targetEl) targetEl.value = '';
     const state = store.getState();
     if (state.settings.hapticsEnabled) vibrate(10);
     showToast(t('tasbih.customAdded', state.settings.language));

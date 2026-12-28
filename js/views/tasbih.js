@@ -199,7 +199,7 @@ export function renderTasbih(state) {
           <label class="field-label" for="tasbih-custom-text">${t('tasbih.customPhrase', lang)}</label>
           <input id="tasbih-custom-text" class="input" type="text" data-bind="tasbih-custom-text" maxlength="500" autocomplete="off" dir="auto" placeholder="${t('tasbih.customPlaceholder', lang)}">
           <label class="field-label" for="tasbih-custom-target">${t('tasbih.target', lang)}</label>
-          <input id="tasbih-custom-target" class="input" type="number" data-bind="tasbih-custom-target" value="33" min="1" max="100000">
+          <input id="tasbih-custom-target" class="input" type="number" data-bind="tasbih-custom-target" value="" placeholder="33" min="1" max="100000">
           <div class="panel__actions">
             <button type="button" class="btn btn--primary btn--sm" data-action="tasbih-custom-save">${t('tasbih.customAdd', lang)}</button>
           </div>

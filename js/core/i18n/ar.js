@@ -583,6 +583,8 @@ export const ar = {
   'zakat.ph.amount': '0.00',
   'zakat.ph.grams': '0',
   'zakat.nisabThreshold': 'حد النصاب',
+  'zakat.priceNote':
+    'السعر تكتبه أنت كما هو في سوقك اليوم؛ ومنه يُحسب النصاب. لا نضع سعرًا مكانك ولا نقدّره.',
   'zakat.assetsTitle': 'أموالك',
   // v5.2.75 per-line fiqhi explainers (UP-13) — mirrors data/zakat-notes.json.
   'zakat.note.cash': 'النقد في اليد والحسابات المحتفظ به لسنة قمرية كاملة.',

@@ -65,15 +65,16 @@ function nisabPanel(state, lang) {
     </div>
     <div class="zakat-price-row">
       <label class="field">${t('zakat.goldPrice', lang, { n: NISAB_GOLD_GRAMS })}
-        <input class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" data-bind="zakat-gold-price" data-ref="gold-price" value="${escapeHTML(String(prefs.goldPricePerGram))}" placeholder="0.00" />
+        <input class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" autocomplete="off" data-bind="zakat-gold-price" data-ref="gold-price" value="${escapeHTML(String(prefs.goldPricePerGram))}" placeholder="0.00" />
       </label>
       <label class="field">${t('zakat.silverPrice', lang, { n: NISAB_SILVER_GRAMS })}
-        <input class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" data-bind="zakat-silver-price" data-ref="silver-price" value="${escapeHTML(String(prefs.silverPricePerGram))}" placeholder="0.00" />
+        <input class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" autocomplete="off" data-bind="zakat-silver-price" data-ref="silver-price" value="${escapeHTML(String(prefs.silverPricePerGram))}" placeholder="0.00" />
       </label>
       <label class="field">${t('zakat.currency', lang)}
         <input class="input" type="text" dir="ltr" data-bind="zakat-currency" data-ref="currency" value="${cur}" placeholder="${t('zakat.ph.currency', lang)}" />
       </label>
     </div>
+    <p class="panel__subtext">${t('zakat.priceNote', lang)}</p>
     <p class="panel__subtext">${t('zakat.nisabThreshold', lang)}: <b dir="ltr">${
       threshold == null ? '—' : formatAmount(threshold, rawCur, lang)
     }</b></p>
@@ -177,7 +178,7 @@ function fitrPanel(state, lang) {
     <div class="zakat-price-row">
       <div class="field">
         <label for="zakat-fitr-per">${t('zakat.fitrPerPerson', lang)}</label>
-        <input id="zakat-fitr-per" aria-describedby="zakat-note-fitrPer" class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" data-bind="zakat-fitr-per" data-ref="fitr-per" value="${escapeHTML(String(per))}" placeholder="0.00" />
+        <input id="zakat-fitr-per" aria-describedby="zakat-note-fitrPer" class="input" type="number" min="0" step="any" inputmode="decimal" dir="ltr" autocomplete="off" data-bind="zakat-fitr-per" data-ref="fitr-per" value="${escapeHTML(String(per))}" placeholder="0.00" />
         <span id="zakat-note-fitrPer" class="zakat-note">${t('zakat.note.fitrPer', lang)}</span>
       </div>
       <label class="field">${t('zakat.fitrPeople', lang)}

@@ -25,7 +25,7 @@ import { sanitizeTajweedCourseProgress } from '../../domain/tajweedCourse.js';
 import { sanitizeHijriDayLog } from '../../domain/ramadanPlanner.js';
 import { sanitizeNudgeState } from '../../domain/nudge.js';
 import { sanitizeLastPosition } from '../../domain/lastPosition.js';
-import { PERSISTED_KEYS, pickPersisted } from './initial.js';
+import { PERSISTED_KEYS, pickPersisted, withoutZakatPrices } from './initial.js';
 /**
  * Defensively coerce every array/object-shaped field of an imported (or
  * otherwise externally-supplied) payload to its expected type, dropping
@@ -485,13 +485,17 @@ export function sanitizeRestoredPayload(payload) {
     // registry is always cleared on restore because the IndexedDB blobs
     // never travel inside a backup.)
     ramadanLog: cleanObject(p.ramadanLog),
-    zakat: {
+    // (v5.17.378, C105) Wrapped in withoutZakatPrices() so a price already in
+    // a reader's storage or in an imported backup cannot become today's price.
+    // The three literals below are what a payload may carry; the wrapper is
+    // what guarantees the screen never shows them.
+    zakat: withoutZakatPrices({
       prefs: {
         basis: zakatPrefs.basis === 'silver' ? 'silver' : 'gold',
-        goldPricePerGram: asStr(zakatPrefs.goldPricePerGram),
-        silverPricePerGram: asStr(zakatPrefs.silverPricePerGram),
+        goldPricePerGram: '',
+        silverPricePerGram: '',
         currency: asStr(zakatPrefs.currency),
-        fitrPer: asNumStr(zakatPrefs.fitrPer),
+        fitrPer: '',
         fitrPeople: asNumStr(zakatPrefs.fitrPeople),
       },
       inputs: {
@@ -504,7 +508,7 @@ export function sanitizeRestoredPayload(payload) {
         otherAssets: asNumStr(zakatInputs.otherAssets),
         liabilities: asNumStr(zakatInputs.liabilities),
       },
-    },
+    }),
     zakatHistory: asArray(p.zakatHistory)
       .filter((s) => s && typeof s === 'object' && typeof s.id === 'string')
       .slice(0, 30),

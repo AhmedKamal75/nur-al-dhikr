@@ -498,7 +498,7 @@ export function qadaPanelHTML(state) {
         ${PRAYER_KEYS.map((k) => `<option value="${k}">${t('prayer.' + k, lang)}</option>`).join('')}
       </select>
       <label class="sr-only" for="qada-count-input">${t('qada.howMany', lang)}</label>
-      <input type="number" class="input input--sm" id="qada-count-input" data-bind="qada-count" min="1" max="50" value="1" inputmode="numeric" />
+      <input type="number" class="input input--sm" id="qada-count-input" data-bind="qada-count" min="1" max="50" value="" placeholder="1" inputmode="numeric" />
       <button type="button" class="btn btn--primary btn--sm" data-action="qada-add">${icon('plus', { size: 14 })} ${t('qada.add', lang)}</button>
     </div>
     <p class="panel__subtext">${t('qada.hint', lang)}</p>

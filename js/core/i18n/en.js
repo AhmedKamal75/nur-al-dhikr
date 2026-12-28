@@ -633,6 +633,8 @@ export const en = {
   'zakat.ph.amount': '0.00',
   'zakat.ph.grams': '0',
   'zakat.nisabThreshold': 'Nisab threshold',
+  'zakat.priceNote':
+    'You enter the price yourself, as it is in your market today; the nisab is calculated from it. We do not fill it in for you, and we do not estimate it.',
   'zakat.assetsTitle': 'Your wealth',
   // v5.2.75 per-line fiqhi explainers (UP-13) — mirrors data/zakat-notes.json.
   'zakat.note.cash': 'Cash on hand and in accounts, held for a full lunar year.',

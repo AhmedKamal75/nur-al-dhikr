@@ -588,6 +588,28 @@ export const PERSISTED_KEYS = [
   'lastPosition',
 ];
 
+/**
+ * (v5.17.378, C105) The market prices on the Zakat screen are the one thing
+ * there the reader does not own: gold and silver per gram, and the local price
+ * of one sa' of staple food. Everything else in `zakat` is his own figure and
+ * persists — figures are often gathered over days. A price does not: a stored
+ * price is last month's market wearing today's date, and on this screen a
+ * stale price silently decides whether a reader owes money at all. So the
+ * price fields are session-only, and both of them start empty on every load.
+ */
+export const ZAKAT_PRICE_KEYS = Object.freeze([
+  'goldPricePerGram',
+  'silverPricePerGram',
+  'fitrPer',
+]);
+
+/** `zakat` slice with every market price blanked, for storage and restore. */
+export function withoutZakatPrices(zakat) {
+  const prefs = { ...(zakat && zakat.prefs ? zakat.prefs : {}) };
+  for (const key of ZAKAT_PRICE_KEYS) prefs[key] = '';
+  return { ...(zakat || {}), prefs };
+}
+
 export function pickPersisted(state) {
   // (v5.2.74, BUG-03) every persisted snapshot carries its writer's
   // version: hydrate and parseBackup refuse future schemaVersions instead
@@ -595,5 +617,7 @@ export function pickPersisted(state) {
   // version-less blobs still hydrate (see isFuturePayload).
   const out = { schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION };
   for (const key of PERSISTED_KEYS) out[key] = state[key];
+  // (v5.17.378, C105) prices never reach the snapshot — see ZAKAT_PRICE_KEYS.
+  out.zakat = withoutZakatPrices(state.zakat);
   return out;
 }
