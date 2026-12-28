@@ -734,6 +734,12 @@ body.is-mushaf-fullscreen .view--mushaf-fullscreen {
   min-block-size: 0;
 }
 body.is-mushaf-fullscreen .mushaf-page-wrap {
+  /* (2026-12-28, 5.17.377) THE STRIP MUST CLEAR THE NOTCH. The page fills the
+     screen in fullscreen and its own top inset is 27px, which is fine in a
+     window and is not fine under a status bar or a notch. The safe-area inset
+     is 0 in a browser without one and the phone's own height when there is one,
+     so the page starts below it rather than under it. */
+  padding-block-start: env(safe-area-inset-top, 0px);
   overflow: hidden;
   touch-action: pan-x;
   display: flex;
