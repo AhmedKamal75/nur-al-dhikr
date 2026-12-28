@@ -1408,6 +1408,7 @@ export function buildMushafSettingsPanel(state) {
     <p class="panel__subtext" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${escapeHTML(t('mushaf.wuduNote', lang))}</p>
     ${toggle('spread', 'mushaf.spread')}
     ${toggle('pageFlipAnimation', 'mushaf.flipAnimation')}
+    ${toggle('kashida', 'mushaf.kashida')}
     ${toggle('autoFit', 'mushaf.autoFit')}
 
     <h3 class="mushaf-jump__heading">${t('mushaf.marksLegend', lang)}</h3>

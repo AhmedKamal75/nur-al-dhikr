@@ -1379,6 +1379,7 @@ export const en = {
   'mushaf.behavior': 'Reading',
   'mushaf.studyAids': 'Study aids',
   'mushaf.flipAnimation': 'Page-flip animation',
+  'mushaf.kashida': 'Stretch lines at the joins (kashida)',
   // (v5.9.0) fullscreen fit-mode switch: auto fill vs manual zoom.
   'mushaf.autoFit': 'Auto-fit page in fullscreen',
   'mushaf.wordStudy': 'Tap a word for grammar & meaning',

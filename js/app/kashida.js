@@ -210,6 +210,22 @@ export function stretchAll(root) {
 }
 
 /**
+ * Put a page back to its natural rows: every rendered word returns to its own
+ * clean bytes and the row's spacing returns to the face's. This is what the
+ * setting OFF means, and it is a pass rather than a re-render so a reader who
+ * flips the switch sees the page change where it stands.
+ */
+export function unstretch(root) {
+  for (const row of root.querySelectorAll('.mushaf-line')) {
+    for (const w of row.querySelectorAll('.qword')) {
+      if (w.dataset.clean) w.textContent = w.dataset.clean;
+    }
+    row.style.wordSpacing = '';
+    delete row.dataset.kashidaSpacing;
+  }
+}
+
+/**
  * A copy from the page puts the ayah's own bytes on the clipboard, never the
  * rendered string: the tatweel exists only in what is drawn.
  *

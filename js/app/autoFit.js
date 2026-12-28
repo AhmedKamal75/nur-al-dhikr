@@ -36,7 +36,7 @@
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
 import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
-import { installCleanCopy, stretchAll } from './kashida.js';
+import { installCleanCopy, stretchAll, unstretch } from './kashida.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -422,7 +422,8 @@ function fitOneWrap(wrap, fitKey = '') {
   // stretch fills whatever the natural rows leave. The fit is solved on the
   // NATURAL widths, so a stretched row can never push the page past the measure:
   // stretchRow removes any tatweel that would.
-  stretchAll(wrap);
+  if (store.getState().settings?.mushafPrefs?.kashida === false) unstretch(wrap);
+  else stretchAll(wrap);
   wrap.dataset.mushafFit = 'settling';
   wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey);

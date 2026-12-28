@@ -146,6 +146,8 @@ export function sanitizeMushafPrefs(raw) {
     autoFit: asBool(p.autoFit, true),
     lineSpacing: asNumber(p.lineSpacing, 1, 0.85, 1.3),
     pageFlipAnimation: asBool(p.pageFlipAnimation, true),
+    // (5.17.377) kashida justification — a stored choice is kept.
+    kashida: asBool(p.kashida, true),
     // (2026-12-27) The facsimile mode, off unless a reader asks for it.
     wordByWordStudy: asBool(p.wordByWordStudy, true),
     // (v5.17.347) Off for a new install. This is the tap-a-word study cue, and

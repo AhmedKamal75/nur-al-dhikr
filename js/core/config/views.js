@@ -785,6 +785,12 @@ export const DEFAULT_SETTINGS = Object.freeze({
     autoFit: true,
     lineSpacing: 1, // 0.85 .. 1.3 multiplier on the base 2.35 line-height
     pageFlipAnimation: true,
+    // (2026-12-28, 5.17.377) The print's justification: the row is stretched at
+    // the joins with kashida instead of spending the measure on spaces. On by
+    // default because it is what makes the page the print's page; a reader who
+    // wants the plain letterforms can turn it off and get the row's natural
+    // width with the spaces doing the justifying.
+    kashida: true,
     // (2026-12-27) The printed-page facsimile, as a MODE a reader can ask for.
     // Off by default: the owner read the reproduced plate and called it a copy
     // of poor quality, and the brief is now the print's DATA (its letterforms,
