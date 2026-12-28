@@ -692,7 +692,25 @@ export function activateMushafAutoFit() {
   }
   window.addEventListener('resize', scheduleFitRefresh, { passive: true });
   window.addEventListener('orientationchange', scheduleFitRefresh, { passive: true });
-  // Fonts arriving late (first paint of a fresh face) change metrics.
+  // (2026-12-28) THE FIT MUST BE SOLVED AGAINST THE FACE THAT DRAWS THE PAGE.
+  // The mushaf face is `font-display: swap` and is only requested when the page
+  // first uses it, so a fit that runs at that moment measures the FALLBACK: the
+  // row's natural width in KFGQPC Hafs is ~28% wider than Amiri Quran's (measured
+  // on page 94: 445.7 against 348), so the type was solved against a face the
+  // reader never sees, and when the real face arrived the widest row changed and
+  // the page moved by a few px with nothing else having happened. `fonts.ready`
+  // alone does not cover it: it resolves before a face that nothing has asked for
+  // yet has even been requested. So the face is asked for by name, and the fit is
+  // re-run when any face finishes loading.
+  if (document.fonts?.load) {
+    document.fonts
+      .load('400 16px "KFGQPC Hafs"')
+      .then(() => scheduleFitRefresh())
+      .catch(() => {});
+  }
+  if (document.fonts?.addEventListener) {
+    document.fonts.addEventListener('loadingdone', () => scheduleFitRefresh());
+  }
   if (document.fonts?.ready?.then) {
     document.fonts.ready.then(() => scheduleFitRefresh()).catch(() => {});
   }
