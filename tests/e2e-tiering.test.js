@@ -168,6 +168,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // and measures rects - the juz medallion's box against every other element's -
   // so it is a geometry test. It is the one that caught the floating language
   // button lying on the medallion.
-  assert.equal(geometry, 59, `@geometry count moved to ${geometry}`);
+  // (2026-12-28) 59 -> 60: mushaf-fit-draws-what-it-solved pins 360x800 and
+  // compares the drawn line-height and row height against the pitch the engine
+  // wrote, so it is a geometry test. It is the one that would have caught the
+  // 2.4 line-height that outranked the fit and the shrinkable flex row.
+  assert.equal(geometry, 60, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
