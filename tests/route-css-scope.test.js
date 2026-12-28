@@ -165,6 +165,11 @@ const KNOWN = new Map([
   // belong on this list. Both did, until the closure learned to follow the
   // reader's handlers; the stale-entry check is what caught it.
   ['is-mushaf-dragging', 'row 108: a body state, inert'],
+  // (2026-12-28) The fullscreen bar's faded state, applied by renderer.js and by
+  // app/fullscreen.js on document.body - the same kind of body state as the two
+  // above, and inert on every other view because no element outside the mushaf
+  // carries the bar it hides.
+  ['mushaf-fs-idle', 'row 108: a body state, inert'],
 ]);
 
 test('route-scoped CSS: every literal class rendered outside a reader route is globally styled', () => {
