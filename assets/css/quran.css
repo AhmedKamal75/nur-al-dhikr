@@ -1995,6 +1995,12 @@ body.is-mushaf-fullscreen.is-mushaf-manual .view--mushaf-fullscreen .mushaf-page
   padding-inline: 0;
   flex: 0 0 auto;
   min-block-size: 0;
+  /* (2026-12-28) ROOM FOR THE LAST ROW'S MARKS. Every row's ink runs 9-16px past
+     its line box (the marks sit below the baseline box), so on a zoomed sheet the
+     block's content was 27px taller than the block and the last row's marks ran
+     into the foot band - the spec saw it as "the block hides a row" while every
+     row was inside the sheet. The padding gives the ink the room it draws in. */
+  padding-block-end: 0.6em;
 }
 
 .mushaf-fs-exit {

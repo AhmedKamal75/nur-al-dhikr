@@ -635,10 +635,12 @@ export function refreshMushafFit() {
       // from the fit this box last committed while auto-fit was on.
       let base = Number(wrap.dataset.mushafManualBase || manualBase || 0);
       if (!(base > 0)) {
-        base =
-          Number(committedFitScale(mushafFitKey({ autoFit: true }, wrapBox(wrap)))) ||
-          lastAutoFit ||
-          manual;
+        // (2026-12-28) NOT `lastAutoFit`: after a zoom that is the fit of the
+        // ZOOMED box, and using it as the base made the type grow 6.6% where the
+        // sheet grew 6.4% - the spec's 3.3% type/sheet gap. The base is the fit of
+        // the box the reader is looking at, keyed by that box; the manual scale
+        // itself is only a last resort.
+        base = Number(committedFitScale(mushafFitKey({ autoFit: true }, wrapBox(wrap)))) || manual;
       }
       // (2026-12-28) THE BASE IS CAPTURED ONCE. A render can replace the wrap and
       // take its dataset with it; the base was then re-captured from a fit measured
@@ -676,7 +678,12 @@ export function refreshMushafFit() {
       // end of every line and has to pan backwards to find the beginning.
       const settle = () => {
         try {
-          wrap.scrollLeft = wrap.scrollWidth - wrap.clientWidth;
+          // (2026-12-28) THE READING START IS scrollLeft 0. The wrap is RTL now (an
+          // LTR scroller does not count overflow that runs to the left, which is
+          // where an RTL book's lines end), so 0 IS the right edge - the start of
+          // the line - and `scrollWidth - clientWidth` would open the sheet at its
+          // far end.
+          wrap.scrollLeft = 0;
           wrap.scrollTop = 0;
         } catch {
           /* a detached wrap cannot scroll; the next pass re-queries */

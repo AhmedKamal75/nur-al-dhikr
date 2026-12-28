@@ -824,7 +824,11 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page {
      type scales with the sheet; the wrap scrolls both ways, which is the manual
      contract. */
   flex: 0 0 auto;
-  width: calc(100% * var(--mushaf-page-zoom, 1));
+  /* the BOOK carries the zoom (it is the page's flex container and 100% of the
+     wrap), and the page fills it: two percentages that would otherwise be
+     circular - the page at calc(100% * zoom) of a max-content book collapsed to
+     2px wide */
+  width: 100%;
   max-width: none;
   min-inline-size: 0;
   /* the height is the CONTENT's, and never less than the sheet the reader fitted:
@@ -849,6 +853,12 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page__text {
   overscroll-behavior: contain;
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
+  /* (2026-12-28) RTL, LIKE THE BOOK. The wrap was an LTR scroller holding an RTL
+     book: the sheet's overflow ran to the LEFT, which an LTR scroll container does
+     not count, so scrollWidth read 360 against a 720px sheet and the end of every
+     line - the left end, in Arabic - could not be reached. With the wrap in RTL the
+     scroll origin is the right edge and the overflow is the scrollable direction. */
+  direction: rtl;
   touch-action: pan-x pan-y;
   /* auto inline margins would centre the sheet and put half its overflow at a
      negative offset, which no scroll can reach; the alignment above owns it */
@@ -872,6 +882,15 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-book {
      scrollWidth read 360 and the end of every line was gone. */
   justify-content: flex-start;
   align-self: flex-start;
+  /* (2026-12-28) THE BOOK IS AS WIDE AS ITS PAGE. The fullscreen rule holds the
+     book to 100% of the wrap, so a 720px sheet in a 360px book overflowed BOTH
+     sides equally (sheetLeft -360), and an overflow at a negative offset is not
+     scrollable: the wrap's scrollWidth read 360 against a 720px sheet, and half
+     of every line was unreachable. The book takes the page's own width, so the
+     overflow is all on one side and the browser's scroll can reach it. */
+  inline-size: calc(100% * var(--mushaf-page-zoom, 1));
+  max-inline-size: none;
+  flex: 0 0 auto;
   /* the same rule on the block axis: a centred sheet taller than the screen had
      its top edge at a negative offset with scrollTop already 0, so the top band,
      the surah cartouche and the juz medallion could not be reached at all */
