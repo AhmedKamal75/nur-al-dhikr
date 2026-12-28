@@ -1832,7 +1832,7 @@
             "morning-003",
             "morning-004"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 1
         },
         {
@@ -1871,7 +1871,7 @@
             "morning-002",
             "morning-004"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 2
         },
         {
@@ -1910,7 +1910,7 @@
             "morning-002",
             "morning-003"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 3
         },
         {
@@ -1947,7 +1947,7 @@
           "related": [
             "evening-007"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 4
         },
         {
@@ -1982,7 +1982,7 @@
             "contentment"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 5
         },
         {
@@ -2019,7 +2019,7 @@
           "related": [
             "evening-010"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 6
         },
         {
@@ -2056,7 +2056,7 @@
           "related": [
             "evening-011"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 7
         },
         {
@@ -2091,7 +2091,7 @@
             "reliance"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 8
         },
         {
@@ -2131,7 +2131,7 @@
             "morning-003",
             "morning-004"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 9
         },
         {
@@ -2168,7 +2168,7 @@
           "related": [
             "morning-010"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 10
         },
         {
@@ -2205,7 +2205,7 @@
           "related": [
             "morning-011"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 11
         },
         {
@@ -2243,7 +2243,7 @@
           "related": [
             "morning-001"
           ],
-          "notes": "Source: Claude reference implementation (adhkar.json) [Full Ayat al-Kursi restored.]",
+          "notes": "",
           "order": 12
         },
         {
@@ -2279,7 +2279,7 @@
             "quran"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 13
         },
         {
@@ -2314,7 +2314,7 @@
             "tasbih"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 14
         },
         {
@@ -2349,7 +2349,7 @@
             "protection"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 15
         },
         {
@@ -2383,7 +2383,7 @@
             "sleep"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 16
         },
         {
@@ -2418,7 +2418,7 @@
             "forgiveness"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 17
         },
         {
@@ -2452,7 +2452,7 @@
             "prayer"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 18
         },
         {
@@ -2487,7 +2487,7 @@
             "tawheed"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 19
         },
         {
@@ -2522,7 +2522,7 @@
             "tasbih"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 20
         },
         {
@@ -2557,7 +2557,7 @@
             "quran"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 21
         },
         {
@@ -2591,7 +2591,7 @@
             "wudu"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (adhkar.json)",
+          "notes": "",
           "order": 22
         },
         {
@@ -2625,7 +2625,7 @@
             "travel"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 23
         },
         {
@@ -2661,7 +2661,7 @@
             "gratitude"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 24
         },
         {
@@ -2696,7 +2696,7 @@
             "healing"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 25
         },
         {
@@ -2731,7 +2731,7 @@
             "healing"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 26
         },
         {
@@ -2767,7 +2767,7 @@
             "protection"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 27
         },
         {
@@ -2803,7 +2803,7 @@
           "related": [
             "home-002"
           ],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 28
         },
         {
@@ -2839,7 +2839,7 @@
           "related": [
             "home-001"
           ],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 29,
           "review": "Scholar review: joint citation 'Sunan Abi Dawud & Tirmidhi' with number 5095 is ambiguous (exceeds Jami' at-Tirmidhi range); split per-collection numbers from a citable source."
         },
@@ -2875,7 +2875,7 @@
             "marriage"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 30
         },
         {
@@ -2909,7 +2909,7 @@
             "protection"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (duas.json)",
+          "notes": "",
           "order": 31
         },
         {
@@ -2944,7 +2944,7 @@
             "ease"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (quran-duas.json)",
+          "notes": "",
           "order": 32
         },
         {
@@ -2979,7 +2979,7 @@
             "forgiveness"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (quran-duas.json)",
+          "notes": "",
           "order": 33
         },
         {
@@ -3014,7 +3014,7 @@
             "forgiveness"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (quran-duas.json)",
+          "notes": "",
           "order": 34
         },
         {
@@ -3049,7 +3049,7 @@
             "forgiveness"
           ],
           "related": [],
-          "notes": "Source: Claude reference implementation (quran-duas.json)",
+          "notes": "",
           "order": 35
         }
       ]

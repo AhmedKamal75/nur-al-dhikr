@@ -199,7 +199,13 @@ const SHAPES = [
     // the good dream is from Allah…" names the narrator the same way.
     // pdf-yaduni-001 "Text from «من يدعوني؟…» (author), second edition
     // 1443H/2022" names the book and the edition the card was taken from.
-    en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b|^Source:|^Text from|^From (Abu|Ibn|Anas|Aisha|Umm|Jabir|Aws|al-))/i,
+    // (2026-12-28, reviewer) A PROVENANCE SHAPE NAMES A PERSON OR A COLLECTION.
+    // It was written for "narrated by" and "recorded by"; 35 cards in
+    // data/pdf-duas.json used it to carry "Source: Claude reference implementation
+    // (adhkar.json)" - the inside of our workshop painted on a reader's card -
+    // and the shape accepted it because it began with "Source:". A Source: line
+    // now has to name a work: a title in Arabic, or a collection by name.
+    en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b|^Source:\s*[«"']?[\d\u0600-\u06FF]|^Source:\s*(Hisn al-Muslim|Sunan|Sahih|Musnad|Mishkat|Muwatta|al-)[\w-]|^Text from|^From (Abu|Ibn|Anas|Aisha|Umm|Jabir|Aws|al-))/i,
     ar: /(من سلسلة|مقتبس)/,
   },
   {
@@ -347,8 +353,17 @@ describe('a du’a card’s note carries the words, not our changelog', () => {
     const an010 =
       'Was "832; Muslim 589". Bukhari 832 carries the wording in our corpus; the Muslim half stays in this note, not in the number field.';
     const injected = 'This is a practice; we moved it here from the travel category.';
+    // (2026-12-28, reviewer) The string that got through the provenance shape:
+    // 35 cards carried it, and the shape was written for a person or a book.
+    const workshop = 'Source: Claude reference implementation (adhkar.json)';
     assert.equal(permitted(an010), false, 'our own editorial record is not a note');
     assert.equal(permitted(injected), false, 'a first-person aside is not a note');
+    assert.equal(permitted(workshop), false, 'how we built the card is not where it came from');
+    assert.equal(
+      permitted('Source: جوامع دعاء النبي'),
+      true,
+      'a Source: line that names the book is still a provenance note'
+    );
   });
 
   test('every note is one of the permitted shapes', () => {

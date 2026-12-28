@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "adhkar.json",
-      "bytes": 372799,
-      "sha256": "a0dc048a0a5e3677ee04f8081d9148af438b41299e626af9a0b5d82653360971"
+      "bytes": 372740,
+      "sha256": "bb6ae7432f60338d309292d76c40a20406161a201805b57c568eacc9118a6675"
     },
     {
       "path": "asma.json",
@@ -3136,8 +3136,8 @@
     },
     {
       "path": "pdf-duas.json",
-      "bytes": 140895,
-      "sha256": "697792687477635b4efeda9b9a6e03790b44d26bb24eac9873494dfdaa3c81df"
+      "bytes": 139011,
+      "sha256": "111b80ea61f0dca96bf4da3b25a22b31d6d861d54dd68f0b536b6b20077b0a3a"
     },
     {
       "path": "prayer-countries-ar.json",
