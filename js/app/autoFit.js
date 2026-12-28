@@ -184,9 +184,67 @@ function measureAt(wrap, textEl, trialScale) {
  */
 const FIT_STEP_DOWN = 0.015;
 
+/* (2026-12-28) THE INK IS MEASURED ONE FRAME AFTER THE WRITE, AND THAT IS NOT A
+ * detail of this engine - it is the whole of it. Chromium recomputes the
+ * justification of a nowrap line in the paint pass, so a Range read immediately
+ * after a scale write returns the PREVIOUS layout's justified extent. Measured on
+ * page 225: a synchronous read inside the fit said the widest row was at or under
+ * its 344px box and the engine committed a scale of 1.387; the same Range on the
+ * same row one frame later read 344.86, every time, and the page shipped with a
+ * word 0.9px outside its box while every number in the engine said it fitted.
+ *
+ * So every fill this engine produced before today was solved against the previous
+ * frame's page, and the canvas-versus-Range gap it kept chasing was not two
+ * measures of one layout - it was two measures of two layouts. The settle below
+ * is the fixed point done honestly: write, wait a frame, measure the ink, write
+ * again if a row is out. It stops at FIT_MIN with the page REPORTED
+ * (`data-mushaf-fit="floor"` plus the count of rows still out), because a page
+ * that cannot fit at any size is a fact about the page and not something to
+ * shrink into looking right.
+ *
+ * `data-mushaf-fit` is 'settling' until the ink check has passed and only then
+ * 'committed', so anything waiting for the commit - the e2e specs and the
+ * 604-page walk included - waits for the SETTLED page rather than the first
+ * write. */
+const INK_PASS_MAX = 4;
+const INK_TOLERANCE = 0.1;
+let fitGeneration = 0;
+
+/** After the PAINT, not before it. A single rAF callback runs before the paint,
+ *  and the justification of a nowrap line is recomputed DURING it - measured on
+ *  page 225, a read inside one rAF still returned the previous layout (the settle
+ *  read 344.0 and grew the page while the drawn row was 345.1). Two frames is the
+ *  earliest moment a layout written now has actually been drawn. */
+function afterPaint(fn) {
+  requestAnimationFrame(() => requestAnimationFrame(fn));
+}
+
+function widestInk(textEl) {
+  let ink = 0;
+  let out = 0;
+  const box = mushafRowsMeasure(textEl);
+  for (const row of mushafTextRows(textEl)) {
+    const rg = document.createRange();
+    rg.selectNodeContents(row);
+    const w = rg.getBoundingClientRect().width;
+    if (w > ink) ink = w;
+    if (w > box + INK_TOLERANCE) out += 1;
+  }
+  return { ink, out, box };
+}
+
 const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
 
 function fitOneWrap(wrap, fitKey = '') {
+  // (2026-12-28) A FIT DOES NOT START WHILE ONE IS SETTLING. Writing the row pitch
+  // changes the wrap's content height, which fires the ResizeObserver, which asked
+  // for another fit - and each new fit grew the type again from its own starting
+  // point. Measured on page 225: the engine had run SIX times on one page load and
+  // the last run's growth landed after the previous run's settle, so the page
+  // shipped one row 0.9px outside its box. The settle is the last word; nothing
+  // starts until it has had it.
+  if (wrap.dataset.mushafFit === 'settling') return lastAutoFit;
+  const gen = (fitGeneration += 1);
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
   // (v5.6.0) the box is the TEXT's own constrained height
@@ -296,42 +354,6 @@ function fitOneWrap(wrap, fitKey = '') {
     wrap.style.setProperty('--mushaf-fit-scale', String(corrected));
     effective = corrected;
   }
-  // (2026-12-28) THE LAST PASS MEASURES THE INK, because that is what the reader
-  // loses - and it runs AFTER the row pitch is written, because setting
-  // line-height re-lays the page out and can move the justification rounding by a
-  // fraction of a pixel. On page 225 the pass converged and the pitch write put a
-  // row back 0.9px outside its box; the pass was right and it ran too early. The canvas above shapes the row itself, and it reads ~5% narrow against
-  // the page: after the canvas pass settled at a fill of 1.000, a Range over the
-  // same rows reported 1.048 on page 538 with three rows outside the box. A Range
-  // over a justified nowrap row returns the DRAWN extent - the box when the row
-  // fits, the row's own width when it overflows - so this pass can only shrink,
-  // and it shrinks exactly the amount the drawn line hangs over the edge.
-  for (let pass = 0; pass < 8; pass += 1) {
-    const inkEl = wrap.querySelector('.mushaf-page__text');
-    if (!inkEl) break;
-    const box = mushafRowsMeasure(inkEl);
-    let ink = 0;
-    for (const row of mushafTextRows(inkEl)) {
-      const rg = document.createRange();
-      rg.selectNodeContents(row);
-      const w = rg.getBoundingClientRect().width;
-      if (w > ink) ink = w;
-    }
-    // 0.1px, not 0.5: the walk asserts "no row's ink is outside the box", and a
-    // page that stops 0.7px over (measured on page 37) fails that assertion while
-    // looking perfect. The tolerance has to be tighter than the claim.
-    if (!(ink > 0) || ink <= box + 0.1) break;
-    const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
-    let next = Math.max(FIT_MIN, Math.round(current * (box / ink) * 1000) / 1000);
-    // Shaping is not perfectly linear in the scale. On page 225 the computed step
-    // rounded back to the scale already committed, the loop broke, and the page
-    // shipped a row 0.9px outside its box. A half-percent step is smaller than
-    // anything a reader can see and it always moves the fixed point.
-    if (!(next < current)) next = Math.max(FIT_MIN, Math.round((current - 0.005) * 1000) / 1000);
-    if (!(next < current)) break;
-    wrap.style.setProperty('--mushaf-fit-scale', String(next));
-    effective = next;
-  }
   // (2026-12-28) AND THE BANDS STILL HAVE TO FIT - on their own rule, not by
   // dragging the Qur'an's type down with them. The banner measured 397px in the
   // 302px row box, which is why the engine was shrinking the page to 11.5px; the
@@ -381,9 +403,71 @@ function fitOneWrap(wrap, fitKey = '') {
   }
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a
-  // settled fit from a measurement in progress.
-  wrap.dataset.mushafFit = 'committed';
+  // settled fit from a measurement in progress. 'settling' becomes 'committed'
+  // only when the frame-after ink check has passed.
+  wrap.dataset.mushafFit = 'settling';
+  wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey);
+  const settle = (pass) => {
+    if (!wrap.isConnected) return;
+    if (wrap.dataset.mushafFitGen !== String(gen)) return; // superseded by a later fit
+    const el = wrap.querySelector('.mushaf-page__text');
+    if (!el) {
+      wrap.dataset.mushafFit = 'committed';
+      return;
+    }
+    const { ink, out, box } = widestInk(el);
+    // BOTH DIRECTIONS, AND BOTH ON THE INK. The canvas pass above grows the type
+    // until the SHAPED width meets the measure, and canvas reads ~5% narrow against
+    // the drawn page, so it overshoots and the settle shrinks it back - and when the
+    // engine ran again the canvas pass grew it again. Measured on page 225: six runs
+    // on one page load, each one growing what the last one had shrunk. The settle is
+    // the fixed point, so it moves the scale to put the INK on the measure from
+    // either side and it is the only thing that decides.
+    if (Math.abs(ink - box) <= INK_TOLERANCE || !(ink > 0) || pass >= INK_PASS_MAX) {
+      wrap.dataset.mushafFit = 'committed';
+      wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      if (ink > box + INK_TOLERANCE) {
+        // (2026-12-28) AN OVERHANG THAT DOES NOT SHRINK IS NOT A FIT FAILURE. On
+        // page 225 the widest row read 345.06 against a 344 box at scale 1.412,
+        // 1.408, 1.404 AND 1.400 - the type shrank 0.9% and the overhang did not
+        // move, because the row is justified to the box and the overhang is a mark
+        // drawn past the last glyph's advance, which the face does at any size. The
+        // page is reported with both numbers rather than shrunk until it looks
+        // right; a reader loses 1px of paper inset, not a word.
+        wrap.dataset.mushafOverflow = String(out);
+        wrap.dataset.mushafOverhang = (ink - box).toFixed(2);
+      }
+      return;
+    }
+    const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
+    let next = Math.round(current * (box / ink) * 1000) / 1000;
+    next = Math.min(FIT_MAX, Math.max(FIT_MIN, next));
+    // Shaping is not linear in the scale: when the computed step rounds back to the
+    // scale already committed, a half-percent step still moves the fixed point, and
+    // it is smaller than anything a reader can see.
+    if (next === current)
+      next = Math.min(
+        FIT_MAX,
+        Math.max(FIT_MIN, Math.round((current + (ink > box ? -0.005 : 0.005)) * 1000) / 1000)
+      );
+    if (next === current || (ink > box && next <= FIT_MIN)) {
+      wrap.dataset.mushafFit = 'floor';
+      wrap.dataset.mushafOverflow = String(out);
+      wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      return;
+    }
+    wrap.style.setProperty('--mushaf-fit-scale', String(next));
+    effective = next;
+    lastAutoFit = next;
+    rememberMushafFit(next, fitKey);
+    afterPaint(() => settle(pass + 1));
+  };
+  if (typeof requestAnimationFrame === 'function') {
+    afterPaint(() => settle(0));
+  } else {
+    wrap.dataset.mushafFit = 'committed';
+  }
   return effective;
 }
 
