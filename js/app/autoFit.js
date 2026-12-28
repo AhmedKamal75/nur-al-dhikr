@@ -224,9 +224,19 @@ function widestInk(textEl) {
   let out = 0;
   const box = mushafRowsMeasure(textEl);
   for (const row of mushafTextRows(textEl)) {
-    const rg = document.createRange();
-    rg.selectNodeContents(row);
-    const w = rg.getBoundingClientRect().width;
+    // (2026-12-28) THE NATURAL WIDTH, NOT THE DRAWN ONE. A justified row that fits
+    // is drawn exactly to the box, so its drawn width says nothing about how much
+    // room it needs; and when its natural width sits within a rounding of the box
+    // the drawn width flips between the box and the natural width from frame to
+    // frame - measured on page 94: 344 and 348 at the SAME scale, and page 117 at
+    // 1.020. An un-justified copy laid out at max-content has one answer, and it is
+    // the question the fit is actually asking: how wide is this line at this size.
+    const clone = row.cloneNode(true);
+    clone.style.cssText =
+      'position:absolute;left:-99999px;top:0;width:max-content;max-width:none;text-align:start;text-align-last:start;display:block;visibility:hidden;';
+    row.parentElement.appendChild(clone);
+    const w = clone.getBoundingClientRect().width;
+    clone.remove();
     if (w > ink) ink = w;
     if (w > box + INK_TOLERANCE) out += 1;
   }
