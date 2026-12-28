@@ -207,7 +207,7 @@ const FIT_STEP_DOWN = 0.015;
  * 604-page walk included - waits for the SETTLED page rather than the first
  * write. */
 const INK_PASS_MAX = 8;
-const INK_TOLERANCE = 0.1;
+const INK_TOLERANCE = 0.25;
 let fitGeneration = 0;
 
 /** After the PAINT, not before it. A single rAF callback runs before the paint,
@@ -420,6 +420,15 @@ function fitOneWrap(wrap, fitKey = '') {
   wrap.dataset.mushafFit = 'settling';
   wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey);
+  // A BISECTION ON THE INK, not a ratio step. The ratio is right for a justified
+  // row, whose width is proportional to the type, and wrong for a CENTRED page:
+  // Al-Fatihah and Al-Baqarah's opening grow in discrete steps, so page 2 read
+  // 342.9 under the box, grew, and read 346.14 over it - and the settle, stepping
+  // by ratio, grew and shrank forever and never committed (it was still
+  // 'settling' after three seconds). A bisection keeps the best scale known to
+  // fit and narrows toward it, so it terminates on both kinds of page.
+  let lo = 0;
+  let hi = 0;
   const settle = (pass) => {
     if (!wrap.isConnected) return;
     if (wrap.dataset.mushafFitGen !== String(gen)) return; // superseded by a later fit
@@ -430,41 +439,27 @@ function fitOneWrap(wrap, fitKey = '') {
       return;
     }
     const { ink, out, box } = widestInk(el);
-    // BOTH DIRECTIONS, AND BOTH ON THE INK. The canvas pass above grows the type
-    // until the SHAPED width meets the measure, and canvas reads ~5% narrow against
-    // the drawn page, so it overshoots and the settle shrinks it back - and when the
-    // engine ran again the canvas pass grew it again. Measured on page 225: six runs
-    // on one page load, each one growing what the last one had shrunk. The settle is
-    // the fixed point, so it moves the scale to put the INK on the measure from
-    // either side and it is the only thing that decides.
-    if (Math.abs(ink - box) <= INK_TOLERANCE || !(ink > 0) || pass >= INK_PASS_MAX) {
+    const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
+    if (!(ink > 0) || !(box > 0)) {
+      wrap.dataset.mushafFit = 'committed';
+      delete wrap.dataset.mushafBusy;
+      return;
+    }
+    const fits = ink <= box + INK_TOLERANCE;
+    if (!lo && !hi) {
+      // First reading: bracket the answer.
+      if (fits) lo = current;
+      else hi = current;
+    } else if (fits) {
+      lo = Math.max(lo, current);
+    } else {
+      hi = hi ? Math.min(hi, current) : current;
+    }
+    if (fits && (!hi || hi - lo < 0.004)) {
+      // Settled on the largest scale that fits (or the one we already had).
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
-      // (2026-12-28) ONE CONFIRMATION AFTER THE COMMIT. A render that lands after
-      // the settle rewrites the wrap's style attribute from the template, and the
-      // template's string was computed at render time - so it can put back the
-      // scale from BEFORE the last pass. Measured: the same page committed at the
-      // measure and drew 5% over on another load, depending on whether a render
-      // happened inside the settle window. One check on a later frame, and a
-      // restart of the settle if the page moved, is cheaper than guessing which
-      // render won.
-      if (!wrap.dataset.mushafConfirmed) {
-        wrap.dataset.mushafConfirmed = '1';
-        setTimeout(() => {
-          if (!wrap.isConnected) return;
-          if (wrap.dataset.mushafFitGen !== String(gen)) return;
-          delete wrap.dataset.mushafConfirmed;
-          const el2 = wrap.querySelector('.mushaf-page__text');
-          if (!el2) return;
-          const check = widestInk(el2);
-          if (Math.abs(check.ink - check.box) > INK_TOLERANCE) {
-            wrap.dataset.mushafFit = 'settling';
-            wrap.dataset.mushafBusy = '1';
-            afterPaint(() => settle(0));
-          }
-        }, 120);
-      }
       if (ink > box + INK_TOLERANCE) {
         // (2026-12-28) AN OVERHANG THAT DOES NOT SHRINK IS NOT A FIT FAILURE. On
         // page 225 the widest row read 345.06 against a 344 box at scale 1.412,
@@ -476,23 +471,57 @@ function fitOneWrap(wrap, fitKey = '') {
         wrap.dataset.mushafOverflow = String(out);
         wrap.dataset.mushafOverhang = (ink - box).toFixed(2);
       }
+      const confirms = Number(wrap.dataset.mushafConfirmed || '0');
+      if (confirms < 3) {
+        wrap.dataset.mushafConfirmed = String(confirms + 1);
+        setTimeout(() => {
+          if (!wrap.isConnected) return;
+          if (wrap.dataset.mushafFitGen !== String(gen)) return;
+          const el2 = wrap.querySelector('.mushaf-page__text');
+          if (!el2) return;
+          const check = widestInk(el2);
+          if (check.ink > check.box + INK_TOLERANCE) {
+            wrap.dataset.mushafFit = 'settling';
+            wrap.dataset.mushafBusy = '1';
+            lo = 0;
+            hi = 0;
+            afterPaint(() => settle(0));
+          }
+        }, 120);
+      }
       return;
     }
-    const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
-    let next = Math.round(current * (box / ink) * 1000) / 1000;
-    next = Math.min(FIT_MAX, Math.max(FIT_MIN, next));
-    // Shaping is not linear in the scale: when the computed step rounds back to the
-    // scale already committed, a half-percent step still moves the fixed point, and
-    // it is smaller than anything a reader can see.
-    if (next === current)
-      next = Math.min(
-        FIT_MAX,
-        Math.max(FIT_MIN, Math.round((current + (ink > box ? -0.005 : 0.005)) * 1000) / 1000)
-      );
-    if (next === current || (ink > box && next <= FIT_MIN)) {
-      wrap.dataset.mushafFit = 'floor';
+    if (pass >= INK_PASS_MAX) {
+      // OUT OF PASSES: commit the largest scale known to FIT, not whatever the
+      // last probe wrote. Page 16 committed at 1.504 with the ink at 347.5 in a
+      // 344 box because the bisection's last midpoint was an overflowing one and
+      // the cap fired on it - a page 1% over, marked committed, by a loop that
+      // knew better.
+      if (lo && Math.abs(lo - current) > 0.0005) {
+        wrap.style.setProperty('--mushaf-fit-scale', String(lo));
+        effective = lo;
+        lastAutoFit = lo;
+        rememberMushafFit(lo, fitKey);
+        afterPaint(() => settle(INK_PASS_MAX));
+        return;
+      }
+      wrap.dataset.mushafFit = fits || lo ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
-      wrap.dataset.mushafOverflow = String(out);
+      wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      if (!lo) {
+        wrap.dataset.mushafOverflow = String(out);
+        wrap.dataset.mushafOverhang = (ink - box).toFixed(2);
+      }
+      return;
+    }
+    let next;
+    if (lo && hi) next = (lo + hi) / 2;
+    else if (lo) next = Math.min(FIT_MAX, lo + Math.max(0.004, lo * 0.02));
+    else next = Math.max(FIT_MIN, hi * (box / ink));
+    next = Math.min(FIT_MAX, Math.max(FIT_MIN, Math.round(next * 1000) / 1000));
+    if (next === current) {
+      wrap.dataset.mushafFit = lo ? 'committed' : 'floor';
+      delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
       return;
     }
