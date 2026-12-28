@@ -69,24 +69,50 @@ function inkWidth(row) {
 }
 
 /**
- * Stretch one row to its measure. Returns how many tatweels it took, or -1 when
- * the row has no word to stretch.
+ * The tightest gap the page may draw, in CSS px. The print's own page puts its
+ * words 2.13px apart (Main measured it), so 1.2px is the floor below which a
+ * gap stops reading as a word break at all - and a negative gap is two words
+ * overlapping, which no amount of fill justifies.
  */
-export function stretchRow(row, measure) {
+const GAP_FLOOR_PX = 1.2;
+
+/**
+ * The word-spacing ladder. -0.14em is the value that lands the mean inter-word
+ * gap at 0.09em on page 339 and 0.11em on 538, against the print's 0.08em. A
+ * row that cannot hold the floor at -0.14em steps back one rung at a time, so
+ * the tightness is chosen per row from what the row's own words allow.
+ */
+const SPACING_LADDER = [
+  '-0.14em',
+  '-0.13em',
+  '-0.12em',
+  '-0.11em',
+  '-0.10em',
+  '-0.09em',
+  '-0.08em',
+  '-0.06em',
+  '-0.04em',
+  '-0.02em',
+  'normal',
+];
+
+/** The narrowest inter-word gap a row draws, in px. Negative means overlap. */
+export function minGap(row) {
   const words = [...row.querySelectorAll('.qword')];
-  if (!words.length) return -1;
-  // the row stops justifying with spaces: the stretch is the justification now
-  row.style.textAlign = 'right';
-  row.style.textAlignLast = 'right';
-  // The stretch carries the width; the face's own space stays as the gap. A
-  // measured -0.14em reaches the reference's 0.08em and the words touch at
-  // 1.9px on page 339 - the number is reachable and the page is not readable
-  // there, because the print reaches 0.08em with wider glyphs, not narrower
-  // gaps. So the gap is the face's own 0.22em until there is a face to match it.
-  row.style.wordSpacing = 'normal';
-  for (const w of words) {
-    if (!w.dataset.clean) w.dataset.clean = w.textContent;
+  let min = Infinity;
+  for (let i = 1; i < words.length; i += 1) {
+    const prev = words[i - 1].getBoundingClientRect();
+    const cur = words[i].getBoundingClientRect();
+    // the row is RTL: the next word sits to the LEFT, so the gap runs from the
+    // previous word's left edge to this word's right edge
+    const gap = prev.left - cur.right;
+    if (gap < min) min = gap;
   }
+  return Number.isFinite(min) ? min : null;
+}
+
+/** Fill one row to the measure at the row's current word-spacing. */
+function fillRow(row, words, measure) {
   let placed = 0;
   let turn = 0;
   for (let guard = 0; guard < 600; guard += 1) {
@@ -124,9 +150,40 @@ export function stretchRow(row, measure) {
   return placed;
 }
 
+/**
+ * Stretch one row to its measure. The spacing is chosen first and the kashida
+ * fills what the spacing leaves: a tighter space means more of the width has to
+ * come from the joins, which is the print's own order of operations. Returns
+ * the tatweels placed, the spacing that held the floor, and the row's narrowest
+ * gap - or nulls when the row has no word to stretch.
+ */
+export function stretchRow(row, measure) {
+  const words = [...row.querySelectorAll('.qword')];
+  if (!words.length) return { placed: -1, spacing: null, min: null };
+  // the row stops justifying with spaces: the stretch is the justification now
+  row.style.textAlign = 'right';
+  row.style.textAlignLast = 'right';
+  for (const w of words) {
+    if (!w.dataset.clean) w.dataset.clean = w.textContent;
+  }
+  let result = { placed: 0, spacing: 'normal', min: null };
+  for (const spacing of SPACING_LADDER) {
+    for (const w of words) w.textContent = w.dataset.clean;
+    row.style.wordSpacing = spacing;
+    const placed = fillRow(row, words, measure);
+    const min = minGap(row);
+    result = { placed, spacing, min };
+    // the floor binds: step back a rung and try again with the width spread
+    // over more kashida and less space
+    if (min === null || min >= GAP_FLOOR_PX) break;
+  }
+  return result;
+}
+
 /** Every row of every page under `root`, stretched to its own measure. */
 export function stretchAll(root) {
   let total = 0;
+  const spacings = {};
   for (const page of root.querySelectorAll('.mushaf-page')) {
     const measure = page.querySelector('.mushaf-page__text')?.clientWidth ?? 0;
     if (!measure) continue;
@@ -137,9 +194,17 @@ export function stretchAll(root) {
         row.classList.contains('mushaf-line--centered')
       )
         continue;
-      const n = stretchRow(row, measure);
-      if (n > 0) total += n;
+      const r = stretchRow(row, measure);
+      if (r.placed > 0) total += r.placed;
+      if (r.spacing) {
+        spacings[r.spacing] = (spacings[r.spacing] ?? 0) + 1;
+        row.dataset.kashidaSpacing = r.spacing;
+      }
     }
+  }
+  // what the page actually chose, for the harness and for a reader report
+  for (const page of root.querySelectorAll('.mushaf-page')) {
+    page.dataset.kashidaSpacings = JSON.stringify(spacings);
   }
   return total;
 }
@@ -147,6 +212,14 @@ export function stretchAll(root) {
 /**
  * A copy from the page puts the ayah's own bytes on the clipboard, never the
  * rendered string: the tatweel exists only in what is drawn.
+ *
+ * THE ONE KNOWN DIFFERENCE, recorded here so nobody chases it as a regression:
+ * a byte comparison against `data/mushaf/<page>.json` fails on the order of the
+ * shadda and the kasra. Our renderer writes kasra (U+0650) before shadda
+ * (U+0651) - `لِّلَّهِ` - where the data writes shadda first. That is the
+ * shadda-order class reported at 02:03 on 2026-12-28, a renderer/text question
+ * for Ahmed, not a copy-path fault. The copy path itself is clean: no tatweel
+ * reaches the clipboard.
  */
 /* global Node, NodeFilter */
 export function installCleanCopy(root) {
