@@ -118,13 +118,13 @@ export function minGap(row) {
   return Number.isFinite(min) ? min : null;
 }
 
-/** Fill one row to the measure at the row's current word-spacing. */
+/** Fill one row to the target at the row's current word-spacing. */
 function fillRow(row, words, measure) {
   let placed = 0;
   let turn = 0;
   for (let guard = 0; guard < 600; guard += 1) {
     const short = measure - inkWidth(row);
-    if (short <= 1.5) break;
+    if (short <= 0.5) break;
     let done = false;
     for (let step = 0; step < words.length && !done; step += 1) {
       const w = words[(turn + step) % words.length];
@@ -141,7 +141,7 @@ function fillRow(row, words, measure) {
   }
   // a stretch that overshoots is removed: the row may not pass the measure
   for (let guard = 0; guard < 40; guard += 1) {
-    const over = inkWidth(row) - (measure - 1);
+    const over = inkWidth(row) - measure;
     if (over <= 0) break;
     let removed = false;
     for (let i = words.length - 1; i >= 0 && !removed; i -= 1) {
@@ -174,10 +174,11 @@ export function stretchRow(row, measure) {
     if (!w.dataset.clean) w.dataset.clean = w.textContent;
   }
   let result = { placed: 0, spacing: 'normal', min: null };
+  const fillTarget = measure - 2.5;
   for (const spacing of SPACING_LADDER) {
     for (const w of words) w.textContent = w.dataset.clean;
     row.style.wordSpacing = spacing;
-    const placed = fillRow(row, words, measure);
+    const placed = fillRow(row, words, fillTarget);
     const min = minGap(row);
     result = { placed, spacing, min };
     // the floor binds: step back a rung and try again with the width spread
@@ -200,7 +201,15 @@ export function stretchRow(row, measure) {
   const gaps = plainGaps || Math.max(1, words.length - 1);
   const fs = parseFloat(getComputedStyle(row).fontSize) || 16;
   const baseEm = parseFloat(row.style.wordSpacing) || 0;
-  const target = measure - 0.5;
+  // (2026-12-28, 5.17.377) THE TARGET IS THE MEASURE MINUS THE OVERHANG. A row
+  // filled to the measure sits at the box edge, and the face draws a mark past
+  // the last glyph's advance, so the ink check sees an overflow at every scale
+  // and the fit steps the type down until the overhang fits too - 20.75px to
+  // 18.93px on page 339, 9% smaller letters bought for 2px of fill that nobody
+  // can see. Filling to measure - 2.5 leaves the overhang its room, the fit
+  // stops shrinking, and the type stays the print's.
+  const OVERHANG_ALLOWANCE = 2.5;
+  const target = measure - OVERHANG_ALLOWANCE;
   let short = target - inkWidth(row);
   if (short > 0.3) {
     // BISECT, DO NOT SOLVE. A linear guess from the same reading is off by
