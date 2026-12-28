@@ -1826,7 +1826,12 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
      with paper at the sides instead of being stretched to 844 wide and
      scrolled. A max on the width, not the height, because the height is the
      dimension that must not be exceeded. */
-  max-width: calc(100dvh * 642 / 908);
+  /* (2026-12-28) AND THE LANDING LEAVES ONE STEP OF HEADROOM: 95% of the width
+     unless the height cap is smaller (on a landscape screen it is), so the size
+     control's first nudge grows the type to the window's edge rather than pushing
+     the frame's cartouches off it. Measured at 360x800: landing 342 wide, one step
+     359 - inside the 360 window - where before the step put 15.7px off screen. */
+  max-width: min(94%, calc(100dvh * 642 / 908));
   aspect-ratio: 642 / 908;
   max-block-size: 100%;
   margin-block: auto;

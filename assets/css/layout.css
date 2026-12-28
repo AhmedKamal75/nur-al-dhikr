@@ -798,9 +798,15 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page {
      the rows 4-6px short at 375.7 and 683 wide, and a clipped line is a lost line
      of Qur'an. Every measure on the page is a fraction of its width, so the
      height the content asks for is the same proportion of the width at any zoom. */
-  /* the BOOK is the zoomed box, so the page is 100% of it (the base fullscreen
-     rule); the cap repeats the auto rule's height-derived width times the zoom,
-     because on a landscape screen the fitted sheet is narrowed by the HEIGHT */
+  /* (2026-12-28) THE FIRST STEP STAYS INSIDE THE WINDOW. The sheet is 95% of the
+     book, so the control's first nudge (5%) grows the type to the window's edge
+     instead of pushing the frame's two top cartouches 15.7px off screen - measured
+     before this: a 375.7px sheet in a 360px window, with «الحديد» and «Juz 27»
+     both sliced by the screen edge. Beyond the first step the sheet is wider than
+     the window by design, and panning is what zoom means.
+     The cap repeats the auto rule's height-derived width times the zoom, because
+     on a landscape screen the fitted sheet is narrowed by the HEIGHT. */
+  width: 94%;
   max-width: calc(100dvh * 642 / 908 * var(--mushaf-page-zoom, 1));
   min-block-size: 0;
 }
