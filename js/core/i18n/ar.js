@@ -1722,7 +1722,7 @@ export const ar = {
     'الإعراب والصرف لكل كلمة: المدونة العربية القرآنية (Kais Dukes et al.) عن نسختها المنقّاة. منسوب إلى أصحابه.',
   'about.attribRow8': 'أحكام التجويد: cpfair/quran-tajweed. رخصة CC BY 4.0.',
   'about.attribRow9':
-    'الخط: Amiri (عادي وعريض وAmiri Quran) وScheherazade New بموجب رخصة SIL OFL 1.1. وخط حفص العثماني للمجمع في نسخة أندرويد: الترخيص غير محرَّر.',
+    'الخط: Amiri (Regular وBold وAmiri Quran) وScheherazade New، كلاهما بموجب رخصة SIL OFL 1.1؛ وخط حفص العثماني للمجمع في نسخة أندرويد، بموجب رخصة المجمع الخاصة به.',
   'about.attribFilesTitle': 'ملفّاتك أنت',
   'about.attribFilesBody':
     'هذه ملفّات أضفتها أنت إلى مكتبتك، وليست مصدرًا لشيءٍ ممّا يقدّمه التطبيق.',
