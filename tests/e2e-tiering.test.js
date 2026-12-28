@@ -164,6 +164,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // the test that would have caught the @font-face the parser discarded and the
   // dimming rule that escaped its selector, both of which every other mushaf
   // test passed through.
-  assert.equal(geometry, 58, `@geometry count moved to ${geometry}`);
+  // (2026-12-28) 58 -> 59: mushaf-fullscreen-nothing-over-the-page pins 360x800
+  // and measures rects - the juz medallion's box against every other element's -
+  // so it is a geometry test. It is the one that caught the floating language
+  // button lying on the medallion.
+  assert.equal(geometry, 59, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

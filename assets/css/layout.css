@@ -983,10 +983,31 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
   display: none;
 }
 
+/* (2026-12-28, 5.17.376) THE FULLSCREEN MUSHAF KEEPS NOTHING DRAWN OVER THE PAGE.
+   The floating language button sat on the juz medallion: measured at 360x800 it
+   occupied x 308-352, y 8-52 while the medallion occupies x 286-360, y 5-30, so
+   it covered 44 of the medallion's 74 pixels and the label read "J 1" instead of
+   "Juz 15". The medallion was never clipped by its own box - that was my first
+   reading and it was wrong.
+
+   The rule is by CLASS of thing, not one exception for one button: in this mode
+   the page is the only thing on the screen, so every floating host the app draws
+   over a surface - the immersive chrome, the toast host, the topbar, the nav and
+   the player bar - is off. A reader who wants another language leaves the reader
+   and switches there; the page is what the mode is for. tests/e2e/
+   mushaf-fullscreen-nothing-over-the-page.spec.js holds this: it fails if any
+   element outside the page's own subtree intersects the medallion. */
+body.is-mushaf-fullscreen #immersive-chrome,
+body.is-mushaf-fullscreen #toast-root,
+body.is-mushaf-fullscreen #topbar,
+body.is-mushaf-fullscreen #bottomnav,
+body.is-mushaf-fullscreen #playerbar {
+  display: none !important;
+}
+
 /* One list, one derived selector — not three hand-written blocks that can
    drift apart, which is how the focus-picker fix ended up a special case. */
 body.is-focus-mode #immersive-chrome,
-body.is-mushaf-fullscreen #immersive-chrome,
 body.is-reader-immersive #immersive-chrome,
 body.is-ambient #immersive-chrome {
   display: block;
