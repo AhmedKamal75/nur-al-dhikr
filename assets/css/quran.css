@@ -5170,3 +5170,18 @@ body.is-mushaf-dragging #main .mushaf-book {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* --- The space (5.17.377) ------------------------------------------------
+   The rows measured 14-29% of the line as space against the reference's 6%, and
+   most of that gap is the face's own space rather than the justification. The
+   face's space is 0.22em; -0.1em leaves 0.12em before justification adds any,
+   which is near the print's own 0.09em.
+
+   APPLIED BEFORE THE FIT, and that ordering is the whole point: the fit measures
+   the rows' natural widths, and a negative adjustment narrows every line by about
+   6% of the measure. Fit first and apply it afterwards and the rows under-fill,
+   justification re-opens the gaps to nearly where they were, and the correction
+   measures as a no-op. */
+.mushaf-line {
+  word-spacing: -0.1em;
+}
