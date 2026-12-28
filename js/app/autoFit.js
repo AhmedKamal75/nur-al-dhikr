@@ -297,7 +297,10 @@ function fitOneWrap(wrap, fitKey = '') {
     effective = corrected;
   }
   // (2026-12-28) THE LAST PASS MEASURES THE INK, because that is what the reader
-  // loses. The canvas above shapes the row itself, and it reads ~5% narrow against
+  // loses - and it runs AFTER the row pitch is written, because setting
+  // line-height re-lays the page out and can move the justification rounding by a
+  // fraction of a pixel. On page 225 the pass converged and the pitch write put a
+  // row back 0.9px outside its box; the pass was right and it ran too early. The canvas above shapes the row itself, and it reads ~5% narrow against
   // the page: after the canvas pass settled at a fill of 1.000, a Range over the
   // same rows reported 1.048 on page 538 with three rows outside the box. A Range
   // over a justified nowrap row returns the DRAWN extent - the box when the row
@@ -319,7 +322,12 @@ function fitOneWrap(wrap, fitKey = '') {
     // looking perfect. The tolerance has to be tighter than the claim.
     if (!(ink > 0) || ink <= box + 0.1) break;
     const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
-    const next = Math.max(FIT_MIN, Math.round(current * (box / ink) * 1000) / 1000);
+    let next = Math.max(FIT_MIN, Math.round(current * (box / ink) * 1000) / 1000);
+    // Shaping is not perfectly linear in the scale. On page 225 the computed step
+    // rounded back to the scale already committed, the loop broke, and the page
+    // shipped a row 0.9px outside its box. A half-percent step is smaller than
+    // anything a reader can see and it always moves the fixed point.
+    if (!(next < current)) next = Math.max(FIT_MIN, Math.round((current - 0.005) * 1000) / 1000);
     if (!(next < current)) break;
     wrap.style.setProperty('--mushaf-fit-scale', String(next));
     effective = next;
