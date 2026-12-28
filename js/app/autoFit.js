@@ -206,7 +206,7 @@ const FIT_STEP_DOWN = 0.015;
  * 'committed', so anything waiting for the commit - the e2e specs and the
  * 604-page walk included - waits for the SETTLED page rather than the first
  * write. */
-const INK_PASS_MAX = 8;
+const INK_PASS_MAX = 12;
 const INK_TOLERANCE = 0.25;
 let fitGeneration = 0;
 
@@ -528,7 +528,14 @@ function fitOneWrap(wrap, fitKey = '') {
         afterPaint(() => settle(INK_PASS_MAX));
         return;
       }
-      wrap.dataset.mushafFit = fits || lo ? 'committed' : 'floor';
+      // (2026-12-28) A PAGE THAT IS OVER IS NOT COMMITTED. This branch used to mark
+      // 'committed' whenever ANY scale had fitted at some point in the bisection,
+      // and on pages 94 and 117 it committed while its own recorded ink was 348.0
+      // and 351.0 in a 344 box. A scale that fitted a reading is not a scale that
+      // fits the page; if the page is still over when the passes run out, it is
+      // reported as 'floor' with both numbers and the reader is told the truth by
+      // the data rather than by the label.
+      wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
       if (!lo) {
@@ -543,9 +550,30 @@ function fitOneWrap(wrap, fitKey = '') {
     else next = Math.max(FIT_MIN, hi * (box / ink));
     next = Math.min(FIT_MAX, Math.max(FIT_MIN, Math.round(next * 1000) / 1000));
     if (next === current) {
-      wrap.dataset.mushafFit = lo ? 'committed' : 'floor';
+      // (2026-12-28) A STEP THE RATIO CANNOT TAKE. When the computed shrink rounds
+      // back to the scale already committed, the loop has not run out of room - the
+      // arithmetic has. A half-percent step is smaller than anything a reader can
+      // see, and on pages 94 and 117 it is the difference between a row 4-7px
+      // outside its box and a row inside it.
+      if (!fits && current > FIT_MIN && pass < INK_PASS_MAX) {
+        const stepped = Math.max(FIT_MIN, Math.round((current - 0.005) * 1000) / 1000);
+        if (stepped < current) {
+          wrap.style.setProperty('--mushaf-fit-scale', String(stepped));
+          effective = stepped;
+          lastAutoFit = stepped;
+          rememberMushafFit(stepped, fitKey);
+          afterPaint(() => settle(pass + 1));
+          return;
+        }
+      }
+      // Same rule as the cap: a page that is still over is never 'committed'.
+      wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      if (!fits) {
+        wrap.dataset.mushafOverflow = String(out);
+        wrap.dataset.mushafOverhang = (ink - box).toFixed(2);
+      }
       return;
     }
     wrap.style.setProperty('--mushaf-fit-scale', String(next));
