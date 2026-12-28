@@ -291,7 +291,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // over a justified nowrap row returns the DRAWN extent - the box when the row
   // fits, the row's own width when it overflows - so this pass can only shrink,
   // and it shrinks exactly the amount the drawn line hangs over the edge.
-  for (let pass = 0; pass < 6; pass += 1) {
+  for (let pass = 0; pass < 8; pass += 1) {
     const inkEl = wrap.querySelector('.mushaf-page__text');
     if (!inkEl) break;
     const box = mushafRowsMeasure(inkEl);
@@ -302,7 +302,10 @@ function fitOneWrap(wrap, fitKey = '') {
       const w = rg.getBoundingClientRect().width;
       if (w > ink) ink = w;
     }
-    if (!(ink > 0) || ink <= box + 0.5) break;
+    // 0.1px, not 0.5: the walk asserts "no row's ink is outside the box", and a
+    // page that stops 0.7px over (measured on page 37) fails that assertion while
+    // looking perfect. The tolerance has to be tighter than the claim.
+    if (!(ink > 0) || ink <= box + 0.1) break;
     const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
     const next = Math.max(FIT_MIN, Math.round(current * (box / ink) * 1000) / 1000);
     if (!(next < current)) break;
