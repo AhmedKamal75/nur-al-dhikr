@@ -23,6 +23,7 @@ import path from 'node:path';
 import { renderAyahWords, buildMushafSettingsPanel } from '../js/views/tafsirPanel.js';
 import { renderMushaf, mushafRoutePage, buildMushafSheet } from '../js/views/mushafReader.js';
 import { buildMushafJump } from '../js/views/mushafJump.js';
+import { DEAD_PER_FACE } from './helpers/dead-per-face.mjs';
 import { buildWordStudyPanel } from '../js/views/tafsirPanel.js';
 import { TAJWEED_RULES } from '../js/domain/tajweed.js';
 import { ornamentTokenKind, sameSurfaceWord } from '../js/domain/tajweed.js';
@@ -133,11 +134,31 @@ describe("P0-1: word study popup — 4 blocks, honest empties, i'rab line", () =
 /* -------------------------------- P0-2 -------------------------------- */
 describe('P0-2: orthography, sajdah accent, waqf system', () => {
   test('P0-2a: every shipped typeface has its own line-rhythm floor', () => {
+    // (2026-12-28) The shape matters: `data-mushaf-font` is written on the
+    // <article class="mushaf-page">, so a floor written on the wrap has never
+    // applied to a page. This test used to require exactly that dead shape for
+    // every face, which is how four of them stayed unreachable with a green
+    // suite. The floor is now required where the attribute actually is, and a
+    // face whose only rule is one of the recorded dead ones does not count as
+    // covered - tests/helpers/dead-per-face.mjs names them and the release that
+    // decides each.
+    const deadIds = new Set(
+      DEAD_PER_FACE.map((d) => /data-mushaf-font='([^']+)'/.exec(d.selector)?.[1]).filter(Boolean)
+    );
     for (const f of MUSHAF_FONTS) {
+      if (deadIds.has(f.id)) {
+        // Recorded, not covered: the release named against it measures the face
+        // or deletes the rule on purpose.
+        assert.ok(
+          DEAD_PER_FACE.some((d) => d.selector.includes(`'${f.id}'`) && d.decidedIn),
+          `typeface ${f.id} has no reachable floor and is not recorded as dead`
+        );
+        continue;
+      }
       assert.match(
         quranCss,
-        new RegExp(`\\.mushaf-page-wrap\\[data-mushaf-font='${f.id}'\\] \\.mushaf-page__text`),
-        `typeface ${f.id} has a per-face line-height floor`
+        new RegExp(`\\.mushaf-page\\[data-mushaf-font='${f.id}'\\] \\.mushaf-page__text`),
+        `typeface ${f.id} has a per-face line-height floor that can reach the page`
       );
     }
     assert.match(quranCss, /font-feature-settings:\s*'calt' 1,\s*'liga' 1/, 'ligature fix present');

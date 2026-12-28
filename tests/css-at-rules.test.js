@@ -20,6 +20,9 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
+import { MUSHAF_FONTS } from '../js/core/config/views.js';
+import { DEAD_PER_FACE as DEAD_PER_FACE_LIST } from './helpers/dead-per-face.mjs';
+
 const CSS_DIR = new URL('../assets/css/', import.meta.url);
 const files = readdirSync(CSS_DIR).filter((f) => f.endsWith('.css'));
 
@@ -72,6 +75,56 @@ function preludeBefore(src, at) {
   return src.slice(last + 1, at).trim();
 }
 
+/**
+ * (2026-12-28) A PER-FACE SELECTOR THAT CANNOT MATCH IS THE SAME FAULT AS AN
+ * AT-RULE THE PARSER DISCARDED: the rule survives the parse and the page never
+ * reaches it. `data-mushaf-font` is written on the <article class="mushaf-page">
+ * (js/views/mushafReader.js), so a rule that qualifies `.mushaf-page-wrap` with
+ * it has never applied to anything, and a rule naming an id the font list does
+ * not carry cannot apply either.
+ *
+ * Four are dead today. They are listed here rather than fixed or deleted because
+ * each one changes the rhythm of a face the 604-page walk cannot measure, and
+ * that is a typography decision for the release named against it, not a tidy-up.
+ */
+const DEAD_PER_FACE = DEAD_PER_FACE_LIST;
+
+/** Comments out, strings kept: the attribute's value IS a quoted string. */
+function stripComments(src) {
+  return src.replace(/\/\*[\s\S]*?\*\//g, ' ');
+}
+
+/** Every `[data-mushaf-font='x']` selector in the stylesheets, with its element. */
+function perFaceSelectors() {
+  const out = [];
+  for (const file of files) {
+    const src = readFileSync(new URL(file, CSS_DIR), 'utf8');
+    const bare_ = stripComments(src);
+    const re = /([.\w-]+)?\[data-mushaf-font\s*=\s*['"]([^'"]+)['"]\]/g;
+    let m = re.exec(bare_);
+    while (m) {
+      // the whole selector list this attribute sits in, to the braces
+      const close = bare_.indexOf('{', m.index);
+      const open = bare_.lastIndexOf('}', m.index);
+      const list = bare_.slice(open + 1, close === -1 ? m.index : close).trim();
+      const rule = list
+        .split(',')
+        .map((r) => r.trim())
+        .find((r) => r.includes('data-mushaf-font'));
+      out.push({
+        file,
+        element: (m[1] || '').replace(/^\./, '') || null,
+        font: m[2],
+        rule: rule || list,
+      });
+      m = re.exec(bare_);
+    }
+  }
+  return out;
+}
+
+const FONT_IDS = new Set(MUSHAF_FONTS.map((f) => f.id));
+
 describe('every at-rule that must be top level is top level', () => {
   for (const file of files) {
     test(`${file}: no top-level-only at-rule sits inside a selector`, () => {
@@ -104,4 +157,58 @@ describe('every at-rule that must be top level is top level', () => {
       assert.equal(depth, 0, `${file}: ${depth} block(s) left open`);
     });
   }
+});
+
+describe('every per-face selector reaches the page it names', () => {
+  const found = perFaceSelectors();
+
+  test('the attribute is qualified on the element that carries it', () => {
+    const dead = found
+      .filter((f) => f.element !== 'mushaf-page')
+      .map((f) => f.rule)
+      .filter((rule) => !DEAD_PER_FACE.some((d) => rule.includes(d.selector)));
+    assert.deepEqual(
+      dead,
+      [],
+      'these selectors qualify [data-mushaf-font] on an element that never carries it, so they ' +
+        `cannot match anything: ${JSON.stringify(dead)}`
+    );
+  });
+
+  test('every per-face selector names a face the app still offers', () => {
+    const unknown = found
+      .filter((f) => !FONT_IDS.has(f.font))
+      .map((f) => f.rule)
+      .filter((rule) => !DEAD_PER_FACE.some((d) => rule.includes(d.selector)));
+    assert.deepEqual(
+      unknown,
+      [],
+      `these selectors name a font id the font list does not carry: ${JSON.stringify(unknown)}`
+    );
+  });
+
+  test('the dead ones are recorded here, with the release that decides them', () => {
+    for (const dead of DEAD_PER_FACE) {
+      assert.ok(dead.why.length > 30, `${dead.selector} needs a real reason`);
+      assert.match(dead.decidedIn, /^\d+\.\d+\.\d+$/, `${dead.selector} must name its release`);
+    }
+  });
+
+  test('no recorded dead selector has quietly come back to life', () => {
+    // The list cannot rot in either direction: an entry whose rule is gone must
+    // be deleted from this list, and an entry whose rule was fixed must be too.
+    for (const dead of DEAD_PER_FACE) {
+      const live = found.filter((f) => f.rule === dead.selector && f.element === 'mushaf-page');
+      assert.deepEqual(
+        live,
+        [],
+        `${dead.selector} now reaches the page - remove it from DEAD_PER_FACE and re-measure it`
+      );
+      const stillThere = found.some((f) => f.rule.includes(dead.selector));
+      assert.ok(
+        stillThere,
+        `${dead.selector} is recorded as dead but is no longer in the stylesheets - delete the entry`
+      );
+    }
+  });
 });

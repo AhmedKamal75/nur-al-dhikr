@@ -1297,6 +1297,16 @@ body.tajweed-underlines-off .tajweed {
    Scheherazade metrics at high font scales. Each shipped face gets the
    floor its own metrics need; the 0.6–2.2 scale range must never clip a
    mark into a neighbor. */
+/* (2026-12-28) THE FOUR BELOW CANNOT MATCH, AND ARE LEFT AS THEY ARE ON PURPOSE.
+   `data-mushaf-font` is written on the <article class="mushaf-page">, not on the
+   wrap, so `.mushaf-page-wrap[data-mushaf-font='...']` never matches anything:
+   every face has run at the base 2.2, and 'system' is not a font id at all any
+   more. Changing their rhythm is a typography change to four faces on a
+   scripture page, and the 604-page walk only measures the Hafs face, so it
+   cannot check them. They are recorded in tests/css-at-rules.test.js as dead
+   with this release named as the one that decides them: measure each, or delete
+   it on purpose. The hafs rule below is the one this release could measure, and
+   it is written on the article for that reason. */
 .mushaf-page-wrap[data-mushaf-font='amiriQuran'] .mushaf-page__text {
   line-height: calc(2.3 * var(--mushaf-line-scale, 1));
 }
@@ -1314,7 +1324,7 @@ body.tajweed-underlines-off .tajweed {
    360x800 with the face loaded, a row of 14.79px type needs 2.05 times its size
    before the lowest mark clears the row above it. Every shipped face carries a
    floor of its own - this is the one for the face the page ships in. */
-.mushaf-page-wrap[data-mushaf-font='hafs'] .mushaf-page__text {
+.mushaf-page[data-mushaf-font='hafs'] .mushaf-page__text {
   line-height: calc(2.05 * var(--mushaf-line-scale, 1));
 }
 
