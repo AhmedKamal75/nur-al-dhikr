@@ -172,6 +172,14 @@ export const ALLOW_LITERALS = [
       'a typeface’s own family name, printed in Latin in the Sources row for the fonts. Listed separately from Amiri because the longer name is the one that appears in the row.',
   },
   {
+    text: 'Regular',
+    why: 'a font weight’s own name, printed in Latin beside the family in the Sources row: “Amiri (Regular وBold وAmiri Quran)”. A weight name is not a translated word - the face calls itself Regular in every language, and inventing an Arabic word for it would name a weight the font does not have.',
+  },
+  {
+    text: 'Bold',
+    why: 'the other weight name in the same Sources row, for the same reason.',
+  },
+  {
     text: 'Amiri',
     reason:
       'a typeface’s own name, printed in Latin in the Sources row for the fonts, as Scheherazade New already is.',
