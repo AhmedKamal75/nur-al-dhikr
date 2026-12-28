@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.nuraldhikr.app.alerts.PrayerAlerts
 import com.nuraldhikr.app.R
 import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.ui.theme.ThemeMode
@@ -73,6 +74,10 @@ fun HomeScreen(
     clock: () -> Instant = { Instant.now() },
 ) {
     val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
+    // Recomposes this surface after the permission result, so the line disappears the
+    // moment the reader allows it rather than on the next visit.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var permissionRefresh by remember { mutableStateOf(0) }
     var now by remember { mutableStateOf(clock()) }
     if (liveTicker) {
         LaunchedEffect(Unit) {
@@ -113,12 +118,19 @@ fun HomeScreen(
             color = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.testTag("location-label"),
         )
-        if (alertsUnarmed) {
-            Text(
-                text = stringResource(R.string.home_alerts_unarmed),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.testTag("home-alerts-unarmed"),
+        // THE ASK WHERE THE READER ALREADY IS, and only when it would change something:
+        // a place is set, so alerts are armed, and the phone will not show them. This is
+        // the prayer surface - the place the alert is about - where the reader is
+        // looking at the times it will fire for. A reader who never opens Settings used
+        // to be armed and never asked, which made the alerts theoretical for most people.
+        if (!alertsUnarmed) {
+            NotificationStateAndAsk(
+                stateText = stringResource(R.string.home_notifications_missing),
+                onResult = {
+                    PrayerAlerts.refresh(context)
+                    permissionRefresh++
+                },
+                modifier = Modifier.testTag("home-notification-ask"),
             )
         }
         if (!locationIsDevice && !alertsUnarmed) {

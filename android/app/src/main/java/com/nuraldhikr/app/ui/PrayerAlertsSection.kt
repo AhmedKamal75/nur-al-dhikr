@@ -1,8 +1,5 @@
 package com.nuraldhikr.app.ui
 
-import androidx.activity.compose.LocalActivityResultRegistryOwner
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,25 +59,17 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
     // the launchers exist only where there is something to launch into, and the
     // section still renders everywhere. The asks are the same asks; what changes is
     // whether this host can carry them.
-    val resultOwner = LocalActivityResultRegistryOwner.current
-    val locationPermission = if (resultOwner != null) {
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) {
-                DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
-                    PrayerSettings.save(context, current.copy(latitude = lat, longitude = lon))
-                    PrayerAlerts.refresh(context)
-                    refresh++
-                }
+    // THE LOCATION ASK COMES FROM THE SAME PLACE AS THE NOTIFICATION ASK, and the
+    // sheet this section may be inside is closed before the request goes out.
+    val locationPermission = rememberLocationAsk(onResult = { granted ->
+        if (granted) {
+            DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
+                PrayerSettings.save(context, current.copy(latitude = lat, longitude = lon))
+                PrayerAlerts.refresh(context)
+                refresh++
             }
         }
-    } else {
-        null
-    }
-    val notificationPermission = if (resultOwner != null) {
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
-    } else {
-        null
-    }
+    })
 
     val isArabic = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ar"
 
@@ -126,7 +115,7 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                         refresh++
                     }
                 } else {
-                    locationPermission?.launch(DeviceLocation.permission())
+                    locationPermission.ask()
                 }
             },
             modifier = Modifier.testTag("alerts-use-location"),
@@ -268,14 +257,13 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
                     text = stringResource(R.string.alerts_notifications_reason),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                TextButton(
-                    onClick = {
-                        notificationPermission?.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                    },
-                    modifier = Modifier.testTag("alerts-ask-notifications"),
-                ) {
-                    Text(stringResource(R.string.alerts_allow_notifications))
-                }
+                // THE ASK IS THE ONE ASK. The sentence above says why the permission
+                // matters; the button comes from the single request flow every surface
+                // shares, so no other file can raise a permission request of its own.
+                NotificationStateAndAsk(
+                    showState = false,
+                    onResult = { refresh++ },
+                )
             }
         }
         if (!AlertPermissions.exactGranted(context)) {

@@ -80,6 +80,11 @@ fun OccasionsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag("occasions-contested-note"),
         )
+        // THE SAME ASK, ON THE SURFACE THAT CARES ABOUT THE OTHER REMINDER KIND. An
+        // occasions reader who never opens Settings had no way to learn that nothing
+        // would arrive, and no way to change it.
+        NotificationStateAndAsk()
+
         occasions.take(12).forEach { occasion ->
             val hijri = PrayerEngine.hijriOf(occasion.day)
             Card(modifier = Modifier.fillMaxWidth().testTag("occasion-${occasion.id}")) {
