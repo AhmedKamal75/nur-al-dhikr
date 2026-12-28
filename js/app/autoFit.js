@@ -787,7 +787,6 @@ function pitchEachPage(wrap) {
     // 16.28 on 538). The type is capped by it so that two rows can never touch,
     // whatever page, face or window width arrives later.
     const INK_EXTENT = 1.8;
-    const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
     const fittedPitch = (pitchEl.clientHeight - 2) / DESIGN_ROWS;
     let pitch = fittedPitch;
     // the type ceiling the pitch implies, applied to the page's own scale
@@ -805,48 +804,67 @@ function pitchEachPage(wrap) {
       );
     }
     pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
-    for (let pass = 0; pass < 3; pass += 1) {
+    // (2026-12-28, 5.17.377) THE PITCH AND THE TYPE ARE SOLVED TOGETHER, NOT ONE
+    // AFTER THE OTHER. The first version corrected the pitch, then ran a second
+    // loop that changed the scale AND re-derived the pitch from the block - so a
+    // page could come out of the second loop with a smaller type and MORE overflow
+    // than it went in with. Measured on page 339: raising the block margin from
+    // 4px to 10px took it from 0.3/-0.1 to -5.0/-5.4 while its type fell from
+    // 20.36 to 19.84. A smaller type cannot overflow more if the two are solved
+    // against the same measurement, and that is the proof the order was wrong.
+    //
+    // One loop now: measure, and either the pitch has room to give or the type
+    // does. The pitch may not go below the ink extent of the type it is carrying,
+    // because below that the rows touch; when it would, the type comes down by the
+    // ratio the height demands and the pitch is re-derived from the new type.
+    // A row's ink runs past its line box, so the block is solved with a pixel of
+    // margin at each end: a page that lands exactly on the box crosses it by a
+    // tenth of a pixel, and a tenth of a pixel of scripture is still cut.
+    const BLOCK_MARGIN = 4;
+    const blockH = pitchEl.clientHeight;
+    let reduced = false;
+    const spanOf = () => {
       const rects = rowEls.map((r) => r.getBoundingClientRect());
-      const span = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
-      const over = span - pitchEl.clientHeight;
-      if (over <= 0) break;
-      // (2026-12-28) The correction may go BELOW the box-derived pitch: the floor
-      // above is the floor for GROWTH, and when the rows are taller than their
-      // line boxes the only way to fit is a smaller pitch than the box divided by
-      // the row count. Clamping to `floor` here made the loop a no-op at 1280,
-      // where the first page was 6.6px over and the second 38.1.
-      const next = Math.max(fittedPitch * 0.7, pitch - over / rowEls.length);
-      if (Math.abs(next - pitch) < 0.05) break;
-      pitch = next;
+      return Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
+    };
+    const scaleOf = () =>
+      parseFloat(getComputedStyle(pageEl).getPropertyValue('--mushaf-fit-scale')) ||
+      parseFloat(wrap.style.getPropertyValue('--mushaf-fit-scale')) ||
+      1;
+    for (let pass = 0; pass < 8; pass += 1) {
+      const span = spanOf();
+      if (span <= blockH - BLOCK_MARGIN + 0.01) break;
+      const over = span - (blockH - BLOCK_MARGIN);
+      const typeNow2 = parseFloat(getComputedStyle(pitchEl).fontSize) || 0;
+      const pitchFloor = typeNow2 * INK_EXTENT;
+      const nextPitch = pitch - over / rowEls.length;
+      if (nextPitch >= pitchFloor && nextPitch > 4) {
+        pitch = nextPitch;
+        pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+        continue;
+      }
+      // the pitch cannot give any more: the type comes down by the ratio the
+      // height demands, and the pitch follows the type rather than the block
+      const scaleWas = scaleOf();
+      const nextScale = Math.max(0.2, scaleWas * ((blockH - BLOCK_MARGIN) / span));
+      if (Math.abs(nextScale - scaleWas) < 0.001) break;
+      pageEl.style.setProperty('--mushaf-fit-scale', String(nextScale));
+      reduced = true;
+      pitch = (blockH - BLOCK_MARGIN) / DESIGN_ROWS;
       pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
     }
-    // (2026-12-28, 5.17.376) WHEN THE PITCH CANNOT ABSORB IT, THE TYPE COMES DOWN.
-    // The pitch has a floor; where the rows' glyphs are taller than their line
-    // boxes the block can still exceed the box at that floor, and then the only
-    // thing left is the type. Measured at 360x800 on four of the first 72 pages:
-    // page 35 was 5.7px over at the top and 6.1 at the bottom, 49 3.9 and 4.3, 48
-    // 0.8 and 1.2, 54 0.4. The type is now bounded by the measure AND by the
-    // height, whichever binds, which is what Main asked for; a page that comes
-    // down this way records 'height' as its binding constraint.
-    for (let pass = 0; pass < 2; pass += 1) {
-      const r = rowEls.map((x) => x.getBoundingClientRect());
-      const spanNow = Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top));
-      if (spanNow <= pitchEl.clientHeight + 2) break;
-      const scaleNow =
-        parseFloat(getComputedStyle(pageEl).getPropertyValue('--mushaf-fit-scale')) ||
-        parseFloat(wrap.style.getPropertyValue('--mushaf-fit-scale')) ||
-        1;
-      pageEl.style.setProperty(
-        '--mushaf-fit-scale',
-        String(Math.max(0.2, scaleNow * (pitchEl.clientHeight / spanNow)))
-      );
-      pitch = (pitchEl.clientHeight - 2) / DESIGN_ROWS;
-      pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
-    }
-    const rects = rowEls.map((r) => r.getBoundingClientRect());
-    const span = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
-    const fills = span >= pitchEl.clientHeight - 3;
-    pageEl.dataset.mushafBind = fills ? 'measure' : 'height';
+    const span = spanOf();
+    const fills = span >= blockH - BLOCK_MARGIN - 3;
+    // (2026-12-28, 5.17.377) A PAGE THAT NEITHER FILLS NOR WAS REDUCED IS NOT
+    // 'measure'. This label read 'measure' for anything that did not fill, so a
+    // walk on this head reported every page filled while page 1 sat with 184px of
+    // air above its eight rows. Three answers now: 'measure' when the rows fill
+    // the block, 'height' when the type had to come down to fit, and 'short' when
+    // the block is not filled and the type was not reduced - either the page
+    // carries fewer rows than the block is drawn for (al-Fatihah's eight) or its
+    // rows sit inside a pitch the box did not need (538, 6.7px of air at each
+    // end). 'short' is the label a walk reports, not a fault.
+    pageEl.dataset.mushafBind = fills ? 'measure' : reduced ? 'height' : 'short';
   }
 }
 
