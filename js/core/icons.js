@@ -162,9 +162,8 @@ export const PATHS = {
     '<path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5V9"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/><path d="M15 20h3.5a1.5 1.5 0 0 0 1.5-1.5V15"/><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>',
   compress:
     '<path d="M4 9h3.5A1.5 1.5 0 0 0 9 7.5V4"/><path d="M20 9h-3.5A1.5 1.5 0 0 1 15 7.5V4"/><path d="M20 15h-3.5a1.5 1.5 0 0 0-1.5 1.5V20"/><path d="M4 15h3.5A1.5 1.5 0 0 1 9 16.5V20"/>',
-  // (v4.5) The mushaf page medallion and the juz margin glyph.
-  rosette:
-    '<path d="M12 2.5 14 5l3.4-.6.6 3.4 2.5 2.2-2.5 2.2-.6 3.4-3.4-.6L12 20.5 10 18.4l-3.4.6-.6-3.4L3.5 13l2.5-2.2.6-3.4 3.4.6Z"/>',
+  // (v5.17.377) rosette pruned: the header band carries the juz label as text
+  // and the corner flourishes are CSS, so the glyph had no call site left.
   // (v4.5) The Mushaf overflow sheet ("everything else this book does"),
   // drawn as the classic three-dot horizontal.
   more: '<circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.1" fill="currentColor" stroke="none"/>',

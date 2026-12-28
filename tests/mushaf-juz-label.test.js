@@ -45,18 +45,22 @@ describe('juzLabelFor: a label only when there is something to name', () => {
     assert.match(ar, /[٠-٩]/, 'Arabic label uses Arabic-Indic digits');
   });
 
-  test('the page article renders the medallion only when the label exists', () => {
+  test('the page article renders the juz only when the label exists', () => {
     const source = src('js/views/mushafReader.js');
-    // The pending-page branch must not interpolate the label into a span
-    // unconditionally: that is the exact shape that printed "undefined".
+    // (2026-12-28, 5.17.377) THE MEDALLION IS GONE - the band replaced it - so
+    // this asserts the same rule against the markup that exists now: the band's
+    // juz cell is rendered only when there is a label to put in it. The shape
+    // that printed "undefined" was an unconditional interpolation, and that is
+    // still what this refuses.
     assert.ok(
-      !/<span class="mushaf-page__juz-medallion">\$\{icon\([^)]*\)\}\$\{juzLabelFor\(/.test(source),
-      'the medallion is rendered unconditionally again'
+      !/<span class="mushaf-page__strip-juz">\$\{juzLabelFor\(/.test(source),
+      'the band renders the juz unconditionally again'
     );
+    assert.match(source, /stripJuz \? `<span class="mushaf-page__strip-juz">/, 'guarded render');
     assert.match(
       source,
-      /juzLabel \? `<span class="mushaf-page__juz-medallion">/,
-      'guarded render'
+      /const juzDigits = \(String\(juzLabel/,
+      'the band derives its number from the label'
     );
   });
 });

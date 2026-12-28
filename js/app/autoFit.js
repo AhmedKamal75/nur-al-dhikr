@@ -36,6 +36,7 @@
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
 import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
+import { installCleanCopy, stretchAll } from './kashida.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -416,6 +417,12 @@ function fitOneWrap(wrap, fitKey = '') {
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress. 'settling' becomes 'committed'
   // only when the frame-after ink check has passed.
+  // (2026-12-28, 5.17.377) THE ROW IS STRETCHED AT THE JOINS AFTER THE FIT HAS
+  // SETTLED, because the fit is what decides the type and the measure, and the
+  // stretch fills whatever the natural rows leave. The fit is solved on the
+  // NATURAL widths, so a stretched row can never push the page past the measure:
+  // stretchRow removes any tatweel that would.
+  stretchAll(wrap);
   wrap.dataset.mushafFit = 'settling';
   wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey);
@@ -874,6 +881,11 @@ export function activateMushafAutoFit() {
     return;
   }
   active = true;
+  const copyRoot = document.querySelector('.mushaf-book') || document.body;
+  if (copyRoot && !copyRoot.dataset.mushafCleanCopy) {
+    copyRoot.dataset.mushafCleanCopy = '1';
+    installCleanCopy(copyRoot);
+  }
   if (typeof ResizeObserver === 'function') {
     resizeObserver = new ResizeObserver(() => {
       if (pageWrapEls().some((w) => w.dataset.mushafBusy === '1')) return;

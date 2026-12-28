@@ -5215,7 +5215,7 @@ body.is-mushaf-dragging #main .mushaf-book {
    three groups rather than four until there is a source for them. */
 .mushaf-page__frame {
   inset: 10px;
-  border: 1px solid color-mix(in srgb, var(--mushaf-gold) 45%, transparent);
+  border: 1px solid color-mix(in srgb, #a8823a 45%, transparent);
   border-radius: 0;
   box-shadow: none;
 }
@@ -5223,10 +5223,52 @@ body.is-mushaf-dragging #main .mushaf-book {
   min-height: 20px;
   padding: 2px 6px;
   background: #faf8ea;
-  border-block-end: 1px solid color-mix(in srgb, var(--mushaf-gold) 30%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, #a8823a 30%, transparent);
   color: color-mix(in srgb, var(--color-text) 62%, transparent);
 }
 .mushaf-page__strip-page {
   flex: 0 0 auto;
   text-align: center;
+}
+
+/* --- The four furniture faults (5.17.377) ---------------------------------
+   The reader's council measured the page against his and named four, all
+   furniture: the frame is a border with the type touching it, the rule under
+   the header makes a title bar, the header is the wrong size and colour, and
+   the ayah markers are the heaviest thing on the page. */
+
+/* 1. THE FRAME IS A MARGIN, NOT A BORDER. A hairline at 5px in the page's own
+   ink at 22%, with air between it and the type - ours had the first letter 4px
+   inside a 10px rule, which reads as a box with text touching it. */
+.mushaf-page__frame {
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+.mushaf-page__text {
+  padding-inline: 14px;
+}
+
+/* 2. THE RULE UNDER THE HEADER GOES. A full-width rule makes a title bar; the
+   metadata floats and the eye goes past it to the text. */
+.mushaf-page__strip {
+  border-block-end: 0;
+}
+
+/* 3. THE HEADER IS SIZED AND INKED AS PART OF THE PAGE. 0.45 of the body, in
+   grey at about 60% of the body's ink rather than gold - but never below the
+   12px accessibility floor, which 0.45 of a 21px page would be (9.5px), so the
+   floor wins on the dense pages and the ratio is what applies above it. */
+.mushaf-page__strip {
+  font-size: max(12px, 0.45em);
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  background: transparent;
+}
+
+/* 4. THE AYAH MARKERS COME DOWN TO THE TEXT'S OWN WEIGHT. The discs on our page
+   are the face's own ۝ glyph, drawn filled and heavier than the letters around
+   them; the CSS roundel is the outline mark, so the marker stops using the
+   glyph's fill and takes the roundel's weight instead. */
+.mushaf-ayah__marker {
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-weight: 400;
 }

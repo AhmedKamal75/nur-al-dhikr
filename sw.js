@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.376';
+const VERSION = 'nur-al-dhikr-v5.17.377';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
@@ -42,6 +42,7 @@ const APP_SHELL = [
   'js/app.js',
   'js/app/audioEngine.js',
   'js/app/autoFit.js',
+  'js/app/kashida.js',
   'js/app/boot.js',
   'js/app/compassRuntime.js',
   'js/app/dataCache.js',
@@ -362,7 +363,7 @@ const APP_SHELL = [
   'assets/fonts/ScheherazadeNew-Regular.woff2',
   'assets/fonts/ScheherazadeNew-Bold.woff2',
   'assets/fonts/ScheherazadeNew-OFL.txt',
-  // (5.17.376) the licence that ships with the face the mushaf draws in
+  // The licence that ships with the face the mushaf draws in
   'assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt',
   'assets/fonts/OFL.txt',
   // The one deliberate /data/ entry — see the NOTE below. Every audio tap and
