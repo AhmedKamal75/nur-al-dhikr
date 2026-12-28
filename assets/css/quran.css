@@ -1492,6 +1492,16 @@ body.is-mushaf-fullscreen .mushaf-lines {
   justify-content: center;
   block-size: 100%;
 }
+/* (2026-12-28, 5.17.377) THE ROW IS THE PITCH, NOT THE TALLEST THING IN IT. The
+   pitch is a line-height, and a line box grows to hold whatever inline content
+   sits in it - so a row carrying an ayah medallion measured 51.2px against a
+   47.6px row beside it, and the baseline grid wobbled 3.6px across the page
+   (measured on 339: 51.2, 47.6, 47.7, 47.6, 51.2, 51.2, 48.7, 51.2...). The
+   print holds one grid, so the row's box is the pitch and the glyphs that need
+   more draw past it, exactly as they do on paper. */
+body.is-mushaf-fullscreen .mushaf-lines > .mushaf-line {
+  block-size: var(--mushaf-row-pitch, 8.05cqw);
+}
 body.is-mushaf-fullscreen .mushaf-lines > .mushaf-line {
   /* (2026-12-28, 5.17.376) A ROW KEEPS THE HEIGHT THE PITCH GIVES IT. As a flex
      item it was SHRINKABLE, so on a page whose glyphs are tall the container
