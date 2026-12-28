@@ -46,6 +46,26 @@ const verdict = readFileSync(marker, 'utf8')
   .trim();
 console.error(`push-reviewed: ${head} was reviewed - ${verdict}`);
 
+// (2026-12-28) THE VERDICT GATE RUNS HERE, BEFORE THE PUSH, NOT ONLY IN CI.
+// On 5.17.376 the release note reached main without a "Reviewed before the
+// merge:" line and nothing local noticed: the contracts suite, the changelog
+// marker and whats-new all pass without it, and the only check that looks for it
+// ran in CI, after the bytes were live. A gate that runs where nothing depends on
+// it is a report. This one now runs on the head that is about to land, in the
+// only path that can land it, and it cannot be forgotten because the push does
+// not happen without it.
+try {
+  execFileSync('node', [join(ROOT, 'scripts/verdict-gate.mjs'), '--ref', 'HEAD'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+} catch {
+  console.error('push-reviewed: the verdict gate is red on this head, so nothing was pushed.');
+  console.error('push-reviewed: the release note must cite the verdict and be the release');
+  console.error('push-reviewed: sw.js says it is shipping - see the lines above.');
+  process.exit(1);
+}
+
 const hooks = join(git(['rev-parse', '--git-common-dir']), 'hooks');
 try {
   execFileSync('git', ['-c', `core.hooksPath=${hooks}`, 'push', 'origin', 'HEAD:main'], {
