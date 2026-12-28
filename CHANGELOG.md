@@ -4,6 +4,7 @@
 - Pages 537 and 538 are drawn like the other 602. They were the last two held as a picture of the printed page, and the picture was the reason the licence for those two could not be stated.
 - The type the Qur'an is set in is the Complex's Uthmani Hafs face, unmodified, under their published licence, and that licence is now recorded in Sources with the face itself.
 - Two du'a cards carried titles that named a prayer the verse is not: both now say whose prayer they are.
+- Two du'a cards carried a vowel the Qur'an does not: the verse's own vowel is on them now, and nothing else on either card changed.
 
 # v5.17.375 - The mushaf page takes the screen
 

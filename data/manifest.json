@@ -3152,7 +3152,7 @@
     {
       "path": "prophet-duas.json",
       "bytes": 104516,
-      "sha256": "97d28fdb4018b15d1ae3334dd91ed055b746c623826ababd93421cc8c49353ce"
+      "sha256": "6f1255efa1ffd19451a0867cc199576f5cfb3f3b7317ba76399d0879a9a337fe"
     },
     {
       "path": "qpc/qpc-hafs-ayah-by-ayah.json",
@@ -4902,7 +4902,7 @@
     {
       "path": "quranic.json",
       "bytes": 216899,
-      "sha256": "ecf5df8b24d0d4c5e18c238e645d5c6ab675649be2acfee67487832fc8fcd637"
+      "sha256": "6eb750b595af8dca43c9df684367c38fc141193d39a0d6d97679563480d607ba"
     },
     {
       "path": "reciters.json",
