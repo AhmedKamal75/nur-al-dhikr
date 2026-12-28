@@ -389,7 +389,7 @@
             "jannah"
           ],
           "related": [],
-          "notes": "The old title ('Ahdhu Bihijabika') was misleading — this is the morning tashahhud remembrance.",
+          "notes": "The morning tashahhud remembrance.",
           "order": 8,
           "review": "Scholar review: grade chip is 'Hasan' but reference.grading is 'Sahih'; confirm citable source and align both fields."
         },
@@ -542,7 +542,7 @@
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
+            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih. The narration is Tirmidhi 3524 (also Abu Dawud 5090)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -643,7 +643,7 @@
             "protection"
           ],
           "related": [],
-          "notes": "The duplicate first-word variant 'Allahumma fatir as-samawat' (adh-mor-011) was merged into this record — same dua, Hisn wording kept.",
+          "notes": "",
           "order": 14
         },
         {
@@ -984,7 +984,7 @@
             "tawhid"
           ],
           "related": [],
-          "notes": "Merged the duplicate ×100 record (adh-mor-026) into this one — same text, one record explains both counts.",
+          "notes": "",
           "order": 22
         },
         {
@@ -1255,7 +1255,7 @@
             "narrator": "Abu Hurayrah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Shared with the shahadah-version entry; keep count 1."
+            "notes": ""
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -1541,7 +1541,7 @@
             "narrator": "Abdullah ibn Mas'ud",
             "grading": "Sahih",
             "url": "",
-            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani). Was \"Sahih Muslim; Sunan Abi Dawud\" with \"2723; 5071\". The wording is Abu Dawud 5071 in our corpus; Muslim 6908/6909 carries it in the sunnah.com numbering, which is not the numbering these Muslim cards use, so that half is recorded here and not as a number."
+            "notes": "Evening wording narrated by Abdullah ibn Mas'ud (Sahih Muslim 2723; Sunan Abi Dawud 5071, sahih per Albani)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -1839,7 +1839,7 @@
             "narrator": "Umm Salamah",
             "grading": "Sahih",
             "url": "",
-            "notes": "Recorded by al-Hakim 1/545; graded sahih. Was cited to \"Sunan an-Nasa’i / ’Amal al-yawm wal-laylah\", a work we do not hold. The narration is Tirmidhi 3524 (also Abu Dawud 5090); the compilation attribution stays here."
+            "notes": "Recorded by al-Hakim 1/545 and an-Nasa'i in 'Amal al-yawm; graded sahih. The narration is Tirmidhi 3524 (also Abu Dawud 5090)."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -3433,7 +3433,7 @@
             "narrator": "Jabir",
             "grading": "Hasan",
             "url": "",
-            "notes": "Qur'an text extracted verbatim from the app's own corpus — the previous record contained only verse 1 and is now the complete surah."
+            "notes": ""
           },
           "grade": "Hasan",
           "custom_grade": {
@@ -3994,7 +3994,7 @@
             "narrator": "Ibn Abbas",
             "grading": "Sahih",
             "url": "",
-            "notes": "The Prophet's ﷺ long remembrance when he woke at night; moved here from the morning list where it was misplaced."
+            "notes": "The Prophet's ﷺ long remembrance when he woke at night."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7317,7 +7317,7 @@
             "narrator": "Ibn Abbas",
             "grading": "Sahih (al-Bukhari)",
             "url": "",
-            "notes": "English rendering written for this app; the Arabic is the narration’s own words from Bukhari 1120. Added 26 Dec on the C7 re-check: the class said the adhkar corpus already carried it and it did not."
+            "notes": "English rendering written for this app; the Arabic is the narration's own words from Bukhari 1120."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -7359,7 +7359,7 @@
             "narrator": "",
             "grading": "Sahih (Abu Dawud)",
             "url": "",
-            "notes": "English rendering written for this app; the Arabic is the narration’s own words from Abu Dawud 767. Added 26 Dec on the C7 re-check."
+            "notes": "English rendering written for this app; the Arabic is the narration's own words from Abu Dawud 767."
           },
           "grade": "Sahih",
           "custom_grade": {

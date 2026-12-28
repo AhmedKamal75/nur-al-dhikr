@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.376",
+      "title": "The page fills the screen, head to foot",
+      "titleAr": "صفحة المصحف تملأ الشاشة",
+      "date": "2026-12-28",
+      "en": "The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read. …",
+      "ar": "صفحة المصحف تملأ الشاشة من أعلاها إلى أسفلها: السطور موزَّعة على طول الصفحة لا مجموعة في وسطها، ولا شيء يُرسم فوق الصفحة أثناء القراءة."
+    },
+    {
       "version": "5.17.375",
       "title": "The mushaf page takes the screen",
       "titleAr": "صفحة المصحف بتاخد الشاشة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The Sources page says how our Qur'an text compares with the Mushaf's digital edition. That comparison is now made by the app's own test from a copy of the reference text kept in the repository with the address it came from and the date it was fetched, so the sentence can be re-run rather than taken on trust. And when a word's data will not load, the word sheet now says it could not load and offers Retry, instead of telling you the data has not loaded yet over a failure.",
       "ar": "صار في صفحة المصادر ما يمكنك التحقّق منه بنفسك: نصّ القرآن يوافق نسخة المجمع الرقمية في ٦٬٢٣٤ آية من ٦٬٢٣٦، بإغفال المسافات وعلامات الآيات، والآيتان اللتان تفترقان فيهما هما ٢:٧٢ و١١:٤١، بعلامةٍ واحدة في كلٍّ منهما. وحين لا تُحمَّل بيانات الكلمة، تقول البطاقة ذلك وتعرض «إعادة المحاولة»، بدل أن تصف لك عملاً عاديًّا."
-    },
-    {
-      "version": "5.17.370",
-      "title": "The app now says where its content comes from",
-      "titleAr": "التطبيق يقول من أين جاء ما فيه",
-      "date": "2026-12-27",
-      "en": "The Sources section in About listed your own files and said nothing about where the text, the hadith, the tafsir and the type came from. It now says: nine lines, each naming what the app relies on and who made it, and the state of its licence - including what has no settled licence, said plainly. And at the head of both the Forty of an-Nawawi and the Forty Hadith Qudsi there is now a line saying the source of their English translation is not established in our records.",
-      "ar": "كان في صفحة «عن» قسمٌ للمصادر، لكنه كان يعرض ملفّاتك أنت وحدها ولا يقول من أين جاء النصّ والحديث والتفسير والخطّ. صار يقول: تسعة أسطر، كلّ سطر يسمّي ما يعتمد عليه التطبيق ومن جاء به، وحالُ ترخيصه - ومنه ما لم يُحرَّر ترخيصه بعد، وقيل ذلك بصراحة. وصار في أوّل كلٍّ من الأربعين النووية والأربعين القدسية سطرٌ يقول إنّ مصدر ترجمتهما الإنجليزية لم يُثبَت في سجلاتنا."
     }
   ]
 }

@@ -22,6 +22,19 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.376 - The page fills the screen, head to foot
+
+Date: 2026-12-28
+
+- The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read.
+- Pages 537 and 538 are drawn like the other 602. They were the last two held as a picture of the printed page, and the picture was the reason the licence for those two could not be stated.
+- The type the Qur'an is set in is the Complex's Uthmani Hafs face, unmodified, under their published licence, and that licence is now recorded in Sources with the face itself.
+- Two du'a cards carried titles that named a prayer the verse is not: both now say whose prayer they are.
+
+Arabic title: صفحة المصحف تملأ الشاشة
+
+Arabic: صفحة المصحف تملأ الشاشة من أعلاها إلى أسفلها: السطور موزَّعة على طول الصفحة لا مجموعة في وسطها، ولا شيء يُرسم فوق الصفحة أثناء القراءة.
+
 ## v5.17.375 - The mushaf page takes the screen
 
 Date: 2026-12-28

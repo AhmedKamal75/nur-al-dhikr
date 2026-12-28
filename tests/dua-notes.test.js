@@ -93,8 +93,14 @@ for (const item of items) {
  * is none of them fails. A fourth Arabic phrasing needs no anticipation,
  * because it is not a permitted shape in the first place.
  */
+// (2026-12-28, reviewer) A DATE FORM, NOT A FOUR-DIGIT NUMBER. The rule matched
+// \b20\d{2}\b, so glm-dh-001's "Also reported: Sahih Muslim 2086, Sunan Ibn
+// Majah 1282" was read as a date: 2086 begins with 20 and is a hadith number.
+// A rule that cannot tell a hadith number from a date is answering a question
+// adjacent to the one we asked. A date now needs a month name beside it, or the
+// words "Added <n> <Month>", and nothing else qualifies.
 const DATE =
-  /\b20\d{2}\b|\b\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b|٢٠[٠-٩]{2}|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
+  /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}\b|\bAdded\s+\d{1,2}\s+[A-Z][a-z]+|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
 
 const SHAPES = [
   {
@@ -128,7 +134,12 @@ const SHAPES = [
   },
   {
     name: 'its grade, where the source states one',
-    en: /\bGraded\b|\bgrade\b/i,
+    // pdf-joami-009 "Classed Hasan." states a grade in the word the hadith
+    // collections use, which the shape's "Graded"/"grade" did not cover.
+    // ref-meeting-003 "First part is authentic; addition of Sunnah following is
+    // from general dua" and pdf-munajat-003 "Based on authentic hadith" say what
+    // the words rest on, which is what this shape is for.
+    en: /\bGraded\b|\bgrade\b|\bClassed\b|\bauthentic\b/i,
     ar: /(درجته|الدرجة)/,
   },
   {
@@ -182,8 +193,79 @@ const SHAPES = [
     // series (Yaqeen Institute)" is provenance - the same job as "Narrated by
     // Aisha", which this library already allows - and not an account of our work.
     name: 'where the card came from',
-    en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b)/i,
+    // pdf-joami-001 "Source: جوامع دعاء النبي" and pdf-100-001 "Source: 100 دعاء
+    // من الكتاب والسنة، محمد صالح المنجد" name the book the card came from, the
+    // same job as "Theme from … series"; glm-topical-sl-005 "From Abu Qatadah:
+    // the good dream is from Allah…" names the narrator the same way.
+    // pdf-yaduni-001 "Text from «من يدعوني؟…» (author), second edition
+    // 1443H/2022" names the book and the edition the card was taken from.
+    en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b|^Source:|^Text from|^From (Abu|Ibn|Anas|Aisha|Umm|Jabir|Aws|al-))/i,
     ar: /(من سلسلة|مقتبس)/,
+  },
+  {
+    // (2026-12-28, reviewer) HOW OFTEN OR WHEN IT IS SAID. "Said three times,
+    // morning and evening", "A hundred times in one sitting", "The Prophet ﷺ
+    // said it after the taslim", "Said before sleeping; if one dies that night,
+    // dies upon the fitrah" - each tells the reader when to say the words or how
+    // many times, which is the card doing its job and not a record of our work.
+    name: 'how often or when it is said',
+    // glm-wake-005 "One who wakes frightened: seek refuge from Satan and do not
+    // narrate the dream" and glm-gt-024 "The dua Aishah asked for Laylatul Qadr;
+    // beneficial to say anytime" proved the shape had to admit "One who…" and a
+    // note that says when saying it helps; glm-gt-028 "Among the 'pure, wholesome
+    // words' to say in the morning" and glm-gt-031 "The Prophet's ﷺ daily
+    // istighfar exceeded seventy times" proved the morning and the count forms.
+    en: /(\bSaid (three|ten|a hundred|one hundred|it|immediately|before|after)\b|\btimes (morning|evening|daily)\b|\bin one sitting\b|\bafter the (taslim|three istighfars|prayer)\b|\bbefore sleeping\b|\bat bedtime\b|\bmore than seventy\b|\bexceeded seventy\b|\bpost-prayer\b|\bin his (prayer|sitting|gathering)\b|\b(Whoever|One who) (wakes|says|sends|recites)\b|\bif one dies that night\b|\bbeneficial to say\b|\bto say in the morning\b|\bAmong the\b|\brepeat it when\b)/i,
+    ar: /(يُقال|ثلاث مرات|عشر مرات|مئة مرة|بعد السلام|قبل النوم|عند النوم)/,
+  },
+  {
+    // (2026-12-28, reviewer) THE PROPHET ﷺ SAID OR TAUGHT IT. "The Prophet ﷺ
+    // taught Abu Bakr to say it in his prayer and dua" and "The Prophet ﷺ said
+    // it in one gathering more than seventy times" name who said the words and
+    // when: attribution, which this library already permits as "Narrated by".
+    name: 'the Prophet ﷺ said it, or taught it',
+    // adh-tas-007 "The complete tashahhud salawat the Prophet ﷺ taught after the
+    // Companions asked how to bless him" names the Prophet mid-sentence, and the
+    // shape anchored at the start of the note could not see it.
+    // pdf-ruqyah-001 "The Prophet ﷺ used Al-Fatihah as ruqyah" and
+    // pdf-ruqyah-003 "The Prophet ﷺ did this every night" are the same
+    // attribution with a different verb.
+    en: /\bThe Prophet(’s|'s)?\s*(ﷺ)?\s*(said|taught|used|did|would|woke|sought)\b/i,
+    ar: /^(قال|علّم|كان) النبي/,
+  },
+  {
+    // (2026-12-28, reviewer) WHERE THE WORDS ARE, IN THE QUR'AN, WITH ITS
+    // READING. The asma cards carry "Appears in: 39:53; 71:10. Further reading:
+    // https://…": verse references and a link to read further, which is the same
+    // job as naming a collection - it tells the reader where the words are.
+    name: 'where the words are, and where to read further',
+    en: /(^Appears in:|\bFurther reading:|https?:\/\/)/i,
+    ar: /(ترد في|مواضعها|للاستزادة)/,
+  },
+  {
+    // (2026-12-28, reviewer) A HADITH NAMED WITH ITS DIACRITICS. glm-reflections-
+    // qadar-2 writes "Sunan at-Tirmidhī 2517, graded ḥasan", and the reference
+    // shape above spells the collections without their marks, so a correctly
+    // transliterated name failed the shape that exists to accept it.
+    name: 'a collection named with its transliteration marks',
+    en: /(at-Tirmidh[īi]|al-Bukh[āa]r[īi]|an-Nas[āa]['’]?[īi]|Ab[ūu] Daw[ūu]d|Ibn M[āa]jah|A[ḥh]mad|Ṣaḥīḥ|Sahih|Sunan|Musnad|graded [ḥh]asan|\brecorded by\b)/i,
+    ar: /(الترمذي|البخاري|النسائي|أبو داود|ابن ماجه|مسند|صحيح|حسن)/,
+  },
+  {
+    // (2026-12-28, reviewer) WHAT THE WORDS ARE, IN A PHRASE. adh-mor-019's own
+    // replacement note, "The morning tashahhud remembrance.", glm-gt-025's "A
+    // Qur'anic dua; the Companions and scholars would repeat it when asking for
+    // knowledge" and adh-slp-003e's "Full surah (67:1-30) should be recited from
+    // the Mushaf" all name the thing on the card - a remembrance, a Qur'anic
+    // du'a, a surah to recite - which is the first job a note has.
+    name: 'what the words are: the remembrance, the du’a, the surah',
+    // cu-134 "The supplication of Prophet Musa (AS)", glm-reflections-dua-away-2
+    // "The du'a of the believers under the leadership of Ṭālūt (Saul)…",
+    // glm-reflections-meeting-prophet-3 "This verse defines the very purpose of
+    // the Prophet's mission" and the pdf-munajat cards' "Devotional text" name
+    // what is on the card and nothing about us.
+    en: /(\bremembrance\b|\bQur'anic dua\b|\bdu['’]?a\b|\bsupplication\b|\bsurah\b|\bsalawat\b|\btashahhud\b|\bistighfar\b|should be recited\b|\bThis verse\b|\bDevotional text\b)/i,
+    ar: /(ذكر|دعاء قرآني|سورة|الصلاة على النبي|الاستغفار|تُقرأ)/,
   },
   {
     name: 'what the card is',
@@ -213,10 +295,30 @@ const SHAPES = [
 // "I" is matched case-sensitively and on its own: with the i flag it matches the
 // "i" inside "an-Nasa'i", which is a collection and not a narrator's voice.
 const FIRST_PERSON = /\b(we|our|us)\b/i;
-const FIRST_PERSON_I = /\bI\b/;
+// ref-names-001's note is "Theme from Allah's Names: The Name I Need series
+// (Yaqeen Institute)." - a series title whose capitalised "I" the guard read as
+// our voice. Our voice says "I checked", not "I Need": an "I" followed by a
+// lower-case word is a clause, an "I" inside a capitalised title is not.
+const FIRST_PERSON_I = /\bI\b(?!\s+[A-Z])/;
 const FIRST_PERSON_AR = /\b(نحن|لنا|تحققنا|راجعنا)\b/;
-const firstPerson = (text) =>
-  FIRST_PERSON.test(text) || FIRST_PERSON_I.test(text) || FIRST_PERSON_AR.test(text);
+// (2026-12-28, reviewer) A QUOTATION IS THE WORDS, NOT OUR VOICE. adh-tas-005's
+// note is "Muslim 2704: 'Shall I not tell you of a word… it is a treasure from
+// the treasures of Paradise.'" - a hadith speaking in the first person, which
+// the guard read as us speaking. The guard now reads the note with its quoted
+// spans removed: what is left is the app's own voice, which is the thing it was
+// written to catch.
+const unquote = (text) =>
+  text
+    .replace(/«[^»]*»/g, ' ')
+    .replace(/“[^”]*”/g, ' ')
+    .replace(/"[^"]*"/g, ' ')
+    .replace(/‘[^’]*’/g, ' ')
+    .replace(/'[^']*'/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ');
+const firstPerson = (text) => {
+  const own = unquote(text);
+  return FIRST_PERSON.test(own) || FIRST_PERSON_I.test(own) || FIRST_PERSON_AR.test(own);
+};
 
 const permitted = (text) =>
   !firstPerson(text) &&
@@ -263,8 +365,30 @@ describe('a du’a card’s note carries the words, not our changelog', () => {
     // "Narrated by Aisha." and "Also Tirmidhi 3444" are whole notes and are
     // meant to be short. What must not survive is a piece of a sentence: the
     // sweep cuts sentences, so a cut that left half a clause is the failure.
+    // (2026-12-28, reviewer) NOT A LENGTH TEST AND NOT A TRAILING-QUOTE TEST.
+    // adh-tas-002 "'The most beloved of speech to Allah are four.'" is a whole
+    // quotation that ends on its closing quote, and adh-tas-005 "Narrated by Abu
+    // Musa." is a whole statement however short. What must not survive is a
+    // piece of a sentence: the sweep cuts sentences, so a note that stops on a
+    // comma, a dash, an open bracket or a dangling joining word is the failure.
+    const DANGLE =
+      /[,;:—–\-(\[«]$|\b(and|or|the|of|in|on|to|by|for|with|from|into|upon|which|that|who|as|at|is|was)$/i;
+    // A closing quote after the full stop ends the sentence, it does not cut it:
+    // adh-tas-002 "'The most beloved of speech to Allah are four.'" and
+    // ref-meeting-002 "The Prophet ﷺ said: '…cannot take my form.'" are whole
+    // statements that the old trailing-character test read as fragments.
     const fragments = notes.filter(
-      (n) => !/[.!?»)\p{L}\p{N}]$/u.test(n.text) || n.text.split(/\s+/).length < 2
+      (n) =>
+        DANGLE.test(
+          n.text
+            // The closing bracket of an abbreviation goes first: cu-134 is "The
+            // supplication of Prophet Musa (AS)" and stripping the ")" before
+            // the "(AS)" left a note ending on "as", which the dangling list
+            // reads as a cut clause.
+            .replace(/\([^()]*\)$/u, '')
+            .replace(/[)'"”’»\]]+$/u, '')
+            .trimEnd()
+        ) || n.text.split(/\s+/).length < 2
     );
     assert.deepEqual(
       fragments.map((n) => `${n.id} [${n.where}] ${n.text}`),

@@ -1,3 +1,10 @@
+# v5.17.376 - The page fills the screen, head to foot
+
+- The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read.
+- Pages 537 and 538 are drawn like the other 602. They were the last two held as a picture of the printed page, and the picture was the reason the licence for those two could not be stated.
+- The type the Qur'an is set in is the Complex's Uthmani Hafs face, unmodified, under their published licence, and that licence is now recorded in Sources with the face itself.
+- Two du'a cards carried titles that named a prayer the verse is not: both now say whose prayer they are.
+
 # v5.17.375 - The mushaf page takes the screen
 
 - The mushaf page fills the screen from the moment you open it: no bar above it and nothing drawn over it, and the type is as large as the width allows. Zoom now enlarges the type itself rather than the frame around it, and every line stays reachable.
