@@ -34,6 +34,17 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
   agreement with api.quran.com's `qpc_hafs` edition. The licence basis for the
   Arabic text is not established here and remains an open provenance item.
   Nothing in the app's Qur'an text comes from Tanzil.
+- **The face the mushaf draws in**: KFGQPC Uthmanic Script HAFS, King Fahd
+  Glorious Quran Printing Complex, the 2010 licence, shipped unmodified - the
+  licence forbids modified, altered, translated and renamed copies, so the file is
+  the Complex's own TTF and not a WOFF2 conversion or a subset. Web path
+  `assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf`, with the licence text beside it at
+  `assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt`, copied byte for byte from
+  the Android build's own copy. The same file ships in the app at
+  `android/app/src/main/res/font/kfgqpc_hafs_uthmanic_v22.ttf`.
+- The Complex's per-page glyph fonts are **not** shipped: they carry no licence
+  record in their name tables, and the two pages that used them were removed with
+  them in 5.17.376.
 - English (Sahih International): ships inline in `data/quran/`, byte-identical
   to rn0x/Quran-Data's 6,236 translations. The classic reader's Arabic text is
   always this app's own committed copy, never fetched at runtime.
