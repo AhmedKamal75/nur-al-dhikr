@@ -28,7 +28,18 @@ npm run e2e -- --project=chromium
 ```
 
 `npm run snapshot-shell -- --check` exits non-zero on drift and is safe to run
-in CI. A release where step 2 is skipped ships an app whose service worker
+in CI.
+
+**The rule is that the bump is the LAST commit of a release; the endpoint check
+is only the habit that catches a skipped stamp.** `tests/contracts.test.js`
+compares the committed snapshot with the current bytes at the version the tree
+says it is on, so it passes whenever the two agree - including the case where
+something shipped after the bump and before the merge, where a reader keeps the
+older bytes and the check still passes. It is the checked thing, not the rule.
+The rule is the order: bump, stamp, and nothing that touches a cache-first byte
+after it. (2026-12-28, after three faults in one day where the checked thing and
+the rule were not the same thing - a selector that was never the matched thing,
+a cmap that was never the rendered thing, an at-rule that was never the rule.) A release where step 2 is skipped ships an app whose service worker
 serves stale code to returning readers — the single most confusing failure this
 project can have.
 
