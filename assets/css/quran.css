@@ -5111,3 +5111,31 @@ body.is-mushaf-dragging #main .mushaf-book {
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
 }
+
+/* --- The ornament comes off (5.17.377) -----------------------------------
+   The reader's words: "too much slop for the eye and no consistency". The
+   reference page he sent carries none of this: a thin strip at the top and the
+   print's own marks, and nothing drawn round the sheet. Thirteen elements go -
+   the double rule frame, the four braid bands, the four corner brackets, the
+   four corner rosettes, the lattice, the surah cartouche, the juz pill, the
+   page-number ring, the foot band and the drawn page-turn rule.
+
+   They are hidden rather than deleted in this step so the layout underneath can
+   be measured against the same tree, and so the change is one property per
+   element rather than thirteen edits to markup and CSS at once. The ayah
+   medallions and the print's own header band on a surah's first page stay: they
+   are the print's marks, not ours.
+
+   The tap zone for a page turn is untouched - only the drawn rule goes. */
+.mushaf-page__frame {
+  border: 0;
+  box-shadow: none;
+}
+.mushaf-page__band,
+.mushaf-page__corner,
+.mushaf-page__rosette,
+.mushaf-page__lattice,
+.mushaf-page__juz-medallion,
+.mushaf-page__juz-rosette {
+  display: none;
+}
