@@ -456,7 +456,20 @@ function fitOneWrap(wrap, fitKey = '') {
       hi = hi ? Math.min(hi, current) : current;
     }
     if (fits && (!hi || hi - lo < 0.004)) {
-      // Settled on the largest scale that fits (or the one we already had).
+      // (2026-12-28) THE INK IS A STAIRCASE, so commit the STEP, not the probe.
+      // Justification rounds its word spacing, so on page 25 the widest row's ink
+      // read 344.0 at scale 1.488 and 345.9 at 1.489 - a 2px jump for a 0.07%
+      // change - and the bisection's last midpoint was the overflowing 1.489. The
+      // largest scale known to FIT is `lo`; if the probe is not it, write `lo` and
+      // let the next frame read the page that will actually be drawn.
+      if (lo && Math.abs(lo - current) > 0.0005) {
+        wrap.style.setProperty('--mushaf-fit-scale', String(lo));
+        effective = lo;
+        lastAutoFit = lo;
+        rememberMushafFit(lo, fitKey);
+        afterPaint(() => settle(pass));
+        return;
+      }
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
