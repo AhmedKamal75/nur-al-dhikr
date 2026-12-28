@@ -114,32 +114,47 @@ describe('the journal renders the labels, in both languages', () => {
   const withLang = (lang, over = {}) =>
     journalState({ settings: { ...initialState().settings, language: lang }, ...over });
 
-  test('no surface prints the ISO key as text', () => {
+  /**
+   * The prompt panel's header is *this* week, so it reads the wall clock. Pin the
+   * clock to the record's own day: without that the header assertion says what
+   * the calendar said on the day the test was written, and goes red for the
+   * wrong reason the moment a week turns (it did, on 28 December 2026).
+   */
+  const renderAt = (t, lang, over) => {
+    t.mock.timers.enable({ apis: ['Date'], now: ts });
+    try {
+      return renderJournal(withLang(lang, over));
+    } finally {
+      t.mock.reset();
+    }
+  };
+
+  test('no surface prints the ISO key as text', (t) => {
     for (const lang of ['en', 'ar']) {
-      const html = renderJournal(withLang(lang, { reflections: [reflection] }));
+      const html = renderAt(t, lang, { reflections: [reflection] });
       // The key survives where it belongs — data-week on the save button and
       // datetime on the row — but it is never the text a reader reads.
       assert.doesNotMatch(html, />\s*\d{4}-W\d{2}\s*</, `${lang}: the key reached the screen`);
     }
   });
 
-  test('the header shows the span and the row shows the day', () => {
-    const html = renderJournal(withLang('en', { reflections: [reflection] }));
+  test('the header shows the span and the row shows the day', (t) => {
+    const html = renderAt(t, 'en', { reflections: [reflection] });
     assert.match(html, new RegExp(`<span class="view__meta">21${DASH}27 December</span>`));
     assert.match(html, /<time datetime="2026-W52">Friday 25 December<\/time>/);
   });
 
-  test('the Arabic header is not forced to ltr and keeps Arabic digits', () => {
-    const html = renderJournal(withLang('ar', { reflections: [reflection] }));
+  test('the Arabic header is not forced to ltr and keeps Arabic digits', (t) => {
+    const html = renderAt(t, 'ar', { reflections: [reflection] });
     assert.doesNotMatch(html, /view__meta" dir="ltr"/);
     assert.match(html, new RegExp(`<span class="view__meta">٢١${DASH}٢٧ ديسمبر</span>`));
     assert.match(html, /<time datetime="2026-W52">الجمعة، ٢٥ ديسمبر<\/time>/);
   });
 
-  test('the <time> element keeps a machine-readable datetime', () => {
+  test('the <time> element keeps a machine-readable datetime', (t) => {
     // An older record with no week still gets a valid datetime from its ts.
     const legacy = { id: 'r2', ts, week: '', promptId: '', text: 'old' };
-    const html = renderJournal(withLang('en', { reflections: [legacy] }));
+    const html = renderAt(t, 'en', { reflections: [legacy] });
     assert.match(html, /<time datetime="2026-12-25">Friday 25 December<\/time>/);
   });
 
