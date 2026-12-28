@@ -853,12 +853,6 @@ body.tajweed-underlines-off .tajweed {
 }
 /* A still-loading facing page holds the sheet's place as quiet skeleton
    lines on paper — never a blank hole, never a layout jump when it lands. */
-.mushaf-page__head,
-.mushaf-page__footer {
-  /* (2026-12-28) the cartouches and the page number sit INSIDE the frame's new
-     inset, so the window's cut at a zoom takes paper and not the page's name. */
-  padding-inline: 3%;
-}
 .mushaf-page--pending .mushaf-page__text {
   opacity: 0.55;
 }
@@ -1083,7 +1077,7 @@ body.tajweed-underlines-off .tajweed {
      the cut takes is the sheet's outer margin rather than the braid, the corner
      rosettes or the cartouches. Measured before this, at one step: a 375.7px sheet
      in a 360px window with «الحديد» and «Juz 27» both sliced by the screen edge. */
-  inset: max(5px, 3%);
+  inset: 5px;
   pointer-events: none;
   border: 1.5px solid color-mix(in srgb, var(--mushaf-gold) 62%, transparent);
   border-radius: 3px;
@@ -1419,6 +1413,19 @@ body.tajweed-underlines-off .tajweed {
    is a type-size question, not a wrapping one. */
 .mushaf-lines {
   display: block;
+}
+body.is-mushaf-fullscreen .mushaf-lines {
+  /* (2026-12-28) THE FIFTEEN ROWS DISTRIBUTE OVER THE HEIGHT. The page is the
+     screen now, so the printed page's 8.05cqw pitch would leave the rows packed
+     at the top of an 800px sheet with a void under them. The rows keep their own
+     line boxes and the gaps between them take the rest, evenly: first row at the
+     top of the measure, last at the foot, the same distance between every pair.
+     The type is untouched by this - it is set by the width (3.22cqw) and by the
+     fit engine, which now finds the measure binding instead of the height. */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 100%;
 }
 .mushaf-line {
   display: block;
@@ -1838,10 +1845,15 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
      with paper at the sides instead of being stretched to 844 wide and
      scrolled. A max on the width, not the height, because the height is the
      dimension that must not be exceeded. */
-  /* (2026-12-28) Full width: the headroom for the first zoom step is bought by
-     drawing the frame inside the sheet, not by narrowing the page. */
-  max-width: calc(100dvh * 642 / 908);
-  aspect-ratio: 642 / 908;
+  /* (2026-12-28) THE SHEET IS THE SCREEN. The reader's ruling: the mushaf takes
+     the whole screen, the tools can come from anywhere, and it does not have to
+     stay 100% the Madinah mushaf - the data is unchanged (the page's line
+     division, its fifteen lines, its verse breaks, its letterforms, its bytes);
+     what moves is the paper. So the print's 642:908 stops being a constraint on
+     the sheet: no ratio, no width cap derived from the height, no band under the
+     page and no margin beside it. */
+  max-width: none;
+  block-size: 100%;
   max-block-size: 100%;
   margin-block: auto;
   border-radius: 0;
@@ -1883,6 +1895,15 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-line {
   line-height: 2.4;
 }
 
+body.is-mushaf-fullscreen .mushaf-page__text {
+  /* (2026-12-28) THE TYPE IS AS LARGE AS THE WIDTH ALLOWS, and with the sheet now
+     filling the screen the auto-fit engine's height solve is no longer what should
+     decide it: measured with the fill layout in place, the engine returned its
+     floor (0.6) and drew 6.9552px type in a 360px page. The width is the constraint
+     the reader asked for, so the scale is floored at 1 - the print's own 3.22% of
+     the page's width - and the measure below shows the widest row inside the box. */
+  font-size: calc(3.22cqw * max(1, var(--mushaf-fit-scale, 1)));
+}
 .view--mushaf-fullscreen .mushaf-page__text {
   flex: 1;
   min-height: 0;
