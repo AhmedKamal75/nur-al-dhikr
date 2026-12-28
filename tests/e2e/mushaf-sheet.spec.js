@@ -111,6 +111,74 @@ test('windowed mushaf page holds a viewport-relative sheet floor at 390px @geome
   expect(pageErrors).toEqual([]);
 });
 
+test('the widest row never leaves the measure, and the juz label is not clipped @geometry', async ({
+  page,
+}) => {
+  // (2026-12-28) THIS IS THE FAULT THAT SHIPPED INVISIBLY. With the sheet filling
+  // the screen the height stopped binding the fit, and the engine settled on a
+  // scale whose widest row measured 307px in a 296px measure: eleven pixels of a
+  // line of Qur'an outside its box, hidden by the text block's overflow, invisible
+  // in a screenshot and invisible to the eye. The engine now measures the widest
+  // row against the measure and scales down until it fits. This pins the invariant
+  // at ONE PIXEL, so a later change cannot quietly reintroduce it.
+  test.setTimeout(120000);
+  const pageErrors = [];
+  page.on('pageerror', (err) => pageErrors.push(String(err)));
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('#/mushaf?page=538');
+  await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const text = document.querySelector('.mushaf-page__text');
+          if (!text) return null;
+          return Math.max(...[...text.querySelectorAll('.mushaf-line')].map((r) => r.scrollWidth));
+        }),
+      { timeout: 20000 }
+    )
+    .not.toBeNull();
+  const m = await page.evaluate(() => {
+    const text = document.querySelector('.mushaf-page__text');
+    const rows = [...text.querySelectorAll('.mushaf-line')];
+    const widest = Math.max(...rows.map((r) => r.scrollWidth));
+    const sheet = document.querySelector('.mushaf-page');
+    const juz = document.querySelector('.mushaf-page__juz-medallion');
+    const cartouche = document.querySelector('.mushaf-page__surah-cartouche');
+    const box = sheet.getBoundingClientRect();
+    const inside = (n) => {
+      if (!n) return null;
+      const b = n.getBoundingClientRect();
+      return b.left >= box.left - 0.5 && b.right <= box.right + 0.5;
+    };
+    return {
+      widest,
+      measure: text.clientWidth,
+      rows: rows.length,
+      sheet: {
+        w: +box.width.toFixed(1),
+        h: +box.height.toFixed(1),
+        x: +box.x.toFixed(1),
+        y: +box.y.toFixed(1),
+      },
+      viewport: { w: window.innerWidth, h: window.innerHeight },
+      juzInside: inside(juz),
+      cartoucheInside: inside(cartouche),
+    };
+  });
+  // The sheet is the screen: no band above it and none beside it.
+  expect(m.sheet.w, 'the sheet is the viewport width').toBe(m.viewport.w);
+  expect(m.sheet.h, 'the sheet is the viewport height').toBe(m.viewport.h);
+  expect(m.sheet.x).toBe(0);
+  expect(m.sheet.y).toBe(0);
+  // One pixel of slack for sub-pixel rounding, and not a pixel more.
+  expect(m.widest - m.measure, 'the widest row is inside the measure').toBeLessThanOrEqual(1);
+  // The juz medallion and the surah cartouche sit inside the sheet, not cut by it.
+  expect(m.juzInside, 'the juz label is not clipped by the sheet').toBe(true);
+  expect(m.cartoucheInside, 'the surah cartouche is not clipped by the sheet').toBe(true);
+  expect(pageErrors).toEqual([]);
+});
+
 test('desktop spread: both facing sheets share the sheet height @geometry', async ({ page }) => {
   test.setTimeout(120000);
   const pageErrors = [];
