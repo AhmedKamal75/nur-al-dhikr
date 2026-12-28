@@ -1317,6 +1317,13 @@ body.tajweed-underlines-off .tajweed {
    forced-colors mode falls back to system colors + size differences
    (non-color state cues). */
 .mushaf-page-wrap {
+  /* (2026-12-28) DEFAULTS FOR THE FOUR PROPERTIES THE ENGINE WRITES. Each has a
+     fallback at every use, but an undefined custom property is a token the design
+     audit cannot resolve - and a reader with a stale shell would get the fallback
+     at some uses and not others. Declared here, they are one value everywhere. */
+  --mushaf-page-zoom: 1;
+  --mushaf-row-pitch: 8.05cqw;
+  --mushaf-banner-fit: 1;
   --mushaf-sajda-color: var(--mushaf-gold);
   --mushaf-hizb-color: color-mix(
     in srgb,
