@@ -32,6 +32,8 @@ Arabic title: صفحة المصحف بتاخد الشاشة
 
 Arabic: صفحة المصحف بقت تملأ الشاشة من أول ما تفتحها، مفيش شريط فوقها و لا حاجة عليها، و الحرف بقى أكبر على قد ما العرض يسمح. و التكبير بقى يكبّر الحرف فعلاً، و كل سطر تقدر توصله.
 
+Reviewed before the merge: agentmsg-01MAXZ6MV77SBNERE3MYKXVVJX
+
 ## v5.17.374 - The du'a cards say what the words are, not what we changed
 
 Date: 2026-12-27
