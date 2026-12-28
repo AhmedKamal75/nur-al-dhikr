@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.375 - The mushaf page takes the screen
+
+Date: 2026-12-28
+
+- The mushaf page fills the screen from the moment you open it: no bar above it and nothing drawn over it, and the type is as large as the width allows. Zoom now enlarges the type itself rather than the frame around it, and every line stays reachable.
+
+Arabic title: صفحة المصحف بتاخد الشاشة
+
+Arabic: صفحة المصحف بقت تملأ الشاشة من أول ما تفتحها، مفيش شريط فوقها و لا حاجة عليها، و الحرف بقى أكبر على قد ما العرض يسمح. و التكبير بقى يكبّر الحرف فعلاً، و كل سطر تقدر توصله.
+
 ## v5.17.374 - The du'a cards say what the words are, not what we changed
 
 Date: 2026-12-27

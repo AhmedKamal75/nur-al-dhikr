@@ -1,3 +1,8 @@
+# v5.17.375 - The mushaf page takes the screen
+
+- The mushaf page fills the screen from the moment you open it: no bar above it and nothing drawn over it, and the type is as large as the width allows. Zoom now enlarges the type itself rather than the frame around it, and every line stays reachable.
+- A page whose fit was committed is committed at the largest scale that fits, measured on the settled layout rather than on the one the write produced.
+
 # v5.17.374 - The du'a cards say what the words are, not what we changed
 
 - The note under a du'a card carried our own record: the date a citation was corrected, what the card used to cite, that a line had been removed. It now says only what the words are - a variant, a composite, a practice rather than a saying - and where they are, in both languages.

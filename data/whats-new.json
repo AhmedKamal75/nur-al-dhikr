@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.375",
+      "title": "The mushaf page takes the screen",
+      "titleAr": "صفحة المصحف بتاخد الشاشة",
+      "date": "2026-12-28",
+      "en": "The mushaf page fills the screen from the moment you open it: no bar above it and nothing drawn over it, and the type is as large as the width allows. Zoom now enlarges the type itself rather than the frame around it, and every line stays reachable.",
+      "ar": "صفحة المصحف بقت تملأ الشاشة من أول ما تفتحها، مفيش شريط فوقها و لا حاجة عليها، و الحرف بقى أكبر على قد ما العرض يسمح. و التكبير بقى يكبّر الحرف فعلاً، و كل سطر تقدر توصله."
+    },
+    {
       "version": "5.17.374",
       "title": "The du'a cards say what the words are, not what we changed",
       "titleAr": "بطاقة الدعاء تقول ما هي الكلمات، لا ما غيّرناه",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The Sources section in About listed your own files and said nothing about where the text, the hadith, the tafsir and the type came from. It now says: nine lines, each naming what the app relies on and who made it, and the state of its licence - including what has no settled licence, said plainly. And at the head of both the Forty of an-Nawawi and the Forty Hadith Qudsi there is now a line saying the source of their English translation is not established in our records.",
       "ar": "كان في صفحة «عن» قسمٌ للمصادر، لكنه كان يعرض ملفّاتك أنت وحدها ولا يقول من أين جاء النصّ والحديث والتفسير والخطّ. صار يقول: تسعة أسطر، كلّ سطر يسمّي ما يعتمد عليه التطبيق ومن جاء به، وحالُ ترخيصه - ومنه ما لم يُحرَّر ترخيصه بعد، وقيل ذلك بصراحة. وصار في أوّل كلٍّ من الأربعين النووية والأربعين القدسية سطرٌ يقول إنّ مصدر ترجمتهما الإنجليزية لم يُثبَت في سجلاتنا."
-    },
-    {
-      "version": "5.17.369",
-      "title": "The prayer card says less, and 88 du'as name the page they came from",
-      "titleAr": "بطاقة الصلاة أنظف، ومراجع الأدعية إلى مواضعها",
-      "date": "2026-12-27",
-      "en": "The calculation line used to sit under the countdown on the prayer card, where nothing said what it was for. It is now on the home prayer strip and in the settings, and the strip names the method once instead of twice in one sentence. Also in this version, 88 du'as in the library were pointing at narrations that do not carry their words; they now point at the page that does. The Arabic text did not change.",
-      "ar": "كان سطر طريقة الحساب يجلس تحت العدّاد في بطاقة الصلاة، لا يعرف القارئ بما يتّصل؛ صار في مكانه: شريط الصلاة في الرئيسية والإعدادات، وصار الشريط نفسه يسمّي الطريقة مرة واحدة بعد أن كان يسمّيها مرتين في سطر واحد. وفي هذه النسخة صُحّحت مراجع ٨٨ دعاءً في المكتبة: كانت تشير إلى حديث لا يحمل الدعاء، وصارت تشير إلى الصفحة التي تحمله. والنص العربي لم يتغيّر حرفًا."
     }
   ]
 }
