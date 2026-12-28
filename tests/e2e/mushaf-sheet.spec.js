@@ -133,7 +133,13 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
         page.evaluate(() => {
           const text = document.querySelector('.mushaf-page__text');
           if (!text) return null;
-          return Math.max(...[...text.querySelectorAll('.mushaf-line')].map((r) => r.scrollWidth));
+          return Math.max(
+            ...[...text.querySelectorAll('.mushaf-line')].map((r) => {
+              const range = document.createRange();
+              range.selectNodeContents(r);
+              return range.getBoundingClientRect().width;
+            })
+          );
         }),
       { timeout: 20000 }
     )
@@ -141,7 +147,16 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
   const m = await page.evaluate(() => {
     const text = document.querySelector('.mushaf-page__text');
     const rows = [...text.querySelectorAll('.mushaf-line')];
-    const widest = Math.max(...rows.map((r) => r.scrollWidth));
+    // THE INK, not the box: a row is `white-space: nowrap` AND justified, so its
+    // scrollWidth reports the box it was justified into - the measure itself -
+    // and a row that overflowed the box would read as fitting. A Range over the
+    // row's own contents gives the ink's width, which is what must stay inside.
+    const inkWidth = (row) => {
+      const range = document.createRange();
+      range.selectNodeContents(row);
+      return range.getBoundingClientRect().width;
+    };
+    const widest = Math.max(...rows.map(inkWidth));
     const sheet = document.querySelector('.mushaf-page');
     const juz = document.querySelector('.mushaf-page__juz-medallion');
     const cartouche = document.querySelector('.mushaf-page__surah-cartouche');

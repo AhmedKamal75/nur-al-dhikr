@@ -8,7 +8,9 @@ const ctx = await browser.newContext({ viewport: { width: W, height: H }, device
 const page = await ctx.newPage();
 await page.goto(`http://127.0.0.1:${PORT}/#/mushaf?page=538`, { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('.mushaf-page__text', { timeout: 30000 });
-await page.waitForTimeout(2200);
+// THE FONT FIRST: rows measured against a fallback face are every number wrong
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(1500);
 await page.addStyleTag({
   content: `
   .mushaf-page__band--l, .mushaf-page__band--r { display: none !important; }
@@ -16,58 +18,73 @@ await page.addStyleTag({
   body.is-mushaf-fullscreen .mushaf-lines { justify-content: flex-start !important; }
   `,
 });
-// stop the fit engine from re-fitting while the sweep sets its own scale
-await page.evaluate(() => { window.__sweep = true; });
 
 const read = () => page.evaluate(() => {
   const t = document.querySelector('.mushaf-page__text');
   const rows = [...t.querySelectorAll('.mushaf-line')];
   const head = document.querySelector('.mushaf-page__head');
   const foot = document.querySelector('.mushaf-page__footer');
+  const sheet = document.querySelector('.mushaf-page').getBoundingClientRect();
+  const ink = (row) => {
+    const r = document.createRange();
+    r.selectNodeContents(row);
+    return r.getBoundingClientRect().width;
+  };
   return {
     measure: t.clientWidth,
-    widest: Math.max(...rows.map((r) => r.scrollWidth)),
+    widestInk: +Math.max(...rows.map(ink)).toFixed(1),
     rows: rows.length,
     type: +parseFloat(getComputedStyle(t).fontSize).toFixed(2),
+    pitch: +parseFloat(getComputedStyle(rows[0]).lineHeight).toFixed(2),
     firstTop: +rows[0].getBoundingClientRect().top.toFixed(1),
     lastBottom: +rows[rows.length - 1].getBoundingClientRect().bottom.toFixed(1),
     headBottom: +head.getBoundingClientRect().bottom.toFixed(1),
     footTop: +foot.getBoundingClientRect().top.toFixed(1),
+    sheet: { w: +sheet.width.toFixed(1), h: +sheet.height.toFixed(1) },
     overflow: t.scrollHeight - t.clientHeight,
   };
 });
 
+const out = [];
 for (const inset of [8, 16, 24, 27]) {
-  // a stylesheet, not inline styles: the renderer patches the sheet and an inline
-  // style on a patched node is gone before the measurement reads it
   await page.evaluate((px) => {
     let el = document.getElementById('sweep-inset');
-    if (!el) {
-      el = document.createElement('style');
-      el.id = 'sweep-inset';
-      document.head.appendChild(el);
-    }
+    if (!el) { el = document.createElement('style'); el.id = 'sweep-inset'; document.head.appendChild(el); }
     el.textContent = `.mushaf-book { --mushaf-text-inset: ${px}px !important; }
       .mushaf-page { padding-inline: 0 !important; }
       .mushaf-page__text { padding-inline: 2px !important; }`;
-    document.querySelector('.mushaf-page-wrap').style.setProperty('--mushaf-fit-scale', '1');
+    // clear the sweep's pitch before re-fitting: the engine's height solve would
+    // otherwise measure the tall rows it made and shrink the type to fit them
+    document.querySelector('.mushaf-page').style.removeProperty('--sweep-pitch');
+    window.dispatchEvent(new Event('resize'));
+    window.dispatchEvent(new Event('orientationchange'));
   }, inset);
-  await page.waitForTimeout(350);
-  const at1 = await read();
-  const scale = at1.measure / at1.widest;      // the widest row exactly fills the measure
-  // the scale goes on the TEXT node: the wrap's style attribute is rewritten by the
-  // renderer's template on the next patch, and the sweep must not race a render
-  await page.evaluate((s) => {
-    document.querySelector('.mushaf-page__text').style.setProperty('--mushaf-fit-scale', String(s));
-  }, scale);
-  await page.waitForTimeout(300);
+  // wait for the engine to COMMIT at the new measure, on the painted page
+  await page
+    .waitForFunction(() => {
+      const w = document.querySelector('.mushaf-page-wrap');
+      return w && w.dataset.mushafFit === 'committed';
+    }, { timeout: 8000 })
+    .catch(() => {});
+  await page.waitForTimeout(700);
   let m = await read();
-  const pitch = Math.floor(((m.footTop - m.firstTop) / m.rows) * 100) / 100 - 0.5;
-  await page.evaluate((p) => document.querySelector('.mushaf-page').style.setProperty('--sweep-pitch', `${p}px`), pitch);
-  await page.waitForTimeout(250);
+  // the pitch that fills the height: set it, read where the last row lands, and
+  // correct until it clears the foot band - geometry first, then the page's own
+  // answer, because a row's box is not always its line-height
+  let pitch = Math.floor(((m.footTop - m.firstTop) / m.rows) * 100) / 100;
+  for (let pass = 0; pass < 4; pass += 1) {
+    await page.evaluate((p) => document.querySelector('.mushaf-page').style.setProperty('--sweep-pitch', `${p}px`), pitch);
+    await page.waitForTimeout(200);
+    const probe = await read();
+    const over = probe.lastBottom - (probe.footTop - 2);
+    if (over <= 0) break;
+    pitch = Math.floor((pitch - over / (probe.rows - 1)) * 100) / 100;
+  }
+  await page.waitForTimeout(200);
   m = await read();
   const label = `inset${inset}-${m.type.toFixed(2)}px-type-${pitch.toFixed(2)}px-pitch`;
-  console.log(`${label} ${JSON.stringify({ measure: m.measure, widest: m.widest, fits: m.widest <= m.measure + 1, type: m.type, pitch, rows: m.rows, firstTop: m.firstTop, lastBottom: m.lastBottom, footTop: m.footTop, overflow: m.overflow })}`);
+  out.push({ inset, ...m, pitch });
+  console.log(`${label} ${JSON.stringify({ type: m.type, pitch, measure: m.measure, widestInk: m.widestInk, fits: m.widestInk <= m.measure + 1, rows: m.rows, firstTop: m.firstTop, lastBottom: m.lastBottom, footTop: m.footTop, overflow: m.overflow })}`);
   await page.screenshot({ path: `/downloads/sweep-538-${label}.png` });
 }
 await browser.close(); server.kill();
