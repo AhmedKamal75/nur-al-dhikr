@@ -32,6 +32,8 @@ Arabic title: صفحة المصحف تملأ الشاشة
 
 Arabic: سطور الصفحة الكاملة تجري الآن من أعلى الشاشة إلى أسفلها، والصفحات التي كان أول سطر فيها وآخر سطر يُقطعان لم يبقَ فيهما قطع. وبطاقتان كانت فيهما حركة ليست في المصحف، وصار فيهما ضبط المصحف.
 
+Reviewed before the merge: agentmsg-01MAYA6MC9AF0A6KBDDGTVPJEJ
+
 ## v5.17.375 - The mushaf page takes the screen
 
 Date: 2026-12-28
