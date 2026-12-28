@@ -759,9 +759,17 @@ body.is-mushaf-fullscreen .mushaf-page {
      which is the same rule the windowed sheet follows. */
   /* the zoom lives on the BOOK, which is the page's flex container: the page is
      100% of it, so one number widens the sheet and every measure on it */
-  width: 100%;
-  block-size: 100%;
+  /* flex, not width: one page takes the whole book, two facing pages take half
+     each - a fixed 100% width made every page as wide as the book and pushed the
+     spread's first page off the screen (measured at 1280x720: the sheet at x=640,
+     the marked ayah at x=-571) */
   flex: 1 1 auto;
+  min-inline-size: 0;
+  /* the windowed rule's `width: 100%` is per PAGE and the book is two pages in a
+     spread, so it has to go: measured at 1280x720 it made each page as wide as the
+     book and pushed the first one off the screen */
+  width: auto;
+  block-size: 100%;
   /* (2026-12-28) the sheet is the screen: no band above it, none beside it. */
   margin-block: 0;
   margin-inline: 0;
@@ -772,8 +780,11 @@ body.is-mushaf-fullscreen .mushaf-book {
      a zoom grows it downward, so the width never moves and there is nothing to pan
      sideways. */
   width: 100%;
+  max-inline-size: 100%;
   block-size: 100%;
+  max-block-size: 100%;
   flex: 1 1 auto;
+  justify-content: center;
 }
 
 body.is-mushaf-fullscreen .mushaf-page__text {

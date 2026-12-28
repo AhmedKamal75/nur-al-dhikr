@@ -168,7 +168,23 @@ test('a deep link into a long surah states the slice it landed in, and still cen
   }
   console.log(`[quran-window] offsets ${JSON.stringify(series)}`);
   console.log(`[quran-window] final ${JSON.stringify(last)}`);
-  expect(Math.min(...series.filter((v) => typeof v === 'number'))).toBeLessThan(120);
+  // (2026-12-28) THE SETTLED STATE, not the best moment. The assertion used to be
+  // the MINIMUM of the series, so a regression that centred on one lucky frame and
+  // ended 146px off passed - which is precisely the defect this spec exists to
+  // catch, and the reviewer was right that the minimum is the wrong end of it. The
+  // last sample is what the reader is looking at; the series stays in the log.
+  const numeric = series.filter((v) => typeof v === 'number');
+  expect(numeric.length, 'the reader container was measurable').toBeGreaterThan(0);
+  expect(numeric[numeric.length - 1], 'the settled offset is inside the budget').toBeLessThan(120);
+  // and it does not drift back out after converging: once inside, every later
+  // sample stays inside
+  const firstInside = numeric.findIndex((v) => v < 120);
+  if (firstInside >= 0) {
+    expect(
+      numeric.slice(firstInside).every((v) => v < 120),
+      `no drift after converging: ${JSON.stringify(numeric)}`
+    ).toBe(true);
+  }
 });
 
 test('a surah with no window states its count and no range', async ({ page }) => {

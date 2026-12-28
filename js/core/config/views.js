@@ -106,6 +106,18 @@ export function resolveKidsView(view, kidsMode) {
 /** Mushaf typeface choices. `family` feeds --font-arabic-mushaf directly. */
 export const MUSHAF_FONTS = Object.freeze([
   {
+    // (2026-12-28) THE FACE THE PRINT'S FIFTEEN LINES WERE CUT IN. It ships in the
+    // Android build already (android/app/src/main/res/font, drawn by
+    // MushafPage.kt) and the web now serves the same bytes: measured on page 538
+    // at 360x800 it is the tightest of the three faces we have - its fifteen fills
+    // run 0.823 to 0.985, median 0.925 - and it is the hand the reader already
+    // reads in the app.
+    id: 'hafs',
+    name: { en: 'Uthmani Hafs (KFGQPC)', ar: 'حفص عثماني (المجمع)' },
+    sub: { en: 'The face the print was set in', ar: 'الخط الذي طُبعت به الصفحة' },
+    family: "'KFGQPC Hafs', 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif",
+  },
+  {
     id: 'amiriQuran',
     name: { en: 'Amiri Quran', ar: 'أميري قرآن' },
     sub: { en: 'Traditional, Quran-specific Naskh', ar: 'نسخ تقليدي مخصص للمصحف' },
@@ -144,7 +156,12 @@ export const MUSHAF_FONTS = Object.freeze([
 // 0.693. Every face needs 12.7-13.7px to fill its widest row, so the row never
 // constrains the size; what separates them is how much of the remaining rows'
 // width has to be paid in inter-word space, and Scheherazade pays least.
-export const DEFAULT_MUSHAF_FONT = 'scheherazade';
+// (2026-12-28) THE DEFAULT FACE IS THE ONE THE PRINT'S LINES WERE CUT IN, and it
+// is the hand the Android build already draws with. Measured on page 538 at
+// 360x800 it is also the tightest of the faces we ship (fifteen fills 0.823 to
+// 0.985, median 0.925 against Scheherazade's 0.757 low), so the page needs less
+// space added to fill its measure than it did in the old default.
+export const DEFAULT_MUSHAF_FONT = 'hafs';
 
 /**
  * (2026-12-26) The surah reader's face, from the typeface the reader chose.

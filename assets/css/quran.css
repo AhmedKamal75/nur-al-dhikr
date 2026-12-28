@@ -853,7 +853,23 @@ body.tajweed-underlines-off .tajweed {
 }
 /* A still-loading facing page holds the sheet's place as quiet skeleton
    lines on paper — never a blank hole, never a layout jump when it lands. */
-.mushaf-page--pending .mushaf-page__text {
+.mushaf-page--pending /* (2026-12-28) THE COMPLEX'S UTHMANI HAFS FACE, FOR THE WEB.
+   Served as the TTF, unmodified: the licence grants use, copy and distribution
+   and forbids modified, altered, translated, renamed - a WOFF2 conversion or a
+   subset is an alteration, so neither is done here. The file is a byte-identical
+   copy of android/app/src/main/res/font/kfgqpc_hafs_uthmanic_v22.ttf (sha256
+   a6e59510dcaf3ec99db49427321a035ed94af555ffc7d27e7f430b5fd5e179f8), so the web
+   and the app draw the same hand from the same bytes.
+   `font-display: swap` and a @font-face that is only USED by the mushaf page mean
+   the 291KB is requested when the mushaf opens and never on the boot path. */
+@font-face {
+  font-family: 'KFGQPC Hafs';
+  src: url('../fonts/kfgqpc-hafs-uthmanic-v22.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+.mushaf-page__text {
   opacity: 0.55;
 }
 
@@ -1414,6 +1430,23 @@ body.tajweed-underlines-off .tajweed {
 .mushaf-lines {
   display: block;
 }
+body.is-mushaf-fullscreen .mushaf-line {
+  /* (2026-12-28) the print's pitch, capped by the height the rows have: on a wide
+     screen 8.05cqw of the page's width asks for more than the page is tall, and
+     the rows past the block were clipped. js/app/autoFit.js measures both. */
+  line-height: var(--mushaf-row-pitch, 8.05cqw);
+}
+body.is-mushaf-fullscreen .mushaf-page__band--l,
+body.is-mushaf-fullscreen .mushaf-page__band--r {
+  /* (2026-12-28) the two side rules come off: they take 38px of measure at 360
+     wide (27px inset each side against 8), and the measure is what the type is
+     solved to. The head and foot bands stay, so the page keeps a frame at the top
+     and the foot and plain paper at the sides. */
+  display: none;
+}
+body.is-mushaf-fullscreen .mushaf-book {
+  --mushaf-text-inset: 8px;
+}
 body.is-mushaf-fullscreen .mushaf-lines {
   /* (2026-12-28) THE FIFTEEN ROWS DISTRIBUTE OVER THE HEIGHT. The page is the
      screen now, so the printed page's 8.05cqw pitch would leave the rows packed
@@ -1841,9 +1874,15 @@ body:not(.is-mushaf-manual) .view--mushaf-fullscreen .mushaf-page {
      words not filling the height. The page is now as tall as its width makes it
      (642:908, the print's), centred, and what is left of the screen is paper
      around a page rather than empty space inside one. */
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   min-height: 0;
-  width: 100%;
+  /* (2026-12-28) `width: 100%` is per PAGE, and the book holds two in a spread: it
+     made each page as wide as the book and pushed the first one off the screen
+     (measured at 1280x720 on page 42: the sheet at x=640, the marked ayah at
+     x=-571). Flex decides the share instead - the whole book for one page, half
+     each for two. */
+  width: auto;
+  min-inline-size: 0;
   /* (2026-12-27, landscape ruling) The page is as tall as the screen allows
      and as wide as that height makes it: the width cap is derived from the
      available height and the print's 642:908, so in portrait the screen's

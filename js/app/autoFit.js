@@ -205,14 +205,41 @@ function fitOneWrap(wrap, fitKey = '') {
   // hidden by the text block's overflow. One corrective pass: the row widths are
   // linear in the scale, so the ratio of the measure to the widest row is the
   // factor, and the check runs until it holds or the scale reaches its floor.
-  for (let pass = 0; pass < 3; pass += 1) {
+  for (let pass = 0; pass < 8; pass += 1) {
     const textEl = wrap.querySelector('.mushaf-page__text');
     if (!textEl) break;
+    // THE NATURAL WIDTH, from canvas with each row's computed font. A row is
+    // nowrap AND justified, so scrollWidth reports the box it was justified into -
+    // the measure - and a row that overflowed would read as fitting. This is the
+    // same measurement the engine's own byMeasure does, applied to the committed
+    // page.
+    const ctx = document.createElement('canvas').getContext('2d');
     let widest = 0;
     for (const row of textEl.querySelectorAll('.mushaf-line')) {
-      widest = Math.max(widest, row.scrollWidth);
+      const cs = getComputedStyle(row);
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      widest = Math.max(widest, ctx.measureText(row.textContent).width);
     }
-    if (!widest || widest <= textEl.clientWidth + 0.5) break;
+    // (2026-12-28) AND IT SOLVES UP AS WELL AS DOWN. The reader's ruling is that
+    // the type is as large as the width allows; the bisection lands conservative
+    // (14.177 where the measure allows 16.41 on page 538 in the Hafs face), so the
+    // widest row is driven to the measure from either side.
+    if (!widest) break;
+    if (widest <= textEl.clientWidth + 0.5) {
+      const grown = Math.min(
+        FIT_MAX,
+        Math.round(
+          Number(wrap.style.getPropertyValue('--mushaf-fit-scale')) *
+            (textEl.clientWidth / widest) *
+            1000
+        ) / 1000
+      );
+      if (Math.abs(grown - Number(wrap.style.getPropertyValue('--mushaf-fit-scale'))) < 0.002)
+        break;
+      wrap.style.setProperty('--mushaf-fit-scale', String(grown));
+      effective = grown;
+      continue;
+    }
     const corrected = Math.max(
       FIT_MIN,
       Math.round(
@@ -225,6 +252,25 @@ function fitOneWrap(wrap, fitKey = '') {
     effective = corrected;
   }
   lastAutoFit = effective;
+  // (2026-12-28) THE ROW PITCH IS THE PRINT'S, UNLESS THE PRINT'S DOES NOT FIT.
+  // The pitch is 8.05% of the page's WIDTH, which is right on a phone and absurd
+  // on a wide screen: at 1280 the fifteen rows need 1546px in a 720px page, so
+  // rows eight to fifteen were clipped by the text block's overflow - measured on
+  // page 42 at 1280x720, the marked ayah's rect was outside the block entirely.
+  // A clipped line is a lost line of Qur'an, so the pitch is the smaller of the
+  // print's and the height the rows actually have.
+  const pitchEl = wrap.querySelector('.mushaf-page__text');
+  if (pitchEl) {
+    const rows = pitchEl.querySelectorAll('.mushaf-line').length;
+    if (rows) {
+      const printPitch = (pitchEl.clientWidth / 0.878) * 0.0805; // the measure is 87.8% of the page
+      const fittedPitch = pitchEl.clientHeight / rows;
+      wrap.style.setProperty(
+        '--mushaf-row-pitch',
+        `${Math.min(printPitch, fittedPitch).toFixed(2)}px`
+      );
+    }
+  }
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress.
