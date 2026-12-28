@@ -244,6 +244,13 @@ function fitOneWrap(wrap, fitKey = '') {
   // shipped one row 0.9px outside its box. The settle is the last word; nothing
   // starts until it has had it.
   if (wrap.dataset.mushafFit === 'settling') return lastAutoFit;
+  // (2026-12-28) OUR OWN WRITES ARE NOT A REASON TO FIT AGAIN. The row pitch is
+  // written to the wrap, it changes the wrap's height, the ResizeObserver sees a
+  // resize and asks for another fit - which grows the type again from its own
+  // starting point. Measured: six fits on one page load, and pages that were
+  // committed at the measure were 5% over a moment later because a fit started
+  // after the settle. `busy` is the engine's own handwriting on the page.
+  wrap.dataset.mushafBusy = '1';
   const gen = (fitGeneration += 1);
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
@@ -414,6 +421,7 @@ function fitOneWrap(wrap, fitKey = '') {
     const el = wrap.querySelector('.mushaf-page__text');
     if (!el) {
       wrap.dataset.mushafFit = 'committed';
+      delete wrap.dataset.mushafBusy;
       return;
     }
     const { ink, out, box } = widestInk(el);
@@ -426,6 +434,7 @@ function fitOneWrap(wrap, fitKey = '') {
     // either side and it is the only thing that decides.
     if (Math.abs(ink - box) <= INK_TOLERANCE || !(ink > 0) || pass >= INK_PASS_MAX) {
       wrap.dataset.mushafFit = 'committed';
+      delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
       if (ink > box + INK_TOLERANCE) {
         // (2026-12-28) AN OVERHANG THAT DOES NOT SHRINK IS NOT A FIT FAILURE. On
@@ -453,6 +462,7 @@ function fitOneWrap(wrap, fitKey = '') {
       );
     if (next === current || (ink > box && next <= FIT_MIN)) {
       wrap.dataset.mushafFit = 'floor';
+      delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafOverflow = String(out);
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
       return;
@@ -467,6 +477,7 @@ function fitOneWrap(wrap, fitKey = '') {
     afterPaint(() => settle(0));
   } else {
     wrap.dataset.mushafFit = 'committed';
+    delete wrap.dataset.mushafBusy;
   }
   return effective;
 }
@@ -573,7 +584,10 @@ export function activateMushafAutoFit() {
   }
   active = true;
   if (typeof ResizeObserver === 'function') {
-    resizeObserver = new ResizeObserver(() => scheduleFitRefresh());
+    resizeObserver = new ResizeObserver(() => {
+      if (pageWrapEls().some((w) => w.dataset.mushafBusy === '1')) return;
+      scheduleFitRefresh();
+    });
     for (const wrap of pageWrapEls()) resizeObserver.observe(wrap);
   }
   window.addEventListener('resize', scheduleFitRefresh, { passive: true });
