@@ -61,11 +61,18 @@ export function joinPositions(word) {
  * left edge. A Range over the row's contents is what the reader sees.
  */
 function inkWidth(row) {
-  if (!row.firstChild) return 0;
-  const range = document.createRange();
-  range.selectNodeContents(row);
-  const rect = range.getBoundingClientRect();
-  return rect.width;
+  // (2026-12-28, 5.17.377) THE ROW'S OWN CHILDREN, NOT A RANGE OVER ITS
+  // CONTENTS. A Range spans everything the row contains, including the trailing
+  // marker and the spaces around it, so it read 343.9 on a row whose drawn span
+  // was 334.3 - the stretch believed the row was filled, the residual pass
+  // believed it too, and the left edge stayed 9.7px ragged while both reported
+  // success. The elements' own rects are the ink the reader sees.
+  const els = [...row.children].filter((el) => el.getBoundingClientRect().width > 0);
+  if (!els.length) return 0;
+  const rects = els.map((el) => el.getBoundingClientRect());
+  const left = Math.min(...rects.map((r) => r.left));
+  const right = Math.max(...rects.map((r) => r.right));
+  return right - left;
 }
 
 /**
@@ -176,6 +183,38 @@ export function stretchRow(row, measure) {
     // the floor binds: step back a rung and try again with the width spread
     // over more kashida and less space
     if (min === null || min >= GAP_FLOOR_PX) break;
+  }
+  // (2026-12-28, 5.17.377) THE RESIDUAL GOES INTO THE ROW'S OWN SPACING. The
+  // kashida takes the bulk of the stretch, but a tatweel is a discrete step -
+  // about 6px at this type - so a row lands up to one step short of the measure
+  // and its left edge sits ragged (339: 2.7 to 33px short per row). The
+  // remaining slack is closed in the row's own gaps instead, per row, which
+  // lands the row ON the measure and leaves the gap varying by a fraction of a
+  // pixel between rows. Spacing only ever widens here, so the floor cannot be
+  // broken by this pass; a row that still cannot close reports its slack rather
+  // than closing silently.
+  const plainGaps = words.reduce(
+    (n, w, i) => (i > 0 && words[i - 1].nextElementSibling === w ? n + 1 : n),
+    0
+  );
+  const gaps = plainGaps || Math.max(1, words.length - 1);
+  const fs = parseFloat(getComputedStyle(row).fontSize) || 16;
+  const baseEm = parseFloat(row.style.wordSpacing) || 0;
+  let residual = measure - 0.5 - inkWidth(row);
+  if (residual > 0.5) {
+    let em = baseEm + residual / (gaps * fs);
+    row.style.wordSpacing = `${em.toFixed(3)}em`;
+    // the browser rounds spacing to whole device pixels, so one correction
+    const over = inkWidth(row) - (measure - 0.5);
+    if (over > 1) {
+      em -= over / (gaps * fs);
+      row.style.wordSpacing = `${em.toFixed(3)}em`;
+    }
+    residual = measure - 0.5 - inkWidth(row);
+    if (residual > 1) {
+      row.dataset.kashidaSlack = residual.toFixed(1);
+      result.slack = +residual.toFixed(1);
+    }
   }
   return result;
 }
