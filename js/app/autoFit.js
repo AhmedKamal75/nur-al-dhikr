@@ -232,21 +232,30 @@ function widestInk(textEl) {
     // frame - measured on page 94: 344 and 348 at the SAME scale, and page 117 at
     // 1.020. An un-justified copy laid out at max-content has one answer, and it is
     // the question the fit is actually asking: how wide is this line at this size.
-    const clone = row.cloneNode(true);
-    clone.style.cssText =
-      'position:absolute;left:-99999px;top:0;width:max-content;max-width:none;text-align:start;text-align-last:start;display:block;visibility:hidden;';
-    // (2026-12-28, 5.17.377) THE CLONE MUST BE THE ROW THE PRINT SET. A clone of a
-    // live row copies its kashida and its residual spacing, so at max-content it
-    // measures the STRETCHED line - which fills the measure by construction and
-    // reads 343.8 against glyphs that draw 337.4. The bound is the print's row, so
-    // the clone is put back to clean bytes and the face's own spacing first.
-    for (const w of clone.querySelectorAll('.qword')) {
-      if (w.dataset.clean) w.textContent = w.dataset.clean;
+    // (2026-12-28, 5.17.377) MEASURE THE ROW ITSELF, PUT BACK TO THE PRINT'S ROW.
+    // A detached max-content clone was measured before the face had applied to it
+    // on some loads (fallback metrics are ~28% wider), which set a spurious upper
+    // bound and made 538 settle at 1.268 with its widest row 316 in a 344 box on
+    // four loads and 1.366 on the fifth. The row is measured where it lives: its
+    // kashida and residual spacing are lifted, its children's extent is read, and
+    // both are put back in the same synchronous pass - no clone, no font race, and
+    // the page never paints the intermediate state.
+    const saved = { ws: row.style.wordSpacing, words: [] };
+    for (const q of row.querySelectorAll('.qword')) {
+      if (q.dataset.clean) {
+        saved.words.push([q, q.textContent]);
+        q.textContent = q.dataset.clean;
+      }
     }
-    clone.style.wordSpacing = 'normal';
-    row.parentElement.appendChild(clone);
-    const w = clone.getBoundingClientRect().width;
-    clone.remove();
+    row.style.wordSpacing = 'normal';
+    const els = [...row.children].filter((e) => e.getBoundingClientRect().width > 0);
+    let w = 0;
+    if (els.length) {
+      const rs = els.map((e) => e.getBoundingClientRect());
+      w = Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left));
+    }
+    for (const [q, text] of saved.words) q.textContent = text;
+    row.style.wordSpacing = saved.ws;
     if (w > ink) ink = w;
     if (w > box + INK_TOLERANCE) out += 1;
   }
@@ -624,7 +633,13 @@ function fitOneWrap(wrap, fitKey = '') {
     }
     let next;
     if (lo && hi) next = (lo + hi) / 2;
-    else if (lo) next = Math.min(FIT_MAX, lo + Math.max(0.004, lo * 0.02));
+    // (2026-12-28, 5.17.377) GROW BY THE RATIO, NOT BY 2%. A 2% step needs ~16
+    // passes to cross from 1.0 to 1.37, and the cap fires long before that - so a
+    // page that started low committed at the last scale that happened to fit
+    // (538: 1.268 with the widest row at 316 in a 344 box) while the same page on
+    // another load started near the answer and reached 1.366. That is the whole
+    // bimodality: two starts, one cap. The ratio step lands on the box in one pass.
+    else if (lo) next = Math.min(FIT_MAX, Math.max(lo + 0.004, lo * (box / Math.max(ink, 1))));
     else next = Math.max(FIT_MIN, hi * (box / ink));
     next = Math.min(FIT_MAX, Math.max(FIT_MIN, Math.round(next * 1000) / 1000));
     if (next === current) {
@@ -655,6 +670,7 @@ function fitOneWrap(wrap, fitKey = '') {
       }
       return;
     }
+    wrap.dataset.fitTrace = `${wrap.dataset.fitTrace || ''}${current.toFixed(3)}:${Math.round(ink)}>${next.toFixed(3)} `;
     wrap.style.setProperty('--mushaf-fit-scale', String(next));
     effective = next;
     lastAutoFit = next;
