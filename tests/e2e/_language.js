@@ -173,11 +173,12 @@ export const ALLOW_LITERALS = [
   },
   {
     text: 'Regular',
-    why: 'a font weight’s own name, printed in Latin beside the family in the Sources row: “Amiri (Regular وBold وAmiri Quran)”. A weight name is not a translated word - the face calls itself Regular in every language, and inventing an Arabic word for it would name a weight the font does not have.',
+    reason:
+      'a font weight’s own name, printed in Latin beside the family in the Sources row: “Amiri (Regular وBold وAmiri Quran)”. A weight name is not a translated word - the face calls itself Regular in every language, and inventing an Arabic word for it would name a weight the font does not have.',
   },
   {
     text: 'Bold',
-    why: 'the other weight name in the same Sources row, for the same reason.',
+    reason: 'the other weight name in the same Sources row, for the same reason.',
   },
   {
     text: 'Amiri',

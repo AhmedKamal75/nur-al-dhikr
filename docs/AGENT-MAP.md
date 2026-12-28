@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 304 — data files: 34 — tests: 444
-- exhaustive dump: `docs/agent-map-full.md` (782 entries)
+- js modules: 304 — data files: 34 — tests: 445
+- exhaustive dump: `docs/agent-map-full.md` (783 entries)
 
 ## 1. The spine: chrome section → routes → view module
 

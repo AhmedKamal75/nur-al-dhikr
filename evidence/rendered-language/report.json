@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "head": "8e652b74",
-    "measuredPathsDirtyCount": 1
+    "head": "1686a652",
+    "measuredPathsDirtyCount": 0
   },
-  "generatedAt": "2026-12-26T13:28:25.991Z",
+  "generatedAt": "2026-12-28T07:39:59.925Z",
   "enforcing": true,
   "routes": 42,
   "cells": [
@@ -329,6 +329,10 @@
         "reason": "a dataset’s own name, cited in the provenance"
       },
       {
+        "text": "Quranic Arabic Corpus",
+        "reason": "the corpus’s own name, printed in Latin by its owner, cited beside its Arabic name in the About provenance line (about.quranCorpus). Same shape as Arabic101 and hadith-api: a proper noun the reader may want to look up, and translating it would make it unlookupable."
+      },
+      {
         "text": "تذكير زكاة الفطر (28 رمضان)",
         "reason": "static Arabic copy in js/core/i18n/ar.js carries a Latin day number. This is a translation edit, not a formatting one: the string is a sentence with a date inside it, so the fix belongs in the copy and clears when the reminder text is re-translated. Listed by its exact text rather than by selector so the exemption cannot swallow the toggle row it sits in."
       },
@@ -343,6 +347,54 @@
       {
         "text": "يُطلق مرة صباح 28 رمضان من كل عام.",
         "reason": "the same reminder’s supporting line, same cause and same clearer: a Latin day number inside static Arabic copy."
+      },
+      {
+        "text": "QUL",
+        "reason": "the Quranic Universal Library’s own name, printed in Latin by its owner and cited in the Sources row for the Madinah mushaf’s page and line division. Same shape as Arabic101 and hadith-api: a proper noun the reader may want to look up, and transliterating it would make it unlookupable."
+      },
+      {
+        "text": "Tanzil",
+        "reason": "a translation provider’s own name, cited in the Sources row for the Urdu, French and Turkish translations. Same shape as QUL: a proper noun the reader may want to look up."
+      },
+      {
+        "text": "quranenc",
+        "reason": "a translation provider’s own name, cited beside Tanzil in the same Sources row. Printed in Latin by its owner."
+      },
+      {
+        "text": "Kais Dukes et al.",
+        "reason": "the authors of the Quranic Arabic Corpus, cited as a citation in the Sources row for the grammar and morphology. A citation names its authors as they published them."
+      },
+      {
+        "text": "cpfair/quran-tajweed",
+        "reason": "a repository’s own name, cited as the source of the tajweed rules in the Sources row. A repository name is a locator: the reader can search it and an Arabicised form would not resolve."
+      },
+      {
+        "text": "Amiri Quran",
+        "reason": "a typeface’s own family name, printed in Latin in the Sources row for the fonts. Listed separately from Amiri because the longer name is the one that appears in the row."
+      },
+      {
+        "text": "Regular",
+        "why": "a font weight’s own name, printed in Latin beside the family in the Sources row: “Amiri (Regular وBold وAmiri Quran)”. A weight name is not a translated word - the face calls itself Regular in every language, and inventing an Arabic word for it would name a weight the font does not have."
+      },
+      {
+        "text": "Bold",
+        "why": "the other weight name in the same Sources row, for the same reason."
+      },
+      {
+        "text": "Amiri",
+        "reason": "a typeface’s own name, printed in Latin in the Sources row for the fonts, as Scheherazade New already is."
+      },
+      {
+        "text": "SIL OFL 1.1",
+        "reason": "a licence identifier the reader may want to look up, like CC0 and Unlicense above."
+      },
+      {
+        "text": "CC BY 4.0",
+        "reason": "a licence identifier the reader may want to look up, like CC0 and Unlicense above. The version is part of the identifier."
+      },
+      {
+        "text": "CC BY 3.0",
+        "reason": "the same licence identifier at the version Tanzil publishes under."
       },
       {
         "text": "Scheherazade New",
