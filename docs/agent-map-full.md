@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 304 — data files: 34 — tests: 445
+- js modules: 304 — data files: 34 — tests: 446
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9191,6 +9191,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/counter-rules.test.js` — v5.2.25 counter-standards wave, permanent. Rule 1 (threshold): taps increment 1/3 → 2/3 → 3/3; nothing dismisses before count == target; completion stamps the day and completes. (pins: `../js/core/state.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/domain/reflections.js`, `../js/services/tasbih.js`, `../js/ui/card.js`)
 - `tests/cr105-offline-size-line.test.js` — CR-105. The management disclosure's summary line reported the catalog's full size as content on the device, so an empty device read "150 MB available for on-device (pins: `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`)
 - `tests/cross-tab.test.js` — (v5.17.226, C41) two tabs, one snapshot. The failure this covers is silent: the whole persisted app is one localStorage key, so a second tab's write replaces the first tab's notes, (pins: `../js/app/drawer.js`, `../js/core/crossTab.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/storage.js`, `../js/ui/staleBanner.js`)
+- `tests/css-at-rules.test.js` — - (2026-12-28) an at-rule that must be top level is never written inside a selector. The fault this pins: the Hafs @font-face was inserted between (pins: —)
 - `tests/cssDesign.test.js` — Phase A (v3.11) design-system gates. These tests make the v3.11 token/contrast/focus/touch-target work permanent policy: (pins: `../js/core/config.js`, `../js/domain/tajweed.js`)
 - `tests/custom-card-reorder.test.js` — OPEN-ISSUES #10 verification: custom library card-level reorder under the shared lens. moveItem pool + visibleCategoryItems reader + category.js buttons (pins: `../js/core/config.js`, `../js/core/schema.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`)
 - `tests/dailyAyah.test.js` — B-4: the restored verse-of-the-day theme bias. Keyword matching is substring on plain text (no network, no curated lists that could drift); hostile shapes degrade, never throw. (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/domain/dailyAyah.js`, `../js/views/home.js`, `../js/views/settings.js`)

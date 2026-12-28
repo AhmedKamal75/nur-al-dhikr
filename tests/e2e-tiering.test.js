@@ -158,6 +158,12 @@ test('the tag counts are the ones the commit message reports', () => {
   // geometry - its width, its type, its row count, whether a row leaves it, and
   // whether the far edge is reachable - so it is a geometry test and says so. It
   // was pinned and untagged, which is what this test is for.
-  assert.equal(geometry, 57, `@geometry count moved to ${geometry}`);
+  // (2026-12-28) 57 -> 58: mushaf-face-registered pins 390x844, the phone the
+  // mushaf is read on, and reads the computed style of the page's text - the
+  // face in document.fonts, the family it resolves to, and its opacity. It is
+  // the test that would have caught the @font-face the parser discarded and the
+  // dimming rule that escaped its selector, both of which every other mushaf
+  // test passed through.
+  assert.equal(geometry, 58, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

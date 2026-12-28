@@ -852,8 +852,12 @@ body.tajweed-underlines-off .tajweed {
     inset -18px 0 28px -22px rgba(0, 0, 0, 0.45);
 }
 /* A still-loading facing page holds the sheet's place as quiet skeleton
-   lines on paper — never a blank hole, never a layout jump when it lands. */
-.mushaf-page--pending /* (2026-12-28) THE COMPLEX'S UTHMANI HAFS FACE, FOR THE WEB.
+   lines on paper - never a blank hole, never a layout jump when it lands. */
+.mushaf-page--pending .mushaf-page__text {
+  opacity: 0.55;
+}
+
+/* (2026-12-28) THE COMPLEX'S UTHMANI HAFS FACE, FOR THE WEB.
    Served as the TTF, unmodified: the licence grants use, copy and distribution
    and forbids modified, altered, translated, renamed - a WOFF2 conversion or a
    subset is an alteration, so neither is done here. The file is a byte-identical
@@ -868,9 +872,6 @@ body.tajweed-underlines-off .tajweed {
   font-display: swap;
   font-weight: 400;
   font-style: normal;
-}
-.mushaf-page__text {
-  opacity: 0.55;
 }
 
 /* --- Topbar (windowed) ------------------------------------------------ */
