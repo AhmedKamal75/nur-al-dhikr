@@ -1127,6 +1127,31 @@ jobs:
   # branch instead of on main. This release adds it REPORT-ONLY — it has no dependents, so a
   # violation reds the push run and nothing else. 5.17.298 moves Pages onto a
   # workflow deploy that needs this job, which is when it starts blocking.
+  verdict-gate:
+    name: verdict gate (the release note cites its verdict)
+    # (2026-12-28, reviewer G3) THE VERDICT MUST BE CHECKED WHERE THE PUSH LANDS.
+    # The marker and the hook live in a working copy, and this environment disables
+    # git hooks outright, so a guard that lives where the pushing happens can be
+    # stepped around by the thing it watches. This one runs in CI on main, after the
+    # push: the newest docs/RELEASES.md entry must carry
+    # "Reviewed before the merge: <message id>" AND be the release sw.js says it is
+    # shipping, so a stale note cannot pass for the bytes on main.
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.e2e_grep
+    runs-on: ubuntu-latest
+    needs: preflight
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: The release note cites its verdict and is the release at this head
+        run: node scripts/verdict-gate.mjs --ref "${{ github.sha }}"
+
   shell-version-guard:
     name: shell version guard (report only)
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.e2e_grep

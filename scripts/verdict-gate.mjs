@@ -50,7 +50,10 @@ const refIndex = process.argv.indexOf('--ref');
 if (refIndex !== -1 && process.argv[refIndex + 1]) {
   const sha = process.argv[refIndex + 1];
   try {
-    execFileSync('git', ['cat-file', '-e', `${sha}:docs/RELEASES.md`], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('git', ['cat-file', '-e', `${sha}:docs/RELEASES.md`], {
+      cwd: ROOT,
+      stdio: 'pipe',
+    });
   } catch {
     console.error(`verdict-gate: ${sha} has no docs/RELEASES.md; nothing to read.`);
     process.exit(1);
@@ -61,6 +64,26 @@ const entry = newestEntry(readFileSync(join(ROOT, 'docs/RELEASES.md'), 'utf8'));
 const id = verdictIdOf(entry);
 const version = (entry.match(/^## (v[\d.]+)/m) || [])[1] || 'the newest entry';
 
+// (2026-12-28, reviewer item 3) THE NOTE MUST BE THE RELEASE THAT SHIPPED. A gate
+// that reads the newest entry passes on a STALE note: leave 5.17.370's entry at
+// the top of RELEASES.md, with its verdict id, and every push after it is green
+// while the bytes that shipped are 5.17.375's. The shell's own VERSION is the
+// release that is actually on main, so the two must be the same version.
+const shell = readFileSync(join(ROOT, 'sw.js'), 'utf8');
+const shellVersion = (shell.match(/const VERSION = 'nur-al-dhikr-(v[\d.]+)'/) || [])[1] || '';
+if (!shellVersion) {
+  console.error('verdict-gate: sw.js carries no VERSION string; nothing to tie the note to.');
+  process.exit(1);
+}
+if (version !== shellVersion) {
+  console.error(
+    `verdict-gate: the newest release note is ${version} but the shell at this head is ${shellVersion}.`
+  );
+  console.error('verdict-gate: a note for an older release cites a verdict for bytes that are');
+  console.error('verdict-gate: no longer shipping. Add the entry for the release at this head.');
+  process.exit(1);
+}
+
 if (!id) {
   console.error(`verdict-gate: ${version} carries no "Reviewed before the merge: <id>" line.`);
   console.error('verdict-gate: main receives a release only when the note names the message the');
@@ -68,3 +91,4 @@ if (!id) {
   process.exit(1);
 }
 console.log(`verdict-gate: ${version} cites the verdict it was reviewed under (${id}).`);
+console.log(`verdict-gate: and it is the release at this head (sw.js ${shellVersion}).`);
