@@ -133,9 +133,6 @@ test('sanitizeMushafPrefs accepts valid values unchanged', () => {
     translationPanel: true,
     spread: false,
     autoFit: true,
-    // (2026-12-27) facsimilePages (boolean, default false) - the printed-page
-    // facsimile as a mode a reader can ask for, rather than the default page.
-    facsimilePages: false,
   });
 });
 

@@ -147,7 +147,6 @@ export function sanitizeMushafPrefs(raw) {
     lineSpacing: asNumber(p.lineSpacing, 1, 0.85, 1.3),
     pageFlipAnimation: asBool(p.pageFlipAnimation, true),
     // (2026-12-27) The facsimile mode, off unless a reader asks for it.
-    facsimilePages: asBool(p.facsimilePages, false),
     wordByWordStudy: asBool(p.wordByWordStudy, true),
     // (v5.17.347) Off for a new install. This is the tap-a-word study cue, and
     // on the reader it drew a coloured dotted line under every word of every

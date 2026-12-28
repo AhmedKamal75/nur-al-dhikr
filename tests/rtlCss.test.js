@@ -16,15 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSS_DIR = join(HERE, '..', 'assets', 'css');
-// (5.17.357) mushaf-composite.css is generated from the printed page's own
-// plate and places the print's art and glyph lines at the plate's absolute
-// coordinates. Those are physical by construction - they come from a page image,
-// not from a layout flow - and every rule in it is scoped to the composite
-// article, so it cannot reach another surface. It is the one sheet exempt.
-const GENERATED_PHYSICAL = ['mushaf-composite.css'];
-const CSS_FILES = readdirSync(CSS_DIR).filter(
-  (f) => f.endsWith('.css') && !GENERATED_PHYSICAL.includes(f)
-);
+const CSS_FILES = readdirSync(CSS_DIR).filter((f) => f.endsWith('.css'));
 
 const PHYSICAL_RE =
   /(margin-left|margin-right|padding-left|padding-right|border-left|border-right)\s*:|text-align\s*:\s*(left|right)|(?<![a-zA-Z-])(left|right)\s*:/;

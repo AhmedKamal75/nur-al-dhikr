@@ -18,14 +18,6 @@ export const ROUTE_CSS = Object.freeze({
     views: Object.freeze([VIEWS.MUSHAF, VIEWS.QURAN, VIEWS.ROOTS]),
     href: 'assets/css/quran.css',
   }),
-  // (2026-12-27) the two composite pages' own styles, scoped under
-  // .mushaf-page--composite. Same views as quran.css: it can only match a
-  // mushaf page, and every one of its selectors is scoped, so it cannot leak.
-  // (2026-12-27) The facsimile's stylesheet is NOT a route stylesheet any more.
-  // The printed-page mode is off by default (mushafPrefs.facsimilePages), so a
-  // default reader was downloading a stylesheet whose every selector is scoped
-  // to a class no default page carries. It is loaded on demand by the reader
-  // when the mode is on - see ensureFacsimileStylesheet in views/mushafReader.js.
   tajweedCourse: Object.freeze({
     views: Object.freeze([VIEWS.TAJWEED_COURSE]),
     href: 'assets/css/tajweed-course.css',

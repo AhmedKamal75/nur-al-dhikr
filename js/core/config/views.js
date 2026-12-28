@@ -791,7 +791,6 @@ export const DEFAULT_SETTINGS = Object.freeze({
     // its line and verse divisions, its marks) rather than its paper. A reader
     // who memorised from that exact print can still ask for that page, so the
     // work is kept rather than deleted - it is a mode, not a mistake.
-    facsimilePages: false,
     wordByWordStudy: true, // tap a word for grammar/i'rab/sarf/meaning
     wordUnderline: false, // study cue: opt-in, never drawn on a fresh install
     tajweedColoring: false, // color-code Qalqalah/Ghunnah/Madd/etc. — off by default so first-time readers see plain text

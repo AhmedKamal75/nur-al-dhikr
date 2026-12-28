@@ -19,10 +19,7 @@ test('E: mushafReader.js stays lean (no re-growth)', () => {
 
 test('E: mushafReader.js imports only layers + its extracted parts', () => {
   const allowedPrefixes = ['../core/', '../ui/', '../domain/', '../services/'];
-  // (5.17.357) the two composite pages' markup, generated from the page
-  // agent's bundle by scripts/build-mushaf-composite.mjs. It is data the view
-  // renders, not a layer it grew into.
-  const allowedData = ['../data/mushafComposite.js'];
+
   const allowedViews = [
     './tafsirPanel.js',
     './khatma.js',
@@ -48,10 +45,7 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     './mushafSheet.js',
   ];
   const offenders = importsOf(src('js/views/mushafReader.js')).filter(
-    (spec) =>
-      !allowedData.includes(spec) &&
-      !allowedPrefixes.some((p) => spec.startsWith(p)) &&
-      !allowedViews.includes(spec)
+    (spec) => !allowedPrefixes.some((p) => spec.startsWith(p)) && !allowedViews.includes(spec)
   );
   assert.deepEqual(offenders, [], `unexpected mushafReader imports: ${offenders.join(', ')}`);
 });

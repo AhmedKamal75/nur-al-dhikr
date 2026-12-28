@@ -55,8 +55,6 @@ import {
 // so the book and the jump drawer's "you are here" cannot drift apart — see
 // mushafRoutePage() there.
 import { mushafRoutePage } from './mushafJump.js';
-import { MUSHAF_COMPOSITE_PAGES } from '../data/mushafComposite.js';
-import { ensureFacsimileStylesheet } from '../domain/mushafFacsimile.js';
 import { mushafSurahBannerHTML } from './mushafSurahBanner.js';
 import { createVerseMarkup } from './mushafAyahMarkup.js';
 import * as tafsirPanel from './tafsirPanel.js';
@@ -324,31 +322,6 @@ export function renderMushaf(state, { preview = false } = {}) {
   // active typeface per page wrap (orthography per typeface, P0-2a).
   const fontAttr = ` data-mushaf-font="${font.id}"`;
   const pageArticle = (pageNum, doc) => {
-    // (2026-12-27) TWO PAGES ARE THE PRINTED PAGE ITSELF. Pages 538 and 537
-    // ship as the Complex's own composite: its page font, its frame, its
-    // strips and medallions, and a selectable text layer whose spans already
-    // carry this app's tap contract (built by scripts/build-mushaf-composite.mjs
-    // from the page agent's bundle). Nothing here draws them, and the auto-fit
-    // never touches them: it measures .mushaf-line rows and a composite has
-    // none, so it returns 0 and leaves the page alone.
-    //
-    // THE TAP DEPENDS ON TWO SOURCES AGREEING. Each span's verse comes from the
-    // page's own data-v; the line grid is the cross-check, and
-    // tests/composite-page-word-counts.test.js asserts they agree span for span
-    // and that the resolved keys are exactly the corpus's words for the page.
-    // The grid was wrong on 154 pages until 5.17.356, so the check is not
-    // ceremony - it is the thing that keeps the two in step.
-    // (2026-12-27) THE FACSIMILE IS A MODE, NOT THE PAGE: the brief is the
-    // print's DATA, not its paper, so the plate sits behind
-    // mushafPrefs.facsimilePages, off by default and kept rather than deleted.
-    const composite = prefs.facsimilePages ? MUSHAF_COMPOSITE_PAGES[String(pageNum)] : null;
-    if (composite) ensureFacsimileStylesheet();
-    if (composite) {
-      return `
-      <article class="mushaf-page mushaf-page--composite ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'}" data-composite-page="${pageNum}" dir="rtl" lang="ar">
-        ${composite}
-      </article>`;
-    }
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid

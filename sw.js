@@ -34,20 +34,6 @@ const APP_SHELL = [
   'assets/css/components.css',
   'assets/css/cards.css',
   'assets/css/quran.css',
-  // (2026-12-27) THE PLATE IS NOT PRECACHED. The two pages, the frame, the
-  // strips and the per-page glyph fonts - 39 files, the bulk of the facsimile -
-  // used to sit in APP_SHELL, so every fresh install downloaded them for a mode
-  // that is off by default (mushafPrefs.facsimilePages). They are fetched at
-  // runtime the first time a reader turns the mode on: a mode can afford one
-  // fetch, every reader should not pay for it.
-  //
-  // Its stylesheet and its module stay precached, because every CSS file and the
-  // entry module are part of what "the app opens offline" means, and the
-  // contracts test asserts it. They are 66 KB between them; the plate is the
-  // weight.
-  'assets/css/mushaf-composite.css',
-  'js/data/mushafComposite.js',
-  'js/domain/mushafFacsimile.js',
   'assets/css/tajweed-course.css',
   'assets/css/animations.css',
   'assets/css/desktop.css',
