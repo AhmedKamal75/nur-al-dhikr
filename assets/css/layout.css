@@ -746,7 +746,33 @@ body.is-mushaf-fullscreen .mushaf-page-wrap {
 body.is-mushaf-fullscreen .mushaf-page {
   display: flex;
   flex-direction: column;
+  /* (2026-12-28) THE PAGE SCALES AS ONE THING. Its own width carries the manual
+     zoom (--mushaf-page-zoom, set from app/autoFit.js as slider / fitted scale),
+     and every measure inside the page - the frame bands, the 8.05cqw row pitch,
+     the 3.22cqw type, the corner cartouches, the page number - is a fraction of
+     that width. So a zoom widens the page and everything on it grows together:
+     no ink can leave the frame, and the sheet simply becomes taller than the
+     screen, which is what the wrap scrolls. Before this the page stayed the
+     width of the screen while the type grew, so at 2.0 a 23.06px font sat on a
+     28.8px pitch and the ink crossed the top band and the next row.
+     aspect-ratio, not a height: the print page's shape comes from its own width,
+     which is the same rule the windowed sheet follows. */
+  /* the zoom lives on the BOOK, which is the page's flex container: the page is
+     100% of it, so one number widens the sheet and every measure on it */
+  width: 100%;
+  aspect-ratio: 1 / 1.4147;
+  flex: 0 0 auto;
+  margin-block: auto;
+  margin-inline: 0;
   min-block-size: 0;
+}
+body.is-mushaf-fullscreen .mushaf-book {
+  /* (2026-12-28) the book carries the manual zoom (app/autoFit.js writes
+     --mushaf-page-zoom as slider / fitted scale). At 1 the sheet is exactly the
+     box it fits in, so nothing changes for a reader who never touches the
+     control; above 1 the sheet is wider than the screen and the wrap scrolls. */
+  width: calc(100% * var(--mushaf-page-zoom, 1));
+  flex: 0 0 auto;
 }
 body.is-mushaf-fullscreen .mushaf-page__text {
   min-block-size: 0;
@@ -762,6 +788,37 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page__text {
 }
 body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
   touch-action: pan-x pan-y;
+  /* auto inline margins would centre the sheet and put half its overflow at a
+     negative offset, which no scroll can reach; the alignment above owns it */
+  justify-content: flex-start;
+  /* (2026-12-28) a zoomed sheet is wider and taller than the screen, so the wrap
+     scrolls both ways rather than the text block scrolling inside a page that
+     cannot hold its own letters. The page keeps its frame and its 15 rows.
+     `safe center` is load-bearing: a plain centre puts the overflow on BOTH
+     sides, and the half that lands at a negative inline offset is not reachable
+     by scrolling - measured at 589px wide in a 360px wrap, scrollWidth read 360
+     and the end of every line was simply unreachable. `safe` falls back to the
+     start when the page is bigger than the box, so the overflow is all on one
+     side and the reader can pan to it. */
+  align-items: safe center;
+  overflow: auto;
+}
+body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-book {
+  /* (2026-12-28) start-aligned, so a sheet wider than the screen overflows to
+     ONE side and that side is scrollable. Centred, the overflow split in two and
+     the half at a negative offset was unreachable: at 589px in a 360px wrap,
+     scrollWidth read 360 and the end of every line was gone. */
+  justify-content: flex-start;
+  align-self: flex-start;
+  /* the same rule on the block axis: a centred sheet taller than the screen had
+     its top edge at a negative offset with scrollTop already 0, so the top band,
+     the surah cartouche and the juz medallion could not be reached at all */
+  margin-block: 0;
+}
+body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
+  /* room to scroll the page's foot clear of the floating controls: the page
+     number sat under the bar with nothing to scroll past it */
+  padding-block-end: calc(var(--space-4) + 54px + env(safe-area-inset-bottom, 0px));
 }
 
 /* v4.1 — landscape safe areas (notched phones in landscape keep the

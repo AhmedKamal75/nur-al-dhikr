@@ -35,7 +35,7 @@
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
-import { rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
+import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -198,6 +198,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // Commit: the fit var wins over the user var in fullscreen (min()
   // semantics deliberately NOT applied here — see the header contract).
   wrap.style.setProperty('--mushaf-fit-scale', String(effective));
+  lastAutoFit = effective;
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress.
@@ -211,6 +212,14 @@ function fitOneWrap(wrap, fitKey = '') {
  *  Manual mode (prefs.autoFit === false) skips measuring and commits
  *  the person's own slider scale to every wrap through the same var —
  *  one render path, no branches in the stylesheet. */
+// (2026-12-28) THE LAST AUTO FIT, in module memory. The manual scale is a
+// multiple of the fit, and the fit has to outlive a render: the wrap's own
+// --mushaf-fit-scale is rewritten by the template on every patch, and the
+// remembered fit in domain/mushafFit.js is keyed by the manual setting once the
+// reader has touched the control, so neither can answer "what did this box fit
+// at before the zoom". One number, written on every auto commit.
+let lastAutoFit = 0;
+
 export function refreshMushafFit() {
   if (!active) return;
   const wraps = pageWrapEls();
@@ -219,13 +228,56 @@ export function refreshMushafFit() {
   if (prefs.autoFit === false) {
     const manual = Math.min(FIT_MAX, Math.max(FIT_MIN, Number(prefs.fontScale) || 1));
     for (const wrap of wraps) {
-      wrap.style.setProperty('--mushaf-fit-scale', String(manual));
+      // (2026-12-28) THE MANUAL SCALE IS A MULTIPLE OF THE FITTED ONE, and the
+      // page's own width carries the multiple. Writing the slider straight into
+      // --mushaf-fit-scale grew the TYPE inside a page that stayed the width of
+      // the screen, so the rows kept the print's 8.05cqw pitch while the glyphs
+      // grew past it: measured at 360x800, scale 2.0 gave a 23.06px font on a
+      // 28.8px line, ink over the top band, the corner cartouches and the next
+      // row. A page cannot grow its letters and keep its width - the rows are
+      // fixed words - so the page grows: --mushaf-page-zoom widens the page, and
+      // every measure inside it (frame, pitch, type, cartouches, number) is a
+      // fraction of that width, which is what makes them scale as one thing.
+      // The base is what the sheet FITS at in this box, so the slider's 1.0 is
+      // "the page as it lands". It is not re-measured here: with the page's shape
+      // now held by aspect-ratio, a fit measured inside manual mode reads a
+      // different box (0.916 where the sheet fits at 1.054 on a 360x800 screen),
+      // and the first touch of the control then shrank the type by 5.6% - the
+      // fault this whole change exists to remove. The base is captured where it
+      // is known: at the moment manual mode takes over (takeoverManualZoom), or
+      // from the fit this box last committed while auto-fit was on.
+      let base = Number(wrap.dataset.mushafManualBase || 0);
+      if (!(base > 0)) {
+        base =
+          Number(committedFitScale(mushafFitKey({ autoFit: true }, wrapBox(wrap)))) ||
+          lastAutoFit ||
+          manual;
+        wrap.dataset.mushafManualBase = String(base);
+      }
+      wrap.style.setProperty('--mushaf-fit-scale', String(base));
+      wrap.style.setProperty('--mushaf-page-zoom', String(manual / base));
       wrap.dataset.mushafFit = 'committed';
       rememberMushafFit(manual, mushafFitKey(prefs, wrapBox(wrap)));
+      // A zoomed sheet is wider than the screen, and the page's own start is its
+      // RIGHT edge (the book is RTL). The wrap is an LTR scroll container, so its
+      // resting scrollLeft is the far right: without this the reader lands on the
+      // end of every line and has to pan backwards to find the beginning.
+      const settle = () => {
+        try {
+          wrap.scrollLeft = wrap.scrollWidth - wrap.clientWidth;
+          wrap.scrollTop = 0;
+        } catch {
+          /* a detached wrap cannot scroll; the next pass re-queries */
+        }
+      };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(settle);
+      else settle();
     }
     return;
   }
   for (const wrap of wraps) {
+    delete wrap.dataset.mushafManualBase;
+    wrap.style.removeProperty('--mushaf-page-zoom');
     // Re-observe the live node every pass: the string→DOM patch may have
     // replaced the sheet after our last run — observing a dead node
     // would stall the loop one resize away from the fixed point.
@@ -318,7 +370,27 @@ export function updateMushafAutoFitLifecycle(state) {
 export function takeoverManualZoom() {
   const st = store.getState();
   if (st.mushafFullscreen === true && st.settings?.mushafPrefs?.autoFit !== false) {
-    store.dispatch(actions.updateMushafPrefs({ autoFit: false }));
+    // (2026-12-28) THE FIT ON SCREEN IS THE MANUAL BASE, captured here because
+    // this is the only moment it is known: one dispatch later the engine is in
+    // manual mode and the sheet's fitted scale is no longer in the store or the
+    // DOM. The manual scale is a multiple of this number, never a replacement
+    // for it - replacing it was the control that shrank the type.
+    let fitted = lastAutoFit;
+    for (const wrap of pageWrapEls()) {
+      const onScreen = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
+      if (onScreen > 0) {
+        wrap.dataset.mushafManualBase = String(onScreen);
+        fitted = onScreen;
+      }
+    }
+    // (2026-12-28) AND THE CONTROL STARTS WHERE THE PAGE IS. The slider's own
+    // 1.0 is not the fitted scale - on a 360x800 screen the sheet fits at 1.054 -
+    // so a reader who touches the control at its rest position used to SHRINK
+    // the type by 5.6% on their first nudge. Handing the fitted scale to the
+    // slider makes the first step a step up from what is on screen, which is the
+    // only reading of a size control that survives contact with a reader.
+    const start = Math.round(Math.min(FIT_MAX, Math.max(FIT_MIN, fitted || 1)) * 20) / 20;
+    store.dispatch(actions.updateMushafPrefs({ autoFit: false, fontScale: start }));
   }
 }
 
