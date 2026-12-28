@@ -1844,7 +1844,7 @@ export const en = {
     'Grammar and morphology for every word: the Quranic Arabic Corpus (Kais Dukes et al.), from its cleaned edition. Credited to its authors.',
   'about.attribRow8': 'Tajweed rules: cpfair/quran-tajweed. CC BY 4.0.',
   'about.attribRow9':
-    'Type: Amiri (Regular, Bold and Amiri Quran) and Scheherazade New, each under the SIL OFL 1.1 licence; and the Complex\u2019s Uthmani Hafs face in the Android build, under the Complex\u2019s own licence.',
+    'Type: Amiri (Regular, Bold and Amiri Quran) and Scheherazade New, each under the SIL OFL 1.1 licence; and the Complex\u2019s Uthmani Hafs face, which draws the mushaf page in the web app and in the Android build, under the Complex\u2019s own licence.',
   'about.attribFilesTitle': 'Your own files',
   'about.attribFilesBody': 'These are files you added to your library. They are yours, not ours.',
   'about.version': 'Version',
