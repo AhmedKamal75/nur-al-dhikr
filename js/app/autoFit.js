@@ -530,6 +530,7 @@ function fitOneWrap(wrap, fitKey = '') {
       // the spread's second page still ran 38.1px past its box with the pitch
       // solved at a trial scale, and -3.9px once solved at the committed one.
       pitchEachPage(wrap);
+      settlePitchEverywhere();
       wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
@@ -714,7 +715,38 @@ function scheduleFitRefresh() {
   requestAnimationFrame(() => {
     rafPending = false;
     refreshMushafFit();
+    // (2026-12-28, 5.17.376) THE PITCH IS SOLVED AGAIN ONCE THE FACE IS IN. A row
+    // is taller than its line box by however much its glyphs and marks need, and
+    // that number is not knowable until the face has loaded: page 35 measured 709
+    // of block before the face landed and 753.9 after, in a 742 box, so a solve
+    // that ran early declared the page filled and nothing re-asked. The refit
+    // above can also be skipped when a cached scale is reused, so the pitch is
+    // resolved here explicitly, on every wrap, after the fonts are ready.
+    settlePitchEverywhere();
   });
+}
+
+/**
+ * (2026-12-28, 5.17.376) THE PITCH SETTLES OVER A FEW FRAMES, because the face
+ * lands after the fit. A row is taller than its line box by whatever its glyphs
+ * and marks need, and that is not knowable until the face is in: page 35 measured
+ * a 709px block before the face landed and 753.9 after, in a 742px box - so a
+ * solve that ran early declared the page filled and nothing re-asked. Each pass
+ * re-solves every wrap and stops as soon as nothing is over; six frames is the
+ * bound, and a page that is still over after them is a page the type solve has to
+ * answer, which pitchEachPage does by lowering the type.
+ */
+function settlePitchEverywhere(passes = 6) {
+  let left = passes;
+  const step = () => {
+    const wraps = pageWrapEls();
+    if (!wraps.length) return;
+    for (const wrap of wraps) pitchEachPage(wrap);
+    left -= 1;
+    if (left <= 0) return;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function pitchEachPage(wrap) {
@@ -763,6 +795,31 @@ function pitchEachPage(wrap) {
       const next = Math.max(fittedPitch * 0.7, pitch - over / rowEls.length);
       if (Math.abs(next - pitch) < 0.05) break;
       pitch = next;
+      pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+    }
+    // (2026-12-28, 5.17.376) WHEN THE PITCH CANNOT ABSORB IT, THE TYPE COMES DOWN.
+    // The pitch has a floor; where the rows' glyphs are taller than their line
+    // boxes the block can still exceed the box at that floor, and then the only
+    // thing left is the type. Measured at 360x800 on four of the first 72 pages:
+    // page 35 was 5.7px over at the top and 6.1 at the bottom, 49 3.9 and 4.3, 48
+    // 0.8 and 1.2, 54 0.4. The type is now bounded by the measure AND by the
+    // height, whichever binds, which is what Main asked for; a page that comes
+    // down this way records 'height' as its binding constraint.
+    for (let pass = 0; pass < 2; pass += 1) {
+      const r = rowEls.map((x) => x.getBoundingClientRect());
+      const spanNow = Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top));
+      if (spanNow <= pitchEl.clientHeight + 2) break;
+      const scaleNow =
+        parseFloat(getComputedStyle(pageEl).getPropertyValue('--mushaf-fit-scale')) ||
+        parseFloat(wrap.style.getPropertyValue('--mushaf-fit-scale')) ||
+        1;
+      pageEl.style.setProperty(
+        '--mushaf-fit-scale',
+        String(Math.max(0.2, scaleNow * (pitchEl.clientHeight / spanNow)))
+      );
+      const printNow = (pitchEl.clientWidth / 0.878) * 0.0805;
+      const fitNow = (pitchEl.clientHeight - 2) / rowEls.length;
+      pitch = Math.max(Math.min(printNow, fitNow), Math.min(fitNow, printNow * LEADING_CAP));
       pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
     }
     const rects = rowEls.map((r) => r.getBoundingClientRect());
