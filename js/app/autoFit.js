@@ -206,7 +206,7 @@ const FIT_STEP_DOWN = 0.015;
  * 'committed', so anything waiting for the commit - the e2e specs and the
  * 604-page walk included - waits for the SETTLED page rather than the first
  * write. */
-const INK_PASS_MAX = 4;
+const INK_PASS_MAX = 8;
 const INK_TOLERANCE = 0.1;
 let fitGeneration = 0;
 
@@ -251,6 +251,11 @@ function fitOneWrap(wrap, fitKey = '') {
   // committed at the measure were 5% over a moment later because a fit started
   // after the settle. `busy` is the engine's own handwriting on the page.
   wrap.dataset.mushafBusy = '1';
+  // The commit marker is withdrawn the moment a fit starts, so a reader of it can
+  // never see the previous page's commit: a page turn re-uses this wrap, and the
+  // 604-page walk (and every e2e spec that waits for `committed`) would otherwise
+  // accept the last page's settled state as this page's.
+  wrap.dataset.mushafFit = 'settling';
   const gen = (fitGeneration += 1);
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
@@ -436,6 +441,30 @@ function fitOneWrap(wrap, fitKey = '') {
       wrap.dataset.mushafFit = 'committed';
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
+      // (2026-12-28) ONE CONFIRMATION AFTER THE COMMIT. A render that lands after
+      // the settle rewrites the wrap's style attribute from the template, and the
+      // template's string was computed at render time - so it can put back the
+      // scale from BEFORE the last pass. Measured: the same page committed at the
+      // measure and drew 5% over on another load, depending on whether a render
+      // happened inside the settle window. One check on a later frame, and a
+      // restart of the settle if the page moved, is cheaper than guessing which
+      // render won.
+      if (!wrap.dataset.mushafConfirmed) {
+        wrap.dataset.mushafConfirmed = '1';
+        setTimeout(() => {
+          if (!wrap.isConnected) return;
+          if (wrap.dataset.mushafFitGen !== String(gen)) return;
+          delete wrap.dataset.mushafConfirmed;
+          const el2 = wrap.querySelector('.mushaf-page__text');
+          if (!el2) return;
+          const check = widestInk(el2);
+          if (Math.abs(check.ink - check.box) > INK_TOLERANCE) {
+            wrap.dataset.mushafFit = 'settling';
+            wrap.dataset.mushafBusy = '1';
+            afterPaint(() => settle(0));
+          }
+        }, 120);
+      }
       if (ink > box + INK_TOLERANCE) {
         // (2026-12-28) AN OVERHANG THAT DOES NOT SHRINK IS NOT A FIT FAILURE. On
         // page 225 the widest row read 345.06 against a 344 box at scale 1.412,
