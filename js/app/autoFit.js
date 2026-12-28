@@ -424,6 +424,16 @@ function fitOneWrap(wrap, fitKey = '') {
   // stretchRow removes any tatweel that would.
   if (store.getState().settings?.mushafPrefs?.kashida === false) unstretch(wrap);
   else stretchAll(wrap);
+  // (2026-12-28, 5.17.377) WHY THE FIT IS NOT RE-SOLVED INSIDE THE BISECTION.
+  // It was tried: stretch before every ink reading, so each candidate scale is
+  // measured on the row it will actually draw. The page then never commits -
+  // the stretch is scale-dependent (a tatweel's width follows the type), so
+  // each pass changes the ink that decided the pass, `fits` flips, and the
+  // bisection cycles the scale instead of narrowing: page 339 read 1.487,
+  // 1.702, and was still 'settling' after 25s on both 339 and 538. The fit
+  // stays solved on the natural rows, which is sound because stretchRow only
+  // ever removes tatweel to stay under the measure - it cannot push a page past
+  // a box the natural row already fits.
   wrap.dataset.mushafFit = 'settling';
   wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey);
