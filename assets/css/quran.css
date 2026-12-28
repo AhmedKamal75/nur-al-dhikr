@@ -5139,3 +5139,34 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-page__juz-rosette {
   display: none;
 }
+
+/* --- The strip (5.17.377) ------------------------------------------------
+   One strip at the top replaces the cartouche, the juz pill and the page-number
+   ring, and it owns the page number so the numeral is not in two places. Three
+   cells on the print's own sides: the juz, the surah with its verse count, and
+   the page, small and quiet under a hairline at about 55% ink. */
+.mushaf-page__strip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 3px;
+  margin-block-end: 4px;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.mushaf-page__strip-juz,
+.mushaf-page__strip-page {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.mushaf-page__strip-surah {
+  flex: 1 1 auto;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -323,6 +323,21 @@ export function renderMushaf(state, { preview = false } = {}) {
   const fontAttr = ` data-mushaf-font="${font.id}"`;
   const pageArticle = (pageNum, doc) => {
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
+    // (2026-12-28, 5.17.377) ONE STRIP AT THE TOP OWNS THE HEADER, and it owns the
+    // page number too. The ornament is gone; what the print puts above the text is
+    // the juz, the surah and the page, small and quiet under a hairline. The juz
+    // is Arabic-Indic with an Arabic label - it read "Juz 17" in Latin on an Arabic
+    // page - and the surah name appears once a page: on a surah's first page the
+    // print's own header band carries it, so the strip drops it there.
+    const juzDigits = (String(juzLabel ?? '').match(/[0-9٠-٩]+/) || [])[0];
+    const stripJuz = juzDigits ? `الجزء ${toEasternArabicNumerals(Number(juzDigits))}` : '';
+    const surah = doc?.chapters?.[0];
+    const stripSurah =
+      surah && !surah.startsHere
+        ? `${escapeHTML(surah.titleAr ?? '')}${
+            surah.verseCount ? ` · ${toEasternArabicNumerals(surah.verseCount)}` : ''
+          }`
+        : '';
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
@@ -350,18 +365,17 @@ export function renderMushaf(state, { preview = false } = {}) {
           <span class="mushaf-page__corner mushaf-page__corner--bl"></span>
           <span class="mushaf-page__corner mushaf-page__corner--br"></span>
         </div>
-        <header class="mushaf-page__head" aria-hidden="true">
-          ${juzLabel ? `<span class="mushaf-page__juz-medallion">${icon('rosette', { size: 11, className: 'mushaf-page__juz-rosette' })}${juzLabel}</span>` : ''}
-          <span class="mushaf-page__surah-cartouche">${escapeHTML(doc?.chapters?.[0]?.titleAr ?? '')}</span>
+        <header class="mushaf-page__strip" aria-hidden="true">
+          ${stripJuz ? `<span class="mushaf-page__strip-juz">${stripJuz}</span>` : '<span></span>'}
+          ${stripSurah ? `<span class="mushaf-page__strip-surah">${stripSurah}</span>` : '<span></span>'}
+          <span class="mushaf-page__strip-page">${toEasternArabicNumerals(pageNum)}</span>
         </header>
         <div class="mushaf-page__text">${
           doc && pageGrid
             ? linesOf(doc, { n: 0 }, pageGrid)
             : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
         }</div>
-        <footer class="mushaf-page__footer">
-          <span class="mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
-        </footer>
+
       </article>`;
   };
 
