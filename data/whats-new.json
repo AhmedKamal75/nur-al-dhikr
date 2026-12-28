@@ -7,7 +7,7 @@
       "titleAr": "صفحة المصحف تملأ الشاشة",
       "date": "2026-12-28",
       "en": "The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read. …",
-      "ar": "صفحة المصحف تملأ الشاشة من أعلاها إلى أسفلها: السطور موزَّعة على طول الصفحة لا مجموعة في وسطها، ولا شيء يُرسم فوق الصفحة أثناء القراءة."
+      "ar": "صفحة المصحف تملأ الشاشة من أعلاها إلى أسفلها: السطور موزَّعة على طول الصفحة لا مجموعة في وسطها، ولا شيء يُرسم فوق الصفحة أثناء القراءة. بطاقتان كانت فيهما حركة ليست في المصحف، وصار فيهما ضبط المصحف، ولم يتغير فيهما سوى ذلك. في بعض الصفحات كان أول سطر وآخر سطر يُقطعان من أعلى الصفحة وأسفلها، والآن الصفحة تدخل الشاشة كاملة."
     },
     {
       "version": "5.17.375",
