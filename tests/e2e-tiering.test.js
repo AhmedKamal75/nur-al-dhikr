@@ -154,6 +154,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // (2026-12-26) 54 -> 55: mushaf-page-fit walks all 604 pages at 390x844 and
   // measures each page's bottom edge, so it is a geometry test and says so. It
   // was pinned and untagged since it landed, which is what this test is for.
-  assert.equal(geometry, 55, `@geometry count moved to ${geometry}`);
+  // (2026-12-28) 55 -> 57: mushaf-zoom pins 360x800 and measures the sheet's own
+  // geometry - its width, its type, its row count, whether a row leaves it, and
+  // whether the far edge is reachable - so it is a geometry test and says so. It
+  // was pinned and untagged, which is what this test is for.
+  assert.equal(geometry, 57, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

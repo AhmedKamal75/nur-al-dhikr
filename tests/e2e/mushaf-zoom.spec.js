@@ -64,7 +64,7 @@ const sheetOf = (page) =>
     };
   });
 
-test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto', async ({
+test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto @geometry', async ({
   page,
   browserName,
 }) => {

@@ -747,16 +747,16 @@ export function activateMushafAutoFit() {
   // alone does not cover it: it resolves before a face that nothing has asked for
   // yet has even been requested. So the face is asked for by name, and the fit is
   // re-run when any face finishes loading.
-  if (document.fonts?.load) {
+  if (typeof document !== 'undefined' && document.fonts?.load) {
     document.fonts
       .load('400 16px "KFGQPC Hafs"')
       .then(() => scheduleFitRefresh())
       .catch(() => {});
   }
-  if (document.fonts?.addEventListener) {
+  if (typeof document !== 'undefined' && document.fonts?.addEventListener) {
     document.fonts.addEventListener('loadingdone', () => scheduleFitRefresh());
   }
-  if (document.fonts?.ready?.then) {
+  if (typeof document !== 'undefined' && document.fonts?.ready?.then) {
     document.fonts.ready.then(() => scheduleFitRefresh()).catch(() => {});
   }
   scheduleFitRefresh();
@@ -817,7 +817,8 @@ export function takeoverManualZoom() {
     // DOM. The manual scale is a multiple of this number, never a replacement
     // for it - replacing it was the control that shrank the type.
     let fitted = lastAutoFit;
-    for (const wrap of pageWrapEls()) {
+    const wraps = typeof document === 'undefined' ? [] : pageWrapEls();
+    for (const wrap of wraps) {
       const onScreen = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
       if (onScreen > 0) {
         wrap.dataset.mushafManualBase = String(onScreen);

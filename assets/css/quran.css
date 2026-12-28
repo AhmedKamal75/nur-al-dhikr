@@ -1308,6 +1308,14 @@ body.tajweed-underlines-off .tajweed {
 .mushaf-page-wrap[data-mushaf-font='system'] .mushaf-page__text {
   line-height: calc(2.15 * var(--mushaf-line-scale, 1));
 }
+/* (2026-12-28) THE COMPLEX'S HAFS FACE HAS ITS OWN RHYTHM. Its marks sit closer
+   to the baseline than Amiri's, so the floor is tighter than 2.2: measured at
+   360x800 with the face loaded, a row of 14.79px type needs 2.05 times its size
+   before the lowest mark clears the row above it. Every shipped face carries a
+   floor of its own - this is the one for the face the page ships in. */
+.mushaf-page-wrap[data-mushaf-font='hafs'] .mushaf-page__text {
+  line-height: calc(2.05 * var(--mushaf-line-scale, 1));
+}
 
 /* (v5.4.0, P0-2c) the waqf-mark system — three DISTINCT visual families:
    the sajdah mark in illumination gold, the rub el-hizb divider in the
