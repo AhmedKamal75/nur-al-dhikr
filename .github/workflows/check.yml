@@ -61,7 +61,11 @@ on:
   pull_request:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # (v5.17.375, Main's ruling) A REVIEW BRANCH EXISTS TO PRODUCE A DURABLE PROOF
+  # PER HEAD, so a follow-up push must not cancel the run that proves the head
+  # under review: the group takes the sha as well as the ref off main. A
+  # superseded MAIN run is still cancelled, because the newer one covers it.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}${{ github.ref != 'refs/heads/main' && format('-{0}', github.sha) || '' }}
   cancel-in-progress: true
 
 # Every job carries a timeout-minutes. Two of them already did;

@@ -65,23 +65,72 @@ test('a deep link into a long surah states the slice it landed in, and still cen
       })
     );
   });
-  await page.goto('#/quran/2?ay=255');
-  await expect(page.locator('.quran-reader__meta')).toContainText('Verses 245\u2013274 of 286', {
-    timeout: 40000,
-  });
-  await expect(page.locator('#ayah-255')).toBeInViewport({ timeout: 20000 });
-  await expect
-    .poll(
-      () =>
-        page.evaluate(() => {
-          const el = document.getElementById('ayah-255');
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
-        }),
-      { timeout: 20000 }
-    )
-    .toBeLessThan(120);
+  // (v5.17.375) THE SPEC NEVER SET A VIEWPORT, so it ran at Playwright's default
+  // 1280x720 and the failure was 146.13 there - bit-identical across six runs and
+  // five releases since 62a59857, while four phone and desktop viewports measured
+  // 1.89 to 2.34px. That is a deterministic desktop-width fault, not a race, and
+  // the diagnostic below prints the rects at both widths so the difference is the
+  // answer rather than a guess about it.
+  const measure = async () =>
+    page.evaluate(() => {
+      const el = document.getElementById('ayah-255');
+      if (!el) return null;
+      const card = el.getBoundingClientRect();
+      const container = (
+        el.closest('.quran-reader') ||
+        document.querySelector('#main') ||
+        document.body
+      ).getBoundingClientRect();
+      const scroller = [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))]
+        .filter((n) => n && n.scrollHeight > n.clientHeight + 4)
+        .map((n) => ({
+          tag: n.tagName + (n.className ? '.' + String(n.className).split(' ')[0] : ''),
+          top: Math.round(n.getBoundingClientRect().top),
+          scrollTop: Math.round(n.scrollTop),
+          scrollHeight: n.scrollHeight,
+          clientHeight: n.clientHeight,
+        }))
+        .slice(0, 3);
+      return {
+        viewport: { w: window.innerWidth, h: window.innerHeight },
+        card: {
+          top: Math.round(card.top),
+          bottom: Math.round(card.bottom),
+          height: Math.round(card.height),
+        },
+        container: { top: Math.round(container.top), height: Math.round(container.height) },
+        offsetFromCentre: Math.abs((card.top + card.bottom) / 2 - window.innerHeight / 2),
+        scrollers,
+      };
+    });
+
+  for (const [width, height] of [
+    [1280, 720],
+    [360, 800],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('#/quran/2?ay=255');
+    await expect(page.locator('.quran-reader__meta')).toContainText('Verses 245\u2013274 of 286', {
+      timeout: 40000,
+    });
+    await expect(page.locator('#ayah-255')).toBeInViewport({ timeout: 20000 });
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const el = document.getElementById('ayah-255');
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
+          }),
+        { timeout: 20000 }
+      )
+      .toBeLessThan(120);
+    // The number, printed at both widths: this is the diagnostic, and it is the
+    // only thing that can say whether the fault is the card, the container or the
+    // scroller. Remove it once the cause is known and fixed.
+    console.log(`[quran-window] ${width}x${height} ${JSON.stringify(await measure())}`);
+  }
 });
 
 test('a surah with no window states its count and no range', async ({ page }) => {
