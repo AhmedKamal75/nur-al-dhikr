@@ -50,6 +50,9 @@ FACES = [
     ('Amiri Quran', 'assets/fonts/AmiriQuran.woff2'),
     ('Amiri', 'assets/fonts/Amiri-Regular.woff2'),
     ('Scheherazade New', 'assets/fonts/ScheherazadeNew-Regular.woff2'),
+    # (2026-12-28) the face the mushaf page ships in, served as the TTF the app
+    # carries (byte-identical to the Android asset), not a WOFF2 conversion.
+    ('KFGQPC Hafs', 'assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf'),
 ]
 
 ARABIC_RANGES = [(0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF)]
