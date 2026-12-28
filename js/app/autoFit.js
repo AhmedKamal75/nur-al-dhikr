@@ -492,13 +492,16 @@ function fitOneWrap(wrap, fitKey = '') {
     // the page gets a new generation - which on 538 settled 7.6% smaller than the
     // one before it (15.83 against 14.70 on five cold loads). The busy flag the
     // observer already honours is held for the stretch and released a frame later.
-    wrap.dataset.mushafBusy = '1';
+    // its OWN marker: clearing `busy` here would clear the flag of a fit that
+    // started while this stretch was in flight, and two fits interleaving on one
+    // wrap is how 538 came to commit at two different scales on two cold loads.
+    wrap.dataset.mushafStretching = '1';
     restretch();
     const before = wrap.style.getPropertyValue('--mushaf-fit-scale');
     const again = () => {
       if (!wrap.isConnected) return;
       if (wrap.dataset.mushafFitGen !== String(gen)) return;
-      delete wrap.dataset.mushafBusy;
+      delete wrap.dataset.mushafStretching;
       if (wrap.style.getPropertyValue('--mushaf-fit-scale') === before) return;
       if (n >= 6) return;
       settleStretch(n + 1);
@@ -980,7 +983,12 @@ export function activateMushafAutoFit() {
   }
   if (typeof ResizeObserver === 'function') {
     resizeObserver = new ResizeObserver(() => {
-      if (pageWrapEls().some((w) => w.dataset.mushafBusy === '1')) return;
+      if (
+        pageWrapEls().some(
+          (w) => w.dataset.mushafBusy === '1' || w.dataset.mushafStretching === '1'
+        )
+      )
+        return;
       scheduleFitRefresh();
     });
     for (const wrap of pageWrapEls()) resizeObserver.observe(wrap);
