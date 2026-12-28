@@ -362,6 +362,8 @@ const APP_SHELL = [
   'assets/fonts/ScheherazadeNew-Regular.woff2',
   'assets/fonts/ScheherazadeNew-Bold.woff2',
   'assets/fonts/ScheherazadeNew-OFL.txt',
+  // (5.17.376) the licence that ships with the face the mushaf draws in
+  'assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt',
   'assets/fonts/OFL.txt',
   // The one deliberate /data/ entry — see the NOTE below. Every audio tap and
   // every mushaf open needs these two before it can render anything.

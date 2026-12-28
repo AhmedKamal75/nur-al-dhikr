@@ -335,10 +335,11 @@
     "assets/fonts/ScheherazadeNew-Regular.woff2": "b277b8fdc3be7893c0ef663d43d9690ea60e11f8dd85e4ffa0cd8b66db307ae0",
     "assets/fonts/ScheherazadeNew-Bold.woff2": "dfffca652150f0f4eb25b6b207ece61e453500a02784cc3da94186f3a4c859dc",
     "assets/fonts/ScheherazadeNew-OFL.txt": "5b9fd21ce2377fc542debebd9edfe1c48f2d3525e78a2a8abdba4a0ec3280163",
+    "assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt": "b45669d096855313098f6b253ac5f3cd6ee949eee379b6ac3d86831f693629cd",
     "assets/fonts/OFL.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "15e665d0c93b7deeab549a8b89cb32a78d945e00dbd95d5dcffd6fb146688040"
+    "sw.js": "f8c005b8574b5c4f08b63cae5a92493c22195527cdf8aecfc11151c445bdd35f"
   }
 }
