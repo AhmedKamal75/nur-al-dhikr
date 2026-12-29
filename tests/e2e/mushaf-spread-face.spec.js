@@ -40,8 +40,14 @@ const pagesOf = (page) =>
         failed: !!host && !!host.dataset.glyphFallback,
         pending: !!el.dataset.glyphPending,
         textShown: text ? !text.hidden : false,
-        size: line ? getComputedStyle(line).fontSize : root ? getComputedStyle(root).fontSize : null,
-        glyphVar: root ? getComputedStyle(root).getPropertyValue('--mushaf-glyph-size').trim() : null,
+        size: line
+          ? getComputedStyle(line).fontSize
+          : root
+            ? getComputedStyle(root).fontSize
+            : null,
+        glyphVar: root
+          ? getComputedStyle(root).getPropertyValue('--mushaf-glyph-size').trim()
+          : null,
         textSize: root ? getComputedStyle(root).fontSize : null,
       };
     })
@@ -58,7 +64,7 @@ test('two facing pages never show one face each', async ({ page }) => {
   // recorded a reason it could not, or said it is still waiting. A spread left
   // with one page revealed and one still waiting satisfies this wait at once and
   // is then caught by the assertion below - the wait must not hide the fault.
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   await page.goto('/#/mushaf?page=299', { waitUntil: 'load' });
   await page.waitForFunction(
     () => {

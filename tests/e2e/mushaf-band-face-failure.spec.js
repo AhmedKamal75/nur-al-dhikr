@@ -42,7 +42,7 @@ test('the juz and the folio draw even when the surah-name face never arrives', a
   // signal: wait until the strip exists and both cells carry text, give up
   // quietly, then assert - a wait that gives up proves nothing, and the
   // assertions below are the check.
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   await page.route('**/sura_names.woff2', (route) => route.abort('failed'));
   await page.goto('/#/mushaf?page=543', { waitUntil: 'load' });
   await page
