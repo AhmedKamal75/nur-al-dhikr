@@ -1108,7 +1108,17 @@ function scheduleGlyphPagePass() {
   const run = async () => {
     if (token !== glyphPassToken) return;
     const family = fontFamilyFor(page);
-    const arrived = await loadGlyphFace(page);
+    // No unbounded wait anywhere on the reveal path: the fetch, the byte check
+    // and FontFace.load() are bounded together, because a stalled face load is
+    // the same reader-visible failure as a stalled fetch - the page sits hidden
+    // with nothing recorded. Seen on pages 262 and 604, which carry a surah
+    // heading and so load a second face.
+    const arrived = await Promise.race([
+      loadGlyphFace(page),
+      new Promise((resolve) =>
+        setTimeout(() => resolve({ ok: false, bytes: 0, reason: 'face load timed out' }), 6000)
+      ),
+    ]);
     host.dataset.fontBytes = String(arrived.bytes || 0);
     if (!arrived.ok) {
       // The text page underneath stays: the reader sees the page they had before.
