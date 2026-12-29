@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.382",
+      "title": "The mushaf settings keep the keyboard",
+      "titleAr": "إعدادات المصحف تحتفظ بلوحة المفاتيح",
+      "date": "2026-12-29",
+      "en": "Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.",
+      "ar": "في إعدادات المصحف، الضغط على أي مفتاح لم يعد يُرجع لوحة المفاتيح إلى أعلى الصفحة."
+    },
+    {
       "version": "5.17.381",
       "title": "A page counts after you read it",
       "titleAr": "الصفحة تُحسب بعد قراءتها",
@@ -19,11 +27,11 @@
     },
     {
       "version": "5.17.379",
-      "title": "The surah's name and the basmala, on the page",
-      "titleAr": "اسم السورة والبسملة على الصفحة",
+      "title": "The surah's name on the page",
+      "titleAr": "اسم السورة على الصفحة",
       "date": "2026-12-29",
-      "en": "On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them. …",
-      "ar": "في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة."
+      "en": "The page now carries the surah's name and the basmala as the printed mushaf sets them, and facing pages are read together.",
+      "ar": "الصفحة بقت بتحمل اسم السورة والبسملة زي المصحف المطبوع، والصفحتين المتقابلتين بيتقروا مع بعض."
     },
     {
       "version": "5.17.378",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "In two-page view, both pages arrive together in the same type instead of one landing before the other.",
       "ar": "في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى."
-    },
-    {
-      "version": "5.17.377",
-      "title": "The mushaf page is the printed page",
-      "titleAr": "صفحة المصحف هي صفحة المطبوع",
-      "date": "2026-12-29",
-      "en": "The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it. …",
-      "ar": "صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها."
     }
   ]
 }

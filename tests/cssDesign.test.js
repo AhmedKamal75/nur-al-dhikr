@@ -619,6 +619,14 @@ test('mushaf sheet (v5.18.1): the page is a fixed page, not a floor to grow past
   // 99.8% of the frame interior. The block fills the frame less its 11px rule
   // inset, and the assertion follows the measurement rather than the comment
   // that carried it.
+  // (2026-12-29) AND THE 87.8% IS NOT A TYPE LEVER. A design note on 29 December
+  // read it as one: narrow the block to the print's proportion and the print's
+  // breaks fit at 1.089, putting the type at 22.07px. Measured on the rendered
+  // page the ratio runs the other way - type scales with the measure, so a
+  // narrower block lowers the type (page 339: 21.47px at 344, 19.73px at 316;
+  // page 538: 20.42px at 344, 18.76px at 316). The block proportion is a frame
+  // question; the type follows the widest row. The full correction is in the
+  // comment beside the measure in quran.css.
   // (2026-12-26, later again) The inset is the ORNAMENT's painted width, measured
   // from a column profile of the render: the braid runs 6px to 19px inside the
   // page edge, so the text starts 20px in. It is named once as

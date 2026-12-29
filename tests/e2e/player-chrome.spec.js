@@ -37,7 +37,16 @@ test('player chrome: minimize, keys, idle fade keep one session', async ({ page 
       },
       body: SILENT_MP3,
     });
+  // (2026-12-29) THE STUB MISSED THE PATH THE APP ACTUALLY REQUESTS. Verse audio
+  // is `cdn.islamic.network/quran/audio/…`; full-surah playback is
+  // `cdn.islamic.network/quran/audio-surah/…` - a sibling segment the `audio/**`
+  // glob does not match, so the surah request escaped to the real network and, on
+  // a runner that could not reach it in time, no session started: this spec and
+  // two others failed on `.player-bar--recite` being hidden after twenty seconds,
+  // on every run, on heads from before 5.17.381. The app is fine; the stub was
+  // looking at the wrong URL. Found 29 December.
   await page.route('https://cdn.islamic.network/quran/audio/**', fulfillSilentMedia);
+  await page.route('https://cdn.islamic.network/quran/audio-surah/**', fulfillSilentMedia);
   await page.route('https://everyayah.com/data/**', fulfillSilentMedia);
 
   await page.goto('#/mushaf?page=2');

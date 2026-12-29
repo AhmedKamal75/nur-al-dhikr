@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.382 - The mushaf settings keep the keyboard
+
+Date: 2026-12-29
+
+- Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.
+
+Arabic title: إعدادات المصحف تحتفظ بلوحة المفاتيح
+
+Arabic: في إعدادات المصحف، الضغط على أي مفتاح لم يعد يُرجع لوحة المفاتيح إلى أعلى الصفحة.
+
 ## v5.17.381 - A page counts after you read it
 
 Date: 2026-12-29
@@ -47,16 +57,15 @@ Arabic: في أول صفحة من كل سورة، كان اسم السورة و�
 
 Reviewed before the merge: agentmsg-01MB0R8JXHAXX82CZR3N057C56
 
-## v5.17.379 - The surah's name and the basmala, on the page
+## v5.17.379 - The surah's name on the page
 
 Date: 2026-12-29
 
-- On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them.
-- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+- The page now carries the surah's name and the basmala as the printed mushaf sets them, and facing pages are read together.
 
-Arabic title: اسم السورة والبسملة على الصفحة
+Arabic title: اسم السورة على الصفحة
 
-Arabic: في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة.
+Arabic: الصفحة بقت بتحمل اسم السورة والبسملة زي المصحف المطبوع، والصفحتين المتقابلتين بيتقروا مع بعض.
 
 Reviewed before the merge: agentmsg-01MB0P87BT54G3A3A50X1GMF0T
 
