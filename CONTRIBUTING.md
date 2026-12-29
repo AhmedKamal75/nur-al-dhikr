@@ -3,6 +3,10 @@
 Thanks for your interest. This project is deliberately small in process:
 vanilla code, executable documentation, and gates that run everywhere.
 
+## Before a design decision
+
+No design or behaviour decision ships without two inputs behind it: the council's independent read, and what the best competing app does. Both are recorded in the change that carries the decision. A decision with neither is not ready for review, however small it looks. This applies to every agent working on this repository, not only to the one who took the request.
+
 ## Setup
 
 ```bash

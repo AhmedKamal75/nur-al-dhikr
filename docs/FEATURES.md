@@ -2482,8 +2482,11 @@ visit. Slugs are `language`, `appearance`, `content`, `cardfields`, `reciter`, `
 
 ### SET-02 — Every setting, its default, and its clamp
 
-147 leaves under `DEFAULT_SETTINGS`. "Clamp" is what `sanitizeSettings` actually does; a value that
-fails the clamp is replaced by the default, never kept as typed.
+147 leaves under `DEFAULT_SETTINGS`, counted by walking the object and counting a nested plain object's
+keys, with an array counted as one leaf (a flatten that does not descend into arrays gives 122, and the
+live `initialState().settings` object, which carries keys the defaults do not, gives 157). The command is
+in §13. "Clamp" is what `sanitizeSettings` actually does; a value that fails the clamp is replaced by the
+default, never kept as typed.
 
 **Root**
 
@@ -3090,6 +3093,7 @@ ls js/views/*.js | wc -l            # 58 view modules
 ls js/domain/*.js | wc -l           # 93 domain modules
 ls js/services/*.js | wc -l         # 32 services
 ls assets/css/*.css | wc -l         # 11 stylesheets: mushaf-composite.css was removed with the facsimile
+node -e "import('./js/core/config/views.js').then(m=>{let n=0;const w=o=>{for(const k of Object.keys(o)){const v=o[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length)w(v);else n++}};w(m.DEFAULT_SETTINGS);console.log(n)})"   # 147 setting leaves
 cat assets/css/*.css | wc -l        # 23,224 lines of CSS
 grep -c "^\s*--[a-z-]*:" assets/css/variables.css   # 240 custom-property declarations (161 distinct names)
 grep -o "^\s\{2\}'[a-z0-9-]*':" js/app/handlers/*.js | wc -l   # 466 handler actions

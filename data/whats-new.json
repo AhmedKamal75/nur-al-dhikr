@@ -18,28 +18,28 @@
       "ar": "في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة."
     },
     {
+      "version": "5.17.379",
+      "title": "The surah's name and the basmala, on the page",
+      "titleAr": "اسم السورة والبسملة على الصفحة",
+      "date": "2026-12-29",
+      "en": "On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them. …",
+      "ar": "في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة."
+    },
+    {
+      "version": "5.17.378",
+      "title": "Both pages of a spread in one type",
+      "titleAr": "صفحتا العرض بخط واحد",
+      "date": "2026-12-29",
+      "en": "In two-page view, both pages arrive together in the same type instead of one landing before the other.",
+      "ar": "في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى."
+    },
+    {
       "version": "5.17.377",
       "title": "The mushaf page is the printed page",
       "titleAr": "صفحة المصحف هي صفحة المطبوع",
       "date": "2026-12-29",
       "en": "The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it. …",
       "ar": "صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها."
-    },
-    {
-      "version": "5.17.376",
-      "title": "The page fills the screen, head to foot",
-      "titleAr": "صفحة المصحف تملأ الشاشة",
-      "date": "2026-12-28",
-      "en": "The lines on a full mushaf page now run from the top of the screen to the bottom, and on the pages where the first and last lines were being cut off, they are not any more. Two du'a cards carried a vowel the Qur'an does not, and the verse's own vowel is on them now.",
-      "ar": "سطور الصفحة الكاملة تجري الآن من أعلى الشاشة إلى أسفلها، والصفحات التي كان أول سطر فيها وآخر سطر يُقطعان لم يبقَ فيهما قطع. وبطاقتان كانت فيهما حركة ليست في المصحف، وصار فيهما ضبط المصحف."
-    },
-    {
-      "version": "5.17.375",
-      "title": "The mushaf page takes the screen",
-      "titleAr": "صفحة المصحف بتاخد الشاشة",
-      "date": "2026-12-28",
-      "en": "The mushaf page fills the screen from the moment you open it: no bar above it and nothing drawn over it, and the type is as large as the width allows. Zoom now enlarges the type itself rather than the frame around it, and every line stays reachable.",
-      "ar": "صفحة المصحف بقت تملأ الشاشة من أول ما تفتحها، مفيش شريط فوقها و لا حاجة عليها، و الحرف بقى أكبر على قد ما العرض يسمح. و التكبير بقى يكبّر الحرف فعلاً، و كل سطر تقدر توصله."
     }
   ]
 }

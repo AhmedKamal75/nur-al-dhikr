@@ -47,6 +47,29 @@ Arabic: في أول صفحة من كل سورة، كان اسم السورة و�
 
 Reviewed before the merge: agentmsg-01MB0R8JXHAXX82CZR3N057C56
 
+## v5.17.379 - The surah's name and the basmala, on the page
+
+Date: 2026-12-29
+
+- On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them.
+- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+
+Arabic title: اسم السورة والبسملة على الصفحة
+
+Arabic: في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة.
+
+Reviewed before the merge: agentmsg-01MB0P87BT54G3A3A50X1GMF0T
+
+## v5.17.378 - Both pages of a spread in one type
+
+Date: 2026-12-29
+
+- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+
+Arabic title: صفحتا العرض بخط واحد
+
+Arabic: في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى.
+
 ## v5.17.377 - The mushaf page is the printed page
 
 Date: 2026-12-29
@@ -95,6 +118,10 @@ Arabic title: بطاقة الدعاء تقول ما هي الكلمات، لا �
 Arabic: كانت الملاحظة تحت بطاقة الدعاء تحمل سجلّنا نحن: تاريخ تصحيح الإحالة، وما كانت البطاقة تُحيل إليه، وأنّ سطرًا أُزيل. وصارت الآن تقول ما هي الكلمات فقط - روايةٌ أخرى، أو جمعٌ بين روايتين، أو عملٌ يُفعل لا دعاءٌ يُقال - وأين هي. وهذا في اللغتين، ولم يُحذف شيء كان يدلّك على الكلمات نفسها.
 
 Reviewed before the merge: agentmsg-01MAWYGG1BX1XB9XHQ20BC5MZV
+
+No 5.17.373 was ever published. `package.json` at bd980548 says 5.17.372 and no tree ever said
+5.17.373, so a code comment or a document reading v5.17.373 is a working label for that change and
+not a release; the change itself first shipped here, in 5.17.374.
 
 ## v5.17.372 - The Sources page says exactly what it compared, and against what
 
