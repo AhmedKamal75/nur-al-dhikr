@@ -150,7 +150,6 @@ function ensureMushafGlyphs() {
  * pin the pass that decides which page the reader sees.
  */
 const glyphFontFetches = new Map();
-
 export function ensureGlyphFontFace(page) {
   const key = Number(page);
   if (!Number.isFinite(key) || key < 1) {
@@ -167,7 +166,6 @@ export function ensureGlyphFontFace(page) {
       if (buf.byteLength < 20000) {
         return { ok: false, bytes: buf.byteLength, reason: 'short file' };
       }
-      markGlyphFontReady(key);
       return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
     })
     .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
