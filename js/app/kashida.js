@@ -113,13 +113,17 @@ const SPACING_LADDER = [
 /** The narrowest inter-word gap a row draws, in px. Negative means overlap. */
 export function minGap(row) {
   const words = [...row.querySelectorAll('.qword')];
+  // (5.17.385) ONE RECT PER WORD, NOT TWO PER PAIR. This read each neighbour
+  // twice - once as the previous word's left edge and again as the current
+  // word's right edge - so a fourteen-word row cost twenty-six reads, and it is
+  // called twice per row per spacing rung. The rects are the same objects either
+  // way; the gaps are arithmetic on one array.
+  const rects = words.map((w) => w.getBoundingClientRect());
   let min = Infinity;
-  for (let i = 1; i < words.length; i += 1) {
-    const prev = words[i - 1].getBoundingClientRect();
-    const cur = words[i].getBoundingClientRect();
+  for (let i = 1; i < rects.length; i += 1) {
     // the row is RTL: the next word sits to the LEFT, so the gap runs from the
     // previous word's left edge to this word's right edge
-    const gap = prev.left - cur.right;
+    const gap = rects[i - 1].left - rects[i].right;
     if (gap < min) min = gap;
   }
   return Number.isFinite(min) ? min : null;
