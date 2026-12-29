@@ -54,10 +54,7 @@ for (const pageNumber of [4, 13]) {
 
     const before = await metricsOf(cdp);
     // A turn, made the way a reader makes it: the next-page chevron.
-    await page
-      .locator('[data-action="mushaf-next-page"], [data-action="mushaf-page-next"]')
-      .first()
-      .click({ timeout: 15000 });
+    await page.locator('.mushaf-nav [data-action="mushaf-next"]').click({ timeout: 15000 });
     await page.waitForTimeout(2500);
     const after = await metricsOf(cdp);
 

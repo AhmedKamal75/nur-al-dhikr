@@ -36,7 +36,20 @@ import {
 import { fileCount } from '../core/i18n/plural.js';
 
 const POOL_WIDTH = 3;
-const PROGRESS_EVERY_FILES = 10;
+/**
+ * (5.17.385) How often a running batch may redraw progress — and, with the
+ * gate in setProgress below, the rule that makes the batch free when nobody is
+ * watching it: a background download never dispatches into the store.
+ *
+ * It used to flush every ten files OR every 500ms, whichever came first, and
+ * every flush was a whole dispatch -> render -> applyTheme of whatever screen
+ * the reader happened to be on. Ten files pass in a few milliseconds on a warm
+ * cache, so a stationary Home took four or five dispatches a second for the
+ * length of the essentials batch: 862ms of main thread per 12 seconds, about a
+ * third of a core, with nothing on screen changing. The progress bar is the
+ * only thing those dispatches ever changed, so now they go out only while that
+ * bar is on screen, and never more often than this floor.
+ */
 const PROGRESS_EVERY_MS = 500;
 
 /**
@@ -145,8 +158,34 @@ function builders() {
   };
 }
 
-function setProgress(patch) {
-  store.dispatch(actions.setOfflineProgress({ ...store.getState().offlineJobs, ...patch }));
+/**
+ * The last progress this module reported, so a flush that is held back still
+ * starts from the true tally rather than from the store's older one.
+ */
+let lastProgress = null;
+
+/**
+ * The two screens that draw the running tally: the Offline screen's progress
+ * bar and the hadith book row's. Anywhere else the numbers are invisible, so
+ * there is nothing for a dispatch to change.
+ */
+function progressOnScreen() {
+  const view = store.getState().activeView;
+  return view === VIEWS.OFFLINE || view === VIEWS.HADITH;
+}
+
+/**
+ * (5.17.385) A batch that starts or finishes is state other code reads — a
+ * second batch must refuse, the offline probe must stand down, the finished
+ * row must redraw — so a phase change always lands. The running tally only
+ * goes out while it is drawn somewhere.
+ */
+function setProgress(patch, { force = false } = {}) {
+  const prev = lastProgress || store.getState().offlineJobs || {};
+  const next = { ...prev, ...patch };
+  lastProgress = next;
+  if (!force && prev.running === next.running && !progressOnScreen()) return;
+  store.dispatch(actions.setOfflineProgress(next));
 }
 
 /** Storage preflight: refuse to start when the device can't hold the rest. */
@@ -450,14 +489,9 @@ async function runOfflineBatchInner(groupIds) {
   let lastFlush = 0;
   const flush = (force, group) => {
     const now = Date.now();
-    if (
-      !force &&
-      done - (flush.last || 0) < PROGRESS_EVERY_FILES &&
-      now - lastFlush < PROGRESS_EVERY_MS
-    ) {
-      return;
-    }
-    flush.last = done;
+    // Time is the only trigger: the file count used to be one too, and that is
+    // what turned a fast cache into hundreds of dispatches a second.
+    if (!force && now - lastFlush < PROGRESS_EVERY_MS) return;
     lastFlush = now;
     setProgress({ running: true, group, done, total, failed });
   };
@@ -533,9 +567,9 @@ async function runOfflineBatchInner(groupIds) {
     }
     store.batch(() => {
       store.dispatch(actions.updateSettings({ offline: next }));
-      store.dispatch(
-        actions.setOfflineProgress({ running: false, group: null, done, total, failed })
-      );
+      // Through setProgress, so the phase change is seen by the gate and the
+      // next batch starts from a running:false that was actually recorded.
+      setProgress({ running: false, group: null, done, total, failed });
     });
     // (CR-99) The row the reader is looking at is redrawn from the same
     // source that drew it, so a repair that finished updates the gap it just
