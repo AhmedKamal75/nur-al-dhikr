@@ -152,6 +152,8 @@ const LAZY_VIEW_LOADERS = {
   [VIEWS.JOURNAL]: () => import('../views/journal.js').then((m) => m.renderJournal),
   // (v5.17.192, C23) the private per-ayah notes list; lazy like every
   // new view (the renderer is at its static-import cap).
+  // (2026-12-29) The memorisation door; lazy like every new view.
+  [VIEWS.HIFZ]: () => import('../views/hifz.js').then((m) => m.renderHifz),
   [VIEWS.MY_NOTES]: () =>
     import('../views/myNotes.js').then(
       (m) => (state) => m.renderMyNotes(state, { storageFault: store.storageFault })

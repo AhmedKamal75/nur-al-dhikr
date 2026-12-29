@@ -142,15 +142,28 @@ export const DOORS = Object.freeze([
     ]),
   }),
   Object.freeze({
-    entry: 'TASBIH',
-    view: VIEWS.TASBIH,
-    icon: 'tasbih',
-    labelKey: 'nav.practise',
+    // (2026-12-29) THE SLOT IS THE MEMORISATION DOOR.
+    //
+    // It opened the tasbih counter, so a reader looking for memorisation
+    // practice landed on a rosary - the same class as a label that opens a
+    // route named something else, and worse than a slow screen because it
+    // costs the reader the feature rather than a second. Decided 27 December
+    // 10:06 (docs/PRACTICE-IA-NEXT-PLAN.md); built now.
+    //
+    // The label is the EXISTING home.reviewHifz key («الحفظ» / "Hifz"), not new
+    // copy. The tasbih counter and the Names quiz stay reachable as members:
+    // the slot is repurposed, nothing is removed. The tajweed course and the
+    // look-alike ayat already live in the QURAN section.
+    entry: 'HIFZ',
+    view: VIEWS.HIFZ,
+    // NOT 'target': the You door already wears it, and two tabs with the same
+    // glyph read as the same place (caught on the 390x844 screenshot, not by a
+    // test). 'repeat' is the practice's own shape - a surah returns to review.
+    icon: 'repeat',
+    labelKey: 'home.reviewHifz',
     members: Object.freeze([
-      // Counting and the Names quiz are one activity; the door carries the
-      // section name while the entry segment keeps the nav.tasbih label.
-      // The tajweed course + look-alike ayat moved to the QURAN section.
-      Object.freeze({ route: 'TASBIH', taps: 1, via: null }),
+      Object.freeze({ route: 'HIFZ', taps: 1, via: null }),
+      Object.freeze({ route: 'TASBIH', labelKey: 'nav.tasbih', taps: 2, via: 'main-menu' }),
       Object.freeze({ route: 'QUIZ', labelKey: 'quiz.title', taps: 2, via: 'main-menu' }),
     ]),
   }),

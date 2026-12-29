@@ -440,7 +440,7 @@ describe('IA-7: EXACTLY seven sections, in order', () => {
     );
     assert.deepEqual(
       NAV_ENTRIES.map((e) => e.viewKey),
-      ['HOME', 'LIBRARY', 'MUSHAF', 'HADITH', 'PRAYER', 'TASBIH', 'CHECKLIST'],
+      ['HOME', 'LIBRARY', 'MUSHAF', 'HADITH', 'PRAYER', 'HIFZ', 'CHECKLIST'],
       'door entry order drifted from the IA-7 target'
     );
   });
@@ -448,7 +448,15 @@ describe('IA-7: EXACTLY seven sections, in order', () => {
   test('labelKey sequence — nav.home · nav.azkar · nav.quran · nav.hadith · nav.prayer · nav.practise · nav.you', () => {
     assert.deepEqual(
       NAV_ENTRIES.map((e) => e.labelKey),
-      ['nav.home', 'nav.azkar', 'nav.quran', 'nav.hadith', 'nav.prayer', 'nav.practise', 'nav.you'],
+      [
+        'nav.home',
+        'nav.azkar',
+        'nav.quran',
+        'nav.hadith',
+        'nav.prayer',
+        'home.reviewHifz',
+        'nav.you',
+      ],
       'door label sequence drifted from the IA-7 target'
     );
   });
@@ -467,11 +475,20 @@ describe('IA-7: EXACTLY seven sections, in order', () => {
     );
   });
 
-  test('the Practise door is the TASBIH entry wearing nav.practise; the You door is the CHECKLIST entry wearing nav.you', () => {
-    const practise = NAV_ENTRIES.find((e) => e.labelKey === 'nav.practise');
-    assert.ok(practise, 'no door labelled nav.practise');
-    assert.equal(practise.viewKey, 'TASBIH');
-    assert.equal(practise.view, VIEWS.TASBIH);
+  // (2026-12-29) THE SLOT IS THE MEMORISATION DOOR. It opened the tasbih
+  // counter, so a reader looking for memorisation practice landed on a rosary.
+  // Decided 27 December 10:06 (docs/PRACTICE-IA-NEXT-PLAN.md). The label is the
+  // existing home.reviewHifz key - «الحفظ» / "Hifz" - so the door needed no new
+  // copy; the counter and the Names quiz stay reachable as its members.
+  test('the memorisation door is the HIFZ entry wearing home.reviewHifz; the You door is the CHECKLIST entry wearing nav.you', () => {
+    const hifz = NAV_ENTRIES.find((e) => e.labelKey === 'home.reviewHifz');
+    assert.ok(hifz, 'no door wearing home.reviewHifz');
+    assert.equal(hifz.viewKey, 'HIFZ');
+    assert.equal(hifz.view, VIEWS.HIFZ);
+    assert.ok(
+      !NAV_ENTRIES.some((e) => e.labelKey === 'nav.practise'),
+      'nav.practise must not label a door any more: it said "Practise" over a rosary'
+    );
     const you = NAV_ENTRIES.find((e) => e.labelKey === 'nav.you');
     assert.ok(you, 'no door labelled nav.you');
     assert.equal(you.viewKey, 'CHECKLIST');
@@ -530,7 +547,9 @@ describe('IA-7 pin: sections with pinned member counts (extend, never weaken)', 
         MUSHAF: 6,
         HADITH: 1,
         PRAYER: 4,
-        TASBIH: 2,
+        // (2026-12-29) the memorisation door: +HIFZ in the slot the tasbih
+        // counter used to own, with TASBIH and QUIZ kept as its members.
+        HIFZ: 3,
         // (v5.17.192, C23) +MY_NOTES in the You section.
         CHECKLIST: 7,
       },
@@ -538,9 +557,9 @@ describe('IA-7 pin: sections with pinned member counts (extend, never weaken)', 
     );
   });
 
-  test('31 membered + 3 internal-only + kids scope = all 35 VIEWS routes', () => {
+  test('membered + app menu + internal-only + kids scope = every VIEWS route', () => {
     const membered = DOORS.reduce((n, d) => n + d.members.length, 0);
-    assert.equal(membered, 27, `the worship/personal sections carry ${membered} members, not 27`);
+    assert.equal(membered, 28, `the worship/personal sections carry ${membered} members, not 28`);
     assert.deepEqual([...ORPHANS].sort(), ['AMBIENT', 'EDITOR', 'SEARCH']);
     assert.equal(
       membered + APP_MENU_ENTRIES.length + ORPHANS.length + 1,
@@ -801,30 +820,33 @@ describe('Phase 4 pin: one Prayer door, four routes alive', () => {
   });
 });
 
-describe('Phase 5 pin: one Practise section, two routes alive', () => {
-  test('single Practise entry (TASBIH view, nav.practise label); the quiz does not compete', () => {
-    const practiseDoors = NAV_ENTRIES.filter((e) =>
-      ['TASBIH', 'TAJWEED_COURSE', 'QUIZ', 'MUTASHABIHAT'].includes(e.viewKey)
+describe('Phase 5 pin: one memorisation section, three routes alive', () => {
+  // (2026-12-29) The section is the memorisation door now; the tasbih counter
+  // and the Names quiz are its members, not its owners. Three routes alive, one
+  // chrome slot - nothing was removed when the slot was repurposed.
+  test('single section entry (HIFZ view, home.reviewHifz label); no competing door', () => {
+    const sectionDoors = NAV_ENTRIES.filter((e) =>
+      ['TASBIH', 'TAJWEED_COURSE', 'QUIZ', 'MUTASHABIHAT', 'HIFZ'].includes(e.viewKey)
     );
     assert.deepEqual(
-      practiseDoors.map((e) => e.viewKey),
-      ['TASBIH'],
-      'the quiz must not compete for a chrome slot (the course and look-alikes moved to Qur’an)'
+      sectionDoors.map((e) => e.viewKey),
+      ['HIFZ'],
+      'one chrome slot: the quiz, the course and the look-alikes must not compete for it'
     );
     assert.equal(
-      NAV_ENTRIES.find((e) => e.viewKey === 'TASBIH').labelKey,
-      'nav.practise',
-      'the one door keeps the nav.practise label (Phase 8)'
+      NAV_ENTRIES.find((e) => e.viewKey === 'HIFZ').labelKey,
+      'home.reviewHifz',
+      'the one door wears the memorisation label'
     );
   });
 
-  test('#/quiz stays a real route resolving to the Practise door in 2 taps', () => {
-    for (const key of ['QUIZ']) {
+  test('#/quiz and #/tasbih stay real routes resolving to that door in 2 taps', () => {
+    for (const key of ['QUIZ', 'TASBIH']) {
       const m = ROUTE_DOOR_MAP[key];
       assert.ok(m.door, `#/${m.route} lost its door — the section must not orphan the route`);
-      assert.equal(m.door.entry, 'TASBIH');
-      assert.equal(m.door.labelKey, 'nav.practise');
-      assert.equal(m.taps, 2, 'door → in-chrome Tasbih/Quiz switch');
+      assert.equal(m.door.entry, 'HIFZ');
+      assert.equal(m.door.labelKey, 'home.reviewHifz');
+      assert.equal(m.taps, 2, 'door → in-chrome switch');
       assert.equal(m.door.via, 'main-menu');
       assert.ok(!ORPHANS.includes(key), `#/${m.route} must not appear in the orphan list`);
     }

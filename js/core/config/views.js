@@ -17,6 +17,9 @@ export const VIEWS = Object.freeze({
   COLLECTION: 'collection',
   STATISTICS: 'statistics',
   TASBIH: 'tasbih',
+  // (2026-12-29) The memorisation door (views/hifz.js, lazy). The nav slot
+  // called "Practise" opened the tasbih counter until this existed.
+  HIFZ: 'hifz',
   PRAYER: 'prayer',
   QIBLA: 'qibla',
   CHECKLIST: 'checklist',

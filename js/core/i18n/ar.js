@@ -418,6 +418,10 @@ export const ar = {
   'audio.ayahPrev': 'الآية السابقة',
   'audio.ayahNext': 'الآية التالية',
   // v3.17: وضع الحفظ ومراجعة الحفظ المتباعدة
+  // (2026-12-29) The memorisation door's first-run state. Reader-facing copy
+  // by Main, 29 December: name the reason, offer the step.
+  'hifz.startEmpty': 'لم تبدأ حفظ سورة بعد.',
+  'hifz.chooseSurah': 'اختر سورة',
   'hifz.memorizeMode': 'حِفْظ',
   'hifz.levelWord': 'إخفاء الكلمات',
   'hifz.levelAyah': 'إخفاء الآيات',

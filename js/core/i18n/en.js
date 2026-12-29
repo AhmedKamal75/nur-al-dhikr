@@ -451,6 +451,10 @@ export const en = {
   'audio.ayahPrev': 'Previous ayah',
   'audio.ayahNext': 'Next ayah',
   // v3.17 hifz: memorize mode + spaced-repetition review
+  // (2026-12-29) The memorisation door's first-run state. Reader-facing copy
+  // by Main, 29 December: name the reason, offer the step.
+  'hifz.startEmpty': "You haven't started memorising a surah yet.",
+  'hifz.chooseSurah': 'Choose a surah',
   'hifz.memorizeMode': 'Memorize',
   'hifz.levelWord': 'Hide words',
   'hifz.levelAyah': 'Hide ayahs',
