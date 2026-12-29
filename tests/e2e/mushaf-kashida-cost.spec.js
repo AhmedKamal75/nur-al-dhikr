@@ -44,6 +44,55 @@ const metricsOf = async (cdp) => {
   return out;
 };
 
+/**
+ * Turn the page the way a phone reader does, and prove the turn happened.
+ *
+ * At 390x844 the app opens the fullscreen reader (body.mushaf-fs-idle), where
+ * there is no `.mushaf-nav`: the chevron is the edge tap zone, inside an
+ * aria-hidden wrapper with pointer-events:none. Neither a locator click nor
+ * locator.boundingBox() is that reader's gesture - the first timed out, the
+ * second answered null - so the tap is a real touch at the zone's own box,
+ * read in the page.
+ *
+ * The retry is not flake tolerance: the fullscreen chrome re-renders and
+ * replaces the zone's node, and a box read one frame before a replacement is
+ * legitimately zero. Each attempt taps and then waits for the route to change,
+ * which is the only thing that proves the turn happened - a turn that silently
+ * did nothing would otherwise be measured as the cost of nothing.
+ */
+async function turnPage(page) {
+  const hashOf = () => page.evaluate(() => location.hash);
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const before = await hashOf();
+    for (let wait = 0; wait < 20; wait += 1) {
+      const target = await page.evaluate(() => {
+        const el =
+          document.querySelector('.mushaf-fs-tap--next') ||
+          document.querySelector('.mushaf-nav [data-action="mushaf-next"]');
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      });
+      if (target && target.width > 0 && target.height > 0) {
+        // A mouse click, not touchscreen.tap: this project's context is Desktop
+        // Chrome and has no touch support, so touchscreen.tap throws. The click
+        // is a real pointer sequence through the same delegated handler; the
+        // touch-specific gestures are the separate verse-first guard's job.
+        await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
+        break;
+      }
+      await page.waitForTimeout(100);
+    }
+    try {
+      await expect.poll(hashOf, { timeout: 5000 }).not.toBe(before);
+      return;
+    } catch {
+      /* the tap landed on a node that was being replaced - try again */
+    }
+  }
+  throw new Error('could not turn the page: no control with a box, or the route never changed');
+}
+
 for (const pageNumber of [4, 13]) {
   test(`MKC-${pageNumber} @geometry the kashida pass costs the same on page ${pageNumber}`, async ({
     page,
@@ -53,21 +102,7 @@ for (const pageNumber of [4, 13]) {
     await cdp.send('Performance.enable');
 
     const before = await metricsOf(cdp);
-    // A turn, made the way a reader makes it. On a phone the reader lands in
-    // the fullscreen reader (body.mushaf-fs-idle), where there is no
-    // `.mushaf-nav` at all: the chevron is the edge tap zone, and its parent is
-    // aria-hidden, so a locator click is not the reader's gesture. A real
-    // pointer sequence on the zone's own box is.
-    const zone = await page.locator('.mushaf-fs-tap--next').boundingBox();
-    assert.ok(zone && zone.width > 0 && zone.height > 0, 'the next-page tap zone is on the page');
-    const pageBefore = await page.evaluate(() => location.hash);
-    await page.mouse.click(zone.x + zone.width / 2, zone.y + zone.height / 2);
-    // The turn must have happened, or the numbers below would be the cost of
-    // nothing. The reader's page order is the printed book's, so the number
-    // changes rather than necessarily rising.
-    await expect
-      .poll(() => page.evaluate(() => location.hash), { timeout: 15000 })
-      .not.toBe(pageBefore);
+    await turnPage(page);
     await page.waitForTimeout(2500);
     const after = await metricsOf(cdp);
 
