@@ -72,8 +72,8 @@ yet confirmed" at that time) and
 **What we do not take.** The per-page glyph fonts (QPC V1, V2, V4) are separate
 QUL resources with their own terms, and they are the part of this family whose
 licensing is genuinely unsettled — #1222 asks whether the King Fahd Complex's
-own permission is needed for them. The app renders Unicode text in its own
-typeface, so it takes none of them.
+own permission is needed for them. The Android app renders Unicode text in its
+own typeface, so it takes none of them.
 
 **Regenerating it.** `node scripts/build-mushaf-lines.mjs`, or the same command
 with `--check` to compare the committed files against a fresh build without

@@ -142,7 +142,7 @@ function releaseDateLabel(iso, lang) {
   });
 }
 
-// (v5.17.370) The nine rows of the attribution page, in order. Each names what
+// (v5.17.370) The rows of the attribution page, in order. Each names what
 // the app relies on and its state in one word; rows 1 and 9 say in plain words
 // that a licence is not settled, because it is not. The Arabic is Main's,
 // verbatim; the English is written from it. One row per key so a missing
@@ -157,6 +157,16 @@ const ATTRIBUTION_ROWS = [
   'about.attribRow7',
   'about.attribRow8',
   'about.attribRow9',
+  // (2026-12-29, 5.17.377) the printed page's own sources, in the order Main
+  // gave them: the per-page fonts the page is drawn with, the division that
+  // puts each word on its line, the surah-name face, the basmala glyph, and the
+  // word records the glyph codes come from. They sit after the type row because
+  // they are about the page, not about the app's typefaces.
+  'about.attribRow10',
+  'about.attribRow11',
+  'about.attribRow12',
+  'about.attribRow13',
+  'about.attribRow14',
 ];
 
 export function renderAbout(state, flags = {}) {

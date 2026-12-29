@@ -66,7 +66,7 @@ Re-run the authoritative local Chromium matrix against v5.17.135, including carr
 - Resolve the Hadith translation/source-rights chain before broad redistribution; do not replace it with an inferred blanket licence.
 - Resolve the exact quranwbw word-by-word dataset licence/snapshot provenance.
 - Replace mutable Tafsir `main` dependency with an explicitly reviewed immutable snapshot or self-hosted source.
-- Expand core Adhkar/Duʿāʾ only from verified source material and scholar review; current core total is 695 (168 Adhkar + 527 Duʿāʾ).
+- Expand core Adhkar/Duʿāʾ only from verified source material and scholar review; current core total is 499 (170 Adhkar + 329 Duʿāʾ).
 - Review Garden, About, Kids, Install/Distribution, and Offline density with real browser evidence; do not redesign them from source inspection alone.
 
 ### C. Accessibility/robustness

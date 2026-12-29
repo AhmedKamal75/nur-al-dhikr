@@ -537,16 +537,17 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   a card with no page to point at no longer claims a citation, a card whose citation pointed at the
   wrong book, number or narration now says what it actually is, and three cards that never had one say
   what they are instead of showing an empty space.
-- **The card note says what the words are.** Every item carries a `notes` field, and most items have text in it; the card renders it as its attribution line (`js/ui/card.js:219`, printed at
-  `:334`). For most cards it names the narration ("Narrated by Aisha."); for six of the 329 du'a cards
-  it says the entry is not a du'a to recite at all - four describe a practice the Arabic names (the
-  Friday-prayer recitation, a ruqyah method, wudu for the evil eye, reciting al-Baqarah in full), one
-  is a fragment of narration, and one is an editorial note about what is done at a birth.
-  Since v5.17.373 a note carries what the words are and where they are - a variant, a composite, a
-  practice rather than a saying - and no longer the date a citation was corrected, what the card used
-  to cite, or any other account of our own checks: `tests/dua-notes.test.js` fails on a date, a
-  previous citation or that kind of prose in either language. 88 du'as now name the page their text
-  came from.
+- **The card note says what the words are.** Every item carries a `notes` field; 179 of the 995 items
+  carry text in it (74 of the 329 du'as, 40 of the 170 adhkar, 40 of the 75 `pdf-duas`, 23
+  `reflections`, 2 `quranic`), and the card renders it as its own line under the reference
+  (`js/ui/card.js:219`, printed at `:334`). 81 of the 179 name the narrator ("Narrated by Aisha.");
+  four of the du'a cards say the entry is a practice, not a du'a to recite, and name the practice the
+  Arabic describes (the Friday-prayer recitation, a ruqyah method, wudu for the evil eye, reciting
+  al-Baqarah in full). No note carries a date. Since v5.17.374 a note carries what the words are and
+  where they are - a variant, a composite, a practice rather than a saying - and no longer the date a
+  citation was corrected, what the card used to cite, or any other account of our own checks:
+  `tests/dua-notes.test.js` fails on a date, a previous citation or that kind of prose in either
+  language.
 - **Strings** `library.*` (13), `category.*` (10). Content is data, not strings.
 - **Native notes** Ship the nine JSON files as bundled assets, not as a network fetch: the web app
   treats them as boot-critical (Home shows library content with zero network). The phone bundles only
@@ -611,8 +612,8 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   **The page keeps its text offline.** A file the page needs to place a verse's words on a printed line
   was never stored for offline use, so opening the mushaf once online and again without a connection
   gave a page with no text on it; it is stored now, and a saved mushaf opens with its text.
-  **The page keeps the print's shape**, and its face is Scheherazade: the line breaks are the printed
-  page's, not a reflow, and a shared verse carries the mushaf's own text rather than a reconstruction of
+  **The page keeps the print's shape**, and its default face is the Complex's Uthmani Hafs face: the
+  line breaks are the printed page's, not a reflow, and a shared verse carries the mushaf's own text rather than a reconstruction of
   it. A spread renders as **two printed pages**, not one page beside a stretched copy, and the page fits
   the screen it is given instead of a fixed width. It costs nothing until it is asked for: the printed
   page is not fetched or built for a reader who never opens it, its stored copy repairs itself when it is
@@ -689,7 +690,8 @@ file is, how many rows it has, where it came from, and what the app is allowed t
 - **Behaviours and states** 11 papers with `bg`/`ink`/`border`/`dark`: ivory `#FBF6E9` (default),
   sepia `#F1E4C6`, parchment `#EFE6D3`, white `#FFFFFF`, madinah `#FDFDF6`, cream `#F7E6A2`,
   royal-black `#101010` (dark), mint `#EEF6EF`, rose `#FBEEEE`, night `#1B2420` (dark), amoled
-  `#000000` (dark). 4 mushaf typefaces: `amiriQuran` (default), `scheherazade`, `amiri`, `system`.
+  `#000000` (dark). 4 mushaf typefaces: `hafs` (default; Uthmani Hafs, the KFGQPC face the print was
+  set in), `amiriQuran`, `scheherazade`, `amiri`.
   The Arabic typeface is **two settings, not one** (v5.17.346), and the split is by what the reader is
   reading. `arabicFont` (`amiri` default) is the first row: the adhkar, the du'a cards and the tasbih
   follow it. `quranFont` (`amiri` default) is the second row: the Qur'an reader follows that one, so a
@@ -2789,7 +2791,7 @@ ledger (`docs/OPEN-ISSUES.md`, counted 2026-10-09: 109 rows — 30 RESOLVED, 54 
 | L-21 | 3G install time and long-term storage growth on a low-end phone are unmeasured                                                                                                                                                                                                                                                                                                                                               | BLOCKED:device (row 43)                                                          | Sizes in §3 are the input; the measurement is still owed                                                               |
 | L-22 | The seven-door mobile chrome is dense and its active underline is misaligned                                                                                                                                                                                                                                                                                                                                                 | OPEN / STANDING CONSTRAINT (rows 58, 75)                                         | The Android bottom bar has the same constraint with a lower ceiling; expect to move two doors                          |
 | L-23 | Desktop Home balance is uncaptured after recent changes                                                                                                                                                                                                                                                                                                                                                                      | OPEN/BLOCKED:device (rows 59)                                                    | Not a phone problem; do not port a layout nobody has looked at                                                         |
-| L-24 | Core adhkar/dua depth is below the historical 1,000+ ambition (695 in the two core libraries)                                                                                                                                                                                                                                                                                                                                | BLOCKED:scholar (row 55)                                                         | Content, not code. Do not fill it with generated material                                                              |
+| L-24 | Core adhkar/dua depth is below the historical 1,000+ ambition (499 in the two core libraries)                                                                                                                                                                                                                                                                                                                                | BLOCKED:scholar (row 55)                                                         | Content, not code. Do not fill it with generated material                                                              |
 | L-25 | 30 Qur'anic items are in simplified orthography; whether to advise wudu before recitation; whether the Bismillah may be interactive; the Qalqalah colour convention; whether per-reciter adhkar audio is permissible; corpus-scope wording                                                                                                                                                                                   | BLOCKED:scholar (rows 33–38)                                                     | Six open scholarly questions the app has chosen **not** to answer unilaterally. Do not answer them in a native rewrite |
 | L-26 | The Ramadan flag uses the app's tabular Hijri calendar, which can differ from the announced Umm al-Qura calendar                                                                                                                                                                                                                                                                                                             | OPEN (row 100)                                                                   | D-14: pick one calendar and label it                                                                                   |
 | L-27 | Hadith translation provenance and redistribution wording; word-by-word data licence; the mutable tafsir upstream (`main` branch)                                                                                                                                                                                                                                                                                             | OPEN (rows 52–54)                                                                | Legal/provenance risk that travels with the data, not the platform                                                     |
@@ -3282,7 +3284,7 @@ reach it.
 **The phone on 2026-12-27, at `77825131`.** Six surfaces, 41 Kotlin files in the app and 32 in its
 tests. **Home** shows the next prayer with a live countdown, the day's six times, the calculation method
 with the country authority behind it and how confident that attribution is, and a way into Occasions.
-**Adhkar** reads the 168-item adhkar library one dhikr at a time, with a tap counter that advances at the
+**Adhkar** reads the 170-item adhkar library one dhikr at a time, with a tap counter that advances at the
 target, today's progress and a streak. **Occasions** lists the calendar's observances. **Settings** holds
 the theme mode and the prayer-alert section. **Reading** is a placeholder page that proves the WebView
 plumbing. The **mushaf reader** is built, drawn on the print's line grid, with page bookmarks, a saved

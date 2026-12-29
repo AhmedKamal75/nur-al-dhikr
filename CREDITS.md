@@ -86,12 +86,26 @@ recording is credited in `assets/audio/adhan/CREDITS.md`.
 
 ## Fonts & audio
 
+- KFGQPC Uthmanic Script HAFS, the default face for the app's Arabic reading text outside the mushaf
+  page. King Fahd Glorious Quran Printing Complex, AlMadinah AlMunawwarah. Copyright 2010 KFGQPC; ISBN 978-603-8010-15-0, accession
+  1430/7278. Shipped unmodified: no subsetting, no conversion, no renaming. One file on both
+  platforms: `assets/fonts/kfgqpc-hafs-uthmanic-v22.ttf` on the web and
+  `kfgqpc_hafs_uthmanic_v22.ttf` in the Android build, 297,688 bytes, md5
+  `b68500062cf1487f5ac5449774813afd`.
+
+  Its licence is the Complex's Electronic End-User License Agreement: free of cost, the rights to
+  use, copy and distribute the font, on condition that it is not sold, modified, altered, translated,
+  reverse engineered, decompiled, disassembled or reproduced, and provided as is with no warranty.
+  The licence text travels with the font, reproduced from its own name table, at
+  `android/app/src/main/assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt`, and the same bytes at
+  `assets/fonts/KFGQPC-Uthmanic-HAFS-v22-LICENSE.txt` beside the web copy.
+
 - Amiri Regular + Bold + Amiri Quran (Arabic-subset woff2), SIL Open Font
   License 1.1 (`assets/fonts/OFL.txt`).
 - Scheherazade New Regular + Bold (woff2, unmodified upstream), SIL Open Font
   License 1.1 (`assets/fonts/ScheherazadeNew-OFL.txt`) — the closest
-  freely-licensed Naskh to the Medina print hand, and from 5.17.343 the face
-  every reader gets in the Mushaf by default.
+  freely-licensed Naskh to the Medina print hand, and one of the faces
+  the reader can choose for the Mushaf.
 
   **Unmodified upstream, and the reserved name is legitimate because of it.**
   These are SIL's Scheherazade New v4.500, converted from TTF to WOFF2 with
@@ -137,7 +151,7 @@ Location leads adapted from cpfair/quran-tajweed contributors (https://github.co
 
 Dar Al-Ma'arifah is referenced observationally only: https://archive.org/details/Tajweed-Quran-Arabic-114638. No publisher palette or layout is copied. Pending observations remain pending. This is a partial teaching-scope extension, not a complete implementation of either printed color scheme.
 
-## Mushaf page and line division (v5.18.2)
+## Mushaf page and line division
 
 The page and line division of the mushaf page — which words sit on each of the
 fifteen lines of each of the 604 pages, and which lines are a surah heading or a

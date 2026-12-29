@@ -1832,7 +1832,7 @@ export const en = {
   'about.attribIntro':
     'What this app carries is not ours. The Qur\u2019an text is the Hafs text as printed in the Madinah mushaf; the tafsir editions are their authors\u2019; the hadith are from their books, as those books transmit them, with the number and the book named on every card; the adhkar are their compilations\u2019; the type belongs to its makers. Each one is named below, so you know where what you read came from, and can go back to it if you want.',
   'about.attribRow1':
-    'Qur\u2019an text: the Hafs text as in the Madinah mushaf, identified by its marks rather than by its supplier\u2019s claim - ignoring spacing, verse markers, tatweel and the hizb mark, it agrees with the Complex\u2019s digital edition as published by Quran.com in 6,234 of 6,236 verses; the two that differ, 2:72 and 11:41, differ by one mark each. Terms of reuse not established.',
+    'Qur\u2019an text: the Hafs text as in the Madinah mushaf, identified by its marks rather than by its supplier\u2019s claim - ignoring spacing, verse markers, tatweel and the hizb mark, it agrees with the Complex\u2019s digital edition as published by Quran.com in 6,234 of 6,236 verses; the two that differ, 2:72 and 11:41, differ by one mark each. The text\u2019s terms of reuse are not established.',
   'about.attribRow2':
     'The Madinah mushaf, its pages and its line division: the 1421H print, from the King Fahd Complex for the Printing of the Holy Qur\u2019an; the page and its division from QUL. CC BY 4.0.',
   'about.attribRow3':
@@ -1848,6 +1848,16 @@ export const en = {
   'about.attribRow8': 'Tajweed rules: cpfair/quran-tajweed. CC BY 4.0.',
   'about.attribRow9':
     'Type: Amiri (Regular, Bold and Amiri Quran) and Scheherazade New, each under the SIL OFL 1.1 licence; and the Complex\u2019s Uthmani Hafs face in the Android build, under the Complex\u2019s own licence.',
+  'about.attribRow10':
+    'The mushaf page is drawn with the Complex\u2019s per-page QCF v2 fonts: one font per page, unmodified, fetched from the public CDN when a page is first opened and cached on your device. The Complex released the digital Mus\u2019haf al-Madinah for free use in personal and commercial work, including websites, software and digital publishing; modification is the one thing it asks first about.',
+  'about.attribRow11':
+    'The page\u2019s line division, and which words sit on which line: the 1421H print\u2019s own division, from QUL\u2019s publication of the King Fahd Complex layout. CC BY 4.0.',
+  'about.attribRow12':
+    'The surah names are set in the v2 surah-name font, which composes the name with \u00abسُورَةُ\u00bb from the chapter number alone. CC BY 4.0; the file carries no licence text of its own.',
+  'about.attribRow13':
+    'The basmala is a single glyph from the Complex\u2019s basmala font, as published in the quran.com images repository.',
+  'about.attribRow14':
+    'The glyph codes that place each word on the page are taken from the word records published by Quran.com.',
   'about.attribFilesTitle': 'Your own files',
   'about.attribFilesBody': 'These are files you added to your library. They are yours, not ours.',
   'about.version': 'Version',
