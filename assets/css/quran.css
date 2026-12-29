@@ -5185,6 +5185,34 @@ body.is-mushaf-dragging #main .mushaf-book {
   text-overflow: ellipsis;
 }
 
+.mushaf-page__strip-surah {
+  /* (Main, 09:23) The right cell takes the left's inset: the juz breathes 6px
+     from the frame and the name was sitting on it at 1px. */
+  padding-inline-start: 6px;
+  /* (2026-12-29) The name in the surah-name face as the print composes it: the
+     chapter number, zero-padded, driven through the font's liga feature. The
+     plain name stays in the cell and is what shows until the face is confirmed. */
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.mushaf-sura-cartouche {
+  display: none;
+  font-family: 'mushaf-surah-names', serif;
+  font-feature-settings: 'liga' 1;
+  font-variant-ligatures: common-ligatures;
+  direction: ltr;
+  unicode-bidi: normal;
+  font-size: 1.35em;
+  line-height: 1;
+}
+.mushaf-page__strip-surah[data-cartouche='1'] .mushaf-sura-cartouche {
+  display: inline;
+}
+.mushaf-page__strip-surah[data-cartouche='1'] .mushaf-sura-plain {
+  display: none;
+}
+
 /* --- The space (5.17.377) ------------------------------------------------
    The rows measured 14-29% of the line as space against the reference's 6%, and
    most of that gap is the face's own space rather than the justification. The

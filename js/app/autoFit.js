@@ -39,7 +39,7 @@ import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mu
 import { installCleanCopy, stretchAll, unstretch } from './kashida.js';
 import { MEASURE_PX, fontFamilyFor, metricsFor } from '../domain/mushafGlyphRows.js';
 import { fitGlyphLines } from '../views/mushafGlyphPage.js';
-import { ensureGlyphFontFace } from './lazyData.js';
+import { ensureGlyphFontFace, ensureSurahNamesFace } from './lazyData.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -1146,6 +1146,53 @@ function scheduleGlyphPagePass() {
   else run();
 }
 
+/**
+ * (2026-12-29, 5.17.377) THE BAND'S CARTOUCHE, or the name in plain type.
+ *
+ * The print sets the surah's name as a composed cartouche from the surah-name
+ * face: one file, all 114 names, each composed from the chapter number alone
+ * through liga. The band ships the name in plain type and reveals the composed
+ * form only when that face is confirmed - the same rule as the page font, so a
+ * reader never sees a number where a name should be.
+ */
+let surahFaceRegistered = null;
+async function registerSurahNamesFace() {
+  if (surahFaceRegistered) return surahFaceRegistered;
+  surahFaceRegistered = (async () => {
+    const arrived = await ensureSurahNamesFace();
+    if (!arrived.ok) return arrived;
+    try {
+      const face = new window.FontFace('mushaf-surah-names', arrived.buffer);
+      document.fonts.add(face);
+      await face.load();
+      return arrived;
+    } catch (err) {
+      return { ok: false, bytes: arrived.bytes, reason: `face failed: ${err?.message || err}` };
+    }
+  })();
+  return surahFaceRegistered;
+}
+
+function scheduleBandFacePass() {
+  const cell = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+  if (!cell || cell.dataset.cartouche) return;
+  const run = async () => {
+    const arrived = await registerSurahNamesFace();
+    if (!arrived.ok) return;
+    try {
+      await document.fonts.ready;
+    } catch {
+      /* already loaded */
+    }
+    const el = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+    if (!el || el.dataset.cartouche) return;
+    el.dataset.cartouche = '1';
+  };
+  if (typeof requestAnimationFrame === 'function')
+    requestAnimationFrame(() => requestAnimationFrame(run));
+  else run();
+}
+
 /** Store-subscription hook (called per dispatch from app/stateSub.js):
  *  the engine owns exactly one lifecycle — fullscreen mushaf with a
  *  loaded page. Anything else tears it down and clears its var. */
@@ -1155,6 +1202,7 @@ export function updateMushafAutoFitLifecycle(state) {
   // idempotent: it returns at once when the page on screen is not a glyph page.
   if (typeof document !== 'undefined' && state.activeView === VIEWS.MUSHAF) {
     scheduleGlyphPagePass();
+    scheduleBandFacePass();
   }
   const shouldRun = state.mushafFullscreen === true && state.activeView === VIEWS.MUSHAF;
   if (shouldRun) activateMushafAutoFit();

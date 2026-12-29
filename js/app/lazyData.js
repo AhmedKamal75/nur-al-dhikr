@@ -12,6 +12,7 @@ import {
 
 import {
   MUSHAF_GLYPH_FONT_URL,
+  MUSHAF_SURAH_NAMES_FONT_URL,
   MUSHAF_LINES_URL,
   MUSHAF_META_URL,
   MUSHAF_PAGE_COUNT,
@@ -169,6 +170,30 @@ export function ensureGlyphFontFace(page) {
     .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
   glyphFontFetches.set(key, request);
   return request;
+}
+
+/**
+ * (2026-12-29, 5.17.377) THE SURAH-NAME FACE, fetched once for the whole app:
+ * one file carries all 114 names, each composed from the chapter number alone.
+ * Same contract as the page font - bytes or an honest failure, never a silent
+ * fallback face.
+ */
+let surahNamesFaceRequest = null;
+export function ensureSurahNamesFace() {
+  if (surahNamesFaceRequest) return surahNamesFaceRequest;
+  surahNamesFaceRequest = fetchWithTimeout(MUSHAF_SURAH_NAMES_FONT_URL, {
+    cache: 'force-cache',
+  })
+    .then(async (res) => {
+      if (!res.ok) return { ok: false, bytes: 0, reason: `http ${res.status}` };
+      const buf = await res.arrayBuffer();
+      if (buf.byteLength < 50000) {
+        return { ok: false, bytes: buf.byteLength, reason: 'short file' };
+      }
+      return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
+    })
+    .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
+  return surahNamesFaceRequest;
 }
 
 function ensureMushafPage(key) {

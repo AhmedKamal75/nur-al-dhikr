@@ -409,7 +409,15 @@ export function renderMushaf(state, { preview = false } = {}) {
           <span class="mushaf-page__corner mushaf-page__corner--br"></span>
         </div>
         <header class="mushaf-page__strip" aria-hidden="true">
-          ${stripSurah ? `<span class="mushaf-page__strip-surah">${stripSurah}</span>` : '<span></span>'}
+          ${
+            stripSurah
+              ? `<span class="mushaf-page__strip-surah" data-surah="${escapeHTML(
+                  String(surah.number ?? '')
+                )}"><span class="mushaf-sura-cartouche">${escapeHTML(
+                  String(surah.number ?? '').padStart(3, '0')
+                )}</span><span class="mushaf-sura-plain">${stripSurah}</span></span>`
+              : '<span></span>'
+          }
           <span class="mushaf-page__strip-page mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
           ${stripJuz ? `<span class="mushaf-page__strip-juz">${stripJuz}</span>` : '<span></span>'}
         </header>

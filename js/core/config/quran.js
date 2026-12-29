@@ -94,6 +94,12 @@ export const MUSHAF_PAGE_URL = (n) => `data/mushaf/${encodeURIComponent(n)}.json
 // line widths come from this file, so a page without it is not drawn as a page.
 export const MUSHAF_GLYPH_FONT_BASE = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
 export const MUSHAF_GLYPH_FONT_URL = (n) => `${MUSHAF_GLYPH_FONT_BASE}/p${Number(n)}.woff2`;
+// (2026-12-29, 5.17.377) the surah-name face: one file for all 114 names, each
+// composed from the chapter number alone through the font's liga feature. The
+// print's band sets the name as a composed cartouche, so the band needs this
+// face; without it the band falls back to the name in plain type.
+export const MUSHAF_SURAH_NAMES_FONT_URL =
+  'https://static.qurancdn.com/fonts/quran/surah-names/v2/sura_names.woff2';
 export const MUSHAF_PAGE_COUNT = 604;
 export const RECITERS_URL = 'data/reciters.json';
 export const DEFAULT_RECITER = 'ar.alafasy';
