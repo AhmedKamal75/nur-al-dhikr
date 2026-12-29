@@ -843,12 +843,40 @@ function scheduleFitRefresh() {
  */
 function settlePitchEverywhere(passes = 6) {
   let left = passes;
+  // (5.17.385) STOP WHEN THE SOLVE STOPS MOVING. This used to re-solve every
+  // wrap on every one of six frames whether or not the previous frame had
+  // changed anything, and each pass writes a custom property and then reads
+  // geometry back - a forced layout per frame per page. The reason for the
+  // frames is real (the face lands after the first fit, so the first solve can
+  // be solving a page that has not finished arriving), but a page that has
+  // already settled does not need five more goes at it. The signature is the
+  // solve's own answer: if two consecutive frames produce the same pitch, scale
+  // and bind label for every page, the face is in and the loop is done.
+  let previous = null;
+  const signature = (wraps) =>
+    wraps
+      .map((wrap) =>
+        [...wrap.querySelectorAll('.mushaf-page')]
+          .map((pageEl) => {
+            const text = pageEl.querySelector('.mushaf-page__text');
+            return [
+              pageEl.dataset.mushafBind || '',
+              pageEl.style.getPropertyValue('--mushaf-row-pitch'),
+              pageEl.style.getPropertyValue('--mushaf-fit-scale'),
+              text ? text.style.getPropertyValue('--mushaf-row-pitch') : '',
+            ].join('|');
+          })
+          .join(',')
+      )
+      .join(';');
   const step = () => {
     const wraps = pageWrapEls();
     if (!wraps.length) return;
     for (const wrap of wraps) pitchEachPage(wrap);
+    const now = signature(wraps);
     left -= 1;
-    if (left <= 0) return;
+    if (left <= 0 || now === previous) return;
+    previous = now;
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -880,6 +908,10 @@ function pitchEachPage(wrap) {
     if (!pitchEl) continue;
     const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
     if (!rowEls.length) continue;
+    // the rows that are actually drawn (see spanOf below): the page carries a
+    // hidden measuring layer whose rows measure zero
+    const rowsShown = rowEls.filter((r) => r.getBoundingClientRect().height > 0);
+    if (!rowsShown.length) continue;
     // (2026-12-28, 5.17.377) THE PITCH IS THE PRINT'S, NOT THE PAGE'S ROW COUNT'S.
     // The print sets every page on the same pitch: fifteen rows fill the block
     // whatever the page carries, and a page with eight rows (al-Fatihah) sits
@@ -928,9 +960,33 @@ function pitchEachPage(wrap) {
     const BLOCK_MARGIN = 4;
     const blockH = pitchEl.clientHeight;
     let reduced = false;
+    // (5.17.385) TWO RECTS PER PASS, NOT ONE PER ROW. A CPU profile of a page
+    // turn put 410ms of getBoundingClientRect in this function - the largest
+    // single caller in the turn - because it read every row on every pass of a
+    // loop that writes the pitch and re-reads, up to eight times.
+    //
+    // Two things had to be true for the first and last row to stand in for the
+    // extremes, and only one of them is. The rows ARE siblings in one column, so
+    // the extremes are the first and last of the rows that are actually drawn.
+    // They are NOT all drawn: this page element carries a second, hidden set of
+    // `.mushaf-line` rows (the layer the glyph fit measures against), whose rects
+    // are all zero. Taking the last row blindly read that layer's zero bottom and
+    // computed a span of -45.8px on page 4 - a negative span is "not over", so
+    // the solve stopped and the page kept whatever pitch it had. The visible rows
+    // are found once per call (the only place this costs a read per row) and the
+    // passes then cost two reads each.
+    //
+    // What this does NOT fix, and the profile says so plainly: the loop still
+    // dirties layout on every pass. Fewer reads per pass is a smaller constant,
+    // not a smaller number of passes.
     const spanOf = () => {
-      const rects = rowEls.map((r) => r.getBoundingClientRect());
-      return Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
+      if (rowsShown.length === 1) {
+        const only = rowsShown[0].getBoundingClientRect();
+        return only.height;
+      }
+      const first = rowsShown[0].getBoundingClientRect();
+      const last = rowsShown[rowsShown.length - 1].getBoundingClientRect();
+      return last.bottom - first.top;
     };
     const scaleOf = () =>
       parseFloat(getComputedStyle(pageEl).getPropertyValue('--mushaf-fit-scale')) ||
