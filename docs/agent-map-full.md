@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 306 — data files: 34 — tests: 454
+- js modules: 306 — data files: 34 — tests: 455
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -258,7 +258,7 @@ job: stamps where verse-by-verse listening stopped (v5.17.220, C37). One bounded
 
 job: a page is credited when it has been READ, not when it has loaded. (2026-12-29, Main's ruling of 28 December) Until this file existed the credit
 
-- exports: `MUSHAF_DWELL_MS` (const), `dwellElapsedMs` (function), `noteMushafPagesShown` (function), `noteMushafScroll` (function), `pauseMushafDwell` (function), `resumeMushafDwell` (function), `flushMushafDwell` (function), `syncMushafDwell` (function), `setMushafDwellListener` (function), `_resetMushafDwellForTests` (function)
+- exports: `MUSHAF_DWELL_MS` (const), `dwellElapsedMs` (function), `noteMushafPagesShown` (function), `noteMushafDrawn` (function), `noteMushafScroll` (function), `pauseMushafDwell` (function), `resumeMushafDwell` (function), `flushMushafDwell` (function), `syncMushafDwell` (function), `setMushafDwellListener` (function), `_resetMushafDwellForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -378,7 +378,7 @@ job: (no header comment)
 
 job: the reading session timer. While the person sits in the Qur'an or Mushaf readers, wall-clock seconds accumulate into today's statistics entry (dailyHistory[key].readingSec), shown on the Statistics
 
-- exports: `isReadingView` (function), `elapsedSeconds` (function), `flushReading` (function), `syncReadingTimer` (function), `_readingSinceForTests` (function)
+- exports: `isReadingView` (function), `elapsedSeconds` (function), `flushReading` (function), `READING_DWELL_MS` (const), `readingGateElapsedMs` (function), `checkReadingDwell` (function), `pauseReadingGate` (function), `resumeReadingGate` (function), `syncReadingVisibility` (function), `unlockReadingClock` (function), `syncReadingTimer` (function), `_readingSinceForTests` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3961,6 +3961,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `RAMADAN_COUNTDOWN_DAYS`: `js/domain/homeInvitations.js`
 - `RAMADAN_MONTH`: `js/domain/fasting.js`, `js/domain/ramadan.js`
 - `READER_WINDOW_SIZE`: `js/domain/readerWindow.js`
+- `READING_DWELL_MS`: `js/app/readingTimer.js`
 - `RECITERS_URL`: `js/core/config/quran.js`
 - `RECOVERY_INDEX_KEY`: `js/core/storage.js`
 - `RECOVERY_PREFIX`: `js/core/storage.js`
@@ -4278,6 +4279,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `changeRegistry`: `js/app/events.js`
 - `chapterCount`: `js/core/i18n/plural.js`
 - `checkOfflineRoom`: `js/app/offlineJobs.js`
+- `checkReadingDwell`: `js/app/readingTimer.js`
 - `checklistStreak`: `js/services/checklist.js`
 - `claimSpeaker`: `js/app/audioEngine.js`
 - `clamp`: `js/core/utils.js`
@@ -4997,6 +4999,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `noteHadithRevealFailed`: `js/ui/readerNotice.js`
 - `noteLongtask`: `js/services/gapTelemetry.js`
 - `noteMatches`: `js/views/myNotes.js`
+- `noteMushafDrawn`: `js/app/mushafDwell.js`
 - `noteMushafPagesShown`: `js/app/mushafDwell.js`
 - `noteMushafScroll`: `js/app/mushafDwell.js`
 - `notePreloadSample`: `js/services/surahPlayback.js`
@@ -5071,6 +5074,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pause`: `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`
 - `pauseListenAll`: `js/app/listenAll.js`
 - `pauseMushafDwell`: `js/app/mushafDwell.js`
+- `pauseReadingGate`: `js/app/readingTimer.js`
 - `peekNextTriples`: `js/services/surahPlayback.js`
 - `peekNextUrl`: `js/services/surahPlayback.js`
 - `pendingByPrayer`: `js/domain/qada.js`
@@ -5178,6 +5182,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readWindow`: `js/domain/readerWindow.js`
 - `readerQuranFontFamily`: `js/core/config/views.js`
 - `readerShowsTranslation`: `js/domain/ayahClipboard.js`
+- `readingGateElapsedMs`: `js/app/readingTimer.js`
 - `readingInLastDays`: `js/domain/statistics.js`
 - `readingStreak`: `js/domain/worship.js`
 - `rearmFocusAyah`: `js/app/quranSearch.js`
@@ -5339,6 +5344,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resumeListenAll`: `js/app/listenAll.js`
 - `resumeMushafDwell`: `js/app/mushafDwell.js`
 - `resumePanelHTML`: `js/views/home.js`
+- `resumeReadingGate`: `js/app/readingTimer.js`
 - `retryLibraryLoad`: `js/app/net.js`
 - `retryQuranMeta`: `js/app/lazyData.js`
 - `revealFailedForTests`: `js/ui/readerNotice.js`
@@ -5597,6 +5603,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncPrayerRibbonStack`: `js/views/home.js`
 - `syncReaderWindow`: `js/app/stateSub.js`
 - `syncReadingTimer`: `js/app/readingTimer.js`
+- `syncReadingVisibility`: `js/app/readingTimer.js`
 - `syncTasbihWake`: `js/app/tasbihWakeLock.js`
 - `t`: `js/core/i18n.js`
 - `tafsirBulkResource`: `js/app/bulkResources.js`
@@ -5650,6 +5657,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `unitCount`: `js/domain/mushafLineRanges.js`
 - `unitRangeToTokens`: `js/domain/mushafLineRanges.js`
 - `unitRawBounds`: `js/domain/mushafLineRanges.js`
+- `unlockReadingClock`: `js/app/readingTimer.js`
 - `unstretch`: `js/app/kashida.js`
 - `unwireAudioShortcutsForTests`: `js/app/audioEngine.js`
 - `upcomingFastingDays`: `js/domain/fasting.js`
@@ -6183,6 +6191,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `checklist`: `js/core/config/app.js`, `js/domain/planExport.js`, `js/domain/ramadanPlanner.js`, `js/services/checklist.js`
 - `checkliststreak`: `js/services/checklist.js`
 - `checkofflineroom`: `js/app/offlineJobs.js`
+- `checkreadingdwell`: `js/app/readingTimer.js`
 - `chip`: `js/ui/missingData.js`
 - `choice`: `js/core/config/app.js`, `js/views/mushafBookmarks.js`, `js/views/quiz.js`
 - `choices`: `js/core/config/views.js`, `js/domain/adhkarTiming.js`, `js/domain/sleepTimer.js`, `js/domain/tajweed.js`, `js/services/surahPlayback.js`
@@ -6632,7 +6641,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `duplicateitem`: `js/services/editor.js`
 - `duration`: `js/services/player.js`
 - `during`: `js/core/storage.js`, `js/domain/mutashabihat.js`
-- `dwell`: `js/app/mushafDwell.js`
+- `dwell`: `js/app/mushafDwell.js`, `js/app/readingTimer.js`
 - `dwellelapsedms`: `js/app/mushafDwell.js`
 - `earth`: `js/domain/qibla.js`
 - `echo`: `js/services/surahPlayback.js`
@@ -7687,6 +7696,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `notehadithrevealfailed`: `js/ui/readerNotice.js`
 - `notelongtask`: `js/services/gapTelemetry.js`
 - `notematches`: `js/views/myNotes.js`
+- `notemushafdrawn`: `js/app/mushafDwell.js`
 - `notemushafpagesshown`: `js/app/mushafDwell.js`
 - `notemushafscroll`: `js/app/mushafDwell.js`
 - `notepreloadsample`: `js/services/surahPlayback.js`
@@ -7843,6 +7853,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pause`: `js/app/listeningStamp.js`, `js/domain/playerShortcuts.js`, `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`
 - `pauselistenall`: `js/app/listenAll.js`
 - `pausemushafdwell`: `js/app/mushafDwell.js`
+- `pausereadinggate`: `js/app/readingTimer.js`
 - `peeknexttriples`: `js/services/surahPlayback.js`
 - `peeknexturl`: `js/services/surahPlayback.js`
 - `pending`: `js/app/focusRuntime.js`, `js/core/idb/openDB.js`
@@ -8094,6 +8105,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `readerwindow`: `js/domain/readerWindow.js`
 - `readfileastext`: `js/services/backup.js`
 - `reading`: `js/app/fullscreen.js`, `js/app/readingTimer.js`, `js/domain/khatma.js`, `js/domain/planExport.js`, `js/domain/tajweedPractice.js`, `js/services/speech.js`, `js/ui/readingTokens.js`, `js/views/focus.js`, `js/views/library.js`, `js/views/mushafPageFind.js`
+- `readinggateelapsedms`: `js/app/readingTimer.js`
 - `readinginlastdays`: `js/domain/statistics.js`
 - `readingsec`: `js/app/readingTimer.js`
 - `readingsincefortests`: `js/app/readingTimer.js`
@@ -8344,6 +8356,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resumelistenall`: `js/app/listenAll.js`
 - `resumemushafdwell`: `js/app/mushafDwell.js`
 - `resumepanelhtml`: `js/views/home.js`
+- `resumereadinggate`: `js/app/readingTimer.js`
 - `resurfaces`: `js/domain/hifz.js`
 - `retain`: `js/app/asyncResource.js`
 - `retired`: `js/core/retiredIds.js`
@@ -8852,6 +8865,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `syncprayerribbonstack`: `js/views/home.js`
 - `syncreaderwindow`: `js/app/stateSub.js`
 - `syncreadingtimer`: `js/app/readingTimer.js`
+- `syncreadingvisibility`: `js/app/readingTimer.js`
 - `synctasbihwake`: `js/app/tasbihWakeLock.js`
 - `synonyms`: `js/domain/lexicalProvenance.js`
 - `synthesized`: `js/services/prayerSound.js`
@@ -9009,6 +9023,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `units`: `js/domain/zakat.js`
 - `unkn`: `js/views/favorites.js`
 - `unknown`: `js/core/migration.js`, `js/domain/grades.js`, `js/domain/homePanels.js`, `js/ui/missingData.js`
+- `unlockreadingclock`: `js/app/readingTimer.js`
 - `unstretch`: `js/app/kashida.js`
 - `until`: `js/app/mushafDwell.js`, `js/domain/sleepTimer.js`, `js/domain/timezone.js`, `js/services/alertTriggers.js`
 - `unwireaudioshortcutsfortests`: `js/app/audioEngine.js`
@@ -9407,6 +9422,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-cartouche-visibility.test.js` — The composed surah cartouche's exemption in the rendered-language allow-list (tests/e2e/_language.js) rests on one fact: its text content is the chapter number, and a reader never sees those digits b… (pins: —)
 - `tests/mushaf-dwell.test.js` — a page is credited when it has been READ. Main's ruling of 28 December, checked against the shipped 5.17.380 on 29 December: the credit lived in the load path, so opening page 1 for two seconds (pins: `../js/app/mushafDwell.js`, `../js/core/state.js`)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
+- `tests/mushaf-glance-credit.test.js` — a glance is not a day, a streak or a second of reading. (2026-12-29) The reviewer's protocol, made into an assertion, in its own file (pins: `../js/app/mushafDwell.js`, `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/domain/statistics.js`)
 - `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)
 - `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)
 - `tests/mushaf-glyphs.test.js` — the glyph stream is the print's, line for line. The build aligns the published word records to our units by TEXT, because the records are segmented by quran.com and we are not (they split 22:57 into … (pins: —)
@@ -9527,7 +9543,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/ramadan-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/ramadan.test.js` — pure-logic tests for the Ramadan companion module. Run: node --test tests/ramadan.test.js (pins: `../js/core/state/slices/worship.js`, `../js/domain/calendar.js`, `../js/domain/ramadan.js`, `../js/domain/ramadanPlanner.js`, `../js/views/ramadan.js`)
 - `tests/reader-window.test.js` — v5.2.17 (B12), permanent. The classic reader's window memory was the last module-scoped view state: render mutated it while rendering, so the store, the (pins: `../js/core/state.js`, `../js/domain/readerWindow.js`)
-- `tests/readingTimer.test.js` — the reading session timer: pure view/sync decisions, the reducer accumulation contract, and the duration format. (pins: `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/views/statistics.js`)
+- `tests/readingTimer.test.js` — the reading session timer: pure view/sync decisions, the reducer accumulation contract, and the duration format. (pins: `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/views/statistics.js`)
 - `tests/recitation-console.test.js` — Blueprint E step 1: one console builder, three hosts. Pins the 13-action set (exactly once each), non-empty labels, mushaf-order chevrons on every host, and snapshot normalization. (pins: `../js/services/surahPlayback.js`, `../js/ui/recitationConsole.js`)
 - `tests/recitation-gapless.test.js` — (v5.10.3) ping-pong handoff + URL walk: preload() buffers the next file on the spare, play() swaps onto it when ready, mirror deaths walk silently, and only the final failure speaks. (pins: —)
 - `tests/recitation-honesty.test.js` — two claims that audits have reported as open, repeatedly, and which are in fact shipped. Both are pinned here by EXECUTION so the report stops costing time: (pins: `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/views/playerBar.js`)

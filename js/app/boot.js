@@ -42,7 +42,7 @@ import {
 } from './staleTab.js';
 import { initCrossTab } from '../core/crossTab.js';
 import { wireAudioMirrors } from './audioMirrors.js';
-import { flushReading } from './readingTimer.js';
+import { flushReading, syncReadingVisibility } from './readingTimer.js';
 import {
   flushMushafDwell,
   noteMushafScroll,
@@ -192,9 +192,13 @@ export async function boot() {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         // Bank the open reading stretch before the tab freezes — timers
-        // don't run backgrounded, so unflushed time would vanish.
-        flushReading();
+        // don't run backgrounded, so unflushed time would vanish. (2026-12-29)
+        // The classic reader's dwell gate stops and resumes with it, so a tab
+        // hidden and forgotten never counts as fifteen seconds of reading.
+        syncReadingVisibility();
         flushPendingPersist();
+      } else {
+        syncReadingVisibility();
       }
     });
     // Same banking when the page itself goes away (persist flushes after,
@@ -208,8 +212,22 @@ export async function boot() {
       else resumeMushafDwell();
     });
     window.addEventListener('pagehide', () => flushMushafDwell());
-    // A scroll inside the page is the other half of the credit rule.
-    window.addEventListener('scroll', () => noteMushafScroll(), { passive: true });
+    // A scroll inside the page is the other half of the credit rule - and it is
+    // the ZOOMED reader's half. Where the page opens (fullscreen, fitted) the
+    // document is one viewport tall and nothing scrolls; in manual fit the
+    // column scrolls inside the sheet, which is an element scroll that a plain
+    // window listener never hears. Capture catches it, and the target check keeps
+    // a scroll in a sheet or the drawer from crediting a page nobody read.
+    // (2026-12-29, the reviewer's measurement: the card no longer promises this.)
+    window.addEventListener(
+      'scroll',
+      (e) => {
+        const node = e.target;
+        if (node && node.nodeType === 1 && !node.closest?.('.view--mushaf')) return;
+        noteMushafScroll();
+      },
+      { passive: true, capture: true }
+    );
     window.addEventListener('pagehide', () => {
       if (rt.triggerArmTimer) {
         clearTimeout(rt.triggerArmTimer);

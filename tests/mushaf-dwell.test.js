@@ -10,7 +10,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { store } from '../js/core/state.js';
+import { actions, store } from '../js/core/state.js';
 import {
   MUSHAF_DWELL_MS,
   _resetMushafDwellForTests,
