@@ -161,6 +161,21 @@ export const MUSHAF_FONTS = Object.freeze([
 // 360x800 it is also the tightest of the faces we ship (fifteen fills 0.823 to
 // 0.985, median 0.925 against Scheherazade's 0.757 low), so the page needs less
 // space added to fill its measure than it did in the old default.
+// (2026-12-29) THE FACE TEST, MEASURED ON THE RENDERED ROW. The question was
+// whether a narrower naskh face can hold 22px with the print's own line breaks in
+// our 344 measure at 360 wide. Each face was set with those breaks at 22px and its
+// widest row measured; the largest size that fits is MEASURE/widest x 22.
+//   page 339: hafs 324px (fits, largest 23.36) | amiriQuran and amiri 357px
+//             (largest 21.20) | scheherazade 364px (largest 20.79)
+//   page 538: hafs 400px (largest 18.92) | amiriQuran and amiri 416px (18.19) |
+//             scheherazade 454px (16.67)
+// So the face we already ship is the narrowest of the four and the only one that
+// holds 22 on page 339, and none of them holds 22 on page 538, where the print's
+// glyph font itself caps at 20.42. Normalised per em, page 538's widest row is
+// 16.84 against page 339's 16.02 in the glyph font (5% apart, as a print setting
+// one size per page produces) and 18.18 against 14.73 in the KFGQPC text face
+// (23%, which is the face's metrics and not our line division). No face change
+// buys the type.
 export const DEFAULT_MUSHAF_FONT = 'hafs';
 
 /**

@@ -1274,6 +1274,25 @@ body.tajweed-underlines-off .tajweed {
      were drawn on top of the braid. 20 px each side is the braid plus a pixel
      of clearance: measure 296 px at 360, 326 at 390, 366 at 430, which is
      88-90% of the page and lands on the print's own 87.8% of its sheet. */
+  /* (2026-12-29) THE PRINT'S 87.8% IS NOT A ROUTE TO BIGGER TYPE, and this is
+     the correction to a claim made in a design note on 29 December and sent out
+     as a cause. The note said: narrow the block from our 95.6% to the print's
+     87.8%, the print's own line breaks then fit at 344/316 = 1.089, and the type
+     lands at 22.07px without touching the face. Measured on the rendered page at
+     360 wide with the print's own glyph font loaded, the opposite is true: TYPE
+     SCALES WITH THE MEASURE when the rows are the print's, so narrowing the block
+     lowers the type by the same ratio.
+       page 339: widest row 330px at 20.6px type -> largest 21.47px at a 344
+                 block, 19.73px at a 316 block.
+       page 538: widest row 347px at 20.6px type -> largest 20.42px at 344,
+                 18.76px at 316.
+     So at 360 the print's breaks and the print's face put a ceiling on the type,
+     and 87.8% is below it, not above. The 1.089 was that ratio upside down. A
+     face that holds 22px here would have to be about 14% narrower than the
+     print's own glyphs; of the four faces we ship, none does it on page 538 (the
+     measurement is recorded beside the face list in js/core/config/views.js). Do
+     not re-derive the block proportion as a type lever: the block follows the
+     frame, and the type follows the widest row. */
   font-size: calc(3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1)));
   inline-size: calc(100% - 2 * var(--mushaf-text-inset, 20px));
   max-inline-size: calc(100% - 2 * var(--mushaf-text-inset, 20px));

@@ -1,3 +1,7 @@
+# v5.17.382 - The mushaf settings keep the keyboard
+
+- Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.
+
 # v5.17.381 - A page counts after you read it
 
 - A page now counts once you have spent time on it

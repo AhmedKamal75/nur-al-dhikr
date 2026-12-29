@@ -21,7 +21,16 @@ for (const language of ['en', 'ar']) {
         headers: { 'Content-Type': 'audio/mpeg', 'Access-Control-Allow-Origin': '*' },
         body: mp3,
       });
+    // (2026-12-29) THE STUB MISSED THE PATH THE APP ACTUALLY REQUESTS. Verse
+    // audio is `cdn.islamic.network/quran/audio/…`; full-surah playback is
+    // `cdn.islamic.network/quran/audio-surah/…` - a sibling segment the `audio/**`
+    // glob does not match, so the surah request escaped to the real network and,
+    // on a runner that could not reach it in time, no session started: five tests
+    // across three specs failed on `.player-bar--recite` being hidden after twenty
+    // seconds, on every run, on heads from before 5.17.381. The app is fine; the
+    // stub was looking at the wrong URL. Found 29 December.
     await page.route('https://cdn.islamic.network/quran/audio/**', media);
+    await page.route('https://cdn.islamic.network/quran/audio-surah/**', media);
     await page.route('https://everyayah.com/data/**', media);
     await page.goto('#/mushaf?page=2');
     await page.locator('[data-action="surah-play"][data-surah="2"]').first().click();
