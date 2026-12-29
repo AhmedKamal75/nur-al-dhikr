@@ -104,3 +104,13 @@ test('a wider sheet scales the column, the type and the pitch together', async (
   assert.ok(Math.abs(at344.measure - MEASURE_PX) < 1e-6);
   assert.ok(Math.abs(at344.size - GLYPH_SIZE_PX) < 1e-6);
 });
+
+test('the frame is two rules and four marked corners, and it is drawn in code', async () => {
+  const { glyphFrameHTML } = await import('../js/views/mushafGlyphPage.js');
+  const html = glyphFrameHTML();
+  // Two rules: the outer and the inner, which carries the modifier.
+  assert.equal((html.match(/<div class="mushaf-glyph-frame/g) || []).length, 2);
+  assert.ok(html.includes('mushaf-glyph-frame--inner'));
+  for (const corner of ['tl', 'tr', 'bl', 'br'])
+    assert.ok(html.includes(`mushaf-glyph-corner--${corner}`), corner);
+});

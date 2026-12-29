@@ -5330,3 +5330,41 @@ body.is-mushaf-dragging #main .mushaf-book {
   flex: 0 0 auto;
   inline-size: 0;
 }
+
+/* The print's frame: a double rule with a corner marked at each corner. The
+   print's own band is 7.7% of the width and would cost the column, so the rule
+   keeps the frame's own thickness - his reference app's shape inside the space
+   we have. Gold is the paper's own: var(--mushaf-gold) is set per paper on
+   .mushaf-page-wrap, and the fallback is the cream paper's antique gold so the
+   frame can never disappear because a token did not resolve. */
+.mushaf-glyph-frame {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--mushaf-gold, #a8823a);
+  pointer-events: none;
+}
+.mushaf-glyph-frame--inner {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--mushaf-gold, #a8823a);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.mushaf-glyph-corner {
+  position: absolute;
+  inline-size: 16px;
+  block-size: 16px;
+  pointer-events: none;
+}
+.mushaf-glyph-corner::before,
+.mushaf-glyph-corner::after {
+  content: "";
+  position: absolute;
+  background: var(--mushaf-gold, #a8823a);
+}
+.mushaf-glyph-corner::before { inline-size: 16px; block-size: 1.5px; }
+.mushaf-glyph-corner::after { inline-size: 1.5px; block-size: 16px; }
+.mushaf-glyph-corner--tl { top: 4px; left: 4px; }
+.mushaf-glyph-corner--tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.mushaf-glyph-corner--bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.mushaf-glyph-corner--br { bottom: 4px; right: 4px; transform: scale(-1, -1); }

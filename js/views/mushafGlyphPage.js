@@ -46,6 +46,24 @@ export function glyphRowHTML(row) {
   return `<div class="mushaf-line mushaf-glyph-line${row.centred ? ' mushaf-line--centered' : ''}" data-line="${row.n}">${cells}</div>`;
 }
 
+/**
+ * The print's frame: a double rule with a corner marked at each corner. Drawn
+ * here rather than in the harness so every renderer gets it, and drawn from
+ * `var(--mushaf-gold)` - set per paper on the page wrap - with the cream
+ * paper's gold as the fallback, because a frame that vanishes when a token
+ * fails to resolve is worse than no frame at all.
+ */
+export function glyphFrameHTML() {
+  return [
+    '<div class="mushaf-glyph-frame"></div>',
+    '<div class="mushaf-glyph-frame mushaf-glyph-frame--inner"></div>',
+    '<div class="mushaf-glyph-corner mushaf-glyph-corner--tl"></div>',
+    '<div class="mushaf-glyph-corner mushaf-glyph-corner--tr"></div>',
+    '<div class="mushaf-glyph-corner mushaf-glyph-corner--bl"></div>',
+    '<div class="mushaf-glyph-corner mushaf-glyph-corner--br"></div>',
+  ].join('');
+}
+
 /** The whole page's rows, in a container the CSS sets to the print's measure. */
 export function glyphPageHTML(rows) {
   return `<div class="mushaf-lines mushaf-lines--glyph">${rows.map(glyphRowHTML).join('')}</div>`;
