@@ -88,6 +88,23 @@ inputs — don't commit them.
    `tests/mushaf-line-division.test.js` is the pattern: it rebuilds the grid
    from the print's division and fails if the file on disk has drifted from it.
 
+7. **If a generator's output is checked by `format:check`, the generator owns
+   the format.** A generated file is committed like any other, so prettier checks
+   it - and a generator that emits `JSON.stringify` output (double quotes, a
+   single-line array) writes a file that fails the check on every run that
+   regenerates it. That is not hypothetical: 5.17.384's release regenerated
+   `js/core/config/counts.js` and `js/domain/mushafBismillah.js` with the old
+   generators, reverted them to un-prettified form, and the gate went red on the
+   shipped head - green at the previous head, red at the new one, for a
+   formatting difference nobody had looked at. Both generators now format their
+   own output with the repo's prettier config (resolved with
+   `prettier.resolveConfig`, because `prettier.format` alone uses the defaults
+   and changes nothing), so regenerating is idempotent.
+   `tests/generated-files-prettier-clean.test.js` fails naming the generator to
+   re-run, rather than leaving a bare diff. **Never hand-edit a generated file to
+   fix this**: the hand edit fixes today and loses the guarantee that the file is
+   reproducible from its generator, which is the only reason it is generated.
+
 ## Pull requests
 
 - Keep them small and single-purpose; one feature or fix per PR.
