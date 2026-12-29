@@ -48,6 +48,32 @@ export function t(key, lang = 'en', vars = null) {
  */
 export const dateLocale = (lang, latin = 'en-US') => (lang === 'ar' ? 'ar-u-nu-arab' : latin);
 
+/**
+ * (5.17.385) One Intl.DateTimeFormat per (locale, options), built once and kept.
+ *
+ * `date.toLocaleDateString(locale, options)` constructs a fresh
+ * Intl.DateTimeFormat on every call, and that is one of the most expensive
+ * objects the platform builds. The prayer log's month grid did it once per cell
+ * (up to 31 per render) and its week strip once per day - 198.6ms and 102.8ms
+ * across one run's renders, on the surface whose whole job is a table of dates.
+ * A formatter for a given locale and option set never changes, so it is built
+ * once and reused. The cap keeps a pathological caller from growing the map
+ * without bound; a clear costs one rebuild, not a wrong date.
+ */
+const dateFormatters = new Map();
+export function dateFormatter(locale, options) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  const hit = dateFormatters.get(key);
+  if (hit) return hit;
+  const made = new Intl.DateTimeFormat(locale, options);
+  if (dateFormatters.size > 64) dateFormatters.clear();
+  dateFormatters.set(key, made);
+  return made;
+}
+
+/** formatDate(date, locale, options) - the memoised form of toLocaleDateString. */
+export const formatDate = (date, locale, options) => dateFormatter(locale, options).format(date);
+
 export function availableLanguages() {
   return Object.keys(dict);
 }

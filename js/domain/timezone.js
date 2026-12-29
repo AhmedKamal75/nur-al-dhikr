@@ -75,16 +75,27 @@ export function zoneOffsetHours(timeZone, date) {
  * @param {Date} date
  * @returns {number|null}
  */
+/** Formatters, keyed by zone, kept across calls (5.17.385). */
+const zoneFormatters = new Map();
+
 export function zoneLocalHours(timeZone, date) {
   const zone = typeof timeZone === 'string' ? timeZone.trim() : '';
   if (!zone || !(date instanceof Date) || Number.isNaN(date.getTime())) return null;
   try {
-    const dtf = new Intl.DateTimeFormat('en-US', {
-      timeZone: zone,
-      hourCycle: 'h23',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    // (5.17.385) One formatter per zone, not one per call: this runs twice on
+    // every Home render and once a second from the clock ticker, and building
+    // an Intl.DateTimeFormat is the expensive half of the call.
+    let dtf = zoneFormatters.get(zone);
+    if (!dtf) {
+      dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone,
+        hourCycle: 'h23',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      if (zoneFormatters.size > 64) zoneFormatters.clear();
+      zoneFormatters.set(zone, dtf);
+    }
     const parts = {};
     for (const part of dtf.formatToParts(date)) parts[part.type] = part.value;
     const h = Number(parts.hour);

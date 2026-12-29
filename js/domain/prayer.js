@@ -472,7 +472,20 @@ export function hoursToClock(decimalHours) {
  * cannot answer (the historical app default). `locale` is injectable for
  * tests; production callers pass nothing and get the device locale.
  */
+const hour12ByLocale = new Map();
+
 export function detectDeviceHour12(locale) {
+  // (5.17.385) Asked once per locale, not once per call: this is on the render
+  // path of every prayer row, and each call builds two Intl.DateTimeFormat
+  // objects. The device's answer cannot change inside a session.
+  const key = typeof locale === 'string' ? locale : 'device';
+  if (hour12ByLocale.has(key)) return hour12ByLocale.get(key);
+  const answer = detectHour12Uncached(locale);
+  hour12ByLocale.set(key, answer);
+  return answer;
+}
+
+function detectHour12Uncached(locale) {
   try {
     const ro = Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions();
     if (typeof ro.hour12 === 'boolean') return ro.hour12;
