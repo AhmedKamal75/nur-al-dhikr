@@ -53,3 +53,25 @@ test('page 339 carries the print glyph counts', () => {
   const counts = glyphs.pages['339'].rows.map((r) => r.g.length);
   assert.deepEqual(counts, [7, 7, 6, 9, 9, 6, 9, 10, 9, 8, 10, 10, 10, 10, 9]);
 });
+
+test('every glyph names the unit it draws, and only medallions carry unit 0', () => {
+  const bad = [];
+  let medallions = 0;
+  for (const [p, page] of Object.entries(glyphs.pages))
+    for (const row of page.rows) {
+      if (row.t !== 'ayah') continue;
+      for (const g of row.g) {
+        const [glyph, surah, ayah, from, to] = g;
+        if (typeof glyph !== 'string' || !glyph) bad.push(`${p}:${row.n} glyph`);
+        if (!(surah >= 1 && surah <= 114) || !(ayah >= 1)) bad.push(`${p}:${row.n} verse`);
+        if (from === 0) {
+          medallions++;
+          if (to !== 0) bad.push(`${p}:${row.n} medallion with a unit range`);
+        } else if (!(from >= 1 && to >= from)) bad.push(`${p}:${row.n} unit range`);
+      }
+    }
+  assert.deepEqual(bad.slice(0, 10), []);
+  // One medallion per ayah: 6,236 of them, minus the one ayah the grid splits
+  // (37:130's pair) that carries no medallion of its own row.
+  assert.ok(medallions >= 6230 && medallions <= 6236, `medallions: ${medallions}`);
+});

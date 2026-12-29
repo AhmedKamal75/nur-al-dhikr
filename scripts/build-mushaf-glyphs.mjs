@@ -152,16 +152,21 @@ export function buildGlyphs(recordsDir) {
         rows.push({ n: row.n, c: row.c, t: row.t, ...(row.s ? { s: row.s } : {}) });
         continue;
       }
+      // Each glyph carries the unit it draws: [glyph, surah, ayah, fromUnit,
+      // toUnit]. A glyph can cover more than one unit (the print sets
+      // «بَعْدَ مَا» as one), so the range is what a tap resolves against.
+      // A medallion is [glyph, surah, ayah, 0, 0].
       const glyphs = [];
       for (const [c, v, from, to] of row.r) {
         const key = `${c}:${v}`;
         for (const item of owned.get(key) || [])
-          if (item.from >= from && item.from <= to) glyphs.push(item.glyph);
+          if (item.from >= from && item.from <= to)
+            glyphs.push([item.glyph, c, v, item.from, item.to]);
         // The medallion closes the AYAH, so it sits on the line that carries the
         // ayah's last unit - not the line's last unit for that ayah.
         if (to === verseUnits.get(key)) {
           const mark = medallion.get(key);
-          if (mark) glyphs.push(mark);
+          if (mark) glyphs.push([mark, c, v, 0, 0]);
         }
       }
       slots += glyphs.length;
