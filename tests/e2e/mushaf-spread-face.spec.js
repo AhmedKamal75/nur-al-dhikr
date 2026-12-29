@@ -27,6 +27,12 @@ const pagesOf = (page) =>
       const host = el.querySelector('.mushaf-glyph-host');
       const root = el.querySelector('.mushaf-lines--glyph');
       const text = host && host.nextElementSibling;
+      // (2026-12-29) THE SIZE THAT MATTERS IS THE GLYPH'S, not the container's.
+      // The container inherits the page's text type, which is fitted per page and
+      // is hidden the moment the glyph page reveals - comparing that measured the
+      // text renderer, not what a reader sees. The glyph line carries
+      // font-size: var(--mushaf-glyph-size), which is the type on the page.
+      const line = root ? root.querySelector('.mushaf-glyph-line') : null;
       return {
         page: (el.querySelector('.mushaf-page__strip-page') || el).textContent.trim(),
         hasHost: !!host,
@@ -34,7 +40,9 @@ const pagesOf = (page) =>
         failed: !!host && !!host.dataset.glyphFallback,
         pending: !!el.dataset.glyphPending,
         textShown: text ? !text.hidden : false,
-        size: root ? getComputedStyle(root).fontSize : null,
+        size: line ? getComputedStyle(line).fontSize : root ? getComputedStyle(root).fontSize : null,
+        glyphVar: root ? getComputedStyle(root).getPropertyValue('--mushaf-glyph-size').trim() : null,
+        textSize: root ? getComputedStyle(root).fontSize : null,
       };
     })
   );
