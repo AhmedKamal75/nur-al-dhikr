@@ -201,10 +201,18 @@ const SHAPES = [
     // 1443H/2022" names the book and the edition the card was taken from.
     // (2026-12-28, reviewer) A PROVENANCE SHAPE NAMES A PERSON OR A COLLECTION.
     // It was written for "narrated by" and "recorded by"; 35 cards in
-    // data/pdf-duas.json used it to carry "Source: Claude reference implementation
-    // (adhkar.json)" - the inside of our workshop painted on a reader's card -
-    // and the shape accepted it because it began with "Source:". A Source: line
-    // now has to name a work: a title in Arabic, or a collection by name.
+    // data/pdf-duas.json used it to carry "Source: Claude reference implementation"
+    // - the inside of our workshop painted on a reader's card - and the shape
+    // accepted it because it began with "Source:". A Source: line now has to
+    // name a work: a title in Arabic, or a collection by name.
+    //
+    // 35 is measured, not recalled. Method: at 620543c (5.17.375, the last
+    // revision that carried them), every string field of all 75 cards in
+    // data/pdf-duas.json, searched case-insensitively for "claude": 35 cards,
+    // 35 occurrences, none twice - 21 naming (adhkar.json), 9 (duas.json),
+    // 4 (quran-duas.json), and one of those also carrying
+    // "[Full Ayat al-Kursi restored.]". 35 cards is the number, not 37 strings
+    // and not 37 cards.
     en: /(^Theme from|^Featured in|\bseries\b|\bInstitute\b|^From the\b|^Source:\s*[«"']?[\d\u0600-\u06FF]|^Source:\s*(Hisn al-Muslim|Sunan|Sahih|Musnad|Mishkat|Muwatta|al-)[\w-]|^Text from|^From (Abu|Ibn|Anas|Aisha|Umm|Jabir|Aws|al-))/i,
     ar: /(من سلسلة|مقتبس)/,
   },
