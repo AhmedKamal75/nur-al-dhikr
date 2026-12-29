@@ -28,9 +28,32 @@ const bandOf = (page) =>
   });
 
 test('the juz and the folio draw even when the surah-name face never arrives', async ({ page }) => {
+  // (2026-12-29) A SIGNAL, NOT A SLEEP. Four seconds of sleep inside a thirty
+  // second budget timed out in CI on a cold boot. The band's own cells are the
+  // signal: wait until the strip exists and both cells carry text, give up
+  // quietly, then assert - a wait that gives up proves nothing, and the
+  // assertions below are the check.
+  test.setTimeout(60000);
   await page.route('**/sura_names.woff2', (route) => route.abort('failed'));
   await page.goto('/#/mushaf?page=543', { waitUntil: 'load' });
-  await page.waitForTimeout(4000);
+  await page
+    .waitForFunction(
+      () => {
+        const strip = document.querySelector('.mushaf-page__strip');
+        if (!strip) return false;
+        const juz = strip.querySelector('.mushaf-page__strip-juz');
+        const folio = strip.querySelector('.mushaf-page__strip-page');
+        return (
+          !!juz &&
+          !!folio &&
+          juz.textContent.trim().length > 0 &&
+          folio.textContent.trim().length > 0
+        );
+      },
+      null,
+      { timeout: 40000 }
+    )
+    .catch(() => {});
 
   const band = await bandOf(page);
   expect(band, 'the page carries its band').not.toBeNull();

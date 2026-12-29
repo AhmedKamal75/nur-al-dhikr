@@ -42,9 +42,33 @@ const pagesOf = (page) =>
 test.use({ viewport: SPREAD_VIEWPORT });
 
 test('two facing pages never show one face each', async ({ page }) => {
+  // (2026-12-29) A SIGNAL, NOT A SLEEP. The first version slept six seconds and
+  // timed out in CI at thirty: the app's cold boot is a couple of hundred module
+  // requests, so the sleep was a coin flip and the spec could not tell a pass
+  // from a slow runner. The reveal decision is the thing this spec is about, so
+  // it is also the thing to wait for: every page on screen has either revealed,
+  // recorded a reason it could not, or said it is still waiting. A spread left
+  // with one page revealed and one still waiting satisfies this wait at once and
+  // is then caught by the assertion below - the wait must not hide the fault.
+  test.setTimeout(60000);
   await page.goto('/#/mushaf?page=299', { waitUntil: 'load' });
-  // Both faces are CDN fetches; give them the same window a reader would.
-  await page.waitForTimeout(6000);
+  await page.waitForFunction(
+    () => {
+      const pages = [...document.querySelectorAll('.mushaf-page')];
+      if (!pages.length) return false;
+      return pages.every((el) => {
+        const host = el.querySelector('.mushaf-glyph-host');
+        if (!host) return false;
+        return (
+          host.dataset.revealed === '1' ||
+          !!host.dataset.glyphFallback ||
+          el.dataset.glyphPending === '1'
+        );
+      });
+    },
+    null,
+    { timeout: 45000 }
+  );
 
   const pages = await pagesOf(page);
   expect(pages.length, 'the spread renders two pages').toBe(2);
