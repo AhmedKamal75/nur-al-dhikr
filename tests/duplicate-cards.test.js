@@ -201,9 +201,17 @@ describe('the library does not duplicate itself', () => {
     'glm-yd-018|glm-yd-024',
   ]);
 
+  // MEASURED at 3c7e3c2 with this file's own normaliseCard and duplicatePairs:
+  // 329 cards, 54 pairs, 13 groups over those pairs, and 16 groups once cards of
+  // identical text are closed in as well. The two numbers are two rules, not a
+  // disagreement: containment cannot pair a card under four words, so the short
+  // dhikr groups are absent from the 13 and present in the 16 - «بسم الله» x5,
+  // «رب زدني علما» x3, «الله أكبر» x2. Quote the rule with the number, or the next
+  // reader will correct one of them to the other and be wrong either way.
   const REMAINING_PAIRS = 54;
-  const REMAINING_GROUPS = 13;
-  const IDENTICAL_GROUPS = 1;
+  const REMAINING_GROUPS = 13; // connected components over the pairs above
+  const IDENTICAL_GROUPS = 1; // of those 13, the ones whose text is identical throughout
+  const REMAINING_GROUPS_WITH_IDENTICAL_TEXT = 16; // + the short identical dhikr groups
 
   test('the remaining duplication is the number we say it is', () => {
     assert.equal(
