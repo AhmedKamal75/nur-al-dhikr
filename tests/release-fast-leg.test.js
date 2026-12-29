@@ -1,0 +1,94 @@
+/**
+ * tests/release-fast-leg.test.js — (5.17.385, permanent)
+ *
+ * On 29 December the gate was red on a shipped release and the honest answer to
+ * "did anything block it?" was no. scripts/push-reviewed.mjs ran the review
+ * marker check and the verdict gate and nothing else; lint, format, the manifest,
+ * the notes and the unit suite ran only in CI, after the bytes were live. The e2e
+ * leg is why the local check was skipped - an hour before every push is a gate
+ * people route around - but that argument never covered a two-minute check.
+ *
+ * What this pins:
+ *  - the fast leg is lint, format and unit, and it runs BEFORE the push;
+ *  - a failing fast leg refuses the push (proven here by running the format piece
+ *    against a deliberately mis-formatted file);
+ *  - the override is a named flag that demands a reason, so skipping is a
+ *    recorded decision rather than the default.
+ *
+ * What it deliberately does not pin: e2e. That stays in CI by decision, and a
+ * gate that claims more than it runs is the fault this file exists to close.
+ */
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const ROOT = join(import.meta.dirname, '..');
+const SCRIPT = join(ROOT, 'scripts', 'push-reviewed.mjs');
+const SOURCE = readFileSync(SCRIPT, 'utf8');
+
+const run = (args) =>
+  spawnSync(process.execPath, [SCRIPT, ...args], { cwd: ROOT, encoding: 'utf8' });
+
+describe('the release path has a fast leg that actually blocks', () => {
+  test('RFL-1 the fast leg is lint, format and unit, and it runs before the push', () => {
+    const legStart = SOURCE.indexOf('const FAST_LEG = [');
+    const legEnd = SOURCE.indexOf('];', legStart);
+    const leg = SOURCE.slice(legStart, legEnd);
+    for (const piece of ["'lint'", "'format'", "'unit'"]) {
+      assert.ok(leg.includes(piece), `the fast leg includes ${piece}`);
+    }
+    const legCall = SOURCE.indexOf('\nrunFastLeg();');
+    const push = SOURCE.indexOf("'push', 'origin', 'HEAD:main'");
+    assert.ok(legCall > 0, 'the fast leg is called');
+    assert.ok(push > 0, 'the push is in the file');
+    assert.ok(legCall < push, 'the fast leg runs before the push, not after it');
+  });
+
+  test('RFL-2 a failing fast leg refuses the push, and says what failed', () => {
+    const bad = join(ROOT, 'tests', '.tmp-fast-leg-broken.js');
+    writeFileSync(bad, 'const x = {a:1,b:2}\nexport default x\n');
+    try {
+      const result = run(['--only-fast-leg', '--pieces', 'format']);
+      assert.notEqual(result.status, 0, 'a mis-formatted tree must fail the fast leg');
+      assert.match(result.stderr, /THE FAST LEG FAILED \(format\)\. Nothing was pushed\./);
+    } finally {
+      rmSync(bad, { force: true });
+    }
+  });
+
+  test('RFL-3 the override is named and demands a reason', () => {
+    const bare = run(['--only-fast-leg', '--skip-fast-leg']);
+    assert.notEqual(bare.status, 0, '--skip-fast-leg alone is refused');
+    assert.match(bare.stderr, /--skip-fast-leg needs --reason/);
+
+    const withReason = run([
+      '--only-fast-leg',
+      '--skip-fast-leg',
+      '--reason',
+      'the fast leg is being proven to skip',
+    ]);
+    assert.equal(withReason.status, 0, 'a reason lets it through');
+    assert.match(
+      withReason.stderr,
+      /SKIPPING the fast leg .* reason: the fast leg is being proven/
+    );
+  });
+
+  test('RFL-4 SKIP_PREPUSH is no longer the way past the fast leg', () => {
+    // The old escape hatch skipped everything by env var. The script now hands
+    // SKIP_PREPUSH to git itself (for the hook's e2e-inclusive check), and the
+    // fast leg is called before that env is ever built - so an operator setting
+    // SKIP_PREPUSH changes nothing about lint, format or unit. Asserted
+    // structurally: spawning the lint piece here would put nine seconds on every
+    // run of the unit suite, which is the thing this file is trying to protect.
+    assert.match(SOURCE, /env: \{ \.\.\.process\.env, SKIP_PREPUSH: '1' \}/);
+    const legCall = SOURCE.indexOf('\nrunFastLeg();');
+    const envUse = SOURCE.indexOf("SKIP_PREPUSH: '1'");
+    assert.ok(
+      legCall > 0 && legCall < envUse,
+      'the fast leg runs before git is handed SKIP_PREPUSH'
+    );
+  });
+});

@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 306 — data files: 34 — tests: 457
+- js modules: 306 — data files: 34 — tests: 461
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -288,11 +288,11 @@ job: the app's data-fetch layer. Extracted from boot.js in v4.1: boot is the com
 
 job: offline-library batch downloads (v5.3.0). One tap warms the service worker's data cache for every on-demand corpus: each URL goes through fetchJSON (validating, SW-cached) and
 
-- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `acquireDataCacheClaim` (function), `releaseDataCacheClaim` (function), `dataCacheClaimOwner` (function), `refusalMessageKey` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
+- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `noteReaderInteraction` (function), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `acquireDataCacheClaim` (function), `releaseDataCacheClaim` (function), `dataCacheClaimOwner` (function), `refusalMessageKey` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `offline.lowStorage`, `offline.needOnline`, `offline.started`
-- routes: `VIEWS.OFFLINE`
+- routes: `VIEWS.HADITH`, `VIEWS.OFFLINE`
 
 ### `js/app/offlineProbe.js`
 
@@ -746,7 +746,7 @@ job: transport primitive: every runtime fetch in the app goes through fetchWithT
 
 job: UI chrome translation dictionary (not content — content items are already localized). Usage: import { t } from './i18n.js'; t('nav.home', state.settings.language)
 
-- exports: `t` (function), `dateLocale` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
+- exports: `t` (function), `dateLocale` (function), `dateFormatter` (function), `formatDate` (function), `availableLanguages` (function), `LANGUAGE_LABELS` (const), `languageLabel` (function), `isRTL` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4406,6 +4406,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `dailyHadithCardHTML`: `js/views/hadithCard.js`
 - `dailyVerseReminder`: `js/domain/reminderPresets.js`
 - `dataCacheClaimOwner`: `js/app/offlineJobs.js`
+- `dateFormatter`: `js/core/i18n.js`
 - `dateKey`: `js/core/utils.js`
 - `dateLocale`: `js/core/i18n.js`
 - `datesWithNotesInRange`: `js/services/calendarNotes.js`
@@ -4616,6 +4617,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `formatClock`: `js/domain/prayer.js`
 - `formatClockHHMM`: `js/domain/prayer.js`
 - `formatCountdown`: `js/domain/ramadan.js`
+- `formatDate`: `js/core/i18n.js`
 - `formatEnglishCommentary`: `js/views/tafsirPanel.js`
 - `formatReadingMinutes`: `js/views/statistics.js`
 - `freshSessionCounters`: `js/core/state/restore.js`
@@ -5004,6 +5006,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `noteMushafPagesShown`: `js/app/mushafDwell.js`
 - `noteMushafScroll`: `js/app/mushafDwell.js`
 - `notePreloadSample`: `js/services/surahPlayback.js`
+- `noteReaderInteraction`: `js/app/offlineJobs.js`
 - `noteRevealFailed`: `js/ui/readerNotice.js`
 - `notesForDate`: `js/services/calendarNotes.js`
 - `nudgeCardHTML`: `js/views/home.js`
@@ -6439,6 +6442,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `datacacheclaimowner`: `js/app/offlineJobs.js`
 - `dataset`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`
 - `date`: `js/domain/homeInvitations.js`, `js/domain/prayer.js`, `js/domain/prayerTimeline.js`, `js/domain/qada.js`, `js/domain/timezone.js`, `js/domain/wmm.js`, `js/services/calendarNotes.js`
+- `dateformatter`: `js/core/i18n.js`
 - `datekey`: `js/core/utils.js`
 - `datelocale`: `js/core/i18n.js`
 - `dates`: `js/domain/prayerExport.js`
@@ -6893,6 +6897,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `formatclock`: `js/domain/prayer.js`
 - `formatclockhhmm`: `js/domain/prayer.js`
 - `formatcountdown`: `js/domain/ramadan.js`
+- `formatdate`: `js/core/i18n.js`
 - `formatenglishcommentary`: `js/views/tafsirPanel.js`
 - `formatreadingminutes`: `js/views/statistics.js`
 - `formats`: `js/core/config/views.js`
@@ -7702,6 +7707,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `notemushafpagesshown`: `js/app/mushafDwell.js`
 - `notemushafscroll`: `js/app/mushafDwell.js`
 - `notepreloadsample`: `js/services/surahPlayback.js`
+- `notereaderinteraction`: `js/app/offlineJobs.js`
 - `noterevealfailed`: `js/ui/readerNotice.js`
 - `notes`: `js/core/state/slices/library.js`, `js/core/state/slices/shell.js`, `js/domain/whatsNew.js`, `js/views/myNotes.js`
 - `notesfordate`: `js/services/calendarNotes.js`
@@ -9345,6 +9351,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/future-payload-guard.test.js` — (v5.17.239, B127) the future-payload guard. What these pin, in the order the guard decides them: 1. a payload stamped by a newer shell makes persistence read-only, and the (pins: —)
 - `tests/gap-telemetry.test.js` — (v5.11.0 C) opt-in, local-only follow-gap telemetry: pure math, the disabled-by-default gate, sample lifecycle, hostile storage/sanitize input, and the ring-buffer cap. (pins: `../js/core/config.js`, `../js/services/gapTelemetry.js`)
 - `tests/garden.test.js` — v4.5.2, the Garden. The growth computation (thresholds, spans, achievements) and the view contract: positive framing, both languages, locale-aware numerals, and (pins: `../js/core/config.js`, `../js/domain/garden.js`, `../js/views/garden.js`)
+- `tests/generated-files-prettier-clean.test.js` — (5.17.385, permanent) Two files in this tree are generated and committed: core/config/counts.js by scripts/catalog-counts.mjs and domain/mushafBismillah.js by (pins: —)
 - `tests/gentle-ledger.test.js` — (v5.17.57, merged-plan item 10) the gentle memorization queue + private practice ledger. The contract, in one place: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/khatma.js`, `../js/views/statistics.js`)
 - `tests/gestures.test.js` — v5.2.22 bug-report wave, permanent. 1. RTL swipe pin: the Mushaf swipe emulates a physical Arabic book, so left-to-right travel (dx > 0) is ALWAYS the next page and (pins: `../js/domain/gestures.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/settings.js`)
 - `tests/git-fixture.test.js` — (v5.17.373) the rule that a test cannot commit into the repository it is testing. The rule is only worth having if it bites, so this test proves both halves: (pins: `./helpers/git-fixture.mjs`)
@@ -9387,6 +9394,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/idb-boundary.test.js` — B4 regressions: a blocked upgrade settles (never a forever-pending promise), a failed open is retried (never memoized), and a version-changed connection is evicted. (pins: `../js/core/idb/openDB.js`)
 - `tests/install-path.test.js` — the install-path gap pins: 1. deferral memory is pure and hostile-safe (default / sanitize / record / cooldown), with the clock injected; (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/install.js`, `../js/domain/onboarding.js`, `../js/views/about.js`, `../js/views/installRow.js`, `../js/views/onboardingPanel.js`, `../js/views/settings.js`)
 - `tests/installInvite.test.js` — the Home install invitation: one card in the homeInvitations family, shown only to a returning reader (3 distinct active days, never first run), action per (pins: `../js/app/events.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/utils.js`, `../js/domain/homeInvitations.js`, `../js/domain/install.js`, `../js/domain/statistics.js`, `../js/views/home.js`, `../js/views/installRow.js`)
+- `tests/intl-formatter-reuse.test.js` — (5.17.385, permanent) date.toLocaleDateString(locale, options) builds a fresh Intl.DateTimeFormat on every call, and that object is one of the most (pins: `../js/core/i18n.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/domain/timezone.js`, `../js/views/prayer.js`)
 - `tests/item-share-link.test.js` — - (C54) an azkar share carries a link back to it. Pure pieces only: the address builder and the payload it feeds. The handler's behaviour is driven in a real browser by tests/e2e/item-share-link.spec… (pins: `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/router.js`, `../js/services/focusQueue.js`, `../js/services/shareCard.js`)
 - `tests/journalEdit.test.js` — item 6 (journal edit + pagination) gates: 1. DUA_JOURNAL_EDIT / REFLECTION_EDIT update text in place (order and timestamps untouched; empty or unknown edits no-op; caps hold); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`)
 - `tests/journalQuery.test.js` — C70: the Journal filter lives in the session, not in the address. 1. typing a query filters the list and leaves the link, the saved state and (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`, `../js/views/palette.js`)
@@ -9467,6 +9475,8 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/offline-library.test.js` — one-tap offline downloads: inventory shape, progress-slice discipline, sanitizer boundary, and view rendering. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`, `./helpers/seedMode.mjs`)
 - `tests/offline-persistence-131.test.js` — (no header comment) (pins: —)
 - `tests/offline-probe.test.js` — (CR-99) the cache counter behind the Offline rows. The counter is the only thing standing between the reader and a row that says "Downloaded" about files that are gone, so it is tested directly: (pins: `../js/app/offlineProbe.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
+- `tests/offline-progress-dispatch.test.js` — (5.17.385, permanent) The rule: a background download does not dispatch into the store. The essentials batch used to flush progress every ten files OR every 500ms, (pins: `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`)
+- `tests/offline-yields-to-reader.test.js` — (5.17.385, permanent) A background download must not compete with the reader. The essentials batch fetches ~1,400 files on its own; if it keeps doing that while someone is (pins: `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/state.js`)
 - `tests/onboarding.test.js` — first-run wizard logic (pure module, v5.17.48: three decisions — language, location-or-offset, reciter — with the other five legacy steps deferred to Settings). (pins: `../js/core/config.js`, `../js/domain/onboarding.js`)
 - `tests/onboardingWizard.test.js` — item 9 (onboarding wizard) gates, v5.17.48 (3-step wizard: language → location-or-offset → reciter): 1. ONBOARDING_STEP_SEEN records only live confirms; legacy confirms (pins: `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/views/onboardingPanel.js`, `../js/views/settings.js`)
 - `tests/one-voice.test.js` — "one voice at a time" must mean all six voices. THE DEFECT THIS PINS docs/PROJECT-PICTURE.md §3 lists "One voice at a time" as a standing (pins: —)

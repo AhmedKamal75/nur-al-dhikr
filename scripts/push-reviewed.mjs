@@ -22,9 +22,86 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * (5.17.385) THE FAST LEG, AND WHY IT IS HERE.
+ *
+ * On 29 December the gate ran red on a shipped release and the honest answer to
+ * "did anything block it?" was no: this script ran the marker check and the
+ * verdict gate, and lint, format, the manifest, the notes and the unit suite ran
+ * only in CI, after the bytes were live. The e2e leg is why the local check was
+ * skipped in the first place - an hour before every push is a gate people route
+ * around - but that argument does not cover a two-minute check.
+ *
+ * So the fast leg runs here, on the head that is about to land, and a failure
+ * refuses the push. e2e stays in CI: a partial gate that runs is worth more than
+ * a complete one that is skipped, and this one is honest about what it covers.
+ *
+ * The override is a separate, named flag that demands a reason, so that skipping
+ * is a recorded decision rather than the default. SKIP_PREPUSH no longer has to
+ * do double duty as "skip everything".
+ */
+const FAST_LEG = [
+  ['lint', ['npm', ['run', '--silent', 'lint']]],
+  ['format', ['npm', ['run', '--silent', 'format:check']]],
+  ['unit', ['npm', ['run', '--silent', 'test']]],
+];
+
+const argv = process.argv.slice(2);
+const has = (flag) => argv.includes(flag);
+const valueOf = (flag) => {
+  const i = argv.indexOf(flag);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+const DRY_RUN = has('--dry-run');
+const ONLY_FAST_LEG = has('--only-fast-leg');
+const SKIP_FAST_LEG = has('--skip-fast-leg');
+const REASON = (valueOf('--reason') || '').trim();
+
+function runFastLeg() {
+  // --pieces lint,format - a narrower run, so the refusal can be proven without
+  // waiting for the whole suite (and so a broken tree can be diagnosed fast).
+  const only = (valueOf('--pieces') || '')
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (SKIP_FAST_LEG) {
+    if (!REASON) {
+      console.error('push-reviewed: --skip-fast-leg needs --reason "<why>". Nothing was pushed.');
+      process.exit(1);
+    }
+    console.error(`push-reviewed: SKIPPING the fast leg (lint, format, unit) - reason: ${REASON}`);
+    return;
+  }
+  console.error('push-reviewed: running the fast leg (lint, format, unit) on this head...');
+  const failed = [];
+  for (const [name, [cmd, args]] of FAST_LEG) {
+    if (only.length && !only.includes(name)) continue;
+    const started = Date.now();
+    try {
+      execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
+      console.error(
+        `push-reviewed: ${name} passed in ${((Date.now() - started) / 1000).toFixed(1)}s`
+      );
+    } catch {
+      failed.push(name);
+    }
+  }
+  if (failed.length) {
+    console.error(`push-reviewed: THE FAST LEG FAILED (${failed.join(', ')}). Nothing was pushed.`);
+    console.error('push-reviewed: fix it, or push with --skip-fast-leg --reason "<why>".');
+    process.exit(1);
+  }
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const git = (args, opts = {}) =>
   execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', ...opts }).trim();
+
+if (ONLY_FAST_LEG) {
+  runFastLeg();
+  console.error('push-reviewed: fast leg only - nothing was pushed.');
+  process.exit(0);
+}
 
 const head = git(['rev-parse', 'HEAD']);
 const marker = join(ROOT, '.review', head);
@@ -66,11 +143,26 @@ try {
   process.exit(1);
 }
 
+// (5.17.385) The fast leg runs on the head that is about to land, after the
+// verdict gate (which reads the release note) and before the push.
+runFastLeg();
+
+if (DRY_RUN) {
+  console.error(
+    'push-reviewed: --dry-run - the fast leg and the gates passed; nothing was pushed.'
+  );
+  process.exit(0);
+}
+
 const hooks = join(git(['rev-parse', '--git-common-dir']), 'hooks');
 try {
   execFileSync('git', ['-c', `core.hooksPath=${hooks}`, 'push', 'origin', 'HEAD:main'], {
     cwd: ROOT,
     stdio: 'inherit',
+    // The hook's full check (including e2e) is skipped because the fast leg ran
+    // above and e2e is CI's job by decision, not by accident. The hook's review
+    // marker check still runs - SKIP_PREPUSH does not open that gate.
+    env: { ...process.env, SKIP_PREPUSH: '1' },
   });
 } catch {
   console.error('push-reviewed: the push did not go through.');
