@@ -1319,12 +1319,37 @@ function revealReadyGlyphPages() {
   // One page of the pair failed: neither is revealed, and the reason stays on
   // the page that failed. A reader sees two text pages rather than two books.
   if (waiting.some((h) => h.dataset.glyphFallback)) return;
+  // (2026-12-29) ONE METRICS DECISION FOR THE SCREEN, decided here because the
+  // reveal is decided here and the two must agree.
+  //
+  // The type size was solved per page, from that page's own measured width
+  // (metricsFor, domain/mushafGlyphRows.js): size = 20.6 * width * 0.605 / 344.
+  // On a spread the two sheets are laid out independently and their widths
+  // differ by a pixel or two, so the pair drew 27.698px against 27.987px - a 1%
+  // difference a reader sees when the two pages are side by side, and the fault
+  // that was read for a week as "two renderers". It was two widths. The
+  // narrowest sheet on screen is the one that must fit, so its metrics are the
+  // screen's, and every page in the spread takes that one size, measure and
+  // pitch. Do not reintroduce the per-page solve as an optimisation: it is the
+  // bug, and mushaf-spread-face.spec.js fails on it.
+  const screenWidths = waiting
+    .map((h) => {
+      const pageEl = h.closest('.mushaf-page');
+      return pageEl ? pageEl.getBoundingClientRect().width : 0;
+    })
+    .filter((w) => w > 0);
+  const screenMetrics = screenWidths.length ? metricsFor(Math.min(...screenWidths)) : null;
   for (const host of waiting) {
     const root = host.querySelector('.mushaf-lines--glyph');
     if (!root) continue;
     const pageEl = host.closest('.mushaf-page');
     // Reveal first, then measure: a hidden element has no layout to measure.
     host.hidden = false;
+    if (screenMetrics) {
+      root.style.setProperty('--mushaf-glyph-measure', `${screenMetrics.measure.toFixed(1)}px`);
+      root.style.setProperty('--mushaf-glyph-size', `${screenMetrics.size.toFixed(2)}px`);
+      root.style.setProperty('--mushaf-glyph-pitch', `${screenMetrics.pitch.toFixed(2)}px`);
+    }
     const textBlock = host.nextElementSibling;
     if (textBlock) textBlock.hidden = true;
     host.dataset.revealed = '1';

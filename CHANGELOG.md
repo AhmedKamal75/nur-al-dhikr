@@ -1,4 +1,4 @@
-# v5.17.379 - The surah's name and the basmala, on the page
+# v5.17.380 - The surah's name and the basmala, on the page
 
 - On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them.
 - In two-page view, both pages arrive together in the same type instead of one landing before the other.

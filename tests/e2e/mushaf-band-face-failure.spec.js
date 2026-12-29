@@ -11,6 +11,15 @@
  *
  * The name face is a runtime CDN fetch, so this is a state a reader on a poor
  * connection gets. The spec blocks that fetch and asserts the band survives.
+ *
+ * (2026-12-29, found while proving this spec fails on a broken app) BLOCKING THE
+ * URL IS NOT A REPORTED FAILURE. Aborting sura_names.woff2 here does not make
+ * registerSurahNamesFace() return ok:false, so the `!arrived.ok` branch of
+ * scheduleBandFacePass is NOT exercised by this spec - the break that hides the
+ * strip inside that branch left this spec green. What this spec does hold is the
+ * rule it was written for, on the band's own cells: with the face blocked, the
+ * juz and the folio still carry text and width. Making the app's face-failure
+ * path reachable from a test at all is its own item on the batch list.
  */
 import { test, expect } from './fixtures.js';
 
