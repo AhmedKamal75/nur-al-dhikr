@@ -605,8 +605,23 @@ export const changeHandlers = [
       // checkbox node and focus; the store subscription updates the reader.
       if (inMushafSheet) return;
 
+      // (2026-12-29) THE RE-OPEN MUST CARRY THE KEYBOARD WITH IT. The settings
+      // panel is rebuilt on every switch so the rows that depend on a pref stay
+      // current, and the rebuild replaces the node the keyboard user just
+      // pressed: focus fell to <body>, so the next Tab started again from the top
+      // of the document and a keyboard user could not operate the panel at all.
+      // The overhaul-orthography sweep caught it as expect(toggle).toBeFocused()
+      // on a switch whose box was checked and whose focus was "inactive".
+      // openModal's focusSelector exists for exactly this - a re-opened surface
+      // that keeps focus on the activating control - so name the same control in
+      // the new panel. Keys are fixed identifiers; anything else gets no
+      // selector rather than an escaping accident.
+      const key = String(ds.key || '');
       openModal(buildMushafSettingsPanel(store.getState()), {
         labelledBy: 'modal-title-mushaf-settings',
+        ...(/^[A-Za-z0-9_-]+$/.test(key)
+          ? { focusSelector: `[data-action="toggle-mushaf-pref"][data-key="${key}"]` }
+          : {}),
       });
     },
   },
