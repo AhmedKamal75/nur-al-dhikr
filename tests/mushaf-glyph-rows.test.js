@@ -89,3 +89,18 @@ test('the renderer reports a gap in word spaces, not in fit-engine pixels', asyn
   assert.ok(gapForLine(326, 9).overBound === true); // 2px against the 1px bound
   assert.ok(gapForLine(326, 9, MEASURE_PX, gapBoundPx()).overBound === false);
 });
+
+test('a wider sheet scales the column, the type and the pitch together', async () => {
+  const { metricsFor, COLUMN_FRACTION } = await import('../js/domain/mushafGlyphRows.js');
+  assert.equal(COLUMN_FRACTION, 0.94);
+  const at390 = metricsFor(390);
+  assert.ok(Math.abs(at390.measure - 366.6) < 1e-9);
+  assert.ok(Math.abs(at390.size - 21.956) < 0.01);
+  assert.ok(Math.abs(at390.pitch - 52.33) < 0.05);
+  // The proportion the still was measured at holds: column / pitch stays 6.97.
+  assert.ok(Math.abs(at390.measure / at390.pitch - MEASURE_PX / 49.1) < 1e-9);
+  // At the measure they were measured on, the numbers are the print's.
+  const at344 = metricsFor(MEASURE_PX / COLUMN_FRACTION);
+  assert.ok(Math.abs(at344.measure - MEASURE_PX) < 1e-6);
+  assert.ok(Math.abs(at344.size - GLYPH_SIZE_PX) < 1e-6);
+});

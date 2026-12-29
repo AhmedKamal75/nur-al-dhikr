@@ -24,14 +24,39 @@
  * rejected - the per-page spread was the word counts, not the fonts.
  */
 
-/** The measure a line is set to, in CSS pixels. The print's column. */
+/**
+ * The print, at the measure it was measured on: 344px column, 20.6px type,
+ * 49.1px pitch. These three are one set - the size and the pitch are fractions
+ * of the measure - so a page that is wider than 344 gets all three scaled
+ * together rather than a wider column of the same type.
+ */
 export const MEASURE_PX = 344;
-
-/** The one apparent size for the whole book. */
 export const GLYPH_SIZE_PX = 20.6;
-
-/** The print's line pitch. */
 export const LINE_PITCH_PX = 49.1;
+
+/** The column as a fraction of the sheet: his reference app's 94 percent. */
+export const COLUMN_FRACTION = 0.94;
+
+/**
+ * The measure, type size and pitch for a sheet of this width.
+ *
+ * The page fills the screen - that is what he asked for and what the reference
+ * app does - so the column is 94% of the sheet and the type and pitch scale
+ * with it. At 390 wide that is a 366.6px column, 21.96px type and a 52.4px
+ * pitch, which keeps the column-to-pitch proportion the still was measured at
+ * (6.97) instead of widening the column under the same type and making the page
+ * airier than his.
+ */
+export function metricsFor(sheetWidthPx) {
+  const measure = sheetWidthPx * COLUMN_FRACTION;
+  const scale = measure / MEASURE_PX;
+  return {
+    measure,
+    size: GLYPH_SIZE_PX * scale,
+    pitch: LINE_PITCH_PX * scale,
+    scale,
+  };
+}
 
 /** Where a page's font comes from. UNPADDED: p1.woff2, not p001.woff2. */
 export function fontUrlFor(page) {
