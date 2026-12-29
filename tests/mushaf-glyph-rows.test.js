@@ -80,3 +80,12 @@ test('a line that needs more than a pixel a gap says so', () => {
 test('a single-glyph row has no gaps and no division by zero', () => {
   assert.deepEqual(gapForLine(120, 0), { gap: 0, overBound: false, ink: 120 });
 });
+
+test('the renderer reports a gap in word spaces, not in fit-engine pixels', async () => {
+  const { gapBoundPx } = await import('../js/domain/mushafGlyphRows.js');
+  // 0.30em at the book's size: page 339 needs 1.5-4px, which is ordinary word
+  // spacing and must not be reported as a fault on every line.
+  assert.ok(Math.abs(gapBoundPx() - GLYPH_SIZE_PX * 0.3) < 1e-9);
+  assert.ok(gapForLine(326, 9).overBound === true); // 2px against the 1px bound
+  assert.ok(gapForLine(326, 9, MEASURE_PX, gapBoundPx()).overBound === false);
+});

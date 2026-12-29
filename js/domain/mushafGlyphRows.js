@@ -94,10 +94,24 @@ export function rowsForPage(glyphsData, page) {
  * @param {number} gaps     how many gaps the line has (glyphs - 1)
  * @param {number} [measure]
  */
-export function gapForLine(ink, gaps, measure = MEASURE_PX) {
+export function gapForLine(ink, gaps, measure = MEASURE_PX, boundPx = 1) {
   if (!(gaps > 0)) return { gap: 0, overBound: false, ink };
   const gap = (measure - ink) / gaps;
-  return { gap, overBound: Math.abs(gap) > 1, ink };
+  return { gap, overBound: Math.abs(gap) > boundPx, ink };
+}
+
+/**
+ * The gap a page may use before a line is worth looking at, in pixels.
+ *
+ * The fit engine's one-pixel bound belongs to the fit engine: it sets the type
+ * itself, so a gap beyond a pixel there means the size was wrong. This renderer
+ * cannot move the type - it is the print's - and at the print's own 20.6px the
+ * book needs 1.5 to 4px of gap on page 339, which is 0.10 to 0.19em, ordinary
+ * word spacing. So the bound here is a word space that has grown unreasonable
+ * (0.30em), not a pixel.
+ */
+export function gapBoundPx(sizePx = GLYPH_SIZE_PX) {
+  return sizePx * 0.3;
 }
 
 /** Whether a row is one the view must set centred rather than justified. */

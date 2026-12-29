@@ -5282,3 +5282,51 @@ body.is-mushaf-dragging #main .mushaf-book {
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
   font-weight: 400;
 }
+
+/* ---------------------------------------------------------------- */
+/* THE PRINT'S OWN PAGE (v5.17.377)                                   */
+/*                                                                    */
+/* The page drawn from the Complex's per-page QCF v2 fonts: one glyph  */
+/* per word, the geometry inside the font. Nothing here fits a line -  */
+/* the renderer's only arithmetic is the gap between words, set in     */
+/* pixels by views/mushafGlyphPage.js after the font has loaded.       */
+/*                                                                    */
+/* The fonts are fetched from the public CDN and cached by the service */
+/* worker; no copy of them lives in this repository.                   */
+/* ---------------------------------------------------------------- */
+.mushaf-lines--glyph {
+  /* The print's measure, and the one apparent size for the whole book:
+     20.6px at 344px, which is the largest size at which the book's widest
+     line still fits and is the print's own size on our column. */
+  --mushaf-glyph-measure: 344px;
+  --mushaf-glyph-size: 20.6px;
+  --mushaf-glyph-pitch: 49.1px;
+  inline-size: var(--mushaf-glyph-measure);
+  max-inline-size: 100%;
+  margin-inline: auto;
+  display: block;
+}
+.mushaf-glyph-line {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  block-size: var(--mushaf-glyph-pitch);
+  line-height: var(--mushaf-glyph-pitch);
+  font-size: var(--mushaf-glyph-size);
+  white-space: nowrap;
+  /* Arabic is never letter-spaced: it breaks the joins. */
+  letter-spacing: normal;
+}
+.mushaf-glyph-line.mushaf-line--centered {
+  justify-content: center;
+}
+.mushaf-glyph {
+  display: inline-block;
+  /* The glyph is the print's; nothing here scales, skews or spaces it. */
+  flex: 0 0 auto;
+}
+.mushaf-glyph-gap {
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 0;
+}
