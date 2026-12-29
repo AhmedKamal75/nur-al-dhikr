@@ -37,6 +37,139 @@ export function flushReading(nowMs = Date.now()) {
 }
 
 /**
+ * (2026-12-29) THE SAME FIFTEEN SECONDS IN THE CLASSIC READER.
+ *
+ * Main's extension, the same day: "a rule that holds on one screen and not the
+ * other is not a rule - it is a fix with a hole in it, and the hole is where the
+ * same lie shows up next." The Qur'an reader has no page credit to gate on
+ * (markMushafPageVisited is the mushaf's own event), so its dwell is time on the
+ * screen: fifteen visible seconds before the first second banks. A glance there
+ * creates no day and no streak either.
+ *
+ * The mushaf keeps its own dwell in js/app/mushafDwell.js, measured on the page
+ * (and on a scroll within it, which the classic reader has no equivalent of);
+ * this gate is the same number applied to the one surface that has no page.
+ */
+export const READING_DWELL_MS = 15000;
+
+const gate = { since: null, accumulated: 0, timer: null };
+const gateAt = (ms) => (Number.isFinite(ms) ? ms : Date.now());
+const gateVisible = () =>
+  typeof document === 'undefined' || !document.visibilityState
+    ? true
+    : document.visibilityState !== 'hidden';
+
+/** Visible time on the reader before the clock may start, in ms. */
+export function readingGateElapsedMs(nowMs) {
+  const t = gateAt(nowMs);
+  return gate.accumulated + (gate.since != null ? Math.max(0, t - gate.since) : 0);
+}
+
+function clearGateTimer() {
+  if (gate.timer) {
+    clearTimeout(gate.timer);
+    gate.timer = null;
+  }
+}
+
+function clearGate() {
+  gate.since = null;
+  gate.accumulated = 0;
+  clearGateTimer();
+}
+
+/** The gate has run: the reader has been here long enough to be reading. */
+export function checkReadingDwell(nowMs) {
+  if (rt.readingSince != null) return false;
+  if (readingGateElapsedMs(nowMs) < READING_DWELL_MS) return false;
+  clearGate();
+  return unlockReadingClock(gateAt(nowMs));
+}
+
+function armGate(nowMs) {
+  clearGateTimer();
+  if (gate.since == null || rt.readingSince != null) return;
+  const left = READING_DWELL_MS - readingGateElapsedMs(nowMs);
+  if (left <= 0) {
+    checkReadingDwell(nowMs);
+    return;
+  }
+  if (typeof setTimeout !== 'function') return;
+  gate.timer = setTimeout(() => {
+    gate.timer = null;
+    checkReadingDwell();
+  }, left);
+}
+
+/** Start (or keep) the gate for a reader who has just arrived. */
+function openGate(nowMs) {
+  if (rt.readingSince != null) return;
+  if (gate.since == null) {
+    if (!gateVisible()) return;
+    gate.since = gateAt(nowMs);
+  }
+  armGate(nowMs);
+}
+
+/** The tab went away: the gate stops with the clock. */
+export function pauseReadingGate(nowMs) {
+  if (gate.since == null) return;
+  gate.accumulated = readingGateElapsedMs(nowMs);
+  gate.since = null;
+  clearGateTimer();
+}
+
+/** The tab came back: the gate resumes where it stopped. */
+export function resumeReadingGate(nowMs) {
+  if (gate.since != null || rt.readingSince != null) return;
+  if (!isReadingView(store.getState().activeView)) return;
+  if (!gateVisible()) return;
+  gate.since = gateAt(nowMs);
+  armGate(nowMs);
+}
+
+/**
+ * Visibility in one call: hidden banks the open stretch and stops the gate,
+ * visible resumes it. boot.js calls this on visibilitychange.
+ */
+export function syncReadingVisibility(nowMs) {
+  if (!gateVisible()) {
+    flushReading(gateAt(nowMs));
+    pauseReadingGate(nowMs);
+    return 0;
+  }
+  resumeReadingGate(nowMs);
+  return 0;
+}
+
+/**
+ * (2026-12-29) THE CLOCK STARTS AT THE CREDIT, NOT AT THE DOOR.
+ *
+ * Main's ruling of 28 December puts ONE event behind every figure the reader is
+ * shown, and the reviewer measured the half that was still missing at 1fd63ad8:
+ * a two-second glance at the mushaf banked two reading seconds, which made a
+ * day, an active day and a streak of one, and wrote a data row into the CSV
+ * export while the Statistics view said "Nothing to summarize yet".
+ *
+ * So entering the MUSHAF no longer starts this clock. js/app/mushafDwell.js
+ * starts it when the page is credited — the same fifteen seconds of visible
+ * time, the same one event — and until that credit no second is banked, no day
+ * exists and nothing derives from a glance. A reader who has demonstrably read
+ * one page is reading, so from that moment the clock runs normally.
+ *
+ * The classic Qur'an reader is deliberately unchanged: it has no page credit to
+ * gate on (markMushafPageVisited is the mushaf's own event), so its clock still
+ * starts on entry. Extending the dwell to it is a product decision, not a fix.
+ */
+export function unlockReadingClock(nowMs = Date.now()) {
+  if (rt.readingSince != null) return false;
+  if (!isReadingView(store.getState().activeView)) return false;
+  clearGate();
+  rt.readingSince = nowMs;
+  return true;
+}
+
+/**
  * Track the timer across navigation: entering a reading view starts (or
  * keeps) the clock; leaving one flushes. Runs from the store subscriber —
  * same-view param changes (surah turns, page flips) never disturb it.
@@ -44,10 +177,17 @@ export function flushReading(nowMs = Date.now()) {
 export function syncReadingTimer(state, action) {
   if (!action || action.type !== 'NAVIGATE') return;
   if (isReadingView(action.view)) {
-    if (rt.readingSince == null) rt.readingSince = Date.now();
+    // (2026-12-29) the mushaf's clock is unlocked by the page dwell, not by
+    // arriving — see unlockReadingClock above.
+    if (action.view === VIEWS.MUSHAF) return;
+    // The classic reader has no page to dwell on, so the same fifteen seconds
+    // is measured on the screen: arriving opens the gate, it does not start the
+    // clock.
+    openGate(Date.now());
     return;
   }
   flushReading();
+  clearGate();
 }
 
 /** Test hook: read/reset the open stretch without touching the store. */

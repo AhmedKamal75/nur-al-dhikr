@@ -19,16 +19,34 @@ test('sheets: drill from more-sheet through track to plan, plus study', async ({
 
   await page.goto('#/mushaf?page=2');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
-  await page.waitForTimeout(1500);
+  // (2026-12-29) WAIT FOR THE PAGE, NOT FOR #main. A loading skeleton fills #main
+  // too, so this used to look for the next control while the mushaf was still
+  // fetching - and a missing control and a control that has not been drawn yet
+  // look identical to a locator. The article with its own page number is the
+  // page itself.
+  await expect(
+    page.locator('.view--mushaf .mushaf-page[data-page]:not(.mushaf-page--pending)').first()
+  ).toBeVisible({ timeout: 30000 });
+  // THE MUSHAF OPENS FULLSCREEN, and in fullscreen the windowed topbar's
+  // mushaf-more does not exist: the fullscreen bar carries settings, jump, page
+  // find and the exit, not the ⋯ sheet. Leave fullscreen first so the drill path
+  // this spec was written for is the one it walks.
+  const exitFs = page.locator('[data-action="mushaf-toggle-fullscreen"]').first();
+  if (await exitFs.count()) {
+    await exitFs.click();
+    await expect(page.locator('.view--mushaf-fullscreen')).toHaveCount(0, { timeout: 10000 });
+  }
+  const moreBtn = page.locator('#main [data-action="mushaf-more"]').first();
+  await expect(moreBtn).toBeVisible({ timeout: 20000 });
 
-  await page.locator('#main [data-action="mushaf-more"]').first().click();
+  await moreBtn.click();
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });
   await page.locator('.modal [data-action="mushaf-open-jump"]').first().click();
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });
   await page.locator('.modal__close').first().click();
   await expect(page.locator('.modal__body')).toHaveCount(0, { timeout: 5000 });
 
-  await page.locator('#main [data-action="mushaf-more"]').first().click();
+  await moreBtn.click();
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });
   await page.locator('.modal [data-action="mushaf-open-track"]').first().click();
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });

@@ -70,6 +70,7 @@ import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
 import { scrollBehavior } from '../core/utils.js';
 import { keepInView } from './keepInView.js';
+import { noteMushafDrawn } from './mushafDwell.js';
 import { hadithRefParts } from '../domain/hadithRef.js';
 import { noteHadithRevealFailed } from '../ui/readerNotice.js';
 import { actions, store } from '../core/state.js';
@@ -1071,6 +1072,12 @@ export function render(state) {
   // would paint one row of six and then jump, which is the flash the design
   // rules out. It is a no-op on every view without a ribbon.
   syncPrayerRibbonStack(mainEl);
+  // (2026-12-29) THE MUCHAF PAGE'S DWELL STARTS WHEN THE PAGE IS DRAWN. The
+  // arming used to sit in the load path, so on a cold slow link the fifteen
+  // seconds ran before any type was on screen. Here the view is committed, so
+  // the hook reads the pages the reader can actually see and starts the clock
+  // from them - two frames later, because a paint is what makes it true.
+  if (state.activeView === VIEWS.MUSHAF) noteMushafDrawn();
 
   // Persistent player bar: rendered into its own mount AFTER the main view
   // so it survives view switches (it lives outside #main in body flow).

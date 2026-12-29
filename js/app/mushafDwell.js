@@ -20,9 +20,23 @@
  * Fifteen seconds is deliberate: a fifteen-line page takes a reader a minute or
  * more, so it cannot over-credit a real reader, and it is far above a glance.
  * If it ever over-credits on short pages the number changes here, once.
+ *
+ * (2026-12-29, reviewer's measurement) THE SCROLL HALF IS KEPT, THE CARD DOES NOT
+ * PROMISE IT. Where the page opens - fullscreen, fitted - nothing scrolls: the
+ * document is exactly one viewport and the reader turns pages instead, so a real
+ * wheel credits nothing. The scroll that DOES happen is in the zoomed reader
+ * (manual fit), where the column scrolls inside the sheet; that reader has moved
+ * through the page and is credited at once. The listener stays for that case, and
+ * the note to the reader says only the time clause, because that is the clause
+ * true in the state the page opens in.
+ *
+ * AND THE CLOCK IS THE SAME EVENT. The credit is what starts the reading timer
+ * (js/app/readingTimer.js, unlockReadingClock): a glance banks no second, creates
+ * no day and starts no streak.
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
+import { unlockReadingClock } from './readingTimer.js';
 
 export const MUSHAF_DWELL_MS = 15000;
 
@@ -74,6 +88,9 @@ function credit() {
     store.dispatch(actions.markMushafPageVisited(key));
     credited += 1;
   }
+  // The same event starts the reading clock: until a page has been credited, a
+  // glance in the reader banks no second and creates no day.
+  unlockReadingClock();
   resetSet();
   if (credited && dwell.listener) {
     const after = Object.keys(store.getState().mushafPagesRead || {}).length;
@@ -127,6 +144,40 @@ export function noteMushafPagesShown(pages, nowMs) {
   dwell.accumulated = 0;
   dwell.since = visible() ? at(nowMs) : null;
   arm(nowMs);
+}
+
+/**
+ * (2026-12-29) ARM WHEN THE PAGE IS DRAWN, NOT WHEN ITS DATA RESOLVES.
+ *
+ * The arming used to sit at the end of the load path in lazyData, so on a cold
+ * slow link the fifteen seconds started before the reader had seen a letter of
+ * type - the credit could land for a page he had not yet been shown. The
+ * renderer calls this after it has committed the mushaf view; the double frame
+ * waits for the paint, and the pages it reads are the ones actually on screen,
+ * not the ones that were fetched.
+ */
+export function noteMushafDrawn() {
+  if (typeof document === 'undefined' || !document.querySelector) return;
+  const read = () => {
+    const nodes = document.querySelectorAll('#main .view--mushaf .mushaf-page[data-page]');
+    const pages = [];
+    for (const node of nodes) {
+      // A pending sheet holds its place but draws no type: it is not a page the
+      // reader can be reading yet.
+      if (node.classList.contains('mushaf-page--pending')) continue;
+      const page = node.getAttribute('data-page');
+      if (page && !pages.includes(page)) pages.push(page);
+    }
+    return pages;
+  };
+  const raf =
+    typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn) => setTimeout(fn, 0);
+  raf(() =>
+    raf(() => {
+      const pages = read();
+      if (pages.length) noteMushafPagesShown(pages);
+    })
+  );
 }
 
 /** A scroll inside the page is the other half of the rule: it credits at once. */

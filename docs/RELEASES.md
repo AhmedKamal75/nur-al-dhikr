@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.381 - A page counts after you read it
+
+Date: 2026-12-29
+
+- A page now counts once you have spent time on it
+
+Arabic title: الصفحة تُحسب بعد قراءتها
+
+Arabic: صارت تُحسب بعد أن تقف عليها
+
+Reviewed before the merge: agentmsg-01MB0X6EQFJZZYFKD8YYNATE9C
+
 ## v5.17.380 - The surah's name and the basmala, on the page
 
 Date: 2026-12-29

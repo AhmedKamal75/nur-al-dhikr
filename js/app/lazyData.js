@@ -54,7 +54,7 @@ import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
 import { setSurahMetaList } from '../domain/surahMeta.js';
 import { showToast } from '../ui/toast.js';
-import { noteMushafPagesShown, setMushafDwellListener } from './mushafDwell.js';
+import { setMushafDwellListener } from './mushafDwell.js';
 import * as soundDesign from '../services/soundDesign.js';
 
 /**
@@ -558,7 +558,9 @@ export async function ensureMushafData(state) {
       soundDesign.playKhatmaChime(store.getState().settings.khatmaChimeSound);
     }
   });
-  noteMushafPagesShown(pagesOnThisSpread);
+  // (2026-12-29) The arming is not here: loading is not drawing. The renderer
+  // calls noteMushafDrawn() after it commits the view, so the fifteen seconds
+  // start when the page is on screen rather than when its data arrived.
 
   // Prefetch the adjacent spread(s) too, so tapping next/prev (or
   // swiping) feels instant most of the time instead of showing the

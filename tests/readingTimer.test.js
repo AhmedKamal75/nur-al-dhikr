@@ -6,10 +6,12 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { reduce } from '../js/core/state/reducer.js';
 import { initialState } from '../js/core/state/initial.js';
-import { actions } from '../js/core/state/actions.js';
+
 import { VIEWS } from '../js/core/config.js';
 import { dateKey } from '../js/core/utils.js';
 import {
+  READING_DWELL_MS,
+  checkReadingDwell,
   isReadingView,
   elapsedSeconds,
   flushReading,
@@ -17,7 +19,7 @@ import {
 } from '../js/app/readingTimer.js';
 import { formatReadingMinutes, todayReadingSec } from '../js/views/statistics.js';
 import { rt } from '../js/app/rt.js';
-import { store } from '../js/core/state.js';
+import { actions, store } from '../js/core/state.js';
 
 describe('reading views', () => {
   test('only the two readers count', () => {
@@ -66,16 +68,39 @@ describe('READING_ADD_SECONDS', () => {
 });
 
 describe('navigation sync', () => {
-  test('entering starts, leaving flushes into the store', () => {
+  // (2026-12-29) THE RULE CHANGED, DELIBERATELY, AND THE OLD ASSERTION ENCODED
+  // THE OLD ONE. Main's extension of the ruling: the classic reader gets the
+  // same fifteen seconds as the mushaf page, because "a rule that holds on one
+  // screen and not the other is not a rule". So arriving opens the gate and the
+  // gate starts the clock; a glance banks nothing.
+  test('entering arms the dwell, the dwell starts the clock, leaving flushes', () => {
     rt.readingSince = null;
+    store.dispatch(actions.navigate(VIEWS.QURAN));
+    const t0 = Date.now();
     syncReadingTimer(store.getState(), { type: 'NAVIGATE', view: VIEWS.QURAN });
-    assert.ok(rt.readingSince != null, 'clock started');
+    assert.equal(rt.readingSince, null, 'arriving is not reading');
+    assert.equal(flushReading(t0 + 2000), 0, 'a two-second glance banks no second');
+    assert.equal(checkReadingDwell(t0 + READING_DWELL_MS - 1), false, 'one ms short');
+    assert.equal(checkReadingDwell(t0 + READING_DWELL_MS), true, 'fifteen visible seconds');
+    assert.ok(rt.readingSince != null, 'the dwell started the clock');
     rt.readingSince = Date.now() - 65000;
     syncReadingTimer(store.getState(), { type: 'NAVIGATE', view: VIEWS.HOME });
     assert.equal(rt.readingSince, null, 'clock cleared');
     const key = dateKey(new Date());
     assert.ok(store.getState().statistics.dailyHistory[key]?.readingSec >= 60, 'banked');
     assert.equal(flushReading(), 0, 'idle flush no-ops');
+  });
+
+  test("the mushaf is not gated by the classic reader's timer: its dwell unlocks it", () => {
+    rt.readingSince = null;
+    store.dispatch(actions.navigate(VIEWS.MUSHAF));
+    syncReadingTimer(store.getState(), { type: 'NAVIGATE', view: VIEWS.MUSHAF });
+    assert.equal(rt.readingSince, null, 'the mushaf clock waits for its page dwell');
+    assert.equal(
+      checkReadingDwell(Date.now() + 60000),
+      false,
+      'the classic gate is not armed there'
+    );
   });
 });
 

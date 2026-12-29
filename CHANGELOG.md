@@ -1,3 +1,7 @@
+# v5.17.381 - A page counts after you read it
+
+- A page now counts once you have spent time on it
+
 # v5.17.380 - The surah's name and the basmala, on the page
 
 - On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them.

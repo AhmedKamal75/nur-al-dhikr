@@ -94,8 +94,20 @@ test('keyboard: skip link, player controls and modal focus', async ({ page }) =>
   // Opening a sheet moves focus inside the dialog.
   await page.goto('#/mushaf?page=2');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
-  await page.waitForTimeout(1500);
-  await page.locator('#main [data-action="mushaf-more"]').first().click();
+  // (2026-12-29) TWO OPENERS, because the page has two modes: the mushaf opens
+  // fullscreen on a phone and the fullscreen bar's opener is mushaf-open-settings,
+  // while the windowed topbar keeps mushaf-more. Waiting for mushaf-more alone
+  // timed out on every run for days - the control was never missing, it is drawn
+  // by the other bar. The bar also auto-fades, so a tap on the page brings it
+  // back first, which is what a reader does. Same fix as overhaul-orthography.
+  if (await page.locator('body.mushaf-fs-idle').count()) {
+    const vp = page.viewportSize();
+    await page.mouse.click(Math.round(vp.width / 2), Math.round(vp.height / 2));
+  }
+  await page
+    .locator('[data-action="mushaf-open-settings"], [data-action="mushaf-more"]')
+    .first()
+    .click({ timeout: 20000 });
   await expect(page.locator('.modal__body')).not.toBeEmpty({ timeout: 8000 });
   // Two questions, asked separately, because one answer was hiding the other.
   //
