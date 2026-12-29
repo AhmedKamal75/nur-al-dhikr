@@ -97,6 +97,7 @@ const APP_SHELL = [
   'js/app/quranData.js',
   'js/app/quranSearch.js',
   'js/app/keepInView.js',
+  'js/app/mushafDwell.js',
   'js/app/readingTimer.js',
   'js/app/recitationFollow.js',
   'js/app/renderer.js',

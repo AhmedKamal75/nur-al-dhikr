@@ -54,6 +54,7 @@ import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
 import { setSurahMetaList } from '../domain/surahMeta.js';
 import { showToast } from '../ui/toast.js';
+import { noteMushafPagesShown, setMushafDwellListener } from './mushafDwell.js';
 import * as soundDesign from '../services/soundDesign.js';
 
 /**
@@ -543,20 +544,21 @@ export async function ensureMushafData(state) {
     }
   }
 
-  const loaded = store.getState().mushaf.pages || {};
-  const readCountBefore = Object.keys(state.mushafPagesRead).length;
-  for (const readPage of pagesOnThisSpread) {
-    const readKey = String(readPage);
-    if (!loaded[readKey] || state.mushafPagesRead[readKey]) continue;
-    store.dispatch(actions.markMushafPageVisited(readKey));
-  }
-  const readCountAfter = Object.keys(store.getState().mushafPagesRead).length;
-  if (readCountBefore < MUSHAF_PAGE_COUNT && readCountAfter >= MUSHAF_PAGE_COUNT) {
-    showToast(t('khatma.completeToast', store.getState().settings.language), {
-      duration: 6000,
-    });
-    soundDesign.playKhatmaChime(store.getState().settings.khatmaChimeSound);
-  }
+  // (2026-12-29) LOADING IS NOT READING. This used to credit every page whose
+  // data arrived, so opening page 1 for two seconds gave a reader a page read,
+  // an active day and a streak of one. The credit now belongs to the dwell -
+  // fifteen seconds of visible time on the page, or a scroll within it,
+  // whichever comes first - and js/app/mushafDwell.js owns that one rule. The
+  // khatma milestone fires on the credit, not on the fetch.
+  setMushafDwellListener(({ before, after }) => {
+    if (before < MUSHAF_PAGE_COUNT && after >= MUSHAF_PAGE_COUNT) {
+      showToast(t('khatma.completeToast', store.getState().settings.language), {
+        duration: 6000,
+      });
+      soundDesign.playKhatmaChime(store.getState().settings.khatmaChimeSound);
+    }
+  });
+  noteMushafPagesShown(pagesOnThisSpread);
 
   // Prefetch the adjacent spread(s) too, so tapping next/prev (or
   // swiping) feels instant most of the time instead of showing the

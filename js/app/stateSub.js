@@ -53,6 +53,7 @@ import { setEnabled as setGapTelemetry } from '../services/gapTelemetry.js';
 import * as floatingCounter from '../services/floatingCounter.js';
 import { PRESETS as TASBIH_PRESETS } from '../views/tasbih.js';
 import { syncReadingTimer } from './readingTimer.js';
+import { syncMushafDwell } from './mushafDwell.js';
 import { render, clearScrollMemory } from './renderer.js';
 import {
   maybeMarkNudgeShown,
@@ -601,6 +602,9 @@ export function onStateChange(stateArg, action) {
     // Reading timer follows navigation (entering/leaving the two readers
     // starts/stops the clock; same-view param changes never disturb it).
     syncReadingTimer(state, action);
+    // (2026-12-29) Leaving the mushaf ends the page dwell; the credit is only
+    // earned by time on the page or a scroll within it.
+    syncMushafDwell(state, action);
     maybeScrollToFocusAyah(state, action);
     // (v5.11.0 C) mirror the opt-in flag into the telemetry service
     // (idempotent — observer starts/stops only on change).

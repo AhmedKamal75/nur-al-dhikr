@@ -43,6 +43,12 @@ import {
 import { initCrossTab } from '../core/crossTab.js';
 import { wireAudioMirrors } from './audioMirrors.js';
 import { flushReading } from './readingTimer.js';
+import {
+  flushMushafDwell,
+  noteMushafScroll,
+  pauseMushafDwell,
+  resumeMushafDwell,
+} from './mushafDwell.js';
 import { clearAppBadge, refreshAppBadge } from '../services/appBadge.js';
 import { maybeAutoBackupNow } from '../services/backup.js';
 import * as notifications from '../services/notifications.js';
@@ -194,6 +200,16 @@ export async function boot() {
     // Same banking when the page itself goes away (persist flushes after,
     // so the seconds are included in what lands on disk).
     window.addEventListener('pagehide', () => flushReading());
+    // (2026-12-29) The mushaf page's dwell follows the same visibility the
+    // reading clock does: it pauses when the tab hides and resumes when it comes
+    // back, and a page left open overnight is not a night of reading.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') pauseMushafDwell();
+      else resumeMushafDwell();
+    });
+    window.addEventListener('pagehide', () => flushMushafDwell());
+    // A scroll inside the page is the other half of the credit rule.
+    window.addEventListener('scroll', () => noteMushafScroll(), { passive: true });
     window.addEventListener('pagehide', () => {
       if (rt.triggerArmTimer) {
         clearTimeout(rt.triggerArmTimer);
