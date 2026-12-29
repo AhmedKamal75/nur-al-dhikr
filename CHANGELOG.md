@@ -1,3 +1,7 @@
+# v5.17.383 - Tapping an ayah works again
+
+- On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.
+
 # v5.17.382 - The mushaf settings keep the keyboard
 
 - Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.

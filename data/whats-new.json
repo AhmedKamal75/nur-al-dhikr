@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.383",
+      "title": "Tapping an ayah works again",
+      "titleAr": "الدوس على الآية رجع يشتغل",
+      "date": "2026-12-29",
+      "en": "On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.",
+      "ar": "على الصفحة المطبوعة، بقى ينفع تفتح الآية تاني، ودراسة الكلمة والتفسير والنسخ والحجز بقوا يوصلوا من الصفحة."
+    },
+    {
       "version": "5.17.382",
       "title": "The mushaf settings keep the keyboard",
       "titleAr": "إعدادات المصحف تحتفظ بلوحة المفاتيح",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "The page now carries the surah's name and the basmala as the printed mushaf sets them, and facing pages are read together.",
       "ar": "الصفحة بقت بتحمل اسم السورة والبسملة زي المصحف المطبوع، والصفحتين المتقابلتين بيتقروا مع بعض."
-    },
-    {
-      "version": "5.17.378",
-      "title": "Both pages of a spread in one type",
-      "titleAr": "صفحتا العرض بخط واحد",
-      "date": "2026-12-29",
-      "en": "In two-page view, both pages arrive together in the same type instead of one landing before the other.",
-      "ar": "في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى."
     }
   ]
 }

@@ -3007,7 +3007,7 @@ job: the Mushaf bookmark manager with folders (extracted from views/mushafReader
 job: the page drawn from the print's own glyphs. Every other renderer in this app draws our text and then fits it to the page. This one does not fit anything: the page's font is the print's, one glyph per
 
 - exports: `glyphRowHTML` (function), `glyphFrameHTML` (function), `glyphPageHTML` (function), `fitGlyphLines` (function), `glyphFontFaceCSS` (function), `MEASURE_PX` (re-export), `GLYPH_SIZE_PX` (re-export), `LINE_PITCH_PX` (re-export)
-- emits: —
+- emits: `mushaf-ayah-tap`
 - handles: —
 - i18n: —
 - routes: —
@@ -3507,7 +3507,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mood-selection-create`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `mood-selection-destination`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `move-to-collection`: emitted by `js/ui/menus.js`; handled in `js/app/handlers/items.js`
-- `mushaf-ayah-tap`: emitted by `js/views/mushafAyahMarkup.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-ayah-tap`: emitted by `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-copy-ayah`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-find-page-result`: emitted by `js/views/mushafPageFind.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-hifz-toggle`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/hifz.js`
