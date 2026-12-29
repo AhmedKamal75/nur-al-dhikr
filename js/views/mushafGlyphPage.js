@@ -28,11 +28,34 @@ import {
  * resolves to an ayah exactly as it does on a text row: `data-surah`,
  * `data-ayah`, `data-from`, `data-to`. A medallion carries `data-medallion`.
  */
-export function glyphRowHTML(row) {
+export function glyphRowHTML(row, { inner = '', surah = null } = {}) {
   if (row.t !== 'ayah') {
-    // A surah name and a basmala are the page's furniture, drawn by the reader's
-    // own band; the glyph renderer leaves the slot and its height.
-    return `<div class="mushaf-line mushaf-line--${row.t === 'surah' ? 'banner' : 'basmala'}" data-line="${row.n}"></div>`;
+    // (2026-12-29) THE PRINT'S TWO FURNITURE ROWS, DRAWN WITH WHAT THE READER HAS.
+    //
+    // The per-page font carries the page's verse words and its medallions and
+    // nothing else: the first glyph in every page font is the page's first verse
+    // word, and no surah or basmala row has glyph data anywhere in the corpus
+    // (data/mushaf/glyphs.json). So the glyph renderer cannot draw the print's
+    // surah band or its basmala from the print's own hand, and leaving the two
+    // slots empty and their height - which is what this did - put 92.6px of
+    // cream under the strip on page 542 at 360x800, with the surah's name and
+    // the basmala drawn nowhere at all.
+    //
+    // COMPROMISE, and it is one: the band and the basmala come from the text
+    // renderer, in our type. The page is then right about the print's line
+    // count, its verse words and its basmala; with the slots empty it was wrong
+    // about all three. This is PERMANENT, not a stopgap: a specimen of all 141
+    // glyphs of the page-542 font (29 December) is the page's verse words and
+    // its medallions and nothing else - the font's first glyph is the page's
+    // first verse word, where a basmala row would sit if the font carried one -
+    // so the print's own hand cannot draw these two rows from this source. If
+    // the print draws them from some other face, finding it is its own piece of
+    // work and nothing here waits on it. Empty is still the fallback: a row with
+    // no content and its height, never a row that collapses and shifts fifteen
+    // lines of Qur'an up the page.
+    const kind = row.t === 'surah' ? 'banner' : 'basmala';
+    const surahAttr = row.t === 'basmala' && surah != null ? ` data-surah="${surah}"` : '';
+    return `<div class="mushaf-line mushaf-line--${kind}" data-line="${row.n}"${surahAttr}>${inner}</div>`;
   }
   const cells = row.glyphs
     .map((g, i) => {
@@ -65,8 +88,18 @@ export function glyphFrameHTML() {
 }
 
 /** The whole page's rows, in a container the CSS sets to the print's measure. */
-export function glyphPageHTML(rows) {
-  return `<div class="mushaf-lines mushaf-lines--glyph">${rows.map(glyphRowHTML).join('')}</div>`;
+export function glyphPageHTML(rows, furniture = {}) {
+  // `furniture` is keyed by row number: the reader builds the surah band and the
+  // basmala for the rows the page font cannot draw. The basmala row carries the
+  // surah it belongs to, which the grid does not repeat on the row itself.
+  let lastSurah = null;
+  const html = rows
+    .map((row) => {
+      if (row.t === 'surah') lastSurah = row.s ?? null;
+      return glyphRowHTML(row, { inner: furniture[row.n] ?? '', surah: lastSurah });
+    })
+    .join('');
+  return `<div class="mushaf-lines mushaf-lines--glyph">${html}</div>`;
 }
 
 /**

@@ -4818,6 +4818,16 @@ body.has-player .reader-immersive-echo {
   line-height: 1;
 }
 
+/* (2026-12-29) A PAGE WHOSE FACE IS STILL ARRIVING SAYS SO, without words: the
+   text renderer dims a little until the print's own face is ready and the page
+   is revealed. A slow connection then reads as arriving rather than as broken,
+   and on a spread both pages wait together - one face for the pair, never one
+   of each. */
+.mushaf-page[data-glyph-pending='1'] .mushaf-page__text {
+  opacity: 0.55;
+  transition: opacity 160ms linear;
+}
+
 /* ---------------------------------------------------------------- */
 /* THE PRINT'S OWN PAGE (v5.17.377)                                   */
 /*                                                                    */
@@ -4870,6 +4880,17 @@ body.has-player .reader-immersive-echo {
   display: inline-block;
   flex: 0 0 auto;
   inline-size: 0;
+}
+/* (2026-12-29) THE TWO FURNITURE ROWS INSIDE THE GLYPH PAGE. The surah band and
+   the basmala are printed rows like any other, so here they take the glyph
+   pitch rather than the text page's 8.05cqw, and the print's text face rather
+   than the page font - the page font maps one presentation form per word, so
+   our basmala's letters in it would draw the wrong words. */
+.mushaf-lines--glyph > .mushaf-line--banner,
+.mushaf-lines--glyph > .mushaf-line--basmala {
+  block-size: var(--mushaf-glyph-pitch);
+  line-height: var(--mushaf-glyph-pitch);
+  font-family: var(--mushaf-font-family, var(--font-arabic));
 }
 
 /* The print's frame: a double rule with a corner marked at each corner. The

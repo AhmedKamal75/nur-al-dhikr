@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 305 — data files: 34 — tests: 451
+- js modules: 305 — data files: 34 — tests: 453
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9368,7 +9368,9 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-bookmark-anchor.test.js` — 2026-12-26, the reader's place survives repagination. The page files now hold the print's ayah boundaries (16641b36): 56 ayahs (pins: `../js/core/state/restore.js`, `../js/core/state/slices/quran.js`, `../js/domain/lastPosition.js`, `../js/services/mushaf.js`)
 - `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
+- `tests/mushaf-cartouche-visibility.test.js` — The composed surah cartouche's exemption in the rendered-language allow-list (tests/e2e/_language.js) rests on one fact: its text content is the chapter number, and a reader never sees those digits b… (pins: —)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
+- `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)
 - `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)
 - `tests/mushaf-glyphs.test.js` — the glyph stream is the print's, line for line. The build aligns the published word records to our units by TEXT, because the records are segmented by quran.com and we are not (they split 22:57 into … (pins: —)
 - `tests/mushaf-juz-label.test.js` — (v5.17.314) a medallion with nothing to name. The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the mushaf page's juz medallion on the tablet matrix. A facing page whose (pins: `../js/views/mushafReader.js`)

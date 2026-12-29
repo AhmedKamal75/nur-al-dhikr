@@ -257,6 +257,11 @@ export function reciterLiterals(reciters) {
 // its own reason rather than relying on this note.
 export const ALLOW_SELECTORS = [
   {
+    selector: '.mushaf-sura-cartouche',
+    reason:
+      'the composed surah-name cartouche in the printed page\u2019s band. Its text content is the chapter number, zero-padded, which the surah-name face composes into the name itself through its liga feature - the reader never sees a digit, because the span only becomes visible once that face is confirmed and the digits are what the face consumes. When the face is not confirmed the span stays hidden and the plain name in the same cell is what shows, so there is no state where a Latin digit reaches the reader from here.',
+  },
+  {
     selector: '.hadith-narrator-row .disclosure__def',
     reason:
       'the narrator\u2019s name, which the dataset carries only in transliteration (\u2018Aisha, Said bin Jubair, Abu Hurayrah). The Arabic name is a corpus change, not a formatter, and it is with the owner; when the data lands this mask goes in the same release that adds the names. Masked at the row rather than the panel, so the hadith reference beside it stays a finding under its own rule.',

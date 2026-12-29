@@ -237,11 +237,41 @@ export function renderMushaf(state, { preview = false } = {}) {
    * the reader has today, rather than a fallback face justified to the print's
    * measure, which would be worse than either.
    */
+  /**
+   * (2026-12-29) THE TWO ROWS THE PAGE FONT CANNOT DRAW.
+   *
+   * The print's page is fifteen rows and two of them are not verse: the surah
+   * band and the basmala. The per-page fonts carry neither (their first glyph is
+   * the page's first verse word, and no non-ayah row has glyph data anywhere in
+   * the corpus), so the glyph renderer draws those two slots from here - the
+   * text renderer's own band and its own basmala - rather than leaving them
+   * empty and their height. See the comment on glyphRowHTML for why this is a
+   * compromise and not the fidelity answer.
+   */
+  const glyphFurniture = (doc, glyphRows) => {
+    const bySurah = new Map((doc?.chapters ?? []).map((c) => [Number(c.number), c]));
+    const out = {};
+    for (const row of glyphRows) {
+      if (row.t === 'surah') {
+        const chapter = bySurah.get(Number(row.s));
+        out[row.n] = chapter
+          ? mushafSurahBannerHTML(state, chapter, lang, {
+              showBanner: true,
+              withBismillah: false,
+            })
+          : '';
+      } else if (row.t === 'basmala') {
+        out[row.n] = `<span class="mushaf-line__basmala">${escapeHTML(MUSHAF_BISMILLAH)}</span>`;
+      }
+    }
+    return out;
+  };
+
   const linesOf = (doc, rov, grid, pageNumber) => {
     const textHTML = textLinesHTML(doc, rov, grid);
     const glyphRows = glyphRowsFor(state, pageNumber);
     if (!glyphRows) return textHTML;
-    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" hidden>${glyphFrameHTML()}${glyphPageHTML(glyphRows, pageNumber)}</div>${textHTML}`;
+    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" hidden>${glyphFrameHTML()}${glyphPageHTML(glyphRows, glyphFurniture(doc, glyphRows))}</div>${textHTML}`;
   };
 
   const textLinesHTML = (doc, rov, grid) => {
@@ -357,6 +387,13 @@ export function renderMushaf(state, { preview = false } = {}) {
   // (v5.4.0, P0-3) the auto-fit engine reads this hook; CSS may target the
   // active typeface per page wrap (orthography per typeface, P0-2a).
   const fontAttr = ` data-mushaf-font="${font.id}"`;
+  // (2026-12-29) THE PAGE SAYS WHICH PAGE IT IS. On 29 December a recording
+  // showed the folio reading 543 over the page drawn as 542, and nothing in the
+  // DOM could settle it: the article carried its font and the glyph host carried
+  // its page, but the article itself did not name its page, so a stale article
+  // and a correct toolbar looked identical to an inspector. The toolbar and the
+  // article are built from the same number in one render, so the number cannot
+  // disagree - the node can - and now the node can be asked.
   const pageArticle = (pageNum, doc) => {
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
     // (2026-12-28, 5.17.377) ONE STRIP AT THE TOP OWNS THE HEADER, and it owns the
@@ -392,7 +429,7 @@ export function renderMushaf(state, { preview = false } = {}) {
     // Qur'an and nothing else used it.
     const pageGrid = state.mushaf?.lines?.pages?.[String(pageNum)];
     return `
-      <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
+      <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" data-page="${Number(pageNum)}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
         <div class="mushaf-page__frame" aria-hidden="true">
           <span class="mushaf-page__lattice" aria-hidden="true"></span>
           <span class="mushaf-page__band mushaf-page__band--t"></span>

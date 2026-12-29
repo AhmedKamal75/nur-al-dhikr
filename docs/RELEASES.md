@@ -22,6 +22,19 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.379 - The surah's name and the basmala, on the page
+
+Date: 2026-12-29
+
+- On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them.
+- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+
+Arabic title: اسم السورة والبسملة على الصفحة
+
+Arabic: في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة.
+
+Reviewed before the merge: agentmsg-01MB0P87BT54G3A3A50X1GMF0T
+
 ## v5.17.377 - The mushaf page is the printed page
 
 Date: 2026-12-29
