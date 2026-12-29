@@ -5174,8 +5174,12 @@ body.is-mushaf-dragging #main .mushaf-book {
   font-variant-numeric: tabular-nums;
 }
 .mushaf-page__strip-surah {
-  flex: 1 1 auto;
-  text-align: center;
+  /* (2026-12-29) The name sits at the sheet's own edge, not adrift in a grown
+     cell: it was flex:1 with centred text, which bunched all three items in the
+     middle of the band and left the right half of the sheet empty. The middle
+     cell is the one that grows, so the page number stays centred. */
+  flex: 0 0 auto;
+  text-align: start;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5237,7 +5241,7 @@ body.is-mushaf-dragging #main .mushaf-book {
   color: color-mix(in srgb, var(--color-text) 62%, transparent);
 }
 .mushaf-page__strip-page {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   text-align: center;
 }
 

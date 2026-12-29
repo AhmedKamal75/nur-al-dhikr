@@ -377,11 +377,10 @@ export function renderMushaf(state, { preview = false } = {}) {
     // The print's left cell carries the surah three ways: its name, its verse
     // count in brackets, and its number - «الحج (٧٨) ٢٢». The name is dropped on a
     // surah's first page, where the print's own header band already carries it.
-    const stripSurah = surah
-      ? `${surah.startsHere ? '' : `${escapeHTML(surah.titleAr ?? '')} `}${
-          surah.verseCount ? `(${toEasternArabicNumerals(surah.verseCount)}) ` : ''
-        }${surah.number ? toEasternArabicNumerals(surah.number) : ''}`.trim()
-      : '';
+    // The band carries the surah's NAME and nothing derived from it: the print's
+    // own band has no verse count and no surah number, and the name is dropped on
+    // a surah's first page, where the print's header band already sets it.
+    const stripSurah = surah && !surah.startsHere ? escapeHTML(surah.titleAr ?? '') : '';
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
