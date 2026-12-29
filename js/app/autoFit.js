@@ -1070,7 +1070,6 @@ export function deactivateMushafAutoFit() {
  * feature existed. What must never happen is the fallback face justified to the
  * print's measure: that is a wrong page with no error attached to it.
  */
-let glyphPassToken = 0;
 const glyphFaces = new Map();
 
 /**
@@ -1109,15 +1108,30 @@ function scheduleGlyphPagePass() {
   // was the old revealed one - so nothing ran and nothing wrote a reason. Page
   // 604 on a cold open, and leaving fullscreen, were both this.
   const run = async () => {
-    const host = document.querySelector('.mushaf-glyph-host');
-    if (!host) return;
-    if (host.dataset.revealed === '1') return;
+    // EVERY host on screen, not the first one: on a spread there are two, and
+    // the second page's face was never even asked for while this read only the
+    // first - which is why one page of a pair could draw the print and the
+    // other the fallback. Each host is prepared on its own; the reveal is
+    // decided for the screen, below.
+    const hosts = [...document.querySelectorAll('.mushaf-glyph-host')];
+    if (!hosts.length) return;
+    const pending = hosts.filter(
+      (h) => h.dataset.revealed !== '1' && h.dataset.ready !== '1' && !h.dataset.glyphFallback
+    );
+    if (!pending.length) {
+      revealReadyGlyphPages();
+      return;
+    }
+    await Promise.all(pending.map((h) => prepareGlyphHost(h)));
+    revealReadyGlyphPages();
+  };
+  const prepareGlyphHost = async (host) => {
+    if (host.dataset.pass === 'running') return;
     // One pass at a time per host element, tracked ON the element: a running
     // pass is not restarted by the next mutation, and the mark clears itself
     // when the pass ends, so a host that never got an answer is retried.
     if (host.dataset.pass === 'running') return;
     host.dataset.pass = 'running';
-    const token = ++glyphPassToken;
     const page = Number(host.dataset.glyphPage || 0);
     if (!page) {
       host.dataset.glyphFallback = 'host carries no page number';
@@ -1157,7 +1171,7 @@ function scheduleGlyphPagePass() {
     } catch {
       /* the face already loaded; nothing to wait for */
     }
-    if (token !== glyphPassToken) return;
+    if (host.dataset.pass !== 'running') return;
     // (Main, 09:34) THE CAP DECIDES BETWEEN REVEAL AND FALLBACK, never "reveal
     // anyway": a page revealed on an unloaded face would be the fallback face
     // justified to the print's measure, which is the exact page the guard
@@ -1182,15 +1196,7 @@ function scheduleGlyphPagePass() {
     root.style.setProperty('--mushaf-glyph-measure', `${metrics.measure.toFixed(1)}px`);
     root.style.setProperty('--mushaf-glyph-size', `${metrics.size.toFixed(2)}px`);
     root.style.setProperty('--mushaf-glyph-pitch', `${metrics.pitch.toFixed(2)}px`);
-    // Reveal first, then measure: a hidden element has no layout to measure.
-    host.hidden = false;
-    const textBlock = host.nextElementSibling;
-    if (textBlock) textBlock.hidden = true;
-    host.dataset.revealed = '1';
-    const report = fitGlyphLines(root, root.getBoundingClientRect().width);
-    host.dataset.maxGap = String(+report.maxGap.toFixed(2));
-    host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
-    host.dataset.centredLines = report.centred.join(',');
+    host.dataset.ready = '1';
     delete host.dataset.pass;
   };
   const kick = () => {
@@ -1276,6 +1282,58 @@ function ensureGlyphObserver() {
     else fire();
   });
   glyphObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+/**
+ * (2026-12-29, Main's competitive watch) ONE FACE FOR A SPREAD, NEVER ONE OF EACH.
+ *
+ * Each page loads its own font, so on a two-page spread the two pages finished
+ * at different moments and each revealed on its own: page 299 drew the print's
+ * letterforms while its facing page 300 drew the text renderer, in the same
+ * spread at the same moment - and the 2% type difference the watch measured was
+ * the symptom, not a rounding error. A spread is the one view where the reader
+ * has two pages side by side to compare, so it is the worst place to show two
+ * books.
+ *
+ * The rule now: a page that is ready waits for the other pages on screen. All of
+ * them ready, all of them reveal together; any of them failed, none of them
+ * reveal and every page keeps the text renderer it had before. A page that is
+ * still arriving says so, so a slow connection reads as arriving rather than as
+ * broken.
+ */
+function revealReadyGlyphPages() {
+  const hosts = [...document.querySelectorAll('.mushaf-glyph-host')];
+  if (!hosts.length) return;
+  const waiting = hosts.filter((h) => h.dataset.revealed !== '1');
+  if (!waiting.length) return;
+  // Not yet: some page on screen has neither a face nor a reason.
+  if (waiting.some((h) => h.dataset.ready !== '1' && !h.dataset.glyphFallback)) {
+    for (const h of waiting) {
+      if (h.dataset.ready !== '1' && !h.dataset.glyphFallback) {
+        const pageEl = h.closest('.mushaf-page');
+        if (pageEl) pageEl.dataset.glyphPending = '1';
+      }
+    }
+    return;
+  }
+  // One page of the pair failed: neither is revealed, and the reason stays on
+  // the page that failed. A reader sees two text pages rather than two books.
+  if (waiting.some((h) => h.dataset.glyphFallback)) return;
+  for (const host of waiting) {
+    const root = host.querySelector('.mushaf-lines--glyph');
+    if (!root) continue;
+    const pageEl = host.closest('.mushaf-page');
+    // Reveal first, then measure: a hidden element has no layout to measure.
+    host.hidden = false;
+    const textBlock = host.nextElementSibling;
+    if (textBlock) textBlock.hidden = true;
+    host.dataset.revealed = '1';
+    if (pageEl) delete pageEl.dataset.glyphPending;
+    const report = fitGlyphLines(root, root.getBoundingClientRect().width);
+    host.dataset.maxGap = String(+report.maxGap.toFixed(2));
+    host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
+    host.dataset.centredLines = report.centred.join(',');
+  }
 }
 
 function scheduleBandFacePass() {
