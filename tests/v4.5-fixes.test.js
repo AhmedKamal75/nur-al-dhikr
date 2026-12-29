@@ -210,8 +210,12 @@ describe('renderMushaf (v4.5)', () => {
       assert.equal(articles.length, 2, 'both facing pages render');
       // FIRST article in the RTL book = the RIGHT page (1); its footer number ١
       // must appear before the left page's ٢.
-      const rightFoot = html.indexOf('<span class="mushaf-page__number">١</span>');
-      const leftFoot = html.indexOf('<span class="mushaf-page__number">٢</span>');
+      // (2026-12-29, 5.17.377) The folio is in the page's strip now, so the span
+      // carries the strip's class as well; the assertion is that each facing
+      // page still prints its own number, not the exact class string.
+      const folio = (n) => html.search(new RegExp(`<span class="[^"]*mushaf-page__number">${n}</span>`));
+      const rightFoot = folio('١');
+      const leftFoot = folio('٢');
       assert.ok(rightFoot > -1 && leftFoot > -1);
       assert.ok(rightFoot < leftFoot, 'right page renders first');
     });
@@ -226,7 +230,7 @@ describe('renderMushaf (v4.5)', () => {
       assert.ok(html.includes('mushaf-page--pending'));
       // The pending sheet still carries its REAL page number (the sheet is
       // the page, only its text is still arriving) — never a fake number.
-      assert.ok(html.includes('<span class="mushaf-page__number">٢</span>'));
+      assert.match(html, /<span class="[^"]*mushaf-page__number">٢<\/span>/);
     });
   });
 

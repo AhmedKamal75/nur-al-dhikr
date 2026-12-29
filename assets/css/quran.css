@@ -4818,6 +4818,128 @@ body.has-player .reader-immersive-echo {
   line-height: 1;
 }
 
+/* ---------------------------------------------------------------- */
+/* THE PRINT'S OWN PAGE (v5.17.377)                                   */
+/*                                                                    */
+/* The page drawn from the Complex's per-page QCF v2 fonts: one glyph  */
+/* per word, the geometry inside the font. Nothing here fits a line -  */
+/* the renderer's only arithmetic is the gap between words, set in     */
+/* pixels by views/mushafGlyphPage.js after the font has loaded.       */
+/*                                                                    */
+/* The fonts are fetched from the public CDN and cached by the service */
+/* worker; no copy of them lives in this repository.                   */
+/* ---------------------------------------------------------------- */
+.mushaf-lines--glyph {
+  /* The print's measure, and the one apparent size for the whole book:
+     20.6px at 344px, which is the largest size at which the book's widest
+     line still fits and is the print's own size on our column. */
+  --mushaf-glyph-measure: 344px;
+  --mushaf-glyph-size: 20.6px;
+  --mushaf-glyph-pitch: 49.1px;
+  inline-size: var(--mushaf-glyph-measure);
+  max-inline-size: 100%;
+  margin-inline: auto;
+  display: block;
+}
+.mushaf-lines--glyph {
+  /* The page's own font, declared by the renderer once the face is confirmed.
+     Until then the page is hidden and the text page underneath is what shows. */
+  --mushaf-glyph-family: inherit;
+  font-family: var(--mushaf-glyph-family);
+}
+.mushaf-glyph-line {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  block-size: var(--mushaf-glyph-pitch);
+  line-height: var(--mushaf-glyph-pitch);
+  font-size: var(--mushaf-glyph-size);
+  white-space: nowrap;
+  /* Arabic is never letter-spaced: it breaks the joins. */
+  letter-spacing: normal;
+}
+.mushaf-glyph-line.mushaf-line--centered {
+  justify-content: center;
+}
+.mushaf-glyph {
+  display: inline-block;
+  /* The glyph is the print's; nothing here scales, skews or spaces it. */
+  flex: 0 0 auto;
+}
+.mushaf-glyph-gap {
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 0;
+}
+
+/* The print's frame: a double rule with a corner marked at each corner. The
+   print's own band is 7.7% of the width and would cost the column, so the rule
+   keeps the frame's own thickness - his reference app's shape inside the space
+   we have. Gold is the paper's own: var(--mushaf-gold) is set per paper on
+   .mushaf-page-wrap, and the fallback is the cream paper's antique gold so the
+   frame can never disappear because a token did not resolve. */
+.mushaf-glyph-frame {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--mushaf-gold, #a8823a);
+  pointer-events: none;
+}
+.mushaf-glyph-frame--inner {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--mushaf-gold, #a8823a);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.mushaf-glyph-corner {
+  position: absolute;
+  inline-size: 16px;
+  block-size: 16px;
+  pointer-events: none;
+}
+.mushaf-glyph-corner::before,
+.mushaf-glyph-corner::after {
+  content: '';
+  position: absolute;
+  background: var(--mushaf-gold, #a8823a);
+}
+.mushaf-glyph-corner::before {
+  inline-size: 16px;
+  block-size: 1.5px;
+}
+.mushaf-glyph-corner::after {
+  inline-size: 1.5px;
+  block-size: 16px;
+}
+.mushaf-glyph-corner--tl {
+  top: 4px;
+  left: 4px;
+}
+.mushaf-glyph-corner--tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+.mushaf-glyph-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+.mushaf-glyph-corner--br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1, -1);
+}
+
+/* The glyph page ships hidden and is revealed only once its font is confirmed:
+   the text page underneath is what the reader keeps if the font never arrives. */
+.mushaf-glyph-host[hidden] {
+  display: none;
+}
+.mushaf-glyph-host {
+  position: static;
+}
+
 /* --- (v5.17.54, merged-plan item 7) the inline Qur'an study tray --------
    The same study panel under the tapped ayah row instead of a modal, in
    both readers. Visual contract: the Uthmani line rides the large Arabic
@@ -5313,126 +5435,4 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-ayah__marker {
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
   font-weight: 400;
-}
-
-/* ---------------------------------------------------------------- */
-/* THE PRINT'S OWN PAGE (v5.17.377)                                   */
-/*                                                                    */
-/* The page drawn from the Complex's per-page QCF v2 fonts: one glyph  */
-/* per word, the geometry inside the font. Nothing here fits a line -  */
-/* the renderer's only arithmetic is the gap between words, set in     */
-/* pixels by views/mushafGlyphPage.js after the font has loaded.       */
-/*                                                                    */
-/* The fonts are fetched from the public CDN and cached by the service */
-/* worker; no copy of them lives in this repository.                   */
-/* ---------------------------------------------------------------- */
-.mushaf-lines--glyph {
-  /* The print's measure, and the one apparent size for the whole book:
-     20.6px at 344px, which is the largest size at which the book's widest
-     line still fits and is the print's own size on our column. */
-  --mushaf-glyph-measure: 344px;
-  --mushaf-glyph-size: 20.6px;
-  --mushaf-glyph-pitch: 49.1px;
-  inline-size: var(--mushaf-glyph-measure);
-  max-inline-size: 100%;
-  margin-inline: auto;
-  display: block;
-}
-.mushaf-lines--glyph {
-  /* The page's own font, declared by the renderer once the face is confirmed.
-     Until then the page is hidden and the text page underneath is what shows. */
-  --mushaf-glyph-family: inherit;
-  font-family: var(--mushaf-glyph-family);
-}
-.mushaf-glyph-line {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  block-size: var(--mushaf-glyph-pitch);
-  line-height: var(--mushaf-glyph-pitch);
-  font-size: var(--mushaf-glyph-size);
-  white-space: nowrap;
-  /* Arabic is never letter-spaced: it breaks the joins. */
-  letter-spacing: normal;
-}
-.mushaf-glyph-line.mushaf-line--centered {
-  justify-content: center;
-}
-.mushaf-glyph {
-  display: inline-block;
-  /* The glyph is the print's; nothing here scales, skews or spaces it. */
-  flex: 0 0 auto;
-}
-.mushaf-glyph-gap {
-  display: inline-block;
-  flex: 0 0 auto;
-  inline-size: 0;
-}
-
-/* The print's frame: a double rule with a corner marked at each corner. The
-   print's own band is 7.7% of the width and would cost the column, so the rule
-   keeps the frame's own thickness - his reference app's shape inside the space
-   we have. Gold is the paper's own: var(--mushaf-gold) is set per paper on
-   .mushaf-page-wrap, and the fallback is the cream paper's antique gold so the
-   frame can never disappear because a token did not resolve. */
-.mushaf-glyph-frame {
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--mushaf-gold, #a8823a);
-  pointer-events: none;
-}
-.mushaf-glyph-frame--inner {
-  position: absolute;
-  inset: 9px;
-  border: 1px solid var(--mushaf-gold, #a8823a);
-  opacity: 0.6;
-  pointer-events: none;
-}
-.mushaf-glyph-corner {
-  position: absolute;
-  inline-size: 16px;
-  block-size: 16px;
-  pointer-events: none;
-}
-.mushaf-glyph-corner::before,
-.mushaf-glyph-corner::after {
-  content: '';
-  position: absolute;
-  background: var(--mushaf-gold, #a8823a);
-}
-.mushaf-glyph-corner::before {
-  inline-size: 16px;
-  block-size: 1.5px;
-}
-.mushaf-glyph-corner::after {
-  inline-size: 1.5px;
-  block-size: 16px;
-}
-.mushaf-glyph-corner--tl {
-  top: 4px;
-  left: 4px;
-}
-.mushaf-glyph-corner--tr {
-  top: 4px;
-  right: 4px;
-  transform: scaleX(-1);
-}
-.mushaf-glyph-corner--bl {
-  bottom: 4px;
-  left: 4px;
-  transform: scaleY(-1);
-}
-.mushaf-glyph-corner--br {
-  bottom: 4px;
-  right: 4px;
-  transform: scale(-1, -1);
-}
-
-/* The glyph page ships hidden and is revealed only once its font is confirmed:
-   the text page underneath is what the reader keeps if the font never arrives. */
-.mushaf-glyph-host[hidden] {
-  display: none;
-}
-.mushaf-glyph-host {
-  position: static;
 }

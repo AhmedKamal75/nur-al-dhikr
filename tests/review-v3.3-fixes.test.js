@@ -118,6 +118,9 @@ test('sanitizeMushafPrefs accepts valid values unchanged', () => {
   // vs manual zoom.
   // v5.10.0 adds tajweedUnderlines (boolean, default true) — the
   // per-family tajweed underline cue toggle.
+  // v5.17.377 adds kashida (boolean, default true) — the print's own
+  // justification, which spends a line's slack on the joins rather than on
+  // the spaces. A stored choice is kept; the shape gains the key.
   assert.deepEqual(p, {
     font: 'amiri',
     paper: 'sepia',
@@ -133,6 +136,7 @@ test('sanitizeMushafPrefs accepts valid values unchanged', () => {
     translationPanel: true,
     spread: false,
     autoFit: true,
+    kashida: true,
   });
 });
 

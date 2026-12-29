@@ -25,7 +25,15 @@ const PHYSICAL_RE =
 // the printed page's absolute coordinates. Those coordinates are physical by
 // construction - they come from the plate, not from a layout flow - so they are
 // allowed here, and only under the composite's scope.
-const ALLOWLIST = ['.mushaf-page__corner', '.mushaf-fs-tap--', '.mushaf-page--composite'];
+const ALLOWLIST = [
+  '.mushaf-page__corner',
+  '.mushaf-fs-tap--',
+  '.mushaf-page--composite',
+  // (2026-12-29, 5.17.377) the printed page's four corner marks are named for
+  // where they sit on the sheet, not for the reading direction: tl/tr/bl/br are
+  // physical by definition, the same case as .mushaf-page__corner above.
+  '.mushaf-glyph-corner',
+];
 
 function stripComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');

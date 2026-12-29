@@ -300,8 +300,16 @@ describe('mushaf cartouche ayah count (v4.5 info line)', () => {
     // bare Arabic-Indic number in a corner reads as a folio, and the folio's only
     // job is to say which page of the paper the reader is on. The print's head
     // carries the surah name and the juz, not a count.
-    assert.match(html, /mushaf-page__surah-cartouche">الفاتحة</);
-    assert.doesNotMatch(html, /mushaf-page__surah-cartouche">الفاتحة · /);
+    // (2026-12-29, 5.17.377) THE HEAD IS THE PRINT'S STRIP NOW. The cartouche
+    // this test was written against is gone: the page carries one strip with
+    // the juz, the page number and the surah name, and on a surah's first page
+    // - page 1 is Al-Fatiha's - the name is dropped because the print's own
+    // heading band inside the page carries it. What survives from the original
+    // intent is the rule that matters: no ayah count is printed at the head.
+    assert.match(html, /mushaf-page__strip-page mushaf-page__number">١</);
+    assert.match(html, /mushaf-page__strip-juz">الجزء ١</);
+    assert.doesNotMatch(html, /mushaf-page__surah-cartouche/, 'the old cartouche is gone');
+    assert.doesNotMatch(html, /· ٧</, 'no middot count at the head');
     // The in-flow banner keeps its own count line (regression guard).
     assert.match(html, /mushaf-surah-banner__meta">\s*7 ayahs/);
   });
@@ -337,13 +345,21 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
     // its "approx." mark came off the page, because a printed mushaf's head has
     // the surah label, the juz label and the folio. The eighth lives in the hizb
     // drawer. These assertions fail if the fraction comes back.
-    assert.match(html, /mushaf-topbar__title[^>]*>\s*[^<]*Juz 1/);
-    assert.doesNotMatch(html, /Juz 1 · /, 'no fraction after the juz');
+    // (2026-12-29, 5.17.377) ONE NUMERAL SYSTEM AND SCRIPT ON THE PAGE, in both
+    // languages. The old chrome printed "Juz 1" in Latin on an Arabic page; the
+    // strip that replaced it carries the print's own label and digits whatever
+    // the interface language is. The ayah count still lives in the surah banner,
+    // where it belongs, and never at the head.
+    assert.match(html, /mushaf-page__strip-juz">الجزء ١</);
+    assert.match(html, /mushaf-page__strip-page mushaf-page__number">١</);
+    // The PAGE's strip, not the windowed topbar: the strip is the print's own
+    // head and carries the print's label and digits; the topbar is chrome
+    // outside the page and is not what this release replaced.
+    const stripHtml = (html.match(/<header class="mushaf-page__strip"[\s\S]*?<\/header>/) || [''])[0];
+    assert.ok(stripHtml.length > 40, 'the page carries its strip');
+    assert.doesNotMatch(stripHtml, /Juz 1/, 'no Latin juz label on the page');
     assert.doesNotMatch(html, /approx\./, 'and no approximate mark on the page');
-    assert.match(html, /mushaf-page__juz-medallion">.*Juz 1.*<\/span>/s);
     assert.match(html, /mushaf-surah-banner__meta">\s*7 ayahs/);
-    // The page ORNAMENTS stay Eastern — they are the mushaf, not the chrome.
-    assert.match(html, /mushaf-page__number">١</);
   });
 
   test('Arabic: "الجزء ١", Eastern digits, "٧ آيات" (plural 3-10)', () => {

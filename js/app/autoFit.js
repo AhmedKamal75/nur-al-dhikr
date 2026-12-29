@@ -1099,14 +1099,30 @@ async function loadGlyphFace(page) {
   return promise;
 }
 
+let glyphRetryTimer = null;
+
 function scheduleGlyphPagePass() {
-  const host = document.querySelector('.mushaf-glyph-host');
-  if (!host || host.dataset.revealed === '1') return;
-  const page = Number(host.dataset.glyphPage || 0);
-  if (!page) return;
-  const token = ++glyphPassToken;
+  // (2026-12-29, reviewer NO on 5fa19b87) THE HOST IS READ WHEN THE PASS RUNS,
+  // NOT WHEN IT IS SCHEDULED. Reading it at schedule time was the defect: a
+  // render that lands after the dispatch leaves a fresh, hidden host, and this
+  // function had already returned at its first guard because the host it saw
+  // was the old revealed one - so nothing ran and nothing wrote a reason. Page
+  // 604 on a cold open, and leaving fullscreen, were both this.
   const run = async () => {
-    if (token !== glyphPassToken) return;
+    const host = document.querySelector('.mushaf-glyph-host');
+    if (!host) return;
+    if (host.dataset.revealed === '1') return;
+    // One pass at a time per host element, tracked ON the element: a running
+    // pass is not restarted by the next mutation, and the mark clears itself
+    // when the pass ends, so a host that never got an answer is retried.
+    if (host.dataset.pass === 'running') return;
+    host.dataset.pass = 'running';
+    const token = ++glyphPassToken;
+    const page = Number(host.dataset.glyphPage || 0);
+    if (!page) {
+      host.dataset.glyphFallback = 'host carries no page number';
+      return;
+    }
     const family = fontFamilyFor(page);
     // No unbounded wait anywhere on the reveal path: the fetch, the byte check
     // and FontFace.load() are bounded together, because a stalled face load is
@@ -1123,6 +1139,7 @@ function scheduleGlyphPagePass() {
     if (!arrived.ok) {
       // The text page underneath stays: the reader sees the page they had before.
       host.dataset.glyphFallback = arrived.reason;
+      delete host.dataset.pass;
       return;
     }
     // (Main, 09:05) a load event is not a promise that the page has been re-laid,
@@ -1149,10 +1166,15 @@ function scheduleGlyphPagePass() {
     const face = arrived.face;
     if (!face || face.status !== 'loaded') {
       host.dataset.glyphFallback = `face not loaded at cap (${face ? face.status : 'no face'})`;
+      delete host.dataset.pass;
       return;
     }
     const root = host.querySelector('.mushaf-lines--glyph');
-    if (!root) return;
+    if (!root) {
+      host.dataset.glyphFallback = 'host carries no glyph lines';
+      delete host.dataset.pass;
+      return;
+    }
     const pageEl = host.closest('.mushaf-page') || host.parentElement;
     const width = pageEl ? pageEl.getBoundingClientRect().width : 0;
     const metrics = width ? metricsFor(width) : { measure: MEASURE_PX, size: 20.6, pitch: 49.1 };
@@ -1169,10 +1191,37 @@ function scheduleGlyphPagePass() {
     host.dataset.maxGap = String(+report.maxGap.toFixed(2));
     host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
     host.dataset.centredLines = report.centred.join(',');
+    delete host.dataset.pass;
   };
-  if (typeof requestAnimationFrame === 'function')
-    requestAnimationFrame(() => requestAnimationFrame(run));
-  else run();
+  const kick = () => {
+    if (typeof requestAnimationFrame === 'function')
+      requestAnimationFrame(() => requestAnimationFrame(run));
+    else run();
+  };
+  kick();
+  // A bounded retry, because the reveal must not depend on any single event
+  // arriving in the right order: while a hidden host exists with no reason
+  // recorded and no pass running, look again. It stops the moment the page is
+  // revealed, records a reason, or the window runs out.
+  if (glyphRetryTimer === null && typeof setInterval === 'function') {
+    let tries = 0;
+    glyphRetryTimer = setInterval(() => {
+      tries += 1;
+      const host = document.querySelector('.mushaf-glyph-host');
+      const done =
+        !host ||
+        host.dataset.revealed === '1' ||
+        !!host.dataset.glyphFallback ||
+        host.dataset.pass === 'running' ||
+        tries > 40;
+      if (done) {
+        clearInterval(glyphRetryTimer);
+        glyphRetryTimer = null;
+        return;
+      }
+      run();
+    }, 250);
+  }
 }
 
 /**
@@ -1200,6 +1249,33 @@ async function registerSurahNamesFace() {
     }
   })();
   return surahFaceRegistered;
+}
+
+/**
+ * A fresh host appears whenever the page re-renders - a lazy document landing,
+ * a page turn, leaving fullscreen - and the store subscription can run before
+ * the DOM swap. So the pass is also driven by the DOM itself: any node added
+ * anywhere schedules a look, rAF-debounced, and the pass decides whether there
+ * is a host to reveal. That is what makes the reveal durable rather than
+ * dependent on dispatch order.
+ */
+let glyphObserver = null;
+function ensureGlyphObserver() {
+  const MO = typeof window !== 'undefined' ? window.MutationObserver : undefined;
+  if (glyphObserver || !MO || typeof document === 'undefined') return;
+  let queued = false;
+  glyphObserver = new MO(() => {
+    if (queued) return;
+    queued = true;
+    const fire = () => {
+      queued = false;
+      scheduleGlyphPagePass();
+      scheduleBandFacePass();
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fire);
+    else fire();
+  });
+  glyphObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 function scheduleBandFacePass() {
@@ -1241,6 +1317,7 @@ export function updateMushafAutoFitLifecycle(state) {
   // gaps, and both are known only after the font has arrived. Cheap and
   // idempotent: it returns at once when the page on screen is not a glyph page.
   if (typeof document !== 'undefined' && state.activeView === VIEWS.MUSHAF) {
+    ensureGlyphObserver();
     scheduleGlyphPagePass();
     scheduleBandFacePass();
   }

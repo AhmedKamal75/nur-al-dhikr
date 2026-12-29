@@ -71,6 +71,10 @@ describe('accessibility budget (static)', () => {
       // document structure of its own. Extracted from mushafReader.js, same
       // precedent as the banner above.
       'mushafAyahMarkup.js',
+      // (2026-12-29, 5.17.377) the printed page's glyph lines: inline spans
+      // inside the page, no document structure of its own - the page owns the
+      // heading and the band. Extracted from the reader, same precedent.
+      'mushafGlyphPage.js',
       'playerBar.js',
       'installRow.js',
       'studyTray.js',
