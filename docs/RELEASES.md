@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.383 - Tapping an ayah works again
+
+Date: 2026-12-29
+
+- On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.
+
+Arabic title: الدوس على الآية رجع يشتغل
+
+Arabic: على الصفحة المطبوعة، بقى ينفع تفتح الآية تاني، ودراسة الكلمة والتفسير والنسخ والحجز بقوا يوصلوا من الصفحة.
+
 ## v5.17.382 - The mushaf settings keep the keyboard
 
 Date: 2026-12-29

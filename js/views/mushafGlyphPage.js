@@ -59,9 +59,18 @@ export function glyphRowHTML(row, { inner = '', surah = null } = {}) {
   }
   const cells = row.glyphs
     .map((g, i) => {
+      // (v5.17.383) The print page replaces the text page, and the text page was
+      // the only layer carrying the tap actions: revealing the glyph page hid
+      // `mushaf-ayah-tap` and `word-tap` with it, so on the page a reader
+      // actually sees, tapping a verse did nothing at all (5.17.379 to
+      // 5.17.382). The glyph knows its surah, ayah and unit range, so it
+      // carries the same action the text layer does and the one delegated
+      // handler resolves it - no overlay, no second layer to fall out of step.
+      // The fullscreen chrome reveal still wins the first tap, because that
+      // rule lives in the handler (consumeChromeRevealTap).
       const attrs = g.medallion
-        ? ` data-medallion="${g.surah}:${g.ayah}"`
-        : ` data-surah="${g.surah}" data-ayah="${g.ayah}" data-from="${g.fromUnit}" data-to="${g.toUnit}"`;
+        ? ` data-action="mushaf-ayah-tap" data-medallion="${g.surah}:${g.ayah}" data-surah="${g.surah}" data-ayah="${g.ayah}"`
+        : ` data-action="mushaf-ayah-tap" data-surah="${g.surah}" data-ayah="${g.ayah}" data-from="${g.fromUnit}" data-to="${g.toUnit}"`;
       const gap = i < row.glyphs.length - 1 ? '<span class="mushaf-glyph-gap"></span>' : '';
       return `<span class="mushaf-glyph"${attrs}>${g.glyph}</span>${gap}`;
     })
