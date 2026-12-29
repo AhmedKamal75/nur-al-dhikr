@@ -3157,7 +3157,7 @@
     {
       "path": "prophet-duas.json",
       "bytes": 104516,
-      "sha256": "97d28fdb4018b15d1ae3334dd91ed055b746c623826ababd93421cc8c49353ce"
+      "sha256": "95d66cee7dca15f2860acd32481b29831b0f039fb6217ec219f31e1a139dc5e5"
     },
     {
       "path": "qpc/qpc-hafs-ayah-by-ayah.json",
@@ -4906,8 +4906,8 @@
     },
     {
       "path": "quranic.json",
-      "bytes": 216899,
-      "sha256": "ecf5df8b24d0d4c5e18c238e645d5c6ab675649be2acfee67487832fc8fcd637"
+      "bytes": 216902,
+      "sha256": "9a168fa00e1fcb10bef8c0e37a4aeb1050dae76ecd1ab3462512677a8b4a057f"
     },
     {
       "path": "reciters.json",
@@ -11806,8 +11806,8 @@
     },
     {
       "path": "whats-new.json",
-      "bytes": 4480,
-      "sha256": "822a5e172c6eea8cbdd52ba8b299a14d414c1212e8cfcdb8028edca047443e5c"
+      "bytes": 4477,
+      "sha256": "efbc3a3d9161165545caaaf7d8905511be9b2e8baba193cabdf6a2b30e8e698a"
     },
     {
       "path": "zakat-notes.json",

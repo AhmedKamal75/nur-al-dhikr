@@ -31,20 +31,19 @@ Date: 2026-12-29
 
 Arabic title: صفحة المصحف هي صفحة المطبوع
 
-Arabic: صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها. والزكاة تُحسب بسعر اليوم؛ لم يعد سعر من زيارة سابقة يظهر كأنه سعر اللحظة.
+Arabic: صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها.
 
 ## v5.17.376 - The page fills the screen, head to foot
 
 Date: 2026-12-28
 
-- The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read.
-- Pages 537 and 538 are drawn like the other 602. They were the last two held as a picture of the printed page, and the picture was the reason the licence for those two could not be stated.
-- The type the Qur'an is set in is the Complex's Uthmani Hafs face, unmodified, under their published licence, and that licence is now recorded in Sources with the face itself.
-- Two du'a cards carried titles that named a prayer the verse is not: both now say whose prayer they are.
+- The lines on a full mushaf page now run from the top of the screen to the bottom, and on the pages where the first and last lines were being cut off, they are not any more. Two du'a cards carried a vowel the Qur'an does not, and the verse's own vowel is on them now.
 
 Arabic title: صفحة المصحف تملأ الشاشة
 
-Arabic: صفحة المصحف تملأ الشاشة من أعلاها إلى أسفلها: السطور موزَّعة على طول الصفحة لا مجموعة في وسطها، ولا شيء يُرسم فوق الصفحة أثناء القراءة.
+Arabic: سطور الصفحة الكاملة تجري الآن من أعلى الشاشة إلى أسفلها، والصفحات التي كان أول سطر فيها وآخر سطر يُقطعان لم يبقَ فيهما قطع. وبطاقتان كانت فيهما حركة ليست في المصحف، وصار فيهما ضبط المصحف.
+
+Reviewed before the merge: agentmsg-01MAYA6MC9AF0A6KBDDGTVPJEJ
 
 ## v5.17.375 - The mushaf page takes the screen
 
