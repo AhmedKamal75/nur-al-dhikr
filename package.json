@@ -1,7 +1,7 @@
 {
   "name": "nur-al-dhikr",
   "version": "5.17.384",
-  "description": "An offline-first, installable web app for daily Islamic remembrance — Adhkar, Duas, the 99 Names of Allah, prayer times, a Hijri calendar, a tasbih counter, the complete Qur'an with per-word study, and per-tab options menus.",
+  "description": "An offline-first, installable web app for daily Islamic remembrance \u2014 Adhkar, Duas, the 99 Names of Allah, prayer times, a Hijri calendar, a tasbih counter, the complete Qur'an with per-word study, and per-tab options menus.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -14,7 +14,6 @@
     "test": "node --test tests/*.test.js",
     "check:fast": "npm run lint && npm run format:check && npm test",
     "check:gate": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && node scripts/changelog-marker.mjs",
-    "prepush:piece": "node scripts/prepush-proof.mjs --piece",
     "check:prepush": "npm run check && npm run e2e",
     "check:e2e": "playwright test --project=chromium",
     "e2e": "playwright test",

@@ -54,7 +54,7 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     }
   };
 
-  test('the hook refuses a push to main with no marker and no proofs, and exits 1', () => {
+  test('the hook refuses a push to main with no marker, and exits 1', () => {
     const sha = 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef';
     const result = runHook(
       `refs/heads/x ${sha} refs/heads/main 0000000000000000000000000000000000000000`
@@ -64,20 +64,25 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     assert.match(result.output, /no review marker/);
   });
 
-  test('the hook refuses when the proofs exist but are empty files', () => {
-    // G2: `echo ok > .prepush/<sha>/gate` used to satisfy the hook.
+  test('the marker is the only per-head record the hook reads (5.17.385)', () => {
+    // v5.17.373 required proof files in .prepush/<head>/<piece>. They were never
+    // produced on the path that actually pushes - push:reviewed ran the marker
+    // check and the verdict gate and nothing else - so the proofs went, and the
+    // fast leg inside push:reviewed replaced them. A stray .prepush directory
+    // must therefore change nothing.
     const sha = 'deadbeefdeadbeefdeadbeefdeadbeefdeadbee1';
     const dir = join(ROOT, '.prepush', sha);
     mkdirSync(dir, { recursive: true });
     try {
       for (const piece of ['gate', 'unit', 'e2e-1', 'e2e-2', 'e2e-3', 'e2e-4']) {
-        writeFileSync(join(dir, piece), 'ok\n');
+        writeFileSync(join(dir, piece), `head: ${sha}\nexit: 0\n`);
       }
       const result = runHook(
         `refs/heads/x ${sha} refs/heads/main 0000000000000000000000000000000000000000`
       );
-      assert.equal(result.status, 1);
-      assert.match(result.output, /has no proof for/);
+      assert.equal(result.status, 1, 'proofs do not stand in for a review marker');
+      assert.match(result.output, /no review marker/);
+      assert.doesNotMatch(result.output, /has no proof for/, 'the proof requirement is gone');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -218,29 +223,27 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
   });
 });
 
-describe('the full check is split into pieces, and each leaves proof', () => {
-  test('the hook refuses a head with no proof for every piece', () => {
-    assert.match(hook, /for piece in gate unit e2e-1/, 'all three pieces are required');
-    assert.match(hook, /\.prepush\/\$local_sha\/\$piece/, 'the proof is per head and per piece');
-    assert.match(hook, /has no proof for/, 'and it names what is missing');
+describe('the fast leg replaced the per-piece proofs (5.17.385)', () => {
+  test('the hook no longer asks for proofs', () => {
+    assert.doesNotMatch(hook, /\.prepush/, 'the hook does not read proof files');
+    assert.doesNotMatch(hook, /has no proof for/, 'and it does not name a missing one');
   });
 
-  test('a piece refuses a dirty tree, because a pass would be about other bytes', () => {
-    const script = readFileSync(join(ROOT, 'scripts/prepush-proof.mjs'), 'utf8');
-    assert.match(script, /status', '--porcelain'/, 'it looks at the tree');
-    assert.match(script, /dirty/, 'and says why it will not record');
+  test('the proof script and its npm script are gone, so nothing references the path', () => {
+    assert.equal(existsSync(join(ROOT, 'scripts/prepush-proof.mjs')), false);
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    assert.equal(pkg.scripts['prepush:piece'], undefined);
   });
 
-  test('the pieces are the ones the check has always been', () => {
+  test('the checks themselves did not shrink with the proofs', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     assert.match(pkg.scripts['check:gate'], /format:check/);
     assert.match(pkg.scripts['check:gate'], /manifest:check/);
     assert.match(pkg.scripts['check:gate'], /whats-new:check/);
     assert.equal(pkg.scripts['check:e2e'], 'playwright test --project=chromium');
-    assert.match(
-      readFileSync(join(ROOT, 'scripts/prepush-proof.mjs'), 'utf8'),
-      /--shard=/,
-      'e2e is sharded so a shard fits in one command'
-    );
+    // the fast leg that now blocks a release push
+    assert.match(pkg.scripts['check:fast'], /lint/);
+    assert.match(pkg.scripts['check:fast'], /format:check/);
+    assert.match(pkg.scripts['check:fast'], /test/);
   });
 });

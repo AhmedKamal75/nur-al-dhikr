@@ -30,5 +30,3 @@ mushaf_reader_part.txt
 # Local on purpose: a committed marker would need a reviewed push to land.
 .review/
 
-# Proof that each piece of the full check passed for a head (scripts/prepush-proof.mjs).
-.prepush/

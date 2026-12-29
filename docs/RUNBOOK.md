@@ -191,10 +191,15 @@ you can name, with the reason in the first line of the message that reports it.
 - **Every push report names the exact command.** `npm run push:reviewed` if it
   was that; `git push`, and why, if it was that. A push whose command is not
   named is treated as unreviewed whatever the marker says.
-- **The full check is pieces, and each leaves proof.** `node
-scripts/prepush-proof.mjs --piece gate|unit` and `--piece e2e --shard i/4`.
-  A proof is for one head and for committed bytes; a dirty tree records
-  nothing. The hook refuses a push to main unless every proof exists.
+- **The fast leg is inside `push:reviewed`, and it blocks.** (5.17.385) That
+  script runs lint, format and the unit suite on the head it is about to push,
+  after the verdict gate and before the push, and refuses on failure. e2e stays
+  in CI: an hour before every push is why the local check was skipped, and a
+  partial gate that runs beats a complete one that is routed around. The
+  per-piece proofs of v5.17.373 were removed in the same change - they were
+  never produced on the path that pushes, and a second path that is aspirational
+  is how the real one stopped being run. The override is
+  `--skip-fast-leg --reason "<why>"`; a reason is required and is printed.
 - **A test that runs git asserts its toplevel before its first write.** Use
   `tests/helpers/git-fixture.mjs`; it checks both `--show-toplevel` and
   `--absolute-git-dir`, because `GIT_DIR` makes the first answer look right
