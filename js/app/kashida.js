@@ -118,39 +118,93 @@ export function minGap(row) {
   return Number.isFinite(min) ? min : null;
 }
 
-/** Fill one row to the target at the row's current word-spacing. */
+/**
+ * Fill one row to the target at the row's current word-spacing.
+ *
+ * (v5.17.385) MEASURE ONCE, WRITE ONCE - BOUNDED. This used to insert ONE tatweel
+ * per iteration and re-measure the whole row after each one, up to 600 times: a
+ * write/read pair per iteration, and every read is a forced layout of the row's
+ * children. On a page whose rows sit short of the measure the loop ran to
+ * exhaustion, which is the 778-877ms long task and the 380-940 layouts a reader
+ * paid on every turn of Al-Baqarah's opening pages; on a page whose rows are
+ * nearly full it exited after a few iterations, which is why the same code looked
+ * free on page 13.
+ *
+ * The rows are independent - one row's stretch does not depend on another's - so
+ * the work is: measure the row, learn what one tatweel is worth ONCE (in the DOM:
+ * a canvas advance for this face disagrees with what the browser lays out, see
+ * the file header), then place every tatweel the arithmetic asks for in a single
+ * write pass. Two correction rounds cover the one thing arithmetic cannot: a
+ * tatweel's advance is not perfectly linear once joining and kerning are
+ * involved. After two rounds the row keeps its residual shortfall and says so -
+ * a row 4px short of the measure is invisible, and closing it was never worth
+ * six hundred layouts.
+ */
 function fillRow(row, words, measure) {
+  const shortfall = () => measure - inkWidth(row);
+  if (shortfall() <= 0.5) return 0;
+
+  // One tatweel's worth, measured in the DOM: insert, read, remove, read.
+  const probe = words.find((w) => joinPositions(w.textContent).length > 0) || null;
+  let gain = 0;
+  if (probe) {
+    const before = shortfall();
+    const at = joinPositions(probe.textContent)[0];
+    probe.textContent = probe.textContent.slice(0, at) + TATWEEL + probe.textContent.slice(at);
+    const after = shortfall();
+    probe.textContent = probe.dataset.clean ?? probe.textContent.split(TATWEEL).join('');
+    const measured = before - after;
+    if (measured > 0.2) gain = measured;
+  }
+  if (!gain) {
+    row.dataset.kashidaSlack = String(Math.max(0, shortfall()).toFixed(1));
+    return 0;
+  }
+
   let placed = 0;
   let turn = 0;
-  for (let guard = 0; guard < 600; guard += 1) {
-    const short = measure - inkWidth(row);
+  // Two rounds, and the second one only corrects what the first could not know.
+  for (let round = 0; round < 2; round += 1) {
+    const short = shortfall();
     if (short <= 0.5) break;
-    let done = false;
-    for (let step = 0; step < words.length && !done; step += 1) {
-      const w = words[(turn + step) % words.length];
-      const positions = joinPositions(w.textContent);
-      if (!positions.length) continue;
-      // spread the stretches along the word rather than piling them in one join
-      const at = positions[Math.floor((placed / words.length) % positions.length)];
-      w.textContent = w.textContent.slice(0, at) + TATWEEL + w.textContent.slice(at);
-      placed += 1;
-      done = true;
+    let need = Math.ceil(short / gain);
+    if (need <= 0) break;
+    let applied = 0;
+    // Distribute the tatweels across the row's joins in one write pass: no reads
+    // inside this loop, which is the whole point of the rewrite.
+    while (need > 0 && applied < words.length * 4) {
+      let progressed = false;
+      for (let step = 0; step < words.length && need > 0; step += 1) {
+        const w = words[(turn + step) % words.length];
+        const positions = joinPositions(w.textContent);
+        if (!positions.length) continue;
+        const at = positions[Math.floor((placed / words.length) % positions.length)];
+        w.textContent = w.textContent.slice(0, at) + TATWEEL + w.textContent.slice(at);
+        placed += 1;
+        applied += 1;
+        need -= 1;
+        progressed = true;
+      }
+      if (!progressed) break;
+      turn += 1;
     }
-    if (!done) break;
-    turn += 1;
+    if (!applied) break;
   }
-  // a stretch that overshoots is removed: the row may not pass the measure
-  for (let guard = 0; guard < 40; guard += 1) {
+
+  // The overshoot pass is bounded the same way: at most two reads, not forty.
+  for (let round = 0; round < 2; round += 1) {
     const over = inkWidth(row) - measure;
     if (over <= 0) break;
-    let removed = false;
-    for (let i = words.length - 1; i >= 0 && !removed; i -= 1) {
+    let remove = Math.ceil(over / gain);
+    let removed = 0;
+    for (let i = words.length - 1; i >= 0 && remove > 0; i -= 1) {
       const t = words[i].textContent;
       const at = t.lastIndexOf(TATWEEL);
       if (at === -1) continue;
       words[i].textContent = t.slice(0, at) + t.slice(at + 1);
       placed -= 1;
-      removed = true;
+      removed += 1;
+      remove -= 1;
     }
     if (!removed) break;
   }
