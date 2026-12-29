@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.377",
+      "title": "The mushaf page is the printed page",
+      "titleAr": null,
+      "date": "2026-12-29",
+      "en": "The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it. …",
+      "ar": "صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها. والزكاة تُحسب بسعر اليوم؛ لم يعد سعر من زيارة سابقة يظهر كأنه سعر اللحظة."
+    },
+    {
       "version": "5.17.376",
       "title": "The page fills the screen, head to foot",
       "titleAr": "صفحة المصحف تملأ الشاشة",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The line about our Qur'an text now names everything the comparison sets aside - spacing, verse markers, tatweel and the hizb mark - and names the other side as the Complex's digital edition as published by Quran.com. So if you run the comparison yourself, you get the same figure we print.",
       "ar": "السطر الذي يقارن نصّ القرآن بنسخة المجمع الرقمية صار يسمّي كلّ ما تُغفله المقارنة: المسافات، وعلامات الآيات، والتطويل، وعلامة الحزب؛ ويسمّي الطرف الآخر: نسخة المجمع الرقمية كما تنشرها Quran.com. فإن أجريت المقابلة بنفسك، خرج لك الرقم نفسه الذي نطبعه."
-    },
-    {
-      "version": "5.17.371",
-      "title": "The Sources page can be checked, and a word that will not load says why",
-      "titleAr": "المصادر تسمّي الآيتين، وبطاقة الكلمة تقول حين لا تُحمَّل بياناتها",
-      "date": "2026-12-27",
-      "en": "The Sources page says how our Qur'an text compares with the Mushaf's digital edition. That comparison is now made by the app's own test from a copy of the reference text kept in the repository with the address it came from and the date it was fetched, so the sentence can be re-run rather than taken on trust. And when a word's data will not load, the word sheet now says it could not load and offers Retry, instead of telling you the data has not loaded yet over a failure.",
-      "ar": "صار في صفحة المصادر ما يمكنك التحقّق منه بنفسك: نصّ القرآن يوافق نسخة المجمع الرقمية في ٦٬٢٣٤ آية من ٦٬٢٣٦، بإغفال المسافات وعلامات الآيات، والآيتان اللتان تفترقان فيهما هما ٢:٧٢ و١١:٤١، بعلامةٍ واحدة في كلٍّ منهما. وحين لا تُحمَّل بيانات الكلمة، تقول البطاقة ذلك وتعرض «إعادة المحاولة»، بدل أن تصف لك عملاً عاديًّا."
     }
   ]
 }
