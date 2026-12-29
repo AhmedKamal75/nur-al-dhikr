@@ -229,6 +229,24 @@ function fillRow(row, words, measure) {
  * the tatweels placed, the spacing that held the floor, and the row's narrowest
  * gap - or nulls when the row has no word to stretch.
  */
+/**
+ * (5.17.385) TWO LAWS ABOUT THIS SURFACE, BOTH MEASURED ON A PAGE TURN.
+ *
+ * 1. READING THE SAME ELEMENTS TWICE INSIDE ONE FRAME COSTS ONE LAYOUT, NOT TWO.
+ *    inkWidth was reading every child twice and minGap every word twice; taking
+ *    one read each moved the task time (1.74s -> 1.28s) and the layout count not
+ *    at all (511 -> 511).
+ *
+ * 2. WHAT COSTS A LAYOUT IS THE WRITE THAT DIRTIES IT. The page turn is still
+ *    511 layouts against a ceiling of 160, and every one of them is a
+ *    write-then-read transition: stretchRow sets a spacing or writes tatweels
+ *    and then measures, once per rung of the ladder and up to three more times
+ *    in the residual bisect, for every row. The fix is fewer transitions for the
+ *    whole page - write all rows, measure all rows once, solve in arithmetic,
+ *    write again, verify once - not fewer reads inside a row.
+ *
+ * So do not spend another day optimising reads here. Count transitions.
+ */
 export function stretchRow(row, measure) {
   const words = [...row.querySelectorAll('.qword')];
   if (!words.length) return { placed: -1, spacing: null, min: null };
