@@ -75,9 +75,18 @@ export function glyphPageHTML(rows) {
  * prints page by page so a line that does not fit is named instead of hidden.
  */
 export function fitGlyphLines(root, measure = MEASURE_PX, boundPx = gapBoundPx()) {
-  const report = { maxGap: 0, closed: [], overBound: [] };
+  const report = { maxGap: 0, closed: [], overBound: [], centred: [] };
   if (!root) return report;
   for (const line of root.querySelectorAll('.mushaf-glyph-line')) {
+    // (Main, 09:34) A centred line is not a justified line: the page data says
+    // so (the row carries centred, and the markup carries the class), so it is
+    // skipped by that property and not by a gap-size guess - a heuristic would
+    // also exempt a genuinely broken justified line, which is the case the walk
+    // exists to catch. A page of centred lines reads as not applicable.
+    if (line.classList.contains('mushaf-line--centered')) {
+      report.centred.push(Number(line.dataset.line));
+      continue;
+    }
     const glyphs = [...line.querySelectorAll('.mushaf-glyph')];
     const gaps = [...line.querySelectorAll('.mushaf-glyph-gap')];
     if (!glyphs.length) continue;
@@ -86,7 +95,12 @@ export function fitGlyphLines(root, measure = MEASURE_PX, boundPx = gapBoundPx()
     for (const el of gaps) el.style.width = `${gap.toFixed(3)}px`;
     if (gap > report.maxGap) report.maxGap = gap;
     if (gap < 0) report.closed.push(Number(line.dataset.line));
-    if (overBound) report.overBound.push({ line: Number(line.dataset.line), gap: +gap.toFixed(2), ink: +ink.toFixed(1) });
+    if (overBound)
+      report.overBound.push({
+        line: Number(line.dataset.line),
+        gap: +gap.toFixed(2),
+        ink: +ink.toFixed(1),
+      });
   }
   return report;
 }

@@ -1090,7 +1090,7 @@ async function loadGlyphFace(page) {
       const face = new window.FontFace(family, arrived.buffer);
       document.fonts.add(face);
       await face.load();
-      return arrived;
+      return { ...arrived, face };
     } catch (err) {
       return { ok: false, bytes: arrived.bytes, reason: `face failed: ${err?.message || err}` };
     }
@@ -1131,6 +1131,16 @@ function scheduleGlyphPagePass() {
       /* the face already loaded; nothing to wait for */
     }
     if (token !== glyphPassToken) return;
+    // (Main, 09:34) THE CAP DECIDES BETWEEN REVEAL AND FALLBACK, never "reveal
+    // anyway": a page revealed on an unloaded face would be the fallback face
+    // justified to the print's measure, which is the exact page the guard
+    // exists to prevent - and it would read as a fit failure rather than a
+    // font one. The face we registered knows its own status.
+    const face = arrived.face;
+    if (!face || face.status !== 'loaded') {
+      host.dataset.glyphFallback = `face not loaded at cap (${face ? face.status : 'no face'})`;
+      return;
+    }
     const root = host.querySelector('.mushaf-lines--glyph');
     if (!root) return;
     const pageEl = host.closest('.mushaf-page') || host.parentElement;
@@ -1148,6 +1158,7 @@ function scheduleGlyphPagePass() {
     const report = fitGlyphLines(root, root.getBoundingClientRect().width);
     host.dataset.maxGap = String(+report.maxGap.toFixed(2));
     host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
+    host.dataset.centredLines = report.centred.join(',');
   };
   if (typeof requestAnimationFrame === 'function')
     requestAnimationFrame(() => requestAnimationFrame(run));
@@ -1173,7 +1184,7 @@ async function registerSurahNamesFace() {
       const face = new window.FontFace('mushaf-surah-names', arrived.buffer);
       document.fonts.add(face);
       await face.load();
-      return arrived;
+      return { ...arrived, face };
     } catch (err) {
       return { ok: false, bytes: arrived.bytes, reason: `face failed: ${err?.message || err}` };
     }
@@ -1186,7 +1197,11 @@ function scheduleBandFacePass() {
   if (!cell || cell.dataset.cartouche) return;
   const run = async () => {
     const arrived = await registerSurahNamesFace();
-    if (!arrived.ok) return;
+    const cell0 = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+    if (!arrived.ok) {
+      if (cell0) cell0.dataset.cartoucheReason = arrived.reason || 'failed';
+      return;
+    }
     try {
       await Promise.race([
         document.fonts.ready,
@@ -1197,6 +1212,10 @@ function scheduleBandFacePass() {
     }
     const el = document.querySelector('.mushaf-page__strip-surah[data-surah]');
     if (!el || el.dataset.cartouche) return;
+    if (!arrived.face || arrived.face.status !== 'loaded') {
+      el.dataset.cartoucheReason = `face not loaded at cap (${arrived.face ? arrived.face.status : 'no face'})`;
+      return;
+    }
     el.dataset.cartouche = '1';
   };
   if (typeof requestAnimationFrame === 'function')
