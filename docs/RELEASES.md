@@ -29,6 +29,8 @@ Date: 2026-12-29
 - The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it.
 - The zakat calculator uses today's price; a price from an earlier visit is no longer shown as if it were today's.
 
+Arabic title: صفحة المصحف هي صفحة المطبوع
+
 Arabic: صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها. والزكاة تُحسب بسعر اليوم؛ لم يعد سعر من زيارة سابقة يظهر كأنه سعر اللحظة.
 
 ## v5.17.376 - The page fills the screen, head to foot
