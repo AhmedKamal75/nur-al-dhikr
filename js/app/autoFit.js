@@ -1116,9 +1116,17 @@ function scheduleGlyphPagePass() {
       return;
     }
     // (Main, 09:05) a load event is not a promise that the page has been re-laid,
-    // so the fit waits for the document's own layout pass as well.
+    // so the fit waits for the document's own layout pass as well - but a bounded
+    // wait: document.fonts.ready settles only when EVERY pending face in the
+    // document settles, and one stalled request (a second CDN face, a slow
+    // socket) then holds the page hidden forever. Seen in the spot walk: the
+    // page font arrived at 200 and the page never revealed. The face we need is
+    // already loaded by now; the cap only bounds the wait for the others.
     try {
-      await document.fonts.ready;
+      await Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
     } catch {
       /* the face already loaded; nothing to wait for */
     }
@@ -1180,7 +1188,10 @@ function scheduleBandFacePass() {
     const arrived = await registerSurahNamesFace();
     if (!arrived.ok) return;
     try {
-      await document.fonts.ready;
+      await Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
     } catch {
       /* already loaded */
     }
