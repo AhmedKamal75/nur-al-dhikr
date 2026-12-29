@@ -73,6 +73,51 @@ export const ESSENTIAL_GROUPS_TEST = ESSENTIAL_GROUPS;
 export const ESSENTIALS_DEFER_MS = 15000;
 
 /**
+ * (5.17.385) How long the reader must have been still before a background
+ * download takes another file, and the clock that says when they last touched
+ * the screen.
+ *
+ * A batch that keeps fetching while the reader is scrolling is competing with
+ * the thing they are looking at: every fetch and every parse lands on the same
+ * main thread as their tap. So the workers wait for a quiet moment instead of
+ * taking the next file immediately. The download is slower by exactly as long
+ * as the reader was busy, which is the right trade for a job nobody is
+ * watching.
+ */
+const INTERACTION_QUIET_MS = 900;
+let lastInteraction = 0;
+let interactionBound = false;
+
+/** Record that the reader did something. Exported so a test can drive it. */
+export function noteReaderInteraction() {
+  lastInteraction = Date.now();
+}
+
+function bindInteractionClock() {
+  if (interactionBound || typeof window === 'undefined' || !window.addEventListener) return;
+  interactionBound = true;
+  for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) {
+    // capture + passive: the clock must see the event even when a handler stops
+    // it, and it must never be able to make a scroll janky.
+    window.addEventListener(ev, noteReaderInteraction, { passive: true, capture: true });
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Wait until the reader has been still for INTERACTION_QUIET_MS. Returns
+ * immediately (no await at all) when they already have been, so a quiet phone
+ * pays nothing for this.
+ */
+async function waitForReaderToBeStill() {
+  if (Date.now() - lastInteraction >= INTERACTION_QUIET_MS) return;
+  while (!rt.offlineBatchCancelled && Date.now() - lastInteraction < INTERACTION_QUIET_MS) {
+    await sleep(120);
+  }
+}
+
+/**
  * True once a group is recorded fully downloaded (measured, not requested).
  *
  * Strict equality on purpose: a row claiming MORE files than the group has
@@ -437,6 +482,7 @@ export async function runOfflineBatch(groupIds) {
 }
 
 async function runOfflineBatchInner(groupIds) {
+  bindInteractionClock();
   const lang = store.getState().settings.language;
   if (typeof navigator !== 'undefined' && 'onLine' in navigator && !navigator.onLine) {
     showToast(t('offline.needOnline', lang), {
@@ -519,8 +565,15 @@ async function runOfflineBatchInner(groupIds) {
   const expectedAfter = new Set();
 
   const worker = async () => {
-    while (queue.length && !rt.offlineBatchCancelled) {
+    while (!rt.offlineBatchCancelled) {
+      // (5.17.385) Never take a file while the reader is touching the app. The
+      // wait sits before the shift, not after a queue-length check: three
+      // workers can pass that check, all wait, and then two of them would find
+      // an empty queue - which is a crash, not a pause.
+      await waitForReaderToBeStill();
+      if (rt.offlineBatchCancelled) break;
       const job = queue.shift();
+      if (!job) break;
       if (alreadyOnDevice(job.url)) {
         expectedAfter.add(hrefOf(job.url));
         done += 1;
