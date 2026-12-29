@@ -4818,6 +4818,16 @@ body.has-player .reader-immersive-echo {
   line-height: 1;
 }
 
+/* (2026-12-29) A PAGE WHOSE FACE IS STILL ARRIVING SAYS SO, without words: the
+   text renderer dims a little until the print's own face is ready and the page
+   is revealed. A slow connection then reads as arriving rather than as broken,
+   and on a spread both pages wait together - one face for the pair, never one
+   of each. */
+.mushaf-page[data-glyph-pending='1'] .mushaf-page__text {
+  opacity: 0.55;
+  transition: opacity 160ms linear;
+}
+
 /* ---------------------------------------------------------------- */
 /* THE PRINT'S OWN PAGE (v5.17.377)                                   */
 /*                                                                    */
