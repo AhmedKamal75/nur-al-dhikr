@@ -1,3 +1,7 @@
+# v5.17.384 - One tap opens a verse
+
+- On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.
+
 # v5.17.383 - Tapping an ayah works again
 
 - On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.

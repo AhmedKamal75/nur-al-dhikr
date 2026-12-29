@@ -79,8 +79,8 @@ async function mushafView() {
   return import('../../views/mushafReader.js');
 }
 import {
-  consumeChromeRevealTap,
   requestMushafNativeFullscreen,
+  resetFsControlsIdleTimer,
   releaseMushafNativeFullscreen,
 } from '../fullscreen.js';
 import {
@@ -599,17 +599,13 @@ export const clickHandlers = {
     const ayah = parseInt(ds.ayah, 10);
     if (!(surah >= 1 && surah <= 114) || !(ayah >= 1 && ayah <= 286)) return;
 
-    // A tap that brings the chrome back is a tap that asked for the chrome.
-    // While the fullscreen bar is faded (body.mushaf-fs-idle) the controls are
-    // `visibility: hidden; pointer-events: none`, so the tap lands on the paper
-    // underneath and used to open the ayah sheet: the reader reached for the
-    // bar and got a study sheet, and quran.css's own comment says a plain tap
-    // "reveals it again". The reveal wins the first tap; the second one opens
-    // the ayah, because by then the bar is back and the reader can see what
-    // they are aiming at. This is also what swallowed the webkit mushaf-zoom
-    // click six times in a row (run 51834129276): a mis-aimed click opened the
-    // ayah sheet, and every retry was intercepted by the sheet's overlay.
-    if (consumeChromeRevealTap()) return;
+    // (v5.17.384) VERSE-FIRST: a tap on a verse opens the verse, and the chrome
+    // is not part of the gesture. The reveal used to win the first tap here,
+    // which made the deliberate gesture cost two taps and the incidental one
+    // cost one - and left the reader with a toolbar when they had aimed at a
+    // word. The reveal now has its own routes (the handle in the page's
+    // furniture, a scroll-up or drag down past the top, the hardware back), so
+    // nothing here has to share a gesture with them.
 
     // Fullscreen is intentionally paper-only: the contextual rail is a
     // windowed reading surface, so a direct ayah tap there retains the
@@ -646,12 +642,10 @@ export const clickHandlers = {
   },
 
   'word-tap': async (ds, e, target) => {
-    // The same rule as mushaf-ayah-tap, and the reason both carry it: a word
-    // span sits INSIDE the ayah span, so a coordinate tap on the paper lands on
-    // the word and runs this handler, not the ayah's. Two handlers, one gesture
-    // - the shape that put a study sheet in a reader's hand when they reached
-    // for the bar that had just faded.
-    if (consumeChromeRevealTap()) return;
+    // (v5.17.384) Verse-first, same as `mushaf-ayah-tap`: a word span sits inside
+    // the ayah span, so a coordinate tap on the paper lands on the word and runs
+    // this handler. The chrome is not part of this gesture any more - the
+    // reveal has its own routes - so the tap opens the word and nothing else.
     // (v5.5.0) Bismillah taps (data-ayah="0") redirect onto the real
     // 1:1 grammar records — the four words are identical, so the popup
     // answers with genuine i'rab/sarf/root instead of an empty token
@@ -1098,6 +1092,16 @@ export const clickHandlers = {
     if (ok) {
       await openAyahStudy(ds.surah, ds.ayah, currentAyahDetailPage(ds.surah, ds.ayah));
     }
+  },
+
+  // (v5.17.384) THE CHROME'S OWN ROUTE BACK. The council's decision moved the
+  // reveal off the tap and onto a gesture: this is the handle the reader can
+  // always see in the page's furniture, and it is one of three (the other two
+  // are a scroll-up or drag past the top, and the hardware back). Without a
+  // non-tap route the verse-first tap would trap a reader in a mode with no
+  // exit, which is the condition the decision was made under.
+  'mushaf-reveal-chrome': () => {
+    resetFsControlsIdleTimer();
   },
 
   'mushaf-open-settings': () => {

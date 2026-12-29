@@ -119,7 +119,7 @@ job: the mobile "More" drawer: open/close with focus management and Tab containm
 job: (no header comment)
 
 - exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindInputDelegation` (function), `bindKeyDelegation` (function), `bindSubmitDelegation` (function), `bindClickDelegation` (function), `bindGlobalEvents` (function)
-- emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `practice-tap`, `word-tap`
+- emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `mushaf-ayah-tap`, `practice-tap`, `word-tap`
 - handles: `counter-tap` (events.js special), `kids-exit-hold` (events.js special), `modal-close-overlay` (events.js special)
 - i18n: `common.cancel`, `common.error`, `kids.exitHow`, `kids.gateHint`, `kids.gateTitle`
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`
@@ -634,7 +634,7 @@ job: (no header comment)
 
 - exports: `applyTajweedColors` (function), `navigateMushafPage` (function), `runAyahStep` (function), `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `ayah-note-delete`, `ayah-step`, `modal-close`, `tajweed-course-mode`, `word-bookmark`
-- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
+- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-reveal-chrome`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
 - i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `editor.cancel`, `khatma.planCleared`, `mushaf.khatmaResetDone`, `mushaf.loadFailed`, `notes.deleted`, `notes.field`, `notes.modalTitle`, `notes.placeholder`, `practice.nearestAyah`, `practice.nothingHere`, `speech.noArabicVoice`, `tajweed.resetDone`, `wordStudy.savedWordRemoved`, `wordStudy.soundOff` (+2 more)
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
@@ -3047,9 +3047,9 @@ job: (v5.12.0, Blueprint E part) the Mushaf's player surfaces: start-from-page m
 job: The 604-page Madani Mushaf, rendered the way a REAL printed mushaf looks (v4.4 "paper mushaf" redesign, modeled on the calm green/gold language of the popular Azkar/Freezikr family of apps):
 
 - exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `renderMushaf` (function), `juzLabelFor` (function), `fsRecitationState` (function), `buildMushafSheet` (re-export), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
-- emits: `mushaf-ayah-tap`, `mushaf-more`, `mushaf-next`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-toggle-fullscreen`, `navigate`, `study-tray-toggle`, `surah-play`
+- emits: `mushaf-ayah-tap`, `mushaf-more`, `mushaf-next`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-reveal-chrome`, `mushaf-toggle-fullscreen`, `navigate`, `study-tray-toggle`, `surah-play`
 - handles: —
-- i18n: `audio.reciteStop`, `audio.reciteSurah`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.fullscreenExit`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.settingsTitle`, `mushaf.swipeHint`, `mushaf.title`, `mushaf.translation`, `nav.home`, `study.trayTitle`, `wordStudy.openTafsir`
+- i18n: `audio.reciteStop`, `audio.reciteSurah`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.fullscreenExit`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.settingsTitle`, `mushaf.showToolbar`, `mushaf.swipeHint`, `mushaf.title`, `mushaf.translation`, `nav.home`, `study.trayTitle`, `wordStudy.openTafsir`
 - routes: `VIEWS.HOME`
 
 ### `js/views/mushafSheet.js`
@@ -3507,7 +3507,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mood-selection-create`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `mood-selection-destination`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `move-to-collection`: emitted by `js/ui/menus.js`; handled in `js/app/handlers/items.js`
-- `mushaf-ayah-tap`: emitted by `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-ayah-tap`: emitted by `js/app/events.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-copy-ayah`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-find-page-result`: emitted by `js/views/mushafPageFind.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-hifz-toggle`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/hifz.js`
@@ -3523,6 +3523,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaf-prev`: emitted by `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-remove-bookmark`: emitted by `js/views/mushafBookmarks.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-reset-progress`: emitted by `js/views/khatma.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-reveal-chrome`: emitted by `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-set-bismillah`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-set-font`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-set-paper`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`

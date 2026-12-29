@@ -353,6 +353,11 @@ describe('mushaf regroup: zero feature loss', () => {
   const ALLOWED_ADDITIONS = new Set([
     'tajweed-set-convention', // Phase B preference only, detector/palette unchanged.
     // v5.17.186 (C17): memorize toggle on the Mushaf (word-level hide slice).
+    // v5.17.384: the chrome's own route back. The council's gesture decision
+    // moved the reveal off the tap, so the toolbar needs a handle that is always
+    // there and is not a word - this is that action, and it does nothing but
+    // reveal the chrome.
+    'mushaf-reveal-chrome',
     'mushaf-hifz-toggle',
     // v5.17.192 (C23): private per-ayah note editor, opened from the study rail.
     'ayah-note-open',

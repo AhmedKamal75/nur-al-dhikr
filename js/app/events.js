@@ -853,9 +853,52 @@ export function bindGlobalEvents() {
   // covers mouse approach; pointerdown covers TOUCH — a stationary tap
   // fires no pointermove at all, so without it the first tap on a faded
   // bar fell through to the page and the bar only woke on the SECOND tap.
-  document.addEventListener('pointermove', resetFsControlsIdleTimer, { passive: true });
-  document.addEventListener('pointerdown', resetFsControlsIdleTimer, { passive: true });
+  // (v5.17.384) VERSE-FIRST, AND THE CHROME ON ITS OWN GESTURES.
+  // A pointerdown that lands on a verse or a word is a tap on that verse, not a
+  // request for the toolbar: it must not reveal the chrome, or the reveal eats
+  // the tap the reader aimed (that was 5.17.379 to 5.17.383). The chrome has
+  // three routes of its own, none of them a tap on the page: the handle in the
+  // furniture (data-action="mushaf-reveal-chrome"), a drag or scroll up past the
+  // top, and the hardware back. A pointermove still reveals - a mouse approaching
+  // the bar is not a tap on a word, and the click that follows it now opens the
+  // verse anyway because the handlers no longer consume a reveal.
+  const chromeActivity = (e) => {
+    const onVerse = e.target?.closest?.(
+      '[data-action="mushaf-ayah-tap"], [data-action="word-tap"]'
+    );
+    if (onVerse) return;
+    resetFsControlsIdleTimer();
+  };
+  document.addEventListener('pointermove', chromeActivity, { passive: true });
+  document.addEventListener('pointerdown', chromeActivity, { passive: true });
   document.addEventListener('keydown', resetFsControlsIdleTimer);
+
+  // The scroll-up route, in the two shapes a reader can make it. The fullscreen
+  // page is fitted to the screen and does not scroll, so the wheel (desktop) and
+  // a downward drag (touch) are the same gesture: "up past the top".
+  document.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.deltaY < 0) resetFsControlsIdleTimer();
+    },
+    { passive: true }
+  );
+  let dragFromY = null;
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      dragFromY = e.pointerType === 'mouse' ? null : e.clientY;
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    'pointerup',
+    (e) => {
+      if (dragFromY != null && e.clientY - dragFromY > 48) resetFsControlsIdleTimer();
+      dragFromY = null;
+    },
+    { passive: true }
+  );
 
   // (v4.5) Double-page spread: ONE source of truth for "is the viewport
   // wide enough for facing pages" — set once at boot and re-set on every

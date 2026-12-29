@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.384",
+      "title": "One tap opens a verse",
+      "titleAr": "دوسة واحدة بتفتح الآية",
+      "date": "2026-12-29",
+      "en": "On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.",
+      "ar": "على الصفحة المطبوعة، الدوسة على الآية بقت تفتحها على طول. والشريط بيرجع بالسحب من فوق الصفحة، أو من المقبض الصغير اللي تحت."
+    },
+    {
       "version": "5.17.383",
       "title": "Tapping an ayah works again",
       "titleAr": "الدوس على الآية رجع يشتغل",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them. …",
       "ar": "في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة."
-    },
-    {
-      "version": "5.17.379",
-      "title": "The surah's name on the page",
-      "titleAr": "اسم السورة على الصفحة",
-      "date": "2026-12-29",
-      "en": "The page now carries the surah's name and the basmala as the printed mushaf sets them, and facing pages are read together.",
-      "ar": "الصفحة بقت بتحمل اسم السورة والبسملة زي المصحف المطبوع، والصفحتين المتقابلتين بيتقروا مع بعض."
     }
   ]
 }

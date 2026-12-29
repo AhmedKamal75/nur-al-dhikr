@@ -172,6 +172,8 @@ test('the tag counts are the ones the commit message reports', () => {
   // compares the drawn line-height and row height against the pitch the engine
   // wrote, so it is a geometry test. It is the one that would have caught the
   // 2.4 line-height that outranked the fit and the shrinkable flex row.
-  assert.equal(geometry, 60, `@geometry count moved to ${geometry}`);
+  // (2026-12-29) 60 -> 62: mushaf-verse-first pins 390x844 twice - the verse tap
+  // that must leave the chrome alone, and the two gestures that bring it back.
+  assert.equal(geometry, 62, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

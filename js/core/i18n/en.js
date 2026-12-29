@@ -1330,6 +1330,7 @@ export const en = {
   'mushaf.sajda': 'Place of prostration',
   'mushaf.fullscreenEnter': 'Fullscreen reading',
   'mushaf.fullscreenExit': 'Leave fullscreen',
+  'mushaf.showToolbar': 'Show toolbar',
   'mushaf.more': 'More',
   'mushaf.translation': 'Translation',
   'mushaf.spreadNarrow': 'Shows two pages side by side on wide screens. This screen is too narrow.',
