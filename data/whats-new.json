@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.378",
+      "title": "Both pages of a spread in one type",
+      "titleAr": "صفحتا العرض بخط واحد",
+      "date": "2026-12-29",
+      "en": "In two-page view, both pages arrive together in the same type instead of one landing before the other.",
+      "ar": "في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى."
+    },
+    {
       "version": "5.17.377",
       "title": "The mushaf page is the printed page",
       "titleAr": "صفحة المصحف هي صفحة المطبوع",
@@ -32,14 +40,6 @@
       "date": "2026-12-27",
       "en": "The note under a du'a card used to carry our own record - the date we corrected a citation, what the card used to cite, that a line had been removed. It now says only what the words are, a variant or a composite or a practice rather than a saying, and where they are. This covers both languages, and nothing was removed that told you about the words themselves.",
       "ar": "كانت الملاحظة تحت بطاقة الدعاء تحمل سجلّنا نحن: تاريخ تصحيح الإحالة، وما كانت البطاقة تُحيل إليه، وأنّ سطرًا أُزيل. وصارت الآن تقول ما هي الكلمات فقط - روايةٌ أخرى، أو جمعٌ بين روايتين، أو عملٌ يُفعل لا دعاءٌ يُقال - وأين هي. وهذا في اللغتين، ولم يُحذف شيء كان يدلّك على الكلمات نفسها."
-    },
-    {
-      "version": "5.17.372",
-      "title": "The Sources page says exactly what it compared, and against what",
-      "titleAr": "صفحة المصادر تسمّي ما أُغفل في المقارنة وما قوبل به النصّ",
-      "date": "2026-12-27",
-      "en": "The line about our Qur'an text now names everything the comparison sets aside - spacing, verse markers, tatweel and the hizb mark - and names the other side as the Complex's digital edition as published by Quran.com. So if you run the comparison yourself, you get the same figure we print.",
-      "ar": "السطر الذي يقارن نصّ القرآن بنسخة المجمع الرقمية صار يسمّي كلّ ما تُغفله المقارنة: المسافات، وعلامات الآيات، والتطويل، وعلامة الحزب؛ ويسمّي الطرف الآخر: نسخة المجمع الرقمية كما تنشرها Quran.com. فإن أجريت المقابلة بنفسك، خرج لك الرقم نفسه الذي نطبعه."
     }
   ]
 }

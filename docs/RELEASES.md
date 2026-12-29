@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.378 - Both pages of a spread in one type
+
+Date: 2026-12-29
+
+- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+
+Arabic title: صفحتا العرض بخط واحد
+
+Arabic: في وضع الصفحتين، الصفحتان تظهران معًا بخط واحد بدل أن تسبق إحداهما الأخرى.
+
 ## v5.17.377 - The mushaf page is the printed page
 
 Date: 2026-12-29

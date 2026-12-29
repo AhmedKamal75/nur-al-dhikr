@@ -1,3 +1,7 @@
+# v5.17.378 - Both pages of a spread in one type
+
+- In two-page view, both pages arrive together in the same type instead of one landing before the other.
+
 # v5.17.377 - The mushaf page is the printed page
 
 - The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it.
