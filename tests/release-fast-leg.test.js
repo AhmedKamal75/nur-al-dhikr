@@ -36,7 +36,10 @@ describe('the release path has a fast leg that actually blocks', () => {
     const legStart = SOURCE.indexOf('const FAST_LEG = [');
     const legEnd = SOURCE.indexOf('];', legStart);
     const leg = SOURCE.slice(legStart, legEnd);
-    for (const piece of ["'lint'", "'format'", "'unit'"]) {
+    // (2026-12-29) 'shell' joined the leg: the shell-version guard ran only in
+    // CI, so a head that changed the app shell without moving the worker version
+    // pushed green and landed red - the exact shape of the 384 failure.
+    for (const piece of ["'lint'", "'format'", "'shell'", "'unit'"]) {
       assert.ok(leg.includes(piece), `the fast leg includes ${piece}`);
     }
     const legCall = SOURCE.indexOf('\nrunFastLeg();');

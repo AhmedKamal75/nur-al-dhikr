@@ -40,9 +40,39 @@ import { fileURLToPath } from 'node:url';
  * is a recorded decision rather than the default. SKIP_PREPUSH no longer has to
  * do double duty as "skip everything".
  */
+/**
+ * (2026-12-29) THE SHELL GUARD IS IN THE LEG, because its absence is the same
+ * shape as the 384 red: a push green locally and red in CI.
+ *
+ * `nav.js`, `views.js` and the dictionaries are app-shell files. Their bytes
+ * changed, so a reader holding the cached shell keeps the old nav until the
+ * worker version moves - and the only thing that said so was the CI job
+ * `shell-version-guard`, which runs after the push. The leg is supposed to be
+ * "everything that turns a push red and can run in minutes", not "the three
+ * things we named one afternoon".
+ *
+ * The range is the MERGE BASE with origin/main, not HEAD^: a shell change made
+ * ten commits ago is exactly the one HEAD^ would miss, and that is the shape of
+ * a release head. When there is no origin/main the guard falls back to HEAD^
+ * itself, which is what it already does with no --from.
+ */
+function shellGuardRange() {
+  try {
+    const base = execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim();
+    const script = 'scripts/shell-version-guard.mjs';
+    return base ? [script, '--from', base, '--to', 'HEAD'] : [script, '--to', 'HEAD'];
+  } catch {
+    return ['scripts/shell-version-guard.mjs', '--to', 'HEAD'];
+  }
+}
+
 const FAST_LEG = [
   ['lint', ['npm', ['run', '--silent', 'lint']]],
   ['format', ['npm', ['run', '--silent', 'format:check']]],
+  ['shell', ['node', shellGuardRange]],
   ['unit', ['npm', ['run', '--silent', 'test']]],
 ];
 
@@ -69,16 +99,23 @@ function runFastLeg() {
       console.error('push-reviewed: --skip-fast-leg needs --reason "<why>". Nothing was pushed.');
       process.exit(1);
     }
-    console.error(`push-reviewed: SKIPPING the fast leg (lint, format, unit) - reason: ${REASON}`);
+    console.error(
+      `push-reviewed: SKIPPING the fast leg (lint, format, shell, unit) - reason: ${REASON}`
+    );
     return;
   }
-  console.error('push-reviewed: running the fast leg (lint, format, unit) on this head...');
+  console.error('push-reviewed: running the fast leg (lint, format, shell, unit) on this head...');
   const failed = [];
-  for (const [name, [cmd, args]] of FAST_LEG) {
+  for (const [name, [cmd, spec]] of FAST_LEG) {
     if (only.length && !only.includes(name)) continue;
     const started = Date.now();
     try {
-      execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
+      // A piece's args may be a function: the shell guard's range depends on the
+      // repository's state at run time, not at import time.
+      execFileSync(cmd, typeof spec === 'function' ? spec() : spec, {
+        cwd: ROOT,
+        stdio: 'inherit',
+      });
       console.error(
         `push-reviewed: ${name} passed in ${((Date.now() - started) / 1000).toFixed(1)}s`
       );
