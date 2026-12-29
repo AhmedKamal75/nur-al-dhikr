@@ -43,7 +43,9 @@ function isWord(tok) {
 const JOINED = new Set(['إِلْ\u0000يَاسِينَ']);
 
 function unitCount(text) {
-  const raw = String(text || '').split(/\s+/).filter(isWord);
+  const raw = String(text || '')
+    .split(/\s+/)
+    .filter(isWord);
   let n = 0;
   for (let i = 0; i < raw.length; i++) {
     if (i + 1 < raw.length && JOINED.has(raw[i] + '\u0000' + raw[i + 1])) i++;
@@ -96,8 +98,7 @@ test('every ayah on a page has every unit on exactly one line', () => {
     const last = Math.max(...units.keys());
     if (!documented && last !== count)
       overruns.push(`${key}: last unit ${last}, page corpus has ${count}`);
-    for (let u = 1; u <= last; u++)
-      if (!units.has(u)) gaps.push(`${key}: unit ${u} is on no line`);
+    for (let u = 1; u <= last; u++) if (!units.has(u)) gaps.push(`${key}: unit ${u} is on no line`);
     for (const [u, where] of units)
       if (where.length > 1) doubled.push(`${key}: unit ${u} on ${where.join(', ')}`);
   }

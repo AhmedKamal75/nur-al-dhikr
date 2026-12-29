@@ -33,7 +33,7 @@ test('the gzipped copy, when present, is the same bytes as the json', (t) => {
   assert.equal(gunzipSync(gz).toString('utf8'), raw);
 });
 
-test('every page carries the grid\'s rows and every ayah row carries glyphs', () => {
+test("every page carries the grid's rows and every ayah row carries glyphs", () => {
   assert.equal(Object.keys(glyphs.pages).length, 604);
   // The opening pages carry a surah name and a basmala row in place of ayah
   // rows, so the row count is the grid's, not a constant fifteen.

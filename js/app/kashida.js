@@ -227,10 +227,7 @@ export function stretchRow(row, measure) {
       if (Math.abs(diff) <= 0.3) break;
       if (diff > 0) knownShort = em;
       else knownLong = em;
-      em =
-        knownLong === null
-          ? em + diff / (gaps * fs)
-          : (knownShort + knownLong) / 2;
+      em = knownLong === null ? em + diff / (gaps * fs) : (knownShort + knownLong) / 2;
     }
     row.style.wordSpacing = `${em.toFixed(3)}em`;
     short = target - inkWidth(row);
@@ -282,9 +279,7 @@ export function stretchAll(root) {
     page.dataset.kashidaFloorBound = String(
       page.querySelectorAll('[data-kashida-floor-bound]').length
     );
-    page.dataset.kashidaSlackRows = String(
-      page.querySelectorAll('[data-kashida-slack]').length
-    );
+    page.dataset.kashidaSlackRows = String(page.querySelectorAll('[data-kashida-slack]').length);
     // (2026-12-28, 5.17.377) THE PAGE REPORTS ITS OWN EDGE. Every row's drawn span
     // is measured against the target it was given, and the worst shortfall on the
     // page is written where a walk can read it: a page whose left edge wanders
@@ -298,8 +293,7 @@ export function stretchAll(root) {
         const els = [...row.children].filter((e) => e.getBoundingClientRect().width > 0);
         if (!els.length) continue;
         const rects = els.map((e) => e.getBoundingClientRect());
-        const span =
-          Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+        const span = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
         worst = Math.max(worst, target - span);
       }
       page.dataset.kashidaWorstSlack = worst.toFixed(1);

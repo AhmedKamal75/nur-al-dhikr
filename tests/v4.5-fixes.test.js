@@ -213,7 +213,8 @@ describe('renderMushaf (v4.5)', () => {
       // (2026-12-29, 5.17.377) The folio is in the page's strip now, so the span
       // carries the strip's class as well; the assertion is that each facing
       // page still prints its own number, not the exact class string.
-      const folio = (n) => html.search(new RegExp(`<span class="[^"]*mushaf-page__number">${n}</span>`));
+      const folio = (n) =>
+        html.search(new RegExp(`<span class="[^"]*mushaf-page__number">${n}</span>`));
       const rightFoot = folio('١');
       const leftFoot = folio('٢');
       assert.ok(rightFoot > -1 && leftFoot > -1);

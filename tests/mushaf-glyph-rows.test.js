@@ -32,10 +32,7 @@ test('the measure and the size are the print numbers', () => {
 });
 
 test('a page font URL is the CDN, unpadded, and never a local asset', () => {
-  assert.equal(
-    fontUrlFor(339),
-    'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p339.woff2'
-  );
+  assert.equal(fontUrlFor(339), 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p339.woff2');
   assert.equal(fontUrlFor(1), 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p1.woff2');
   assert.equal(fontUrlFor(604).endsWith('/p604.woff2'), true);
   assert.throws(() => fontUrlFor(0), RangeError);

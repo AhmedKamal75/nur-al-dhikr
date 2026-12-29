@@ -355,7 +355,9 @@ describe('mushaf chrome numerals follow the interface language (v4.5.2)', () => 
     // The PAGE's strip, not the windowed topbar: the strip is the print's own
     // head and carries the print's label and digits; the topbar is chrome
     // outside the page and is not what this release replaced.
-    const stripHtml = (html.match(/<header class="mushaf-page__strip"[\s\S]*?<\/header>/) || [''])[0];
+    const stripHtml = (html.match(/<header class="mushaf-page__strip"[\s\S]*?<\/header>/) || [
+      '',
+    ])[0];
     assert.ok(stripHtml.length > 40, 'the page carries its strip');
     assert.doesNotMatch(stripHtml, /Juz 1/, 'no Latin juz label on the page');
     assert.doesNotMatch(html, /approx\./, 'and no approximate mark on the page');
