@@ -174,6 +174,13 @@ test('the tag counts are the ones the commit message reports', () => {
   // 2.4 line-height that outranked the fit and the shrinkable flex row.
   // (2026-12-29) 60 -> 62: mushaf-verse-first pins 390x844 twice - the verse tap
   // that must leave the chrome alone, and the two gestures that bring it back.
-  assert.equal(geometry, 62, `@geometry count moved to ${geometry}`);
+  // (5.17.385) 62 -> 63: mushaf-kashida-cost measures a page turn's forced
+  // layouts and main-thread task time on two pages at 390x844 - a dense one and
+  // a light one - because the cost was a property of the loop and a guard that
+  // only watched the light page would have been green while the reader waited a
+  // second on the dense one. The scan counts test DECLARATIONS, and those two
+  // runs come from one declaration inside a loop over the two page numbers, so
+  // the count moves by one.
+  assert.equal(geometry, 63, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

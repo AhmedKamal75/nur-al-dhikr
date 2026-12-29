@@ -68,24 +68,14 @@ describe('a push to main needs a reviewer marker for the exact head', () => {
     // v5.17.373 required proof files in .prepush/<head>/<piece>. They were never
     // produced on the path that actually pushes - push:reviewed ran the marker
     // check and the verdict gate and nothing else - so the proofs went, and the
-    // fast leg inside push:reviewed replaced them. A stray .prepush directory
-    // must therefore change nothing.
-    const sha = 'deadbeefdeadbeefdeadbeefdeadbeefdeadbee1';
-    const dir = join(ROOT, '.prepush', sha);
-    mkdirSync(dir, { recursive: true });
-    try {
-      for (const piece of ['gate', 'unit', 'e2e-1', 'e2e-2', 'e2e-3', 'e2e-4']) {
-        writeFileSync(join(dir, piece), `head: ${sha}\nexit: 0\n`);
-      }
-      const result = runHook(
-        `refs/heads/x ${sha} refs/heads/main 0000000000000000000000000000000000000000`
-      );
-      assert.equal(result.status, 1, 'proofs do not stand in for a review marker');
-      assert.match(result.output, /no review marker/);
-      assert.doesNotMatch(result.output, /has no proof for/, 'the proof requirement is gone');
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
+    // fast leg inside push:reviewed replaced them.
+    //
+    // Asserted on the hook's source, not by creating a .prepush directory: the
+    // suite runs files in parallel, and repo-root.test.js scans the repository
+    // root while this would be writing into it. A test that makes another test
+    // flake is not proof of anything.
+    assert.doesNotMatch(hook, /\.prepush/, 'the hook does not read proof files');
+    assert.match(hook, /no review marker/, 'and the marker is still required');
   });
 
   test('the hook does not gate a push that is not to main', () => {
