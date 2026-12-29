@@ -1,3 +1,8 @@
+# v5.17.377 - The mushaf page is the printed page
+
+- The mushaf page is the printed page now: the print's own letters, a band carrying the juz, the page number and the surah name, and a drawn frame around it.
+- The zakat calculator uses today's price; a price from an earlier visit is no longer shown as if it were today's.
+
 # v5.17.376 - The page fills the screen, head to foot
 
 - The mushaf page now runs from the top of the screen to the bottom. The lines are spread down the whole page instead of sitting in the middle with space above and below, and the page keeps nothing drawn over it while you read.
