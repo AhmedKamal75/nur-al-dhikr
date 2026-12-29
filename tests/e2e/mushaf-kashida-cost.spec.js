@@ -53,8 +53,21 @@ for (const pageNumber of [4, 13]) {
     await cdp.send('Performance.enable');
 
     const before = await metricsOf(cdp);
-    // A turn, made the way a reader makes it: the next-page chevron.
-    await page.locator('.mushaf-nav [data-action="mushaf-next"]').click({ timeout: 15000 });
+    // A turn, made the way a reader makes it. On a phone the reader lands in
+    // the fullscreen reader (body.mushaf-fs-idle), where there is no
+    // `.mushaf-nav` at all: the chevron is the edge tap zone, and its parent is
+    // aria-hidden, so a locator click is not the reader's gesture. A real
+    // pointer sequence on the zone's own box is.
+    const zone = await page.locator('.mushaf-fs-tap--next').boundingBox();
+    assert.ok(zone && zone.width > 0 && zone.height > 0, 'the next-page tap zone is on the page');
+    const pageBefore = await page.evaluate(() => location.hash);
+    await page.mouse.click(zone.x + zone.width / 2, zone.y + zone.height / 2);
+    // The turn must have happened, or the numbers below would be the cost of
+    // nothing. The reader's page order is the printed book's, so the number
+    // changes rather than necessarily rising.
+    await expect
+      .poll(() => page.evaluate(() => location.hash), { timeout: 15000 })
+      .not.toBe(pageBefore);
     await page.waitForTimeout(2500);
     const after = await metricsOf(cdp);
 

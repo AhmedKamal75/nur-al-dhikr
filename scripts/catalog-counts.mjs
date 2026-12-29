@@ -67,6 +67,31 @@ export const DUA_CATEGORY_LIBRARIES = Object.freeze(${JSON.stringify(
 `;
 }
 
+/**
+ * (5.17.385) Write the file the way the tree expects to find it.
+ *
+ * The generated module is committed like any other file, so it has to be
+ * prettier-clean - and the raw template was not: JSON.stringify emits double
+ * quotes and a single-line array, prettier wants single quotes and one id per
+ * line. `format:check` caught it in CI on every run, which meant the release
+ * path was red for a formatting difference nobody had looked at. Running the
+ * output through prettier here keeps the generator and the tree agreeing, and
+ * if prettier cannot be loaded the file is written raw and format:check says so
+ * rather than the write failing silently.
+ */
+async function prettierClean(src, filepath) {
+  try {
+    const prettier = await import('prettier');
+    // format() does not resolve the repo's own prettier config on its own -
+    // without this it formats with the defaults (double quotes) and the file
+    // stays red, which is how the first attempt at this fix changed nothing.
+    const options = (await prettier.resolveConfig(filepath)) || {};
+    return await prettier.format(src, { ...options, filepath });
+  } catch {
+    return src;
+  }
+}
+
 const arg = process.argv[2];
 const counted = countDuaCategories();
 const text = render(counted);
@@ -88,7 +113,7 @@ if (arg === '--check') {
   }
   console.log(`catalog counts: current (${counted.total} dua categories)`);
 } else if (arg === '--write') {
-  writeFileSync(OUT, text);
+  writeFileSync(OUT, await prettierClean(text, OUT));
   console.log(
     `catalog counts: ${counted.total} dua categories from ${counted.libraries.length} libraries (${counted.libraries
       .map((l) => l.id)

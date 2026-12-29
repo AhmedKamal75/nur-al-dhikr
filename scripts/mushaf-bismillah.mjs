@@ -55,7 +55,19 @@ if (arg === '--check') {
   }
   console.log('mushaf bismillah: current');
 } else if (arg === '--write') {
-  writeFileSync(OUT, module);
+  // (5.17.385) The committed module must be prettier-clean, and the raw
+  // template was not: JSON.stringify quotes with ", prettier with '. The
+  // string itself is never touched - it is copied from the corpus and only its
+  // quoting changes - so this cannot alter the scripture it carries.
+  let out = module;
+  try {
+    const prettier = await import('prettier');
+    const options = (await prettier.resolveConfig(OUT)) || {};
+    out = await prettier.format(module, { ...options, filepath: OUT });
+  } catch {
+    /* prettier absent: write it raw and let format:check report it */
+  }
+  writeFileSync(OUT, out);
   console.log(`mushaf bismillah: ${text.length} chars written from data/mushaf/1.json 1:1`);
 } else {
   console.log(JSON.stringify({ length: text.length }));
