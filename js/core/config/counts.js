@@ -19,10 +19,4 @@
 export const DUA_CATEGORY_COUNT = 53;
 
 /** The libraries the count came from, for anyone who needs to check the sum. */
-export const DUA_CATEGORY_LIBRARIES = Object.freeze([
-  'duas',
-  'quranic',
-  'prophet-duas',
-  'reflections',
-  'pdf-duas',
-]);
+export const DUA_CATEGORY_LIBRARIES = Object.freeze(["duas","quranic","prophet-duas","reflections","pdf-duas"]);

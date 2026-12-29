@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.384 - One tap opens a verse
+
+Date: 2026-12-29
+
+- On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.
+
+Arabic title: دوسة واحدة بتفتح الآية
+
+Arabic: على الصفحة المطبوعة، الدوسة على الآية بقت تفتحها على طول. والشريط بيرجع بالسحب من فوق الصفحة، أو من المقبض الصغير اللي تحت.
+
 ## v5.17.383 - Tapping an ayah works again
 
 Date: 2026-12-29

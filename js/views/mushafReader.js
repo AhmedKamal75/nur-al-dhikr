@@ -675,6 +675,11 @@ function buildFullscreenControls(
     <button type="button" class="icon-btn mushaf-fs-exit" data-action="mushaf-toggle-fullscreen" aria-label="${t('mushaf.fullscreenExit', lang)}" title="${t('mushaf.fullscreenExit', lang)}">
       ${icon('compress', { size: 18 })}
     </button>
+    <!-- (v5.17.384) THE HANDLE: the chrome's own route back, always visible, never
+         part of a tap on the page. It sits in the furniture rather than over the
+         text, so a reader can reach the toolbar without aiming at a word, and
+         the words keep the whole tap for themselves. -->
+    <button type="button" class="mushaf-fs-handle" data-action="mushaf-reveal-chrome" aria-label="${t('mushaf.showToolbar', lang)}" title="${t('mushaf.showToolbar', lang)}"><span aria-hidden="true"></span></button>
     <div class="mushaf-fs-controls" data-fs-controls>
       <button type="button" class="icon-btn" data-action="mushaf-open-settings" aria-label="${t('mushaf.settingsTitle', lang)}" title="${t('mushaf.settingsTitle', lang)}">
         ${icon('settings', { size: 18 })}
