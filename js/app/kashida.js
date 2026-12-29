@@ -67,9 +67,16 @@ function inkWidth(row) {
   // was 334.3 - the stretch believed the row was filled, the residual pass
   // believed it too, and the left edge stayed 9.7px ragged while both reported
   // success. The elements' own rects are the ink the reader sees.
-  const els = [...row.children].filter((el) => el.getBoundingClientRect().width > 0);
-  if (!els.length) return 0;
-  const rects = els.map((el) => el.getBoundingClientRect());
+  // (5.17.385) ONE READ PER CHILD. This used to read every child's rect twice -
+  // once in the filter, once in the map - and a CPU profile of a page turn
+  // attributes 173.6ms of getBoundingClientRect to this function, the second
+  // largest caller in the turn. The rects are the same object either way.
+  const rects = [];
+  for (const el of row.children) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0) rects.push(r);
+  }
+  if (!rects.length) return 0;
   const left = Math.min(...rects.map((r) => r.left));
   const right = Math.max(...rects.map((r) => r.right));
   return right - left;
