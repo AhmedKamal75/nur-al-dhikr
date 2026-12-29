@@ -33,6 +33,7 @@ Arabic title: اسم السورة والبسملة على الصفحة
 
 Arabic: في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة.
 
+Reviewed before the merge: agentmsg-01MB0R8JXHAXX82CZR3N057C56
 
 ## v5.17.377 - The mushaf page is the printed page
 
