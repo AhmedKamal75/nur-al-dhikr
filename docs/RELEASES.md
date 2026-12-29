@@ -33,6 +33,8 @@ Arabic title: صفحة المصحف هي صفحة المطبوع
 
 Arabic: صفحة المصحف الآن هي صفحة المطبوع نفسها: حروفها من خط المصحف، وفي أعلاها شريط الجزء ورقم الصفحة واسم السورة، وإطارها مرسوم حولها.
 
+Reviewed before the merge: agentmsg-01MB0FRZ3QM357V23VX1FNKD2N
+
 ## v5.17.376 - The page fills the screen, head to foot
 
 Date: 2026-12-28
