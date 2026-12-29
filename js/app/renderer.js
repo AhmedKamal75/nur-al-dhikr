@@ -281,17 +281,48 @@ export function clearScrollMemory() {
  * paths — memory, top-jumps, settings landings — agree. Exported for
  * unit tests.
  */
+// (v5.17.385) THE SCROLL POSITION IS TRACKED, NOT MEASURED IN THE RENDER.
+// `window.scrollY` is a layout-dependent read: asking for it flushes every
+// pending style and layout change in the document. These helpers were called
+// from inside the render path - 24 times during one scroll of the surah list,
+// 46 times on opening a book - so every render paid for a synchronous layout to
+// learn a number the browser had already told us in its own scroll event.
+// A passive scroll listener keeps the number current between renders, and
+// readScrollTop now answers from it. Writes update it too, because we know where
+// the browser is about to land.
+let lastScrollY = 0;
+let scrollTrackingBound = false;
+
+function bindScrollTracking() {
+  if (scrollTrackingBound || typeof window === 'undefined') return;
+  scrollTrackingBound = true;
+  lastScrollY = Number.isFinite(window.scrollY) ? window.scrollY : 0;
+  // A window without listeners (a unit test's stub, a non-DOM host) still gets a
+  // usable number: the first read is the position, and it stays there.
+  if (typeof window.addEventListener !== 'function') return;
+  window.addEventListener(
+    'scroll',
+    () => {
+      lastScrollY = Number.isFinite(window.scrollY) ? window.scrollY : lastScrollY;
+    },
+    { passive: true }
+  );
+}
+
 export function readScrollTop() {
-  if (typeof window !== 'undefined' && Number.isFinite(window.scrollY)) return window.scrollY;
-  return 0;
+  if (typeof window === 'undefined') return 0;
+  if (!scrollTrackingBound) bindScrollTracking();
+  return lastScrollY;
 }
 
 export function writeScrollTop(top, behavior = 'auto') {
   if (typeof window === 'undefined') return;
+  const target = Math.max(0, Number(top) || 0);
+  lastScrollY = target;
   try {
-    window.scrollTo({ top: Math.max(0, Number(top) || 0), behavior });
+    window.scrollTo({ top: target, behavior });
   } catch {
-    window.scrollTo(0, Math.max(0, Number(top) || 0));
+    window.scrollTo(0, target);
   }
 }
 let mainEl = null;

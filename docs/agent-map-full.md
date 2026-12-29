@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 306 — data files: 34 — tests: 455
+- js modules: 306 — data files: 34 — tests: 457
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -826,7 +826,7 @@ job: The only module allowed to touch localStorage directly. Everything returns 
 
 job: Applies the current settings (palette, shape, theme mode, font scale, language direction, accessibility flags) to <html> as data-attributes and CSS custom properties. CSS in variables.css reacts to t…
 
-- exports: `applyTheme` (function), `watchSystemTheme` (function)
+- exports: `themeBg` (function), `applyTheme` (function), `watchSystemTheme` (function)
 - emits: —
 - handles: —
 - i18n: `a11y.fileImports`, `a11y.mainNav`, `common.skipToContent`
@@ -5623,6 +5623,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `takeoverManualZoom`: `js/app/autoFit.js`
 - `taraweehCount`: `js/domain/ramadanPlanner.js`
 - `tasbihWakeSessionKey`: `js/app/tasbihWakeLock.js`
+- `themeBg`: `js/core/theme.js`
 - `throttle`: `js/core/utils.js`
 - `tickForTests`: `js/services/notifications.js`
 - `tickSleepForTests`: `js/services/sleepTimerController.js`
@@ -8912,6 +8913,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `texts`: `js/domain/hadithStudy.js`, `js/domain/tafsirRequests.js`
 - `theirs`: `js/domain/writingExport.js`
 - `theme`: `js/core/config/views.js`, `js/core/theme.js`, `js/domain/dailyAyah.js`, `js/ui/shell.js`
+- `themebg`: `js/core/theme.js`
 - `themes`: `js/domain/dailyAyah.js`
 - `themselves`: `js/domain/writingExport.js`, `js/services/shareCard.js`
 - `therefore`: `js/core/crossTab.js`
@@ -9578,6 +9580,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/schema-migration.test.js` — (v5.17.242) the migrate() branch every shipped document takes now. Before the stamp moved to 3, a data/.json document (all still stamped 2) (pins: `../js/core/config.js`, `../js/core/migration.js`)
 - `tests/schema.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/schema.js`)
 - `tests/scripture-text-integrity.test.js` — (no header comment) (pins: —)
+- `tests/scroll-tracker.test.js` — (no header comment) (pins: —)
 - `tests/search-cancel-5.2.82.test.js` — BUG-09: background corpus builds stop scheduling chunks once the person leaves Search (no network here: 113 warm surahs + the cancel check runs before any fetch). (pins: `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`)
 - `tests/search-offline-honesty.test.js` — an empty list and a failed fetch are different truths. THE DEFECT THIS PINS (pins: —)
 - `tests/search-pagination-590.test.js` — (v5.9.0 origins, SEARCH-01 rework) explicit page-number contracts. No hard truncation: over-limit scopes render "Page X of Y" with (pins: `../js/domain/quranSearch.js`, `../js/views/search.js`)
@@ -9645,6 +9648,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/tasbihCaps.test.js` — OPEN-ISSUES #19: tasbih lifetime counters are unbounded. count is bounded by its target, but completedCycles and totalRecitations grew without end — a mashed dial (or a crafted (pins: `../js/core/state.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/core/utils.js`, `../js/services/tasbih.js`)
 - `tests/tasbihCustom.test.js` — item 3 (tasbih custom dhikr) gates: 1. TASBIH_CUSTOM_ADD builds a capped entry (trimmed text, clamped named goal) and no-ops on empty input; (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/services/tasbih.js`, `../js/views/tasbih.js`)
 - `tests/tasbihMeaning.test.js` — C15 "Meaning at the counter" (v5.17.183): 1. the three CEO-granted exact matches (astaghfirullah → glm-gt-009, lahawla → adh-tas-005, salawat → adh-tas-006) resolve as match (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/schema.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/contentLens.js`, `../js/domain/tasbihMeaning.js`, `../js/views/tasbih.js`)
+- `tests/theme-bg-matches-css.test.js` — (5.17.385, permanent) applyTheme used to learn the reader's surface colour by calling getComputedStyle(documentElement), and a computed-style read flushes every (pins: `../js/core/theme.js`)
 - `tests/tier-log-hygiene.test.js` — (v5.2.87, P1-1) missing optional tiers (seed/slim bundle, pruned install) warn instead of erroring, so the e2e zero-console-error hygiene keeps catching real defects. Genuine failures (pins: `../js/app/net.js`)
 - `tests/timezone.test.js` — the location-clock helper behind v5.17.143. Pins: IANA offsets resolve with DST on the DATE asked, wall hours come from the zone (not the device), invalid/empty zones fall back to the (pins: `../js/domain/timezone.js`)
 - `tests/translationCompare.test.js` — translation-compare view helpers (v5.2.0): overlay reduction + visibility rules. Pure domain, no store. (pins: `../js/domain/translationCompare.js`)

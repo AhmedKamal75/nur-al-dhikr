@@ -20,6 +20,24 @@ function resolveMode(mode) {
   return mode;
 }
 
+/**
+ * (v5.17.385) The surface colour a reader sees behind the browser chrome, as a
+ * pure function of the settings - the same cascade variables.css applies, in the
+ * same order: the palette's True Black room wins, then high contrast, then the
+ * mode. Kept beside applyTheme rather than read from the DOM because the read was
+ * the hang; tests/theme-bg-matches-css.test.js parses variables.css and fails the
+ * build if these values and the CSS ever disagree.
+ */
+const THEME_BG = { light: '#f7f1e2', dark: '#141109', contrastLight: '#ffffff', black: '#000000' };
+
+export function themeBg(settings, effectiveMode) {
+  if (settings.palette === 'amoled') return THEME_BG.black;
+  if (settings.highContrast) {
+    return effectiveMode === 'dark' ? THEME_BG.black : THEME_BG.contrastLight;
+  }
+  return effectiveMode === 'dark' ? THEME_BG.dark : THEME_BG.light;
+}
+
 export function applyTheme(settings) {
   const root = document.documentElement;
   const resolvedMode = resolveMode(settings.themeMode);
@@ -96,16 +114,21 @@ export function applyTheme(settings) {
   root.style.setProperty('--radius-card', shape.radius);
 
   // Update the theme-color meta tag so mobile browser chrome matches the
-  // ACTUAL surface. v4.0 hardcoded #FFFFFF/#0B0F0E here while index.html,
+  // surface. v4.0 hardcoded #FFFFFF/#0B0F0E here while index.html,
   // manifest.json and variables.css all said #faf9f5/#0c0f0d — the chrome
   // visibly jumped a shade on every launch and the install splash never
-  // matched. Reading the resolved --color-bg keeps all four in lockstep.
+  // matched.
+  //
+  // (v5.17.385) THE COLOUR COMES FROM STATE, NOT FROM THE DOCUMENT. This used to
+  // read `getComputedStyle(documentElement).getPropertyValue('--color-bg')`, and
+  // a computed-style read flushes every pending style change in the document:
+  // applyTheme runs on EVERY store notification (app/stateSub.js), so every tap,
+  // page turn and keystroke restyled the whole page to learn one colour. The
+  // value is a pure function of (mode, high contrast, palette) and the CSS that
+  // decides it is variables.css; THEME_BG mirrors those declarations and
+  // tests/theme-bg-matches-css.test.js reads the CSS and fails if they drift.
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    const bg =
-      getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim() || '#faf9f5';
-    meta.setAttribute('content', bg);
-  }
+  if (meta) meta.setAttribute('content', themeBg(settings, effectiveMode));
 }
 
 /** Watch the OS color-scheme preference so 'auto' mode stays live. */
