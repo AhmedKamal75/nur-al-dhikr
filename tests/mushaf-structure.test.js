@@ -43,6 +43,10 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     // (v5.17.368) the action sheet, extracted at the cap: it is the part that
     // grows whenever the book gains a tool, and the reader draws the page.
     './mushafSheet.js',
+    // (2026-12-28, 5.17.377) the print's own page: the glyph lines and their
+    // fit, extracted when the page became a facsimile of the printed page
+    // instead of a justified text block. Extracted, not exempted.
+    './mushafGlyphPage.js',
   ];
   const offenders = importsOf(src('js/views/mushafReader.js')).filter(
     (spec) => !allowedPrefixes.some((p) => spec.startsWith(p)) && !allowedViews.includes(spec)

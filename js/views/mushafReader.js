@@ -25,6 +25,25 @@
  * effects; this module stays a pure string template.
  */
 import { t, isRTL } from '../core/i18n.js';
+import { rowsForPage } from '../domain/mushafGlyphRows.js';
+import { glyphFrameHTML, glyphPageHTML } from './mushafGlyphPage.js';
+
+/**
+ * The page's glyph rows, or null when the reader must draw its text instead.
+ * Null is the honest answer for three cases: the glyph stream has not arrived,
+ * the page is not in it, or it came back malformed. The text renderer covers all
+ * three, so a reader never meets a blank page because of this.
+ */
+function glyphRowsFor(state, pageNumber) {
+  const glyphs = state?.mushaf?.glyphs;
+  if (!glyphs || !pageNumber) return null;
+  try {
+    return rowsForPage(glyphs, pageNumber);
+  } catch {
+    return null;
+  }
+}
+
 import { icon } from '../core/icons.js';
 import { clamp, escapeHTML, pickLocale, toEasternArabicNumerals } from '../core/utils.js';
 import { buildHash } from '../core/router.js';
@@ -208,7 +227,24 @@ export function renderMushaf(state, { preview = false } = {}) {
    * several .mushaf-ayah spans here - same data attributes, same handlers, one
    * roundel, on the segment that finishes the ayah.
    */
-  const linesOf = (doc, rov, grid) => {
+  /**
+   * (v5.17.377) THE PRINT'S PAGE, WHEN ITS GLYPHS ARE HERE.
+   *
+   * The page's own fonts draw one glyph per word, so nothing is fitted: the
+   * renderer's only arithmetic is the gap between words, run once after the
+   * font has loaded. Both pages are rendered and the glyph one is HIDDEN until
+   * the face is confirmed - so a font that never arrives leaves exactly the page
+   * the reader has today, rather than a fallback face justified to the print's
+   * measure, which would be worse than either.
+   */
+  const linesOf = (doc, rov, grid, pageNumber) => {
+    const textHTML = textLinesHTML(doc, rov, grid);
+    const glyphRows = glyphRowsFor(state, pageNumber);
+    if (!glyphRows) return textHTML;
+    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" hidden>${glyphFrameHTML()}${glyphPageHTML(glyphRows, pageNumber)}</div>${textHTML}`;
+  };
+
+  const textLinesHTML = (doc, rov, grid) => {
     // (2026-12-27) A page it cannot fill is a page it did not load: grid against
     // document, before a row is drawn, and the same Retry card a failed fetch
     // gets. In linesOf so every renderer inherits it.
@@ -329,8 +365,14 @@ export function renderMushaf(state, { preview = false } = {}) {
     // is Arabic-Indic with an Arabic label - it read "Juz 17" in Latin on an Arabic
     // page - and the surah name appears once a page: on a surah's first page the
     // print's own header band carries it, so the strip drops it there.
+    // The label already carries its number in the reader's digits, and Number()
+    // does not read Arabic-Indic ones - it returns NaN, which printed as
+    // "الجزء NaN" in the header. Read the value with the digits mapped back.
     const juzDigits = (String(juzLabel ?? '').match(/[0-9٠-٩]+/) || [])[0];
-    const stripJuz = juzDigits ? `الجزء ${toEasternArabicNumerals(Number(juzDigits))}` : '';
+    const juzValue = juzDigits
+      ? Number(juzDigits.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))
+      : NaN;
+    const stripJuz = Number.isFinite(juzValue) ? `الجزء ${toEasternArabicNumerals(juzValue)}` : '';
     const surah = doc?.chapters?.[0];
     // The print's left cell carries the surah three ways: its name, its verse
     // count in brackets, and its number - «الحج (٧٨) ٢٢». The name is dropped on a
@@ -374,7 +416,7 @@ export function renderMushaf(state, { preview = false } = {}) {
         </header>
         <div class="mushaf-page__text">${
           doc && pageGrid
-            ? linesOf(doc, { n: 0 }, pageGrid)
+            ? linesOf(doc, { n: 0 }, pageGrid, pageNum)
             : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
         }</div>
 

@@ -89,6 +89,11 @@ export const MUSHAF_META_URL = 'data/mushaf-meta.json';
 // fifteen printed lines. Fetched with the page index, not per page.
 export const MUSHAF_LINES_URL = 'data/mushaf/lines.json';
 export const MUSHAF_PAGE_URL = (n) => `data/mushaf/${encodeURIComponent(n)}.json`;
+// (2026-12-28, 5.17.377) the print's own per-page glyph face: the Madani mushaf's
+// page fonts, published by the King Fahd Complex and served unpadded. The page's
+// line widths come from this file, so a page without it is not drawn as a page.
+export const MUSHAF_GLYPH_FONT_BASE = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
+export const MUSHAF_GLYPH_FONT_URL = (n) => `${MUSHAF_GLYPH_FONT_BASE}/p${Number(n)}.woff2`;
 export const MUSHAF_PAGE_COUNT = 604;
 export const RECITERS_URL = 'data/reciters.json';
 export const DEFAULT_RECITER = 'ar.alafasy';

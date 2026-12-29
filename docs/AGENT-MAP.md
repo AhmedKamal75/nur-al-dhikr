@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 303 — data files: 34 — tests: 447
-- exhaustive dump: `docs/agent-map-full.md` (784 entries)
+- js modules: 305 — data files: 34 — tests: 451
+- exhaustive dump: `docs/agent-map-full.md` (790 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -75,17 +75,17 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | `js/core/idb`     | IndexedDB open helpers.                                                      | 1       | [open](agent-map-full.md#core/idb)     |
 | `js/core/state`   | store + reducer + slices + selectors + persistence restore.                  | 13      | [open](agent-map-full.md#core/state)   |
 | `data/`           | offline-first corpora consumed by domain/app layers.                         | 34      | [open](agent-map-full.md#data)         |
-| `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 92      | [open](agent-map-full.md#domain)       |
+| `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 93      | [open](agent-map-full.md#domain)       |
 | `js/services`     | side-effect owners: audio, notifications, persistence helpers.               | 32      | [open](agent-map-full.md#services)     |
 | `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 17      | [open](agent-map-full.md#ui)           |
-| `js/views`        | pure state→HTML templates + their pure helpers.                              | 57      | [open](agent-map-full.md#views)        |
+| `js/views`        | pure state→HTML templates + their pure helpers.                              | 58      | [open](agent-map-full.md#views)        |
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
 - `data-action` values emitted anywhere: **406** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **20** of 303.
-- exported symbols: **1968**.
-- i18n keys touched by js/: **1700** of the two dictionaries.
+- files that handle at least one click/change/form action: **20** of 305.
+- exported symbols: **1991**.
+- i18n keys touched by js/: **1701** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
 

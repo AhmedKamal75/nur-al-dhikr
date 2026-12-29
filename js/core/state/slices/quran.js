@@ -145,6 +145,10 @@ export function reduceQuran(state, action) {
       return { ...state, mushaf: { ...state.mushaf, pages, pageOrder: order } };
     }
 
+    case 'MUSHAF_GLYPHS_LOADED': {
+      return { ...state, mushaf: { ...state.mushaf, glyphs: action.glyphs } };
+    }
+
     case 'MUSHAF_BOOKMARK_SET': {
       // (2026-12-26) The bookmark carries the ayah as well as the page: the
       // page is how the reader was shown their place, the ayah is the place.

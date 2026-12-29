@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 303 — data files: 34 — tests: 447
+- js modules: 305 — data files: 34 — tests: 451
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -208,7 +208,7 @@ job: the PWA install flow (beforeinstallprompt can be consumed exactly once; the
 
 job: the row is stretched at the joins, not between the words. (2026-12-28, 5.17.377) The print justifies a Qur'an line with kashida: it lengthens the joins inside the words. We justify with spaces, and t…
 
-- exports: `joinPositions` (function), `stretchRow` (function), `stretchAll` (function), `installCleanCopy` (function)
+- exports: `joinPositions` (function), `minGap` (function), `stretchRow` (function), `stretchAll` (function), `unstretch` (function), `installCleanCopy` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -228,7 +228,7 @@ job: one implementation of "keep this element on screen". (v5.17.323, C119) This
 
 job: (no header comment)
 
-- exports: `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `isTajweedPoolFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureOccasionContent` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
+- exports: `ensureGlyphFontFace` (function), `ensureMushafNavigationPages` (function), `ensureMushafMeta` (function), `clearTierCooldown` (function), `retryQuranMeta` (function), `isQuranMetaFetchInFlight` (function), `isTajweedPoolFetchInFlight` (function), `ensureQuranMeta` (function), `ensureQuranData` (function), `ensureMushafData` (function), `clearLazyInFlightFetches` (function), `invalidateLazyFetches` (function), `ensureWordDict` (function), `ensureOccasionContent` (function), `ensureWhatsNew` (function), `ensureRootsMeaning` (function), `ensureMushafSurahDocs` (function), `ensureQuranWordsData` (function), `ensureQuranRoots` (function), `ensureQuranRootsFull` (function), `ensureTafsirEditions` (function), `ensureTajweedPool` (function), `ensureTafsirText` (function), `currentAyahDetailPage` (function), `openAyahStudy` (function)
 - emits: `study-open-in-mushaf`
 - handles: —
 - i18n: `common.retry`, `khatma.completeToast`, `quran.loadFailed`
@@ -870,7 +870,7 @@ job: the seven-section chrome map (IA-7, v5.17.61). The single source of truth f
 
 job: Qur'an corpus, Mushaf, tafsir, tajweed-pool, hadith and reciter data URLs + translation-edition helpers. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
+- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -972,7 +972,7 @@ job: core/state — package root docs live in core/state.js (the facade).
 
 job: core/state — package root docs live in core/state.js (the facade).
 
-- exports: `initialState` (function), `PERSISTED_KEYS` (const), `pickPersisted` (function)
+- exports: `initialState` (function), `PERSISTED_KEYS` (const), `ZAKAT_PRICE_KEYS` (const), `withoutZakatPrices` (function), `pickPersisted` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -1665,6 +1665,16 @@ job: GENERATED by scripts/mushaf-bismillah.mjs --write. Do not edit by hand and 
 job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exists at all: the fullscreen page wrap's style attribute belongs to the TEMPLATE (it carries the paper colours), and patchEle…
 
 - exports: `mushafFitKey` (function), `surfaceFitKey` (function), `rememberMushafFit` (function), `committedFitScale` (function), `committedFitStyle` (function), `resetMushafFit` (function)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
+### `js/domain/mushafGlyphRows.js`
+
+job: the print's page, as rows of glyphs. The page is drawn with the Complex's per-page QCF v2 fonts: one font per page, one glyph per word (and one per ayah medallion), with the geometry of
+
+- exports: `MEASURE_PX` (const), `GLYPH_SIZE_PX` (const), `LINE_PITCH_PX` (const), `COLUMN_FRACTION` (const), `metricsFor` (function), `fontUrlFor` (function), `fontFamilyFor` (function), `rowsForPage` (function), `gapForLine` (function), `gapBoundPx` (function), `isCentred` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2982,6 +2992,16 @@ job: the Mushaf bookmark manager with folders (extracted from views/mushafReader
 - i18n: `common.close`, `mushaf.allBookmarks`, `mushaf.bookmarks`, `mushaf.deleteFolderAria`, `mushaf.folderEmpty`, `mushaf.folderLabel`, `mushaf.newFolder`, `mushaf.noBookmarks`, `mushaf.noBookmarksHint`, `mushaf.noteLabel`, `mushaf.notePh`, `mushaf.pageShort`, `mushaf.removeBookmarkAria`, `mushaf.removeBookmarkRefAria`, `mushaf.unfiled`
 - routes: —
 
+### `js/views/mushafGlyphPage.js`
+
+job: the page drawn from the print's own glyphs. Every other renderer in this app draws our text and then fits it to the page. This one does not fit anything: the page's font is the print's, one glyph per
+
+- exports: `glyphRowHTML` (function), `glyphFrameHTML` (function), `glyphPageHTML` (function), `fitGlyphLines` (function), `glyphFontFaceCSS` (function), `MEASURE_PX` (re-export), `GLYPH_SIZE_PX` (re-export), `LINE_PITCH_PX` (re-export)
+- emits: —
+- handles: —
+- i18n: —
+- routes: —
+
 ### `js/views/mushafJump.js`
 
 job: the jump drawer (extracted v5.17.21) Pulled out of mushafReader.js, which had crossed its documented 800-line cap. AGENTS.md is explicit that a file near its cap gets a module, not a
@@ -3289,7 +3309,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - exports: `renderZakat` (function)
 - emits: `zakat-clear-inputs`, `zakat-delete-snapshot`, `zakat-save-snapshot`, `zakat-set-basis`, `zakat-toggle-hawl-remind`
 - handles: —
-- i18n: `common.delete`, `zakat.assetsTitle`, `zakat.belowNisab`, `zakat.belowNisabShort`, `zakat.clear`, `zakat.currency`, `zakat.disclaimer`, `zakat.dueLabel`, `zakat.fitrNote`, `zakat.fitrPeople`, `zakat.fitrPerPerson`, `zakat.fitrSummary`, `zakat.fitrTitle`, `zakat.fitrTotal`, `zakat.goldPrice`, `zakat.goldStandard`, `zakat.goldStandardShort`, `zakat.hawlDueSoon`, `zakat.hawlIn`, `zakat.hawlNote` (+27 more)
+- i18n: `common.delete`, `zakat.assetsTitle`, `zakat.belowNisab`, `zakat.belowNisabShort`, `zakat.clear`, `zakat.currency`, `zakat.disclaimer`, `zakat.dueLabel`, `zakat.fitrNote`, `zakat.fitrPeople`, `zakat.fitrPerPerson`, `zakat.fitrSummary`, `zakat.fitrTitle`, `zakat.fitrTotal`, `zakat.goldPrice`, `zakat.goldStandard`, `zakat.goldStandardShort`, `zakat.hawlDueSoon`, `zakat.hawlIn`, `zakat.hawlNote` (+28 more)
 - routes: —
 
 ## Reverse index: action → files
@@ -3744,6 +3764,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `CLASSIFY_MEMO_CAP`: `js/domain/tajweed.js`
 - `CLOCK_FORMATS`: `js/core/config/views.js`
 - `COLLECTION_SUGGESTIONS`: `js/core/config/app.js`
+- `COLUMN_FRACTION`: `js/domain/mushafGlyphRows.js`
 - `CONFIRM_STEPS`: `js/domain/onboarding.js`
 - `COURSE_STAGES`: `js/domain/tajweedCourse.js`
 - `COURSE_STAGE_IDS`: `js/domain/tajweedCourse.js`
@@ -3793,6 +3814,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `GARDEN_STAGES`: `js/domain/garden.js`
 - `GLOBAL_SHEETS`: `js/core/config/routeCss.js`
 - `GLOSS_ITEM_IDS`: `js/domain/tasbihMeaning.js`
+- `GLYPH_SIZE_PX`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `GRADES`: `js/core/config/views.js`
 - `GRADE_LABELS`: `js/core/config/views.js`
 - `HADITH_BOOK_ROW_RE`: `js/domain/offline.js`
@@ -3839,6 +3861,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `LEGACY_STEP_ORDER`: `js/domain/onboarding.js`
 - `LESSON_EXAMPLE_COUNT`: `js/domain/tajweedLessons.js`
 - `LEXICAL_STATES`: `js/domain/lexicalProvenance.js`
+- `LINE_PITCH_PX`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `LISTENING_MAX`: `js/domain/lastPosition.js`
 - `LISTENING_RECENT_MS`: `js/domain/lastPosition.js`
 - `LOCATION_PROFILES_CAP`: `js/domain/locations.js`
@@ -3854,6 +3877,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `MAX_SAMPLES`: `js/services/gapTelemetry.js`
 - `MAX_SNAPSHOT_BYTES`: `js/views/backupSummary.js`
 - `MAX_TOTAL_RECITATIONS`: `js/core/utils.js`
+- `MEASURE_PX`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `METHODS`: `js/domain/prayer.js`
 - `MIN_LOOKAHEAD`: `js/services/surahPlayback.js`
 - `MISSING_DATA_KINDS`: `js/ui/missingData.js`
@@ -3864,6 +3888,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `MUSHAF_DRAG_CLAMP_RATIO`: `js/domain/gestures.js`
 - `MUSHAF_DRAG_LIFT`: `js/domain/gestures.js`
 - `MUSHAF_FONTS`: `js/core/config/views.js`
+- `MUSHAF_GLYPH_FONT_BASE`: `js/core/config/quran.js`
+- `MUSHAF_GLYPH_FONT_URL`: `js/core/config/quran.js`
 - `MUSHAF_LINES_URL`: `js/core/config/quran.js`
 - `MUSHAF_META_URL`: `js/core/config/quran.js`
 - `MUSHAF_PAGE_COUNT`: `js/core/config/quran.js`
@@ -4018,6 +4044,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `WMM_EPOCH`: `js/domain/wmm-coefs.js`
 - `WMM_NAME`: `js/domain/wmm-coefs.js`
 - `WMM_RELEASED`: `js/domain/wmm-coefs.js`
+- `ZAKAT_PRICE_KEYS`: `js/core/state/initial.js`
 - `ZAKAT_RATE`: `js/domain/zakat.js`
 - `_expireSleepForTests`: `js/services/surahPlayback.js`
 - `_haystackBuildsForTests`: `js/services/hadith.js`
@@ -4473,6 +4500,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `endListenAllForListenTap`: `js/app/listenAll.js`
 - `endTafsirTextRequest`: `js/domain/tafsirRequests.js`
 - `enforceAudioCacheCap`: `js/services/audioStore.js`
+- `ensureGlyphFontFace`: `js/app/lazyData.js`
 - `ensureHadithBook`: `js/app/hadithData.js`
 - `ensureHadithData`: `js/app/hadithData.js`
 - `ensureHadithIndex`: `js/app/hadithData.js`
@@ -4544,6 +4572,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `firstSentences`: `js/domain/whatsNew.js`
 - `firstTrackedKey`: `js/domain/review.js`
 - `firstWeakRuleForAyah`: `js/domain/tajweedPractice.js`
+- `fitGlyphLines`: `js/views/mushafGlyphPage.js`
 - `fitMushafPreview`: `js/app/autoFit.js`
 - `floatingCounterHTML`: `js/services/floatingCounter.js`
 - `flushReading`: `js/app/readingTimer.js`
@@ -4559,6 +4588,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `foldTranslit`: `js/domain/rootAwareSearch.js`
 - `foldWithOffsets`: `js/core/utils.js`
 - `follow`: `js/services/surahPlayback.js`
+- `fontFamilyFor`: `js/domain/mushafGlyphRows.js`
+- `fontUrlFor`: `js/domain/mushafGlyphRows.js`
 - `formHandlers`: `js/app/forms.js`
 - `formatAmount`: `js/domain/zakat.js`
 - `formatArabicCommentary`: `js/views/tafsirPanel.js`
@@ -4574,6 +4605,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fsPlayButtonHTML`: `js/views/mushafPlayer.js`
 - `fsRecitationState`: `js/views/mushafReader.js`
 - `fullSurahMetadata`: `js/services/mediaSession.js`
+- `gapBoundPx`: `js/domain/mushafGlyphRows.js`
+- `gapForLine`: `js/domain/mushafGlyphRows.js`
 - `gardenAchievements`: `js/domain/garden.js`
 - `gardenState`: `js/domain/garden.js`
 - `generateAyahCardBlob`: `js/services/shareCard.js`
@@ -4591,6 +4624,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `getVerseAudio`: `js/services/audioStore.js`
 - `getWord`: `js/domain/wordStudy.js`
 - `globalAyahNumber`: `js/services/mushaf.js`
+- `glyphFontFaceCSS`: `js/views/mushafGlyphPage.js`
+- `glyphFrameHTML`: `js/views/mushafGlyphPage.js`
+- `glyphPageHTML`: `js/views/mushafGlyphPage.js`
+- `glyphRowHTML`: `js/views/mushafGlyphPage.js`
 - `go`: `js/core/router.js`
 - `goalProgress`: `js/domain/statistics.js`
 - `gradeChipHTML`: `js/domain/grades.js`
@@ -4684,6 +4721,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isBackupFile`: `js/domain/launchIntents.js`
 - `isBulkAbortError`: `js/app/net.js`
 - `isCategoryHidden`: `js/services/contentPrefs.js`
+- `isCentred`: `js/domain/mushafGlyphRows.js`
 - `isCompletedToday`: `js/domain/reflections.js`
 - `isDataCacheName`: `js/app/dataCache.js`
 - `isDayComplete`: `js/services/checklist.js`
@@ -4851,10 +4889,12 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mergeStudyContextParams`: `js/views/studyContext.js`
 - `mergedClickHandlers`: `js/app/events.js`
 - `methodSourceLabel`: `js/domain/prayer.js`
+- `metricsFor`: `js/domain/mushafGlyphRows.js`
 - `migrate`: `js/core/migration.js`
 - `migrateFocusAutoAdvanceSetting`: `js/core/state/store.js`
 - `milestoneBadges`: `js/domain/milestones.js`
 - `milestoneHit`: `js/domain/celebrate.js`
+- `minGap`: `js/app/kashida.js`
 - `miniCardHTML`: `js/ui/card.js`
 - `minuteCount`: `js/core/i18n/plural.js`
 - `missingDataHTML`: `js/ui/missingData.js`
@@ -5297,6 +5337,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rootStudyEntryFor`: `js/domain/wordStudy.js`
 - `roundUpToUnit`: `js/domain/zakat.js`
 - `routeWorkerReply`: `js/app/hadithData.js`
+- `rowsForPage`: `js/domain/mushafGlyphRows.js`
 - `rt`: `js/app/rt.js`
 - `ruleEnabled`: `js/domain/tajweed.js`
 - `ruleInConvention`: `js/domain/tajweed.js`
@@ -5587,6 +5628,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `unitCount`: `js/domain/mushafLineRanges.js`
 - `unitRangeToTokens`: `js/domain/mushafLineRanges.js`
 - `unitRawBounds`: `js/domain/mushafLineRanges.js`
+- `unstretch`: `js/app/kashida.js`
 - `unwireAudioShortcutsForTests`: `js/app/audioEngine.js`
 - `upcomingFastingDays`: `js/domain/fasting.js`
 - `updateAmbientTickerLifecycle`: `js/app/tickers.js`
@@ -5649,6 +5691,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `wireSurahPlaybackMirror`: `js/app/surahPlaybackMirror.js`
 - `withEffectiveTargets`: `js/services/contentPrefs.js`
 - `withStore`: `js/core/idb/openDB.js`
+- `withoutZakatPrices`: `js/core/state/initial.js`
 - `witrStreak`: `js/domain/sunnah.js`
 - `wizardStepIndex`: `js/domain/onboarding.js`
 - `wordAffixLabels`: `js/domain/wordStudy.js`
@@ -5771,6 +5814,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `anti`: `js/domain/milestones.js`
 - `antonyms`: `js/domain/lexicalProvenance.js`
 - `anxious`: `js/domain/moods.js`
+- `anything`: `js/views/mushafGlyphPage.js`
 - `anywhere`: `js/domain/garden.js`, `js/views/garden.js`
 - `appears`: `js/ui/card.js`
 - `apple`: `js/domain/prayerExport.js`
@@ -5846,7 +5890,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `averageperday`: `js/domain/statistics.js`
 - `awaitvoices`: `js/services/speech.js`
 - `aware`: `js/domain/lexicalProvenance.js`, `js/domain/rootAwareSearch.js`
-- `ayah`: `js/core/state/slices/quran.js`, `js/domain/ayahStep.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/mutashabihat.js`, `js/domain/playerShortcuts.js`, `js/domain/readerWindow.js`, `js/domain/tajweedPractice.js`, `js/services/mushaf.js`, `js/views/ayahStudy.js`, `js/views/mushafAyahMarkup.js`, `js/views/myNotes.js`, `js/views/search.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`
+- `ayah`: `js/core/state/slices/quran.js`, `js/domain/ayahStep.js`, `js/domain/mushafGlyphRows.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/mutashabihat.js`, `js/domain/playerShortcuts.js`, `js/domain/readerWindow.js`, `js/domain/tajweedPractice.js`, `js/services/mushaf.js`, `js/views/ayahStudy.js`, `js/views/mushafAyahMarkup.js`, `js/views/myNotes.js`, `js/views/search.js`, `js/views/studyContext.js`, `js/views/studyTray.js`, `js/views/tafsirPanel.js`
 - `ayahaudiourl`: `js/services/mushaf.js`
 - `ayahcardfilename`: `js/services/shareCard.js`
 - `ayahcardmemostats`: `js/views/quran.js`
@@ -5885,7 +5929,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `banner`: `js/ui/staleBanner.js`
 - `bannercount`: `js/core/i18n/plural.js`
 - `bare`: `js/app/rt.js`, `js/services/shareCard.js`
-- `base`: `js/domain/calendar.js`
+- `base`: `js/core/config/quran.js`, `js/domain/calendar.js`
 - `based`: `js/app/autoFit.js`
 - `baseline`: `js/domain/tajweedRules.js`
 - `batch`: `js/app/offlineJobs.js`, `js/domain/audioBatch.js`, `js/domain/offline.js`
@@ -6206,6 +6250,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `coloring`: `js/domain/tajweedPractice.js`
 - `colors`: `js/views/tajweedSettings.js`
 - `colours`: `js/domain/mushafFit.js`
+- `column`: `js/domain/mushafGlyphRows.js`
 - `combined`: `js/domain/worship.js`
 - `come`: `js/domain/ayahStep.js`, `js/views/about.js`
 - `comes`: `js/domain/khatma.js`, `js/domain/tasbihMeaning.js`, `js/domain/wordStudy.js`, `js/services/mushaf.js`
@@ -6227,6 +6272,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `completenessbucket`: `js/domain/prayerLog.js`
 - `completeoldest`: `js/domain/qada.js`
 - `completion`: `js/app/handlers/offline.js`, `js/domain/celebrate.js`, `js/domain/reflections.js`, `js/domain/sunnah.js`, `js/services/tasbih.js`, `js/views/khatma.js`, `js/views/onboardingPanel.js`
+- `complex`: `js/domain/mushafGlyphRows.js`
 - `component`: `js/views/library.js`
 - `composer`: `js/views/viewSheets.js`
 - `composition`: `js/app/boot.js`, `js/app/net.js`, `js/app.js`
@@ -6501,7 +6547,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `document`: `js/domain/ayahStep.js`, `js/domain/hadithSearch.js`
 - `documented`: `js/views/mushafJump.js`
 - `documents`: `js/core/migration.js`, `js/domain/tasbihMeaning.js`
-- `does`: `js/core/config/routeCss.js`, `js/views/about.js`, `js/views/mushafSheet.js`, `js/views/settings.js`
+- `does`: `js/core/config/routeCss.js`, `js/views/about.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafSheet.js`, `js/views/settings.js`
 - `doing`: `js/services/floatingCounter.js`
 - `domain`: `js/app/handlers/grammar.js`, `js/domain/ambient.js`, `js/domain/dailyAyah.js`, `js/domain/hadithClipboard.js`, `js/domain/occasionContent.js`, `js/domain/rootAwareSearch.js`, `js/domain/sunnah.js`, `js/domain/tajweedLessons.js`, `js/domain/wmm-coefs.js`, `js/views/backupSummary.js`, `js/views/certificate.js`, `js/views/garden.js`, `js/views/khatma.js`, `js/views/mutashabihat.js`, `js/views/onboardingPanel.js`, `js/views/tajweedCourseView.js`
 - `done`: `js/domain/completedCards.js`, `js/domain/onboarding.js`, `js/views/onboardingPanel.js`
@@ -6523,8 +6569,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `drawer`: `js/app/drawer.js`, `js/core/config/nav.js`, `js/views/mushafJump.js`, `js/views/mushafSheet.js`
 - `drawersectionshtml`: `js/ui/shell.js`
 - `drawing`: `js/domain/mushafText.js`
-- `drawn`: `js/core/icons.js`, `js/domain/tajweedLessons.js`, `js/views/quiz.js`
-- `draws`: `js/domain/mushafBismillah.js`, `js/domain/mushafText.js`
+- `drawn`: `js/core/icons.js`, `js/domain/mushafGlyphRows.js`, `js/domain/tajweedLessons.js`, `js/views/mushafGlyphPage.js`, `js/views/quiz.js`
+- `draws`: `js/domain/mushafBismillah.js`, `js/domain/mushafText.js`, `js/views/mushafGlyphPage.js`
 - `drew`: `js/domain/tafsirRequests.js`
 - `drill`: `js/app/handlers/grammar.js`, `js/app/handlers/journal.js`, `js/domain/grammarDrill.js`, `js/domain/mutashabihat.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/views/mutashabihat.js`, `js/views/tajweedPracticeView.js`
 - `drillhtml`: `js/views/roots.js`
@@ -6597,6 +6643,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `engine`: `js/app/audioMirrors.js`, `js/app/autoFit.js`, `js/app/listenAll.js`, `js/app/surahPlaybackMirror.js`, `js/core/icons.js`, `js/domain/audioQueue.js`, `js/domain/offline.js`, `js/domain/prayerExport.js`, `js/domain/prayerTimeline.js`, `js/domain/sleepTimer.js`, `js/services/hadith.js`, `js/views/playerBar.js`, `js/views/ramadan.js`
 - `english`: `js/core/i18n/en.js`
 - `enough`: `js/domain/nudge.js`
+- `ensureglyphfontface`: `js/app/lazyData.js`
 - `ensurehadithbook`: `js/app/hadithData.js`
 - `ensurehadithdata`: `js/app/hadithData.js`
 - `ensurehadithindex`: `js/app/hadithData.js`
@@ -6757,8 +6804,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `firstsentences`: `js/domain/whatsNew.js`
 - `firsttrackedkey`: `js/domain/review.js`
 - `firstweakruleforayah`: `js/domain/tajweedPractice.js`
+- `fitglyphlines`: `js/views/mushafGlyphPage.js`
 - `fitmushafpreview`: `js/app/autoFit.js`
 - `fitr`: `js/domain/zakat.js`, `js/views/zakat.js`
+- `fits`: `js/views/mushafGlyphPage.js`
 - `five`: `js/domain/prayerLog.js`, `js/domain/sunnah.js`, `js/services/checklist.js`, `js/views/checklist.js`
 - `fixed`: `js/services/reciterAudition.js`
 - `flags`: `js/app/installPrompt.js`, `js/core/theme.js`, `js/domain/sessionFlags.js`
@@ -6790,8 +6839,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `foldwithoffsets`: `js/core/utils.js`
 - `follow`: `js/domain/ramadanPlanner.js`, `js/services/gapTelemetry.js`, `js/services/surahPlayback.js`
 - `follows`: `js/core/i18n/plural.js`
-- `font`: `js/app/inputs.js`, `js/core/config/views.js`, `js/core/theme.js`
-- `fonts`: `js/core/config/views.js`
+- `font`: `js/app/inputs.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/theme.js`, `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
+- `fontfamilyfor`: `js/domain/mushafGlyphRows.js`
+- `fonts`: `js/core/config/views.js`, `js/domain/mushafGlyphRows.js`
+- `fonturlfor`: `js/domain/mushafGlyphRows.js`
 - `forever`: `js/core/fetch.js`, `js/core/idb/openDB.js`
 - `forgiveness`: `js/domain/moods.js`
 - `form`: `js/domain/grammarDrill.js`, `js/domain/wordStudy.js`, `js/ui/calendarModals.js`, `js/ui/modal.js`
@@ -6810,6 +6861,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `forms`: `js/domain/rootAwareSearch.js`, `js/views/roots.js`
 - `forward`: `js/core/router.js`
 - `four`: `js/app/handlers/content.js`, `js/domain/contentLens.js`, `js/domain/fasting.js`, `js/ui/staleBanner.js`, `js/views/ambient.js`
+- `fraction`: `js/domain/mushafGlyphRows.js`
 - `fragments`: `js/ui/missingData.js`
 - `frame`: `js/app/compassRuntime.js`
 - `framing`: `js/domain/milestones.js`, `js/domain/nudge.js`, `js/domain/review.js`, `js/services/dataHealth.js`
@@ -6829,6 +6881,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fullsurahmetadata`: `js/services/mediaSession.js`
 - `fully`: `js/domain/prayer.js`, `js/services/appBadge.js`, `js/services/mediaSession.js`
 - `functions`: `js/app/handlers/audio.js`, `js/app/handlers/editor.js`, `js/app/handlers/hifz.js`, `js/app/handlers/journal.js`, `js/app/handlers/location.js`, `js/app/handlers/navigation.js`, `js/app/handlers/quiz.js`, `js/app/handlers/quranAudio.js`, `js/app/handlers/system.js`, `js/app/handlers/tasbih.js`, `js/app/handlers/worship.js`, `js/app/handlers/zakat.js`, `js/core/schema.js`, `js/core/utils.js`
+- `gapboundpx`: `js/domain/mushafGlyphRows.js`
+- `gapforline`: `js/domain/mushafGlyphRows.js`
 - `garden`: `js/domain/garden.js`, `js/views/garden.js`
 - `gardenachievements`: `js/domain/garden.js`
 - `gardenstate`: `js/domain/garden.js`
@@ -6843,7 +6897,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gentle`: `js/domain/nudge.js`, `js/views/checklist.js`
 - `genuinely`: `js/views/calendar.js`
 - `geodetic`: `js/domain/wmm.js`
-- `geometry`: `js/domain/qibla.js`
+- `geometry`: `js/domain/mushafGlyphRows.js`, `js/domain/qibla.js`
 - `gesture`: `js/domain/gestures.js`
 - `getadhanaudio`: `js/services/audioStore.js`
 - `getaudio`: `js/services/audioStore.js`
@@ -6863,6 +6917,12 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `global`: `js/core/config/app.js`, `js/core/config/routeCss.js`, `js/services/mushaf.js`, `js/views/mushafPageFind.js`, `js/views/search.js`
 - `globalayahnumber`: `js/services/mushaf.js`
 - `gloss`: `js/domain/grammarDrill.js`, `js/domain/tasbihMeaning.js`
+- `glyph`: `js/core/config/quran.js`, `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
+- `glyphfontfacecss`: `js/views/mushafGlyphPage.js`
+- `glyphframehtml`: `js/views/mushafGlyphPage.js`
+- `glyphpagehtml`: `js/views/mushafGlyphPage.js`
+- `glyphrowhtml`: `js/views/mushafGlyphPage.js`
+- `glyphs`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `goal`: `js/core/state/streak.js`
 - `goalprogress`: `js/domain/statistics.js`
 - `goes`: `js/app/offlineJobs.js`, `js/core/fetch.js`
@@ -7086,6 +7146,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isbackupfile`: `js/domain/launchIntents.js`
 - `isbulkaborterror`: `js/app/net.js`
 - `iscategoryhidden`: `js/services/contentPrefs.js`
+- `iscentred`: `js/domain/mushafGlyphRows.js`
 - `iscompletedtoday`: `js/domain/reflections.js`
 - `isdatacachename`: `js/app/dataCache.js`
 - `isdaycomplete`: `js/services/checklist.js`
@@ -7264,7 +7325,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `lift`: `js/domain/gestures.js`
 - `lightweight`: `js/domain/hifz.js`, `js/domain/search.js`
 - `like`: `js/domain/tajweedCourse.js`, `js/services/shareCard.js`, `js/views/backupSummary.js`
-- `line`: `js/app/kashida.js`, `js/app/rt.js`, `js/core/icons.js`, `js/domain/mushafLineRanges.js`, `js/domain/nudge.js`, `js/domain/surahMeta.js`, `js/ui/staleBanner.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafJump.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/tajweedSettings.js`, `js/views/tasbih.js`
+- `line`: `js/app/kashida.js`, `js/app/rt.js`, `js/core/icons.js`, `js/domain/mushafGlyphRows.js`, `js/domain/mushafLineRanges.js`, `js/domain/nudge.js`, `js/domain/surahMeta.js`, `js/ui/staleBanner.js`, `js/views/collections.js`, `js/views/home.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafJump.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/settings.js`, `js/views/statistics.js`, `js/views/tajweedSettings.js`, `js/views/tasbih.js`
 - `lines`: `js/core/config/quran.js`, `js/domain/hadithStudy.js`, `js/domain/mushafLineRanges.js`, `js/views/zakat.js`
 - `link`: `js/app/keepInView.js`
 - `linkable`: `js/views/favorites.js`
@@ -7390,9 +7451,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `maybesyncversestatus`: `js/app/audioEngine.js`
 - `meaning`: `js/core/config/quran.js`
 - `means`: `js/domain/hadithRef.js`
+- `measure`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `measures`: `js/app/dataCache.js`
 - `mecca`: `js/domain/qibla.js`
-- `medallion`: `js/ui/emptyState.js`
+- `medallion`: `js/domain/mushafGlyphRows.js`, `js/ui/emptyState.js`
 - `media`: `js/services/mediaSession.js`, `js/views/certificate.js`
 - `meet`: `js/domain/moods.js`
 - `meets`: `js/core/state/streak.js`
@@ -7418,6 +7480,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `meter`: `js/views/offline.js`
 - `methods`: `js/domain/prayer.js`
 - `methodsourcelabel`: `js/domain/prayer.js`
+- `metricsfor`: `js/domain/mushafGlyphRows.js`
 - `micro`: `js/domain/celebrate.js`
 - `migrate`: `js/core/migration.js`
 - `migratefocusautoadvancesetting`: `js/core/state/store.js`
@@ -7425,6 +7488,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `milestonebadges`: `js/domain/milestones.js`
 - `milestonehit`: `js/domain/celebrate.js`
 - `milestones`: `js/core/config/app.js`, `js/domain/statistics.js`, `js/views/certificate.js`
+- `mingap`: `js/app/kashida.js`
 - `minicardhtml`: `js/ui/card.js`
 - `minimal`: `js/core/router.js`
 - `minutecount`: `js/core/i18n/plural.js`
@@ -7685,7 +7749,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `owns`: `js/app/focusWakeLock.js`, `js/app/handlers/speech.js`, `js/app/surahPlaybackMirror.js`, `js/app/tasbihWakeLock.js`, `js/core/state/slices/audio.js`, `js/core/state/slices/hadith.js`, `js/core/state/slices/library.js`, `js/core/state/slices/quran.js`, `js/core/state/slices/shell.js`, `js/core/state/slices/worship.js`, `js/domain/ambient.js`, `js/domain/audioQueue.js`, `js/domain/duaJournal.js`, `js/domain/install.js`, `js/domain/playerShortcuts.js`, `js/services/calendarNotes.js`, `js/services/checklist.js`, `js/views/category.js`
 - `package`: `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`
 - `pad3`: `js/services/audioCatalog.js`
-- `page`: `js/core/config/quran.js`, `js/domain/gestures.js`, `js/domain/mushafBismillah.js`, `js/domain/mushafFit.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/roots.js`, `js/domain/searchPagination.js`, `js/services/audioContext.js`, `js/services/hadith.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/readingTokens.js`, `js/views/about.js`, `js/views/journal.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/prayer.js`
+- `page`: `js/core/config/quran.js`, `js/domain/gestures.js`, `js/domain/mushafBismillah.js`, `js/domain/mushafFit.js`, `js/domain/mushafGlyphRows.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/roots.js`, `js/domain/searchPagination.js`, `js/services/audioContext.js`, `js/services/hadith.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/readingTokens.js`, `js/views/about.js`, `js/views/journal.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/prayer.js`
 - `pageayahtext`: `js/domain/mushafText.js`
 - `pagechapters`: `js/views/mushafPlayer.js`, `js/views/mushafReader.js`
 - `pagecount`: `js/core/i18n/plural.js`, `js/services/hadith.js`
@@ -7791,6 +7855,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `pins`: `js/ui/disclosurePins.js`
 - `pipeline`: `js/domain/hadithStudy.js`
 - `pipelines`: `js/domain/tafsirSearch.js`
+- `pitch`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `place`: `js/app/audioMirrors.js`, `js/app/keepInView.js`, `js/core/i18n/plural.js`, `js/domain/ayahClipboard.js`, `js/services/contentPrefs.js`, `js/services/tasbih.js`, `js/views/ambient.js`
 - `placecount`: `js/core/i18n/plural.js`
 - `placeholders`: `js/ui/skeleton.js`
@@ -7886,11 +7951,12 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `previously`: `js/services/backup.js`
 - `prevpage`: `js/services/mushaf.js`
 - `prevspreadpage`: `js/services/mushaf.js`
+- `price`: `js/core/state/initial.js`
 - `priced`: `js/views/zakat.js`
 - `primary`: `js/domain/homePanels.js`, `js/domain/translationCompare.js`, `js/ui/shell.js`
 - `primitive`: `js/core/fetch.js`, `js/domain/planExport.js`
 - `primitives`: `js/services/hadith.js`
-- `print`: `js/app/kashida.js`, `js/views/certificate.js`
+- `print`: `js/app/kashida.js`, `js/domain/mushafGlyphRows.js`, `js/views/certificate.js`, `js/views/mushafGlyphPage.js`
 - `printable`: `js/app/handlers/journal.js`, `js/views/certificate.js`
 - `printed`: `js/domain/mushafLineRanges.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafReader.js`, `js/views/mushafSurahBanner.js`
 - `privacy`: `js/domain/duaJournal.js`, `js/views/about.js`
@@ -8104,7 +8170,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `renderduacardcanvas`: `js/services/shareCard.js`
 - `rendered`: `js/app/renderer.js`, `js/ui/recitationConsole.js`, `js/views/certificate.js`, `js/views/mushafReader.js`, `js/views/playerBar.js`, `js/views/tajweedPracticeView.js`, `js/views/viewSheets.js`
 - `rendereditor`: `js/views/editor.js`
-- `renderer`: `js/app/boot.js`, `js/app/keepInView.js`, `js/services/tasbih.js`, `js/ui/staleBanner.js`, `js/views/mushafSurahBanner.js`
+- `renderer`: `js/app/boot.js`, `js/app/keepInView.js`, `js/services/tasbih.js`, `js/ui/staleBanner.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafSurahBanner.js`
 - `rendererrorscreen`: `js/app/drawer.js`
 - `renderers`: `js/domain/surahMeta.js`
 - `renderfavorites`: `js/views/favorites.js`
@@ -8287,7 +8353,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `routes`: `js/app/renderer.js`, `js/core/config/views.js`, `js/ui/shell.js`
 - `routeworkerreply`: `js/app/hadithData.js`
 - `routing`: `js/app/inputs.js`
-- `rows`: `js/app/offlineProbe.js`, `js/views/category.js`
+- `rows`: `js/app/offlineProbe.js`, `js/domain/mushafGlyphRows.js`, `js/views/category.js`
+- `rowsforpage`: `js/domain/mushafGlyphRows.js`
 - `rule`: `js/app/dataCache.js`, `js/core/config/nav.js`, `js/core/config/quran.js`, `js/core/i18n/plural.js`, `js/domain/hadithClipboard.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/ui/overlayPress.js`, `js/views/mushafAyahMarkup.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
 - `ruleenabled`: `js/domain/tajweed.js`
 - `ruleinconvention`: `js/domain/tajweed.js`
@@ -8541,7 +8608,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sites`: `js/domain/tajweedSites.js`
 - `sits`: `js/app/readingTimer.js`
 - `sitting`: `js/domain/completedCards.js`
-- `size`: `js/domain/grammarDrill.js`, `js/domain/readerWindow.js`, `js/domain/roots.js`, `js/domain/tajweedPractice.js`, `js/services/hadith.js`, `js/views/journal.js`
+- `size`: `js/domain/grammarDrill.js`, `js/domain/mushafGlyphRows.js`, `js/domain/readerWindow.js`, `js/domain/roots.js`, `js/domain/tajweedPractice.js`, `js/services/hadith.js`, `js/views/journal.js`, `js/views/mushafGlyphPage.js`
 - `sizes`: `js/core/config/app.js`, `js/domain/searchPagination.js`
 - `skeleton`: `js/domain/tafsirRequests.js`
 - `skeletonayahcards`: `js/ui/skeleton.js`
@@ -8787,7 +8854,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `testable`: `js/app/updatePrompt.js`, `js/domain/adhkarTiming.js`, `js/domain/khatma.js`
 - `tested`: `js/domain/reflections.js`, `js/services/appBadge.js`, `js/services/mediaSession.js`, `js/views/onboardingPanel.js`
 - `tests`: `js/domain/hifz.js`, `js/services/notifications.js`
-- `text`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/domain/duaJournal.js`, `js/domain/gestures.js`, `js/domain/quranSearch.js`, `js/domain/tafsirRequests.js`, `js/domain/tafsirSearch.js`, `js/domain/whatsNew.js`, `js/domain/writingExport.js`, `js/services/speech.js`, `js/views/ambient.js`, `js/views/journal.js`, `js/views/mushafPageFind.js`, `js/views/mutashabihat.js`, `js/views/offline.js`, `js/views/studyContext.js`
+- `text`: `js/core/config/quran.js`, `js/core/config/views.js`, `js/domain/duaJournal.js`, `js/domain/gestures.js`, `js/domain/quranSearch.js`, `js/domain/tafsirRequests.js`, `js/domain/tafsirSearch.js`, `js/domain/whatsNew.js`, `js/domain/writingExport.js`, `js/services/speech.js`, `js/views/ambient.js`, `js/views/journal.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafPageFind.js`, `js/views/mutashabihat.js`, `js/views/offline.js`, `js/views/studyContext.js`
 - `texts`: `js/domain/hadithStudy.js`, `js/domain/tafsirRequests.js`
 - `theirs`: `js/domain/writingExport.js`
 - `theme`: `js/core/config/views.js`, `js/core/theme.js`, `js/domain/dailyAyah.js`, `js/ui/shell.js`
@@ -8903,6 +8970,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `units`: `js/domain/zakat.js`
 - `unkn`: `js/views/favorites.js`
 - `unknown`: `js/core/migration.js`, `js/domain/grades.js`, `js/domain/homePanels.js`, `js/ui/missingData.js`
+- `unstretch`: `js/app/kashida.js`
 - `until`: `js/domain/sleepTimer.js`, `js/domain/timezone.js`, `js/services/alertTriggers.js`
 - `unwireaudioshortcutsfortests`: `js/app/audioEngine.js`
 - `upcomingfastingdays`: `js/domain/fasting.js`
@@ -9031,6 +9099,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `witheffectivetargets`: `js/services/contentPrefs.js`
 - `within`: `js/views/mushafPageFind.js`
 - `without`: `js/app/offlineProbe.js`, `js/views/calendar.js`, `js/views/hadithCard.js`
+- `withoutzakatprices`: `js/core/state/initial.js`
 - `withstore`: `js/core/idb/openDB.js`
 - `witr`: `js/domain/sunnah.js`
 - `witrstreak`: `js/domain/sunnah.js`
@@ -9038,7 +9107,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `wizardstepindex`: `js/domain/onboarding.js`
 - `wmm2025`: `js/domain/wmm-coefs.js`, `js/domain/wmm.js`
 - `wmm2025cof`: `js/domain/wmm-coefs.js`
-- `word`: `js/core/config/quran.js`, `js/core/state/slices/quran.js`, `js/domain/grammarDrill.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/domain/wordStudy.js`, `js/views/roots.js`
+- `word`: `js/core/config/quran.js`, `js/core/state/slices/quran.js`, `js/domain/grammarDrill.js`, `js/domain/mushafGlyphRows.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/domain/wordStudy.js`, `js/views/roots.js`
 - `wordaffixlabels`: `js/domain/wordStudy.js`
 - `wordbookmarkkey`: `js/domain/wordStudy.js`
 - `wordcount`: `js/core/i18n/plural.js`
@@ -9081,7 +9150,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `yearly`: `js/ui/calendarModals.js`
 - `yieldfullsurahplayer`: `js/app/audioEngine.js`
 - `zaka`: `js/domain/khatma.js`
-- `zakat`: `js/app/inputs.js`, `js/domain/adhkarTiming.js`, `js/domain/zakat.js`, `js/views/zakat.js`
+- `zakat`: `js/app/inputs.js`, `js/core/state/initial.js`, `js/domain/adhkarTiming.js`, `js/domain/zakat.js`, `js/views/zakat.js`
 - `zakatable`: `js/domain/zakat.js`
 - `zero`: `js/domain/planExport.js`, `js/services/dhikrAudio.js`
 - `zonelocalhours`: `js/domain/timezone.js`
@@ -9297,8 +9366,10 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-bookmark-labels.test.js` — (C69) the two removal controls name what they remove. One deletes a folder and leaves its bookmarks unfiled; the other removes one bookmark immediately. Both used to announce "Delete". (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
 - `tests/mushaf-cache-settings-590.test.js` — (v5.9.0) P2/E gates. 1. The mushaf page store stays bounded (48 most-recent docs) no matter how far a reading session flips. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/views/tafsirPanel.js`)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
+- `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)
+- `tests/mushaf-glyphs.test.js` — the glyph stream is the print's, line for line. The build aligns the published word records to our units by TEXT, because the records are segmented by quran.com and we are not (they split 22:57 into … (pins: —)
 - `tests/mushaf-juz-label.test.js` — (v5.17.314) a medallion with nothing to name. The rendered-language sweep caught «الجزء undefined · ١/٨ تقريبًا» in the mushaf page's juz medallion on the tablet matrix. A facing page whose (pins: `../js/views/mushafReader.js`)
-- `tests/mushaf-line-coverage.test.js` — every token of every verse reaches the page, exactly once. The grid (data/mushaf/lines.json) names, per printed line, which words of (pins: `../js/domain/mushafLineRanges.js`)
+- `tests/mushaf-line-coverage.test.js` — every word of every ayah reaches a line, exactly once, counted the way the page counts it. WHY THIS EXISTS (2026-12-28). A check run against the verse corpus (pins: —)
 - `tests/mushaf-line-division.test.js` — the committed grid is what the build produces from the print's own division, and the two numberings stay apart. The grid has two numbers in it and they are not the same number: (pins: —)
 - `tests/mushaf-lines.test.js` — - the committed page-line grid is checked against the page data it is drawn from. android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V2 (pins: —)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
@@ -9320,6 +9391,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mute-survives-navigate.test.js` — C29b: the mute chip mirrors an audio-engine flag that navigation never touches, so NAVIGATE must not reset it. (The webkit player-chrome "m" flake: a mushaf bookmark sync NAVIGATE landing after the k… (pins: `../js/core/state/initial.js`, `../js/core/state/reducer.js`)
 - `tests/nav-chrome.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/core/config/nav.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/ui/shell.js`)
 - `tests/nav-reachability.test.js` — REORGANISATION-PLAN.md Phase 0 + IA-7. INSTRUMENT BEFORE MOVING. This file is TEST-ONLY: it imports the real route→section map (DOORS from js/core/config/nav.js — the single source (pins: `../js/core/config.js`, `../js/core/config/nav.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
+- `tests/no-invented-counts.test.js` — C105 (v5.17.378), second pass Same fault as the Zakat price, in three smaller places: a number field that arrives already holding a number the reader did not type, one tap from being (pins: `../js/core/state/initial.js`, `../js/views/editor.js`, `../js/views/prayer.js`, `../js/views/tasbih.js`)
 - `tests/notifications-dedup.test.js` — F-007: the persisted day-dedup is shared across tabs. A sibling tab's write must invalidate our cache (storage event) and never be clobbered by ours (merge-on-write). (pins: `../js/services/notifications.js`)
 - `tests/notifications.test.js` — reminder catch-up window (pure helper) (pins: `../js/services/notifications.js`)
 - `tests/nudge.test.js` — v3.25.0, the gentle "it's been a while" line. Three layers, mirroring the feature's shape: 1. pure decision logic (js/nudge.js) against hostile shapes; (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/nudge.js`, `../js/views/home.js`)
@@ -9537,6 +9609,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/worship.test.js` — (no header comment) (pins: `../js/core/state/slices/worship.js`, `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/domain/worship.js`, `../js/views/home.js`)
 - `tests/writing-export.test.js` — (v5.17.194, C26) "Export my writing": one plain-text file of the person's own words. Pure builder + wiring pins. TZ is pinned: the file's date lines are device-local days. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/writingExport.js`, `../js/views/settings.js`)
 - `tests/zakat-deslopify.test.js` — (no header comment) (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/views/zakat.js`)
+- `tests/zakat-invented-price.test.js` — C105 (v5.17.378) The defect: the calculator could show a gold price the reader never typed (a stored price carried over from another day, or a value the browser (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/core/state/restore.js`, `../js/domain/zakat.js`, `../js/views/zakat.js`)
 - `tests/zakat.test.js` — pure-logic tests for the Zakat calculator module. Run: node --test tests/zakat.test.js (pins: `../js/domain/zakat.js`)
 
 ## Allowlist

@@ -37,6 +37,9 @@ import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
 import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
 import { installCleanCopy, stretchAll, unstretch } from './kashida.js';
+import { MEASURE_PX, fontFamilyFor, metricsFor } from '../domain/mushafGlyphRows.js';
+import { fitGlyphLines } from '../views/mushafGlyphPage.js';
+import { ensureGlyphFontFace } from './lazyData.js';
 
 export const FIT_MIN = 0.6;
 export const FIT_MAX = 2.2;
@@ -1050,10 +1053,109 @@ export function deactivateMushafAutoFit() {
   }
 }
 
+/**
+ * THE GLYPH PAGE'S ONE POST-RENDER PASS, and the guard that makes it safe.
+ *
+ * The page's glyphs are drawn in the print's own font, fetched per page from the
+ * CDN. The glyph page ships HIDDEN and the text page is drawn underneath it, so
+ * this pass decides which of the two the reader sees:
+ *
+ *   - the font is fetched and its byte length checked (a truncated file renders
+ *     a wrong face and reports no error, so bytes are the only honest test);
+ *   - the face is loaded, and layout is awaited through document.fonts.ready,
+ *     because a load event is not a promise that the page has been re-laid;
+ *   - only then is the glyph page revealed and the text page hidden.
+ *
+ * If any of that fails the reader keeps exactly the page they had before this
+ * feature existed. What must never happen is the fallback face justified to the
+ * print's measure: that is a wrong page with no error attached to it.
+ */
+let glyphPassToken = 0;
+const glyphFaces = new Map();
+
+/**
+ * Register the page's face with the document and wait until it is usable.
+ * FontFace.load() is the only promise that means "these bytes parsed into a
+ * face"; document.fonts.load() on a CSS-declared family can resolve against a
+ * face the browser has not laid out yet.
+ */
+async function loadGlyphFace(page) {
+  const family = fontFamilyFor(page);
+  const known = glyphFaces.get(page);
+  if (known) return known;
+  const promise = (async () => {
+    const arrived = await ensureGlyphFontFace(page);
+    if (!arrived.ok) return arrived;
+    try {
+      const face = new window.FontFace(family, arrived.buffer);
+      document.fonts.add(face);
+      await face.load();
+      return arrived;
+    } catch (err) {
+      return { ok: false, bytes: arrived.bytes, reason: `face failed: ${err?.message || err}` };
+    }
+  })();
+  glyphFaces.set(page, promise);
+  return promise;
+}
+
+function scheduleGlyphPagePass() {
+  const host = document.querySelector('.mushaf-glyph-host');
+  if (!host || host.dataset.revealed === '1') return;
+  const page = Number(host.dataset.glyphPage || 0);
+  if (!page) return;
+  const token = ++glyphPassToken;
+  const run = async () => {
+    if (token !== glyphPassToken) return;
+    const family = fontFamilyFor(page);
+    const arrived = await loadGlyphFace(page);
+    host.dataset.fontBytes = String(arrived.bytes || 0);
+    if (!arrived.ok) {
+      // The text page underneath stays: the reader sees the page they had before.
+      host.dataset.glyphFallback = arrived.reason;
+      return;
+    }
+    // (Main, 09:05) a load event is not a promise that the page has been re-laid,
+    // so the fit waits for the document's own layout pass as well.
+    try {
+      await document.fonts.ready;
+    } catch {
+      /* the face already loaded; nothing to wait for */
+    }
+    if (token !== glyphPassToken) return;
+    const root = host.querySelector('.mushaf-lines--glyph');
+    if (!root) return;
+    const pageEl = host.closest('.mushaf-page') || host.parentElement;
+    const width = pageEl ? pageEl.getBoundingClientRect().width : 0;
+    const metrics = width ? metricsFor(width) : { measure: MEASURE_PX, size: 20.6, pitch: 49.1 };
+    root.style.setProperty('--mushaf-glyph-family', `"${family}"`);
+    root.style.setProperty('--mushaf-glyph-measure', `${metrics.measure.toFixed(1)}px`);
+    root.style.setProperty('--mushaf-glyph-size', `${metrics.size.toFixed(2)}px`);
+    root.style.setProperty('--mushaf-glyph-pitch', `${metrics.pitch.toFixed(2)}px`);
+    // Reveal first, then measure: a hidden element has no layout to measure.
+    host.hidden = false;
+    const textBlock = host.nextElementSibling;
+    if (textBlock) textBlock.hidden = true;
+    host.dataset.revealed = '1';
+    const report = fitGlyphLines(root, root.getBoundingClientRect().width);
+    host.dataset.maxGap = String(+report.maxGap.toFixed(2));
+    host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
+  };
+  if (typeof requestAnimationFrame === 'function')
+    requestAnimationFrame(() => requestAnimationFrame(run));
+  else run();
+}
+
 /** Store-subscription hook (called per dispatch from app/stateSub.js):
  *  the engine owns exactly one lifecycle — fullscreen mushaf with a
  *  loaded page. Anything else tears it down and clears its var. */
 export function updateMushafAutoFitLifecycle(state) {
+  // (v5.17.377) The print's page needs no fit, but it does need its font and its
+  // gaps, and both are known only after the font has arrived. Cheap and
+  // idempotent: it returns at once when the page on screen is not a glyph page.
+  if (typeof document !== 'undefined' && state.activeView === VIEWS.MUSHAF) {
+    scheduleGlyphPagePass();
+  }
   const shouldRun = state.mushafFullscreen === true && state.activeView === VIEWS.MUSHAF;
   if (shouldRun) activateMushafAutoFit();
   else deactivateMushafAutoFit();

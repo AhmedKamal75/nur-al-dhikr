@@ -2,6 +2,7 @@ import { createAsyncResource } from './asyncResource.js';
 import { cancelBulkResources } from './bulkResources.js';
 import { rt } from './rt.js';
 import { fetchJSON, isMissingResourceError, isTimeoutError } from './net.js';
+import { fetchWithTimeout } from '../core/fetch.js';
 import {
   clearQuranDataFetches,
   dispatchSurahDoc,
@@ -10,6 +11,7 @@ import {
 } from './quranData.js';
 
 import {
+  MUSHAF_GLYPH_FONT_URL,
   MUSHAF_LINES_URL,
   MUSHAF_META_URL,
   MUSHAF_PAGE_COUNT,
@@ -69,6 +71,7 @@ import * as soundDesign from '../services/soundDesign.js';
 
 const quranSurahFetchesInFlight = new Set();
 const mushafPageFetchesInFlight = new Map();
+let mushafGlyphsInFlight = null;
 const quranWordsFetchesInFlight = new Map();
 const tafsirTextFetchesInFlight = new Map();
 let lazyDataGeneration = 0;
@@ -109,7 +112,67 @@ function isCurrentGeneration(generation) {
   return generation === lazyDataGeneration;
 }
 
+/**
+ * (v5.17.377) The print's glyph stream: one file for all 604 pages, fetched once
+ * per session. If it has not arrived, or a page is not in it, the reader draws
+ * our text exactly as before - the fallback is the old page, never a blank one.
+ */
+function ensureMushafGlyphs() {
+  if (store.getState().mushaf.glyphs) return Promise.resolve(true);
+  if (mushafGlyphsInFlight) return mushafGlyphsInFlight;
+  const generation = lazyDataGeneration;
+  const request = fetchJSON('data/mushaf/glyphs.json')
+    .then((doc) => {
+      if (!isCurrentGeneration(generation)) return false;
+      store.dispatch(actions.setMushafGlyphs(doc));
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => {
+      mushafGlyphsInFlight = null;
+    });
+  mushafGlyphsInFlight = request;
+  return request;
+}
+
+/**
+ * (2026-12-28, 5.17.377) THE PAGE'S FACE, fetched once per page.
+ *
+ * The glyph page cannot be drawn without the print's own font for that page, and
+ * the byte length is the only honest test that it arrived: a truncated woff2
+ * still parses into a face and reports no error, and a fallback face justified to
+ * the print's measure is a wrong page with nothing attached to say so. So the
+ * fetch reports its byte count, and the caller reveals the page only on success.
+ *
+ * Goes through core/fetch.js like every other request: a hung CDN socket must not
+ * pin the pass that decides which page the reader sees.
+ */
+const glyphFontFetches = new Map();
+export function ensureGlyphFontFace(page) {
+  const key = Number(page);
+  if (!Number.isFinite(key) || key < 1) {
+    return Promise.resolve({ ok: false, bytes: 0, reason: 'no page' });
+  }
+  const existing = glyphFontFetches.get(key);
+  if (existing) return existing;
+  const request = fetchWithTimeout(MUSHAF_GLYPH_FONT_URL(key), { cache: 'force-cache' })
+    .then(async (res) => {
+      if (!res.ok) return { ok: false, bytes: 0, reason: `http ${res.status}` };
+      const buf = await res.arrayBuffer();
+      // The smallest page font in this set is 40KB and the largest 200KB; a file
+      // far below that is truncated, which no font error event would report.
+      if (buf.byteLength < 20000) {
+        return { ok: false, bytes: buf.byteLength, reason: 'short file' };
+      }
+      return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
+    })
+    .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
+  glyphFontFetches.set(key, request);
+  return request;
+}
+
 function ensureMushafPage(key) {
+  ensureMushafGlyphs();
   if (store.getState().mushaf.pages[key]) return Promise.resolve(true);
   const existing = mushafPageFetchesInFlight.get(key);
   if (existing) return existing;

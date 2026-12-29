@@ -5306,6 +5306,12 @@ body.is-mushaf-dragging #main .mushaf-book {
   margin-inline: auto;
   display: block;
 }
+.mushaf-lines--glyph {
+  /* The page's own font, declared by the renderer once the face is confirmed.
+     Until then the page is hidden and the text page underneath is what shows. */
+  --mushaf-glyph-family: inherit;
+  font-family: var(--mushaf-glyph-family);
+}
 .mushaf-glyph-line {
   display: flex;
   flex-direction: row;
@@ -5358,13 +5364,43 @@ body.is-mushaf-dragging #main .mushaf-book {
 }
 .mushaf-glyph-corner::before,
 .mushaf-glyph-corner::after {
-  content: "";
+  content: '';
   position: absolute;
   background: var(--mushaf-gold, #a8823a);
 }
-.mushaf-glyph-corner::before { inline-size: 16px; block-size: 1.5px; }
-.mushaf-glyph-corner::after { inline-size: 1.5px; block-size: 16px; }
-.mushaf-glyph-corner--tl { top: 4px; left: 4px; }
-.mushaf-glyph-corner--tr { top: 4px; right: 4px; transform: scaleX(-1); }
-.mushaf-glyph-corner--bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
-.mushaf-glyph-corner--br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+.mushaf-glyph-corner::before {
+  inline-size: 16px;
+  block-size: 1.5px;
+}
+.mushaf-glyph-corner::after {
+  inline-size: 1.5px;
+  block-size: 16px;
+}
+.mushaf-glyph-corner--tl {
+  top: 4px;
+  left: 4px;
+}
+.mushaf-glyph-corner--tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+.mushaf-glyph-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+.mushaf-glyph-corner--br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1, -1);
+}
+
+/* The glyph page ships hidden and is revealed only once its font is confirmed:
+   the text page underneath is what the reader keeps if the font never arrives. */
+.mushaf-glyph-host[hidden] {
+  display: none;
+}
+.mushaf-glyph-host {
+  position: static;
+}

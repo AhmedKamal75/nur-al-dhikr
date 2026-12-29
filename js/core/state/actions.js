@@ -128,6 +128,10 @@ export const actions = {
   setQuranBookmark: (surah) => ({ type: 'QURAN_BOOKMARK_SET', surah }),
   setMushafMeta: (meta, lines = null) => ({ type: 'MUSHAF_META_LOADED', meta, lines }),
   setMushafPage: (page, doc) => ({ type: 'MUSHAF_PAGE_LOADED', page: String(page), doc }),
+  // (v5.17.377) The print's glyph stream: 604 pages of glyph codes in one file,
+  // fetched once. The fonts are never here - they are fetched per page from the
+  // CDN and cached by the service worker.
+  setMushafGlyphs: (glyphs) => ({ type: 'MUSHAF_GLYPHS_LOADED', glyphs }),
   // (2026-12-26) `anchor` is the ayah the reader is at ({surah, ayah}) — the
   // part of the bookmark that survives a page being repaginated.
   setMushafBookmark: (page, anchor) => ({

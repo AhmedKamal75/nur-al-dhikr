@@ -316,6 +316,8 @@ const APP_SHELL = [
   'js/views/mood.js',
   'js/views/mushafBookmarks.js',
   'js/views/mushafAyahMarkup.js',
+  'js/views/mushafGlyphPage.js',
+  'js/domain/mushafGlyphRows.js',
   'js/views/mushafSheet.js',
   'js/views/mushafJump.js',
   'js/views/mushafPlayer.js',
