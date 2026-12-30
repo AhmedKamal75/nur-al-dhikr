@@ -433,3 +433,9 @@ quoted for, and 323 of the 329 cards already read this way. The adhkar data
 uses transliterations and that is its own convention, not this one. The cards
 that still carry a transliterated title are brought to this convention as they
 are touched, not in one sweep.
+
+One limit worth knowing before writing notes that differ: a card has one Arabic
+notes slot (`reference.reference_ar.notes`) and `noteFor()` serves it to both the
+reference row and the card-level notes row. A card whose two English notes say
+different things therefore cannot say both in Arabic. Write the Arabic so it is
+complete in either row until the schema grows a second slot.

@@ -181,7 +181,7 @@
             "url": "",
             "notes": "Wording matches Sunan Ibn Majah 3868, whose evening form ends al-masir. Jami' at-Tirmidhi 3391 carries the same opening; its evening form ends an-nushur. No grade recorded: the Sahih previously shown came with Jami' at-Tirmidhi 3391, which does not carry this wording, and the corpus carries no grading field.",
             "reference_ar": {
-              "notes": "حُذف فضل الدعاء: الحديث المذكور (الترمذي 3391) رواية أخرى، ولفظ هذا الدعاء عند ابن ماجه 3868."
+              "notes": "لا حكم مذكور، وحُذف الفضل: الحديث المذكور (الترمذي 3391) رواية أخرى، ولفظ هذا الدعاء عند ابن ماجه 3868."
             }
           },
           "grade": "Unknown",
@@ -803,7 +803,7 @@
             "url": "",
             "notes": "Also in Sunan Abi Dawud 3850 and Sunan Ibn Majah 3283. No grade recorded: the Sahih previously shown came from Sahih Muslim 2715, which does not carry these words, and the corpus carries no grading field.",
             "reference_ar": {
-              "notes": "لا حكم مذكور: الصحّة كانت لمسلم 2715، ولفظ الدعاء عند الترمذي 3457 وأبي داود 3850 وابن ماجه 3283."
+              "notes": "لا حكم مذكور: الصحّة كانت لمسلم 2715، وهو لا يحمل هذا اللفظ؛ ولفظ الدعاء عند الترمذي 3457 وأبي داود 3850 وابن ماجه 3283، ولا يوجد عندنا حكم مسجّل له."
             }
           },
           "grade": "Unknown",
@@ -851,7 +851,7 @@
             "url": "",
             "notes": "Also in Sunan Ibn Majah 1747. No grade recorded: the corpus carries no grading field, and the Hasan previously shown belonged to Jami' at-Tirmidhi 807, which does not carry these words.",
             "reference_ar": {
-              "notes": "لا حكم مذكور: الحسن كان للترمذي 807، ولفظ الدعاء عند أبي داود 3854 وابن ماجه 1747."
+              "notes": "لا حكم مذكور: الحسن كان للترمذي 807، وهو لا يحمل هذا اللفظ؛ ولفظ الدعاء عند أبي داود 3854 وابن ماجه 1747، ولا يوجد عندنا حكم مسجّل له."
             }
           },
           "grade": "Unknown",
