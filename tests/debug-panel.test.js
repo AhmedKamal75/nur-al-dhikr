@@ -1,0 +1,91 @@
+/**
+ * tests/debug-panel.test.js — the panel reads as a reader's, not an engineer's.
+ *
+ * He opens it once, on a phone, in Arabic. So: a number always carries its unit,
+ * a slow operation always carries the real name of the function that was slow,
+ * and the panel says plainly when nothing has been recorded rather than showing
+ * a zero that looks like a measurement.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { perfMark, perfReset, perfSetVerbose } from '../js/core/perf.js';
+import { buildDebugPanelHTML, debugExportText, gestureSummary } from '../js/views/debugPanel.js';
+
+const labels = {
+  title: 'الوقت',
+  slowest: 'الأبطأ',
+  kept: 'محفوظ',
+  firstMove: 'من اللمس لأول حركة',
+  surfaces: 'بناء الصفحة',
+  drag: 'السحب',
+  commit: 'وصول الصفحة',
+  empty: 'مفيش لمسة متسجلة',
+  page: 'صفحة',
+  send: 'ابعت السجل',
+  clear: 'امسح',
+};
+
+test('before anything is recorded the panel says so instead of showing a zero', () => {
+  perfReset();
+  perfSetVerbose(true);
+  const summary = gestureSummary();
+  assert.equal(summary, null);
+  const html = buildDebugPanelHTML(labels);
+  assert.ok(html.includes(labels.empty), 'says nothing is recorded');
+  assert.ok(!/\b0 ms\b/.test(html), 'no zero dressed up as a measurement');
+});
+
+test('the summary names the part of the gesture that took the time', () => {
+  perfReset();
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.firstMove', 874, { page: 4 });
+  perfMark('mushafSwipe.surfaces', 611, { built: 'incoming', page: 5 });
+  perfMark('mushafSwipe.paint', 4, { dx: 60 });
+  perfMark('mushafSwipe.commit', 310, { turn: 'next' });
+  const summary = gestureSummary();
+  assert.equal(summary.name, 'mushafSwipe.firstMove');
+  assert.equal(summary.ms, 874);
+  assert.equal(summary.rows.length, 4, 'all four parts of the gesture are listed');
+  assert.equal(summary.rows.find((r) => r.name === 'mushafSwipe.commit').ms, 310);
+  perfSetVerbose(false);
+});
+
+test('every number in the panel carries its unit, and the page where there is one', () => {
+  perfReset();
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.firstMove', 874, { page: 4 });
+  perfMark('mushafSwipe.commit', 310, { turn: 'next' });
+  const html = buildDebugPanelHTML(labels);
+  assert.ok(html.includes('874 ms'), html);
+  assert.ok(html.includes('310 ms'), html);
+  assert.ok(html.includes(`${labels.page} 4`), 'the page a gesture started on is shown');
+  assert.ok(!/>\s*874\s*</.test(html), 'no bare number without a unit');
+  perfSetVerbose(false);
+});
+
+test('the panel uses the labels it is given and never invents Arabic', () => {
+  perfReset();
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.firstMove', 874, { page: 4 });
+  const html = buildDebugPanelHTML(labels);
+  for (const value of [labels.title, labels.firstMove, labels.send, labels.clear]) {
+    assert.ok(html.includes(value), `panel shows ${value}`);
+  }
+  // With no labels the panel falls back to the English it was written with, which
+  // is visible and wrong rather than silently missing.
+  const bare = buildDebugPanelHTML({});
+  assert.ok(bare.includes('Touch to first movement'), 'English fallback is visible');
+  perfSetVerbose(false);
+});
+
+test('the export is raw: real function names, no decoration', () => {
+  perfReset();
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.surfaces', 611, { built: 'incoming', page: 5 });
+  const text = debugExportText();
+  assert.match(text, /^nur-al-dhikr perf v1/);
+  assert.ok(text.includes('mushafSwipe.surfaces'), 'the real name survives to the export');
+  assert.ok(text.includes('built=incoming'), 'the detail survives too');
+  perfSetVerbose(false);
+});

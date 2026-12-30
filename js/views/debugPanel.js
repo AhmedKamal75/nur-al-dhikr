@@ -1,0 +1,116 @@
+/**
+ * js/views/debugPanel.js — the panel the reader opens on his own phone.
+ *
+ * THE PANEL IS FOR A READER, NOT AN ENGINEER. It shows one line per number with
+ * its unit, the name of the operation that took the time, and the one line that
+ * answers the question he actually asked: which part of the gesture took the
+ * time. The export is the raw record and stays raw; the panel does not.
+ *
+ * Labels arrive as an object so the Arabic chrome is supplied by the person who
+ * writes Arabic copy - this file never invents a reader-facing word. Missing
+ * labels fall back to the English they were written with, which is visible and
+ * wrong on purpose rather than silently absent.
+ */
+import { perfSnapshot, perfExport } from '../core/perf.js';
+
+/** The gesture names the app records, in the order a reader feels them. */
+export const GESTURE_ROWS = [
+  { key: 'mushafSwipe.firstMove', labelKey: 'firstMove', unit: 'ms' },
+  { key: 'mushafSwipe.surfaces', labelKey: 'surfaces', unit: 'ms' },
+  { key: 'mushafSwipe.paint', labelKey: 'drag', unit: 'ms' },
+  { key: 'mushafSwipe.commit', labelKey: 'commit', unit: 'ms' },
+];
+
+const DEFAULT_LABELS = {
+  title: 'Timing',
+  slowest: 'Slowest',
+  kept: 'Kept',
+  firstMove: 'Touch to first movement',
+  surfaces: 'Building the page',
+  drag: 'Drag',
+  commit: 'Page commit',
+  empty: 'No gesture recorded yet',
+  page: 'page',
+  send: 'Send the log',
+  clear: 'Clear',
+};
+
+const label = (labels, key) => {
+  const value = labels && labels[key];
+  return typeof value === 'string' && value.trim() ? value : DEFAULT_LABELS[key] || key;
+};
+
+const ms = (value) => `${Math.round(value)} ms`;
+
+/**
+ * The one line that matters: which part of the gesture took the time.
+ *
+ * Returns null when nothing has been recorded, so the panel can say so in its
+ * own words rather than showing a zero that looks like a measurement.
+ */
+export function gestureSummary(snapshot = perfSnapshot()) {
+  const entries = Array.isArray(snapshot.entries) ? snapshot.entries : [];
+  const seen = new Map();
+  for (const entry of entries) {
+    if (!GESTURE_ROWS.some((row) => row.key === entry.name)) continue;
+    const current = seen.get(entry.name);
+    if (!current || entry.ms > current.ms) seen.set(entry.name, entry);
+  }
+  if (!seen.size) return null;
+  let worst = null;
+  for (const [name, entry] of seen) {
+    if (!worst || entry.ms > worst.entry.ms) worst = { name, entry };
+  }
+  return {
+    name: worst.name,
+    ms: Math.round(worst.entry.ms),
+    at: worst.entry.at,
+    page: worst.entry.page ?? null,
+    rows: GESTURE_ROWS.filter((row) => seen.has(row.key)).map((row) => ({
+      name: row.key,
+      labelKey: row.labelKey,
+      ms: Math.round(seen.get(row.key).ms),
+      at: seen.get(row.key).at,
+      page: seen.get(row.key).page ?? null,
+    })),
+  };
+}
+
+/** The panel's HTML. Pure: it reads the buffer and returns a string. */
+export function buildDebugPanelHTML(labels) {
+  const snapshot = perfSnapshot();
+  const summary = gestureSummary(snapshot);
+  const rows = summary
+    ? summary.rows
+        .map(
+          (row) =>
+            `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, row.labelKey)}</span><span class="debug-panel__value">${ms(row.ms)}${
+              row.page != null
+                ? ` <span class="debug-panel__page">${label(labels, 'page')} ${row.page}</span>`
+                : ''
+            }</span></li>`
+        )
+        .join('')
+    : `<li class="debug-panel__row debug-panel__row--empty">${label(labels, 'empty')}</li>`;
+
+  return `
+  <section class="debug-panel" aria-label="${label(labels, 'title')}">
+    <h2 class="debug-panel__title">${label(labels, 'title')}</h2>
+    <ul class="debug-panel__rows">${rows}</ul>
+    <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
+      snapshot.slowest ? `${ms(snapshot.slowest.ms)} — ${snapshot.slowest.name}` : '—'
+    }</span></p>
+    <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
+      snapshot.dropped ? ` (+${snapshot.dropped})` : ''
+    }</span></p>
+    <div class="debug-panel__actions">
+      <button type="button" class="btn btn--primary" data-action="debug-export">${label(labels, 'send')}</button>
+      <button type="button" class="btn" data-action="debug-clear">${label(labels, 'clear')}</button>
+    </div>
+  </section>`;
+}
+
+/** The text the export button hands over. Raw on purpose. */
+export function debugExportText() {
+  return perfExport();
+}
