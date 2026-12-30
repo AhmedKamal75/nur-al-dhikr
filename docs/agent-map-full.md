@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 307 — data files: 34 — tests: 464
+- js modules: 307 — data files: 34 — tests: 465
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1684,7 +1684,7 @@ job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exis
 
 job: the print's page, as rows of glyphs. The page is drawn with the Complex's per-page QCF v2 fonts: one font per page, one glyph per word (and one per ayah medallion), with the geometry of
 
-- exports: `MEASURE_PX` (const), `GLYPH_SIZE_PX` (const), `LINE_PITCH_PX` (const), `COLUMN_FRACTION` (const), `metricsFor` (function), `fontUrlFor` (function), `fontFamilyFor` (function), `rowsForPage` (function), `gapForLine` (function), `gapBoundPx` (function), `isCentred` (function)
+- exports: `MEASURE_PX` (const), `GLYPH_SIZE_PX` (const), `LINE_PITCH_PX` (const), `COLUMN_FRACTION` (const), `metricsFor` (function), `fontUrlFor` (function), `fontFamilyFor` (function), `rowsForPage` (function), `gapForLine` (function), `gapBoundPx` (function), `isCentred` (function), `markGlyphFontReady` (function), `glyphFontReady` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4656,6 +4656,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `getWord`: `js/domain/wordStudy.js`
 - `globalAyahNumber`: `js/services/mushaf.js`
 - `glyphFontFaceCSS`: `js/views/mushafGlyphPage.js`
+- `glyphFontReady`: `js/domain/mushafGlyphRows.js`
 - `glyphFrameHTML`: `js/views/mushafGlyphPage.js`
 - `glyphPageHTML`: `js/views/mushafGlyphPage.js`
 - `glyphRowHTML`: `js/views/mushafGlyphPage.js`
@@ -4890,6 +4891,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `markCelebration`: `js/domain/celebrate.js`
 - `markDayFired`: `js/services/notifications.js`
 - `markDispatch`: `js/services/gapTelemetry.js`
+- `markGlyphFontReady`: `js/domain/mushafGlyphRows.js`
 - `markMemorized`: `js/domain/hifz.js`
 - `markMemorizedKey`: `js/domain/hifz.js`
 - `markSurahMissing`: `js/services/moshafAvailability.js`
@@ -6979,6 +6981,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gloss`: `js/domain/grammarDrill.js`, `js/domain/tasbihMeaning.js`
 - `glyph`: `js/core/config/quran.js`, `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `glyphfontfacecss`: `js/views/mushafGlyphPage.js`
+- `glyphfontready`: `js/domain/mushafGlyphRows.js`
 - `glyphframehtml`: `js/views/mushafGlyphPage.js`
 - `glyphpagehtml`: `js/views/mushafGlyphPage.js`
 - `glyphrowhtml`: `js/views/mushafGlyphPage.js`
@@ -7476,6 +7479,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `markdayfired`: `js/services/notifications.js`
 - `markdispatch`: `js/services/gapTelemetry.js`
 - `marked`: `js/domain/hifz.js`
+- `markglyphfontready`: `js/domain/mushafGlyphRows.js`
 - `marking`: `js/app/tickers.js`
 - `markmemorized`: `js/domain/hifz.js`
 - `markmemorizedkey`: `js/domain/hifz.js`
@@ -9466,6 +9470,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-partial-page.test.js` — (no header comment) (pins: `../js/domain/mushafLineRanges.js`)
 - `tests/mushaf-render-draws-glyph-page.test.js` — the view can be made to draw the print page in a test at all. (2026-12-29) Three times today an assertion about this surface could not be (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafReader.js`, `./helpers/mushaf-page.mjs`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
+- `tests/mushaf-reveal-survives-render.test.js` — a re-render must not put the text page back under a reader who is reading the print page. (2026-12-30) THE DEFECT, measured on the page at 390x844 with 4x CPU: the (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafReader.js`, `./helpers/mushaf-page.mjs`)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf-search.test.js` — the mushaf-search gap (v5.17.28): 1. resolvePage lives ONLY in services/mushaf.js — search.js imports it from there (v5.17.41 removed the deprecated surahPlayback re-export, (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/services/surahPlayback.js`, `../js/views/search.js`)
 - `tests/mushaf-session.test.js` — v5.2.9: the last multi-owner transients live in state.mushafSession (bookmark folder filter, study tafsir tab): sanitized at the reducer boundary, invisible to persistence, read by (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)

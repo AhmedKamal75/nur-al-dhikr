@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.385 - The page stays still under your hand
+
+Date: 2026-12-30
+
+- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn.
+
+Arabic title: الصفحة بقت ثابتة تحت إيدك
+
+Arabic: على الصفحة المطبوعة، الخط مبقش بيتغيّر وإنت بتقرأ. كان كل تحديث صغير في البرنامج بيرجّع الصفحة لحظة ويرسمها تاني — حتى التحديث اللي بيسجّل إنك قلبت الصفحة.
+
 ## v5.17.384 - One tap opens a verse
 
 Date: 2026-12-29

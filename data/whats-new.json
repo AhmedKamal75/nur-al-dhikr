@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.385",
+      "title": "The page stays still under your hand",
+      "titleAr": "الصفحة بقت ثابتة تحت إيدك",
+      "date": "2026-12-30",
+      "en": "On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn.",
+      "ar": "على الصفحة المطبوعة، الخط مبقش بيتغيّر وإنت بتقرأ. كان كل تحديث صغير في البرنامج بيرجّع الصفحة لحظة ويرسمها تاني — حتى التحديث اللي بيسجّل إنك قلبت الصفحة."
+    },
+    {
       "version": "5.17.384",
       "title": "One tap opens a verse",
       "titleAr": "دوسة واحدة بتفتح الآية",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "A page now counts once you have spent time on it",
       "ar": "صارت تُحسب بعد أن تقف عليها"
-    },
-    {
-      "version": "5.17.380",
-      "title": "The surah's name and the basmala, on the page",
-      "titleAr": "اسم السورة والبسملة على الصفحة",
-      "date": "2026-12-29",
-      "en": "On the first page of every surah, the surah's name and the basmala were missing and their place stood empty. They are now drawn where the page puts them. …",
-      "ar": "في أول صفحة من كل سورة، كان اسم السورة والبسملة يغيبان ويبقى مكانهما فارغًا. صارا يُرسمان في مكانهما من الصفحة."
     }
   ]
 }
