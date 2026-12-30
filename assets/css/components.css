@@ -3891,6 +3891,19 @@ a.view-sheet__row {
 .debug-panel__label {
   color: var(--color-text-muted, #5a6b60);
 }
+/* (2026-12-30) THE CHANNEL ROW HAD NO RULE AT ALL, so its two spans ran together and the
+   panel printed "workerwired, nothing yet" - a state that reads as part of the name. Same
+   shape as the rows above: the name, then its state, aligned and separated. */
+.debug-panel__channel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.debug-panel__channel-state {
+  color: var(--color-text-muted, #5a6b60);
+  text-align: end;
+}
 .debug-panel__value {
   font-variant-numeric: tabular-nums;
   text-align: end;
