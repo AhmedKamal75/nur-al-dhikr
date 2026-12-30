@@ -18,6 +18,10 @@ export const GESTURE_ROWS = [
   { key: 'mushafSwipe.firstMove', labelKey: 'firstMove', unit: 'ms' },
   { key: 'mushafSwipe.surfaces', labelKey: 'surfaces', unit: 'ms' },
   { key: 'mushafSwipe.paint', labelKey: 'drag', unit: 'ms' },
+  // (2026-12-30, verdict on acc8819d) THE SLIDE AND THE COMMIT ARE TWO NUMBERS.
+  // The commit used to include the settle animation, so a row labelled "until
+  // the page appears" reported 183ms of slide against a 4ms render.
+  { key: 'mushafSwipe.settle', labelKey: 'settle', unit: 'ms' },
   { key: 'mushafSwipe.commit', labelKey: 'commit', unit: 'ms' },
 ];
 
@@ -29,9 +33,11 @@ const DEFAULT_LABELS = {
   surfaces: 'Building the page',
   drag: 'Drag',
   commit: 'Page commit',
+  settle: 'The page sliding into place',
   empty: 'No gesture recorded yet',
   units: 'Times in milliseconds',
   page: 'page',
+  methods: 'Methods this session, slowest in bold',
   send: 'Send the log',
   clear: 'Clear',
 };
@@ -115,8 +121,61 @@ export function pageTraceLines(snapshot = perfSnapshot(), limit = 14) {
     });
 }
 
+/**
+ * (2026-12-30) ONE LINE PER METHOD, in the panel.
+ *
+ * The reader asked for print lines per method: the name, when it was called and
+ * how long it took, readable on his own phone. Every `method.*` entry in the
+ * stream is one call; the slowest of the lines being shown is the one marked, so
+ * the mark and the durations beside it are the same measurement - it is the
+ * largest `ms` in this array, not a second comparison that could disagree.
+ */
+export function methodLines(snapshot = perfSnapshot(), limit = 40) {
+  const all = (Array.isArray(snapshot.entries) ? snapshot.entries : [])
+    // The turn's own stages are recorded by the swipe module under its own
+    // names (mushafSwipe.*); they are methods the reader feels, so they are
+    // lines in this list too, not a second table with a second meaning.
+    .filter(
+      (entry) =>
+        String(entry.name || '').startsWith('method.') ||
+        String(entry.name || '').startsWith('mushafSwipe.')
+    );
+  let slowestEntry = null;
+  for (const entry of all) {
+    if (!slowestEntry || Number(entry.ms) > Number(slowestEntry.ms)) slowestEntry = entry;
+  }
+  // THE SLOWEST IS THE FIRST LINE, always, and the rest follow newest-last. The
+  // list scrolls, so a slowest that happened a minute ago would sit below the
+  // fold while the summary named it - two parts of one panel disagreeing.
+  const entries = slowestEntry
+    ? [slowestEntry, ...all.filter((entry) => entry !== slowestEntry).slice(-(limit - 1))]
+    : all.slice(-limit);
+  return entries.map((entry) => {
+    const raw = String(entry.name);
+    const name = raw.startsWith('method.') ? raw.slice('method.'.length) : raw;
+    const fields = Object.entries(entry)
+      .filter(([key]) => !['at', 'ms', 'name', 'source'].includes(key))
+      .map(([key, value]) => `${key}=${value}`)
+      .join(' ');
+    return {
+      text: `[method] ${name} dur=${Number(entry.ms)}ms${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
+      slowest: entry === slowestEntry,
+    };
+  });
+}
+
+/** The method list as the panel renders it. */
+export function methodRows(snapshot = perfSnapshot(), limit = 40) {
+  return methodLines(snapshot, limit)
+    .map(
+      (line) =>
+        `<li class="debug-panel__trace-line">${line.slowest ? `<strong>${line.text}</strong>` : line.text}</li>`
+    )
+    .join('');
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
-export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
+export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
   const snapshot = perfSnapshot();
   const summary = gestureSummary(snapshot);
   const rows = summary
@@ -133,8 +192,13 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
     : `<li class="debug-panel__row debug-panel__row--empty">${label(labels, 'empty')}</li>`;
 
   return `
-  <section class="debug-panel" aria-label="${label(labels, 'title')}">
-    <h2 class="debug-panel__title">${label(labels, 'title')}</h2>
+  <section class="debug-panel" aria-labelledby="modal-title-debug">
+    <!-- THE DIALOG SAYS WHAT IT IS FIRST, then how to use it, then the switch,
+         then the numbers. It used to lead with the instruction, then the switch,
+         and title itself third, which reads as a heading that fell down the
+         page. The heading owns the id the modal is labelled by. -->
+    <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
+    ${head}
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     <ul class="debug-panel__rows">${rows}</ul>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
@@ -145,6 +209,8 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <p class="debug-panel__units">${label(labels, 'methods')}</p>
+    <ul class="debug-panel__trace" data-debug-methods>${methodRows(snapshot)}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)
       .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
       .join('')}</ul>
@@ -155,7 +221,48 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
   </section>`;
 }
 
-/** The text the export button hands over. Raw on purpose. */
-export function debugExportText() {
-  return perfExport();
+/**
+ * The text the export button hands over.
+ *
+ * (2026-12-30, verdict on acc8819d) THIS HAS TO BE WHAT HE READ. The export used
+ * to be `perfExport()` alone: the raw ring, with no gesture summary, no page
+ * lines, and a slowest line that did not exclude the harness the way the panel's
+ * does. One snapshot, so the numbers agreed, but the file he sends could name a
+ * different slowest from the panel he looked at - and the file is the thing I
+ * read. So the export starts with the panel's own rows, rendered from the same
+ * functions, and the raw ring follows underneath for detail.
+ */
+export function debugExportText(labels, lang = 'en', unit = 'ms') {
+  const snapshot = perfSnapshot();
+  const summary = gestureSummary(snapshot);
+  const lines = [];
+  lines.push(label(labels, 'title'));
+  if (summary) {
+    for (const row of summary.rows) {
+      lines.push(
+        `${label(labels, row.labelKey)}: ${digits(Math.round(row.ms), lang)} ${unit}${
+          row.page != null ? ` — ${label(labels, 'page')} ${row.page}` : ''
+        }`
+      );
+    }
+  } else {
+    lines.push(label(labels, 'empty'));
+  }
+  lines.push(
+    `${label(labels, 'slowest')}: ${
+      snapshot.slowest && snapshot.slowest.source !== 'harness'
+        ? `${digits(Math.round(snapshot.slowest.ms), lang)} ${unit} — ${snapshot.slowest.name}`
+        : '—'
+    }`
+  );
+  lines.push(
+    `${label(labels, 'kept')}: ${snapshot.kept} / ${snapshot.capacity}${snapshot.dropped ? ` (+${snapshot.dropped})` : ''}`
+  );
+  lines.push('');
+  lines.push(label(labels, 'methods'));
+  for (const line of methodLines(snapshot)) lines.push(line.text);
+  lines.push('');
+  lines.push('--- raw record');
+  lines.push(perfExport());
+  return lines.join('\n');
 }

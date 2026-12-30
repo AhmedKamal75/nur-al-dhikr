@@ -360,6 +360,11 @@ describe('mushaf regroup: zero feature loss', () => {
     // opens the panel - the sheet where the reader already changes what the page
     // looks like, so it needs no instructions.
     'debug-toggle',
+    // (2026-12-30) AND A HANDLE IN THE MODE HE READS IN. The mushaf opens
+    // fullscreen and the display sheet is in the windowed topbar only, so the
+    // one surface he actually uses had no way to the log at all. Same action as
+    // the sheet's row: one panel, one stream, one export.
+    'debug-open',
     // v5.17.186 (C17): memorize toggle on the Mushaf (word-level hide slice).
     // v5.17.384: the chrome's own route back. The council's gesture decision
     // moved the reveal off the tap, so the toolbar needs a handle that is always

@@ -29,8 +29,8 @@ import {
 
 import { MUSHAF_META_URL, VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
-import { perfReset, perfSetVerbose, perfVerbose } from '../../core/perf.js';
-import { buildDebugPanelHTML, debugExportText } from '../../views/debugPanel.js';
+import { perfReset, perfSetVerbose, perfSnapshot, perfVerbose } from '../../core/perf.js';
+import { buildDebugPanelHTML, debugExportText, methodRows } from '../../views/debugPanel.js';
 import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { getVerseAudio } from '../../services/audioStore.js';
@@ -414,16 +414,45 @@ async function ensureTrayTafsirText(state, surah) {
   await ensureTafsirText(now, editionId, surah);
 }
 
+/**
+ * (2026-12-30) THE PANEL IS LIVE WHILE IT IS OPEN. He reads it on his own phone
+ * while he turns pages, so the lines have to arrive as he works: the method list
+ * is redrawn from the same stream every half second, and the slowest of the
+ * lines shown is bolded by the same measurement that produced their durations.
+ * One interval, cleared when the modal disposes - a timer that outlives its
+ * panel is a leak with a log attached.
+ */
+let perfPanelTimer = null;
+function openPerfPanel() {
+  openModal(buildDebugPanel(store.getState()), {
+    labelledBy: 'modal-title-debug',
+    onDispose: () => {
+      if (perfPanelTimer) clearInterval(perfPanelTimer);
+      perfPanelTimer = null;
+    },
+  });
+  if (perfPanelTimer) clearInterval(perfPanelTimer);
+  perfPanelTimer = setInterval(() => {
+    const host = document.querySelector('[data-debug-methods]');
+    if (!host) return;
+    const rows = methodRows(perfSnapshot());
+    if (host.innerHTML !== rows) host.innerHTML = rows;
+  }, 500);
+}
+
 /** The debug panel, with the reader's own words and their digits. */
-function buildDebugPanel(state) {
+/** The panel's words, in the reader's language, in one place: the panel and the
+ *  export read the same labels, so the file he sends says what the screen said. */
+function debugLabels(state) {
   const lang = state.settings.language || 'en';
-  const labels = {
+  return {
     title: t('debug.title', lang),
     slowest: t('debug.slowest', lang),
     kept: t('debug.kept', lang),
     firstMove: t('debug.firstMove', lang),
     drag: t('debug.drag', lang),
     commit: t('debug.commit', lang),
+    settle: t('debug.settle', lang),
     surfaces: t('debug.surfaces', lang),
     empty: t('debug.empty', lang),
     page: t('debug.page', lang),
@@ -431,18 +460,22 @@ function buildDebugPanel(state) {
     send: t('debug.send', lang),
     clear: t('debug.clear', lang),
   };
-  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang));
+}
+
+function buildDebugPanel(state) {
+  const lang = state.settings.language || 'en';
+  const labels = debugLabels(state);
   const checked = perfVerbose() ? 'checked' : '';
-  return `
-    <div class="debug-sheet">
-      <h2 id="modal-title-debug">${t('debug.title', lang)}</h2>
+  // The instruction and the switch are handed to the panel so they land between
+  // its title and its rows: the order a reader needs, with one heading.
+  const head = `
       <p class="debug-sheet__hint">${t('debug.hint', lang)}</p>
       <label class="switch-row">
         <span class="switch-row__label">${t('debug.open', lang)}</span>
         <span class="switch"><input type="checkbox" data-action="debug-toggle" ${checked} /><span class="switch__track"></span></span>
-      </label>
-      ${panel}
-    </div>`;
+      </label>`;
+  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang), head);
+  return `<div class="debug-sheet">${panel}</div>`;
 }
 
 export const clickHandlers = {
@@ -1416,21 +1449,26 @@ export const clickHandlers = {
   /* ------- the performance log the reader can read himself ------- */
 
   'debug-open': () => {
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-toggle': () => {
     perfSetVerbose(!perfVerbose());
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-clear': () => {
     perfReset();
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-export': async () => {
-    const text = debugExportText();
+    const state = store.getState();
+    const text = debugExportText(
+      debugLabels(state),
+      state.settings.language || 'en',
+      t('debug.unitShort', state.settings.language || 'en')
+    );
     // A phone: share it if the browser can, copy it if it cannot, download it
     // as the last resort. The point is that the record leaves the phone.
     try {

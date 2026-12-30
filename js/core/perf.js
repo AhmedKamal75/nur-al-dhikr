@@ -16,13 +16,16 @@
  * Two counters measuring the same gesture is how a morning gets spent arguing
  * about whose number is true. There is one.
  *
- * WHAT IT COSTS WHEN NOTHING IS HAPPENING. `mark()` reads the clock twice and
- * allocates one small object per call; it pushes only when the entry earns it.
- * Measured at about 0.3us per mark, 0.04ms in a 120Hz frame - not free, and the
- * docstring said "a number compare" until the reviewer checked it. Entries over ALWAYS_MS are always kept, so a slow moment is
- * recorded even if the switch was never on; the slowest operation of the
- * session is always kept regardless of threshold. Everything else is kept only
- * while the switch is on. The ring is bounded, so it cannot grow without limit.
+ * WHAT IT COSTS WHEN NOTHING IS HAPPENING. With the switch off a mark is one
+ * boolean and a return: nothing is allocated, nothing is pushed, and the
+ * session's `slowest` is not written. The clock reads happen at the CALL SITE,
+ * where the timing is taken, and they are the only cost a reader pays. (This
+ * paragraph used to claim the same thing while the body built the entry, spread
+ * `extra`, re-spread `slowest` and pushed anything over ALWAYS_MS - measured at
+ * 0.281us a call, and it could name a slow operation the reader never switched
+ * on. The reviewer checked it. An ERROR mark is kept either way, because a fault
+ * the reader did not ask to reproduce is still evidence.) The ring is bounded,
+ * so it cannot grow without limit.
  *
  * NAMES ARE REAL FUNCTION NAMES, written at the call site: `mushafSwipe.paint`,
  * `mushafSwipe.surfaces`. A hand-written label that is not the name of the
@@ -39,6 +42,9 @@ const CAPACITY = 400;
  * 500 the panel showed nothing and he would conclude the app was fine.
  */
 const ALWAYS_MS = 100;
+/* The band a reader feels. A `main.longtask` mark carries `always`, so a stall in
+   this band is kept even with the switch off - that is what ALWAYS_MS means, and
+   it is used again below rather than left as a comment about a dead constant. */
 
 const buffer = [];
 let verbose = false;
@@ -83,17 +89,25 @@ export function perfBootMs() {
  */
 export function perfMark(name, ms, extra, source = 'app') {
   if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return null;
+  // THE SWITCH GATES THE WHOLE PATH, and this used to be a lie: the body built
+  // the entry, spread `extra`, assigned `last`, re-spread `slowest` and pushed
+  // anything over ALWAYS_MS even with the switch off. Measured at 0.281us a call
+  // against 1.3ms for 200k no-ops, and worse than the cost, the slowest was
+  // written off-path - so the panel could name work the reader never switched
+  // on. Now nothing is allocated, nothing is pushed and `slowest` is untouched
+  // unless the switch is on. An ERROR is the one exception: `always` marks a
+  // fault the reader did not ask to reproduce, and it is kept either way.
+  const always = Boolean(extra && extra.always);
+  if (!verbose && !always) return null;
   const entry = {
     at: Math.round(now() - bootAt),
     name: String(name),
     ms: Math.round(ms),
     source: source === 'harness' ? 'harness' : 'app',
   };
-  // Every mark advances `last`, kept or not: the long-task label is a claim
-  // about what was running, and it was false exactly when the switch was off.
+  // Every kept mark advances `last`: the long-task label is a claim about what
+  // was running, and with the switch off nothing is kept, so it claims nothing.
   last = entry;
-  // An error is kept whatever it cost: `always` is set by the error handlers.
-  const always = Boolean(extra && extra.always);
   if (extra && typeof extra === 'object') {
     for (const [key, value] of Object.entries(extra)) {
       if (key === 'always' || value === undefined || value === null) continue;
@@ -103,8 +117,7 @@ export function perfMark(name, ms, extra, source = 'app') {
   // The slowest is a statement about time, so only timed work competes for it:
   // an error mark (0ms, always kept) must not become the headline.
   if (ms > 0 && !always && (!slowest || entry.ms > slowest.ms)) slowest = { ...entry };
-  if (always || ms >= ALWAYS_MS || verbose) return push(entry);
-  return null;
+  return push(entry);
 }
 
 /**
@@ -213,7 +226,16 @@ export function perfInstall(target) {
     try {
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          perfMark('main.longtask', entry.duration, { after: last ? last.name : 'boot' });
+          if (entry.duration < ALWAYS_MS) continue;
+          // `always: true` - A FELT STALL IS KEPT WITH THE SWITCH OFF. He feels a
+          // stutter and THEN switches the trace on, so a recorder he has to arm in
+          // advance would miss the moment he is asking about. Gating the whole body
+          // on the switch was right for the fast marks and wrong for this one: the
+          // switch-off cost is one object per stall a reader can feel.
+          perfMark('main.longtask', entry.duration, {
+            after: last ? last.name : 'boot',
+            always: true,
+          });
         }
       }).observe({ entryTypes: ['longtask'] });
     } catch {
