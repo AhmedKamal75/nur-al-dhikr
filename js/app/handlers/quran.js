@@ -441,15 +441,18 @@ function openPerfPanel() {
 }
 
 /** The debug panel, with the reader's own words and their digits. */
-function buildDebugPanel(state) {
+/** The panel's words, in the reader's language, in one place: the panel and the
+ *  export read the same labels, so the file he sends says what the screen said. */
+function debugLabels(state) {
   const lang = state.settings.language || 'en';
-  const labels = {
+  return {
     title: t('debug.title', lang),
     slowest: t('debug.slowest', lang),
     kept: t('debug.kept', lang),
     firstMove: t('debug.firstMove', lang),
     drag: t('debug.drag', lang),
     commit: t('debug.commit', lang),
+    settle: t('debug.settle', lang),
     surfaces: t('debug.surfaces', lang),
     empty: t('debug.empty', lang),
     page: t('debug.page', lang),
@@ -457,11 +460,19 @@ function buildDebugPanel(state) {
     send: t('debug.send', lang),
     clear: t('debug.clear', lang),
   };
+}
+
+function buildDebugPanel(state) {
+  const lang = state.settings.language || 'en';
+  const labels = debugLabels(state);
   const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang));
   const checked = perfVerbose() ? 'checked' : '';
   return `
     <div class="debug-sheet">
-      <h2 id="modal-title-debug">${t('debug.title', lang)}</h2>
+      <!-- One heading, and it is the panel's own: the sheet used to carry a
+           second one and the reader saw "Timing log" twice with the switch
+           between them. The panel's heading owns the id the modal is labelled
+           by, so the dialog still has an accessible name. -->
       <p class="debug-sheet__hint">${t('debug.hint', lang)}</p>
       <label class="switch-row">
         <span class="switch-row__label">${t('debug.open', lang)}</span>
@@ -1456,7 +1467,12 @@ export const clickHandlers = {
   },
 
   'debug-export': async () => {
-    const text = debugExportText();
+    const state = store.getState();
+    const text = debugExportText(
+      debugLabels(state),
+      state.settings.language || 'en',
+      t('debug.unitShort', state.settings.language || 'en')
+    );
     // A phone: share it if the browser can, copy it if it cannot, download it
     // as the last resort. The point is that the record leaves the phone.
     try {
