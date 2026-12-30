@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 309 — data files: 34 — tests: 465
+- js modules: 309 — data files: 34 — tests: 467
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9463,6 +9463,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/journalEdit.test.js` — item 6 (journal edit + pagination) gates: 1. DUA_JOURNAL_EDIT / REFLECTION_EDIT update text in place (order and timestamps untouched; empty or unknown edits no-op; caps hold); (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`)
 - `tests/journalQuery.test.js` — C70: the Journal filter lives in the session, not in the address. 1. typing a query filters the list and leaves the link, the saved state and (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/views/journal.js`, `../js/views/palette.js`)
 - `tests/journalWeekLabel.test.js` — (5.17.337) the journal's week as a reader sees it. The ISO week key is a storage and rotation unit, and it reached the screen: (pins: `../js/core/state/initial.js`, `../js/domain/duaJournal.js`, `../js/views/journal.js`)
+- `tests/json-parse-worker-timeout.test.js` — A worker that is created and never answers must not become a screen that never fills. (v5.17.386) new Worker throwing, and the worker's own error event, were both covered: (pins: —)
 - `tests/khatma-row-5.2.80.test.js` — UP-05: statistics closes the loop with a khatma % line linking back into the Mushaf. Pure render checks. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/statistics.js`)
 - `tests/khatma.test.js` — pure planner math for the Khatma scheduler (pins: `../js/domain/khatma.js`)
 - `tests/kids-degamified.test.js` — (v5.17.58, merged-plan item 11) kids mode degamified, gate kept. Permanent. No-star/level/award pins: the domain exports no level ladder, no week (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/domain/kids.js`, `../js/views/kids.js`)
@@ -9678,6 +9679,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/shell-version-guard.test.js` — the rule that a shipped byte cannot move without the worker version moving with it. Pure-function tests only: the git side is exercised by the CI job and by the two historical pairs (pins: —)
 - `tests/sleepTimer.test.js` — sleep timers for both audio engines. Domain math (volume curve, countdown, arm/clear) plus the full-surah player wiring: arm/clear/snapshot, volume ownership, tick subscription. (pins: `../js/domain/sleepTimer.js`)
 - `tests/speech-voice.test.js` — (v5.17.193, C25) Listen honesty + the spoken-voice and speed preference. THE DEFECTS THIS PINS (pins: `../js/app/handlers/speech.js`, `../js/core/config.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/services/speech.js`, `../js/views/settings.js`)
+- `tests/splash-title-i18n.test.js` — The splash title is the app's name, and the app's name lives in the strings tables. (v5.17.386) index.html carries the Arabic name as static markup so it paints with the (pins: `../js/core/i18n/ar.js`)
 - `tests/spoken-time.test.js` — (C67) the seek slider's spoken elapsed time. The slider keeps its native 0-100 range and its commit-on-change; only the value it announces changes, from a bare percentage to the elapsed time in (pins: `../js/domain/spokenTime.js`)
 - `tests/startup-budget.test.js` — F-013, permanent. First-visit parse cost is the reason lazy views exist: every static views/ import in js/app/renderer.js is parsed before first paint. (pins: —)
 - `tests/statistics-deslopify.test.js` — (no header comment) (pins: —)

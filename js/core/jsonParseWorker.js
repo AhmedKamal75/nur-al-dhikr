@@ -26,6 +26,16 @@ let jsonParseReqId = 0;
 // unit test.
 const pendingParses = new Map();
 
+/**
+ * How long a worker may hold a parse before it is treated as dead.
+ * (v5.17.386) Creation failure and the worker's own `error` event were already
+ * covered. A worker that is created and then NEVER ANSWERS was not, and that
+ * reader waits on a blank screen with no error and no retry. A parse that has
+ * not answered in this long is not slow, it is dead: terminate it, drop the
+ * pending request and parse on the main thread, which is slower but finishes.
+ */
+const PARSE_TIMEOUT_MS = 8000;
+
 /** Route one worker reply to its pending request (pure over the map).
  *  @returns {boolean} true when the reply matched a pending request. */
 export function routeWorkerReply(pending, msg) {
@@ -77,13 +87,31 @@ function ensureWorker() {
  * only for JSON that does not parse, which is the same failure the caller would
  * have had inline.
  */
-export async function parseTextOffThread(text) {
+export async function parseTextOffThread(text, { timeoutMs = PARSE_TIMEOUT_MS } = {}) {
   if (typeof Worker === 'undefined') return JSON.parse(text);
   try {
     const worker = ensureWorker();
     return await new Promise((resolve, reject) => {
       const id = ++jsonParseReqId;
-      pendingParses.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        // Nothing will arrive for this id. Reset the worker so the next parse
+        // builds a fresh one instead of posting into a dead thread, and reject
+        // so the caller's catch does the main-thread parse.
+        if (!pendingParses.has(id)) return;
+        pendingParses.delete(id);
+        jsonParseWorker = null;
+        try {
+          worker.terminate();
+        } catch {
+          /* already gone */
+        }
+        reject(new Error('worker parse timed out'));
+      }, timeoutMs);
+      const settle = (fn) => (value) => {
+        clearTimeout(timer);
+        fn(value);
+      };
+      pendingParses.set(id, { resolve: settle(resolve), reject: settle(reject) });
       worker.postMessage({ id, text });
     });
   } catch (err) {
