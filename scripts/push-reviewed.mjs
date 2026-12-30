@@ -104,7 +104,10 @@ function runFastLeg() {
   // piece of the fast leg; a list that omits it is a list that gates a release on
   // everything except the tests. Narrowing the OTHER pieces to diagnose a broken
   // tree is still allowed.
-  if (only.length && !only.includes('unit')) {
+  // --only-fast-leg is the diagnostic mode: it never pushes, and narrowing the
+  // pieces there is how a broken piece gets isolated. The refusal below is about
+  // a real push.
+  if (!ONLY_FAST_LEG && only.length && !only.includes('unit')) {
     console.error(
       'push-reviewed: --pieces must include unit. The suite is the only piece that catches a stale data manifest, a release with no changelog entry, or a broken structure ceiling, and a push gated on everything except the tests is not gated. Nothing was pushed.'
     );
