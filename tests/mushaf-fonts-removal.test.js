@@ -43,7 +43,7 @@ function stubCaches(map) {
         keys: async () => [...set].map((url) => ({ url })),
         match: async (req) =>
           set.has(String(req?.url ?? req))
-            ? new Response('x', { headers: { 'Content-Length': '4' } })
+            ? new Response('0123456789', { headers: { 'Content-Length': '10' } })
             : undefined,
         delete: async (req) => set.delete(String(req?.url ?? req)),
         put: async () => {},
@@ -51,6 +51,7 @@ function stubCaches(map) {
       opened.push(handle);
       return handle;
     },
+    delete: async (name) => entries.delete(name),
   };
   return {
     entries,
@@ -130,9 +131,13 @@ test('removing the faces frees the bucket and the row together', async () => {
     })
   );
 
-  await clickHandlers['offline-remove-fonts-confirm']({});
+  const res = await clickHandlers['offline-remove-fonts-confirm']({});
 
   assert.deepEqual(caches.left(MUSHAF_FONT_CACHE), [], 'the face bucket is empty');
+  // The freed size the toast reports is the BUCKET'S OWN BYTES, read from the
+  // stored bodies - not the row's declared figure, which is a constant that goes
+  // wrong the day the cut changes.
+  assert.equal(res.bytes, 30, 'three stored faces of ten bytes each');
   const rows = store.getState().settings.offline;
   assert.equal(rows.mushafFonts, undefined, 'the row goes with the bytes');
   assert.ok(rows.mushaf, 'and the page data row is untouched');
@@ -155,14 +160,18 @@ test('removing the faces frees the bucket and the row together', async () => {
   // device says - the count of what is missing - and it must not claim to be
   // downloaded. (The evicted sentence is reserved for a row that still records a
   // finished download, which is why the stored row is deleted with the bytes.)
-  assert.match(row, /missing|of 604|Not downloaded/i, `the row states the gap: ${row}`);
-  assert.doesNotMatch(row, /Downloaded\b/, 'and does not claim to be downloaded');
+  // Main's ruling: a removal lands on the not-downloaded state, not on a count
+  // of missing files and not on the evicted sentence.
+  assert.match(row, /Not downloaded/i, `the row says not downloaded: ${row}`);
+  assert.doesNotMatch(row, /\d+ of \d+/, 'and carries no count of missing files');
 });
 
 test('a removal with nothing there is a no-op, not an error', async () => {
   stubCaches({ [MUSHAF_FONT_CACHE]: [] });
   const res = await removeMushafFonts();
-  assert.deepEqual(res, { removed: false, bytes: 0, deleted: 0, reason: 'not-downloaded' });
+  assert.equal(res.removed, false, 'nothing to free means nothing to report');
+  assert.equal(res.bytes, 0);
+  assert.equal(res.reason, 'not-downloaded');
 });
 
 test('the remove control appears only when there are faces to free', () => {
@@ -203,5 +212,37 @@ test('the essentials answer asks the faces, not the stored row', () => {
     essentialsAutoBlocker(settings, true, { total: 604, present: 604 }),
     'complete',
     'faces here means the claim holds'
+  );
+});
+
+test('the row has three states and they say three different things', () => {
+  const base = initialState();
+  const row = (probe, offline) => {
+    const html = renderOffline({
+      ...base,
+      settings: { ...base.settings, offline },
+      offlineProbe: probe,
+    });
+    return html
+      .split('<div class="offline-row">')
+      .find((chunk) => chunk.includes('data-group="mushafFonts"'));
+  };
+  const never = row({ mushafFonts: { total: 604, present: 0 } }, {});
+  const gone = row(
+    { mushafFonts: { total: 604, present: 0 } },
+    {
+      mushafFonts: { done: 604, total: 604, at: 1 },
+    }
+  );
+  const partial = row({ mushafFonts: { total: 604, present: 300 } }, {});
+
+  assert.match(never, /Not downloaded/i, 'never downloaded says so');
+  assert.doesNotMatch(never, /\d+ of \d+/, 'and is not a count of missing files');
+  assert.match(gone, /Downloaded before/i, 'was downloaded and is gone says that');
+  assert.doesNotMatch(gone, /\d+ of \d+/, 'and is not a count either');
+  assert.match(
+    partial,
+    /\d+ of \d+/,
+    'a real partial download keeps the count, where it is the honest answer'
   );
 });

@@ -54,13 +54,23 @@ function groupStatusHTML(status, group, lang, probe, unknown = false) {
       const done = status?.[group.id];
       return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${done?.at ? ` · ${escapeHTML(fmtDate(done.at, lang))}` : ''}</span>`;
     }
-    // A row that said it was downloaded and whose cache is now empty says so,
-    // rather than "missing 604 of 604": the reader was told it was there once,
-    // and browser storage can be taken back.
+    // (2026-12-30, Main's ruling) THREE STATES, AND THEY ARE DIFFERENT FACTS.
+    // Nothing on the device and nothing ever recorded is NOT a fault report: a
+    // reader who never tapped the row, or who removed the download on purpose,
+    // is told it is not downloaded. A row that DID record a finished download
+    // says it was downloaded and is gone, because browser storage can be taken
+    // back and that is a different fact. "604 of 604 files missing" is neither:
+    // it reads as a fault in both cases. The count stays for a real partial
+    // download, which is the one state where it is the honest answer.
     const stored = status?.[group.id];
-    if (missing === measured.total && stored && stored.total > 0 && stored.done >= stored.total) {
-      return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(
-        t('offline.wasDownloadedMissing', lang)
+    if (missing === measured.total) {
+      if (stored && stored.total > 0 && stored.done >= stored.total) {
+        return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(
+          t('offline.wasDownloadedMissing', lang)
+        )}</span>`;
+      }
+      return `<span class="offline-row__status missing-data missing-data--offline-missing">${escapeHTML(
+        t('offline.notDownloaded', lang)
       )}</span>`;
     }
     return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing: digits(missing, lang), total: digits(measured.total, lang) }))}</span>`;

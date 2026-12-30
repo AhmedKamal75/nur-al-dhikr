@@ -36,7 +36,7 @@ import {
   hadithBookOfflineState,
 } from '../domain/offline.js';
 import { fileCount } from '../core/i18n/plural.js';
-import { MUSHAF_FONT_CACHE_PREFIX } from '../core/config/quran.js';
+import { MUSHAF_FONT_CACHE, MUSHAF_FONT_CACHE_PREFIX } from '../core/config/quran.js';
 
 const POOL_WIDTH = 3;
 
@@ -630,6 +630,18 @@ async function runOfflineBatchInner(groupIds) {
       }
       try {
         await fetchBytes(job.url);
+        // A FACE IS ATOMIC AND THE CORPUS IS INCREMENTAL. The worker writes a
+        // face all-or-nothing: a put that cannot fit empties the bucket and
+        // still hands the bytes back to the page, so "the fetch resolved" is not
+        // "the page is on the device". Counting it done would let the row
+        // complete with a page missing - the claim this feature exists to stop -
+        // so the face is read back before it counts.
+        if (job.group === 'mushafFonts' && !(await cachedHas(hrefOf(job.url)))) {
+          failed += 1;
+          failByGroup[job.group] = (failByGroup[job.group] || 0) + 1;
+          flush(false, job.group);
+          continue;
+        }
         expectedAfter.add(hrefOf(job.url));
         done += 1;
         okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
@@ -757,6 +769,18 @@ function appBaseHref() {
   return loc && typeof loc.href === 'string' ? loc.href : 'https://offline.invalid/';
 }
 
+/** Is this exact URL on the device right now, in any cache the batch reads? */
+async function cachedHas(href) {
+  for (const cache of await openDataCaches()) {
+    try {
+      if (await cache.match(href)) return true;
+    } catch {
+      /* a cache that will not answer is not evidence the file is there */
+    }
+  }
+  return false;
+}
+
 async function cachedHrefSet() {
   const list = await openDataCaches();
   const set = new Set();
@@ -790,7 +814,15 @@ async function openDataCaches() {
     return [];
   }
   try {
-    const names = (await cacheStore.keys()).filter((name) => isDataCacheName(name));
+    // (2026-12-30, verdict on 1fa9ebc3 point 3) THE FACE BUCKET IS ONE OF THE
+    // CACHES THIS BATCH READS. It was not, and three things followed: cached-first
+    // never saw a face, so a stopped batch restarted from page 1 and the hint's
+    // promise that it carries on was false; the row written after a faces batch
+    // was counted from a set that could not contain a face; and a face the worker
+    // failed to store was indistinguishable from one it stored.
+    const names = (await cacheStore.keys()).filter(
+      (name) => isDataCacheName(name) || name === MUSHAF_FONT_CACHE
+    );
     return await Promise.all(names.map((name) => cacheStore.open(name)));
   } catch {
     return [];
@@ -908,6 +940,18 @@ export async function hadithBookCachedBytes(bookId) {
  * the no-op case; the caller must not turn it into a dialog. `reason: 'busy'`
  * means a batch owns the cache right now.
  */
+/** The names of every face bucket the app has written, current or older. */
+async function faceCacheNames() {
+  if (typeof caches === 'undefined' || !caches.keys) return [];
+  try {
+    return (await caches.keys()).filter((name) =>
+      String(name).startsWith(MUSHAF_FONT_CACHE_PREFIX)
+    );
+  } catch {
+    return [];
+  }
+}
+
 /** Every face bucket the app has written, current generation or older. */
 async function openFaceCaches() {
   if (typeof caches === 'undefined' || !caches.keys) return [];
@@ -966,8 +1010,10 @@ export async function removeMushafFonts() {
   const state = store.getState();
   if (state.offlineJobs?.running) return { removed: false, bytes: 0, deleted: 0, reason: 'busy' };
   const stored = Boolean(state.settings?.offline?.mushafFonts);
+  // THE SIZE THE READER IS TOLD THEY GOT BACK IS THE BUCKET'S OWN BYTES, read
+  // from the stored bodies before anything is deleted - never the row's declared
+  // figure. A number that came from a constant is wrong the day the cut changes.
   let bytes = 0;
-  let deleted = 0;
   for (const cache of await openFaceCaches()) {
     let keys = [];
     try {
@@ -982,15 +1028,34 @@ export async function removeMushafFonts() {
       } catch {
         /* bytes are a courtesy in the toast, not the proof of removal */
       }
-      try {
-        if (await cache.delete(req)) deleted += 1;
-      } catch {
-        /* a cache that refuses the delete leaves the row honest below */
-      }
     }
   }
-  if (!deleted && !stored)
-    return { removed: false, bytes: 0, deleted: 0, reason: 'not-downloaded' };
+  // A cache is deleted whole or not at all, so a removal that fails partway
+  // cannot leave a half-emptied bucket behind.
+  let deleted = 0;
+  for (const name of await faceCacheNames()) {
+    try {
+      if (await caches.delete(name)) deleted += 1;
+    } catch {
+      /* the check below decides what the row is allowed to say */
+    }
+  }
+  const stillThere = [];
+  for (const name of await faceCacheNames()) {
+    try {
+      const cache = await caches.open(name);
+      if ((await cache.keys()).length > 0) stillThere.push(name);
+    } catch {
+      stillThere.push(name);
+    }
+  }
+  // The bucket and the row go together or neither does: a row that says
+  // not-downloaded over a bucket that still holds faces is the same class of
+  // wrong as a row that says complete over an empty one.
+  if (stillThere.length) return { removed: false, bytes, deleted, reason: 'incomplete' };
+  // An empty bucket is not a removal: nothing was freed and nothing was
+  // recorded, so the control should not have been offered at all.
+  if (!bytes && !stored) return { removed: false, bytes: 0, deleted, reason: 'not-downloaded' };
   const prev = { ...(store.getState().settings?.offline || {}) };
   delete prev.mushafFonts;
   store.dispatch(actions.updateSettings({ offline: prev }));

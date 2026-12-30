@@ -109,5 +109,6 @@ test('a row that was never downloaded still says what is missing', async () => {
   store.dispatch(actions.setOfflineProbe(probe));
   const row = mushafRow(renderOffline(store.getState()));
   assert.ok(!/كانت محمّلة قبل كده/.test(row), 'no eviction sentence without a stored row');
-  assert.match(row, /من أصل|غير محمّل/, `the row states the gap instead: ${row}`);
+  assert.match(row, /غير محمّل/, `the row says not downloaded: ${row}`);
+  assert.doesNotMatch(row, /من أصل/, 'and does not report a count of missing files');
 });

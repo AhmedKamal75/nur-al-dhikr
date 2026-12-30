@@ -389,9 +389,8 @@ export const ar = {
     'إزالة {book} من وضع عدم الاتصال؟ سيُحذف نصّه المُحمَّل. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز. وإعادة تحميله تحتاج اتصالًا.',
   'offline.removeBookDone': 'أُزيل {book} من وضع عدم الاتصال. أُفرغ نحو {size}.',
   'offline.removeBookDoneNoSize': 'أُزيل {book} من وضع عدم الاتصال.',
-  // (2026-12-30) DRAFT - Main's to approve before this ships. Written in the
-  // same shape as the book removal beside it; the toast reuses his own sentence
-  // for the faces («الصفحة المطبوعة لسه محتاجة خطوطها، وتلاقيها تحت»).
+  // (2026-12-30) Approved by Main as written: MSA to match the book removal
+  // beside it, with his own Egyptian sentence carried in the toast.
   'offline.removeFonts': 'إزالة التحميل',
   'offline.removeFontsAria': 'إزالة خطوط الصفحة المطبوعة من هذا الجهاز',
   'offline.removeFontsConfirm':

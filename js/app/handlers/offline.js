@@ -286,7 +286,7 @@ export const clickHandlers = {
     const lang = store.getState().settings.language;
     closeModal();
     const res = await removeMushafFonts();
-    if (!res.removed) return;
+    if (!res.removed) return res;
     const size = res.bytes > 0 ? formatBytes(res.bytes, lang) : null;
     showToast(
       t(size ? 'offline.removeFontsDone' : 'offline.removeFontsDoneNoSize', lang, { size })
@@ -304,6 +304,7 @@ export const clickHandlers = {
       /* a probe that cannot run leaves the rows alone */
     }
     await ensureOfflineQuota();
+    return res;
   },
 
   // (v5.17.2, audit F-04) explicit "clear downloaded study data" budget:

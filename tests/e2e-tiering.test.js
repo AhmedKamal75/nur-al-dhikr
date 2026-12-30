@@ -185,6 +185,12 @@ test('the tag counts are the ones the commit message reports', () => {
   // second on the dense one. The scan counts test DECLARATIONS, and those two
   // runs come from one declaration inside a loop over the two page numbers, so
   // the count moves by one.
-  assert.equal(geometry, 63, `@geometry count moved to ${geometry}`);
+  // (2026-12-30) 63 -> 64: mushaf-fonts-row-states pins 320 and 390 and measures
+  // whether anything reaches past the edge - the faces row's not-downloaded
+  // state has to fit the narrowest phone the app supports, and a sentence that
+  // wraps into a sideways scroll is a layout fault, not a wording one. The scan
+  // counts declarations, and the two widths come from one declaration in a loop,
+  // so the count moves by one.
+  assert.equal(geometry, 64, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
