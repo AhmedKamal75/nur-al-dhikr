@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.396 - A timing log you can read on your own phone
+
+Date: 2026-12-30
+
+- There is now a timing log you can switch on and read on your own phone. Turn it on, do the thing that feels slow, and it shows a named line for every step that ran with how long each took, the slowest one first, so you can see which part is slow instead of guessing. You can send me the log.
+
+Arabic title: سجل الأداء: شوف كل خطوة ووقتها
+
+Arabic: بقى فيه سجل أداء تفتحه من ورقة عرض المصحف وتقراه على موبايلك. شغّله، واعمل الحاجة اللي حاسس إنها بطيئة، وهتلاقي سطر باسم كل خطوة واخد وقت قد إيه، وأبطأ خطوة في الأول، فتعرف إيه اللي بطيء بدل ما تخمّن. وتقدر تبعتهولي.
+
+Reviewed before the merge: agentmsg-01MB45Y57DD43WJVFNNRPKNBJV
+
 ## v5.17.395 - The printed page opens in its own typeface
 
 Date: 2026-12-30

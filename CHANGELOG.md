@@ -1,3 +1,7 @@
+# v5.17.396 - A timing log you can read on your own phone
+
+- There is now a timing log you can switch on and read on your own phone. Turn it on, do the thing that feels slow, and it shows a named line for every step that ran with how long each took, the slowest one first, so you can see which part is slow instead of guessing. You can send me the log. Every line carries the page or the surface it belongs to, the log is reachable from the mushaf's own control bar where the reader already is, and the file it sends is the file it showed.
+
 # v5.17.395 - The printed page opens in its own typeface
 
 - The printed page now always opens in its own typeface. A page no longer appears in placeholder characters while its typeface is still arriving: it shows the readable text until the typeface is there, then becomes the printed page and stays that way. The page face is now built from the bytes that were fetched, added to the document and loaded before the page is marked ready, so a page cannot be drawn in the print before the print can be drawn. Tapping a word on the printed page opens that word's analysis instead of the ayah's, and the timing log has a way in: a row in the mushaf's display sheet, which is reachable from the windowed view and not from fullscreen.
