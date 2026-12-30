@@ -1,3 +1,7 @@
+# v5.17.385 - The page stays still under your hand
+
+- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn.
+
 # v5.17.384 - One tap opens a verse
 
 - On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.

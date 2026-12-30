@@ -1684,7 +1684,7 @@ job: - the last committed fullscreen mushaf fit. (v5.17.258, B160) Why this exis
 
 job: the print's page, as rows of glyphs. The page is drawn with the Complex's per-page QCF v2 fonts: one font per page, one glyph per word (and one per ayah medallion), with the geometry of
 
-- exports: `MEASURE_PX` (const), `GLYPH_SIZE_PX` (const), `LINE_PITCH_PX` (const), `COLUMN_FRACTION` (const), `metricsFor` (function), `fontUrlFor` (function), `fontFamilyFor` (function), `rowsForPage` (function), `gapForLine` (function), `gapBoundPx` (function), `isCentred` (function), `markGlyphFontReady` (function), `glyphFontReady` (function)
+- exports: `MEASURE_PX` (const), `GLYPH_SIZE_PX` (const), `LINE_PITCH_PX` (const), `COLUMN_FRACTION` (const), `metricsFor` (function), `fontUrlFor` (function), `fontFamilyFor` (function), `rowsForPage` (function), `gapForLine` (function), `gapBoundPx` (function), `isCentred` (function), `markGlyphFontReady` (function), `glyphFontReady` (function), `glyphRowsFor` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3016,7 +3016,7 @@ job: the Mushaf bookmark manager with folders (extracted from views/mushafReader
 
 job: the page drawn from the print's own glyphs. Every other renderer in this app draws our text and then fits it to the page. This one does not fit anything: the page's font is the print's, one glyph per
 
-- exports: `glyphRowHTML` (function), `glyphFrameHTML` (function), `glyphPageHTML` (function), `fitGlyphLines` (function), `glyphFontFaceCSS` (function), `MEASURE_PX` (re-export), `GLYPH_SIZE_PX` (re-export), `LINE_PITCH_PX` (re-export)
+- exports: `glyphRowHTML` (function), `glyphFrameHTML` (function), `glyphPageHTML` (function), `fitGlyphLines` (function), `glyphFontFaceCSS` (function), `MEASURE_PX` (re-export), `GLYPH_SIZE_PX` (re-export), `LINE_PITCH_PX` (re-export), `glyphHostHTML` (function)
 - emits: `mushaf-ayah-tap`
 - handles: —
 - i18n: —
@@ -4658,8 +4658,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `glyphFontFaceCSS`: `js/views/mushafGlyphPage.js`
 - `glyphFontReady`: `js/domain/mushafGlyphRows.js`
 - `glyphFrameHTML`: `js/views/mushafGlyphPage.js`
+- `glyphHostHTML`: `js/views/mushafGlyphPage.js`
 - `glyphPageHTML`: `js/views/mushafGlyphPage.js`
 - `glyphRowHTML`: `js/views/mushafGlyphPage.js`
+- `glyphRowsFor`: `js/domain/mushafGlyphRows.js`
 - `go`: `js/core/router.js`
 - `goalProgress`: `js/domain/statistics.js`
 - `gradeChipHTML`: `js/domain/grades.js`
@@ -6983,8 +6985,10 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `glyphfontfacecss`: `js/views/mushafGlyphPage.js`
 - `glyphfontready`: `js/domain/mushafGlyphRows.js`
 - `glyphframehtml`: `js/views/mushafGlyphPage.js`
+- `glyphhosthtml`: `js/views/mushafGlyphPage.js`
 - `glyphpagehtml`: `js/views/mushafGlyphPage.js`
 - `glyphrowhtml`: `js/views/mushafGlyphPage.js`
+- `glyphrowsfor`: `js/domain/mushafGlyphRows.js`
 - `glyphs`: `js/domain/mushafGlyphRows.js`, `js/views/mushafGlyphPage.js`
 - `goal`: `js/core/state/streak.js`
 - `goalprogress`: `js/domain/statistics.js`
