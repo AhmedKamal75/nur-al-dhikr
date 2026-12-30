@@ -145,7 +145,11 @@ test('the tag counts are the ones the commit message reports', () => {
   // (2026-12-25, C114) 48 -> 49: settings-sheet-discard pins 1440x900 because
   // the adhan sheet is opened from the desktop view menu, and asserts state -
   // the sheet closed and no discard prompt appeared - never a pixel.
-  assert.equal(state, 49, `@state count moved to ${state}`);
+  // (2026-12-30) 49 -> 50: debug-gesture-trace pins 390x844 and reads the app's
+  // own snapshot of a real drag - the four parts and their source - so it asserts
+  // state, not geometry. It shipped pinned and untagged; this is the test doing
+  // its job on the spec that landed this morning.
+  assert.equal(state, 50, `@state count moved to ${state}`);
   // (v5.17.319) C119 added one @geometry test: the reveal's disarmed half pins a
   // viewport to ask whether an off-screen target stays off screen, so it joins
   // the geometry tier. 49 -> 50.

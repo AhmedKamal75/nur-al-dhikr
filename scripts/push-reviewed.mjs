@@ -96,6 +96,20 @@ function runFastLeg() {
     .split(',')
     .map((p) => p.trim())
     .filter(Boolean);
+  // (2026-12-30) A NARROWED LIST MAY NOT DROP THE SUITE. 5.17.391 shipped with
+  // three defects - a stale data/manifest.json hash, a release with no
+  // CHANGELOG entry, and a structure ceiling broken by the fix itself - because
+  // the release push ran `--pieces lint,format,shell,releases` and every one of
+  // those three is caught by the unit suite and by nothing else. The suite is a
+  // piece of the fast leg; a list that omits it is a list that gates a release on
+  // everything except the tests. Narrowing the OTHER pieces to diagnose a broken
+  // tree is still allowed.
+  if (only.length && !only.includes('unit')) {
+    console.error(
+      'push-reviewed: --pieces must include unit. The suite is the only piece that catches a stale data manifest, a release with no changelog entry, or a broken structure ceiling, and a push gated on everything except the tests is not gated. Nothing was pushed.'
+    );
+    process.exit(1);
+  }
   if (SKIP_FAST_LEG) {
     if (!REASON) {
       console.error('push-reviewed: --skip-fast-leg needs --reason "<why>". Nothing was pushed.');

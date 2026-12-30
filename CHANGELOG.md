@@ -1,3 +1,7 @@
+# v5.17.391 - A steadier page turn, and a tool that measures it
+
+- The page settles sooner after you let go, and it no longer drops slightly at the end of the gesture. There is a new tracking mode in settings: turn it on and it shows how long each page turn took, when the page appeared, and what was slow. You can export the log and send it.
+
 # v5.17.390 - Six du'a cards corrected
 
 - Six du'a cards cited a narration that does not carry their words, or were titled for something their text does not say. The wording now comes from the source, the titles match the text, and the virtue sentence is gone wherever it belonged to a different narration. Where we could not confirm a grade, the card says so instead of borrowing one.

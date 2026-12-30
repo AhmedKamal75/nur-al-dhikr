@@ -9,7 +9,7 @@
  */
 import { test, expect } from './fixtures.js';
 
-test('a real drag is recorded by the app, with the four parts and the app as source', async ({
+test('a real drag is recorded by the app, with the four parts and the app as source @state', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
