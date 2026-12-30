@@ -13,6 +13,10 @@ export default [
       sourceType: 'module',
       globals: {
         IDBKeyRange: 'readonly',
+        // (2026-12-30, the transport head) the page mints a session token with the
+        // platform's random source and workers report over a BroadcastChannel.
+        crypto: 'readonly',
+        BroadcastChannel: 'readonly',
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',
