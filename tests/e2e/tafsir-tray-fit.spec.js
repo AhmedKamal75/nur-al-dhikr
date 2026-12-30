@@ -29,7 +29,14 @@ async function openTafsir(page, width, height) {
   await page.goto('#/mushaf?page=2');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
   await page.locator('[data-action="mushaf-ayah-tap"]').first().click();
-  const tab = page.locator('[data-action="tafsir-open"]').first();
+  // (2026-12-30) THE CONTROL THIS CLICKED NO LONGER EXISTS, AND THE ASSERTION WAS
+  // NEVER THE PROBLEM. `[data-action="tafsir-open"]` left the study modal in
+  // 5.17.293 (e2bc291d) when the commentary became tabs inside it; the spec kept
+  // clicking it and had been red since. Measured at 393x852 on the head before
+  // this change: the panel opens from a `tafsir-tab`, is visible, and is 327px
+  // inside a 327px tray - the property below held the whole time. So the path is
+  // repaired and the assertion is untouched.
+  const tab = page.locator('[data-action="tafsir-tab"]').first();
   await expect(tab).toBeVisible({ timeout: 20000 });
   await tab.click();
   await expect(page.locator('.tafsir-panel').first()).toBeVisible({ timeout: 20000 });
