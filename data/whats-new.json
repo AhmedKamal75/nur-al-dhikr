@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.387",
+      "title": "The page turns again",
+      "titleAr": "الصفحة بقت تتقلب تاني",
+      "date": "2026-12-30",
+      "en": "On the printed page, dragging takes you to the next page again. It stopped working in 5.17.384, when the tap moved onto the word itself, and nobody noticed. Nothing else in the app changed. In the background, the test gate now says which test failed instead of reporting an error.",
+      "ar": "في صفحة المصحف، السحب بقى بيرجّعك للصفحة اللي بعدها. كان واقف من نسخة ٣٨٤ — لما الضغط بقى على الكلمة نفسها — ومحدش لاحظ. مفيش حاجة تانية اتغيرت. وفي الخلفية: بوابة الاختبارات بقت تقول أنهي اختبار فشل بدل ما تقول \"خطأ\"."
+    },
+    {
       "version": "5.17.386",
       "title": "The app draws itself while it loads",
       "titleAr": "البرنامج بيرسم نفسه وهو بيفتح",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.",
       "ar": "على الصفحة المطبوعة، بقى ينفع تفتح الآية تاني، ودراسة الكلمة والتفسير والنسخ والحجز بقوا يوصلوا من الصفحة."
-    },
-    {
-      "version": "5.17.382",
-      "title": "The mushaf settings keep the keyboard",
-      "titleAr": "إعدادات المصحف تحتفظ بلوحة المفاتيح",
-      "date": "2026-12-29",
-      "en": "Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.",
-      "ar": "في إعدادات المصحف، الضغط على أي مفتاح لم يعد يُرجع لوحة المفاتيح إلى أعلى الصفحة."
     }
   ]
 }

@@ -1,3 +1,7 @@
+# v5.17.387 - The page turns again
+
+- On the printed page, dragging takes you to the next page again. It stopped working in 5.17.384, when the tap moved onto the word itself, and nobody noticed. Nothing else in the app changed. In the background, the test gate now says which test failed instead of reporting an error.
+
 # v5.17.386 - The app draws itself while it loads
 
 - On a first open the app used to show a blank page for about nine seconds before anything appeared. It now draws its own screen - the mark, the name, the shape of a page arriving - the moment it opens, and fills it in as it loads. The library files are read in the background instead of on the thread that draws the screen, and the background download no longer competes with whatever you are doing: typing in search costs a fraction of what it did while that download runs.
