@@ -1104,6 +1104,13 @@ export const clickHandlers = {
     resetFsControlsIdleTimer();
   },
 
+  // (v5.17.388) The one writer that sets autoFit back to true. takeoverManualZoom
+  // is the only writer of false; this is its reverse, and the button that
+  // carries it is rendered only while the page is in manual zoom.
+  'mushaf-fit-page': () => {
+    store.dispatch(actions.updateMushafPrefs({ autoFit: true }));
+  },
+
   'mushaf-open-settings': () => {
     openModal(buildMushafSettingsPanel(store.getState()), {
       labelledBy: 'modal-title-mushaf-settings',

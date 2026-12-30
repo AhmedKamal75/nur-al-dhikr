@@ -2154,6 +2154,22 @@ body.is-mushaf-fullscreen.is-mushaf-manual .view--mushaf-fullscreen .mushaf-page
     opacity var(--dur-slow) var(--ease-standard),
     transform var(--dur-slow) var(--ease-spring);
 }
+.mushaf-fs-controls .mushaf-fs-fit {
+  /* (v5.17.388) The door back from manual zoom: a label, not an icon, because
+     the reader who needs it is the one who does not know this app has a zoom
+     vocabulary. It appears only while autoFit is false and disappears the
+     moment the page fits again. */
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
 .mushaf-fs-controls .icon-btn {
   color: var(--fs-bar-ink);
 }

@@ -1241,6 +1241,7 @@ export const ar = {
   'mushaf.fullscreenEnter': 'القراءة بملء الشاشة',
   'mushaf.fullscreenExit': 'الخروج من ملء الشاشة',
   'mushaf.showToolbar': 'إظهار الشريط',
+  'mushaf.fitPage': 'الصفحة كاملة',
   'mushaf.more': 'المزيد',
   'mushaf.translation': 'الترجمة',
   'mushaf.spreadNarrow': 'يعرض صفحتين جنباً إلى جنب على الشاشات العريضة. هذه الشاشة أضيق.',

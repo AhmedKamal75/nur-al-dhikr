@@ -1334,6 +1334,11 @@ export const en = {
   'mushaf.fullscreenEnter': 'Fullscreen reading',
   'mushaf.fullscreenExit': 'Leave fullscreen',
   'mushaf.showToolbar': 'Show toolbar',
+  // (v5.17.388) The way back from manual zoom. "Whole page" says what the
+  // reader gets rather than naming a setting; fullscreen already owns its own
+  // name, and a reader who pinched once should not have to learn a vocabulary
+  // to get the page back.
+  'mushaf.fitPage': 'Whole page',
   'mushaf.more': 'More',
   'mushaf.translation': 'Translation',
   'mushaf.spreadNarrow': 'Shows two pages side by side on wide screens. This screen is too narrow.',
