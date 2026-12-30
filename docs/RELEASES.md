@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.399 - The timing log now says what it measures and what it does not
+
+Date: 2026-12-30
+
+- The timing log now says what it measures and what it does not. A line it did not measure no longer prints as a zero, a part of the app it does not cover yet says so instead of going quiet, and the numbers are the first thing you see when you open it.
+
+Arabic title: سجل الأداء بقى بيقول اللي بيقيسه
+
+Arabic: سجل الأداء بقى بيقول اللي بيقيسه واللي لسه. السطر اللي مامتقاسش مابقاش يطلع صفر، والجزء اللي لسه مش متغطي بقى يقول كده بدل ما يسكت، والأرقام بقت أول حاجة تشوفها لما تفتحه.
+
+Reviewed before the merge: agentmsg-01MB4F5S5EEMMY26X62MGVS76R
+
 ## v5.17.398 - The timing log is in Settings, under Developer options
 
 Date: 2026-12-30

@@ -17,7 +17,7 @@
  * service-worker precache gate walks the import graph from js/app.js
  * through this module.
  */
-export const APP_VERSION = '5.17.398';
+export const APP_VERSION = '5.17.399';
 
 export * from './config/app.js';
 export * from './config/quran.js';

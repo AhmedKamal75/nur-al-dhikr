@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.399",
+      "title": "The timing log now says what it measures and what it does not",
+      "titleAr": "سجل الأداء بقى بيقول اللي بيقيسه",
+      "date": "2026-12-30",
+      "en": "The timing log now says what it measures and what it does not. A line it did not measure no longer prints as a zero, a part of the app it does not cover yet says so instead of going quiet, and the numbers are the first thing you see when you open it.",
+      "ar": "سجل الأداء بقى بيقول اللي بيقيسه واللي لسه. السطر اللي مامتقاسش مابقاش يطلع صفر، والجزء اللي لسه مش متغطي بقى يقول كده بدل ما يسكت، والأرقام بقت أول حاجة تشوفها لما تفتحه."
+    },
+    {
       "version": "5.17.398",
       "title": "The timing log is in Settings, under Developer options",
       "titleAr": "سجل الأداء بقى في الإعدادات",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "The printed page now always opens in its own typeface. A page no longer appears in placeholder characters while its typeface is still arriving: it shows the readable text until the typeface is there, then becomes the printed page and stays that way. Tapping a word on the printed page opens that word's analysis, and the timing log now has a way in, from the mushaf's display sheet. Leave fullscreen to reach it.",
       "ar": "الصفحة المطبوعة بقت تفتح بخطها على طول. مش هتشوف حروف بديلة بدل الكلام وهي بتوصل: الصفحة بتوريك النص المقروء لحد ما خطها يوصل، وبعدها بتبقى الصفحة المطبوعة وتفضل كده. ولمس أي كلمة في الصفحة المطبوعة بيفتح تحليل الكلمة، وسجل الأداء بقى ليه طريق من ورقة عرض المصحف."
-    },
-    {
-      "version": "5.17.394",
-      "title": "The printed page can be kept on your phone",
-      "titleAr": "الصفحة المطبوعة بقت على جهازك",
-      "date": "2026-12-30",
-      "en": "The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be.",
-      "ar": "الصفحة المطبوعة من المصحف بقت تتحفظ على جهازك، وكل صفحة تفتح من غير نت وبخطها. انت اللي بتبدأ التحميل، وبيوريك هياخد قد إيه قبل ما تبدأ، ولو وقف بيكمل من حيث ما وقف. ولو عايز المساحة ترجع، تقدر تشيلها. والصفحة اللي مش محفوظة بتقول كده، مش بتدّعي إنها موجودة."
     }
   ]
 }
