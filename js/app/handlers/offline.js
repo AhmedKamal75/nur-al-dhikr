@@ -33,6 +33,7 @@ import {
 } from '../offlineProbe.js';
 import { formatBytes, pickLocale } from '../../core/utils.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
+import { traceAsync } from '../../core/methodTrace.js';
 
 /**
  * (C59) the confirmation copy for removing one book: priced when the cached
@@ -171,7 +172,12 @@ export async function applyCompressedMode(on, lang) {
  * retry on its next eligible boot and the reader never asked for it.
  */
 function startBatch(groupIds) {
-  void runOfflineBatch(groupIds).then((result) => {
+  // (5.17.396) A download is the slowest thing in the app and the one the reader
+  // most wants a number for: one line per batch, with how long it took, on the
+  // same stream as everything else.
+  void traceAsync('offline.batch', { groups: groupIds.length }, () =>
+    runOfflineBatch(groupIds)
+  ).then((result) => {
     if (result?.refused) {
       const key = refusalMessageKey(result.refused, 'batch');
       if (key) showToast(t(key, store.getState().settings.language));
