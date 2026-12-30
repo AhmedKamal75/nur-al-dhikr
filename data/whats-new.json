@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.400",
+      "title": "The page you are about to turn to now loads before you get there",
+      "titleAr": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها",
+      "date": "2026-12-31",
+      "en": "The pages you are about to turn to now load their printed page before you get there, so the turn after the first no longer waits for it. On a connection the browser reports as slow or metered it holds back, and where the browser reports nothing at all it holds back rather than guess.",
+      "ar": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها، فالسحبة اللي بعد الأولى مابقتش تستنى. ولو النت بطيء أو محدود بيوقف، ولو المتصفح مابيقولش حاجة عن النت بيوقف برضه بدل ما يخمّن."
+    },
+    {
       "version": "5.17.399",
       "title": "The timing log now says what it measures and what it does not",
       "titleAr": "سجل الأداء بقى بيقول اللي بيقيسه",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "There is now a timing log you can switch on and read on your own phone. Turn it on, do the thing that feels slow, and it shows a named line for every step that ran with how long each took, the slowest one first, so you can see which part is slow instead of guessing. You can send me the log.",
       "ar": "بقى فيه سجل أداء تفتحه من ورقة عرض المصحف وتقراه على موبايلك. شغّله، واعمل الحاجة اللي حاسس إنها بطيئة، وهتلاقي سطر باسم كل خطوة واخد وقت قد إيه، وأبطأ خطوة في الأول، فتعرف إيه اللي بطيء بدل ما تخمّن. وتقدر تبعتهولي."
-    },
-    {
-      "version": "5.17.395",
-      "title": "The printed page opens in its own typeface",
-      "titleAr": "الصفحة المطبوعة بخطها، على طول",
-      "date": "2026-12-30",
-      "en": "The printed page now always opens in its own typeface. A page no longer appears in placeholder characters while its typeface is still arriving: it shows the readable text until the typeface is there, then becomes the printed page and stays that way. Tapping a word on the printed page opens that word's analysis, and the timing log now has a way in, from the mushaf's display sheet. Leave fullscreen to reach it.",
-      "ar": "الصفحة المطبوعة بقت تفتح بخطها على طول. مش هتشوف حروف بديلة بدل الكلام وهي بتوصل: الصفحة بتوريك النص المقروء لحد ما خطها يوصل، وبعدها بتبقى الصفحة المطبوعة وتفضل كده. ولمس أي كلمة في الصفحة المطبوعة بيفتح تحليل الكلمة، وسجل الأداء بقى ليه طريق من ورقة عرض المصحف."
     }
   ]
 }

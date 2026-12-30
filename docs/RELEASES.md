@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.400 - The page you are about to turn to now loads before you get there
+
+Date: 2026-12-31
+
+- The pages you are about to turn to now load their printed page before you get there, so the turn after the first no longer waits for it. On a connection the browser reports as slow or metered it holds back, and where the browser reports nothing at all it holds back rather than guess.
+
+Arabic title: الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها
+
+Arabic: الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها، فالسحبة اللي بعد الأولى مابقتش تستنى. ولو النت بطيء أو محدود بيوقف، ولو المتصفح مابيقولش حاجة عن النت بيوقف برضه بدل ما يخمّن.
+
+Reviewed before the merge: agentmsg-01MB4H8BS3PZ89SG3TXFZ1JZ8D
+
 ## v5.17.399 - The timing log now says what it measures and what it does not
 
 Date: 2026-12-30

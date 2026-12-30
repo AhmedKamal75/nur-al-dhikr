@@ -1,3 +1,7 @@
+# v5.17.400 - The page you are about to turn to now loads before you get there
+
+- The pages you are about to turn to now load their printed page before you get there, so the turn after the first no longer waits for it. On a connection the browser reports as slow or metered it holds back, and where the browser reports nothing at all it holds back rather than guess.
+
 # v5.17.399 - The timing log now says what it measures and what it does not
 
 - The timing log now says what it measures and what it does not. A line it did not measure no longer prints as a zero, a part of the app it does not cover yet says so instead of going quiet, and the numbers are the first thing you see when you open it.
