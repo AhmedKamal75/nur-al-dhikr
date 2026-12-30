@@ -222,8 +222,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-          cache: npm
+      # (2026-12-30) The npm cache carries the NODE MAJOR as well as the
+      # lockfile hash. Both matrix legs previously shared one cache keyed only
+      # on the lockfile, so a Node 24 leg could restore a tree installed under
+      # Node 20. setup-node's own `cache: npm` cannot express that, so the
+      # cache is explicit here.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-node${{ matrix.node }}-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-node${{ matrix.node }}-
       - run: npm ci
+      # A job whose own output does not name its runtime cannot say what it
+      # measured. Node 24 failed this job on 3c58951c and the only thing the
+      # annotation carried was "exit code 1".
+      - name: Name the runtime this job is measuring
+        run: |
+          node --version
+          npm --version
+          git rev-parse HEAD
+          git status --porcelain
       - name: Capture Prettier formatting diff
         if: always() && matrix.node == 20
         run: |
@@ -243,7 +262,22 @@ jobs:
           path: /tmp/tajweed-prettier/
           retention-days: 1
       - run: npm run compress-data
-      - run: npm run check
+      # (2026-12-30) Five steps, not one chained `npm run check`. A chained
+      # `&&` collapses five different failures into a single exit code, and the
+      # CI log endpoint answers 403 to everyone here, so the step NAME is the
+      # only place a failure can say which link broke. Each step runs the same
+      # command the chained script ran, and the unit leg names its reporter so a
+      # red carries the test and the assertion in the annotation.
+      - name: lint
+        run: npm run lint
+      - name: format:check
+        run: npm run format:check
+      - name: manifest:check
+        run: npm run manifest:check
+      - name: whats-new:check
+        run: npm run whats-new:check
+      - name: unit tests
+        run: node --test --test-reporter=spec tests/*.test.js
 
   e2e:
     # (2026-12-25, C114) Sharded three ways. Measured: 553 tests, 16.3 minutes at
@@ -286,6 +320,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run compress-data
+      # (2026-12-30) A red job has to name its runtime and its head. On
+      # 3c58951c all three shards came back with "Process completed with exit
+      # code 1" and nothing else, and the log endpoint is 403 for everyone here.
+      - name: Name the runtime this job is measuring
+        run: |
+          node --version
+          npm --version
+          git rev-parse HEAD
+          git status --porcelain
       # The two halves of `playwright install --with-deps` are separate steps
       # here for the same reason they are in the cross-engine job: a stall has
       # to name WHICH half it was. B136 in docs/BACKLOG.md records the same
@@ -342,7 +385,11 @@ jobs:
           # one job, unsharded, so a grep is never split across three.
           if [ -z "$E2E_GREP" ]; then args+=(--shard="${{ matrix.shard }}/3"); fi
           if [ ${#args[@]} -gt 0 ]; then echo "targeted: npm run e2e -- ${args[*]}"; fi
-          npm run e2e -- "${args[@]}" 2>&1 | tee "e2e-output-${{ matrix.shard }}.log"
+          # (2026-12-30) --reporter=list, not the default: a failing run has to
+          # carry the spec name and the assertion in its own output, because the
+          # CI log endpoint answers 403 and the annotation carries only the exit
+          # code. The HTML report and the traces are uploaded below on failure.
+          npm run e2e -- --reporter=list "${args[@]}" 2>&1 | tee "e2e-output-${{ matrix.shard }}.log"
         env:
           PW_RETRIES: 0
           E2E_GREP: ${{ inputs.e2e_grep }}
@@ -354,6 +401,17 @@ jobs:
       # different questions and the traces are the large half: keep the log
       # longer, the traces briefly. `cancelled()` is included because a job
       # cancelled mid-run still has whatever it wrote before it died.
+      # (2026-12-30) The HTML report as well as the traces: the report is what
+      # carries the assertion text when the log route is 403, and until now a
+      # failure threw it away.
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: browser-smoke-report-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
