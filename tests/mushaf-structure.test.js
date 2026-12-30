@@ -47,6 +47,11 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     // fit, extracted when the page became a facsimile of the printed page
     // instead of a justified text block. Extracted, not exempted.
     './mushafGlyphPage.js',
+    // (2026-12-30) the translation tray, extracted at the cap after the strip
+    // and face fixes pushed this file over it. Extracted, not exempted - and the
+    // helpers it needs are imports, so the move is the component and nothing
+    // else.
+    './mushafTray.js',
   ];
   const offenders = importsOf(src('js/views/mushafReader.js')).filter(
     (spec) => !allowedPrefixes.some((p) => spec.startsWith(p)) && !allowedViews.includes(spec)

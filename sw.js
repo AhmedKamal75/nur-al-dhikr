@@ -152,6 +152,7 @@ const APP_SHELL = [
   'js/domain/adhkarTiming.js',
   'js/domain/ambient.js',
   'js/domain/surahNamesFace.js',
+  'js/views/mushafTray.js',
   'js/domain/ayahClipboard.js',
   'js/domain/ayahStep.js',
   'js/domain/audioQueue.js',
