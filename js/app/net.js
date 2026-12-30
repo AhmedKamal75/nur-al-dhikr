@@ -13,9 +13,8 @@
 import { CATALOG_URL, REFERENCE_LOCALISATION_URL } from '../core/config.js';
 import { setReferenceLocalisation } from '../domain/localeContent.js';
 import { fetchWithTimeout, FETCH_TIMEOUT_MS } from '../core/fetch.js';
-import { migrate } from '../core/migration.js';
-import { processDocument } from '../core/schema.js';
 import { isSafeKey } from '../core/utils.js';
+import { loadLibraryDocuments } from './libraryLoad.js';
 import { actions, store } from '../core/state.js';
 import { buildIndex } from '../domain/search.js';
 import { rt } from './rt.js';
@@ -193,62 +192,27 @@ export async function loadReferenceLocalisation() {
 }
 
 export async function loadLibraries() {
-  const documents = {};
-  const order = [];
-  let libraryFailed = false;
-  try {
-    const catalog = await fetchJSON(CATALOG_URL);
-    const libs = (catalog.libraries || [])
-      .filter((l) => l.enabled !== false)
-      .sort((a, b) => (a.order || 0) - (b.order || 0));
-
-    // Fetch every library file in parallel (they're independent), then apply
-    // results back in catalog order so display order stays deterministic
-    // regardless of which network request happens to resolve first.
-    const results = await Promise.all(
-      libs.map(async (lib) => {
-        try {
-          const raw = await fetchJSON(lib.file);
-          const migrated = migrate(raw, lib.id);
-          const result = processDocument(migrated);
-          if (!result.success) {
-            console.error(`[net] ${lib.id} failed validation:`, result.error);
-            return { id: lib.id, failed: true };
-          }
-          return { id: lib.id, doc: result.value };
-        } catch (err) {
-          console.error(`[net] Failed to load library "${lib.id}"`, err);
-          return { id: lib.id, failed: true };
-        }
-      })
-    );
-
-    for (const entry of results) {
-      if (!entry || entry.failed) {
-        // (v5.2.73, BUG-01) remember the failure so the prune below (and
-        // every later refreshLibraryIndex while the failure stands) skips
-        // rather than permanently deleting the library's favorites.
-        if (entry && entry.id && isSafeKey(entry.id)) failedLibraryIds.add(entry.id);
-        continue;
-      }
-      // (S3) catalog ids become documents-map keys.
-      if (!isSafeKey(entry.id)) continue;
-      failedLibraryIds.delete(entry.id);
-      documents[entry.id] = entry.doc;
-      order.push(entry.id);
-    }
-    // (v4.3) the library tier finally joins the loadErrors machinery: a
-    // cold cache + offline start used to "boot successfully" with zero
-    // content — every list empty, no retry affordance anywhere. Flag the
-    // tier when the catalog itself failed or every library did; the Home
-    // and Library views render an error + Retry from this flag.
-    if (libs.length > 0 && order.length === 0) libraryFailed = true;
-  } catch (err) {
-    console.error('[net] Failed to load catalog.json', err);
-    libraryFailed = true;
-  }
-  store.dispatch(actions.setLoadError('library', libraryFailed));
-  return { documents, order, failedLibraryIds: [...failedLibraryIds] };
+  // (v5.17.386) THE WORK MOVED, THE CONTRACT DID NOT. The fetch, migrate and
+  // validate of 2.25MB of library JSON used to live here, on the main thread,
+  // before anything was shown: 808ms between first contentful paint and first
+  // real content on a cold open, 358-401ms on every warm launch, and the
+  // 183/206/143ms chain behind one keystroke in search. It now lives in
+  // libraryLoad.js, which takes the fetch as an argument and knows nothing
+  // about the store - so the same function can run inside a worker and this
+  // one stays the fallback for a browser that refuses one.
+  const loaded = await loadLibraryDocuments({
+    catalogUrl: CATALOG_URL,
+    fetchJSON,
+    failedLibraryIds,
+  });
+  failedLibraryIds.clear();
+  for (const id of loaded.failedLibraryIds) failedLibraryIds.add(id);
+  store.dispatch(actions.setLoadError('library', loaded.libraryFailed));
+  return {
+    documents: loaded.documents,
+    order: loaded.order,
+    failedLibraryIds: loaded.failedLibraryIds,
+  };
 }
 
 /**
