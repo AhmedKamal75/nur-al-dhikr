@@ -123,6 +123,7 @@
     "js/core/crossTab.js": "b660c4ddf9ecb5a20262b83a7f20cecee1d567933e447e8fc872088dcb6bbf95",
     "js/core/idb/openDB.js": "e719482bc4302e36a4c3fc554d766bf20ec28ae375ddf4e2fe2006b6945d8b40",
     "js/core/theme.js": "dbcba0a6480a8d8d5a3fb3f01efb98cd02d1b3ea41d3e0d7853ea2758c09b352",
+    "js/core/pageTrace.js": "21e9ee6c041546c0378142ed41e1acd2cb726fc7b09c5defacf6a5915dc4db31",
     "js/core/perf.js": "3210352f543518ca443f11b45d47517bacb2f5f8a8d32babcf7768003656f870",
     "js/views/debugPanel.js": "ea8ff5b0fc167221e893a0e23d94b2836ec228c2a1b768ff2f853cb93786cdc6",
     "js/core/utils.js": "0588e0fb7d6140730314d2a56fda84f30c60384af9a0e6b9b38e06dff03ec110",
@@ -351,6 +352,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "8c79c18ff78af859929aacf813b07c3e939a558e8fe8e128c2a9157581a52a81"
+    "sw.js": "81ce2fd27986451cb49303d67047d446847bd92184bf1e14d90732e888b23e07"
   }
 }
