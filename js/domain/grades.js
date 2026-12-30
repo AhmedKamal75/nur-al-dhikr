@@ -2,14 +2,14 @@
  * domain/grades.js — (DATA-01) honest grade presentation.
  *
  * Content carries `grade` values from a closed vocabulary (GRADES in
- * core/config/views.js). 144 adhkar/dua records are explicitly `Unknown`
- * and hundreds more carry no grading value at all. The UI must never
+ * core/config/views.js). 22 records are explicitly `Unknown` (20 du'as, one
+ * daily-sunnah entry, one reflection) and no record carries an empty grade. The UI must never
  * render a specific grading claim where the source is absent, and must
  * never echo a malformed/raw string as if it were a scholarly verdict.
  *
  * Four states, one contract:
  *   valid     — canonical grade (case-insensitive match) → authoritative chip
- *   unknown   — explicit `Unknown` → visibly uncertain chip (Unverified/غير محقق)
+ *   unknown   — explicit `Unknown` → the absence chip (No grade given/بدون حكم)
  *   missing   — null/undefined/'' → no chip at all
  *   malformed — anything else → no chip at all (never echo raw text)
  */
@@ -38,7 +38,9 @@ export function gradeStateOf(grade) {
 /**
  * Honest grade chip HTML. Returns '' unless the record carries a
  * source-backed grading value. `Unknown` renders the intentionally
- * uncertain "Unverified" chip; malformed values render nothing.
+ * absence chip, "No grade given"; malformed values render nothing. The words
+ * describe our record, not the narration: a card with no grade is not a du'a
+ * in doubt, and the earlier wording ("Unverified") said otherwise.
  *
  * (v5.17.53, merged-plan item 6) the Unknown chip rides the ONE missing-data
  * pattern via the shared hook classes (dashed warm-gray, calm). Its words

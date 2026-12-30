@@ -919,7 +919,7 @@ export const ar = {
   'focus.sessionComplete': 'اكتمل هذا القسم لهذا اليوم.',
   // (v5.17.53، البند 6 من الخطة المدمجة) نمط الغياب الصادق الوحيد —
   // انظر المقابل الإنجليزي للتوثيق.
-  'missingData.grade-unknown': 'غير محقق',
+  'missingData.grade-unknown': 'بدون حكم',
   'missingData.translation-missing': 'بالعربية فقط.',
   'missingData.audio-missing': 'لا يوجد صوت لهذا العنصر بعد.',
   'missingData.tafsir-missing': 'لا يوجد تعليق لهذا المصدر في هذه الآية.',

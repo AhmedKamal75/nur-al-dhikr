@@ -161,15 +161,17 @@ describe('missingData: calm by construction', () => {
 /* ------------------------------------------------------------------ */
 
 describe('missingData: grade-unknown stays an uncertain chip, on the pattern', () => {
-  test('Unknown renders the Unverified chip WITH the pattern hook', () => {
+  test('Unknown renders the no-grade chip WITH the pattern hook', () => {
     assert.equal(gradeStateOf('Unknown'), 'unknown');
     const html = gradeChipHTML('Unknown', 'en');
     assert.ok(html.includes('chip--grade-unknown'), 'the uncertain chip survives');
     assert.ok(html.includes('missing-data--grade-unknown'), 'the pattern hook rides along');
-    assert.ok(html.includes('Unverified'), 'the honest word survives');
+    // (2026-12-30) The honest word is now 'No grade given': the gap is in our
+    // record, not in the narration, and the old word claimed the latter.
+    assert.ok(html.includes('No grade given'), 'the honest word survives');
     const arabic = gradeChipHTML('Unknown', 'ar');
     assert.ok(arabic.includes('missing-data--grade-unknown'), 'hook in AR too');
-    assert.ok(arabic.includes('غير محقق'), 'the AR word survives');
+    assert.ok(arabic.includes('بدون حكم'), 'the AR word survives');
   });
 
   test('valid grades never wear the absence frame; gaps render nothing', () => {

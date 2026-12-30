@@ -1492,7 +1492,7 @@ job: pure touch-gesture decisions (v5.2.22, bug-report wave). The Mushaf page-tu
 
 ### `js/domain/grades.js`
 
-job: (DATA-01) honest grade presentation. Content carries grade values from a closed vocabulary (GRADES in core/config/views.js). 144 adhkar/dua records are explicitly Unknown
+job: (DATA-01) honest grade presentation. Content carries grade values from a closed vocabulary (GRADES in core/config/views.js). 22 records are explicitly Unknown (20 du'as, one
 
 - exports: `normalizeGrade` (function), `gradeStateOf` (function), `gradeChipHTML` (function)
 - emits: —
@@ -5836,7 +5836,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `additions`: `js/domain/contentLens.js`
 - `adhan`: `js/app/fileImports.js`, `js/app/triggers.js`, `js/services/alertTriggers.js`, `js/services/audioStore.js`, `js/services/prayerSound.js`, `js/views/prayer.js`
 - `adhanpanelhtml`: `js/views/prayer.js`
-- `adhkar`: `js/domain/adhkarTiming.js`, `js/domain/grades.js`, `js/services/checklist.js`, `js/services/shareCard.js`, `js/views/checklist.js`, `js/views/library.js`, `js/views/mood.js`, `js/views/palette.js`, `js/views/search.js`
+- `adhkar`: `js/domain/adhkarTiming.js`, `js/services/checklist.js`, `js/services/shareCard.js`, `js/views/checklist.js`, `js/views/library.js`, `js/views/mood.js`, `js/views/palette.js`, `js/views/search.js`
 - `adhkarbrowserhtml`: `js/views/home.js`, `js/views/library.js`
 - `adhkarreminderstate`: `js/domain/adhkarTiming.js`
 - `adhkarwindowlabel`: `js/views/home.js`

@@ -202,7 +202,7 @@ export function cardHTML(item, category, opts = {}) {
   // falls back to the Latin transliteration line.
   const title = contentTitleFor(item, lang);
   // (DATA-01) honest grades: only source-backed values render a chip;
-  // Unknown renders the uncertain "Unverified" chip, missing/malformed
+  // Unknown renders the absence chip, "No grade given", missing/malformed
   // render nothing — never an authoritative-looking raw string.
   // (v5.17.52) progressive disclosure: the uncertain chip stays in the
   // open header — Unknown is never hidden — while a source-backed grade

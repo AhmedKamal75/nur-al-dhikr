@@ -122,7 +122,7 @@ test('disclosure: Unknown never hides — no grade row, caller keeps the chip op
   const openPart = card.slice(0, card.indexOf('<details'));
   assert.ok(
     openPart.includes('chip--grade-unknown'),
-    'Unverified chip stays visible in the open header'
+    'the no-grade chip stays visible in the open header'
   );
   assert.ok(!/<details[^>]*\bopen\b/.test(card), 'still collapsed by default');
 });
@@ -247,7 +247,7 @@ test('focus: stage keeps Arabic + position, session progress rides below', () =>
 test('focus: Unknown grade stays visible while details stay collapsed', () => {
   const html = renderFocus(focusState({ subId: 'sess-b' }));
   const openPart = html.slice(0, html.indexOf('<details'));
-  assert.ok(openPart.includes('chip--grade-unknown'), 'Unverified chip plainly visible');
+  assert.ok(openPart.includes('chip--grade-unknown'), 'no-grade chip plainly visible');
   assert.ok(!/<details[^>]*\bopen\b/.test(html), 'details still collapsed');
 });
 

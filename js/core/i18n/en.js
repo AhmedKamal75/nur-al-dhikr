@@ -991,7 +991,7 @@ export const en = {
   // (ui/missingData.js, rule 6: callers pass a kind, never strings).
   // grade-unknown mirrors GRADE_LABELS.Unknown (named source); tafsir-missing
   // carries the long-standing empty-ayah sentence verbatim.
-  'missingData.grade-unknown': 'Unverified',
+  'missingData.grade-unknown': 'No grade given',
   'missingData.translation-missing': 'Arabic only.',
   'missingData.audio-missing': 'No audio for this item yet.',
   'missingData.tafsir-missing': 'This source has no commentary for this ayah.',

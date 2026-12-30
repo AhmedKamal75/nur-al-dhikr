@@ -433,7 +433,10 @@ export const GRADE_LABELS = Object.freeze({
   Daif: { en: 'Weak', ar: 'ضعيف' },
   Athar: { en: 'Narration', ar: 'أثر' },
   Custom: { en: 'Scholarly Note', ar: 'ملاحظة علمية' },
-  Unknown: { en: 'Unverified', ar: 'غير محقق' },
+  // (2026-12-30) 'Unverified' described the narration, which is a claim about
+  // the du'a. This describes our record: the card carries no grade, and the
+  // narration is not thereby doubted.
+  Unknown: { en: 'No grade given', ar: 'بدون حكم' },
 });
 
 export const PALETTES = Object.freeze([

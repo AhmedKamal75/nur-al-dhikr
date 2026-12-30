@@ -13,7 +13,9 @@ describe('DATA-01 honest grades', () => {
   test('explicit Unknown renders the visibly uncertain chip', () => {
     const html = gradeChipHTML('Unknown', 'en');
     assert.ok(html.includes('chip--grade-unknown'), html);
-    assert.ok(html.includes('Unverified'), html);
+    // (2026-12-30) The chip's word changed from 'Unverified', which read as a
+    // claim about the narration, to 'No grade given', which describes the card.
+    assert.ok(html.includes('No grade given'), html);
     assert.equal(gradeStateOf('Unknown'), 'unknown');
   });
 
@@ -43,6 +45,6 @@ describe('DATA-01 honest grades', () => {
 
   test('Arabic labels stay Arabic', () => {
     assert.ok(gradeChipHTML('Sahih', 'ar').includes('صحيح'));
-    assert.ok(gradeChipHTML('Unknown', 'ar').includes('غير محقق'));
+    assert.ok(gradeChipHTML('Unknown', 'ar').includes('بدون حكم'));
   });
 });
