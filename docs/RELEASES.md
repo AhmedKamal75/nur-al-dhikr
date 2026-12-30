@@ -32,6 +32,8 @@ Arabic title: الصفحة بقت تتقلب تاني
 
 Arabic: في صفحة المصحف، السحب بقى بيرجّعك للصفحة اللي بعدها. كان واقف من نسخة ٣٨٤ — لما الضغط بقى على الكلمة نفسها — ومحدش لاحظ. مفيش حاجة تانية اتغيرت. وفي الخلفية: بوابة الاختبارات بقت تقول أنهي اختبار فشل بدل ما تقول "خطأ".
 
+Reviewed before the merge: agentmsg-01MB2VQZRXH85NP8VV8ZSHWF60
+
 5.17.386's shipped tree (3c58951c) was also reviewed, under agentmsg-01MB2V2BHRG8BE2SC11EWGZ2TC: the review marker had cited the verdict on f84f3019, and the two code files that rode the marker commit were not in it.
 
 ## v5.17.386 - The app draws itself while it loads
