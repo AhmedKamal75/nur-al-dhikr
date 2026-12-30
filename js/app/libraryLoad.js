@@ -44,14 +44,39 @@ import { isSafeKey } from '../core/utils.js';
 export async function loadLibraryDocuments({
   catalogUrl,
   fetchJSON,
+  fetchText,
+  parseText,
   failedLibraryIds = new Set(),
 }) {
+  // (v5.17.386) THE PARSE CAN RUN SOMEWHERE ELSE. When the caller supplies a
+  // text fetch and an off-thread parse, the JSON is read and parsed without the
+  // main thread building 2.25MB of object graph; when it does not, the original
+  // fetchJSON path runs unchanged. Same result either way, and a browser with no
+  // worker keeps the inline path instead of failing.
+  const read =
+    fetchText && parseText
+      ? async (url) => {
+          const body = await parseText(await fetchText(url));
+          // The offline stub is a JSON body the service worker serves instead of
+          // the file; fetchJSON rejects it, and so does this path - the parse
+          // moved, the contract did not.
+          if (
+            body &&
+            typeof body === 'object' &&
+            !Array.isArray(body) &&
+            body.error === 'offline'
+          ) {
+            throw new Error(`Failed to fetch ${url}: offline stub`);
+          }
+          return body;
+        }
+      : fetchJSON;
   const documents = {};
   const order = [];
   let libraryFailed = false;
 
   try {
-    const catalog = await fetchJSON(catalogUrl);
+    const catalog = await read(catalogUrl);
     const libs = (catalog.libraries || [])
       .filter((l) => l.enabled !== false)
       .sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -62,7 +87,7 @@ export async function loadLibraryDocuments({
     const results = await Promise.all(
       libs.map(async (lib) => {
         try {
-          const raw = await fetchJSON(lib.file);
+          const raw = await read(lib.file);
           const migrated = migrate(raw, lib.id);
           const result = processDocument(migrated);
           if (!result.success) {

@@ -15,6 +15,7 @@ import { setReferenceLocalisation } from '../domain/localeContent.js';
 import { fetchWithTimeout, FETCH_TIMEOUT_MS } from '../core/fetch.js';
 import { isSafeKey } from '../core/utils.js';
 import { loadLibraryDocuments } from './libraryLoad.js';
+import { parseTextOffThread } from '../core/jsonParseWorker.js';
 import { actions, store } from '../core/state.js';
 import { buildIndex } from '../domain/search.js';
 import { rt } from './rt.js';
@@ -42,6 +43,18 @@ export { FETCH_TIMEOUT_MS, fetchWithTimeout };
  * forever, no error state, no Retry. A timeout turns the hang into the
  * thrown error the loadErrors machinery already handles.
  */
+
+/**
+ * (v5.17.386) The same fetch as fetchJSON, handed back as text so the parse can
+ * happen somewhere other than the main thread. Same timeout, same status check,
+ * same offline-stub contract (the stub check lives beside the parse, in
+ * libraryLoad.js, because the stub is only recognisable once parsed).
+ */
+async function fetchText(url, { timeoutMs = FETCH_TIMEOUT_MS, signal } = {}) {
+  const res = await fetchDataResponse(url, { timeoutMs, signal });
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  return await res.text();
+}
 
 export async function fetchJSON(url, { timeoutMs = FETCH_TIMEOUT_MS, signal } = {}) {
   const res = await fetchDataResponse(url, { timeoutMs, signal });
@@ -203,6 +216,8 @@ export async function loadLibraries() {
   const loaded = await loadLibraryDocuments({
     catalogUrl: CATALOG_URL,
     fetchJSON,
+    fetchText,
+    parseText: parseTextOffThread,
     failedLibraryIds,
   });
   failedLibraryIds.clear();
