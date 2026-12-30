@@ -128,7 +128,7 @@
     "js/core/traceSurfaces.js": "f1412f709240ab5ae1079d25d0c17d15f385d8afcdbaecfe6aa057552276a905",
     "js/core/traceChannel.js": "8a3ef6ce59eafcf558486d9fd68981e13471a6f11fcba4de23abc2e4cca9b660",
     "js/core/perf.js": "7fea6b6f1054725240c6841d87ae78683bae84026fc6821e0083fe7f1d973155",
-    "js/views/debugPanel.js": "95d5cbbfe4f9c4d7adb7e58a3c7db54270c0ff5d26fb78a2aefd480329d58231",
+    "js/views/debugPanel.js": "e61514db74adb1f5d918132197b24fd257e48c1ce4bc1bcd6768650f0af43cad",
     "js/core/utils.js": "0588e0fb7d6140730314d2a56fda84f30c60384af9a0e6b9b38e06dff03ec110",
     "js/domain/adhkarTiming.js": "cd087564d789fe272bd9c58fae7d9aee14174ecee3e38a0524bbaf6b51474769",
     "js/domain/ambient.js": "7f28b04c54c3e6f87ee5d1272d03d00b3f0878b420e8482820516114aa204532",

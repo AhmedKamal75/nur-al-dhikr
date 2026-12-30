@@ -324,9 +324,9 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          reader had to scroll past everything to find out the panel could not see the
          service worker or the network. A caveat below the fold is a caveat not read. -->
     <p class="debug-panel__coverage" data-debug-coverage>${coverageLine(labels, snapshot)}</p>
-    <p class="debug-panel__units">${label(labels, 'arrivedHeading')}</p>
+    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
-    <p class="debug-panel__caveat">${label(labels, 'arrivedCaveat')}</p>
+    <p class="debug-panel__caveat">${label(labels, 'channelCaveat')}</p>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${

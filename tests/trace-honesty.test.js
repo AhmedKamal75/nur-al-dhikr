@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { perfExport, perfMark, perfReset, perfSetVerbose, perfSnapshot } from '../js/core/perf.js';
 import { CHANNELS, coverage, surfaceOf } from '../js/core/traceSurfaces.js';
 import { traceDrawn, traceRoute } from '../js/core/methodTrace.js';
-import { channelRows } from '../js/views/debugPanel.js';
+import { buildDebugPanelHTML, channelRows } from '../js/views/debugPanel.js';
 
 /**
  * THE THREE FIXES FROM THE NO ON 4491e343, each as a test that fails for the reason the
@@ -84,4 +84,30 @@ test('the panel says the three states with three different words', () => {
     'an unwired channel does not borrow the word for a quiet one'
   );
   assert.doesNotMatch(html, /not arrived/, 'the old two-state word is gone');
+});
+
+// (2026-12-30, the first build of the three states) The HTML still asked for the old label
+// keys after they were renamed, and a missing label falls back to its own KEY - so the panel
+// printed `arrivedHeading` and `arrivedCaveat` to the reader. The row test did not see it,
+// because the rows were right. This asserts the whole panel: every label it renders is a
+// word, and no label key survives into the HTML.
+test('no label key reaches the panel as its own text', () => {
+  perfReset();
+  const html = buildDebugPanelHTML({}, 'en', 'ms');
+  for (const key of [
+    'channelHeading',
+    'channelArrived',
+    'channelWiredQuiet',
+    'channelUnwired',
+    'channelCaveat',
+    'arrivedHeading',
+    'arrivedCaveat',
+    'title',
+    'units',
+  ]) {
+    assert.ok(!html.includes(`>${key}<`), `the panel renders a word, not the key ${key}`);
+    assert.ok(!html.includes(`${key}</p>`), `the panel renders a word, not the key ${key}`);
+  }
+  assert.match(html, /What we measure and what is not yet/, 'the heading is in words');
+  assert.match(html, /Not arrived does not mean slow/, 'and so is the caveat');
 });
