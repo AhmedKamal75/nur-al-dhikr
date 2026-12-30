@@ -55,16 +55,51 @@ const pageDoc = (pageNumber) =>
   JSON.parse(readFileSync(join(ROOT, `data/mushaf/${pageNumber}.json`), 'utf8'));
 
 /**
+ * THE SECOND OPINION (Main's NO on be600122). The first version of this check resolved
+ * every row against data/mushaf/<page>.json - the same document the page was drawn from -
+ * so corrupting that document passed: with chapters[0].verseCount set to 30 the band
+ * showed «آياتها ٣٠» and all fifteen rows went green. A check that compares a thing to
+ * itself verifies the wiring, not the value. The three chapter rows are now resolved
+ * against data/quran-meta.json - the corpus's own surah table, number, nameAr, ayahCount -
+ * and the page document is cross-checked against it once per page, so a page document that
+ * disagrees with the corpus fails before any row is compared.
+ */
+const quranMeta = () => JSON.parse(readFileSync(join(ROOT, 'data/quran-meta.json'), 'utf8'));
+
+function chapterDrift(doc, pageNumber, meta) {
+  const chapter = doc.chapters?.[0];
+  if (!chapter) return [`page ${pageNumber}: the page document names no chapter`];
+  const surah = meta.surahs.find((s) => s.number === chapter.number);
+  if (!surah) return [`page ${pageNumber}: quran-meta.json has no surah ${chapter.number}`];
+  const drift = [];
+  if (chapter.titleAr !== surah.nameAr)
+    drift.push(
+      `page ${pageNumber}: the page document names surah ${chapter.number} "${chapter.titleAr}", quran-meta.json says "${surah.nameAr}"`
+    );
+  if (chapter.verseCount !== surah.ayahCount)
+    drift.push(
+      `page ${pageNumber}: the page document gives surah ${chapter.number} ${chapter.verseCount} ayat, quran-meta.json says ${surah.ayahCount}`
+    );
+  return drift;
+}
+
+/**
  * Resolve one row's `expected` rule against the page document. A token that stands for a
  * number is resolved in Arabic-Indic digits, because that is what the band shows; a
  * literal word in front of a token is part of the expected text.
  */
-function expectedText(rule, doc, pageNumber) {
+function expectedText(rule, doc, pageNumber, meta) {
+  const chapter = doc.chapters?.[0];
+  const surah = chapter ? meta.surahs.find((s) => s.number === chapter.number) : null;
   const token = (name) => {
-    const chapterField = /^chapters\[0\]\.(\w+)$/.exec(name);
-    if (chapterField) {
-      const chapter = doc.chapters[0];
-      const value = chapter?.[chapterField[1]];
+    const surahField = /^surah\.(\w+)$/.exec(name);
+    if (surahField) {
+      // The value comes from the corpus, not from the document the page was drawn from.
+      const allowed = { number: 'number', nameAr: 'nameAr', ayahCount: 'ayahCount' };
+      const field = allowed[surahField[1]];
+      if (!field || !surah)
+        throw new Error(`the checklist names a surah field this spec cannot resolve: ${name}`);
+      const value = surah[field];
       return typeof value === 'number' ? toEastern(value) : String(value ?? '');
     }
     if (name === 'page') return toEastern(pageNumber);
@@ -96,13 +131,17 @@ test('every row of the page-header checklist shows what the page document says',
 
   const pages = [...new Set(rows.flatMap((row) => row.pages))];
   const failures = [];
+  const meta = quranMeta();
+  expect(meta.surahs.length, 'quran-meta.json holds the surah table').toBe(114);
   for (const pageNumber of pages) {
     const doc = pageDoc(pageNumber);
+    // The page document against the corpus, before any row is compared.
+    failures.push(...chapterDrift(doc, pageNumber, meta));
     await page.goto(`#/mushaf?page=${pageNumber}`);
     await page.waitForSelector('.mushaf-page__strip', { timeout: 25000 });
     await page.waitForTimeout(3500);
     for (const row of rows.filter((r) => r.pages.includes(pageNumber))) {
-      const expected = expectedText(row.rule, doc, pageNumber);
+      const expected = expectedText(row.rule, doc, pageNumber, meta);
       const state = await page.evaluate(
         ({ pageNumber, selector }) => {
           const matches = [
@@ -135,7 +174,7 @@ test('every row of the page-header checklist shows what the page document says',
       else if (state.count > 1) problems.push(`${state.count} visible matches inside one page`);
       else {
         if (state.text !== expected)
-          problems.push(`shows "${state.text}", the document says "${expected}"`);
+          problems.push(`shows "${state.text}", the corpus says "${expected}"`);
         if (!(state.px >= row.minPx)) problems.push(`${state.px}px < ${row.minPx}px`);
         if (!(state.alpha >= row.minInk)) problems.push(`ink ${state.alpha} < ${row.minInk}`);
         if (!(state.height > 0)) problems.push('zero height');

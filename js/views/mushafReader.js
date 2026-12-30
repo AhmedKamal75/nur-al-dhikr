@@ -452,48 +452,31 @@ export function renderMushaf(state, { preview = false } = {}) {
   // disagree - the node can - and now the node can be asked.
   const pageArticle = (pageNum, doc) => {
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
-    // (2026-12-28, 5.17.377) ONE STRIP AT THE TOP OWNS THE HEADER, and it owns the
-    // page number too. The ornament is gone; what the print puts above the text is
-    // the juz, the surah and the page, small and quiet under a hairline. The juz
-    // is Arabic-Indic with an Arabic label - it read "Juz 17" in Latin on an Arabic
-    // page - and the surah name appears once a page: on a surah's first page the
-    // print's own header band carries it, so the strip drops it there.
-    // The label already carries its number in the reader's digits, and Number()
-    // does not read Arabic-Indic ones - it returns NaN, which printed as
-    // "الجزء NaN" in the header. Read the value with the digits mapped back.
+    // (5.17.377) ONE STRIP AT THE TOP OWNS THE HEADER and the page number. The juz is
+    // Arabic-Indic with an Arabic label - it read "Juz 17" in Latin on an Arabic page.
+    // Number() does not read Arabic-Indic digits; it returned NaN, which printed as
+    // "الجزء NaN", so the value is read with the digits mapped back.
     const juzDigits = (String(juzLabel ?? '').match(/[0-9٠-٩]+/) || [])[0];
     const juzValue = juzDigits
       ? Number(juzDigits.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))
       : NaN;
     const stripJuz = Number.isFinite(juzValue) ? `الجزء ${toEasternArabicNumerals(juzValue)}` : '';
     const surah = doc?.chapters?.[0];
-    // The print's left cell carries the surah three ways: its name, its verse
-    // count in brackets, and its number - «الحج (٧٨) ٢٢». The name is dropped on a
-    // surah's first page, where the print's own header band already carries it.
-    // The band carries the surah's NAME and nothing derived from it: the print's
-    // own band has no verse count and no surah number, and the name is dropped on
-    // a surah's first page, where the print's header band already sets it.
-    // (next release) THE NAME SHOWS ON EVERY PAGE, including a surah's first. The
-    // condition here used to drop it there because the print's own header band
-    // carries the name; measured on page 1 at 576x1280, that band's name is
-    // 9.4px in gold, so the page it was deferring to has no readable surah name
-    // at all. Dropping the strip's copy left the reader with none.
+    // THE NAME SHOWS ON EVERY PAGE, including a surah's first. The condition used to
+    // drop it there because the print's own header band carries it; measured on page 1
+    // at 576x1280 that band's name is 9.4px in gold, so the page it deferred to had no
+    // readable surah name at all.
     const stripSurah = surah ? escapeHTML(surah.titleAr ?? '') : '';
-    // (next release, Ahmed's own list) THE CELL CARRIES THE NAME, THE AYAH COUNT AND
-    // THE SURAH'S NUMBER, in the print's own order: «الحديد (٢٩) ٥٧». His words on
-    // 30 December: the surah name, Makkan or Madinan, how many ayat, the juz and
-    // the page. The count comes from the page document (chapters[0].verseCount),
-    // so it needs no new source; the number is the one the old cartouche used to
-    // compose the name from and is now shown as a number beside it.
-    // THE COUNT CARRIES ITS WORD. Four bare numbers in a 25px band name nothing:
-    // page 1 read «الجزء ١ | ١ | الفاتحة (٧) ١», three «١»s in a row. «آياتها ٢٩» is
-    // Main's own wording and it is what the print does.
-    // THE CARTOUCHE IS RETIRED FROM THE STRIP. It drew the name as a hairline
-    // ligature in the surah-names face, and at the strip's size that hairline is
-    // the first thing a phone screen loses. The face is still fetched by
-    // js/app/autoFit.js for the drag preview's parity pass, so the load stays for
-    // now and this comment is the record that nothing draws it: the head that
-    // removes scheduleBandFacePass removes the load with it.
+    // THE CELL CARRIES THE NAME, THE AYAH COUNT AND THE SURAH'S NUMBER. This is Ahmed's
+    // list composed into one line - name, how many ayat, the juz, the page - and not the
+    // print's arrangement: the print's page band carries the name and the juz's name in
+    // words, the page number at the foot and the juz number in the left margin, and no
+    // digits in the band at all. The count comes from the page document.
+    // THE COUNT CARRIES ITS WORD: four bare numbers in a 25px band name nothing - page 1
+    // read «الجزء ١ | ١ | الفاتحة (٧) ١», three «١»s in a row.
+    // THE CARTOUCHE IS RETIRED. The surah-names face is still fetched by
+    // js/app/autoFit.js for the drag preview; the head that removes scheduleBandFacePass
+    // removes the load with it.
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
