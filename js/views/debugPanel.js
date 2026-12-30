@@ -163,11 +163,11 @@ export function methodLines(snapshot = perfSnapshot(), limit = 40) {
     const raw = String(entry.name);
     const name = raw.startsWith('method.') ? raw.slice('method.'.length) : raw;
     const fields = Object.entries(entry)
-      .filter(([key]) => !['at', 'ms', 'name', 'source'].includes(key))
+      .filter(([key]) => !['at', 'ms', 'name', 'source', 'stage'].includes(key))
       .map(([key, value]) => `${key}=${value}`)
       .join(' ');
     return {
-      text: `[method] ${name} dur=${Number(entry.ms)}ms${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
+      text: `[method] ${name} ${entry.stage ? 'stage' : `dur=${Number(entry.ms)}ms`}${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
       slowest: entry === slowestEntry,
     };
   });
@@ -212,11 +212,15 @@ export function surfaceGroups(snapshot = perfSnapshot(), limitPerSurface = 12) {
           const raw = String(entry.name || '');
           const name = raw.startsWith('method.') ? raw.slice('method.'.length) : raw;
           const fields = Object.entries(entry)
-            .filter(([key]) => !['at', 'ms', 'name', 'source'].includes(key))
+            .filter(([key]) => !['at', 'ms', 'name', 'source', 'stage'].includes(key))
             .map(([key, value]) => `${key}=${value}`)
             .join(' ');
+          // AN EVENT HAS NO DURATION AND SAYS SO. `stage: 1` is a mark that the work reached
+          // here, not a measurement; printing 0ms for it told a reader the drawing was free
+          // when the cost had only been handed to the next task.
+          const timing = entry.stage ? 'stage' : `dur=${Number(entry.ms)}ms`;
           return {
-            text: `[${group.id}] ${name} dur=${Number(entry.ms)}ms${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
+            text: `[${group.id}] ${name} ${timing}${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
             at: Number(entry.at) || 0,
           };
         }),

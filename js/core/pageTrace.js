@@ -33,7 +33,11 @@ export function tracePage(event, page, fields = {}) {
   const fields_ = { page: Number(page), ...fields };
   const verbose = perfVerbose();
   try {
-    perfMark(`mushaf.page.${event}`, 0, fields_, 'app');
+    // (2026-12-30, Main, on his own phone) A ZERO THAT MEANS "NOT MEASURED" MUST NOT PRINT AS
+    // A ZERO THAT MEANS "FREE". Every mushaf.page.* line printed dur=0ms and the real cost
+    // landed in the long task behind it, so the log told him the drawing was free. These are
+    // events, not durations, and they now say so: `stage: 1` renders without a duration.
+    perfMark(`mushaf.page.${event}`, 0, { ...fields_, stage: 1 }, 'app');
   } catch {
     /* the trace must never be the thing that breaks the page */
   }

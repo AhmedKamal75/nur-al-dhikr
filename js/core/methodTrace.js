@@ -73,7 +73,12 @@ function record(name, started, extra, failure) {
  * off-path reader does not pay for it in the ring).
  */
 export function traceRoute(stage, page, extra) {
-  const detail = { route: 1, ...(extra || {}) };
+  // A stage is an EVENT: it marks that the turn reached here, and it measures nothing. The
+  // entry says `stage: 1` so the panel prints it without a duration instead of printing
+  // 0ms - Main read a log where every draw said 0ms and the long task behind it carried the
+  // real 120-170ms, and a zero that means "not measured" is the same lie as a check that
+  // does not check.
+  const detail = { route: 1, stage: 1, ...(extra || {}) };
   if (page !== undefined && page !== null) detail.page = Number(page);
   let entry = null;
   try {
@@ -109,7 +114,19 @@ export function traceDrawn(page, layer) {
   const previous = drawnSeen.get(Number(page));
   const again = previous && previous.layer === layer && at - previous.at < 1500;
   drawnSeen.set(Number(page), { layer, at });
-  return traceRoute('drawn', page, { layer, ...(again ? { redundant: 1 } : {}) });
+  // (2026-12-30, Main) THE DRAW IS MEASURED TO THE PAINT, NOT TO THE RETURN. This used to
+  // write a stage line the moment the call returned, which is why every draw in his own log
+  // read dur=0ms while the long task behind it carried the real 120-170ms - the number was
+  // measuring the return, not the drawing.
+  const finish = () =>
+    record('route.drawn', at, { page: Number(page), layer, ...(again ? { redundant: 1 } : {}) });
+  if (typeof requestAnimationFrame === 'function') {
+    // Two frames: the first ends the current task, the second lands after the paint the
+    // reader is waiting for. The same signal the swipe uses to know a page is on screen.
+    requestAnimationFrame(() => requestAnimationFrame(finish));
+    return null;
+  }
+  return finish();
 }
 
 /** Start a span whose end is not a single statement (a chain, a loop, a stage). */

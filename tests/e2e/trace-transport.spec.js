@@ -61,3 +61,37 @@ test('a line written in the worker arrives in the page ring', async ({ page }) =
   expect(state.join(' | ')).toMatch(/worker\s*arrived/);
   expect(state.join(' | ')).toMatch(/service worker\s*not arrived/);
 });
+
+/**
+ * THE DRAW IS MEASURED TO THE PAINT. On the head before this one every draw line read
+ * dur=0ms and the cost landed in the long task behind it. Two assertions: the page's own
+ * event lines carry no duration, and the draw line carries a real one because it now closes
+ * after the paint.
+ */
+test('a draw is measured to the paint, and an event is not measured at all', async ({ page }) => {
+  // The switch first: a draw that happened with the log off is not recorded, and a test that
+  // arms the log after the draw is measuring the arming, not the draw.
+  await page.goto('#/settings');
+  await page.waitForSelector('#settings-sec-developer', { timeout: 25000 });
+  await page.evaluate(() => window.__nurPerf.setVerbose(true));
+  await page.goto('#/mushaf?page=540');
+  await page.waitForSelector('.mushaf-page__strip', { timeout: 25000 });
+  await page.waitForTimeout(2000);
+  const reading = await page.evaluate(() => {
+    const entries = window.__nurPerf.snapshot().entries;
+    const events = entries.filter((e) => String(e.name).startsWith('mushaf.page.'));
+    const draws = entries.filter((e) => /route\.drawn$/.test(String(e.name)));
+    return {
+      eventCount: events.length,
+      eventsAllStage: events.every((e) => e.stage === 1),
+      drawCount: draws.length,
+      drawMs: draws.map((e) => e.ms),
+    };
+  });
+  expect(reading.eventCount, 'the page wrote its event lines').toBeGreaterThan(0);
+  expect(reading.eventsAllStage, 'every page event is marked as a stage').toBe(true);
+  expect(reading.drawCount, 'the draw line is written').toBeGreaterThan(0);
+  expect(Math.max(...reading.drawMs), 'the draw carries a real duration, not zero').toBeGreaterThan(
+    0
+  );
+});

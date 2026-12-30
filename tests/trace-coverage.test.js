@@ -174,3 +174,24 @@ test('the slowest line can be the felt stall, not just the slowest method', () =
     perfSetVerbose(false);
   }
 });
+
+/**
+ * (2026-12-30, Main, reading his own phone) A ZERO THAT MEANS "NOT MEASURED" MUST NOT PRINT AS
+ * A ZERO THAT MEANS "FREE". Every mushaf.page.* line printed dur=0ms and the real cost landed
+ * in the long task behind it. An event is marked `stage: 1` and the panel prints it without a
+ * duration at all.
+ */
+test('an event prints as a stage, never as a zero-duration measurement', () => {
+  perfReset();
+  perfSetVerbose(true);
+  try {
+    perfMark('mushaf.page.draw', 0, { page: 540, layer: 'glyph', stage: 1 });
+    const groups = surfaceGroups(perfSnapshot());
+    const line = groups.find((group) => group.id === 'mushaf').lines[0].text;
+    assert.match(line, /stage/, 'the event says it is a stage');
+    assert.ok(!/dur=/.test(line), `and carries no duration: ${line}`);
+  } finally {
+    perfReset();
+    perfSetVerbose(false);
+  }
+});
