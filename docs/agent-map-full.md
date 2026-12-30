@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 313 — data files: 34 — tests: 474
+- js modules: 313 — data files: 34 — tests: 475
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9610,6 +9610,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf-search.test.js` — the mushaf-search gap (v5.17.28): 1. resolvePage lives ONLY in services/mushaf.js — search.js imports it from there (v5.17.41 removed the deprecated surahPlayback re-export, (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/services/surahPlayback.js`, `../js/views/search.js`)
 - `tests/mushaf-session.test.js` — v5.2.9: the last multi-owner transients live in state.mushafSession (bookmark folder filter, study tafsir tab): sanitized at the reducer boundary, invisible to persistence, read by (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
+- `tests/mushaf-stage-scope.test.js` — The prepared drag stage is not the reader's page. (2026-12-30) mushafSwipe builds the next gesture's surfaces while the page sits still and keeps them in a hidden, inert stage inside document.body.… (pins: —)
 - `tests/mushaf-structure.test.js` — Blueprint E step 2 pins: mushafReader.js stays a page-render module (no re-growth), its parts live in their own view modules with no back-edges, and the facade re-exports resolve so (pins: —)
 - `tests/mushaf-study-rail.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf.test.js` — (no header comment) (pins: `../js/services/mushaf.js`)

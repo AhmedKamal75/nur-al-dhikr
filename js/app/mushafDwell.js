@@ -159,7 +159,12 @@ export function noteMushafPagesShown(pages, nowMs) {
 export function noteMushafDrawn() {
   if (typeof document === 'undefined' || !document.querySelector) return;
   const read = () => {
-    const nodes = document.querySelectorAll('#main .view--mushaf .mushaf-page[data-page]');
+    // (2026-12-30) THE PREPARED DRAG STAGE IS NOT A PAGE THE READER TURNED TO.
+    // mushafSwipe keeps the next gesture's pages in a hidden inert stage inside
+    // body; its pages carry data-page and would be credited as reading time.
+    const nodes = [
+      ...document.querySelectorAll('#main .view--mushaf .mushaf-page[data-page]'),
+    ].filter((node) => !node.closest('.mushaf-drag-prepared'));
     const pages = [];
     for (const node of nodes) {
       // A pending sheet holds its place but draws no type: it is not a page the

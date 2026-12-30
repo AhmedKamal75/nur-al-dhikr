@@ -74,6 +74,13 @@ export function initMushafSwipe() {
     const n = g.page + sign;
     return n < 1 || n > 604 ? null : n;
   };
+  /** Every inherited custom property the stage copies, as one comparable string. */
+  const inheritedVars = (cs) => {
+    let out = '';
+    for (const name of cs)
+      if (name.startsWith('--')) out += `${name}:${cs.getPropertyValue(name)};`;
+    return out;
+  };
   /** The reader's own book: never the clone a prepared stage is holding. */
   const liveBook = () => {
     for (const book of document.querySelectorAll('.mushaf-book'))
@@ -157,6 +164,13 @@ export function initMushafSwipe() {
 
     for (const name of inherited)
       if (name.startsWith('--')) stage.style.setProperty(name, inherited.getPropertyValue(name));
+    // THE STAGE IS APPENDED TO BODY, AND TWO QUERIES DEPEND ON THAT. The settle
+    // loop in this file reads '#main .mushaf-book' and js/app/mushafDwell.js
+    // reads '#main .view--mushaf .mushaf-page[data-page]'. If the stage ever
+    // moves inside #main, the settle loop reads the destination page off the
+    // clone's data-mushaf-page and exits believing the route rendered before it
+    // has, and dwell credits a page the reader never turned to. Both filter the
+    // stage as well now, and tests/mushaf-stage-scope.test.js holds that.
     document.body.append(stage);
     outgoing.querySelectorAll('.mushaf-page__text').forEach((el, i) => {
       el.scrollTop = liveTexts[i].scrollTop;
@@ -167,6 +181,10 @@ export function initMushafSwipe() {
     g.height = box.height;
     g.bookTop = Math.min(0, box.top);
     g.box = { left: box.left, top: box.top, width: box.width, height: box.height };
+    // WHAT THE PAGE WAS DRAWN AT, so adoption can tell a preparation that is
+    // still true from one that was true before the face arrived.
+    g.fitScale = inherited.getPropertyValue('--mushaf-fit-scale');
+    g.varsKey = inheritedVars(inherited);
     if (!hidden) document.body.classList.add('is-mushaf-dragging');
     endStage({ built: true });
     return true;
@@ -239,6 +257,25 @@ export function initMushafSwipe() {
       return false;
     const book = liveBook();
     if (!book) return false;
+    // THE FIT SCALE IS A CUSTOM PROPERTY AND IT MOVES WITHOUT THE BOX MOVING.
+    // refreshMushafFit rewrites --mushaf-fit-scale when the page's face lands,
+    // and the incoming page prepared a moment earlier is then drawn at the old
+    // scale. The box check cannot see that - the box is the thing it thinks can
+    // move - so the scale is compared by name, and the whole inherited set with
+    // it. The harness measured the drift at 9px on one paper and 18px on another.
+    const wrapEl = book.closest('.mushaf-page-wrap');
+    if (!wrapEl) {
+      dropPrepared();
+      return false;
+    }
+    const live = getComputedStyle(wrapEl);
+    if (
+      p.fitScale !== live.getPropertyValue('--mushaf-fit-scale') ||
+      p.varsKey !== inheritedVars(live)
+    ) {
+      dropPrepared();
+      return false;
+    }
     const box = book.getBoundingClientRect();
     if (
       Math.abs(box.left - p.box.left) > 1 ||
@@ -266,8 +303,7 @@ export function initMushafSwipe() {
     const outgoing = book.cloneNode(true);
     outgoing.classList.add('mushaf-drag-outgoing');
     outgoing.style.cssText = `position:absolute;top:${Math.min(0, g.bookTop)}px;width:${g.width}px`;
-    const wrapEl = book.closest('.mushaf-page-wrap');
-    if (store.getState().mushafFullscreen && wrapEl) {
+    if (store.getState().mushafFullscreen) {
       outgoing.style.height = `${g.height}px`;
       outgoing.style.setProperty(
         '--mushaf-fit-scale',
@@ -497,7 +533,9 @@ export function initMushafSwipe() {
       const started = performance.now();
       while (
         store.getState().activeView === VIEWS.MUSHAF &&
-        document.querySelector('#main .mushaf-book')?.dataset.mushafPage !== String(dest) &&
+        [...document.querySelectorAll('#main .mushaf-book')].find(
+          (el) => !el.closest('.mushaf-drag-prepared')
+        )?.dataset.mushafPage !== String(dest) &&
         performance.now() - started < 1000
       ) {
         await new Promise((resolve) => requestAnimationFrame(resolve));
