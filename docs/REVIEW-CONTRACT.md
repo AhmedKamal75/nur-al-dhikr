@@ -88,6 +88,20 @@ satisfies is the same fault three ways. The question is never "does the check ex
     output is that it is not yet available - the implementer refused to write a marker around a
     missing id an hour before this happened, and that refusal was right for exactly this reason.
 
+    **Coda, same night, the other way to get it wrong.** A head's sha went into a message by hand
+    and came out one character short - forty characters typed as thirty-nine, one group of eight
+    dropped. It looked exactly like a sha, it was relayed onwards as written, and the only reason
+    nothing was signed with it is that the person passing it on checked it against the branch. So
+    there are two ways to lose an identifier in one night: **invent it** (a verdict id written
+    before the send that would have returned it existed) and **transcribe it** (a sha retyped into
+    prose). Both produce a string that looks right and points at nothing, and in both cases the
+    only thing that caught it was something that followed the reference instead of reading it.
+
+    The rule that covers both: **read the identifier from the source, or use the value a tool
+    returned, and never retype one** - not into a message, not into a marker, not into a document.
+    A relay is where a transcription error survives: the second person has no way to tell a copied
+    value from a typed one, so the value has to be copied at the point it is produced.
+
 11. **A test that asserts the feature exists rather than that it does the thing.** The font
     prefetch's first assertion was that a prefetch had been _planned_, and a mutant that only
     prefetched after the turn passed it. The rewrite moved the assertion onto the destination
