@@ -3880,12 +3880,14 @@ a.view-sheet__row {
    scrollbar at rest. The fade appears only while there is more below, and goes when the reader
    reaches the end. No words, no i18n: the geometry says it. */
 .debug-panel__scroll.is-fading {
-  /* (2026-12-31, the reviewer read the pixels, then Main set the shape) THE FALL IS TWO ROWS.
-     28px dimmed exactly one row - "calendar not wired", a row that already carries a muted state
-     word - so it read as that row's state, not as the edge of a list. 44px was a STEP: the opaque
-     end landed at the top of "reader" and the whole fall happened inside "calendar". Rows here
-     are ~63px, so the gradient now starts a little under two rows above the edge, nearly clear
-     there, and reaches nothing at the edge. No words, no i18n: the geometry says it. */
+  /* (2026-12-31, the reviewer measured it, then Main set the shape) THE FALL RUNS ACROSS THE ROWS
+     ABOVE THE EDGE. 28px dimmed exactly one row - "calendar not wired", a row that already carries
+     a muted state word - so it read as that row's state, not as the edge of a list. 44px was a
+     STEP: the opaque end landed at the top of "reader" and the whole fall happened inside
+     "calendar". Measured at 390x844, rows are ~22.6px apart - nine of them in 203px - so the 104px
+     fall covers about four: nearly clear at the top, nothing at the edge. It is heavy on purpose,
+     and the count in the heading is what licenses it: a reader who does not read a gradient still
+     gets the number. No words, no i18n: the geometry says it. */
   mask-image: linear-gradient(
     to bottom,
     #000 calc(100% - 104px),
