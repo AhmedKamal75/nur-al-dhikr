@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.397 - The top of the page now tells you where you are
+
+Date: 2026-12-30
+
+- The top of the printed page now tells you where you are: the surah's name, its number and how many ayat it has, beside the juz, with the page number in the middle. All of it is drawn in the page's own typeface at a size you can read at arm's length, where before it was 12px in a faint grey.
+
+Arabic title: أعلى الصفحة بقى بيقول إنت في أنهي سورة
+
+Arabic: أعلى الصفحة المطبوعة بقى بيقول إنت في أنهي سورة: اسمها ورقمها وعدد آياتها، وجنبهم الجزء، ورقم الصفحة في النص. وكله بخط الصفحة نفسه وبحجم يتقرا من بعيد، بعد ما كان ١٢ بكسل ورمادي باهت.
+
+Reviewed before the merge: agentmsg-01MB489VM01ETFQSRP807A41AZ
+
 ## v5.17.396 - A timing log you can read on your own phone
 
 Date: 2026-12-30

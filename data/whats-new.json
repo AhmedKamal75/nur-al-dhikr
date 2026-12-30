@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.397",
+      "title": "The top of the page now tells you where you are",
+      "titleAr": "أعلى الصفحة بقى بيقول إنت في أنهي سورة",
+      "date": "2026-12-30",
+      "en": "The top of the printed page now tells you where you are: the surah's name, its number and how many ayat it has, beside the juz, with the page number in the middle. All of it is drawn in the page's own typeface at a size you can read at arm's length, where before it was 12px in a faint grey.",
+      "ar": "أعلى الصفحة المطبوعة بقى بيقول إنت في أنهي سورة: اسمها ورقمها وعدد آياتها، وجنبهم الجزء، ورقم الصفحة في النص. وكله بخط الصفحة نفسه وبحجم يتقرا من بعيد، بعد ما كان ١٢ بكسل ورمادي باهت."
+    },
+    {
       "version": "5.17.396",
       "title": "A timing log you can read on your own phone",
       "titleAr": "سجل الأداء: شوف كل خطوة ووقتها",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "The page you drag is the page that settles. It no longer grows or jumps when you let go, and the surah name at the top of the page arrives with the page instead of a moment behind it.",
       "ar": "الصفحة اللي بتيجي مع صباعك هي نفسها اللي بتستقر لما تسيبها، مش بتكبر ولا بتنط. واسم السورة اللي فوق الصفحة بقى بييجي معاها، مش بعدها."
-    },
-    {
-      "version": "5.17.392",
-      "title": "Nothing a reader sees changes",
-      "titleAr": "صيانة داخلية",
-      "date": "2026-12-30",
-      "en": "This release changes nothing a reader can see. The integrity manifest now matches the corpus it describes, the changelog records the previous release, the translation tray moved out of the page module into its own, the tray's browser test takes the route the app actually has, and the release gate can no longer be narrowed to skip the tests.",
-      "ar": "صيانة داخلية: لا يتغيّر شيء يراه القارئ. صار ملف البصمات مطابقًا لما يصفه، وسُجّل الإصدار السابق في سجل التغييرات، وخرجت لوحة الترجمة من ملف الصفحة، وأُصلح اختبارها الذي كان معطّلًا منذ 5.17.293."
     }
   ]
 }

@@ -1,3 +1,7 @@
+# v5.17.397 - The top of the page now tells you where you are
+
+- The top of the printed page now tells you where you are: the surah's name, its number and how many ayat it has, beside the juz, with the page number in the middle. All of it is drawn in the page's own typeface at a size you can read at arm's length, where before it was 12px in a faint grey.
+
 # v5.17.396 - A timing log you can read on your own phone
 
 - There is now a timing log you can switch on and read on your own phone. Turn it on, do the thing that feels slow, and it shows a named line for every step that ran with how long each took, the slowest one first, so you can see which part is slow instead of guessing. You can send me the log. Every line carries the page or the surface it belongs to, the log is reachable from the mushaf's own control bar where the reader already is, and the file it sends is the file it showed.
