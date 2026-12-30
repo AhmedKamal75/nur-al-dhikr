@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.391",
+      "title": "A steadier page turn, and a tool that measures it",
+      "titleAr": "التقليب أهدى، وأداة تقيسه",
+      "date": "2026-12-30",
+      "en": "The page settles sooner after you let go, and it no longer drops slightly at the end of the gesture. There is a new tracking mode in settings: turn it on and it shows how long each page turn took, when the page appeared, and what was slow. You can export the log and send it. …",
+      "ar": "الصفحة بقت بتستقر أسرع بعد ما تسيبها، ومبقتش تنزل شوية لتحت في آخر الحركة. وضفنا وضع تتبع في الإعدادات: تشغّله، وتشوف كل تقليب خد كام، والصفحة ظهرت بعد كام، وإيه اللي خد وقت — وتصدّر السجل وتبعته."
+    },
+    {
       "version": "5.17.390",
       "title": "Six du'a cards corrected",
       "titleAr": "ست بطاقات دعاء صُحّحت",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "On the printed page, dragging takes you to the next page again. It stopped working in 5.17.384, when the tap moved onto the word itself, and nobody noticed. Nothing else in the app changed. In the background, the test gate now says which test failed instead of reporting an error.",
       "ar": "في صفحة المصحف، السحب بقى بيرجّعك للصفحة اللي بعدها. كان واقف من نسخة ٣٨٤ — لما الضغط بقى على الكلمة نفسها — ومحدش لاحظ. مفيش حاجة تانية اتغيرت. وفي الخلفية: بوابة الاختبارات بقت تقول أنهي اختبار فشل بدل ما تقول \"خطأ\"."
-    },
-    {
-      "version": "5.17.386",
-      "title": "The app draws itself while it loads",
-      "titleAr": "البرنامج بيرسم نفسه وهو بيفتح",
-      "date": "2026-12-30",
-      "en": "On a first open the app used to show a blank page for about nine seconds before anything appeared. It now draws its own screen - the mark, the name, the shape of a page arriving - the moment it opens, and fills it in as it loads. The library files are read in the background instead of on the thread that draws the screen, and the background download no longer competes with whatever you are doing: typing in search costs a fraction of what it did while that download runs. …",
-      "ar": "أول ما تفتح البرنامج، كان بيقعد حوالي تسع ثواني شاشة فاضية قبل ما أي حاجة تظهر. دلوقتي بيرسم شاشته من أول لحظة — العلامة، والاسم، وشكل صفحة بتيجي — وبيكمّلها وهو بيحمّل. وملفات المكتبة بتتقري في الخلفية بدل ما تعطّل الشاشة اللي بترسم. والتحميل اللي بيشتغل في الخلفية مبقاش يزاحمك: الكتابة في البحث بقت تكلّف جزء بسيط من اللي كانت بتكلّفه وهو شغال. اللي لسه جاي، وهو اللي بعده: الأربع ثواني بين ما الشاشة تظهر وما المحتوى يوصل. دي المكتبة، ومقيسة. وحاجة في المصحف: زرار الشريط مبقاش قاعد على الصفحة المطبوعة وإنت بتقرا."
     }
   ]
 }

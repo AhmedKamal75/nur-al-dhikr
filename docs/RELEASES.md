@@ -22,6 +22,19 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.391 - A steadier page turn, and a tool that measures it
+
+Date: 2026-12-30
+
+- The page settles sooner after you let go, and it no longer drops slightly at the end of the gesture. There is a new tracking mode in settings: turn it on and it shows how long each page turn took, when the page appeared, and what was slow. You can export the log and send it.
+- The tracking mode is off by default, and it was measured against a boot with it removed: the two sets of numbers overlap, so it costs nothing measurable when it is off. The instrument used cannot see a cost below about a second, and that is the strength of this claim.
+
+Arabic title: التقليب أهدى، وأداة تقيسه
+
+Arabic: الصفحة بقت بتستقر أسرع بعد ما تسيبها، ومبقتش تنزل شوية لتحت في آخر الحركة. وضفنا وضع تتبع في الإعدادات: تشغّله، وتشوف كل تقليب خد كام، والصفحة ظهرت بعد كام، وإيه اللي خد وقت — وتصدّر السجل وتبعته.
+
+Reviewed before the merge: agentmsg-01MB3G9S6BDE7RYYPK4SM38ET7
+
 ## v5.17.390 - Six du'a cards corrected
 
 Date: 2026-12-30
