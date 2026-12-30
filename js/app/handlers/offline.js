@@ -18,13 +18,19 @@ import {
   maybeAutoDownloadEssentials,
   hadithBookCachedBytes,
   removeHadithBook,
+  mushafFontsCachedBytes,
+  removeMushafFonts,
   ensureOfflineQuota,
 } from '../offlineJobs.js';
 import { OFFLINE_GROUP_IDS, hadithBookJob, hadithBookOfflineStatus } from '../../domain/offline.js';
 import { isDataCacheName } from '../dataCache.js';
 import { buildConfirm } from '../../ui/menus.js';
 import { closeModal, openModal } from '../../ui/modal.js';
-import { refreshHadithOfflineProbe, clearConfirmedByProbe } from '../offlineProbe.js';
+import {
+  refreshHadithOfflineProbe,
+  clearConfirmedByProbe,
+  probeOfflineGroups,
+} from '../offlineProbe.js';
 import { formatBytes, pickLocale } from '../../core/utils.js';
 import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../services/audioStore.js';
 
@@ -34,6 +40,17 @@ import { applyAudioCacheCapFromSettings, enforceAudioCacheCap } from '../../serv
  * metadata is not evidence that there is nothing to free, so the unpriced copy
  * says the downloaded text goes and never names a size.
  */
+/**
+ * (2026-12-30) The same shape as the book copy, for the faces: priced when the
+ * cached responses carried a length, unpriced when they did not.
+ */
+export function removeFontsConfirmMessage(bytes, lang) {
+  const size = bytes > 0 ? formatBytes(bytes, lang) : null;
+  return t(size ? 'offline.removeFontsConfirm' : 'offline.removeFontsConfirmNoSize', lang, {
+    size,
+  });
+}
+
 export function removeBookConfirmMessage(bytes, lang, bookName) {
   const size = bytes > 0 ? formatBytes(bytes, lang) : null;
   return t(size ? 'offline.removeBookConfirm' : 'offline.removeBookConfirmNoSize', lang, {
@@ -244,6 +261,51 @@ export const clickHandlers = {
     await ensureOfflineQuota();
   },
 
+  // (2026-12-30, verdict fa18e628 blocker 1) REMOVE THE PRINTED PAGE'S FONTS.
+  // Same shape as removing one hadith book: the confirmation prices the room,
+  // says what stays, and the removal frees the bucket and the row together so
+  // the row falls back to not-downloaded rather than to the evicted sentence.
+  'offline-remove-fonts': async () => {
+    const state = store.getState();
+    const lang = state.settings.language;
+    if (state.offlineJobs?.running) return;
+    const bytes = await mushafFontsCachedBytes();
+    if (!bytes && !state.settings?.offline?.mushafFonts) return;
+    openModal(
+      buildConfirm({
+        message: removeFontsConfirmMessage(bytes, lang),
+        confirmAction: 'offline-remove-fonts-confirm',
+        confirmLabel: t('offline.removeFonts', lang),
+        lang,
+      }),
+      { labelledBy: 'modal-title-confirm' }
+    );
+  },
+
+  'offline-remove-fonts-confirm': async () => {
+    const lang = store.getState().settings.language;
+    closeModal();
+    const res = await removeMushafFonts();
+    if (!res.removed) return;
+    const size = res.bytes > 0 ? formatBytes(res.bytes, lang) : null;
+    showToast(
+      t(size ? 'offline.removeFontsDone' : 'offline.removeFontsDoneNoSize', lang, { size })
+    );
+    // The row is redrawn from a fresh count, so it drops to not-downloaded now
+    // rather than on the next screen open.
+    try {
+      const now = store.getState();
+      const probe = await probeOfflineGroups({
+        books: now.hadith?.index?.books,
+        editions: now.tafsirEditions?.editions,
+      });
+      if (probe) store.dispatch(actions.setOfflineProbe(probe));
+    } catch {
+      /* a probe that cannot run leaves the rows alone */
+    }
+    await ensureOfflineQuota();
+  },
+
   // (v5.17.2, audit F-04) explicit "clear downloaded study data" budget:
   // text corpora only — audio and settings survive.
   // (C76) The confirmed half of the storage-mode switch. The dialog's Cancel
@@ -405,10 +467,29 @@ export const changeHandlers = [
         showToast(t('offline.essentialsOff', lang));
         return;
       }
-      const outcome = maybeAutoDownloadEssentials();
+      // (2026-12-30, verdict fa18e628 blocker 3) The stored rows say the corpus
+      // is here; only the probe says whether the printed page can be drawn. The
+      // toast asks the row's question, with the row's own probe.
+      let faces = store.getState().offlineProbe?.mushafFonts ?? null;
+      if (!faces) {
+        try {
+          const now = store.getState();
+          const probe = await probeOfflineGroups({
+            books: now.hadith?.index?.books,
+            editions: now.tafsirEditions?.editions,
+          });
+          faces = probe?.mushafFonts ?? null;
+        } catch {
+          /* no probe means no faces claim, and the toast below says the lesser thing */
+        }
+      }
+      const outcome = maybeAutoDownloadEssentials(faces);
       // 'complete' or a live batch means there is nothing left to fetch, so
-      // saying "automatic download is off" here would be a lie.
-      if (outcome !== 'started') showToast(t('offline.essentialsAlready', lang));
+      // saying "automatic download is off" here would be a lie. 'complete' with
+      // the faces missing is not complete for the reader: the printed page still
+      // needs them, and that is what the toast says.
+      if (outcome === 'complete-no-faces') showToast(t('offline.essentialsAlreadyNoFaces', lang));
+      else if (outcome !== 'started') showToast(t('offline.essentialsAlready', lang));
     },
   },
   {

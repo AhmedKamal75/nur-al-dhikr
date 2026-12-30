@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 313 — data files: 34 — tests: 477
+- js modules: 313 — data files: 34 — tests: 479
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -298,7 +298,7 @@ job: the app's data-fetch layer. Extracted from boot.js in v4.1: boot is the com
 
 job: offline-library batch downloads (v5.3.0). One tap warms the service worker's data cache for every on-demand corpus: each URL goes through fetchJSON (validating, SW-cached) and
 
-- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `noteReaderInteraction` (function), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `acquireDataCacheClaim` (function), `releaseDataCacheClaim` (function), `dataCacheClaimOwner` (function), `refusalMessageKey` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `removeHadithBook` (function)
+- exports: `ESSENTIAL_GROUPS_TEST` (const), `ESSENTIALS_DEFER_MS` (const), `noteReaderInteraction` (function), `essentialsAutoBlocker` (function), `maybeAutoDownloadEssentials` (function), `checkOfflineRoom` (function), `stopOfflineBatch` (function), `clearTextCache` (function), `acquireDataCacheClaim` (function), `releaseDataCacheClaim` (function), `dataCacheClaimOwner` (function), `refusalMessageKey` (function), `clearStudyData` (function), `ensureOfflineQuota` (function), `runOfflineBatch` (function), `hadithBookCachedBytes` (function), `mushafFontsCachedBytes` (function), `removeMushafFonts` (function), `removeHadithBook` (function)
 - emits: —
 - handles: —
 - i18n: `common.retry`, `offline.lowStorage`, `offline.needOnline`, `offline.started`
@@ -622,10 +622,10 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs.js; progress + completion live in the store so the view renders reactively.
 
-- exports: `removeBookConfirmMessage` (function), `canRemoveBook` (function), `compressedModeDecision` (function), `clearStudyDecision` (function), `downloadedTextPresent` (function), `applyCompressedMode` (function), `clickHandlers` (object), `changeHandlers` (const)
+- exports: `removeFontsConfirmMessage` (function), `removeBookConfirmMessage` (function), `canRemoveBook` (function), `compressedModeDecision` (function), `clearStudyDecision` (function), `downloadedTextPresent` (function), `applyCompressedMode` (function), `clickHandlers` (object), `changeHandlers` (const)
 - emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
-- handles: `offline-clear-study`, `offline-clear-study-confirmed`, `offline-compressed-confirmed`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
-- i18n: `offline.clearStudy`, `offline.clearStudyBody`, `offline.compressedConfirm`, `offline.compressedConfirmAction`, `offline.essentialsAlready`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`
+- handles: `offline-clear-study`, `offline-clear-study-confirmed`, `offline-compressed-confirmed`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-remove-fonts`, `offline-remove-fonts-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
+- i18n: `offline.clearStudy`, `offline.clearStudyBody`, `offline.compressedConfirm`, `offline.compressedConfirmAction`, `offline.essentialsAlready`, `offline.essentialsAlreadyNoFaces`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`, `offline.removeFonts`
 - routes: —
 
 ### `js/app/handlers/quiz.js`
@@ -910,7 +910,7 @@ job: the seven-section chrome map (IA-7, v5.17.61). The single source of truth f
 
 job: Qur'an corpus, Mushaf, tafsir, tajweed-pool, hadith and reciter data URLs + translation-edition helpers. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_FONT_CACHE` (const), `MUSHAF_FONT_HOST` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
+- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_FONT_CUT` (const), `MUSHAF_FONT_CACHE_PREFIX` (const), `MUSHAF_FONT_CACHE` (const), `MUSHAF_FONT_HOST` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3167,9 +3167,9 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text corpus, per-group status, a storage meter, and a pointer to reciter-audio downloads (which stay per-reciter in Audio).
 
 - exports: `renderOffline` (function)
-- emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
+- emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-remove-fonts`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.group.mushafFontsHint`, `offline.groupAbout` (+17 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.group.mushafFontsHint`, `offline.groupAbout` (+19 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3617,6 +3617,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `offline-download-book`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/offline.js`
 - `offline-download-group`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-remove-book`: emitted by `js/views/hadith.js`; handled in `js/app/handlers/offline.js`
+- `offline-remove-fonts`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-request-persistence`: emitted by `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-stop`: emitted by `js/views/hadith.js`, `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `offline-toggle-compressed`: emitted by `js/app/handlers/offline.js`, `js/views/offline.js`; handled in `js/app/handlers/offline.js`
@@ -3976,6 +3977,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `MUSHAF_DWELL_MS`: `js/app/mushafDwell.js`
 - `MUSHAF_FONTS`: `js/core/config/views.js`
 - `MUSHAF_FONT_CACHE`: `js/core/config/quran.js`
+- `MUSHAF_FONT_CACHE_PREFIX`: `js/core/config/quran.js`
+- `MUSHAF_FONT_CUT`: `js/core/config/quran.js`
 - `MUSHAF_FONT_HOST`: `js/core/config/quran.js`
 - `MUSHAF_GLYPH_FONT_BASE`: `js/core/config/quran.js`
 - `MUSHAF_GLYPH_FONT_URL`: `js/core/config/quran.js`
@@ -5033,6 +5036,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushafDragStyle`: `js/domain/gestures.js`
 - `mushafFitKey`: `js/domain/mushafFit.js`
 - `mushafFontUrls`: `js/domain/offline.js`
+- `mushafFontsCachedBytes`: `js/app/offlineJobs.js`
 - `mushafRoutePage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafSpreadActive`: `js/services/mushaf.js`
 - `mushafSurahBannerHTML`: `js/views/mushafSurahBanner.js`
@@ -5337,7 +5341,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `remindCategoriesFor`: `js/domain/fasting.js`
 - `reminderFormHTML`: `js/app/forms.js`
 - `removeBookConfirmMessage`: `js/app/handlers/offline.js`
+- `removeFontsConfirmMessage`: `js/app/handlers/offline.js`
 - `removeHadithBook`: `js/app/offlineJobs.js`
+- `removeMushafFonts`: `js/app/offlineJobs.js`
 - `removeStaleBanner`: `js/ui/staleBanner.js`
 - `render`: `js/app/renderer.js`
 - `renderAbout`: `js/views/about.js`
@@ -7742,6 +7748,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaf`: `js/app/autoFit.js`, `js/app/fullscreen.js`, `js/app/keepInView.js`, `js/app/mushafDwell.js`, `js/app/readingTimer.js`, `js/app/surahPlaybackMirror.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/perf.js`, `js/core/state/slices/quran.js`, `js/domain/ayahStep.js`, `js/domain/gestures.js`, `js/domain/khatma.js`, `js/domain/mushafBismillah.js`, `js/domain/mushafFit.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/surahNamesFace.js`, `js/domain/tajweedSources.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/recitationConsole.js`, `js/ui/skeleton.js`, `js/ui/viewSheet.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafBookmarks.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/mushafTray.js`, `js/views/studyContext.js`
 - `mushafdragstyle`: `js/domain/gestures.js`
 - `mushaffitkey`: `js/domain/mushafFit.js`
+- `mushaffontscachedbytes`: `js/app/offlineJobs.js`
 - `mushaffonturls`: `js/domain/offline.js`
 - `mushafreader`: `js/ui/readingTokens.js`, `js/views/ayahStudy.js`, `js/views/khatma.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafBookmarks.js`, `js/views/mushafJump.js`, `js/views/mushafPlayer.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`
 - `mushafroutepage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
@@ -8145,7 +8152,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `preference`: `js/views/tajweedConvention.js`
 - `preferences`: `js/services/contentPrefs.js`
 - `prefetchtrack`: `js/services/player.js`
-- `prefix`: `js/core/storage.js`, `js/services/alertTriggers.js`
+- `prefix`: `js/core/config/quran.js`, `js/core/storage.js`, `js/services/alertTriggers.js`
 - `prefs`: `js/core/state/slices/audio.js`, `js/core/state/slices/worship.js`
 - `prefsof`: `js/domain/contentLens.js`
 - `preload`: `js/services/recitation.js`
@@ -8367,7 +8374,9 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `remote`: `js/core/config/quran.js`
 - `removebookconfirmmessage`: `js/app/handlers/offline.js`
 - `removed`: `js/core/config/routeCss.js`, `js/core/retiredIds.js`
+- `removefontsconfirmmessage`: `js/app/handlers/offline.js`
 - `removehadithbook`: `js/app/offlineJobs.js`
+- `removemushaffonts`: `js/app/offlineJobs.js`
 - `removestalebanner`: `js/ui/staleBanner.js`
 - `rename`: `js/views/collection.js`
 - `renames`: `js/domain/contentLens.js`
@@ -9609,6 +9618,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
 - `tests/mushaf-fit-door.test.js` — (v5.17.388) the way back from manual zoom. A pinch, a ctrl+wheel or a nudge of the size slider calls takeoverManualZoom(), which dispatches autoFit: false and persists it. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/mushaf-font-cache.test.js` — The 604 printed-page faces have a bucket, a list and a row of their own. (2026-12-30) Ahmed photographed the same page looking right online and like a different page offline, while the app said «Down… (pins: `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/domain/offline.js`)
+- `tests/mushaf-fonts-removal.test.js` — the faces a reader can take back, and the toast that has to ask the row's question. (2026-12-30, verdict fa18e628) Blocker 1: nothing in the app deleted (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
 - `tests/mushaf-glance-credit.test.js` — a glance is not a day, a streak or a second of reading. (2026-12-29) The reviewer's protocol, made into an assertion, in its own file (pins: `../js/app/mushafDwell.js`, `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/domain/statistics.js`)
 - `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)
 - `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)
@@ -9650,6 +9660,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/offline-data-cache-rule.test.js` — v5.17.285. The probe, the enumeration and the clear each decided what a data cache was, and the clear was the strict one: any cache the probe measured under another (pins: `../js/app/dataCache.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/offline-essentials.test.js` — the "works offline" promise (v5.17.17) The About copy says "Everything lives on your device and works offline". An independent audit found that false for the corpus people (pins: `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/config/sanitize.js`)
+- `tests/offline-group-sizes.test.js` — every row's number against its measurement. (2026-12-30, verdict fa18e628) The ceiling was a comment and seven pinned numbers: the next person to add a file to a group, or to lower a figure, broke (pins: `../js/domain/offline.js`)
 - `tests/offline-gzip.test.js` — compressed downloads (v5.3.0): transparent .json.gz fetching with plain fallback, the storage-mode toggle, and the packaging script. (pins: `../js/app/handlers/offline.js`, `../js/app/net.js`, `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
 - `tests/offline-hadith-epoch.test.js` — v5.17.285. C75 gave the group probe an epoch guard so a check that started before a cache clear could not land afterwards and restore the pre-clear answer. The (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-library.test.js` — one-tap offline downloads: inventory shape, progress-slice discipline, sanitizer boundary, and view rendering. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`, `./helpers/seedMode.mjs`)

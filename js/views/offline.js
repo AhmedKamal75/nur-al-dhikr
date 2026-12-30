@@ -179,6 +179,16 @@ export function renderOffline(state) {
       <div class="offline-row__actions">
         ${groupStatusHTML(status, g, lang, probe, state.offlineProbeUnknown === true)}
         <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon(needsRepair ? 'refresh' : 'download', { size: 14 })} ${escapeHTML(t(needsRepair ? 'offline.repair' : 'offline.downloadGroup', lang))}</button>
+        ${
+          // (2026-12-30, verdict fa18e628 blocker 1) The faces are the one
+          // download with no other way back: nothing else in the app deletes
+          // that bucket. The control appears only when there is something to
+          // free, same as a hadith book's removal, and it is the row's own
+          // count that decides.
+          g.id === 'mushafFonts' && measured && measured.present > 0
+            ? `<button type="button" class="btn btn--ghost btn--sm" data-action="offline-remove-fonts" ${running ? 'disabled' : ''} aria-label="${escapeHTML(t('offline.removeFontsAria', lang))}" title="${escapeHTML(t('offline.removeFonts', lang))}">${icon('trash', { size: 14 })} ${escapeHTML(t('offline.removeFonts', lang))}</button>`
+            : ''
+        }
       </div>
     </div>`;
   }).join('');

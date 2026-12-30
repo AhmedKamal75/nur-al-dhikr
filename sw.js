@@ -23,7 +23,10 @@ const DATA_CACHE = `${VERSION}-data`;
  * as MUSHAF_FONT_CACHE; the worker cannot import that module, so the string is
  * duplicated here and tests/mushaf-font-cache.test.js asserts the two match.
  */
-const MUSHAF_FONT_CACHE = 'nur-mushaf-fonts-v1';
+// (2026-12-30) The cut is in the name on purpose (see js/core/config/quran.js):
+// a change to the face URLs retires this bucket, and activate deletes the old
+// one because it is no longer the name it keeps.
+const MUSHAF_FONT_CACHE = 'nur-mushaf-fonts-hafs-v2';
 const MUSHAF_FONT_HOST = 'static.qurancdn.com';
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
 // (see TAFSIR_REMOTE_URL in config.js) are fetched from this single public
@@ -1154,6 +1157,27 @@ async function migrateDataCache() {
  * third, and the surah the person is actively reading (always the most
  * recently served) is never the eviction victim.
  */
+/**
+ * Write one face, or none of them.
+ *
+ * A failed put empties the bucket: a partial set is a mushaf with holes, and the
+ * row that promises the printed page has no way to say which pages are missing.
+ */
+async function putFace(cache, request, response) {
+  try {
+    await cache.put(request, response);
+    return true;
+  } catch {
+    try {
+      const keys = await cache.keys();
+      await Promise.all(keys.map((k) => cache.delete(k)));
+    } catch {
+      /* a bucket that cannot be emptied leaves the row honest: the probe counts it */
+    }
+    return false;
+  }
+}
+
 async function putWithEviction(cache, request, response) {
   try {
     await cache.put(request, response);
@@ -1469,7 +1493,15 @@ async function cacheFirstCrossOrigin(request, cacheName = DATA_CACHE) {
       // apply to them - a reader clearing tafsir must not stop their faces being
       // stored while they are still downloading.
       if (cacheName !== DATA_CACHE || !(await clearMarkerActive())) {
-        await putWithEviction(cache, request, response.clone());
+        // (2026-12-30, verdict fa18e628) THE FACE BUCKET IS ALL OR NOTHING.
+        // putWithEviction drops the FIRST third of a cache's keys, and for this
+        // bucket that is pages 1..202 - al-Fatiha and al-Baqarah, the pages every
+        // reader opens. The Cache API keeps no access times, so there is no LRU
+        // order to use instead. A put that cannot fit therefore empties the
+        // bucket rather than leaving a mushaf with its beginning missing, and the
+        // row then reads not-downloaded instead of claiming a page set.
+        if (cacheName === MUSHAF_FONT_CACHE) await putFace(cache, request, response.clone());
+        else await putWithEviction(cache, request, response.clone());
       }
       return response;
     }

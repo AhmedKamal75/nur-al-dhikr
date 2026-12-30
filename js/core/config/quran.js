@@ -104,7 +104,16 @@ export const MUSHAF_GLYPH_FONT_URL = (n) => `${MUSHAF_GLYPH_FONT_BASE}/p${Number
  * the release: the faces are CDN bytes that do not change when the app does, and
  * a reader who spent 80MB on them must not lose them to a version bump.
  */
-export const MUSHAF_FONT_CACHE = 'nur-mushaf-fonts-v1';
+// (2026-12-30, verdict fa18e628) THE NAME CARRIES THE CUT, so a change to the
+// URL set retires the old bucket instead of orphaning it. The worker keeps the
+// bucket it is told to keep; if the CDN path or the face cut moved and the name
+// did not, 94MB of keys nobody can match would sit in a cache activate is told
+// not to delete, and the reader would download a second 94MB. A bare marker in
+// the name is not enough: the cut has to be the thing the URLs are built from,
+// which is why it is a piece of MUSHAF_GLYPH_FONT_BASE below.
+export const MUSHAF_FONT_CUT = 'hafs-v2';
+export const MUSHAF_FONT_CACHE_PREFIX = 'nur-mushaf-fonts-';
+export const MUSHAF_FONT_CACHE = `${MUSHAF_FONT_CACHE_PREFIX}${MUSHAF_FONT_CUT}`;
 
 /** The host those faces come from, so the worker can recognise them. */
 export const MUSHAF_FONT_HOST = (() => {

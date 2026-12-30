@@ -389,6 +389,19 @@ export const ar = {
     'إزالة {book} من وضع عدم الاتصال؟ سيُحذف نصّه المُحمَّل. تبقى ملاحظاتك وإشاراتك المرجعية وموضع قراءتك في {book} على هذا الجهاز. وإعادة تحميله تحتاج اتصالًا.',
   'offline.removeBookDone': 'أُزيل {book} من وضع عدم الاتصال. أُفرغ نحو {size}.',
   'offline.removeBookDoneNoSize': 'أُزيل {book} من وضع عدم الاتصال.',
+  // (2026-12-30) DRAFT - Main's to approve before this ships. Written in the
+  // same shape as the book removal beside it; the toast reuses his own sentence
+  // for the faces («الصفحة المطبوعة لسه محتاجة خطوطها، وتلاقيها تحت»).
+  'offline.removeFonts': 'إزالة التحميل',
+  'offline.removeFontsAria': 'إزالة خطوط الصفحة المطبوعة من هذا الجهاز',
+  'offline.removeFontsConfirm':
+    'إزالة خطوط الصفحة المطبوعة من هذا الجهاز؟ سيُفرَّغ نحو {size}، وستحتاج الصفحة المطبوعة إلى تحميلها مرة أخرى.',
+  'offline.removeFontsConfirmNoSize':
+    'إزالة خطوط الصفحة المطبوعة من هذا الجهاز؟ ستحتاج الصفحة المطبوعة إلى تحميلها مرة أخرى.',
+  'offline.removeFontsDone': 'أُزيلت خطوط الصفحة المطبوعة. أُفرغ نحو {size}.',
+  'offline.removeFontsDoneNoSize': 'أُزيلت خطوط الصفحة المطبوعة.',
+  'offline.essentialsAlreadyNoFaces':
+    'القرآن وصفحات المصحف موجودة. الصفحة المطبوعة لسه محتاجة خطوطها، وتلاقيها تحت.',
   'offline.audioTitle': 'أصوات القرّاء؟',
   'offline.audioBody':
     'الصوت منفصل: اختر قارئًا في الصوت وحمّل المصحف كاملًا هناك (نحو 1-2 غيغابايت).',

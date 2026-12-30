@@ -422,6 +422,19 @@ export const en = {
     'Remove {book} from offline? Its downloaded text goes. Your notes, bookmarks and reading position in {book} stay on this device. Re-downloading it needs a connection.',
   'offline.removeBookDone': '{book} removed from offline. About {size} freed.',
   'offline.removeBookDoneNoSize': '{book} removed from offline.',
+  // (2026-12-30) The faces row's removal, and the essentials toast that has to
+  // ask the same question the mushaf row asks. English copy; the Arabic is
+  // Main's to approve (see ar.js).
+  'offline.removeFonts': 'Remove download',
+  'offline.removeFontsAria': 'Remove the printed page’s fonts from this device',
+  'offline.removeFontsConfirm':
+    'Remove the printed page’s fonts from this device? About {size} will be freed, and the printed page will need downloading again.',
+  'offline.removeFontsConfirmNoSize':
+    'Remove the printed page’s fonts from this device? The printed page will need downloading again.',
+  'offline.removeFontsDone': 'The printed page’s fonts removed. About {size} freed.',
+  'offline.removeFontsDoneNoSize': 'The printed page’s fonts removed.',
+  'offline.essentialsAlreadyNoFaces':
+    'The Qur’an and mushaf pages are already here. The printed page still needs its fonts; they are the row below.',
   'offline.audioTitle': 'Reciter voices?',
   'offline.audioBody':
     'Audio stays separate: pick a reciter in Audio and download the full mushaf there (about 1–2 GB).',

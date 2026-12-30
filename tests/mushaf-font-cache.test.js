@@ -81,3 +81,26 @@ test('the mushaf row is only done when the faces are here too', () => {
     'a row that was downloaded and is no longer on the device must say that, not "missing all"'
   );
 });
+
+/**
+ * (2026-12-30, verdict fa18e628) The face bucket is all or nothing.
+ *
+ * putWithEviction drops the FIRST third of a cache's keys, and in this bucket
+ * that is pages 1..202 - al-Fatiha and al-Baqarah, the pages every reader opens.
+ * There is no LRU order to use: the Cache API keeps no access times. So a face
+ * put that cannot fit empties the bucket instead, and the row reads
+ * not-downloaded rather than promising a page set with holes in it.
+ */
+test('a face put is all or nothing, never an eviction from the front of the mushaf', () => {
+  const sw = read('sw.js');
+  assert.match(
+    sw,
+    /if \(cacheName === MUSHAF_FONT_CACHE\) await putFace\(cache, request, response\.clone\(\)\);/,
+    'the face bucket writes through putFace'
+  );
+  assert.match(
+    sw,
+    /async function putFace\(cache, request, response\)[\s\S]{0,400}await Promise\.all\(keys\.map\(\(k\) => cache\.delete\(k\)\)\)/,
+    'and a put that cannot fit empties the bucket instead of keeping the front third'
+  );
+});

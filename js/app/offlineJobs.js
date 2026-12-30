@@ -36,6 +36,7 @@ import {
   hadithBookOfflineState,
 } from '../domain/offline.js';
 import { fileCount } from '../core/i18n/plural.js';
+import { MUSHAF_FONT_CACHE_PREFIX } from '../core/config/quran.js';
 
 const POOL_WIDTH = 3;
 
@@ -167,10 +168,26 @@ function groupComplete(settings, id) {
  * reason NOT to spend a reader's bandwidth unasked, so this returns a
  * reason string for the caller to log rather than a bare boolean.
  */
-export function essentialsAutoBlocker(settings, online) {
+export function essentialsAutoBlocker(settings, online, faces = null) {
   if (settings?.offlineEssentialsAuto === false) return 'opted-out';
   if (!online) return 'offline';
-  if (ESSENTIAL_GROUPS.every((id) => groupComplete(settings, id))) return 'complete';
+  if (ESSENTIAL_GROUPS.every((id) => groupComplete(settings, id))) {
+    // (2026-12-30, verdict fa18e628 blocker 3) THE STORED ROW IS NOT THE QUESTION
+    // THE SCREEN ASKS. The mushaf row is complete only when the printed faces are
+    // here too; this branch read the stored row alone, so a device with zero
+    // faces was told "the Qur'an and mushaf are already downloaded for offline
+    // use" - the sentence Ahmed photographed, moved into a toast. When the caller
+    // knows the faces (the same probe the row reads), the answer is the row's.
+    if (
+      ESSENTIAL_GROUPS.includes('mushaf') &&
+      faces &&
+      Number(faces.total) > 0 &&
+      Number(faces.present) < Number(faces.total)
+    ) {
+      return 'complete-no-faces';
+    }
+    return 'complete';
+  }
   // A batch already in flight owns the cache and the progress row.
   if (settings === null) return 'no-settings';
   // Respect an explicit data-saver. This is the one signal a reader on a
@@ -191,10 +208,10 @@ export function essentialsAutoBlocker(settings, online) {
  * the Offline screen's "downloaded" rows are measured the same way whether
  * the batch was tapped or automatic.
  */
-export function maybeAutoDownloadEssentials() {
+export function maybeAutoDownloadEssentials(faces = null) {
   const state = store.getState();
   const online = typeof navigator === 'undefined' || navigator.onLine !== false;
-  const blocker = essentialsAutoBlocker(state.settings, online);
+  const blocker = essentialsAutoBlocker(state.settings, online, faces);
   if (blocker) return blocker;
   if (state.offlineJobs?.running) return 'already-running';
   // Never compete with first paint, the library download, or the reader's
@@ -207,7 +224,7 @@ export function maybeAutoDownloadEssentials() {
   const idle = globalThis.requestIdleCallback;
   const start = () => {
     try {
-      const again = essentialsAutoBlocker(store.getState().settings, online);
+      const again = essentialsAutoBlocker(store.getState().settings, online, faces);
       if (again || store.getState().offlineJobs?.running) return;
       void runOfflineBatch([...ESSENTIAL_GROUPS]);
     } catch (err) {
@@ -891,6 +908,95 @@ export async function hadithBookCachedBytes(bookId) {
  * the no-op case; the caller must not turn it into a dialog. `reason: 'busy'`
  * means a batch owns the cache right now.
  */
+/** Every face bucket the app has written, current generation or older. */
+async function openFaceCaches() {
+  if (typeof caches === 'undefined' || !caches.keys) return [];
+  let names = [];
+  try {
+    names = await caches.keys();
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const name of names) {
+    if (!String(name).startsWith(MUSHAF_FONT_CACHE_PREFIX)) continue;
+    try {
+      out.push(await caches.open(name));
+    } catch {
+      /* a cache that will not open holds nothing this can free */
+    }
+  }
+  return out;
+}
+
+/** What the faces on this device weigh, in bytes. */
+export async function mushafFontsCachedBytes() {
+  let bytes = 0;
+  for (const cache of await openFaceCaches()) {
+    let keys = [];
+    try {
+      keys = await cache.keys();
+    } catch {
+      continue;
+    }
+    for (const req of keys) {
+      try {
+        const hit = await cache.match(req);
+        if (hit) bytes += await cachedBytes(hit);
+      } catch {
+        /* an unreadable entry weighs nothing this can report */
+      }
+    }
+  }
+  return bytes;
+}
+
+/**
+ * (2026-12-30, verdict fa18e628 blocker 1) THE FACES A READER CAN TAKE BACK.
+ *
+ * Before this there was no path in the app that deleted this bucket: the study
+ * clear only touches `-data` caches, the offline screen removed hadith books
+ * only, activate now exempts the bucket, and the batch evicts only on a failed
+ * put. So a reader who tapped the row spent 94MB that no control could give
+ * back. This frees it, and it deletes the STORED ROW with the bytes: leaving a
+ * complete row over an empty bucket would read as the evicted state - "was
+ * downloaded, not on this device now" - for a removal the reader asked for.
+ */
+export async function removeMushafFonts() {
+  const state = store.getState();
+  if (state.offlineJobs?.running) return { removed: false, bytes: 0, deleted: 0, reason: 'busy' };
+  const stored = Boolean(state.settings?.offline?.mushafFonts);
+  let bytes = 0;
+  let deleted = 0;
+  for (const cache of await openFaceCaches()) {
+    let keys = [];
+    try {
+      keys = await cache.keys();
+    } catch {
+      continue;
+    }
+    for (const req of keys) {
+      try {
+        const hit = await cache.match(req);
+        if (hit) bytes += await cachedBytes(hit);
+      } catch {
+        /* bytes are a courtesy in the toast, not the proof of removal */
+      }
+      try {
+        if (await cache.delete(req)) deleted += 1;
+      } catch {
+        /* a cache that refuses the delete leaves the row honest below */
+      }
+    }
+  }
+  if (!deleted && !stored)
+    return { removed: false, bytes: 0, deleted: 0, reason: 'not-downloaded' };
+  const prev = { ...(store.getState().settings?.offline || {}) };
+  delete prev.mushafFonts;
+  store.dispatch(actions.updateSettings({ offline: prev }));
+  return { removed: true, bytes, deleted };
+}
+
 export async function removeHadithBook(bookId) {
   const state = store.getState();
   const key = hadithBookRowKey(bookId);
