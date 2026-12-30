@@ -146,6 +146,7 @@ const APP_SHELL = [
   'js/core/crossTab.js',
   'js/core/idb/openDB.js',
   'js/core/theme.js',
+  'js/core/perf.js',
   'js/core/utils.js',
   'js/domain/adhkarTiming.js',
   'js/domain/ambient.js',

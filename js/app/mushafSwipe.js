@@ -1,6 +1,7 @@
 import { store, actions } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { clamp } from '../core/utils.js';
+import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
 import {
   mushafRoutePage,
@@ -14,6 +15,8 @@ import { takeoverManualZoom, fitMushafPreview } from './autoFit.js';
 
 /** Owns only the temporary paper surfaces, never scripture or reader state. */
 export function initMushafSwipe() {
+  // The instrument the reader's phone and the harness both read.
+  perfInstall();
   let gesture = null;
   let settling = false;
   let active = null;
@@ -117,12 +120,25 @@ export function initMushafSwipe() {
       }
       return;
     }
-    if (!surfaces(g, sign)) return;
+    const hadStage = Boolean(g.stage);
+    const hadIncoming = Boolean(g.incoming);
+    const endSurfaces = perfSpan('mushafSwipe.surfaces');
+    const ready = surfaces(g, sign);
+    endSurfaces({
+      built: !hadStage ? 'stage' : !hadIncoming || g.sign !== sign ? 'incoming' : 'none',
+      page: destination(g, sign),
+    });
+    if (!ready) return;
+    if (!g.firstPaintAt) {
+      g.firstPaintAt = performance.now();
+      perfMark('mushafSwipe.firstMove', g.firstPaintAt - g.startedAt, { page: g.page });
+    }
     g.offset = clamp(dx, -g.width, g.width);
     g.outgoing.style.transform = `translateX(${g.offset}px)`;
     g.incoming.style.transform = `translateX(${g.offset - sign * g.width}px)`;
   }
   async function finish(g, turn) {
+    const releasedAt = performance.now();
     active = g;
     settling = true;
     if (g.stage) {
@@ -145,7 +161,12 @@ export function initMushafSwipe() {
     }
     if (turn && !g.aborted && current(g)) {
       g.committing = true;
+      const commitStart = performance.now();
       await navigateMushafPage(turn, { animate: !g.stage });
+      perfMark('mushafSwipe.commit', performance.now() - releasedAt, {
+        navigate: Math.round(performance.now() - commitStart),
+        turn,
+      });
     }
     // Keep the incoming paper until the routed reader has rendered that page.
     if (turn && g.stage && !g.aborted) {
@@ -204,6 +225,7 @@ export function initMushafSwipe() {
         spread: mushafSpreadActive(state.settings.mushafPrefs),
         lastX: touch.clientX,
         lastTime: performance.now(),
+        startedAt: performance.now(),
         velocity: 0,
         offset: 0,
       };
@@ -261,7 +283,9 @@ export function initMushafSwipe() {
       g.velocity = (touch.clientX - g.lastX) / Math.max(1, now - g.lastTime);
       g.lastX = touch.clientX;
       g.lastTime = now;
+      const paintStart = performance.now();
       paint(g, dx);
+      perfMark('mushafSwipe.paint', performance.now() - paintStart, { dx: Math.round(dx) });
     },
     { passive: false }
   );

@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 309 — data files: 34 — tests: 469
-- exhaustive dump: `docs/agent-map-full.md` (812 entries)
+- js modules: 310 — data files: 34 — tests: 470
+- exhaustive dump: `docs/agent-map-full.md` (814 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -70,7 +70,7 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | ----------------- | ---------------------------------------------------------------------------- | ------- | -------------------------------------- |
 | `js/app`          | wiring + event handlers: boot, render dispatch, delegation, feature runners. | 51      | [open](agent-map-full.md#app)          |
 | `js/app/handlers` | feature-scoped click-handler maps merged by app/events.js.                   | 19      | [open](agent-map-full.md#app/handlers) |
-| `js/core`         | state container, hash router, config, i18n, storage, schema, utils.          | 14      | [open](agent-map-full.md#core)         |
+| `js/core`         | state container, hash router, config, i18n, storage, schema, utils.          | 15      | [open](agent-map-full.md#core)         |
 | `js/core/config`  | routes (views.js), chrome doors (nav.js), defaults, sanitizer.               | 7       | [open](agent-map-full.md#core/config)  |
 | `js/core/i18n`    | bilingual dictionaries (en/ar).                                              | 3       | [open](agent-map-full.md#core/i18n)    |
 | `js/core/idb`     | IndexedDB open helpers.                                                      | 1       | [open](agent-map-full.md#core/idb)     |
@@ -84,8 +84,8 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 ## 5. Lookup tables (counts; open the dump for the rows)
 
 - `data-action` values emitted anywhere: **408** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **20** of 309.
-- exported symbols: **2025**.
+- files that handle at least one click/change/form action: **20** of 310.
+- exported symbols: **2035**.
 - i18n keys touched by js/: **1705** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump

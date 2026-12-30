@@ -1,0 +1,212 @@
+/**
+ * js/core/perf.js — the instrument the app and the tests share.
+ *
+ * WHY THIS EXISTS. On 30 December a reader said the mushaf page "must move
+ * with my hand" and that the next page "doesn't come until I wait a couple of
+ * seconds". Every number about that was measured from outside the app, with a
+ * browser harness on a machine that was not his, and the honest answer to "did
+ * you do what I do - print lines with timestamps and method names?" was no.
+ *
+ * So the timing lives here, in the shipped code, and both ends read it:
+ *
+ *  - the app records it on his phone and shows it in the debug panel;
+ *  - a test or a harness reads the SAME buffer through `window.__nurPerf`,
+ *    whether or not the debug switch is on.
+ *
+ * Two counters measuring the same gesture is how a morning gets spent arguing
+ * about whose number is true. There is one.
+ *
+ * WHAT IT COSTS WHEN NOTHING IS HAPPENING. `mark()` is a number compare and
+ * (rarely) a push. Entries over ALWAYS_MS are always kept, so a slow moment is
+ * recorded even if the switch was never on; the slowest operation of the
+ * session is always kept regardless of threshold. Everything else is kept only
+ * while the switch is on. The ring is bounded, so it cannot grow without limit.
+ *
+ * NAMES ARE REAL FUNCTION NAMES, written at the call site: `mushafSwipe.paint`,
+ * `mushafSwipe.surfaces`. A hand-written label that is not the name of the
+ * function it measures is worse than no label, because it reads like evidence.
+ */
+
+/** How many entries the ring holds. Oldest fall out; the count is reported. */
+const CAPACITY = 400;
+/** Kept even with the switch off: a long task is the reader's problem. */
+const ALWAYS_MS = 500;
+/** Kept only with the switch on: the frame budget is 16.7, 50 is a stall. */
+const DEBUG_MS = 50;
+
+const buffer = [];
+let verbose = false;
+let dropped = 0;
+let slowest = null;
+let installed = false;
+let last = null;
+
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const bootAt = now();
+
+function push(entry) {
+  buffer.push(entry);
+  if (buffer.length > CAPACITY) {
+    buffer.shift();
+    dropped += 1;
+  }
+  last = entry;
+  return entry;
+}
+
+/** Turn the verbose record on or off. Off by default; costs nothing off. */
+export function perfSetVerbose(on) {
+  verbose = Boolean(on);
+  return verbose;
+}
+
+export function perfVerbose() {
+  return verbose;
+}
+
+/** Milliseconds since this module loaded: the clock every entry is stamped on. */
+export function perfBootMs() {
+  return Math.round(now() - bootAt);
+}
+
+/**
+ * Record one operation.
+ *
+ * @param {string} name the function that did the work, as written in the source
+ * @param {number} ms   how long it took
+ * @param {object} [extra] small facts: counts, page numbers, what was built
+ */
+export function perfMark(name, ms, extra) {
+  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return null;
+  const entry = { at: Math.round(now() - bootAt), name: String(name), ms: Math.round(ms) };
+  // An error is kept whatever it cost: `always` is set by the error handlers.
+  const always = Boolean(extra && extra.always);
+  if (extra && typeof extra === 'object') {
+    for (const [key, value] of Object.entries(extra)) {
+      if (key === 'always' || value === undefined || value === null) continue;
+      entry[key] = typeof value === 'object' ? String(value) : value;
+    }
+  }
+  if (!slowest || entry.ms > slowest.ms) slowest = { ...entry };
+  if (always || ms >= ALWAYS_MS || verbose) return push(entry);
+  return null;
+}
+
+/**
+ * Time a block. Returns the function to call when the block ends.
+ *
+ *   const end = perfSpan('mushafSwipe.surfaces');
+ *   ... work ...
+ *   end({ built: 'incoming' });
+ */
+export function perfSpan(name, extra) {
+  const started = now();
+  let done = false;
+  return (more) => {
+    if (done) return null;
+    done = true;
+    return perfMark(name, now() - started, { ...extra, ...more });
+  };
+}
+
+/** The ring, oldest first. Copied, so a caller cannot mutate the record. */
+export function perfBuffer() {
+  return buffer.map((entry) => ({ ...entry }));
+}
+
+/** Everything worth knowing about this session, in one object. */
+export function perfSnapshot() {
+  return {
+    version: 1,
+    bootMs: perfBootMs(),
+    verbose,
+    capacity: CAPACITY,
+    kept: buffer.length,
+    dropped,
+    slowest: slowest ? { ...slowest } : null,
+    entries: perfBuffer(),
+  };
+}
+
+/**
+ * The whole record as text a reader can send. This is the point of the
+ * exercise: he taps one button after a bad moment and the evidence is there,
+ * whether or not the switch was ever on.
+ */
+export function perfExport() {
+  const snapshot = perfSnapshot();
+  const lines = [
+    `nur-al-dhikr perf v${snapshot.version}`,
+    `boot ${snapshot.bootMs}ms  verbose ${snapshot.verbose}  kept ${snapshot.kept}/${snapshot.capacity}  dropped ${snapshot.dropped}`,
+    snapshot.slowest
+      ? `slowest ${snapshot.slowest.name} ${snapshot.slowest.ms}ms at ${snapshot.slowest.at}ms`
+      : 'slowest none',
+    'at(ms)  ms   name  detail',
+  ];
+  for (const entry of snapshot.entries) {
+    const detail = Object.entries(entry)
+      .filter(([key]) => !['at', 'ms', 'name'].includes(key))
+      .map(([key, value]) => `${key}=${value}`)
+      .join(' ');
+    lines.push(
+      `${String(entry.at).padStart(7)} ${String(entry.ms).padStart(4)}  ${entry.name}${detail ? `  ${detail}` : ''}`
+    );
+  }
+  return lines.join('\n');
+}
+
+export function perfReset() {
+  buffer.length = 0;
+  dropped = 0;
+  slowest = null;
+  last = null;
+}
+
+/**
+ * Install the always-on layer: errors, unhandled rejections, and main-thread
+ * tasks long enough to be felt. Idempotent; safe in a worker or a test.
+ */
+export function perfInstall(target) {
+  if (installed) return false;
+  installed = true;
+  const scope = target || (typeof window !== 'undefined' ? window : null);
+  if (!scope || typeof scope.addEventListener !== 'function') return false;
+  scope.addEventListener('error', (event) => {
+    perfMark('window.error', 0, {
+      always: true,
+      message: String(event?.message || 'error').slice(0, 160),
+      source: String(event?.filename || '')
+        .split('/')
+        .pop(),
+    });
+  });
+  scope.addEventListener('unhandledrejection', (event) => {
+    perfMark('window.unhandledrejection', 0, {
+      always: true,
+      message: String(event?.reason?.message || event?.reason || 'rejection').slice(0, 160),
+    });
+  });
+  if (typeof PerformanceObserver === 'function') {
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          perfMark('main.longtask', entry.duration, { after: last ? last.name : 'boot' });
+        }
+      }).observe({ entryTypes: ['longtask'] });
+    } catch {
+      // A browser without longtask support simply records fewer things.
+    }
+  }
+  // The shared surface: the app's panel reads this, and so does a harness.
+  scope.__nurPerf = {
+    mark: perfMark,
+    span: perfSpan,
+    buffer: perfBuffer,
+    snapshot: perfSnapshot,
+    export: perfExport,
+    reset: perfReset,
+    setVerbose: perfSetVerbose,
+    verbose: perfVerbose,
+  };
+  return true;
+}
