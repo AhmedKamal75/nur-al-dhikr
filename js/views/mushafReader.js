@@ -461,7 +461,12 @@ export function renderMushaf(state, { preview = false } = {}) {
     // The band carries the surah's NAME and nothing derived from it: the print's
     // own band has no verse count and no surah number, and the name is dropped on
     // a surah's first page, where the print's header band already sets it.
-    const stripSurah = surah && !surah.startsHere ? escapeHTML(surah.titleAr ?? '') : '';
+    // (5.17.396) THE NAME SHOWS ON EVERY PAGE, including a surah's first. The
+    // condition here used to drop it there because the print's own header band
+    // carries the name; measured on page 1 at 576x1280, that band's name is
+    // 9.4px in gold, so the page it was deferring to has no readable surah name
+    // at all. Dropping the strip's copy left the reader with none.
+    const stripSurah = surah ? escapeHTML(surah.titleAr ?? '') : '';
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
