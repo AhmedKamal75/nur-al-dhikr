@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.392",
+      "title": "Nothing a reader sees changes",
+      "titleAr": "صيانة داخلية",
+      "date": "2026-12-30",
+      "en": "This release changes nothing a reader can see. The integrity manifest now matches the corpus it describes, the changelog records the previous release, the translation tray moved out of the page module into its own, the tray's browser test takes the route the app actually has, and the release gate can no longer be narrowed to skip the tests.",
+      "ar": "صيانة داخلية: لا يتغيّر شيء يراه القارئ. صار ملف البصمات مطابقًا لما يصفه، وسُجّل الإصدار السابق في سجل التغييرات، وخرجت لوحة الترجمة من ملف الصفحة، وأُصلح اختبارها الذي كان معطّلًا منذ 5.17.293."
+    },
+    {
       "version": "5.17.391",
       "title": "A steadier page turn, and a tool that measures it",
       "titleAr": "التقليب أهدى، وأداة تقيسه",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "If you've zoomed a page, there's now a Whole page button that brings it back to the size of your screen. Before this there was no way back: the zoom was saved, so the page stayed wider than the screen every time you opened the app. The button only appears while the page is zoomed.",
       "ar": "لو زوّمت صفحة المصحف، بقى فيه زرار «الصفحة كاملة» بيرجّعها على قد الشاشة. قبل كده مكنش فيه طريق رجوع. الزوم بيتحفظ، والصفحة تفضل أعرض من الشاشة — كل مرة تفتح فيها البرنامج. الزرار بيظهر بس لما تكون الصفحة مزوّمة."
-    },
-    {
-      "version": "5.17.387",
-      "title": "The page turns again",
-      "titleAr": "الصفحة بقت تتقلب تاني",
-      "date": "2026-12-30",
-      "en": "On the printed page, dragging takes you to the next page again. It stopped working in 5.17.384, when the tap moved onto the word itself, and nobody noticed. Nothing else in the app changed. In the background, the test gate now says which test failed instead of reporting an error.",
-      "ar": "في صفحة المصحف، السحب بقى بيرجّعك للصفحة اللي بعدها. كان واقف من نسخة ٣٨٤ — لما الضغط بقى على الكلمة نفسها — ومحدش لاحظ. مفيش حاجة تانية اتغيرت. وفي الخلفية: بوابة الاختبارات بقت تقول أنهي اختبار فشل بدل ما تقول \"خطأ\"."
     }
   ]
 }

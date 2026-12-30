@@ -1,3 +1,7 @@
+# v5.17.392 - Nothing a reader sees changes
+
+- This release changes nothing a reader can see. The integrity manifest now matches the corpus it describes, the changelog records the previous release, the translation tray moved out of the page module into its own, the tray's browser test takes the route the app actually has, and the release gate can no longer be narrowed to skip the tests.
+
 # v5.17.391 - A steadier page turn, and a tool that measures it
 
 - The page settles sooner after you let go, and it no longer drops slightly at the end of the gesture. There is a new tracking mode in settings: turn it on and it shows how long each page turn took, when the page appeared, and what was slow. You can export the log and send it.

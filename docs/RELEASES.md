@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.392 - Nothing a reader sees changes
+
+Date: 2026-12-30
+
+- This release changes nothing a reader can see. The integrity manifest now matches the corpus it describes, the changelog records the previous release, the translation tray moved out of the page module into its own, the tray's browser test takes the route the app actually has, and the release gate can no longer be narrowed to skip the tests.
+
+Arabic title: صيانة داخلية
+
+Arabic: صيانة داخلية: لا يتغيّر شيء يراه القارئ. صار ملف البصمات مطابقًا لما يصفه، وسُجّل الإصدار السابق في سجل التغييرات، وخرجت لوحة الترجمة من ملف الصفحة، وأُصلح اختبارها الذي كان معطّلًا منذ 5.17.293.
+
+Reviewed before the merge: agentmsg-01MB3JF8J37B0Q35PQ84J05RZD
+
 ## v5.17.391 - A steadier page turn, and a tool that measures it
 
 Date: 2026-12-30
