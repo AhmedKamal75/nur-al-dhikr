@@ -231,3 +231,23 @@ test('the command line fails on a baseline id that has gained an entry', () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('the command line reads CI configuration, where versions are also cited', () => {
+  const root = mkdtempSync(join(tmpdir(), 'rv-guard-yml-'));
+  mkdirSync(join(root, '.github/workflows'), { recursive: true });
+  mkdirSync(join(root, 'docs'), { recursive: true });
+  mkdirSync(join(root, 'scripts'), { recursive: true });
+  writeFileSync(join(root, 'docs/RELEASES.md'), '');
+  writeFileSync(
+    join(root, 'scripts/releases-version-baseline.json'),
+    JSON.stringify({ versions: [] })
+  );
+  writeFileSync(join(root, '.github/workflows/check.yml'), `# pinned at v${FAKE}\n`);
+  try {
+    const result = runGuard(root);
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes('.github/workflows/check.yml'), result.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

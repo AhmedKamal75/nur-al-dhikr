@@ -75,7 +75,20 @@ const HEADING = /^##\s+v?(\d+\.\d+\.\d+)\b/gm;
 /** The sentence that makes a version a ruling rather than a gap. */
 const NEVER_PUBLISHED = /No (\d+\.\d+\.\d+) was ever published/g;
 
-const SCANNED_EXTENSIONS = ['.md', '.js', '.mjs', '.json', '.kt', '.txt', '.css', '.html'];
+// '.yml' and '.yaml' are here because CI config cites versions and nothing else
+// reads it: a release named in a workflow would have been invisible to this guard.
+const SCANNED_EXTENSIONS = [
+  '.md',
+  '.js',
+  '.mjs',
+  '.json',
+  '.kt',
+  '.txt',
+  '.css',
+  '.html',
+  '.yml',
+  '.yaml',
+];
 
 /**
  * JSON is scanned only when it is small enough to be prose about the project
@@ -255,6 +268,6 @@ if (invokedDirectly) {
     process.exit(1);
   }
   console.log(
-    `releases-version-guard: pass - ${audit.cited} cited versions, ${baseline.size} baseline ids, every citation recorded or ruled out.`
+    `releases-version-guard: pass - ${audit.cited} cited versions, ${baseline.size} baseline ids (the list may only shrink; a new id needs a ruling), every citation recorded or ruled out.`
   );
 }
