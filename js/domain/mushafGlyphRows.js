@@ -168,6 +168,29 @@ export function glyphFontReady(page) {
 }
 
 /**
+ * (2026-12-30) IS THE FACE IN THE DOCUMENT, not just in memory?
+ *
+ * This is the difference between the two faults Ahmed photographed. Bytes in
+ * hand is not a face the browser can draw: until the face is loaded, every glyph
+ * span paints in the fallback - which is the font's own inventory, "مع مخ مج لي
+ * لخ" - and the page looks broken while claiming to be the print. The render is
+ * only allowed to draw the glyph layer when this is true, so the page the reader
+ * sees is either the print or the text, never the inventory.
+ *
+ * Guarded for the Node suites, which render the view with no document at all.
+ */
+export function glyphFaceInDocument(page) {
+  const key = Number(page);
+  if (!Number.isFinite(key) || key < 1) return false;
+  try {
+    if (typeof document === 'undefined' || !document.fonts || !document.fonts.check) return false;
+    return document.fonts.check(`1em "qcf-v2-p${key}"`);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * (2026-12-30) The page's glyph rows, or null when the reader must draw its text
  * instead. Null is the honest answer for three cases: the glyph stream has not
  * arrived, the page is not in it, or it came back malformed. The text renderer

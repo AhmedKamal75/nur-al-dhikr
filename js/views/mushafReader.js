@@ -25,7 +25,8 @@
  * effects; this module stays a pure string template.
  */
 import { t, isRTL } from '../core/i18n.js';
-import { glyphFontReady, glyphRowsFor } from '../domain/mushafGlyphRows.js';
+import { glyphFontReady, glyphFaceInDocument, glyphRowsFor } from '../domain/mushafGlyphRows.js';
+import { tracePage } from '../core/pageTrace.js';
 import { glyphHostHTML } from './mushafGlyphPage.js';
 
 import { icon } from '../core/icons.js';
@@ -293,16 +294,28 @@ export function renderMushaf(state, { preview = false } = {}) {
     // this one route keeps the text page until the glyph layer carries the
     // marker itself; every other route gets the print page, revealed.
     const marked = Number.isInteger(wantAyah) && wantAyah > 0;
-    if (!glyphRows || marked) return textHTML;
-    // A page whose face has arrived is drawn revealed (see glyphHostHTML).
-    //
-    return glyphHostHTML(
-      pageNumber,
-      glyphRows,
-      glyphFurniture(doc, glyphRows),
-      glyphFontReady(pageNumber),
-      textHTML
-    );
+    if (!glyphRows || marked) {
+      tracePage('draw', pageNumber, {
+        face: 'absent',
+        layer: 'text',
+        why: marked ? 'marked' : 'no-glyphs',
+      });
+      return textHTML;
+    }
+    // (2026-12-30) A PAGE IS DRAWN AS THE PRINT ONLY WHEN ITS FACE IS IN THE
+    // DOCUMENT. Bytes fetched is not a face the browser can draw: until the face
+    // is loaded, every glyph span paints in the fallback - the font's own
+    // inventory - and that is the page Ahmed photographed, on 5.17.393 and on
+    // 5.17.394 alike. So the test is the face, not the fetch, and a page that
+    // fails it is drawn as TEXT: readable Arabic, the same layer an offline
+    // reader without the fonts already gets. When the face lands the page is
+    // re-rendered as the print, and that direction is one way.
+    const ready = glyphFontReady(pageNumber) && glyphFaceInDocument(pageNumber);
+    tracePage('draw', pageNumber, {
+      face: ready ? 'loaded' : 'absent',
+      layer: ready ? 'glyph' : 'text',
+    });
+    return glyphHostHTML(pageNumber, glyphRows, glyphFurniture(doc, glyphRows), ready, textHTML);
   };
 
   const textLinesHTML = (doc, rov, grid) => {

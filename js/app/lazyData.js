@@ -61,6 +61,7 @@ import { setMushafDwellListener } from './mushafDwell.js';
 // the print page never revealed at all - which is why that commit was reverted
 // as "worse than the flip". lint says it in one line: no-undef on the call.
 import { markGlyphFontReady } from '../domain/mushafGlyphRows.js';
+import { traceFace } from '../core/pageTrace.js';
 import * as soundDesign from '../services/soundDesign.js';
 
 /**
@@ -173,7 +174,25 @@ export function ensureGlyphFontFace(page) {
       if (buf.byteLength < 20000) {
         return { ok: false, bytes: buf.byteLength, reason: 'short file' };
       }
+      // (2026-12-30) BYTES IN HAND IS NOT THE FACE IN THE DOCUMENT. The page
+      // used to be marked ready here, so the next render drew the glyph layer
+      // while the browser had not loaded the face yet - and every glyph painted
+      // in the fallback, which is the inventory Ahmed photographed. The face is
+      // loaded through document.fonts first, and only a face that answers
+      // `check` is marked ready.
+      let usable = false;
+      try {
+        if (typeof document !== 'undefined' && document.fonts) {
+          await document.fonts.load(`1em "qcf-v2-p${key}"`);
+          usable = document.fonts.check(`1em "qcf-v2-p${key}"`);
+        }
+      } catch {
+        usable = false;
+      }
+      if (!usable)
+        return { ok: false, bytes: buf.byteLength, buffer: buf, reason: 'face not usable' };
       markGlyphFontReady(key);
+      traceFace('face-usable', key, { bytes: buf.byteLength });
       return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
     })
     .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
