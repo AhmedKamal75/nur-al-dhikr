@@ -252,11 +252,31 @@ export function initMushafSwipe() {
     prepared = null;
     cancelPrepare();
     g.stage = p.stage;
-    g.outgoing = p.outgoing;
     g.width = p.width;
     g.height = p.height;
     g.bookTop = p.bookTop;
     g.box = p.box;
+    // THE OUTGOING PAPER IS CLONED NOW, NOT ADOPTED. It is the page the reader
+    // is looking at, and it is cheap: the clone measured under 1ms and its
+    // layout is what the old path already paid. A clone taken while the page sat
+    // still can be a line height out of date - the harness caught exactly that,
+    // 9px on one paper and 18px on another - and the page under the finger must
+    // be the page as it is now. The expensive half (the incoming page and its
+    // fit) is what the preparation is for.
+    const outgoing = book.cloneNode(true);
+    outgoing.classList.add('mushaf-drag-outgoing');
+    outgoing.style.cssText = `position:absolute;top:${Math.min(0, g.bookTop)}px;width:${g.width}px`;
+    const wrapEl = book.closest('.mushaf-page-wrap');
+    if (store.getState().mushafFullscreen && wrapEl) {
+      outgoing.style.height = `${g.height}px`;
+      outgoing.style.setProperty(
+        '--mushaf-fit-scale',
+        getComputedStyle(wrapEl).getPropertyValue('--mushaf-fit-scale')
+      );
+    }
+    p.outgoing?.remove();
+    p.stage.prepend(outgoing);
+    g.outgoing = outgoing;
     g.stage.className = `mushaf-drag-stage mushaf-page-wrap view--mushaf${
       store.getState().mushafFullscreen ? ' view--mushaf-fullscreen' : ''
     }`;
