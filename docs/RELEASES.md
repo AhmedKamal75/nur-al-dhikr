@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.386 - The app draws itself while it loads
+
+Date: 2026-12-30
+
+- On a first open the app used to show a blank page for about nine seconds before anything appeared. It now draws its own screen - the mark, the name, the shape of a page arriving - the moment it opens, and fills it in as it loads. The library files are read in the background instead of on the thread that draws the screen, and the background download no longer competes with whatever you are doing: typing in search costs a fraction of what it did while that download runs.
+- The toolbar handle no longer sits on the printed page while you read.
+- Still to come, and it is the next thing: the four seconds between the screen appearing and the content arriving. That is the library, and it is measured.
+
+Arabic title: البرنامج بيرسم نفسه وهو بيفتح
+
+Arabic: أول ما تفتح البرنامج، كان بيقعد حوالي تسع ثواني شاشة فاضية قبل ما أي حاجة تظهر. دلوقتي بيرسم شاشته من أول لحظة — العلامة، والاسم، وشكل صفحة بتيجي — وبيكمّلها وهو بيحمّل. وملفات المكتبة بتتقري في الخلفية بدل ما تعطّل الشاشة اللي بترسم. والتحميل اللي بيشتغل في الخلفية مبقاش يزاحمك: الكتابة في البحث بقت تكلّف جزء بسيط من اللي كانت بتكلّفه وهو شغال. اللي لسه جاي، وهو اللي بعده: الأربع ثواني بين ما الشاشة تظهر وما المحتوى يوصل. دي المكتبة، ومقيسة. وحاجة في المصحف: زرار الشريط مبقاش قاعد على الصفحة المطبوعة وإنت بتقرا.
+
 ## v5.17.385 - The page stays still under your hand
 
 Date: 2026-12-30

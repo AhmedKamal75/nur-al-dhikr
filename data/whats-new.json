@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.386",
+      "title": "The app draws itself while it loads",
+      "titleAr": "البرنامج بيرسم نفسه وهو بيفتح",
+      "date": "2026-12-30",
+      "en": "On a first open the app used to show a blank page for about nine seconds before anything appeared. It now draws its own screen - the mark, the name, the shape of a page arriving - the moment it opens, and fills it in as it loads. The library files are read in the background instead of on the thread that draws the screen, and the background download no longer competes with whatever you are doing: typing in search costs a fraction of what it did while that download runs. …",
+      "ar": "أول ما تفتح البرنامج، كان بيقعد حوالي تسع ثواني شاشة فاضية قبل ما أي حاجة تظهر. دلوقتي بيرسم شاشته من أول لحظة — العلامة، والاسم، وشكل صفحة بتيجي — وبيكمّلها وهو بيحمّل. وملفات المكتبة بتتقري في الخلفية بدل ما تعطّل الشاشة اللي بترسم. والتحميل اللي بيشتغل في الخلفية مبقاش يزاحمك: الكتابة في البحث بقت تكلّف جزء بسيط من اللي كانت بتكلّفه وهو شغال. اللي لسه جاي، وهو اللي بعده: الأربع ثواني بين ما الشاشة تظهر وما المحتوى يوصل. دي المكتبة، ومقيسة. وحاجة في المصحف: زرار الشريط مبقاش قاعد على الصفحة المطبوعة وإنت بتقرا."
+    },
+    {
       "version": "5.17.385",
       "title": "The page stays still under your hand",
       "titleAr": "الصفحة بقت ثابتة تحت إيدك",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "Pressing a switch in the mushaf settings no longer throws the keyboard back to the top of the page.",
       "ar": "في إعدادات المصحف، الضغط على أي مفتاح لم يعد يُرجع لوحة المفاتيح إلى أعلى الصفحة."
-    },
-    {
-      "version": "5.17.381",
-      "title": "A page counts after you read it",
-      "titleAr": "الصفحة تُحسب بعد قراءتها",
-      "date": "2026-12-29",
-      "en": "A page now counts once you have spent time on it",
-      "ar": "صارت تُحسب بعد أن تقف عليها"
     }
   ]
 }
