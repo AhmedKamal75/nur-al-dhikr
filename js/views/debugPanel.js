@@ -337,10 +337,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          work not wired", in a grammar that table does not use, and as a row above the table it
          pushed a coverage row out of the window. Here it costs no height and cannot be mistaken
          for a surface. -->
-    <p class="debug-panel__units">${label(labels, 'units')}<span class="debug-panel__mode" data-debug-prefetch> \u00b7 prefetch ${(() => {
-      const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
-      return `${plan.reason}, ${plan.ahead} ahead`;
-    })()}</span></p>
+    <p class="debug-panel__units">${label(labels, 'units')}</p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
@@ -350,6 +347,15 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <!-- (2026-12-31, Main, reading the shot) ITS OWN ROW, IN THE BLOCK'S OWN GRAMMAR. As a suffix
+         on "Times in milliseconds" it wrapped mid-phrase at 390x844 - "prefetch unknown, 1" then
+         "ahead" - and it made a unit label do two jobs: the unit belongs to the numbers below it,
+         the mode is a fact about the instrument. Label left, value right in its own column, muted,
+         no separator dot, and nothing left to wrap. -->
+    <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">prefetch</span><span class="debug-panel__value">${(() => {
+      const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
+      return `${plan.reason}, ${plan.ahead} ahead`;
+    })()}</span></p>
     <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
     <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>

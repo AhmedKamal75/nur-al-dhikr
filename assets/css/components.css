@@ -3789,7 +3789,7 @@ a.view-sheet__row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   margin-block-start: 10px;
 }
 .quran-reader__controls {
@@ -3866,7 +3866,10 @@ a.view-sheet__row {
 }
 .debug-panel__scroll {
   display: grid;
-  gap: 10px;
+  /* (2026-12-31) 8px, not 10: the summary gained a fourth row (prefetch) and the block had to
+     give the 26px back somewhere that is not a coverage row. The gaps are the only place in
+     this panel that is not a fact. */
+  gap: 8px;
   min-height: 0;
   overflow-y: auto;
   padding-bottom: 4px;
@@ -3928,11 +3931,23 @@ a.view-sheet__row {
 /* (2026-12-30) THE CHANNEL ROW HAD NO RULE AT ALL, so its two spans ran together and the
    panel printed "workerwired, nothing yet" - a state that reads as part of the name. Same
    shape as the rows above: the name, then its state, aligned and separated. */
+.debug-panel__channels {
+  /* (2026-12-31) Fourteen rows of coverage in a phone-height box: 2px between them, not 6, and
+     no extra leading. They are text, not controls, so nothing here is a tap target - and the
+     26px this gives back is what keeps the ninth row whole at rest after the summary gained
+     its fourth line. */
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .debug-panel__channel {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
+  line-height: 1.3;
 }
 .debug-panel__channel-state {
   color: var(--color-text-muted, #5a6b60);
@@ -3962,4 +3977,9 @@ a.view-sheet__row {
    full-width paragraph will pass beneath it. This keeps the text clear of it. */
 .debug-sheet__hint {
   padding-inline-end: 40px;
+  /* (2026-12-31) The hint carried the browser's default paragraph margins - 16px above and below -
+     inside a box that has to fit four summary lines and fourteen coverage rows on a phone. They
+     were never a decision, they were a default; the reader loses nothing and the ninth coverage
+     row stays whole at rest. */
+  margin-block: 0;
 }
