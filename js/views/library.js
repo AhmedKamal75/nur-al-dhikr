@@ -27,8 +27,16 @@ import {
   libraryIsCustomized,
 } from '../services/contentPrefs.js';
 import { hiddenSectionCount, hiddenBannerCount, itemCount } from '../core/i18n/plural.js';
+import { traceSync } from '../core/methodTrace.js';
 
 export function renderLibrary(state) {
+  // (5.17.396) On the timing stream: one line per render with the screen it was
+  // for and how long it took, so a slow screen is a named line rather than a
+  // feeling. The body is the same body, called through the wrapper.
+  return traceSync('render.library', { screen: 'library' }, () => renderLibraryBody(state));
+}
+
+function renderLibraryBody(state) {
   const lang = state.settings.language;
   const prefs = contentPrefsOf(state);
   const manage = !!state.ui?.contentManage;

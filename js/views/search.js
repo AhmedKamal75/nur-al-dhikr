@@ -28,6 +28,7 @@ import { paginate } from '../domain/searchPagination.js';
 import { cardHTML } from '../ui/card.js';
 import { skeletonLines } from '../ui/skeleton.js';
 import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
+import { traceSync } from '../core/methodTrace.js';
 
 /* (SEARCH-01) explicit page-number pagination: page state rides in the
    URL params (qp/tp/lp — shareable, back-button friendly, never
@@ -232,6 +233,13 @@ function rootsSection(expansion, lang) {
 }
 
 export function renderSearch(state) {
+  // (5.17.396) On the timing stream: one line per render with the screen it was
+  // for and how long it took, so a slow screen is a named line rather than a
+  // feeling. The body is the same body, called through the wrapper.
+  return traceSync('render.search', { screen: 'search' }, () => renderSearchBody(state));
+}
+
+function renderSearchBody(state) {
   const lang = state.settings.language;
   const query = state.activeParams.q || '';
   // (v5.9.0) one index pass per corpus per render (the v4.0 single-pass

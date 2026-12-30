@@ -14,6 +14,7 @@ import {
 } from '../services/floatingCounter.js';
 import * as countUndo from '../services/countUndo.js';
 import { resolveMeaning, MORE_CATEGORY_ID } from '../domain/tasbihMeaning.js';
+import { traceSync } from '../core/methodTrace.js';
 
 const PRESETS = [
   {
@@ -66,6 +67,13 @@ const WAKE_STATUS_KEYS = {
 };
 
 export function renderTasbih(state) {
+  // (5.17.396) On the timing stream: one line per render with the screen it was
+  // for and how long it took, so a slow screen is a named line rather than a
+  // feeling. The body is the same body, called through the wrapper.
+  return traceSync('render.tasbih', { screen: 'tasbih' }, () => renderTasbihBody(state));
+}
+
+function renderTasbihBody(state) {
   const lang = state.settings.language;
   const customs = Array.isArray(state.tasbihCustom) ? state.tasbihCustom.filter(Boolean) : [];
   const activeId = state.tasbih.activeItemId || 'subhanallah';
