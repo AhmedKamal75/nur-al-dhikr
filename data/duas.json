@@ -162,8 +162,8 @@
           "id": "glm-topical-me-002",
           "category_id": "dua-morning",
           "title": {
-            "en": "Evening Dua — Safety in the Night",
-            "ar": "أمسينا وأصبحنا بالله"
+            "en": "Allahumma Bika Amsayna",
+            "ar": "اللهم بك أمسينا"
           },
           "arabic": "اَللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
           "transliteration": "Allahumma bika amsaina wa bika asbahna wa bika nahya wa bika namutu wa ilaykal-maseer.",
@@ -172,24 +172,24 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Jami' at-Tirmidhi",
+            "collection": "Sunan Ibn Majah",
             "book": "",
             "chapter": "",
-            "hadith": "3391",
+            "hadith": "3868",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": "Wording per Abu Dawud and Hisn al-Muslim (evening ends with al-masir); Tirmidhi 3391 has al-nushur in the evening. Also in Sunan Abi Dawud. The number given here belongs to at-Tirmidhi, which is why that is the primary."
+            "notes": "Wording matches Sunan Ibn Majah 3868, whose evening form ends al-masir. Jami' at-Tirmidhi 3391 carries the same opening; its evening form ends an-nushur. No grade recorded: the Sahih previously shown came with Jami' at-Tirmidhi 3391, which does not carry this wording, and the corpus carries no grading field."
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The evening counterpart of the morning dua. (Sunan at-Tirmidhi 3391). The Prophet emphasized the importance of morning and evening adhkar as a spiritual fortress for every believer.",
-            "ar": "مقابل دعاء الصباح في المساء. (الترمذي 3391) وأكد النبي ﷺ أن أذكار الصباح والمساء حصن روحي لكل مؤمن."
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,
@@ -200,7 +200,7 @@
             "daily"
           ],
           "related": [],
-          "notes": "",
+          "notes": "Virtue text removed: it carried Jami' at-Tirmidhi 3391, whose evening form ends an-nushur, while this card's wording is Sunan Ibn Majah 3868 (evening ending al-masir). A merit belonging to a different narration is not this card's merit.",
           "order": 4
         },
         {
@@ -252,8 +252,8 @@
           "id": "glm-topical-me-004",
           "category_id": "dua-morning",
           "title": {
-            "en": "Dua for Guidance in the Morning",
-            "ar": "دعاء الهداية صباحاً"
+            "en": "As'aluka 'Ilman Nafi'an",
+            "ar": "أسألك علماً نافعاً"
           },
           "arabic": "اَللَّهُمَّ إِنِّي أَسْأَلُكَ الْعِلْمَ النَّافِعَ وَالرِّزْقَ الطَّيِّبَ وَالْعَمَلَ الْمَتَقَبَّلَ",
           "transliteration": "Allahumma inni as'alukal-‘ilman-nafi'a war-rizqat-tayyiba wal-‘amalal-mutaqabbal.",
@@ -342,8 +342,8 @@
           "id": "glm-topical-me-006",
           "category_id": "dua-morning",
           "title": {
-            "en": "Dua for Family Protection in the Morning",
-            "ar": "حصن الأسرة صباحاً"
+            "en": "Bismillah Alladhi La Yadurru (×3)",
+            "ar": "بسم الله الذي لا يضر مع اسمه شيء (×3)"
           },
           "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
           "transliteration": "Bismillahilladhi la yadurru ma'asmashi shay-un fil-ardi wa la fis-samai wa huwas-sami'ul-aleem.",
@@ -368,8 +368,8 @@
           },
           "repetitions": 3,
           "virtues": {
-            "en": "The Prophet said: Whoever recites this three times in the morning, nothing will harm him. (Sunan Abi Dawud 5088, graded Sahih). It is the most concise yet powerful morning protection dua.",
-            "ar": "قال النبي ﷺ: من قالها ثلاثا في الصباح لم يضره شيء. (أبو داود 5088 بسند صحيح) وهو أوجز أدعية الحفظ الصباحية وأقواها."
+            "en": "Whoever says it three times in the morning will not be struck by a sudden affliction before evening. (Sunan Abi Dawud 5088).",
+            "ar": "من قالها ثلاثاً حين يصبح لم تصبه فجأة بلاء حتى يمسي. (أبو داود 5088)"
           },
           "audio": null,
           "image": null,
@@ -781,34 +781,34 @@
           "id": "glm-topical-fd-006",
           "category_id": "dua-food",
           "title": {
-            "en": "Alhamdulillah After Eating — Full Version",
-            "ar": "الحمد لله الذي أطعمنا وسقانا وجعلنا من المسلمين"
+            "en": "Praise After Eating",
+            "ar": "الحمد بعد الطعام"
           },
-          "arabic": "اَلْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ",
-          "transliteration": "Alhamdu lillahilladhi at'amana wa saqana wa ja'alana minal-muslimeen.",
+          "arabic": "اَلْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+          "transliteration": "Alhamdu lillahilladhi at'amana wa saqana wa ja'alana muslimeen.",
           "translation": {
-            "en": "All praise is for Allah who fed us, gave us drink, and made us from among the Muslims.",
+            "en": "All praise is for Allah who fed us, gave us drink, and made us Muslims.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Jami' at-Tirmidhi",
             "book": "",
             "chapter": "",
-            "hadith": "2715",
+            "hadith": "3457",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Also in Sunan Abi Dawud 3850 and Sunan Ibn Majah 3283. No grade recorded: the Sahih previously shown came from Sahih Muslim 2715, which does not carry these words, and the corpus carries no grading field."
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The Prophet said: Allah is pleased with His servant when he eats a morsel and praises Him for it, or drinks a sip and praises Him for it. (Sahih Muslim 2734).",
-            "ar": "قال النبي ﷺ: إن الله ليرضى عن العبد أن يأكل اللقمة فيحمده عليها أو يشرب الشربة فيحمده عليها. (مسلم 2734)"
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,
@@ -819,41 +819,41 @@
             "praise"
           ],
           "related": [],
-          "notes": "",
+          "notes": "Virtue text removed: the morsel-and-praise narration (Jami' at-Tirmidhi 1816, Sahih Muslim 6932) is a different narration from this supplication.",
           "order": 9
         },
         {
           "id": "glm-topical-fd-007",
           "category_id": "dua-food",
           "title": {
-            "en": "Hosting a Fasting Person",
-            "ar": "دعاء من صام عندك"
+            "en": "Dua When Fasting People Break Their Fast at Your Table",
+            "ar": "دعاء إذا أفطر عندك الصائمون"
           },
-          "arabic": "صَائِمٌ فَأَفْطِرُوا عِنْدَكُم",
-          "transliteration": "Sa'imun fa-aftiru ‘indakum.",
+          "arabic": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ وَأَكَلَ طَعَامَكُمُ الأَبْرَارُ وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
+          "transliteration": "Aftara 'indakumus-sa'imuna wa akala ta'amakumul-abraru wa sallat 'alaykumul-mala'ikah.",
           "translation": {
-            "en": "A fasting person, so break your fast with us (or: provide food for the fasting person).",
+            "en": "May the fasting break their fast with you, may the righteous eat your food, and may the angels bless you.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "807",
+            "hadith": "3854",
             "narrator": "",
-            "grading": "Hasan",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "Also in Sunan Ibn Majah 1747. No grade recorded: the corpus carries no grading field, and the Hasan previously shown belonged to Jami' at-Tirmidhi 807, which does not carry these words."
           },
-          "grade": "Hasan",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The Prophet said: Whoever gives food to a fasting person to break his fast, he will have a reward like that of the fasting person, without any reduction in the fasting person's reward. (Sunan at-Tirmidhi 807).",
-            "ar": "قال النبي ﷺ: من فطر صائما كان له مثل أجره غير أنه لا ينقص من أجر الصائم شيئا. (الترمذي 807)"
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,
@@ -864,7 +864,7 @@
             "ramadan"
           ],
           "related": [],
-          "notes": "Its citation to Jami' at-Tirmidhi 807 does not carry these words as a supplication.",
+          "notes": "Virtue text removed: the reward-of-feeding narration (Jami' at-Tirmidhi 807) is a different narration from this supplication.",
           "order": 10
         },
         {
@@ -4173,8 +4173,8 @@
           },
           "repetitions": 1,
           "virtues": {
-            "en": "The Prophet said: When one of you eats, let him mention the name of Allah. (Sahih al-Bukhari 5376). This phrase brings barakah (blessing) to whatever you begin, including financial transactions.",
-            "ar": "قال النبي ﷺ: إذا أكل أحدكم فليذكر اسم الله. (البخاري 5376) وهذه التسمية تجلب البركة لكل بداية حتى المعاملات المالية."
+            "en": "",
+            "ar": ""
           },
           "audio": null,
           "image": null,

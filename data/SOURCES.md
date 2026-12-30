@@ -245,6 +245,16 @@ works in the public domain.
   hadiths that had been filed under a bucket section were reassigned by that
   rule, and the bucket was deleted. No hadith number, no hadith text and no
   section name changed.
+- **(2026-12-30) `muslim.json` does not number the way our citations do.** Measured
+  at 14ba58ee across the 329 cards in `data/duas.json`, by checking whether a
+  card's Arabic appears in the narration its reference names: Abu Dawud 41 of 59,
+  Bukhari 30 of 46, Tirmidhi 23 of 24, Ibn Majah 11 of 14, an-Nasa'i 4 of 4,
+  Sahih Muslim 1 of 42. Muslim is bundled (7,360 entries, listed in
+  `data/hadith/index.json`); its `n` is simply not the sequence our cards cite.
+  One example: `dua-trv-001` cites Muslim 1342 for the travel supplication, the
+  file's n=1342 is a letter from Mu'awiya to al-Mughira, and the supplication
+  sits at n=3275, where the card's words match exactly. A Muslim citation cannot
+  therefore be checked or corrected by number against this corpus, only by text.
 - Integrity gates: no markup-like payloads, unique numbers, every row
   reachable through its chapter, counts consistent with the index. The
   event-handler check is anchored to tag context — ordinary prose with an
