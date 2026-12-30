@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.393 - The page comes with your thumb
+
+Date: 2026-12-30
+
+- The pages either side are prepared before you touch the screen, so the turn starts with your finger instead of waiting. The tracking mode now records how long the page font took to load, how big it was, and whether a movement was the first or a change of direction.
+
+Arabic title: الصفحة تيجي مع صباعك
+
+Arabic: الصفحتان اللي على الجانبين بيستعدوا قبل ما تلمس، فالتقليبة بتبدأ مع صباعك بدل ما تستنى. ووضع التتبع بقى يسجل وقت تحميل الخط وحجمه، والفرق بين أول حركة وتغيير الاتجاه.
+
 ## v5.17.392 - Nothing a reader sees changes
 
 Date: 2026-12-30

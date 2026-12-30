@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.393",
+      "title": "The page comes with your thumb",
+      "titleAr": "الصفحة تيجي مع صباعك",
+      "date": "2026-12-30",
+      "en": "The pages either side are prepared before you touch the screen, so the turn starts with your finger instead of waiting. The tracking mode now records how long the page font took to load, how big it was, and whether a movement was the first or a change of direction.",
+      "ar": "الصفحتان اللي على الجانبين بيستعدوا قبل ما تلمس، فالتقليبة بتبدأ مع صباعك بدل ما تستنى. ووضع التتبع بقى يسجل وقت تحميل الخط وحجمه، والفرق بين أول حركة وتغيير الاتجاه."
+    },
+    {
       "version": "5.17.392",
       "title": "Nothing a reader sees changes",
       "titleAr": "صيانة داخلية",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.",
       "ar": "تلات أدعية كانت بتشاور على حديث مش فيه كلامها. الكلام والمصدر بقوا من نفس الحديث دلوقتي."
-    },
-    {
-      "version": "5.17.388",
-      "title": "The page fits the screen again",
-      "titleAr": "الصفحة بترجع تملا الشاشة",
-      "date": "2026-12-30",
-      "en": "If you've zoomed a page, there's now a Whole page button that brings it back to the size of your screen. Before this there was no way back: the zoom was saved, so the page stayed wider than the screen every time you opened the app. The button only appears while the page is zoomed.",
-      "ar": "لو زوّمت صفحة المصحف، بقى فيه زرار «الصفحة كاملة» بيرجّعها على قد الشاشة. قبل كده مكنش فيه طريق رجوع. الزوم بيتحفظ، والصفحة تفضل أعرض من الشاشة — كل مرة تفتح فيها البرنامج. الزرار بيظهر بس لما تكون الصفحة مزوّمة."
     }
   ]
 }

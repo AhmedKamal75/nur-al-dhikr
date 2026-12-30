@@ -790,10 +790,16 @@ function revealMushafTarget() {
   // (B166) The mushaf own unsettled state: the page document has not landed yet,
   // or (in fullscreen) the fit has not committed. A poll in that state says
   // nothing about the contract, so it spends nothing and cannot stop the watch.
+  // (2026-12-30) The prepared drag stage holds a clone of the book and of up to
+  // two pages (js/app/mushafSwipe.js), inert and hidden. Asking the document for
+  // "the" mushaf page could answer with a clone that was taken before the reader
+  // turned the page, so every question here skips the stage.
+  const liveMushaf = (el) => !el.closest('.mushaf-drag-prepared');
   const layoutUnsettled = () =>
-    Boolean(document.querySelector('.mushaf-page--pending')) ||
+    Boolean([...document.querySelectorAll('.mushaf-page--pending')].find(liveMushaf)) ||
     (Boolean(document.querySelector('[data-mushaf-fs]')) &&
-      document.querySelector('.mushaf-page-wrap')?.dataset.mushafFit !== 'committed');
+      [...document.querySelectorAll('.mushaf-page-wrap')].find(liveMushaf)?.dataset.mushafFit !==
+        'committed');
   // (v5.17.323, C119) The watch itself lives in app/keepInView.js now: the
   // reader's deep link had a second, older implementation of the same idea and it
   // was missing everything this one learned. One implementation, two callers.

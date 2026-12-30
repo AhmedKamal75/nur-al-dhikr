@@ -26,7 +26,16 @@ test('a real drag is recorded by the app, with the four parts and the app as sou
       timeout: 10000,
     })
     .toBe(true);
-  await page.evaluate(() => window.__nurPerf.reset());
+  // (2026-12-30) THE RING KEEPS SLOW WORK, NOT ALL WORK. A first move that is
+  // fast is exactly what 5.17.393 set out to produce, and a fast mark is not
+  // kept unless the record is verbose: the spec was asking the instrument for a
+  // number it only stores above 100ms. The switch is turned on here, so the four
+  // parts are recorded whether the gesture is slow or quick; the assertions are
+  // unchanged.
+  await page.evaluate(() => {
+    window.__nurPerf.setVerbose(true);
+    window.__nurPerf.reset();
+  });
 
   const client = await page.context().newCDPSession(page);
   const y = 420;

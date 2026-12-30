@@ -82,11 +82,20 @@ let resizeObserver = null;
 let refreshTimer = null;
 let rafPending = false;
 
+// (2026-12-30) THE PREPARED STAGE IS NOT THE READER'S BOOK. mushafSwipe builds
+// the next gesture's surfaces while the page sits still, and that stage holds a
+// clone of the book and of up to two pages: same classes, inert, hidden. A
+// document-wide query for a mushaf element would find the clone, so every one in
+// this module asks for the element that is NOT inside the stage. A clone that
+// gets fitted, revealed or measured is a wrong page that fails quietly.
+const liveMushaf = (el) => !el.closest('.mushaf-drag-prepared');
+
 function pageWrapEls() {
-  const scoped = document.querySelectorAll('[data-mushaf-fs] .mushaf-page-wrap');
-  if (scoped.length) return [...scoped];
-  const any = document.querySelectorAll('.mushaf-page-wrap');
-  return [...any];
+  const scoped = [...document.querySelectorAll('[data-mushaf-fs] .mushaf-page-wrap')].filter(
+    liveMushaf
+  );
+  if (scoped.length) return scoped;
+  return [...document.querySelectorAll('.mushaf-page-wrap')].filter(liveMushaf);
 }
 
 /** The widest printed line's NATURAL width: the row's text shaped at its own
@@ -1065,7 +1074,7 @@ export function activateMushafAutoFit() {
     return;
   }
   active = true;
-  const copyRoot = document.querySelector('.mushaf-book') || document.body;
+  const copyRoot = [...document.querySelectorAll('.mushaf-book')].find(liveMushaf) || document.body;
   if (copyRoot && !copyRoot.dataset.mushafCleanCopy) {
     copyRoot.dataset.mushafCleanCopy = '1';
     installCleanCopy(copyRoot);
@@ -1206,7 +1215,7 @@ function scheduleGlyphPagePass() {
     // first - which is why one page of a pair could draw the print and the
     // other the fallback. Each host is prepared on its own; the reveal is
     // decided for the screen, below.
-    const hosts = [...document.querySelectorAll('.mushaf-glyph-host')];
+    const hosts = [...document.querySelectorAll('.mushaf-glyph-host')].filter(liveMushaf);
     if (!hosts.length) return;
     const pending = hosts.filter(
       (h) => h.dataset.revealed !== '1' && h.dataset.ready !== '1' && !h.dataset.glyphFallback
@@ -1306,7 +1315,7 @@ function scheduleGlyphPagePass() {
     let tries = 0;
     glyphRetryTimer = setInterval(() => {
       tries += 1;
-      const host = document.querySelector('.mushaf-glyph-host');
+      const host = [...document.querySelectorAll('.mushaf-glyph-host')].find(liveMushaf);
       const done =
         !host ||
         host.dataset.revealed === '1' ||
@@ -1435,7 +1444,7 @@ function fitRevealedHosts(hosts) {
 }
 
 function revealReadyGlyphPages() {
-  const hosts = [...document.querySelectorAll('.mushaf-glyph-host')];
+  const hosts = [...document.querySelectorAll('.mushaf-glyph-host')].filter(liveMushaf);
   if (!hosts.length) return;
   // (2026-12-30, reviewer) A HOST THE RENDER DECLARED REVEALED STILL NEEDS THE
   // SCREEN'S MEASUREMENTS. The render can write the family (it is a pure
@@ -1506,11 +1515,15 @@ function revealReadyGlyphPages() {
 }
 
 function scheduleBandFacePass() {
-  const cell = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+  const cell = [...document.querySelectorAll('.mushaf-page__strip-surah[data-surah]')].find(
+    liveMushaf
+  );
   if (!cell || cell.dataset.cartouche) return;
   const run = async () => {
     const arrived = await registerSurahNamesFace();
-    const cell0 = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+    const cell0 = [...document.querySelectorAll('.mushaf-page__strip-surah[data-surah]')].find(
+      liveMushaf
+    );
     if (!arrived.ok) {
       if (cell0) cell0.dataset.cartoucheReason = arrived.reason || 'failed';
       return;
@@ -1523,7 +1536,9 @@ function scheduleBandFacePass() {
     } catch {
       /* already loaded */
     }
-    const el = document.querySelector('.mushaf-page__strip-surah[data-surah]');
+    const el = [...document.querySelectorAll('.mushaf-page__strip-surah[data-surah]')].find(
+      liveMushaf
+    );
     if (!el || el.dataset.cartouche) return;
     if (!arrived.face || arrived.face.status !== 'loaded') {
       el.dataset.cartoucheReason = `face not loaded at cap (${arrived.face ? arrived.face.status : 'no face'})`;
