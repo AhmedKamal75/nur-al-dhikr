@@ -234,8 +234,13 @@ export function perfExport() {
       .filter(([key]) => !['at', 'ms', 'name'].includes(key))
       .map(([key, value]) => `${key}=${value}`)
       .join(' ');
+    // (2026-12-30, verdict NO on 4491e343) THE EXPORT MUST NOT PRINT THE ZERO EITHER. The
+    // panel was right and the raw record was not: a stage measures nothing, so the ms column
+    // says `stage` instead of 0. He pastes this record; it is the artifact, and the panel and
+    // the export may not disagree about whether a line has a duration.
+    const msColumn = entry.stage ? 'stage' : String(entry.ms);
     lines.push(
-      `${String(entry.at).padStart(7)} ${String(entry.ms).padStart(4)}  ${entry.name}${detail ? `  ${detail}` : ''}`
+      `${String(entry.at).padStart(7)} ${msColumn.padStart(5)}  ${entry.name}${detail ? `  ${detail}` : ''}`
     );
   }
   return lines.join('\n');

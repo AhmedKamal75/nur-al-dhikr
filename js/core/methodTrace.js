@@ -38,13 +38,13 @@ function fields(extra) {
  * Record one finished call. Kept separate so the console line and the ring entry
  * are written from the same measurement and cannot disagree about the duration.
  */
-function record(name, started, extra, failure) {
+function record(name, started, extra, failure, bare) {
   const ms = now() - started;
   const detail = { ...(extra || {}) };
   if (failure) detail.failed = failure;
   let entry = null;
   try {
-    entry = perfMark(`method.${name}`, ms, detail);
+    entry = perfMark(bare ? name : `method.${name}`, ms, detail);
   } catch {
     /* the trace must never be the thing that breaks the call */
   }
@@ -118,8 +118,29 @@ export function traceDrawn(page, layer) {
   // write a stage line the moment the call returned, which is why every draw in his own log
   // read dur=0ms while the long task behind it carried the real 120-170ms - the number was
   // measuring the return, not the drawing.
+  // (2026-12-30, verdict NO on 4491e343) NO METHOD PREFIX ON THIS ONE. record() names a line
+  // `method.<name>`, which turned this into `method.route.drawn`: it moved a 220-302ms line
+  // out of the mushaf group into the app group, where it won the Slowest headline, undoing
+  // the one-voice-per-surface property three heads had built. The name stays `route.drawn`,
+  // and the surface is CARRIED, so it can never again depend on a prefix.
   const finish = () =>
-    record('route.drawn', at, { page: Number(page), layer, ...(again ? { redundant: 1 } : {}) });
+    record(
+      'route.drawn',
+      at,
+      {
+        // `route: 1` is what makes this line part of the turn: the route spec reads the turn
+        // as the entries carrying it, and a draw outside that set is a draw the reader's own
+        // turn cannot be read from. It was carried before the span went through the wrapper
+        // and the wrapper dropped it.
+        route: 1,
+        screen: 'mushaf',
+        page: Number(page),
+        layer,
+        ...(again ? { redundant: 1 } : {}),
+      },
+      null,
+      true
+    );
   if (typeof requestAnimationFrame === 'function') {
     // Two frames: the first ends the current task, the second lands after the paint the
     // reader is waiting for. The same signal the swipe uses to know a page is on screen.

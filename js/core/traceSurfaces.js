@@ -61,12 +61,22 @@ export const SURFACES = [
  * which is the blind spot he named; until it reports into the same ring, the panel says
  * it does not.
  */
+/**
+ * `wired` is a fact about the code: is there a path by which a line written in that channel
+ * can reach the page's ring at all? Only the worker has one today.
+ *
+ * (2026-12-30, verdict NO on 4491e343) THREE STATES, NOT TWO. With two, a channel with no
+ * wire at all read the same as a wired channel that was quiet - so the moment worker said
+ * arrived, the four beside it read as measured and silent, which is the two-silences
+ * distinction this panel already makes for surfaces, collapsed for channels. A channel is
+ * NOT WIRED, or WIRED AND NOTHING YET, or ARRIVED.
+ */
 export const CHANNELS = [
-  { id: 'worker' },
-  { id: 'service worker' },
-  { id: 'storage' },
-  { id: 'network' },
-  { id: 'background work' },
+  { id: 'worker', wired: true },
+  { id: 'service worker', wired: false },
+  { id: 'storage', wired: false },
+  { id: 'network', wired: false },
+  { id: 'background work', wired: false },
 ];
 
 /**
@@ -88,13 +98,19 @@ export const CHANNELS = [
 
 /** Which surface one trace entry belongs to. Unknown lines belong to the app itself. */
 export function surfaceOf(entry) {
+  // (2026-12-30, verdict NO on 4491e343) THE CARRIED SCREEN WINS. A line that names its own
+  // surface is saying where it came from; a prefix is a guess made from the name, and the
+  // guess was wrong the moment a span was written through the method wrapper and the mushaf's
+  // 220-302ms draw surfaced under `app` and won the headline. Prefix first, screen second was
+  // the order that let a prefix decide. Now: screen if it names a real surface, prefix only
+  // for lines that carry none.
+  const screen = entry && entry.screen;
+  if (typeof screen === 'string' && SURFACES.some((s) => s.id === screen)) return screen;
   const name = String((entry && entry.name) || '');
   if (!name) return 'app';
   for (const surface of SURFACES) {
     if (surface.signal.some((prefix) => name.startsWith(prefix))) return surface.id;
   }
-  const screen = entry && entry.screen;
-  if (typeof screen === 'string' && SURFACES.some((s) => s.id === screen)) return screen;
   return 'app';
 }
 
@@ -116,6 +132,8 @@ export function coverage(snapshot) {
   // A CHANNEL IS ARRIVED OR IT IS NOT, and there is no flag to set: the only evidence is a
   // line carrying this session's token, in this snapshot.
   const arrivedChannels = CHANNELS.filter((c) => arrived.has(c.id)).map((c) => c.id);
-  const untracedChannels = CHANNELS.filter((c) => !arrived.has(c.id)).map((c) => c.id);
-  return { quiet, untraced, arrivedChannels, untracedChannels };
+  // Wired and quiet is a different absence from not wired, and the panel prints them apart.
+  const wiredQuietChannels = CHANNELS.filter((c) => c.wired && !arrived.has(c.id)).map((c) => c.id);
+  const unwiredChannels = CHANNELS.filter((c) => !c.wired).map((c) => c.id);
+  return { quiet, untraced, arrivedChannels, wiredQuietChannels, unwiredChannels };
 }

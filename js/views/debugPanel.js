@@ -43,10 +43,12 @@ const DEFAULT_LABELS = {
   notTraced: 'Not traced yet',
   quiet: 'traced, nothing recorded yet',
   lastTurn: 'Last turn first',
-  arrivedHeading: 'Arrived this session',
-  arrivedYes: 'arrived',
-  arrivedNo: 'not arrived',
-  arrivedCaveat: 'Not arrived does not mean slow; it means we do not measure it yet.',
+  channelHeading: 'What we measure and what is not yet',
+  channelArrived: 'arrived',
+  channelWiredQuiet: 'wired, nothing yet',
+  channelUnwired: 'not wired',
+  channelCaveat:
+    'Not arrived does not mean slow. What is not wired we do not measure at all, and what is wired and has not arrived has not passed through here.',
   send: 'Send the log',
   clear: 'Clear',
 };
@@ -263,7 +265,11 @@ export function channelRows(labels, snapshot = perfSnapshot()) {
   const state = coverage(snapshot);
   return CHANNELS.map((channel) => {
     const arrived = state.arrivedChannels.includes(channel.id);
-    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${channel.id}</span><span class="debug-panel__channel-state">${label(labels, arrived ? 'arrivedYes' : 'arrivedNo')}</span></li>`;
+    // (2026-12-30, verdict NO on 4491e343) THREE WORDS, NOT TWO. A channel with no wire is
+    // not a channel that has been quiet; printing the same word for both made the four
+    // unwired channels read as measured the moment the worker arrived.
+    const key = arrived ? 'channelArrived' : channel.wired ? 'channelWiredQuiet' : 'channelUnwired';
+    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${channel.id}</span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
   }).join('');
 }
 
@@ -390,12 +396,13 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   lines.push('');
   lines.push(coverageLine(labels, snapshot));
   lines.push('');
-  lines.push(label(labels, 'arrivedHeading'));
+  lines.push(label(labels, 'channelHeading'));
   for (const channel of CHANNELS) {
     const arrived = coverage(snapshot).arrivedChannels.includes(channel.id);
-    lines.push(`${channel.id}: ${label(labels, arrived ? 'arrivedYes' : 'arrivedNo')}`);
+    const key = arrived ? 'channelArrived' : channel.wired ? 'channelWiredQuiet' : 'channelUnwired';
+    lines.push(`${channel.id}: ${label(labels, key)}`);
   }
-  lines.push(label(labels, 'arrivedCaveat'));
+  lines.push(label(labels, 'channelCaveat'));
   lines.push('');
   lines.push('--- raw record');
   lines.push(perfExport());

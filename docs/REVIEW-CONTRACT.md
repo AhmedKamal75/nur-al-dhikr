@@ -1,0 +1,71 @@
+# The review contract: what a check has to do to count
+
+This is the durable record of one night's failures, kept because they were all the same
+failure and the family is what costs the work. Nothing here is about a feature; it is about
+the difference between a check that runs and a check that binds.
+
+## The pattern, named
+
+**An absence asserted in place of the rendered thing.**
+
+A test that asserts something wrong is absent measures the app's intent, not the screen. It
+goes green on a page that shows nothing at all, and on a page that shows the wrong thing
+while its own log says otherwise. The guard is to assert the thing the reader sees - the
+pixels, the computed font, the non-empty text - and only then to assert the absence.
+
+**Corollary.** When a check has to read the app's own label, that is a signal the check
+belongs in the DOM. Read the glyph nodes' computed font-family rather than the trace's
+`face=loaded`; assert the text layer is there rather than that four bad things are not.
+
+## The rule, from the same night
+
+**A check that runs is not a check that binds.**
+
+A guard that a comment satisfies, a call-shaped comment satisfies, or a call that never runs
+satisfies is the same fault three ways. The question is never "does the check execute" but
+"what has to be true for it to go red, and has anyone watched it go red for that reason".
+
+## The instances
+
+1. **The crop step read a previous run's PNGs**, so the before/after compared an image to
+   itself and the fix looked proven.
+2. **`mushaf-route-trace.spec`'s face assertion read the trace's own `face=loaded` label**;
+   the mutant restoring 5.17.393 - print drawn before its face - passed it. Fixed in
+   `f97f7388`; verdict `agentmsg-01MB4565J7A645EXEK5GCBD798`.
+3. **The abort case asserted four absences and no presence**; a page that draws nothing
+   passed it. Fixed in `dd4abac`; verdict `agentmsg-01MB45Y57DD43WJVFNNRPKNBJV`. The fix is
+   one positive assertion on the text layer.
+4. **Prose standing in for a call.** The coverage guard was satisfied by a mention of the
+   trace name; a single comment line declaring `'render.hadith'` the next head's wrapper
+   made 6 of 6 pass with no wrapper anywhere. Verdict NO on `6bcc0a1b`.
+5. **Prose, then a call-shaped sentence, then a call that never runs.** The same guard after
+   its first fix was satisfied by a comment that quoted the call; the channel guard was
+   satisfied by `perfMark('sw.cache', 0, {})` inside a function nothing calls, in a page
+   module rather than in the worker. Verdict NO on `045e799c`. The answer was to stop
+   guarding channels by source text at all and prove arrival at runtime.
+6. **The instrument itself printed a zero it had not measured.** Every `mushaf.page.draw`
+   in the owner's own phone log read `dur=0ms` while a 120-169ms long task landed
+   immediately behind it: the trace closed on the handoff, not the drawing. A zero meaning
+   "not measured" printed as a zero meaning "free" - the failure the whole instrument exists
+   to prevent, inside the instrument. Fixed in `b2a13f8a`: an event is a `stage` and prints
+   no duration at all; a measurement spans to the paint.
+7. **A fix to a measurement is itself unmeasured until something outside the measurement
+   goes red.** The line that stopped the false zero (`b2a13f8a`) routed the draw's span
+   through the method wrapper, so the name became `method.route.drawn`: the shipped e2e route
+   spec went red (green on main), and the surface lookup moved a 220-302ms mushaf line into
+   `app`, where it won the Slowest headline - one-voice-per-surface undone by the fix meant
+   to stop a lie. Only the e2e suite could have caught it, and the unit gates do not run
+   e2e, so nothing did. Fixed in the head that follows `4491e343`: the span keeps its own
+   name, carries `screen: 'mushaf'`, and a carried screen now wins over any prefix. Verdict
+   `agentmsg-01MB4DG6SH5JGC6PBBYG5P5596`.
+
+The seventh is the general one, and it is the reason this document exists. An instrument is
+not exempt from the rules it enforces: the thing that measures has to be measured by
+something it does not control, or a fix to it is a guess with good intentions.
+
+## What to do with this
+
+When a verdict says a guard is satisfied by something that is not the rendered thing, this
+list is where the instance goes - one line, the sha, the verdict id. When a new guard is
+written, it is run against the behaviour it refuses before it is kept, and the red is pasted
+into the report. A guard nobody has watched fail is not yet a guard.
