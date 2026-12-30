@@ -126,7 +126,7 @@ export function pageTraceLines(snapshot = perfSnapshot(), limit = 14) {
  * largest `ms` in this array, not a second comparison that could disagree.
  */
 export function methodRows(snapshot = perfSnapshot(), limit = 40) {
-  const entries = (Array.isArray(snapshot.entries) ? snapshot.entries : [])
+  const all = (Array.isArray(snapshot.entries) ? snapshot.entries : [])
     // The turn's own stages are recorded by the swipe module under its own
     // names (mushafSwipe.*); they are methods the reader feels, so they are
     // lines in this list too, not a second table with a second meaning.
@@ -134,8 +134,21 @@ export function methodRows(snapshot = perfSnapshot(), limit = 40) {
       (entry) =>
         String(entry.name || '').startsWith('method.') ||
         String(entry.name || '').startsWith('mushafSwipe.')
-    )
-    .slice(-limit);
+    );
+  // THE HEADLINE AND THE LIST MUST AGREE. The panel's summary names the slowest
+  // operation; the list is the newest lines, and on a long session the slowest
+  // can be older than the window - so it is put at the top of the list, marked,
+  // rather than left for the reader to reconcile two parts of one panel.
+  let slowestEntry = null;
+  for (const entry of all) {
+    if (!slowestEntry || Number(entry.ms) > Number(slowestEntry.ms)) slowestEntry = entry;
+  }
+  // THE SLOWEST IS THE FIRST LINE, always, and the rest follow newest-last. The
+  // list scrolls, so a slowest that happened a minute ago would sit below the
+  // fold while the summary named it - two parts of one panel disagreeing.
+  const entries = slowestEntry
+    ? [slowestEntry, ...all.filter((entry) => entry !== slowestEntry).slice(-(limit - 1))]
+    : all.slice(-limit);
   if (!entries.length) return '';
   let slowest = -1;
   for (const entry of entries) if (Number(entry.ms) > slowest) slowest = Number(entry.ms);
@@ -173,7 +186,6 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
 
   return `
   <section class="debug-panel" aria-label="${label(labels, 'title')}">
-    <h2 class="debug-panel__title">${label(labels, 'title')}</h2>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     <ul class="debug-panel__rows">${rows}</ul>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${

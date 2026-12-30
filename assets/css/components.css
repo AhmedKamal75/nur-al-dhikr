@@ -3835,3 +3835,51 @@ a.view-sheet__row {
     transition: none;
   }
 }
+
+/* --- The timing panel (2026-12-30) ---------------------------------------
+   These classes had NO rules at all: the label and its value are two spans and
+   they rendered run together ("Touch to first movement47 ms"), which reads as a
+   broken panel rather than as a measured app. Every row is a flex line with a
+   gap, the numbers are tabular so a column of durations lines up, and the method
+   list is monospace with its own scroll so a long turn does not push the export
+   button off the screen. */
+.debug-panel {
+  display: grid;
+  gap: 10px;
+}
+.debug-panel__rows,
+.debug-panel__trace {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.debug-panel__row,
+.debug-panel__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.debug-panel__label {
+  color: var(--color-text-muted, #5a6b60);
+}
+.debug-panel__value {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.debug-panel__trace {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 38vh;
+  overflow: auto;
+  padding-inline-end: 4px;
+}
+.debug-panel__trace-line {
+  overflow-wrap: anywhere;
+}
+.debug-panel__trace-line strong {
+  font-weight: 700;
+}
