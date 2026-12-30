@@ -2189,6 +2189,36 @@ body.mushaf-fs-idle .mushaf-fs-echo {
   transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 24px));
   pointer-events: none;
 }
+/* (v5.17.387) THE HANDLE FADES WITH THE REST OF THE CHROME, and it is a
+   separate rule rather than one more selector in the list above because the
+   others leave the viewport - they translate a full height plus the safe area.
+   This one sits INSIDE the page frame, below the last line and above the bottom
+   rule, so translating it would drag it across the page it must never cover. It
+   fades in place instead: at rest the page is only the page.
+
+   Why it matters at all: 384 moved the chrome reveal off the tap (a tap on a
+   verse opens the verse), so the handle is one of the reader's three ways back -
+   with a drag past the top and the hardware back. Leaving it drawn at rest puts
+   a grey pill on the printed page, which the planner measured at 572 pixels of
+   the 720x1600 frame, all of them the pill. */
+body.mushaf-fs-idle .mushaf-fs-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.mushaf-fs-handle {
+  transition: opacity 220ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Same decision as the bars: no fade for a reduced-motion reader, so the
+     handle simply stays where it is rather than appearing and disappearing. */
+  body.mushaf-fs-idle .mushaf-fs-handle {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mushaf-fs-handle {
+    transition: none;
+  }
+}
 /* (v5.12.1 UX audit S15) the idle auto-fade is ambient motion on a reading
    surface: reduced-motion users get steady chrome (no fade, no slide).
    The global kill covers the transition; this local rule removes the
