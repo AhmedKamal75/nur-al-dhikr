@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.395';
+const VERSION = 'nur-al-dhikr-v5.17.396';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 /**
@@ -161,6 +161,7 @@ const APP_SHELL = [
   'js/core/idb/openDB.js',
   'js/core/theme.js',
   'js/core/pageTrace.js',
+  'js/core/methodTrace.js',
   'js/core/perf.js',
   'js/views/debugPanel.js',
   'js/core/utils.js',

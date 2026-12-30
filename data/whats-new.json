@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.396",
+      "title": "A timing log you can read on your own phone",
+      "titleAr": "سجل الأداء: شوف كل خطوة ووقتها",
+      "date": "2026-12-30",
+      "en": "There is now a timing log you can switch on and read on your own phone. Turn it on, do the thing that feels slow, and it shows a named line for every step that ran with how long each took, the slowest one first, so you can see which part is slow instead of guessing. You can send me the log.",
+      "ar": "بقى فيه سجل أداء تفتحه من ورقة عرض المصحف وتقراه على موبايلك. شغّله، واعمل الحاجة اللي حاسس إنها بطيئة، وهتلاقي سطر باسم كل خطوة واخد وقت قد إيه، وأبطأ خطوة في الأول، فتعرف إيه اللي بطيء بدل ما تخمّن. وتقدر تبعتهولي."
+    },
+    {
       "version": "5.17.395",
       "title": "The printed page opens in its own typeface",
       "titleAr": "الصفحة المطبوعة بخطها، على طول",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "This release changes nothing a reader can see. The integrity manifest now matches the corpus it describes, the changelog records the previous release, the translation tray moved out of the page module into its own, the tray's browser test takes the route the app actually has, and the release gate can no longer be narrowed to skip the tests.",
       "ar": "صيانة داخلية: لا يتغيّر شيء يراه القارئ. صار ملف البصمات مطابقًا لما يصفه، وسُجّل الإصدار السابق في سجل التغييرات، وخرجت لوحة الترجمة من ملف الصفحة، وأُصلح اختبارها الذي كان معطّلًا منذ 5.17.293."
-    },
-    {
-      "version": "5.17.391",
-      "title": "A steadier page turn, and a tool that measures it",
-      "titleAr": "التقليب أهدى، وأداة تقيسه",
-      "date": "2026-12-30",
-      "en": "The page settles sooner after you let go, and it no longer drops slightly at the end of the gesture. There is a new tracking mode in settings: turn it on and it shows how long each page turn took, when the page appeared, and what was slow. You can export the log and send it. …",
-      "ar": "الصفحة بقت بتستقر أسرع بعد ما تسيبها، ومبقتش تنزل شوية لتحت في آخر الحركة. وضفنا وضع تتبع في الإعدادات: تشغّله، وتشوف كل تقليب خد كام، والصفحة ظهرت بعد كام، وإيه اللي خد وقت — وتصدّر السجل وتبعته."
     }
   ]
 }

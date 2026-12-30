@@ -79,12 +79,25 @@ test('the panel uses the labels it is given and never invents Arabic', () => {
   perfSetVerbose(false);
 });
 
-test('the export is raw: real function names, no decoration', () => {
+test('the export is what the panel showed, then the raw record', () => {
+  // (2026-12-30, verdict on acc8819d) THE FILE HE SENDS HAS TO BE THE PANEL HE
+  // READ. The export used to be the raw ring alone: no gesture summary, no page
+  // lines, and a slowest that did not exclude the harness the way the panel's
+  // does - so the file could name a different slowest from the screen. It now
+  // opens with the panel's own rows, rendered from the same functions, and the
+  // raw record follows underneath for detail.
   perfReset();
   perfSetVerbose(true);
   perfMark('mushafSwipe.surfaces', 611, { built: 'incoming', page: 5 });
-  const text = debugExportText();
-  assert.match(text, /^nur-al-dhikr perf v1/);
+  const text = debugExportText(
+    { title: 'Timing', slowest: 'Slowest', kept: 'Kept', methods: 'Methods', page: 'page' },
+    'en',
+    'ms'
+  );
+  assert.match(text, /^Timing/, 'the panel title opens the file');
+  assert.ok(text.includes('Slowest: 611 ms'), "the panel's own slowest line is in the file");
+  assert.ok(text.includes('--- raw record'), 'the raw record follows it');
+  assert.ok(text.includes('nur-al-dhikr perf v1'), 'the raw header is intact');
   assert.ok(text.includes('mushafSwipe.surfaces'), 'the real name survives to the export');
   assert.ok(text.includes('built=incoming'), 'the detail survives too');
   perfSetVerbose(false);

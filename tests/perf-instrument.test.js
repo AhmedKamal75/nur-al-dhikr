@@ -31,17 +31,19 @@ import {
   perfSpan,
 } from '../js/core/perf.js';
 
-test('a slow operation is recorded with the switch off, and a fast one is not', () => {
+test('with the switch off nothing is recorded, slow or fast', () => {
+  // (2026-12-30, verdict on acc8819d) THE SWITCH GATES THE WHOLE PATH. This test
+  // used to assert that a slow operation was kept with the switch off, and the
+  // reviewer measured what that cost: the body built the entry, spread `extra`,
+  // re-spread `slowest` and pushed anything over ALWAYS_MS - 0.281us a call - and
+  // the panel's Slowest line could name work the reader never switched on. Off
+  // now means one boolean and a return.
   perfReset();
   perfSetVerbose(false);
   perfMark('mushafSwipe.surfaces', 611, { built: 'incoming', page: 5 });
   perfMark('mushafSwipe.paint', 4, { dx: 60 });
-  const entries = perfBuffer();
-  assert.equal(entries.length, 1, 'only the slow one is kept with the switch off');
-  assert.equal(entries[0].name, 'mushafSwipe.surfaces');
-  assert.equal(entries[0].ms, 611);
-  assert.equal(entries[0].built, 'incoming');
-  assert.equal(entries[0].page, 5);
+  assert.equal(perfBuffer().length, 0, 'nothing is kept with the switch off');
+  assert.equal(perfSnapshot().slowest, null, 'and nothing is named as the slowest');
 });
 
 test('the switch widens what is kept and never changes the names', () => {
@@ -54,15 +56,20 @@ test('the switch widens what is kept and never changes the names', () => {
   perfSetVerbose(false);
 });
 
-test('the slowest operation of the session is kept even below every threshold', () => {
+test('the slowest operation of the session is kept while the switch is on', () => {
+  // Same verdict: the slowest used to be written off-path, which is how a panel
+  // could name an operation the reader had not switched the trace on to record.
   perfReset();
   perfSetVerbose(false);
   perfMark('mushafSwipe.paint', 31, { dx: 60 });
+  assert.equal(perfSnapshot().slowest, null, 'off: nothing is named');
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.paint', 31, { dx: 60 });
   perfMark('mushafSwipe.paint', 12, { dx: 100 });
   const snapshot = perfSnapshot();
-  assert.equal(snapshot.kept, 0, 'neither is kept as an entry');
   assert.equal(snapshot.slowest.name, 'mushafSwipe.paint');
-  assert.equal(snapshot.slowest.ms, 31, 'the slowest is still named in the snapshot');
+  assert.equal(snapshot.slowest.ms, 31, 'the slowest is named in the snapshot');
+  perfSetVerbose(false);
 });
 
 test('the ring is bounded and says how much it dropped', () => {
@@ -113,31 +120,40 @@ test('installing exposes the same record to the app and to a harness', () => {
   assert.equal(typeof scope.__nurPerf.mark, 'function');
   assert.equal(typeof scope.__nurPerf.export, 'function');
   perfReset();
+  perfSetVerbose(true);
   scope.__nurPerf.mark('mushafSwipe.commit', 700, { turn: 'next' });
   assert.equal(scope.__nurPerf.buffer().length, 1, 'the harness reads the app buffer');
   listeners.error?.({ message: 'boom', filename: 'js/app/mushafSwipe.js' });
   const names = scope.__nurPerf.buffer().map((entry) => entry.name);
   assert.ok(names.includes('window.error'), 'errors are recorded with the switch off');
+  perfSetVerbose(false);
 });
 
-test('the band that reads as jank is kept with the switch off', () => {
+test('the band that reads as jank is kept while the switch is on, and not off', () => {
+  // (2026-12-30, verdict on acc8819d) The band is still the band - 120ms is a
+  // stall a reader feels - but it is kept by the switch rather than around it,
+  // because keeping it off-path is what made the off-path cost real.
   perfReset();
   perfSetVerbose(false);
-  // 120ms is a stall a reader feels; at the old 500ms threshold it was invisible
-  // and the panel would have shown nothing after a bad page turn.
   perfMark('mushafSwipe.paint', 120, { dx: 60 });
-  assert.equal(perfBuffer().length, 1, 'a 120ms operation is kept');
+  assert.equal(perfBuffer().length, 0, 'off: the jank band is not kept');
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.paint', 120, { dx: 60 });
+  assert.equal(perfBuffer().length, 1, 'on: a 120ms operation is kept');
+  perfSetVerbose(false);
 });
 
-test('an error is never reported as the slowest operation', () => {
+test('an error is kept with the switch off and is never reported as the slowest', () => {
   perfReset();
   perfSetVerbose(false);
   perfMark('window.error', 0, { always: true, message: 'boom' });
   const snapshot = perfSnapshot();
-  assert.equal(snapshot.kept, 1, 'the error is kept');
+  assert.equal(snapshot.kept, 1, 'the error is kept with the switch off');
   assert.equal(snapshot.slowest, null, 'but it is not a statement about time');
+  perfSetVerbose(true);
   perfMark('mushafSwipe.commit', 90, { turn: 'next' });
   assert.equal(perfSnapshot().slowest.name, 'mushafSwipe.commit');
+  perfSetVerbose(false);
 });
 
 test('the slowest operation survives rotation in the snapshot, which is the contract', () => {

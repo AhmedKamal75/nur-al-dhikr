@@ -27,6 +27,7 @@
 import { t, isRTL } from '../core/i18n.js';
 import { glyphFontReady, glyphFaceInDocument, glyphRowsFor } from '../domain/mushafGlyphRows.js';
 import { tracePage } from '../core/pageTrace.js';
+import { traceDrawn } from '../core/methodTrace.js';
 import { glyphHostHTML } from './mushafGlyphPage.js';
 
 import { icon } from '../core/icons.js';
@@ -294,6 +295,18 @@ export function renderMushaf(state, { preview = false } = {}) {
     // this one route keeps the text page until the glyph layer carries the
     // marker itself; every other route gets the print page, revealed.
     const marked = Number.isInteger(wantAyah) && wantAyah > 0;
+    // The route's last stage, with the layer the reader actually got.
+    // (verdict on f97f7388) THE DRAWN LINE REPORTS THE LAYER THAT WAS DRAWN,
+    // not the one that was intended. It used to fire before the face test was
+    // made, so on a page with glyph rows and no loaded face the route said
+    // layer=glyph while the page trace beside it said layer=text face=absent -
+    // two lines in one record disagreeing about what the reader got.
+    const ready =
+      Boolean(glyphRows) &&
+      !marked &&
+      glyphFontReady(pageNumber) &&
+      glyphFaceInDocument(pageNumber);
+    traceDrawn(pageNumber, ready ? 'glyph' : 'text');
     if (!glyphRows || marked) {
       tracePage('draw', pageNumber, {
         face: 'absent',
@@ -310,7 +323,6 @@ export function renderMushaf(state, { preview = false } = {}) {
     // fails it is drawn as TEXT: readable Arabic, the same layer an offline
     // reader without the fonts already gets. When the face lands the page is
     // re-rendered as the print, and that direction is one way.
-    const ready = glyphFontReady(pageNumber) && glyphFaceInDocument(pageNumber);
     tracePage('draw', pageNumber, {
       face: ready ? 'loaded' : 'absent',
       layer: ready ? 'glyph' : 'text',
@@ -743,6 +755,14 @@ function buildFullscreenControls(
          the words keep the whole tap for themselves. -->
     <button type="button" class="mushaf-fs-handle" data-action="mushaf-reveal-chrome" aria-label="${t('mushaf.showToolbar', lang)}" title="${t('mushaf.showToolbar', lang)}"><span aria-hidden="true"></span></button>
     <div class="mushaf-fs-controls" data-fs-controls>
+      <!-- THE TIMING LOG IS REACHABLE WHERE HE ACTUALLY READS. The
+           mushaf opens fullscreen and the windowed topbar's row is not in this
+           surface at all, so the log was behind leaving fullscreen - a control
+           he had to hunt for is not built. Same action as the display sheet's
+           row, so there is one panel and one stream. -->
+      <button type="button" class="icon-btn" data-action="debug-open" aria-label="${t('debug.title', lang)}" title="${t('debug.title', lang)}">
+        ${icon('stats', { size: 18 })}
+      </button>
       <button type="button" class="icon-btn" data-action="mushaf-open-settings" aria-label="${t('mushaf.settingsTitle', lang)}" title="${t('mushaf.settingsTitle', lang)}">
         ${icon('settings', { size: 18 })}
       </button>${state.settings?.mushafPrefs?.autoFit === false ? fsFitButtonHTML(lang) : ''}

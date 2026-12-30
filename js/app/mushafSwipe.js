@@ -2,6 +2,7 @@ import { store, actions } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
+import { traceRoute } from '../core/methodTrace.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
 import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
 import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
@@ -678,14 +679,24 @@ export function initMushafSwipe() {
       ];
       await Promise.all(animations.map((a) => a.finished.catch(() => {})));
     }
+    // THE SETTLE ANIMATION IS ITS OWN NUMBER. It used to be inside
+    // `mushafSwipe.commit`, which the panel labels "Until the page appears": on a
+    // real turn the commit read 187ms of which the destination render was 4ms,
+    // so 183ms of a number named for the page's arrival was the slide, and under
+    // reduced motion the same turn reads about 4ms. The incoming page is already
+    // drawn and sliding through those milliseconds; the row that names the page's
+    // arrival has to end at the commit, and the slide gets a row of its own.
+    perfMark('mushafSwipe.settle', performance.now() - releasedAt, {
+      stage: g.stage ? 1 : 0,
+      motion: motion() ? 1 : 0,
+    });
     if (turn && !g.aborted && current(g)) {
       g.committing = true;
       const commitStart = performance.now();
+      // The route's first stage: the gesture became a page turn.
+      traceRoute('gesture', destination(g, turn === 'next' ? 1 : -1), { turn });
       await navigateMushafPage(turn, { animate: !g.stage });
-      perfMark('mushafSwipe.commit', performance.now() - releasedAt, {
-        navigate: Math.round(performance.now() - commitStart),
-        turn,
-      });
+      perfMark('mushafSwipe.commit', performance.now() - commitStart, { turn });
     }
     // Keep the incoming paper until the routed reader has rendered that page.
     if (turn && g.stage && !g.aborted) {
