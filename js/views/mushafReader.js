@@ -114,6 +114,7 @@ export { pageChapters, buildMushafPlayPick } from './mushafPlayer.js';
  */
 export { setFlipDirection, setFullscreenAnim } from '../ui/readingTokens.js';
 import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens.js';
+import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
 
 /**
  * (2026-12-30) THE STRIP RENDERS THE STATE IT IS IN.
@@ -127,14 +128,16 @@ import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens
  * at the settle. Measured page 4 -> 5 at 390x844: preview strip 20.8 / text top
  * 42.8, settled strip 23.8 / text top 45.8; in Arabic the same 3px is 5px.
  *
- * Asking the font whether it is in is the same question the pass asks, so a
- * render before the face lands still gets the plain name and nothing is drawn
- * that cannot be drawn.
+ * The question is asked of the font SET, not with `document.fonts.check`: check
+ * answers TRUE for a family that is not in the set at all, and this face is
+ * constructed in JS after its woff2 arrives, so check said ready while the strip
+ * hid the plain name behind a serif number. surahNamesFaceLoaded asks whether the
+ * face is there and loaded, so a render before it lands gets the plain name.
  */
 function surahNamesReady() {
   try {
     return typeof document !== 'undefined' && document.fonts
-      ? document.fonts.check('12px "mushaf-surah-names"')
+      ? surahNamesFaceLoaded(document.fonts)
       : false;
   } catch {
     return false;

@@ -1172,6 +1172,13 @@ async function loadGlyphFace(page) {
     const arrived = await ensureGlyphFontFace(page);
     if (!arrived.ok) return arrived;
     try {
+      // (2026-12-30) FOR A FACE THIS CODE BUILT, ASK THE OBJECT YOU BUILT.
+      // document.fonts.check() answers TRUE for a family that is not in the set
+      // at all, and both mushaf faces are constructed here rather than declared
+      // in CSS - so check() says "ready" before the woff2 has even been
+      // requested. Ask the FontFace: status === 'loaded'. The surah-names face
+      // hid the plain surah name behind a serif number for exactly this reason;
+      // see js/domain/surahNamesFace.js.
       const face = new window.FontFace(family, arrived.buffer);
       document.fonts.add(face);
       await face.load();
@@ -1332,6 +1339,13 @@ async function registerSurahNamesFace() {
     const arrived = await ensureSurahNamesFace();
     if (!arrived.ok) return arrived;
     try {
+      // (2026-12-30) FOR A FACE THIS CODE BUILT, ASK THE OBJECT YOU BUILT.
+      // document.fonts.check() answers TRUE for a family that is not in the set
+      // at all, and both mushaf faces are constructed here rather than declared
+      // in CSS - so check() says "ready" before the woff2 has even been
+      // requested. Ask the FontFace: status === 'loaded'. The surah-names face
+      // hid the plain surah name behind a serif number for exactly this reason;
+      // see js/domain/surahNamesFace.js.
       const face = new window.FontFace('mushaf-surah-names', arrived.buffer);
       document.fonts.add(face);
       await face.load();
