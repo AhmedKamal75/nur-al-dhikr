@@ -254,9 +254,17 @@ export function renderMushaf(state, { preview = false } = {}) {
   const linesOf = (doc, rov, grid, pageNumber) => {
     const textHTML = textLinesHTML(doc, rov, grid);
     const glyphRows = glyphRowsFor(state, pageNumber);
-    if (!glyphRows) return textHTML;
-    // A page whose face has arrived is drawn revealed, with the text layer
-    // hidden, so a re-render has nothing to undo (glyphHostHTML explains it).
+    // A ROUTE THAT MARKS AN AYAH DRAWS THE TEXT PAGE. The marker
+    // (`mushaf-ayah--target`) exists only in the text layer, and the deep link's
+    // keep-in-view scrolls to it; hiding that layer leaves the marked element
+    // with no box at all - measured on #/mushaf?s=2&ay=255, 38px tall and on
+    // screen before the reveal, zero height at the top of the page after it. So
+    // this one route keeps the text page until the glyph layer carries the
+    // marker itself; every other route gets the print page, revealed.
+    const marked = Number.isInteger(wantAyah) && wantAyah > 0;
+    if (!glyphRows || marked) return textHTML;
+    // A page whose face has arrived is drawn revealed (see glyphHostHTML).
+    //
     return glyphHostHTML(
       pageNumber,
       glyphRows,
