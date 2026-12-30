@@ -11,6 +11,7 @@
  * same cache untracked).
  */
 
+import { fetchWithTimeout } from '../core/fetch.js';
 import { fetchJSON } from './net.js';
 import { actions, store } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
@@ -36,6 +37,33 @@ import {
 import { fileCount } from '../core/i18n/plural.js';
 
 const POOL_WIDTH = 3;
+
+/**
+ * (5.17.386) FETCH THE BYTES, DO NOT PARSE THEM.
+ *
+ * The essentials batch exists to put ~650 corpus files into the service
+ * worker's data cache. It used to do that through `fetchJSON`, which reads
+ * every response with `res.json()` - so the batch built 650 JavaScript object
+ * graphs on the main thread for data it never looks at, while the reader was
+ * using the app.
+ *
+ * Measured on the live origin (390x844, 4x CPU, 1.5Mbps/150ms), two cold runs
+ * identical except that the batch's data URLs were blocked in one, both sampled
+ * at t=36s: one letter typed in search cost 9 long tasks and 3,694ms of
+ * main-thread task time with the batch running against 3 long tasks and
+ * 1,086ms without it; a dhikr tap 5 long tasks against 2; a tab switch 1,012ms
+ * of task time against 253ms. None of that was the download - it was the parse.
+ *
+ * `priority: 'low'` asks the network layer to put these behind anything the
+ * reader is waiting for, and the body is drained rather than parsed so the
+ * service worker still caches the response.
+ */
+async function fetchBytes(url) {
+  const res = await fetchWithTimeout(url, { priority: 'low' });
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  await res.arrayBuffer();
+}
+
 /**
  * (5.17.385) How often a running batch may redraw progress — and, with the
  * gate in setProgress below, the rule that makes the batch free when nobody is
@@ -582,7 +610,7 @@ async function runOfflineBatchInner(groupIds) {
         continue;
       }
       try {
-        await fetchJSON(job.url);
+        await fetchBytes(job.url);
         expectedAfter.add(hrefOf(job.url));
         done += 1;
         okByGroup[job.group] = (okByGroup[job.group] || 0) + 1;
