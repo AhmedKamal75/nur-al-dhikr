@@ -341,6 +341,14 @@ for (const language of ['en', 'ar']) {
       page.locator(selector).evaluate((el) => {
         const text = el.querySelector('.mushaf-page__text');
         const r = text.getBoundingClientRect();
+        // (2026-12-30) THE DRAWN ROW, not the block that holds it. The block's
+        // font-size is what --mushaf-fit-scale moves, and on a revealed glyph
+        // page nothing draws it: the rows are sized by --mushaf-glyph-size in
+        // css (quran.css:4968), so four different scales leave the page
+        // byte-identical. The font comparison below therefore reads the glyph
+        // row - the thing a reader actually sees change size - and the block
+        // font is kept only for the fallback, where it is the drawn thing.
+        const glyphRow = text.querySelector('.mushaf-glyph-line');
         const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
         const tops = new Set();
         let node;
@@ -352,6 +360,10 @@ for (const language of ['en', 'ar']) {
         }
         return {
           font: parseFloat(getComputedStyle(text).fontSize),
+          drawnFont: glyphRow ? parseFloat(getComputedStyle(glyphRow).fontSize) : null,
+          drawnWidth: glyphRow
+            ? Math.round(glyphRow.getBoundingClientRect().width * 100) / 100
+            : null,
           top: r.top,
           height: r.height,
           scroll: text.scrollHeight,
@@ -381,18 +393,29 @@ for (const language of ['en', 'ar']) {
     await drag(page, client, [80, 110, 150, 200], { release: false });
     const outgoing = await geometry('.mushaf-drag-outgoing');
     const incoming = await geometry('.mushaf-drag-incoming');
-    for (const key of ['font', 'top', 'height', 'scroll'])
+    for (const key of ['top', 'height', 'scroll'])
       expectSameGeometry(outgoing[key], before[key], `outgoing ${key}`);
     expect(outgoing.lines, 'outgoing lines').toBe(before.lines);
+    expect(outgoing.drawnFont, 'outgoing drawn glyph size').toBe(before.drawnFont);
+    expect(outgoing.drawnWidth, 'outgoing drawn row width').toBeCloseTo(before.drawnWidth, 1);
     expect(incoming.scroll).toBeLessThanOrEqual(incoming.height + 1);
     await page.screenshot({ path: testInfo.outputPath(`fitted-mid-${language}.png`) });
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(page).toHaveURL(/page=5/);
     await expect(page.locator('.mushaf-drag-stage')).toHaveCount(0);
     const settled = await geometry('#main .mushaf-book');
-    for (const key of ['font', 'top', 'height', 'scroll'])
+    for (const key of ['top', 'height', 'scroll'])
       expectSameGeometry(settled[key], incoming[key], `incoming/settled ${key}`);
     expect(settled.lines, 'incoming/settled lines').toBe(incoming.lines);
+    // The page a reader sees must be the same page at the same drawn size on
+    // both sides of the settle - that is what "nothing moves when the drag
+    // ends" means, and it is the thing the block font-size only appeared to
+    // measure.
+    expect(settled.drawnFont, 'incoming/settled drawn glyph size').toBe(incoming.drawnFont);
+    expect(settled.drawnWidth, 'incoming/settled drawn row width').toBeCloseTo(
+      incoming.drawnWidth,
+      1
+    );
   });
 }
 
