@@ -608,5 +608,18 @@ function showBootSkeleton() {
   // the normal path on a warm load - and there is nothing to announce.
   const status = document.querySelector('[data-boot-skeleton-status]');
   if (!status) return;
-  status.textContent = t('common.loading', store.getState().settings.language);
+  const lang = store.getState().settings.language;
+  // (v5.17.386) THE SPLASH IS IN THE READER'S LANGUAGE, like the rest of the
+  // app. The static markup carries the Arabic name - 'app.name' from ar.js,
+  // pulled verbatim, because Arabic is what most readers get and it is the
+  // app's own name - and an English reader gets the English one here, a moment
+  // later, rather than reading a transliteration with a macron in it as the
+  // first thing the app ever shows them.
+  const title = document.querySelector('[data-boot-skeleton-title]');
+  if (title) {
+    title.textContent = t('app.name', lang);
+    title.lang = lang === 'ar' ? 'ar' : 'en';
+    title.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+  status.textContent = t('common.loading', lang);
 }
