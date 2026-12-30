@@ -245,6 +245,16 @@ works in the public domain.
   hadiths that had been filed under a bucket section were reassigned by that
   rule, and the bucket was deleted. No hadith number, no hadith text and no
   section name changed.
+- **(2026-12-30) `muslim.json` does not number the way our citations do.** Measured
+  at 14ba58ee across the 329 cards in `data/duas.json`, by checking whether a
+  card's Arabic appears in the narration its reference names: Abu Dawud 41 of 59,
+  Bukhari 30 of 46, Tirmidhi 23 of 24, Ibn Majah 11 of 14, an-Nasa'i 4 of 4,
+  Sahih Muslim 1 of 42. Muslim is bundled (7,360 entries, listed in
+  `data/hadith/index.json`); its `n` is simply not the sequence our cards cite.
+  One example: `dua-trv-001` cites Muslim 1342 for the travel supplication, the
+  file's n=1342 is a letter from Mu'awiya to al-Mughira, and the supplication
+  sits at n=3275, where the card's words match exactly. A Muslim citation cannot
+  therefore be checked or corrected by number against this corpus, only by text.
 - Integrity gates: no markup-like payloads, unique numbers, every row
   reachable through its chapter, counts consistent with the index. The
   event-handler check is anchored to tag context — ordinary prose with an
@@ -412,3 +422,20 @@ The two idgham groups use rule-level facts from LPMQ, *Pedoman Tajwid Sistem War
 Location leads adapted from cpfair/quran-tajweed contributors (https://github.com/cpfair/quran-tajweed), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: mapped to the bundled corpora using letter-skeleton coordinates and checked raw token indexes. No Quran text was imported or edited. The table contains 71 leads; 70 nonconflicted leads are enabled for LPMQ only. All per-site LPMQ visual verification remains Unknown. 11:42 is excluded, not silently assigned a different rule. The cited source has an internal Chapter I/II disagreement, disclosed in the app. Its teacher clause is Bab I D.2, printed page 2 (PDF page 11).
 
 Dar Al-Ma'arifah is referenced observationally only: https://archive.org/details/Tajweed-Quran-Arabic-114638. No publisher palette or layout is copied. Pending observations remain pending. This is a partial teaching-scope extension, not a complete implementation of either printed color scheme.
+
+## Du'a card titles (2026-12-30)
+
+A card's title describes the occasion in plain words — "Praise After Eating",
+"Dua When Fasting People Break Their Fast at Your Table", "Morning Protection
+(×3)". Transliterated openings are not used as titles here: the library is a
+list a reader scans, a transliteration is no help to the Arabic reader it was
+quoted for, and 323 of the 329 cards already read this way. The adhkar data
+uses transliterations and that is its own convention, not this one. The cards
+that still carry a transliterated title are brought to this convention as they
+are touched, not in one sweep.
+
+One limit worth knowing before writing notes that differ: a card has one Arabic
+notes slot (`reference.reference_ar.notes`) and `noteFor()` serves it to both the
+reference row and the card-level notes row. A card whose two English notes say
+different things therefore cannot say both in Arabic. Write the Arabic so it is
+complete in either row until the schema grows a second slot.
