@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.394 - The printed page can be kept on your phone
+
+Date: 2026-12-30
+
+- The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be.
+
+Arabic title: الصفحة المطبوعة بقت على جهازك
+
+Arabic: الصفحة المطبوعة من المصحف بقت تتحفظ على جهازك، وكل صفحة تفتح من غير نت وبخطها. انت اللي بتبدأ التحميل، وبيوريك هياخد قد إيه قبل ما تبدأ، ولو وقف بيكمل من حيث ما وقف. ولو عايز المساحة ترجع، تقدر تشيلها. والصفحة اللي مش محفوظة بتقول كده، مش بتدّعي إنها موجودة.
+
+Reviewed before the merge: agentmsg-01MB3YYAMK7F01QB09EF2HZVES
+
 ## v5.17.393 - The page you drag is the page that settles
 
 Date: 2026-12-30

@@ -1,3 +1,7 @@
+# v5.17.394 - The printed page can be kept on your phone
+
+- The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be. Every figure on that screen is measured from a real download rather than declared, and a row that was downloaded and lost its files says that instead of reporting every file missing.
+
 # v5.17.393 - The next page is ready before your finger moves
 
 - Turning the page by dragging no longer makes you wait for it. The page on either side is prepared while the page is sitting still, so the paper follows your hand from the first movement instead of arriving after a pause. The tracking mode also records three things it was missing: whether the page's typeface had arrived when the page was drawn, how much of it was downloaded, and whether a turn was your first movement or a change of direction.

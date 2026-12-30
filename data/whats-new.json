@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.394",
+      "title": "The printed page can be kept on your phone",
+      "titleAr": "الصفحة المطبوعة بقت على جهازك",
+      "date": "2026-12-30",
+      "en": "The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be.",
+      "ar": "الصفحة المطبوعة من المصحف بقت تتحفظ على جهازك، وكل صفحة تفتح من غير نت وبخطها. انت اللي بتبدأ التحميل، وبيوريك هياخد قد إيه قبل ما تبدأ، ولو وقف بيكمل من حيث ما وقف. ولو عايز المساحة ترجع، تقدر تشيلها. والصفحة اللي مش محفوظة بتقول كده، مش بتدّعي إنها موجودة."
+    },
+    {
       "version": "5.17.393",
       "title": "The page you drag is the page that settles",
       "titleAr": "الصفحة اللي بتسحبها هي اللي بتستقر",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "Six du'a cards cited a narration that does not carry their words, or were titled for something their text does not say. The wording now comes from the source, the titles match the text, and the virtue sentence is gone wherever it belonged to a different narration. Where we could not confirm a grade, the card says so instead of borrowing one.",
       "ar": "ست بطاقات دعاء كانت تنسب لفظها إلى حديث لا يحمله، أو تعنون بما لا يقوله متنها. صُحّح اللفظ من المصدر، وصُحّح العنوان، وحُذف فضل الدعاء حيث كان لرواية أخرى. وحيث لم نستطع تأكيد درجة الحديث، صارت البطاقة تقول ذلك بدل أن تستعير درجة غيرها."
-    },
-    {
-      "version": "5.17.389",
-      "title": "Three cards now point where their words are",
-      "titleAr": "تلات كروت بقت بتشاور على مكان كلامها",
-      "date": "2026-12-30",
-      "en": "Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.",
-      "ar": "تلات أدعية كانت بتشاور على حديث مش فيه كلامها. الكلام والمصدر بقوا من نفس الحديث دلوقتي."
     }
   ]
 }
