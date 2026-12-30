@@ -25,9 +25,12 @@ test('the prefetch plan backs off on a metered or slow connection', () => {
     reason: 'medium',
   });
   assert.deepEqual(prefetchPlan({ effectiveType: '4g' }), { ahead: AHEAD_GOOD, reason: 'good' });
-  // No connection API at all is not a reason to fetch nothing: it is a browser that does not
-  // say, and the reader still benefits.
-  assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_GOOD, reason: 'good' });
+  // (2026-12-31, verdict NO on cf1064da) UNKNOWN IS NOT GOOD. A browser with no Network
+  // Information API - Safari, and every browser on iOS - used to be treated as a good
+  // connection: six faces and about 1.2MB on a phone whose data plan we cannot see, with the
+  // panel saying "good" about a connection it never measured.
+  assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_MINIMAL, reason: 'unknown' });
+  assert.deepEqual(prefetchPlan({}), { ahead: AHEAD_MINIMAL, reason: 'unknown' });
 });
 
 test('the plan looks in the direction of travel, and never off the end of the mushaf', () => {

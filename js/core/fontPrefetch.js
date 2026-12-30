@@ -52,6 +52,16 @@ export function prefetchPlan(conn, direction = 1) {
   const type = String(facts.effectiveType || '');
   if (type === 'slow-2g' || type === '2g') return { ahead: AHEAD_MINIMAL, reason: 'slow' };
   if (type === '3g') return { ahead: AHEAD_MEDIUM, reason: 'medium' };
+  if (!type) {
+    // (2026-12-31, verdict NO on cf1064da) UNKNOWN IS NOT GOOD. This used to return good/4
+    // when the browser had no Network Information API - Safari, and every browser on iOS
+    // including Chrome on iOS - so on those phones the data saver could never fire and the
+    // panel printed "good" about a connection it had never measured. Measured with
+    // navigator.connection deleted: six faces, about 1.2MB, and the panel saying good. A rule
+    // that only works when we know the phone is not a rule, so unknown backs off to nothing
+    // and says so.
+    return { ahead: AHEAD_MINIMAL, reason: 'unknown' };
+  }
   return { ahead: AHEAD_GOOD, reason: 'good' };
 }
 

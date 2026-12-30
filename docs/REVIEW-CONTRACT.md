@@ -73,6 +73,35 @@ satisfies is the same fault three ways. The question is never "does the check ex
    the claim it supported was false - a number right about the wrong thing, which is the
    family this document is about, found in the check rather than in the app.
 
+10. **A reference that resolves and does not point.** A verdict id was typed by hand before the
+    send that would have returned it existed, and it looked exactly like a real one: same
+    prefix, same length, same alphabet. Nothing that reads an id could tell, and a marker
+    citing it would have certified a review with a reference to nothing - failing silently at
+    the point of use, visible only to something that actually follows the reference. Caught
+    before the marker was written, because the marker was refused while the id was missing.
+    The rule it leaves: **never construct an identifier, use the returned one.** An id is not a
+    string in a format, it is a name for a thing that exists, and where the value is not
+    available the correct output is that it is not available.
+11. **A test that asserts the feature exists rather than that it does the thing.** The font
+    prefetch's first assertion was that a prefetch had been _planned_, and a mutant that only
+    prefetched after the turn passed it. The rewrite moved the assertion onto the destination
+    page, which is better, and it still compares the _plan line's_ timestamp to the gesture's -
+    and the plan line is written before the work by design. So with the timer set to sixty
+    seconds, the plan still lands before the gesture and the face is still paid inside the turn:
+    2 of 2 green. The assertion has to name the work: the fetch entry for the destination page,
+    whose start is less than the gesture's time.
+
+    The rule: **assert the work, not the announcement of it.** Where the app writes a line
+    before the work starts, that line proves intent. Only the entry written when the work
+    happens proves it happened - and the same test file's own mutant list is the proof: two of
+    its three mutants die, and the third cannot, because it never reaches the thing the
+    assertion reads. The third mutant was itself the third fault: the back-off was asserted by
+    reading the label it printed (`pages=none why=save-data`) rather than the requests the
+    browser made, so an app that fetched 540-545 from the CDN while printing that label passed.
+
+The tenth is the one to read first, because the others fail where they are used and can be
+caught there and that one does not.
+
 The seventh, the eighth and the ninth are the general ones, and they are the reason this
 document exists. An instrument is not exempt from the rules it enforces: the thing that
 measures has to be measured by something it does not control, or a fix to it is a guess with
@@ -93,3 +122,14 @@ When a verdict says a guard is satisfied by something that is not the rendered t
 list is where the instance goes - one line, the sha, the verdict id. When a new guard is
 written, it is run against the behaviour it refuses before it is kept, and the red is pasted
 into the report. A guard nobody has watched fail is not yet a guard.
+
+## The gate has three switches and no log of the throw
+
+A red reached main on 5.17.399 - a release marker (the CHANGELOG heading) that the bumper does
+not write - and the useful question is not which switch let it through. There are three:
+`--skip-fast-leg`, `SKIP_PREPUSH=1` and `--no-verify`, and nothing records which one was
+thrown, by whom, or why. A gate with three switches and no log of the throw is not a gate.
+
+The fix, when it rides with a head that is already open: every throw appends a line to the
+release record saying which switch and why, so a red on main always has a name attached to how
+it got there. Not a head of its own.

@@ -330,6 +330,9 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
+    <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
+    <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
     <!-- (2026-12-30, Main) WHICH MODE THE PREFETCH IS IN, on the panel rather than in
          someone's head: a page that arrives smooth and a page that waits have their reason
          here. saveData and a 2G-class connection get the page being drawn and nothing ahead,
@@ -339,9 +342,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
       const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
       return `${plan.reason} \u00b7 ${plan.ahead} ahead`;
     })()}</span></p>
-    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
-    <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
-    <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
+
     <p class="debug-panel__units">${label(labels, 'methods')}</p>
     <ul class="debug-panel__groups" data-debug-methods>${surfaceRows(labels, snapshot) || `<li class="debug-panel__trace-line">${label(labels, 'empty')}</li>`}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)

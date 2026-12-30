@@ -55,49 +55,41 @@ const read = (page) =>
     }))
   );
 
-test('the face for the page a turn goes to is asked for before that gesture', async ({ page }) => {
+test('the face for the page a turn goes to is fetched before that gesture', async ({ page }) => {
   await openMushaf(page, 540);
   await swipe(page, 80, 220);
 
   const entries = await read(page);
-  // The turn's own destination, from the gesture line - not a page number assumed here.
   const gesture = entries.find((e) => e.name === 'route.gesture' && e.page != null);
   expect(gesture, 'the turn recorded a gesture').toBeTruthy();
   const dest = gesture.page;
 
-  const planned = entries
-    .filter((e) => e.name === 'route.prefetch')
-    .flatMap((line) =>
-      String(line.pages || '')
-        .split(',')
-        .filter(Boolean)
-        .map((p) => ({ page: Number(p), at: line.at, why: line.why }))
-    );
-  expect(planned.length, 'the app planned a prefetch').toBeGreaterThan(0);
-
-  // THE PROPERTY: the page he is turning to was planned BEFORE the gesture that turns to it.
-  // A prefetch that fires after the turn warms the NEXT page and leaves this one paying the
-  // face inside the gesture - which is exactly the fault, so the assertion is on the
-  // destination and not on "some page was planned before something".
-  const forDest = planned.filter((p) => p.page === dest);
-  expect(forDest.length, `a prefetch names the destination page ${dest}`).toBeGreaterThan(0);
-  // The EARLIEST plan naming the destination must beat the gesture. Later plans can name it
-  // again honestly - 541 is a neighbour of 539 - so the property is "it was asked for before
-  // the turn", not "every mention of it was".
-  const first = Math.min(...forDest.map((p) => p.at));
+  // (2026-12-31, verdict NO on cf1064da) ASSERT THE WORK, NOT THE ANNOUNCEMENT OF IT - and
+  // assert it on a page nothing else would have fetched. Two lessons stacked here: the previous
+  // version compared the PREFETCH LINE's timestamp to the gesture's, and that line is written
+  // before the work by design, so a mutant that planned and never fetched passed it; and even
+  // the destination page's own fetch proves nothing, because the swipe PREPARES its neighbours
+  // and so fetches 541 without any prefetch at all. The page that isolates this head is the one
+  // BEYOND the prepared neighbours: 542, which only the prefetch fetches before a gesture.
+  const ahead = dest + 1;
+  const fetches = entries.filter((e) => e.name === 'method.glyphFont.fetch' && e.page === ahead);
   expect(
-    first,
-    `page ${dest}: the earliest prefetch naming it (at ${first}ms) must begin before the gesture (at ${gesture.at}ms)`
+    fetches.length,
+    `page ${ahead}, one beyond the prepared neighbours, was fetched in this session`
+  ).toBeGreaterThan(0);
+  const firstFetch = Math.min(...fetches.map((f) => f.at));
+  expect(
+    firstFetch,
+    `page ${ahead}: its face fetch (at ${firstFetch}ms) must begin before the gesture (at ${gesture.at}ms)`
   ).toBeLessThan(gesture.at);
 });
 
-test('with saveData on, nothing ahead is fetched and the plan says why', async ({ browser }) => {
+test('with saveData on, no face beyond the current page is requested', async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,
   });
-  // The connection API is what the plan reads; give it the reader's data saver.
   await context.addInitScript(() => {
     Object.defineProperty(navigator, 'connection', {
       configurable: true,
@@ -105,14 +97,58 @@ test('with saveData on, nothing ahead is fetched and the plan says why', async (
     });
   });
   const page = await context.newPage();
+  // (2026-12-31, verdict NO on cf1064da) THE LABEL IS NOT THE NETWORK. The previous version
+  // asserted that the plan SAID pages=none, and a mutant that removed the early return while
+  // still writing the label fetched 540-545 from the CDN and passed it. So this counts the
+  // requests the browser actually made.
+  const requested = [];
+  page.on('request', (req) => {
+    const match = /\/p(\d+)\.woff2/.exec(req.url());
+    if (match) requested.push({ page: Number(match[1]), t: Date.now() });
+  });
   await openMushaf(page, 540);
+  // Everything the app fetches for itself - the page he is on and the neighbours it prepares -
+  // is allowed and is not this test's business. What saveData forbids is the prefetch adding
+  // pages AHEAD before he has turned, so the boundary is the gesture.
+  const gestureAt = Date.now();
   await swipe(page, 80, 220);
-  const entries = await read(page);
-  const prefetch = entries.filter((e) => e.name === 'route.prefetch');
-  expect(prefetch.length, 'the decision is still recorded').toBeGreaterThan(0);
-  for (const line of prefetch) {
-    expect(line.pages, 'saveData fetches nothing ahead').toBe('none');
-    expect(line.why).toBe('save-data');
-  }
+  await page.waitForTimeout(1500);
+
+  expect(requested.length, 'the page he is reading did fetch its own face').toBeGreaterThan(0);
+  const aheadBeforeTurn = requested.filter((r) => r.page > 541 && r.t < gestureAt);
+  expect(
+    aheadBeforeTurn.map((r) => r.page),
+    `saveData requested faces ahead of the reader before the turn: ${aheadBeforeTurn
+      .map((r) => r.page)
+      .join(',')}`
+  ).toEqual([]);
   await context.close();
+});
+
+test('a backward turn plans backward, not forward', async ({ page }) => {
+  // (2026-12-31, verdict NO on cf1064da) The direction was hardcoded forward at the call that
+  // runs most, so a reader travelling backwards paid for four pages he was moving away from:
+  // measured after a backward turn, a back plan for 536-533 was followed 325ms later by a
+  // forward plan for 538-541 and the fetches followed the forward one.
+  await openMushaf(page, 540);
+  await swipe(page, 240, 80); // right to left is forward; this one is left to right, i.e. back
+  await page.waitForTimeout(1200);
+  const entries = await read(page);
+  const gesture = entries.find((e) => e.name === 'route.gesture' && e.page != null);
+  expect(gesture, 'the backward turn recorded a gesture').toBeTruthy();
+  // The plan that matters is the LAST one after the turn: that is the one the fetches follow.
+  // A back plan followed by a forward plan is the fault the reviewer measured - a reader
+  // travelling backwards paying for four pages he is moving away from.
+  const after = entries.filter((e) => e.name === 'route.prefetch' && e.at > gesture.at);
+  expect(after.length, 'the turn planned a prefetch').toBeGreaterThan(0);
+  const last = after[after.length - 1];
+  const pages = String(last.pages || '')
+    .split(',')
+    .filter(Boolean)
+    .map(Number);
+  expect(pages.length, 'the last plan names pages').toBeGreaterThan(0);
+  expect(
+    pages.every((p) => p < last.page),
+    `after a backward turn the last plan must look backwards: page ${last.page} planned ${pages.join(',')}`
+  ).toBe(true);
 });
