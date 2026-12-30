@@ -115,6 +115,32 @@ export { pageChapters, buildMushafPlayPick } from './mushafPlayer.js';
 export { setFlipDirection, setFullscreenAnim } from '../ui/readingTokens.js';
 import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens.js';
 
+/**
+ * (2026-12-30) THE STRIP RENDERS THE STATE IT IS IN.
+ *
+ * `scheduleBandFacePass` stamps `data-cartouche="1"` on the FIRST strip-surah in
+ * the document once the surah-names face has loaded, and the CSS shows the
+ * composed cartouche only under that attribute. A drag preview is rendered
+ * after that pass has already run, so its strip never got the stamp and fell
+ * back to plain text - a strip 20.8px tall against the settled page's 23.8px,
+ * which pushed the whole drawn page 3px up during the drag and dropped it back
+ * at the settle. Measured page 4 -> 5 at 390x844: preview strip 20.8 / text top
+ * 42.8, settled strip 23.8 / text top 45.8; in Arabic the same 3px is 5px.
+ *
+ * Asking the font whether it is in is the same question the pass asks, so a
+ * render before the face lands still gets the plain name and nothing is drawn
+ * that cannot be drawn.
+ */
+function surahNamesReady() {
+  try {
+    return typeof document !== 'undefined' && document.fonts
+      ? document.fonts.check('12px "mushaf-surah-names"')
+      : false;
+  } catch {
+    return false;
+  }
+}
+
 export function renderMushaf(state, { preview = false } = {}) {
   const lang = state.settings.language;
   const meta = state.mushaf.meta;
@@ -452,7 +478,7 @@ export function renderMushaf(state, { preview = false } = {}) {
             stripSurah
               ? `<span class="mushaf-page__strip-surah" data-surah="${escapeHTML(
                   String(surah.number ?? '')
-                )}"><span class="mushaf-sura-cartouche">${escapeHTML(
+                )}"${surahNamesReady() ? ' data-cartouche="1"' : ''}><span class="mushaf-sura-cartouche">${escapeHTML(
                   String(surah.number ?? '').padStart(3, '0')
                 )}</span><span class="mushaf-sura-plain">${stripSurah}</span></span>`
               : '<span></span>'
