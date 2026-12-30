@@ -61,7 +61,7 @@ job: the composition root: hydrate the store, load the content libraries, wire e
 - exports: `boot` (function)
 - emits: —
 - handles: —
-- i18n: `audio.reciteVerseFailed`, `audio.verseFallbackSurah`, `common.error`, `common.loading`, `common.retry`, `share.received`, `storage.persistFailed`
+- i18n: `app.name`, `audio.reciteVerseFailed`, `audio.verseFallbackSurah`, `common.error`, `common.loading`, `common.retry`, `share.received`, `storage.persistFailed`
 - routes: `VIEWS.SEARCH`
 
 ### `js/app/bulkResources.js`
