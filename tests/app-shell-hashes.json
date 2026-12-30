@@ -1,10 +1,10 @@
 {
-  "version": "5.17.397",
+  "version": "5.17.398",
   "files": {
     "index.html": "ce41b776776aaa875b51127e5413acf232e8287f19e36aaefdb69e6eccb48ccf",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "9f4abc7d1d041200604caac6d1720993502d0239745062c9cd3767cb06fb5373",
+    "manifest.json": "d2adc1a1dff383f1b4a2d83ef4296944a3755c294dc12cf77816bbdf4c2a996b",
     "assets/css/variables.css": "9641f20d5eb74d8b118dc03e1650911ba06b1a193b4c8e316638071c7f5a96d0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "9d31a5576fa577b66898e6dda279ec3c6f738c18ce12e765a63793da61868bb1",
@@ -86,7 +86,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "ec61681bafe2e35100cd2b0e797af7ebc4bed9dbdddec825a443739aa48b94f6",
+    "js/core/config.js": "ef884093d32cc9ed9908616d0f2761b636b87b1b089b2bbb3a51e70882f33a9d",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "e90eb1f6df35cd159ef9e0caa0ae2796ea68a4a2dc47cf3e5a88c6167f0b3048",
@@ -354,6 +354,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "905aea3fbc94236f2741f146db7fdc37ef5d21f65f1020013835a5377775c151"
+    "sw.js": "0c4fb210384a09c5f872319f618b8a8959925ae42ab56f012bb4a9e9157db3ab"
   }
 }

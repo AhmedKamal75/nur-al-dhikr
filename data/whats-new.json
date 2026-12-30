@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.398",
+      "title": "The timing log is in Settings, under Developer options",
+      "titleAr": "سجل الأداء بقى في الإعدادات",
+      "date": "2026-12-30",
+      "en": "The timing log is now in Settings, under Developer options, and it reaches more of the app than the mushaf did. It also says in its own panel which parts of the app it does not cover yet, so a quiet log is not mistaken for a fast app. And the slowest line now names the slowest thing, including a stall you feel.",
+      "ar": "سجل الأداء بقى في الإعدادات تحت «خيارات المطوّر»، وبيوصل لأكتر من المصحف. وبيقول في اللوحة نفسها إيه اللي لسه مش متغطي، عشان السجل الساكت ما يتفهمش إن البرنامج سريع. وأبطأ سطر بقى بيسمّي أبطأ حاجة فعلاً، حتى لو كانت وقفة حاسس بيها."
+    },
+    {
       "version": "5.17.397",
       "title": "The top of the page now tells you where you are",
       "titleAr": "أعلى الصفحة بقى بيقول إنت في أنهي سورة",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be.",
       "ar": "الصفحة المطبوعة من المصحف بقت تتحفظ على جهازك، وكل صفحة تفتح من غير نت وبخطها. انت اللي بتبدأ التحميل، وبيوريك هياخد قد إيه قبل ما تبدأ، ولو وقف بيكمل من حيث ما وقف. ولو عايز المساحة ترجع، تقدر تشيلها. والصفحة اللي مش محفوظة بتقول كده، مش بتدّعي إنها موجودة."
-    },
-    {
-      "version": "5.17.393",
-      "title": "The page you drag is the page that settles",
-      "titleAr": "الصفحة اللي بتسحبها هي اللي بتستقر",
-      "date": "2026-12-30",
-      "en": "The page you drag is the page that settles. It no longer grows or jumps when you let go, and the surah name at the top of the page arrives with the page instead of a moment behind it.",
-      "ar": "الصفحة اللي بتيجي مع صباعك هي نفسها اللي بتستقر لما تسيبها، مش بتكبر ولا بتنط. واسم السورة اللي فوق الصفحة بقى بييجي معاها، مش بعدها."
     }
   ]
 }

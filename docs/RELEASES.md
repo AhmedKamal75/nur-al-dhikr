@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.398 - The timing log is in Settings, under Developer options
+
+Date: 2026-12-30
+
+- The timing log is now in Settings, under Developer options, and it reaches more of the app than the mushaf did. It also says in its own panel which parts of the app it does not cover yet, so a quiet log is not mistaken for a fast app. And the slowest line now names the slowest thing, including a stall you feel.
+
+Arabic title: سجل الأداء بقى في الإعدادات
+
+Arabic: سجل الأداء بقى في الإعدادات تحت «خيارات المطوّر»، وبيوصل لأكتر من المصحف. وبيقول في اللوحة نفسها إيه اللي لسه مش متغطي، عشان السجل الساكت ما يتفهمش إن البرنامج سريع. وأبطأ سطر بقى بيسمّي أبطأ حاجة فعلاً، حتى لو كانت وقفة حاسس بيها.
+
+Reviewed before the merge: agentmsg-01MB4CC6YD93PHBV7M0BYVF0A9
+
 ## v5.17.397 - The top of the page now tells you where you are
 
 Date: 2026-12-30
