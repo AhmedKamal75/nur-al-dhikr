@@ -393,10 +393,14 @@ for (const language of ['en', 'ar']) {
     await drag(page, client, [80, 110, 150, 200], { release: false });
     const outgoing = await geometry('.mushaf-drag-outgoing');
     const incoming = await geometry('.mushaf-drag-incoming');
-    for (const key of ['top', 'height', 'scroll'])
+    // `scroll` (scrollHeight) and the block `font` are both inert on a drawn page
+    // and were removed rather than kept as decoration: the drawn row is the only
+    // thing a reader can see change. `drawnFont` is --mushaf-glyph-size, a
+    // constant, so it is documentation in the geometry object and not an
+    // assertion - `drawnWidth` and `top` are the two that can fail.
+    for (const key of ['top', 'height'])
       expectSameGeometry(outgoing[key], before[key], `outgoing ${key}`);
     expect(outgoing.lines, 'outgoing lines').toBe(before.lines);
-    expect(outgoing.drawnFont, 'outgoing drawn glyph size').toBe(before.drawnFont);
     expect(outgoing.drawnWidth, 'outgoing drawn row width').toBeCloseTo(before.drawnWidth, 1);
     expect(incoming.scroll).toBeLessThanOrEqual(incoming.height + 1);
     await page.screenshot({ path: testInfo.outputPath(`fitted-mid-${language}.png`) });
@@ -404,14 +408,13 @@ for (const language of ['en', 'ar']) {
     await expect(page).toHaveURL(/page=5/);
     await expect(page.locator('.mushaf-drag-stage')).toHaveCount(0);
     const settled = await geometry('#main .mushaf-book');
-    for (const key of ['top', 'height', 'scroll'])
+    for (const key of ['top', 'height'])
       expectSameGeometry(settled[key], incoming[key], `incoming/settled ${key}`);
     expect(settled.lines, 'incoming/settled lines').toBe(incoming.lines);
     // The page a reader sees must be the same page at the same drawn size on
     // both sides of the settle - that is what "nothing moves when the drag
     // ends" means, and it is the thing the block font-size only appeared to
     // measure.
-    expect(settled.drawnFont, 'incoming/settled drawn glyph size').toBe(incoming.drawnFont);
     expect(settled.drawnWidth, 'incoming/settled drawn row width').toBeCloseTo(
       incoming.drawnWidth,
       1

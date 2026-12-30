@@ -308,6 +308,12 @@ function fitOneWrap(wrap, fitKey = '') {
   const glyphRowsDrawn = Boolean(
     glyphRows && !glyphRows.hidden && glyphRows.getClientRects().length
   );
+  // WHICH ROUTES IT FIRES ON, counted rather than assumed (390x844, a counter in
+  // this branch on the pushed head): a touch page turn enters fitOneWrap 4 times
+  // and skips 3, a direct load enters 4 and skips 2, a resize enters 2 and skips
+  // 2, and a CLICK page turn enters 2 and skips 0 - there the incoming page is
+  // not revealed when the fit runs, so the condition is false and the solve is
+  // the fallback's, which is the case this change deliberately keeps.
   if (glyphHost && !glyphHost.hidden && glyphRowsDrawn) {
     // The commit marker is the contract every caller waits on (`data-mushaf-fit`),
     // so a skipped solve still states the page is settled.

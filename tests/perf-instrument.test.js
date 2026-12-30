@@ -7,6 +7,16 @@
  * a slow operation even when the switch is off, and the switch only widens what
  * is kept - it never changes the names, the shape or the clock.
  */
+// THESE TESTS ARE NOT THE GUARD FOR THE GESTURE INSTRUMENT.
+//
+// The reviewer blinded both `mushafSwipe.firstMove` and `mushafSwipe.paint` in
+// mushafSwipe.js and this file still passed 16 of 16, while
+// tests/e2e/debug-gesture-trace.spec.js went red naming the missing mark. What
+// lives here is the ring's own behaviour - rotation, thresholds, the snapshot
+// contract, source tagging. What proves the app records its gesture is the e2e,
+// because only it drives a finger. Read this file as a unit test of the buffer,
+// never as evidence that the instrument is wired.
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
