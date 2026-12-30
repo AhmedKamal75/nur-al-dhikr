@@ -3871,6 +3871,15 @@ a.view-sheet__row {
   overflow-y: auto;
   padding-bottom: 4px;
 }
+/* (2026-12-31, the reviewer's find on fcbfaa0b) A LIST THAT CONTINUES MUST SAY SO. At 390x844
+   the nine screen rows ended flush with the scroll edge and the five channels sat wholly
+   outside the window: nothing was cut, which is exactly why nothing hinted - no partial row, no
+   scrollbar at rest. The fade appears only while there is more below, and goes when the reader
+   reaches the end. No words, no i18n: the geometry says it. */
+.debug-panel__scroll.is-fading {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+}
 .debug-panel__actions {
   display: flex;
   gap: 8px;

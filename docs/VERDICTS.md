@@ -1,0 +1,24 @@
+# Verdicts received
+
+The record a release marker's id is resolved against. `scripts/verdict-gate.mjs` reads this file
+and refuses a release note whose cited id is not in it: an id is a name for a message that
+exists, so a marker citing one that was never received must fail at the point of use rather than
+look exactly like a good one.
+
+One row per verdict, appended when it is received, with the head it was given on. A verdict that
+was later voided keeps its row and says so - deleting it would make the record of what happened
+untrue, which is the failure this file exists to stop.
+
+| Verdict id | Head | Verdict | Relayed by | Received |
+| --- | --- | --- | --- | --- |
+| agentmsg-01MB4CC6YD93PHBV7M0BYVF0A9 | 9606ee9ac65ba1356b163d82e2f3ee697af71ca0 | YES, shipped as 5.17.398 | Main | 2026-12-30 23:06 |
+| agentmsg-01MB4DG6SH5JGC6PBBYG5P5596 | 4491e34375ffe65e5ace7d04a0c8d78f7fa7e1e8 | NO, three fixes | Main | 2026-12-30 23:26 |
+| agentmsg-01MB4EMVQF9KWT028F7EZA6TE1 | 6b66baf32545e6c1646411a320b20ae732805e2d | YES, carried into 5.17.399 | Main | 2026-12-30 23:48 |
+| agentmsg-01MB4F5S5EEMMY26X62MGVS76R | fcbfaa0b3adb111377a5987590eb1ec149d74af2 | YES, shipped as 5.17.399 | Main | 2026-12-30 23:55 |
+| agentmsg-01MB4GJQSKQSP4FAMYD6ASJ26X | cf1064da4588cb63555f73467f580bb12d135508 | NO, four fixes | Main | 2026-12-31 00:19 |
+
+## Voided
+
+- `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned
+  an id existed; it names nothing. Never used in a marker or a release note. Kept here because a
+  record that quietly drops what happened is not a record.

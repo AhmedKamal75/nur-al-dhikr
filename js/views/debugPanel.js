@@ -281,6 +281,18 @@ export function surfaceRows(labels, snapshot = perfSnapshot()) {
     .join('');
 }
 
+/**
+ * WHETHER THE LIST CONTINUES BELOW, as a fact about the box rather than a guess.
+ *
+ * (2026-12-31) True while there is more content under the visible part and the reader has not
+ * reached the end. Two pixels of slack, because fractional layout heights round differently on
+ * different phones and a fade that never goes away is a lie in the other direction.
+ */
+export function shouldFade({ scrollHeight, scrollTop, clientHeight }) {
+  const hidden = Number(scrollHeight) - Number(scrollTop) - Number(clientHeight);
+  return Number.isFinite(hidden) && hidden > 2;
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
 export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
   const snapshot = perfSnapshot();
@@ -320,7 +332,15 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          window never showed it. The panel's job is the numbers, so they come first; the
          coverage table follows, in one vocabulary: the screens, then the channels, each a
          name on the left and its state on the right. -->
-    <p class="debug-panel__units">${label(labels, 'units')}</p>
+    <!-- (2026-12-31, Main) THE MODE SITS WITH THE NUMBERS IT EXPLAINS, on a line that already
+         exists: as its own row it read as a fifteenth coverage row directly under "background
+         work not wired", in a grammar that table does not use, and as a row above the table it
+         pushed a coverage row out of the window. Here it costs no height and cannot be mistaken
+         for a surface. -->
+    <p class="debug-panel__units">${label(labels, 'units')}<span class="debug-panel__mode" data-debug-prefetch> \u00b7 prefetch ${(() => {
+      const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
+      return `${plan.reason}, ${plan.ahead} ahead`;
+    })()}</span></p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
@@ -333,16 +353,6 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
     <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
-    <!-- (2026-12-30, Main) WHICH MODE THE PREFETCH IS IN, on the panel rather than in
-         someone's head: a page that arrives smooth and a page that waits have their reason
-         here. saveData and a 2G-class connection get the page being drawn and nothing ahead,
-         so the reader is never charged a megabyte he did not ask for. Technical line, English
-         like the rest of the log, no reader-facing words added. -->
-    <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">prefetch</span><span class="debug-panel__value">${(() => {
-      const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
-      return `${plan.reason} \u00b7 ${plan.ahead} ahead`;
-    })()}</span></p>
-
     <p class="debug-panel__units">${label(labels, 'methods')}</p>
     <ul class="debug-panel__groups" data-debug-methods>${surfaceRows(labels, snapshot) || `<li class="debug-panel__trace-line">${label(labels, 'empty')}</li>`}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)

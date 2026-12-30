@@ -45,6 +45,29 @@ export function versionOf(entry) {
   return (entry.match(/^## (v[\d.]+)/m) || [])[1] || '';
 }
 
+/**
+ * (2026-12-31, verdict NO on cf1064da, instance ten) THE ID MUST RESOLVE. Every check here used
+ * to read the SHAPE of the id - prefix, length, alphabet - and a hand-typed string in the same
+ * shape passed all of it while naming nothing. A reference that resolves and does not point is
+ * the one failure nobody notices by reading, so this one FOLLOWS the reference into
+ * docs/VERDICTS.md, the record the verdicts are actually received into.
+ *
+ * Returns the rows it found, so a caller can also ask which head a verdict was given on.
+ */
+export function verdictRecords(markdown) {
+  const rows = [];
+  for (const line of markdown.split('\n')) {
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((cell) => cell.trim());
+    if (cells.length < 4) continue;
+    if (!/^[a-z]+-[A-Za-z0-9]{10,}$/.test(cells[0])) continue;
+    rows.push({ id: cells[0], head: cells[1], verdict: cells[2] });
+  }
+  return rows;
+}
+
 /** The verdict id the newest entry cites, or '' when it cites none. */
 export function verdictIdOf(entry) {
   const match = entry.match(/^Reviewed before the merge:\s*(\S+)\s*$/m);
@@ -100,7 +123,37 @@ function main() {
     console.error('verdict arrived in, so the person holding that message can look it up.');
     process.exit(1);
   }
+  // THE REFERENCE MUST RESOLVE. Shape was all this used to check, and a hand-typed id in the
+  // right shape passed it while naming nothing.
+  let records = [];
+  try {
+    records = verdictRecords(readFileSync(join(ROOT, 'docs', 'VERDICTS.md'), 'utf8'));
+  } catch {
+    console.error('verdict-gate: docs/VERDICTS.md is missing; the id cannot be resolved.');
+    process.exit(1);
+  }
+  const record = records.find((row) => row.id === id);
+  if (!record) {
+    console.error(`verdict-gate: ${version} cites ${id}, and no verdict with that id was received.`);
+    console.error('verdict-gate: an id is a name for a message that exists. Add the row when the');
+    console.error('verdict is received, or correct the id to the one the send returned.');
+    process.exit(1);
+  }
+  // AND IT MUST BE A VERDICT ABOUT THIS LINE OF WORK: the head it was given on has to be in this
+  // commit's history, so a verdict for an abandoned branch cannot certify a release.
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', record.head, 'HEAD'], {
+      cwd: ROOT,
+      stdio: 'pipe',
+    });
+  } catch {
+    console.error(
+      `verdict-gate: ${id} was given on ${record.head}, which is not in this head's history.`
+    );
+    process.exit(1);
+  }
   console.log(`verdict-gate: ${version} cites the verdict it was reviewed under (${id}).`);
+  console.log(`verdict-gate: which was given on ${record.head.slice(0, 8)} (${record.verdict}).`);
   console.log(`verdict-gate: and it is the release at this head (sw.js ${shellVersion}).`);
 }
 

@@ -577,7 +577,7 @@ export function initMushafSwipe() {
     // here rather than in the reader because this is where the mushaf knows which page the
     // reader is on and where he is going, and because the reader is a page-render module
     // with a line ceiling of its own.
-    prefetchFacesAround(page, lastDirection);
+    prefetchFacesAround(page, Number(page) === lastSwipePage ? lastDirection : 0);
     const book = liveBook();
     if (!book || book.dataset.mushafPage !== String(page)) {
       // The reader has not drawn this page yet. A cold open can take seconds to
@@ -658,6 +658,9 @@ export function initMushafSwipe() {
   // 536-533 was followed 325ms later by a forward plan for 538-541, and the fetches followed
   // the forward one.
   let lastDirection = 1;
+  // The page the last SWIPE landed on. A different page here means he jumped, and a jump has no
+  // direction - the plan says unknown rather than inheriting the last gesture.
+  let lastSwipePage = null;
 
   function schedulePrepare() {
     if (prepareCancel || prepared) return;
@@ -736,6 +739,7 @@ export function initMushafSwipe() {
     // not when he turns to them. The line for it is written before the work starts, so the
     // record shows the prefetch beginning before the gesture that needs it.
     lastDirection = turn === 'prev' ? -1 : 1;
+    lastSwipePage = destination(g, lastDirection);
     prefetchFacesAround(destination(g, lastDirection), lastDirection);
   }
   const abort = () => {

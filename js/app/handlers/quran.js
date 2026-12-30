@@ -33,6 +33,7 @@ import { perfReset, perfSetVerbose, perfSnapshot, perfVerbose } from '../../core
 import {
   buildDebugPanelHTML,
   channelRows,
+  shouldFade,
   debugExportText,
   surfaceRows,
   surfaceStateRows,
@@ -442,6 +443,20 @@ function openPerfPanel() {
   // flat list: the grouped markup was painted once and then replaced every half
   // second by the list it had just replaced, so the panel looked unchanged. Both the
   // groups and the not-covered line are refreshed from the same snapshot here.
+  // THE FADE IS A READING OF THE BOX, not a decoration: it is on while there is more below and
+  // off the moment the reader reaches the end, and it is recomputed on scroll as well as on the
+  // refresh tick because a list that grows under the reader must not keep a stale edge.
+  const updateFade = () => {
+    const scroll = document.querySelector('.debug-panel__scroll');
+    if (!scroll) return;
+    scroll.classList.toggle('is-fading', shouldFade(scroll));
+  };
+  updateFade();
+  const scrollHost = document.querySelector('.debug-panel__scroll');
+  if (scrollHost && !scrollHost.dataset.fadeWired) {
+    scrollHost.dataset.fadeWired = '1';
+    scrollHost.addEventListener('scroll', updateFade, { passive: true });
+  }
   perfPanelTimer = setInterval(() => {
     const labels = debugLabels(store.getState());
     const snapshot = perfSnapshot();
@@ -462,6 +477,7 @@ function openPerfPanel() {
       const html = render(labels, snapshot);
       if (host.innerHTML !== html) host.innerHTML = html;
     }
+    updateFade();
   }, 500);
 }
 

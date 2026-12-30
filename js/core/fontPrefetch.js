@@ -41,6 +41,8 @@ export function setFontPrefetchFetcher(fn) {
 export const AHEAD_GOOD = 4;
 export const AHEAD_MEDIUM = 2;
 export const AHEAD_MINIMAL = 0;
+/** One page, for a connection the browser will not describe. */
+export const AHEAD_UNKNOWN = 1;
 
 /**
  * The plan for one page, as a pure function of the connection facts. Exported so the
@@ -60,7 +62,12 @@ export function prefetchPlan(conn, direction = 1) {
     // navigator.connection deleted: six faces, about 1.2MB, and the panel saying good. A rule
     // that only works when we know the phone is not a rule, so unknown backs off to nothing
     // and says so.
-    return { ahead: AHEAD_MINIMAL, reason: 'unknown' };
+    // (2026-12-31, Main, after the YES on 7bb64cf7) UNKNOWN MUST NOT MEAN NOTHING. Backing off
+    // to zero made this release INERT ON EVERY IPHONE, where the browser reports no connection
+    // at all. One page ahead costs the session nothing: that face is data the turn was going to
+    // spend anyway unless he never turns, and it buys the whole point of the head on the
+    // platform where it currently does nothing. One, never four, and the panel says why.
+    return { ahead: AHEAD_UNKNOWN, reason: 'unknown' };
   }
   return { ahead: AHEAD_GOOD, reason: 'good' };
 }
@@ -107,7 +114,10 @@ export function prefetchFacesAround(page, direction = 1, total = 604, conn = con
       pages: pages.join(',') || 'none',
       ahead: plan.ahead,
       why: plan.reason,
-      dir: direction < 0 ? 'back' : 'forward',
+      // (2026-12-31, Main) A JUMP IS NOT A DIRECTION. If he used the page selector or a search
+      // result, the last swipe's direction is not his direction - it is unknown, and the line
+      // says so the way the connection does.
+      dir: direction < 0 ? 'back' : direction > 0 ? 'forward' : 'unknown',
     });
     lastPlanned = key;
   }

@@ -756,7 +756,7 @@ job: transport primitive: every runtime fetch in the app goes through fetchWithT
 
 job: fill the page-face cache AHEAD of the draw. (2026-12-30, Main, after the cold/warm measurement) The store already exists: sw.js serves the page faces cache-first out of nur-mushaf-fonts-hafs-v2, and …
 
-- exports: `setFontPrefetchFetcher` (function), `AHEAD_GOOD` (const), `AHEAD_MEDIUM` (const), `AHEAD_MINIMAL` (const), `prefetchPlan` (function), `pagesAhead` (function), `prefetchFacesAround` (function), `prefetchMode` (function)
+- exports: `setFontPrefetchFetcher` (function), `AHEAD_GOOD` (const), `AHEAD_MEDIUM` (const), `AHEAD_MINIMAL` (const), `AHEAD_UNKNOWN` (const), `prefetchPlan` (function), `pagesAhead` (function), `prefetchFacesAround` (function), `prefetchMode` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -2946,7 +2946,7 @@ job: (header names file only — no job line)
 
 job: the panel the reader opens on his own phone. THE PANEL IS FOR A READER, NOT AN ENGINEER. It shows one line per number with its unit, the name of the operation that took the time, and the one line that
 
-- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `surfaceStateRows` (function), `channelRows` (function), `surfaceRows` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
+- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `surfaceStateRows` (function), `channelRows` (function), `surfaceRows` (function), `shouldFade` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
 - emits: `debug-clear`, `debug-export`
 - handles: —
 - i18n: —
@@ -3868,6 +3868,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `AHEAD_GOOD`: `js/core/fontPrefetch.js`
 - `AHEAD_MEDIUM`: `js/core/fontPrefetch.js`
 - `AHEAD_MINIMAL`: `js/core/fontPrefetch.js`
+- `AHEAD_UNKNOWN`: `js/core/fontPrefetch.js`
 - `ALIASES`: `js/core/icons.js`
 - `AMBIENT_MODES`: `js/core/config/views.js`
 - `APP_MENU_ENTRIES`: `js/core/config/nav.js`
@@ -5685,6 +5686,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `sheetRow`: `js/ui/viewSheet.js`
 - `sheetToggleRow`: `js/ui/viewSheet.js`
 - `shortcutActionForKey`: `js/domain/playerShortcuts.js`
+- `shouldFade`: `js/views/debugPanel.js`
 - `shouldFire`: `js/services/notifications.js`
 - `shouldMarkViewEnter`: `js/app/renderer.js`
 - `shouldReofferInstall`: `js/domain/install.js`
@@ -8929,6 +8931,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `shortcutactionforkey`: `js/domain/playerShortcuts.js`
 - `shot`: `js/app/tickers.js`, `js/domain/sessionFlags.js`, `js/services/dhikrAudio.js`, `js/ui/readingTokens.js`
 - `should`: `js/views/mushafSurahBanner.js`
+- `shouldfade`: `js/views/debugPanel.js`
 - `shouldfire`: `js/services/notifications.js`
 - `shouldmarkviewenter`: `js/app/renderer.js`
 - `shouldreofferinstall`: `js/domain/install.js`
@@ -9351,7 +9354,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `unitrawbounds`: `js/domain/mushafLineRanges.js`
 - `units`: `js/domain/zakat.js`
 - `unkn`: `js/views/favorites.js`
-- `unknown`: `js/core/migration.js`, `js/domain/grades.js`, `js/domain/homePanels.js`, `js/ui/missingData.js`
+- `unknown`: `js/core/fontPrefetch.js`, `js/core/migration.js`, `js/domain/grades.js`, `js/domain/homePanels.js`, `js/ui/missingData.js`
 - `unlockreadingclock`: `js/app/readingTimer.js`
 - `unstretch`: `js/app/kashida.js`
 - `until`: `js/app/mushafDwell.js`, `js/core/perf.js`, `js/domain/sleepTimer.js`, `js/domain/timezone.js`, `js/services/alertTriggers.js`, `js/views/hifz.js`

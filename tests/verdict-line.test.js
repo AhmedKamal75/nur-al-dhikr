@@ -78,3 +78,29 @@ describe('the release note cites the verdict it was reviewed under', () => {
     );
   });
 });
+
+/**
+ * (2026-12-31, verdict NO on cf1064da, instance ten) THE ID MUST RESOLVE, NOT MERELY LOOK RIGHT.
+ * The dead string below has the exact shape of a real verdict id - prefix, length, alphabet - and
+ * it names nothing. Shape-checking let it through; resolving it against the record of verdicts
+ * received is what refuses it.
+ */
+test('a verdict id resolves against the record, and a well-shaped fake does not', async () => {
+  const { verdictRecords } = await import('../scripts/verdict-gate.mjs');
+  const { readFileSync } = await import('node:fs');
+  const records = verdictRecords(
+    readFileSync(new URL('../docs/VERDICTS.md', import.meta.url), 'utf8')
+  );
+  assert.ok(records.length > 0, 'the record has verdicts in it');
+  assert.ok(
+    records.some((row) => row.id === 'agentmsg-01MB4F5S5EEMMY26X62MGVS76R'),
+    'the id 5.17.399 shipped under is in the record'
+  );
+  assert.ok(
+    !records.some((row) => row.id === 'agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R'),
+    'and the id that was typed by hand before its send existed is not a verdict at all'
+  );
+  for (const row of records) {
+    assert.match(row.head, /^[0-9a-f]{40}$/, `row ${row.id} names a full head`);
+  }
+});

@@ -10,7 +10,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { perfMark, perfReset, perfSetVerbose } from '../js/core/perf.js';
-import { buildDebugPanelHTML, debugExportText, gestureSummary } from '../js/views/debugPanel.js';
+import {
+  buildDebugPanelHTML,
+  debugExportText,
+  gestureSummary,
+  shouldFade,
+} from '../js/views/debugPanel.js';
 
 const labels = {
   title: 'الوقت',
@@ -101,4 +106,44 @@ test('the export is what the panel showed, then the raw record', () => {
   assert.ok(text.includes('mushafSwipe.surfaces'), 'the real name survives to the export');
   assert.ok(text.includes('built=incoming'), 'the detail survives too');
   perfSetVerbose(false);
+});
+
+/**
+ * (2026-12-31, verdict YES on fcbfaa0b) THE ORDER WAS NEVER ASSERTED. Five tests were green and
+ * none of them looked at document order, so a head could put the coverage table back on top of
+ * the numbers - the exact fault the reviewer found at 390x844, where the panel opened showing no
+ * numbers at all - and everything would stay green. This asserts the order the reader gets.
+ */
+test('the numbers come before the coverage table, in document order', () => {
+  perfReset();
+  perfSetVerbose(true);
+  const html = buildDebugPanelHTML({}, 'en', 'ms', '');
+  const firstNumber = html.indexOf('debug-panel__line');
+  const coverage = html.indexOf('data-debug-surfaces');
+  assert.ok(firstNumber > -1, 'the panel renders a number line');
+  assert.ok(coverage > -1, 'the panel renders the coverage table');
+  assert.ok(
+    firstNumber < coverage,
+    `the first number (${firstNumber}) must precede the coverage table (${coverage})`
+  );
+});
+
+/**
+ * (2026-12-31) A LIST THAT CONTINUES MUST SAY SO, and the rule is a reading of the box: on while
+ * there is more below, off when the reader reaches the end, with two pixels of slack for the
+ * phones whose fractional heights round differently.
+ */
+test('the fade is on only while there is more below', () => {
+  assert.equal(shouldFade({ scrollHeight: 1457, scrollTop: 0, clientHeight: 564 }), true);
+  assert.equal(shouldFade({ scrollHeight: 1457, scrollTop: 400, clientHeight: 564 }), true);
+  assert.equal(
+    shouldFade({ scrollHeight: 1457, scrollTop: 893, clientHeight: 564 }),
+    false,
+    'at the end there is nothing below to hint at'
+  );
+  assert.equal(
+    shouldFade({ scrollHeight: 564, scrollTop: 0, clientHeight: 564 }),
+    false,
+    'a panel that fits does not fade'
+  );
 });

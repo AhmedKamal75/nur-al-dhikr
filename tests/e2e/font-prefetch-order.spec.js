@@ -56,6 +56,14 @@ const read = (page) =>
   );
 
 test('the face for the page a turn goes to is fetched before that gesture', async ({ page }) => {
+  // (2026-12-31) The plan depends on what the browser says about the connection, and the default
+  // in this runner is not guaranteed, so this test states the connection it is testing.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      get: () => ({ saveData: false, effectiveType: '4g' }),
+    });
+  });
   await openMushaf(page, 540);
   await swipe(page, 80, 220);
 
@@ -151,4 +159,47 @@ test('a backward turn plans backward, not forward', async ({ page }) => {
     pages.every((p) => p < last.page),
     `after a backward turn the last plan must look backwards: page ${last.page} planned ${pages.join(',')}`
   ).toBe(true);
+});
+
+test('a browser that will not describe the connection still fetches one page ahead', async ({
+  browser,
+}) => {
+  // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING. Backing off to zero made the head inert on
+  // every iPhone, where navigator.connection does not exist at all. One page ahead is data the
+  // turn was going to spend anyway; four is not, so the count is asserted, not just the fact.
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      get: () => undefined,
+    });
+  });
+  const page = await context.newPage();
+  const faces = [];
+  page.on('request', (req) => {
+    const match = /\/p(\d+)\.woff2/.exec(req.url());
+    if (match) faces.push(Number(match[1]));
+  });
+  await openMushaf(page, 540);
+  await page.waitForTimeout(2000);
+  const plans = await page.evaluate(() =>
+    window.__nurPerf
+      .snapshot()
+      .entries.filter((e) => e.name === 'route.prefetch')
+      .map((e) => ({ pages: String(e.pages), why: String(e.why), dir: String(e.dir) }))
+  );
+  expect(plans.length, 'the decision is recorded').toBeGreaterThan(0);
+  const first = plans[0];
+  expect(first.why).toBe('unknown');
+  expect(first.pages).toBe('541');
+  expect(faces, 'exactly one page ahead was requested').toContain(541);
+  expect(
+    faces.filter((n) => n > 541),
+    'and never four'
+  ).toEqual([]);
+  await context.close();
 });

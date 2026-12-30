@@ -7,6 +7,7 @@ import {
   AHEAD_GOOD,
   AHEAD_MEDIUM,
   AHEAD_MINIMAL,
+  AHEAD_UNKNOWN,
 } from '../js/core/fontPrefetch.js';
 
 /**
@@ -29,8 +30,12 @@ test('the prefetch plan backs off on a metered or slow connection', () => {
   // Information API - Safari, and every browser on iOS - used to be treated as a good
   // connection: six faces and about 1.2MB on a phone whose data plan we cannot see, with the
   // panel saying "good" about a connection it never measured.
-  assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_MINIMAL, reason: 'unknown' });
-  assert.deepEqual(prefetchPlan({}), { ahead: AHEAD_MINIMAL, reason: 'unknown' });
+  // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING: one page ahead - the page he is about to
+  // turn to - because that face is data the turn was going to spend anyway, and because backing
+  // off to zero made the whole head inert on every iPhone.
+  assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_UNKNOWN, reason: 'unknown' });
+  assert.deepEqual(prefetchPlan({}), { ahead: AHEAD_UNKNOWN, reason: 'unknown' });
+  assert.equal(pagesAhead(540, 1, AHEAD_UNKNOWN, 604).length, 1, 'one page, never four');
 });
 
 test('the plan looks in the direction of travel, and never off the end of the mushaf', () => {

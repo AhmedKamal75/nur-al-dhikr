@@ -73,15 +73,21 @@ satisfies is the same fault three ways. The question is never "does the check ex
    the claim it supported was false - a number right about the wrong thing, which is the
    family this document is about, found in the check rather than in the app.
 
-10. **A reference that resolves and does not point.** A verdict id was typed by hand before the
-    send that would have returned it existed, and it looked exactly like a real one: same
-    prefix, same length, same alphabet. Nothing that reads an id could tell, and a marker
-    citing it would have certified a review with a reference to nothing - failing silently at
-    the point of use, visible only to something that actually follows the reference. Caught
-    before the marker was written, because the marker was refused while the id was missing.
-    The rule it leaves: **never construct an identifier, use the returned one.** An id is not a
-    string in a format, it is a name for a thing that exists, and where the value is not
-    available the correct output is that it is not available.
+10. **An identifier typed before the thing it named existed.** This reviewer put a verdict id on
+    the YES for `fcbfaa0b` that it wrote by hand, in the same shape as every real one, in the same
+    message as the verdict itself. The real id came back from the send a second later; the invented
+    one names nothing and never would have. A release marker citing it would certify a review with
+    a reference that resolves to nothing, and no reader of that marker, now or in six months, could
+    tell it from a good one by looking. Every other instance here is a check that ran and did not
+    bind. This one is a reference that resolves and does not point - the same family one level out:
+    it fails silently at the point of use, and only something that actually follows the reference
+    can see it.
+
+    The rule: **never construct an identifier, use the returned one.** An id is not a string in a
+    format, it is a name for a thing that exists. Where the value is not yet available, the correct
+    output is that it is not yet available - the implementer refused to write a marker around a
+    missing id an hour before this happened, and that refusal was right for exactly this reason.
+
 11. **A test that asserts the feature exists rather than that it does the thing.** The font
     prefetch's first assertion was that a prefetch had been _planned_, and a mutant that only
     prefetched after the turn passed it. The rewrite moved the assertion onto the destination
@@ -99,14 +105,12 @@ satisfies is the same fault three ways. The question is never "does the check ex
     reading the label it printed (`pages=none why=save-data`) rather than the requests the
     browser made, so an app that fetched 540-545 from the CDN while printing that label passed.
 
-The tenth is the one to read first, because the others fail where they are used and can be
-caught there and that one does not.
-
 The seventh, the eighth and the ninth are the general ones, and they are the reason this
 document exists. An instrument is not exempt from the rules it enforces: the thing that
 measures has to be measured by something it does not control, or a fix to it is a guess with
 good intentions. And an artifact nobody rendered is unmeasured, however green the suite is
-above it.
+above it. The tenth is the one to read first, because the others fail where they are used and
+can be caught there and that one does not.
 
 ## The rule the ninth instance leaves
 
