@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { SURFACES, CHANNELS, surfaceOf, coverage } from '../js/core/traceSurfaces.js';
 import { surfaceGroups, coverageLine, buildDebugPanelHTML } from '../js/views/debugPanel.js';
+import { perfMark, perfReset, perfSetVerbose, perfSnapshot } from '../js/core/perf.js';
 import { SETTINGS_SECTIONS, SETTINGS_GROUPS } from '../js/views/settings.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,23 +38,47 @@ test('the instrument has one door, in Settings -> Developer options', () => {
   );
 });
 
+/**
+ * A CALL, NOT A MENTION. The first version of this guard asked whether the source
+ * contained the string `'render.hadith'`, so a comment saying "render.hadith is the next
+ * head's wrapper" made a surface that has no wrapper pass as covered - and the coverage
+ * claim is the thing a reader will trust. Main's mutant found it. The pattern below
+ * requires the trace call itself, with the name as its first argument.
+ */
+const TRACE_CALL =
+  /(?:traced|traceSync|traceAsync|traceMark|traceRoute|traceDrawn|perfSpan|perfMark)\(\s*['"`]/;
+
+function wrappedIn(sources, name) {
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const shape = name.endsWith('.')
+    ? new RegExp(`${TRACE_CALL.source}${esc}[A-Za-z0-9_.]*['"\`]`)
+    : new RegExp(`${TRACE_CALL.source}${esc}['"\`]`);
+  return shape.test(sources);
+}
+
 test('every surface declared traced is actually wrapped, and every wrap is declared', () => {
-  // The registry is a claim about the code, so the code is read: a surface that is
-  // declared traced with no trace call behind it would make the panel claim coverage it
-  // does not have, which is the fault this file exists to prevent.
-  // The registry itself names every signal, so it is not evidence that a wrapper exists.
-  const sources = walk('js')
-    .filter((f) => !f.endsWith(join('core', 'traceSurfaces.js')))
-    .map((f) => read(f))
-    .join('\n');
+  // js/ AND sw.js: the service worker lives outside js/, and leaving it out of the walk is
+  // how a channel the panel reports on could have had no guard at all.
+  const sources = [...walk('js'), 'sw.js'].map((f) => read(f)).join('\n');
   for (const surface of SURFACES) {
-    for (const signal of surface.signal) {
-      if (signal === 'mushaf.page.' || signal === 'route.') continue; // internal to the reader
-      const wrapped = sources.includes(`'${signal}'`) || sources.includes(`"${signal}"`);
+    assert.ok(
+      !surface.traced || (surface.wrapped || []).length > 0,
+      `${surface.id}: a traced surface names the call that wraps it`
+    );
+    for (const name of surface.wrapped || []) {
       assert.equal(
-        wrapped,
+        wrappedIn(sources, name),
         surface.traced,
-        `${surface.id}: registry says traced=${surface.traced}, the code ${wrapped ? 'writes' : 'does not write'} a ${signal} line`
+        `${surface.id}: registry says traced=${surface.traced}, the code ${wrappedIn(sources, name) ? 'calls' : 'does not call'} a trace wrapper for ${name}`
+      );
+    }
+  }
+  for (const channel of CHANNELS) {
+    for (const name of channel.wrapped || []) {
+      assert.equal(
+        wrappedIn(sources, name),
+        channel.traced,
+        `${channel.id}: registry says traced=${channel.traced}, the code ${wrappedIn(sources, name) ? 'calls' : 'does not call'} a trace wrapper for ${name}`
       );
     }
   }
@@ -112,4 +137,26 @@ test('a line is attributed to the surface that wrote it', () => {
   assert.equal(surfaceOf({ name: 'render.library' }), 'library');
   assert.equal(surfaceOf({ name: 'offline.batch' }), 'download');
   assert.equal(surfaceOf({ name: 'method.something' }), 'app');
+});
+
+/**
+ * (2026-12-30, Main's NO on 6bcc0a1b) THE HEADLINE CAN BE THE STALL. `!always` kept the
+ * slowest line away from every felt stall, because since the long-task fix a stall carries
+ * always:true - so the panel showed "Slowest 13ms render.library" above a list containing a
+ * 151ms main.longtask. This is the measured case, as a test.
+ */
+test('the slowest line can be the felt stall, not just the slowest method', () => {
+  perfReset();
+  perfSetVerbose(true);
+  try {
+    perfMark('main.longtask', 151, { always: true, after: 'boot' });
+    perfMark('method.render.library', 13, { screen: 'library' });
+    const snapshot = perfSnapshot();
+    assert.ok(snapshot.slowest, 'a slowest line exists');
+    assert.equal(snapshot.slowest.name, 'main.longtask', 'the 151ms stall is the headline');
+    assert.equal(snapshot.slowest.ms, 151);
+  } finally {
+    perfReset();
+    perfSetVerbose(false);
+  }
 });

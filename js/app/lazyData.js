@@ -174,11 +174,21 @@ export function ensureGlyphFontFace(page) {
   const request = fetchWithTimeout(MUSHAF_GLYPH_FONT_URL(key), { cache: 'force-cache' })
     .then(async (res) => {
       if (!res.ok) {
-        traceMark('glyphFont.fetch', startedFetch, { page: key, ok: 0, status: res.status });
+        traceMark('glyphFont.fetch', startedFetch, {
+          page: key,
+          ok: 0,
+          status: res.status,
+          screen: 'mushaf',
+        });
         return { ok: false, bytes: 0, reason: `http ${res.status}` };
       }
       const buf = await res.arrayBuffer();
-      traceMark('glyphFont.fetch', startedFetch, { page: key, ok: 1, bytes: buf.byteLength });
+      traceMark('glyphFont.fetch', startedFetch, {
+        page: key,
+        ok: 1,
+        bytes: buf.byteLength,
+        screen: 'mushaf',
+      });
       // The smallest page font in this set is 40KB and the largest 200KB; a file
       // far below that is truncated, which no font error event would report.
       if (buf.byteLength < 20000) {
@@ -227,7 +237,12 @@ export function ensureGlyphFontFace(page) {
         reason = `face failed: ${err?.message || err}`;
         usable = false;
       }
-      traceMark('glyphFont.face', startedFace, { page: key, ok: usable ? 1 : 0, why: reason });
+      traceMark('glyphFont.face', startedFace, {
+        page: key,
+        ok: usable ? 1 : 0,
+        why: reason,
+        screen: 'mushaf',
+      });
       traceRoute('faceLoaded', key, { ok: usable ? 1 : 0 });
       if (!usable) return { ok: false, bytes: buf.byteLength, buffer: buf, reason };
       markGlyphFontReady(key);

@@ -298,7 +298,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
-        ? `${ms(snapshot.slowest.ms, lang, unit)} — ${snapshot.slowest.name}`
+        ? `${ms(snapshot.slowest.ms, lang, unit)} — ${String(snapshot.slowest.name).replace(/^method\./, '')}`
         : '—'
     }</span></p>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
@@ -347,7 +347,7 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   lines.push(
     `${label(labels, 'slowest')}: ${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
-        ? `${digits(Math.round(snapshot.slowest.ms), lang)} ${unit} — ${snapshot.slowest.name}`
+        ? `${digits(Math.round(snapshot.slowest.ms), lang)} ${unit} — ${String(snapshot.slowest.name).replace(/^method\./, '')}`
         : '—'
     }`
   );

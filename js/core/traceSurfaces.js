@@ -33,15 +33,27 @@
  * browser, so the adhkar screen is covered by `library` rather than a surface of its own.
  */
 export const SURFACES = [
-  { id: 'mushaf', traced: true, signal: ['mushafSwipe.', 'mushaf.page.', 'route.'] },
-  { id: 'tasbih', traced: true, signal: ['render.tasbih'] },
-  { id: 'search', traced: true, signal: ['render.search'] },
-  { id: 'library', traced: true, signal: ['render.library'] },
-  { id: 'download', traced: true, signal: ['offline.batch'] },
-  { id: 'settings', traced: false, signal: ['render.settings'] },
-  { id: 'hadith', traced: false, signal: ['render.hadith'] },
-  { id: 'reader', traced: false, signal: ['render.reader'] },
-  { id: 'calendar', traced: false, signal: ['render.calendar'] },
+  {
+    id: 'mushaf',
+    traced: true,
+    // Lines that belong to this surface. `mushaf.page.*` and `route.*` are derived names
+    // written through a variable, so they attribute lines here but cannot witness a wrapper.
+    signal: ['mushafSwipe.', 'mushaf.page.', 'route.'],
+    wrapped: ['mushafSwipe.'],
+  },
+  { id: 'tasbih', traced: true, signal: ['render.tasbih'], wrapped: ['render.tasbih'] },
+  { id: 'search', traced: true, signal: ['render.search'], wrapped: ['render.search'] },
+  { id: 'library', traced: true, signal: ['render.library'], wrapped: ['render.library'] },
+  { id: 'download', traced: true, signal: ['offline.batch'], wrapped: ['offline.batch'] },
+  {
+    id: 'settings',
+    traced: false,
+    signal: ['render.settings'],
+    wrapped: ['render.settings'],
+  },
+  { id: 'hadith', traced: false, signal: ['render.hadith'], wrapped: ['render.hadith'] },
+  { id: 'reader', traced: false, signal: ['render.reader'], wrapped: ['render.reader'] },
+  { id: 'calendar', traced: false, signal: ['render.calendar'], wrapped: ['render.calendar'] },
 ];
 
 /**
@@ -50,10 +62,10 @@ export const SURFACES = [
  * it does not.
  */
 export const CHANNELS = [
-  { id: 'service worker', traced: false },
-  { id: 'storage', traced: false },
-  { id: 'network', traced: false },
-  { id: 'background work', traced: false },
+  { id: 'service worker', traced: false, wrapped: ['sw.'] },
+  { id: 'storage', traced: false, wrapped: ['storage.'] },
+  { id: 'network', traced: false, wrapped: ['fetch.'] },
+  { id: 'background work', traced: false, wrapped: ['timer.'] },
 ];
 
 /** Which surface one trace entry belongs to. Unknown lines belong to the app itself. */

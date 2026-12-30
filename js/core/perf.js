@@ -116,7 +116,13 @@ export function perfMark(name, ms, extra, source = 'app') {
   }
   // The slowest is a statement about time, so only timed work competes for it:
   // an error mark (0ms, always kept) must not become the headline.
-  if (ms > 0 && !always && (!slowest || entry.ms > slowest.ms)) slowest = { ...entry };
+  // (2026-12-30, Main's NO on 6bcc0a1b) THE HEADLINE MUST BE ABLE TO BE THE STALL. `!always`
+  // was here to keep a 0ms error mark off the slowest line, but `ms > 0` already does that,
+  // and since the long-task fix every felt stall carries `always: true` - so the one line a
+  // reader most needs as the headline was the one line excluded from it. Measured on the
+  // head before this fix: a 151ms main.longtask kept, and the panel's "Slowest" reading
+  // 13ms render.library above it. The panel contradicted itself in its own screenshot.
+  if (ms > 0 && (!slowest || entry.ms > slowest.ms)) slowest = { ...entry };
   return push(entry);
 }
 
