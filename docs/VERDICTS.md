@@ -17,6 +17,8 @@ untrue, which is the failure this file exists to stop.
 | agentmsg-01MB4F5S5EEMMY26X62MGVS76R | fcbfaa0b3adb111377a5987590eb1ec149d74af2 | YES, shipped as 5.17.399                                                                | Main       | 2026-12-30 23:55 |
 | agentmsg-01MB4GJQSKQSP4FAMYD6ASJ26X | cf1064da4588cb63555f73467f580bb12d135508 | NO, four fixes                                                                          | Main       | 2026-12-31 00:19 |
 | agentmsg-01MB4J1MZ4QND8FECQ28X6V6GB | c8969d42c3dec0d42420d1f203a32712ea52438b | YES on that head, NOT shipped: one page ahead changed the plan line and not the network | Main       | 2026-12-31 00:45 |
+| agentmsg-01MB4H8BS3PZ89SG3TXFZ1JZ8D | 7bb64cf72374b62c402876e3ae44609d49a451a4 | YES, shipped as 5.17.400 | Main | 2026-12-31 00:31 |
+| agentmsg-01MB4JC5CR35G86K4DE3GMFXFS | 24779a33349130268dd9ec19b33f50b7234c65a2 | YES, 5.17.401 | Main | 2026-12-31 00:50 |
 
 ## Voided
 

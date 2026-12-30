@@ -1,3 +1,7 @@
+# v5.17.401 - The page you are about to turn to now loads before you get there, on any phone
+
+- The printed page for the page you are about to turn to now loads before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.
+
 # v5.17.400 - The page you are about to turn to now loads before you get there
 
 - The pages you are about to turn to now load their printed page before you get there, so the turn after the first no longer waits for it. On a connection the browser reports as slow or metered it holds back, and where the browser reports nothing at all it holds back rather than guess.
