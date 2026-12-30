@@ -862,11 +862,24 @@ export function bindGlobalEvents() {
   // top, and the hardware back. A pointermove still reveals - a mouse approaching
   // the bar is not a tap on a word, and the click that follows it now opens the
   // verse anyway because the handlers no longer consume a reveal.
+  // (v5.17.387) THE SKIP IS FOR A TAP, NOT FOR A MOUSE MOVING - and the comment
+  // directly above already said so while the code did the opposite.
+  //
+  // Since 384 every glyph on the printed page carries
+  // data-action="mushaf-ayah-tap" (138 of 138 on page 3), and this handler was
+  // bound to pointermove as well as pointerdown. So a mouse moving over the text
+  // was read as "a tap on a verse" and revealed nothing: on a fullscreen mushaf
+  // page a desktop reader could not bring the chrome back by moving the mouse at
+  // all - only by the handle, wheel-up, or the hardware back. Measured at
+  // 1280x720 on page 4: four distinct moves over text, zero revealed; the one
+  // move that landed between rows, off a glyph, revealed.
+  //
+  // The exclusion stays exactly as it was for pointerdown, where it is correct:
+  // a pointerdown on a glyph IS a tap, and that tap opens the verse.
+  const onVerseTarget = (e) =>
+    Boolean(e.target?.closest?.('[data-action="mushaf-ayah-tap"], [data-action="word-tap"]'));
   const chromeActivity = (e) => {
-    const onVerse = e.target?.closest?.(
-      '[data-action="mushaf-ayah-tap"], [data-action="word-tap"]'
-    );
-    if (onVerse) return;
+    if (e.type === 'pointerdown' && onVerseTarget(e)) return;
     resetFsControlsIdleTimer();
   };
   document.addEventListener('pointermove', chromeActivity, { passive: true });
