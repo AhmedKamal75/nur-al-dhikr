@@ -3880,8 +3880,11 @@ a.view-sheet__row {
    scrollbar at rest. The fade appears only while there is more below, and goes when the reader
    reaches the end. No words, no i18n: the geometry says it. */
 .debug-panel__scroll.is-fading {
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+  /* (2026-12-31, Main) 28px was exactly one row, so the fade dimmed "calendar not wired" - a row
+     that already carries a muted state word - and read as that row's state rather than as the edge
+     of a list. 52px crosses two rows with the top of the gradient nearly clear. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.18) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.18) 100%);
 }
 .debug-panel__actions {
   display: flex;

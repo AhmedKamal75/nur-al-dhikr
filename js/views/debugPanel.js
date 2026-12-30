@@ -354,7 +354,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          no separator dot, and nothing left to wrap. -->
     <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">Prefetch</span><span class="debug-panel__value">${(() => {
       const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
-      return `${plan.reason}, ${plan.ahead} ahead`;
+      return `${plan.reason} \u2014 ${plan.ahead} ahead`;
     })()}</span></p>
     <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
     <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>

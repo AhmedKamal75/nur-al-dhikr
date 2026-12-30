@@ -161,7 +161,7 @@ test('a backward turn plans backward, not forward', async ({ page }) => {
   ).toBe(true);
 });
 
-test('a browser that will not describe the connection still fetches one page ahead', async ({
+test('a browser that will not describe the connection still fetches two pages ahead', async ({
   browser,
 }) => {
   // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING. Backing off to zero made the head inert on
@@ -195,10 +195,13 @@ test('a browser that will not describe the connection still fetches one page ahe
   expect(plans.length, 'the decision is recorded').toBeGreaterThan(0);
   const first = plans[0];
   expect(first.why).toBe('unknown');
-  expect(first.pages).toBe('541');
-  expect(faces, 'exactly one page ahead was requested').toContain(541);
+  // (2026-12-31, Main, measured) TWO, because ONE bought nothing: the plan's first page is the
+  // prepared neighbour the swipe fetches on every connection class. The page that proves the
+  // prefetch contributed is dest+1, and nothing beyond it.
+  expect(first.pages).toBe('541,542');
+  expect(faces, 'the page beyond the prepared neighbour was requested').toContain(542);
   expect(
-    faces.filter((n) => n > 541),
+    faces.filter((n) => n > 542),
     'and never four'
   ).toEqual([]);
   await context.close();

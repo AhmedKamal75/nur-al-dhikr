@@ -41,8 +41,16 @@ export function setFontPrefetchFetcher(fn) {
 export const AHEAD_GOOD = 4;
 export const AHEAD_MEDIUM = 2;
 export const AHEAD_MINIMAL = 0;
-/** One page, for a connection the browser will not describe. */
-export const AHEAD_UNKNOWN = 1;
+/**
+ * Two pages, for a connection the browser will not describe.
+ *
+ * (2026-12-31, Main, measured) ONE WAS NOTHING. The plan's first page is always the prepared
+ * neighbour, which the swipe fetches on every connection class, so a one-page plan changed the
+ * label and left the network identical: cold open of 540 then a turn to 541 requested 540, 539,
+ * 541, 542 on BOTH 0-ahead and 1-ahead. The first page a prefetch can actually contribute is the
+ * one AFTER the destination - dest+1 - so two is the smallest number that changes anything.
+ */
+export const AHEAD_UNKNOWN = 2;
 
 /**
  * The plan for one page, as a pure function of the connection facts. Exported so the

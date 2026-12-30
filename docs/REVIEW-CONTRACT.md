@@ -89,13 +89,13 @@ satisfies is the same fault three ways. The question is never "does the check ex
     missing id an hour before this happened, and that refusal was right for exactly this reason.
 
     **Coda, same night, the other way to get it wrong.** A head's sha went into a message by hand
-    and came out one character short - forty characters typed as thirty-nine, one group of eight
-    dropped. It looked exactly like a sha, it was relayed onwards as written, and the only reason
-    nothing was signed with it is that the person passing it on checked it against the branch. So
-    there are two ways to lose an identifier in one night: **invent it** (a verdict id written
-    before the send that would have returned it existed) and **transcribe it** (a sha retyped into
-    prose). Both produce a string that looks right and points at nothing, and in both cases the
-    only thing that caught it was something that followed the reference instead of reading it.
+    and came out wrong. It looked exactly like a sha and it was relayed onwards as written; it was
+    two characters short, with its middle shifted, so it named nothing. What caught it was not care
+    but a tool: git was asked to resolve it and answered "not a valid object name". So there are
+    two ways to lose an identifier in one night: **invent it** (a verdict id written before the
+    send that would have returned it existed) and **transcribe it** (a sha retyped into prose).
+    Both produce a string that looks right and points at nothing, and in both cases the only thing
+    that caught it was something that followed the reference instead of reading it.
 
     The rule that covers both: **read the identifier from the source, or use the value a tool
     returned, and never retype one** - not into a message, not into a marker, not into a document.

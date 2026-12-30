@@ -33,9 +33,14 @@ test('the prefetch plan backs off on a metered or slow connection', () => {
   // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING: one page ahead - the page he is about to
   // turn to - because that face is data the turn was going to spend anyway, and because backing
   // off to zero made the whole head inert on every iPhone.
+  // (2026-12-31, Main, measured) ONE WAS NOTHING: the plan's first page is always the prepared
+  // neighbour, which the swipe fetches on every connection class, so a one-page plan changed the
+  // label and left the network identical. TWO is the smallest number that reaches a page nothing
+  // else fetches - dest+1 - and it is still never four.
   assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_UNKNOWN, reason: 'unknown' });
   assert.deepEqual(prefetchPlan({}), { ahead: AHEAD_UNKNOWN, reason: 'unknown' });
-  assert.equal(pagesAhead(540, 1, AHEAD_UNKNOWN, 604).length, 1, 'one page, never four');
+  assert.equal(pagesAhead(540, 1, AHEAD_UNKNOWN, 604).length, 2, 'two pages, never four');
+  assert.deepEqual(pagesAhead(540, 1, AHEAD_UNKNOWN, 604), [541, 542]);
 });
 
 test('the plan looks in the direction of travel, and never off the end of the mushaf', () => {
