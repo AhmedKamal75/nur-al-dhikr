@@ -572,7 +572,9 @@ file is, how many rows it has, where it came from, and what the app is allowed t
   items of all nine files (adhkar 170, asma 99, daily-sunnah 69, duas 329, pdf-duas 75, prophet-duas
   59, quranic 103, reflections 68, special-days 23), not one file: Sahih 468, Quran 372, Hasan 113,
   Daif 10, Custom 5, Unknown 25, Athar 2. `Unknown` renders
-  `missingData.grade-unknown` ("Unverified") rather than a claim. A `Custom` grade renders its
+  `missingData.grade-unknown` ("No grade given" / «بدون حكم») rather than a claim - the word the
+  library uses since 5.17.389, which says we have not recorded a grade rather than that the card is
+  ungraded. A `Custom` grade renders its
   `custom_grade` text. **17 items** carry a non-empty `review` string; those render
   `content.reviewPending` ("Unconfirmed attribution — verify before relying on it") on the card, in
   the share image, and in the share/copy text. The internal review reason stays in the data and is
