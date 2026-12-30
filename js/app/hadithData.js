@@ -4,6 +4,7 @@
  */
 
 import { rt } from './rt.js';
+import { parseTextOffThread } from '../core/jsonParseWorker.js';
 import { fetchJSON, fetchDataResponse, isMissingResourceError } from './net.js';
 
 import { HADITH_BOOK_URL, HADITH_INDEX_URL, VIEWS } from '../core/config.js';
@@ -45,74 +46,14 @@ export function resetHadithBookFetches() {
  * responsive; if workers are unavailable (or the worker itself fails),
  * fall back to the main-thread parse so the feature never regresses.
  */
-let jsonParseWorker = null;
-let jsonParseReqId = 0;
-// (v4.3) pending parse requests keyed by request id, routed by ONE
-// persistent listener through routeWorkerReply() — extracted so the v4.1
-// cross-resolution bug class (parallel book parses resolving each other's
-// documents) has a direct unit test.
-const pendingParses = new Map();
-
-/** Route one worker reply to its pending request (pure over the map).
- *  @returns {boolean} true when the reply matched a pending request. */
-export function routeWorkerReply(pending, msg) {
-  if (!pending || !msg || typeof msg !== 'object') return false;
-  const entry = pending.get(msg.id);
-  if (!entry) return false;
-  pending.delete(msg.id);
-  if (msg.ok) entry.resolve(msg.value);
-  else entry.reject(new Error(msg.message || 'worker parse failed'));
-  return true;
-}
+// (v5.17.386) The worker itself moved to core/jsonParseWorker.js so the library
+// tier can parse its 2.25MB through the same mechanism instead of a second one.
+// routeWorkerReply is re-exported because its test imports it from here.
+export { routeWorkerReply } from '../core/jsonParseWorker.js';
 
 async function parseLargeJSON(response) {
   const text = await response.text();
-  if (typeof Worker === 'undefined') return JSON.parse(text);
-  try {
-    if (!jsonParseWorker) {
-      // Requests carry an id: several books can parse concurrently on the
-      // SAME worker, and each reply must be correlated to its request — a
-      // naive shared listener resolved every caller with the FIRST book's
-      // document (caught by the v4.1 browser smoke test).
-      const src = `self.onmessage = (e) => {
-        try {
-          self.postMessage({ id: e.data.id, ok: true, value: JSON.parse(e.data.text) });
-        } catch (err) {
-          self.postMessage({ id: e.data.id, ok: false, message: String(err && err.message) });
-        }
-      };`;
-      // The blob URL can be revoked the moment the worker exists: the
-      // worker keeps its own reference (v4.2 — the URL previously leaked).
-      const blobUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
-      try {
-        jsonParseWorker = new Worker(blobUrl);
-      } finally {
-        URL.revokeObjectURL(blobUrl);
-      }
-      jsonParseWorker.addEventListener('message', (ev) => {
-        routeWorkerReply(pendingParses, ev.data);
-      });
-      jsonParseWorker.addEventListener('error', () => {
-        // Worker-level failure: reject EVERYTHING still pending (the
-        // per-request path can no longer succeed) and reset so a later
-        // parse re-creates the worker instead of posting into a void.
-        for (const entry of pendingParses.values()) {
-          entry.reject(new Error('worker error'));
-        }
-        pendingParses.clear();
-        jsonParseWorker = null;
-      });
-    }
-    const worker = jsonParseWorker;
-    return await new Promise((resolve, reject) => {
-      const id = ++jsonParseReqId;
-      pendingParses.set(id, { resolve, reject });
-      worker.postMessage({ id, text });
-    });
-  } catch (err) {
-    console.warn('[hadith] worker parse unavailable — using main thread', err);
-    return JSON.parse(text);
-  }
+  return parseTextOffThread(text);
 }
 
 /** fetchJSON for LARGE payloads: same contract, but parses via the worker. */
