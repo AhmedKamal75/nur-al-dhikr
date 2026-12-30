@@ -3166,7 +3166,7 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 
 job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text corpus, per-group status, a storage meter, and a pointer to reciter-audio downloads (which stay per-reciter in Audio).
 
-- exports: `renderOffline` (function)
+- exports: `rowAction` (function), `renderOffline` (function)
 - emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-remove-fonts`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
 - i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.group.mushafFontsHint`, `offline.groupAbout` (+19 more)
@@ -5481,6 +5481,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `rootStudyEntryFor`: `js/domain/wordStudy.js`
 - `roundUpToUnit`: `js/domain/zakat.js`
 - `routeWorkerReply`: `js/app/hadithData.js`, `js/core/jsonParseWorker.js`
+- `rowAction`: `js/views/offline.js`
 - `rowsForPage`: `js/domain/mushafGlyphRows.js`
 - `rt`: `js/app/rt.js`
 - `ruleEnabled`: `js/domain/tajweed.js`
@@ -8584,6 +8585,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `routes`: `js/app/renderer.js`, `js/core/config/views.js`, `js/ui/shell.js`
 - `routeworkerreply`: `js/app/hadithData.js`, `js/core/jsonParseWorker.js`
 - `routing`: `js/app/inputs.js`
+- `rowaction`: `js/views/offline.js`
 - `rows`: `js/app/offlineProbe.js`, `js/domain/mushafGlyphRows.js`, `js/views/category.js`, `js/views/debugPanel.js`
 - `rowsforpage`: `js/domain/mushafGlyphRows.js`
 - `rule`: `js/app/dataCache.js`, `js/core/config/nav.js`, `js/core/config/quran.js`, `js/core/i18n/plural.js`, `js/domain/hadithClipboard.js`, `js/domain/khatma.js`, `js/domain/sessionFlags.js`, `js/domain/tajweed.js`, `js/domain/tajweedLessons.js`, `js/domain/tajweedPractice.js`, `js/domain/tajweedRules.js`, `js/ui/overlayPress.js`, `js/views/mushafAyahMarkup.js`, `js/views/tajweedPracticeView.js`, `js/views/tajweedSettings.js`
@@ -9618,7 +9620,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
 - `tests/mushaf-fit-door.test.js` — (v5.17.388) the way back from manual zoom. A pinch, a ctrl+wheel or a nudge of the size slider calls takeoverManualZoom(), which dispatches autoFit: false and persists it. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/mushaf-font-cache.test.js` — The 604 printed-page faces have a bucket, a list and a row of their own. (2026-12-30) Ahmed photographed the same page looking right online and like a different page offline, while the app said «Down… (pins: `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/domain/offline.js`)
-- `tests/mushaf-fonts-removal.test.js` — the faces a reader can take back, and the toast that has to ask the row's question. (2026-12-30, verdict fa18e628) Blocker 1: nothing in the app deleted (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
+- `tests/mushaf-fonts-removal.test.js` — the faces a reader can take back, and the toast that has to ask the row's question. (2026-12-30, verdict fa18e628) Blocker 1: nothing in the app deleted (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/views/offline.js`)
 - `tests/mushaf-fonts-resumption.test.js` — the hint's promise, held. «ولو وقف بيكمل من حيث ما وقف» is a promise in reader-facing text. This drives the REAL batch runner twice against a cache: once with the run stopped partway, (pins: `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/domain/offline.js`)
 - `tests/mushaf-glance-credit.test.js` — a glance is not a day, a streak or a second of reading. (2026-12-29) The reviewer's protocol, made into an assertion, in its own file (pins: `../js/app/mushafDwell.js`, `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/domain/statistics.js`)
 - `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)

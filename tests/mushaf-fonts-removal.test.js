@@ -16,7 +16,8 @@ import { join } from 'node:path';
 import { actions, store } from '../js/core/state.js';
 import { initialState } from '../js/core/state/initial.js';
 import { clickHandlers } from '../js/app/handlers/offline.js';
-import { renderOffline } from '../js/views/offline.js';
+import { renderOffline, rowAction } from '../js/views/offline.js';
+import { formatBytes } from '../js/core/utils.js';
 import {
   essentialsAutoBlocker,
   removeMushafFonts,
@@ -152,7 +153,7 @@ test('removing the faces frees the bucket and the row together', async () => {
   store.dispatch(actions.setOfflineProbe({ mushafFonts: { total: 604, present: 0 } }));
   const html = renderOffline(store.getState());
   const row = html
-    .split('<div class="offline-row">')
+    .split('<div class="offline-row"')
     .find((chunk) => chunk.includes('data-group="mushafFonts"'));
   assert.ok(row, 'the faces row is on the screen');
   assert.doesNotMatch(row, /Downloaded before/, `no evicted sentence after a removal: ${row}`);
@@ -224,7 +225,7 @@ test('the row has three states and they say three different things', () => {
       offlineProbe: probe,
     });
     return html
-      .split('<div class="offline-row">')
+      .split('<div class="offline-row"')
       .find((chunk) => chunk.includes('data-group="mushafFonts"'));
   };
   const never = row({ mushafFonts: { total: 604, present: 0 } }, {});
@@ -245,4 +246,70 @@ test('the row has three states and they say three different things', () => {
     /\d+ of \d+/,
     'a real partial download keeps the count, where it is the honest answer'
   );
+});
+
+test('the button follows the state it sits beside, for every row', () => {
+  // Never downloaded says Download, not Repair: a reader looking at "Not
+  // downloaded" and a Repair button is told he broke something he never touched.
+  assert.equal(rowAction({ total: 604, present: 0 }, undefined), 'download');
+  // Downloaded and gone says Repair, because that is the state with something
+  // to mend.
+  assert.equal(rowAction({ total: 604, present: 0 }, { done: 604, total: 604, at: 1 }), 'repair');
+  // A real partial download is a repair.
+  assert.equal(rowAction({ total: 604, present: 300 }, undefined), 'repair');
+  // Here already: nothing to fetch.
+  assert.equal(rowAction({ total: 604, present: 604 }, undefined), 'none');
+  // No probe at all is not evidence of a gap: offer the download.
+  assert.equal(rowAction(null, undefined), 'download');
+});
+
+test('the rendered rows agree with that rule', () => {
+  const base = initialState();
+  const html = (probe, offline) =>
+    renderOffline({ ...base, settings: { ...base.settings, offline }, offlineProbe: probe });
+  const rowOf = (out, group) =>
+    out.split('<div class="offline-row"').find((c) => c.includes(`data-offline-row="${group}"`));
+
+  const never = rowOf(html({ mushafFonts: { total: 604, present: 0 } }, {}), 'mushafFonts');
+  assert.match(never, /Download/, 'never downloaded offers a download');
+  assert.doesNotMatch(never, /Repair/, 'and never says repair');
+
+  const gone = rowOf(
+    html(
+      { mushafFonts: { total: 604, present: 0 } },
+      { mushafFonts: { done: 604, total: 604, at: 1 } }
+    ),
+    'mushafFonts'
+  );
+  assert.match(gone, /Repair/, 'downloaded and gone offers a repair');
+
+  const partial = rowOf(html({ mushafFonts: { total: 604, present: 300 } }, {}), 'mushafFonts');
+  assert.match(partial, /Repair/, 'a partial download offers a repair');
+
+  const here = rowOf(
+    html(
+      { mushafFonts: { total: 604, present: 604 } },
+      { mushafFonts: { done: 604, total: 604, at: 1 } }
+    ),
+    'mushafFonts'
+  );
+  assert.doesNotMatch(
+    here,
+    /data-action="offline-download-group"/,
+    'a complete row offers no download'
+  );
+});
+
+test('the essentials sentence carries the same figure the rows carry', () => {
+  const base = initialState();
+  const en = renderOffline({
+    ...base,
+    settings: { ...base.settings, language: 'en', offline: {} },
+  });
+  const sum = formatBytes((3 + 5) * 1024 * 1024, 'en');
+  assert.ok(
+    en.includes(`(about ${sum})`),
+    `the sentence states the rows' own sum (${sum}), not a number typed into the string`
+  );
+  assert.doesNotMatch(en, /\(about 3 MB\)/, 'the old hardcoded 3 MB is gone');
 });

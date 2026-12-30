@@ -25,6 +25,31 @@ function fmtDate(at, lang) {
   }
 }
 
+/**
+ * (2026-12-30, Main's ruling) ONE RULE FOR ALL SEVEN ROWS, and the button follows
+ * the state it sits beside.
+ *
+ * The screen showed "Not downloaded" with a Repair button on three rows and
+ * "Not downloaded" with a Download button on two others, two rows apart: a reader
+ * was told he had broken something he never touched. The states are the same
+ * three the status line uses, so the action reads them the same way.
+ *
+ * @returns {'download'|'repair'|'none'} what the row offers
+ */
+export function rowAction(measured, stored) {
+  if (!measured || !(Number(measured.total) > 0)) return 'download';
+  const missing = Math.max(0, Number(measured.total) - Number(measured.present));
+  if (missing === 0) return 'none'; // it is here: nothing to fetch
+  if (missing === Number(measured.total)) {
+    // Never downloaded says Download; a row that WAS downloaded and lost its
+    // files says Repair, because that is the state that has something to mend.
+    return stored && Number(stored.total) > 0 && Number(stored.done) >= Number(stored.total)
+      ? 'repair'
+      : 'download';
+  }
+  return 'repair'; // a real partial download is the one state that is a repair
+}
+
 function groupStatusHTML(status, group, lang, probe, unknown = false) {
   // (CR-99) What the caches say beats what the last job said. A measured row
   // leads with the gap and never shows a date beside one; a measured complete
@@ -118,6 +143,20 @@ export function renderOffline(state) {
   // beside a tile quoting one book's file size reads as "everything costs
   // barely more than Bukhari".
   const downloadAllMB = sumGroupMB('sizeMB');
+  // (2026-12-30) THE ESSENTIALS SENTENCE READS THE SAME FIGURES THE ROWS DO. It
+  // carried "about 3 MB" typed into the string while the rows beside it said 3
+  // and 5, and the measured pair is 2.4 and 4.5 - the fault this branch spent the
+  // day fixing, in the one sentence that describes the download. The two ids are
+  // the two things the sentence names; the numbers come from the same list.
+  const essentialsSize = formatBytes(
+    OFFLINE_GROUPS.filter((g) => g.id === 'quran' || g.id === 'mushaf').reduce(
+      (n, g) => n + (Number(g.sizeMB) || 0),
+      0
+    ) *
+      1024 *
+      1024,
+    lang
+  );
   // (CR-105) How many groups the probe actually found on the device. Null when
   // the probe has not run or could not run: the line then shows the catalog size
   // only, because a count it cannot stand behind is the thing this screen spent
@@ -171,9 +210,10 @@ export function renderOffline(state) {
   const rows = OFFLINE_GROUPS.map((g) => {
     const mb = compressed ? g.gzMB : g.sizeMB;
     const measured = probe ? probe[g.id] : null;
-    const needsRepair = !!(measured && measured.total > 0 && measured.present < measured.total);
+    const action = rowAction(measured, status?.[g.id]);
+    const needsRepair = action === 'repair';
     return `
-    <div class="offline-row">
+    <div class="offline-row" data-offline-row="${g.id}">
       <span class="offline-row__icon">${icon('book', { size: 18 })}</span>
       <span class="offline-row__text">
         <span class="offline-row__name">${escapeHTML(t(`offline.group.${g.id}`, lang))}</span>
@@ -188,7 +228,11 @@ export function renderOffline(state) {
       </span>
       <div class="offline-row__actions">
         ${groupStatusHTML(status, g, lang, probe, state.offlineProbeUnknown === true)}
-        <button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon(needsRepair ? 'refresh' : 'download', { size: 14 })} ${escapeHTML(t(needsRepair ? 'offline.repair' : 'offline.downloadGroup', lang))}</button>
+        ${
+          action === 'none'
+            ? ''
+            : `<button type="button" class="btn btn--secondary btn--sm" data-action="offline-download-group" data-group="${g.id}" ${running ? 'disabled' : ''}>${icon(needsRepair ? 'refresh' : 'download', { size: 14 })} ${escapeHTML(t(needsRepair ? 'offline.repair' : 'offline.downloadGroup', lang))}</button>`
+        }
         ${
           // (2026-12-30, verdict fa18e628 blocker 1) The faces are the one
           // download with no other way back: nothing else in the app deletes
@@ -213,9 +257,9 @@ export function renderOffline(state) {
 
     <section class="offline-essentials offline-essentials--primary">
       <div class="panel__header"><h2>${t('offline.essentialsLabel', lang)}</h2></div>
-      <p class="panel__subtext">${t('offline.essentialsBody', lang)}</p>
+      <p class="panel__subtext">${t('offline.essentialsBody', lang, { size: essentialsSize })}</p>
       <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
-        <span class="mushaf-sheet__label">${essentialsAuto ? escapeHTML(t('offline.essentialsBody', lang)) : escapeHTML(t('offline.essentialsOff', lang))}</span>
+        <span class="mushaf-sheet__label">${essentialsAuto ? escapeHTML(t('offline.essentialsBody', lang, { size: essentialsSize })) : escapeHTML(t('offline.essentialsOff', lang))}</span>
         <span class="switch">
           <input type="checkbox" data-action="offline-toggle-essentials-auto" ${essentialsAuto ? 'checked' : ''} />
           <span class="switch__track"></span>

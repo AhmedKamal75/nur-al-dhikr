@@ -14,7 +14,7 @@ test('a stopped faces download carries on from where it left off', async ({ page
 
   await page.goto('#/offline');
   await page.locator('.view--offline details, .view--offline summary').first().click();
-  const row = page.locator('.offline-row', { has: page.locator('[data-group="mushafFonts"]') });
+  const row = page.locator('[data-offline-row="mushafFonts"]');
   await expect(row).toHaveCount(1, { timeout: 20000 });
 
   const bucket = () =>

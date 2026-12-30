@@ -71,10 +71,11 @@ beforeEach(() => {
 const settle = () => new Promise((r) => setTimeout(r, 250));
 
 const mushafRow = (html) => {
-  const at = html.indexOf('data-group="mushaf"');
-  assert.ok(at > 0, 'the mushaf row is on the screen');
-  const start = html.lastIndexOf('<div class="offline-row">', at);
-  return html.slice(start, html.indexOf('</div>', at) + 6);
+  const row = html
+    .split('<div class="offline-row"')
+    .find((chunk) => chunk.includes('data-offline-row="mushaf"'));
+  assert.ok(row, 'the mushaf row is on the screen');
+  return row;
 };
 
 test('the mushaf row says it was downloaded before, not that 605 files are missing', async () => {

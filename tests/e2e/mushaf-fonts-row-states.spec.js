@@ -11,7 +11,7 @@ for (const width of [320, 390]) {
   }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('#/offline');
-    const row = page.locator('.offline-row', { has: page.locator('[data-group="mushafFonts"]') });
+    const row = page.locator('[data-offline-row="mushafFonts"]');
     await expect(row).toHaveCount(1, { timeout: 20000 });
     const status = row.locator('.offline-row__status');
     await expect(status).toHaveText(/Not downloaded|غير محمّل/, { timeout: 20000 });

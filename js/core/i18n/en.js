@@ -400,7 +400,7 @@ export const en = {
   // size of the Qur'an text plus all 604 mushaf pages — not a round guess.
   'offline.essentialsLabel': 'Keep the Qur’an ready offline',
   'offline.essentialsBody':
-    'Nūr al-Dhikr downloads the Qur’an text and the whole mushaf once (about 3 MB), so they open with no connection at all. Turn it off to download only what you choose.',
+    'Nūr al-Dhikr downloads the Qur’an text and the whole mushaf once (about {size}), so they open with no connection at all. Turn it off to download only what you choose.',
   'offline.essentialsOff': 'Automatic offline download is off.',
   'offline.essentialsAlready': 'The Qur’an and mushaf are already downloaded for offline use.',
   'offline.clearStudy': 'Clear downloaded study data',
