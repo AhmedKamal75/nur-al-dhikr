@@ -34,6 +34,8 @@ Arabic: تلات أدعية كانت بتشاور على حديث مش فيه ك
 
 وواحد منهم كان عنوانه «دعاء عند الشراء» والكلام اللي فيه لدعاء الزواج، فالعنوان اتغير.
 
+Reviewed before the merge: agentmsg-01MB31MSBDZ12DJVFE9BW3ZHT5
+
 ## v5.17.388 - The page fits the screen again
 
 Date: 2026-12-30
