@@ -12,6 +12,7 @@
  * wrong on purpose rather than silently absent.
  */
 import { perfSnapshot, perfExport } from '../core/perf.js';
+import { surfaceOf, coverage } from '../core/traceSurfaces.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -38,6 +39,10 @@ const DEFAULT_LABELS = {
   units: 'Times in milliseconds',
   page: 'page',
   methods: 'Methods this session, slowest in bold',
+  surfaceApp: 'The app itself',
+  notTraced: 'Not traced yet',
+  quiet: 'traced, nothing recorded yet',
+  lastTurn: 'Last turn first',
   send: 'Send the log',
   clear: 'Clear',
 };
@@ -174,6 +179,85 @@ export function methodRows(snapshot = perfSnapshot(), limit = 40) {
     .join('');
 }
 
+/**
+ * (2026-12-30, Main's scope) GROUPED BY SURFACE, LAST TURN FIRST.
+ *
+ * Twenty-one lines for one page turn already needed grouping; six surfaces in one flat
+ * list is unusable. The group whose newest line is newest comes first, so the screen he
+ * was just on is at the top of the panel rather than somewhere below the fold, and the
+ * lines inside it run newest-first for the same reason.
+ */
+export function surfaceGroups(snapshot = perfSnapshot(), limitPerSurface = 12) {
+  const entries = (Array.isArray(snapshot.entries) ? snapshot.entries : []).filter(
+    (entry) => entry && entry.source !== 'harness'
+  );
+  const byId = new Map();
+  for (const entry of entries) {
+    const id = surfaceOf(entry);
+    if (!byId.has(id)) byId.set(id, { id, entries: [] });
+    byId.get(id).entries.push(entry);
+  }
+  return [...byId.values()]
+    .map((group) => {
+      const sorted = group.entries.slice().sort((a, b) => Number(b.at) - Number(a.at));
+      return {
+        id: group.id,
+        newestAt: Number(sorted[0] && sorted[0].at) || 0,
+        count: sorted.length,
+        lines: sorted.slice(0, limitPerSurface).map((entry) => {
+          const raw = String(entry.name || '');
+          const name = raw.startsWith('method.') ? raw.slice('method.'.length) : raw;
+          const fields = Object.entries(entry)
+            .filter(([key]) => !['at', 'ms', 'name', 'source'].includes(key))
+            .map(([key, value]) => `${key}=${value}`)
+            .join(' ');
+          return {
+            text: `[${group.id}] ${name} dur=${Number(entry.ms)}ms${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`,
+            at: Number(entry.at) || 0,
+          };
+        }),
+      };
+    })
+    .sort((a, b) => b.newestAt - a.newestAt);
+}
+
+/**
+ * THE LINE THAT KEEPS THE INSTRUMENT HONEST.
+ *
+ * A surface or a channel with no lines is two different silences, and the panel must not
+ * render them the same way: traced-and-quiet means the surface did no work, which is
+ * good news; not-traced means the panel cannot know, and saying nothing there would let
+ * silence read as health. He asked for the whole app and this head covers the screens, so
+ * the line names what is missing every time it is drawn, not in a commit message.
+ */
+export function coverageLine(labels, snapshot = perfSnapshot()) {
+  const state = coverage(snapshot);
+  const parts = [];
+  const missing = [...state.untraced, ...state.untracedChannels];
+  if (missing.length) {
+    parts.push(`${label(labels, 'notTraced')}: ${missing.join(', ')}`);
+  }
+  if (state.quiet.length) {
+    parts.push(`${state.quiet.join(', ')}: ${label(labels, 'quiet')}`);
+  }
+  return parts.join(' · ');
+}
+
+/** The grouped trace as the panel renders it: one heading per surface, newest first. */
+export function surfaceRows(labels, snapshot = perfSnapshot()) {
+  const groups = surfaceGroups(snapshot);
+  if (!groups.length) return '';
+  return groups
+    .map((group) => {
+      const name = group.id === 'app' ? label(labels, 'surfaceApp') : group.id;
+      const lines = group.lines
+        .map((line) => `<li class="debug-panel__trace-line">${line.text}</li>`)
+        .join('');
+      return `<li class="debug-panel__surface"><h3 class="debug-panel__surface-title">${name} <span class="debug-panel__surface-count">${group.count}</span></h3><ul class="debug-panel__trace">${lines}</ul></li>`;
+    })
+    .join('');
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
 export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
   const snapshot = perfSnapshot();
@@ -199,6 +283,10 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          page. The heading owns the id the modal is labelled by. -->
     <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
     ${head}
+    <!-- WHAT IT DOES NOT COVER, ABOVE THE FOLD. The line sat under the trace list and a
+         reader had to scroll past everything to find out the panel could not see the
+         service worker or the network. A caveat below the fold is a caveat not read. -->
+    <p class="debug-panel__coverage" data-debug-coverage>${coverageLine(labels, snapshot)}</p>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     <ul class="debug-panel__rows">${rows}</ul>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
@@ -210,7 +298,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
     <p class="debug-panel__units">${label(labels, 'methods')}</p>
-    <ul class="debug-panel__trace" data-debug-methods>${methodRows(snapshot)}</ul>
+    <ul class="debug-panel__groups" data-debug-methods>${surfaceRows(labels, snapshot) || `<li class="debug-panel__trace-line">${label(labels, 'empty')}</li>`}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)
       .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
       .join('')}</ul>
@@ -260,7 +348,12 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   );
   lines.push('');
   lines.push(label(labels, 'methods'));
-  for (const line of methodLines(snapshot)) lines.push(line.text);
+  for (const group of surfaceGroups(snapshot)) {
+    lines.push(`-- ${group.id} (${group.count})`);
+    for (const line of group.lines) lines.push(line.text);
+  }
+  lines.push('');
+  lines.push(coverageLine(labels, snapshot));
   lines.push('');
   lines.push('--- raw record');
   lines.push(perfExport());

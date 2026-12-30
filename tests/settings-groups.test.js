@@ -134,7 +134,7 @@ describe('groups partition the sections exactly once (rule 6)', () => {
       !setup.sections,
       'setup holds the deferred setup disclosure, not a setting accordion'
     );
-    assert.equal(SETTINGS_GROUPS.length, 7, 'seven shelves');
+    assert.equal(SETTINGS_GROUPS.length, 8, 'eight shelves');
     const html = renderSettings(richState());
     assert.ok(
       html.includes('class="panel settings-setup-disclosure panel--deferred"'),
@@ -161,7 +161,7 @@ describe('group hierarchy renders in both languages', () => {
       ) || [];
     // (v5.17.193, C25) 13: the twelve original accordions plus the one-row
     // "Spoken voice (Listen)" section, which lives in the audio group.
-    assert.equal(details.length, 13, 'all 13 accordions survive inside the groups');
+    assert.equal(details.length, 14, 'all 14 accordions survive inside the groups');
   });
 
   test('AR renders the same shelves with no raw-key leaks', () => {
@@ -323,7 +323,7 @@ describe('search box kept, filters whole groups', () => {
     const html = renderSettings(richState({ activeParams: { q: 'zzz-no-match' } }));
     const hiddenGroups =
       html.match(/<section class="settings-group hidden" id="settings-group-[a-z]+"/g) || [];
-    assert.equal(hiddenGroups.length, 6, 'all six accordion groups hide on a total miss');
+    assert.equal(hiddenGroups.length, 7, 'all seven accordion groups hide on a total miss');
     assert.ok(
       !html.includes('id="settings-group-setup" hidden'),
       'setup doors never hide (as before)'

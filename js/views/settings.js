@@ -308,6 +308,11 @@ export const SETTINGS_SECTIONS = [
   { id: 'settings-sec-accessibility', title: 'settings.accessibility' },
   { id: 'settings-sec-profiles', title: 'settings.profiles', hint: 'settings.profilesHint' },
   { id: 'settings-sec-data', title: 'settings.data' },
+  // (2026-12-30, Main) THE HOME FOR INSTRUMENTS. Ahmed named it himself: «في ال settings
+  // يبقى فيه dev options وفيه البتاع ده» - settings, developer options, and this thing in
+  // it. So it is a section, not a row in the mushaf sheet and not a floating button, and
+  // the next instrument has somewhere to go instead of inventing a surface.
+  { id: 'settings-sec-developer', title: 'settings.developer', hint: 'settings.developerHint' },
 ];
 
 /**
@@ -363,6 +368,12 @@ export const SETTINGS_GROUPS = [
     title: 'settings.groupBackup',
     hint: 'settings.groupBackupHint',
     sections: ['settings-sec-data'],
+  },
+  {
+    id: 'settings-group-developer',
+    title: 'settings.groupDeveloper',
+    hint: 'settings.groupDeveloperHint',
+    sections: ['settings-sec-developer'],
   },
 ];
 
@@ -463,7 +474,8 @@ export function renderSettings(state, flags = {}) {
   // into SETTINGS_GROUPS (rule 6 — the groups partition SETTINGS_SECTIONS,
   // so an index always names the intended shelf).
   const { groupOpen, groupClose } = groupHelpers(lang, filterQ, hideSettings);
-  const [G_SETUP, G_DISPLAY, G_CONTENT, G_AUDIO, G_PRAYER, G_ACCESS, G_BACKUP] = SETTINGS_GROUPS;
+  const [G_SETUP, G_DISPLAY, G_CONTENT, G_AUDIO, G_PRAYER, G_ACCESS, G_BACKUP, G_DEVELOPER] =
+    SETTINGS_GROUPS;
 
   const paletteSwatches = PALETTES.map(
     (p) => `
@@ -892,6 +904,18 @@ export function renderSettings(state, flags = {}) {
         <button type="button" class="btn btn--secondary" data-action="import-plan">${icon('upload', { size: 16 })} ${t('settings.importPlan', lang)}</button>
         <button type="button" class="btn btn--danger" data-action="reset-all-data">${icon('trash', { size: 16 })} ${t('settings.resetData', lang)}</button>
       </div>
+    </details>
+    ${groupClose()}
+    ${groupOpen(G_DEVELOPER)}
+    <details data-open-controlled class="panel settings-acc" id="settings-sec-developer"${filterQ ? (hideSettings.has('settings-sec-developer') ? ' hidden' : ' open') : openId === 'settings-sec-developer' ? ' open' : ''}>
+      ${accHeader(t('settings.developer', lang), 'settings', lang, 'settings.developerHint')}
+      <!-- ONE DOOR TO THE TIMING LOG, reachable from any screen without leaving it.
+           The mushaf's own row stays as a shortcut; a second door to the same room is
+           fine, a second room is not. -->
+      <div class="btn-stack">
+        <button type="button" class="btn btn--secondary" data-action="debug-open">${icon('gauge', { size: 16 })} ${t('settings.developerOpenLog', lang)}</button>
+      </div>
+      <p class="panel__subtext">${t('settings.developerCoverage', lang)}</p>
     </details>
     ${groupClose()}
   </section>`;

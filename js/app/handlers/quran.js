@@ -30,7 +30,12 @@ import {
 import { MUSHAF_META_URL, VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
 import { perfReset, perfSetVerbose, perfSnapshot, perfVerbose } from '../../core/perf.js';
-import { buildDebugPanelHTML, debugExportText, methodRows } from '../../views/debugPanel.js';
+import {
+  buildDebugPanelHTML,
+  coverageLine,
+  debugExportText,
+  surfaceRows,
+} from '../../views/debugPanel.js';
 import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { getVerseAudio } from '../../services/audioStore.js';
@@ -432,11 +437,23 @@ function openPerfPanel() {
     },
   });
   if (perfPanelTimer) clearInterval(perfPanelTimer);
+  // THE LIVE REFRESH REBUILDS WHAT THE PANEL SHOWS, and it used to rebuild the OLD
+  // flat list: the grouped markup was painted once and then replaced every half
+  // second by the list it had just replaced, so the panel looked unchanged. Both the
+  // groups and the not-covered line are refreshed from the same snapshot here.
   perfPanelTimer = setInterval(() => {
+    const labels = debugLabels(store.getState());
+    const snapshot = perfSnapshot();
     const host = document.querySelector('[data-debug-methods]');
-    if (!host) return;
-    const rows = methodRows(perfSnapshot());
-    if (host.innerHTML !== rows) host.innerHTML = rows;
+    if (host) {
+      const rows = surfaceRows(labels, snapshot);
+      if (rows && host.innerHTML !== rows) host.innerHTML = rows;
+    }
+    const cover = document.querySelector('[data-debug-coverage]');
+    if (cover) {
+      const line = coverageLine(labels, snapshot);
+      if (cover.textContent !== line) cover.textContent = line;
+    }
   }, 500);
 }
 
@@ -459,6 +476,9 @@ function debugLabels(state) {
     units: t('debug.units', lang),
     send: t('debug.send', lang),
     clear: t('debug.clear', lang),
+    surfaceApp: t('debug.surfaceApp', lang),
+    notTraced: t('debug.notTraced', lang),
+    quiet: t('debug.quiet', lang),
   };
 }
 

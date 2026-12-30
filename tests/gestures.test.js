@@ -168,14 +168,15 @@ const settingsState = {
   activeProfile: 'main',
 };
 
-test('settings: 13 collapsible accordion panels, first open', () => {
+test('settings: 14 collapsible accordion panels, first open', () => {
   const html = renderSettings(settingsState);
   const panels =
     html.match(
       /<details data-open-controlled class="panel settings-acc" id="settings-sec-[a-z]+"/g
     ) || [];
-  // (v5.17.193, C25) 13 = the twelve original accordions + Spoken voice.
-  assert.equal(panels.length, 13, 'every settings section is an accordion panel');
+  // (v5.17.193, C25) 13 = the twelve original accordions + Spoken voice;
+  // (2026-12-30) 14 = those + Developer options, the home for the app's instruments.
+  assert.equal(panels.length, 14, 'every settings section is an accordion panel');
   assert.ok(
     html.includes(
       '<details data-open-controlled class="panel settings-acc" id="settings-sec-language" open>'
@@ -194,7 +195,7 @@ test('settings: TOC jump chips are gone, the accordion panels stand alone', () =
     html.match(
       /<details data-open-controlled class="panel settings-acc" id="settings-sec-[a-z]+"/g
     ) || [];
-  assert.equal(panels.length, 13, 'every settings section is still an accordion panel');
+  assert.equal(panels.length, 14, 'every settings section is still an accordion panel');
   assert.ok(
     html.includes(
       '<details data-open-controlled class="panel settings-acc" id="settings-sec-language" open>'

@@ -50,8 +50,9 @@ test('accordion memory: re-render re-opens exactly the stored section', () => {
   };
   const html = renderSettings(state);
   const tags = html.match(/<details data-open-controlled class="panel settings-acc"[^>]*>/g) || [];
-  // (v5.17.193, C25) 13 = the twelve original accordions + Spoken voice.
-  assert.equal(tags.length, 13);
+  // (v5.17.193, C25) 13 = the twelve original accordions + Spoken voice;
+  // (2026-12-30) 14 = those + Developer options.
+  assert.equal(tags.length, 14);
   const openOnes = tags.filter((tag) => /\sopen(\s|>|=)/.test(tag));
   assert.equal(openOnes.length, 1, 'single-expansion survives the render');
   assert.ok(openOnes[0].includes('id="settings-sec-feedback"'), 'the stored section is open');
@@ -93,8 +94,8 @@ test('accordion memory: deep link wins, unknown slugs fall back', () => {
 
 test('accordion memory: section id list is stable and unique', () => {
   const ids = settingsSectionIds();
-  assert.equal(ids.length, 13);
-  assert.equal(new Set(ids).size, 13);
+  assert.equal(ids.length, 14);
+  assert.equal(new Set(ids).size, 14);
   assert.ok(ids.every((id) => /^settings-sec-[a-z]+$/.test(id)));
 });
 

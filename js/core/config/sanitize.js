@@ -98,6 +98,7 @@ export const SETTINGS_SECTION_SLUGS = new Set([
   'feedback',
   'voice',
   'notifications',
+  'developer',
   'accessibility',
   'profiles',
   'data',
