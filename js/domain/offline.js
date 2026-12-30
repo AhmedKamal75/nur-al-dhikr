@@ -36,16 +36,35 @@ const ID_RE = /^[a-z0-9-]{1,40}$/;
 
 /** Display order, ids (persisted in settings.offline), honest sizes. */
 export const OFFLINE_GROUPS = Object.freeze([
-  { id: 'quran', sizeMB: 3, gzMB: 1 },
-  { id: 'translations', sizeMB: 6, gzMB: 2 },
-  { id: 'mushaf', sizeMB: 3, gzMB: 1 },
-  // (2026-12-30) The 604 printed-page faces, about 80MB. Their own row because
-  // they are their own decision: a reader taps for them, and the mushaf row does
-  // not claim the pages are offline until they are here.
-  { id: 'mushafFonts', sizeMB: 80, gzMB: 80 },
-  { id: 'hadith', sizeMB: 50, gzMB: 12 },
-  { id: 'tafsir', sizeMB: 51, gzMB: 7 },
-  { id: 'words', sizeMB: 65, gzMB: 7 },
+  // (2026-12-30) THE SIZES ARE MEASURED ON DISK, NOT DECLARED. Each figure below
+  // is what a real download of that group put on the device, measured in the
+  // harness on 2026-12-30, one group per run, in MiB, rounded UP to the whole MB
+  // the row shows. They replace figures nobody
+  // had ever checked against a download: five of the six over-declared (hadith
+  // said 50 and weighs 35, words said 65 and weighs 46) and the mushaf row
+  // under-declared (said 3, weighs 4.5). A row whose job is telling a reader what
+  // a download costs cannot carry an estimate. If you change what a group
+  // downloads, measure it again; do not re-derive it from these.
+  // A ROW IS A CEILING: it may never promise less than the download costs, so
+  // every figure below is the measured size rounded UP. Over-promising by half a
+  // megabyte costs a reader nothing; under-promising costs him a surprise on his
+  // data plan. Do not "fix" these back to nearest-integer.
+  { id: 'quran', sizeMB: 3, gzMB: 1 }, // measured 2.4 / 0.7
+  { id: 'translations', sizeMB: 5, gzMB: 2 }, // measured 4.9 / 1.5
+  // The page data only - meta, 604 pages, the lines file. The printed faces are
+  // the row below, and each row states what tapping that row downloads.
+  { id: 'mushaf', sizeMB: 5, gzMB: 2 }, // measured 4.5 / 1.1
+  // (2026-12-30) The 604 printed-page faces. MEASURED, not estimated: HEAD on all
+  // 604 URLs from the CDN sums to 97,748,500 bytes (smallest 40,956, largest
+  // 226,556), which is 93.2MiB - so the row says 94 (rounded up, see the rule
+  // above) and not the 80 this started as. woff2 is already compressed, so the
+  // compressed figure is the same.
+  // Their own row because they are their own decision: a reader taps for them,
+  // and the mushaf row does not claim the pages are offline until they are here.
+  { id: 'mushafFonts', sizeMB: 94, gzMB: 94 },
+  { id: 'hadith', sizeMB: 36, gzMB: 6 }, // measured 35.3 / 5.3
+  { id: 'tafsir', sizeMB: 51, gzMB: 8 }, // measured 50.5 / 7.2
+  { id: 'words', sizeMB: 47, gzMB: 5 }, // measured 46.4 / 4.4, 6.5 of it the singles file
 ]);
 
 export const OFFLINE_GROUP_IDS = Object.freeze(OFFLINE_GROUPS.map((g) => g.id));

@@ -198,9 +198,12 @@ test('gzip: view shows the storage-mode section with live state', () => {
   // (v5.17.299) the compressed figure is generated from the groups and
   // formatted in the reader's language, so it is not a number typed into a
   // sentence and cannot disagree with the button beside it.
-  // (2026-12-30) 110 MB, not 30: the 604 printed-page faces are 80 of it and
-  // woff2 does not compress, so the compressed figure carries them at full size.
-  assert.ok(html.includes('about 110 MB'));
+  // (2026-12-30) 118 MB, not 30: the 604 printed-page faces are 94 of it, measured
+  // by summing the CDN's own Content-Length, and woff2 does not compress, so the
+  // compressed figure carries them at full size. The other six groups' figures
+  // were re-measured on disk the same day (hadith 12 -> 6, words 7 -> 5), which
+  // is why this total moved from 123.
+  assert.ok(html.includes('about 118 MB'));
 });
 
 test('gzip: compress-data script only zips JSON, recursively', async (t) => {

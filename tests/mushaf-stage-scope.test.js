@@ -19,7 +19,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { preparationMismatch, preparedAdoption } from '../js/app/mushafSwipe.js';
+import {
+  preparationMismatch,
+  preparedAdoption,
+  preparedCartouche,
+  applyPreparedCartouche,
+  patchPreparedStripsFor,
+} from '../js/app/mushafSwipe.js';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -139,23 +145,74 @@ test('the caller drops for every other reason and adopts a match', () => {
   }
 });
 
-test('the adoption the reader gets is the decision, and the patch writes the strip', () => {
+test('the adoption the reader gets is the decision, and the patch is handed the reason', () => {
   const swipe = read('js/app/mushafSwipe.js');
   assert.match(
     swipe,
     /const \{ reason, action \} = preparedAdoption\(p, \{/,
     'adoptPrepared must take its decision from preparedAdoption'
   );
-  assert.match(swipe, /if \(action === 'patch'\) patchPreparedStrips\(\);/);
+  assert.match(
+    swipe,
+    /if \(action === 'patch'\) patchPreparedStrips\(reason\);/,
+    'the patch has to know WHICH reason it is patching: the two ask different sources'
+  );
   assert.match(swipe, /else if \(action === 'drop'\) \{/);
-  assert.match(
-    swipe,
-    /strip\.dataset\.cartouche = '1'/,
-    'the patch must write the attribute the strip is styled by'
+});
+
+/**
+ * (2026-12-30) The reviewer's two notes on the gesture head, held by behaviour.
+ *
+ * Note 1: the patch's 'face' branch was inert because it read the live strip,
+ * which is the surface that has not caught up yet.
+ * Note 2: the test held the call, not the reader's strip, so a no-op patch
+ * stayed green.
+ */
+test('the face reason asks the face, not the strip that has not caught up', () => {
+  // sura_names loaded, scheduleBandFacePass has not stamped the live strip yet:
+  // this is the measured case - reason 'face', live strip plain, and the old
+  // patch deleted the attribute it existed to set.
+  assert.equal(preparedCartouche('face', true, false), '1');
+  // and the face is not loaded while the live strip carries one: the patch must
+  // not invent it either.
+  assert.equal(preparedCartouche('face', false, true), null);
+  // 'cart' is the reason the live strip IS the source of.
+  assert.equal(preparedCartouche('cart', false, true), '1');
+  assert.equal(preparedCartouche('cart', true, false), null);
+});
+
+test('the strip the reader ends up with is what the patch wrote', () => {
+  const strips = [{ dataset: {} }, { dataset: { cartouche: '1' } }];
+  applyPreparedCartouche(strips, '1');
+  assert.deepEqual(
+    strips.map((s) => s.dataset.cartouche),
+    ['1', '1'],
+    'a strip that should carry the cartouche carries it after the patch'
   );
-  assert.match(
-    swipe,
-    /else delete strip\.dataset\.cartouche;/,
-    'and clear it when the live page has none'
+  // A no-op patch leaves the second strip stamped; this is the assertion the
+  // reviewer said was missing, and it fails for a patch that only reports work.
+  applyPreparedCartouche(strips, null);
+  assert.deepEqual(
+    strips.map((s) => s.dataset.cartouche),
+    [undefined, undefined],
+    'and one that should not carry it does not, after the patch'
   );
+});
+
+test('the patch, driven as the reader gets it, stamps the strip from the face', () => {
+  // The measured case: sura_names has loaded, the live strip is still plain.
+  const incoming = new Map();
+  const plain = { dataset: {} };
+  const already = { dataset: { cartouche: '1' } };
+  incoming.set(1, { querySelector: () => plain });
+  incoming.set(2, { querySelector: () => already });
+  patchPreparedStripsFor({ incoming }, 'face', { faceReady: true, liveCartouche: false });
+  assert.equal(plain.dataset.cartouche, '1', 'the plain strip is stamped by the face reason');
+  assert.equal(already.dataset.cartouche, '1', 'and the stamped one stays stamped');
+
+  // The other direction: nothing loaded, nothing stamped. A patch that always
+  // writes, or one that writes nothing, fails one of these two.
+  patchPreparedStripsFor({ incoming }, 'cart', { faceReady: false, liveCartouche: false });
+  assert.equal(plain.dataset.cartouche, undefined, 'a plain live strip clears it');
+  assert.equal(already.dataset.cartouche, undefined, 'on every strip it touches');
 });

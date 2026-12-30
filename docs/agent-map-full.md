@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 313 — data files: 34 — tests: 476
+- js modules: 313 — data files: 34 — tests: 477
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -278,7 +278,7 @@ job: a page is credited when it has been READ, not when it has loaded. (2026-12-
 
 job: (no header comment)
 
-- exports: `preparationMismatch` (function), `preparedAdoption` (function), `initMushafSwipe` (function)
+- exports: `preparationMismatch` (function), `preparedAdoption` (function), `preparedCartouche` (function), `applyPreparedCartouche` (function), `patchPreparedStripsFor` (function), `initMushafSwipe` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4188,6 +4188,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `applyItemOverrides`: `js/domain/contentLens.js`
 - `applyLibraryFields`: `js/services/contentPrefs.js`
 - `applyPrayerOffsets`: `js/domain/prayer.js`
+- `applyPreparedCartouche`: `js/app/mushafSwipe.js`
 - `applyRevealFailedNotice`: `js/ui/readerNotice.js`
 - `applyTajweedColors`: `js/app/handlers/quran.js`
 - `applyTheme`: `js/core/theme.js`
@@ -5167,6 +5168,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `passageCount`: `js/core/i18n/plural.js`
 - `patchElement`: `js/app/renderer.js`
 - `patchHTML`: `js/app/renderer.js`
+- `patchPreparedStripsFor`: `js/app/mushafSwipe.js`
 - `pause`: `js/services/player.js`, `js/services/recitation.js`, `js/services/surahPlayback.js`
 - `pauseListenAll`: `js/app/listenAll.js`
 - `pauseMushafDwell`: `js/app/mushafDwell.js`
@@ -5241,6 +5243,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `preload`: `js/services/recitation.js`
 - `preparationMismatch`: `js/app/mushafSwipe.js`
 - `preparedAdoption`: `js/app/mushafSwipe.js`
+- `preparedCartouche`: `js/app/mushafSwipe.js`
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
@@ -5972,6 +5975,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `applyitemoverrides`: `js/domain/contentLens.js`
 - `applylibraryfields`: `js/services/contentPrefs.js`
 - `applyprayeroffsets`: `js/domain/prayer.js`
+- `applypreparedcartouche`: `js/app/mushafSwipe.js`
 - `applyrevealfailednotice`: `js/ui/readerNotice.js`
 - `applytajweedcolors`: `js/app/handlers/quran.js`
 - `applytheme`: `js/core/theme.js`
@@ -7998,6 +8002,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `patches`: `js/ui/staleBanner.js`
 - `patchhtml`: `js/app/renderer.js`
 - `patching`: `js/app/compassRuntime.js`
+- `patchpreparedstripsfor`: `js/app/mushafSwipe.js`
 - `path`: `js/app/paletteTyping.js`, `js/domain/install.js`, `js/domain/tajweedCourse.js`, `js/views/kids.js`
 - `paths`: `js/core/icons.js`
 - `pattern`: `js/app/tasbihWakeLock.js`, `js/ui/missingData.js`, `js/views/mood.js`
@@ -8146,6 +8151,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `preload`: `js/services/recitation.js`
 - `preparationmismatch`: `js/app/mushafSwipe.js`
 - `preparedadoption`: `js/app/mushafSwipe.js`
+- `preparedcartouche`: `js/app/mushafSwipe.js`
 - `presentation`: `js/domain/grades.js`, `js/ui/missingData.js`
 - `presented`: `js/domain/review.js`
 - `preserved`: `js/core/migration.js`
@@ -9611,6 +9617,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-line-coverage.test.js` — every word of every ayah reaches a line, exactly once, counted the way the page counts it. WHY THIS EXISTS (2026-12-28). A check run against the verse corpus (pins: —)
 - `tests/mushaf-line-division.test.js` — the committed grid is what the build produces from the print's own division, and the two numberings stay apart. The grid has two numbers in it and they are not the same number: (pins: —)
 - `tests/mushaf-lines.test.js` — - the committed page-line grid is checked against the page data it is drawn from. android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V2 (pins: —)
+- `tests/mushaf-offline-eviction.test.js` — the row a reader sees after the browser takes a download back. The record this asserts against is written by the app's own batch runner (pins: `../js/app/handlers/offline.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `../js/views/offline.js`)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-partial-page.test.js` — (no header comment) (pins: `../js/domain/mushafLineRanges.js`)
 - `tests/mushaf-render-draws-glyph-page.test.js` — the view can be made to draw the print page in a test at all. (2026-12-29) Three times today an assertion about this surface could not be (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafReader.js`, `./helpers/mushaf-page.mjs`)

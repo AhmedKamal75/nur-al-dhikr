@@ -38,7 +38,11 @@ test('the face list is the renderer\u2019s own URL builder, 604 of them', () => 
 test('the faces are their own row, and they do not start on their own', () => {
   const group = OFFLINE_GROUPS.find((g) => g.id === 'mushafFonts');
   assert.ok(group, 'mushafFonts must be an offline group');
-  assert.ok(group.sizeMB >= 60 && group.sizeMB <= 120, 'the size on the row must be the real one');
+  assert.equal(
+    group.sizeMB,
+    94,
+    'the row quotes the MEASURED sum of the 604 faces (97,748,500 bytes = 93.2MiB), rounded up, not an estimate'
+  );
   assert.ok(
     !ESSENTIAL_GROUPS_TEST.includes('mushafFonts'),
     'about 80MB never starts without the reader tapping for it'

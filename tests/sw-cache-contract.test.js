@@ -48,9 +48,14 @@ test('install takes over only after the precache completes', () => {
 });
 
 test('activate deletes every cache that is not the running version, then claims', () => {
+  // (2026-12-30) The face bucket joins the two versioned caches in the keep
+  // list, and it is the only unversioned one: 94MB of the reader's data does not
+  // get thrown away because a shell shipped. Every OTHER cache - including the
+  // previous version's shell, data and face buckets - is still deleted here, so
+  // the exemption is one named cache and not "keep everything".
   assert.match(
     sw,
-    /keys\.filter\(\(k\) => k !== SHELL_CACHE && k !== DATA_CACHE\)\.map\(\(k\) => caches\.delete\(k\)\)/
+    /keys\s*\.filter\(\(k\) => k !== SHELL_CACHE && k !== DATA_CACHE && k !== MUSHAF_FONT_CACHE\)\s*\.map\(\(k\) => caches\.delete\(k\)\)/
   );
   assert.match(sw, /\.then\(\(\) => self\.clients\.claim\(\)\)/);
   // Claiming only happens on the branch that has proved the new shell whole.

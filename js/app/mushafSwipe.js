@@ -104,6 +104,59 @@ export function preparedAdoption(prepared, live) {
   return { reason, action };
 }
 
+/**
+ * What the patched strip should carry, asked of the right source per reason.
+ *
+ * (2026-12-30, reviewer's note on the gesture head) The patch used to read the
+ * LIVE strip for every reason, and for the 'face' reason that is the one thing
+ * that has not caught up: sura_names can load before scheduleBandFacePass stamps
+ * the live strip (it waits document.fonts.ready with a 1500ms cap), so the reason
+ * is 'face', the action is 'patch', the live strip is still plain - and the patch
+ * deleted the attribute it existed to set. Measured then: cartouche null for the
+ * whole drag, settled cartouche 1. The face reason asks the face; only 'cart',
+ * which is a change the live strip is the source of, reads the strip.
+ *
+ * @returns {string|null} '1' when the strip should carry the cartouche
+ */
+export function preparedCartouche(reason, faceReady, liveCartouche) {
+  const loaded = reason === 'face' ? faceReady : liveCartouche;
+  return loaded ? '1' : null;
+}
+
+/**
+ * Write that answer onto the strips themselves.
+ *
+ * Separate from the query so a test can hand it strips and read what the reader's
+ * strip ends up carrying: the reviewer's second note was that the old test proved
+ * the attribute was written in the source, not that it landed on the strip, and a
+ * patch made a no-op still passed.
+ */
+export function applyPreparedCartouche(strips, value) {
+  for (const strip of strips || []) {
+    if (value) strip.dataset.cartouche = value;
+    else delete strip.dataset.cartouche;
+  }
+  return strips;
+}
+
+/**
+ * The whole patch: decide from the right source, find the strips, write them.
+ *
+ * Exported so a test drives the body the reader gets - with prepared records and
+ * strip stubs - instead of asserting that a call exists in the source. The
+ * reviewer's note was exact: a patch made a no-op stayed green because the test
+ * read the call, not the strip.
+ */
+export function patchPreparedStripsFor(prepared, reason, sources) {
+  const value = preparedCartouche(reason, sources?.faceReady, sources?.liveCartouche);
+  const strips = [];
+  for (const node of prepared?.incoming?.values() || []) {
+    const strip = node.querySelector('.mushaf-page__strip-surah[data-surah]');
+    if (strip) strips.push(strip);
+  }
+  return applyPreparedCartouche(strips, value);
+}
+
 /** Owns only the temporary paper surfaces, never scripture or reader state. */
 export function initMushafSwipe() {
   // The instrument the reader's phone and the harness both read.
@@ -338,14 +391,11 @@ export function initMushafSwipe() {
    * surface that no longer matches is thrown away and built the old way.
    */
   /** Bring the prepared pages' surah strip up to the live page's state. */
-  function patchPreparedStrips() {
-    const cartouche = liveCartouche();
-    for (const node of prepared?.incoming?.values() || []) {
-      const strip = node.querySelector('.mushaf-page__strip-surah[data-surah]');
-      if (!strip) continue;
-      if (cartouche) strip.dataset.cartouche = '1';
-      else delete strip.dataset.cartouche;
-    }
+  function patchPreparedStrips(reason) {
+    patchPreparedStripsFor(prepared, reason, {
+      faceReady: surahNamesReady(),
+      liveCartouche: liveCartouche(),
+    });
   }
   function adoptPrepared(g, sign) {
     const p = prepared;
@@ -381,7 +431,7 @@ export function initMushafSwipe() {
     // reviewer measured 470.86px against a settled 777.89px. So the page that is
     // already prepared is kept and the strip is brought up to date. The decision
     // itself is `preparedAdoption`, which the tests drive reason by reason.
-    if (action === 'patch') patchPreparedStrips();
+    if (action === 'patch') patchPreparedStrips(reason);
     else if (action === 'drop') {
       dropPrepared();
       return false;

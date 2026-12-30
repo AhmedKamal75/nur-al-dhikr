@@ -362,9 +362,9 @@ export const en = {
   'offline.group.mushaf': 'Mushaf pages',
   'offline.group.mushafFonts': 'Printed page fonts',
   'offline.group.mushafFontsHint':
-    'The printed page with no connection: every page of the mushaf drawn in its own typeface, about 80MB. It is yours to start, and it can stop and pick up where it left off.',
+    'To see the printed page with no connection: every page of the mushaf drawn in its own typeface, about 94MB. You start it, and if it stops it carries on from where it left off.',
   'offline.mushafNeedsFonts':
-    'The page data is here; the printed page still needs its fonts (Printed page fonts, below).',
+    'The page data is here. The printed page still needs its fonts; they are the row below.',
   'offline.wasDownloadedMissing': 'Downloaded before, not on this device now',
   'offline.group.hadith': 'Ahadeeth books',
   'offline.group.tafsir': 'Tafsir',
