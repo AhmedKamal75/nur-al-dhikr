@@ -158,3 +158,26 @@ function fontUrl(page) {
 }
 
 export { MEASURE_PX, GLYPH_SIZE_PX, LINE_PITCH_PX };
+
+/**
+ * (2026-12-30) THE HOST, WITH THE REVEAL ITS RENDER ALREADY KNOWS.
+ *
+ * The reveal lives in DOM attributes, so a re-render used to put the text page
+ * back under a reader who was reading the print page: the renderer reconciles
+ * attributes against this HTML, which carried `hidden` and no `data-revealed`,
+ * so it re-applied `hidden` and deleted the marks the reveal pass had written.
+ * Measured on the page: flips at 17.9s, 23.4s and 29.0s on a warm open, and one
+ * of the triggers was MUSHAF_PAGE_VISITED - the reader's own page turn.
+ *
+ * A face that has arrived cannot un-arrive, so the render is allowed to know:
+ * a ready page is emitted revealed, with the text layer emitted hidden, and
+ * reconciliation then has nothing to undo. It lives here rather than in the
+ * reader because the reader's size is capped by its own structure test.
+ */
+export function glyphHostHTML(pageNumber, glyphRows, furniture, ready, textHTML) {
+  const attrs = ready ? 'data-revealed="1" data-ready="1"' : 'hidden';
+  const text = ready
+    ? textHTML.replace('<div class="mushaf-lines">', '<div class="mushaf-lines" hidden>')
+    : textHTML;
+  return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" ${attrs}>${glyphFrameHTML()}${glyphPageHTML(glyphRows, furniture)}</div>${text}`;
+}

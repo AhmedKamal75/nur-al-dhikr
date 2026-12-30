@@ -495,9 +495,11 @@ describe('IA-7: EXACTLY seven sections, in order', () => {
     assert.equal(you.view, VIEWS.CHECKLIST);
   });
 
-  test('the fifth door ships its new bilingual label (EN Practise / AR الممارسة)', () => {
-    assert.equal(en['nav.practise'], 'Practise');
-    assert.equal(ar['nav.practise'], 'الممارسة');
+  // (2026-12-30) nav.practise retired WITH the door it labelled: the slot is the
+  // memorisation door now, and an i18n key no renderer reaches is an orphan the
+  // content audit fails on. The label did not move - it stopped existing.
+  test('the retired Practise label is gone from both dictionaries', () => {
+    assert.ok(!('nav.practise' in en) && !('nav.practise' in ar), 'nav.practise came back');
   });
 
   test('the Azkar door ships its new bilingual label (EN Azkar / AR الأذكار)', () => {
@@ -861,7 +863,9 @@ describe('Phase 5 pin: one memorisation section, three routes alive', () => {
   });
 
   test('switch labels ship bilingual from the first commit (naming rule §2.6)', () => {
-    for (const key of ['nav.practise', 'nav.tasbih', 'quiz.title']) {
+    // (2026-12-30) nav.practise retired with its door; the switch labels that
+    // remain in this section are the counter's and the quiz's.
+    for (const key of ['nav.tasbih', 'quiz.title']) {
       assert.ok(en[key] && ar[key], `${key} missing in en or ar`);
       assert.notEqual(en[key], ar[key], `${key} not translated`);
     }

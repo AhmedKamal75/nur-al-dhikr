@@ -166,3 +166,21 @@ export function glyphFontReady(page) {
   const key = Number(page);
   return Number.isFinite(key) && glyphFontsReady.has(key);
 }
+
+/**
+ * (2026-12-30) The page's glyph rows, or null when the reader must draw its text
+ * instead. Null is the honest answer for three cases: the glyph stream has not
+ * arrived, the page is not in it, or it came back malformed. The text renderer
+ * covers all three, so a reader never meets a blank page because of this. It
+ * lives here rather than in the view because reading the stream is a domain
+ * question, and because the view's size is capped by its own structure test.
+ */
+export function glyphRowsFor(state, pageNumber) {
+  const glyphs = state?.mushaf?.glyphs;
+  if (!glyphs || !pageNumber) return null;
+  try {
+    return rowsForPage(glyphs, pageNumber);
+  } catch {
+    return null;
+  }
+}

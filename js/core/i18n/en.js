@@ -269,7 +269,6 @@ export const en = {
   // from the first commit.
   // (REORG Phase 8 / HANDOFF A1) the fifth door's chrome label. The entry
   // segment keeps nav.tasbih; the door promises the activity, not the tool.
-  'nav.practise': 'Practise',
   'audio.title': 'Reciters & Audio',
   'audio.subtitle':
     '312 full mushafs from mp3quran.net and quranicaudio.com — stream any surah, or download surahs or whole mushafs for fully offline listening.',
