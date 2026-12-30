@@ -1,3 +1,7 @@
+# v5.17.389 - Three cards now point where their words are
+
+- Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.
+
 # v5.17.388 - The page fits the screen again
 
 - If you've zoomed a page, there's now a Whole page button that brings it back to the size of your screen. Before this there was no way back: the zoom was saved, so the page stayed wider than the screen every time you opened the app. The button only appears while the page is zoomed.

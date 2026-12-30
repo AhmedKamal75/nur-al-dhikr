@@ -4462,20 +4462,20 @@
           "id": "glm-topical-wz-005",
           "category_id": "dua-wealth",
           "title": {
-            "en": "Dua Before Buying Something",
-            "ar": "دعاء عند الشراء"
+            "en": "Dua When Marrying",
+            "ar": "دعاء عند الزواج"
           },
-          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهُ وَخَيْرَ مَا فِيهِ وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا فِيهِ",
-          "transliteration": "Allahumma inni as'aluka khayrahu wa khayra ma fihi wa a'udhu bika min sharrihi wa sharri ma fihi.",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَمِنْ شَرِّ مَا جَبَلْتَهَا عَلَيْهِ",
+          "transliteration": "Allahumma inni as'aluka khayraha wa khayra ma jabaltaha 'alayh, wa a'udhu bika min sharriha wa min sharri ma jabaltaha 'alayh.",
           "translation": {
-            "en": "O Allah, I ask You for its goodness and the goodness of what is in it, and I seek refuge in You from its evil and the evil of what is in it.",
+            "en": "O Allah, I ask You for her good and the good of what You fashioned her upon, and I seek refuge in You from her evil and the evil of what You fashioned her upon.",
             "ar": ""
           },
           "reference": {
             "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "3618",
+            "hadith": "2160",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
@@ -8119,17 +8119,17 @@
             "en": "Dua for Protection from Hellfire",
             "ar": "الدعاء من النار في رمضان"
           },
-          "arabic": "اَللَّهُمَّ أَعِذْنِي مِنَ النَّارِ",
-          "transliteration": "Allahumma a'idhni minan-nar",
+          "arabic": "رَبَّ جِبْرِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ أَعِذْنِي مِنْ حَرِّ النَّارِ وَعَذَابِ الْقَبْرِ",
+          "transliteration": "Rabba Jibrila wa Mika'ila wa Israfil, a'idhni min harri an-nar wa 'adhabi al-qabr.",
           "translation": {
-            "en": "O Allah, protect me from the Fire.",
+            "en": "Lord of Jibril, Mika'il and Israfil, grant me refuge from the heat of the Fire and the punishment of the grave.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Sunan an-Nasa'i",
             "book": "",
             "chapter": "",
-            "hadith": "2572",
+            "hadith": "1345",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
@@ -13781,17 +13781,17 @@
             "en": "Comprehensive Gratitude Dua",
             "ar": "دعاء الشكر الشامل"
           },
-          "arabic": "اَللَّهُمَّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي أَنْ يُحْمَدَ بِكَ",
-          "transliteration": "Allahumma lakal-hamdu kama yanbaghi an yuhmada bika.",
+          "arabic": "يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَلِعَظِيمِ سُلْطَانِكَ",
+          "transliteration": "Ya Rabbi laka al-hamdu kama yanbaghi li-jalali wajhika wa li-'azimi sultanik.",
           "translation": {
-            "en": "O Allah, to You is all praise as it should be offered in accordance with Your majesty.",
+            "en": "My Lord, to You belongs all praise as befits the majesty of Your face and the greatness of Your dominion.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sunan Ibn Majah",
             "book": "",
             "chapter": "",
-            "hadith": "483",
+            "hadith": "3801",
             "narrator": "",
             "grading": "Sahih",
             "url": "",

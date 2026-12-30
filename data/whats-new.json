@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.389",
+      "title": "Three cards now point where their words are",
+      "titleAr": "تلات كروت بقت بتشاور على مكان كلامها",
+      "date": "2026-12-30",
+      "en": "Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.",
+      "ar": "تلات أدعية كانت بتشاور على حديث مش فيه كلامها. الكلام والمصدر بقوا من نفس الحديث دلوقتي."
+    },
+    {
       "version": "5.17.388",
       "title": "The page fits the screen again",
       "titleAr": "الصفحة بترجع تملا الشاشة",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn. The sixth tab is now Hifz, and it opens the memorisation practice. The counter and the Names quiz are still there, one tap further in.",
       "ar": "على الصفحة المطبوعة، الخط مبقش بيتغيّر وإنت بتقرأ. كان كل تحديث صغير في البرنامج بيرجّع الصفحة لحظة ويرسمها تاني — حتى التحديث اللي بيسجّل إنك قلبت الصفحة. والتاب السادس بقى «الحفظ»، وبيفتح لك الحفظ. السبحة واختبار الأسماء لسه موجودين، دوسة واحدة جوّه."
-    },
-    {
-      "version": "5.17.384",
-      "title": "One tap opens a verse",
-      "titleAr": "دوسة واحدة بتفتح الآية",
-      "date": "2026-12-29",
-      "en": "On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.",
-      "ar": "على الصفحة المطبوعة، الدوسة على الآية بقت تفتحها على طول. والشريط بيرجع بالسحب من فوق الصفحة، أو من المقبض الصغير اللي تحت."
     }
   ]
 }

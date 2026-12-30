@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.389 - Three cards now point where their words are
+
+Date: 2026-12-30
+
+- Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.
+
+Arabic title: تلات كروت بقت بتشاور على مكان كلامها
+
+Arabic: تلات أدعية كانت بتشاور على حديث مش فيه كلامها. الكلام والمصدر بقوا من نفس الحديث دلوقتي.
+
+وواحد منهم كان عنوانه «دعاء عند الشراء» والكلام اللي فيه لدعاء الزواج، فالعنوان اتغير.
+
 ## v5.17.388 - The page fits the screen again
 
 Date: 2026-12-30
