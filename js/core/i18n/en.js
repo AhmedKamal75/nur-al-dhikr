@@ -1015,8 +1015,6 @@ export const en = {
   'debug.hint': 'Turn it on, repeat the steps where the problem appeared, then send the log.',
   'debug.send': 'Send the log',
   'debug.surfaceApp': 'The app itself',
-  'debug.notTraced': 'Not traced yet',
-  'debug.quiet': 'traced, nothing recorded yet',
   'debug.channelHeading': 'What we measure and what is not yet',
   'debug.channelArrived': 'arrived',
   'debug.channelWiredQuiet': 'wired, nothing yet',

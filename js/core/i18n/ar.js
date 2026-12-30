@@ -942,8 +942,6 @@ export const ar = {
   'debug.hint': 'شغّله، وأعد الخطوات التي ظهرت فيها المشكلة، ثم أرسل السجل.',
   'debug.send': 'إرسال السجل',
   'debug.surfaceApp': 'البرنامج نفسه',
-  'debug.notTraced': 'لسه مش متتبع',
-  'debug.quiet': 'متتبع، ومفيش حاجة اتسجلت لسه',
   'debug.channelHeading': 'اللي بنقيسه واللي لسه',
   'debug.channelArrived': 'واصل',
   'debug.channelWiredQuiet': 'مربوط، لسه مافيش',

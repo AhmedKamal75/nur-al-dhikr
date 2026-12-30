@@ -12,7 +12,7 @@
  * wrong on purpose rather than silently absent.
  */
 import { perfSnapshot, perfExport } from '../core/perf.js';
-import { surfaceOf, coverage, CHANNELS } from '../core/traceSurfaces.js';
+import { surfaceOf, coverage, CHANNELS, SURFACES } from '../core/traceSurfaces.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -40,8 +40,6 @@ const DEFAULT_LABELS = {
   page: 'page',
   methods: 'Methods this session, slowest in bold',
   surfaceApp: 'The app itself',
-  notTraced: 'Not traced yet',
-  quiet: 'traced, nothing recorded yet',
   lastTurn: 'Last turn first',
   channelHeading: 'What we measure and what is not yet',
   channelArrived: 'arrived',
@@ -232,35 +230,29 @@ export function surfaceGroups(snapshot = perfSnapshot(), limitPerSurface = 12) {
 }
 
 /**
- * THE LINE THAT KEEPS THE INSTRUMENT HONEST.
+ * THE SURFACES, IN THE SAME THREE WORDS AS THE CHANNELS.
  *
- * A surface or a channel with no lines is two different silences, and the panel must not
- * render them the same way: traced-and-quiet means the surface did no work, which is
- * good news; not-traced means the panel cannot know, and saying nothing there would let
- * silence read as health. He asked for the whole app and this head covers the screens, so
- * the line names what is missing every time it is drawn, not in a commit message.
+ * (2026-12-30, Main, reading the shot) The sheet said "Not traced yet: settings, hadith,
+ * reader, calendar · tasbih, search, library, download: traced, nothing recorded yet" eight
+ * lines above a list whose words were wired and arrived - two vocabularies for one question,
+ * and the first one a block of prose with a colon and a middle dot doing a job the reader
+ * cannot see. Same idea, same words, same shape: a name on the left, its state on the right.
+ *
+ * A surface that has written a line this session has arrived; one that is traced and has not
+ * is wired and nothing yet; one with no trace call is not wired.
  */
-export function coverageLine(labels, snapshot = perfSnapshot()) {
+export function surfaceStateRows(labels, snapshot = perfSnapshot()) {
   const state = coverage(snapshot);
-  const parts = [];
-  if (state.untraced.length) {
-    parts.push(`${label(labels, 'notTraced')}: ${state.untraced.join(', ')}`);
-  }
-  if (state.quiet.length) {
-    parts.push(`${state.quiet.join(', ')}: ${label(labels, 'quiet')}`);
-  }
-  return parts.join(' · ');
+  return SURFACES.map((surface) => {
+    const key = state.untraced.includes(surface.id)
+      ? 'channelUnwired'
+      : state.quiet.includes(surface.id)
+        ? 'channelWiredQuiet'
+        : 'channelArrived';
+    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${surface.id}</span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
+  }).join('');
 }
 
-/**
- * THE CHANNELS, AS WHAT ARRIVED RATHER THAN WHAT WE DECLARED.
- *
- * (2026-12-30, Main) A channel is covered when a line carrying this session's token has
- * arrived in this snapshot, and there is no flag to set - so this list is a reading of the
- * ring, not a promise about the code. «واصل» is "arriving", not "working": the panel says
- * what reached it and never what the app does well, and the caveat under the list says the
- * rest.
- */
 export function channelRows(labels, snapshot = perfSnapshot()) {
   const state = coverage(snapshot);
   return CHANNELS.map((channel) => {
@@ -320,13 +312,15 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          page. The heading owns the id the modal is labelled by. -->
     <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
     ${head}
-    <!-- WHAT IT DOES NOT COVER, ABOVE THE FOLD. The line sat under the trace list and a
-         reader had to scroll past everything to find out the panel could not see the
-         service worker or the network. A caveat below the fold is a caveat not read. -->
-    <p class="debug-panel__coverage" data-debug-coverage>${coverageLine(labels, snapshot)}</p>
+    <!-- WHAT IT DOES NOT COVER, ABOVE THE FOLD, in one vocabulary: the screens, then the
+         channels, each a name on the left and its state on the right. This used to be a
+         sentence ("Not traced yet: ... · ...: traced, nothing recorded yet") sitting eight
+         lines above a list that spoke in wired and arrived - two languages for one question.
+         The caveat moved out of this scroll and sits under it, so the sentence that keeps the
+         panel honest cannot be cut in half by the actions band. -->
     <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
+    <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
-    <p class="debug-panel__caveat">${label(labels, 'channelCaveat')}</p>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
@@ -343,6 +337,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
       .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
       .join('')}</ul>
     </div>
+    <p class="debug-panel__caveat">${label(labels, 'channelCaveat')}</p>
     <div class="debug-panel__actions">
       <button type="button" class="btn btn--primary" data-action="debug-export">${label(labels, 'send')}</button>
       <button type="button" class="btn" data-action="debug-clear">${label(labels, 'clear')}</button>
@@ -394,7 +389,21 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
     for (const line of group.lines) lines.push(line.text);
   }
   lines.push('');
-  lines.push(coverageLine(labels, snapshot));
+  // The export and the screen say the same thing in the same words, one name per line.
+  const coverState = coverage(snapshot);
+  for (const surface of SURFACES) {
+    const key = coverState.untraced.includes(surface.id)
+      ? 'channelUnwired'
+      : coverState.quiet.includes(surface.id)
+        ? 'channelWiredQuiet'
+        : 'channelArrived';
+    lines.push(`${surface.id}: ${label(labels, key)}`);
+  }
+  for (const channel of CHANNELS) {
+    const arrived = coverState.arrivedChannels.includes(channel.id);
+    const key = arrived ? 'channelArrived' : channel.wired ? 'channelWiredQuiet' : 'channelUnwired';
+    lines.push(`${channel.id}: ${label(labels, key)}`);
+  }
   lines.push('');
   lines.push(label(labels, 'channelHeading'));
   for (const channel of CHANNELS) {

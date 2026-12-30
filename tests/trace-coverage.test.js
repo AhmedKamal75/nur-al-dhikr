@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SURFACES, CHANNELS, surfaceOf, coverage } from '../js/core/traceSurfaces.js';
-import { surfaceGroups, coverageLine, buildDebugPanelHTML } from '../js/views/debugPanel.js';
+import { surfaceGroups, surfaceStateRows, buildDebugPanelHTML } from '../js/views/debugPanel.js';
 import { perfMark, perfReset, perfSetVerbose, perfSnapshot } from '../js/core/perf.js';
 import { SETTINGS_SECTIONS, SETTINGS_GROUPS } from '../js/views/settings.js';
 
@@ -97,32 +97,35 @@ test('every surface declared traced is actually wrapped, and every wrap is decla
 test('the panel says which surfaces and channels it does not cover', () => {
   const untraced = SURFACES.filter((s) => !s.traced).map((s) => s.id);
   assert.ok(untraced.length > 0, 'this head does not cover the whole app, and says so');
-  const line = coverageLine({}, { entries: [] });
+  const rows = surfaceStateRows({}, { entries: [] });
   for (const id of untraced) {
-    assert.ok(line.includes(id), `the not-covered line names ${id}: ${line}`);
+    assert.ok(rows.includes(id), `the not-covered rows name ${id}`);
   }
   const html = buildDebugPanelHTML({}, 'en', 'ms', '');
-  // Channels are no longer named in the coverage line: they have their own list, headed
-  // "Arrived this session", where each one reads arrived or not arrived and the caveat under
-  // it says what not-arrived means. This asserts the list itself, not a sentence about it.
   for (const channel of CHANNELS) {
     assert.ok(html.includes(channel.id), `the arrived list names ${channel.id}`);
   }
-  assert.match(html, /data-debug-channels/, 'the arrived list is in the panel');
-  assert.match(html, /data-debug-coverage/, 'the panel renders the line');
-  assert.ok(
-    html.includes('Not traced yet'),
-    'and it is in the panel he opens, not only in the export'
-  );
+  assert.match(html, /data-debug-channels/, 'the channel list is in the panel');
+  assert.match(html, /data-debug-surfaces/, 'and so is the screen list');
+  // (2026-12-30, Main) ONE VOCABULARY: the screens use the channels' three words, in the
+  // same shape, instead of a prose line with a colon and a middle dot eight lines above.
+  // Read the RENDERED text, not the source: the comment explaining the change quotes the old
+  // sentence, and a check that cannot tell a comment from a line is the fault this whole night
+  // has been about.
+  const rendered = html.replace(/<!--[\s\S]*?-->/g, '');
+  assert.ok(rendered.includes('not wired'), 'the panel says not wired, in the panel he opens');
+  assert.ok(!rendered.includes('Not traced yet'), 'and the old prose line is gone');
 });
 
-test('a traced surface with no lines is reported as quiet, not as missing', () => {
+test('a traced surface with no lines reads wired and nothing yet, not missing', () => {
   const snapshot = { entries: [{ name: 'render.tasbih', ms: 3, at: 100 }] };
   const state = coverage(snapshot);
   assert.ok(state.quiet.includes('search'), 'search is traced and had no work: quiet');
   assert.ok(!state.untraced.includes('search'), 'and it is not reported as untraced');
-  const line = coverageLine({}, snapshot);
-  assert.ok(line.includes('quiet') || line.includes('nothing recorded'), line);
+  const rows = surfaceStateRows({}, snapshot);
+  assert.match(rows, /search<\/span><span class="debug-panel__channel-state">wired, nothing yet/);
+  assert.match(rows, /tasbih<\/span><span class="debug-panel__channel-state">arrived/);
+  assert.match(rows, /hadith<\/span><span class="debug-panel__channel-state">not wired/);
 });
 
 test('the panel groups by surface, and the surface he just used is first', () => {

@@ -3857,7 +3857,11 @@ a.view-sheet__row {
      was bounded and the page-trace list was not, so the button he needs to send
      the evidence was the one thing off the screen. The panel scrolls as a whole
      and its actions stay at the bottom of that scroll. */
-  max-height: 64vh;
+  /* (2026-12-30, Main, reading the shot at 390x844) The honesty sentence was cut in half by
+     the actions band: the scroll region ended mid-line, so the caveat read as clipped. It is
+     out of the scroll now, in the fixed footer with the actions, and the panel is taller so
+     the lists above it get the room the caveat no longer takes from them. */
+  max-height: 84vh;
   overflow-y: auto;
 }
 .debug-panel__scroll {
@@ -3872,6 +3876,15 @@ a.view-sheet__row {
   gap: 8px;
   padding-block: 6px;
   background: var(--color-surface, #fff);
+}
+/* The caveat sits in the fixed row above the actions: one sentence, always whole, never
+   behind a band. */
+.debug-panel__caveat {
+  margin: 0;
+  padding-top: 6px;
+  color: var(--color-text-muted, #5a6b60);
+  font-size: 0.9em;
+  line-height: 1.45;
 }
 .debug-panel__rows,
 .debug-panel__trace {

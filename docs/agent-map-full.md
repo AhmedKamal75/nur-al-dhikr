@@ -645,7 +645,7 @@ job: (no header comment)
 - exports: `applyTajweedColors` (function), `navigateMushafPage` (function), `runAyahStep` (function), `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `ayah-note-delete`, `ayah-step`, `debug-toggle`, `modal-close`, `tajweed-course-mode`, `word-bookmark`
 - handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `debug-clear`, `debug-export`, `debug-open`, `debug-toggle`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-fit-page`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-reveal-chrome`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
-- i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `debug.channelArrived`, `debug.channelCaveat`, `debug.channelHeading`, `debug.channelUnwired`, `debug.channelWiredQuiet`, `debug.clear`, `debug.commit`, `debug.drag`, `debug.empty`, `debug.firstMove`, `debug.hint`, `debug.kept`, `debug.notTraced`, `debug.open` (+26 more)
+- i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `debug.channelArrived`, `debug.channelCaveat`, `debug.channelHeading`, `debug.channelUnwired`, `debug.channelWiredQuiet`, `debug.clear`, `debug.commit`, `debug.drag`, `debug.empty`, `debug.firstMove`, `debug.hint`, `debug.kept`, `debug.open`, `debug.page` (+24 more)
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
 ### `js/app/handlers/quranAudio.js`
@@ -2936,7 +2936,7 @@ job: (header names file only — no job line)
 
 job: the panel the reader opens on his own phone. THE PANEL IS FOR A READER, NOT AN ENGINEER. It shows one line per number with its unit, the name of the operation that took the time, and the one line that
 
-- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `coverageLine` (function), `channelRows` (function), `surfaceRows` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
+- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `surfaceStateRows` (function), `channelRows` (function), `surfaceRows` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
 - emits: `debug-clear`, `debug-export`
 - handles: —
 - i18n: —
@@ -4512,7 +4512,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `courseProgress`: `js/domain/tajweedCourse.js`
 - `courseRules`: `js/domain/tajweedCourse.js`
 - `coverage`: `js/core/traceSurfaces.js`
-- `coverageLine`: `js/views/debugPanel.js`
 - `createAsyncResource`: `js/app/asyncResource.js`
 - `createFocusWakeLock`: `js/app/focusWakeLock.js`
 - `createLibrary`: `js/services/editor.js`
@@ -5771,6 +5770,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surfaceGroups`: `js/views/debugPanel.js`
 - `surfaceOf`: `js/core/traceSurfaces.js`
 - `surfaceRows`: `js/views/debugPanel.js`
+- `surfaceStateRows`: `js/views/debugPanel.js`
 - `swInstallMessageAction`: `js/domain/install.js`
 - `syncAppBadge`: `js/services/appBadge.js`
 - `syncFocusSizeSheet`: `js/views/focus.js`
@@ -6593,7 +6593,6 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `courseprogress`: `js/domain/tajweedCourse.js`
 - `courserules`: `js/domain/tajweedCourse.js`
 - `coverage`: `js/core/traceSurfaces.js`, `js/domain/lexicalProvenance.js`
-- `coverageline`: `js/views/debugPanel.js`
 - `covers`: `js/core/traceSurfaces.js`
 - `create`: `js/services/editor.js`, `js/views/editor.js`
 - `createasyncresource`: `js/app/asyncResource.js`
@@ -9127,6 +9126,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surfaceof`: `js/core/traceSurfaces.js`
 - `surfacerows`: `js/views/debugPanel.js`
 - `surfaces`: `js/core/traceSurfaces.js`, `js/services/countUndo.js`, `js/ui/skeleton.js`, `js/views/mushafPlayer.js`
+- `surfacestaterows`: `js/views/debugPanel.js`
 - `surfacing`: `js/domain/adhkarTiming.js`
 - `swapped`: `js/domain/mutashabihat.js`
 - `swatch`: `js/views/tajweedSettings.js`

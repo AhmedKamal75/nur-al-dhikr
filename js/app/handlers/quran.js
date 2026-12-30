@@ -32,9 +32,10 @@ import { t } from '../../core/i18n.js';
 import { perfReset, perfSetVerbose, perfSnapshot, perfVerbose } from '../../core/perf.js';
 import {
   buildDebugPanelHTML,
-  coverageLine,
+  channelRows,
   debugExportText,
   surfaceRows,
+  surfaceStateRows,
 } from '../../views/debugPanel.js';
 import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
@@ -449,10 +450,17 @@ function openPerfPanel() {
       const rows = surfaceRows(labels, snapshot);
       if (rows && host.innerHTML !== rows) host.innerHTML = rows;
     }
-    const cover = document.querySelector('[data-debug-coverage]');
-    if (cover) {
-      const line = coverageLine(labels, snapshot);
-      if (cover.textContent !== line) cover.textContent = line;
+    // THE SCREENS AND THE CHANNELS BOTH REFRESH, in the same three words: a surface that
+    // starts reporting while the panel is open must not stay "wired, nothing yet" until the
+    // reader closes and reopens it.
+    for (const [selector, render] of [
+      ['[data-debug-surfaces]', surfaceStateRows],
+      ['[data-debug-channels]', channelRows],
+    ]) {
+      const host = document.querySelector(selector);
+      if (!host) continue;
+      const html = render(labels, snapshot);
+      if (host.innerHTML !== html) host.innerHTML = html;
     }
   }, 500);
 }
@@ -477,8 +485,6 @@ function debugLabels(state) {
     send: t('debug.send', lang),
     clear: t('debug.clear', lang),
     surfaceApp: t('debug.surfaceApp', lang),
-    notTraced: t('debug.notTraced', lang),
-    quiet: t('debug.quiet', lang),
     channelHeading: t('debug.channelHeading', lang),
     channelArrived: t('debug.channelArrived', lang),
     channelWiredQuiet: t('debug.channelWiredQuiet', lang),
