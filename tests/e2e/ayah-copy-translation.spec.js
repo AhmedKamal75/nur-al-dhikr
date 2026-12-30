@@ -80,9 +80,9 @@ async function openDetail(page) {
   const ayah = page.locator('[data-action="mushaf-ayah-tap"]').first();
   await expect(ayah).toBeVisible({ timeout: 20000 });
   await ayah.click();
-  const wordStudy = page.locator('.modal').first();
-  await expect(wordStudy).toBeVisible({ timeout: 20000 });
-  await wordStudy.locator('[data-action="tafsir-open"]').first().click();
+  // (2026-12-31, the reviewer measured the DOM) THE DETAIL IS THE MODAL NOW - see the note in
+  // ayah-copy-link.spec.js. The tafsir-open click this spec drove is the inline tray path, which
+  // is a different surface; the ayah tap already opens the detail.
   const detail = page.locator('.mushaf-ayah-detail').first();
   await expect(detail).toBeVisible({ timeout: 20000 });
   return detail;

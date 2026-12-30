@@ -998,13 +998,21 @@ body.is-mushaf-fullscreen.is-mushaf-manual .mushaf-page-wrap {
 
    The rule is by CLASS of thing, not one exception for one button: in this mode
    the page is the only thing on the screen, so every floating host the app draws
-   over a surface - the immersive chrome, the toast host, the topbar, the nav and
-   the player bar - is off. A reader who wants another language leaves the reader
-   and switches there; the page is what the mode is for. tests/e2e/
+   over a surface - the immersive chrome, the topbar, the nav and the player bar -
+   is off. A reader who wants another language leaves the reader and switches
+   there; the page is what the mode is for. tests/e2e/
    mushaf-fullscreen-nothing-over-the-page.spec.js holds this: it fails if any
-   element outside the page's own subtree intersects the medallion. */
+   element outside the page's own subtree intersects the medallion.
+
+   (2026-12-31, Main) THE TOAST HOST IS NOT IN THAT LIST ANY MORE. It was, and the
+   cost was invisible until a red test measured it: inside the mushaf a reader taps
+   Copy link, the link is copied, and the confirmation is display:none - opacity 0,
+   a 0 by 0 box, nothing on screen. A toast is the app answering something he just
+   did, so it is the one thing that must survive an overlay and a mode; --z-toast
+   (300) already sits above --z-modal (200), so it needed no stacking fix, only to
+   stop being switched off. The fullscreen spec still holds the medallion clear,
+   and a toast is bottom-anchored: the two do not meet. */
 body.is-mushaf-fullscreen #immersive-chrome,
-body.is-mushaf-fullscreen #toast-root,
 body.is-mushaf-fullscreen #topbar,
 body.is-mushaf-fullscreen #bottomnav,
 body.is-mushaf-fullscreen #playerbar {

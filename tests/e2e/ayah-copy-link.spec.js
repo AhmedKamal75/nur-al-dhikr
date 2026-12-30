@@ -77,9 +77,11 @@ async function openDetail(page, clipboardMode) {
   const ayah = page.locator('[data-action="mushaf-ayah-tap"]').first();
   await expect(ayah).toBeVisible({ timeout: 20000 });
   await ayah.click();
-  const wordStudy = page.locator('.modal').first();
-  await expect(wordStudy).toBeVisible({ timeout: 20000 });
-  await wordStudy.locator('[data-action="tafsir-open"]').first().click();
+  // (2026-12-31, the reviewer measured the DOM) THE DETAIL IS THE MODAL NOW. One ayah tap opens a
+  // modal that already contains the ayah detail, its own copy/share actions and the tafsir tabs;
+  // [data-action="tafsir-open"] appears ZERO times in that document, because it belongs to the
+  // inline tray path. The intermediate click this spec used to drive no longer exists, so the
+  // detail is taken straight after the tap. Every assertion below this line is unchanged.
   const detail = page.locator('.mushaf-ayah-detail').first();
   await expect(detail).toBeVisible({ timeout: 20000 });
   return detail;
@@ -97,9 +99,15 @@ test.describe('Copy link in the ayah detail row', () => {
       ayah: el.dataset.ayah,
     }));
     await button.click();
-    await expect(page.locator('.toast', { hasText: 'Link copied' })).toBeVisible({
-      timeout: 10000,
-    });
+    const toast = page.locator('.toast', { hasText: 'Link copied' });
+    await expect(toast).toBeVisible({ timeout: 10000 });
+    // (2026-12-31, Main) PRESENT IS NOT SEEN. This toast sat in the DOM with the right words
+    // and was display:none - opacity 0, a 0 by 0 box - because fullscreen switched the toast
+    // host off, and the reader who copied the link was told nothing. toBeVisible would have
+    // caught that, and it did; the box is asserted as well so the next version of the same
+    // fault cannot pass on a locator that only asks whether the element exists.
+    const box = await toast.boundingBox();
+    expect(box && box.width > 0 && box.height > 0, 'the toast a reader sees has pixels').toBe(true);
     const [copied] = await writes(page);
     const url = new URL(copied);
     expect(url.hash, 'the shipped verse route').toBe(`#/quran/${surah}?ay=${ayah}`);
