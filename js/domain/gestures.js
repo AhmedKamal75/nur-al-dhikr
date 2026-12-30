@@ -83,7 +83,15 @@ export const SWIPE_GUARD_SELECTOR = [
  * surfaces are exempt from the data-action rule (true controls keep
  * theirs — checked first in isSwipeGuardTarget).
  */
-export const SWIPE_TEXT_SURFACE_SELECTOR = '.mushaf-ayah, .qword';
+// (v5.17.387) `.mushaf-glyph` is in this list because 384 moved the ayah tap
+// target onto it: the live DOM is SPAN.mushaf-glyph[data-action="mushaf-ayah-tap"],
+// which is neither .mushaf-ayah nor .qword. Without it the exemption stopped
+// matching the element that carries the action, the [data-action] guard below
+// came back, and every touch on the page aborted at touchstart - the
+// drag-to-turn was dead while the chrome still revealed, because chromeActivity
+// is a different listener. A guard written for one markup does not survive the
+// markup moving.
+export const SWIPE_TEXT_SURFACE_SELECTOR = '.mushaf-ayah, .qword, .mushaf-glyph';
 
 /** True when a touch originates on a guarded control surface (see above). */
 export function isSwipeGuardTarget(el) {

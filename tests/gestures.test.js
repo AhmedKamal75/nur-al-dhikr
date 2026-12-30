@@ -75,6 +75,40 @@ test('swipe guard: controls own their gesture, page text does not', () => {
   assert.equal(isSwipeGuardTarget({ closest: () => null }), false);
 });
 
+test('swipe guard: a glyph carrying the ayah-tap action is page text, not a control', () => {
+  // (v5.17.387) The live DOM at 390x844 on #/mushaf?page=4 is
+  // SPAN.mushaf-glyph[data-action="mushaf-ayah-tap"], which is neither
+  // .mushaf-ayah nor .qword. The text-surface exemption was written for those
+  // two classes, so it stopped matching the element that actually carries the
+  // action, the [data-action] guard came back, and every touch on the page
+  // aborted before a gesture existed: the drag-to-turn was dead while the
+  // chrome still revealed, because chromeActivity is a different listener.
+  const el = (classes) => ({
+    closest: (sel) =>
+      sel
+        .split(',')
+        .map((s) => s.trim())
+        .some((s) => classes.has(s))
+        ? { sel }
+        : null,
+  });
+  const glyph = el(new Set(['.mushaf-glyph', '[data-action]']));
+  assert.equal(
+    isSwipeGuardTarget(glyph),
+    false,
+    'a drag starting on a glyph must start a page turn'
+  );
+
+  // The exemption must not swallow the controls it sits behind: a glyph inside
+  // a modal still never turns the page behind it.
+  const glyphInModal = el(new Set(['.mushaf-glyph', '[data-action]', '.modal']));
+  assert.equal(
+    isSwipeGuardTarget(glyphInModal),
+    true,
+    'a word inside a modal must never turn the page behind it'
+  );
+});
+
 test('swipe guard: the selector covers the reported conflict surfaces', async () => {
   const { readFile } = await import('node:fs/promises');
   const src = await readFile(new URL('../js/domain/gestures.js', import.meta.url), 'utf8');
