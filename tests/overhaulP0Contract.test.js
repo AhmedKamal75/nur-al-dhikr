@@ -6,7 +6,12 @@ const read = (path) => readFile(path, 'utf8');
 
 test('P0 fullscreen controls leave the viewport when idle but exit remains reachable', async () => {
   const css = await read('assets/css/quran.css');
-  const reader = await read('js/views/mushafReader.js');
+  // (v5.17.388) The exit button's markup moved to views/mushafPlayer.js with the
+  // fit door, because mushafReader.js has a hard line budget and the control is
+  // worth a file. The contract is unchanged: the fullscreen surface still emits
+  // an exit button with that class and that action.
+  const reader =
+    (await read('js/views/mushafReader.js')) + (await read('js/views/mushafPlayer.js'));
   const idle = css.slice(css.indexOf('body.mushaf-fs-idle .mushaf-fs-controls'));
   assert.match(idle, /opacity:\s*0;/);
   assert.match(idle, /visibility:\s*hidden;/);

@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.388 - The page fits the screen again
+
+Date: 2026-12-30
+
+- If you've zoomed a page, there's now a Whole page button that brings it back to the size of your screen. Before this there was no way back: the zoom was saved, so the page stayed wider than the screen every time you opened the app. The button only appears while the page is zoomed.
+
+Arabic title: الصفحة بترجع تملا الشاشة
+
+Arabic: لو زوّمت صفحة المصحف، بقى فيه زرار «الصفحة كاملة» بيرجّعها على قد الشاشة. قبل كده مكنش فيه طريق رجوع. الزوم بيتحفظ، والصفحة تفضل أعرض من الشاشة — كل مرة تفتح فيها البرنامج. الزرار بيظهر بس لما تكون الصفحة مزوّمة.
+
 ## v5.17.387 - The page turns again
 
 Date: 2026-12-30

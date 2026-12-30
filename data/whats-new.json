@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.388",
+      "title": "The page fits the screen again",
+      "titleAr": "الصفحة بترجع تملا الشاشة",
+      "date": "2026-12-30",
+      "en": "If you've zoomed a page, there's now a Whole page button that brings it back to the size of your screen. Before this there was no way back: the zoom was saved, so the page stayed wider than the screen every time you opened the app. The button only appears while the page is zoomed.",
+      "ar": "لو زوّمت صفحة المصحف، بقى فيه زرار «الصفحة كاملة» بيرجّعها على قد الشاشة. قبل كده مكنش فيه طريق رجوع. الزوم بيتحفظ، والصفحة تفضل أعرض من الشاشة — كل مرة تفتح فيها البرنامج. الزرار بيظهر بس لما تكون الصفحة مزوّمة."
+    },
+    {
       "version": "5.17.387",
       "title": "The page turns again",
       "titleAr": "الصفحة بقت تتقلب تاني",
@@ -32,14 +40,6 @@
       "date": "2026-12-29",
       "en": "On the printed page, a tap on a verse opens it straight away. The toolbar comes back by dragging down from the top of the page, or from the small handle at its foot.",
       "ar": "على الصفحة المطبوعة، الدوسة على الآية بقت تفتحها على طول. والشريط بيرجع بالسحب من فوق الصفحة، أو من المقبض الصغير اللي تحت."
-    },
-    {
-      "version": "5.17.383",
-      "title": "Tapping an ayah works again",
-      "titleAr": "الدوس على الآية رجع يشتغل",
-      "date": "2026-12-29",
-      "en": "On the printed page, a verse can be opened again - word study, tafsir, copy and bookmark are all reachable from the page.",
-      "ar": "على الصفحة المطبوعة، بقى ينفع تفتح الآية تاني، ودراسة الكلمة والتفسير والنسخ والحجز بقوا يوصلوا من الصفحة."
     }
   ]
 }
