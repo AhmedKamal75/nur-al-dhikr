@@ -991,6 +991,21 @@ export const en = {
   // (ui/missingData.js, rule 6: callers pass a kind, never strings).
   // grade-unknown mirrors GRADE_LABELS.Unknown (named source); tafsir-missing
   // carries the long-standing empty-ayah sentence verbatim.
+  'debug.open': 'Performance log',
+  'debug.title': 'Timing log',
+  'debug.hint': 'Turn it on, repeat the steps where the problem appeared, then send the log.',
+  'debug.send': 'Send the log',
+  'debug.clear': 'Clear log',
+  'debug.slowest': 'Slowest',
+  'debug.kept': 'Kept',
+  'debug.firstMove': 'Touch to first movement',
+  'debug.drag': 'Drag',
+  'debug.commit': 'Until the page appears',
+  'debug.surfaces': 'Building the page',
+  'debug.empty': 'No page turn recorded yet',
+  'debug.page': 'page',
+  'debug.units': 'Times in milliseconds',
+  'debug.unitShort': 'ms',
   'missingData.grade-unknown': 'No grade given',
   'missingData.translation-missing': 'Arabic only.',
   'missingData.audio-missing': 'No audio for this item yet.',

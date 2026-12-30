@@ -16,8 +16,10 @@
  * Two counters measuring the same gesture is how a morning gets spent arguing
  * about whose number is true. There is one.
  *
- * WHAT IT COSTS WHEN NOTHING IS HAPPENING. `mark()` is a number compare and
- * (rarely) a push. Entries over ALWAYS_MS are always kept, so a slow moment is
+ * WHAT IT COSTS WHEN NOTHING IS HAPPENING. `mark()` reads the clock twice and
+ * allocates one small object per call; it pushes only when the entry earns it.
+ * Measured at about 0.3us per mark, 0.04ms in a 120Hz frame - not free, and the
+ * docstring said "a number compare" until the reviewer checked it. Entries over ALWAYS_MS are always kept, so a slow moment is
  * recorded even if the switch was never on; the slowest operation of the
  * session is always kept regardless of threshold. Everything else is kept only
  * while the switch is on. The ring is bounded, so it cannot grow without limit.
@@ -29,10 +31,14 @@
 
 /** How many entries the ring holds. Oldest fall out; the count is reported. */
 const CAPACITY = 400;
-/** Kept even with the switch off: a long task is the reader's problem. */
-const ALWAYS_MS = 500;
-/** Kept only with the switch on: the frame budget is 16.7, 50 is a stall. */
-const DEBUG_MS = 50;
+/**
+ * Kept even with the switch off.
+ *
+ * 100ms, not 500: a 120ms long task is the band that reads as jank rather than
+ * as a freeze, and it is the band he will look for after a bad page turn. With
+ * 500 the panel showed nothing and he would conclude the app was fine.
+ */
+const ALWAYS_MS = 100;
 
 const buffer = [];
 let verbose = false;
@@ -50,7 +56,6 @@ function push(entry) {
     buffer.shift();
     dropped += 1;
   }
-  last = entry;
   return entry;
 }
 
@@ -76,9 +81,17 @@ export function perfBootMs() {
  * @param {number} ms   how long it took
  * @param {object} [extra] small facts: counts, page numbers, what was built
  */
-export function perfMark(name, ms, extra) {
+export function perfMark(name, ms, extra, source = 'app') {
   if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return null;
-  const entry = { at: Math.round(now() - bootAt), name: String(name), ms: Math.round(ms) };
+  const entry = {
+    at: Math.round(now() - bootAt),
+    name: String(name),
+    ms: Math.round(ms),
+    source: source === 'harness' ? 'harness' : 'app',
+  };
+  // Every mark advances `last`, kept or not: the long-task label is a claim
+  // about what was running, and it was false exactly when the switch was off.
+  last = entry;
   // An error is kept whatever it cost: `always` is set by the error handlers.
   const always = Boolean(extra && extra.always);
   if (extra && typeof extra === 'object') {
@@ -87,7 +100,9 @@ export function perfMark(name, ms, extra) {
       entry[key] = typeof value === 'object' ? String(value) : value;
     }
   }
-  if (!slowest || entry.ms > slowest.ms) slowest = { ...entry };
+  // The slowest is a statement about time, so only timed work competes for it:
+  // an error mark (0ms, always kept) must not become the headline.
+  if (ms > 0 && !always && (!slowest || entry.ms > slowest.ms)) slowest = { ...entry };
   if (always || ms >= ALWAYS_MS || verbose) return push(entry);
   return null;
 }
@@ -114,7 +129,13 @@ export function perfBuffer() {
   return buffer.map((entry) => ({ ...entry }));
 }
 
-/** Everything worth knowing about this session, in one object. */
+/**
+ * THE CONTRACT: everything worth knowing about this session, in one object.
+ *
+ * A caller reads `snapshot()` and nothing else. The ring rotates, so the slowest
+ * operation can be older than the oldest entry; reading the buffer alone would
+ * miss it. One read surface, so there is no wrong one to read from.
+ */
 export function perfSnapshot() {
   return {
     version: 1,
@@ -167,26 +188,28 @@ export function perfReset() {
  * tasks long enough to be felt. Idempotent; safe in a worker or a test.
  */
 export function perfInstall(target) {
-  if (installed) return false;
-  installed = true;
   const scope = target || (typeof window !== 'undefined' ? window : null);
   if (!scope || typeof scope.addEventListener !== 'function') return false;
-  scope.addEventListener('error', (event) => {
-    perfMark('window.error', 0, {
-      always: true,
-      message: String(event?.message || 'error').slice(0, 160),
-      source: String(event?.filename || '')
-        .split('/')
-        .pop(),
+  const first = !installed;
+  installed = true;
+  if (first) {
+    scope.addEventListener('error', (event) => {
+      perfMark('window.error', 0, {
+        always: true,
+        message: String(event?.message || 'error').slice(0, 160),
+        source: String(event?.filename || '')
+          .split('/')
+          .pop(),
+      });
     });
-  });
-  scope.addEventListener('unhandledrejection', (event) => {
-    perfMark('window.unhandledrejection', 0, {
-      always: true,
-      message: String(event?.reason?.message || event?.reason || 'rejection').slice(0, 160),
+    scope.addEventListener('unhandledrejection', (event) => {
+      perfMark('window.unhandledrejection', 0, {
+        always: true,
+        message: String(event?.reason?.message || event?.reason || 'rejection').slice(0, 160),
+      });
     });
-  });
-  if (typeof PerformanceObserver === 'function') {
+  }
+  if (first && typeof PerformanceObserver === 'function') {
     try {
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
@@ -199,7 +222,9 @@ export function perfInstall(target) {
   }
   // The shared surface: the app's panel reads this, and so does a harness.
   scope.__nurPerf = {
-    mark: perfMark,
+    // A harness mark is tagged so the reader's own record stays his: the panel
+    // and the summary show the app's entries, and the export shows both.
+    mark: (name, ms, extra) => perfMark(name, ms, extra, 'harness'),
     span: perfSpan,
     buffer: perfBuffer,
     snapshot: perfSnapshot,
@@ -208,5 +233,5 @@ export function perfInstall(target) {
     setVerbose: perfSetVerbose,
     verbose: perfVerbose,
   };
-  return true;
+  return first;
 }

@@ -29,6 +29,8 @@ import {
 
 import { MUSHAF_META_URL, VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
+import { perfReset, perfSetVerbose, perfVerbose } from '../../core/perf.js';
+import { buildDebugPanelHTML, debugExportText } from '../../views/debugPanel.js';
 import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { getVerseAudio } from '../../services/audioStore.js';
@@ -410,6 +412,37 @@ async function ensureTrayTafsirText(state, surah) {
   const editionId = activeTafsirEditionId(now, now.mushafSession?.tafsirTab ?? null);
   if (!editionId) return;
   await ensureTafsirText(now, editionId, surah);
+}
+
+/** The debug panel, with the reader's own words and their digits. */
+function buildDebugPanel(state) {
+  const lang = state.settings.language || 'en';
+  const labels = {
+    title: t('debug.title', lang),
+    slowest: t('debug.slowest', lang),
+    kept: t('debug.kept', lang),
+    firstMove: t('debug.firstMove', lang),
+    drag: t('debug.drag', lang),
+    commit: t('debug.commit', lang),
+    surfaces: t('debug.surfaces', lang),
+    empty: t('debug.empty', lang),
+    page: t('debug.page', lang),
+    units: t('debug.units', lang),
+    send: t('debug.send', lang),
+    clear: t('debug.clear', lang),
+  };
+  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang));
+  const checked = perfVerbose() ? 'checked' : '';
+  return `
+    <div class="debug-sheet">
+      <h2 id="modal-title-debug">${t('debug.title', lang)}</h2>
+      <p class="debug-sheet__hint">${t('debug.hint', lang)}</p>
+      <label class="switch-row">
+        <span class="switch-row__label">${t('debug.open', lang)}</span>
+        <span class="switch"><input type="checkbox" data-action="debug-toggle" ${checked} /><span class="switch__track"></span></span>
+      </label>
+      ${panel}
+    </div>`;
 }
 
 export const clickHandlers = {
@@ -1371,6 +1404,47 @@ export const clickHandlers = {
     if (!id) return;
     store.dispatch(actions.updateMushafPrefs({ defaultTafsir: id }));
   },
+  /* ------- the performance log the reader can read himself ------- */
+
+  'debug-open': () => {
+    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+  },
+
+  'debug-toggle': () => {
+    perfSetVerbose(!perfVerbose());
+    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+  },
+
+  'debug-clear': () => {
+    perfReset();
+    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+  },
+
+  'debug-export': async () => {
+    const text = debugExportText();
+    // A phone: share it if the browser can, copy it if it cannot, download it
+    // as the last resort. The point is that the record leaves the phone.
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'nur-al-dhikr perf', text });
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+    } catch {
+      // A refused share is not a failure worth a dialog: fall through to a file.
+    }
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'nur-al-dhikr-perf.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  },
+
   /* ------- (v4.6.0) Tajweed rules & colors ------- */
 
   'tajweed-open-settings': () => {

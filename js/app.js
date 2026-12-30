@@ -15,8 +15,14 @@
  * releases, and v5.17.260's branch dropped a precache entry with every gate
  * green because only one direction was ever checked.
  */
+import { perfInstall } from './core/perf.js';
 import { boot } from './app/boot.js';
 import { renderErrorScreen } from './app/drawer.js';
+
+// The instrument installs before anything else, so `window.__nurPerf` exists from
+// the first tick: a harness that read it earlier got `undefined` and measured
+// nothing, which is worse than an error.
+perfInstall();
 
 boot().catch((err) => {
   // Belt-and-braces twin of boot()'s own try/catch: a rejection BEFORE the

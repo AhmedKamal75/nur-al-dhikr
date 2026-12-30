@@ -4,8 +4,8 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 Read this file first. It is deliberately short: the spine, the lookup tables and the counted inventories. For one specific module’s exports, one `data-action`’s handler, or one keyword’s owners, read the exhaustive dump next.
 
-- js modules: 310 — data files: 34 — tests: 470
-- exhaustive dump: `docs/agent-map-full.md` (814 entries)
+- js modules: 311 — data files: 34 — tests: 471
+- exhaustive dump: `docs/agent-map-full.md` (816 entries)
 
 ## 1. The spine: chrome section → routes → view module
 
@@ -79,14 +79,14 @@ Routes in VIEWS claimed by no section: `SEARCH`, `ZAKAT`, `SETTINGS`, `ABOUT`, `
 | `js/domain`       | pure logic: no DOM, no store; core-only imports (compass sensor excepted).   | 93      | [open](agent-map-full.md#domain)       |
 | `js/services`     | side-effect owners: audio, notifications, persistence helpers.               | 32      | [open](agent-map-full.md#services)     |
 | `js/ui`           | dumb chrome primitives: toasts, modals, cards, shells.                       | 17      | [open](agent-map-full.md#ui)           |
-| `js/views`        | pure state→HTML templates + their pure helpers.                              | 59      | [open](agent-map-full.md#views)        |
+| `js/views`        | pure state→HTML templates + their pure helpers.                              | 60      | [open](agent-map-full.md#views)        |
 
 ## 5. Lookup tables (counts; open the dump for the rows)
 
-- `data-action` values emitted anywhere: **408** — every one resolves to a handler (see the Allowlist section of the dump).
-- files that handle at least one click/change/form action: **20** of 310.
-- exported symbols: **2035**.
-- i18n keys touched by js/: **1705** of the two dictionaries.
+- `data-action` values emitted anywhere: **411** — every one resolves to a handler (see the Allowlist section of the dump).
+- files that handle at least one click/change/form action: **20** of 311.
+- exported symbols: **2039**.
+- i18n keys touched by js/: **1720** of the two dictionaries.
 
 ## 6. When you need the exhaustive dump
 

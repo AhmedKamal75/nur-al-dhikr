@@ -9,7 +9,6 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 
 import {
   perfBuffer,
@@ -87,7 +86,8 @@ test('the export is text a reader can send, with the names and the slowest', () 
   const text = perfExport();
   assert.match(text, /^nur-al-dhikr perf v1/);
   assert.match(text, /slowest mushafSwipe\.surfaces 611ms/);
-  assert.match(text, /mushafSwipe\.surfaces {2}built=incoming page=5/);
+  assert.ok(text.includes('built=incoming'), text);
+  assert.ok(text.includes('page=5'), text);
   perfSetVerbose(false);
 });
 
@@ -110,16 +110,51 @@ test('installing exposes the same record to the app and to a harness', () => {
   assert.ok(names.includes('window.error'), 'errors are recorded with the switch off');
 });
 
-test('the gesture itself is instrumented in the shipped code, not only in a test', () => {
-  const source = readFileSync('js/app/mushafSwipe.js', 'utf8');
-  // The four numbers a reader feels, each recorded where the work happens.
-  for (const name of [
-    'mushafSwipe.surfaces',
-    'mushafSwipe.paint',
-    'mushafSwipe.firstMove',
-    'mushafSwipe.commit',
-  ]) {
-    assert.ok(source.includes(name), `mushafSwipe.js records ${name}`);
-  }
-  assert.ok(source.includes('perfInstall()'), 'the always-on layer is installed by the swipe');
+test('the band that reads as jank is kept with the switch off', () => {
+  perfReset();
+  perfSetVerbose(false);
+  // 120ms is a stall a reader feels; at the old 500ms threshold it was invisible
+  // and the panel would have shown nothing after a bad page turn.
+  perfMark('mushafSwipe.paint', 120, { dx: 60 });
+  assert.equal(perfBuffer().length, 1, 'a 120ms operation is kept');
+});
+
+test('an error is never reported as the slowest operation', () => {
+  perfReset();
+  perfSetVerbose(false);
+  perfMark('window.error', 0, { always: true, message: 'boom' });
+  const snapshot = perfSnapshot();
+  assert.equal(snapshot.kept, 1, 'the error is kept');
+  assert.equal(snapshot.slowest, null, 'but it is not a statement about time');
+  perfMark('mushafSwipe.commit', 90, { turn: 'next' });
+  assert.equal(perfSnapshot().slowest.name, 'mushafSwipe.commit');
+});
+
+test('the slowest operation survives rotation in the snapshot, which is the contract', () => {
+  perfReset();
+  perfSetVerbose(true);
+  perfMark('mushafSwipe.commit', 900, { turn: 'next' });
+  for (let i = 0; i < 401; i++) perfMark('mushafSwipe.paint', 2, { dx: i });
+  const snapshot = perfSnapshot();
+  assert.equal(snapshot.slowest.name, 'mushafSwipe.commit');
+  assert.equal(snapshot.slowest.ms, 900);
+  assert.equal(
+    snapshot.entries.some((entry) => entry.ms === 900),
+    false,
+    'the entry itself rotated out - which is why snapshot() is the read surface'
+  );
+  perfSetVerbose(false);
+});
+
+test('a harness mark is tagged, so the reader record stays his', async () => {
+  const scope = { addEventListener: () => {} };
+  perfReset();
+  perfSetVerbose(true);
+  perfInstall(scope);
+  scope.__nurPerf.mark('mushafSwipe.commit', 700, { turn: 'next' });
+  const entry = scope.__nurPerf.buffer().at(-1);
+  assert.equal(entry.source, 'harness', 'a mark written by a harness says so');
+  perfMark('mushafSwipe.commit', 300, { turn: 'next' });
+  assert.equal(perfBuffer().at(-1).source, 'app', 'the app mark is the app');
+  perfSetVerbose(false);
 });

@@ -15,6 +15,45 @@ const expectSameGeometry = (actual, expected, label) =>
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
+/**
+ * (2026-12-30) THE CHROME HAS TO BE ASKED FOR, AND THE LAYOUT DECIDES WHICH
+ * CONTROL EXISTS.
+ *
+ * This file clicked `.mushaf-nav [data-action="mushaf-next"]` and the fullscreen
+ * toggle without ever looking at what the reader has on screen. In the
+ * fullscreen layout there is no `.mushaf-nav` at all - it is rendered only by
+ * the windowed branch of mushafReader.js - and the fullscreen chrome fades out
+ * after idle (`body.mushaf-fs-idle`), so the exit button resolves but is not
+ * visible. Both clicks waited out the 60s test timeout on a control the app had
+ * not drawn.
+ *
+ * A reader brings the chrome back with a pointer move (js/app/events.js binds
+ * pointermove to resetFsControlsIdleTimer; the handle, a drag past the top and
+ * the hardware back are the other routes). This does the same, and then the
+ * click goes to whichever page-forward control the current layout renders.
+ */
+async function revealMushafChrome(page) {
+  const fullscreen = await page.evaluate(() =>
+    document.body.classList.contains('is-mushaf-fullscreen')
+  );
+  if (!fullscreen) return;
+  await page.mouse.move(195, 420);
+  await page.mouse.move(205, 430);
+  await expect(page.locator('[data-fs-controls]')).toBeVisible({ timeout: 5000 });
+}
+
+/** The page-forward control the reader actually has, in either layout. */
+const mushafNext = (page) => page.locator('[data-action="mushaf-next"]:visible').first();
+
+/** The reader's route into the fullscreen layout, and a no-op if already there. */
+async function ensureMushafFullscreen(page) {
+  const fullscreen = await page.evaluate(() =>
+    document.body.classList.contains('is-mushaf-fullscreen')
+  );
+  if (fullscreen) return;
+  await page.locator('[data-action="mushaf-toggle-fullscreen"]:visible').first().click();
+}
+
 async function drag(page, client, points, { release = true } = {}) {
   const x = points[0];
   await client.send('Input.dispatchTouchEvent', {
@@ -91,10 +130,16 @@ for (const lang of ['en', 'ar']) {
     });
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     const frames = await page.evaluate(() => window.__releaseFrames);
-    expect(frames[0][0].transform).toBe(`translateX(${before - 12}px)`);
-    expect(frames[1][0].transform).toBe(
-      `translateX(${before - 12 - samples.at(-1).outgoing.width}px)`
-    );
+    // (2026-12-30) The release starts where the paper was DRAWN, which is the
+    // finger's own delta: paint() sets `g.offset = clamp(dx)` and draws the
+    // outgoing surface at that offset, and finish() animates from `g.offset`.
+    // The old expectation subtracted the 12px touch slop, which would have the
+    // paper jump backwards at release - a jitter, not a decay. The slop decides
+    // whether a drag starts at all (`Math.abs(dx) < 12` returns before
+    // `g.dragging = true`); it never offsets the paint. Measured at 390x844:
+    // finger 80 -> 220 draws outgoing.x 140 and animates from 140.
+    expect(frames[0][0].transform).toBe(`translateX(${before}px)`);
+    expect(frames[1][0].transform).toBe(`translateX(${before - samples.at(-1).outgoing.width}px)`);
     await expect(page).toHaveURL(/page=5/);
     await expect(page.locator('.mushaf-drag-stage')).toHaveCount(0);
     const back = await drag(page, client, [280, 250, 210, 160]);
@@ -120,7 +165,8 @@ for (const lang of ['en', 'ar']) {
       // runs too, so a pass shows the latency the key had.
       await reportMushafKeyProbe(page, testInfo, `after-arrow-right-${lang}`);
     }
-    await page.locator('.mushaf-nav [data-action="mushaf-next"]').click();
+    await revealMushafChrome(page);
+    await mushafNext(page).click();
     await expect(page).toHaveURL(/page=4/);
     await page.goto('#/mushaf?page=1');
     await expect(page.locator('.mushaf-book')).toBeVisible();
@@ -282,7 +328,7 @@ for (const language of ['en', 'ar']) {
     );
     await page.goto('#/mushaf?page=4');
     await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
-    await page.locator('[data-action="mushaf-toggle-fullscreen"]').click();
+    await ensureMushafFullscreen(page);
     await expect(page.locator('body')).toHaveClass(/is-mushaf-fullscreen/);
     await page.evaluate(async () => {
       await document.fonts.ready;

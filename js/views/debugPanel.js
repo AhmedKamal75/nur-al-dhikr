@@ -30,6 +30,7 @@ const DEFAULT_LABELS = {
   drag: 'Drag',
   commit: 'Page commit',
   empty: 'No gesture recorded yet',
+  units: 'Times in milliseconds',
   page: 'page',
   send: 'Send the log',
   clear: 'Clear',
@@ -40,7 +41,14 @@ const label = (labels, key) => {
   return typeof value === 'string' && value.trim() ? value : DEFAULT_LABELS[key] || key;
 };
 
-const ms = (value) => `${Math.round(value)} ms`;
+/** Arabic-Indic digits in Arabic chrome, Latin digits everywhere else. */
+export function digits(value, lang) {
+  const text = String(value);
+  if (lang !== 'ar') return text;
+  return text.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+}
+
+const ms = (value, lang, unit) => `${digits(Math.round(value), lang)} ${unit}`;
 
 /**
  * The one line that matters: which part of the gesture took the time.
@@ -49,7 +57,11 @@ const ms = (value) => `${Math.round(value)} ms`;
  * own words rather than showing a zero that looks like a measurement.
  */
 export function gestureSummary(snapshot = perfSnapshot()) {
-  const entries = Array.isArray(snapshot.entries) ? snapshot.entries : [];
+  // The reader's evidence is his: a harness mark is tagged and kept out of the
+  // panel and the summary, and only appears in the raw export.
+  const entries = (Array.isArray(snapshot.entries) ? snapshot.entries : []).filter(
+    (entry) => entry.source !== 'harness'
+  );
   const seen = new Map();
   for (const entry of entries) {
     if (!GESTURE_ROWS.some((row) => row.key === entry.name)) continue;
@@ -77,14 +89,14 @@ export function gestureSummary(snapshot = perfSnapshot()) {
 }
 
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
-export function buildDebugPanelHTML(labels) {
+export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
   const snapshot = perfSnapshot();
   const summary = gestureSummary(snapshot);
   const rows = summary
     ? summary.rows
         .map(
           (row) =>
-            `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, row.labelKey)}</span><span class="debug-panel__value">${ms(row.ms)}${
+            `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, row.labelKey)}</span><span class="debug-panel__value">${ms(row.ms, lang, unit)}${
               row.page != null
                 ? ` <span class="debug-panel__page">${label(labels, 'page')} ${row.page}</span>`
                 : ''
@@ -96,9 +108,12 @@ export function buildDebugPanelHTML(labels) {
   return `
   <section class="debug-panel" aria-label="${label(labels, 'title')}">
     <h2 class="debug-panel__title">${label(labels, 'title')}</h2>
+    <p class="debug-panel__units">${label(labels, 'units')}</p>
     <ul class="debug-panel__rows">${rows}</ul>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
-      snapshot.slowest ? `${ms(snapshot.slowest.ms)} — ${snapshot.slowest.name}` : '—'
+      snapshot.slowest && snapshot.slowest.source !== 'harness'
+        ? `${ms(snapshot.slowest.ms, lang, unit)} — ${snapshot.slowest.name}`
+        : '—'
     }</span></p>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
