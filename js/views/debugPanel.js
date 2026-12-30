@@ -240,7 +240,7 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   if (summary) {
     for (const row of summary.rows) {
       lines.push(
-        `${label(labels, row.labelKey)}: ${Math.round(row.ms)} ${unit}${
+        `${label(labels, row.labelKey)}: ${digits(Math.round(row.ms), lang)} ${unit}${
           row.page != null ? ` — ${label(labels, 'page')} ${row.page}` : ''
         }`
       );
@@ -251,7 +251,7 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   lines.push(
     `${label(labels, 'slowest')}: ${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
-        ? `${Math.round(snapshot.slowest.ms)} ${unit} — ${snapshot.slowest.name}`
+        ? `${digits(Math.round(snapshot.slowest.ms), lang)} ${unit} — ${snapshot.slowest.name}`
         : '—'
     }`
   );

@@ -296,7 +296,17 @@ export function renderMushaf(state, { preview = false } = {}) {
     // marker itself; every other route gets the print page, revealed.
     const marked = Number.isInteger(wantAyah) && wantAyah > 0;
     // The route's last stage, with the layer the reader actually got.
-    traceDrawn(pageNumber, glyphRows && !marked ? 'glyph' : 'text');
+    // (verdict on f97f7388) THE DRAWN LINE REPORTS THE LAYER THAT WAS DRAWN,
+    // not the one that was intended. It used to fire before the face test was
+    // made, so on a page with glyph rows and no loaded face the route said
+    // layer=glyph while the page trace beside it said layer=text face=absent -
+    // two lines in one record disagreeing about what the reader got.
+    const ready =
+      Boolean(glyphRows) &&
+      !marked &&
+      glyphFontReady(pageNumber) &&
+      glyphFaceInDocument(pageNumber);
+    traceDrawn(pageNumber, ready ? 'glyph' : 'text');
     if (!glyphRows || marked) {
       tracePage('draw', pageNumber, {
         face: 'absent',
@@ -313,7 +323,6 @@ export function renderMushaf(state, { preview = false } = {}) {
     // fails it is drawn as TEXT: readable Arabic, the same layer an offline
     // reader without the fonts already gets. When the face lands the page is
     // re-rendered as the print, and that direction is one way.
-    const ready = glyphFontReady(pageNumber) && glyphFaceInDocument(pageNumber);
     tracePage('draw', pageNumber, {
       face: ready ? 'loaded' : 'absent',
       layer: ready ? 'glyph' : 'text',

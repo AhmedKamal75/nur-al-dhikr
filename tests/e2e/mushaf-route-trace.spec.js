@@ -211,10 +211,113 @@ test('the turn route binds: face before print, decode before state, ensure befor
 
   // DECODE BEFORE STATE, required rather than conditional: the route loads the
   // neighbour's document and sets its state, and the mutant that swaps the pair
-  // has to fail here.
+  // has to fail here. The messages state the fact rather than the verdict: if no
+  // document was decoded in this window it is because the destination was already
+  // resident, which is a fact about the window and not a fault in the app.
   const decodeAt = route.findIndex((entry) => entry.name === 'route.decode');
   const stateAt = route.findIndex((entry) => entry.name === 'route.state');
-  expect(decodeAt, 'a document was decoded in this window').toBeGreaterThanOrEqual(0);
-  expect(stateAt, 'a state was set in this window').toBeGreaterThanOrEqual(0);
+  expect(
+    decodeAt,
+    'no document was decoded in this window - which means the destination was already resident and this case cannot see the decode, not that the app failed'
+  ).toBeGreaterThanOrEqual(0);
+  expect(
+    stateAt,
+    'no state was set in this window - the same fact about the window as above'
+  ).toBeGreaterThanOrEqual(0);
   expect(decodeAt, 'the decode comes before the state').toBeLessThan(stateAt);
+
+  // AND THE SCREEN, NOT THE LABEL. The trace's own `face=loaded` line is written
+  // by the same code that decides what to draw, so a mutant that draws the print
+  // regardless (`const ready = true`) writes a true-looking label over a page
+  // showing the font's inventory - the fault of 5.17.393, and the fault the
+  // previous verdict was about. So the glyph nodes themselves are read: every
+  // span of the destination page must be computing a font-family of
+  // qcf-v2-p{page}, which is the only thing that means the print was drawn in
+  // the print's face.
+  const glyphs = await page.evaluate((wanted) => {
+    const hosts = [...document.querySelectorAll('.mushaf-glyph-host')].filter(
+      (host) => host.dataset.glyphPage === String(wanted) && host.dataset.ready === '1'
+    );
+    const spans = hosts.flatMap((host) => [...host.querySelectorAll('.mushaf-glyph')]);
+    return {
+      count: spans.length,
+      families: [
+        ...new Set(spans.map((span) => getComputedStyle(span).fontFamily.replace(/["']/g, ''))),
+      ],
+    };
+  }, dest);
+  expect(glyphs.count, `page ${dest} is drawn with glyph spans`).toBeGreaterThan(0);
+  expect(
+    glyphs.families,
+    `every glyph span of page ${dest} is drawn in qcf-v2-p${dest}, not in a fallback face`
+  ).toEqual([`qcf-v2-p${dest}`]);
+});
+
+/**
+ * (verdict on f97f7388) THE CHECK THAT BINDS THE SCREEN, NOT THE LABEL.
+ *
+ * The mutant `const ready = true` is 5.17.393: the print drawn before its face
+ * exists, the reader seeing the font's own inventory. It passed every other
+ * assertion here, because the trace's `face=loaded` line is written by the same
+ * code that decides what to draw - a lying label is invisible to a test that
+ * reads labels.
+ *
+ * So this case removes the face: the destination page's font request is aborted,
+ * and the app must then refuse the print and draw the readable text instead. If
+ * it draws the print anyway, there is a page on the reader's screen in a face the
+ * browser does not have.
+ */
+test('a page whose face never arrives is drawn as text, not as the print', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestIdleCallback = () => 0;
+    window.cancelIdleCallback = () => {};
+  });
+  // The face is gone before the app can ask for it.
+  await page.route('**/p301.woff2', (route) => route.abort());
+  await page.goto('#/mushaf?page=300');
+  await page.waitForSelector('.mushaf-book', { timeout: 25000 });
+
+  const client = await page.context().newCDPSession(page);
+  const y = 420;
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 80, y }],
+  });
+  for (const x of [100, 140, 180, 220]) {
+    await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    await page.waitForTimeout(40);
+  }
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(4000);
+
+  const state = await page.evaluate(() => {
+    const faces = [];
+    for (const face of document.fonts || []) {
+      faces.push({ family: String(face.family).replace(/["']/g, ''), status: face.status });
+    }
+    const hosts = [...document.querySelectorAll('.mushaf-glyph-host')].filter(
+      (host) => host.dataset.glyphPage === '301'
+    );
+    return {
+      loadedFaces: faces.filter((face) => face.status === 'loaded').map((face) => face.family),
+      readyHosts: hosts.filter((host) => host.dataset.ready === '1').length,
+      // The print markup can sit in a host that is NOT revealed - that is the
+      // design, and a hidden span is not on the reader's screen. What must never
+      // happen is a REVEALED host whose spans have no face.
+      paintedSpans: hosts
+        .filter((host) => host.dataset.ready === '1')
+        .flatMap((host) => [...host.querySelectorAll('.mushaf-glyph')]).length,
+      routeLayer: (window.__nurPerf ? window.__nurPerf.snapshot().entries : [])
+        .filter((entry) => entry.route === 1 && entry.name === 'route.drawn' && entry.page === 301)
+        .map((entry) => entry.layer),
+    };
+  });
+
+  // The face is genuinely absent, so anything drawn as the print is drawn wrong.
+  expect(state.loadedFaces, 'the destination face did not load').not.toContain('qcf-v2-p301');
+  expect(state.readyHosts, 'no print host was revealed for a page with no face').toBe(0);
+  expect(state.paintedSpans, 'no revealed glyph span was painted without its face').toBe(0);
+  expect(state.routeLayer, 'the route recorded the text layer for this page').not.toContain(
+    'glyph'
+  );
 });

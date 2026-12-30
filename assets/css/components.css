@@ -3846,6 +3846,21 @@ a.view-sheet__row {
 .debug-panel {
   display: grid;
   gap: 10px;
+  /* THE PANEL FITS THE PHONE IT IS READ ON. After a real turn it measured 1137px
+     tall at 390x844 and the Send button sat 424px below the fold: the method list
+     was bounded and the page-trace list was not, so the button he needs to send
+     the evidence was the one thing off the screen. The panel scrolls as a whole
+     and its actions stay at the bottom of that scroll. */
+  max-height: 64vh;
+  overflow-y: auto;
+}
+.debug-panel__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding-block: 6px;
+  background: var(--color-surface, #fff);
 }
 .debug-panel__rows,
 .debug-panel__trace {

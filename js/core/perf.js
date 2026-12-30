@@ -42,6 +42,9 @@ const CAPACITY = 400;
  * 500 the panel showed nothing and he would conclude the app was fine.
  */
 const ALWAYS_MS = 100;
+/* The band a reader feels. A `main.longtask` mark carries `always`, so a stall in
+   this band is kept even with the switch off - that is what ALWAYS_MS means, and
+   it is used again below rather than left as a comment about a dead constant. */
 
 const buffer = [];
 let verbose = false;
@@ -223,7 +226,16 @@ export function perfInstall(target) {
     try {
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          perfMark('main.longtask', entry.duration, { after: last ? last.name : 'boot' });
+          if (entry.duration < ALWAYS_MS) continue;
+          // `always: true` - A FELT STALL IS KEPT WITH THE SWITCH OFF. He feels a
+          // stutter and THEN switches the trace on, so a recorder he has to arm in
+          // advance would miss the moment he is asking about. Gating the whole body
+          // on the switch was right for the fast marks and wrong for this one: the
+          // switch-off cost is one object per stall a reader can feel.
+          perfMark('main.longtask', entry.duration, {
+            after: last ? last.name : 'boot',
+            always: true,
+          });
         }
       }).observe({ entryTypes: ['longtask'] });
     } catch {
