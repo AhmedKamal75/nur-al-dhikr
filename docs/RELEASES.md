@@ -26,11 +26,11 @@ shape how an entry has to be written:
 
 Date: 2026-12-30
 
-- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn.
+- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn. The sixth tab is now Hifz, and it opens the memorisation practice. The counter and the Names quiz are still there, one tap further in.
 
 Arabic title: الصفحة بقت ثابتة تحت إيدك
 
-Arabic: على الصفحة المطبوعة، الخط مبقش بيتغيّر وإنت بتقرأ. كان كل تحديث صغير في البرنامج بيرجّع الصفحة لحظة ويرسمها تاني — حتى التحديث اللي بيسجّل إنك قلبت الصفحة.
+Arabic: على الصفحة المطبوعة، الخط مبقش بيتغيّر وإنت بتقرأ. كان كل تحديث صغير في البرنامج بيرجّع الصفحة لحظة ويرسمها تاني — حتى التحديث اللي بيسجّل إنك قلبت الصفحة. والتاب السادس بقى «الحفظ»، وبيفتح لك الحفظ. السبحة واختبار الأسماء لسه موجودين، دوسة واحدة جوّه.
 
 ## v5.17.384 - One tap opens a verse
 

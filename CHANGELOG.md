@@ -1,6 +1,6 @@
 # v5.17.385 - The page stays still under your hand
 
-- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn.
+- On the printed page, the typeface no longer changes while you read. Every small update the app made was resetting the page and drawing it again a moment later - including the update that records your page turn. The sixth tab is now Hifz, and it opens the memorisation practice. The counter and the Names quiz are still there, one tap further in.
 
 # v5.17.384 - One tap opens a verse
 
