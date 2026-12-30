@@ -291,6 +291,30 @@ function fitOneWrap(wrap, fitKey = '') {
   const gen = (fitGeneration += 1);
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
+  // (2026-12-30) A REVEALED GLYPH PAGE HAS NOTHING TO FIT, and solving it anyway
+  // cost 150-210ms of blocking on every page turn.
+  //
+  // The drawn page is the QCF word-glyph rows, whose size is the face's own; the
+  // fit var reaches only the text layer underneath them, which is hidden while
+  // the host is revealed. Measured at 390x844 on page 8: at scale 1, 1.2, 1.5 and
+  // 2 the glyph rows stay 21.95px and 366.6px wide, the block scrollHeight stays
+  // 782, and the screenshots are byte-identical - 0 of 329,160 pixels differ.
+  // The same var moves 43,512 pixels on a page whose face has not arrived, so the
+  // fit is not dead: it is the fallback's, and it stays for the fallback. Only the
+  // normal case was paying for a number nothing draws - and paying it in the same
+  // frame the page turn lands in, which is where a reader feels it.
+  const glyphHost = wrap.querySelector('.mushaf-glyph-host[data-revealed="1"]');
+  const glyphRows = wrap.querySelector('.mushaf-lines--glyph');
+  const glyphRowsDrawn = Boolean(
+    glyphRows && !glyphRows.hidden && glyphRows.getClientRects().length
+  );
+  if (glyphHost && !glyphHost.hidden && glyphRowsDrawn) {
+    // The commit marker is the contract every caller waits on (`data-mushaf-fit`),
+    // so a skipped solve still states the page is settled.
+    wrap.dataset.mushafFit = 'committed';
+    delete wrap.dataset.mushafBusy;
+    return lastAutoFit;
+  }
   // (v5.6.0) the box is the TEXT's own constrained height
   // (clientHeight — the flex column clamps it; only scrollHeight moves
   // with the trial scale). Measuring wrap-minus-chrome instead
