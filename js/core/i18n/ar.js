@@ -2352,7 +2352,7 @@ export const ar = {
   'settings.groupDeveloper': 'خيارات المطوّر',
   'settings.groupDeveloperHint': 'أدوات للنظر في طريقة عمل البرنامج.',
   'settings.developer': 'خيارات المطوّر',
-  'settings.developerHint': 'أدوات لقياس البرنامج، مقفولة إلا لو فتحتها.',
+  'settings.developerHint': 'أدوات لقياس البرنامج، مطفية إلا لو شغّلتها.',
   'settings.developerOpenLog': 'افتح سجل الأداء',
   'settings.developerCoverage':
     'سجل الأداء بيغطي الشاشات اللي بيسميها، وبيقول في اللوحة نفسها إيه الشاشات وإيه الشغل في الخلفية اللي لسه مش متسجل.',

@@ -3844,7 +3844,13 @@ a.view-sheet__row {
    list is monospace with its own scroll so a long turn does not push the export
    button off the screen. */
 .debug-panel {
+  /* (2026-12-30, Main) THE ACTIONS ARE OUTSIDE THE SCROLL. While the bar was sticky
+     inside the scrolling panel, content scrolled UNDER it and the last heading sat
+     flush against its edge - "Methods this session" with its descenders behind the
+     bar, which a reader reads as a clipped panel. The panel is a column now: the
+     content scrolls, the actions do not, and nothing can end up under the bar. */
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 10px;
   /* THE PANEL FITS THE PHONE IT IS READ ON. After a real turn it measured 1137px
      tall at 390x844 and the Send button sat 424px below the fold: the method list
@@ -3854,9 +3860,14 @@ a.view-sheet__row {
   max-height: 64vh;
   overflow-y: auto;
 }
+.debug-panel__scroll {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
 .debug-panel__actions {
-  position: sticky;
-  bottom: 0;
   display: flex;
   gap: 8px;
   padding-block: 6px;

@@ -262,6 +262,12 @@ export function surfaceRows(labels, snapshot = perfSnapshot()) {
 export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
   const snapshot = perfSnapshot();
   const summary = gestureSummary(snapshot);
+  // (2026-12-30, Main) NO SECOND OPINION ABOUT THE SAME SURFACE. With no page turn the
+  // panel used to say "No page turn recorded yet" while the coverage line said the mushaf
+  // was traced and quiet - two statements about one surface, and a reader left to work out
+  // which was authoritative. The coverage line is the one that knows the difference between
+  // quiet and untraced, so it is the only one that speaks; the gesture rows appear when
+  // there is a turn to report.
   const rows = summary
     ? summary.rows
         .map(
@@ -273,10 +279,11 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
             }</span></li>`
         )
         .join('')
-    : `<li class="debug-panel__row debug-panel__row--empty">${label(labels, 'empty')}</li>`;
+    : '';
 
   return `
   <section class="debug-panel" aria-labelledby="modal-title-debug">
+    <div class="debug-panel__scroll">
     <!-- THE DIALOG SAYS WHAT IT IS FIRST, then how to use it, then the switch,
          then the numbers. It used to lead with the instruction, then the switch,
          and title itself third, which reads as a heading that fell down the
@@ -288,7 +295,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          service worker or the network. A caveat below the fold is a caveat not read. -->
     <p class="debug-panel__coverage" data-debug-coverage>${coverageLine(labels, snapshot)}</p>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
-    <ul class="debug-panel__rows">${rows}</ul>
+    ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
       snapshot.slowest && snapshot.slowest.source !== 'harness'
         ? `${ms(snapshot.slowest.ms, lang, unit)} — ${snapshot.slowest.name}`
@@ -302,6 +309,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)
       .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
       .join('')}</ul>
+    </div>
     <div class="debug-panel__actions">
       <button type="button" class="btn btn--primary" data-action="debug-export">${label(labels, 'send')}</button>
       <button type="button" class="btn" data-action="debug-clear">${label(labels, 'clear')}</button>
