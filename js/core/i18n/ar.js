@@ -331,6 +331,12 @@ export const ar = {
   'offline.group.quran': 'نص القرآن',
   'offline.group.translations': 'الترجمات',
   'offline.group.mushaf': 'صفحات المصحف',
+  'offline.group.mushafFonts': 'خطوط الصفحات المطبوعة',
+  'offline.group.mushafFontsHint':
+    'الصفحة المطبوعة من غير نت: كل صفحة من المصحف بخطها، حوالي ٨٠ ميجا. البداية بإيدك، ولو وقفت بتكمل من حيث ما وقفت.',
+  'offline.mushafNeedsFonts':
+    'بيانات الصفحات موجودة، لكن الصفحة المطبوعة لسه محتاجة خطوطها (خطوط الصفحات المطبوعة تحت).',
+  'offline.wasDownloadedMissing': 'كانت محمّلة قبل كده، ومش موجودة على الجهاز دلوقتي',
   'offline.group.hadith': 'كتب الحديث',
   'offline.group.tafsir': 'التفسير',
   'offline.group.words': 'بيانات دراسة الكلمات',

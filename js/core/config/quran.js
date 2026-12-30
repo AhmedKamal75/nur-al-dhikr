@@ -94,6 +94,26 @@ export const MUSHAF_PAGE_URL = (n) => `data/mushaf/${encodeURIComponent(n)}.json
 // line widths come from this file, so a page without it is not drawn as a page.
 export const MUSHAF_GLYPH_FONT_BASE = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
 export const MUSHAF_GLYPH_FONT_URL = (n) => `${MUSHAF_GLYPH_FONT_BASE}/p${Number(n)}.woff2`;
+
+/**
+ * (2026-12-30) THE BUCKET THE 604 PAGE FACES LIVE IN.
+ *
+ * Named here and duplicated in sw.js, because the worker cannot import this
+ * module. tests/mushaf-font-cache.test.js asserts the two strings are equal, so
+ * the duplication cannot drift silently. It is deliberately NOT versioned with
+ * the release: the faces are CDN bytes that do not change when the app does, and
+ * a reader who spent 80MB on them must not lose them to a version bump.
+ */
+export const MUSHAF_FONT_CACHE = 'nur-mushaf-fonts-v1';
+
+/** The host those faces come from, so the worker can recognise them. */
+export const MUSHAF_FONT_HOST = (() => {
+  try {
+    return new URL(MUSHAF_GLYPH_FONT_BASE).hostname;
+  } catch {
+    return '';
+  }
+})();
 // (2026-12-29, 5.17.377) the surah-name face: one file for all 114 names, each
 // composed from the chapter number alone through the font's liga feature. The
 // print's band sets the name as a composed cartouche, so the band needs this

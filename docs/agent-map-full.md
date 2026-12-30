@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 313 — data files: 34 — tests: 475
+- js modules: 313 — data files: 34 — tests: 476
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -910,7 +910,7 @@ job: the seven-section chrome map (IA-7, v5.17.61). The single source of truth f
 
 job: Qur'an corpus, Mushaf, tafsir, tajweed-pool, hadith and reciter data URLs + translation-edition helpers. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
+- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_FONT_CACHE` (const), `MUSHAF_FONT_HOST` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -1774,7 +1774,7 @@ job: (2026-12-26) the content for the days the calendar already computes. ONE SO
 
 job: offline-library content inventory (v5.3.0). Pure URL builders over core/config: no fetching, no state. The batch engine (app/offlineJobs.js) walks these lists through fetchJSON, which warms
 
-- exports: `OFFLINE_GROUPS` (const), `OFFLINE_GROUP_IDS` (const), `quranUrls` (function), `translationUrls` (function), `mushafUrls` (function), `wordsUrls` (function), `HADITH_BOOK_ROW_RE` (const), `hadithBookRowKey` (function), `isOfflineRowKey` (function), `hadithBookJob` (function), `hadithBookOfflineStatus` (function), `hadithBookOfflineState` (function), `hadithUrls` (function), `tafsirUrls` (function)
+- exports: `OFFLINE_GROUPS` (const), `OFFLINE_GROUP_IDS` (const), `quranUrls` (function), `translationUrls` (function), `mushafUrls` (function), `mushafFontUrls` (function), `wordsUrls` (function), `HADITH_BOOK_ROW_RE` (const), `hadithBookRowKey` (function), `isOfflineRowKey` (function), `hadithBookJob` (function), `hadithBookOfflineStatus` (function), `hadithBookOfflineState` (function), `hadithUrls` (function), `tafsirUrls` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -3169,7 +3169,7 @@ job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text
 - exports: `renderOffline` (function)
 - emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.groupAbout`, `offline.groupsTitle` (+14 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.group.mushafFontsHint`, `offline.groupAbout` (+17 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3975,6 +3975,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `MUSHAF_DRAG_LIFT`: `js/domain/gestures.js`
 - `MUSHAF_DWELL_MS`: `js/app/mushafDwell.js`
 - `MUSHAF_FONTS`: `js/core/config/views.js`
+- `MUSHAF_FONT_CACHE`: `js/core/config/quran.js`
+- `MUSHAF_FONT_HOST`: `js/core/config/quran.js`
 - `MUSHAF_GLYPH_FONT_BASE`: `js/core/config/quran.js`
 - `MUSHAF_GLYPH_FONT_URL`: `js/core/config/quran.js`
 - `MUSHAF_LINES_URL`: `js/core/config/quran.js`
@@ -5029,6 +5031,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mulberry32`: `js/services/hadith.js`
 - `mushafDragStyle`: `js/domain/gestures.js`
 - `mushafFitKey`: `js/domain/mushafFit.js`
+- `mushafFontUrls`: `js/domain/offline.js`
 - `mushafRoutePage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafSpreadActive`: `js/services/mushaf.js`
 - `mushafSurahBannerHTML`: `js/views/mushafSurahBanner.js`
@@ -6243,7 +6246,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `c119`: `js/app/keepInView.js`, `js/ui/readerNotice.js`
 - `c120`: `js/domain/hadithRef.js`
 - `c302`: `js/core/config/routeCss.js`
-- `cache`: `js/app/dataCache.js`, `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/services/audioStore.js`
+- `cache`: `js/app/dataCache.js`, `js/app/offlineJobs.js`, `js/app/offlineProbe.js`, `js/core/config/quran.js`, `js/services/audioStore.js`
 - `cached`: `js/app/offlineJobs.js`, `js/domain/tafsirRequests.js`, `js/views/quran.js`
 - `calc`: `js/views/prayer.js`
 - `calcpanelhtml`: `js/views/prayer.js`
@@ -7230,7 +7233,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `honestly`: `js/domain/review.js`, `js/domain/tasbihMeaning.js`
 - `hopes`: `js/services/dataHealth.js`
 - `horizon`: `js/domain/fasting.js`
-- `host`: `js/services/moshafAvailability.js`, `js/ui/modal.js`
+- `host`: `js/core/config/quran.js`, `js/services/moshafAvailability.js`, `js/ui/modal.js`
 - `hosted`: `js/ui/menus.js`, `js/ui/viewSheet.js`
 - `hours`: `js/domain/prayer.js`, `js/domain/prayerExport.js`, `js/domain/prayerTimeline.js`
 - `hourstoclock`: `js/domain/prayer.js`
@@ -7735,6 +7738,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaf`: `js/app/autoFit.js`, `js/app/fullscreen.js`, `js/app/keepInView.js`, `js/app/mushafDwell.js`, `js/app/readingTimer.js`, `js/app/surahPlaybackMirror.js`, `js/core/config/quran.js`, `js/core/config/views.js`, `js/core/perf.js`, `js/core/state/slices/quran.js`, `js/domain/ayahStep.js`, `js/domain/gestures.js`, `js/domain/khatma.js`, `js/domain/mushafBismillah.js`, `js/domain/mushafFit.js`, `js/domain/mushafLineRanges.js`, `js/domain/mushafText.js`, `js/domain/surahNamesFace.js`, `js/domain/tajweedSources.js`, `js/services/mushaf.js`, `js/services/soundDesign.js`, `js/ui/recitationConsole.js`, `js/ui/skeleton.js`, `js/ui/viewSheet.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafBookmarks.js`, `js/views/mushafPageFind.js`, `js/views/mushafPlayer.js`, `js/views/mushafReader.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`, `js/views/mushafTray.js`, `js/views/studyContext.js`
 - `mushafdragstyle`: `js/domain/gestures.js`
 - `mushaffitkey`: `js/domain/mushafFit.js`
+- `mushaffonturls`: `js/domain/offline.js`
 - `mushafreader`: `js/ui/readingTokens.js`, `js/views/ayahStudy.js`, `js/views/khatma.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafBookmarks.js`, `js/views/mushafJump.js`, `js/views/mushafPlayer.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`
 - `mushafroutepage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafs`: `js/services/audioCatalog.js`, `js/views/audioManager.js`
@@ -9598,6 +9602,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-dwell.test.js` — a page is credited when it has been READ. Main's ruling of 28 December, checked against the shipped 5.17.380 on 29 December: the credit lived in the load path, so opening page 1 for two seconds (pins: `../js/app/mushafDwell.js`, `../js/core/state.js`)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
 - `tests/mushaf-fit-door.test.js` — (v5.17.388) the way back from manual zoom. A pinch, a ctrl+wheel or a nudge of the size slider calls takeoverManualZoom(), which dispatches autoFit: false and persists it. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
+- `tests/mushaf-font-cache.test.js` — The 604 printed-page faces have a bucket, a list and a row of their own. (2026-12-30) Ahmed photographed the same page looking right online and like a different page offline, while the app said «Down… (pins: `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/domain/offline.js`)
 - `tests/mushaf-glance-credit.test.js` — a glance is not a day, a streak or a second of reading. (2026-12-29) The reviewer's protocol, made into an assertion, in its own file (pins: `../js/app/mushafDwell.js`, `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/domain/statistics.js`)
 - `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)
 - `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)

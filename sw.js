@@ -14,6 +14,17 @@
 const VERSION = 'nur-al-dhikr-v5.17.393';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
+/**
+ * (2026-12-30) THE 604 PRINTED-PAGE FACES, in a bucket of their own.
+ *
+ * Deliberately NOT versioned with the release: these are CDN bytes that do not
+ * change when the app does, a reader spends about 80MB on them, and a version
+ * bump must not throw them away. The name is exported by js/core/config/quran.js
+ * as MUSHAF_FONT_CACHE; the worker cannot import that module, so the string is
+ * duplicated here and tests/mushaf-font-cache.test.js asserts the two match.
+ */
+const MUSHAF_FONT_CACHE = 'nur-mushaf-fonts-v1';
+const MUSHAF_FONT_HOST = 'static.qurancdn.com';
 // The handful of *extra* tafsir/i'rab editions too large to bundle on-device
 // (see TAFSIR_REMOTE_URL in config.js) are fetched from this single public
 // host only when the person explicitly taps "Download". Once fetched, the
@@ -1003,7 +1014,9 @@ self.addEventListener('activate', (event) => {
           return;
         }
         await Promise.all(
-          keys.filter((k) => k !== SHELL_CACHE && k !== DATA_CACHE).map((k) => caches.delete(k))
+          keys
+            .filter((k) => k !== SHELL_CACHE && k !== DATA_CACHE && k !== MUSHAF_FONT_CACHE)
+            .map((k) => caches.delete(k))
         );
       })
       .then(() => healShell().catch(() => {}))
@@ -1204,6 +1217,13 @@ self.addEventListener('fetch', (event) => {
     // permanent cache-first entry the moment the person downloads it.
     if (url.hostname === TAFSIR_REMOTE_HOST) {
       event.respondWith(cacheFirstCrossOrigin(request));
+      return;
+    }
+    // The printed page's face: cache-first into its own bucket, so a page whose
+    // face has been downloaded draws with no connection and a page whose face has
+    // not been downloaded is a network request that simply fails.
+    if (url.hostname === MUSHAF_FONT_HOST) {
+      event.respondWith(cacheFirstCrossOrigin(request, MUSHAF_FONT_CACHE));
     }
     return;
   }
@@ -1436,23 +1456,28 @@ function offlineStub() {
   });
 }
 
-async function cacheFirstCrossOrigin(request) {
-  const cache = await caches.open(DATA_CACHE);
+async function cacheFirstCrossOrigin(request, cacheName = DATA_CACHE) {
+  const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
   try {
     const response = await fetch(request);
     if (response && response.status === 200) {
       // (5.17.291) Same rule as every other data write: a clear in flight owns
-      // the caches, and this path had no guard at all.
-      if (!(await clearMarkerActive())) {
+      // the caches, and this path had no guard at all. The page faces are not
+      // study data and are cleared by their own row, so the marker does not
+      // apply to them - a reader clearing tafsir must not stop their faces being
+      // stored while they are still downloading.
+      if (cacheName !== DATA_CACHE || !(await clearMarkerActive())) {
         await putWithEviction(cache, request, response.clone());
       }
       return response;
     }
     return response;
   } catch {
-    // (v4.3) 503 stub — same rationale as staleWhileRevalidate.
-    return offlineStub();
+    // (v4.3) 503 stub — same rationale as staleWhileRevalidate. For a face there
+    // is no stub that helps: the @font-face request fails and the page falls
+    // back, which is what it did before this bucket existed.
+    return cacheName === DATA_CACHE ? offlineStub() : Response.error();
   }
 }

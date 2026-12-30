@@ -360,6 +360,12 @@ export const en = {
   'offline.group.quran': "Qur'an text",
   'offline.group.translations': 'Translations',
   'offline.group.mushaf': 'Mushaf pages',
+  'offline.group.mushafFonts': 'Printed page fonts',
+  'offline.group.mushafFontsHint':
+    'The printed page with no connection: every page of the mushaf drawn in its own typeface, about 80MB. It is yours to start, and it can stop and pick up where it left off.',
+  'offline.mushafNeedsFonts':
+    'The page data is here; the printed page still needs its fonts (Printed page fonts, below).',
+  'offline.wasDownloadedMissing': 'Downloaded before, not on this device now',
   'offline.group.hadith': 'Ahadeeth books',
   'offline.group.tafsir': 'Tafsir',
   'offline.group.words': 'Word study data',

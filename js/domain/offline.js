@@ -28,6 +28,7 @@ import {
   TAJWEED_PRACTICE_POOL_URL,
   RECITERS_URL,
 } from '../core/config.js';
+import { MUSHAF_GLYPH_FONT_URL } from '../core/config/quran.js';
 
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, k) => from + k);
 const SURAH_NUMBERS = range(1, 114);
@@ -38,6 +39,10 @@ export const OFFLINE_GROUPS = Object.freeze([
   { id: 'quran', sizeMB: 3, gzMB: 1 },
   { id: 'translations', sizeMB: 6, gzMB: 2 },
   { id: 'mushaf', sizeMB: 3, gzMB: 1 },
+  // (2026-12-30) The 604 printed-page faces, about 80MB. Their own row because
+  // they are their own decision: a reader taps for them, and the mushaf row does
+  // not claim the pages are offline until they are here.
+  { id: 'mushafFonts', sizeMB: 80, gzMB: 80 },
   { id: 'hadith', sizeMB: 50, gzMB: 12 },
   { id: 'tafsir', sizeMB: 51, gzMB: 7 },
   { id: 'words', sizeMB: 65, gzMB: 7 },
@@ -71,6 +76,14 @@ export function mushafUrls() {
     ...range(1, MUSHAF_PAGE_COUNT).map((n) => MUSHAF_PAGE_URL(n)),
     MUSHAF_LINES_URL,
   ];
+}
+
+/**
+ * The 604 page faces, built from the one URL builder the renderer uses - never
+ * retyped, so a change to where the faces live cannot leave this list behind.
+ */
+export function mushafFontUrls() {
+  return range(1, MUSHAF_PAGE_COUNT).map((n) => MUSHAF_GLYPH_FONT_URL(n));
 }
 
 export function wordsUrls() {

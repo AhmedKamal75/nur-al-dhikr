@@ -31,11 +31,37 @@ function groupStatusHTML(status, group, lang, probe, unknown = false) {
   // row keeps the date it already had. No probe result means the stored row
   // stands unchanged.
   const measured = probe ? probe[group.id] : null;
+  // (2026-12-30) THE MUSHAF ROW IS ONLY DONE WHEN THE FACES ARE HERE TOO. It used
+  // to complete on 605 JSON files while not one printed face was on the device,
+  // and that is the claim Ahmed photographed: a page that says it is downloaded
+  // and draws as something else with no connection. One badge, and it means both.
+  if (
+    group.id === 'mushaf' &&
+    measured &&
+    measured.total > 0 &&
+    measured.present >= measured.total
+  ) {
+    const faces = probe ? probe.mushafFonts : null;
+    if (faces && faces.total > 0 && faces.present < faces.total) {
+      return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(
+        t('offline.mushafNeedsFonts', lang)
+      )}</span>`;
+    }
+  }
   if (measured && measured.total > 0) {
     const missing = Math.max(0, measured.total - measured.present);
     if (missing === 0) {
       const done = status?.[group.id];
       return `<span class="offline-row__status offline-row__status--done">${icon('check', { size: 14 })} ${escapeHTML(t('offline.complete', lang))}${done?.at ? ` · ${escapeHTML(fmtDate(done.at, lang))}` : ''}</span>`;
+    }
+    // A row that said it was downloaded and whose cache is now empty says so,
+    // rather than "missing 604 of 604": the reader was told it was there once,
+    // and browser storage can be taken back.
+    const stored = status?.[group.id];
+    if (missing === measured.total && stored && stored.total > 0 && stored.done >= stored.total) {
+      return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(
+        t('offline.wasDownloadedMissing', lang)
+      )}</span>`;
     }
     return `<span class="offline-row__status offline-row__status--gap">${escapeHTML(t('offline.missingOfTotal', lang, { missing: digits(missing, lang), total: digits(measured.total, lang) }))}</span>`;
   }
@@ -144,6 +170,11 @@ export function renderOffline(state) {
         <span class="offline-row__sub">${escapeHTML(
           t('offline.groupAbout', lang, { size: formatBytes(mb * 1024 * 1024, lang) })
         )}</span>
+        ${
+          g.id === 'mushafFonts'
+            ? `<span class="offline-row__sub">${escapeHTML(t('offline.group.mushafFontsHint', lang))}</span>`
+            : ''
+        }
       </span>
       <div class="offline-row__actions">
         ${groupStatusHTML(status, g, lang, probe, state.offlineProbeUnknown === true)}

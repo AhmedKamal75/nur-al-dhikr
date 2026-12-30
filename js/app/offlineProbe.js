@@ -33,10 +33,12 @@ import {
   OFFLINE_GROUP_IDS,
   quranUrls,
   translationUrls,
+  mushafFontUrls,
   mushafUrls,
   wordsUrls,
 } from '../domain/offline.js';
 import { HADITH_BOOK_URL, TAFSIR_TEXT_URL, VIEWS } from '../core/config.js';
+import { MUSHAF_FONT_CACHE } from '../core/config/quran.js';
 import { store } from '../core/state/store.js';
 import { actions } from '../core/state/actions.js';
 import { rt } from './rt.js';
@@ -65,6 +67,8 @@ export function groupUrlsFromCatalogs(groupId, catalogs = {}) {
       return translationUrls();
     case 'mushaf':
       return mushafUrls();
+    case 'mushafFonts':
+      return mushafFontUrls();
     case 'words':
       return wordsUrls();
     case 'hadith': {
@@ -124,7 +128,11 @@ function appBase() {
 async function cachedPaths(cacheStore) {
   let names;
   try {
-    names = (await cacheStore.keys()).filter((name) => isDataCacheName(name));
+    // The page faces live in their own bucket (MUSHAF_FONT_CACHE), which is not
+    // a `-data` cache: it survives releases and it is cleared by its own row.
+    names = (await cacheStore.keys()).filter(
+      (name) => isDataCacheName(name) || name === MUSHAF_FONT_CACHE
+    );
   } catch {
     return null;
   }

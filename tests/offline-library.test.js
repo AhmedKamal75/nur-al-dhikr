@@ -21,11 +21,11 @@ import { initialState } from '../js/core/state/initial.js';
 import { sanitizeSettings } from '../js/core/config.js';
 import { renderOffline } from '../js/views/offline.js';
 
-test('inventory: six groups with honest file counts', (t) => {
+test('inventory: seven groups with honest file counts', (t) => {
   if (skipIfSeed(t)) return;
   assert.deepEqual(
     [...OFFLINE_GROUP_IDS],
-    ['quran', 'translations', 'mushaf', 'hadith', 'tafsir', 'words']
+    ['quran', 'translations', 'mushaf', 'mushafFonts', 'hadith', 'tafsir', 'words']
   );
   assert.equal(quranUrls().length, 116);
   assert.equal(translationUrls().length, 456);
