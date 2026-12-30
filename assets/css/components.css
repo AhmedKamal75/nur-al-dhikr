@@ -3880,11 +3880,24 @@ a.view-sheet__row {
    scrollbar at rest. The fade appears only while there is more below, and goes when the reader
    reaches the end. No words, no i18n: the geometry says it. */
 .debug-panel__scroll.is-fading {
-  /* (2026-12-31, Main) 28px was exactly one row, so the fade dimmed "calendar not wired" - a row
-     that already carries a muted state word - and read as that row's state rather than as the edge
-     of a list. 52px crosses two rows with the top of the gradient nearly clear. */
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.18) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.18) 100%);
+  /* (2026-12-31, the reviewer read the pixels, then Main set the shape) THE FALL IS TWO ROWS.
+     28px dimmed exactly one row - "calendar not wired", a row that already carries a muted state
+     word - so it read as that row's state, not as the edge of a list. 44px was a STEP: the opaque
+     end landed at the top of "reader" and the whole fall happened inside "calendar". Rows here
+     are ~63px, so the gradient now starts a little under two rows above the edge, nearly clear
+     there, and reaches nothing at the edge. No words, no i18n: the geometry says it. */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 104px),
+    rgba(0, 0, 0, 0.55) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 104px),
+    rgba(0, 0, 0, 0.55) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 .debug-panel__actions {
   display: flex;

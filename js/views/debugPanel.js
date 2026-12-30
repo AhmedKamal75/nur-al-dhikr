@@ -356,7 +356,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
       const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
       return `${plan.reason} \u2014 ${plan.ahead} ahead`;
     })()}</span></p>
-    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
+    <p class="debug-panel__units">${label(labels, 'channelHeading')} \u00b7 ${SURFACES.length + CHANNELS.length}</p>
     <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
     <p class="debug-panel__units">${label(labels, 'methods')}</p>

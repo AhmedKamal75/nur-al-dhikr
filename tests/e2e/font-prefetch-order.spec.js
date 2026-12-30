@@ -56,8 +56,9 @@ const read = (page) =>
   );
 
 test('the face for the page a turn goes to is fetched before that gesture', async ({ page }) => {
-  // (2026-12-31) The plan depends on what the browser says about the connection, and the default
-  // in this runner is not guaranteed, so this test states the connection it is testing.
+  // (2026-12-31, the reviewer's condition) A COLD OPEN PLANS NOTHING - there may be no turn
+  // coming - so the property is about the SECOND turn: after one turn the direction is known and
+  // the plan covers the pages ahead of it.
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'connection', {
       configurable: true,
@@ -65,21 +66,23 @@ test('the face for the page a turn goes to is fetched before that gesture', asyn
     });
   });
   await openMushaf(page, 540);
-  await swipe(page, 80, 220);
+  const beforeFirst = await read(page);
+  expect(
+    beforeFirst.filter((e) => e.name === 'route.prefetch').every((e) => e.pages === 'none'),
+    'a cold open plans no pages'
+  ).toBe(true);
+
+  await swipe(page, 80, 220); // 540 -> 541, the first turn
+  await page.waitForTimeout(1200);
+  await swipe(page, 80, 220); // 541 -> 542, the second turn
 
   const entries = await read(page);
-  const gesture = entries.find((e) => e.name === 'route.gesture' && e.page != null);
-  expect(gesture, 'the turn recorded a gesture').toBeTruthy();
-  const dest = gesture.page;
+  const gestures = entries.filter((e) => e.name === 'route.gesture' && e.page != null);
+  expect(gestures.length, 'two turns were recorded').toBeGreaterThanOrEqual(2);
+  const second = gestures[gestures.length - 1];
 
-  // (2026-12-31, verdict NO on cf1064da) ASSERT THE WORK, NOT THE ANNOUNCEMENT OF IT - and
-  // assert it on a page nothing else would have fetched. Two lessons stacked here: the previous
-  // version compared the PREFETCH LINE's timestamp to the gesture's, and that line is written
-  // before the work by design, so a mutant that planned and never fetched passed it; and even
-  // the destination page's own fetch proves nothing, because the swipe PREPARES its neighbours
-  // and so fetches 541 without any prefetch at all. The page that isolates this head is the one
-  // BEYOND the prepared neighbours: 542, which only the prefetch fetches before a gesture.
-  const ahead = dest + 1;
+  // The page that isolates the prefetch: one beyond the neighbours the swipe prepares.
+  const ahead = second.page + 1;
   const fetches = entries.filter((e) => e.name === 'method.glyphFont.fetch' && e.page === ahead);
   expect(
     fetches.length,
@@ -88,8 +91,8 @@ test('the face for the page a turn goes to is fetched before that gesture', asyn
   const firstFetch = Math.min(...fetches.map((f) => f.at));
   expect(
     firstFetch,
-    `page ${ahead}: its face fetch (at ${firstFetch}ms) must begin before the gesture (at ${gesture.at}ms)`
-  ).toBeLessThan(gesture.at);
+    `page ${ahead}: its face fetch (at ${firstFetch}ms) must begin before the gesture (at ${second.at}ms)`
+  ).toBeLessThan(second.at);
 });
 
 test('with saveData on, no face beyond the current page is requested', async ({ browser }) => {
@@ -164,9 +167,8 @@ test('a backward turn plans backward, not forward', async ({ page }) => {
 test('a browser that will not describe the connection still fetches two pages ahead', async ({
   browser,
 }) => {
-  // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING. Backing off to zero made the head inert on
-  // every iPhone, where navigator.connection does not exist at all. One page ahead is data the
-  // turn was going to spend anyway; four is not, so the count is asserted, not just the fact.
+  // (2026-12-31, Main) UNKNOWN MUST NOT MEAN NOTHING, and TWO is the smallest number that reaches
+  // a page nothing else fetches. Measured at the network, after a turn so the direction is known.
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -185,23 +187,23 @@ test('a browser that will not describe the connection still fetches two pages ah
     if (match) faces.push(Number(match[1]));
   });
   await openMushaf(page, 540);
-  await page.waitForTimeout(2000);
+  await swipe(page, 80, 220);
+  await page.waitForTimeout(1500);
   const plans = await page.evaluate(() =>
     window.__nurPerf
       .snapshot()
       .entries.filter((e) => e.name === 'route.prefetch')
       .map((e) => ({ pages: String(e.pages), why: String(e.why), dir: String(e.dir) }))
   );
-  expect(plans.length, 'the decision is recorded').toBeGreaterThan(0);
-  const first = plans[0];
+  const planned = plans.filter((plan) => plan.pages !== 'none');
+  expect(planned.length, 'the turn planned pages ahead').toBeGreaterThan(0);
+  const first = planned[planned.length - 1];
   expect(first.why).toBe('unknown');
-  // (2026-12-31, Main, measured) TWO, because ONE bought nothing: the plan's first page is the
-  // prepared neighbour the swipe fetches on every connection class. The page that proves the
-  // prefetch contributed is dest+1, and nothing beyond it.
-  expect(first.pages).toBe('541,542');
-  expect(faces, 'the page beyond the prepared neighbour was requested').toContain(542);
+  expect(first.dir).toBe('forward');
+  expect(first.pages).toBe('542,543');
+  expect(faces, 'the page beyond the prepared neighbour was requested').toContain(543);
   expect(
-    faces.filter((n) => n > 542),
+    faces.filter((n) => n > 543),
     'and never four'
   ).toEqual([]);
   await context.close();

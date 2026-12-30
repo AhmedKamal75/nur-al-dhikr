@@ -105,14 +105,19 @@ let lastPlanned = '';
 /**
  * Warm the faces the reader is about to need, during idle.
  *
- * `direction` is +1 for forward, -1 for backward, and 0 when the reader has not moved yet -
- * in which case the plan still looks forward, because that is where a reader starts.
+ * `direction` is +1 for forward, -1 for backward, and 0 when it is not known - a cold open or a
+ * jump. Zero plans NOTHING: there may be no turn coming, and that is the one case where "he was
+ * going to spend that data anyway" is false.
  */
 export function prefetchFacesAround(page, direction = 1, total = 604, conn = connectionOf()) {
   const current = Number(page);
   if (!Number.isFinite(current) || current < 1) return { pages: [], reason: 'no-page' };
   const plan = prefetchPlan(conn, direction);
-  const pages = pagesAhead(current, direction, plan.ahead, total);
+  // (2026-12-31, the reviewer's condition) NO DIRECTION, NO PLAN. A cold open or a jump may have
+  // no turn coming, and "he was going to spend that data anyway" is false in exactly that case.
+  // The settle after a turn carries +1 or -1 and gets its pages then.
+  const pages = direction === 0 ? [] : pagesAhead(current, direction, plan.ahead, total);
+  const why = direction === 0 ? 'no-direction' : plan.reason;
   const key = `${current}:${pages.join(',')}`;
   // ONE LINE PER PLAN, not per render: the record is what he reads, and eight identical
   // lines say nothing the first one did not. The line still goes down BEFORE the work, so the
@@ -120,8 +125,8 @@ export function prefetchFacesAround(page, direction = 1, total = 604, conn = con
   if (key !== lastPlanned) {
     traceRoute('prefetch', current, {
       pages: pages.join(',') || 'none',
-      ahead: plan.ahead,
-      why: plan.reason,
+      ahead: direction === 0 ? 0 : plan.ahead,
+      why,
       // (2026-12-31, Main) A JUMP IS NOT A DIRECTION. If he used the page selector or a search
       // result, the last swipe's direction is not his direction - it is unknown, and the line
       // says so the way the connection does.
@@ -129,7 +134,7 @@ export function prefetchFacesAround(page, direction = 1, total = 604, conn = con
     });
     lastPlanned = key;
   }
-  if (!pages.length) return { pages, reason: plan.reason };
+  if (!pages.length) return { pages, reason: why };
   const run = () => {
     for (const next of pages) {
       // The fetcher memoises per page, so a page already in hand costs nothing.
@@ -147,7 +152,7 @@ export function prefetchFacesAround(page, direction = 1, total = 604, conn = con
   // work starved every idle slot. So the work starts on a short timer instead - late enough to
   // stay out of the current draw, early enough to be in hand before the next gesture.
   setTimeout(run, 300);
-  return { pages, reason: plan.reason };
+  return { pages, reason: why };
 }
 
 /** For tests and the panel: the mode the app would prefetch in right now. */

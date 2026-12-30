@@ -69,6 +69,31 @@ test('every number in the panel carries its unit, and the page where there is on
   perfSetVerbose(false);
 });
 
+test('the heading carries the count, and the count is the rows it counts', () => {
+  // (2026-12-31, Main) THE COUNT IS COMPUTED, NOT WRITTEN. The fade is a hint a reader can miss
+  // and can also read as a row's own state; the number answers the question directly - but only
+  // if it is the number of rows that are actually there.
+  perfReset();
+  perfSetVerbose(true);
+  const html = buildDebugPanelHTML(labels);
+  const heading =
+    /<p class="debug-panel__units">What we measure and what is not yet \u00b7 (\d+)<\/p>/.exec(
+      html
+    );
+  assert.ok(heading, 'the heading states the count');
+  // The rows the heading counts are the two channel lists, not every <li> in the panel.
+  const listed =
+    (html.match(/data-debug-surfaces>([\s\S]*?)<\/ul>/) || ['', ''])[1].split('<li').length -
+    1 +
+    ((html.match(/data-debug-channels>([\s\S]*?)<\/ul>/) || ['', ''])[1].split('<li').length - 1);
+  assert.equal(
+    Number(heading[1]),
+    listed,
+    `the heading says ${heading[1]} and the panel lists ${listed} rows`
+  );
+  perfSetVerbose(false);
+});
+
 test('the panel uses the labels it is given and never invents Arabic', () => {
   perfReset();
   perfSetVerbose(true);

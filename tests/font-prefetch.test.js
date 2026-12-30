@@ -50,3 +50,18 @@ test('the plan looks in the direction of travel, and never off the end of the mu
   assert.deepEqual(pagesAhead(2, -1, 4, 604), [1], 'and at the first');
   assert.deepEqual(pagesAhead(540, 1, 0, 604), [], 'a minimal plan fetches nothing ahead');
 });
+
+/**
+ * (2026-12-31, the reviewer's condition on 5.17.401) NO DIRECTION, NO PLAN. A cold open or a jump
+ * may have no turn coming, and "he was going to spend that data anyway" is false in exactly that
+ * case - so the pages are planned only when the direction is known, which the settle after a turn
+ * supplies.
+ */
+test('a plan with no known direction fetches nothing', async () => {
+  const { prefetchFacesAround } = await import('../js/core/fontPrefetch.js');
+  const plan = prefetchFacesAround(540, 0, 604, { effectiveType: '4g' });
+  assert.deepEqual(plan.pages, [], 'a jump or a cold open plans no pages');
+  assert.equal(plan.reason, 'no-direction');
+  const forward = prefetchFacesAround(540, 1, 604, { effectiveType: '4g' });
+  assert.equal(forward.pages.length, AHEAD_GOOD, 'and a known direction still gets its pages');
+});
