@@ -1,3 +1,7 @@
+# v5.17.395 - The printed page opens in its own typeface
+
+- The printed page now always opens in its own typeface. A page no longer appears in placeholder characters while its typeface is still arriving: it shows the readable text until the typeface is there, then becomes the printed page and stays that way. The page face is now built from the bytes that were fetched, added to the document and loaded before the page is marked ready, so a page cannot be drawn in the print before the print can be drawn. Tapping a word on the printed page opens that word's analysis instead of the ayah's, and the timing log has a way in: a row in the mushaf's display sheet, which is reachable from the windowed view and not from fullscreen.
+
 # v5.17.394 - The printed page can be kept on your phone
 
 - The printed page can now be kept on your phone, so every page of the mushaf opens with no connection, drawn in its own typeface. You start the download and it shows what it will take before you begin; if it stops it carries on from where it stopped. You can remove it to get the space back, and a page that is not kept says so instead of claiming to be. Every figure on that screen is measured from a real download rather than declared, and a row that was downloaded and lost its files says that instead of reporting every file missing.

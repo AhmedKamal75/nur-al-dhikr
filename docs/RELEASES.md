@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.395 - The printed page opens in its own typeface
+
+Date: 2026-12-30
+
+- The printed page now always opens in its own typeface. A page no longer appears in placeholder characters while its typeface is still arriving: it shows the readable text until the typeface is there, then becomes the printed page and stays that way. Tapping a word on the printed page opens that word's analysis, and the timing log now has a way in, from the mushaf's display sheet. Leave fullscreen to reach it.
+
+Arabic title: الصفحة المطبوعة بخطها، على طول
+
+Arabic: الصفحة المطبوعة بقت تفتح بخطها على طول. مش هتشوف حروف بديلة بدل الكلام وهي بتوصل: الصفحة بتوريك النص المقروء لحد ما خطها يوصل، وبعدها بتبقى الصفحة المطبوعة وتفضل كده. ولمس أي كلمة في الصفحة المطبوعة بيفتح تحليل الكلمة، وسجل الأداء بقى ليه طريق من ورقة عرض المصحف.
+
+Reviewed before the merge: agentmsg-01MB41GGBWP3FPJ8AR0NKQAC7R
+
 ## v5.17.394 - The printed page can be kept on your phone
 
 Date: 2026-12-30
