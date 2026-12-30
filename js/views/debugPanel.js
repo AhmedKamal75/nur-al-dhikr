@@ -352,7 +352,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          "ahead" - and it made a unit label do two jobs: the unit belongs to the numbers below it,
          the mode is a fact about the instrument. Label left, value right in its own column, muted,
          no separator dot, and nothing left to wrap. -->
-    <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">prefetch</span><span class="debug-panel__value">${(() => {
+    <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">Prefetch</span><span class="debug-panel__value">${(() => {
       const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
       return `${plan.reason}, ${plan.ahead} ahead`;
     })()}</span></p>
