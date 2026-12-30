@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 309 — data files: 34 — tests: 468
+- js modules: 309 — data files: 34 — tests: 469
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9641,6 +9641,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/referenceAr.test.js` — audit §5.4 first light (v5.2.70) gates: 1. collection matching folds diacritics + curly quotes (Ṣaḥīḥ, Aḥmad, Tirmidhī, Jami’, Qur’an) with byte-identical remainders from RAW; (pins: `../js/core/schema.js`, `../js/domain/localeContent.js`)
 - `tests/release-fast-leg.test.js` — (5.17.385, permanent) On 29 December the gate was red on a shipped release and the honest answer to "did anything block it?" was no. scripts/push-reviewed.mjs ran the review (pins: —)
 - `tests/release-order-guard.test.js` — the bump must be the tip. A branch that gains a commit after its bump has two trees, and the gate cannot tell them apart: it reddens somewhere unrelated an hour later. (pins: `./helpers/git-fixture.mjs`)
+- `tests/releases-version-guard.test.js` — the release record stays the record. docs/RELEASES.md lost 345, 346, 373, 378 and 379 while code comments and documents went on citing them, and a reader who opened it to learn what shipped (pins: —)
 - `tests/reminder-settings.test.js` — B-2: the first-class clock settings (Jumu'ah, daily verse, Zakat al-Fitr) persisted since v4.4 now fire through the scheduler. Firing is observed two ways: captured (pins: `../js/core/utils.js`, `../js/domain/calendar.js`, `../js/services/notifications.js`)
 - `tests/reminderPresets.test.js` — Jumu'ah + daily-verse presets (v5.2.0). Date math, recurrence shape, dedupe, and null-safety. Pure domain. (pins: `../js/domain/reminderPresets.js`, `../js/services/calendarNotes.js`)
 - `tests/renderPatch.test.js` — (no header comment) (pins: `../js/app/renderer.js`)

@@ -73,6 +73,7 @@ const FAST_LEG = [
   ['lint', ['npm', ['run', '--silent', 'lint']]],
   ['format', ['npm', ['run', '--silent', 'format:check']]],
   ['shell', ['node', shellGuardRange]],
+  ['releases', ['node', ['scripts/releases-version-guard.mjs']]],
   ['unit', ['npm', ['run', '--silent', 'test']]],
 ];
 
@@ -100,11 +101,13 @@ function runFastLeg() {
       process.exit(1);
     }
     console.error(
-      `push-reviewed: SKIPPING the fast leg (lint, format, shell, unit) - reason: ${REASON}`
+      `push-reviewed: SKIPPING the fast leg (lint, format, shell, releases, unit) - reason: ${REASON}`
     );
     return;
   }
-  console.error('push-reviewed: running the fast leg (lint, format, shell, unit) on this head...');
+  console.error(
+    'push-reviewed: running the fast leg (lint, format, shell, releases, unit) on this head...'
+  );
   const failed = [];
   for (const [name, [cmd, spec]] of FAST_LEG) {
     if (only.length && !only.includes(name)) continue;

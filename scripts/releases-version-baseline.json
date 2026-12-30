@@ -1,0 +1,15 @@
+{
+  "note": "Cited and missing from docs/RELEASES.md as of 30 December 2026. These ten releases shipped (CHANGELOG.md and live code cite them) but the record has no entry for any of them, and writing one after the fact from commit messages would be a worse record than saying plainly that the entry is missing. This list may only shrink. When an entry is written for one of these versions, delete it here in the same change: scripts/releases-version-guard.mjs fails on a baseline version that has gained an entry, so a stale exemption cannot outlive the gap it excuses. A new id here needs a ruling, not a commit.",
+  "versions": [
+    "5.17.74",
+    "5.17.75",
+    "5.17.81",
+    "5.17.95",
+    "5.17.97",
+    "5.17.134",
+    "5.17.190",
+    "5.17.257",
+    "5.17.264",
+    "5.17.304"
+  ]
+}

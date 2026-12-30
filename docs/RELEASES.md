@@ -135,15 +135,15 @@ Arabic: في أول صفحة من كل سورة، كان اسم السورة و�
 
 Reviewed before the merge: agentmsg-01MB0R8JXHAXX82CZR3N057C56
 
-## v5.17.379 - The surah's name on the page
+## v5.17.379 - The surah's name band on the page
 
 Date: 2026-12-29
 
-- The page now carries the surah's name and the basmala as the printed mushaf sets them, and facing pages are read together.
+- The page gained the band that carries the surah's name, and facing pages are read together. The name and the basmala themselves still stood empty on the first page of every surah until 5.17.380.
 
-Arabic title: اسم السورة على الصفحة
+Arabic title: شريط اسم السورة على الصفحة
 
-Arabic: الصفحة بقت بتحمل اسم السورة والبسملة زي المصحف المطبوع، والصفحتين المتقابلتين بيتقروا مع بعض.
+Arabic: الصفحة بقت بتحمل الشريط اللي بيحمل اسم السورة، والصفحتين المتقابلتين بيتقروا مع بعض. أما اسم السورة والبسملة نفسهم ففضلوا غايبين ومكانهم فاضي في أول صفحة من كل سورة لحد ٥.١٧.٣٨٠.
 
 Reviewed before the merge: agentmsg-01MB0P87BT54G3A3A50X1GMF0T
 
@@ -464,15 +464,15 @@ Arabic title: كل علامة تحملها الصفحة تُرسم حيث يضع
 
 Arabic: كان القارئ يُسقط ٧٠٨ مواضع من الصفحة. ٧٠٤ منها علامات: ٥٠٥ تقع عند انتقال السطر، و١٩٩ قبل أول كلمة في الآية، وهي علامات ربع الحزب، وفي العلامات كلها ١٥ سجدة. والأربعة الباقية كانت كلمات آية الصافات ١٣٠ في صفحة ٤٥١، لم تُرسم أصلًا. وقد صُحّح الأمر كله، فصار كل ما يضعه المطبوع يظهر حيث يضعه.
 
-## v5.17.349 - The printed marks stay on the page
+## v5.17.349 - The printed marks inside a line stay on the page
 
 Date: 2026-12-26
 
-- Every waqf and pause mark the page carries now appears where the print sets it. The reader was dropping the marks that fall at a line break, and one ayah was not drawn at all.
+- Waqf and pause marks that fall inside a line now appear where the print sets them. The marks at a line break, and the words of As-Saffat 130 on page 451, still fell out: 5.17.350 counted 708 dropped places across the 604 pages and fixed them.
 
-Arabic title: علامات الوقف تبقى على الصفحة
+Arabic title: علامات الوقف داخل السطر تبقى على الصفحة
 
-Arabic: كل علامة وقف أو تعليق تحملها الصفحة تظهر الآن حيث يضعها المطبوع. كان القارئ يُسقط العلامات التي تقع عند انتقال السطر، وآية واحدة لم تكن تُرسم أصلًا.
+Arabic: علامات الوقف والتعليق التي تقع داخل السطر تظهر الآن حيث يضعها المطبوع. أما العلامات التي تقع عند انتقال السطر، وكلمات الآية ١٣٠ من سورة الصافات في الصفحة ٤٥١، فظلّت تسقط: عدّها ٥.١٧.٣٥٠ في ٧٠٨ مواضع عبر ٦٠٤ صفحات وأصلحها.
 
 ## v5.17.348 - The saved mushaf opens with its text
 
