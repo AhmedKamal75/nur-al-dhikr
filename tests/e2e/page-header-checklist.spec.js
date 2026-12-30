@@ -9,12 +9,23 @@ import { fileURLToPath } from 'node:url';
  * Ahmed gave the page header's contents twice and then found two of the five missing
  * from a branch that had been reviewed. His words: review the list, do not forget it.
  * So the list is docs/PAGE-HEADER-CHECKLIST.md, this spec reads it, and every row is
- * asserted on the rendered page - present, non-empty, at least the minimum size, at
- * least the minimum ink. A cell that is there but unreadable counts as missing.
+ * asserted on the rendered page.
  *
- * The table is the source: change the doc and the check changes with it.
+ * THE FIRST VERSION OF THIS CHECK ONLY ASKED FOR NON-EMPTY TEXT AT 14PX, and Main's NO
+ * on 31474685 named it: any non-empty string at that size with full ink passed all five
+ * rows - a wrong surah, a wrong count, a wrong page. It was a legibility check wearing a
+ * content checklist's name. Now each row carries an `expected` rule, the rule is resolved
+ * against the same page document the page was drawn from (data/mushaf/<page>.json), and
+ * the cell's text must EQUAL it. A guard you have not seen fail is not a guard: the
+ * verseCount+1 mutant is run against this spec and must come back red.
+ *
+ * Selectors are scoped to `.mushaf-page[data-page="N"]` because the reader keeps more
+ * than one page article in the DOM; an unscoped selector can read a neighbour's cell.
  */
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const EASTERN = '٠١٢٣٤٥٦٧٨٩';
+const toEastern = (value) => String(value).replace(/[0-9]/g, (d) => EASTERN[Number(d)]);
 
 function checklistRows() {
   const text = readFileSync(join(ROOT, 'docs/PAGE-HEADER-CHECKLIST.md'), 'utf8');
@@ -34,9 +45,34 @@ function checklistRows() {
       minPx: Number(cells[5]),
       minInk: Number(cells[6]),
       pages: cells[7].split(',').map((p) => Number(p.trim())),
+      rule: cells[8].replace(/`/g, '').trim(),
     });
   }
   return rows;
+}
+
+const pageDoc = (pageNumber) =>
+  JSON.parse(readFileSync(join(ROOT, `data/mushaf/${pageNumber}.json`), 'utf8'));
+
+/**
+ * Resolve one row's `expected` rule against the page document. A token that stands for a
+ * number is resolved in Arabic-Indic digits, because that is what the band shows; a
+ * literal word in front of a token is part of the expected text.
+ */
+function expectedText(rule, doc, pageNumber) {
+  const token = (name) => {
+    const chapterField = /^chapters\[0\]\.(\w+)$/.exec(name);
+    if (chapterField) {
+      const chapter = doc.chapters[0];
+      const value = chapter?.[chapterField[1]];
+      return typeof value === 'number' ? toEastern(value) : String(value ?? '');
+    }
+    if (name === 'page') return toEastern(pageNumber);
+    if (name === 'juz') return toEastern(doc.juz);
+    throw new Error(`the checklist names a rule this spec cannot resolve: ${name}`);
+  };
+  const parts = rule.split(/\s+/).filter(Boolean);
+  return parts.map((part) => (/[a-z\[]/i.test(part) ? token(part) : part)).join(' ');
 }
 
 test.use({
@@ -47,52 +83,130 @@ test.use({
 });
 test.setTimeout(120000);
 
-test('every row of the page-header checklist is present and readable', async ({ page }) => {
+test('every row of the page-header checklist shows what the page document says', async ({
+  page,
+}) => {
   const rows = checklistRows();
-  // The parser asserts its own coverage: an empty table is not a pass.
+  // The parser asserts its own coverage: an empty or ruleless table is not a pass.
   expect(rows.length, 'the checklist has rows').toBeGreaterThanOrEqual(5);
-  for (const row of rows) expect(row.selector, `row ${row.n} names a selector`).toBeTruthy();
+  for (const row of rows) {
+    expect(row.selector, `row ${row.n} names a selector`).toBeTruthy();
+    expect(row.rule, `row ${row.n} names an expected rule`).toBeTruthy();
+  }
 
   const pages = [...new Set(rows.flatMap((row) => row.pages))];
   const failures = [];
   for (const pageNumber of pages) {
+    const doc = pageDoc(pageNumber);
     await page.goto(`#/mushaf?page=${pageNumber}`);
     await page.waitForSelector('.mushaf-page__strip', { timeout: 25000 });
     await page.waitForTimeout(3500);
     for (const row of rows.filter((r) => r.pages.includes(pageNumber))) {
-      const state = await page.evaluate((selector) => {
-        const el = document.querySelector(selector);
-        if (!el) return { present: false };
-        const cs = getComputedStyle(el);
-        const box = el.getBoundingClientRect();
-        const colour = cs.color;
-        const alphaMatch = /rgba?\(([^)]+)\)/.exec(colour);
-        const parts = alphaMatch ? alphaMatch[1].split(',').map((v) => Number(v.trim())) : [];
-        return {
-          present: true,
-          text: el.textContent.trim(),
-          px: parseFloat(cs.fontSize),
-          alpha: parts.length === 4 ? parts[3] : 1,
-          visible:
-            cs.display !== 'none' && cs.visibility !== 'hidden' && box.width > 0 && box.height > 0,
-        };
-      }, row.selector);
+      const expected = expectedText(row.rule, doc, pageNumber);
+      const state = await page.evaluate(
+        ({ pageNumber, selector }) => {
+          const matches = [
+            ...document.querySelectorAll(`.mushaf-page[data-page="${pageNumber}"] ${selector}`),
+          ].filter((el) => {
+            const cs = getComputedStyle(el);
+            const box = el.getBoundingClientRect();
+            return cs.display !== 'none' && cs.visibility !== 'hidden' && box.width > 0;
+          });
+          if (matches.length === 0) return { count: 0 };
+          const el = matches[0];
+          const cs = getComputedStyle(el);
+          const box = el.getBoundingClientRect();
+          const alphaMatch = /rgba?\(([^)]+)\)/.exec(cs.color);
+          const parts = alphaMatch ? alphaMatch[1].split(',').map((v) => Number(v.trim())) : [];
+          return {
+            count: matches.length,
+            text: el.textContent.replace(/\s+/g, ' ').trim(),
+            px: parseFloat(cs.fontSize),
+            family: cs.fontFamily,
+            alpha: parts.length === 4 ? parts[3] : 1,
+            height: box.height,
+          };
+        },
+        { pageNumber, selector: row.selector }
+      );
 
       const problems = [];
-      if (!state.present) problems.push('not in the DOM');
+      if (state.count === 0) problems.push('not in the DOM on this page, or not visible');
+      else if (state.count > 1) problems.push(`${state.count} visible matches inside one page`);
       else {
-        if (!state.visible) problems.push('present but not visible');
-        if (!state.text) problems.push('empty');
+        if (state.text !== expected)
+          problems.push(`shows "${state.text}", the document says "${expected}"`);
         if (!(state.px >= row.minPx)) problems.push(`${state.px}px < ${row.minPx}px`);
         if (!(state.alpha >= row.minInk)) problems.push(`ink ${state.alpha} < ${row.minInk}`);
+        if (!(state.height > 0)) problems.push('zero height');
       }
       const verdict = problems.length ? 'FAIL' : 'pass';
       console.log(
-        `${verdict}  page ${pageNumber}  row ${row.n} ${row.cell}: ${problems.length ? problems.join('; ') : `"${state.text}" ${state.px}px ink ${state.alpha}`}`
+        `${verdict}  page ${pageNumber}  row ${row.n} ${row.cell}: ${
+          problems.length
+            ? problems.join('; ')
+            : `"${state.text}" == "${expected}" ${state.px}px ink ${state.alpha}`
+        }`
       );
       if (problems.length)
         failures.push(`page ${pageNumber} row ${row.n} ${row.cell}: ${problems.join('; ')}`);
     }
   }
   expect(failures, `checklist rows failing:\n${failures.join('\n')}`).toEqual([]);
+});
+
+/**
+ * (2026-12-30, Main's NO on 31474685) ONE BAND, ONE FACE. The family was fixed on the
+ * name alone, so the count, the number, the juz and the page still computed
+ * -apple-system: a 25px band carrying naskh beside sans. The rule is not "the name has a
+ * family", it is "every cell of the band is drawn in the face the page's own text is
+ * drawn in", so this reads the body's face on the same page article and holds all five
+ * cells to it.
+ */
+test('the band is drawn in the page face, all five cells', async ({ page }) => {
+  const rows = checklistRows();
+  const pages = [...new Set(rows.flatMap((row) => row.pages))];
+  const failures = [];
+  for (const pageNumber of pages) {
+    await page.goto(`#/mushaf?page=${pageNumber}`);
+    await page.waitForSelector('.mushaf-page__strip', { timeout: 25000 });
+    await page.waitForTimeout(3500);
+    const faces = await page.evaluate(
+      ({ pageNumber, selectors }) => {
+        const scope = `.mushaf-page[data-page="${pageNumber}"]`;
+        const article = [...document.querySelectorAll(scope)].find(
+          (el) => el.getBoundingClientRect().width > 0
+        );
+        if (!article) return { missing: true };
+        const familyOf = (el) => getComputedStyle(el).fontFamily.replace(/\s+/g, ' ');
+        const body = article.querySelector('.mushaf-page__text');
+        return {
+          body: body ? familyOf(body) : null,
+          cells: selectors.map((selector) => {
+            const el = article.querySelector(selector);
+            return { selector, family: el ? familyOf(el) : null };
+          }),
+        };
+      },
+      { pageNumber, selectors: rows.map((r) => r.selector) }
+    );
+    if (faces.missing || !faces.body) {
+      failures.push(`page ${pageNumber}: the page article or its text is not in the DOM`);
+      continue;
+    }
+    for (const cell of faces.cells) {
+      if (cell.family === null)
+        failures.push(`page ${pageNumber} ${cell.selector}: not in the DOM`);
+      else if (cell.family !== faces.body)
+        failures.push(
+          `page ${pageNumber} ${cell.selector}: "${cell.family}" is not the page's face "${faces.body}"`
+        );
+    }
+    console.log(
+      `face  page ${pageNumber}: body "${faces.body}" | cells ${
+        failures.length ? 'differ' : 'all match'
+      }`
+    );
+  }
+  expect(failures, `band faces failing:\n${failures.join('\n')}`).toEqual([]);
 });

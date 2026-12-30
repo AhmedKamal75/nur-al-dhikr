@@ -473,6 +473,9 @@ export function renderMushaf(state, { preview = false } = {}) {
     // the page. The count comes from the page document (chapters[0].verseCount),
     // so it needs no new source; the number is the one the old cartouche used to
     // compose the name from and is now shown as a number beside it.
+    // THE COUNT CARRIES ITS WORD. Four bare numbers in a 25px band name nothing:
+    // page 1 read «الجزء ١ | ١ | الفاتحة (٧) ١», three «١»s in a row. «آياتها ٢٩» is
+    // Main's own wording and it is what the print does.
     // THE CARTOUCHE IS RETIRED FROM THE STRIP. It drew the name as a hairline
     // ligature in the surah-names face, and at the strip's size that hairline is
     // the first thing a phone screen loses. The face is still fetched by
@@ -511,9 +514,9 @@ export function renderMushaf(state, { preview = false } = {}) {
             stripSurah
               ? `<span class="mushaf-page__strip-surah" data-surah="${escapeHTML(
                   String(surah.number ?? '')
-                )}"><span class="mushaf-sura-name">${stripSurah}</span><span class="mushaf-sura-count">(${toEasternArabicNumerals(
+                )}"><span class="mushaf-sura-name">${stripSurah}</span><span class="mushaf-sura-count">آياتها ${toEasternArabicNumerals(
                   surah.verseCount ?? 0
-                )})</span><span class="mushaf-sura-number">${toEasternArabicNumerals(surah.number ?? 0)}</span></span>`
+                )}</span><span class="mushaf-sura-number">${toEasternArabicNumerals(surah.number ?? 0)}</span></span>`
               : '<span></span>'
           }
           <span class="mushaf-page__strip-page mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>

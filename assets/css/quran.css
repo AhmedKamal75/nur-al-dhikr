@@ -5118,7 +5118,11 @@ body.has-player .reader-immersive-echo {
   align-items: baseline;
   gap: 5px;
 }
-.mushaf-sura-name {
+/* THE WHOLE BAND IS IN THE PAGE'S FACE. Fixing the family on the name alone left
+   the count, the number, the juz and the page inheriting the app's UI stack - a
+   25px band carrying naskh «الحديد» beside sans «آياتها ٢٩» and sans «الجزء ٢٧».
+   The family belongs on the band, and the cells inherit it. */
+.mushaf-page .mushaf-page__strip {
   font-family: var(--mushaf-font-family, var(--font-arabic));
 }
 .mushaf-sura-count,

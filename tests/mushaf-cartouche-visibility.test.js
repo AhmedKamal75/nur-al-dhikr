@@ -71,13 +71,31 @@ test('the strip carries the name itself, in the page face, and no cartouche', ()
     !/mushaf-sura-cartouche/.test(reader),
     'the reader no longer renders the cartouche: it drew one of the two things he asked for'
   );
-  const name = rulesFor('.mushaf-sura-name')
+  // THE FACE IS ON THE BAND, NOT ON ONE CELL. Main's NO on 31474685: the family
+  // was fixed on the name alone, so the count, the number, the juz and the page
+  // still computed -apple-system - a band in two faces. The band now carries it
+  // and every cell inherits.
+  const band = rulesFor('.mushaf-page .mushaf-page__strip')
     .map((r) => r.body)
     .join(';');
   assert.match(
-    name,
+    band,
     /font-family:\s*var\(--mushaf-font-family/,
-    'the name is set in the page face, not the UI stack'
+    'the band is set in the page face, so all five cells inherit it'
+  );
+  const name = rulesFor('.mushaf-sura-name')
+    .map((r) => r.body)
+    .join(';');
+  assert.ok(
+    !/font-family/.test(name),
+    'the name no longer sets its own family: it inherits the band, which is what keeps the five cells one face'
+  );
+  // THE COUNT CARRIES ITS WORD. A bare number in the band names nothing: page 1
+  // read «الجزء ١ | ١ | الفاتحة (٧) ١».
+  assert.match(
+    reader,
+    /class="mushaf-sura-count">آياتها /,
+    'the ayah count is written with its word, not as a bare number'
   );
   // The stylesheet still hides the cartouche, because the class and its rule
   // remain until the face load that feeds them is removed with them.
