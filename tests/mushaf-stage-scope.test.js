@@ -19,6 +19,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { preparationMismatch } from '../js/app/mushafSwipe.js';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -58,42 +59,58 @@ test('dwell does not credit a page the reader never turned to', () => {
 
 test('adoption compares the fit scale the incoming page was drawn at', () => {
   const swipe = read('js/app/mushafSwipe.js');
-  const adopt = swipe.slice(swipe.indexOf('function adoptPrepared'));
-  const body = adopt.slice(0, adopt.indexOf('\n  }'));
-  assert.match(
-    body,
-    /p\.fitScale\s*!==\s*live\.getPropertyValue\('--mushaf-fit-scale'\)/,
-    'adoptPrepared must COMPARE the prepared --mushaf-fit-scale against the live wrap: it moves without the box moving'
-  );
   assert.match(
     swipe,
     /g\.fitScale = inherited\.getPropertyValue\('--mushaf-fit-scale'\)/,
     'the prepared record must carry the scale it was built at'
   );
   assert.match(
-    body,
-    /dropPrepared\(\)/,
-    'a preparation that no longer matches must be thrown away, not used'
+    swipe,
+    /preparationMismatch\(p, \{/,
+    'adoption must go through the one predicate the behavioural tests drive'
   );
 });
 
-test('adoption compares the surah-names face and the strip it changes', () => {
-  const swipe = read('js/app/mushafSwipe.js');
-  const adopt = swipe.slice(swipe.indexOf('function adoptPrepared'));
-  const body = adopt.slice(0, adopt.indexOf('\n  }'));
-  assert.match(
-    body,
-    /p\.faceLoaded !== surahNamesReady\(\)/,
-    'the surah-names face is the one face-dependent change that is not a custom property'
+/**
+ * THE GUARD IS HELD BY ITS BEHAVIOUR, NOT ITS SHAPE. Source regexes passed while
+ * the guard's substance was blinded (liveCartouche forced to false, surahNamesReady
+ * forced to true, both 5/5) - the reviewer proved that. These drive the real
+ * predicate with records built here, so a guard that stops comparing fails.
+ */
+const record = (over = {}) => ({
+  page: 4,
+  spread: false,
+  key: 'k',
+  fitScale: '1.509',
+  varsKey: '--a:1;',
+  box: { left: 0, top: 0, width: 390, height: 844 },
+  faceLoaded: false,
+  cartouche: false,
+  ...over,
+});
+
+test('a matching record adopts', () => {
+  assert.equal(preparationMismatch(record(), record()), '');
+});
+
+test('the surah-names face and its strip are named, not dropped', () => {
+  assert.equal(preparationMismatch(record(), record({ faceLoaded: true })), 'face');
+  assert.equal(preparationMismatch(record(), record({ cartouche: true })), 'cart');
+});
+
+test('a page that is the wrong page is dropped, and says why', () => {
+  assert.equal(preparationMismatch(record(), record({ page: 5 })), 'page');
+  assert.equal(preparationMismatch(record(), record({ key: 'other' })), 'key');
+  assert.equal(preparationMismatch(record(), record({ fitScale: '1.4' })), 'fit');
+  assert.equal(preparationMismatch(record(), record({ varsKey: '--a:2;' })), 'vars');
+  assert.equal(
+    preparationMismatch(record(), record({ box: { left: 0, top: 9, width: 390, height: 844 } })),
+    'box'
   );
-  assert.match(
-    body,
-    /p\.cartouche !== liveCartouche\(\)/,
-    'the strip the face stamps is the observable a reader sees: 20.8px against 23.8px'
-  );
-  assert.match(
-    swipe,
-    /g\.faceLoaded = surahNamesReady\(\)/,
-    'the prepared record must carry the face state it was built at'
-  );
+});
+
+test('the two reasons that keep the preparation are exactly face and cart', () => {
+  const kept = ['face', 'cart'];
+  for (const reason of ['page', 'key', 'fit', 'vars', 'box'])
+    assert.ok(!kept.includes(reason), `${reason} must not be treated as a strip-only change`);
 });

@@ -278,7 +278,7 @@ job: a page is credited when it has been READ, not when it has loaded. (2026-12-
 
 job: (no header comment)
 
-- exports: `initMushafSwipe` (function)
+- exports: `preparationMismatch` (function), `initMushafSwipe` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5236,6 +5236,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prefetchTrack`: `js/services/player.js`
 - `prefsOf`: `js/domain/contentLens.js`
 - `preload`: `js/services/recitation.js`
+- `preparationMismatch`: `js/app/mushafSwipe.js`
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
@@ -8138,6 +8139,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prefs`: `js/core/state/slices/audio.js`, `js/core/state/slices/worship.js`
 - `prefsof`: `js/domain/contentLens.js`
 - `preload`: `js/services/recitation.js`
+- `preparationmismatch`: `js/app/mushafSwipe.js`
 - `presentation`: `js/domain/grades.js`, `js/ui/missingData.js`
 - `presented`: `js/domain/review.js`
 - `preserved`: `js/core/migration.js`
@@ -9610,7 +9612,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf-search.test.js` — the mushaf-search gap (v5.17.28): 1. resolvePage lives ONLY in services/mushaf.js — search.js imports it from there (v5.17.41 removed the deprecated surahPlayback re-export, (pins: `../js/domain/quranSearch.js`, `../js/services/mushaf.js`, `../js/services/surahPlayback.js`, `../js/views/search.js`)
 - `tests/mushaf-session.test.js` — v5.2.9: the last multi-owner transients live in state.mushafSession (bookmark folder filter, study tafsir tab): sanitized at the reducer boundary, invisible to persistence, read by (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/mushafBookmarks.js`)
-- `tests/mushaf-stage-scope.test.js` — The prepared drag stage is not the reader's page. (2026-12-30) mushafSwipe builds the next gesture's surfaces while the page sits still and keeps them in a hidden, inert stage inside document.body.… (pins: —)
+- `tests/mushaf-stage-scope.test.js` — The prepared drag stage is not the reader's page. (2026-12-30) mushafSwipe builds the next gesture's surfaces while the page sits still and keeps them in a hidden, inert stage inside document.body.… (pins: `../js/app/mushafSwipe.js`)
 - `tests/mushaf-structure.test.js` — Blueprint E step 2 pins: mushafReader.js stays a page-render module (no re-growth), its parts live in their own view modules with no back-edges, and the facade re-exports resolve so (pins: —)
 - `tests/mushaf-study-rail.test.js` — (no header comment) (pins: `../js/core/config.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf.test.js` — (no header comment) (pins: `../js/services/mushaf.js`)

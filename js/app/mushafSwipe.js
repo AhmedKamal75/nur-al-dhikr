@@ -45,6 +45,47 @@ import { takeoverManualZoom, fitMushafPreview } from './autoFit.js';
  * build was the first move or a direction change.
  */
 
+/**
+ * What no longer matches between a prepared record and the live page.
+ *
+ * (2026-12-30, verdict on b03bd9d6) The first shape of this guard DROPPED the
+ * whole preparation on any mismatch, and the reviewer measured what the drop
+ * cost: rebuilt inside the drag, the incoming page came back with unsolved glyph
+ * geometry - 15 glyph lines in a 470.86px block against a settled 777.89px page,
+ * held for the length of the drag. So the reasons are separated here: 'face' and
+ * 'cart' are the surah-names strip, three pixels, and the page that is already
+ * prepared is kept and the strip is patched. Everything else means the prepared
+ * surfaces are the wrong surfaces and the old path runs.
+ *
+ * Pure on purpose: `tests/mushaf-stage-scope.test.js` drives it with records it
+ * builds itself, so the guard is held by its behaviour and not by its shape.
+ *
+ * @returns {string} '' when everything matches, else the first reason:
+ *   'none' | 'page' | 'spread' | 'key' | 'fit' | 'vars' | 'box' | 'face' | 'cart'
+ */
+export function preparationMismatch(prepared, live) {
+  if (!prepared || !live) return 'none';
+  if (prepared.page !== live.page) return 'page';
+  if (prepared.spread !== live.spread) return 'spread';
+  if (prepared.key !== live.key) return 'key';
+  if (prepared.fitScale !== live.fitScale) return 'fit';
+  if (prepared.varsKey !== live.varsKey) return 'vars';
+  const a = prepared.box;
+  const b = live.box;
+  if (a && b) {
+    if (
+      Math.abs(b.left - a.left) > 1 ||
+      Math.abs(b.top - a.top) > 1 ||
+      Math.abs(b.width - a.width) > 1 ||
+      Math.abs(b.height - a.height) > 1
+    )
+      return 'box';
+  }
+  if (prepared.faceLoaded !== live.faceLoaded) return 'face';
+  if (prepared.cartouche !== live.cartouche) return 'cart';
+  return '';
+}
+
 /** Owns only the temporary paper surfaces, never scripture or reader state. */
 export function initMushafSwipe() {
   // The instrument the reader's phone and the harness both read.
@@ -278,11 +319,19 @@ export function initMushafSwipe() {
    * one: same page, same state, and the book has not moved under it. A prepared
    * surface that no longer matches is thrown away and built the old way.
    */
+  /** Bring the prepared pages' surah strip up to the live page's state. */
+  function patchPreparedStrips() {
+    const cartouche = liveCartouche();
+    for (const node of prepared?.incoming?.values() || []) {
+      const strip = node.querySelector('.mushaf-page__strip-surah[data-surah]');
+      if (!strip) continue;
+      if (cartouche) strip.dataset.cartouche = '1';
+      else delete strip.dataset.cartouche;
+    }
+  }
   function adoptPrepared(g, sign) {
     const p = prepared;
     if (!p?.stage) return false;
-    if (p.page !== g.page || p.spread !== g.spread || p.key !== routeKey(store.getState()))
-      return false;
     const book = liveBook();
     if (!book) return false;
     // THE FIT SCALE IS A CUSTOM PROPERTY AND IT MOVES WITHOUT THE BOX MOVING.
@@ -296,27 +345,25 @@ export function initMushafSwipe() {
       dropPrepared();
       return false;
     }
-    const live = getComputedStyle(wrapEl);
-    // THE ONE FACE-DEPENDENT CHANGE THAT IS NOT A CUSTOM PROPERTY. A prepared
-    // page rendered before the surah-names face landed keeps the plain name
-    // while the live page shows the cartouche - the strip is 3px shorter and the
-    // drawn page sits 3px higher - and no box, scale or custom property moves.
-    if (
-      p.fitScale !== live.getPropertyValue('--mushaf-fit-scale') ||
-      p.varsKey !== inheritedVars(live) ||
-      p.faceLoaded !== surahNamesReady() ||
-      p.cartouche !== liveCartouche()
-    ) {
-      dropPrepared();
-      return false;
-    }
+    const liveStyle = getComputedStyle(wrapEl);
     const box = book.getBoundingClientRect();
-    if (
-      Math.abs(box.left - p.box.left) > 1 ||
-      Math.abs(box.top - p.box.top) > 1 ||
-      Math.abs(box.width - p.box.width) > 1 ||
-      Math.abs(box.height - p.box.height) > 1
-    ) {
+    const reason = preparationMismatch(p, {
+      page: g.page,
+      spread: g.spread,
+      key: routeKey(store.getState()),
+      fitScale: liveStyle.getPropertyValue('--mushaf-fit-scale'),
+      varsKey: inheritedVars(liveStyle),
+      box: { left: box.left, top: box.top, width: box.width, height: box.height },
+      faceLoaded: surahNamesReady(),
+      cartouche: liveCartouche(),
+    });
+    // THE SURAH-NAMES STRIP IS THREE PIXELS. A prepared page rendered before the
+    // face landed keeps the plain name; dropping the whole preparation for that
+    // rebuilt the incoming inside the drag and lost the glyph solve - the
+    // reviewer measured 470.86px against a settled 777.89px. So the page that is
+    // already prepared is kept and the strip is brought up to date.
+    if (reason === 'face' || reason === 'cart') patchPreparedStrips();
+    else if (reason) {
       dropPrepared();
       return false;
     }
@@ -499,8 +546,14 @@ export function initMushafSwipe() {
       return;
     }
     for (const { sign, dest } of signs) {
-      // The face is network, and the render's own print-or-text choice reads it.
-      void ensureGlyphFontFace(dest).catch(() => {});
+      // THE PAGE'S OWN FACE DECIDES WHICH PAGE IT IS. `glyphFontReady` is what
+      // the render reads to choose the print page or the text page, and nothing
+      // re-renders a prepared node when the face lands afterwards - the reviewer
+      // measured a prepared page 3 at 805.33 against a settled 932.59 for
+      // exactly that reason. So the face is awaited before the page is built; if
+      // it did not arrive, this neighbour is left UNBUILT and the drag takes the
+      // old path for that one turn, which is what the parent does anyway.
+      const faceArrived = ensureGlyphFontFace(dest).catch(() => null);
       try {
         await ensureMushafNavigationPages(dest);
       } catch {
@@ -512,6 +565,9 @@ export function initMushafSwipe() {
         if (prepared === record) dropPrepared();
         return;
       }
+      const arrived = await faceArrived;
+      if (prepared !== record || gesture || settling) return;
+      if (!arrived?.ok || !glyphFontReady(dest)) continue;
       const built = incomingInto(record, dest, now, false);
       if (built) record.incoming.set(sign, built.node);
     }
