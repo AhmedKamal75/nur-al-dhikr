@@ -76,3 +76,24 @@ test('adoption compares the fit scale the incoming page was drawn at', () => {
     'a preparation that no longer matches must be thrown away, not used'
   );
 });
+
+test('adoption compares the surah-names face and the strip it changes', () => {
+  const swipe = read('js/app/mushafSwipe.js');
+  const adopt = swipe.slice(swipe.indexOf('function adoptPrepared'));
+  const body = adopt.slice(0, adopt.indexOf('\n  }'));
+  assert.match(
+    body,
+    /p\.faceLoaded !== surahNamesReady\(\)/,
+    'the surah-names face is the one face-dependent change that is not a custom property'
+  );
+  assert.match(
+    body,
+    /p\.cartouche !== liveCartouche\(\)/,
+    'the strip the face stamps is the observable a reader sees: 20.8px against 23.8px'
+  );
+  assert.match(
+    swipe,
+    /g\.faceLoaded = surahNamesReady\(\)/,
+    'the prepared record must carry the face state it was built at'
+  );
+});

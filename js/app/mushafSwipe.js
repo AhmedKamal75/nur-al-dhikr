@@ -4,6 +4,7 @@ import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
 import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
+import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
 import {
   mushafRoutePage,
   mushafSpreadActive,
@@ -74,6 +75,31 @@ export function initMushafSwipe() {
     const n = g.page + sign;
     return n < 1 || n > 604 ? null : n;
   };
+  /**
+   * The surah-names face, asked of the font set (see js/domain/surahNamesFace.js:
+   * `document.fonts.check` answers true for a family that is not in the set).
+   * It is the one face-dependent change that is NOT a custom property: when it
+   * lands, `scheduleBandFacePass` stamps `data-cartouche="1"` on the live strip
+   * only, the strip grows 20.8px to 23.8px, and a preview rendered a moment
+   * earlier keeps the plain name. The box, the fit scale and every custom
+   * property are unchanged, so nothing else in this guard can see it.
+   */
+  const surahNamesReady = () => {
+    try {
+      return typeof document !== 'undefined' && document.fonts
+        ? surahNamesFaceLoaded(document.fonts)
+        : false;
+    } catch {
+      return false;
+    }
+  };
+  /** The live page's cartouche state, as the strip carries it. */
+  const liveCartouche = () =>
+    Boolean(
+      [...document.querySelectorAll('.mushaf-page__strip-surah[data-surah]')].find(
+        (el) => !el.closest('.mushaf-drag-prepared')
+      )?.dataset.cartouche
+    );
   /** Every inherited custom property the stage copies, as one comparable string. */
   const inheritedVars = (cs) => {
     let out = '';
@@ -185,6 +211,8 @@ export function initMushafSwipe() {
     // still true from one that was true before the face arrived.
     g.fitScale = inherited.getPropertyValue('--mushaf-fit-scale');
     g.varsKey = inheritedVars(inherited);
+    g.faceLoaded = surahNamesReady();
+    g.cartouche = liveCartouche();
     if (!hidden) document.body.classList.add('is-mushaf-dragging');
     endStage({ built: true });
     return true;
@@ -269,9 +297,15 @@ export function initMushafSwipe() {
       return false;
     }
     const live = getComputedStyle(wrapEl);
+    // THE ONE FACE-DEPENDENT CHANGE THAT IS NOT A CUSTOM PROPERTY. A prepared
+    // page rendered before the surah-names face landed keeps the plain name
+    // while the live page shows the cartouche - the strip is 3px shorter and the
+    // drawn page sits 3px higher - and no box, scale or custom property moves.
     if (
       p.fitScale !== live.getPropertyValue('--mushaf-fit-scale') ||
-      p.varsKey !== inheritedVars(live)
+      p.varsKey !== inheritedVars(live) ||
+      p.faceLoaded !== surahNamesReady() ||
+      p.cartouche !== liveCartouche()
     ) {
       dropPrepared();
       return false;
