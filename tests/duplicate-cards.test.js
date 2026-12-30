@@ -142,6 +142,11 @@ const KNOWN = new Set([
   'glm-topical-pv-001|glm-yd-018',
   'glm-topical-pv-001|glm-yd-024',
   'glm-topical-st-003|glm-yd-006',
+  // (2026-12-30) fd-006's body was corrected to the corpus (the «مِنَ» it carried
+  // was not in the narration), which made it byte-identical to glm-ram-025: the
+  // same supplication under two collections, Abu Dawud 3850 against Tirmidhi
+  // 3457. Recorded rather than merged - the merge is its own todo.
+  'glm-ram-025|glm-topical-fd-006',
   'glm-travel-farewell|glm-travel-traveler-left-behind',
   'glm-yd-004|glm-yd-010',
   'glm-yd-018|glm-yd-024',
@@ -208,7 +213,7 @@ describe('the library does not duplicate itself', () => {
   // dhikr groups are absent from the 13 and present in the 16 - «بسم الله» x5,
   // «رب زدني علما» x3, «الله أكبر» x2. Quote the rule with the number, or the next
   // reader will correct one of them to the other and be wrong either way.
-  const REMAINING_PAIRS = 54;
+  const REMAINING_PAIRS = 55;
   const REMAINING_GROUPS = 13; // connected components over the pairs above
   const IDENTICAL_GROUPS = 1; // of those 13, the ones whose text is identical throughout
   const REMAINING_GROUPS_WITH_IDENTICAL_TEXT = 16; // + the short identical dhikr groups
