@@ -465,21 +465,17 @@ function debugLabels(state) {
 function buildDebugPanel(state) {
   const lang = state.settings.language || 'en';
   const labels = debugLabels(state);
-  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang));
   const checked = perfVerbose() ? 'checked' : '';
-  return `
-    <div class="debug-sheet">
-      <!-- One heading, and it is the panel's own: the sheet used to carry a
-           second one and the reader saw "Timing log" twice with the switch
-           between them. The panel's heading owns the id the modal is labelled
-           by, so the dialog still has an accessible name. -->
+  // The instruction and the switch are handed to the panel so they land between
+  // its title and its rows: the order a reader needs, with one heading.
+  const head = `
       <p class="debug-sheet__hint">${t('debug.hint', lang)}</p>
       <label class="switch-row">
         <span class="switch-row__label">${t('debug.open', lang)}</span>
         <span class="switch"><input type="checkbox" data-action="debug-toggle" ${checked} /><span class="switch__track"></span></span>
-      </label>
-      ${panel}
-    </div>`;
+      </label>`;
+  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang), head);
+  return `<div class="debug-sheet">${panel}</div>`;
 }
 
 export const clickHandlers = {

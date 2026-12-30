@@ -175,7 +175,7 @@ export function methodRows(snapshot = perfSnapshot(), limit = 40) {
 }
 
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
-export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
+export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
   const snapshot = perfSnapshot();
   const summary = gestureSummary(snapshot);
   const rows = summary
@@ -193,7 +193,12 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
 
   return `
   <section class="debug-panel" aria-labelledby="modal-title-debug">
+    <!-- THE DIALOG SAYS WHAT IT IS FIRST, then how to use it, then the switch,
+         then the numbers. It used to lead with the instruction, then the switch,
+         and title itself third, which reads as a heading that fell down the
+         page. The heading owns the id the modal is labelled by. -->
     <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
+    ${head}
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     <ul class="debug-panel__rows">${rows}</ul>
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${

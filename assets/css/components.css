@@ -3883,3 +3883,10 @@ a.view-sheet__row {
 .debug-panel__trace-line strong {
   font-weight: 700;
 }
+
+/* The sheet's first line used to run under the modal's close control once the
+   heading moved above it: the ✕ sits outside the body, at the top right, and a
+   full-width paragraph will pass beneath it. This keeps the text clear of it. */
+.debug-sheet__hint {
+  padding-inline-end: 40px;
+}
