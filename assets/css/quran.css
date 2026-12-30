@@ -5063,6 +5063,69 @@ body.has-player .reader-immersive-echo {
   position: static;
 }
 
+/* --- 5. THE STRIP IS READABLE (next release) ---------------------------------
+   The strip was never missing: it was drawn at 12px in 60% of a greenish app
+   token on cream, and on a phone it read as blank. Measured at 576x1280 DPR2 on
+   page 540, the page's own text is 27.06px in ink rgb(43,37,23); the strip was
+   12px at color(srgb .12 .165 .133 / .6). So the strip was 0.44 of the body and
+   a different, weaker ink than the print's.
+
+   The print's header is about half the body and the print's own ink, so the size
+   is 0.55em of the page's body (14.9px at 27.06), never below 14px - the 12px
+   label floor is for a label a reader glances at, not for the only thing naming
+   the page - and never above 18px so it cannot grow into a title on a big sheet.
+   The ink is the paper's own ink variable at full strength, which is what the
+   print sets its header in, rather than a share of the app's text colour. */
+/* Two classes deep on purpose: the furniture-fault rules for the same band sit
+   later in this file, and a later rule of equal specificity would win. The
+   cascade is not a place to leave a fix depending on file order. */
+.mushaf-page .mushaf-page__strip {
+  /* THE RULE IS THE CLAMP, NOT A BODY SIZE. It reads 0.55 of the page's own text
+     size (the same 3.22cqw times the fit scale .mushaf-page__text uses), and on
+     this tree that lands at 14px on most pages and 18px on a page with a large
+     fitted body - so the FLOOR is what the reader usually gets and the ratio is
+     what applies above it. No single body size is quoted here on purpose: it
+     drifts run to run on the same tree, and a measurement in a comment standing
+     in for the pixels is the fault this file exists to stop. */
+  font-size: clamp(
+    14px,
+    calc(0.55 * 3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1))),
+    18px
+  );
+  color: var(--mushaf-paper-ink, #2b2517);
+}
+.mushaf-page .mushaf-page__strip .mushaf-page__number {
+  font-size: 1em;
+  color: inherit;
+}
+/* THE STRIP SITS INSIDE THE FRAME'S RULE, taken from the frame itself rather
+   than from a number picked here: the inset (declared in variables.css with the
+   other tokens), plus the rule's own width, plus the air the print leaves between
+   its rule and its header. At 12px the old 6px of padding put the side cells
+   exactly on the rule; at 14.88px their glyphs crossed it, and a label outside
+   the printed frame reads as a mistake. */
+
+.mushaf-page .mushaf-page__strip {
+  padding-inline: calc(var(--mushaf-frame-inset, 5px) + 1px + 6px);
+}
+/* THE NAME IN THE PAGE'S OWN FACE, explicitly. `.mushaf-sura-plain` carried no
+   font-family and the strip inherited the app's UI stack - measured as
+   -apple-system, so «الحديد» was drawn in the device's Arabic above a page of
+   KFGQPC. The face is the page's own, so the name cannot drift from the text
+   under it. */
+.mushaf-page__strip-surah {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.mushaf-sura-name {
+  font-family: var(--mushaf-font-family, var(--font-arabic));
+}
+.mushaf-sura-count,
+.mushaf-sura-number {
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- (v5.17.54, merged-plan item 7) the inline Qur'an study tray --------
    The same study panel under the tapped ayah row instead of a modal, in
    both readers. Visual contract: the Uthmani line rides the large Arabic
@@ -5558,55 +5621,4 @@ body.is-mushaf-dragging #main .mushaf-book {
 .mushaf-ayah__marker {
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
   font-weight: 400;
-}
-
-/* --- 5. THE STRIP IS READABLE (5.17.396) ---------------------------------
-   The strip was never missing: it was drawn at 12px in 60% of a greenish app
-   token on cream, and on a phone it read as blank. Measured at 576x1280 DPR2 on
-   page 540, the page's own text is 27.06px in ink rgb(43,37,23); the strip was
-   12px at color(srgb .12 .165 .133 / .6). So the strip was 0.44 of the body and
-   a different, weaker ink than the print's.
-
-   The print's header is about half the body and the print's own ink, so the size
-   is 0.55em of the page's body (14.9px at 27.06), never below 14px - the 12px
-   label floor is for a label a reader glances at, not for the only thing naming
-   the page - and never above 18px so it cannot grow into a title on a big sheet.
-   The ink is the paper's own ink variable at full strength, which is what the
-   print sets its header in, rather than a share of the app's text colour. */
-.mushaf-page__strip {
-  /* The page's own text is 3.22cqw times the fit scale (.mushaf-page__text), so
-     0.55 of it is the print's own header-to-body proportion and it follows the
-     page as the page is fitted. */
-  font-size: clamp(
-    14px,
-    calc(0.55 * 3.22cqw * var(--mushaf-fit-scale, var(--mushaf-font-scale, 1))),
-    18px
-  );
-  color: var(--mushaf-paper-ink, #2b2517);
-}
-.mushaf-page__strip .mushaf-page__number {
-  font-size: 1em;
-  color: inherit;
-}
-/* THE STRIP SITS INSIDE THE FRAME'S RULE, taken from the frame itself rather
-   than from a number picked here: the inset, plus the rule's own width, plus the
-   air the print leaves between its rule and its header. At 12px the old 6px of
-   padding put the side cells exactly on the rule; at 14.88px their glyphs
-   crossed it, and a label outside the printed frame reads as a mistake. */
-.mushaf-page {
-  --mushaf-frame-inset: 5px;
-}
-.mushaf-page__strip {
-  padding-inline: calc(var(--mushaf-frame-inset, 5px) + 1px + 6px);
-}
-/* The name in the page's own face, not the decorative cartouche: the cartouche
-   face draws the name as a hairline ligature, and at the strip's size the
-   hairline is the first thing a phone screen loses. The cell keeps the attribute
-   the face pass stamps so nothing else changes; only which span shows does. */
-.mushaf-page__strip-surah[data-cartouche='1'] .mushaf-sura-cartouche {
-  display: none;
-}
-.mushaf-page__strip-surah[data-cartouche='1'] .mushaf-sura-plain {
-  display: inline;
-  font-size: 1em;
 }

@@ -461,12 +461,24 @@ export function renderMushaf(state, { preview = false } = {}) {
     // The band carries the surah's NAME and nothing derived from it: the print's
     // own band has no verse count and no surah number, and the name is dropped on
     // a surah's first page, where the print's header band already sets it.
-    // (5.17.396) THE NAME SHOWS ON EVERY PAGE, including a surah's first. The
+    // (next release) THE NAME SHOWS ON EVERY PAGE, including a surah's first. The
     // condition here used to drop it there because the print's own header band
     // carries the name; measured on page 1 at 576x1280, that band's name is
     // 9.4px in gold, so the page it was deferring to has no readable surah name
     // at all. Dropping the strip's copy left the reader with none.
     const stripSurah = surah ? escapeHTML(surah.titleAr ?? '') : '';
+    // (next release, Ahmed's own list) THE CELL CARRIES THE NAME, THE AYAH COUNT AND
+    // THE SURAH'S NUMBER, in the print's own order: «الحديد (٢٩) ٥٧». His words on
+    // 30 December: the surah name, Makkan or Madinan, how many ayat, the juz and
+    // the page. The count comes from the page document (chapters[0].verseCount),
+    // so it needs no new source; the number is the one the old cartouche used to
+    // compose the name from and is now shown as a number beside it.
+    // THE CARTOUCHE IS RETIRED FROM THE STRIP. It drew the name as a hairline
+    // ligature in the surah-names face, and at the strip's size that hairline is
+    // the first thing a phone screen loses. The face is still fetched by
+    // js/app/autoFit.js for the drag preview's parity pass, so the load stays for
+    // now and this comment is the record that nothing draws it: the head that
+    // removes scheduleBandFacePass removes the load with it.
     // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
     // grid are two fetches, and the document usually lands first. Until the grid
     // is here there is no page to draw: the old continuous-flow renderer used to
@@ -499,9 +511,9 @@ export function renderMushaf(state, { preview = false } = {}) {
             stripSurah
               ? `<span class="mushaf-page__strip-surah" data-surah="${escapeHTML(
                   String(surah.number ?? '')
-                )}"${surahNamesReady() ? ' data-cartouche="1"' : ''}><span class="mushaf-sura-cartouche">${escapeHTML(
-                  String(surah.number ?? '').padStart(3, '0')
-                )}</span><span class="mushaf-sura-plain">${stripSurah}</span></span>`
+                )}"><span class="mushaf-sura-name">${stripSurah}</span><span class="mushaf-sura-count">(${toEasternArabicNumerals(
+                  surah.verseCount ?? 0
+                )})</span><span class="mushaf-sura-number">${toEasternArabicNumerals(surah.number ?? 0)}</span></span>`
               : '<span></span>'
           }
           <span class="mushaf-page__strip-page mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>

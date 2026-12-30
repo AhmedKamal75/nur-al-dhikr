@@ -56,13 +56,33 @@ test('nothing else in the stylesheet makes the cartouche visible', () => {
   );
 });
 
-test('the cell carries the plain name beside the cartouche', () => {
-  // The fallback: when the face is not confirmed the cell shows the name in the
-  // body face, so the reader gets a name rather than a number.
-  assert.match(reader, /mushaf-sura-plain/);
-  const plainHidden = rulesFor('.mushaf-sura-plain').filter((r) =>
-    r.selector.includes("[data-cartouche='1']")
+test('the strip carries the name itself, in the page face, and no cartouche', () => {
+  // (next release, Ahmed's own list) THE CELL WAS REBUILT AND THE CARTOUCHE RETIRED
+  // FROM IT. The cartouche composed the name from the chapter number in a
+  // hairline face, and it could only ever show one of the two things he asked
+  // for. The cell now renders the name, the ayah count and the surah's number as
+  // three spans, and the name is set in the page's own face rather than
+  // inheriting the app's UI stack - measured as -apple-system, which drew the
+  // name in the device's Arabic above a page of KFGQPC.
+  assert.match(reader, /class="mushaf-sura-name"/, 'the name is its own span');
+  assert.match(reader, /class="mushaf-sura-count"/, 'the ayah count is its own span');
+  assert.match(reader, /class="mushaf-sura-number"/, 'the surah number is its own span');
+  assert.ok(
+    !/mushaf-sura-cartouche/.test(reader),
+    'the reader no longer renders the cartouche: it drew one of the two things he asked for'
   );
-  assert.ok(plainHidden.length > 0, 'the plain name is hidden only once the cartouche is shown');
-  assert.match(plainHidden.map((r) => r.body).join(';'), /display:\s*none/);
+  const name = rulesFor('.mushaf-sura-name')
+    .map((r) => r.body)
+    .join(';');
+  assert.match(
+    name,
+    /font-family:\s*var\(--mushaf-font-family/,
+    'the name is set in the page face, not the UI stack'
+  );
+  // The stylesheet still hides the cartouche, because the class and its rule
+  // remain until the face load that feeds them is removed with them.
+  const bare = rulesFor('.mushaf-sura-cartouche').filter(
+    (r) => r.selector === '.mushaf-sura-cartouche'
+  );
+  assert.ok(bare.length > 0, 'the retired cartouche is still display:none');
 });

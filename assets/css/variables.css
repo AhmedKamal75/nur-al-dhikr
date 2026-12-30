@@ -583,3 +583,10 @@
     --fs-arabic-card-list: calc(1.75rem * min(var(--arabic-font-scale), 1.25));
   }
 }
+
+/* (next release) THE FRAME'S OWN INSET, named so the frame and the strip's inline
+   padding read one value instead of two numbers that can drift: the strip clears
+   the rule by this plus the rule's width plus 6px of air. */
+:root {
+  --mushaf-frame-inset: 5px;
+}
