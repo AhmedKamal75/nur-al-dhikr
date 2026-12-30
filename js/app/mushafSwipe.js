@@ -3,15 +3,46 @@ import { VIEWS } from '../core/config.js';
 import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
+import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
 import {
   mushafRoutePage,
   mushafSpreadActive,
   nextSpreadPage,
   prevSpreadPage,
 } from '../services/mushaf.js';
-import { ensureMushafNavigationPages } from './lazyData.js';
+import { ensureGlyphFontFace, ensureMushafNavigationPages } from './lazyData.js';
 import { navigateMushafPage } from './handlers/quran.js';
 import { takeoverManualZoom, fitMushafPreview } from './autoFit.js';
+
+/**
+ * (2026-12-30) THE FINGER WAS WAITING FOR WORK THE PAGE COULD HAVE DONE FIRST.
+ *
+ * The reader's recording was 68s with 47 still stretches over 300ms, longest
+ * 4277ms, and the frame-by-frame read named one of them: this module built the
+ * incoming surface inside the touchmove handler. Measured on the harness at
+ * 390x844, the first move after touchstart took 832-1194ms, and the split says
+ * where it went - `mushafSwipe.fit` (fitMushafPreview on the incoming page) was
+ * 570-927ms of it, the render and parse about 40-100ms, the commit 250-300ms.
+ * The fit is a bisection that lays the page out on every step; nothing about it
+ * needs the reader's finger to be down.
+ *
+ * So the surfaces are built while the reader is idle - after a turn settles, and
+ * whenever the reader lands on a page - and the first move only has to move them.
+ * The prepared stage lives in the document, hidden and inert, because that is the
+ * only way its layout is already done; it carries `mushaf-drag-prepared` so
+ * nothing mistakes it for the live book, and it becomes the drag stage in place
+ * when the finger actually goes down. Every preparation is invalidated by the
+ * same state the render reads (page, spread, prefs, fullscreen, theme), and a
+ * geometry that has moved since the clone was taken throws it away and builds
+ * fresh, so the old path is still there and still correct.
+ *
+ * The neighbour's face is warmed at the same time (ensureGlyphFontFace): it is
+ * the one part that is network, `font-display:block` means an unarrived face
+ * draws nothing, and the render's own choice of print page or text page is read
+ * from the same answer. The three fields the log owes are written on the spans
+ * below: the face's state at render, the fetch's byte count, and whether the
+ * build was the first move or a direction change.
+ */
 
 /** Owns only the temporary paper surfaces, never scripture or reader state. */
 export function initMushafSwipe() {
@@ -23,6 +54,15 @@ export function initMushafSwipe() {
   let pinch = null;
   let suppressClickUntil = 0;
   let renderBook = null;
+  // The surfaces the next gesture will need, and the idle work that builds them.
+  let prepared = null;
+  let prepareCancel = null;
+  let prepareTries = 0;
+  // The build is async (the module import, then the neighbour's page data), so
+  // the `prepared` guard alone lets a second call in before the first has a
+  // record to show for itself. That is how two stages ended up in the document.
+  let preparing = false;
+  let lastKey = null;
   const motion = () =>
     store.getState().settings.mushafPrefs.pageFlipAnimation !== false &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +74,25 @@ export function initMushafSwipe() {
     const n = g.page + sign;
     return n < 1 || n > 604 ? null : n;
   };
+  /** The reader's own book: never the clone a prepared stage is holding. */
+  const liveBook = () => {
+    for (const book of document.querySelectorAll('.mushaf-book'))
+      if (!book.closest('.mushaf-drag-prepared')) return book;
+    return null;
+  };
+  /** Everything the surfaces are built from, as one string to invalidate on. */
+  const routeKey = (state) => {
+    const prefs = state.settings.mushafPrefs || {};
+    return [
+      state.activeView,
+      mushafRoutePage(state).page,
+      mushafSpreadActive(prefs) ? 'spread' : 'single',
+      JSON.stringify(prefs),
+      state.mushafFullscreen ? 'full' : 'window',
+      state.settings.theme || '',
+      state.settings.darkMode ? 'dark' : 'light',
+    ].join('|');
+  };
   function cleanup(g) {
     if (g?.stage) {
       for (const el of [g.outgoing, g.incoming])
@@ -44,69 +103,205 @@ export function initMushafSwipe() {
     document.body.classList.remove('is-mushaf-dragging');
     settling = false;
   }
+  function cancelPrepare() {
+    if (!prepareCancel) return;
+    prepareCancel();
+    prepareCancel = null;
+  }
+  function dropPrepared() {
+    cancelPrepare();
+    prepared?.stage?.remove();
+    prepared = null;
+    // At most one prepared stage may exist. A record that lost the race for
+    // `prepared` (see `preparing`) would otherwise sit in the document forever.
+    for (const stray of document.querySelectorAll('.mushaf-drag-prepared')) stray.remove();
+  }
+  /**
+   * Build the stage for a gesture that is happening now (`hidden: false`), or the
+   * one for the gesture that has not started yet (`hidden: true`).
+   */
+  function stageInto(g, hidden) {
+    const state = store.getState();
+    const book = liveBook();
+    if (!book) return false;
+    const endStage = perfSpan('mushafSwipe.stage', { prepared: hidden });
+    const box = book.getBoundingClientRect();
+    const navTop =
+      document.querySelector('#bottomnav')?.getBoundingClientRect().top || window.innerHeight;
+    const bottom = Math.min(window.innerHeight, navTop > box.top ? navTop : window.innerHeight);
+    const stage = document.createElement('div');
+    stage.className = `${
+      hidden ? 'mushaf-drag-prepared' : 'mushaf-drag-stage'
+    } mushaf-page-wrap view--mushaf${state.mushafFullscreen ? ' view--mushaf-fullscreen' : ''}`;
+    const originalWrap = book.closest('.mushaf-page-wrap');
+    const inherited = getComputedStyle(originalWrap);
+    for (const attr of originalWrap.attributes)
+      if (attr.name.startsWith('data-')) stage.setAttribute(attr.name, attr.value);
+    stage.setAttribute('aria-hidden', 'true');
+    stage.inert = true;
+    // The same box the drag stage's own CSS gives it, plus the hidden state that
+    // keeps a prepared stage out of sight and out of hit testing.
+    stage.style.cssText = `position:fixed;z-index:var(--z-player);overflow:hidden;pointer-events:none;direction:rtl;left:${box.left}px;top:${Math.max(0, box.top)}px;width:${box.width}px;height:${Math.min(box.bottom, bottom) - Math.max(0, box.top)}px${hidden ? ';visibility:hidden' : ''}`;
+    const outgoing = book.cloneNode(true);
+    outgoing.classList.add('mushaf-drag-outgoing');
+    outgoing.style.cssText = `position:absolute;top:${Math.min(0, box.top)}px;width:${box.width}px`;
+    if (state.mushafFullscreen) {
+      outgoing.style.height = `${box.height}px`;
+      outgoing.style.setProperty(
+        '--mushaf-fit-scale',
+        getComputedStyle(originalWrap).getPropertyValue('--mushaf-fit-scale')
+      );
+    }
+    stage.append(outgoing);
+    const liveTexts = book.querySelectorAll('.mushaf-page__text');
+
+    for (const name of inherited)
+      if (name.startsWith('--')) stage.style.setProperty(name, inherited.getPropertyValue(name));
+    document.body.append(stage);
+    outgoing.querySelectorAll('.mushaf-page__text').forEach((el, i) => {
+      el.scrollTop = liveTexts[i].scrollTop;
+    });
+    g.stage = stage;
+    g.outgoing = outgoing;
+    g.width = box.width;
+    g.height = box.height;
+    g.bookTop = Math.min(0, box.top);
+    g.box = { left: box.left, top: box.top, width: box.width, height: box.height };
+    if (!hidden) document.body.classList.add('is-mushaf-dragging');
+    endStage({ built: true });
+    return true;
+  }
+  /**
+   * The incoming page, built and fitted. `log` is false for the idle build: the
+   * fields it would write belong to the gesture, not to the preparation.
+   */
+  function incomingInto(g, dest, state, log) {
+    const started = performance.now();
+    const holder = document.createElement('div');
+    const endRender = perfSpan('mushafSwipe.render', { page: dest });
+    holder.innerHTML = renderBook(
+      { ...state, activeParams: { page: String(dest) } },
+      { preview: true }
+    );
+    endRender({ built: true });
+    const incoming = holder.querySelector('.mushaf-book');
+    if (!incoming) return null;
+    incoming.classList.add('mushaf-drag-incoming');
+    incoming.dataset.page = String(dest);
+    incoming.style.cssText = `position:absolute;top:${g.bookTop}px;width:${g.width}px`;
+    if (state.mushafFullscreen) incoming.style.height = `${g.height}px`;
+    g.stage.append(incoming);
+    const endFit = perfSpan('mushafSwipe.fit', {
+      page: dest,
+      fullscreen: Boolean(state.mushafFullscreen),
+    });
+    if (state.mushafFullscreen) fitMushafPreview(incoming);
+    endFit({ built: true });
+    // THE THREE FIELDS (Main, 30 Dec). Was the page's face in the font set when
+    // this render read it - that answer is what chose print page or text page -
+    // how long the fetch took if it was not, and how many bytes it was.
+    const face = glyphFontReady(dest) ? 'loaded' : 'absent';
+    const bytes = faceBytes(dest);
+    if (face === 'absent' && log) {
+      void ensureGlyphFontFace(dest)
+        .then((arrived) =>
+          perfMark('mushafSwipe.faceArrived', performance.now() - started, {
+            page: dest,
+            bytes: arrived.bytes,
+            ok: arrived.ok,
+            reason: arrived.reason,
+          })
+        )
+        .catch(() => {});
+    }
+    return { node: incoming, face, bytes };
+  }
+  /** The bytes the browser actually took for a page's face, if it has them. */
+  function faceBytes(page) {
+    try {
+      const url = fontUrlFor(page);
+      for (const entry of performance.getEntriesByType('resource'))
+        if (entry.name === url) return entry.encodedBodySize || entry.transferSize || 0;
+      return 0;
+    } catch {
+      return 0;
+    }
+  }
+  /**
+   * Take the idle stage for a gesture that just started, if it is still the right
+   * one: same page, same state, and the book has not moved under it. A prepared
+   * surface that no longer matches is thrown away and built the old way.
+   */
+  function adoptPrepared(g, sign) {
+    const p = prepared;
+    if (!p?.stage) return false;
+    if (p.page !== g.page || p.spread !== g.spread || p.key !== routeKey(store.getState()))
+      return false;
+    const book = liveBook();
+    if (!book) return false;
+    const box = book.getBoundingClientRect();
+    if (
+      Math.abs(box.left - p.box.left) > 1 ||
+      Math.abs(box.top - p.box.top) > 1 ||
+      Math.abs(box.width - p.box.width) > 1 ||
+      Math.abs(box.height - p.box.height) > 1
+    ) {
+      dropPrepared();
+      return false;
+    }
+    prepared = null;
+    cancelPrepare();
+    g.stage = p.stage;
+    g.outgoing = p.outgoing;
+    g.width = p.width;
+    g.height = p.height;
+    g.bookTop = p.bookTop;
+    g.box = p.box;
+    g.stage.className = `mushaf-drag-stage mushaf-page-wrap view--mushaf${
+      store.getState().mushafFullscreen ? ' view--mushaf-fullscreen' : ''
+    }`;
+    g.stage.style.visibility = '';
+    // The reader may have scrolled the text layer since the clone was taken.
+    const liveTexts = book.querySelectorAll('.mushaf-page__text');
+    g.outgoing.querySelectorAll('.mushaf-page__text').forEach((el, i) => {
+      el.scrollTop = liveTexts[i]?.scrollTop || 0;
+    });
+    for (const node of p.incoming.values()) if (node !== p.incoming.get(sign)) node.remove();
+    const chosen = p.incoming.get(sign);
+    if (chosen) {
+      g.incoming = chosen;
+      g.sign = sign;
+    }
+    document.body.classList.add('is-mushaf-dragging');
+    perfMark('mushafSwipe.adoptPrepared', 0, {
+      page: g.page,
+      signs: p.incoming.size,
+      adopted: Boolean(chosen),
+    });
+    return true;
+  }
   function surfaces(g, sign) {
     const dest = destination(g, sign);
     const state = store.getState();
     if (!renderBook || !state.mushaf.pages[String(dest)] || !motion()) return false;
-    if (!g.stage) {
-      const book = document.querySelector('.mushaf-book');
-      if (!book) return false;
-      const box = book.getBoundingClientRect();
-      const navTop =
-        document.querySelector('#bottomnav')?.getBoundingClientRect().top || window.innerHeight;
-      const bottom = Math.min(window.innerHeight, navTop > box.top ? navTop : window.innerHeight);
-      const stage = document.createElement('div');
-      stage.className = `mushaf-drag-stage mushaf-page-wrap view--mushaf${state.mushafFullscreen ? ' view--mushaf-fullscreen' : ''}`;
-      const originalWrap = book.closest('.mushaf-page-wrap');
-      const inherited = getComputedStyle(originalWrap);
-      for (const attr of originalWrap.attributes)
-        if (attr.name.startsWith('data-')) stage.setAttribute(attr.name, attr.value);
-      stage.setAttribute('aria-hidden', 'true');
-      stage.inert = true;
-      stage.style.cssText = `left:${box.left}px;top:${Math.max(0, box.top)}px;width:${box.width}px;height:${Math.min(box.bottom, bottom) - Math.max(0, box.top)}px`;
-      const outgoing = book.cloneNode(true);
-      outgoing.classList.add('mushaf-drag-outgoing');
-      outgoing.style.cssText = `position:absolute;top:${Math.min(0, box.top)}px;width:${box.width}px`;
-      if (state.mushafFullscreen) {
-        outgoing.style.height = `${box.height}px`;
-        outgoing.style.setProperty(
-          '--mushaf-fit-scale',
-          getComputedStyle(originalWrap).getPropertyValue('--mushaf-fit-scale')
-        );
-      }
-      stage.append(outgoing);
-      const liveTexts = book.querySelectorAll('.mushaf-page__text');
-
-      for (const name of inherited)
-        if (name.startsWith('--')) stage.style.setProperty(name, inherited.getPropertyValue(name));
-      document.body.append(stage);
-      outgoing.querySelectorAll('.mushaf-page__text').forEach((el, i) => {
-        el.scrollTop = liveTexts[i].scrollTop;
-      });
-      g.stage = stage;
-      g.outgoing = outgoing;
-      g.width = box.width;
-      g.height = box.height;
-      g.bookTop = Math.min(0, box.top);
-      document.body.classList.add('is-mushaf-dragging');
-    }
+    if (!g.stage && !adoptPrepared(g, sign) && !stageInto(g, false)) return false;
     if (g.sign !== sign) {
+      const endIncoming = perfSpan('mushafSwipe.incoming');
       g.incoming?.remove();
-      const holder = document.createElement('div');
-      holder.innerHTML = renderBook(
-        { ...state, activeParams: { page: String(dest) } },
-        { preview: true }
-      );
-      const incoming = holder.querySelector('.mushaf-book');
-      if (!incoming) return false;
-      incoming.classList.add('mushaf-drag-incoming');
-      incoming.dataset.page = String(dest);
-      incoming.style.cssText = `position:absolute;top:${g.bookTop}px;width:${g.width}px`;
-      if (state.mushafFullscreen) incoming.style.height = `${g.height}px`;
-      g.stage.append(incoming);
-      if (state.mushafFullscreen) fitMushafPreview(incoming);
-      g.incoming = incoming;
+      const built = incomingInto(g, dest, state, true);
+      if (!built) {
+        endIncoming({ built: false, page: dest });
+        return false;
+      }
+      g.incoming = built.node;
       g.sign = sign;
+      endIncoming({
+        built: true,
+        page: dest,
+        face: built.face,
+        bytes: built.bytes,
+        move: g.firstPaintAt ? 'direction' : 'first',
+      });
     }
     return true;
   }
@@ -121,12 +316,16 @@ export function initMushafSwipe() {
       return;
     }
     const hadStage = Boolean(g.stage);
+    const hadSign = g.sign;
     const hadIncoming = Boolean(g.incoming);
     const endSurfaces = perfSpan('mushafSwipe.surfaces');
     const ready = surfaces(g, sign);
     endSurfaces({
       built: !hadStage ? 'stage' : !hadIncoming || g.sign !== sign ? 'incoming' : 'none',
       page: destination(g, sign),
+      // Which move needed the work: the gesture's first, or a change of direction.
+      move: !hadStage ? 'first' : hadSign !== sign ? 'direction' : 'repeat',
+      face: glyphFontReady(destination(g, sign)) ? 'loaded' : 'absent',
     });
     if (!ready) return;
     if (!g.firstPaintAt) {
@@ -136,6 +335,110 @@ export function initMushafSwipe() {
     g.offset = clamp(dx, -g.width, g.width);
     g.outgoing.style.transform = `translateX(${g.offset}px)`;
     g.incoming.style.transform = `translateX(${g.offset - sign * g.width}px)`;
+  }
+  /**
+   * Build the next gesture's surfaces while nothing is happening.
+   *
+   * Runs only on the mushaf view, only once the reader has drawn this page, and
+   * never while a gesture or a settle is in flight. Each neighbour's data is
+   * awaited, so the blocking fit of one page is its own task and the other page
+   * comes after it.
+   */
+  async function prepareNow() {
+    const state = store.getState();
+    if (preparing || prepared || gesture || settling || active || !motion()) return;
+    preparing = true;
+    try {
+      await buildPrepared(state);
+    } finally {
+      preparing = false;
+    }
+  }
+  async function buildPrepared(state) {
+    if (prepared || gesture || settling || active || !motion()) return;
+    if (state.activeView !== VIEWS.MUSHAF) return;
+    const page = mushafRoutePage(state).page;
+    const book = liveBook();
+    if (!book || book.dataset.mushafPage !== String(page)) {
+      // The reader has not drawn this page yet. A cold open can take seconds to
+      // reach the book, so this waits for it rather than giving up: 30 tries at
+      // 400ms covers a slow first paint, and every store change re-arms it too.
+      if (prepareTries < 30) {
+        prepareTries += 1;
+        prepareCancel = (
+          (id) => () =>
+            clearTimeout(id)
+        )(
+          setTimeout(() => {
+            prepareCancel = null;
+            void prepareNow().catch(() => {});
+          }, 400)
+        );
+      }
+      return;
+    }
+    if (!renderBook) {
+      try {
+        renderBook = (await import('../views/mushafReader.js')).renderMushaf;
+      } catch {
+        return;
+      }
+    }
+    const spread = mushafSpreadActive(state.settings.mushafPrefs);
+    const signs = [-1, 1]
+      .map((sign) => ({ sign, dest: destination({ page, spread }, sign) }))
+      .filter((s) => s.dest != null);
+    if (!signs.length) return;
+    prepareTries = 0;
+    const key = routeKey(state);
+    const record = {
+      key,
+      page,
+      spread,
+      stage: null,
+      outgoing: null,
+      incoming: new Map(),
+      width: 0,
+      height: 0,
+      bookTop: 0,
+      box: null,
+    };
+    prepared = record;
+    if (!stageInto(record, true)) {
+      dropPrepared();
+      return;
+    }
+    for (const { sign, dest } of signs) {
+      // The face is network, and the render's own print-or-text choice reads it.
+      void ensureGlyphFontFace(dest).catch(() => {});
+      try {
+        await ensureMushafNavigationPages(dest);
+      } catch {
+        continue;
+      }
+      if (prepared !== record || gesture || settling) return;
+      const now = store.getState();
+      if (!now.mushaf.pages[String(dest)] || routeKey(now) !== key) {
+        if (prepared === record) dropPrepared();
+        return;
+      }
+      const built = incomingInto(record, dest, now, false);
+      if (built) record.incoming.set(sign, built.node);
+    }
+  }
+  function schedulePrepare() {
+    if (prepareCancel || prepared) return;
+    const run = () => {
+      prepareCancel = null;
+      void prepareNow().catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(run, { timeout: 1500 });
+      prepareCancel = () => window.cancelIdleCallback?.(id);
+    } else {
+      const id = setTimeout(run, 300);
+      prepareCancel = () => clearTimeout(id);
+    }
   }
   async function finish(g, turn) {
     const releasedAt = performance.now();
@@ -182,6 +485,8 @@ export function initMushafSwipe() {
     }
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     cleanup(g);
+    // The turn is over: the next one can be built now, while nothing is happening.
+    schedulePrepare();
   }
   const abort = () => {
     const g = gesture;
@@ -229,12 +534,16 @@ export function initMushafSwipe() {
         velocity: 0,
         offset: 0,
       };
-      void import('../views/mushafReader.js').then((m) => {
-        renderBook = m.renderMushaf;
-      });
+      if (!renderBook)
+        void import('../views/mushafReader.js').then((m) => {
+          renderBook = m.renderMushaf;
+        });
       for (const sign of [-1, 1]) {
         const dest = destination(gesture, sign);
-        if (dest != null) void ensureMushafNavigationPages(dest).catch(() => {});
+        if (dest != null) {
+          void ensureMushafNavigationPages(dest).catch(() => {});
+          void ensureGlyphFontFace(dest).catch(() => {});
+        }
       }
     },
     { passive: true }
@@ -329,9 +638,22 @@ export function initMushafSwipe() {
       cleanup(active);
     }
     abort();
+    dropPrepared();
   });
+  // A rotation or a resize moves the book under a prepared stage.
+  window.addEventListener('resize', dropPrepared);
   store.subscribe(() => {
     if ((gesture && !current(gesture)) || (active && !active.committing && !current(active)))
       abort();
+    const state = store.getState();
+    const key = state.activeView === VIEWS.MUSHAF ? routeKey(state) : null;
+    if (key !== lastKey) {
+      lastKey = key;
+      prepareTries = 0;
+      dropPrepared();
+    }
+    if (key) schedulePrepare();
   });
+  lastKey = store.getState().activeView === VIEWS.MUSHAF ? routeKey(store.getState()) : null;
+  if (lastKey) schedulePrepare();
 }
