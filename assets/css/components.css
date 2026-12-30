@@ -3879,6 +3879,18 @@ a.view-sheet__row {
 }
 /* The caveat sits in the fixed row above the actions: one sentence, always whole, never
    behind a band. */
+/* (2026-12-30, the reviewer's nit) The switch floated about 10px above its label's centre
+   line because the row had no rule at all: a 44px track beside 16px text on one baseline.
+   One row, centred, the label and the switch on the same line. */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.switch-row__label {
+  line-height: 1.2;
+}
 .debug-panel__caveat {
   margin: 0;
   padding-top: 6px;

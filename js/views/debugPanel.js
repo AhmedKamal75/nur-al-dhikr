@@ -312,15 +312,13 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          page. The heading owns the id the modal is labelled by. -->
     <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
     ${head}
-    <!-- WHAT IT DOES NOT COVER, ABOVE THE FOLD, in one vocabulary: the screens, then the
-         channels, each a name on the left and its state on the right. This used to be a
-         sentence ("Not traced yet: ... · ...: traced, nothing recorded yet") sitting eight
-         lines above a list that spoke in wired and arrived - two languages for one question.
-         The caveat moved out of this scroll and sits under it, so the sentence that keeps the
-         panel honest cannot be cut in half by the actions band. -->
-    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
-    <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
-    <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
+    <!-- THE NUMBERS FIRST. (2026-12-30, verdict YES on 6b66baf3, the reviewer's find) The
+         panel opened on the coverage table: at 390x844 the scroll region is 564px against
+         997px of content, so times, slowest and kept were all below the fold and a reader
+         opening the panel saw no numbers at all. At 576x1280 it fitted, which is why a taller
+         window never showed it. The panel's job is the numbers, so they come first; the
+         coverage table follows, in one vocabulary: the screens, then the channels, each a
+         name on the left and its state on the right. -->
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
@@ -331,6 +329,9 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
+    <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
+    <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
     <p class="debug-panel__units">${label(labels, 'methods')}</p>
     <ul class="debug-panel__groups" data-debug-methods>${surfaceRows(labels, snapshot) || `<li class="debug-panel__trace-line">${label(labels, 'empty')}</li>`}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)

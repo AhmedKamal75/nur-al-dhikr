@@ -59,9 +59,33 @@ satisfies is the same fault three ways. The question is never "does the check ex
    name, carries `screen: 'mushaf'`, and a carried screen now wins over any prefix. Verdict
    `agentmsg-01MB4DG6SH5JGC6PBBYG5P5596`.
 
-The seventh is the general one, and it is the reason this document exists. An instrument is
-not exempt from the rules it enforces: the thing that measures has to be measured by
-something it does not control, or a fix to it is a guess with good intentions.
+8. **The rendered artifact was never looked at.** Six honesty tests green, the units green,
+   the export right - and the panel the owner actually opens was wrong in two places: the
+   caveat that keeps the whole panel honest was cut in half by the actions band at 390x844,
+   and the sheet spoke two vocabularies eight lines apart ("Not traced yet ... : traced,
+   nothing recorded yet" above rows reading "wired" and "arrived"). Found by rendering the
+   panel and reading it, not by asserting it. The code was correct and the rendered thing was
+   not, so the checks passed over the top of the fault. Fixed in `6b66baf3`.
+9. **A clearance measured on the wrong element.** This reviewer's own check on `35aa6f11`:
+   "nothing ends up under the pinned bar at maximum scroll" was measured on the last
+   `.debug-panel__trace-line`. On that head the last element in the scroll was the caveat, a
+   `<p>` after the lists, and the actions band covered it. The 14px clearance was true and
+   the claim it supported was false - a number right about the wrong thing, which is the
+   family this document is about, found in the check rather than in the app.
+
+The seventh, the eighth and the ninth are the general ones, and they are the reason this
+document exists. An instrument is not exempt from the rules it enforces: the thing that
+measures has to be measured by something it does not control, or a fix to it is a guess with
+good intentions. And an artifact nobody rendered is unmeasured, however green the suite is
+above it.
+
+## The rule the ninth instance leaves
+
+**Measure the last element in the region, not the last element of the kind you happened to be
+thinking about.** When a claim is "nothing is covered", the thing to measure is the last thing
+in the container, whatever it is - and for anything a reader looks at, render it at the sizes
+the reader uses (390x844 and 576x1280), read every line top to bottom as a reader, and report
+what is seen beside what is asserted.
 
 ## What to do with this
 
