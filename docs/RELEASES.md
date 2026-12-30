@@ -32,7 +32,11 @@ Arabic title: صيانة داخلية
 
 Arabic: صيانة داخلية: لا يتغيّر شيء يراه القارئ. صار ملف البصمات مطابقًا لما يصفه، وسُجّل الإصدار السابق في سجل التغييرات، وخرجت لوحة الترجمة من ملف الصفحة، وأُصلح اختبارها الذي كان معطّلًا منذ 5.17.293.
 
-Reviewed before the merge: agentmsg-01MB3JF8J37B0Q35PQ84J05RZD
+Reviewed before the merge: agentmsg-01MB3KR2TTD76D1DNMZXP1RVHH
+
+That verdict covers the head that shipped. The fix head was reviewed first in
+agentmsg-01MB3JF8J37B0Q35PQ84J05RZD, and the commit after it - the one that
+scopes the `--pieces` refusal to a real push - was reviewed on its own.
 
 ## v5.17.391 - A steadier page turn, and a tool that measures it
 
