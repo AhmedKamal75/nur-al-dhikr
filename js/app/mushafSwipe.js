@@ -2,6 +2,7 @@ import { store, actions } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
+import { traceRoute } from '../core/methodTrace.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
 import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
 import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
@@ -681,6 +682,8 @@ export function initMushafSwipe() {
     if (turn && !g.aborted && current(g)) {
       g.committing = true;
       const commitStart = performance.now();
+      // The route's first stage: the gesture became a page turn.
+      traceRoute('gesture', destination(g, turn === 'next' ? 1 : -1), { turn });
       await navigateMushafPage(turn, { animate: !g.stage });
       perfMark('mushafSwipe.commit', performance.now() - releasedAt, {
         navigate: Math.round(performance.now() - commitStart),

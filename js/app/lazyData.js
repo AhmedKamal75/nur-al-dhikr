@@ -3,6 +3,7 @@ import { cancelBulkResources } from './bulkResources.js';
 import { rt } from './rt.js';
 import { fetchJSON, isMissingResourceError, isTimeoutError } from './net.js';
 import { fetchWithTimeout } from '../core/fetch.js';
+import { traceMark, traceRoute, traceStart } from '../core/methodTrace.js';
 import {
   clearQuranDataFetches,
   dispatchSurahDoc,
@@ -163,12 +164,21 @@ export function ensureGlyphFontFace(page) {
   if (!Number.isFinite(key) || key < 1) {
     return Promise.resolve({ ok: false, bytes: 0, reason: 'no page' });
   }
+  traceRoute('faceEnsure', key);
   const existing = glyphFontFetches.get(key);
   if (existing) return existing;
+  // (2026-12-30) One line per stage, on the timing stream: the reader asked for
+  // print lines per method, and this is the method every complaint of his ends
+  // up in - the page font's arrival decides whether the page can be drawn at all.
+  const startedFetch = traceStart();
   const request = fetchWithTimeout(MUSHAF_GLYPH_FONT_URL(key), { cache: 'force-cache' })
     .then(async (res) => {
-      if (!res.ok) return { ok: false, bytes: 0, reason: `http ${res.status}` };
+      if (!res.ok) {
+        traceMark('glyphFont.fetch', startedFetch, { page: key, ok: 0, status: res.status });
+        return { ok: false, bytes: 0, reason: `http ${res.status}` };
+      }
       const buf = await res.arrayBuffer();
+      traceMark('glyphFont.fetch', startedFetch, { page: key, ok: 1, bytes: buf.byteLength });
       // The smallest page font in this set is 40KB and the largest 200KB; a file
       // far below that is truncated, which no font error event would report.
       if (buf.byteLength < 20000) {
@@ -193,6 +203,7 @@ export function ensureGlyphFontFace(page) {
       // asks the set and the answer is true because we put it there.
       let usable = false;
       let reason = 'face not usable';
+      const startedFace = traceStart();
       try {
         const FontFaceCtor = globalThis.FontFace;
         if (
@@ -201,18 +212,23 @@ export function ensureGlyphFontFace(page) {
           typeof FontFaceCtor === 'function'
         ) {
           const family = `qcf-v2-p${key}`;
-          if (!glyphFaceLoaded(document.fonts, key)) {
+          if (glyphFaceLoaded(document.fonts, key)) {
+            usable = true;
+            reason = 'already loaded';
+          } else {
             const face = new FontFaceCtor(family, buf);
             document.fonts.add(face);
             await face.load();
+            usable = glyphFaceLoaded(document.fonts, key);
+            reason = usable ? 'loaded' : 'face did not reach loaded';
           }
-          usable = glyphFaceLoaded(document.fonts, key);
-          if (!usable) reason = 'face did not reach loaded';
         }
       } catch (err) {
         reason = `face failed: ${err?.message || err}`;
         usable = false;
       }
+      traceMark('glyphFont.face', startedFace, { page: key, ok: usable ? 1 : 0, why: reason });
+      traceRoute('faceLoaded', key, { ok: usable ? 1 : 0 });
       if (!usable) return { ok: false, bytes: buf.byteLength, buffer: buf, reason };
       markGlyphFontReady(key);
       traceFace('face-usable', key, { bytes: buf.byteLength });
@@ -249,6 +265,7 @@ export function ensureSurahNamesFace() {
 
 function ensureMushafPage(key) {
   ensureMushafGlyphs();
+  traceRoute('ensure', key);
   if (store.getState().mushaf.pages[key]) return Promise.resolve(true);
   const existing = mushafPageFetchesInFlight.get(key);
   if (existing) return existing;
@@ -256,7 +273,9 @@ function ensureMushafPage(key) {
   const request = fetchJSON(MUSHAF_PAGE_URL(key))
     .then((doc) => {
       if (!isCurrentGeneration(generation)) return false;
+      traceRoute('decode', key);
       store.dispatch(actions.setMushafPage(key, doc));
+      traceRoute('state', key);
       flagLoad('mushaf-page', false);
       return true;
     })

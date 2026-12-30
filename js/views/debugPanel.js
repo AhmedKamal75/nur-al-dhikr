@@ -32,6 +32,7 @@ const DEFAULT_LABELS = {
   empty: 'No gesture recorded yet',
   units: 'Times in milliseconds',
   page: 'page',
+  methods: 'Methods this session, slowest in bold',
   send: 'Send the log',
   clear: 'Clear',
 };
@@ -115,6 +116,44 @@ export function pageTraceLines(snapshot = perfSnapshot(), limit = 14) {
     });
 }
 
+/**
+ * (2026-12-30) ONE LINE PER METHOD, in the panel.
+ *
+ * The reader asked for print lines per method: the name, when it was called and
+ * how long it took, readable on his own phone. Every `method.*` entry in the
+ * stream is one call; the slowest of the lines being shown is the one marked, so
+ * the mark and the durations beside it are the same measurement - it is the
+ * largest `ms` in this array, not a second comparison that could disagree.
+ */
+export function methodRows(snapshot = perfSnapshot(), limit = 40) {
+  const entries = (Array.isArray(snapshot.entries) ? snapshot.entries : [])
+    // The turn's own stages are recorded by the swipe module under its own
+    // names (mushafSwipe.*); they are methods the reader feels, so they are
+    // lines in this list too, not a second table with a second meaning.
+    .filter(
+      (entry) =>
+        String(entry.name || '').startsWith('method.') ||
+        String(entry.name || '').startsWith('mushafSwipe.')
+    )
+    .slice(-limit);
+  if (!entries.length) return '';
+  let slowest = -1;
+  for (const entry of entries) if (Number(entry.ms) > slowest) slowest = Number(entry.ms);
+  return entries
+    .map((entry) => {
+      const raw = String(entry.name);
+      const name = raw.startsWith('method.') ? raw.slice('method.'.length) : raw;
+      const fields = Object.entries(entry)
+        .filter(([key]) => !['at', 'ms', 'name', 'source'].includes(key))
+        .map(([key, value]) => `${key}=${value}`)
+        .join(' ');
+      const text = `[method] ${name} dur=${Number(entry.ms)}ms${fields ? ` ${fields}` : ''} at=${Math.round(entry.at)}`;
+      const mark = Number(entry.ms) === slowest;
+      return `<li class="debug-panel__trace-line">${mark ? `<strong>${text}</strong>` : text}</li>`;
+    })
+    .join('');
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
 export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
   const snapshot = perfSnapshot();
@@ -145,6 +184,8 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <p class="debug-panel__units">${label(labels, 'methods')}</p>
+    <ul class="debug-panel__trace" data-debug-methods>${methodRows(snapshot)}</ul>
     <ul class="debug-panel__trace">${pageTraceLines(snapshot)
       .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
       .join('')}</ul>

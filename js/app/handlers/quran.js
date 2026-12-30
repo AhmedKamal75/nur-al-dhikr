@@ -29,8 +29,8 @@ import {
 
 import { MUSHAF_META_URL, VIEWS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
-import { perfReset, perfSetVerbose, perfVerbose } from '../../core/perf.js';
-import { buildDebugPanelHTML, debugExportText } from '../../views/debugPanel.js';
+import { perfReset, perfSetVerbose, perfSnapshot, perfVerbose } from '../../core/perf.js';
+import { buildDebugPanelHTML, debugExportText, methodRows } from '../../views/debugPanel.js';
 import { go, parseHash, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
 import { getVerseAudio } from '../../services/audioStore.js';
@@ -412,6 +412,32 @@ async function ensureTrayTafsirText(state, surah) {
   const editionId = activeTafsirEditionId(now, now.mushafSession?.tafsirTab ?? null);
   if (!editionId) return;
   await ensureTafsirText(now, editionId, surah);
+}
+
+/**
+ * (2026-12-30) THE PANEL IS LIVE WHILE IT IS OPEN. He reads it on his own phone
+ * while he turns pages, so the lines have to arrive as he works: the method list
+ * is redrawn from the same stream every half second, and the slowest of the
+ * lines shown is bolded by the same measurement that produced their durations.
+ * One interval, cleared when the modal disposes - a timer that outlives its
+ * panel is a leak with a log attached.
+ */
+let perfPanelTimer = null;
+function openPerfPanel() {
+  openModal(buildDebugPanel(store.getState()), {
+    labelledBy: 'modal-title-debug',
+    onDispose: () => {
+      if (perfPanelTimer) clearInterval(perfPanelTimer);
+      perfPanelTimer = null;
+    },
+  });
+  if (perfPanelTimer) clearInterval(perfPanelTimer);
+  perfPanelTimer = setInterval(() => {
+    const host = document.querySelector('[data-debug-methods]');
+    if (!host) return;
+    const rows = methodRows(perfSnapshot());
+    if (host.innerHTML !== rows) host.innerHTML = rows;
+  }, 500);
 }
 
 /** The debug panel, with the reader's own words and their digits. */
@@ -1416,17 +1442,17 @@ export const clickHandlers = {
   /* ------- the performance log the reader can read himself ------- */
 
   'debug-open': () => {
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-toggle': () => {
     perfSetVerbose(!perfVerbose());
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-clear': () => {
     perfReset();
-    openModal(buildDebugPanel(store.getState()), { labelledBy: 'modal-title-debug' });
+    openPerfPanel();
   },
 
   'debug-export': async () => {
