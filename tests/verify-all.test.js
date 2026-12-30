@@ -11,7 +11,13 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareCounts, ranFromReport, zeroByteFiles } from '../scripts/verify-all.mjs';
+import {
+  FAST_PIECES,
+  compareCounts,
+  ranFromReport,
+  zeroByteFiles,
+} from '../scripts/verify-all.mjs';
+import { readFileSync } from 'node:fs';
 
 test('a run that executed every discovered test passes', () => {
   const result = compareCounts(624, 624);
@@ -67,5 +73,34 @@ test('a zero-byte tracked file is named before anything runs', () => {
     zeroByteFiles(['js/a.js'], (path) => sizes[path]),
     [],
     'a tree with no empty file reports none'
+  );
+});
+
+test('every npm piece verify:all runs is a script package.json actually has', () => {
+  // (2026-12-31, the reviewer diffed it) The six cheap checks used to restate the commands the npm
+  // scripts happen to contain, and nothing kept them agreeing: add --max-warnings 0 to `lint` and
+  // the gate that gates a release keeps running the old command, silently. This is the test that
+  // makes that divergence red instead of invisible.
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const npmPieces = FAST_PIECES.filter(([, command]) => command === 'npm');
+  assert.ok(npmPieces.length >= 4, 'the cheap checks run through npm, not around it');
+  for (const [name, , args] of npmPieces) {
+    assert.equal(args[0], 'run', `${name} invokes npm run`);
+    assert.ok(
+      Object.hasOwn(pkg.scripts, args[1]),
+      `${name} runs the script package.json calls ${args[1]}`
+    );
+  }
+});
+
+test('a file that cannot be measured is not reported as an empty file', () => {
+  // A broken stat used to return 0 and blame the tree. null means "could not measure" and the
+  // caller reports it separately, so only a measured zero counts as empty.
+  const listing = ['js/ok.js', 'js/gone.js', 'js/empty.js'];
+  const sizes = { 'js/ok.js': 12, 'js/gone.js': null, 'js/empty.js': 0 };
+  assert.deepEqual(
+    zeroByteFiles(listing, (path) => sizes[path]),
+    ['js/empty.js'],
+    'the unmeasurable file is not called empty'
   );
 });

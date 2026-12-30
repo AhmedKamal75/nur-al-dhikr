@@ -102,13 +102,27 @@ function preflight() {
   const listing = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n')
     .filter(Boolean);
+  // (2026-12-31, the reviewer) A MISSING stat IS NOT AN EMPTY FILE. Returning 0 on failure made
+  // a broken tool blame the tree - a check that lies about why it refused is the one that gets
+  // switched off. null means "could not measure", and it says so in its own words.
+  const unmeasurable = [];
   const empty = zeroByteFiles(listing, (path) => {
     try {
-      return execFileSync('stat', ['-c', '%s', join(ROOT, path)], { encoding: 'utf8' }).trim() | 0;
+      return Number(
+        execFileSync('stat', ['-c', '%s', join(ROOT, path)], { encoding: 'utf8' }).trim()
+      );
     } catch {
-      return 0;
+      unmeasurable.push(path);
+      return null;
     }
   });
+  if (unmeasurable.length) {
+    console.error(
+      `verify: could not measure ${unmeasurable.length} tracked file(s): ${unmeasurable.slice(0, 10).join(', ')}`
+    );
+    console.error('verify: that is a broken stat or a file that vanished, not an empty file.');
+    return false;
+  }
   if (empty.length) {
     console.error(
       `verify: ${empty.length} tracked file(s) are empty: ${empty.slice(0, 10).join(', ')}`
@@ -136,9 +150,15 @@ function preflight() {
     const drifted = (driftText.match(/^\s+(\S+ \((?:changed|added|removed)\))/gm) || [])
       .map((line) => line.trim())
       .join(', ');
-    console.error(
-      `verify: the shell snapshot does not match the tree${drifted ? ` - drifted: ${drifted}` : ''}.`
-    );
+    if (!drifted) {
+      // (2026-12-31, the reviewer) The list is matched by the snapshot script's own words. If it
+      // rewords them the check still fails, but the file names would vanish - so the raw output
+      // is printed instead of an empty list.
+      console.error('verify: the shell snapshot does not match the tree. The snapshot said:');
+      console.error(driftText.trim().split('\n').slice(0, 12).join('\n'));
+    } else {
+      console.error(`verify: the shell snapshot does not match the tree - drifted: ${drifted}.`);
+    }
     console.error(
       'verify: if you changed an app file on purpose, run `npm run snapshot-shell` and'
     );
@@ -272,6 +292,25 @@ function e2ePiece() {
   return { ...result, ok: true };
 }
 
+/**
+ * The cheap checks, first, so a tree that is formatted wrong or cites a verdict nobody received
+ * dies in seconds instead of after the e2e suite. Measured on this box: lint 6.5s, format 27.5s.
+ *
+ * (2026-12-31, the reviewer diffed it) THESE CALL THE NPM SCRIPTS, NOT THE COMMANDS THE SCRIPTS
+ * HAPPEN TO CONTAIN. Restating `npx eslint .` here agreed with package.json on the day it was
+ * written and nothing would have kept it agreeing: add `--max-warnings 0` to the script and the
+ * gate that gates a release keeps running the old command, silently. A test holds this list to
+ * package.json so the divergence is a red test rather than a discovery months later.
+ */
+export const FAST_PIECES = [
+  ['lint', 'npm', ['run', 'lint']],
+  ['format', 'npm', ['run', 'format:check']],
+  ['manifest', 'npm', ['run', 'manifest:check']],
+  ['whats-new', 'npm', ['run', 'whats-new:check']],
+  ['changelog marker', 'node', ['scripts/changelog-marker.mjs']],
+  ['verdict gate', 'node', ['scripts/verdict-gate.mjs']],
+];
+
 function main() {
   const started = Date.now();
   const pieces = [];
@@ -279,18 +318,7 @@ function main() {
     console.error('verify: FAILED in preflight. Nothing was run.');
     process.exit(1);
   }
-  for (const [name, command, args] of [
-    ['lint', 'npx', ['eslint', '.']],
-    [
-      'format',
-      'npx',
-      ['prettier', '--check', '**/*.{js,css,html,json,md}', '--ignore-path', '.prettierignore'],
-    ],
-    ['manifest', 'node', ['scripts/data-manifest.mjs', '--check']],
-    ['whats-new', 'node', ['scripts/whats-new.mjs', '--check']],
-    ['changelog marker', 'node', ['scripts/changelog-marker.mjs']],
-    ['verdict gate', 'node', ['scripts/verdict-gate.mjs']],
-  ]) {
+  for (const [name, command, args] of FAST_PIECES) {
     const piece = run(name, command, args, { capture: true });
     if (piece.killed || piece.status !== 0) {
       console.error(
