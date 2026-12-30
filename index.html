@@ -77,7 +77,31 @@
     <div id="app">
       <header class="topbar" id="topbar" role="banner"></header>
 
-      <main id="main" role="main" tabindex="-1"></main>
+      <!-- (v5.17.386) THE FIRST PAINT'S CONTENT LIVES HERE, IN THE HTML.
+           The cold profile put 9.4 seconds of blank chrome between first paint
+           at 1.4s and the first thing in #main, because the skeleton was a
+           string inside app/boot.js - which is inside the module graph that
+           takes those nine seconds to arrive. The thing written to reassure the
+           reader was arriving after the wait it was written for.
+           This markup needs no module, no fetch and no JavaScript, so it paints
+           with the first paint. The stylesheets it uses are render-blocking
+           <link>s in <head> and are already in place at that moment, which is
+           why the rules stay where they are rather than being copied inline -
+           one source, and the source is already on the critical path.
+           app/boot.js now only fills the status line with the reader's own
+           language; the first real render replaces all of it. -->
+      <main id="main" role="main" tabindex="-1">
+        <div class="boot-skeleton" role="status" aria-live="polite" data-boot-skeleton>
+          <span class="boot-skeleton__mark" aria-hidden="true">۞</span>
+          <p class="boot-skeleton__title">Nūr al-Dhikr</p>
+          <span class="sr-only" data-boot-skeleton-status></span>
+          <div class="boot-skeleton__lines" aria-hidden="true">
+            <span class="sk" style="--sk-w: 72%"></span>
+            <span class="sk" style="--sk-w: 52%"></span>
+            <span class="sk" style="--sk-w: 64%"></span>
+          </div>
+        </div>
+      </main>
 
       <nav class="bottomnav" id="bottomnav" aria-label="Primary"></nav>
       <!-- playerBar.js sets role="region" + a localized aria-label on mount;

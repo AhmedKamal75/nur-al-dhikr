@@ -16,7 +16,7 @@ import {
 import { mountShell, paintChrome, render, setChromeInteractive } from './renderer.js';
 import { onStateChange } from './stateSub.js';
 import { armPrayerTriggers, registerServiceWorker } from './triggers.js';
-import { APP_NAME, VIEWS } from '../core/config.js';
+import { VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { go, initRouter } from '../core/router.js';
 import { actions, store } from '../core/state.js';
@@ -598,18 +598,15 @@ function consumeLaunchIntents() {
  * the content libraries download. Announced politely to screen readers.
  */
 function showBootSkeleton() {
-  const main = document.getElementById('main');
-  if (!main) return;
-  const lang = store.getState().settings.language;
-  main.innerHTML = `
-    <div class="boot-skeleton" role="status" aria-live="polite">
-      <span class="boot-skeleton__mark" aria-hidden="true">۞</span>
-      <p class="boot-skeleton__title">${APP_NAME}</p>
-      <span class="sr-only">${t('common.loading', lang)}</span>
-      <div class="boot-skeleton__lines" aria-hidden="true">
-        <span class="sk" style="--sk-w:72%"></span>
-        <span class="sk" style="--sk-w:52%"></span>
-        <span class="sk" style="--sk-w:64%"></span>
-      </div>
-    </div>`;
+  // (v5.17.386) THE SKELETON IS ALREADY ON THE SCREEN. It is markup in
+  // index.html now, so it painted with the first paint at ~1.4s instead of
+  // waiting for this module graph to arrive at ~9.4s. What is left for this
+  // function is the one thing the static markup cannot know: the reader's
+  // language, for the polite status line.
+  //
+  // If the element is gone, a real render has already replaced it - which is
+  // the normal path on a warm load - and there is nothing to announce.
+  const status = document.querySelector('[data-boot-skeleton-status]');
+  if (!status) return;
+  status.textContent = t('common.loading', store.getState().settings.language);
 }
