@@ -22,15 +22,17 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
-## v5.17.393 - The page comes with your thumb
+## v5.17.393 - The page you drag is the page that settles
 
 Date: 2026-12-30
 
-- The pages either side are prepared before you touch the screen, so the turn starts with your finger instead of waiting. The tracking mode now records how long the page font took to load, how big it was, and whether a movement was the first or a change of direction.
+- The page you drag is the page that settles. It no longer grows or jumps when you let go, and the surah name at the top of the page arrives with the page instead of a moment behind it.
 
-Arabic title: الصفحة تيجي مع صباعك
+Arabic title: الصفحة اللي بتسحبها هي اللي بتستقر
 
-Arabic: الصفحتان اللي على الجانبين بيستعدوا قبل ما تلمس، فالتقليبة بتبدأ مع صباعك بدل ما تستنى. ووضع التتبع بقى يسجل وقت تحميل الخط وحجمه، والفرق بين أول حركة وتغيير الاتجاه.
+Arabic: الصفحة اللي بتيجي مع صباعك هي نفسها اللي بتستقر لما تسيبها، مش بتكبر ولا بتنط. واسم السورة اللي فوق الصفحة بقى بييجي معاها، مش بعدها.
+
+Reviewed before the merge: agentmsg-01MB3V0RNEWCHY7J3T3QPAPQK7
 
 ## v5.17.392 - Nothing a reader sees changes
 

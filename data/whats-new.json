@@ -3,11 +3,11 @@
   "releases": [
     {
       "version": "5.17.393",
-      "title": "The page comes with your thumb",
-      "titleAr": "الصفحة تيجي مع صباعك",
+      "title": "The page you drag is the page that settles",
+      "titleAr": "الصفحة اللي بتسحبها هي اللي بتستقر",
       "date": "2026-12-30",
-      "en": "The pages either side are prepared before you touch the screen, so the turn starts with your finger instead of waiting. The tracking mode now records how long the page font took to load, how big it was, and whether a movement was the first or a change of direction.",
-      "ar": "الصفحتان اللي على الجانبين بيستعدوا قبل ما تلمس، فالتقليبة بتبدأ مع صباعك بدل ما تستنى. ووضع التتبع بقى يسجل وقت تحميل الخط وحجمه، والفرق بين أول حركة وتغيير الاتجاه."
+      "en": "The page you drag is the page that settles. It no longer grows or jumps when you let go, and the surah name at the top of the page arrives with the page instead of a moment behind it.",
+      "ar": "الصفحة اللي بتيجي مع صباعك هي نفسها اللي بتستقر لما تسيبها، مش بتكبر ولا بتنط. واسم السورة اللي فوق الصفحة بقى بييجي معاها، مش بعدها."
     },
     {
       "version": "5.17.392",
