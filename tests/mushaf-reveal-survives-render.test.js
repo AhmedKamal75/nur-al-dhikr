@@ -1,0 +1,97 @@
+/**
+ * tests/mushaf-reveal-survives-render.test.js — a re-render must not put the
+ * text page back under a reader who is reading the print page.
+ *
+ * (2026-12-30) THE DEFECT, measured on the page at 390x844 with 4x CPU: the
+ * print page is drawn, and then it flips to the text typeface and back - at
+ * 17.9s, 23.4s and 29.0s in one run, each time for about 120ms. Wrapping the
+ * store's dispatch named the triggers: OFFLINE_PROGRESS_SET, then
+ * SETTINGS_UPDATE + OFFLINE_PROGRESS_SET, then MUSHAF_PAGE_VISITED.
+ *
+ * THE LAST ONE IS THE POINT: the reader's own page turn re-renders the view and
+ * breaks the page they just turned to. So this was never "a background job
+ * annoys the reader" - every dispatch is a trigger.
+ *
+ * THE MECHANISM, and it is not a new node: the host element survives (a JS
+ * expando on it survives every flip), but `patchElement` in the renderer
+ * reconciles ATTRIBUTES against the render's HTML - which carries `hidden` and
+ * no `data-revealed`/`data-ready` - so the patcher re-applies `hidden` and
+ * DELETES the two attributes the reveal wrote. The reveal pass then runs again
+ * 100-150ms later and puts them back. That is the typeface change.
+ *
+ * SO THE GUARD CANNOT BE NODE IDENTITY, which never changes and would have been
+ * green right through this. It has to be the attributes: after a render, a page
+ * whose face has arrived must still be revealed, still not hidden, and still
+ * carry data-ready. The only way a render can guarantee that is to EMIT those
+ * attributes itself, which is what these tests hold in place.
+ *
+ * And the one-line cause of the first attempt at this fix failing on the page:
+ * `markGlyphFontReady` was called in lazyData.js without being imported, so the
+ * call threw inside the fetch's .then, the .catch swallowed it and returned
+ * { ok: false }, EVERY page font reported failure, and the print page never
+ * revealed at all. lint says it in one line (no-undef); this file says it too,
+ * because a rule that lives only in a leg is a rule that comes back.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { renderMushaf } from '../js/views/mushafReader.js';
+import { markGlyphFontReady } from '../js/domain/mushafGlyphRows.js';
+import { mushafStateWithPage } from './helpers/mushaf-page.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+const hostTag = (html) => {
+  const i = html.indexOf('class="mushaf-glyph-host"');
+  return i < 0 ? '' : html.slice(i, html.indexOf('>', i) + 1);
+};
+
+test('a page whose face has arrived renders revealed, with the text layer hidden', () => {
+  markGlyphFontReady(2);
+  const html = renderMushaf(mushafStateWithPage(2), {});
+  const tag = hostTag(html);
+  assert.match(tag, /data-revealed="1"/, 'the render emits the reveal the pass would write');
+  assert.match(tag, /data-ready="1"/, 'and the ready mark the pass would write');
+  assert.ok(!/\shidden[\s>]/.test(tag), 'a ready page is not rendered hidden');
+  assert.ok(
+    html.includes('<div class="mushaf-lines" hidden>'),
+    'the text page underneath is rendered hidden, so it cannot show through'
+  );
+});
+
+test('a page whose face has NOT arrived still renders hidden, text page first', () => {
+  // The fallback is not a casualty of the fix: a page waiting for its face is
+  // the text page, and it must stay that way.
+  const html = renderMushaf(mushafStateWithPage(13), {});
+  const tag = hostTag(html);
+  assert.match(tag, /\shidden[\s>]/, 'an unready page waits, hidden');
+  assert.ok(!tag.includes('data-revealed'), 'and claims nothing it has not got');
+  assert.ok(!html.includes('<div class="mushaf-lines" hidden>'), 'the text page is visible');
+});
+
+test('the render emits exactly the attributes the reveal writes, so a patch has nothing to undo', () => {
+  // The invariant the whole fix rests on. revealReadyGlyphPages() sets
+  // host.hidden = false, dataset.revealed = '1', dataset.ready = '1'. If the
+  // render emits a subset, the patcher strips the rest on the next dispatch.
+  markGlyphFontReady(2);
+  const tag = hostTag(renderMushaf(mushafStateWithPage(2), {}));
+  for (const attr of ['data-revealed', 'data-ready']) {
+    assert.ok(tag.includes(attr), `the render carries ${attr}`);
+  }
+  assert.ok(!/\shidden[\s>]/.test(tag), 'and does not carry hidden');
+});
+
+test('lazyData imports what it calls - the one-line bug that cost a day', () => {
+  // 69c86bc1 called markGlyphFontReady without importing it: the throw was
+  // swallowed by the fetch's .catch, every font reported failure, and the page
+  // never revealed. lint catches it; so does this, in the same run as the rest.
+  const src = readFileSync(join(ROOT, 'js', 'app', 'lazyData.js'), 'utf8');
+  assert.match(
+    src,
+    /import\s*\{[^}]*markGlyphFontReady[^}]*\}\s*from\s*'\.\.\/domain\/mushafGlyphRows\.js'/,
+    'markGlyphFontReady is called in lazyData and must be imported there'
+  );
+});

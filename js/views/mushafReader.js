@@ -25,7 +25,7 @@
  * effects; this module stays a pure string template.
  */
 import { t, isRTL } from '../core/i18n.js';
-import { rowsForPage } from '../domain/mushafGlyphRows.js';
+import { rowsForPage, glyphFontReady } from '../domain/mushafGlyphRows.js';
 import { glyphFrameHTML, glyphPageHTML } from './mushafGlyphPage.js';
 
 /**
@@ -271,7 +271,19 @@ export function renderMushaf(state, { preview = false } = {}) {
     const textHTML = textLinesHTML(doc, rov, grid);
     const glyphRows = glyphRowsFor(state, pageNumber);
     if (!glyphRows) return textHTML;
-    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" hidden>${glyphFrameHTML()}${glyphPageHTML(glyphRows, glyphFurniture(doc, glyphRows))}</div>${textHTML}`;
+    // (5.17.385) A PAGE WHOSE FACE HAS ARRIVED IS DRAWN REVEALED. The reveal is
+    // DOM state, so a re-render used to put the text page back under a reader who
+    // was already reading the print page: the host came back `hidden` and waited
+    // for the reveal pass, about 200ms, and it happened at 11.2s and 15.7s on a
+    // warm open because a background job's dispatch rebuilt the view. The face
+    // cannot un-arrive, so the render draws what the font allows and the text
+    // layer stays hidden where it belongs.
+    const ready = glyphFontReady(pageNumber);
+    const hostAttrs = ready ? 'data-revealed="1" data-ready="1"' : 'hidden';
+    const textBlock = ready
+      ? textHTML.replace('<div class="mushaf-lines">', '<div class="mushaf-lines" hidden>')
+      : textHTML;
+    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" ${hostAttrs}>${glyphFrameHTML()}${glyphPageHTML(glyphRows, glyphFurniture(doc, glyphRows))}</div>${textBlock}`;
   };
 
   const textLinesHTML = (doc, rov, grid) => {

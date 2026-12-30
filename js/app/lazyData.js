@@ -55,6 +55,12 @@ import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRe
 import { setSurahMetaList } from '../domain/surahMeta.js';
 import { showToast } from '../ui/toast.js';
 import { setMushafDwellListener } from './mushafDwell.js';
+// (2026-12-30) THE IMPORT THAT WAS MISSING. 69c86bc1 called markGlyphFontReady
+// without importing it, so the call threw inside the fetch's .then, the .catch
+// swallowed it and returned { ok: false }, every page font reported failure, and
+// the print page never revealed at all - which is why that commit was reverted
+// as "worse than the flip". lint says it in one line: no-undef on the call.
+import { markGlyphFontReady } from '../domain/mushafGlyphRows.js';
 import * as soundDesign from '../services/soundDesign.js';
 
 /**
@@ -150,6 +156,7 @@ function ensureMushafGlyphs() {
  * pin the pass that decides which page the reader sees.
  */
 const glyphFontFetches = new Map();
+
 export function ensureGlyphFontFace(page) {
   const key = Number(page);
   if (!Number.isFinite(key) || key < 1) {
@@ -166,6 +173,7 @@ export function ensureGlyphFontFace(page) {
       if (buf.byteLength < 20000) {
         return { ok: false, bytes: buf.byteLength, reason: 'short file' };
       }
+      markGlyphFontReady(key);
       return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
     })
     .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));

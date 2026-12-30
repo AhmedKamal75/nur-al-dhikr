@@ -143,3 +143,26 @@ export function gapBoundPx(sizePx = GLYPH_SIZE_PX) {
 export function isCentred(row) {
   return row.t === 'ayah' && row.centred === true;
 }
+
+/**
+ * (5.17.385) THE PAGES WHOSE FACE HAS ACTUALLY ARRIVED, so a render can draw
+ * them revealed instead of hidden-and-waiting.
+ *
+ * The reveal lives in the DOM (`data-revealed`, `hidden`), so every re-render of
+ * the mushaf view loses it: a store dispatch rebuilds the view, the glyph host is
+ * a new node, and the page falls back to the text renderer until the reveal pass
+ * runs again - measured at 11.2s and 15.7s on a warm open, about 200ms each,
+ * while the reader was on the page. A face that has arrived cannot un-arrive, so
+ * the render is allowed to know. It lives here, in domain, because both the app
+ * (which fetches the face) and the view (which draws it) may import domain and
+ * neither may import the other.
+ */
+const glyphFontsReady = new Set();
+export function markGlyphFontReady(page) {
+  const key = Number(page);
+  if (Number.isFinite(key) && key > 0) glyphFontsReady.add(key);
+}
+export function glyphFontReady(page) {
+  const key = Number(page);
+  return Number.isFinite(key) && glyphFontsReady.has(key);
+}
