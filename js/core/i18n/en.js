@@ -1843,7 +1843,8 @@ export const en = {
     '604 Madani pages, facing-page spread on wide screens, pinch zoom, true fullscreen.',
   'about.gd.quran':
     'Study reader: word-by-word tags, tafsir, translation compare, recitation with follow-along.',
-  'about.gd.hadith': 'Eight books, 34,239 narrations, offline search, bookmarks, copy and listen.',
+  'about.gd.hadith':
+    'Eight books, 34,239 narrations - 34,157 of them in the six collections, in Arabic alone, plus the two Forty selections. Offline search, bookmarks, copy and listen.',
   // (2026-12-26) {n} is derived from the data by scripts/catalog-counts.mjs - the
   // 41 that stood here outlived whatever it counted and nothing recomputed it.
   'about.gd.library':

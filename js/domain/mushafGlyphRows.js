@@ -168,6 +168,53 @@ export function glyphFontReady(page) {
 }
 
 /**
+ * (2026-12-30) IS THE FACE IN THE DOCUMENT, not just in memory?
+ *
+ * This is the difference between the two faults Ahmed photographed. Bytes in
+ * hand is not a face the browser can draw: until the face is loaded, every glyph
+ * span paints in the fallback - which is the font's own inventory, "مع مخ مج لي
+ * لخ" - and the page looks broken while claiming to be the print. The render is
+ * only allowed to draw the glyph layer when this is true, so the page the reader
+ * sees is either the print or the text, never the inventory.
+ *
+ * Guarded for the Node suites, which render the view with no document at all.
+ */
+export function glyphFaceInDocument(page) {
+  return glyphFaceLoaded(typeof document !== 'undefined' ? document.fonts : null, page);
+}
+
+/**
+ * The same question asked of a FontFaceSet, so a test can hand it a set.
+ *
+ * (2026-12-30, verdict on f1ea79ef) THE OBVIOUS PROBE IS A LIE, AGAIN. The first
+ * shape of this asked `document.fonts.check('1em "qcf-v2-pN"')`, and on the
+ * build the reviewer measured check() returned TRUE for qcf-v2-p539 AND for a
+ * family name that does not exist. So the gate never fired, the page drew the
+ * print with no face in the document, and the reader got the font's inventory -
+ * the very fault the gate was written to stop, with the trace printing
+ * face=loaded while the screen showed the inventory.
+ *
+ * js/domain/surahNamesFace.js had already learned this for the surah names and
+ * written the probe that works: iterate the set, require the face, require its
+ * status. Same shape here, and for the same reason.
+ */
+export function glyphFaceLoaded(faces, page) {
+  const key = Number(page);
+  if (!Number.isFinite(key) || key < 1) return false;
+  const family = `qcf-v2-p${key}`;
+  try {
+    for (const face of faces || []) {
+      if (String(face?.family || '').replace(/["']/g, '') === family && face?.status === 'loaded') {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * (2026-12-30) The page's glyph rows, or null when the reader must draw its text
  * instead. Null is the honest answer for three cases: the glyph stream has not
  * arrived, the page is not in it, or it came back malformed. The text renderer

@@ -68,9 +68,22 @@ export function glyphRowHTML(row, { inner = '', surah = null } = {}) {
       // handler resolves it - no overlay, no second layer to fall out of step.
       // The fullscreen chrome reveal still wins the first tap, because that
       // rule lives in the handler (consumeChromeRevealTap).
+      // (2026-12-30) A WORD TAP ON THE PRINTED PAGE OPENS THE WORD.
+      //
+      // Every glyph span carried `mushaf-ayah-tap`, so the only thing a tap on
+      // the printed page could do was open the ayah sheet - Ahmed tapped a word
+      // and got the whole verse, and there was no binding that could have given
+      // him anything else. The grid names WORDS (js/domain/mushafLineRanges.js),
+      // units are 1-based and inclusive, and the text surface's word study keys
+      // on the same 1-based index, so a single-unit glyph resolves to its word
+      // exactly. A glyph that spans more than one unit has no single word to
+      // open, so it keeps the ayah sheet: a fallback, not the goal.
+      const single = Number(g.fromUnit) > 0 && Number(g.fromUnit) === Number(g.toUnit);
       const attrs = g.medallion
         ? ` data-action="mushaf-ayah-tap" data-medallion="${g.surah}:${g.ayah}" data-surah="${g.surah}" data-ayah="${g.ayah}"`
-        : ` data-action="mushaf-ayah-tap" data-surah="${g.surah}" data-ayah="${g.ayah}" data-from="${g.fromUnit}" data-to="${g.toUnit}"`;
+        : single
+          ? ` data-action="word-tap" data-surah="${g.surah}" data-ayah="${g.ayah}" data-i="${g.fromUnit}"`
+          : ` data-action="mushaf-ayah-tap" data-surah="${g.surah}" data-ayah="${g.ayah}" data-from="${g.fromUnit}" data-to="${g.toUnit}"`;
       const gap = i < row.glyphs.length - 1 ? '<span class="mushaf-glyph-gap"></span>' : '';
       return `<span class="mushaf-glyph"${attrs}>${g.glyph}</span>${gap}`;
     })
@@ -147,15 +160,18 @@ export function fitGlyphLines(root, measure = MEASURE_PX, boundPx = gapBoundPx()
   return report;
 }
 
-/** The @font-face a page needs, as a style element's text. */
-export function glyphFontFaceCSS(page) {
-  const family = fontFamilyFor(page);
-  return `@font-face{font-family:"${family}";src:url("${fontUrl(page)}") format("woff2");font-display:block;}`;
-}
-
-function fontUrl(page) {
-  return `https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p${Number(page)}.woff2`;
-}
+/**
+ * (2026-12-30) THE @font-face IS GONE, AND ITS ABSENCE WAS THE BUG.
+ *
+ * This function built a @font-face rule for the page's face and NOTHING CALLED
+ * IT - it was exported, unreferenced, and no style element ever carried the
+ * rule. So the print page's family was never declared, the browser had no face
+ * to load, and every glyph span painted its PUA codepoints in the fallback: the
+ * inventory. The face is now constructed from the fetched bytes and added to
+ * document.fonts (js/app/lazyData.js, ensureGlyphFontFace), which is one source
+ * for one face - a CSS rule here would be a second one, and two declarations of
+ * the same family is how this stayed invisible for so long.
+ */
 
 export { MEASURE_PX, GLYPH_SIZE_PX, LINE_PITCH_PX };
 
