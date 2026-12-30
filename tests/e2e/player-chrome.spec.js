@@ -129,10 +129,15 @@ test('player chrome: close while minimized, then a fresh session opens full', as
     timeout: 20000,
   });
   await play.click();
-  await expect(page.locator('.player-bar--recite')).toBeVisible({ timeout: 20000 });
+  // (2026-12-30) FULLSCREEN ROUTE, FULLSCREEN CONSOLE. The windowed
+  // `.player-bar--recite` is display:none on this route by design (c9e45f3f,
+  // "the page is the landing state"); the chrome a reader gets is the fs console.
+  // This test is about the SESSION surviving minimize/close/navigate, not about
+  // which bar draws it.
+  await expect(page.locator('.mushaf-fs-console')).toBeVisible({ timeout: 20000 });
 
   // Minimize, then close from the pill.
-  await page.locator('.player-bar--recite [data-action="player-min-toggle"]').first().click();
+  await page.locator('.mushaf-fs-console [data-action="player-min-toggle"]').first().click();
   await expect(page.locator('.player-bar--min')).toBeVisible({ timeout: 10000 });
   await page.locator('.player-bar--min [data-action="recite-stop"]').first().click();
   await expect(page.locator('.player-bar--min')).toHaveCount(0, { timeout: 10000 });
@@ -147,7 +152,7 @@ test('player chrome: close while minimized, then a fresh session opens full', as
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   await page.waitForTimeout(1500);
   await page.locator('[data-action="surah-play"][data-surah="2"]').first().click();
-  await expect(page.locator('.player-bar--recite')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('.mushaf-fs-console')).toBeVisible({ timeout: 20000 });
   await expect(page.locator('.player-bar--min')).toHaveCount(0);
   expect(pageErrors).toEqual([]);
 });

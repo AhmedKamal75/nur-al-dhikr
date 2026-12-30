@@ -18,11 +18,24 @@ test('player fs minimize: pill overlays the book, restore returns', async ({ pag
   await page.goto('#/mushaf?page=4');
   await expect(page.locator('#main')).not.toBeEmpty({ timeout: 20000 });
   await page.waitForTimeout(2000);
-  // Enter fullscreen.
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  // (2026-12-30) THERE IS NO ENTER STEP ANY MORE. Arriving at the mushaf IS
+  // fullscreen (c9e45f3f, "the page is the landing state"), so the old first step
+  // clicked the toggle to enter a mode the route was already in - and on this head
+  // that click LEAVES fullscreen, while at rest the control is not even in the DOM
+  // on page 4 (measured: absent at rest and after a pointer move). The contract this
+  // spec is about - minimize from the fullscreen console, the pill overlays the
+  // book, restore returns - is unchanged; only the way in was stale.
   await expect(page.locator('body.is-mushaf-fullscreen')).toBeAttached({ timeout: 8000 });
-  // Start a verse session from the fullscreen play button.
+  // Start a verse session from the fullscreen play button. Two distinct pointer
+  // moves first, and only once the controls are in the DOM: the bar is faded at rest
+  // and a move is what a reader makes to bring it back, but a move that lands while
+  // the app is still booting finds no listener bound yet, and a move to the same
+  // coordinates as the last one is not a move at all. Measured on this head: one
+  // move over a drawn bar takes the play control from `visibility:hidden` to visible
+  // 44x44 on the next frame.
+  await expect(page.locator('.mushaf-fs-controls')).toBeAttached({ timeout: 15000 });
   await page.mouse.move(195, 400);
+  await page.mouse.move(300, 500);
   const fsPlay = page.locator('.mushaf-fs-controls [data-action="surah-play"]').first();
   await expect(fsPlay).toBeVisible({ timeout: 8000 });
   await fsPlay.click();

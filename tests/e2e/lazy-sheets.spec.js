@@ -31,8 +31,22 @@ test('sheets: drill from more-sheet through track to plan, plus study', async ({
   // mushaf-more does not exist: the fullscreen bar carries settings, jump, page
   // find and the exit, not the ⋯ sheet. Leave fullscreen first so the drill path
   // this spec was written for is the one it walks.
+  //
+  // (2026-12-30) AND THE EXIT IS NOT CLICKABLE UNTIL THE CHROME IS REVEALED. At
+  // rest in fullscreen the bar is `visibility:hidden` (body.mushaf-fs-idle) and a
+  // pointer move or a tap brings it back - that is the mode's stated design ("the
+  // page and nothing else"), not a defect. Playwright will not move the pointer to
+  // an element it reads as invisible, and the reveal needs exactly that pointer
+  // move, so the click deadlocked against the reveal it required. One pointer move
+  // is what a reader does, and it is the whole fix; the control is interactive on
+  // the same frame it appears (measured: 0ms to visible after the move).
+  await page.mouse.move(200, 400);
+  await page.mouse.move(220, 420);
   const exitFs = page.locator('[data-action="mushaf-toggle-fullscreen"]').first();
   if (await exitFs.count()) {
+    await expect(exitFs, 'the pointer move reveals the exit control').toBeVisible({
+      timeout: 8000,
+    });
     await exitFs.click();
     await expect(page.locator('.view--mushaf-fullscreen')).toHaveCount(0, { timeout: 10000 });
   }

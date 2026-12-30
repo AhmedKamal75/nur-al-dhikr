@@ -34,7 +34,11 @@ for (const language of ['en', 'ar']) {
     await page.route('https://everyayah.com/data/**', media);
     await page.goto('#/mushaf?page=2');
     await page.locator('[data-action="surah-play"][data-surah="2"]').first().click();
-    const pause = page.locator('.player-bar--recite [data-action="recite-pause-toggle"]').first();
+    // (2026-12-30) The mushaf route lands FULLSCREEN (c9e45f3f); the windowed
+    // `.player-bar--recite` is display:none there by design and the console the
+    // reader actually gets is `.mushaf-fs-console`. The contract is unchanged: the
+    // pause control must be there and must own the ticket.
+    const pause = page.locator('.mushaf-fs-console [data-action="recite-pause-toggle"]').first();
     await expect(pause).toBeVisible({ timeout: 20000 });
     await page.evaluate(async () => {
       const v = await import('/js/services/surahPlayback.js');
