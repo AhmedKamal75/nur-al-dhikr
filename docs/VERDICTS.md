@@ -9,6 +9,10 @@ One row per verdict, appended when it is received, with the head it was given on
 was later voided keeps its row and says so - deleting it would make the record of what happened
 untrue, which is the failure this file exists to stop.
 
+This record begins at 5.17.398. Notes before it cite verdicts that predate the file; their ids are in
+docs/RELEASES.md and their heads are in the release commits, and neither has been backfilled here
+because the received times are not recorded and a guessed one would be a fabrication.
+
 | Verdict id                          | Head                                     | Verdict                                                                                 | Relayed by | Received         |
 | ----------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------- | ---------- | ---------------- |
 | agentmsg-01MB4CC6YD93PHBV7M0BYVF0A9 | 9606ee9ac65ba1356b163d82e2f3ee697af71ca0 | YES, shipped as 5.17.398                                                                | Main       | 2026-12-30 23:06 |
@@ -19,6 +23,7 @@ untrue, which is the failure this file exists to stop.
 | agentmsg-01MB4J1MZ4QND8FECQ28X6V6GB | c8969d42c3dec0d42420d1f203a32712ea52438b | YES on that head, NOT shipped: one page ahead changed the plan line and not the network | Main       | 2026-12-31 00:45 |
 | agentmsg-01MB4H8BS3PZ89SG3TXFZ1JZ8D | 7bb64cf72374b62c402876e3ae44609d49a451a4 | YES, shipped as 5.17.400                                                                | Main       | 2026-12-31 00:31 |
 | agentmsg-01MB4JC5CR35G86K4DE3GMFXFS | 24779a33349130268dd9ec19b33f50b7234c65a2 | YES, 5.17.401                                                                           | Main       | 2026-12-31 00:50 |
+| agentmsg-01MB4KK3FT9WD0M134ZP17CVRN | 8c3fe6ceb796368f415f5c3c56fca95b44d9fe65 | YES, 5.17.402                                                                           | Main       | 2026-12-31 01:12 |
 
 ## Voided
 

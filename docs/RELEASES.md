@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.402 - The pages you are about to turn to start loading before you get there, on any phone
+
+Date: 2026-12-31
+
+- The pages you are about to turn to start loading before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.
+
+Arabic title: الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها
+
+Arabic: الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها، على أي تليفون، حتى لو المتصفح مابيقولش نوع النت. وسجل الأداء بيقول شغال بأنهي طريقة.
+
+Reviewed before the merge: agentmsg-01MB4KK3FT9WD0M134ZP17CVRN
+
 ## v5.17.401 - The page you are about to turn to now loads before you get there, on any phone
 
 Date: 2026-12-31

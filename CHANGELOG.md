@@ -1,3 +1,7 @@
+# v5.17.402 - The pages you are about to turn to start loading before you get there, on any phone
+
+- The pages you are about to turn to start loading before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.
+
 # v5.17.401 - The page you are about to turn to now loads before you get there, on any phone
 
 - The printed page for the page you are about to turn to now loads before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.
