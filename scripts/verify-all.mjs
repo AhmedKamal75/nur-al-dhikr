@@ -129,7 +129,23 @@ function preflight() {
     capture: true,
   });
   if (snapshot.status !== 0) {
-    console.error(`verify: the shell snapshot does not match the tree:\n${snapshot.stdout.trim()}`);
+    // (2026-12-31, Main) THE GATE SAYS IT IN ITS OWN WORDS. "run npm run snapshot-shell"
+    // arriving as the tail of another tool's output reads as noise, and a refusal nobody
+    // reads is a check that gets switched off instead of obeyed.
+    const driftText = `${snapshot.stdout}\n${snapshot.stderr}`;
+    const drifted = (driftText.match(/^\s+(\S+ \((?:changed|added|removed)\))/gm) || [])
+      .map((line) => line.trim())
+      .join(', ');
+    console.error(
+      `verify: the shell snapshot does not match the tree${drifted ? ` - drifted: ${drifted}` : ''}.`
+    );
+    console.error(
+      'verify: if you changed an app file on purpose, run `npm run snapshot-shell` and'
+    );
+    console.error(
+      'verify: include tests/app-shell-hashes.json in the commit. If you did not, stop:'
+    );
+    console.error('verify: the snapshot is the only check here that hashes the bytes themselves.');
     return false;
   }
   console.log(
@@ -262,6 +278,31 @@ function main() {
   if (!preflight()) {
     console.error('verify: FAILED in preflight. Nothing was run.');
     process.exit(1);
+  }
+  for (const [name, command, args] of [
+    ['lint', 'npx', ['eslint', '.']],
+    [
+      'format',
+      'npx',
+      ['prettier', '--check', '**/*.{js,css,html,json,md}', '--ignore-path', '.prettierignore'],
+    ],
+    ['manifest', 'node', ['scripts/data-manifest.mjs', '--check']],
+    ['whats-new', 'node', ['scripts/whats-new.mjs', '--check']],
+    ['changelog marker', 'node', ['scripts/changelog-marker.mjs']],
+    ['verdict gate', 'node', ['scripts/verdict-gate.mjs']],
+  ]) {
+    const piece = run(name, command, args, { capture: true });
+    if (piece.killed || piece.status !== 0) {
+      console.error(
+        `verify: ${name} FAILED (exit ${piece.status}${piece.killed ? `, killed by ${piece.signal}` : ''})`
+      );
+      console.error(`${piece.stdout}\n${piece.stderr}`.trim().split('\n').slice(-25).join('\n'));
+      console.error(
+        `verify: FAILED in ${name} after ${((Date.now() - started) / 1000).toFixed(1)}s. Nothing after it ran.`
+      );
+      process.exit(1);
+    }
+    console.log(`verify: ${name} ok, ${piece.seconds}s`);
   }
   const unit = unitPiece();
   pieces.push(unit);
