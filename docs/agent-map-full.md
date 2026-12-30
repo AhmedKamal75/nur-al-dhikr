@@ -278,7 +278,7 @@ job: a page is credited when it has been READ, not when it has loaded. (2026-12-
 
 job: (no header comment)
 
-- exports: `preparationMismatch` (function), `initMushafSwipe` (function)
+- exports: `preparationMismatch` (function), `preparedAdoption` (function), `initMushafSwipe` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5237,6 +5237,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prefsOf`: `js/domain/contentLens.js`
 - `preload`: `js/services/recitation.js`
 - `preparationMismatch`: `js/app/mushafSwipe.js`
+- `preparedAdoption`: `js/app/mushafSwipe.js`
 - `prevPage`: `js/services/mushaf.js`
 - `prevSpreadPage`: `js/services/mushaf.js`
 - `previewAlert`: `js/services/prayerSound.js`
@@ -8140,6 +8141,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `prefsof`: `js/domain/contentLens.js`
 - `preload`: `js/services/recitation.js`
 - `preparationmismatch`: `js/app/mushafSwipe.js`
+- `preparedadoption`: `js/app/mushafSwipe.js`
 - `presentation`: `js/domain/grades.js`, `js/ui/missingData.js`
 - `presented`: `js/domain/review.js`
 - `preserved`: `js/core/migration.js`

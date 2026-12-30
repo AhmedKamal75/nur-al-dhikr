@@ -86,6 +86,24 @@ export function preparationMismatch(prepared, live) {
   return '';
 }
 
+/**
+ * What to DO about it - the caller's mapping, in one place the test can drive.
+ *
+ * The predicate alone was not enough: the reviewer kept the preparation for every
+ * reason, dropped it for every reason, and made the strip patch a no-op, and the
+ * suite stayed 8/8 green each time. The decision lives here so a test can ask what
+ * the caller will do with each reason, and `adoptPrepared` switches on exactly
+ * this.
+ *
+ * @returns {{reason: string, action: 'adopt'|'patch'|'drop'}}
+ */
+export function preparedAdoption(prepared, live) {
+  const reason = preparationMismatch(prepared, live);
+  const action =
+    reason === '' ? 'adopt' : reason === 'face' || reason === 'cart' ? 'patch' : 'drop';
+  return { reason, action };
+}
+
 /** Owns only the temporary paper surfaces, never scripture or reader state. */
 export function initMushafSwipe() {
   // The instrument the reader's phone and the harness both read.
@@ -347,7 +365,7 @@ export function initMushafSwipe() {
     }
     const liveStyle = getComputedStyle(wrapEl);
     const box = book.getBoundingClientRect();
-    const reason = preparationMismatch(p, {
+    const { reason, action } = preparedAdoption(p, {
       page: g.page,
       spread: g.spread,
       key: routeKey(store.getState()),
@@ -361,9 +379,10 @@ export function initMushafSwipe() {
     // face landed keeps the plain name; dropping the whole preparation for that
     // rebuilt the incoming inside the drag and lost the glyph solve - the
     // reviewer measured 470.86px against a settled 777.89px. So the page that is
-    // already prepared is kept and the strip is brought up to date.
-    if (reason === 'face' || reason === 'cart') patchPreparedStrips();
-    else if (reason) {
+    // already prepared is kept and the strip is brought up to date. The decision
+    // itself is `preparedAdoption`, which the tests drive reason by reason.
+    if (action === 'patch') patchPreparedStrips();
+    else if (action === 'drop') {
       dropPrepared();
       return false;
     }
@@ -410,10 +429,14 @@ export function initMushafSwipe() {
       g.sign = sign;
     }
     document.body.classList.add('is-mushaf-dragging');
+    // The reason goes into the log: it is what tells a slow turn apart from a
+    // stale preparation when the reader's own record is read back.
     perfMark('mushafSwipe.adoptPrepared', 0, {
       page: g.page,
       signs: p.incoming.size,
       adopted: Boolean(chosen),
+      reason: reason || 'match',
+      action,
     });
     return true;
   }
@@ -546,14 +569,14 @@ export function initMushafSwipe() {
       return;
     }
     for (const { sign, dest } of signs) {
-      // THE PAGE'S OWN FACE DECIDES WHICH PAGE IT IS. `glyphFontReady` is what
-      // the render reads to choose the print page or the text page, and nothing
-      // re-renders a prepared node when the face lands afterwards - the reviewer
-      // measured a prepared page 3 at 805.33 against a settled 932.59 for
-      // exactly that reason. So the face is awaited before the page is built; if
-      // it did not arrive, this neighbour is left UNBUILT and the drag takes the
-      // old path for that one turn, which is what the parent does anyway.
-      const faceArrived = ensureGlyphFontFace(dest).catch(() => null);
+      // THE NEIGHBOUR STAYS A TEXT PAGE ON PURPOSE. (Verdict on 6d9a2079) Awaiting
+      // the destination's face turned the neighbour into a PRINT page built in a
+      // hidden stage - and a print page built there gets no reveal and no pitch
+      // solve, so it sat at 470.86px with fifteen lines crammed into the top of
+      // the page against a settled 777.89px, on every drag. The face is warmed
+      // fire-and-forget instead: a text page is revealed and solved when the drag
+      // adopts it, which is what the harness measured at 780.94px mid-drag.
+      void ensureGlyphFontFace(dest).catch(() => {});
       try {
         await ensureMushafNavigationPages(dest);
       } catch {
@@ -565,9 +588,6 @@ export function initMushafSwipe() {
         if (prepared === record) dropPrepared();
         return;
       }
-      const arrived = await faceArrived;
-      if (prepared !== record || gesture || settling) return;
-      if (!arrived?.ok || !glyphFontReady(dest)) continue;
       const built = incomingInto(record, dest, now, false);
       if (built) record.incoming.set(sign, built.node);
     }

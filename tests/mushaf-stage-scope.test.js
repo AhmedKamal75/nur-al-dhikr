@@ -19,7 +19,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { preparationMismatch } from '../js/app/mushafSwipe.js';
+import { preparationMismatch, preparedAdoption } from '../js/app/mushafSwipe.js';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -66,8 +66,8 @@ test('adoption compares the fit scale the incoming page was drawn at', () => {
   );
   assert.match(
     swipe,
-    /preparationMismatch\(p, \{/,
-    'adoption must go through the one predicate the behavioural tests drive'
+    /preparedAdoption\(p, \{/,
+    'adoption must go through the one decision the behavioural tests drive'
   );
 });
 
@@ -109,8 +109,53 @@ test('a page that is the wrong page is dropped, and says why', () => {
   );
 });
 
-test('the two reasons that keep the preparation are exactly face and cart', () => {
-  const kept = ['face', 'cart'];
-  for (const reason of ['page', 'key', 'fit', 'vars', 'box'])
-    assert.ok(!kept.includes(reason), `${reason} must not be treated as a strip-only change`);
+test('the caller patches the strip for exactly face and cart', () => {
+  for (const reason of ['face', 'cart'])
+    assert.equal(
+      preparedAdoption(record({ [reason === 'face' ? 'faceLoaded' : 'cartouche']: true }), record())
+        .action,
+      'patch',
+      reason
+    );
+  assert.equal(preparedAdoption(record(), record({ faceLoaded: true })).action, 'patch');
+  assert.equal(preparedAdoption(record(), record({ cartouche: true })).action, 'patch');
+});
+
+test('the caller drops for every other reason and adopts a match', () => {
+  assert.equal(preparedAdoption(record(), record()).action, 'adopt');
+  assert.equal(preparedAdoption(record(), record()).reason, '');
+  const drops = [
+    ['page', { page: 5 }],
+    ['spread', { spread: true }],
+    ['key', { key: 'other' }],
+    ['fit', { fitScale: '1.4' }],
+    ['vars', { varsKey: '--a:2;' }],
+    ['box', { box: { left: 0, top: 9, width: 390, height: 844 } }],
+  ];
+  for (const [reason, over] of drops) {
+    const out = preparedAdoption(record(), record(over));
+    assert.equal(out.reason, reason);
+    assert.equal(out.action, 'drop', `${reason} must drop, not be kept`);
+  }
+});
+
+test('the adoption the reader gets is the decision, and the patch writes the strip', () => {
+  const swipe = read('js/app/mushafSwipe.js');
+  assert.match(
+    swipe,
+    /const \{ reason, action \} = preparedAdoption\(p, \{/,
+    'adoptPrepared must take its decision from preparedAdoption'
+  );
+  assert.match(swipe, /if \(action === 'patch'\) patchPreparedStrips\(\);/);
+  assert.match(swipe, /else if \(action === 'drop'\) \{/);
+  assert.match(
+    swipe,
+    /strip\.dataset\.cartouche = '1'/,
+    'the patch must write the attribute the strip is styled by'
+  );
+  assert.match(
+    swipe,
+    /else delete strip\.dataset\.cartouche;/,
+    'and clear it when the live page has none'
+  );
 });
