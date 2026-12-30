@@ -18,6 +18,7 @@
  *   npm run push:reviewed
  */
 import { execFileSync } from 'node:child_process';
+import { headContainsMain } from './release-line-guard.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -143,6 +144,16 @@ if (ONLY_FAST_LEG) {
   process.exit(0);
 }
 
+// (2026-12-30) BEFORE THE FAST LEG, AND BEFORE THE MARKER: a head that does not
+// contain origin/main would revert a live release, and nothing else in this
+// script or in the gate asks that question. See release-line-guard.mjs.
+{
+  const line = headContainsMain((args) => git(args));
+  if (!line.ok) {
+    console.error(`push-reviewed: ${line.reason}`);
+    process.exit(1);
+  }
+}
 const head = git(['rev-parse', 'HEAD']);
 const marker = join(ROOT, '.review', head);
 
