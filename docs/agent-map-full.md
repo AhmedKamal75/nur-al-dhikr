@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 309 — data files: 34 — tests: 467
+- js modules: 309 — data files: 34 — tests: 468
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -644,7 +644,7 @@ job: (no header comment)
 
 - exports: `applyTajweedColors` (function), `navigateMushafPage` (function), `runAyahStep` (function), `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `ayah-note-delete`, `ayah-step`, `modal-close`, `tajweed-course-mode`, `word-bookmark`
-- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-reveal-chrome`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
+- handles: `ayah-note-delete`, `ayah-note-open`, `ayah-step`, `khatma-clear-plan`, `khatma-open-plan`, `mushaf-ayah-tap`, `mushaf-copy-ayah`, `mushaf-find-page-result`, `mushaf-fit-page`, `mushaf-jump-page`, `mushaf-more`, `mushaf-next`, `mushaf-open-at-surah`, `mushaf-open-bookmarks`, `mushaf-open-in-study`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-open-track`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-remove-bookmark`, `mushaf-reset-progress`, `mushaf-reveal-chrome`, `mushaf-set-bismillah`, `mushaf-set-font`, `mushaf-set-paper`, `mushaf-set-tafsir`, `mushaf-toggle-bookmark`, `mushaf-toggle-fullscreen`, `play-ayah`, `practice-check`, `practice-classify`, `practice-classify-next`, `practice-lesson`, `practice-mode`, `practice-next`, `practice-open`, `practice-review`, `practice-start`, `practice-tap`, `practice-this-ayah`, `quran-toggle-immersive`, `quran-window-expand`, `root-jump`, `roots-confusables-page`, `roots-expand`, `roots-jump`, `roots-open`, `roots-page`, `roots-tab`, `study-open-in-mushaf`, `study-tray-close`, `study-tray-toggle`, `study-tray-word`, `tafsir-compare`, `tafsir-compare-download`, `tafsir-download`, `tafsir-open`, `tafsir-tab`, `tajweed-course-drill`, `tajweed-course-drill-rule`, `tajweed-course-toggle-done`, `tajweed-open-settings`, `tajweed-reset`, `tajweed-set-color`, `tajweed-set-convention`, `tajweed-toggle-rule`, `word-bookmark`, `word-bookmark-open`, `word-bookmark-remove`, `word-bookmarks-open`, `word-copy`, `word-share`, `word-speak`, `word-study-from-tray`, `word-study-retry`, `word-tap`, `tajweed-course-mode` (change/input)
 - i18n: `card.copied`, `card.copyFailed`, `common.delete`, `common.error`, `common.retry`, `common.save`, `editor.cancel`, `khatma.planCleared`, `mushaf.khatmaResetDone`, `mushaf.loadFailed`, `notes.deleted`, `notes.field`, `notes.modalTitle`, `notes.placeholder`, `practice.nearestAyah`, `practice.nothingHere`, `speech.noArabicVoice`, `tajweed.resetDone`, `wordStudy.savedWordRemoved`, `wordStudy.soundOff` (+2 more)
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.ROOTS`
 
@@ -3066,10 +3066,10 @@ job: find text within the page(s) currently visible in the Mushaf. This is delib
 
 job: (v5.12.0, Blueprint E part) the Mushaf's player surfaces: start-from-page math + the fullscreen file-player row. Extracted so mushafReader.js stays a page-render module (the lean pin);
 
-- exports: `firstAyahOnPage` (function), `fileConsole` (function), `buildFullscreenConsole` (function), `pageChapters` (function), `buildMushafPlayPick` (function), `fsPlayButtonHTML` (function)
-- emits: `mushaf-play-pick`, `player-close`, `player-min-toggle`, `player-next`, `player-prev`, `player-toggle`, `quran-range-open`, `surah-play`
+- exports: `firstAyahOnPage` (function), `fileConsole` (function), `buildFullscreenConsole` (function), `pageChapters` (function), `buildMushafPlayPick` (function), `fsExitButtonHTML` (function), `fsFitButtonHTML` (function), `fsPlayButtonHTML` (function)
+- emits: `mushaf-fit-page`, `mushaf-play-pick`, `mushaf-toggle-fullscreen`, `player-close`, `player-min-toggle`, `player-next`, `player-prev`, `player-toggle`, `quran-range-open`, `surah-play`
 - handles: —
-- i18n: `audio.minimizeHint`, `audio.next`, `audio.player`, `audio.playerMinimize`, `audio.prev`, `audio.rangeTitle`, `audio.reciteFromHere`, `common.close`, `mushaf.playSurahHint`, `mushaf.playSurahOnPage`
+- i18n: `audio.minimizeHint`, `audio.next`, `audio.player`, `audio.playerMinimize`, `audio.prev`, `audio.rangeTitle`, `audio.reciteFromHere`, `common.close`, `mushaf.fitPage`, `mushaf.fullscreenExit`, `mushaf.playSurahHint`, `mushaf.playSurahOnPage`
 - routes: —
 
 ### `js/views/mushafReader.js`
@@ -3079,7 +3079,7 @@ job: The 604-page Madani Mushaf, rendered the way a REAL printed mushaf looks (v
 - exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `renderMushaf` (function), `juzLabelFor` (function), `fsRecitationState` (function), `buildMushafSheet` (re-export), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
 - emits: `mushaf-ayah-tap`, `mushaf-more`, `mushaf-next`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-reveal-chrome`, `mushaf-toggle-fullscreen`, `navigate`, `study-tray-toggle`, `surah-play`
 - handles: —
-- i18n: `audio.reciteStop`, `audio.reciteSurah`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.fullscreenExit`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.settingsTitle`, `mushaf.showToolbar`, `mushaf.swipeHint`, `mushaf.title`, `mushaf.translation`, `nav.home`, `study.trayTitle`, `wordStudy.openTafsir`
+- i18n: `audio.reciteStop`, `audio.reciteSurah`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.settingsTitle`, `mushaf.showToolbar`, `mushaf.swipeHint`, `mushaf.title`, `mushaf.translation`, `nav.home`, `study.trayTitle`, `wordStudy.openTafsir`
 - routes: `VIEWS.HOME`
 
 ### `js/views/mushafSheet.js`
@@ -3540,6 +3540,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaf-ayah-tap`: emitted by `js/app/events.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-copy-ayah`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-find-page-result`: emitted by `js/views/mushafPageFind.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-fit-page`: emitted by `js/views/mushafPlayer.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-hifz-toggle`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/hifz.js`
 - `mushaf-jump-page`: emitted by `js/views/mushafBookmarks.js`, `js/views/mushafJump.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-more`: emitted by `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
@@ -3559,7 +3560,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaf-set-paper`: emitted by `js/views/tafsirPanel.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-set-tafsir`: emitted by `js/views/settings.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-toggle-bookmark`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/quran.js`
-- `mushaf-toggle-fullscreen`: emitted by `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-toggle-fullscreen`: emitted by `js/views/mushafPlayer.js`, `js/views/mushafReader.js`; handled in `js/app/handlers/quran.js`
 - `mutashabihat-next`: emitted by `js/views/mutashabihat.js`; handled in `js/app/handlers/journal.js`
 - `mutashabihat-pick`: emitted by `js/views/mutashabihat.js`; handled in `js/app/handlers/journal.js`
 - `mutashabihat-pool`: emitted by `js/views/mutashabihat.js`; handled in `js/app/handlers/journal.js`
@@ -4653,6 +4654,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `freshSessionCounters`: `js/core/state/restore.js`
 - `fridayAnchor`: `js/domain/reminderPresets.js`
 - `fridayOf`: `js/domain/homeInvitations.js`
+- `fsExitButtonHTML`: `js/views/mushafPlayer.js`
+- `fsFitButtonHTML`: `js/views/mushafPlayer.js`
 - `fsPlayButtonHTML`: `js/views/mushafPlayer.js`
 - `fsRecitationState`: `js/views/mushafReader.js`
 - `fullSurahMetadata`: `js/services/mediaSession.js`
@@ -6962,6 +6965,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fridayof`: `js/domain/homeInvitations.js`
 - `fromunit`: `js/domain/mushafLineRanges.js`
 - `front`: `js/services/floatingCounter.js`, `js/views/hadith.js`
+- `fsexitbuttonhtml`: `js/views/mushafPlayer.js`
+- `fsfitbuttonhtml`: `js/views/mushafPlayer.js`
 - `fsplaybuttonhtml`: `js/views/mushafPlayer.js`
 - `fsrecitationstate`: `js/views/mushafReader.js`
 - `full`: `js/app/audioEngine.js`, `js/app/fullscreen.js`, `js/core/config/quran.js`, `js/domain/audioQueue.js`, `js/domain/contentLens.js`, `js/domain/khatma.js`, `js/domain/prayerTimeline.js`, `js/domain/quranSearch.js`, `js/domain/tafsirSearch.js`, `js/services/audioCatalog.js`, `js/services/dhikrAudio.js`, `js/views/ambient.js`, `js/views/focus.js`, `js/views/playerBar.js`
@@ -9498,6 +9503,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-cartouche-visibility.test.js` — The composed surah cartouche's exemption in the rendered-language allow-list (tests/e2e/_language.js) rests on one fact: its text content is the chapter number, and a reader never sees those digits b… (pins: —)
 - `tests/mushaf-dwell.test.js` — a page is credited when it has been READ. Main's ruling of 28 December, checked against the shipped 5.17.380 on 29 December: the credit lived in the load path, so opening page 1 for two seconds (pins: `../js/app/mushafDwell.js`, `../js/core/state.js`)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
+- `tests/mushaf-fit-door.test.js` — (v5.17.388) the way back from manual zoom. A pinch, a ctrl+wheel or a nudge of the size slider calls takeoverManualZoom(), which dispatches autoFit: false and persists it. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/mushaf-glance-credit.test.js` — a glance is not a day, a streak or a second of reading. (2026-12-29) The reviewer's protocol, made into an assertion, in its own file (pins: `../js/app/mushafDwell.js`, `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/domain/statistics.js`)
 - `tests/mushaf-glyph-furniture.test.js` — the print's two non-verse rows. The print's page is fifteen rows and two of them are not verse: the surah band and the basmala. The per-page font carries the page's verse words and its (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafGlyphPage.js`)
 - `tests/mushaf-glyph-rows.test.js` — the page's rows and the gap arithmetic. The renderer draws the print's glyphs; its only arithmetic is the gap that makes a line meet the measure. That arithmetic is here rather than in a view (pins: `../js/domain/mushafGlyphRows.js`)

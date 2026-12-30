@@ -51,6 +51,8 @@ import {
   fileConsole,
   firstAyahOnPage,
   buildFullscreenConsole,
+  fsExitButtonHTML,
+  fsFitButtonHTML,
   fsPlayButtonHTML,
   pageChapters,
 } from './mushafPlayer.js';
@@ -629,13 +631,6 @@ function buildFullscreenControls(
   canNext,
   lang
 ) {
-  // (v5.17.388) THE DOOR BACK. A pinch flips autoFit off through
-  // takeoverManualZoom() and NOTHING in the app ever set it back on - no
-  // control on any surface, and no string in the table waiting for one - so a
-  // reader who zoomed once was in manual zoom for the life of the install.
-  // The door belongs on the page, in the furniture, beside the controls: a door
-  // in another room is not a door, which is exactly how it was lost for weeks.
-  const manualZoom = state.settings?.mushafPrefs?.autoFit === false;
   const sp = state.surahPlayback;
   // (v5.2.23) the SESSION outlives the visible page: turning away from the
   // recited surah must never strand audio without controls (the player bar
@@ -679,19 +674,16 @@ function buildFullscreenControls(
   const orderName = (label) =>
     isRTL(lang) ? label : `${label}. ${t('mushaf.bookOrderNote', lang)}`;
   return `
-    <button type="button" class="icon-btn mushaf-fs-exit" data-action="mushaf-toggle-fullscreen" aria-label="${t('mushaf.fullscreenExit', lang)}" title="${t('mushaf.fullscreenExit', lang)}">
-      ${icon('compress', { size: 18 })}
-    </button>
+    ${fsExitButtonHTML(lang)}
     <!-- (v5.17.384) THE HANDLE: the chrome's own route back, always visible, never
          part of a tap on the page. It sits in the furniture rather than over the
          text, so a reader can reach the toolbar without aiming at a word, and
          the words keep the whole tap for themselves. -->
     <button type="button" class="mushaf-fs-handle" data-action="mushaf-reveal-chrome" aria-label="${t('mushaf.showToolbar', lang)}" title="${t('mushaf.showToolbar', lang)}"><span aria-hidden="true"></span></button>
     <div class="mushaf-fs-controls" data-fs-controls>
-      ${manualZoom ? `<button type="button" class="mushaf-fs-fit" data-action="mushaf-fit-page" aria-label="${t('mushaf.fitPage', lang)}" title="${t('mushaf.fitPage', lang)}">${t('mushaf.fitPage', lang)}</button>` : ''}
       <button type="button" class="icon-btn" data-action="mushaf-open-settings" aria-label="${t('mushaf.settingsTitle', lang)}" title="${t('mushaf.settingsTitle', lang)}">
         ${icon('settings', { size: 18 })}
-      </button>
+      </button>${state.settings?.mushafPrefs?.autoFit === false ? fsFitButtonHTML(lang) : ''}
       <!-- (v5.17.21) The jump drawer, in the mode you actually read in.
            Without it, fullscreen could turn pages by one and nothing else:
            reaching surah 36 meant exiting fullscreen, jumping, and

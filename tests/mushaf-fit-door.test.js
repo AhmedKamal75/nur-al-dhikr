@@ -48,19 +48,17 @@ describe('the door back from manual zoom', () => {
     const view = src('js/views/mushafReader.js');
     assert.match(
       view,
-      /const manualZoom = state\.settings\?\.mushafPrefs\?\.autoFit === false;/,
-      'the fullscreen controls must read the state they are rendering for'
-    );
-    assert.match(
-      view,
-      /manualZoom \? `[^`]*data-action="mushaf-fit-page"[^`]*`/,
+      /autoFit === false \? fsFitButtonHTML\(lang\)/,
       'the control renders only while the page is in manual zoom'
     );
+    const helper = src('js/views/mushafPlayer.js');
+    assert.match(helper, /data-action="mushaf-fit-page"/, 'the button carries its own action');
+    assert.match(helper, /t\('mushaf\.fitPage', lang\)/, 'and its own label');
     // It has to sit inside the fullscreen controls block, which is the furniture
     // the reader already has on the page. A door in another room is not a door.
     const controls = view.slice(view.indexOf('<div class="mushaf-fs-controls"'));
     const block = controls.slice(0, controls.indexOf('</div>'));
-    assert.match(block, /data-action="mushaf-fit-page"/, 'inside .mushaf-fs-controls');
+    assert.match(block, /fsFitButtonHTML\(lang\)/, 'inside .mushaf-fs-controls');
   });
 
   test('one tap returns the page to fitted, and nothing else can', () => {

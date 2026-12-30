@@ -187,6 +187,26 @@ export function buildMushafPlayPick(state) {
  * first ayah (data-from) — while THIS surah recites, the button keeps its
  * stop toggle (no data-from, so the engine's stop branch still wins).
  */
+/** The fullscreen exit button, as markup (extracted with the fit door so
+ * mushafReader stays inside its line budget). */
+export function fsExitButtonHTML(lang) {
+  return `<button type="button" class="icon-btn mushaf-fs-exit" data-action="mushaf-toggle-fullscreen" aria-label="${t('mushaf.fullscreenExit', lang)}" title="${t('mushaf.fullscreenExit', lang)}">${icon('compress', { size: 18 })}</button>`;
+}
+
+/** (v5.17.388) The way back from manual zoom, as markup.
+ *
+ * A pinch flips autoFit off through takeoverManualZoom() and nothing in the app
+ * ever set it back - no control on any surface, and no string in the table
+ * waiting for one - so a reader who zoomed once was in manual zoom for the life
+ * of the install, with the page permanently wider than the screen. The button
+ * renders only while the page is in manual zoom and lives in the fullscreen
+ * controls, on the page: a door in another room is not a door.
+ */
+export function fsFitButtonHTML(lang) {
+  const label = t('mushaf.fitPage', lang);
+  return `<button type="button" class="mushaf-fs-fit" data-action="mushaf-fit-page" aria-label="${label}" title="${label}">${label}</button>`;
+}
+
 export function fsPlayButtonHTML({ recitingThis, multiSurah, surahNumber, pageFrom, lang }) {
   if (multiSurah) {
     return `<button type="button" class="icon-btn ${recitingThis ? 'icon-btn--playing' : ''}" data-action="mushaf-play-pick" aria-label="${t('mushaf.playSurahOnPage', lang)}" title="${t('mushaf.playSurahOnPage', lang)}">
