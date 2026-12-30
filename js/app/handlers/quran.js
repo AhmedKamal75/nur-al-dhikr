@@ -479,6 +479,10 @@ function debugLabels(state) {
     surfaceApp: t('debug.surfaceApp', lang),
     notTraced: t('debug.notTraced', lang),
     quiet: t('debug.quiet', lang),
+    arrivedHeading: t('debug.arrivedHeading', lang),
+    arrivedYes: t('debug.arrivedYes', lang),
+    arrivedNo: t('debug.arrivedNo', lang),
+    arrivedCaveat: t('debug.arrivedCaveat', lang),
   };
 }
 

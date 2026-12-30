@@ -101,10 +101,14 @@ test('the panel says which surfaces and channels it does not cover', () => {
   for (const id of untraced) {
     assert.ok(line.includes(id), `the not-covered line names ${id}: ${line}`);
   }
-  for (const channel of CHANNELS.filter((c) => !c.traced)) {
-    assert.ok(line.includes(channel.id), `the not-covered line names ${channel.id}: ${line}`);
-  }
   const html = buildDebugPanelHTML({}, 'en', 'ms', '');
+  // Channels are no longer named in the coverage line: they have their own list, headed
+  // "Arrived this session", where each one reads arrived or not arrived and the caveat under
+  // it says what not-arrived means. This asserts the list itself, not a sentence about it.
+  for (const channel of CHANNELS) {
+    assert.ok(html.includes(channel.id), `the arrived list names ${channel.id}`);
+  }
+  assert.match(html, /data-debug-channels/, 'the arrived list is in the panel');
   assert.match(html, /data-debug-coverage/, 'the panel renders the line');
   assert.ok(
     html.includes('Not traced yet'),

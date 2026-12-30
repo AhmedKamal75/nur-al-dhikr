@@ -12,7 +12,7 @@
  * wrong on purpose rather than silently absent.
  */
 import { perfSnapshot, perfExport } from '../core/perf.js';
-import { surfaceOf, coverage } from '../core/traceSurfaces.js';
+import { surfaceOf, coverage, CHANNELS } from '../core/traceSurfaces.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -43,6 +43,10 @@ const DEFAULT_LABELS = {
   notTraced: 'Not traced yet',
   quiet: 'traced, nothing recorded yet',
   lastTurn: 'Last turn first',
+  arrivedHeading: 'Arrived this session',
+  arrivedYes: 'arrived',
+  arrivedNo: 'not arrived',
+  arrivedCaveat: 'Not arrived does not mean slow; it means we do not measure it yet.',
   send: 'Send the log',
   clear: 'Clear',
 };
@@ -233,14 +237,30 @@ export function surfaceGroups(snapshot = perfSnapshot(), limitPerSurface = 12) {
 export function coverageLine(labels, snapshot = perfSnapshot()) {
   const state = coverage(snapshot);
   const parts = [];
-  const missing = [...state.untraced, ...state.untracedChannels];
-  if (missing.length) {
-    parts.push(`${label(labels, 'notTraced')}: ${missing.join(', ')}`);
+  if (state.untraced.length) {
+    parts.push(`${label(labels, 'notTraced')}: ${state.untraced.join(', ')}`);
   }
   if (state.quiet.length) {
     parts.push(`${state.quiet.join(', ')}: ${label(labels, 'quiet')}`);
   }
   return parts.join(' · ');
+}
+
+/**
+ * THE CHANNELS, AS WHAT ARRIVED RATHER THAN WHAT WE DECLARED.
+ *
+ * (2026-12-30, Main) A channel is covered when a line carrying this session's token has
+ * arrived in this snapshot, and there is no flag to set - so this list is a reading of the
+ * ring, not a promise about the code. «واصل» is "arriving", not "working": the panel says
+ * what reached it and never what the app does well, and the caveat under the list says the
+ * rest.
+ */
+export function channelRows(labels, snapshot = perfSnapshot()) {
+  const state = coverage(snapshot);
+  return CHANNELS.map((channel) => {
+    const arrived = state.arrivedChannels.includes(channel.id);
+    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${channel.id}</span><span class="debug-panel__channel-state">${label(labels, arrived ? 'arrivedYes' : 'arrivedNo')}</span></li>`;
+  }).join('');
 }
 
 /** The grouped trace as the panel renders it: one heading per surface, newest first. */
@@ -294,6 +314,9 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          reader had to scroll past everything to find out the panel could not see the
          service worker or the network. A caveat below the fold is a caveat not read. -->
     <p class="debug-panel__coverage" data-debug-coverage>${coverageLine(labels, snapshot)}</p>
+    <p class="debug-panel__units">${label(labels, 'arrivedHeading')}</p>
+    <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>
+    <p class="debug-panel__caveat">${label(labels, 'arrivedCaveat')}</p>
     <p class="debug-panel__units">${label(labels, 'units')}</p>
     ${rows ? `<ul class="debug-panel__rows">${rows}</ul>` : ''}
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'slowest')}</span><span class="debug-panel__value">${
@@ -362,6 +385,13 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   }
   lines.push('');
   lines.push(coverageLine(labels, snapshot));
+  lines.push('');
+  lines.push(label(labels, 'arrivedHeading'));
+  for (const channel of CHANNELS) {
+    const arrived = coverage(snapshot).arrivedChannels.includes(channel.id);
+    lines.push(`${channel.id}: ${label(labels, arrived ? 'arrivedYes' : 'arrivedNo')}`);
+  }
+  lines.push(label(labels, 'arrivedCaveat'));
   lines.push('');
   lines.push('--- raw record');
   lines.push(perfExport());

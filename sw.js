@@ -163,6 +163,7 @@ const APP_SHELL = [
   'js/core/pageTrace.js',
   'js/core/methodTrace.js',
   'js/core/traceSurfaces.js',
+  'js/core/traceChannel.js',
   'js/core/perf.js',
   'js/views/debugPanel.js',
   'js/core/utils.js',

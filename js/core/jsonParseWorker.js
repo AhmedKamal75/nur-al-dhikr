@@ -20,6 +20,22 @@
  */
 let jsonParseWorker = null;
 let jsonParseReqId = 0;
+// (2026-12-30, the transport head) THIS WORKER'S WORK HAS NO SCREEN, so its lines travel to
+// the page's ring over js/core/traceChannel.js with the session token the page hands it.
+// Without a token it reports nothing - the token IS the mark, and a marker string the page
+// wrote itself must never count as this thread's work.
+let jsonParseTraceToken = null;
+
+export function setJsonWorkerTraceToken(token) {
+  jsonParseTraceToken = token || null;
+  if (jsonParseWorker && jsonParseTraceToken) {
+    try {
+      jsonParseWorker.postMessage({ traceToken: jsonParseTraceToken });
+    } catch {
+      /* a worker that cannot be told is a worker that reports nothing */
+    }
+  }
+}
 // (v4.3) pending parse requests keyed by request id, routed by ONE persistent
 // listener through routeWorkerReply() — extracted so the v4.1 cross-resolution
 // bug class (parallel parses resolving each other's documents) has a direct
@@ -50,10 +66,26 @@ export function routeWorkerReply(pending, msg) {
 
 function ensureWorker() {
   if (jsonParseWorker) return jsonParseWorker;
-  const src = `self.onmessage = (e) => {
+  const src = `let traceToken = null;
+  const report = (ms, bytes) => {
+    if (!traceToken) return;
     try {
-      self.postMessage({ id: e.data.id, ok: true, value: JSON.parse(e.data.text) });
+      const bc = new BroadcastChannel('nur-trace');
+      bc.postMessage({ token: traceToken, channel: 'worker', name: 'jsonParse', ms, bytes, at: Date.now() });
+      bc.close();
+    } catch (e) {
+      /* a transport that refuses is not a reason to fail the parse */
+    }
+  };
+  self.onmessage = (e) => {
+    if (e.data && e.data.traceToken) { traceToken = e.data.traceToken; return; }
+    const started = performance.now();
+    try {
+      const value = JSON.parse(e.data.text);
+      report(performance.now() - started, String(e.data.text || '').length);
+      self.postMessage({ id: e.data.id, ok: true, value });
     } catch (err) {
+      report(performance.now() - started, String(e.data.text || '').length);
       self.postMessage({ id: e.data.id, ok: false, message: String(err && err.message) });
     }
   };`;
@@ -64,6 +96,13 @@ function ensureWorker() {
     jsonParseWorker = new Worker(blobUrl);
   } finally {
     URL.revokeObjectURL(blobUrl);
+  }
+  if (jsonParseTraceToken) {
+    try {
+      jsonParseWorker.postMessage({ traceToken: jsonParseTraceToken });
+    } catch {
+      /* see setJsonWorkerTraceToken */
+    }
   }
   jsonParseWorker.addEventListener('message', (ev) => {
     routeWorkerReply(pendingParses, ev.data);

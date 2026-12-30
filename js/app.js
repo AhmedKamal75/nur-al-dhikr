@@ -15,7 +15,9 @@
  * releases, and v5.17.260's branch dropped a precache entry with every gate
  * green because only one direction was ever checked.
  */
-import { perfInstall } from './core/perf.js';
+import { perfIngest, perfInstall, perfSetTraceToken } from './core/perf.js';
+import { newTraceToken, subscribeTraceIngest } from './core/traceChannel.js';
+import { setJsonWorkerTraceToken } from './core/jsonParseWorker.js';
 import { boot } from './app/boot.js';
 import { renderErrorScreen } from './app/drawer.js';
 
@@ -23,6 +25,25 @@ import { renderErrorScreen } from './app/drawer.js';
 // the first tick: a harness that read it earlier got `undefined` and measured
 // nothing, which is worse than an error.
 perfInstall();
+
+/**
+ * (2026-12-30, the transport head) THE PAGE ISSUES THE MARK, THE WORKERS CARRY IT.
+ *
+ * A line from another thread counts only when it carries this session's token, which the
+ * page mints here and hands to the worker. So a channel is "arrived" because a line arrived
+ * - never because the code declares it - and the panel's sentence is a reading of the ring
+ * rather than a promise about the source.
+ */
+const traceToken = newTraceToken();
+perfSetTraceToken(traceToken);
+subscribeTraceIngest(traceToken, (line) => {
+  try {
+    perfIngest(line);
+  } catch {
+    /* the instrument must never be the thing that breaks boot */
+  }
+});
+setJsonWorkerTraceToken(traceToken);
 
 boot().catch((err) => {
   // Belt-and-braces twin of boot()'s own try/catch: a rejection BEFORE the

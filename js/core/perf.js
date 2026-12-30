@@ -127,6 +127,52 @@ export function perfMark(name, ms, extra, source = 'app') {
 }
 
 /**
+ * ACCEPT ONE LINE THAT ARRIVED FROM ANOTHER THREAD (2026-12-30, the transport head).
+ *
+ * A worker's work is invisible to a main-thread trace, so a line it writes is carried here
+ * over js/core/traceChannel.js and pushed into the same ring - one stream, one export, one
+ * snapshot. The entry keeps `source: 'channel'` and the channel's id, which is what the
+ * panel reads to say which channels have arrived this session; the session token is NOT
+ * stored, because the token is the mark and not a fact about the work.
+ *
+ * The switch gates this exactly as it gates everything else: with the log off, nothing is
+ * kept and the panel claims nothing.
+ */
+let traceToken = null;
+
+/**
+ * THE RING REMEMBERS THE SESSION'S TOKEN, so the gate is here and not only at the
+ * subscription. Main's third mutant: the page writing a line that carries the worker's NAME
+ * must not make the worker look traced. A line with no token, or another session's, is not
+ * accepted - the marker alone buys nothing.
+ */
+export function perfSetTraceToken(token) {
+  traceToken = token ? String(token) : null;
+}
+
+export function perfIngest(line) {
+  if (!line || typeof line !== 'object') return null;
+  if (!line.channel || !line.name) return null;
+  if (!traceToken || String(line.token) !== traceToken) return null;
+  if (!verbose) return null;
+  const entry = {
+    at: Math.round(now() - bootAt),
+    name: String(line.name),
+    ms: Math.round(Number(line.ms) || 0),
+    source: 'channel',
+    channel: String(line.channel),
+  };
+  for (const [key, value] of Object.entries(line)) {
+    if (['token', 'channel', 'name', 'ms', 'at'].includes(key)) continue;
+    if (value === undefined || value === null || typeof value === 'object') continue;
+    entry[key] = value;
+  }
+  last = entry;
+  if (entry.ms > 0 && (!slowest || entry.ms > slowest.ms)) slowest = { ...entry };
+  return push(entry);
+}
+
+/**
  * Time a block. Returns the function to call when the block ends.
  *
  *   const end = perfSpan('mushafSwipe.surfaces');

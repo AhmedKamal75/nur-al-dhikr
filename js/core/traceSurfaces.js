@@ -62,10 +62,11 @@ export const SURFACES = [
  * it does not.
  */
 export const CHANNELS = [
-  { id: 'service worker', traced: false },
-  { id: 'storage', traced: false },
-  { id: 'network', traced: false },
-  { id: 'background work', traced: false },
+  { id: 'worker' },
+  { id: 'service worker' },
+  { id: 'storage' },
+  { id: 'network' },
+  { id: 'background work' },
 ];
 
 /**
@@ -101,12 +102,20 @@ export function surfaceOf(entry) {
 export function coverage(snapshot) {
   const entries = Array.isArray(snapshot && snapshot.entries) ? snapshot.entries : [];
   const seen = new Set();
+  const arrived = new Set();
   for (const entry of entries) {
     if (entry && entry.source === 'harness') continue;
+    if (entry && entry.source === 'channel' && entry.channel) {
+      arrived.add(String(entry.channel));
+      continue;
+    }
     seen.add(surfaceOf(entry));
   }
   const quiet = SURFACES.filter((s) => s.traced && !seen.has(s.id)).map((s) => s.id);
   const untraced = SURFACES.filter((s) => !s.traced).map((s) => s.id);
-  const untracedChannels = CHANNELS.filter((c) => !c.traced).map((c) => c.id);
-  return { quiet, untraced, untracedChannels };
+  // A CHANNEL IS ARRIVED OR IT IS NOT, and there is no flag to set: the only evidence is a
+  // line carrying this session's token, in this snapshot.
+  const arrivedChannels = CHANNELS.filter((c) => arrived.has(c.id)).map((c) => c.id);
+  const untracedChannels = CHANNELS.filter((c) => !arrived.has(c.id)).map((c) => c.id);
+  return { quiet, untraced, arrivedChannels, untracedChannels };
 }
