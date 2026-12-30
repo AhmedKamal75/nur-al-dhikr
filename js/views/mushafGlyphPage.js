@@ -175,9 +175,24 @@ export { MEASURE_PX, GLYPH_SIZE_PX, LINE_PITCH_PX };
  * reader because the reader's size is capped by its own structure test.
  */
 export function glyphHostHTML(pageNumber, glyphRows, furniture, ready, textHTML) {
-  const attrs = ready ? 'data-revealed="1" data-ready="1"' : 'hidden';
-  const text = ready
-    ? textHTML.replace('<div class="mushaf-lines">', '<div class="mushaf-lines" hidden>')
-    : textHTML;
-  return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" ${attrs}>${glyphFrameHTML()}${glyphPageHTML(glyphRows, furniture)}</div>${text}`;
+  if (!ready) {
+    return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" hidden>${glyphFrameHTML()}${glyphPageHTML(glyphRows, furniture)}</div>${textHTML}`;
+  }
+  // IF THE RENDER CLAIMS THE STATE, IT PRODUCES THE WHOLE STATE IT CAN.
+  //
+  // The family is a pure function of the page, so the render writes it. Leaving
+  // it to the reveal pass is what drew a page of numbered circles on a warm
+  // load: the face was already in `document.fonts`, the render declared the page
+  // revealed on the first paint, the pass had nothing to do for a revealed host,
+  // and the elements never carried `qcf-v2-p${page}` at all. The measurements
+  // (size, measure, pitch, the gap fit) are still the pass's work - they need a
+  // sheet to measure - and it applies them once to a revealed host without ever
+  // un-drawing it.
+  const family = fontFamilyFor(pageNumber);
+  const glyphs = glyphPageHTML(glyphRows, furniture).replace(
+    '<div class="mushaf-lines mushaf-lines--glyph">',
+    `<div class="mushaf-lines mushaf-lines--glyph" style="--mushaf-glyph-family: &quot;${family}&quot;">`
+  );
+  const text = textHTML.replace('<div class="mushaf-lines">', '<div class="mushaf-lines" hidden>');
+  return `<div class="mushaf-glyph-host" data-glyph-page="${Number(pageNumber)}" data-revealed="1" data-ready="1">${glyphFrameHTML()}${glyphs}</div>${text}`;
 }

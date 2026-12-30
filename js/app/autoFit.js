@@ -1357,9 +1357,52 @@ function ensureGlyphObserver() {
  * still arriving says so, so a slow connection reads as arriving rather than as
  * broken.
  */
+/**
+ * The screen's metrics and the gap fit, applied to hosts that are already
+ * revealed and have not been fitted yet. Idempotent through `data-fitted`, and
+ * it never touches `hidden` - fitting a page must not be able to un-draw it.
+ */
+function fitRevealedHosts(hosts) {
+  const unfitted = hosts.filter(
+    (h) => h.dataset.revealed === '1' && h.dataset.fitted !== '1' && !h.hidden
+  );
+  if (!unfitted.length) return;
+  const widths = unfitted
+    .map((h) => {
+      const pageEl = h.closest('.mushaf-page');
+      return pageEl ? pageEl.getBoundingClientRect().width : 0;
+    })
+    .filter((w) => w > 0);
+  const screenMetrics = widths.length ? metricsFor(Math.min(...widths)) : null;
+  for (const host of unfitted) {
+    const root = host.querySelector('.mushaf-lines--glyph');
+    if (!root) continue;
+    if (screenMetrics) {
+      root.style.setProperty('--mushaf-glyph-measure', `${screenMetrics.measure.toFixed(1)}px`);
+      root.style.setProperty('--mushaf-glyph-size', `${screenMetrics.size.toFixed(2)}px`);
+      root.style.setProperty('--mushaf-glyph-pitch', `${screenMetrics.pitch.toFixed(2)}px`);
+    }
+    const report = fitGlyphLines(root, root.getBoundingClientRect().width);
+    host.dataset.maxGap = String(+report.maxGap.toFixed(2));
+    host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
+    host.dataset.centredLines = report.centred.join(',');
+    host.dataset.fitted = '1';
+  }
+}
+
 function revealReadyGlyphPages() {
   const hosts = [...document.querySelectorAll('.mushaf-glyph-host')];
   if (!hosts.length) return;
+  // (2026-12-30, reviewer) A HOST THE RENDER DECLARED REVEALED STILL NEEDS THE
+  // SCREEN'S MEASUREMENTS. The render can write the family (it is a pure
+  // function of the page) and the attributes, but it cannot measure a sheet, so
+  // the size, the measure, the pitch and the gap fit are still this pass's work.
+  // Without this line a warm load - where the face is already in `document.fonts`
+  // so the render claims revealed on the first paint - drew a page of numbered
+  // circles: the face was loaded, the elements never carried its family, and
+  // nothing corrected it, because a revealed host was not this function's
+  // business any more. Apply the measurements once, and never un-reveal.
+  fitRevealedHosts(hosts);
   const waiting = hosts.filter((h) => h.dataset.revealed !== '1');
   if (!waiting.length) return;
   // Not yet: some page on screen has neither a face nor a reason.
@@ -1414,6 +1457,7 @@ function revealReadyGlyphPages() {
     host.dataset.maxGap = String(+report.maxGap.toFixed(2));
     host.dataset.overBound = report.overBound.map((l) => l.line).join(',');
     host.dataset.centredLines = report.centred.join(',');
+    host.dataset.fitted = '1';
   }
 }
 

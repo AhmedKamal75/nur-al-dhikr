@@ -84,6 +84,22 @@ test('the render emits exactly the attributes the reveal writes, so a patch has 
   assert.ok(!/\shidden[\s>]/.test(tag), 'and does not carry hidden');
 });
 
+test('a revealed page carries its own face, not just the attributes', () => {
+  // (2026-12-30, reviewer) THE ATTRIBUTES WERE GREEN ON A PAGE OF CIRCLES. On a
+  // warm load the face is already in document.fonts, so the render claims the
+  // page revealed on the first paint - and the reveal pass, which used to write
+  // the family, had nothing to do for a revealed host. The elements carried no
+  // qcf-v2-pN at all and every glyph drew as a numbered circle. So the guard has
+  // to assert the FACE, not the flag.
+  markGlyphFontReady(2);
+  const html = renderMushaf(mushafStateWithPage(2), {});
+  assert.match(
+    html,
+    /class="mushaf-lines mushaf-lines--glyph" style="--mushaf-glyph-family: &quot;qcf-v2-p2&quot;"/,
+    "the glyph root carries the page's own family"
+  );
+});
+
 test('lazyData imports what it calls - the one-line bug that cost a day', () => {
   // 69c86bc1 called markGlyphFontReady without importing it: the throw was
   // swallowed by the fetch's .catch, every font reported failure, and the page
