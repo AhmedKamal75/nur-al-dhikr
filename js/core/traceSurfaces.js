@@ -62,11 +62,28 @@ export const SURFACES = [
  * it does not.
  */
 export const CHANNELS = [
-  { id: 'service worker', traced: false, wrapped: ['sw.'] },
-  { id: 'storage', traced: false, wrapped: ['storage.'] },
-  { id: 'network', traced: false, wrapped: ['fetch.'] },
-  { id: 'background work', traced: false, wrapped: ['timer.'] },
+  { id: 'service worker', traced: false },
+  { id: 'storage', traced: false },
+  { id: 'network', traced: false },
+  { id: 'background work', traced: false },
 ];
+
+/**
+ * A CHANNEL IS NOT PROVABLE FROM SOURCE TEXT, and pretending otherwise is how the panel
+ * would stop saying the true thing.
+ *
+ * Main's mutant on 045e799c: the service worker declared traced with `perfMark('sw.cache',
+ * 0, {})` inside a function nothing calls, in a page module rather than in the worker. A
+ * source match passes, the panel stops naming the channel, and no worker line ever appears -
+ * silence reading as health, which is the one failure he told us to stop. It is worse than
+ * dead code in the wrong file: sw.js does not import perf.js at all, and even if it did the
+ * worker would write into its own copy of the ring while the panel reads the page's.
+ *
+ * So there is no `wrapped` list here on purpose. A channel becomes traced only when a test
+ * shows a line written in that channel arriving in the page's snapshot; until then it stays
+ * false and the panel keeps naming it. The guard fails if anyone sets one true without that
+ * test, which is the one place a source match must refuse rather than pass.
+ */
 
 /** Which surface one trace entry belongs to. Unknown lines belong to the app itself. */
 export function surfaceOf(entry) {

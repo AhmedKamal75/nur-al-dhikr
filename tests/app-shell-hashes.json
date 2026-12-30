@@ -125,7 +125,7 @@
     "js/core/theme.js": "dbcba0a6480a8d8d5a3fb3f01efb98cd02d1b3ea41d3e0d7853ea2758c09b352",
     "js/core/pageTrace.js": "21e9ee6c041546c0378142ed41e1acd2cb726fc7b09c5defacf6a5915dc4db31",
     "js/core/methodTrace.js": "ff815ab1e1b15f30e792c248ee69c4d4e75d05d861e51e183b70be7413206db3",
-    "js/core/traceSurfaces.js": "d0e59e5b4dcf07d4e0c55dd30a1342e4b8e3b8e478dbbc0ec250f87152c5fd6e",
+    "js/core/traceSurfaces.js": "d8655eaa6e8ddbb68eef4a906cdb8432273f5540c7509f5d36be3fd52cfe6db9",
     "js/core/perf.js": "c409399f18855d9953a7a8d052103477b638f6d1ea3808ae509e960f570b3972",
     "js/views/debugPanel.js": "ddd9f9d25c64235c5e5573d88a220ce88057eb032b88eb607a47d1cd05587855",
     "js/core/utils.js": "0588e0fb7d6140730314d2a56fda84f30c60384af9a0e6b9b38e06dff03ec110",

@@ -48,12 +48,20 @@ test('the instrument has one door, in Settings -> Developer options', () => {
 const TRACE_CALL =
   /(?:traced|traceSync|traceAsync|traceMark|traceRoute|traceDrawn|perfSpan|perfMark)\(\s*['"`]/;
 
+/**
+ * COMMENTS ARE NOT CALLS. Main's second mutant on this guard quoted the call inside a
+ * comment - `// traceSync('render.hadith', {}, () => null) is the next head` - and the regex
+ * matched the quotation. The pattern now reads the source with its comments removed, so a
+ * note about the next head cannot stand in for the call it describes.
+ */
+const withoutComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+
 function wrappedIn(sources, name) {
   const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const shape = name.endsWith('.')
     ? new RegExp(`${TRACE_CALL.source}${esc}[A-Za-z0-9_.]*['"\`]`)
     : new RegExp(`${TRACE_CALL.source}${esc}['"\`]`);
-  return shape.test(sources);
+  return shape.test(withoutComments(sources));
 }
 
 test('every surface declared traced is actually wrapped, and every wrap is declared', () => {
@@ -73,15 +81,17 @@ test('every surface declared traced is actually wrapped, and every wrap is decla
       );
     }
   }
-  for (const channel of CHANNELS) {
-    for (const name of channel.wrapped || []) {
-      assert.equal(
-        wrappedIn(sources, name),
-        channel.traced,
-        `${channel.id}: registry says traced=${channel.traced}, the code ${wrappedIn(sources, name) ? 'calls' : 'does not call'} a trace wrapper for ${name}`
-      );
-    }
-  }
+  // A CHANNEL CANNOT BE FLIPPED BY SOURCE TEXT AT ALL. Main's mutant: the service worker
+  // declared traced with a `perfMark('sw.cache', ...)` inside a function nothing calls, in a
+  // page module rather than in the worker - a source match that proves nothing, and the panel
+  // would stop naming a channel it still cannot see. So the guard refuses: a channel stays
+  // untraced until a test shows a line from that channel arriving in the page's snapshot.
+  const declaredTraced = CHANNELS.filter((c) => c.traced).map((c) => c.id);
+  assert.deepEqual(
+    declaredTraced,
+    [],
+    `a channel may only be declared traced with a runtime arrival test behind it; none exists yet, and a source match must never flip one: ${declaredTraced.join(', ')}`
+  );
 });
 
 test('the panel says which surfaces and channels it does not cover', () => {
