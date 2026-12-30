@@ -22,6 +22,16 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.390 - Six du'a cards corrected
+
+Date: 2026-12-30
+
+- Six du'a cards cited a narration that does not carry their words, or were titled for something their text does not say. The wording now comes from the source, the titles match the text, and the virtue sentence is gone wherever it belonged to a different narration. Where we could not confirm a grade, the card says so instead of borrowing one.
+
+Arabic title: ست بطاقات دعاء صُحّحت
+
+Arabic: ست بطاقات دعاء كانت تنسب لفظها إلى حديث لا يحمله، أو تعنون بما لا يقوله متنها. صُحّح اللفظ من المصدر، وصُحّح العنوان، وحُذف فضل الدعاء حيث كان لرواية أخرى. وحيث لم نستطع تأكيد درجة الحديث، صارت البطاقة تقول ذلك بدل أن تستعير درجة غيرها.
+
 ## v5.17.389 - Three cards now point where their words are
 
 Date: 2026-12-30

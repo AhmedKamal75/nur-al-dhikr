@@ -1,3 +1,7 @@
+# v5.17.390 - Six du'a cards corrected
+
+- Six du'a cards cited a narration that does not carry their words, or were titled for something their text does not say. The wording now comes from the source, the titles match the text, and the virtue sentence is gone wherever it belonged to a different narration. Where we could not confirm a grade, the card says so instead of borrowing one.
+
 # v5.17.389 - Three cards now point where their words are
 
 - Three du'as cited a narration that did not contain their words. The words and the citation now come from the same narration. One of them was titled for buying and its words are for marrying, so its title changed too.
