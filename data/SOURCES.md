@@ -422,3 +422,14 @@ The two idgham groups use rule-level facts from LPMQ, *Pedoman Tajwid Sistem War
 Location leads adapted from cpfair/quran-tajweed contributors (https://github.com/cpfair/quran-tajweed), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: mapped to the bundled corpora using letter-skeleton coordinates and checked raw token indexes. No Quran text was imported or edited. The table contains 71 leads; 70 nonconflicted leads are enabled for LPMQ only. All per-site LPMQ visual verification remains Unknown. 11:42 is excluded, not silently assigned a different rule. The cited source has an internal Chapter I/II disagreement, disclosed in the app. Its teacher clause is Bab I D.2, printed page 2 (PDF page 11).
 
 Dar Al-Ma'arifah is referenced observationally only: https://archive.org/details/Tajweed-Quran-Arabic-114638. No publisher palette or layout is copied. Pending observations remain pending. This is a partial teaching-scope extension, not a complete implementation of either printed color scheme.
+
+## Du'a card titles (2026-12-30)
+
+A card's title describes the occasion in plain words — "Praise After Eating",
+"Dua When Fasting People Break Their Fast at Your Table", "Morning Protection
+(×3)". Transliterated openings are not used as titles here: the library is a
+list a reader scans, a transliteration is no help to the Arabic reader it was
+quoted for, and 323 of the 329 cards already read this way. The adhkar data
+uses transliterations and that is its own convention, not this one. The cards
+that still carry a transliterated title are brought to this convention as they
+are touched, not in one sweep.

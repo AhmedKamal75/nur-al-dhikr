@@ -162,8 +162,8 @@
           "id": "glm-topical-me-002",
           "category_id": "dua-morning",
           "title": {
-            "en": "Allahumma Bika Amsayna",
-            "ar": "اللهم بك أمسينا"
+            "en": "Evening Dua",
+            "ar": "دعاء المساء"
           },
           "arabic": "اَللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
           "transliteration": "Allahumma bika amsaina wa bika asbahna wa bika nahya wa bika namutu wa ilaykal-maseer.",
@@ -179,7 +179,10 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Wording matches Sunan Ibn Majah 3868, whose evening form ends al-masir. Jami' at-Tirmidhi 3391 carries the same opening; its evening form ends an-nushur. No grade recorded: the Sahih previously shown came with Jami' at-Tirmidhi 3391, which does not carry this wording, and the corpus carries no grading field."
+            "notes": "Wording matches Sunan Ibn Majah 3868, whose evening form ends al-masir. Jami' at-Tirmidhi 3391 carries the same opening; its evening form ends an-nushur. No grade recorded: the Sahih previously shown came with Jami' at-Tirmidhi 3391, which does not carry this wording, and the corpus carries no grading field.",
+            "reference_ar": {
+              "notes": "حُذف فضل الدعاء: الحديث المذكور (الترمذي 3391) رواية أخرى، ولفظ هذا الدعاء عند ابن ماجه 3868."
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -252,8 +255,8 @@
           "id": "glm-topical-me-004",
           "category_id": "dua-morning",
           "title": {
-            "en": "As'aluka 'Ilman Nafi'an",
-            "ar": "أسألك علماً نافعاً"
+            "en": "Dua for Knowledge and Provision",
+            "ar": "دعاء العلم والرزق"
           },
           "arabic": "اَللَّهُمَّ إِنِّي أَسْأَلُكَ الْعِلْمَ النَّافِعَ وَالرِّزْقَ الطَّيِّبَ وَالْعَمَلَ الْمَتَقَبَّلَ",
           "transliteration": "Allahumma inni as'alukal-‘ilman-nafi'a war-rizqat-tayyiba wal-‘amalal-mutaqabbal.",
@@ -342,8 +345,8 @@
           "id": "glm-topical-me-006",
           "category_id": "dua-morning",
           "title": {
-            "en": "Bismillah Alladhi La Yadurru (×3)",
-            "ar": "بسم الله الذي لا يضر مع اسمه شيء (×3)"
+            "en": "Morning Protection (×3)",
+            "ar": "حصن الصباح (×3)"
           },
           "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
           "transliteration": "Bismillahilladhi la yadurru ma'asmashi shay-un fil-ardi wa la fis-samai wa huwas-sami'ul-aleem.",
@@ -798,7 +801,10 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Also in Sunan Abi Dawud 3850 and Sunan Ibn Majah 3283. No grade recorded: the Sahih previously shown came from Sahih Muslim 2715, which does not carry these words, and the corpus carries no grading field."
+            "notes": "Also in Sunan Abi Dawud 3850 and Sunan Ibn Majah 3283. No grade recorded: the Sahih previously shown came from Sahih Muslim 2715, which does not carry these words, and the corpus carries no grading field.",
+            "reference_ar": {
+              "notes": "لا حكم مذكور: الصحّة كانت لمسلم 2715، ولفظ الدعاء عند الترمذي 3457 وأبي داود 3850 وابن ماجه 3283."
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -843,7 +849,10 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "Also in Sunan Ibn Majah 1747. No grade recorded: the corpus carries no grading field, and the Hasan previously shown belonged to Jami' at-Tirmidhi 807, which does not carry these words."
+            "notes": "Also in Sunan Ibn Majah 1747. No grade recorded: the corpus carries no grading field, and the Hasan previously shown belonged to Jami' at-Tirmidhi 807, which does not carry these words.",
+            "reference_ar": {
+              "notes": "لا حكم مذكور: الحسن كان للترمذي 807، ولفظ الدعاء عند أبي داود 3854 وابن ماجه 1747."
+            }
           },
           "grade": "Unknown",
           "custom_grade": {
@@ -4159,7 +4168,7 @@
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The card cites Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording.",
+            "notes": "The card used to cite Sahih al-Bukhari 5376, which is the instruction to say Bismillah and eat with the right hand, not this wording.",
             "citation_note": "No narration we can point at for this wording.",
             "reference_ar": {
               "citation_note": "لا روايةَ نستطيع الإحالة إليها لهذا اللفظ.",
