@@ -1,3 +1,7 @@
+# v5.17.399 - The timing log now says what it measures and what it does not
+
+- The timing log now says what it measures and what it does not. A line it did not measure no longer prints as a zero, a part of the app it does not cover yet says so instead of going quiet, and the numbers are the first thing you see when you open it.
+
 # v5.17.398 - The timing log is in Settings, under Developer options
 
 - The timing log is now in Settings, under Developer options, and it reaches more of the app than the mushaf did. It also says in its own panel which parts of the app it does not cover yet, so a quiet log is not mistaken for a fast app. And the slowest line now names the slowest thing, including a stall you feel.

@@ -13,6 +13,7 @@
  */
 import { perfSnapshot, perfExport } from '../core/perf.js';
 import { surfaceOf, coverage, CHANNELS, SURFACES } from '../core/traceSurfaces.js';
+import { prefetchPlan } from '../core/fontPrefetch.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -329,6 +330,15 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <!-- (2026-12-30, Main) WHICH MODE THE PREFETCH IS IN, on the panel rather than in
+         someone's head: a page that arrives smooth and a page that waits have their reason
+         here. saveData and a 2G-class connection get the page being drawn and nothing ahead,
+         so the reader is never charged a megabyte he did not ask for. Technical line, English
+         like the rest of the log, no reader-facing words added. -->
+    <p class="debug-panel__line" data-debug-prefetch><span class="debug-panel__label">prefetch</span><span class="debug-panel__value">${(() => {
+      const plan = prefetchPlan(typeof navigator !== 'undefined' ? navigator.connection : null);
+      return `${plan.reason} \u00b7 ${plan.ahead} ahead`;
+    })()}</span></p>
     <p class="debug-panel__units">${label(labels, 'channelHeading')}</p>
     <ul class="debug-panel__channels" data-debug-surfaces>${surfaceStateRows(labels, snapshot)}</ul>
     <ul class="debug-panel__channels" data-debug-channels>${channelRows(labels, snapshot)}</ul>

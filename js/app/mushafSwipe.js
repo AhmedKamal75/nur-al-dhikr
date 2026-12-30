@@ -2,6 +2,7 @@ import { store, actions } from '../core/state.js';
 import { VIEWS } from '../core/config.js';
 import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
+import { prefetchFacesAround } from '../core/fontPrefetch.js';
 import { traceRoute } from '../core/methodTrace.js';
 import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
 import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
@@ -569,6 +570,14 @@ export function initMushafSwipe() {
     if (prepared || gesture || settling || active || !motion()) return;
     if (state.activeView !== VIEWS.MUSHAF) return;
     const page = mushafRoutePage(state).page;
+    // (2026-12-30, Main) THE FACES FOR THE PAGES HE IS HEADING TOWARDS, fetched while he is
+    // reading this one. Measured before this: the first read of every page paid its face
+    // inside the turn (835-1109ms, the slowest line in his own record) and the page drew as
+    // text and then re-drew as print when the face landed - the flicker he filmed. It lives
+    // here rather than in the reader because this is where the mushaf knows which page the
+    // reader is on and where he is going, and because the reader is a page-render module
+    // with a line ceiling of its own.
+    prefetchFacesAround(page, 1);
     const book = liveBook();
     if (!book || book.dataset.mushafPage !== String(page)) {
       // The reader has not drawn this page yet. A cold open can take seconds to
@@ -716,6 +725,10 @@ export function initMushafSwipe() {
     cleanup(g);
     // The turn is over: the next one can be built now, while nothing is happening.
     schedulePrepare();
+    // (2026-12-30, Main) AND THE FACES FOR THE PAGES HE IS HEADING TOWARDS ARE FETCHED NOW,
+    // not when he turns to them. The line for it is written before the work starts, so the
+    // record shows the prefetch beginning before the gesture that needs it.
+    prefetchFacesAround(destination(g, turn === 'prev' ? -1 : 1), turn === 'prev' ? -1 : 1);
   }
   const abort = () => {
     const g = gesture;

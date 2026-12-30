@@ -161,6 +161,7 @@ const APP_SHELL = [
   'js/core/idb/openDB.js',
   'js/core/theme.js',
   'js/core/pageTrace.js',
+  'js/core/fontPrefetch.js',
   'js/core/methodTrace.js',
   'js/core/traceSurfaces.js',
   'js/core/traceChannel.js',

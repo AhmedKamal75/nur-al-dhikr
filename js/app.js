@@ -18,6 +18,8 @@
 import { perfIngest, perfInstall, perfSetTraceToken } from './core/perf.js';
 import { newTraceToken, subscribeTraceIngest } from './core/traceChannel.js';
 import { setJsonWorkerTraceToken } from './core/jsonParseWorker.js';
+import { setFontPrefetchFetcher } from './core/fontPrefetch.js';
+import { ensureGlyphFontFace } from './app/lazyData.js';
 import { boot } from './app/boot.js';
 import { renderErrorScreen } from './app/drawer.js';
 
@@ -44,6 +46,10 @@ subscribeTraceIngest(traceToken, (line) => {
   }
 });
 setJsonWorkerTraceToken(traceToken);
+
+// The page-face prefetch asks the app layer for the fetch, once, here: core must not import
+// app and a view must not either, so the wiring lives where both are visible.
+setFontPrefetchFetcher(ensureGlyphFontFace);
 
 boot().catch((err) => {
   // Belt-and-braces twin of boot()'s own try/catch: a rejection BEFORE the

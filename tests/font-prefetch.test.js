@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  prefetchPlan,
+  pagesAhead,
+  AHEAD_GOOD,
+  AHEAD_MEDIUM,
+  AHEAD_MINIMAL,
+} from '../js/core/fontPrefetch.js';
+
+/**
+ * (2026-12-30, Main) NEVER SPEND HIS DATA QUIETLY. Four faces is most of a megabyte, so the
+ * plan backs off on an explicit data-saver and on a 2G-class connection, and the reason it
+ * chose travels with the decision so the panel can say which mode it is in.
+ */
+test('the prefetch plan backs off on a metered or slow connection', () => {
+  assert.deepEqual(prefetchPlan({ saveData: true, effectiveType: '4g' }), {
+    ahead: AHEAD_MINIMAL,
+    reason: 'save-data',
+  });
+  assert.deepEqual(prefetchPlan({ effectiveType: '2g' }), { ahead: AHEAD_MINIMAL, reason: 'slow' });
+  assert.deepEqual(prefetchPlan({ effectiveType: '3g' }), {
+    ahead: AHEAD_MEDIUM,
+    reason: 'medium',
+  });
+  assert.deepEqual(prefetchPlan({ effectiveType: '4g' }), { ahead: AHEAD_GOOD, reason: 'good' });
+  // No connection API at all is not a reason to fetch nothing: it is a browser that does not
+  // say, and the reader still benefits.
+  assert.deepEqual(prefetchPlan(null), { ahead: AHEAD_GOOD, reason: 'good' });
+});
+
+test('the plan looks in the direction of travel, and never off the end of the mushaf', () => {
+  assert.deepEqual(pagesAhead(540, 1, 4, 604), [541, 542, 543, 544]);
+  assert.deepEqual(pagesAhead(540, -1, 3, 604), [539, 538, 537]);
+  assert.deepEqual(pagesAhead(603, 1, 4, 604), [604], 'it stops at the last page');
+  assert.deepEqual(pagesAhead(2, -1, 4, 604), [1], 'and at the first');
+  assert.deepEqual(pagesAhead(540, 1, 0, 604), [], 'a minimal plan fetches nothing ahead');
+});
