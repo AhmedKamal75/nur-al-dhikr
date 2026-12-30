@@ -737,7 +737,16 @@ export const clickHandlers = {
     // (v5.3.0) the tapped surface anchors popup resolution for the
     // handful of true spelling-split ayahs (37:164 etc.) where even
     // canonical indices diverge between sources.
-    const surface = target?.textContent?.trim().slice(0, 140) || null;
+    // (2026-12-30, reviewer) A PRINTED-PAGE GLYPH'S TEXT IS NOT A WORD. On the
+    // printed page the span carries the font's own codepoints, so passing them
+    // as `surface` put the right grammar under a garbage word - measured on
+    // 57:21 word 8: the sheet read "kaʿarḍi" with the print's PUA glyphs above
+    // it. The canonical word is what the study needs, and the index already
+    // names it, so the glyph passes no surface at all.
+    const surface =
+      target?.classList?.contains?.('mushaf-glyph') === true
+        ? null
+        : target?.textContent?.trim().slice(0, 140) || null;
     const view = store.getState().activeView;
     store.dispatch(actions.openWordStudy(surah, ayah, i, surface));
     await openWordStudy({ view, surah, ayah, i, surface });

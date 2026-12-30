@@ -60,7 +60,7 @@ import { setMushafDwellListener } from './mushafDwell.js';
 // swallowed it and returned { ok: false }, every page font reported failure, and
 // the print page never revealed at all - which is why that commit was reverted
 // as "worse than the flip". lint says it in one line: no-undef on the call.
-import { markGlyphFontReady } from '../domain/mushafGlyphRows.js';
+import { markGlyphFontReady, glyphFaceLoaded } from '../domain/mushafGlyphRows.js';
 import { traceFace } from '../core/pageTrace.js';
 import * as soundDesign from '../services/soundDesign.js';
 
@@ -174,23 +174,46 @@ export function ensureGlyphFontFace(page) {
       if (buf.byteLength < 20000) {
         return { ok: false, bytes: buf.byteLength, reason: 'short file' };
       }
-      // (2026-12-30) BYTES IN HAND IS NOT THE FACE IN THE DOCUMENT. The page
-      // used to be marked ready here, so the next render drew the glyph layer
-      // while the browser had not loaded the face yet - and every glyph painted
-      // in the fallback, which is the inventory Ahmed photographed. The face is
-      // loaded through document.fonts first, and only a face that answers
-      // `check` is marked ready.
+      // (2026-12-30, verdict on f1ea79ef) THE FACE IS PUT IN THE DOCUMENT HERE.
+      //
+      // Two faults met in this function. The first: a page was marked ready when
+      // its BYTES arrived, and bytes in hand is not a face the browser can draw,
+      // so every glyph painted in the fallback - the font's inventory, the page
+      // Ahmed photographed. The second is worse and it was underneath: the print
+      // page's @font-face was never in the DOM at all (glyphFontFaceCSS was
+      // exported and called by nothing), so there was no face for the browser to
+      // load and nothing for the gate to find. A gate that waits for a face in
+      // the set, with drawing as the only thing that would put it there, is a
+      // closed loop: measured, zero qcf faces in eight seconds and the print page
+      // never drawn.
+      //
+      // So the face is constructed from the bytes this function already holds,
+      // added to the set and loaded before the page is marked ready - the same
+      // construction the surah-names face uses, one module over. The render then
+      // asks the set and the answer is true because we put it there.
       let usable = false;
+      let reason = 'face not usable';
       try {
-        if (typeof document !== 'undefined' && document.fonts) {
-          await document.fonts.load(`1em "qcf-v2-p${key}"`);
-          usable = document.fonts.check(`1em "qcf-v2-p${key}"`);
+        const FontFaceCtor = globalThis.FontFace;
+        if (
+          typeof document !== 'undefined' &&
+          document.fonts &&
+          typeof FontFaceCtor === 'function'
+        ) {
+          const family = `qcf-v2-p${key}`;
+          if (!glyphFaceLoaded(document.fonts, key)) {
+            const face = new FontFaceCtor(family, buf);
+            document.fonts.add(face);
+            await face.load();
+          }
+          usable = glyphFaceLoaded(document.fonts, key);
+          if (!usable) reason = 'face did not reach loaded';
         }
-      } catch {
+      } catch (err) {
+        reason = `face failed: ${err?.message || err}`;
         usable = false;
       }
-      if (!usable)
-        return { ok: false, bytes: buf.byteLength, buffer: buf, reason: 'face not usable' };
+      if (!usable) return { ok: false, bytes: buf.byteLength, buffer: buf, reason };
       markGlyphFontReady(key);
       traceFace('face-usable', key, { bytes: buf.byteLength });
       return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };

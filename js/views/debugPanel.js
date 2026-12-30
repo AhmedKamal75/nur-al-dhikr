@@ -88,6 +88,33 @@ export function gestureSummary(snapshot = perfSnapshot()) {
   };
 }
 
+/**
+ * (2026-12-30) THE PAGE TRACE, IN THE PANEL.
+ *
+ * The [mushaf-page] lines are the evidence for the printed-page fix: `layer=glyph
+ * face=absent` is the state that drew the font's inventory instead of the surah.
+ * They were written to the console and the buffer, and the panel - the one place
+ * a reader can look on his own phone - did not show them. English log lines by
+ * design; the panel's chrome stays in the reader's language.
+ */
+export function pageTraceLines(snapshot = perfSnapshot(), limit = 14) {
+  const entries = Array.isArray(snapshot.entries) ? snapshot.entries : [];
+  return entries
+    .filter((entry) => String(entry.name || '').startsWith('mushaf.page.'))
+    .slice(-limit)
+    .map((entry) => {
+      const event = String(entry.name).slice('mushaf.page.'.length);
+      const fields = [];
+      if (entry.page != null) fields.push(`page=${entry.page}`);
+      if (entry.face != null) fields.push(`face=${entry.face}`);
+      if (entry.layer != null) fields.push(`layer=${entry.layer}`);
+      if (entry.why != null) fields.push(`why=${entry.why}`);
+      if (entry.bytes != null) fields.push(`bytes=${entry.bytes}`);
+      fields.push(`at=${Math.round(entry.at)}`);
+      return `[mushaf-page] ${event} ${fields.join(' ')}`;
+    });
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
 export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
   const snapshot = perfSnapshot();
@@ -118,6 +145,9 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms') {
     <p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'kept')}</span><span class="debug-panel__value">${snapshot.kept} / ${snapshot.capacity}${
       snapshot.dropped ? ` (+${snapshot.dropped})` : ''
     }</span></p>
+    <ul class="debug-panel__trace">${pageTraceLines(snapshot)
+      .map((line) => `<li class="debug-panel__trace-line">${line}</li>`)
+      .join('')}</ul>
     <div class="debug-panel__actions">
       <button type="button" class="btn btn--primary" data-action="debug-export">${label(labels, 'send')}</button>
       <button type="button" class="btn" data-action="debug-clear">${label(labels, 'clear')}</button>

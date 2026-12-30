@@ -50,10 +50,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
  * as well, because a face the browser has not loaded draws the fallback - the
  * font's inventory. These tests model the whole state, not half of it.
  */
-const stubFace = (page) => {
-  globalThis.document = {
-    fonts: { check: (spec) => String(spec).includes(`qcf-v2-p${page}`) },
-  };
+const stubFace = (page, status = 'loaded') => {
+  // THE BROWSER'S REAL SHAPE, INCLUDING ITS LIE. document.fonts is an iterable of
+  // FontFace records, and check() answers TRUE for a family that is not in the
+  // set at all - the reviewer measured that on the live build with a family name
+  // that does not exist. A stub whose check() answers false for other families
+  // models the browser backwards: it makes the gate look like it works.
+  const faces = page == null ? [] : [{ family: `"qcf-v2-p${page}"`, status }];
+  faces.check = () => true;
+  globalThis.document = { fonts: faces };
 };
 const clearFace = () => {
   delete globalThis.document;
@@ -76,6 +81,18 @@ test('a page whose face has arrived renders revealed, with the text layer hidden
     html.includes('<div class="mushaf-lines" hidden>'),
     'the text page underneath is rendered hidden, so it cannot show through'
   );
+});
+
+test('a face that is declared but still loading is not a face to draw', () => {
+  // The reviewer's case: the family is in the set, its status is not 'loaded',
+  // and the page must still be the text page. check() says true for it - the
+  // stub models that - so this test fails for any code that asks check().
+  stubFace(2, 'loading');
+  markGlyphFontReady(2);
+  const html = renderMushaf(mushafStateWithPage(2), {});
+  const tag = hostTag(html);
+  assert.ok(tag.includes('hidden'), 'a loading face does not reveal the print page');
+  assert.ok(!html.includes('<div class="mushaf-lines" hidden>'), 'the text page is what is shown');
 });
 
 test('a page whose bytes arrived but whose face is not loaded draws the TEXT page', () => {

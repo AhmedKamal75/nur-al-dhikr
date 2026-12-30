@@ -77,6 +77,16 @@ export function buildMushafSheet(state) {
       <h3 class="mushaf-jump__heading">${t('mushaf.sectionDisplay', lang)}</h3>
       ${row('mushaf-open-settings', 'mushaf.settingsTitle', 'settings')}
       ${row('tajweed-open-settings', 'mushaf.tajweedSettings', 'sparkle')}
+      ${
+        /* (2026-12-30) THE DOOR HAD NO HANDLE. js/views/debugPanel.js and the
+           `debug-open`/`debug-toggle` handlers existed and nothing in the app
+           dispatched either: the tracking mode 5.17.391 announced, and the
+           [mushaf-page] lines that are the evidence for the printed-page fix,
+           both lived behind a switch no reader could reach. One tap here turns
+           the switch on and opens the panel, in the sheet where the reader
+           already changes what the page looks like. */ ''
+      }
+      ${row('debug-toggle', 'debug.open', 'target')}
       ${toggleRow('spread', 'mushaf.spread', 'book')}
       ${
         /* (v5.17.368) The switch keeps showing the reader's setting on a screen

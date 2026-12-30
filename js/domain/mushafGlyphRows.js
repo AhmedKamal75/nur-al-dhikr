@@ -180,11 +180,35 @@ export function glyphFontReady(page) {
  * Guarded for the Node suites, which render the view with no document at all.
  */
 export function glyphFaceInDocument(page) {
+  return glyphFaceLoaded(typeof document !== 'undefined' ? document.fonts : null, page);
+}
+
+/**
+ * The same question asked of a FontFaceSet, so a test can hand it a set.
+ *
+ * (2026-12-30, verdict on f1ea79ef) THE OBVIOUS PROBE IS A LIE, AGAIN. The first
+ * shape of this asked `document.fonts.check('1em "qcf-v2-pN"')`, and on the
+ * build the reviewer measured check() returned TRUE for qcf-v2-p539 AND for a
+ * family name that does not exist. So the gate never fired, the page drew the
+ * print with no face in the document, and the reader got the font's inventory -
+ * the very fault the gate was written to stop, with the trace printing
+ * face=loaded while the screen showed the inventory.
+ *
+ * js/domain/surahNamesFace.js had already learned this for the surah names and
+ * written the probe that works: iterate the set, require the face, require its
+ * status. Same shape here, and for the same reason.
+ */
+export function glyphFaceLoaded(faces, page) {
   const key = Number(page);
   if (!Number.isFinite(key) || key < 1) return false;
+  const family = `qcf-v2-p${key}`;
   try {
-    if (typeof document === 'undefined' || !document.fonts || !document.fonts.check) return false;
-    return document.fonts.check(`1em "qcf-v2-p${key}"`);
+    for (const face of faces || []) {
+      if (String(face?.family || '').replace(/["']/g, '') === family && face?.status === 'loaded') {
+        return true;
+      }
+    }
+    return false;
   } catch {
     return false;
   }

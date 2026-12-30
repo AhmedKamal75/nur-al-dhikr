@@ -352,6 +352,14 @@ describe('mushaf regroup: zero feature loss', () => {
   // Intentional additions only: the new TRACK panel entry point.
   const ALLOWED_ADDITIONS = new Set([
     'tajweed-set-convention', // Phase B preference only, detector/palette unchanged.
+    // (2026-12-30) THE TIMING LOG GETS A HANDLE. js/views/debugPanel.js and the
+    // debug-open/debug-toggle handlers existed and nothing in the app dispatched
+    // either: the tracking mode 5.17.391 announced, and the [mushaf-page] lines
+    // that are the evidence for the printed-page fix, both sat behind a door with
+    // no handle. One row in the mushaf display sheet turns the switch on and
+    // opens the panel - the sheet where the reader already changes what the page
+    // looks like, so it needs no instructions.
+    'debug-toggle',
     // v5.17.186 (C17): memorize toggle on the Mushaf (word-level hide slice).
     // v5.17.384: the chrome's own route back. The council's gesture decision
     // moved the reveal off the tap, so the toolbar needs a handle that is always

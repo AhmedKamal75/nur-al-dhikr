@@ -160,15 +160,18 @@ export function fitGlyphLines(root, measure = MEASURE_PX, boundPx = gapBoundPx()
   return report;
 }
 
-/** The @font-face a page needs, as a style element's text. */
-export function glyphFontFaceCSS(page) {
-  const family = fontFamilyFor(page);
-  return `@font-face{font-family:"${family}";src:url("${fontUrl(page)}") format("woff2");font-display:block;}`;
-}
-
-function fontUrl(page) {
-  return `https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p${Number(page)}.woff2`;
-}
+/**
+ * (2026-12-30) THE @font-face IS GONE, AND ITS ABSENCE WAS THE BUG.
+ *
+ * This function built a @font-face rule for the page's face and NOTHING CALLED
+ * IT - it was exported, unreferenced, and no style element ever carried the
+ * rule. So the print page's family was never declared, the browser had no face
+ * to load, and every glyph span painted its PUA codepoints in the fallback: the
+ * inventory. The face is now constructed from the fetched bytes and added to
+ * document.fonts (js/app/lazyData.js, ensureGlyphFontFace), which is one source
+ * for one face - a CSS rule here would be a second one, and two declarations of
+ * the same family is how this stayed invisible for so long.
+ */
 
 export { MEASURE_PX, GLYPH_SIZE_PX, LINE_PITCH_PX };
 
