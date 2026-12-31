@@ -16,6 +16,8 @@ import androidx.core.content.ContextCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.ui.SettingsScreen
+import com.nuraldhikr.app.ui.theme.Palette
+import com.nuraldhikr.app.ui.theme.schemeFor
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
 import org.junit.Assert.assertTrue
@@ -133,7 +135,17 @@ class NotificationAskTest {
         // bright pixel satisfied it, including one that was not gold, and a gold one with
         // blue above 130 failed. That is a proxy for the thing, and a proxy is how a check
         // ends up unable to see the fault it was written for.
-        val primary = intArrayOf(216, 178, 90)   // GoldBright, the dark theme's primary
+        // THE EXPECTED COLOUR IS READ FROM THE THEME, NOT HARD-CODED. It was gold while
+        // gold was the app's only colour; the palette work made the theme's primary the
+        // reader's choice, and a hard-coded gold then failed on a correct screen - the
+        // assertion being right about a world that had changed, which is still the
+        // assertion being wrong. It now asks the same scheme the screen is drawn with.
+        val expected = schemeFor(Palette.Default, dark = true).primary
+        val primary = intArrayOf(
+            (expected.red * 255f).toInt(),
+            (expected.green * 255f).toInt(),
+            (expected.blue * 255f).toInt(),
+        )
         val disabled = intArrayOf(104, 103, 95)  // onSurface at 38% - Material's disabled ink
         val tolerance = 24                       // per channel; antialiasing moves a pixel by a few
         fun distanceTo(c: IntArray) = maxOf(
@@ -148,7 +160,7 @@ class NotificationAskTest {
                 "painted in the theme's action colour. Measured inside its own bounds " +
                 "[${bounds.left.toInt()},${bounds.top.toInt()} .. ${bounds.right.toInt()},${bounds.bottom.toInt()}], " +
                 "the brightest pixel is rgb($red,$green,$blue): $toPrimary away from the " +
-                "primary rgb(216,178,90) and $toDisabled away from the disabled grey " +
+                "primary rgb(${primary[0]},${primary[1]},${primary[2]}) and $toDisabled away from the disabled grey " +
                 "rgb(104,103,95), tolerance $tolerance per channel.",
             toPrimary <= tolerance && toPrimary < toDisabled,
         )
