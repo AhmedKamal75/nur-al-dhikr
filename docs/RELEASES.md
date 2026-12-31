@@ -24,6 +24,17 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.410 - bookkeeping
+
+No change to what the app shows. This release changes the check that decides what may ship: a commit
+that touches only the record can no longer rewrite a line a reader has already read.
+
+Reviewed before the merge: agentmsg-01MB5YPHCB743A3XPGBZ5PPF2Y
+
+Repaired forward: 212d8e27391bb674f68a37976a3b8616fcdae160 (NO agentmsg-01MB5VY706S4V8H3RMNQGZHEHZ)
+
+Date: 2026-12-31
+
 ## v5.17.409 - You can see who recites what
 
 Date: 2026-12-31

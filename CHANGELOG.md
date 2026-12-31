@@ -1,3 +1,7 @@
+# v5.17.410 - bookkeeping
+
+- No change to what the app shows. The release check changed: a commit that touches only the record can no longer rewrite a line a reader has already read, and a release that carries only machinery no longer produces a What's new card.
+
 # v5.17.409 - You can see who recites what
 
 - When the verse-by-verse voice is not the full-surah reciter you chose, the app says so once, when the recitation starts. Both names are written in the audio settings, so you can see who recites what.
