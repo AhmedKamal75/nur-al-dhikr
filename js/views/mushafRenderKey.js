@@ -91,6 +91,12 @@ export function mushafRenderKey(state) {
     sliceKey(state?.player ?? null),
     sliceKey(state?.ui ?? null),
     sliceKey(state?.quran?.meta ?? null),
+    // (2026-12-31, the reviewer's NO on 5f98c44e) THE GRID'S ARRIVAL IS A DRAW. The line grid is a
+    // separate fetch from the page document and it was not in the key, so a grid that arrived late -
+    // after a failed first attempt and a successful retry - changed nothing the key watched and the
+    // page kept its skeleton. Presence, not content: the grid is fetched once and never rewritten,
+    // and a grid whose rows changed in place would be the mutation the identity cache cannot see.
+    state?.mushaf?.lines ? true : false,
     sliceKey(state?.mushafFullscreen ?? null),
     sliceKey(state?.loadErrors ?? null),
     sliceKey(state?.surahPlayback ?? null),

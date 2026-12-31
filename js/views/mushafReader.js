@@ -86,6 +86,7 @@ import {
 } from '../domain/mushafLineRanges.js';
 import { skeletonMushafPage, skeletonLines } from '../ui/skeleton.js';
 import { loadErrorStateHTML } from '../ui/emptyState.js';
+import { mushafPageArticle } from './mushafPageArticle.js';
 
 /** (v4.5.2) "Arabic for Arabic, English for English" in the mushaf CHROME:
  *  the banner, the medallions, the fullscreen counter and the jump
@@ -426,84 +427,20 @@ export function renderMushaf(state, { preview = false, trigger = 'untriggered' }
   // disagree - the node can - and now the node can be asked.
   const pageArticle = (pageNum, doc) => {
     const juzLabel = juzLabelFor(meta, pageNum, doc?.juz, lang);
-    // (5.17.377) ONE STRIP AT THE TOP OWNS THE HEADER and the page number. The juz is
-    // Arabic-Indic with an Arabic label - it read "Juz 17" in Latin on an Arabic page.
-    // Number() does not read Arabic-Indic digits; it returned NaN, which printed as
-    // "الجزء NaN", so the value is read with the digits mapped back.
-    const juzDigits = (String(juzLabel ?? '').match(/[0-9٠-٩]+/) || [])[0];
-    const juzValue = juzDigits
-      ? Number(juzDigits.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))
-      : NaN;
-    const stripJuz = Number.isFinite(juzValue) ? `الجزء ${toEasternArabicNumerals(juzValue)}` : '';
-    const surah = doc?.chapters?.[0];
-    // THE NAME SHOWS ON EVERY PAGE, including a surah's first. The condition used to
-    // drop it there because the print's own header band carries it; measured on page 1
-    // at 576x1280 that band's name is 9.4px in gold, so the page it deferred to had no
-    // readable surah name at all.
-    const stripSurah = surah ? escapeHTML(surah.titleAr ?? '') : '';
-    // THE CELL CARRIES THE NAME, THE AYAH COUNT AND THE SURAH'S NUMBER. This is Ahmed's
-    // list composed into one line - name, how many ayat, the juz, the page - and not the
-    // print's arrangement: the print's page band carries the name and the juz's name in
-    // words, the page number at the foot and the juz number in the left margin, and no
-    // digits in the band at all. The count comes from the page document.
-    // THE COUNT CARRIES ITS WORD: four bare numbers in a 25px band name nothing - page 1
-    // read «الجزء ١ | ١ | الفاتحة (٧) ١», three «١»s in a row.
-    // THE CARTOUCHE IS RETIRED. The surah-names face is still fetched by
-    // js/app/autoFit.js for the drag preview; the head that removes scheduleBandFacePass
-    // removes the load with it.
-    // (v5.17.347) THE PRINT'S ROWS OR NOTHING. The page document and the line
-    // grid are two fetches, and the document usually lands first. Until the grid
-    // is here there is no page to draw: the old continuous-flow renderer used to
-    // stand in for it, which produced the right words in the right order on the
-    // WRONG LINES, with unnumbered roundels and two thirds of the page blank -
-    // Ahmed's screenshot of page 534, and a reader cannot tell that page from a
-    // real one. A skeleton says "wait"; a plausible page says nothing and lies.
-    // The fallback is deleted, not guarded: it was a second renderer for the
-    // Qur'an and nothing else used it.
     const pageGrid = state.mushaf?.lines?.pages?.[String(pageNum)];
-    return `
-      <article class="mushaf-page ${dir ? `mushaf-page--flip-${dir}` : ''} ${fsAnim ? `mushaf-page--fs-${fsAnim}` : ''} ${prefs.pageFlipAnimation ? '' : 'mushaf-page--no-anim'} ${doc ? '' : 'mushaf-page--pending'}" data-page="${Number(pageNum)}" dir="rtl" lang="ar" style="${pageStyleVars}"${fontAttr}>
-        <div class="mushaf-page__frame" aria-hidden="true">
-          <span class="mushaf-page__lattice" aria-hidden="true"></span>
-          <span class="mushaf-page__band mushaf-page__band--t"></span>
-          <span class="mushaf-page__band mushaf-page__band--b"></span>
-          <span class="mushaf-page__band mushaf-page__band--l"></span>
-          <span class="mushaf-page__band mushaf-page__band--r"></span>
-          <span class="mushaf-page__rosette mushaf-page__rosette--tl"></span>
-          <span class="mushaf-page__rosette mushaf-page__rosette--tr"></span>
-          <span class="mushaf-page__rosette mushaf-page__rosette--bl"></span>
-          <span class="mushaf-page__rosette mushaf-page__rosette--br"></span>
-          <span class="mushaf-page__corner mushaf-page__corner--tl"></span>
-          <span class="mushaf-page__corner mushaf-page__corner--tr"></span>
-          <span class="mushaf-page__corner mushaf-page__corner--bl"></span>
-          <span class="mushaf-page__corner mushaf-page__corner--br"></span>
-        </div>
-        <header class="mushaf-page__strip" aria-hidden="true">
-          ${
-            stripSurah
-              ? `<span class="mushaf-page__strip-surah" data-surah="${escapeHTML(
-                  String(surah.number ?? '')
-                )}"><span class="mushaf-sura-name">${stripSurah}</span><span class="mushaf-sura-count">آياتها ${toEasternArabicNumerals(
-                  surah.verseCount ?? 0
-                )}</span><span class="mushaf-sura-number">${toEasternArabicNumerals(surah.number ?? 0)}</span></span>`
-              : '<span></span>'
-          }
-          <span class="mushaf-page__strip-page mushaf-page__number">${toEasternArabicNumerals(pageNum)}</span>
-          ${stripJuz ? `<span class="mushaf-page__strip-juz">${stripJuz}</span>` : '<span></span>'}
-        </header>
-        <div class="mushaf-page__text">${
-          doc && pageGrid
-            ? linesOf(doc, { n: 0 }, pageGrid, pageNum)
-            : state.loadErrors?.['mushaf-lines']
-              ? // (2026-12-31) THE GRID'S OWN FAILURE IS NOT A WAIT. A grid that failed and a grid
-                // that is arriving both used to draw skeleton bars, so a reader whose connection
-                // dropped saw "wait" forever with nothing to press. The retry control is the one the
-                // other tiers already use, keyed to the grid's own tier.
-                loadErrorStateHTML({ lang, tierKey: 'mushaf-lines', t })
-              : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
-        }</div>
-
-      </article>`;
+    return mushafPageArticle({
+      pageNum,
+      doc,
+      dir,
+      fsAnim,
+      prefs,
+      pageStyleVars,
+      fontAttr,
+      juzLabel,
+      lang,
+      rowsHTML: doc && pageGrid ? linesOf(doc, { n: 0 }, pageGrid, pageNum) : null,
+      gridFailed: state.loadErrors?.['mushaf-lines'] === true,
+    });
   };
 
   // (v5.17.368, reviewer) A page that failed still carried the swipe hint

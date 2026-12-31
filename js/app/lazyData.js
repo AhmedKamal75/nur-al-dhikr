@@ -423,8 +423,14 @@ export function ensureMushafMeta() {
       const [meta, lines] = await Promise.all([
         fetchJSON(MUSHAF_META_URL),
         fetchJSON(MUSHAF_LINES_URL).catch((err) => {
-          // A missing grid is a degraded page, not a broken one.
+          // (2026-12-31, the reviewer's NO on 5f98c44e) A MISSING GRID IS NOT A SILENT DEGRADATION.
+          // This catch returned null and flagged nothing, so the first load could leave the index
+          // present, the grid absent and the failure unrecorded - and every ensure path that could
+          // have healed it is guarded on the index being absent, so nothing ever asked again. The
+          // page then drew skeleton bars over the Qur'an for the rest of the session. Flagging the
+          // tier here is what puts the retry control on screen the moment the grid fails.
           console.error('[mushaf] failed to load the line grid', err);
+          flagLoad('mushaf-lines', true);
           return null;
         }),
       ]);
@@ -605,7 +611,12 @@ export async function ensureMushafData(state) {
     if (!isCurrentGeneration(generation)) return;
   }
 
-  if (!state.mushaf.meta) {
+  // (2026-12-31, the reviewer's NO on 5f98c44e) THE GUARD IS GONE ON PURPOSE. It asked whether the
+  // index was ABSENT, so an index that had arrived without its grid was treated as done and nothing
+  // on this path ever asked again. ensureMushafMeta is idempotent and self-healing now - it returns
+  // at once when both are here, retries the grid alone when only the index is - so the property holds
+  // by construction instead of by a second code path remembering to check.
+  {
     try {
       await ensureMushafMeta();
     } catch (err) {

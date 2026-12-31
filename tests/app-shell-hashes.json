@@ -57,7 +57,7 @@
     "js/app/inputs.js": "883032842a84b5d03b63c6fbab97c39d8999ba1c6e01786e34a9ec29cf8564ce",
     "js/app/installPrompt.js": "ba8e9f02a823b16bba444d9e0adc36fc4c24d6052161038da5c163b6b3958954",
     "js/app/libraryLoad.js": "bbb09ad56a9ebff8970031c912ef7a17240da68ff7d3bdd9c4131778d1345b21",
-    "js/app/lazyData.js": "d095af91f1b1a149fbe6545d9bb38af29af3236bff5c0322b92ca5f3ded9fa95",
+    "js/app/lazyData.js": "10d49957e7bb4ba5baa7eee8d8591d408b9e04cc82bc8a054eb139e595d3446a",
     "js/app/listenAll.js": "99e0b189249281d3620c617a18bae90cc76078797e3fa26f6a403a8011c9ac52",
     "js/app/asyncResource.js": "b093fdc62fb4ce92b0de6da17fa5fcc9f1b0b122c06c6c696831226bce1811ba",
     "js/app/bulkResources.js": "dc04a6d6a39e4e5f1307b69631ab045fe8a4167dbedb115730038c18b21244cc",
@@ -308,9 +308,10 @@
     "js/views/mushafPlayer.js": "2e3ac6a70d34994353d0349d9fbdf2a1db975f97e4f1c56b012049275709e57b",
     "js/views/mushafPageFind.js": "2200934bebcdf6074c6225cebc00d143d78c8f1b8aa4fa0d1961df3d81d6e52e",
     "js/views/onboardingPanel.js": "07996229639a03762072666c4f199dd620415457c79e42a0f6a1f7b670e7ea39",
-    "js/views/mushafReader.js": "e23193ebeaf58421943500d17842c9a1adcbd4c9811514de588de515c851d6d4",
+    "js/views/mushafReader.js": "3791912bd06459f9dc6a81a1b9447a6b8cbce3f6653215990eb74ca01c740fd7",
     "js/views/mushafSurahBanner.js": "462a07d654887599eb322376b23938d0ab435cfe8cf336a6da18c44cbacf998f",
-    "js/views/mushafRenderKey.js": "9cd1d338d71506853cb347f843f247ee247ea143c3be2790fcf15284102dd833",
+    "js/views/mushafRenderKey.js": "43e664cf02c3adb0b63370816b9543d0b8cf8deeffed83f64ff265eb0efcd412",
+    "js/views/mushafPageArticle.js": "718bbbdcaa0123b13875588ec4e1d9f8009310ec2225de4f2ae2cb08a7fa1448",
     "js/views/mutashabihat.js": "b9ad3a202a9f3d1eaa247590e1a0ec35bf7cce62eb7cd13f1aa779f915a92129",
     "js/views/hifz.js": "763d37475a159bd73050ff75d67b4be255abea45f2407f8ca54419c58bb104f5",
     "js/views/myNotes.js": "0bde65ee1b8dd335e024a49684bd9be3142c366735a79bfb5bef3c621823bdea",
@@ -357,6 +358,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "1aa7d06e00a4d7bf498beca80f7de76c72baa2c5ad97273e5f220f398bf25a59"
+    "sw.js": "611d12701454d6110f7f3f5707d069efca10b0e348a9fdd272a77dfca23c2746"
   }
 }

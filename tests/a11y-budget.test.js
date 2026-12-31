@@ -79,6 +79,9 @@ describe('accessibility budget (static)', () => {
       // renderer compares and draws no markup at all. Extracted from the
       // reader when the draw-count work took it over its line cap.
       'mushafRenderKey.js',
+      // (2026-12-31) the page article is the page's frame and strip, not a view: the heading
+      // the reader navigates by belongs to the mushaf view that hosts it.
+      'mushafPageArticle.js',
       'playerBar.js',
       'installRow.js',
       'studyTray.js',
