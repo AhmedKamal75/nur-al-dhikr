@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 318 — data files: 34 — tests: 485
+- js modules: 318 — data files: 34 — tests: 486
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9677,6 +9677,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/font-coverage.test.js` — every mark the Qur'an uses has a glyph in the face that draws it. On 2026-12-25 a reader reported tashkeel and tajweed faults in Surah As-Sajdah (pins: `../js/core/config/views.js`, `../js/domain/mushafBismillah.js`, `../js/domain/tajweed.js`)
 - `tests/font-prefetch.test.js` — (no header comment) (pins: `../js/core/fontPrefetch.js`)
 - `tests/format-bytes-language.test.js` — (v5.17.299) the byte-size formatter speaks the reader's language, and cannot be called without one. The defect this replaces was visible, not theoretical: in the Arabic (pins: `../js/core/utils.js`)
+- `tests/format-escalation.test.js` — the format check escalates by default, and here is the list it may skip. (2026-12-31) Three enumerations were broken in one night: the twelve release paths, the (pins: —)
 - `tests/future-payload-guard.test.js` — (v5.17.239, B127) the future-payload guard. What these pin, in the order the guard decides them: 1. a payload stamped by a newer shell makes persistence read-only, and the (pins: —)
 - `tests/gap-telemetry.test.js` — (v5.11.0 C) opt-in, local-only follow-gap telemetry: pure math, the disabled-by-default gate, sample lifecycle, hostile storage/sanitize input, and the ring-buffer cap. (pins: `../js/core/config.js`, `../js/services/gapTelemetry.js`)
 - `tests/garden.test.js` — v4.5.2, the Garden. The growth computation (thresholds, spans, achievements) and the view contract: positive framing, both languages, locale-aware numerals, and (pins: `../js/core/config.js`, `../js/domain/garden.js`, `../js/views/garden.js`)

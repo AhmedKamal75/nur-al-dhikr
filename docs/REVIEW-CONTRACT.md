@@ -176,6 +176,12 @@ head, and the test was written against that layout too, so it could not fail.
    shape the shipped file actually has - the exception fired at a relabelled shipped note and the
    relabel shipped green.
 
+6. **The work was narrowed and the bill was not.** The fast leg scoped its format piece to the
+   changed files and still paid for all 1,244, because a release commit bumps `package.json` and any
+   `package.json` touch escalated to the whole tree - 47.5 seconds to answer a question about twelve.
+   The scope was right; the cost was not. This shape appeared five times tonight: the count, the
+   fixer, the change-scoped check, the path list, and this.
+
 A guard tested against the shape it was imagined in will pass its own test forever. The shape it
 meets is the file's first twenty lines: read the file, or build the fixture from it, and then watch
 the guard refuse the thing it exists to refuse.
