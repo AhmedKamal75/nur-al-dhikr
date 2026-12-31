@@ -494,7 +494,13 @@ export function renderMushaf(state, { preview = false, trigger = 'untriggered' }
         <div class="mushaf-page__text">${
           doc && pageGrid
             ? linesOf(doc, { n: 0 }, pageGrid, pageNum)
-            : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
+            : state.loadErrors?.['mushaf-lines']
+              ? // (2026-12-31) THE GRID'S OWN FAILURE IS NOT A WAIT. A grid that failed and a grid
+                // that is arriving both used to draw skeleton bars, so a reader whose connection
+                // dropped saw "wait" forever with nothing to press. The retry control is the one the
+                // other tiers already use, keyed to the grid's own tier.
+                loadErrorStateHTML({ lang, tierKey: 'mushaf-lines', t })
+              : skeletonLines(lang, [88, 96, 80, 92, 84, 72, 90, 66])
         }</div>
 
       </article>`;

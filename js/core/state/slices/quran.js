@@ -115,9 +115,11 @@ export function reduceQuran(state, action) {
     }
 
     case 'MUSHAF_META_LOADED':
-      // (2026-12-26) the line grid arrives with the index; a page renders its
-      // printed rows when it is here and falls back to reflow when it is not,
-      // so a failed grid fetch costs the print's line breaks, never the text.
+      // (2026-12-26, corrected 2026-12-31) the line grid arrives with the index. There is NO reflow
+      // fallback: v5.17.347 deleted it on the owner's evidence (page 534, right words on the wrong
+      // lines, unnumbered roundels, two thirds of the page blank - a plausible page lies, a skeleton
+      // says wait). So a missing grid means the page cannot draw its rows yet: it waits, and a grid
+      // that FAILED draws the retry control instead of waiting forever.
       return {
         ...state,
         mushaf: {

@@ -565,8 +565,12 @@ export const clickHandlers = {
         store.dispatch(actions.setQuranMeta(await fetchJSON(QURAN_META_URL)));
         state = store.getState();
       }
-      if (!state.mushaf.meta) {
-        store.dispatch(actions.setMushafMeta(await fetchJSON(MUSHAF_META_URL)));
+      // (2026-12-31) THE INDEX AND ITS LINE GRID HAVE ONE DOOR. Fetching the index here set the meta
+      // without the grid, and ensureMushafMeta's early return then never fetched it: the mushaf drew
+      // skeleton bars over the Qur'an for the rest of the session.
+      if (!state.mushaf.meta || !state.mushaf.lines) {
+        const { ensureMushafMeta } = await import('../lazyData.js');
+        await ensureMushafMeta();
         state = store.getState();
       }
       const idx = pl.items.findIndex(

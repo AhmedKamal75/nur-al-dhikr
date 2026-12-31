@@ -675,10 +675,11 @@ export const clickHandlers = {
 
   'mushaf-open-at-surah': async (ds) => {
     let state = store.getState();
-    if (!state.mushaf.meta) {
+    // (2026-12-31) one door: the index and the line grid arrive together, or the grid is retried.
+    if (!state.mushaf.meta || !state.mushaf.lines) {
       try {
-        const meta = await fetchJSON(MUSHAF_META_URL);
-        store.dispatch(actions.setMushafMeta(meta));
+        const { ensureMushafMeta } = await import('../lazyData.js');
+        await ensureMushafMeta();
       } catch (err) {
         console.error('[mushaf] failed to load page index', err);
       }

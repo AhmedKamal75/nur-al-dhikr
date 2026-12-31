@@ -405,7 +405,17 @@ function fetchQuranMetaShared({ announce = false } = {}) {
 }
 
 export function ensureMushafMeta() {
-  if (store.getState().mushaf.meta) return Promise.resolve(true);
+  /**
+   * (2026-12-31, Main) THE EARLY RETURN IS THE DOOR, AND IT IS WHY NOTHING HEALED. It returned as soon
+   * as the index was in the store, so a handler that had set the index without the grid left the grid
+   * unreachable for the rest of the session: three of them did exactly that (audio.js, quranAudio.js,
+   * quran.js), and a reader who started a recitation before opening the book got a page that drew
+   * skeleton bars over the Qur'an forever. The property this function now holds is: the index present
+   * implies the grid present, or a fetch for it in flight, or a failure flagged for the retry UI.
+   */
+  const state = store.getState();
+  if (state.mushaf.meta && state.mushaf.lines) return Promise.resolve(true);
+  if (state.mushaf.meta) return ensureMushafLines();
   return mushafMetaResource.run(
     async () => {
       // The line grid is fetched with the index: a page cannot render its
@@ -435,6 +445,33 @@ export function ensureMushafMeta() {
       },
     }
   );
+}
+
+/**
+ * (2026-12-31, Main) ONE BOUNDED RETRY FOR THE GRID ALONE. The index is already here and the grid is
+ * not, which is the only state that used to be permanent. One request per call, no loop: if it also
+ * fails the failure is flagged so the page can show the retry control it already has, because a
+ * "wait" that never resolves is the failure being fixed, and a retry that fails silently would only
+ * move it one step later.
+ */
+function ensureMushafLines() {
+  if (rt.mushafLinesFetchStarted) return Promise.resolve(false);
+  rt.mushafLinesFetchStarted = true;
+  return fetchJSON(MUSHAF_LINES_URL)
+    .then((lines) => {
+      const meta = store.getState().mushaf.meta;
+      store.dispatch(actions.setMushafMeta(meta, lines));
+      flagLoad('mushaf-lines', false);
+      return true;
+    })
+    .catch((err) => {
+      console.error('[mushaf] failed to load the line grid', err);
+      flagLoad('mushaf-lines', true);
+      return false;
+    })
+    .finally(() => {
+      rt.mushafLinesFetchStarted = false;
+    });
 }
 
 /** Record a tier's fetch outcome in the store so views can swap their

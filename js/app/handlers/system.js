@@ -195,6 +195,14 @@ export const clickHandlers = {
       ensureQuranData(store.getState());
       return;
     }
+    // (2026-12-31) the grid's retry re-enters the one door: the index is already here, so
+    // ensureMushafMeta fetches the grid and nothing else.
+    if (ds.key === 'mushaf-lines') {
+      clearTierCooldown(ds.key);
+      store.dispatch(actions.retryDataLoad(ds.key));
+      import('../lazyData.js').then(({ ensureMushafMeta }) => ensureMushafMeta());
+      return;
+    }
     clearTierCooldown(ds.key);
     if (typeof ds.key === 'string' && ds.key) store.dispatch(actions.retryDataLoad(ds.key));
   },

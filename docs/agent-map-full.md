@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 319 — data files: 34 — tests: 488
+- js modules: 319 — data files: 34 — tests: 489
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9794,6 +9794,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-line-coverage.test.js` — every word of every ayah reaches a line, exactly once, counted the way the page counts it. WHY THIS EXISTS (2026-12-28). A check run against the verse corpus (pins: —)
 - `tests/mushaf-line-division.test.js` — the committed grid is what the build produces from the print's own division, and the two numberings stay apart. The grid has two numbers in it and they are not the same number: (pins: —)
 - `tests/mushaf-lines.test.js` — - the committed page-line grid is checked against the page data it is drawn from. android/app/src/main/assets/mushaf/lines.json is generated (QUL KFGQPC V2 (pins: —)
+- `tests/mushaf-meta-one-door.test.js` — the mushaf index and its line grid have exactly one door. (2026-12-31, Main) The index and the line grid are fetched together by ensureMushafMeta, and its first line returns early when the index is a… (pins: —)
 - `tests/mushaf-offline-eviction.test.js` — the row a reader sees after the browser takes a download back. The record this asserts against is written by the app's own batch runner (pins: `../js/app/handlers/offline.js`, `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `../js/views/offline.js`)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-partial-page.test.js` — (no header comment) (pins: `../js/domain/mushafLineRanges.js`)

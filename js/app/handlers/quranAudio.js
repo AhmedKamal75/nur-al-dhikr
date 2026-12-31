@@ -46,9 +46,10 @@ export async function startVerseSurah(
       store.dispatch(actions.setQuranMeta(meta));
       state = store.getState();
     }
-    if (!state.mushaf.meta) {
-      const meta = await fetchJSON(MUSHAF_META_URL);
-      store.dispatch(actions.setMushafMeta(meta));
+    // (2026-12-31) one door: the index and the line grid arrive together, or the grid is retried.
+    if (!state.mushaf.meta || !state.mushaf.lines) {
+      const { ensureMushafMeta } = await import('../lazyData.js');
+      await ensureMushafMeta();
       state = store.getState();
     }
     // One voice: everything else yields to a recitation session. v5.17.43 —
