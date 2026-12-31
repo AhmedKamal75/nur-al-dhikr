@@ -24,6 +24,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -442,6 +443,24 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        // THE STILL AND THE SEMANTICS HAVE TO AGREE, OR THE STILL IS LYING.
+        // The settings still shows the notification ask in the colour Material draws a
+        // disabled action in - onSurface at 38% over the surface, rgb(104,103,95) - while
+        // the same node in an instrumented composition reports enabled. One of those two
+        // is wrong about the same button, so this captures the semantics state into the
+        // log right beside the picture. A disabled ask here means the still is a harness
+        // artefact; an enabled one means the paint is the defect.
+        val askNodes = rule.onAllNodesWithTag("notification-ask").fetchSemanticsNodes()
+        var askEnabled = "absent"
+        if (askNodes.size == 1) {
+            askEnabled = try {
+                rule.onNodeWithTag("notification-ask").assertIsEnabled()
+                "enabled"
+            } catch (e: AssertionError) {
+                "DISABLED"
+            }
+        }
+        Log.i("SCREENSHOT", "settings-$language: notification-ask nodes=${askNodes.size} state=$askEnabled")
         save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
