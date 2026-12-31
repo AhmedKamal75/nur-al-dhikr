@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { initialState } from '../js/core/state/initial.js';
+import { setMushafWideLayout } from '../js/services/mushaf.js';
 import { mushafRenderKey, renderMushaf } from '../js/views/mushafReader.js';
 
 const base = () => {
@@ -51,4 +52,29 @@ test('a different page, fullscreen, prefs or the language does move the key', ()
     key,
     'prefs'
   );
+});
+
+// (2026-12-31, the reviewer's NO on a2f361ee) TWO INPUTS THE KEY WAS MISSING.
+test('elder mode moves the key, because the page reads it into its type scale', () => {
+  const state = base();
+  const off = mushafRenderKey({ ...state, settings: { ...state.settings, elderMode: false } });
+  const on = mushafRenderKey({ ...state, settings: { ...state.settings, elderMode: true } });
+  assert.notEqual(on, off, 'elder mode is drawn, so it must be in the key');
+});
+
+test('the spread is read from mushafSpreadActive and the facing page, not from a field nobody sets', () => {
+  const state = base();
+  const prefs = { ...state.settings.mushafPrefs, spread: true };
+  const single = mushafRenderKey({ ...state, settings: { ...state.settings, mushafPrefs: prefs } });
+  setMushafWideLayout(true);
+  try {
+    const wide = mushafRenderKey({ ...state, settings: { ...state.settings, mushafPrefs: prefs } });
+    assert.notEqual(
+      wide,
+      single,
+      'a wide layout turns the spread on, and the page draws two pages'
+    );
+  } finally {
+    setMushafWideLayout(false);
+  }
 });

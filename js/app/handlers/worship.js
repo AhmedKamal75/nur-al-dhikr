@@ -339,7 +339,7 @@ export const clickHandlers = {
   'gap-telemetry-clear': () => {
     clearGapSamples();
     showToast(t('stats.gapCleared', store.getState().settings.language));
-    render(store.getState());
+    render(store.getState(), { trigger: 'gap-cleared' });
   },
 
   // (v5.6.0, B-5) heatmap PNG export: redraws the focused month grid on
@@ -633,7 +633,7 @@ export const clickHandlers = {
       await deleteAdhanAudio(kind);
       await refreshCustomAdhanFlags();
       showToast(t('prayer.adhanCleared', lang));
-      render(store.getState());
+      render(store.getState(), { trigger: 'adhan-cleared' });
     } catch (err) {
       console.error('[prayer-adhan-clear]', err);
       showToast(t('common.error', lang), {

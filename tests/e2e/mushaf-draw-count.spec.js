@@ -59,3 +59,28 @@ test('one tap draws the destination page at most twice, and every draw names its
     }
   }
 });
+
+/**
+ * (2026-12-31, the reviewer's NO on a2f361ee) A SKIP THAT CAN SWALLOW A WHOLE VIEW. Keyed on state alone
+ * and never cleared, the skip survived leaving the mushaf: goto #/mushaf, goto #/, goto #/mushaf again
+ * and the store said mushaf while the DOM still held Home. The record is the last DRAW now, so any other
+ * view's draw invalidates it - and this test leaves the view and comes back, which is the only shape
+ * that catches it.
+ */
+test('leaving the mushaf and coming back to the same page draws the mushaf again', async ({
+  page,
+}) => {
+  await page.goto('/#/mushaf?p=42');
+  await page.waitForSelector('.mushaf-page-wrap');
+  await page.goto('/#/');
+  await page.waitForTimeout(400);
+  await page.goto('/#/mushaf?p=42');
+  await page.waitForTimeout(1200);
+  const seen = await page.evaluate(() => ({
+    activeView: document.querySelector('main')?.firstElementChild?.className || '',
+    wraps: document.querySelectorAll('.mushaf-page-wrap').length,
+  }));
+  if (!/mushaf/.test(seen.activeView) || seen.wraps === 0) {
+    throw new Error(`the mushaf was skipped on return: ${JSON.stringify(seen)}`);
+  }
+});

@@ -171,8 +171,14 @@ function surahNamesReady() {
 export function mushafRenderKey(state) {
   const { page, surah, ayah } = mushafRoutePage(state);
   const pages = state?.mushaf?.pages || {};
+  // (2026-12-31, the reviewer's NO on a2f361ee) THE SPREAD WAS READ FROM A FIELD NOBODY SETS. The key
+  // branched on state.mushaf.spread, which no state ever carries; the page decides with
+  // mushafSpreadActive(prefs) = prefs.spread && wideLayout, and wideLayout is module-level and moves on
+  // a breakpoint crossing. So on a wide screen the page drew two pages while the key hashed one, and a
+  // resize that flipped the spread - or the facing page's document arriving - moved neither.
+  const spread = mushafSpreadActive(state?.settings?.mushafPrefs);
   const sheet = [String(page)];
-  const left = state?.mushaf?.spread === true ? String(Number(page) - 1) : null;
+  const left = spread ? String(Number(page) - 1) : null;
   if (left) sheet.push(left);
   const glyphRows = glyphRowsFor(state, page);
   return JSON.stringify([
@@ -186,6 +192,10 @@ export function mushafRenderKey(state) {
     state?.settings?.mushafPrefs ?? null,
     // the field the page reads is `language`; `lang` here was a wrong name the key's own test caught
     state?.settings?.language ?? null,
+    // (2026-12-31, the reviewer's NO on a2f361ee) ELDER MODE MOVES THE PAGE'S TYPE SCALE at line 232 and
+    // was not in the key, so a reader who turned it on and came back to the same page got the old scale -
+    // the exact lapse v5.17.22 closed, reopened through another door.
+    state?.settings?.elderMode === true,
     state?.mushafFullscreen === true,
     state?.loadErrors ? Object.keys(state.loadErrors).sort() : null,
     state?.surahPlayback?.active === true ? (state.surahPlayback.surah ?? null) : null,

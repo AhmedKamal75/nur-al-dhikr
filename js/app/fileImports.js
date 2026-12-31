@@ -84,7 +84,7 @@ export async function handleAdhanImport(file, kind) {
     }
     await refreshCustomAdhanFlags();
     showToast(t('prayer.adhanImported', lang));
-    render(store.getState());
+    render(store.getState(), { trigger: 'adhan-import' });
   } catch (err) {
     console.error('[adhan-import]', err);
     showToast(t('prayer.adhanImportFailed', lang), {

@@ -204,14 +204,16 @@ function kickLazyViewLoad(view) {
       lazyViewPending.delete(view);
       lazyViewFailed.delete(view);
       lazyViewCache.set(view, fn);
-      if (store.getState().activeView === view) render(store.getState());
+      if (store.getState().activeView === view)
+        render(store.getState(), { trigger: 'lazy-resolved' });
     },
     (err) => {
       console.error('[renderer] lazy view failed', view, err);
       lazyViewPending.delete(view);
       lazyViewFailed.add(view);
       store.dispatch(actions.setLoadError(viewTierKey(view), true));
-      if (store.getState().activeView === view) render(store.getState());
+      if (store.getState().activeView === view)
+        render(store.getState(), { trigger: 'lazy-failed' });
     }
   );
 }
@@ -955,8 +957,14 @@ export function paintChrome(state) {
  * it, or boot, or swipe), it reaches the view, and the mushaf's draw line prints it. A count becomes a
  * diagnosis, and the fix gets an assertion it can hold: one tap, one draw with trigger tap-next.
  */
-/** Last render key per view: a view that exposes renderKey is only rebuilt when its key changes. */
-const lastViewKeys = {};
+/**
+ * (2026-12-31, the reviewer's NO on a2f361ee) THE KEY OUTLIVED THE VIEW IT WAS COMPUTED FOR. Keyed per
+ * view and never cleared, leaving the mushaf and coming back to the same page matched the stored key,
+ * skipped the rebuild, and left Home on screen while the store said mushaf. So the record is the LAST
+ * DRAW, not a map: a skip needs both the same view and the same key, and any other view's draw
+ * invalidates it by construction.
+ */
+let lastDraw = { view: null, key: null };
 
 export function render(state, meta = {}) {
   if (!mainEl) mountShell();
@@ -1128,10 +1136,11 @@ export function render(state, meta = {}) {
     viewHTML = lazyPlaceholderHTML(state);
   } else {
     const key = typeof view.renderKey === 'function' ? view.renderKey(state) : null;
-    if (key !== null && key === lastViewKeys[state.activeView]) {
+    const sameDraw = key !== null && lastDraw.view === state.activeView && lastDraw.key === key;
+    if (sameDraw) {
       viewHTML = null;
     } else {
-      lastViewKeys[state.activeView] = key;
+      lastDraw = { view: state.activeView, key };
       viewHTML = view(state, meta);
     }
   }
