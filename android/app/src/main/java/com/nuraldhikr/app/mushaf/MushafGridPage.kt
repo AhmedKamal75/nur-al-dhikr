@@ -514,25 +514,16 @@ fun MushafGridPage(
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 24.dp),
                 maxLines = 1,
             )
-            // ONE NAME PER PAGE. On a page that OPENS a surah the block already
-            // carries its title on its own line (GridLineType.SURAH below), so the
-            // margin label repeated the same name twelve lines apart - two names for
-            // one thing on the first page a reader opens. The margin label is for the
-            // pages that continue a surah, where it is the only place the name appears
-            // and it does the work the print's running head does.
-            val pageOpensASurah = grid.lines.any { it.type == GridLineType.SURAH }
-            if (!pageOpensASurah) {
-                Text(
-                    text = page.chapters.firstOrNull()?.titleAr ?: "",
-                    style = TextStyle(
-                        fontFamily = typeface.family,
-                        fontSize = fontSizeSp * 0.62f,
-                        color = gold,
-                    ),
-                    modifier = Modifier.align(Alignment.TopStart).padding(top = 16.dp, start = 24.dp),
-                    maxLines = 1,
-                )
-            }
+            Text(
+                text = page.chapters.firstOrNull()?.titleAr ?: "",
+                style = TextStyle(
+                    fontFamily = typeface.family,
+                    fontSize = fontSizeSp * 0.62f,
+                    color = gold,
+                ),
+                modifier = Modifier.align(Alignment.TopStart).padding(top = 16.dp, start = 24.dp),
+                maxLines = 1,
+            )
             Text(
                 text = toArabicDigits(pageNumber),
                 style = TextStyle(
