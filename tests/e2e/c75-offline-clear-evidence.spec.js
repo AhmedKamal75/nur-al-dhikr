@@ -134,11 +134,24 @@ for (const lang of ['en', 'ar']) {
       )
       .toBe(0);
     // ...and the row says so, with a Repair action, never "Downloaded".
+    //
+    // (2026-12-31, Main) THIS PINNED THE SENTENCE, AND THE SENTENCE CHANGED ON PURPOSE. It waited for
+    // "missing on this device", which the app uses only for a PARTIAL gap; a group with nothing on the
+    // device deliberately reads "Not downloaded" (js/views/offline.js:95-99, and the comment above that
+    // branch says the choice was made because both readings are confident claims). The fact the test was
+    // written for is not the words - it is that a group which WAS complete no longer reads as complete,
+    // and offers a way to get its files again. Asserted as that, so the next wording decision does not
+    // turn it red and does not go untested.
     await expect(rowFor(page, lang)).not.toContainText(STRINGS[lang].complete);
-    await expect(rowFor(page, lang)).toContainText(STRINGS[lang].missing, { timeout: 15000 });
-    await expect(rowFor(page, lang).locator('[data-action="offline-download-group"]')).toHaveText(
-      lang === 'en' ? /Repair/ : /إصلاح/
-    );
+    const status = rowFor(page, lang).locator('.offline-row__status');
+    await expect(status).not.toBeEmpty({ timeout: 15000 });
+    await expect(status).not.toContainText(STRINGS[lang].complete);
+    // (2026-12-31, Main) THE ACTION IS PART OF THE PROPERTY, ITS WORDING IS NOT. A group with nothing
+    // on the device offers Download; a group with a partial gap offers Repair. Both invite the reader to
+    // get the files again, which is the fact this assertion is for.
+    await expect(
+      rowFor(page, lang).locator('[data-action="offline-download-group"]')
+    ).toContainText(lang === 'en' ? /Repair|Download/ : /إصلاح|تنزيل|تحميل/);
     // The toast may claim the clear, because the fresh check confirmed it.
     await expect
       .poll(async () => (await toasts(page)).join(' | '))
