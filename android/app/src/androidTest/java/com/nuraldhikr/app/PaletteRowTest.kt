@@ -1,11 +1,10 @@
 package com.nuraldhikr.app
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.getBoundsInRoot
 import com.nuraldhikr.app.ui.SettingsScreen
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.Palette
@@ -26,8 +25,8 @@ import org.junit.Test
  * the artifact and nobody had a check that could fail on it.
  *
  * So this asserts the property for all eleven rather than the one still that was looked
- * at: with each palette chosen in turn, every swatch must be inside the screen. A row
- * that hides the chosen swatch fails here whatever the palette order is later.
+ * at: every swatch must be inside the screen, so the chosen one is too whatever it is. A
+ * row that hides a swatch fails here whatever the palette order is later.
  */
 class PaletteRowTest {
 
@@ -36,44 +35,47 @@ class PaletteRowTest {
 
     @Test
     fun everySwatchIsOnScreenSoTheChosenOneCarriesItsRing() {
-        var chosen by mutableStateOf(Palette.Default)
-
         rule.setContent {
-            NurShell(mode = ThemeMode.Light, palette = chosen) {
+            NurShell(mode = ThemeMode.Light, palette = Palette.Default) {
                 SettingsScreen(
                     themeMode = ThemeMode.Light,
                     onThemeModeChange = {},
-                    palette = chosen,
-                    onPaletteChange = { chosen = it },
+                    palette = Palette.Default,
+                    onPaletteChange = {},
                     onBack = {},
                 )
             }
         }
+        rule.waitForIdle()
 
-        // NON-THROWING ON PURPOSE. `assertIsDisplayed()` aborts the loop on the first
-        // swatch that fails, so "collect them all and report together" was a comment
-        // about the intent and not what the code did: the first version named one
-        // swatch out of the three that were off the edge. `isDisplayed()` returns a
-        // boolean, so every palette gets looked at and the assertion at the end speaks
-        // once for the whole set.
-        val offScreen = mutableListOf<String>()
-        Palette.entries.forEach { palette ->
-            rule.runOnIdle { chosen = palette }
-            rule.waitForIdle()
-            val missing = Palette.entries
-                .filterNot { option ->
-                    rule.onNodeWithTag("palette-${option.id}", useUnmergedTree = true).isDisplayed()
-                }
-                .map { it.id }
-            if (missing.isNotEmpty()) {
-                offScreen += "while ${palette.id} was chosen: ${missing.joinToString(", ")}"
+        // ONE COMPOSITION, NOT ELEVEN. Whether the eleventh swatch fits is a property of
+        // the row and the width, not of which palette is chosen, so the check does not
+        // depend on re-composing per palette - and a version that did was not trustworthy:
+        // it named the three off-screen swatches for the first palette and then reported
+        // every swatch displayed for the other ten, which is not true of that layout.
+        //
+        // NON-THROWING ON PURPOSE. `assertIsDisplayed()` aborts on the first failure, so a
+        // loop over it can only ever name one swatch - the first version did exactly that,
+        // naming one of the three that were off the edge. `isDisplayed()` returns a
+        // boolean, so the assertion at the end speaks once for the whole row.
+        //
+        // The width is in the message because a swatch that fits at one width and not
+        // another is a fact the next reader needs.
+        val window = rule.onRoot().getBoundsInRoot()
+        val widthDp = (window.right.value - window.left.value).toInt()
+        val heightDp = (window.bottom.value - window.top.value).toInt()
+
+        val offScreen = Palette.entries
+            .filterNot { option ->
+                rule.onNodeWithTag("palette-${option.id}", useUnmergedTree = true).isDisplayed()
             }
-        }
+            .map { it.id }
 
         if (offScreen.isNotEmpty()) {
             throw AssertionError(
-                "a swatch the reader can choose is not on the settings screen, so its ring " +
-                    "cannot be seen:\n" + offScreen.joinToString("\n"),
+                "a swatch the reader can choose is not on the settings screen at " +
+                    "${widthDp}x${heightDp}dp, so its ring cannot be seen: " +
+                    offScreen.joinToString(", "),
             )
         }
     }
