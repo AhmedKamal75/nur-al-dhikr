@@ -151,3 +151,31 @@ thrown, by whom, or why. A gate with three switches and no log of the throw is n
 The fix, when it rides with a head that is already open: every throw appends a line to the
 release record saying which switch and why, so a red on main always has a name attached to how
 it got there. Not a head of its own.
+
+## One lesson, five times: a guard tested against the shape it was imagined in
+
+Every one of these passed its own test, and every one was found by the reviewer against the file it
+actually meets. They are the same fault: the guard was written against the layout in the author's
+head, and the test was written against that layout too, so it could not fail.
+
+1. **The count that described a third of what was read.** format-check printed 4263 files formatted
+   when `.prettierignore` meant 1242 of them were ever looked at. A number right about the wrong
+   thing is the most convincing kind of wrong.
+2. **The fixer that could not reach what the checker checked.** `npm run format` carried no mjs
+   while `format:check` had started checking mjs, so the project's own fixer could not clear the
+   check it was meant to clear.
+3. **The change-scoped check that could not see a change to the rule.** The fast leg's format piece
+   was scoped to the diff, so deleting a line from `.prettierignore` printed "this branch changes no
+   formattable file" and exited 0 while the full check was red.
+4. **The path list that described where a change lives rather than what it does.** The twelve paths a
+   release carries were treated as proof that a commit was a release, and a commit touching only
+   `sw.js`, `package.json` and the two docs walked through with a cache-behaviour change and a
+   gutted lint script.
+5. **The heading exception tested against the layout it was imagined in.** `sawHeading` was set only
+   by the exception itself, so with the newest entry prepended above the file header - which is the
+   shape the shipped file actually has - the exception fired at a relabelled shipped note and the
+   relabel shipped green.
+
+A guard tested against the shape it was imagined in will pass its own test forever. The shape it
+meets is the file's first twenty lines: read the file, or build the fixture from it, and then watch
+the guard refuse the thing it exists to refuse.

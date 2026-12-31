@@ -31,6 +31,7 @@ because the received times are not recorded and a guessed one would be a fabrica
 | agentmsg-01MB4X0R4JFMTMSS030H62KN6B | 50d3e76b377c8714727a4d940eadd2db09e75ae2 | NO, the release-shape exemption is a path list: a commit touching only sw.js, package.json and the two docs passed green carrying a cache-behaviour change and a gutted lint script, and the gate reported it as verdicted                     | Main       | 2026-12-31 03:56 |
 | agentmsg-01MB4XPDVXSWF0ATS764YQQGBM | 4d8c49ae8ba64df3eb5d43234949c7aecd87c18d | NO, the heading exception fires at any position, so a release commit can rewrite an old release heading (5.17.402 to 5.17.902) and be exempted; the rest of the head is proven                                                                 | Main       | 2026-12-31 04:08 |
 | agentmsg-01MB4Y67EYBZDPX5W8JW3ZC9VY | 7d12f5f0320b09b217bcefaac097302867b7b18c | NO, gainsOnly's `continue` leaves sawHeading false, so with the new entry prepended above the file header the exception fires at a relabelled shipped heading and the relabel ships green; one-line fix, and the generated-file half is proven | Main       | 2026-12-31 04:17 |
+| agentmsg-01MB4YJ758HTJTV9VAHCW4EJR0 | 35a5a02152f4d386e61dc8f0517eb53a6a0e498c | YES, the docs rule now fires on a relabelled shipped heading both with and without the generators run, and the honest control release commit still passes                                                                                      | Main       | 2026-12-31 04:23 |
 
 ## Voided
 
