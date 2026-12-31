@@ -86,10 +86,27 @@ function segments(entry) {
     .filter(Boolean);
 }
 
-/** A cross-reference is a quotation inside another segment's gloss, not a claim about this ayah. */
-function isCrossReference(segment) {
-  const lead = segment.before.replace(/﴿[^﴾]*﴾[^﴿]*$/u, '');
-  return /:$/.test(segment.before.trim()) || /قوله|نظير|ومثله|كقوله/.test(segment.before);
+/**
+ * A CROSS-REFERENCE IS A SHAPE, NOT A SENTENCE. (2026-12-31, the reviewer's hole.)
+ *
+ * The first version exempted a segment when the gloss before it ended with a colon or named
+ * «قوله» / «نظير». The reviewer put an entry at 56:92 whose first segment quotes 92's own words
+ * and ends with a colon, followed by a segment quoting فَنُزُلٌ - a word of 93, which has a key -
+ * and all three tests passed: the original fault, reintroduced, green. Any gloss ending in a
+ * colon exempted whatever followed it, and nothing asked why the exempt segment was absent from
+ * the ayah it sat under.
+ *
+ * So the exemption is the absence itself: a segment is a cross-reference when its words appear in
+ * neither the keyed ayah nor either immediate neighbour. A neighbour shift is DEFINED by the quote
+ * being in the neighbour, so it can never be exempt, whatever prose precedes it - the hole closes
+ * by construction rather than by a better-written pattern.
+ *
+ * The cost, named: a genuine cross-reference to a verse that happens to be adjacent now fails
+ * containment. That is a visible false positive that gets looked at, against an invisible false
+ * negative that sits in the corpus being wrong.
+ */
+function isCrossReference(quote, here, next, previous) {
+  return !here.includes(quote) && !next.includes(quote) && !previous.includes(quote);
 }
 
 /** Can `quote` be split into two parts that land in the keyed ayah and one neighbour? */
@@ -146,7 +163,7 @@ test('gharib: every quoted segment belongs to the ayah its key names', () => {
         const quote = skeleton(segment.quote);
         if (!quote || here.includes(quote)) continue;
         if (spansNeighbour(quote, here, next, previous)) continue;
-        if (isCrossReference(segment)) continue;
+        if (isCrossReference(quote, here, next, previous)) continue;
         failures.push(`${surah}:${ayah} quotes ${segment.quote} — ${segment.raw.slice(0, 60)}`);
       }
     }
