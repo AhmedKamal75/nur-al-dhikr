@@ -22,7 +22,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextEquals
@@ -67,8 +68,15 @@ class ScreenshotTest {
         const val TAG = "SCREENSHOT"
     }
 
+    // THE HOST HAS TO BE THE APP'S KIND OF HOST, or the stills lie about what a reader
+    // sees. createComposeRule() provides no activity result registry, so every screen
+    // carrying a permission ask composed with `rememberLauncherForActivityResult`
+    // returning null, `canAsk` false, and the button rendered DISABLED - and Material
+    // paints a disabled action in the grey that started this whole thread. The picture
+    // was of a state the app never enters. A ComponentActivity host carries a registry,
+    // so an ask in a still is the ask a reader gets.
     @get:Rule
-    val rule = createComposeRule()
+    val rule = createAndroidComposeRule<ComponentActivity>()
 
     /** Where the stills are written inside the app, before the shell copies them out. */
     private val localDir: File by lazy {

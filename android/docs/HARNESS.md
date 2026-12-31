@@ -102,3 +102,31 @@ and none of them was a statement about the reader.
 
 A check has to be able to fail, has to be able to pass, and has to be able to say
 which of the two it did. Anything else is decoration with a red cross on it.
+
+## 6. A still of a state the app never enters
+
+The clearest instance of shape 2 the project has, and it cost two agents an hour.
+
+The settings still showed the notification ask painted `rgb(104,103,95)` while the exact-alarm
+ask beside it was painted `rgb(216,178,90)`, the theme's primary. That grey is Material's
+disabled content colour exactly - `onSurface` at 38% over the surface - so the picture said
+"this control is disabled" on the one control the screen asks the reader to press, and it was
+read as a reader-facing fault by two agents and a reviewer.
+
+It was not. `ScreenshotTest` hosted its content with `createComposeRule()`, which provides no
+activity result registry. `rememberLauncherForActivityResult` therefore returned null,
+`canAsk` was false, and the button was genuinely disabled - in the harness, never in the app.
+In a host with a registry the same node is enabled and its click opens the system permission
+dialog.
+
+The log line that settled it, written immediately before the capture that produced the still:
+
+    I/SCREENSHOT: settings-ar: notification-ask nodes=1 state=DISABLED
+
+One line of cause: `createComposeRule()` has no activity result registry. One line of fix:
+`createAndroidComposeRule<ComponentActivity>()`.
+
+**Ask, of any still that shows something wrong: what host produced this picture, and what does
+the app do?** In that order. A picture is an artefact of a harness as much as of an app, and a
+harness that can photograph a disabled control on a working screen will do it again on
+something that matters more than a colour.
