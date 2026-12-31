@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.407",
+      "title": "The book opens after a recitation",
+      "titleAr": "المصحف بيفتح بعد التلاوة",
+      "date": "2026-12-31",
+      "en": "Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.",
+      "ar": "لو شغّلت تلاوة قبل ما تفتح المصحف، الصفحة كانت بتقعد على التحميل ومش بتفتح. دلوقتي بتفتح عادي، ولو التحميل فشل بيظهرلك زرار تحاول تاني."
+    },
+    {
       "version": "5.17.406",
       "title": "Controls on the page while a recitation runs",
       "titleAr": "أزرار التلاوة جوه المصحف",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.",
       "ar": "كان الرابط يُنسخ بالفعل، لكن رسالة التأكيد كانت تُخفى وأنت داخل صفحة المصحف، فلم تكن تراها. الآن تظهر لك فوق الصفحة."
-    },
-    {
-      "version": "5.17.402",
-      "title": "The pages you are about to turn to start loading before you get there, on any phone",
-      "titleAr": "الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها",
-      "date": "2026-12-31",
-      "en": "The pages you are about to turn to start loading before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.",
-      "ar": "الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها، على أي تليفون، حتى لو المتصفح مابيقولش نوع النت. وسجل الأداء بيقول شغال بأنهي طريقة."
     }
   ]
 }

@@ -24,6 +24,20 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.407 - The book opens after a recitation
+
+Date: 2026-12-31
+
+- Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.
+
+Arabic title: المصحف بيفتح بعد التلاوة
+Arabic: لو شغّلت تلاوة قبل ما تفتح المصحف، الصفحة كانت بتقعد على التحميل ومش بتفتح. دلوقتي بتفتح عادي، ولو التحميل فشل بيظهرلك زرار تحاول تاني.
+
+Repaired forward: 5f98c44e9489499d6662276c6f9ec4f44515a1d7 (NO agentmsg-01MB5BFYGEZYGG9QPQS31Y04X1)
+Repaired forward: 5ba2e0790af0ea1a2597ada6bc4cafaaf1af4f0d (NO agentmsg-01MB5BZKMM545ZW0266DJ88S1C)
+
+Reviewed before the merge: agentmsg-01MB5CBYBW2GZZGAKZBZZW21FB
+
 ## v5.17.406 - Controls on the page while a recitation runs
 
 Date: 2026-12-31

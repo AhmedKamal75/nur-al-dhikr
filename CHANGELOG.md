@@ -1,3 +1,7 @@
+# v5.17.407 - The book opens after a recitation
+
+- Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.
+
 # v5.17.406 - Controls on the page while a recitation runs
 
 - Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.
