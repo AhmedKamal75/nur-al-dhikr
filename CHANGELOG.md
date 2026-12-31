@@ -1,3 +1,7 @@
+# v5.17.404 - A link to a verse now opens on that verse
+
+- A reader who follows a link to a verse from a card now lands on that verse instead of at the top of the page, and the page brings it into view.
+
 # v5.17.403 - A reader who copies a link is now told the link copied
 
 - A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.

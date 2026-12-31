@@ -22,6 +22,24 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
+
+## v5.17.404 - A link to a verse now opens on that verse
+
+Date: 2026-12-31
+
+- A reader who follows a link to a verse from a card now lands on that verse instead of at the top of the page, and the page brings it into view.
+
+Arabic title: رابط الآية يفتح على الآية نفسها
+Arabic: عند فتح رابط آية من بطاقة، تصل الآن إلى الآية نفسها وتأتي بها الصفحة أمامك، بدل أن تفتح على أعلى الصفحة.
+
+Reviewed before the merge: agentmsg-01MB57R3G984B9CGJTRFX4HVQB
+
+Repaired forward: 4491e34375ffe65e5ace7d04a0c8d78f7fa7e1e8 (NO agentmsg-01MB4DG6SH5JGC6PBBYG5P5596)
+Repaired forward: cf1064da4588cb63555f73467f580bb12d135508 (NO agentmsg-01MB4GJQSKQSP4FAMYD6ASJ26X)
+Repaired forward: 807b75c72667bbad93d145ff09d13e1f48e487d1 (NO agentmsg-01MB4SWSQCQF28JT8HDR8NG0QD)
+Repaired forward: b0386475f536aafd285c8448abe4a9f6419655f6 (NO agentmsg-01MB4WTSPRBM8MZCYTKKKPRJ6R)
+
 ## v5.17.403 - A reader who copies a link is now told the link copied
 
 Date: 2026-12-31
