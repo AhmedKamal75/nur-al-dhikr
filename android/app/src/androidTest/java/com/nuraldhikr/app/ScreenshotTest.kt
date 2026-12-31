@@ -82,7 +82,7 @@ class ScreenshotTest {
      */
     private fun setScreenContent(content: @Composable () -> Unit) {
         val activity = rule.activity
-        setScreenContent {
+        rule.setContent {
             CompositionLocalProvider(
                 LocalActivityResultRegistryOwner provides object : ActivityResultRegistryOwner {
                     override val activityResultRegistry: ActivityResultRegistry =
