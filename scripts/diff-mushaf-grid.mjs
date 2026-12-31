@@ -72,8 +72,10 @@ const pagesA = Object.keys(a.pages);
 const pagesB = Object.keys(b.pages);
 const onlyA = pagesA.filter((p) => !(p in b.pages));
 const onlyB = pagesB.filter((p) => !(p in a.pages));
-for (const p of onlyA) moves.push({ page: p, line: '-', what: 'page only in A', from: p, to: null });
-for (const p of onlyB) moves.push({ page: p, line: '-', what: 'page only in B', from: null, to: p });
+for (const p of onlyA)
+  moves.push({ page: p, line: '-', what: 'page only in A', from: p, to: null });
+for (const p of onlyB)
+  moves.push({ page: p, line: '-', what: 'page only in B', from: null, to: p });
 
 for (const p of pagesA) {
   if (!(p in b.pages)) continue;
@@ -84,7 +86,8 @@ for (const p of pagesA) {
     const la = linesA.get(n);
     const lb = linesB.get(n);
     if (!la) moves.push({ page: p, line: n, what: 'line only in B', from: null, to: rangeKey(lb) });
-    else if (!lb) moves.push({ page: p, line: n, what: 'line only in A', from: rangeKey(la), to: null });
+    else if (!lb)
+      moves.push({ page: p, line: n, what: 'line only in A', from: rangeKey(la), to: null });
     else if (rangeKey(la) !== rangeKey(lb)) {
       moves.push({ page: p, line: n, what: 'range', from: la.r ?? null, to: lb.r ?? null });
     }
@@ -104,7 +107,9 @@ for (const m of moves) {
 for (const [page, list] of [...byPage.entries()].sort((x, y) => Number(x[0]) - Number(y[0]))) {
   console.log(`page ${page}: ${list.length} line(s) moved`);
   for (const m of list) {
-    console.log(`  line ${m.line}: ${m.what}  ${JSON.stringify(m.from)} -> ${JSON.stringify(m.to)}`);
+    console.log(
+      `  line ${m.line}: ${m.what}  ${JSON.stringify(m.from)} -> ${JSON.stringify(m.to)}`
+    );
   }
 }
 const pagesTouched = [...byPage.keys()].filter((p) => p !== '-').length;

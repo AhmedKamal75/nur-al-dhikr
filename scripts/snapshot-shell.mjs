@@ -37,7 +37,9 @@ if (process.argv.includes('--check')) {
     console.error('run npm run snapshot-shell to re-stamp alongside the version bump');
     process.exit(1);
   }
-  console.log(`shell snapshot matches (${Object.keys(snapshot.files).length} files at v${snapshot.version})`);
+  console.log(
+    `shell snapshot matches (${Object.keys(snapshot.files).length} files at v${snapshot.version})`
+  );
   process.exit(0);
 }
 

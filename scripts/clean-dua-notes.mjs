@@ -36,7 +36,8 @@ const EN_DATE =
   /\b(20\d{2})\b|\b\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/;
 const EN_HIST =
   /\b(previously cited|previously said|citation corrected|number corrected|corrected\b|flagged\b|verified at|verified against|we (checked|verified|corrected)|our (check|correction)|has been (corrected|changed|fixed)|no longer cites|used to cite|it previously|already right|was the wrong word|the field read|awaiting a decision|removed on|which I read|editorial claim|^this is not |different defect|it sits in a library|and now cite|\bI (searched|did not|found|could not)\b|removed (English|Arabic) read|previously recorded as|editorial (claim|sentences)|^no home found|content words verified|was removed|were removed|was cited|were cited)\b/i;
-const AR_DATE = /٢٠[٠-٩]{2}|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
+const AR_DATE =
+  /٢٠[٠-٩]{2}|\b[٠-٩]{1,2}\s*(ديسمبر|نوفمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر)/;
 const AR_HIST = /أُزيلت|صُحّحت|صُحح|سابقًا|سابقا|تحقّقنا|تحققنا|أُضيفت|حُذفت|راجعناه|مراجعتنا/;
 
 /** Split on sentence ends, keeping the delimiter out of the pieces. */

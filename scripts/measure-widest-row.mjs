@@ -26,7 +26,14 @@ const PORT = Number(process.env.PORT);
 const FROM = Number(process.env.FROM);
 const TO = Number(process.env.TO);
 const OUT = process.env.OUT;
-const server = spawn('python3', ['-c', `from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ThreadingHTTPServer(('127.0.0.1', ${PORT}), SimpleHTTPRequestHandler).serve_forever()`], { cwd: '/tmp/rel', stdio: 'ignore' });
+const server = spawn(
+  'python3',
+  [
+    '-c',
+    `from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ThreadingHTTPServer(('127.0.0.1', ${PORT}), SimpleHTTPRequestHandler).serve_forever()`,
+  ],
+  { cwd: '/tmp/rel', stdio: 'ignore' }
+);
 await new Promise((r) => setTimeout(r, 1200));
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
@@ -34,7 +41,9 @@ await ctx.route('**/sw.js', (r) => r.abort()).catch(() => {});
 const page = await ctx.newPage();
 for (let n = FROM; n <= TO; n += 1) {
   try {
-    await page.goto(`http://127.0.0.1:${PORT}/#/mushaf?page=${n}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://127.0.0.1:${PORT}/#/mushaf?page=${n}`, {
+      waitUntil: 'domcontentloaded',
+    });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.mushaf-page__text', { timeout: 20000 });
     await page.evaluate(() => document.fonts.ready);
@@ -48,16 +57,28 @@ for (let n = FROM; n <= TO; n += 1) {
         if (!row.querySelector('.qword')) return;
         const saved = { ws: row.style.wordSpacing, words: [] };
         for (const q of row.querySelectorAll('.qword')) {
-          if (q.dataset.clean) { saved.words.push([q, q.textContent]); q.textContent = q.dataset.clean; }
+          if (q.dataset.clean) {
+            saved.words.push([q, q.textContent]);
+            q.textContent = q.dataset.clean;
+          }
         }
         row.style.wordSpacing = 'normal';
         const els = [...row.children].filter((e) => e.getBoundingClientRect().width > 0);
         let w = 0;
-        if (els.length) { const rs = els.map((e) => e.getBoundingClientRect()); w = Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left)); }
+        if (els.length) {
+          const rs = els.map((e) => e.getBoundingClientRect());
+          w = Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left));
+        }
         for (const [q, t] of saved.words) q.textContent = t;
         row.style.wordSpacing = saved.ws;
         const em = w / fs;
-        if (em > best.em) best = { em: +em.toFixed(3), line: i, words: row.textContent.trim().split(/\s+/).slice(0, 6).join(' '), px: +w.toFixed(1) };
+        if (em > best.em)
+          best = {
+            em: +em.toFixed(3),
+            line: i,
+            words: row.textContent.trim().split(/\s+/).slice(0, 6).join(' '),
+            px: +w.toFixed(1),
+          };
       });
       return { p: 0, fs: +fs.toFixed(2), boxEm: +(text.clientWidth / fs).toFixed(3), ...best };
     });

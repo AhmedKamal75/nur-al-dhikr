@@ -44,7 +44,6 @@ export function compareSharedRuleSpanCounts(quranSpans, mushafSpans) {
   return differences.sort((a, b) => a.rule.localeCompare(b.rule));
 }
 
-
 /**
  * Compare letter ordinals only when the same rule has equal span cardinality.
  * With unequal counts there is no safe occurrence-by-occurrence pairing:
@@ -68,7 +67,5 @@ export function compareSharedRuleSpanOffsets(quranSpans, mushafSpans) {
     }
   }
 
-  return divergences.sort(
-    (a, b) => a.rule.localeCompare(b.rule) || a.index - b.index
-  );
+  return divergences.sort((a, b) => a.rule.localeCompare(b.rule) || a.index - b.index);
 }

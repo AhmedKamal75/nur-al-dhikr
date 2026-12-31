@@ -52,13 +52,21 @@ describe('the release path has a fast leg that actually blocks', () => {
   });
 
   test('RFL-2 a failing fast leg refuses the push, and says what failed', () => {
+    // (2026-12-31, Main) THE FORMAT PIECE NOW JUDGES WHAT GIT TRACKS, so a temp file written into
+    // the directory is no longer part of the tree it checks - which is the point of the change and
+    // also means this proof had to change with it. `git add -N` records intent-to-add, so the file
+    // appears in `git ls-files` without any content being staged: the tree the gate judges now
+    // contains it, and the tracked files are untouched. The old version of this test wrote an
+    // untracked file and proved a property the gate no longer has.
     const bad = join(ROOT, 'tests', '.tmp-fast-leg-broken.js');
     writeFileSync(bad, 'const x = {a:1,b:2}\nexport default x\n');
+    spawnSync('git', ['add', '-N', bad], { cwd: ROOT, encoding: 'utf8' });
     try {
       const result = run(['--only-fast-leg', '--pieces', 'format']);
       assert.notEqual(result.status, 0, 'a mis-formatted tree must fail the fast leg');
       assert.match(result.stderr, /THE FAST LEG FAILED \(format\)\. Nothing was pushed\./);
     } finally {
+      spawnSync('git', ['reset', '--', bad], { cwd: ROOT, encoding: 'utf8' });
       rmSync(bad, { force: true });
     }
   });

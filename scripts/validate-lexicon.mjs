@@ -37,8 +37,7 @@ export function isValidCitation(src) {
   if ('url' in src) {
     try {
       const url = new URL(src.url);
-      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
-        return false;
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return false;
       for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid']) {
         if (url.searchParams.has(key)) return false;
       }
@@ -51,84 +50,84 @@ export function isValidCitation(src) {
 
 const isMain = process.argv[1]?.endsWith('validate-lexicon.mjs');
 if (isMain) {
-const errors = [];
-const schema = readJSON('data/lexical-provenance-schema.json');
-if (schema.schemaVersion !== '1.0') errors.push('schemaVersion must be 1.0');
+  const errors = [];
+  const schema = readJSON('data/lexical-provenance-schema.json');
+  if (schema.schemaVersion !== '1.0') errors.push('schemaVersion must be 1.0');
 
-const dict = readJSON('data/quran-dict.json');
-const dictEntries = Object.entries(dict.entries || dict);
-let citedLemma = 0;
-let synLists = 0;
-let antLists = 0;
-for (const [key, e] of dictEntries) {
-  if (!e || typeof e !== 'object' || Array.isArray(e)) {
-    errors.push(`lemma ${key}: malformed entry`);
-    continue;
+  const dict = readJSON('data/quran-dict.json');
+  const dictEntries = Object.entries(dict.entries || dict);
+  let citedLemma = 0;
+  let synLists = 0;
+  let antLists = 0;
+  for (const [key, e] of dictEntries) {
+    if (!e || typeof e !== 'object' || Array.isArray(e)) {
+      errors.push(`lemma ${key}: malformed entry`);
+      continue;
+    }
+    if (e.src != null) {
+      if (!isValidCitation(e.src)) errors.push(`lemma ${key}: bad src citation`);
+      else citedLemma += 1;
+    }
+    if (Array.isArray(e.syn) && e.syn.length) synLists += 1;
+    if (Array.isArray(e.ant) && e.ant.length) antLists += 1;
   }
-  if (e.src != null) {
-    if (!isValidCitation(e.src)) errors.push(`lemma ${key}: bad src citation`);
-    else citedLemma += 1;
+  // Honest gate: bulk-filled antonyms without citations are rejected.
+  if (dictEntries.length && antLists / dictEntries.length >= 0.5 && citedLemma === 0) {
+    errors.push(
+      `antonym coverage ${(antLists / dictEntries.length).toFixed(3)} looks bulk-filled without citations`
+    );
   }
-  if (Array.isArray(e.syn) && e.syn.length) synLists += 1;
-  if (Array.isArray(e.ant) && e.ant.length) antLists += 1;
-}
-// Honest gate: bulk-filled antonyms without citations are rejected.
-if (dictEntries.length && antLists / dictEntries.length >= 0.5 && citedLemma === 0) {
-  errors.push(
-    `antonym coverage ${(antLists / dictEntries.length).toFixed(3)} looks bulk-filled without citations`
-  );
-}
 
-const roots = readJSON('data/quran-roots-meaning.json');
-const rootEntries = Object.entries(roots.entries || roots);
-let citedRoots = 0;
-for (const [key, e] of rootEntries) {
-  if (!e || typeof e !== 'object' || Array.isArray(e)) {
-    errors.push(`root ${key}: malformed entry`);
-    continue;
+  const roots = readJSON('data/quran-roots-meaning.json');
+  const rootEntries = Object.entries(roots.entries || roots);
+  let citedRoots = 0;
+  for (const [key, e] of rootEntries) {
+    if (!e || typeof e !== 'object' || Array.isArray(e)) {
+      errors.push(`root ${key}: malformed entry`);
+      continue;
+    }
+    if (e.src != null) {
+      if (!isValidCitation(e.src)) errors.push(`root ${key}: bad src citation`);
+      else citedRoots += 1;
+    } else if (typeof e.source === 'string' && e.source && !ALLOWED_GENERIC.has(e.source)) {
+      // Named edition string without a full citation: allowed as CORPUS-tier
+      // label, flagged for LEX-04 upgrade, not a hard error.
+    }
   }
-  if (e.src != null) {
-    if (!isValidCitation(e.src)) errors.push(`root ${key}: bad src citation`);
-    else citedRoots += 1;
-  } else if (typeof e.source === 'string' && e.source && !ALLOWED_GENERIC.has(e.source)) {
-    // Named edition string without a full citation: allowed as CORPUS-tier
-    // label, flagged for LEX-04 upgrade, not a hard error.
+
+  // Token-level field-aware estimate (applicability, not fabrication).
+  let tokens = 0;
+  let functionTokens = 0;
+  try {
+    const wordsIndex = readJSON('data/quran-word-study/index.json');
+    tokens = wordsIndex.tokenCount || 0;
+  } catch {
+    tokens = 0;
   }
-}
+  const report = {
+    schemaVersion: schema.schemaVersion,
+    lemmaEntries: dictEntries.length,
+    lemmaCited: citedLemma,
+    lemmaWithSynonyms: synLists,
+    lemmaWithAntonyms: antLists,
+    rootEntries: rootEntries.length,
+    rootsCited: citedRoots,
+    tokens,
+    functionTokens,
+    policy:
+      'Lists are curated-only; empty applicable fields are NOT_ATTESTED, function-word fields are NOT_APPLICABLE. No bulk fill.',
+  };
 
-// Token-level field-aware estimate (applicability, not fabrication).
-let tokens = 0;
-let functionTokens = 0;
-try {
-  const wordsIndex = readJSON('data/quran-word-study/index.json');
-  tokens = wordsIndex.tokenCount || 0;
-} catch {
-  tokens = 0;
-}
-const report = {
-  schemaVersion: schema.schemaVersion,
-  lemmaEntries: dictEntries.length,
-  lemmaCited: citedLemma,
-  lemmaWithSynonyms: synLists,
-  lemmaWithAntonyms: antLists,
-  rootEntries: rootEntries.length,
-  rootsCited: citedRoots,
-  tokens,
-  functionTokens,
-  policy:
-    'Lists are curated-only; empty applicable fields are NOT_ATTESTED, function-word fields are NOT_APPLICABLE. No bulk fill.',
-};
+  const asJson = process.argv.includes('--json');
+  if (asJson) console.log(JSON.stringify({ report, errors }, null, 2));
+  else {
+    console.log('lexicon validation report');
+    console.log(JSON.stringify(report, null, 2));
+    if (errors.length) {
+      console.error(`\n${errors.length} error(s):`);
+      for (const e of errors) console.error(` - ${e}`);
+    } else console.log('\nOK: no provenance violations.');
+  }
 
-const asJson = process.argv.includes('--json');
-if (asJson) console.log(JSON.stringify({ report, errors }, null, 2));
-else {
-  console.log('lexicon validation report');
-  console.log(JSON.stringify(report, null, 2));
-  if (errors.length) {
-    console.error(`\n${errors.length} error(s):`);
-    for (const e of errors) console.error(` - ${e}`);
-  } else console.log('\nOK: no provenance violations.');
-}
-
-process.exit(errors.length ? 1 : 0);
+  process.exit(errors.length ? 1 : 0);
 }

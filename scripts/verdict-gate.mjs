@@ -134,7 +134,9 @@ function main() {
   }
   const record = records.find((row) => row.id === id);
   if (!record) {
-    console.error(`verdict-gate: ${version} cites ${id}, and no verdict with that id was received.`);
+    console.error(
+      `verdict-gate: ${version} cites ${id}, and no verdict with that id was received.`
+    );
     console.error('verdict-gate: an id is a name for a message that exists. Add the row when the');
     console.error('verdict is received, or correct the id to the one the send returned.');
     process.exit(1);

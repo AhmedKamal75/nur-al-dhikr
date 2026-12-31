@@ -14,13 +14,22 @@ const itemsOf = (d) => d.items || (d.categories || []).flatMap((c) => c.items ||
 const en = Object.keys((await import('../js/core/i18n/en.js')).en).length;
 const ar = Object.keys((await import('../js/core/i18n/ar.js')).ar).length;
 const tests = readdirSync(`${ROOT}/tests`).filter((f) => f.endsWith('.test.js'));
-const libs = ['adhkar.json', 'duas.json', 'prophet-duas.json', 'pdf-duas.json',
-  'daily-sunnah.json', 'quranic.json', 'reflections.json'];
+const libs = [
+  'adhkar.json',
+  'duas.json',
+  'prophet-duas.json',
+  'pdf-duas.json',
+  'daily-sunnah.json',
+  'quranic.json',
+  'reflections.json',
+];
 const perLib = libs.map((f) => [f, itemsOf(j(`data/${f}`)).length]);
 const hadithIdx = j('data/hadith/index.json');
 const hadithTotal = (hadithIdx.books || []).reduce((a, b) => a + (b.count || 0), 0);
 const unk = ['adhkar.json', 'duas.json'].reduce(
-  (a, f) => a + itemsOf(j(`data/${f}`)).filter((i) => (i.grade ?? i.grading) === 'Unknown').length, 0);
+  (a, f) => a + itemsOf(j(`data/${f}`)).filter((i) => (i.grade ?? i.grading) === 'Unknown').length,
+  0
+);
 const pkg = j('package.json');
 
 console.log(`version: ${pkg.version}`);

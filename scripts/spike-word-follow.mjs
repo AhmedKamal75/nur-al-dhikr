@@ -123,7 +123,9 @@ async function main() {
     coverageOk: false,
   };
   // 1. Words, keyless.
-  const words = await getJson(`${API_BASE}/verses/by_key/2:255?words=true&word_fields=text_uthmani`);
+  const words = await getJson(
+    `${API_BASE}/verses/by_key/2:255?words=true&word_fields=text_uthmani`
+  );
   evidence.wordsKeyless =
     words.ok && Array.isArray(words.body?.verse?.words) && words.body.verse.words.length > 0;
   console.log('words keyless:', evidence.wordsKeyless);
@@ -159,7 +161,12 @@ async function main() {
       evidence.audioRangeOk = p.rangeOk;
     }
   }
-  console.log('audio reachable/CORS/range:', evidence.audioReachable, evidence.audioCorsOpen, evidence.audioRangeOk);
+  console.log(
+    'audio reachable/CORS/range:',
+    evidence.audioReachable,
+    evidence.audioCorsOpen,
+    evidence.audioRangeOk
+  );
   // 4. Coverage spot-checks on one segment-backed recitation.
   if (playable) {
     const audioId = playable.id;

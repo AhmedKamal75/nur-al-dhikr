@@ -14,7 +14,16 @@
  * Code, Mushaf pages/meta, root/dictionary indexes, docs, tests, etc. remain
  * present so the seed is a real runnable project rather than a data-only zip.
  */
-import { existsSync, readFileSync, readdirSync, statSync, mkdirSync, cpSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  mkdirSync,
+  cpSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -90,7 +99,13 @@ function copyRel(rel) {
 walk(ROOT, (abs, ent) => {
   const rel = relOf(abs);
   const top = rel.split('/').slice(0, 2).join('/');
-  if (rel.startsWith('node_modules/') || rel.startsWith('.git/') || rel.startsWith('test-results/') || rel.startsWith('playwright-report/')) return;
+  if (
+    rel.startsWith('node_modules/') ||
+    rel.startsWith('.git/') ||
+    rel.startsWith('test-results/') ||
+    rel.startsWith('playwright-report/')
+  )
+    return;
   if (rel.endsWith('.zip') || rel.endsWith('.log') || rel.endsWith('.gz')) return;
   if ([...special].some((p) => rel === p || rel.startsWith(`${p}/`))) return;
   if (rel === 'data/adhkar.json') return;
@@ -103,7 +118,8 @@ for (const n of SEED_SURAHS) {
     `data/quran/${n}.json`,
     `data/quran-words/${n}.json`,
     `data/quran-word-study/${n}.json`,
-  ]) copyRel(base);
+  ])
+    copyRel(base);
 }
 const fullStudyManifest = readJson('data/quran-word-study/index.json');
 const seedWordTokens = SEED_SURAHS.reduce((sum, n) => {
@@ -159,15 +175,27 @@ if (remaining) {
     const used = existing ? existing.items.length : 0;
     const add = Math.min(remaining, (cat.items || []).length - used);
     if (!add) continue;
-    if (existing) existing.items = cat.items.slice(0, used + add).map((it, idx) => ({ ...it, order: idx + 1 }));
-    else sampleCategories.push({ ...cat, items: cat.items.slice(0, add).map((it, idx) => ({ ...it, order: idx + 1 })) });
+    if (existing)
+      existing.items = cat.items.slice(0, used + add).map((it, idx) => ({ ...it, order: idx + 1 }));
+    else
+      sampleCategories.push({
+        ...cat,
+        items: cat.items.slice(0, add).map((it, idx) => ({ ...it, order: idx + 1 })),
+      });
     remaining -= add;
   }
 }
 if (remaining) throw new Error(`Unable to construct 15 adhkar samples; ${remaining} missing`);
 const seedAdhkar = {
   ...adhkar,
-  metadata: { ...adhkar.metadata, version: `${adhkar.metadata?.version || 'seed'}-seed`, description: { en: 'Seed sample: 15 representative adhkar items.', ar: 'عينة تشغيلية: 15 ذكرًا ممثلًا.' } },
+  metadata: {
+    ...adhkar.metadata,
+    version: `${adhkar.metadata?.version || 'seed'}-seed`,
+    description: {
+      en: 'Seed sample: 15 representative adhkar items.',
+      ar: 'عينة تشغيلية: 15 ذكرًا ممثلًا.',
+    },
+  },
   categories: sampleCategories,
 };
 writeJson(join(stage, 'data/adhkar.json'), seedAdhkar);
@@ -176,7 +204,15 @@ writeJson(join(stage, 'data/adhkar.json'), seedAdhkar);
 const hIndex = readJson('data/hadith/index.json');
 const nawawi = readJson('data/hadith/nawawi.json');
 const sampleHadiths = nawawi.hadiths.slice(0, 6);
-const seedNawawi = { ...nawawi, blurb: { en: 'Seed sample: first six hadith of the Nawawi collection.', ar: 'عينة تشغيلية: الأحاديث الستة الأولى من الأربعين النووية.' }, sections: [{ ...nawawi.sections[0], count: sampleHadiths.length }], hadiths: sampleHadiths };
+const seedNawawi = {
+  ...nawawi,
+  blurb: {
+    en: 'Seed sample: first six hadith of the Nawawi collection.',
+    ar: 'عينة تشغيلية: الأحاديث الستة الأولى من الأربعين النووية.',
+  },
+  sections: [{ ...nawawi.sections[0], count: sampleHadiths.length }],
+  hadiths: sampleHadiths,
+};
 writeJson(join(stage, 'data/hadith/nawawi.json'), seedNawawi);
 writeJson(join(stage, 'data/hadith/seed-samples.json'), {
   schema_version: 1,
@@ -185,7 +221,14 @@ writeJson(join(stage, 'data/hadith/seed-samples.json'), {
   hadiths: sampleHadiths,
 });
 const seedBooks = (hIndex.books || []).map((book) => {
-  if (book.id === 'nawawi') return { ...book, count: sampleHadiths.length, bundled: true, seed: true, file: 'data/hadith/nawawi.json' };
+  if (book.id === 'nawawi')
+    return {
+      ...book,
+      count: sampleHadiths.length,
+      bundled: true,
+      seed: true,
+      file: 'data/hadith/nawawi.json',
+    };
   return { ...book, bundled: false };
 });
 writeJson(join(stage, 'data/hadith/index.json'), { ...hIndex, books: seedBooks });
@@ -194,9 +237,10 @@ writeJson(join(stage, 'data/hadith/index.json'), { ...hIndex, books: seedBooks }
 const taj = readJson('data/tajweed-practice.json');
 const keep = new Set(SEED_SURAHS);
 const byRule = {};
-for (const [rule, rows] of Object.entries(taj.byRule || {})) byRule[rule] = (rows || []).filter((e) => keep.has(Number(e.s)));
+for (const [rule, rows] of Object.entries(taj.byRule || {}))
+  byRule[rule] = (rows || []).filter((e) => keep.has(Number(e.s)));
 const mixed = (taj.mixed || []).filter((e) => keep.has(Number(e.s)));
-const levels = { '1': {}, '2': {}, '3': {} };
+const levels = { 1: {}, 2: {}, 3: {} };
 for (const [rule, rows] of Object.entries(byRule)) {
   levels['1'][rule] = rows.slice(0, 10);
   levels['2'][rule] = rows.slice(0, 25);
@@ -221,9 +265,13 @@ writeJson(join(stage, 'data/tajweed-practice.json'), {
 // Keep a compact manifest that both humans and seed-aware tests can inspect.
 const stageRel = (abs) => relative(stage, abs).split(sep).join('/');
 const seedFileCount = [];
-walk(stage, (abs, ent) => {
-  if (ent.isFile()) seedFileCount.push(stageRel(abs));
-}, { skipSpecial: false });
+walk(
+  stage,
+  (abs, ent) => {
+    if (ent.isFile()) seedFileCount.push(stageRel(abs));
+  },
+  { skipSpecial: false }
+);
 const manifest = {
   seed: true,
   version: pkg.version,
@@ -237,22 +285,44 @@ const manifest = {
   fileCount: seedFileCount.length,
 };
 writeJson(join(stage, 'data/seed.json'), manifest);
-writeFileSync(join(stage, 'data/SEED-README.md'), `# Seed bundle\n\nThis archive intentionally ships only Qur'an surahs ${SEED_SURAHS.join(', ')}, 15 adhkar, six Nawawi hadith samples, three-surah bundled tafsir/grammar, and the matching word-study/tajweed sample layers. The full release remains unchanged outside this staged bundle.\n`);
+writeFileSync(
+  join(stage, 'data/SEED-README.md'),
+  `# Seed bundle\n\nThis archive intentionally ships only Qur'an surahs ${SEED_SURAHS.join(', ')}, 15 adhkar, six Nawawi hadith samples, three-surah bundled tafsir/grammar, and the matching word-study/tajweed sample layers. The full release remains unchanged outside this staged bundle.\n`
+);
 
-const seedDataManifest = buildDataManifest(join(stage, 'data'), { mode: 'seed', version: pkg.version });
+const seedDataManifest = buildDataManifest(join(stage, 'data'), {
+  mode: 'seed',
+  version: pkg.version,
+});
 writeDataManifest(join(stage, 'data'), seedDataManifest);
-const seedManifestCheck = checkDataManifest(join(stage, 'data'), { mode: 'seed', version: pkg.version });
-if (!seedManifestCheck.valid) throw new Error(`seed data manifest invalid: ${seedManifestCheck.errors.join('; ')}`);
+const seedManifestCheck = checkDataManifest(join(stage, 'data'), {
+  mode: 'seed',
+  version: pkg.version,
+});
+if (!seedManifestCheck.valid)
+  throw new Error(`seed data manifest invalid: ${seedManifestCheck.errors.join('; ')}`);
 
 // Refresh seed marker's fileCount after writing the marker/README.
 const finalFiles = [];
-walk(stage, (abs, ent) => { if (ent.isFile()) finalFiles.push(stageRel(abs)); }, { skipSpecial: false });
+walk(
+  stage,
+  (abs, ent) => {
+    if (ent.isFile()) finalFiles.push(stageRel(abs));
+  },
+  { skipSpecial: false }
+);
 manifest.fileCount = finalFiles.length;
 writeJson(join(stage, 'data/seed.json'), manifest);
 
 // Archive from the staging root. No .gz siblings are required for the seed.
 const relFiles = [];
-walk(stage, (abs, ent) => { if (ent.isFile()) relFiles.push(stageRel(abs)); }, { skipSpecial: false });
+walk(
+  stage,
+  (abs, ent) => {
+    if (ent.isFile()) relFiles.push(stageRel(abs));
+  },
+  { skipSpecial: false }
+);
 execFileSync('zip', ['-9', '-q', out, ...relFiles], { cwd: stage, stdio: 'inherit' });
 const bytes = statSync(out).size;
 console.log(`seed bundle: ${out} (${(bytes / 1048576).toFixed(1)} MB, ${relFiles.length} files)`);

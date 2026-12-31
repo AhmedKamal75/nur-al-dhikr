@@ -81,6 +81,14 @@ test('every npm piece verify:all runs is a script package.json actually has', ()
   // scripts happen to contain, and nothing kept them agreeing: add --max-warnings 0 to `lint` and
   // the gate that gates a release keeps running the old command, silently. This is the test that
   // makes that divergence red instead of invisible.
+  //
+  // (2026-12-31, the reviewer's note on the trade) THIS GUARD HOLDS NAMES, NOT BODIES. Setting
+  // `"lint": "node -e 0"` leaves this test green and verify:all prints "lint ok, 0.1s" having
+  // linted nothing - measured. That trade was chosen deliberately, because the alternative (the
+  // command written twice) is the divergence this test exists to stop. The consequence is that
+  // package.json's script bodies are now the gate's only source and nothing constrains them, where
+  // before weakening one left the other red. Whoever tightens or loosens a script next is changing
+  // the gate, and this comment is here so they know which half of the trade they inherited.
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   const npmPieces = FAST_PIECES.filter(([, command]) => command === 'npm');
   assert.ok(npmPieces.length >= 4, 'the cheap checks run through npm, not around it');

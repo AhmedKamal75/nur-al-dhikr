@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,css,html,json,md}\" --ignore-path .prettierignore",
-    "format:check": "prettier --check \"**/*.{js,css,html,json,md}\" --ignore-path .prettierignore",
+    "format:check": "node scripts/format-check.mjs",
     "test": "node --test --test-concurrency=8 tests/*.test.js",
     "check:fast": "npm run lint && npm run format:check && npm test",
     "check:gate": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && node scripts/changelog-marker.mjs",
@@ -37,7 +37,8 @@
     "hooks:install": "install -m 755 scripts/pre-push.sh \"$(git rev-parse --git-common-dir)/hooks/pre-push\" && echo \"pre-push hook installed\"",
     "push:green": "bash scripts/push-green.sh",
     "push:reviewed": "node scripts/push-reviewed.mjs",
-    "verify:all": "node scripts/verify-all.mjs"
+    "verify:all": "node scripts/verify-all.mjs",
+    "format:check:glob": "prettier --check \"**/*.{js,css,html,json,md}\" --ignore-path .prettierignore"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

@@ -47,7 +47,8 @@ const argOf = (name) => {
   return i === -1 ? null : process.argv[i + 1];
 };
 
-const MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0653-\u0655\u08F0-\u08FF\u06DD]/g;
+const MARKS =
+  /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0653-\u0655\u08F0-\u08FF\u06DD]/g;
 export function normalise(text) {
   return String(text || '')
     .replace(MARKS, '')
@@ -62,7 +63,9 @@ const isWordToken = (tok) => [...tok].some((c) => c >= '\u0621' && c <= '\u064a'
  *  (37:130 «إِلْ يَاسِينَ»). Mirrors scripts/build-mushaf-lines.mjs. */
 const JOINED = new Set(['إِلْ\u0000يَاسِينَ']);
 export function unitsOf(text) {
-  const raw = String(text || '').split(/\s+/).filter(isWordToken);
+  const raw = String(text || '')
+    .split(/\s+/)
+    .filter(isWordToken);
   const out = [];
   for (let i = 0; i < raw.length; i++) {
     if (i + 1 < raw.length && JOINED.has(raw[i] + '\u0000' + raw[i + 1])) {

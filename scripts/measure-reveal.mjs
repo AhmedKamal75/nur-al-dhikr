@@ -57,25 +57,25 @@ for (const rate of [4, 6]) {
   const m0 = await cdp.send('Performance.getMetrics');
   await page.waitForTimeout(3200);
   const m1 = await cdp.send('Performance.getMetrics');
-  const data = await page.evaluate(
-    (start) => {
-      const frames = window.__frames.filter((t) => t >= start);
-      const deltas = [];
-      for (let i = 1; i < frames.length; i++) deltas.push(frames[i] - frames[i - 1]);
-      deltas.sort((a, b) => a - b);
-      const at = (p) => (deltas.length ? deltas[Math.min(deltas.length - 1, Math.floor(deltas.length * p))] : null);
-      return {
-        frames: frames.length,
-        meanMs: deltas.length ? +(deltas.reduce((a, b) => a + b, 0) / deltas.length).toFixed(2) : null,
-        p50: at(0.5),
-        p95: at(0.95),
-        max: deltas.length ? deltas[deltas.length - 1] : null,
-        over50ms: deltas.filter((d) => d > 50).length,
-        over100ms: deltas.filter((d) => d > 100).length,
-      };
-    },
-    t0
-  );
+  const data = await page.evaluate((start) => {
+    const frames = window.__frames.filter((t) => t >= start);
+    const deltas = [];
+    for (let i = 1; i < frames.length; i++) deltas.push(frames[i] - frames[i - 1]);
+    deltas.sort((a, b) => a - b);
+    const at = (p) =>
+      deltas.length ? deltas[Math.min(deltas.length - 1, Math.floor(deltas.length * p))] : null;
+    return {
+      frames: frames.length,
+      meanMs: deltas.length
+        ? +(deltas.reduce((a, b) => a + b, 0) / deltas.length).toFixed(2)
+        : null,
+      p50: at(0.5),
+      p95: at(0.95),
+      max: deltas.length ? deltas[deltas.length - 1] : null,
+      over50ms: deltas.filter((d) => d > 50).length,
+      over100ms: deltas.filter((d) => d > 100).length,
+    };
+  }, t0);
   const get = (m, k) => (m.metrics.find((x) => x.name === k) || {}).value;
   const layouts = get(m1, 'LayoutCount') - get(m0, 'LayoutCount');
   const styles = get(m1, 'RecalcStyleCount') - get(m0, 'RecalcStyleCount');

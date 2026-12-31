@@ -61,9 +61,7 @@ ${rows}
 export const DUA_CATEGORY_COUNT = ${total};
 
 /** The libraries the count came from, for anyone who needs to check the sum. */
-export const DUA_CATEGORY_LIBRARIES = Object.freeze(${JSON.stringify(
-    libraries.map((l) => l.id)
-  )});
+export const DUA_CATEGORY_LIBRARIES = Object.freeze(${JSON.stringify(libraries.map((l) => l.id))});
 `;
 }
 

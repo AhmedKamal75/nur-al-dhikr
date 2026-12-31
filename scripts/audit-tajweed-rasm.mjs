@@ -12,8 +12,20 @@ import {
 
 const ROOT = new URL('../', import.meta.url);
 const ORNAMENTS = new Set([
-  '\u0640', '\u06D6', '\u06D7', '\u06D8', '\u06DA', '\u06DB', '\u06DC', '\u06DE',
-  '\u06E9', '\u06EC', '\uFD3E', '\uFD3F', '(', ')',
+  '\u0640',
+  '\u06D6',
+  '\u06D7',
+  '\u06D8',
+  '\u06DA',
+  '\u06DB',
+  '\u06DC',
+  '\u06DE',
+  '\u06E9',
+  '\u06EC',
+  '\uFD3E',
+  '\uFD3F',
+  '(',
+  ')',
   ...'0123456789٠١٢٣٤٥٦٧٨٩',
 ]);
 
@@ -191,9 +203,15 @@ for (const [key, text] of quran) {
         ruleDeltas.set(rule, row);
       }
       ruleMismatchDetails.push({
-        key, page: pageRecord.page, wordIndex: i + 1,
-        quranWord: a.raw, mushafWord: b.raw,
-        quranRules: a.rules, mushafRules: b.rules, onlyQuran, onlyMushaf,
+        key,
+        page: pageRecord.page,
+        wordIndex: i + 1,
+        quranWord: a.raw,
+        mushafWord: b.raw,
+        quranRules: a.rules,
+        mushafRules: b.rules,
+        onlyQuran,
+        onlyMushaf,
       });
     }
 
@@ -202,9 +220,14 @@ for (const [key, text] of quran) {
       for (const difference of offsetDifferences) {
         offsetDivergenceCount += 1;
         offsetDivergenceDetails.push({
-          key, page: pageRecord.page, wordIndex: i + 1, rule: difference.rule,
-          quranWord: a.raw, mushafWord: b.raw,
-          quranSpan: difference.quranSpan, mushafSpan: difference.mushafSpan,
+          key,
+          page: pageRecord.page,
+          wordIndex: i + 1,
+          rule: difference.rule,
+          quranWord: a.raw,
+          mushafWord: b.raw,
+          quranSpan: difference.quranSpan,
+          mushafSpan: difference.mushafSpan,
         });
       }
     }
@@ -212,39 +235,50 @@ for (const [key, text] of quran) {
   if (ayahDiffers) affectedAyahs.add(key);
 }
 
-console.log(JSON.stringify({
-  scope: {
-    quranAyahs: quran.size, mushafAyahs: mushaf.size, checkedAyahs,
-    wordCountMatchedAyahs: checkedAyahs - wordCountMismatches,
-    wordsCompared,
-    spanMultiplicityRuleGroupMismatches: spanMultiplicityRuleGroupMismatchCount,
-    unalignedWordPairs,
-    wordCountMismatches,
-    missingFromMushaf: missingFromMushaf.length,
-    missingFromQuran: missingFromQuran.length, duplicateQuran: duplicateQuran.length,
-    duplicateMushaf: duplicateMushaf.length,
-  },
-  result: {
-    affectedAyahsByRuleSet: affectedAyahs.size,
-    ayahsWithSpanMultiplicityMismatches: affectedAyahsBySpanMultiplicity.size,
-    ayahsWithUnalignedWords: unalignedAyahs.size,
-    differingWords,
-    surfaceSkeletonMismatches,
-    offsetDivergences: offsetDivergenceCount,
-    ruleDeltas: Object.fromEntries([...ruleDeltas.entries()].sort(([a], [b]) => a.localeCompare(b))),
-    spanMultiplicityDeltas: Object.fromEntries(
-      [...spanMultiplicityDeltas.entries()].sort(([a], [b]) => a.localeCompare(b))
-    ),
-  },
-  details: {
-    ruleMismatches: ruleMismatchDetails,
-    spanMultiplicityMismatches: spanMultiplicityMismatchDetails,
-    offsetDivergences: offsetDivergenceDetails,
-    wordCountMismatchAyahs: wordCountMismatchDetails,
-    surfaceSkeletonMismatches: surfaceSkeletonMismatchDetails,
-    missingFromMushaf,
-    missingFromQuran,
-    duplicateQuran,
-    duplicateMushaf,
-  },
-}, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      scope: {
+        quranAyahs: quran.size,
+        mushafAyahs: mushaf.size,
+        checkedAyahs,
+        wordCountMatchedAyahs: checkedAyahs - wordCountMismatches,
+        wordsCompared,
+        spanMultiplicityRuleGroupMismatches: spanMultiplicityRuleGroupMismatchCount,
+        unalignedWordPairs,
+        wordCountMismatches,
+        missingFromMushaf: missingFromMushaf.length,
+        missingFromQuran: missingFromQuran.length,
+        duplicateQuran: duplicateQuran.length,
+        duplicateMushaf: duplicateMushaf.length,
+      },
+      result: {
+        affectedAyahsByRuleSet: affectedAyahs.size,
+        ayahsWithSpanMultiplicityMismatches: affectedAyahsBySpanMultiplicity.size,
+        ayahsWithUnalignedWords: unalignedAyahs.size,
+        differingWords,
+        surfaceSkeletonMismatches,
+        offsetDivergences: offsetDivergenceCount,
+        ruleDeltas: Object.fromEntries(
+          [...ruleDeltas.entries()].sort(([a], [b]) => a.localeCompare(b))
+        ),
+        spanMultiplicityDeltas: Object.fromEntries(
+          [...spanMultiplicityDeltas.entries()].sort(([a], [b]) => a.localeCompare(b))
+        ),
+      },
+      details: {
+        ruleMismatches: ruleMismatchDetails,
+        spanMultiplicityMismatches: spanMultiplicityMismatchDetails,
+        offsetDivergences: offsetDivergenceDetails,
+        wordCountMismatchAyahs: wordCountMismatchDetails,
+        surfaceSkeletonMismatches: surfaceSkeletonMismatchDetails,
+        missingFromMushaf,
+        missingFromQuran,
+        duplicateQuran,
+        duplicateMushaf,
+      },
+    },
+    null,
+    2
+  )
+);
