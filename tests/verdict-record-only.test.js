@@ -153,3 +153,54 @@ test('a trailer cannot resurrect a YES that a later head took a NO on', () => {
   assert.equal(verdict.ok, false);
   assert.match(verdict.why, /superseded by the NO/);
 });
+
+// ---------------------------------------------------------------------------------------------
+// (2026-12-31, the reviewer's NO on 0fef4f5f) THREE DOORS WERE OPENED TO BREAK THE LOOP AND ALL
+// THREE WERE WALKED THROUGH WITHIN THE HOUR, each with a measured exploit. These are those three
+// exploits, built from the reviewer's own cases rather than from a reading of the fix.
+// ---------------------------------------------------------------------------------------------
+
+test('a "release:" commit that carries code is not exempt, however it is labelled', () => {
+  const { run, tip } = repo(({ dir, git }) => {
+    writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v1.0.2';\n");
+    appendFileSync(join(dir, 'js', 'app.js'), '// a behaviour change riding inside a release\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'release: v1.0.2']);
+  });
+  assert.equal(isReleaseCommit(tip, run), false);
+});
+
+test('a "release:" commit that carries only markers is exempt', () => {
+  const { run, tip } = repo(({ dir, git }) => {
+    writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v1.0.2';\n");
+    git(['add', '-A']);
+    git(['commit', '-qm', 'release: v1.0.2']);
+  });
+  assert.equal(isReleaseCommit(tip, run), true);
+});
+
+test('a trailer cannot cite a paraphrase, even on an ancestor', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  // row 67's exact sentence: the one this whole day was about, and the one the release path refuses
+  const paraphrase = [{ id: ID, head: verdicted, verdict: 'YES on that head, carried into 5.17.409.' }];
+  const verdict = recordOnlyCommit(tip, paraphrase, run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /paraphrase|does not quote/);
+});
+
+test('a record commit cannot rewrite a shipped line', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    writeFileSync(join(dir, 'docs', 'RELEASES.md'), '# Something the note never said\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false, 'a rewritten shipped line was accepted');
+  assert.match(verdict.why, /loses or rewrites a line/);
+});

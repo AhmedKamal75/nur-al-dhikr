@@ -110,7 +110,42 @@ export function isReleaseCommit(sha, run) {
     }
   };
   const here = versionOf(sha);
-  return here !== '' && here !== versionOf(`${sha}^`);
+  if (here === '' || here === versionOf(`${sha}^`)) return false;
+  // (2026-12-31, the reviewer, measured) "release: " PLUS A MOVING VERSION WAS A PASSWORD. This
+  // answered on the subject and the version alone, and the unreviewed filter exempted every commit
+  // in the range on that answer. A commit 2550f5d1 "release: 5.17.410" carrying docs/RELEASES.md,
+  // js/app.js and sw.js was exempted here, while the tip release is refused for exactly that diff.
+  // So a release commit is exempt only when its OWN diff against its parent is bookkeeping: the
+  // same whitelist the tip is held to, applied to the commit rather than to the tip.
+  const parentVersion = versionOf(`${sha}^`);
+  const showAt = (rev, file) => {
+    try {
+      return run(['show', `${rev}:${file}`]);
+    } catch {
+      return '';
+    }
+  };
+  let ownFiles = [];
+  try {
+    ownFiles = run(['diff', '--name-only', `${sha}^`, sha]).split('\n').filter(Boolean);
+  } catch {
+    return false;
+  }
+  if (!ownFiles.length) return false;
+  for (const file of ownFiles) {
+    if (MARKER_FILES.has(file)) {
+      if (!isVersionBump(showAt(`${sha}^`, file), showAt(sha, file), parentVersion, here)) {
+        return false;
+      }
+    } else if (DOC_FILES.has(file)) {
+      if (!gainsOnly(showAt(`${sha}^`, file), showAt(sha, file), parentVersion, here, file).ok) {
+        return false;
+      }
+    } else if (!GENERATED_FILES[file]) {
+      return false;
+    }
+  }
+  return true;
 }
 
 export function recordOnlyCommit(sha, records, run) {
@@ -185,13 +220,51 @@ export function recordOnlyCommit(sha, records, run) {
       }
       return afterCited && beforeThis;
     });
+    const cited = String(row.verdict || '').trim();
+    // (2026-12-31, the reviewer) THE TRAILER PATH DID NOT RUN THE QUOTE RULE. quoteProblem was
+    // applied to the release note's row and to nothing else, so row 67's own sentence - the one
+    // this whole day was about - passed here and failed there. A citation of a paraphrase is a
+    // citation of nothing, so the row is checked before it is cited.
+    const badQuote = quoteProblem(row);
+    if (badQuote) {
+      return { ok: false, why: `${id}'s row is a paraphrase, not a quote: ${badQuote}` };
+    }
+    // (2026-12-31, the reviewer) AND A ROW THAT ITSELF SAYS NO IS NOT "SUPERSEDED" BY A LATER ONE.
+    // The old message sent the next reader looking for a head that does not exist.
+    if (/^NO\b/i.test(cited) || row.no === true) {
+      return { ok: false, why: `${id} is a NO, not a YES, and cannot cover anything` };
+    }
     if (superseded) {
       return {
         ok: false,
         why: `${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it`,
       };
     }
-    return { ok: true, id, head: row.head, files, quote: String(row.verdict || '').trim() };
+    // (2026-12-31, the reviewer) THE RECORD PATH COULD REWRITE A SHIPPED LINE. The tip path refuses a
+    // docs change that loses or rewrites a line; this path checked only that paths start with docs/
+    // and that docs/VERDICTS.md was touched, so a record commit could change the shipped title and
+    // be blessed. Same rule here: a record gains lines, it does not rewrite them.
+    let recordFiles = [];
+    try {
+      recordFiles = run(['diff', '--name-only', `${sha}^`, sha]).split('\n').filter(Boolean);
+    } catch {
+      recordFiles = [];
+    }
+    for (const file of recordFiles) {
+      if (!DOC_FILES.has(file)) continue;
+      const showAt = (rev) => {
+        try {
+          return run(['show', `${rev}:${file}`]);
+        } catch {
+          return '';
+        }
+      };
+      const gained = gainsOnly(showAt(`${sha}^`), showAt(sha), '', '', file);
+      if (!gained.ok) {
+        return { ok: false, why: `${file} loses or rewrites a line instead of gaining one` };
+      }
+    }
+    return { ok: true, id, head: row.head, files, quote: cited };
   }
   return { ok: false, why: `${id}'s head is not an ancestor of this commit` };
 }
