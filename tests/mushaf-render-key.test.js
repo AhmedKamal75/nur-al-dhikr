@@ -110,3 +110,25 @@ test('minimizing moves the key, because the console yields to the pill', () => {
   const min = mushafRenderKey({ ...state, ui: { ...(state.ui || {}), playerMin: true } });
   assert.notEqual(min, open, 'the console and the pill are different chrome');
 });
+
+// (2026-12-31, Main) THE GUARD THAT ENDS THE ENUMERATION. Three rounds of the key being short, each
+// found by a person listing fields they remembered. This test adds a field nobody has heard of to
+// each slice the view reads and demands the key move. A key rebuilt from a field list fails here the
+// moment the list is short again, in unit:1, instead of shipping a screen that never updates.
+test('a field added to any slice the view reads moves the key, unnamed', () => {
+  const cases = [
+    ['settings', (s, extra) => ({ ...s, settings: { ...s.settings, ...extra } })],
+    ['player', (s, extra) => ({ ...s, player: { ...(s.player || {}), ...extra } })],
+    ['ui', (s, extra) => ({ ...s, ui: { ...(s.ui || {}), ...extra } })],
+    [
+      'quran.meta',
+      (s, extra) => ({ ...s, quran: { ...s.quran, meta: { ...(s.quran?.meta || {}), ...extra } } }),
+    ],
+  ];
+  for (const [name, grow] of cases) {
+    const state = base();
+    const before = mushafRenderKey(state);
+    const after = mushafRenderKey(grow(state, { aFieldNobodyHasHeardOf: 1 }));
+    assert.notEqual(after, before, `a new field in ${name} did not move the key`);
+  }
+});

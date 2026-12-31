@@ -6,28 +6,65 @@
 import { glyphFontReady, glyphFaceInDocument, glyphRowsFor } from '../domain/mushafGlyphRows.js';
 import { mushafRoutePage, mushafSpreadActive } from '../services/mushaf.js';
 
+/**
+ * (2026-12-31, Main) THE KEY IS DERIVED FROM THE SLICES THE VIEW READS, NOT FROM A LIST OF FIELDS.
+ *
+ * Three rounds of the same finding is what settled this. The key started as a list of fields someone
+ * remembered, and it was short: the spread was read from a field nobody sets, elder mode was missing,
+ * and then the fullscreen chrome's own inputs were missing - player, playerMin, then audioMuted, the
+ * custom reciters and the surah names. Each round was a release cycle and each round found more.
+ *
+ * A list of names is a claim about which properties matter, written by the same person who forgot
+ * one. A whole slice is a claim about which OBJECT matters, and an object that gains a field changes
+ * its hash without anyone remembering to add it. So the slices are hashed whole: settings (which
+ * carries the mushaf prefs, the language, elder mode and the custom reciters), player, ui, quran.meta
+ * (the surah names arrive asynchronously), the fullscreen flag, load errors, the recitation session,
+ * the study tray, the hifz session and the ayah bookmarks.
+ *
+ * THE TRADE IS NOT SYMMETRIC, which is why it goes this way only: over-breadth costs one redraw that
+ * was not needed, and a redraw is what this work made cheap; under-breadth costs a reader a screen
+ * that never updates. There is no version of that trade where naming fewer fields is the safe side.
+ *
+ * THE ONE SLICE NOT HASHED WHOLE IS state.mushaf.pages, and the reason is weight, not memory: the
+ * loaded page documents are megabytes of verse text, and stringifying them on a page turn is the cost
+ * this whole release removed. Their verse COUNTS stand in, which is what the page draws from them.
+ *
+ * The hash is cached by object identity. State is updated immutably, so an unchanged slice is the
+ * same object and costs a map lookup; a changed one is a new object and is re-serialised once.
+ */
+const SLICE_CACHE = new WeakMap();
+
+/** JSON with sorted keys, so two equal slices never differ by property order. */
+function sortedJSON(value) {
+  return JSON.stringify(value, (key, val) => {
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      const out = {};
+      for (const name of Object.keys(val).sort()) out[name] = val[name];
+      return out;
+    }
+    return val;
+  });
+}
+
+function sliceKey(value) {
+  if (value === null || typeof value !== 'object') return sortedJSON(value ?? null);
+  const cached = SLICE_CACHE.get(value);
+  if (cached !== undefined) return cached;
+  let text;
+  try {
+    text = sortedJSON(value);
+  } catch {
+    // A slice with a cycle or a getter that throws is not a reason to skip a redraw: fail toward
+    // drawing, never toward a stale screen.
+    text = 'unhashable';
+  }
+  SLICE_CACHE.set(value, text);
+  return text;
+}
+
 // (2026-12-31, Main) NO DRAW MAY CARRY A GUESSED TRIGGER. The default is the word for "nobody said
 // why", so a caller that has not been threaded shows up in the trace as `trigger=untriggered` instead
 // of passing as `initial` and leaving the instrument with a hole the next fault arrives through.
-/**
- * (2026-12-31, Main) A RENDER KEY DERIVED FROM WHAT THE PAGE DRAWS, NOT A LIST OF ACTIONS.
- *
- * One tap of next drew the same page four times - for MUSHAF_BOOKMARK_SET, NAVIGATE,
- * MUSHAF_PAGE_LOADED and QURAN_WORDS_LOADED - and "these four actions do not affect the mushaf" would be
- * the fifth enumeration of the night: right about the four we have seen, silent about the fifth. So the
- * renderer asks this function instead. It reads exactly the state renderMushaf below reads, and the
- * renderer skips the rebuild when the answer has not changed. An action nobody has thought of costs
- * nothing when it changes none of these, and re-renders when it changes one of them - including an
- * action that does not exist yet.
- *
- * WHAT IS IN IT, and it is the list of what the page actually touches: the route (page, surah, ayah),
- * the page documents for the sheet (their verse counts stand in for their contents), the glyph rows for
- * the page, whether the face is ready and in the document, the reader's mushaf prefs, the language, the
- * fullscreen flag, load errors, playback state, the study tray, the hifz session and the ayah bookmarks.
- * Deliberately NOT in it: state.mushafBookmark, which the page does not read - the reader's last place
- * is written for Home and for the jump drawer, and writing it does not change a single thing the page
- * draws.
- */
 export function mushafRenderKey(state) {
   const { page, surah, ayah } = mushafRoutePage(state);
   const pages = state?.mushaf?.pages || {};
@@ -49,31 +86,16 @@ export function mushafRenderKey(state) {
     glyphRows ? (glyphRows.length ?? glyphRows.size ?? true) : false,
     glyphFontReady(page) === true,
     glyphFaceInDocument(page) === true,
-    state?.settings?.mushafPrefs ?? null,
-    // the field the page reads is `language`; `lang` here was a wrong name the key's own test caught
-    state?.settings?.language ?? null,
-    // (2026-12-31, the reviewer's NO on a2f361ee) ELDER MODE MOVES THE PAGE'S TYPE SCALE at line 232 and
-    // was not in the key, so a reader who turned it on and came back to the same page got the old scale -
-    // the exact lapse v5.17.22 closed, reopened through another door.
-    state?.settings?.elderMode === true,
-    state?.mushafFullscreen === true,
-    state?.loadErrors ? Object.keys(state.loadErrors).sort() : null,
-    state?.surahPlayback?.active === true ? (state.surahPlayback.surah ?? null) : null,
-    // (2026-12-31, Main) THE CHROME IS PART OF WHAT THE PAGE DRAWS. The fullscreen book renders its
-    // own console (fileConsole / buildFullscreenConsole) and that console reads the player and the
-    // minimized flag; the player bar's pill is mounted in the same pass. None of those were in the
-    // key, so the pass was skipped, the console never reached the DOM for a session started on the
-    // page, and minimizing left a stale console with no pill to restore from - a reader with audio
-    // playing and nothing on screen. Key on what the chrome reads, not on the actions that touch it.
-    state?.player
-      ? [state.player.moshafId ?? null, state.player.surah ?? null, state.player.playing === true]
-      : null,
-    state?.ui?.playerMin === true,
-    state?.ui?.reciteMore === true,
-    state?.studyTray ?? null,
-    state?.hifzSession ?? null,
-    Array.isArray(state?.ayahBookmarks)
-      ? state.ayahBookmarks.map((mark) => `${mark?.surah}:${mark?.ayah}`).join(',')
-      : null,
+    // the slices, whole. A field added to any of them moves the key without anyone listing it.
+    sliceKey(state?.settings ?? null),
+    sliceKey(state?.player ?? null),
+    sliceKey(state?.ui ?? null),
+    sliceKey(state?.quran?.meta ?? null),
+    sliceKey(state?.mushafFullscreen ?? null),
+    sliceKey(state?.loadErrors ?? null),
+    sliceKey(state?.surahPlayback ?? null),
+    sliceKey(state?.studyTray ?? null),
+    sliceKey(state?.hifzSession ?? null),
+    sliceKey(state?.ayahBookmarks ?? null),
   ]);
 }
