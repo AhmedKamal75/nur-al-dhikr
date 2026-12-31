@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { juzLabelFor } from '../js/views/mushafReader.js';
+import { mushafPageArticle } from '../js/views/mushafPageArticle.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const src = (p) => readFileSync(`${ROOT}${p}`, 'utf8');
@@ -46,21 +47,27 @@ describe('juzLabelFor: a label only when there is something to name', () => {
   });
 
   test('the page article renders the juz only when the label exists', () => {
-    const source = src('js/views/mushafReader.js');
-    // (2026-12-28, 5.17.377) THE MEDALLION IS GONE - the band replaced it - so
-    // this asserts the same rule against the markup that exists now: the band's
-    // juz cell is rendered only when there is a label to put in it. The shape
-    // that printed "undefined" was an unconditional interpolation, and that is
-    // still what this refuses.
-    assert.ok(
-      !/<span class="mushaf-page__strip-juz">\$\{juzLabelFor\(/.test(source),
-      'the band renders the juz unconditionally again'
-    );
-    assert.match(source, /stripJuz \? `<span class="mushaf-page__strip-juz">/, 'guarded render');
-    assert.match(
-      source,
-      /const juzDigits = \(String\(juzLabel/,
-      'the band derives its number from the label'
-    );
+    // (2026-12-31, Main) THE OUTPUT, NOT THE FILE. This read mushafReader.js as text and broke when
+    // the page article moved to its own module without any behaviour changing. The rule it pins is
+    // the same one: the band's juz cell is rendered only when there is a label to put in it, and an
+    // absent juz never reaches the markup as a word.
+    const base = {
+      pageNum: 23,
+      doc: { chapters: [{ number: 36, titleAr: 'fixture', verseCount: 83 }] },
+      dir: null,
+      fsAnim: null,
+      prefs: { pageFlipAnimation: false },
+      pageStyleVars: '',
+      fontAttr: '',
+      rowsHTML: '<div class="mushaf-lines"></div>',
+      gridFailed: false,
+      lang: 'ar',
+    };
+    const withJuz = mushafPageArticle({ ...base, juzLabel: '2' });
+    const without = mushafPageArticle({ ...base, juzLabel: '' });
+    assert.match(withJuz, /class="mushaf-page__strip-juz"/, 'a real juz renders its cell');
+    assert.ok(!/strip-juz/.test(without), 'a page with no juz renders no juz cell at all');
+    assert.ok(!/undefined/.test(withJuz), 'the label leaked the word undefined');
+    assert.ok(!/undefined/.test(without), 'an absent label leaked the word undefined');
   });
 });

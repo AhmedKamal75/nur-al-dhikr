@@ -13,9 +13,10 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { mushafPageArticle } from '../js/views/mushafPageArticle.js';
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(ROOT, 'assets/css/quran.css'), 'utf8');
-const reader = readFileSync(join(ROOT, 'js/views/mushafReader.js'), 'utf8');
 
 const rulesFor = (selector) => {
   const out = [];
@@ -64,12 +65,29 @@ test('the strip carries the name itself, in the page face, and no cartouche', ()
   // three spans, and the name is set in the page's own face rather than
   // inheriting the app's UI stack - measured as -apple-system, which drew the
   // name in the device's Arabic above a page of KFGQPC.
-  assert.match(reader, /class="mushaf-sura-name"/, 'the name is its own span');
-  assert.match(reader, /class="mushaf-sura-count"/, 'the ayah count is its own span');
-  assert.match(reader, /class="mushaf-sura-number"/, 'the surah number is its own span');
+  // (2026-12-31, Main) ASSERT THE OUTPUT, NOT THE FILE. This grepped mushafReader.js for the strip's
+  // spans, so it broke when the page article moved to its own module without a byte of behaviour
+  // changing - the sixth test today to pin where the code lives rather than what a reader gets. The
+  // article is rendered here instead, and the spans are read off what it returns.
+  const strip = mushafPageArticle({
+    pageNum: 3,
+    doc: { chapters: [{ number: 2, titleAr: 'fixture', verseCount: 7 }] },
+    dir: null,
+    fsAnim: null,
+    prefs: { pageFlipAnimation: false },
+    pageStyleVars: '',
+    fontAttr: '',
+    juzLabel: '2',
+    rowsHTML: '<div class="mushaf-lines"></div>',
+    gridFailed: false,
+    lang: 'ar',
+  });
+  assert.match(strip, /class="mushaf-sura-name"/, 'the name is its own span');
+  assert.match(strip, /class="mushaf-sura-count"/, 'the ayah count is its own span');
+  assert.match(strip, /class="mushaf-sura-number"/, 'the surah number is its own span');
   assert.ok(
-    !/mushaf-sura-cartouche/.test(reader),
-    'the reader no longer renders the cartouche: it drew one of the two things he asked for'
+    !/mushaf-sura-cartouche/.test(strip),
+    'the page no longer renders the cartouche: it drew one of the two things he asked for'
   );
   // THE FACE IS ON THE BAND, NOT ON ONE CELL. Main's NO on 31474685: the family
   // was fixed on the name alone, so the count, the number, the juz and the page
@@ -92,10 +110,12 @@ test('the strip carries the name itself, in the page face, and no cartouche', ()
   );
   // THE COUNT CARRIES ITS WORD. A bare number in the band names nothing: page 1
   // read «الجزء ١ | ١ | الفاتحة (٧) ١».
-  assert.match(
-    reader,
-    /class="mushaf-sura-count">آياتها /,
-    'the ayah count is written with its word, not as a bare number'
+  // read off the rendered cell rather than the source: the property is that the number is
+  // accompanied by a word, and the word itself is the page's copy, not this test's to restate.
+  const countCell = (strip.match(/class="mushaf-sura-count">([^<]*)</) || [])[1] || '';
+  assert.ok(
+    /\d|[٠-٩]/.test(countCell) && /[^\d٠-٩\s]/.test(countCell),
+    `the ayah count is written with its word, not as a bare number: ${JSON.stringify(countCell)}`
   );
   // The stylesheet still hides the cartouche, because the class and its rule
   // remain until the face load that feeds them is removed with them.
