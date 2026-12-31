@@ -1,0 +1,155 @@
+/**
+ * verdict-record-only.test.js — a commit that changes only the record is covered by the verdict it records.
+ *
+ * (2026-12-31, Main) The gate refused every ordinary commit that followed a release: the release
+ * commit stops being exempt the moment anything sits on top of it, and a verdict row lives in the
+ * repository, so the commit that adds the row is itself unverdicted. That loop was broken by hand at
+ * 6ef9c084 - the reviewer verdicted 9710ba68, a commit changed three lines of docs/RELEASES.md, the
+ * reviewer confirmed the tree diff, and main moved - and the rule is written down here so the gate
+ * can apply it instead of refusing the next one.
+ *
+ * THE RULE: a commit is covered when it carries a `Verdict: <id>` trailer, that id resolves to a row
+ * whose head is an ancestor of the commit, and the diff from that head to the commit touches only
+ * docs/. A code change cannot ride in on it, which is the shape of the fault that cost us 50d3e76b.
+ *
+ * Both directions are asserted, because a rule that only ever accepts is decoration.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { recordOnlyCommit, isReleaseCommit } from '../scripts/verdict-gate.mjs';
+
+const ID = 'agentmsg-01MB5G9FV24N3NWK791C7QZC0P';
+
+/** A throwaway repository: a verdicted base, a release on top of it, then the commit under test. */
+function repo(commitUnderTest) {
+  const dir = mkdtempSync(join(tmpdir(), 'record-only-'));
+  mkdirSync(join(dir, 'docs'), { recursive: true });
+  mkdirSync(join(dir, 'js'), { recursive: true });
+  const git = (args) =>
+    execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', ...args], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+  writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v1.0.0';\n");
+  writeFileSync(join(dir, 'docs', 'RELEASES.md'), '# releases\n');
+  writeFileSync(join(dir, 'js', 'app.js'), '// app\n');
+  git(['init', '-q', '-b', 'main']);
+  git(['add', '-A']);
+  git(['commit', '-qm', 'base']);
+  const verdicted = git(['rev-parse', 'HEAD']).trim();
+
+  writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v1.0.1';\n");
+  git(['add', '-A']);
+  git(['commit', '-qm', 'release: v1.0.1']);
+  const release = git(['rev-parse', 'HEAD']).trim();
+
+  commitUnderTest({ dir, git });
+  const tip = git(['rev-parse', 'HEAD']).trim();
+  const run = (args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
+  return { dir, run, verdicted, release, tip };
+}
+
+const rowsFor = (head) => [{ id: ID, head, verdict: `YES on ${head}.`, verdictCell: 'x' }];
+
+test('a record-only commit with a trailer is covered by the verdict it names', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, true, verdict.why);
+  assert.equal(verdict.id, ID);
+});
+
+test('the same commit without the trailer is refused', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: repair the note']);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /no "Verdict: <id>" trailer/);
+});
+
+test('a commit that also changes code is refused however it is labelled', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    appendFileSync(join(dir, 'js', 'app.js'), '// and a behaviour change\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /also changes js\/app\.js/);
+});
+
+test('a trailer naming an id with no row is refused', () => {
+  const { run, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const verdict = recordOnlyCommit(tip, [], run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /has no row/);
+});
+
+test('a trailer whose head is not an ancestor is refused', () => {
+  const { run, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const stranger = 'a'.repeat(40);
+  const verdict = recordOnlyCommit(tip, rowsFor(stranger), run);
+  assert.equal(verdict.ok, false);
+});
+
+test('a release commit is recognised by a moving version, not by its subject alone', () => {
+  const { run, release, verdicted } = repo(() => {});
+  assert.equal(isReleaseCommit(release, run), true, 'the version moves under a release subject');
+  assert.equal(isReleaseCommit(verdicted, run), false, 'a base commit is not a release');
+});
+
+test('a record commit that does not carry the confirmation row is refused', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /confirmation of the text/);
+});
+
+test('a trailer cannot resurrect a YES that a later head took a NO on', () => {
+  let refused = '';
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'BACKLOG.md'), 'a head that was later refused\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'a head that was refused']);
+    refused = git(['rev-parse', 'HEAD']).trim();
+    appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the confirmation |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: repair the note\n\nVerdict: ${ID}`]);
+  });
+  const rows = [
+    { id: ID, head: verdicted, verdict: `YES on ${verdicted}.` },
+    { id: 'agentmsg-01MB5FFWB9HS4CNG61DAP4EF9Z', head: refused, verdict: `NO on ${refused}.` },
+  ];
+  const verdict = recordOnlyCommit(tip, rows, run);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /superseded by the NO/);
+});
