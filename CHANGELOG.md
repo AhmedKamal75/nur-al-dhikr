@@ -1,3 +1,8 @@
+# v5.17.409 - You can see who recites what
+
+- When the verse-by-verse voice is not the full-surah reciter you chose, the app says so once, when the recitation starts. Both names are written in the audio settings, so you can see who recites what.
+- A watched slice that keeps its identity across a dispatch that should have changed it is now reported at dispatch time rather than being found later by a test.
+
 # v5.17.408 - The rules of the work are written down
 
 - Nothing in the app changed. The rules this work runs by are written down in the repository, and anyone working on it reads them first.

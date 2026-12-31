@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.409",
+      "title": "You can see who recites what",
+      "titleAr": "تشوف مين بيقرأ إيه",
+      "date": "2026-12-31",
+      "en": "When the verse-by-verse voice is not the full-surah reciter you chose, the app says so once, when the recitation starts. Both names are written in the audio settings, so you can see who recites what. …",
+      "ar": "لما صوت الآيات يكون غير القارئ اللي اخترته للسورة، البرنامج بيقولك مرة واحدة لما التلاوة تبدأ. والاسمين مكتوبين في إعدادات الصوت، فتشوف مين بيقرأ إيه."
+    },
+    {
       "version": "5.17.408",
       "title": "The rules of the work are written down",
       "titleAr": "قواعد الشغل بقت مكتوبة",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "Turning a mushaf page is lighter now: the page is drawn once instead of three times.",
       "ar": "تقليب صفحات المصحف بقى أخف. الصفحة بتترسم مرة واحدة بدل تلاتة."
-    },
-    {
-      "version": "5.17.404",
-      "title": "A link to a verse now opens on that verse",
-      "titleAr": "رابط الآية يفتح على الآية نفسها",
-      "date": "2026-12-31",
-      "en": "A reader who follows a link to a verse from a card now lands on that verse instead of at the top of the page, and the page brings it into view.",
-      "ar": "عند فتح رابط آية من بطاقة، تصل الآن إلى الآية نفسها وتأتي بها الصفحة أمامك، بدل أن تفتح على أعلى الصفحة."
     }
   ]
 }
