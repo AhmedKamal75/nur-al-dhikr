@@ -489,15 +489,22 @@ fun MushafGridPage(
                     ),
                     style = Stroke(width = stroke),
                 )
-                // THE ARM IS A PROPORTION, NOT A LENGTH. The web's step is 16px in a
-                // 1600px-wide window - one per cent of the page - so at a phone's width the
-                // same mark is about 4dp. Pinning it to 16dp made it 44px on a 1080px page,
-                // four per cent of the width, and four times the mark the web draws.
-                val arm = size.width * 0.01f
-                val cornerStroke = stroke * 2f
+                // THE CORNER IS A BRACKET, NOT AN ARM. The web's `.mushaf-page__corner`
+                // is a 22px square with a 2px border, so at one CSS px to one dp the mark
+                // is a 22dp square outline of 2dp - not a line of some proportion of the
+                // page. Two earlier attempts got this wrong in the same way: a length in
+                // dp that was four times the mark, then a proportion applied to a frame
+                // that is drawn in fixed pixels. The frame does not scale with the page,
+                // so neither does its corner.
+                val bracket = 22.dp.toPx()
+                val bracketStroke = 2.dp.toPx()
                 fun corner(x: Float, y: Float, dx: Float, dy: Float) {
-                    drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
-                    drawLine(gold, Offset(x, y), Offset(x, y + dy * arm), strokeWidth = cornerStroke)
+                    drawRect(
+                        color = gold,
+                        topLeft = Offset(if (dx > 0) x else x - bracket, if (dy > 0) y else y - bracket),
+                        size = androidx.compose.ui.geometry.Size(bracket, bracket),
+                        style = Stroke(width = bracketStroke),
+                    )
                 }
                 corner(inset, inset, 1f, 1f)
                 corner(size.width - inset, inset, -1f, 1f)
