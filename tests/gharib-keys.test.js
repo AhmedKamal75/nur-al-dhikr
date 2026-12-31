@@ -133,10 +133,19 @@ function spansNeighbour(quote, here, next, previous) {
 function homeOf(quote, surah, ayah, ayahMap) {
   if (quote.length < 3) return [];
   const hits = [];
-  for (let offset = -4; offset <= 4; offset += 1) {
-    if (!offset) continue;
-    const text = ayahMap.get(`${surah}:${ayah + offset}`);
-    if (text && skeleton(text).includes(quote)) hits.push(ayah + offset);
+  // THE WHOLE SURAH, not a window around the key. (2026-12-31, the reviewer's M4.) A four-ayah
+  // window could never contradict the exemption: 56:95's segment filed under 56:89 is six ayahs
+  // from home, so it was exempt by absence, and coverage never looked far enough to notice that
+  // its home was keyed. A search over the surah is what lets coverage disagree with the exemption,
+  // and a check that cannot disagree is not a check. The two live cross-references resolve to
+  // other surahs entirely (35:10 to 8:30, 73:18 to 25:25), so they stay exempt.
+  for (let other = 1; other <= 286; other += 1) {
+    const text = ayahMap.get(`${surah}:${other}`);
+    if (!text) continue;
+    // skeleton() on BOTH sides. Comparing a skeletonised quote against the print's own marks
+    // found nothing for any quote whose marks differ from the ayah's, which is most of them -
+    // the check passed on the cases that happened to match raw and missed the rest.
+    if (other !== ayah && skeleton(text).includes(quote)) hits.push(other);
   }
   return hits;
 }
@@ -189,6 +198,13 @@ test('gharib: an ayah whose words are glossed keeps an entry of its own', () => 
         // definition. Coverage is about the segment that is somewhere else.
         if (own.includes(quote)) continue;
         for (const home of homeOf(quote, surah, Number(key), AYAHS)) {
+          // The segment's words belong to another ayah of this surah, so the segment is under the
+          // wrong key whether or not that ayah is keyed. 56:95's segment filed at 56:89 passed
+          // every check before this line existed: the exemption called the distance a
+          // cross-reference, and coverage only asked about ayahs that had no key at all.
+          failures.push(
+            `${surah}:${home} is glossed by the entry at ${surah}:${key}, which is not its ayah`
+          );
           if (!keys.has(String(home))) {
             failures.push(
               `${surah}:${home} is glossed by the entry at ${surah}:${key} but has no key of its own`
@@ -201,7 +217,7 @@ test('gharib: an ayah whose words are glossed keeps an entry of its own', () => 
   assert.deepEqual(
     [...new Set(failures)],
     [],
-    `ayahs left bare:\n${[...new Set(failures)].join('\n')}`
+    `segments under the wrong key, and ayahs left bare:\n${[...new Set(failures)].join('\n')}`
   );
 });
 
