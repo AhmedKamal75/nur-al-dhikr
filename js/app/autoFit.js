@@ -35,7 +35,14 @@
  */
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
-import { committedFitScale, rememberMushafFit, mushafFitKey } from '../domain/mushafFit.js';
+import {
+  admitFit,
+  committedFitScale,
+  flushQueuedFit,
+  rememberMushafFit,
+  rememberMushafPitch,
+  mushafFitKey,
+} from '../domain/mushafFit.js';
 import { installCleanCopy, stretchAll, unstretch } from './kashida.js';
 import { MEASURE_PX, fontFamilyFor, metricsFor } from '../domain/mushafGlyphRows.js';
 import { fitGlyphLines } from '../views/mushafGlyphPage.js';
@@ -279,19 +286,18 @@ const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
 /** The commit marker, and the fit that was queued while this wrap was settling. */
 function markCommitted(wrap) {
   wrap.dataset.mushafFit = 'committed';
-  const queued = wrap.dataset.mushafFitQueued;
-  if (queued === undefined) return;
-  delete wrap.dataset.mushafFitQueued;
   // Asynchronously, so the commit that just happened finishes writing before the queued
   // fit measures it - and never into a wrap that has left the document meanwhile.
-  setTimeout(() => {
-    if (!wrap.isConnected) return;
-    try {
-      fitOneWrap(wrap, queued);
-    } catch {
-      /* a queued fit must never throw into the commit that scheduled it */
-    }
-  }, 0);
+  flushQueuedFit(wrap, (queued) => {
+    setTimeout(() => {
+      if (!wrap.isConnected) return;
+      try {
+        fitOneWrap(wrap, queued);
+      } catch {
+        /* a queued fit must never throw into the commit that scheduled it */
+      }
+    }, 0);
+  });
 }
 
 function fitOneWrap(wrap, fitKey = '') {
@@ -305,25 +311,16 @@ function fitOneWrap(wrap, fitKey = '') {
   // the last run's growth landed after the previous run's settle, so the page
   // shipped one row 0.9px outside its box. The settle is the last word; nothing
   // starts until it has had it.
-  if (wrap.dataset.mushafFit === 'settling') {
-    // (2026-12-31) A FIT THAT NEVER COMMITS MUST NOT REFUSE EVERY LATER ONE. The
-    // guard is right while a fit is running and wrong forever: under a throttled CPU
-    // a fit was measured still 'settling' after 12 and 20 seconds, and a reader on
-    // that page cannot be given another one - they swipe and the page never arrives.
-    // The stamp is what lets a stall expire.
-    const STALL_MS = 8000;
-    const since = Number(wrap.dataset.mushafFitAt || 0);
-    if (since && Date.now() - since < STALL_MS) {
-      // (2026-12-31) A FIT THAT ARRIVES DURING A SETTLE IS QUEUED, NOT DROPPED. Dropping
-      // it was the one path that writes NOTHING on the page: the wrap said 'settling',
-      // the arriving fit returned, no pitch was written, and the page drew at the
-      // inherited CSS default 8.05cqw - 46.4px at 576 wide, which is the value in the
-      // owner's recording - and nothing retried, so it stayed. The honest answer to "I
-      // am busy" is "then", not "never": the key is kept and the commit runs it.
-      wrap.dataset.mushafFitQueued = String(fitKey || '');
-      return lastAutoFit;
-    }
-    console.warn(`[mushaf-fit] a fit was left settling for ${Date.now() - since}ms; fitting again`);
+  // (2026-12-31) THE ARRIVING FIT IS ADMITTED BY THE DOMAIN, NOT BY A RETURN HERE. It
+  // queues while the wrap settles, runs when the wrap is not settling, and runs when the
+  // settle has outlived FIT_STALL_MS - a stuck fit must not refuse every later one.
+  const wasSettling = wrap.dataset.mushafFit === 'settling';
+  const settlingSince = Number(wrap.dataset.mushafFitAt || 0);
+  if (admitFit(wrap, fitKey) === 'queue') return lastAutoFit;
+  if (wasSettling && settlingSince) {
+    console.warn(
+      `[mushaf-fit] a fit was left settling for ${Date.now() - settlingSince}ms; fitting again`
+    );
   }
   // (2026-12-28) OUR OWN WRITES ARE NOT A REASON TO FIT AGAIN. The row pitch is
   // written to the wrap, it changes the wrap's height, the ResizeObserver sees a
@@ -513,7 +510,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // page 42 at 1280x720, the marked ayah's rect was outside the block entirely.
   // A clipped line is a lost line of Qur'an, so the pitch is the smaller of the
   // print's and the height the rows actually have.
-  pitchEachPage(wrap);
+  pitchEachPage(wrap, fitKey);
   // Test-visible proof that the COMMIT happened: measureAt() also writes
   // trial values to the same var, so a non-empty var alone cannot tell a
   // settled fit from a measurement in progress. 'settling' becomes 'committed'
@@ -707,7 +704,7 @@ function fitOneWrap(wrap, fitKey = '') {
       // row's excess over its line box changes with the type: measured at 1280x900
       // the spread's second page still ran 38.1px past its box with the pitch
       // solved at a trial scale, and -3.9px once solved at the committed one.
-      pitchEachPage(wrap);
+      pitchEachPage(wrap, fitKey);
       settlePitchEverywhere();
       wrap.dataset.mushafFit = fits ? 'committed' : 'floor';
       delete wrap.dataset.mushafBusy;
@@ -964,7 +961,7 @@ function settlePitchEverywhere(passes = 6) {
   requestAnimationFrame(step);
 }
 
-function pitchEachPage(wrap) {
+function pitchEachPage(wrap, fitKey = '') {
   // (2026-12-28, 5.17.376) THE PITCH IS PER PAGE, BECAUSE THE PAGES ARE NOT THE
   // SAME. In a spread both pages live in one wrap, so a pitch written on the wrap
   // is one page's solution applied to another page's rows: measured at 1280x900
@@ -1022,6 +1019,7 @@ function pitchEachPage(wrap) {
       );
     }
     pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+    rememberMushafPitch(`${pitch.toFixed(2)}px`, fitKey, pageEl.dataset.page);
     // (2026-12-28, 5.17.377) THE PITCH AND THE TYPE ARE SOLVED TOGETHER, NOT ONE
     // AFTER THE OTHER. The first version corrected the pitch, then ran a second
     // loop that changed the scale AND re-derived the pitch from the block - so a
@@ -1083,6 +1081,7 @@ function pitchEachPage(wrap) {
       if (nextPitch >= pitchFloor && nextPitch > 4) {
         pitch = nextPitch;
         pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+        rememberMushafPitch(`${pitch.toFixed(2)}px`, fitKey, pageEl.dataset.page);
         continue;
       }
       // the pitch cannot give any more: the type comes down by the ratio the
@@ -1094,6 +1093,7 @@ function pitchEachPage(wrap) {
       reduced = true;
       pitch = (blockH - BLOCK_MARGIN) / DESIGN_ROWS;
       pageEl.style.setProperty('--mushaf-row-pitch', `${pitch.toFixed(2)}px`);
+      rememberMushafPitch(`${pitch.toFixed(2)}px`, fitKey, pageEl.dataset.page);
     }
     const span = spanOf();
     const fills = span >= blockH - BLOCK_MARGIN - 3;

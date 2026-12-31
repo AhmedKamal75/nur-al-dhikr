@@ -61,6 +61,40 @@ const byPagePitch = new Map();
  */
 let lastPitch = { pitch: '', key: '' };
 
+/** How long a fit may sit in 'settling' before a later fit stops deferring to it. */
+export const FIT_STALL_MS = 8000;
+
+/**
+ * (2026-12-31) WHETHER AN ARRIVING FIT RUNS NOW, OR WAITS FOR THE ONE IN FLIGHT.
+ *
+ * The guard that answered this used to return and write nothing: a fit that arrived
+ * while the wrap was settling was DROPPED, and dropping it is the one path that leaves
+ * a page with no pitch of its own - it then draws at the inherited CSS default 8.05cqw,
+ * 46.4px at 576 wide, and nothing retries. So the answer is 'queue' rather than silence,
+ * and the key the arriving fit was asked for is kept on the wrap for the commit to run.
+ *
+ * A wrap that has been 'settling' longer than FIT_STALL_MS is not settling any more: it
+ * is stuck, and a stuck fit must not refuse every later one. Pure on the wrap object so
+ * the decision can be tested without a DOM - the wiring inside fitOneWrap cannot be.
+ */
+export function admitFit(wrap, key = '', now = Date.now()) {
+  if (!wrap || !wrap.dataset) return 'run';
+  if (wrap.dataset.mushafFit !== 'settling') return 'run';
+  const since = Number(wrap.dataset.mushafFitAt || 0);
+  if (!since || now - since >= FIT_STALL_MS) return 'run';
+  wrap.dataset.mushafFitQueued = String(key || '');
+  return 'queue';
+}
+
+/** Run the fit that was queued while this wrap was settling. True when one ran. */
+export function flushQueuedFit(wrap, run) {
+  const queued = wrap?.dataset?.mushafFitQueued;
+  if (queued === undefined) return false;
+  delete wrap.dataset.mushafFitQueued;
+  run(queued);
+  return true;
+}
+
 /** Remember a page's fitted row pitch, under the same surface key as its scale. */
 export function rememberMushafPitch(pitch, key = '', page = '') {
   const pg = String(page ?? '');

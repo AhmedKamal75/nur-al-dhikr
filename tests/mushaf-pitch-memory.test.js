@@ -14,6 +14,7 @@
  * carries the fitted pitch, and a page that was never fitted does not inherit it.
  */
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 import {
@@ -123,4 +124,17 @@ test('a page with no pitch of its own is drawn at the surface last pitch, and sa
 test('with no pitch on the surface at all, nothing is substituted', () => {
   resetMushafFit();
   assert.equal(committedPitchStyle(KEY, '526'), '');
+});
+
+test('the fit actually writes the pitch memory - the memory is not dead code', () => {
+  // (2026-12-31) THE MEMORY WAS DEAD ONCE TODAY. byPagePitch existed, the page article
+  // rendered from it, and the tests passed - because the tests call rememberMushafPitch
+  // themselves and nothing in the fit ever did. A writer that is never called is the same
+  // fault as a guard that is never run, so the wiring is asserted where it lives.
+  // WHAT THIS PROVES: autoFit.js calls the writer from pitchEachPage.
+  // WHAT IT DOES NOT PROVE: that the call is reached on a given page - that is the
+  // panel's count of live pages painted without a pitch, and the runtime trace.
+  const src = readFileSync(new URL('../js/app/autoFit.js', import.meta.url), 'utf8');
+  assert.match(src, /rememberMushafPitch\(/, 'pitchEachPage does not write the pitch memory');
+  assert.match(src, /function pitchEachPage\(wrap, fitKey/, 'pitchEachPage does not take the key');
 });
