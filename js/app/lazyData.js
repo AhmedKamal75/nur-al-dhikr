@@ -4,6 +4,7 @@ import { rt } from './rt.js';
 import { fetchJSON, isMissingResourceError, isTimeoutError } from './net.js';
 import { fetchWithTimeout } from '../core/fetch.js';
 import { traceMark, traceRoute, traceStart } from '../core/methodTrace.js';
+import { noteFaceRequest, noteFaceArrival } from '../core/pageTrace.js';
 import {
   clearQuranDataFetches,
   dispatchSurahDoc,
@@ -171,6 +172,9 @@ export function ensureGlyphFontFace(page) {
   // print lines per method, and this is the method every complaint of his ends
   // up in - the page font's arrival decides whether the page can be drawn at all.
   const startedFetch = traceStart();
+  // (2026-12-31) The page line measures from the reader's request for this face to
+  // the face being usable, and from there to the draw. This is the first of the two.
+  noteFaceRequest(key);
   const request = fetchWithTimeout(MUSHAF_GLYPH_FONT_URL(key), { cache: 'force-cache' })
     .then(async (res) => {
       if (!res.ok) {
@@ -247,6 +251,9 @@ export function ensureGlyphFontFace(page) {
       if (!usable) return { ok: false, bytes: buf.byteLength, buffer: buf, reason };
       markGlyphFontReady(key);
       traceFace('face-usable', key, { bytes: buf.byteLength });
+      // (2026-12-31) The second mark: the face is in the document and usable, so
+      // the next draw is the one the reader is waiting for.
+      noteFaceArrival(key, MUSHAF_GLYPH_FONT_URL(key));
       return { ok: true, bytes: buf.byteLength, buffer: buf, reason: 'ok' };
     })
     .catch((err) => ({ ok: false, bytes: 0, reason: `fetch failed: ${err?.message || err}` }));
