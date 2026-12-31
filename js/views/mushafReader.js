@@ -77,7 +77,7 @@ import { sleepSnapshot } from '../services/surahPlayback.js';
 // Session transients moved to state.mushafSession (v5.2.9) and are set
 // via actions.setMushafSession — no module setters remain here.
 export { buildMushafBookmarks } from './mushafBookmarks.js';
-import { committedFitStyle, surfaceFitKey } from '../domain/mushafFit.js';
+import { committedFitStyle, committedPitchStyle, surfaceFitKey } from '../domain/mushafFit.js';
 import { MUSHAF_BISMILLAH } from '../domain/mushafBismillah.js';
 import {
   unitRangeToTokens,
@@ -434,7 +434,7 @@ export function renderMushaf(state, { preview = false, trigger = 'untriggered' }
       dir,
       fsAnim,
       prefs,
-      pageStyleVars,
+      pageStyleVars: `${pageStyleVars}${committedPitchStyle(surfaceFitKey(prefs), pageNum)}`,
       fontAttr,
       juzLabel,
       lang,

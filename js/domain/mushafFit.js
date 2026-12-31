@@ -32,6 +32,38 @@ const byPage = new Map();
 // inside the module that claims to prevent it.
 const PAGE_MEMORY_MAX = 1024;
 
+/**
+ * (2026-12-31, the owner's video at 18:04) THE ROW PITCH HAS THE SAME MEMORY AS THE
+ * FIT SCALE, BECAUSE IT HAD NONE AND A PAGE DRAWN TWICE CAME BACK UNFITTED.
+ *
+ * The scale survives a re-render because the template renders it back from here
+ * (committedFitStyle). The pitch did not: pitchEachPage wrote it straight onto the
+ * page element, and every path that re-creates that element - the text-to-glyph
+ * redraw when the face arrives, a patch, a second draw of a page already drawn -
+ * brought it back at the CSS default 8.05cqw while the type stayed fitted. Measured
+ * on page 525 at 576x1280: rows at 46px (the default) with the scale committed, and
+ * nothing re-fits a committed page, so the reader keeps a page whose type and rows
+ * disagree until they turn off it.
+ */
+const byPagePitch = new Map();
+
+/** Remember a page's fitted row pitch, under the same surface key as its scale. */
+export function rememberMushafPitch(pitch, key = '', page = '') {
+  const pg = String(page ?? '');
+  const value = pitch == null || pitch === '' ? '' : String(pitch);
+  if (!pg || !value) return;
+  const id = `${String(key)}#${pg}`;
+  byPagePitch.delete(id);
+  byPagePitch.set(id, value);
+  if (byPagePitch.size > PAGE_MEMORY_MAX) byPagePitch.delete(byPagePitch.keys().next().value);
+}
+
+/** The style fragment a page renders so its fitted pitch survives being redrawn. */
+export function committedPitchStyle(key = '', page = '') {
+  const value = byPagePitch.get(`${String(key)}#${String(page ?? '')}`);
+  return value ? `--mushaf-row-pitch:${value};` : '';
+}
+
 /** The decision a fit was measured under. A page turn and a viewport change are
  *  neighbours of the right answer, so a held scale is a better frame than none;
  *  the size slider is a DECISION, and a scale measured at another setting is a
@@ -123,6 +155,7 @@ export function committedFitStyle(key = '', page = '') {
 /** Test hook: forget the remembered fit. */
 export function resetMushafFit() {
   last = { scale: '', key: '' };
+  byPagePitch.clear();
   // The map has to go too, or a suite that resets between cases still answers
   // from the previous one and the eviction path cannot be tested at all.
   byPage.clear();

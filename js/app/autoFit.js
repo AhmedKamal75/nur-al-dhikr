@@ -287,7 +287,17 @@ function fitOneWrap(wrap, fitKey = '') {
   // the last run's growth landed after the previous run's settle, so the page
   // shipped one row 0.9px outside its box. The settle is the last word; nothing
   // starts until it has had it.
-  if (wrap.dataset.mushafFit === 'settling') return lastAutoFit;
+  if (wrap.dataset.mushafFit === 'settling') {
+    // (2026-12-31) A FIT THAT NEVER COMMITS MUST NOT REFUSE EVERY LATER ONE. The
+    // guard is right while a fit is running and wrong forever: under a throttled CPU
+    // a fit was measured still 'settling' after 12 and 20 seconds, and a reader on
+    // that page cannot be given another one - they swipe and the page never arrives.
+    // The stamp is what lets a stall expire.
+    const STALL_MS = 8000;
+    const since = Number(wrap.dataset.mushafFitAt || 0);
+    if (since && Date.now() - since < STALL_MS) return lastAutoFit;
+    console.warn(`[mushaf-fit] a fit was left settling for ${Date.now() - since}ms; fitting again`);
+  }
   // (2026-12-28) OUR OWN WRITES ARE NOT A REASON TO FIT AGAIN. The row pitch is
   // written to the wrap, it changes the wrap's height, the ResizeObserver sees a
   // resize and asks for another fit - which grows the type again from its own
@@ -300,6 +310,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // 604-page walk (and every e2e spec that waits for `committed`) would otherwise
   // accept the last page's settled state as this page's.
   wrap.dataset.mushafFit = 'settling';
+  wrap.dataset.mushafFitAt = String(Date.now());
   const gen = (fitGeneration += 1);
   const texts = [...wrap.querySelectorAll('.mushaf-page__text')];
   if (!texts.length) return null;
@@ -498,6 +509,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // ever removes tatweel to stay under the measure - it cannot push a page past
   // a box the natural row already fits.
   wrap.dataset.mushafFit = 'settling';
+  wrap.dataset.mushafFitAt = String(Date.now());
   wrap.dataset.mushafFitGen = String(gen);
   rememberMushafFit(effective, fitKey, fitPage);
   // A BISECTION ON THE INK, not a ratio step. The ratio is right for a justified
@@ -621,6 +633,7 @@ function fitOneWrap(wrap, fitKey = '') {
           const check = widestInk(el2);
           if (check.ink > check.box + INK_TOLERANCE) {
             wrap.dataset.mushafFit = 'settling';
+            wrap.dataset.mushafFitAt = String(Date.now());
             wrap.dataset.mushafBusy = '1';
             lo = 0;
             hi = 0;
@@ -953,7 +966,6 @@ function pitchEachPage(wrap) {
     // the rows that are actually drawn (see spanOf below): the page carries a
     // hidden measuring layer whose rows measure zero
     const rowsShown = rowEls.filter((r) => r.getBoundingClientRect().height > 0);
-    if (!rowsShown.length) continue;
     // (2026-12-28, 5.17.377) THE PITCH IS THE PRINT'S, NOT THE PAGE'S ROW COUNT'S.
     // The print sets every page on the same pitch: fifteen rows fill the block
     // whatever the page carries, and a page with eight rows (al-Fatihah) sits
