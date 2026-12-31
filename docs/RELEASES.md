@@ -24,6 +24,23 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.409 - You can see who recites what
+
+Date: 2026-12-31
+
+- When the verse-by-verse voice is not the full-surah reciter you chose, the app says so once, when the recitation starts. Both names are written in the audio settings, so you can see who recites what.
+- A watched slice that keeps its identity across a dispatch that should have changed it is now reported at dispatch time rather than being found later by a test.
+
+Arabic title: تشوف مين بيقرأ إيه
+Arabic: لما صوت الآيات يكون غير القارئ اللي اخترته للسورة، البرنامج بيقولك مرة واحدة لما التلاوة تبدأ. والاسمين مكتوبين في إعدادات الصوت، فتشوف مين بيقرأ إيه.
+
+Repaired forward: 9e136a56052d4f2acdc728cbc890391ed7712cb5 (NO agentmsg-01MB5F6N690HJCM6R9HY8X8176)
+Repaired forward: 183385d747fa50f3449f2bb087abb6ec65b28fdc (NO agentmsg-01MB5FFWB9HS4CNG61DAP4EF9Z)
+Repaired forward: e3718649390c71b584bb8295f6781bb918e40fa5 (NO agentmsg-01MB5G0J6BTSXT3487XG7KFR5Q)
+
+Reviewed before the merge: agentmsg-01MB5G9FV24N3NWK791C7QZC0P
+Verdict, quoted from that message on 30d7492e: "YES on 30d7492e8899405d9440ee496112426082de7f6a. One verdict, and it covers the stack by ancestry: 9e136a56, 183385d7, 3bd2f6d7, 3c0b2287, 054d55db, e3718649, 30d7492e. It gates 5.17.409 as far as I can see it."
+
 ## v5.17.408 - The rules of the work are written down
 
 Date: 2026-12-31
