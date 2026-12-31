@@ -32,7 +32,7 @@ const run = (args) =>
   spawnSync(process.execPath, [SCRIPT, ...args], { cwd: ROOT, encoding: 'utf8' });
 
 describe('the release path has a fast leg that actually blocks', () => {
-  test('RFL-1 the fast leg is lint, format and unit, and it runs before the push', () => {
+  test('RFL-1 the fast leg is lint, format, shell, releases and the unit chunks, and it is checked before the push', () => {
     const legStart = SOURCE.indexOf('const FAST_LEG = [');
     const legEnd = SOURCE.indexOf('];', legStart);
     const leg = SOURCE.slice(legStart, legEnd);
@@ -41,14 +41,25 @@ describe('the release path has a fast leg that actually blocks', () => {
     // pushed green and landed red - the exact shape of the 384 failure.
     // (2026-12-30) 'releases' joined the leg: a cited version with no entry in
     // docs/RELEASES.md was invisible to every check on the push path.
-    for (const piece of ["'lint'", "'format'", "'shell'", "'releases'", "'unit'"]) {
+    for (const piece of ["'lint'", "'format'", "'shell'", "'releases'"]) {
       assert.ok(leg.includes(piece), `the fast leg includes ${piece}`);
     }
-    const legCall = SOURCE.indexOf('\nrunFastLeg();');
+    // (2026-12-31, Main) THE UNIT SUITE IS TWO CHUNKS DERIVED FROM THE TREE, not a fifth name in the
+    // array: it does not fit one command window here, so it is recorded as unit:1 and unit:2 and the
+    // push requires both. A piece silently dropped from the list is the fault the list exists to stop,
+    // so the derivation is pinned rather than the array.
+    assert.match(
+      SOURCE,
+      /name: `unit:\$\{chunk\.index\}`/,
+      'the unit pieces are derived as unit:N'
+    );
+    assert.match(SOURCE, /legPlan\(\)\.chunks/, 'and derived from the tree, not written down');
+    assert.match(SOURCE, /requiredPieceNames\(\)/, 'every piece this tree requires is asked for');
+    const verified = SOURCE.indexOf('verifyLeg(required');
     const push = SOURCE.indexOf("'push', 'origin', 'HEAD:main'");
-    assert.ok(legCall > 0, 'the fast leg is called');
+    assert.ok(verified > 0, 'the leg is verified on the push path');
     assert.ok(push > 0, 'the push is in the file');
-    assert.ok(legCall < push, 'the fast leg runs before the push, not after it');
+    assert.ok(verified < push, 'the leg is checked before the push, not after it');
   });
 
   test('RFL-2 a failing fast leg refuses the push, and says what failed', () => {
@@ -97,11 +108,11 @@ describe('the release path has a fast leg that actually blocks', () => {
     // structurally: spawning the lint piece here would put nine seconds on every
     // run of the unit suite, which is the thing this file is trying to protect.
     assert.match(SOURCE, /env: \{ \.\.\.process\.env, SKIP_PREPUSH: '1' \}/);
-    const legCall = SOURCE.indexOf('\nrunFastLeg();');
+    const legCheck = SOURCE.indexOf('verifyLeg(required');
     const envUse = SOURCE.indexOf("SKIP_PREPUSH: '1'");
     assert.ok(
-      legCall > 0 && legCall < envUse,
-      'the fast leg runs before git is handed SKIP_PREPUSH'
+      legCheck > 0 && legCheck < envUse,
+      'the leg is checked before git is handed SKIP_PREPUSH'
     );
   });
 });

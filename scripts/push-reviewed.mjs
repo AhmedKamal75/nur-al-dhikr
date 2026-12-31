@@ -18,6 +18,7 @@
  *   npm run push:reviewed
  */
 import { execFileSync } from 'node:child_process';
+import { legPlan, verifyLeg, writeStamp } from './leg-stamp.mjs';
 import { headContainsMain } from './release-line-guard.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -70,13 +71,41 @@ function shellGuardRange() {
   }
 }
 
+/**
+ * (2026-12-31, Main) FOUR PIECES AND TWO UNIT CHUNKS, because the suite does not fit one command
+ * window on this box (~137s) and a stamp can only be written by a process that exits. The chunks are
+ * DERIVED from the tree in scripts/leg-stamp.mjs - sorted test list, split by count - so a new test
+ * file lands in a chunk without anyone editing a boundary.
+ */
 const FAST_LEG = [
   ['lint', ['npm', ['run', '--silent', 'lint']]],
   ['format', ['node', ['scripts/format-check.mjs', '--changed']]],
   ['shell', ['node', shellGuardRange]],
   ['releases', ['node', ['scripts/releases-version-guard.mjs']]],
-  ['unit', ['npm', ['run', '--silent', 'test']]],
 ];
+
+/** Every piece this tree requires: the four above, then unit:1..unit:N derived from the test list. */
+function legPieces() {
+  return [
+    ...FAST_LEG.map(([name, [cmd, spec]]) => ({ name, cmd, spec })),
+    ...legPlan().chunks.map((chunk) => ({
+      name: `unit:${chunk.index}`,
+      cmd: 'node',
+      spec: ['--test', '--test-concurrency=8', ...chunk.files],
+      chunk,
+    })),
+  ];
+}
+
+function requiredPieceNames() {
+  return legPieces().map((piece) => piece.name);
+}
+
+/** The unit suite's TAP summary, so a stamp says how many tests it actually ran. */
+function passedCount(output) {
+  const match = /^# pass (\d+)$/m.exec(output || '');
+  return match ? Number(match[1]) : null;
+}
 
 const argv = process.argv.slice(2);
 const has = (flag) => argv.includes(flag);
@@ -141,7 +170,7 @@ function runFastLeg() {
   // --only-fast-leg is the diagnostic mode: it never pushes, and narrowing the
   // pieces there is how a broken piece gets isolated. The refusal below is about
   // a real push.
-  if (!ONLY_FAST_LEG && only.length && !only.includes('unit')) {
+  if (!ONLY_FAST_LEG && only.length && !only.some((piece) => piece.startsWith('unit'))) {
     console.error(
       'push-reviewed: --pieces must include unit. The suite is the only piece that catches a stale data manifest, a release with no changelog entry, or a broken structure ceiling, and a push gated on everything except the tests is not gated. Nothing was pushed.'
     );
@@ -161,20 +190,31 @@ function runFastLeg() {
     'push-reviewed: running the fast leg (lint, format, shell, releases, unit) on this head...'
   );
   const failed = [];
-  for (const [name, [cmd, spec]] of FAST_LEG) {
+  for (const piece of legPieces()) {
+    const { name, cmd, spec, chunk } = piece;
     if (only.length && !only.includes(name)) continue;
     const started = Date.now();
     try {
       // A piece's args may be a function: the shell guard's range depends on the
-      // repository's state at run time, not at import time.
-      execFileSync(cmd, typeof spec === 'function' ? spec() : spec, {
+      // repository's state at run time, not at import time. The output is captured rather than
+      // inherited so a chunk's own count can go in its stamp, then printed unchanged.
+      const output = execFileSync(cmd, typeof spec === 'function' ? spec() : spec, {
         cwd: ROOT,
-        stdio: 'inherit',
+        encoding: 'utf8',
+        maxBuffer: 256 * 1024 * 1024,
       });
+      process.stdout.write(output || '');
+      const durationSeconds = (Date.now() - started) / 1000;
+      const passed = passedCount(output);
+      writeStamp(name, { durationSeconds, passed, chunk });
       console.error(
-        `push-reviewed: ${name} passed in ${((Date.now() - started) / 1000).toFixed(1)}s`
+        `push-reviewed: ${name} passed in ${durationSeconds.toFixed(1)}s${
+          passed === null ? '' : ` (${passed} tests)`
+        }, stamp written`
       );
-    } catch {
+    } catch (error) {
+      if (error.stdout) process.stdout.write(error.stdout);
+      if (error.stderr) process.stderr.write(error.stderr);
       failed.push(name);
     }
   }
@@ -247,9 +287,50 @@ try {
 
 // (5.17.385) The fast leg runs on the head that is about to land, after the
 // verdict gate (which reads the release note) and before the push.
-const legStartedAt = Date.now();
-runFastLeg();
-const legSeconds = (Date.now() - legStartedAt) / 1000;
+//
+// (2026-12-31, Main) THE LEG IS RECORDED, NOT RE-RUN IN THIS PROCESS. Six stamps - lint, format,
+// shell, releases, unit:1, unit:2 - are checked against the tree as it is now: the head, a hash of
+// `git status --porcelain`, the partition re-derived from the current test list, and the sum of the
+// recorded durations against the budget. A missing, stale, foreign or mismatched stamp refuses the
+// push and names itself, because a stamp is a claim and this gate is the only thing reading it.
+if (SKIP_FAST_LEG) {
+  if (!REASON) {
+    console.error('push-reviewed: --skip-fast-leg needs --reason "<why>". Nothing was pushed.');
+    process.exit(1);
+  }
+  console.error(
+    `push-reviewed: SKIPPING the fast leg (lint, format, shell, releases, unit) - reason: ${REASON}`
+  );
+}
+let legSeconds = 0;
+if (!SKIP_FAST_LEG) {
+  const required = requiredPieceNames();
+  const result = verifyLeg(required, { budgetSeconds: FAST_LEG_BUDGET_SECONDS });
+  if (!result.ok) {
+    console.error('push-reviewed: THE FAST LEG IS NOT GREEN ON THIS TREE. Nothing was pushed.');
+    for (const problem of result.problems) console.error(`push-reviewed:   ${problem}`);
+    console.error('push-reviewed: run the pieces that are missing or stale, then push again, e.g.');
+    console.error(
+      'push-reviewed:   node scripts/push-reviewed.mjs --only-fast-leg --pieces lint,format'
+    );
+    process.exit(1);
+  }
+  for (const stamp of result.stamps) {
+    const age = Math.round((Date.now() - stamp.atMs) / 1000);
+    console.error(
+      `push-reviewed:   ${stamp.piece} green in ${stamp.durationSeconds.toFixed(1)}s${
+        stamp.passed === null || stamp.passed === undefined ? '' : ` (${stamp.passed} tests)`
+      }, stamped ${age}s ago on node ${stamp.node || 'unknown'}`
+    );
+  }
+  console.error(
+    `push-reviewed:   the oldest stamp is ${result.oldestSeconds}s old, on this head and this working tree`
+  );
+  for (const warning of result.warnings || []) {
+    console.error(`push-reviewed:   WARNING ${warning}`);
+  }
+  legSeconds = result.total;
+}
 if (legSeconds > FAST_LEG_BUDGET_SECONDS) {
   console.error(
     `push-reviewed: the fast leg took ${legSeconds.toFixed(1)}s against a ${FAST_LEG_BUDGET_SECONDS}s budget. Nothing was pushed.`

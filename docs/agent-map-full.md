@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 318 — data files: 34 — tests: 486
+- js modules: 318 — data files: 34 — tests: 487
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9742,6 +9742,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/launchIntents.test.js` — item 24 (manifest handlers) gates: 1. share_target params route at Search with the body text preferred, capped and trimmed; empty shares fail closed; (pins: `../js/core/config/views.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/domain/launchIntents.js`)
 - `tests/lazy-modal.test.js` — v5.2.19, permanent. The v5.2.18 lazy wave left fire-and-forget import().then(openModal) chains with no rejection path (a failed chunk was an unhandled (pins: `../js/core/state.js`, `../js/ui/modal.js`)
 - `tests/lazy-resource-parity.test.js` — (no header comment) (pins: `../js/app/lazyData.js`, `../js/app/rt.js`, `../js/core/state.js`)
+- `tests/leg-stamp.test.js` — the fast leg's stamps are claims about a tree, and every refusal the release path depends on is asserted here, not inferred from the source. (2026-12-31, the reviewer's NO on 589303e0) THE FIRST VERS… (pins: —)
 - `tests/lex-gap-probe.test.js` — TEMPORARY LEX-01 gap probe (TEST-ONLY, do not commit). Asserts: particle→NOT_APPLICABLE, missing content word→NOT_ATTESTED, malformed citation→INVALID_CITATION/CORPUS, tracking URL rejected. (pins: `../js/domain/lexicalProvenance.js`)
 - `tests/lexical-provenance.test.js` — (v5.17.2) audit F-02/F-03 follow-up. Pins the provenance contract without fabricating scholarship: - the citation schema exists and requires sourceId/work/author/edition; (pins: —)
 - `tests/lexicon-field-aware.test.js` — (LEX-01..LEX-05) field-aware lexicon contract. Pins: applicability states (never fabricated), provenance plumbing from dict/root tiers into materialized records, and bilingual renderer labels. (pins: `../js/domain/lexicalProvenance.js`, `../js/domain/wordStudy.js`, `../js/views/tafsirPanel.js`)
