@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 502
+- js modules: 322 — data files: 34 — tests: 503
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9787,6 +9787,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/generated-files-prettier-clean.test.js` — (5.17.385, permanent) Two files in this tree are generated and committed: core/config/counts.js by scripts/catalog-counts.mjs and domain/mushafBismillah.js by (pins: —)
 - `tests/gentle-ledger.test.js` — (v5.17.57, merged-plan item 10) the gentle memorization queue + private practice ledger. The contract, in one place: (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/home.js`, `../js/views/khatma.js`, `../js/views/statistics.js`)
 - `tests/gestures.test.js` — v5.2.22 bug-report wave, permanent. 1. RTL swipe pin: the Mushaf swipe emulates a physical Arabic book, so left-to-right travel (dx > 0) is ALWAYS the next page and (pins: `../js/domain/gestures.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/settings.js`)
+- `tests/gharib-keys.test.js` — a gloss belongs to the ayah whose words it quotes, and an ayah that is glossed must keep an entry of its own. (2026-12-31) Two faults in data/tafsir/gharib/, found by reading the files: (pins: —)
 - `tests/git-fixture.test.js` — (v5.17.373) the rule that a test cannot commit into the repository it is testing. The rule is only worth having if it bites, so this test proves both halves: (pins: `./helpers/git-fixture.mjs`)
 - `tests/grade-consistency.test.js` — grade must not deny what the record itself cites. The failure this pins was not subtle to a reader and was invisible to the suite. 61 records carried grade: "Unknown" next to a reference reading (pins: `../js/core/config.js`)
 - `tests/grades.test.js` — (no header comment) (pins: `../js/domain/grades.js`)
