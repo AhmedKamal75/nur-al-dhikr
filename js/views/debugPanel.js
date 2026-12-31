@@ -33,7 +33,6 @@ const DEFAULT_LABELS = {
   title: 'Timing',
   fitAudit: 'Pages on screen without their own pitch',
   fitAuditOk: 'Every page on screen carries its own pitch',
-  fitAuditPage: 'page',
   fitAuditBorrowed: 'Pages that borrowed a neighbour pitch',
   slowest: 'Slowest',
   kept: 'Kept',
@@ -327,7 +326,11 @@ export function fitAuditRows(labels, audit) {
   const pages = audit.bad
     .map(
       (entry) =>
-        `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, 'fitAuditPage')} ${entry.page || '(none)'}</span><span class="debug-panel__value">${reasonOf(entry)}</span></li>`
+        // (2026-12-31, Main) THE SENTENCE CARRIES THE PAGE, so there is no label beside it. A
+        // label repeated the number the sentence already says, and the label was English in an
+        // Arabic panel because it was never in either dictionary - dropping it is the fix, not
+        // translating it.
+        `<li class="debug-panel__row"><span class="debug-panel__value">${reasonOf(entry)}</span></li>`
     )
     .join('');
   return `${borrowed}<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${audit.bad.length} / ${audit.checked}</span></p><ul class="debug-panel__rows">${pages}</ul>`;
