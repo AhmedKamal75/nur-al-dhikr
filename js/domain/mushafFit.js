@@ -48,9 +48,19 @@ export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-w
 
 /** Called by the auto-fit engine on every commit. */
 export function rememberMushafFit(scale, key = '') {
+  const k = String(key);
+  // (2026-12-31) AN UNKEYED COMMIT IS NOT A CLAIM ABOUT THE SURFACE ON SCREEN.
+  // The prepared stage's fit runs with no key, and it used to overwrite the
+  // remembered key with '' - so the very next render of the live wrap found no
+  // committed fit for its own key and painted the page at BASE type: measured on
+  // a page turn, 12.558px against the page's own 22.956px, held for 2.6s because
+  // nothing re-fits a page that has already been shown. The prepared measurement
+  // is real, but it is about a stage, and a stage does not get to erase what the
+  // surface renders from.
+  if (!k && last.key) return;
   last = {
     scale: scale == null || scale === '' ? '' : String(scale),
-    key: String(key),
+    key: k,
   };
 }
 

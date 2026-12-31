@@ -360,7 +360,15 @@ export function initMushafSwipe() {
       page: dest,
       fullscreen: Boolean(state.mushafFullscreen),
     });
-    if (state.mushafFullscreen) fitMushafPreview(incoming);
+    // (2026-12-31) THE INCOMING PAGE IS FITTED WHATEVER THE MODE. It used to be
+    // fitted only in fullscreen; in windowed mode its scale came from whatever
+    // the stage inherited off the live wrap, and when that wrap was mid-render
+    // the inheritance was empty and the page was painted at BASE type - 12.558px
+    // against its own settled 22.956px - and never corrected. Measured: the flip
+    // element carried the fitted pitch and an empty --mushaf-fit-scale at 140ms
+    // and still at 2.6s, while a settled copy of the same page carried 1.828.
+    // A page is never shown at a scale that is not its own.
+    fitMushafPreview(incoming);
     endFit({ built: true });
     // THE THREE FIELDS (Main, 30 Dec). Was the page's face in the font set when
     // this render read it - that answer is what chose print page or text page -

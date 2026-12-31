@@ -1613,5 +1613,12 @@ export function fitMushafPreview(wrap) {
     );
     return;
   }
-  fitOneWrap(wrap);
+  // (2026-12-31) THE PREPARED FIT IS THE DESTINATION'S OWN SCALE, AND IT IS
+  // COMMITTED UNDER THE SURFACE KEY. It used to commit with no key, which the
+  // next render of the live wrap could not read: the incoming page painted at
+  // whatever the wrap happened to inherit, which on a page turn was nothing -
+  // 12.558px base type against the page's own 22.956px. The stage is sized to the
+  // live book's box, so the key it measures under IS the surface key, and the
+  // live wrap now renders the page it is about to show at that page's own scale.
+  fitOneWrap(wrap, mushafFitKey(prefs, wrapBox(wrap)));
 }
