@@ -99,7 +99,19 @@ export function committedFitScale(key = '', page = '') {
     const exact = byPage.get(`${k}#${pg}`);
     if (exact) return exact;
   }
-  return last.scale && last.key === k ? last.scale : '';
+  if (last.scale && last.key === k) {
+    // (2026-12-31) THE SILENT PATH THE WHOLE REPAIR WAS FOR. This branch answers
+    // with a legal scale that belongs to a different page, and it used to do it
+    // without a word: commit page 2 at 1.828, ask for page 999, get 1.828 and no
+    // trace. A reader sees a page drawn at another page's size and nothing in the
+    // console says which page answered.
+    if (typeof console !== 'undefined')
+      console.warn(
+        `[mushaf-fit] surface fallback: page ${pg || '(none)'} has no fit under ${k}; answering ${last.scale} from ${last.key}`
+      );
+    return last.scale;
+  }
+  return '';
 }
 
 /** The style fragment a fullscreen wrap renders so a patch cannot drop it. */

@@ -69,3 +69,14 @@ test('eviction is least-recently-used, not first-in-first-out', () => {
   // not its own 7.7.
   assert.equal(committedFitScale('k', '1'), '1.1');
 });
+
+test('the cap is above the book: 605 pages on one surface all keep their own scale', () => {
+  resetMushafFit();
+  // The book is 604 pages. The cap is global across surface keys, so 1024 holds
+  // one surface plus 420 - this asserts the property the number exists for (a
+  // page never answers with another page's scale inside one book), not that the
+  // cap is per-surface.
+  for (let p = 1; p <= 605; p += 1) rememberMushafFit(1 + p / 1000, 'k', String(p));
+  assert.equal(committedFitScale('k', '1'), '1.001');
+  assert.equal(committedFitScale('k', '605'), '1.605');
+});
