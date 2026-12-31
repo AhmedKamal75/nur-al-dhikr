@@ -13,6 +13,18 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import com.nuraldhikr.app.ui.theme.Palette
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +48,8 @@ import com.nuraldhikr.app.ui.theme.ThemeMode
 fun SettingsScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    palette: Palette = Palette.Default,
+    onPaletteChange: (Palette) -> Unit = {},
     onBack: () -> Unit,
     onOpenOccasions: (() -> Unit)? = null,
 ) {
@@ -87,6 +101,43 @@ fun SettingsScreen(
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.testTag("settings-title"),
         )
+        // THE COLOUR, BESIDE THE MODE. Eleven swatches in the web's order, each filled
+        // with its own primary, its name only in the accessibility label - the web shows
+        // no visible label either, and adding one would be a design difference that has
+        // not been through the council.
+        //
+        // SELECTED IS NOT ONLY COLOUR. Eleven coloured squares are hard to tell apart by
+        // sight alone, and a reader who cannot distinguish sapphire from ocean would have
+        // no way to see which is in force. So the chosen swatch carries a 3dp ring in the
+        // text colour as well as being filled: the web does the same, `swatch--active`
+        // swaps its border for the text colour and adds a ring.
+        Text(
+            text = stringResource(R.string.theme_colour_title),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        ScrollEdgeFadeRow(modifier = Modifier.testTag("palette-row")) {
+            Palette.entries.forEach { option ->
+                val chosen = option == palette
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(option.primary))
+                        .border(
+                            width = if (chosen) 3.dp else 1.dp,
+                            color = if (chosen) MaterialTheme.colorScheme.onSurface
+                            else MaterialTheme.colorScheme.outline,
+                            shape = RoundedCornerShape(8.dp),
+                        )
+                        .clickable { onPaletteChange(option) }
+                        .semantics {
+                            contentDescription = if (isArabic) option.nameAr else option.nameEn
+                            selected = chosen
+                        }
+                        .testTag("palette-${option.id}"),
+                )
+            }
+        }
         Text(
             text = stringResource(R.string.theme_mode_title),
             style = MaterialTheme.typography.titleSmall,
