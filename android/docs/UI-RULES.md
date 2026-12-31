@@ -47,3 +47,32 @@ arguments, so the state being claimed - "no city set", "narrow width" - was neve
 screen, and both looked like passes. The defence is that every capture passes the
 state it is named for rather than whatever the composable defaults to, and that the
 name is checked against what the picture can show.
+
+## 4. A picker's chosen option must be on screen, and two swatches that look alike are a recorded cost
+
+The palette row was a horizontally scrolling row. Eleven 44dp squares do not fit one
+phone width, so the last of them sat past the right edge - and the still for True
+Black, which is the eleventh palette, came back with no ring anywhere. The selected
+state existed, was drawn in the right colour, and was invisible, because a picker
+whose chosen option is off screen hides its own answer.
+
+The web wraps that row instead (`.swatch-row { display: flex; flex-wrap: wrap }`,
+`assets/css/components.css:3131-3135`), so all eleven are visible at once. The app now
+uses a `FlowRow` for the same reason, and `PaletteRowTest` asserts the property rather
+than the still: with each of the eleven chosen in turn, every swatch must be inside
+the screen. A still claiming a property does not assert it - rule 3, in a row.
+
+RECORDED, NOT FIXED. Emerald and True Black are filled with the same teal: both
+palettes have `primary` #0F766E (`js/core/config/views.js:421-462`), and the web fills
+each swatch with its primary alone (`js/views/settings.js:470`, `--sw-color:${p.primary}`).
+Two of the eleven swatches are therefore identical squares, and the thing that
+separates them - pure-black ground - is the one thing the swatch does not show. That is
+the reference's design, so copying it is the safe default and this branch does neither
+invent a two-colour swatch nor a visible name.
+
+It is a real cost and it is the same class as the one that made the ring necessary: a
+reader cannot tell two options apart by looking. It goes to the council with the other
+design differences rather than into a palette branch. It is not urgent now that all
+eleven are on screen: the cost is one tap, a reader who picks True Black sees the black
+immediately and can pick again, which is a discoverable difference rather than a hidden
+one.
