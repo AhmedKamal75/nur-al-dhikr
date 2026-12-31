@@ -78,3 +78,35 @@ test('the spread is read from mushafSpreadActive and the facing page, not from a
     setMushafWideLayout(false);
   }
 });
+
+// (2026-12-31, Main) THE CHROME IS PART OF WHAT THE PAGE DRAWS. The fullscreen book renders its own
+// console and the player bar's pill in the same pass, and both read the player and the minimized
+// flag. When they were missing from the key the pass was skipped: a session started on the page
+// never got a console, and minimizing left a stale console with no pill to restore from - audio
+// playing with nothing on screen. These four inputs are the chrome's, so they are the key's.
+test('the player the fullscreen console reads is in the key', () => {
+  const state = base();
+  const idle = mushafRenderKey(state);
+  const playing = mushafRenderKey({
+    ...state,
+    player: { ...(state.player || {}), moshafId: 'moshaf-1', surah: 2, playing: true },
+  });
+  assert.notEqual(playing, idle, 'a session starting is a console appearing');
+  const nextSurah = mushafRenderKey({
+    ...state,
+    player: { ...(state.player || {}), moshafId: 'moshaf-1', surah: 3, playing: true },
+  });
+  assert.notEqual(nextSurah, playing, 'the console prints the surah, so a surah move is a draw');
+  const paused = mushafRenderKey({
+    ...state,
+    player: { ...(state.player || {}), moshafId: 'moshaf-1', surah: 2, playing: false },
+  });
+  assert.notEqual(paused, playing, 'play/pause is drawn on the console');
+});
+
+test('minimizing moves the key, because the console yields to the pill', () => {
+  const state = base();
+  const open = mushafRenderKey({ ...state, ui: { ...(state.ui || {}), playerMin: false } });
+  const min = mushafRenderKey({ ...state, ui: { ...(state.ui || {}), playerMin: true } });
+  assert.notEqual(min, open, 'the console and the pill are different chrome');
+});

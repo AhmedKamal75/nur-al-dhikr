@@ -59,6 +59,17 @@ export function mushafRenderKey(state) {
     state?.mushafFullscreen === true,
     state?.loadErrors ? Object.keys(state.loadErrors).sort() : null,
     state?.surahPlayback?.active === true ? (state.surahPlayback.surah ?? null) : null,
+    // (2026-12-31, Main) THE CHROME IS PART OF WHAT THE PAGE DRAWS. The fullscreen book renders its
+    // own console (fileConsole / buildFullscreenConsole) and that console reads the player and the
+    // minimized flag; the player bar's pill is mounted in the same pass. None of those were in the
+    // key, so the pass was skipped, the console never reached the DOM for a session started on the
+    // page, and minimizing left a stale console with no pill to restore from - a reader with audio
+    // playing and nothing on screen. Key on what the chrome reads, not on the actions that touch it.
+    state?.player
+      ? [state.player.moshafId ?? null, state.player.surah ?? null, state.player.playing === true]
+      : null,
+    state?.ui?.playerMin === true,
+    state?.ui?.reciteMore === true,
     state?.studyTray ?? null,
     state?.hifzSession ?? null,
     Array.isArray(state?.ayahBookmarks)
