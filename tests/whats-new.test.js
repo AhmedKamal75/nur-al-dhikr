@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   WHATS_NEW_COUNT,
+  auditReleaseLines,
   auditWhatsNew,
   buildWhatsNew,
   cleanWhatsNew,
@@ -530,4 +531,40 @@ test('C100: an Arabic title is parsed, used, and falls back to the English one',
   // A half-written line is the state that produced the defect: refuse it.
   assert.equal(auditArabicTitles(md).length, 0);
   assert.equal(auditArabicTitles('Arabic title:   \n').length, 1);
+});
+
+/**
+ * (2026-12-31, Main) The gate writes `Repaired forward: <sha> (NO <id>)` into docs/RELEASES.md as a
+ * bare line. As a bullet it becomes note text and, if it is the first bullet, the English a reader
+ * sees; in the heading, the date or the Arabic it is a sha on screen. Four shapes, four refusals.
+ */
+describe('the release-notes bookkeeping guard', () => {
+  const sha = 'b0386475f536aafd285c8448abe4a9f6419655f6';
+  const entry = (body) => `## v5.17.404 - a note\n\n${body}\n`;
+
+  test('a bare Repaired forward line is ignored, which is what makes it safe', () => {
+    const markdown = entry(`Repaired forward: ${sha} (NO agentmsg-AAAAAAAAAAA)\n\n- a reader note`);
+    assert.deepEqual(auditReleaseLines(markdown), []);
+    assert.equal(parseReleases(markdown)[0].en, 'a reader note');
+  });
+
+  test('a Repaired forward bullet is refused, because a reader would see it', () => {
+    const problems = auditReleaseLines(
+      entry(`- Repaired forward: ${sha} (NO agentmsg-AAAAAAAAAAA)`)
+    );
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /bullet begins "Repaired forward:"/);
+  });
+
+  test('a sha in the Arabic, the Date or the heading is refused', () => {
+    assert.equal(auditReleaseLines(entry(`- a note\n\nArabic: ${sha}`)).length, 1);
+    assert.equal(auditReleaseLines(entry(`Date: ${sha}\n\n- a note`)).length, 1);
+    assert.equal(auditReleaseLines(`## v5.17.404 - repair ${sha}\n\n- a note`).length, 1);
+  });
+
+  test('the audit that runs on write and check carries the guard', () => {
+    const markdown = entry(`- Repaired forward: ${sha} (NO agentmsg-AAAAAAAAAAA)`);
+    const problems = auditWhatsNew(markdown, buildWhatsNew(markdown));
+    assert.ok(problems.some((problem) => /bullet begins "Repaired forward:"/.test(problem)));
+  });
 });

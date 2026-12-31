@@ -17,7 +17,14 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { newestEntry, verdictIdOf, versionOf } from '../scripts/verdict-gate.mjs';
+import {
+  gainsOnly,
+  isVersionBump,
+  newestEntry,
+  openNoRows,
+  verdictIdOf,
+  versionOf,
+} from '../scripts/verdict-gate.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -103,4 +110,90 @@ test('a verdict id resolves against the record, and a well-shaped fake does not'
   for (const row of records) {
     assert.match(row.head, /^[0-9a-f]{40}$/, `row ${row.id} names a full head`);
   }
+});
+
+/**
+ * (2026-12-31) The three tests a release commit has to pass, and the open-NO rule, held as units so
+ * a change to any of them shows up here rather than at four in the morning on a push.
+ */
+describe('the release commit tests', () => {
+  test('a marker file that is only a version bump normalises to the committed file', () => {
+    const parent = "export const APP_VERSION = '5.17.403';\nexport * from './config/app.js';\n";
+    const bumped = "export const APP_VERSION = '5.17.404';\nexport * from './config/app.js';\n";
+    assert.equal(isVersionBump(parent, bumped, '5.17.403', '5.17.404'), true);
+    assert.equal(
+      isVersionBump(parent, `${bumped}\n// a code change\n`, '5.17.403', '5.17.404'),
+      false
+    );
+    // The version sits inside a longer string in sw.js; the replacement lands on the number.
+    const swParent = "const VERSION = 'nur-al-dhikr-v5.17.403';\n";
+    const swTip = "const VERSION = 'nur-al-dhikr-v5.17.404';\n";
+    assert.equal(isVersionBump(swParent, swTip, '5.17.403', '5.17.404'), true);
+  });
+
+  test('a docs file may gain lines and replace its heading, and may not lose a line', () => {
+    const parent = '## v5.17.403 - old\n\n- one\n';
+    const gained = '## v5.17.404 - new\n\n- two\n\n## v5.17.403 - old\n\n- one\n';
+    assert.equal(gainsOnly(parent, gained, '5.17.403', '5.17.404', 'docs/RELEASES.md').ok, true);
+    assert.equal(
+      gainsOnly(parent, '## v5.17.404 - new\n', '5.17.403', '5.17.404', 'docs/RELEASES.md').ok,
+      false
+    );
+    // Prettier pads tables, so a padded row is the same row and a rule row's dashes are not an edit.
+    assert.equal(
+      gainsOnly(
+        '| a | b |\n| --- | --- |\n',
+        '| a    | b    |\n| ---- | ---- |\n',
+        '',
+        '',
+        'docs/VERDICTS.md'
+      ).ok,
+      true
+    );
+  });
+
+  test('a NO row blocks only while it is on main and no release note names it', () => {
+    const onMainHead = 'a'.repeat(40);
+    const branchHead = 'b'.repeat(40);
+    const records = [
+      { id: 'agentmsg-AAAAAAAAAAA', head: onMainHead, verdict: 'NO, something' },
+      { id: 'agentmsg-BBBBBBBBBBB', head: branchHead, verdict: 'NO, something else' },
+      { id: 'agentmsg-CCCCCCCCCCC', head: 'c'.repeat(40), verdict: 'YES, fine' },
+    ];
+    const onMain = (sha) => sha === onMainHead || sha === 'c'.repeat(40);
+    assert.deepEqual(
+      openNoRows(records, '', onMain).map((row) => row.head),
+      [onMainHead]
+    );
+    const named = `Repaired forward: ${onMainHead} (NO agentmsg-AAAAAAAAAAA)`;
+    assert.deepEqual(openNoRows(records, named, onMain), []);
+  });
+});
+
+/**
+ * (2026-12-31, the reviewer) THE FIXTURE IS THE REAL FILE. The synthetic layout started at a heading,
+ * so it kept passing while the shipped file failed: there the newest entry is prepended above
+ * "# Release notes", the parent's own newest heading matches normally, and the exception was free to
+ * consume a relabelled shipped heading. These three read docs/RELEASES.md itself.
+ */
+describe('the release heading rule, against the real file', () => {
+  const releases = readFileSync(join(ROOT, 'docs', 'RELEASES.md'), 'utf8');
+  const headings = [...releases.matchAll(/^## v(\d+\.\d+\.\d+).*$/gm)];
+  const newest = headings[0][1];
+  const shipped = headings[1][0];
+
+  test('an entry prepended above the header is a release commit', () => {
+    const honest = `## v9.9.9 - a new note\n\n- a note\n\n${releases}`;
+    assert.equal(gainsOnly(releases, honest, newest, '9.9.9', 'docs/RELEASES.md').ok, true);
+  });
+
+  test('relabelling a shipped heading is refused by the docs rule itself', () => {
+    const relabelled = releases.replace(shipped, '## v9.9.9 - an old note relabelled');
+    assert.equal(gainsOnly(releases, relabelled, newest, '9.9.9', 'docs/RELEASES.md').ok, false);
+  });
+
+  test('a release that rewrites the newest heading in place is still a release commit', () => {
+    const inPlace = releases.replace(`## v${newest}`, '## v9.9.9');
+    assert.equal(gainsOnly(releases, inPlace, newest, '9.9.9', 'docs/RELEASES.md').ok, true);
+  });
 });

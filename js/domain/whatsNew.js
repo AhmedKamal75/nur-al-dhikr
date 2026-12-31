@@ -201,11 +201,57 @@ export function auditArabicTitles(markdown) {
   return problems;
 }
 
+/**
+ * (2026-12-31, Main) THE GATE'S OWN BOOKKEEPING MUST NEVER REACH A READER.
+ *
+ * `Repaired forward: <sha> (NO <id>)` belongs in docs/RELEASES.md as a bare line, where the parser
+ * ignores it. Written as a bullet it becomes note text, and if it is an entry's first bullet it
+ * becomes the English a reader sees in the app - an Egyptian reader opening the release notes to a
+ * line about a commit sha. The other three fields are the entry's identity rather than its prose:
+ * the heading becomes the title, Date: becomes the date, and Arabic: is the Arabic body, so a sha in
+ * any of them is a sha on screen.
+ */
+const SHA40 = /\b[0-9a-f]{40}\b/;
+
+export function auditReleaseLines(markdown) {
+  const problems = [];
+  for (const raw of String(markdown || '').split(/\r?\n/)) {
+    if (/^-\s+Repaired forward:/i.test(raw.trim())) {
+      problems.push(
+        'docs/RELEASES.md: a bullet begins "Repaired forward:". The app shows the first bullet, ' +
+          'so a reader would see the gate\'s bookkeeping. Write it as a bare line, with no "- ".'
+      );
+    }
+    const arabic = /^\s*Arabic:\s*(.*)$/.exec(raw);
+    if (arabic && SHA40.test(arabic[1])) {
+      problems.push(
+        'docs/RELEASES.md: an Arabic: line carries a commit sha. The Arabic is reader-facing; ' +
+          'the sha belongs on a bare Repaired forward: line.'
+      );
+    }
+    const date = /^\s*Date:\s*(.*)$/.exec(raw);
+    if (date && SHA40.test(date[1])) {
+      problems.push('docs/RELEASES.md: a Date: line carries a commit sha.');
+    }
+    const heading = /^## v[\d.]+ - (.*)$/.exec(raw);
+    if (heading && SHA40.test(heading[1])) {
+      problems.push(
+        'docs/RELEASES.md: a release heading carries a commit sha, and the heading becomes the ' +
+          'title a reader sees.'
+      );
+    }
+  }
+  return problems;
+}
+
 export function auditWhatsNew(markdown, doc) {
   // Every failure says the same thing in its own way: this file is generated,
   // so hand-editing it is not a fix, it is a second divergence.
   const GENERATED = 'data/whats-new.json is generated from docs/RELEASES.md - never hand-edit it.';
   const problems = [];
+  // (2026-12-31) The bookkeeping guard runs on every audit, write and check alike, and reads the
+  // whole file rather than the five entries the app shows.
+  problems.push(...auditReleaseLines(markdown));
   const rows = Array.isArray(doc?.releases) ? doc.releases : [];
   const entries = parseEntries(markdown, rows.length + WHATS_NEW_COUNT);
   const byVersion = new Map(entries.map((e) => [e.version, e]));

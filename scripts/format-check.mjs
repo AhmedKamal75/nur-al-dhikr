@@ -48,7 +48,12 @@ if (CHANGED_ONLY) {
       encoding: 'utf8',
     }).trim();
   } catch {
-    base = 'HEAD^';
+    // (2026-12-31, Main) A CHECKOUT WITHOUT origin/main STOPS THE PUSH. Falling back to HEAD^
+    // checked one commit's files and reported green with no message, which is a green that means
+    // "I could not see the branch" rather than "the branch is formatted".
+    console.error('format-check: no merge-base with origin/main, so the changed set is unknown.');
+    console.error('format-check: fetch origin/main, or run the full `npm run format:check`.');
+    process.exit(1);
   }
   const changed = new Set(
     // The working tree as well as the branch: `git diff --name-only <base>` compares base to what is
@@ -63,7 +68,25 @@ if (CHANGED_ONLY) {
       .split('\n')
       .filter(Boolean)
   );
-  scope = tracked.filter((path) => changed.has(path));
+  // (2026-12-31, the reviewer proved it on main) A CHANGE THAT ALTERS THE RULE IS INVISIBLE TO A
+  // CHANGE-SCOPED CHECK. Delete a line from .prettierignore and the files that newly need formatting
+  // are exactly the files the change does not touch, so the fast leg printed "this branch changes no
+  // formattable file" and exited 0 while the full check was red. Any change to the rules themselves
+  // runs the whole check instead.
+  const RULE_FILES = ['.prettierignore', '.prettierrc', '.prettierrc.json', '.prettierrc.js'];
+  const rulesChanged =
+    changed.has('scripts/format-check.mjs') ||
+    RULE_FILES.some((file) => changed.has(file)) ||
+    changed.has('package.json') ||
+    changed.has('package-lock.json');
+  if (rulesChanged) {
+    console.log(
+      'format-check: this branch changes the formatting rules or the tool that applies them, so the whole tree is checked rather than the changed files'
+    );
+    scope = tracked;
+  } else {
+    scope = tracked.filter((path) => changed.has(path));
+  }
   if (scope.length === 0) {
     console.log('format-check: this branch changes no formattable file against origin/main');
     process.exit(0);

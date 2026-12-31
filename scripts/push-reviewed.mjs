@@ -232,6 +232,12 @@ if (legSeconds > FAST_LEG_BUDGET_SECONDS) {
     `push-reviewed: the fast leg took ${legSeconds.toFixed(1)}s against a ${FAST_LEG_BUDGET_SECONDS}s budget. Nothing was pushed.`
   );
   console.error(
+    'push-reviewed: if this box is simply slower than the one the budget was measured on, say so'
+  );
+  console.error(
+    'push-reviewed: and move the number deliberately. The budget is a decision, not a suggestion.'
+  );
+  console.error(
     'push-reviewed: a leg that no longer fits is a leg people route around. Make it fit or move the'
   );
   console.error('push-reviewed: budget with a reason, rather than pushing past it.');
