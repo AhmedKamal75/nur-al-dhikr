@@ -12,7 +12,12 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildWhatsNew } from '../js/domain/whatsNew.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // The versions below are ones already in docs/RELEASES.md on purpose: tests/releases-version-guard
 // holds every version cited anywhere in the tree to a release entry, and a fixture that invents a
@@ -56,4 +61,32 @@ test('the entry before the bookkeeping one becomes the newest the app shows', ()
   const doc = buildWhatsNew(NOTES);
   assert.equal(doc.releases[0].version, '5.17.408');
   assert.match(doc.releases[0].en, /reciter list/);
+});
+
+/**
+ * (2026-12-31) THE CHECK THAT BITES, AND WHY THE TWO OBVIOUS ONES DO NOT.
+ *
+ * "The newest card row is the newest entry with a body" is a tautology of the generator.
+ * "No entry newer than the newest card row carries a body" is satisfied by the fault itself: give the
+ * bookkeeping entry a bullet and it BECOMES the newest card row, so nothing sits above it and the
+ * assertion passes. Both were measured against the real file with a bullet in place, both stayed green.
+ *
+ * With absence as the signal, a bullet IS the signal - the file cannot tell an entry that means to have
+ * a body from one that has one by accident. So the anchor is not the note on its own: it is the note
+ * against the generated file the app actually loads. An accidental bullet has to change
+ * data/whats-new.json, and this fails until it does - which puts the change in the diff where a reader
+ * of the diff sees a card being announced.
+ */
+test('the committed whats-new rows are the rows the note builds', () => {
+  const markdown = readFileSync(join(ROOT, 'docs', 'RELEASES.md'), 'utf8');
+  const committed = JSON.parse(readFileSync(join(ROOT, 'data', 'whats-new.json'), 'utf8'));
+  const built = buildWhatsNew(markdown);
+  const committedVersions = (committed.releases || []).map((r) => r.version);
+  const builtVersions = built.releases.map((r) => r.version);
+  assert.deepEqual(
+    committedVersions,
+    builtVersions,
+    'data/whats-new.json is not what docs/RELEASES.md builds - run: npm run whats-new --write. ' +
+      'If an entry gained a bullet by accident, that bullet is what put a card on the screen.'
+  );
 });
