@@ -37,7 +37,6 @@ export function setVerseAudioFetcherForTests(fetcher) {
 import {
   QURAN_RECITER_IDS,
   DEFAULT_RECITER,
-  VERSE_VOICE_OF,
   quranAudioUrl,
   VERSE_BITRATES,
 } from '../core/config/quran.js';
@@ -137,35 +136,56 @@ const pad3 = (n) => String(Math.floor(Number(n))).padStart(3, '0');
  * bypasses it (a stored file needs no mirror).
  */
 /**
- * (2026-12-31, Main) WHICH VOICE A VERSE SESSION PLAYS, RESOLVED IN THREE STEPS, AND ONLY THE LAST
- * ONE MAY SPEAK.
- *
- *   1. The reader's verse voice, if it is one we serve verse audio for. Nothing was substituted.
- *   2. Otherwise his full-surah reciter, IF that person exists in the verse catalog (VERSE_VOICE_OF).
- *      qa-5 and ar.alafasy are one man in two catalogs, and telling a reader he has no verse
- *      recitation in his own voice was the fault this step exists to end. Nothing was substituted.
- *   3. Only when neither works: the default, and then the notice.
- *
- * The id-space mismatch is not a fact about the reader, so it never produces a sentence about him:
- * a difference between two catalogs' strings is our plumbing, not his problem. `substituted` is
- * therefore the only thing the notice is allowed to key on.
+ * (2026-12-31, Main) A SILENT COERCION IS THE SAME FAULT AS A SILENT FALLBACK. Any stored id outside
+ * QURAN_RECITER_IDS used to become DEFAULT_RECITER with nothing said, so a reader whose voice was
+ * removed heard someone else and the app never mentioned it. This names the substitution; the caller
+ * decides what to say, and the sentence and the bar read the same value so they cannot disagree.
  */
 export function verseVoiceFor(reciterId) {
-  if (QURAN_RECITER_IDS.has(reciterId)) return { id: reciterId, substituted: false };
-  const mapped = VERSE_VOICE_OF[reciterId]?.verseId;
-  if (mapped && QURAN_RECITER_IDS.has(mapped)) return { id: mapped, substituted: false };
-  return { id: DEFAULT_RECITER, substituted: reciterId != null && reciterId !== DEFAULT_RECITER };
+  const id = QURAN_RECITER_IDS.has(reciterId) ? reciterId : DEFAULT_RECITER;
+  return { id, substituted: reciterId != null && reciterId !== id };
 }
 
 /**
- * (2026-12-31, Main) WHICH NOTICE, IF ANY - and it is only ever about a substitution. Returns the id
- * the reader chose and the id that will play, or null when they are the same voice. Pure, so the
- * rule is testable without a session. The caller shows it once, when the verse session starts.
+ * (2026-12-31, Main) TWO SITUATIONS, TWO SENTENCES, ONE TRIGGER.
+ *
+ * The trigger is unchanged: the full-surah choice is set and it is not the voice that will play. What
+ * changed is the sentence, because the two situations behind that trigger are not the same claim.
+ *
+ *   kind 'pair'     - the reader has two preferences and they differ. Both halves are facts about our
+ *                     own state: this is the voice the verses use, that is the voice the full surah
+ *                     uses. It asserts nothing about what a reciter has recorded, so it cannot become
+ *                     false when someone else's catalogue grows.
+ *   kind 'coercion' - we do not have verse audio for the id the reader stored. Here the capability
+ *                     claim IS true and it is about our library, not about the reciter.
+ *
+ * Neither sentence may be used in the other's place. A difference between two catalogs' id strings is
+ * not by itself a reason to speak: the pair is only a notice when the reader actually chose a
+ * full-surah reciter (moshafId set).
  */
-export function verseVoiceNotice({ reciter } = {}) {
+export function verseVoiceNotice({ reciter, moshafId } = {}) {
   const voice = verseVoiceFor(reciter);
-  if (!voice.substituted) return null;
-  return { chosenId: reciter, voiceId: voice.id };
+  if (voice.substituted) return { kind: 'coercion', chosenId: reciter, voiceId: voice.id };
+  if (moshafId && moshafId !== voice.id)
+    return { kind: 'pair', chosenId: moshafId, voiceId: voice.id };
+  return null;
+}
+
+/**
+ * (2026-12-31, Main) IS IT NEWS. The pair the reader was last told about is an audio pref
+ * (`settings.audio.verseVoiceNoticeSeen`), so this is a pure comparison against that stored value:
+ * news when it changed, silence when it did not. A notice that repeats is the app telling the reader
+ * about its own plumbing, which is a fault class this repository already carries twice.
+ */
+export function verseVoiceNoticeIsNews(notice, seen) {
+  const key = verseVoiceNoticeKey(notice);
+  if (!key) return false;
+  return seen !== key;
+}
+
+/** The key a notice is remembered by. It is news when the pair changes, and not news again after. */
+export function verseVoiceNoticeKey(notice) {
+  return notice ? `${notice.kind}:${notice.chosenId}:${notice.voiceId}` : null;
 }
 
 export function verseAudioCandidates(reciterId, surah, ayah, globalNum) {

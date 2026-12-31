@@ -724,6 +724,10 @@ export const DEFAULT_SETTINGS = Object.freeze({
     ayahFollow: true,
     ayahRepeat: 1,
     verseRate: 1,
+    // (2026-12-31, Main) WHICH VERSE-VOICE NOTICE THE READER HAS ALREADY BEEN TOLD, as
+    // `kind:chosenId:voiceId`. It lives with the audio prefs so it persists with them, and a notice
+    // is news when the pair changes and not news again after. Null means nothing has been said yet.
+    verseVoiceNoticeSeen: null,
     echoPauseMs: 8000,
     fileVolume: 1,
     // (v5.15.0, V5) verse-session base loudness. The sleep fade multiplies

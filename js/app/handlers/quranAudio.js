@@ -93,8 +93,27 @@ export async function startVerseSurah(
     // the full-surah moshafId, and a difference between two catalogs' id strings for the same man was
     // enough to produce a sentence about the reader. verseVoiceNotice now returns a notice only when
     // verseVoiceFor says a substitution happened.
-    const notice = surahPlayback.verseVoiceNotice({ reciter: now.settings.reciter });
-    if (notice) {
+    const notice = surahPlayback.verseVoiceNotice({
+      reciter: now.settings.reciter,
+      moshafId: now.settings.audio?.moshafId,
+    });
+    // (2026-12-31, Main) ONCE PER PAIR, THROUGH THE STORE. The pair we last told the reader about is
+    // an audio pref, so it persists with them and a restore keeps a pair quiet. Writing it here means
+    // the dispatch carries a new settings object - the slice watch reports an in-place write, and this
+    // is not one: the reducer replaces the slice, so the identity cache sees the change.
+    const noticeKey = surahPlayback.verseVoiceNoticeKey(notice);
+    const isNews = surahPlayback.verseVoiceNoticeIsNews(
+      notice,
+      now.settings.audio?.verseVoiceNoticeSeen
+    );
+    if (isNews) {
+      store.dispatch(
+        actions.updateSettings({
+          audio: { ...now.settings.audio, verseVoiceNoticeSeen: noticeKey },
+        })
+      );
+    }
+    if (notice && isNews) {
       const langNow = now.settings.language;
       const moshaf = findMoshaf(notice.chosenId, now.settings.customReciters || []);
       const chosenName = moshaf
@@ -102,7 +121,7 @@ export async function startVerseSurah(
           String(notice.chosenId)
         : reciterDisplayName(notice.chosenId, langNow);
       showToast(
-        t('audio.verseVoiceNotice', langNow, {
+        t(notice.kind === 'pair' ? 'audio.verseVoicePair' : 'audio.verseVoiceNotice', langNow, {
           chosen: chosenName,
           voice: reciterDisplayName(notice.voiceId, langNow),
         })

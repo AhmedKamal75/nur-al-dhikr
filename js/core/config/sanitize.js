@@ -280,6 +280,10 @@ function sanitizeAudio(raw) {
     fileVolume: asNumber(p.fileVolume, d.fileVolume ?? 1, 0, 1),
     // (v5.15.0, V5) verse-session base loudness 0..1 (sleep fade multiplies).
     verseVolume: asNumber(p.verseVolume, d.verseVolume ?? 1, 0, 1),
+    // (2026-12-31, Main) the last verse-voice notice the reader was shown. A restored string keeps
+    // the pair quiet; anything else is null, which says nothing has been shown and is the safe side.
+    verseVoiceNoticeSeen:
+      p.verseVoiceNoticeSeen == null ? null : asShortStr(p.verseVoiceNoticeSeen, null, 200),
     // (v5.14.0) audio IDB budget MiB — hostile numbers clamp, never 0/NaN.
     audioCacheMB: Math.round(asNumber(p.audioCacheMB, d.audioCacheMB ?? 200, 50, 500)),
   };
