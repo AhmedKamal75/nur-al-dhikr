@@ -27,7 +27,10 @@ let last = { scale: '', key: '' };
  * 1.828 from the forward pass, because 1.493 was page 4's prepared scale.
  */
 const byPage = new Map();
-const PAGE_MEMORY_MAX = 64;
+// The cap has to be above the book's 604 pages or a backward jump past the cap
+// answers with another page's scale - the fault the map exists to prevent, held
+// inside the module that claims to prevent it.
+const PAGE_MEMORY_MAX = 1024;
 
 /** The decision a fit was measured under. A page turn and a viewport change are
  *  neighbours of the right answer, so a held scale is a better frame than none;
@@ -67,12 +70,23 @@ export function rememberMushafFit(scale, key = '', page = '') {
   // nothing re-fits a page that has already been shown. The prepared measurement
   // is real, but it is about a stage, and a stage does not get to erase what the
   // surface renders from.
-  if (!k && last.key) return;
+  if (!k && last.key) {
+    // A fence against reintroducing the unkeyed commit, not a live branch: every
+    // call site passes a key today. It logs because dropping a measurement
+    // silently is how the original fault stayed invisible.
+    console.warn(`[mushaf-fit] unkeyed commit dropped (scale=${scale}); keeping ${last.key}`);
+    return;
+  }
   const s = scale == null || scale === '' ? '' : String(scale);
   last = { scale: s, key: k };
   const pg = String(page ?? '');
   if (pg && s) {
-    byPage.set(`${k}#${pg}`, s);
+    // delete-before-set is what makes the eviction an LRU rather than a FIFO: a
+    // page that is re-measured moves to the newest position instead of keeping
+    // its old one and being evicted while it is still in use.
+    const id = `${k}#${pg}`;
+    byPage.delete(id);
+    byPage.set(id, s);
     if (byPage.size > PAGE_MEMORY_MAX) byPage.delete(byPage.keys().next().value);
   }
 }
@@ -97,4 +111,7 @@ export function committedFitStyle(key = '', page = '') {
 /** Test hook: forget the remembered fit. */
 export function resetMushafFit() {
   last = { scale: '', key: '' };
+  // The map has to go too, or a suite that resets between cases still answers
+  // from the previous one and the eviction path cannot be tested at all.
+  byPage.clear();
 }

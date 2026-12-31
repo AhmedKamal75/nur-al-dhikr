@@ -45,3 +45,27 @@ test('a commit under another setting does not answer for this one', () => {
   rememberMushafFit(1.828, 'auto:1:390x844', '2');
   assert.equal(committedFitScale('auto:1:430x900', '2'), '');
 });
+
+test('reset clears the page map as well as the surface slot', () => {
+  resetMushafFit();
+  rememberMushafFit(1.828, 'k', '2');
+  resetMushafFit();
+  // Without clearing byPage a suite that resets between cases still answers from
+  // the previous one, and the eviction path cannot be tested at all.
+  assert.equal(committedFitScale('k', '2'), '');
+});
+
+test('eviction is least-recently-used, not first-in-first-out', () => {
+  resetMushafFit();
+  rememberMushafFit(9.9, 'k', '2'); // inserted first
+  rememberMushafFit(7.7, 'k', '1'); // inserted second
+  for (let p = 3; p <= 1024; p += 1) rememberMushafFit(1.1, 'k', String(p));
+  rememberMushafFit(9.8, 'k', '2'); // re-measured: under an LRU this is now the newest
+  rememberMushafFit(1.1, 'k', '2000'); // one past the cap
+  // Page 2 survived WITH ITS NEW VALUE. Under FIFO it is still the first entry
+  // and would have been evicted, leaving the surface fallback 1.1 here.
+  assert.equal(committedFitScale('k', '2'), '9.8');
+  // Page 1 is now the oldest and is gone: what comes back is the fallback, 1.1,
+  // not its own 7.7.
+  assert.equal(committedFitScale('k', '1'), '1.1');
+});

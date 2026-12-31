@@ -4,7 +4,6 @@ import { rt } from './rt.js';
 import { fetchJSON, isMissingResourceError, isTimeoutError } from './net.js';
 import { fetchWithTimeout } from '../core/fetch.js';
 import { traceMark, traceRoute, traceStart } from '../core/methodTrace.js';
-import { noteFaceRequest, noteFaceArrival } from '../core/pageTrace.js';
 import {
   clearQuranDataFetches,
   dispatchSurahDoc,
@@ -63,7 +62,7 @@ import { setMushafDwellListener } from './mushafDwell.js';
 // the print page never revealed at all - which is why that commit was reverted
 // as "worse than the flip". lint says it in one line: no-undef on the call.
 import { markGlyphFontReady, glyphFaceLoaded } from '../domain/mushafGlyphRows.js';
-import { traceFace } from '../core/pageTrace.js';
+import { noteFaceRequest, noteFaceArrival, traceFace } from '../core/pageTrace.js';
 import * as soundDesign from '../services/soundDesign.js';
 
 /**
