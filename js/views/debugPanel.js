@@ -14,6 +14,8 @@
 import { perfSnapshot, perfExport } from '../core/perf.js';
 import { surfaceOf, coverage, CHANNELS, SURFACES } from '../core/traceSurfaces.js';
 import { prefetchPlan } from '../core/fontPrefetch.js';
+import { reportFitAudit } from '../domain/mushafFitAudit.js';
+import { mushafPitchSubstitutions } from '../domain/mushafFit.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -29,6 +31,10 @@ export const GESTURE_ROWS = [
 
 const DEFAULT_LABELS = {
   title: 'Timing',
+  fitAudit: 'Pages on screen without their own pitch',
+  fitAuditOk: 'Every page on screen carries its own pitch',
+  fitAuditPage: 'page',
+  fitAuditBorrowed: 'Pages that borrowed a neighbour pitch',
   slowest: 'Slowest',
   kept: 'Kept',
   firstMove: 'Touch to first movement',
@@ -293,8 +299,29 @@ export function shouldFade({ scrollHeight, scrollTop, clientHeight }) {
   return Number.isFinite(hidden) && hidden > 2;
 }
 
+/**
+ * (2026-12-31, Main) THE HEADLINE LINE. A page on screen with no pitch of its own is drawn
+ * at the print's default 8.05cqw and nothing retries it; that state has not been reproduced
+ * on a desk, so the app asks the question on the device that has it. First in the panel,
+ * above the numbers, because if he sends one screenshot this is the line to want on it.
+ */
+export function fitAuditRows(labels, audit) {
+  if (!audit) return '';
+  const borrowed = `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p>`;
+  if (audit.ok) {
+    return `<p class="debug-panel__line debug-panel__line--ok"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${label(labels, 'fitAuditOk')} (${audit.checked})</span></p>${borrowed}`;
+  }
+  const pages = audit.bad
+    .map(
+      (entry) =>
+        `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, 'fitAuditPage')} ${entry.page || '(none)'}</span><span class="debug-panel__value">${entry.why}</span></li>`
+    )
+    .join('');
+  return `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${audit.bad.length} / ${audit.checked}</span></p><ul class="debug-panel__rows">${pages}</ul>${borrowed}`;
+}
+
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
-export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '') {
+export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '', audit = null) {
   const snapshot = perfSnapshot();
   const summary = gestureSummary(snapshot);
   // (2026-12-30, Main) NO SECOND OPINION ABOUT THE SAME SURFACE. With no page turn the
@@ -324,6 +351,7 @@ export function buildDebugPanelHTML(labels, lang = 'en', unit = 'ms', head = '')
          and title itself third, which reads as a heading that fell down the
          page. The heading owns the id the modal is labelled by. -->
     <h2 class="debug-panel__title" id="modal-title-debug">${label(labels, 'title')}</h2>
+    ${fitAuditRows(labels, audit)}
     ${head}
     <!-- THE NUMBERS FIRST. (2026-12-30, verdict YES on 6b66baf3, the reviewer's find) The
          panel opened on the coverage table: at 390x844 the scroll region is 564px against

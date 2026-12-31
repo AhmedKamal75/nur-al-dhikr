@@ -31,6 +31,7 @@ import { mushafPageArticle } from '../js/views/mushafPageArticle.js';
 // the second draw comes back without its pitch, and the failure names the fault.
 const pitchMemory = await import('../js/domain/mushafFit.js').catch(() => ({}));
 const committedPitchStyle = pitchMemory.committedPitchStyle ?? (() => '');
+const memory = pitchMemory;
 const rememberMushafPitch = pitchMemory.rememberMushafPitch ?? (() => {});
 
 const KEY = mushafFitKey({ autoFit: true, fontScale: 1 }, { w: 576, h: 1280 });
@@ -137,4 +138,19 @@ test('the fit actually writes the pitch memory - the memory is not dead code', (
   const src = readFileSync(new URL('../js/app/autoFit.js', import.meta.url), 'utf8');
   assert.match(src, /rememberMushafPitch\(/, 'pitchEachPage does not write the pitch memory');
   assert.match(src, /function pitchEachPage\(wrap, fitKey/, 'pitchEachPage does not take the key');
+});
+
+test('every substitution is counted, and a walk where each page has its own pitch counts zero', () => {
+  const subs = memory.mushafPitchSubstitutions ?? (() => -1);
+  const resetSubs = memory.resetMushafPitchSubstitutions ?? (() => {});
+  resetMushafFit();
+  resetSubs();
+  rememberMushafPitch(FITTED_PITCH, KEY, '525');
+  assert.equal(subs(), 0, 'nothing borrowed yet');
+  committedPitchStyle(KEY, '526');
+  committedPitchStyle(KEY, '527');
+  assert.equal(subs(), 2, 'two pages borrowed a pitch and the counter did not see it');
+  // a page with its own pitch never borrows
+  committedPitchStyle(KEY, '525');
+  assert.equal(subs(), 2);
 });

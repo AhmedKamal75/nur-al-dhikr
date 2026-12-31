@@ -1,5 +1,6 @@
 import { claimSpeaker } from '../audioEngine.js';
 import { rt } from '../../app/rt.js';
+import { reportFitAudit } from '../../domain/mushafFitAudit.js';
 import * as COURSE from '../../domain/tajweedCourse.js';
 import { fetchJSON } from '../net.js';
 import { playFlipSound } from '../inputs.js';
@@ -521,7 +522,13 @@ function buildDebugPanel(state) {
         <span class="switch-row__label">${t('debug.open', lang)}</span>
         <span class="switch"><input type="checkbox" data-action="debug-toggle" ${checked} /><span class="switch__track"></span></span>
       </label>`;
-  const panel = buildDebugPanelHTML(labels, lang, t('debug.unitShort', lang), head);
+  const panel = buildDebugPanelHTML(
+    labels,
+    lang,
+    t('debug.unitShort', lang),
+    head,
+    reportFitAudit(document)
+  );
   return `<div class="debug-sheet">${panel}</div>`;
 }
 

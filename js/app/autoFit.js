@@ -49,6 +49,10 @@ import { fitGlyphLines } from '../views/mushafGlyphPage.js';
 import { ensureGlyphFontFace, ensureSurahNamesFace } from './lazyData.js';
 
 export const FIT_MIN = 0.6;
+/** A block shorter than this is not laid out (a hidden page, a wrap not yet in flow), and
+ *  solving it writes a negative pitch. 40px is far below any real page block and far above
+ *  the zero a display:none ancestor reports. */
+export const MIN_PITCH_BLOCK_PX = 40;
 export const FIT_MAX = 2.2;
 
 /**
@@ -987,6 +991,14 @@ function pitchEachPage(wrap, fitKey = '') {
     if (!pitchEl) continue;
     const rowEls = [...pitchEl.querySelectorAll('.mushaf-line')];
     if (!rowEls.length) continue;
+    // (2026-12-31, the reviewer's risk, measured) A BLOCK WITH NO HEIGHT MUST NOT SOLVE.
+    // The rowsShown guard used to stand here, and dropping it without this one let a page
+    // inside a display:none ancestor reach the solve: fittedPitch is
+    // (pitchEl.clientHeight - 2) / DESIGN_ROWS, so a block that measures 0 writes a
+    // NEGATIVE pitch and the rows collapse - worse than the default it replaced. The block
+    // height is the honest guard: a page with no laid-out block has nothing to pitch.
+    const blockHeight = pitchEl.clientHeight;
+    if (!(blockHeight >= MIN_PITCH_BLOCK_PX)) continue;
     // the rows that are actually drawn (see spanOf below): the page carries a
     // hidden measuring layer whose rows measure zero
     const rowsShown = rowEls.filter((r) => r.getBoundingClientRect().height > 0);
@@ -1002,10 +1014,10 @@ function pitchEachPage(wrap, fitKey = '') {
     // 16.28 on 538). The type is capped by it so that two rows can never touch,
     // whatever page, face or window width arrives later.
     const INK_EXTENT = 1.8;
-    const fittedPitch = (pitchEl.clientHeight - 2) / DESIGN_ROWS;
+    const fittedPitch = (blockHeight - 2) / DESIGN_ROWS;
     let pitch = fittedPitch;
     // the type ceiling the pitch implies, applied to the page's own scale
-    const typeCeiling = (pitchEl.clientHeight - 2) / (DESIGN_ROWS * INK_EXTENT);
+    const typeCeiling = (blockHeight - 2) / (DESIGN_ROWS * INK_EXTENT);
     const typeNow = parseFloat(getComputedStyle(pitchEl).fontSize) || 0;
     if (typeNow > typeCeiling && typeNow > 0) {
       const scaleEl = pageEl;
@@ -1059,6 +1071,7 @@ function pitchEachPage(wrap, fitKey = '') {
     // dirties layout on every pass. Fewer reads per pass is a smaller constant,
     // not a smaller number of passes.
     const spanOf = () => {
+      if (!rowsShown.length) return 0;
       if (rowsShown.length === 1) {
         const only = rowsShown[0].getBoundingClientRect();
         return only.height;

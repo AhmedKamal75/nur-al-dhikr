@@ -60,6 +60,13 @@ const byPagePitch = new Map();
  * and the guard in tests/ stays red on a page that had to be substituted.
  */
 let lastPitch = { pitch: '', key: '' };
+/**
+ * (2026-12-31, Main) THE SUBSTITUTION IS COUNTED, NOT JUST APPLIED. A console line cannot be
+ * counted from a test, and a mechanism that reports its own good intentions is not a
+ * measurement: a walk over the book can assert this counter is zero, and the debug panel shows
+ * it beside the page audit.
+ */
+let substitutions = 0;
 
 /** How long a fit may sit in 'settling' before a later fit stops deferring to it. */
 export const FIT_STALL_MS = 8000;
@@ -114,6 +121,7 @@ export function committedPitchStyle(key = '', page = '') {
   const value = byPagePitch.get(`${k}#${String(page ?? '')}`);
   if (value) return `--mushaf-row-pitch:${value};`;
   if (lastPitch.pitch && lastPitch.key === k) {
+    substitutions += 1;
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] page ${String(page ?? '') || '(none)'} has no pitch of its own under ${k}; substituting ${lastPitch.pitch} from this surface`
@@ -196,6 +204,7 @@ export function committedFitScale(key = '', page = '') {
     // without a word: commit page 2 at 1.828, ask for page 999, get 1.828 and no
     // trace. A reader sees a page drawn at another page's size and nothing in the
     // console says which page answered.
+    substitutions += 1;
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] surface fallback: page ${pg || '(none)'} has no fit under ${k}; answering ${last.scale} from ${last.key}`
@@ -211,11 +220,22 @@ export function committedFitStyle(key = '', page = '') {
   return scale ? `--mushaf-fit-scale:${scale};` : '';
 }
 
+/** How many times a page borrowed this surface's pitch instead of having its own. */
+export function mushafPitchSubstitutions() {
+  return substitutions;
+}
+
+/** Test hook: forget the substitutions as well as the values. */
+export function resetMushafPitchSubstitutions() {
+  substitutions = 0;
+}
+
 /** Test hook: forget the remembered fit. */
 export function resetMushafFit() {
   last = { scale: '', key: '' };
   byPagePitch.clear();
   lastPitch = { pitch: '', key: '' };
+  substitutions = 0;
   // The map has to go too, or a suite that resets between cases still answers
   // from the previous one and the eviction path cannot be tested at all.
   byPage.clear();
