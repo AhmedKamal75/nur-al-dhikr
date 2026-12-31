@@ -3,7 +3,7 @@ package com.nuraldhikr.app
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -33,7 +33,9 @@ import org.junit.runner.RunWith
  * own tree when it fails rather than only going red.
  *
  * It renders the same settings screen the still was taken of, in the same shell and
- * the same dark mode, so the thing asserted is the thing photographed. The first
+ * the same dark mode, so the thing asserted is the thing photographed. The host is
+ * the rule's own ComponentActivity rather than MainActivity, because MainActivity sets
+ * its own content and the rule cannot set it twice. The first
  * version of this test looked for the ask on the home screen; it is not there, and
  * that is not a fault - HomeScreen mounts it only when alerts are armed, and on a
  * fresh emulator they are not. The settings section mounts it unconditionally while
@@ -43,7 +45,7 @@ import org.junit.runner.RunWith
 class NotificationAskTest {
 
     @get:Rule
-    val rule = createAndroidComposeRule<MainActivity>()
+    val rule = createComposeRule()
 
     @Test
     fun theAskInSettingsIsEnabledAndOpensTheSystemDialog() {
