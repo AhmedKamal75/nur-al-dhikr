@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.413 - The page takes a size measured on your screen, and the panel counts it
+
+Arabic title: مقاس الصفحة بقى صح
+
+- A page that reaches the screen with no size measured for it yet now takes the size of the page beside it instead of the print's default size, so a page you swipe to arrives at a real size on the frame it appears; and the debug panel carries a count of every page that took a neighbour's size, so a page that still arrives at the default can be reported as a number rather than described.
+  Arabic: الصفحة اللي كانت بتوصل بمقاس المصحف الافتراضي بقت بتاخد مقاس متقاس على شاشتك. و لو شفتها تاني، وضع الديباج فيه رقم بيعدّها — لو أكبر من صفر ابعتلي الصورة.
+  Date: 2026-12-31
+
+Reviewed before the merge: agentmsg-01MB6HS6BF6G8V9KD3Y5G79X6V
+
 ## v5.17.412 - The page you turn to arrives at its own size
 
 - A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.
