@@ -72,11 +72,15 @@ test('a fitted page is drawn again at its own pitch, not at the print default', 
   assert.equal(committedFitStyle(KEY, '525'), `--mushaf-fit-scale:${FITTED_SCALE};`);
 });
 
-test('a page that was never fitted does not inherit a neighbour pitch', () => {
+test('a page that was never fitted takes the surface pitch rather than the print default', () => {
+  // (2026-12-31, Main) SUBSTITUTION, NOT SILENCE. A page with no pitch of its own used
+  // to fall through to the CSS default 8.05cqw - the print's own pitch, and the value in
+  // the owner's recording. A legal pitch from this surface is the better frame; what it
+  // must not be is quiet, which the next test holds.
   resetMushafFit();
   rememberMushafPitch(FITTED_PITCH, KEY, '525');
-  assert.equal(committedPitchStyle(KEY, '526'), '');
-  assert.doesNotMatch(drawPage(526), /--mushaf-row-pitch:/);
+  assert.equal(committedPitchStyle(KEY, '526'), `--mushaf-row-pitch:${FITTED_PITCH};`);
+  assert.doesNotMatch(drawPage(526), /--mushaf-row-pitch:8\.05cqw/);
 });
 
 test('the pitch is remembered per surface key, like the scale', () => {
@@ -94,4 +98,29 @@ test('reset forgets the pitches as well as the scales', () => {
   rememberMushafPitch(FITTED_PITCH, KEY, '525');
   resetMushafFit();
   assert.equal(committedPitchStyle(KEY, '525'), '');
+});
+
+test('a page with no pitch of its own is drawn at the surface last pitch, and says so', () => {
+  resetMushafFit();
+  rememberMushafPitch(FITTED_PITCH, KEY, '525');
+  const warns = [];
+  const real = console.warn;
+  console.warn = (...args) => warns.push(args.join(' '));
+  let html;
+  try {
+    html = drawPage(526);
+  } finally {
+    console.warn = real;
+  }
+  assert.match(html, /--mushaf-row-pitch:80\.93px;/, 'the page fell through to the print default');
+  assert.doesNotMatch(html, /--mushaf-row-pitch:8\.05cqw/);
+  assert.ok(
+    warns.some((line) => /substituting/.test(line)),
+    'a substitution that says nothing makes a skipped page invisible again'
+  );
+});
+
+test('with no pitch on the surface at all, nothing is substituted', () => {
+  resetMushafFit();
+  assert.equal(committedPitchStyle(KEY, '526'), '');
 });

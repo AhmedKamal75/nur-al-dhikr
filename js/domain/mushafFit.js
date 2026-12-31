@@ -47,21 +47,46 @@ const PAGE_MEMORY_MAX = 1024;
  */
 const byPagePitch = new Map();
 
+/**
+ * (2026-12-31, Main) THE SUBSTITUTION, AND IT IS LOUD ON PURPOSE. A page with no pitch
+ * of its own used to fall through to the CSS default 8.05cqw - the print's own pitch,
+ * 46.4px at 576 wide, which is the value in the owner's recording - and on a surface
+ * that has been fitted that is the one value the page must never wear. So the last pitch
+ * this surface wrote answers for a page that has none: a legal pitch from a neighbour is
+ * a better frame than the print's default, exactly as a remembered scale is.
+ *
+ * What it must not do is make a skipped page invisible. The reader stops complaining when
+ * the page looks plausible, and we stop knowing - so every substitution writes its line
+ * and the guard in tests/ stays red on a page that had to be substituted.
+ */
+let lastPitch = { pitch: '', key: '' };
+
 /** Remember a page's fitted row pitch, under the same surface key as its scale. */
 export function rememberMushafPitch(pitch, key = '', page = '') {
   const pg = String(page ?? '');
   const value = pitch == null || pitch === '' ? '' : String(pitch);
   if (!pg || !value) return;
-  const id = `${String(key)}#${pg}`;
+  const k = String(key);
+  const id = `${k}#${pg}`;
   byPagePitch.delete(id);
   byPagePitch.set(id, value);
   if (byPagePitch.size > PAGE_MEMORY_MAX) byPagePitch.delete(byPagePitch.keys().next().value);
+  if (k) lastPitch = { pitch: value, key: k };
 }
 
 /** The style fragment a page renders so its fitted pitch survives being redrawn. */
 export function committedPitchStyle(key = '', page = '') {
-  const value = byPagePitch.get(`${String(key)}#${String(page ?? '')}`);
-  return value ? `--mushaf-row-pitch:${value};` : '';
+  const k = String(key);
+  const value = byPagePitch.get(`${k}#${String(page ?? '')}`);
+  if (value) return `--mushaf-row-pitch:${value};`;
+  if (lastPitch.pitch && lastPitch.key === k) {
+    if (typeof console !== 'undefined')
+      console.warn(
+        `[mushaf-fit] page ${String(page ?? '') || '(none)'} has no pitch of its own under ${k}; substituting ${lastPitch.pitch} from this surface`
+      );
+    return `--mushaf-row-pitch:${lastPitch.pitch};`;
+  }
+  return '';
 }
 
 /** The decision a fit was measured under. A page turn and a viewport change are
@@ -156,6 +181,7 @@ export function committedFitStyle(key = '', page = '') {
 export function resetMushafFit() {
   last = { scale: '', key: '' };
   byPagePitch.clear();
+  lastPitch = { pitch: '', key: '' };
   // The map has to go too, or a suite that resets between cases still answers
   // from the previous one and the eviction path cannot be tested at all.
   byPage.clear();
