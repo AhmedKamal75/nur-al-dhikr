@@ -309,7 +309,12 @@ export function fitAuditRows(labels, audit) {
   if (!audit) return '';
   const borrowed = `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
   if (audit.ok) {
-    return `<p class="debug-panel__line debug-panel__line--ok"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${label(labels, 'fitAuditOk')} (${audit.checked})</span></p>${borrowed}`;
+    // (2026-12-31, Main) THE COUNTER COMES FIRST. The audit asks "is a page on screen with
+    // nothing" and reads ok even when a page BORROWED a pitch, because the substitution happens
+    // in the template before the DOM exists. The counter is the number that would have caught
+    // page 525, so it is the one he reads first, with the sentence that tells him what to do
+    // with it underneath.
+    return `${borrowed}<p class="debug-panel__line debug-panel__line--ok"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${label(labels, 'fitAuditOk')} (${audit.checked})</span></p>`;
   }
   // (2026-12-31, Main) THE REASON IS A SENTENCE THE READER GETS, not the engine's word for
   // it: the two reasons are different things and an Arabic reader must not be handed
@@ -325,7 +330,7 @@ export function fitAuditRows(labels, audit) {
         `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, 'fitAuditPage')} ${entry.page || '(none)'}</span><span class="debug-panel__value">${reasonOf(entry)}</span></li>`
     )
     .join('');
-  return `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${audit.bad.length} / ${audit.checked}</span></p><ul class="debug-panel__rows">${pages}</ul>${borrowed}`;
+  return `${borrowed}<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${audit.bad.length} / ${audit.checked}</span></p><ul class="debug-panel__rows">${pages}</ul>`;
 }
 
 /** The panel's HTML. Pure: it reads the buffer and returns a string. */
