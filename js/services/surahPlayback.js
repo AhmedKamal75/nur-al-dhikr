@@ -135,11 +135,40 @@ const pad3 = (n) => String(Math.floor(Number(n))).padStart(3, '0');
  * engine and unit tests share this exact chain. Offline Blob playback
  * bypasses it (a stored file needs no mirror).
  */
+/**
+ * (2026-12-31, Main) A SILENT COERCION IS THE SAME FAULT AS A SILENT FALLBACK. Any stored id outside
+ * QURAN_RECITER_IDS used to become DEFAULT_RECITER with nothing said, so a reader whose voice was
+ * removed heard someone else and the app never mentioned it. This names the substitution; the caller
+ * decides what to say, and the sentence and the bar read the same value so they cannot disagree.
+ */
+export function verseVoiceFor(reciterId) {
+  const id = QURAN_RECITER_IDS.has(reciterId) ? reciterId : DEFAULT_RECITER;
+  return { id, substituted: reciterId != null && reciterId !== id };
+}
+
+/**
+ * (2026-12-31, Main) WHICH NOTICE, IF ANY. Two ways a reader hears a voice that is not the one they
+ * think they chose: their stored verse id is outside QURAN_RECITER_IDS and gets coerced, or they
+ * picked a full-surah reciter that has no verse-by-verse recording at all. Pure, so the rule is
+ * testable without a session: returns the id the reader believed in and the id that will play, or
+ * null when they agree.
+ */
+export function verseVoiceNotice({ reciter, moshafId } = {}) {
+  const voice = verseVoiceFor(reciter);
+  const chosenId = voice.substituted
+    ? reciter
+    : moshafId && moshafId !== voice.id
+      ? moshafId
+      : null;
+  if (!chosenId || chosenId === voice.id) return null;
+  return { chosenId, voiceId: voice.id };
+}
+
 export function verseAudioCandidates(reciterId, surah, ayah, globalNum) {
   const out = [];
   const g = Math.floor(Number(globalNum));
   if (Number.isFinite(g) && g >= 1) {
-    const id = QURAN_RECITER_IDS.has(reciterId) ? reciterId : DEFAULT_RECITER;
+    const { id } = verseVoiceFor(reciterId);
     // (v5.10.8) per-voice bitrate ladder — voices missing a rung skip it
     // instead of burning a doomed fetch per ayah.
     const ladder = VERSE_BITRATES[id] || [128, 64];
@@ -930,7 +959,7 @@ export function start({
     // (A cross-surah stopAt is the exception: it auto-enables the roll.)
     ranged: stopPoint && stopPoint.surah > s ? false : finalEnd < t,
     stopAt: stopPoint,
-    reciterId: QURAN_RECITER_IDS.has(reciterId) ? reciterId : DEFAULT_RECITER,
+    reciterId: verseVoiceFor(reciterId).id,
     reciterIdB: b,
     compare: compare === true && !!b,
     comparePass: 0,
