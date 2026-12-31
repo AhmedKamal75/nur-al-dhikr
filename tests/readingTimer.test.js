@@ -77,7 +77,10 @@ describe('navigation sync', () => {
     rt.readingSince = null;
     store.dispatch(actions.navigate(VIEWS.QURAN));
     const t0 = Date.now();
-    syncReadingTimer(store.getState(), { type: 'NAVIGATE', view: VIEWS.QURAN });
+    // (2026-12-31, Main) THE CLOCK IS PASSED IN, so t0 is the gate's start rather than a second read
+    // that happens before it. This test used to fail only in a batch, by however long these two
+    // statements took - an assertion that the machine does nothing between two lines.
+    syncReadingTimer(store.getState(), { type: 'NAVIGATE', view: VIEWS.QURAN }, t0);
     assert.equal(rt.readingSince, null, 'arriving is not reading');
     assert.equal(flushReading(t0 + 2000), 0, 'a two-second glance banks no second');
     assert.equal(checkReadingDwell(t0 + READING_DWELL_MS - 1), false, 'one ms short');

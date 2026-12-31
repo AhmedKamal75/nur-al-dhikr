@@ -174,7 +174,7 @@ export function unlockReadingClock(nowMs = Date.now()) {
  * keeps) the clock; leaving one flushes. Runs from the store subscriber —
  * same-view param changes (surah turns, page flips) never disturb it.
  */
-export function syncReadingTimer(state, action) {
+export function syncReadingTimer(state, action, now = Date.now()) {
   if (!action || action.type !== 'NAVIGATE') return;
   if (isReadingView(action.view)) {
     // (2026-12-29) the mushaf's clock is unlocked by the page dwell, not by
@@ -183,7 +183,16 @@ export function syncReadingTimer(state, action) {
     // The classic reader has no page to dwell on, so the same fifteen seconds
     // is measured on the screen: arriving opens the gate, it does not start the
     // clock.
-    openGate(Date.now());
+    //
+    // (2026-12-31, Main) THE CLOCK IS PASSED IN, NOT READ AGAIN. This read the clock a second time -
+    // once here, and once more inside openGate through gateAt - so the gate's start was a different
+    // instant from the caller's. A test that measured the fifteen-second boundary from its own clock
+    // read was therefore asserting that no time passed between two statements, which is true on an
+    // idle box and false in a 243-file batch: tests/readingTimer.test.js failed only in a batch, and
+    // only by the millisecond or two those statements took. Two clock reads where one will do is the
+    // same fault as measuring something other than the thing you are doing; with the time passed in,
+    // the caller's instant IS the gate's start and the assumption does not exist to be tolerated.
+    openGate(now);
     return;
   }
   flushReading();
