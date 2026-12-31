@@ -2,7 +2,6 @@ package com.nuraldhikr.app
 
 import android.Manifest
 import android.content.pm.PackageManager
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -79,14 +78,18 @@ class NotificationAskTest {
         // window, owned by the permission controller, and it is the only visible
         // evidence that the launcher was reached rather than swallowed.
         val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
-        var seen = ""
-        val opened = runCatching {
+        var seen = "no window"
+        var opened = false
+        try {
             rule.waitUntil(timeoutMillis = 8_000) {
                 val root = ui.rootInActiveWindow
-                seen = root?.packageName ?: ""
-                seen.contains("permissioncontroller")
+                seen = (root?.packageName ?: "none").toString()
+                opened = seen.contains("permissioncontroller")
+                opened
             }
-        }.getOrDefault(false)
+        } catch (e: Throwable) {
+            opened = false
+        }
         assertTrue(
             "pressed the ask and no permission dialog appeared; the active window was \"$seen\"",
             opened,
