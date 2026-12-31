@@ -153,7 +153,11 @@ export function mushafFitKey(prefs, box) {
  *  toolbar collapse really does change this box - and then re-measuring is the
  *  correct answer, not a flicker to live with. */
 export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-wrap') {
-  if (typeof document === 'undefined') return mushafFitKey(prefs, null);
+  // (2026-12-31) A PARTIAL document IS NOT A DOCUMENT. The reader now asks for the surface
+  // key on every page render, and the render tests supply a fake `document` with one or two
+  // properties; a guard on `typeof document` alone threw inside surfaceFitKey there.
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function')
+    return mushafFitKey(prefs, null);
   const el = document.querySelector(selector);
   return mushafFitKey(prefs, el ? { w: el.clientWidth, h: el.clientHeight } : null);
 }

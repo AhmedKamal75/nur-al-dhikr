@@ -217,6 +217,7 @@ const APP_SHELL = [
   'js/domain/moods.js',
   'js/domain/mutashabihat.js',
   'js/domain/mushafFit.js',
+  'js/domain/mushafFitAudit.js',
   'js/domain/nudge.js',
   'js/domain/offline.js',
   'js/domain/onboarding.js',
