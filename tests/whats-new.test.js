@@ -58,10 +58,28 @@ describe('generated file', () => {
     const fresh = buildWhatsNew(`## v9.9.9 - Next\n- Something new.\n\n${real}`);
     assert.notEqual(JSON.stringify(fresh), JSON.stringify(JSON.parse(read('data/whats-new.json'))));
   });
-  test('newest entry is the shipped version and has an Arabic line and a date', () => {
+  test('newest card row is the newest entry with a bullet, and carries an Arabic line and a date', () => {
     const doc = JSON.parse(read('data/whats-new.json'));
     assert.equal(doc.releases.length, WHATS_NEW_COUNT);
-    assert.equal(doc.releases[0].version, JSON.parse(read('package.json')).version);
+    // (2026-12-31, Main) THE NEWEST CARD ROW IS THE NEWEST THING A READER WAS TOLD, which is the newest
+    // entry in the notes that carries a bullet. This used to assert it equals package.json's version,
+    // and that assertion made a bookkeeping release impossible: the app shows the first bullet of an
+    // entry, an entry with no bullet produces no card, so on a release that changes nothing a reader
+    // sees the newest row is still the last release he heard about. The release was right and the
+    // assertion was the old rule.
+    //
+    // It still catches a stale data/whats-new.json, because a stale file disagrees with this parse -
+    // and it is written as a parse rather than as "trust the generator", so a change in what the
+    // generator emits has to agree with the notes rather than with itself.
+    const blocks = read('docs/RELEASES.md').split(/^## v/m).slice(1);
+    const newestBulleted = blocks
+      .map((block) => ({
+        version: (block.match(/^(\d+\.\d+\.\d+)/) || [])[1],
+        body: /^\s*-\s+\S/m.test(block),
+      }))
+      .find((entry) => entry.version && entry.body);
+    assert.ok(newestBulleted, 'no entry in the notes carries a bullet');
+    assert.equal(doc.releases[0].version, newestBulleted.version);
     assert.ok(doc.releases[0].ar && /[\u0600-\u06FF]/.test(doc.releases[0].ar));
     assert.match(doc.releases[0].date, /^\d{4}-\d{2}-\d{2}$/);
   });
