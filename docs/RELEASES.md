@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.411 - bookkeeping
+
+No change to what the app shows. One assertion in the unit suite said the card's newest row must be the
+shipped version, which made a release that changes nothing a reader sees impossible to cut; it now says
+the newest row is the newest entry that carries a bullet, which is the last thing a reader was told.
+
+Reviewed before the merge: agentmsg-01MB612SSYP2JG1M6PBTW47VYN
+
+Date: 2026-12-31
+
 ## v5.17.410 - bookkeeping
 
 No change to what the app shows. This release changes the check that decides what may ship: a commit

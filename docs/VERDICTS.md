@@ -74,6 +74,8 @@ because the received times are not recorded and a guessed one would be a fabrica
 
 | agentmsg-01MB5YPHCB743A3XPGBZ5PPF2Y | b8fdf36774d3805d996af3a6f069cce7745ee69b | YES on b8fdf36774d3805d996af3a6f069cce7745ee69b. The sync test bites on an unregenerated bullet and not on a regenerated one: prose plus regenerated gives no row and 4 of 4 green, a bullet added and regenerated gives the row present, the card on, and the test still 4 of 4 green. The control for the accident is a person reading the diff of data/whats-new.json. | Main | 2026-12-31 13:45 |
 
+| agentmsg-01MB612SSYP2JG1M6PBTW47VYN | 1d9ea0ac9b7dc897a07d4f07d45080bade98ac95 | YES on 1d9ea0ac9b7dc897a07d4f07d45080bade98ac95. The restatement is a parse of the notes rather than trust in the generator, so a stale data/whats-new.json still fails and a change in what the generator emits has to agree with the notes; blinded by emptying a real entry's bullets, which turns it red. | Main | 2026-12-31 14:27 |
+
 ## Voided
 
 - `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned

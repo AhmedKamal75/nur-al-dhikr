@@ -20,7 +20,7 @@ named command, which is visibility rather than enforcement.
 > is the short version, and `tests/backlog-consistency.test.js` fails if the
 > two disagree.
 >
-> Current version: **v5.17.410**. The v5.17.83 full-corpus gates were green; the
+> Current version: **v5.17.411**. The v5.17.83 full-corpus gates were green; the
 > v5.17.84 targeted source/contracts bundle is green, while the full check and
 > Chromium matrix for v5.17.84 still need to be run on the authoritative local machine. The v5.17.77 handoff archive
 > itself failed this tree's own gates (format and version markers), which is
@@ -150,6 +150,35 @@ open. "Fixed" alone is not a status in this project.
 ## 4. Known, accepted, and still open
 
 Recorded so "not done" is a decision with a reason rather than an omission.
+
+**A check that was run and not obeyed, twice in one hour.** On 31 December the gate was run and printed
+exit 1 - "node_modules is not a file a release carries" - and the push ran anyway, because the gate and
+the push shared one shell call and the script did not stop on the first non-zero code. The release
+commit it produced sat on main, refused by the gate, until it was replaced by the same commit with the
+symlink removed. The same fault had already happened earlier in the day in a milder form: a check
+reported as a tail of output rather than as an exit code, which made a red gate look green.
+
+THE RULE, and it is the whole lesson: a check and the action it guards never share a shell call. Gate,
+read the exit code, and only then push in a call that cannot run if the code was not zero. Printing a
+non-zero exit code is not obeying it.
+
+**A test that fails under concurrency and passes alone.** `tests/trace-transport.test.js`, "a line
+carrying this session token arrives in the ring, and the channel reads arrived": it passes 3 of 3 in
+isolation on two trees and on three consecutive runs, and it failed once under
+`node --test --test-concurrency=8`.
+
+THE REVIEWER DIAGNOSED IT AND IT IS THE TEST, NOT THE CODE IT COVERS. tests/trace-transport.test.js:14
+is `const tick = () => new Promise((resolve) => setTimeout(resolve, 25))`, and the assertion after it is
+that a line has arrived through a BroadcastChannel - js/core/traceChannel.js subscribes to a real
+channel and delivers on a message event. That delivery is asynchronous, so 25ms is a hope rather than a
+bound: run this file beside a hundred others at concurrency 8 and the process is starved past it, and
+the snapshot is read before the message lands. The production code is a message handler and is correct.
+
+THE FIX IS A POLL TO A DEADLINE - read the ring until the line is there or two seconds pass - and NOT a
+longer sleep: 25 becoming 250 is the same bug with a bigger number, and it flakes again on a busier
+machine. Excluding the file from concurrency 8 is also wrong: it hides this instance and leaves every
+other fixed-sleep test with the same shape, and running the whole suite at 8 is what finds them. Not
+fixed yet, deliberately - it is not on the release path - and it belongs in the next cycle's head.
 
 **OPEN-ISSUES row 99 — Qur'an/Mushaf rasm-aware Tajweed classification:** direct execution reproduced
 Madd Badal (2:4/2:8), Madd Iwaḍ (4:1), and Iqlab (2:18) discrepancies. Candidate corrections are

@@ -1,3 +1,7 @@
+# v5.17.411 - bookkeeping
+
+- No change to what the app shows. One assertion in the unit suite encoded the rule this afternoon replaced, so a bookkeeping release could not be cut; it now names the newest entry that carries a bullet, which is the last thing a reader was told.
+
 # v5.17.410 - bookkeeping
 
 - No change to what the app shows. The release check changed: a commit that touches only the record can no longer rewrite a line a reader has already read, and a release that carries only machinery no longer produces a What's new card.
