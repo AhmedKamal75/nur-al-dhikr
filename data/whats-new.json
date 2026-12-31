@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.413",
+      "title": "The page takes a size measured on your screen, and the panel counts it",
+      "titleAr": "مقاس الصفحة بقى صح",
+      "date": "2026-12-31",
+      "en": "A page that reaches the screen with no size measured for it yet now takes the size of the page beside it instead of the print's default size, so a page you swipe to arrives at a real size on the frame it appears; and the debug panel carries a count of every page that took a neighbour's size, so a page that still arrives at the default can be reported as a number rather than described.",
+      "ar": "الصفحة اللي كانت بتوصل بمقاس المصحف الافتراضي بقت بتاخد مقاس متقاس على شاشتك. و لو شفتها تاني، وضع الديباج فيه رقم بيعدّها — لو أكبر من صفر ابعتلي الصورة."
+    },
+    {
       "version": "5.17.412",
       "title": "The page you turn to arrives at its own size",
       "titleAr": null,
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.",
       "ar": "لو شغّلت تلاوة قبل ما تفتح المصحف، الصفحة كانت بتقعد على التحميل ومش بتفتح. دلوقتي بتفتح عادي، ولو التحميل فشل بيظهرلك زرار تحاول تاني."
-    },
-    {
-      "version": "5.17.406",
-      "title": "Controls on the page while a recitation runs",
-      "titleAr": "أزرار التلاوة جوه المصحف",
-      "date": "2026-12-31",
-      "en": "Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.",
-      "ar": "لما تشغّل تلاوة وانت جوه صفحة المصحف، بقى عندك أزرار التشغيل والإيقاف والتالي، وخروج من غير ما تسيب الصفحة."
     }
   ]
 }
