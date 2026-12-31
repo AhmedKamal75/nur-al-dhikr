@@ -1018,6 +1018,12 @@ export const en = {
   // grade-unknown mirrors GRADE_LABELS.Unknown (named source); tafsir-missing
   // carries the long-standing empty-ayah sentence verbatim.
   'debug.open': 'Performance log',
+  'debug.fitAudit': 'Pages on screen without their own pitch',
+  'debug.fitAuditOk': 'Every page on screen carries its own pitch',
+  'debug.fitAuditNoPitch': 'page NUMBER — no inline pitch',
+  'debug.fitAuditSettling': 'page NUMBER — wrap still settling',
+  'debug.fitAuditBorrowed': 'Pages that borrowed a neighbour pitch',
+  'debug.fitAuditHint': 'If this number is above zero, send me the screenshot.',
   'debug.title': 'Timing log',
   'debug.hint': 'Turn it on, repeat the steps where the problem appeared, then send the log.',
   'debug.send': 'Send the log',

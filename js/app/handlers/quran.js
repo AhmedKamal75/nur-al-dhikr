@@ -507,6 +507,12 @@ function debugLabels(state) {
     channelWiredQuiet: t('debug.channelWiredQuiet', lang),
     channelUnwired: t('debug.channelUnwired', lang),
     channelCaveat: t('debug.channelCaveat', lang),
+    fitAudit: t('debug.fitAudit', lang),
+    fitAuditOk: t('debug.fitAuditOk', lang),
+    fitAuditNoPitch: t('debug.fitAuditNoPitch', lang),
+    fitAuditSettling: t('debug.fitAuditSettling', lang),
+    fitAuditBorrowed: t('debug.fitAuditBorrowed', lang),
+    fitAuditHint: t('debug.fitAuditHint', lang),
   };
 }
 

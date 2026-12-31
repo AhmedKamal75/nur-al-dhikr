@@ -307,14 +307,22 @@ export function shouldFade({ scrollHeight, scrollTop, clientHeight }) {
  */
 export function fitAuditRows(labels, audit) {
   if (!audit) return '';
-  const borrowed = `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p>`;
+  const borrowed = `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
   if (audit.ok) {
     return `<p class="debug-panel__line debug-panel__line--ok"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${label(labels, 'fitAuditOk')} (${audit.checked})</span></p>${borrowed}`;
   }
+  // (2026-12-31, Main) THE REASON IS A SENTENCE THE READER GETS, not the engine's word for
+  // it: the two reasons are different things and an Arabic reader must not be handed
+  // "no inline pitch". NUMBER is where the page number goes.
+  const reasonOf = (entry) =>
+    label(
+      labels,
+      entry.why === 'wrap still settling' ? 'fitAuditSettling' : 'fitAuditNoPitch'
+    ).replace('NUMBER', String(entry.page || ''));
   const pages = audit.bad
     .map(
       (entry) =>
-        `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, 'fitAuditPage')} ${entry.page || '(none)'}</span><span class="debug-panel__value">${entry.why}</span></li>`
+        `<li class="debug-panel__row"><span class="debug-panel__label">${label(labels, 'fitAuditPage')} ${entry.page || '(none)'}</span><span class="debug-panel__value">${reasonOf(entry)}</span></li>`
     )
     .join('');
   return `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAudit')}</span><span class="debug-panel__value">${audit.bad.length} / ${audit.checked}</span></p><ul class="debug-panel__rows">${pages}</ul>${borrowed}`;
