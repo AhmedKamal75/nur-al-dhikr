@@ -276,6 +276,24 @@ function widestInk(textEl) {
 
 const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
 
+/** The commit marker, and the fit that was queued while this wrap was settling. */
+function markCommitted(wrap) {
+  wrap.dataset.mushafFit = 'committed';
+  const queued = wrap.dataset.mushafFitQueued;
+  if (queued === undefined) return;
+  delete wrap.dataset.mushafFitQueued;
+  // Asynchronously, so the commit that just happened finishes writing before the queued
+  // fit measures it - and never into a wrap that has left the document meanwhile.
+  setTimeout(() => {
+    if (!wrap.isConnected) return;
+    try {
+      fitOneWrap(wrap, queued);
+    } catch {
+      /* a queued fit must never throw into the commit that scheduled it */
+    }
+  }, 0);
+}
+
 function fitOneWrap(wrap, fitKey = '') {
   // Which page this wrap is showing: the fit is remembered against it, so a
   // backward turn renders the page it is going TO at that page's own scale.
@@ -295,7 +313,16 @@ function fitOneWrap(wrap, fitKey = '') {
     // The stamp is what lets a stall expire.
     const STALL_MS = 8000;
     const since = Number(wrap.dataset.mushafFitAt || 0);
-    if (since && Date.now() - since < STALL_MS) return lastAutoFit;
+    if (since && Date.now() - since < STALL_MS) {
+      // (2026-12-31) A FIT THAT ARRIVES DURING A SETTLE IS QUEUED, NOT DROPPED. Dropping
+      // it was the one path that writes NOTHING on the page: the wrap said 'settling',
+      // the arriving fit returned, no pitch was written, and the page drew at the
+      // inherited CSS default 8.05cqw - 46.4px at 576 wide, which is the value in the
+      // owner's recording - and nothing retried, so it stayed. The honest answer to "I
+      // am busy" is "then", not "never": the key is kept and the commit runs it.
+      wrap.dataset.mushafFitQueued = String(fitKey || '');
+      return lastAutoFit;
+    }
     console.warn(`[mushaf-fit] a fit was left settling for ${Date.now() - since}ms; fitting again`);
   }
   // (2026-12-28) OUR OWN WRITES ARE NOT A REASON TO FIT AGAIN. The row pitch is
@@ -340,7 +367,7 @@ function fitOneWrap(wrap, fitKey = '') {
   if (glyphHost && !glyphHost.hidden && glyphRowsDrawn) {
     // The commit marker is the contract every caller waits on (`data-mushaf-fit`),
     // so a skipped solve still states the page is settled.
-    wrap.dataset.mushafFit = 'committed';
+    markCommitted(wrap);
     delete wrap.dataset.mushafBusy;
     return lastAutoFit;
   }
@@ -571,14 +598,14 @@ function fitOneWrap(wrap, fitKey = '') {
     if (wrap.dataset.mushafFitGen !== String(gen)) return; // superseded by a later fit
     const el = wrap.querySelector('.mushaf-page__text');
     if (!el) {
-      wrap.dataset.mushafFit = 'committed';
+      markCommitted(wrap);
       delete wrap.dataset.mushafBusy;
       return;
     }
     const { ink, out, box } = widestInk(el);
     const current = Number(wrap.style.getPropertyValue('--mushaf-fit-scale'));
     if (!(ink > 0) || !(box > 0)) {
-      wrap.dataset.mushafFit = 'committed';
+      markCommitted(wrap);
       delete wrap.dataset.mushafBusy;
       return;
     }
@@ -607,7 +634,7 @@ function fitOneWrap(wrap, fitKey = '') {
         afterPaint(() => settle(pass));
         return;
       }
-      wrap.dataset.mushafFit = 'committed';
+      markCommitted(wrap);
       delete wrap.dataset.mushafBusy;
       wrap.dataset.mushafInk = `${ink.toFixed(1)}/${box}`;
       settleStretch();
@@ -741,7 +768,7 @@ function fitOneWrap(wrap, fitKey = '') {
   if (typeof requestAnimationFrame === 'function') {
     afterPaint(() => settle(0));
   } else {
-    wrap.dataset.mushafFit = 'committed';
+    markCommitted(wrap);
     delete wrap.dataset.mushafBusy;
   }
   return effective;
@@ -826,7 +853,7 @@ export function refreshMushafFit() {
       // The slider's 1.0 is "the page as it lands", 2.0 is twice that sheet, and
       // the fitted scale stays the base the type is solved at.
       wrap.style.setProperty('--mushaf-page-zoom', String(manual));
-      wrap.dataset.mushafFit = 'committed';
+      markCommitted(wrap);
       rememberMushafFit(manual, mushafFitKey(prefs, wrapBox(wrap)));
       // A zoomed sheet is wider than the screen, and the page's own start is its
       // RIGHT edge (the book is RTL). The wrap is an LTR scroll container, so its
