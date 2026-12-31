@@ -60,7 +60,11 @@ class PaletteRowTest {
         // boolean, so the assertion at the end speaks once for the whole row.
         //
         // The width is in the message because a swatch that fits at one width and not
-        // another is a fact the next reader needs.
+        // another is a fact the next reader needs. WHAT THE TWO NUMBERS ARE, exactly: this
+        // is the composed root, not the device window. The harness sets 1080x2280 at
+        // 420dpi, which is 411x869dp, so the width is the phone's and the height is what
+        // is left after the system bars - a failure that reads "411x707dp" is a phone
+        // 411dp wide, and nobody should later read 707 as the screen the app was given.
         val window = rule.onRoot().getBoundsInRoot()
         val widthDp = (window.right.value - window.left.value).toInt()
         val heightDp = (window.bottom.value - window.top.value).toInt()
