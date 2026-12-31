@@ -68,9 +68,142 @@ export function verdictRecords(markdown) {
   return rows;
 }
 
+/**
+ * (2026-12-31, the reviewer's fourth ask) WHICH COMMIT IS THE RELEASE, WHEN THE TIP IS A MERGE.
+ * Returns the commit whose diff is the release, whether the tip is a merge, and anything the merge
+ * adds of its own. Exported so a test can construct a merge in a throwaway repository and assert
+ * this answers with the second parent - the property a refactor to a first-parent diff would break
+ * silently, because a first-parent diff produces a plausible answer rather than an error.
+ */
+/**
+ * (2026-12-31, Main) THE RECORD-ONLY COMMIT. A commit whose diff from a verdicted head touches only
+ * docs/ and which carries a `Verdict: <id>` trailer naming that verdict is covered by it: the record
+ * is what the commit is recording, and the bytes that ship are the bytes that were reviewed. This is
+ * the rule that was used by hand at 6ef9c084 - the reviewer verdicted 9710ba68, a commit changed
+ * three lines of docs/RELEASES.md, the reviewer confirmed the tree diff, and main moved - written
+ * down so the gate can apply it instead of refusing every ordinary commit that follows a release.
+ *
+ * WHAT IT DOES NOT ALLOW: a commit that changes anything outside docs/. The diff from the cited head
+ * is computed and every file in it is checked, so a code change cannot ride in on a record commit,
+ * which is the shape of the fault that cost us 50d3e76b.
+ */
+/**
+ * (2026-12-31) A RELEASE COMMIT IS EXEMPT WHEREVER IT SITS. The gate exempts the release commit only
+ * when it is the tip, which was fine while every release was the last thing on main; the moment a
+ * commit lands on top of one, the release underneath reads as unverdicted forever. It was verdicted
+ * when it was the tip - the release-shape tests were applied to it then - so it is exempt here too.
+ * The test is mechanical rather than a prefix match on the subject: the subject says "release: " and
+ * the version actually moves, which is the shape a release commit has and a commit that merely
+ * calls itself one does not.
+ */
+export function isReleaseCommit(sha, run) {
+  const subject = run(['log', '-1', '--format=%s', sha]).trim();
+  if (!/^release: /.test(subject)) return false;
+  const versionOf = (rev) => {
+    try {
+      return (
+        (run(['show', `${rev}:sw.js`]).match(/const VERSION = 'nur-al-dhikr-v([\d.]+)'/) ||
+          [])[1] || ''
+      );
+    } catch {
+      return '';
+    }
+  };
+  const here = versionOf(sha);
+  return here !== '' && here !== versionOf(`${sha}^`);
+}
+
+export function recordOnlyCommit(sha, records, run) {
+  const message = run(['log', '-1', '--format=%B', sha]);
+  const named = message.match(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/m);
+  if (!named) return { ok: false, why: 'no "Verdict: <id>" trailer' };
+  const id = named[1];
+  const rows = records.filter((row) => row.id === id);
+  if (!rows.length) return { ok: false, why: `${id} has no row in docs/VERDICTS.md` };
+  for (const row of rows) {
+    let ancestor = true;
+    try {
+      run(['merge-base', '--is-ancestor', row.head, sha]);
+    } catch {
+      ancestor = false;
+    }
+    if (!ancestor) continue;
+    // Measure from the nearest release commit between the verdicted head and this commit when
+    // there is one: a record commit that follows a release is recording THAT release, and the
+    // release's own code changes were reviewed when it was verdicted as the tip.
+    let from = row.head;
+    const range = run(['rev-list', '--ancestry-path', `${row.head}..${sha}`])
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .reverse();
+    for (const candidate of range) {
+      if (isReleaseCommit(candidate, run)) from = candidate;
+    }
+    const files = run(['diff', '--name-only', from, sha]).trim().split('\n').filter(Boolean);
+    const outside = files.filter((file) => !file.startsWith('docs/'));
+    if (outside.length) {
+      return {
+        ok: false,
+        why: `${id} covers ${row.head.slice(0, 8)}, but this commit also changes ${outside.join(', ')}`,
+      };
+    }
+    return { ok: true, id, head: row.head, files };
+  }
+  return { ok: false, why: `${id}'s head is not an ancestor of this commit` };
+}
+
+export function releaseCommitFor(
+  tip,
+  run = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' })
+) {
+  const parents = run(['rev-list', '--parents', '-n', '1', tip]).trim().split(' ').slice(1);
+  if (parents.length < 2) return { releaseTip: tip, isMerge: false, own: [] };
+  const releaseTip = parents[1];
+  // A change the merge invented appears in BOTH first-parent diffs; a change that came from either
+  // side appears in only one. So the merge's own work is the intersection, not the difference
+  // against the release commit - the latter would flag work that landed on main while the release
+  // was in review, which is not the merge's doing.
+  const side = (parent) =>
+    new Set(run(['diff', '--name-only', parent, tip]).trim().split('\n').filter(Boolean));
+  const fromFirst = side(parents[0]);
+  const fromSecond = side(releaseTip);
+  const own = [...fromFirst].filter((file) => fromSecond.has(file));
+  return { releaseTip, isMerge: true, own };
+}
+
+/**
+ * (2026-12-31, Main) THE QUOTE CHECK, AS A FUNCTION SO IT CAN BE TESTED BOTH WAYS. A row must carry
+ * the verdict message's own first line - "YES on <sha>" or "NO on <sha>" - and that sha must agree
+ * with the head the row is filed under. Returns null when the row quotes its verdict, or the
+ * sentence to refuse with. The reviewer deleted the inline version of this block and the suite
+ * stayed green; a check nothing tests is a check nobody has.
+ */
+export function quoteProblem(record) {
+  const said = String(record.verdict || '').trim();
+  const named = said.match(/^(YES|NO)\s+on\s+([0-9a-f]{7,40})\b/i);
+  if (!named) {
+    return `its row does not quote the verdict: the row says "${said.slice(0, 80)}"`;
+  }
+  if (
+    !String(record.head || '')
+      .toLowerCase()
+      .startsWith(named[2].toLowerCase())
+  ) {
+    return `it quotes "${named[1]} on ${named[2]}" but the row's head is ${record.head}; the quoted verdict and the head it is filed under must agree`;
+  }
+  return null;
+}
+
 /** The verdict id the newest entry cites, or '' when it cites none. */
 export function verdictIdOf(entry) {
-  const match = entry.match(/^Reviewed before the merge:\s*(\S+)\s*$/m);
+  /**
+   * (2026-12-31) THE LINE MAY CARRY THE QUOTED VERDICT BESIDE THE ID. It used to have to be the id
+   * alone on the line, which made "the id" and "what the verdict said" two separate records - and the
+   * second one was the one nobody checked. The id is still the first token; everything after it is the
+   * quote, and the check below proves the quote is the message's own first line.
+   */
+  const match = entry.match(/^Reviewed before the merge:\s*([a-z]+-[A-Za-z0-9]{10,})/m);
   return match && MESSAGE_ID.test(match[1]) ? match[1] : '';
 }
 
@@ -274,6 +407,27 @@ function main() {
     console.error('verdict is received, or correct the id to the one the send returned.');
     process.exit(1);
   }
+  /**
+   * (2026-12-31, the reviewer refused 5.17.409 for exactly this) THE ROW MUST QUOTE THE VERDICT, NOT
+   * DESCRIBE IT. A NO was recorded in this file as "YES on that head, carried into 5.17.409", and
+   * every check below passed: the id resolved, the row said YES, the head was an ancestor. The gate
+   * could prove a citation existed; it could not tell that the citation said the opposite. So the row
+   * must now carry the message's own first line - which begins YES or NO and then names the head it
+   * was given on - and the gate prints that line beside the id, so the release output shows what the
+   * verdict said rather than what the row claims. A sentence that cannot name its head is a
+   * paraphrase, and a paraphrase is what got us here.
+   */
+  const problem = quoteProblem(record);
+  if (problem) {
+    console.error(`verdict-gate: ${id} resolves, but ${problem}.`);
+    console.error(
+      'verdict-gate: a row must begin with the message\'s own first line - "YES on <sha>"'
+    );
+    console.error('verdict-gate: or "NO on <sha>" - so the citation can disagree out loud.');
+    process.exit(1);
+  }
+  console.log(`verdict-gate: ${version} cites ${id} on ${record.head}: "${record.verdict.trim()}"`);
+
   // AND IT MUST BE A VERDICT ABOUT THIS LINE OF WORK: the head it was given on has to be in this
   // commit's history, so a verdict for an abandoned branch cannot certify a release.
   try {
@@ -326,7 +480,29 @@ function main() {
    * gate was built to end.
    */
   const tip = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
-  const tipParent = `${tip}^`;
+  /**
+   * (2026-12-31, the reviewer re-ran the exit code on main) A MERGE COMMIT IS NOT A RELEASE COMMIT.
+   * Every release before 5.17.409 reached main by fast-forward, so the tip and the release commit
+   * were the same object and this gate never had to tell them apart. The first real merge made the
+   * tip a commit whose diff against its first parent is the whole branch: every source file in the
+   * release read as "not a file a release carries", and the release commit underneath counted as
+   * unverdicted. main went red with a correct release on it.
+   *
+   * So: when the tip has two parents, the release commit is the SECOND parent, the merge is the
+   * commit that carries it, and the merge must add nothing of its own. Both are exempt from needing
+   * a verdict - the release commit because it cannot have one written for its own sha, the merge
+   * because it is only the act of landing it.
+   */
+  const landing = releaseCommitFor(tip);
+  const isMerge = landing.isMerge;
+  const releaseTip = landing.releaseTip;
+  if (landing.own.length) {
+    console.error('verdict-gate: this merge adds changes of its own on top of the release commit:');
+    for (const file of landing.own) console.error(`verdict-gate:   ${file}`);
+    console.error('verdict-gate: a merge may only land a verdicted release, not add to it.');
+    process.exit(1);
+  }
+  const tipParent = `${releaseTip}^`;
   const show = (rev, file) =>
     execFileSync('git', ['show', `${rev}:${file}`], { cwd: ROOT, encoding: 'utf8' });
   const versionAt = (rev) => {
@@ -338,11 +514,11 @@ function main() {
       return '';
     }
   };
-  const tipVersion = versionAt(tip);
+  const tipVersion = versionAt(releaseTip);
   const parentVersion = versionAt(tipParent);
   let tipFiles = [];
   try {
-    tipFiles = execFileSync('git', ['diff', '--name-only', tipParent, tip], {
+    tipFiles = execFileSync('git', ['diff', '--name-only', tipParent, releaseTip], {
       cwd: ROOT,
       encoding: 'utf8',
     })
@@ -415,7 +591,25 @@ function main() {
     tipFiles.length > 0 && tipVersion !== '' && tipVersion !== parentVersion && !problems.length;
 
   // Every OTHER commit between the verdicted head and the tip needs a row of its own.
-  const unreviewed = between.filter((sha) => !verdicted.has(sha) && !(sha === tip && tipIsRelease));
+  const runGit = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+  const recordCovered = new Map();
+  for (const sha of between) {
+    if (verdicted.has(sha)) continue;
+    const verdict = recordOnlyCommit(sha, records, runGit);
+    if (verdict.ok) {
+      recordCovered.set(sha, verdict);
+      console.log(
+        `verdict-gate: ${sha.slice(0, 8)} changes only the record and is covered by ${verdict.id}.`
+      );
+    }
+  }
+  const unreviewed = between.filter(
+    (sha) =>
+      !verdicted.has(sha) &&
+      !recordCovered.has(sha) &&
+      !isReleaseCommit(sha, runGit) &&
+      !((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease)
+  );
   if (unreviewed.length) {
     console.error(
       `verdict-gate: ${unreviewed.length} commit(s) between the verdicted head ${record.head.slice(0, 8)} and this head were never verdicted:`
