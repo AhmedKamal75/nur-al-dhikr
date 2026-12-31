@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 321 — data files: 34 — tests: 496
+- js modules: 321 — data files: 34 — tests: 499
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -816,7 +816,7 @@ job: Converts legacy or partially-shaped documents into the current unified sche
 
 job: one greppable line per printed page, behind the switch. (2026-12-30, Ahmed's own words) "The app does not know it is wrong - you and the console are what bring these out." He is right, and it is the …
 
-- exports: `tracePage` (function), `traceFace` (function)
+- exports: `noteFaceRequest` (function), `noteFaceArrival` (function), `faceFields` (function), `faceFactOf` (function), `resetFaceFacts` (function), `tracePage` (function), `traceFace` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4734,6 +4734,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `expandQueryWithRoots`: `js/domain/rootAwareSearch.js`
 - `expandWindow`: `js/domain/readerWindow.js`
 - `expireSleepForTests`: `js/services/sleepTimerController.js`
+- `faceFactOf`: `js/core/pageTrace.js`
+- `faceFields`: `js/core/pageTrace.js`
 - `fail`: `js/core/utils.js`
 - `failedLibraryIds`: `js/app/net.js`
 - `fastPhase`: `js/domain/ramadan.js`
@@ -5192,6 +5194,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `notFoundStateHTML`: `js/ui/emptyState.js`
 - `noteCompleted`: `js/domain/completedCards.js`
 - `noteCount`: `js/core/i18n/plural.js`
+- `noteFaceArrival`: `js/core/pageTrace.js`
+- `noteFaceRequest`: `js/core/pageTrace.js`
 - `noteFor`: `js/domain/localeContent.js`
 - `noteHadithRevealFailed`: `js/ui/readerNotice.js`
 - `noteLongtask`: `js/services/gapTelemetry.js`
@@ -5510,6 +5514,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resetCatalogForTests`: `js/services/audioCatalog.js`
 - `resetDhikrAudioForTests`: `js/services/dhikrAudio.js`
 - `resetEphemeralCaches`: `js/app/stateSub.js`
+- `resetFaceFacts`: `js/core/pageTrace.js`
 - `resetFailedLibrariesForTests`: `js/app/net.js`
 - `resetFsControlsIdleTimer`: `js/app/fullscreen.js`
 - `resetGapTelemetryForTests`: `js/services/gapTelemetry.js`
@@ -7050,6 +7055,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `fabricate`: `js/domain/lexicalProvenance.js`
 - `facade`: `js/core/config/app.js`, `js/core/config/quran.js`, `js/core/config/sanitize.js`, `js/core/config/views.js`, `js/core/state/actions.js`, `js/core/state/initial.js`, `js/core/state/restore.js`, `js/core/state/selectors.js`, `js/core/state/store.js`, `js/core/state.js`
 - `face`: `js/core/fontPrefetch.js`, `js/domain/surahNamesFace.js`
+- `facefactof`: `js/core/pageTrace.js`
+- `facefields`: `js/core/pageTrace.js`
 - `faces`: `js/core/fontPrefetch.js`, `js/views/hadith.js`
 - `facing`: `js/domain/whatsNew.js`
 - `factors`: `js/domain/prayer.js`
@@ -8008,6 +8015,8 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `note`: `js/domain/homeInvitations.js`, `js/domain/reminderPresets.js`, `js/services/calendarNotes.js`, `js/ui/calendarModals.js`, `js/views/myNotes.js`
 - `notecompleted`: `js/domain/completedCards.js`
 - `notecount`: `js/core/i18n/plural.js`
+- `notefacearrival`: `js/core/pageTrace.js`
+- `notefacerequest`: `js/core/pageTrace.js`
 - `notefor`: `js/domain/localeContent.js`
 - `notehadithrevealfailed`: `js/ui/readerNotice.js`
 - `notelongtask`: `js/services/gapTelemetry.js`
@@ -8631,6 +8640,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `resetcatalogfortests`: `js/services/audioCatalog.js`
 - `resetdhikraudiofortests`: `js/services/dhikrAudio.js`
 - `resetephemeralcaches`: `js/app/stateSub.js`
+- `resetfacefacts`: `js/core/pageTrace.js`
 - `resetfailedlibrariesfortests`: `js/app/net.js`
 - `resetfortests`: `js/services/soundDesign.js`
 - `resetfscontrolsidletimer`: `js/app/fullscreen.js`
@@ -9820,6 +9830,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-dwell.test.js` — a page is credited when it has been READ. Main's ruling of 28 December, checked against the shipped 5.17.380 on 29 December: the credit lived in the load path, so opening page 1 for two seconds (pins: `../js/app/mushafDwell.js`, `../js/core/state.js`)
 - `tests/mushaf-face-cache.test.js` — - the mushaf's face is fetched when the mushaf opens, not when the app installs. The face is 291KB and only the mushaf page draws with it. Precaching it would (pins: —)
 - `tests/mushaf-fit-door.test.js` — (v5.17.388) the way back from manual zoom. A pinch, a ctrl+wheel or a nudge of the size slider calls takeoverManualZoom(), which dispatches autoFit: false and persists it. (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
+- `tests/mushaf-fit-memory.test.js` — The fit memory: what a surface renders before its page has been measured. Two faults on 31 December, both legal writes that silently overwrote a correct value, and neither had a test that could have … (pins: `../js/domain/mushafFit.js`)
 - `tests/mushaf-font-cache.test.js` — The 604 printed-page faces have a bucket, a list and a row of their own. (2026-12-30) Ahmed photographed the same page looking right online and like a different page offline, while the app said «Down… (pins: `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/domain/offline.js`)
 - `tests/mushaf-fonts-removal.test.js` — the faces a reader can take back, and the toast that has to ask the row's question. (2026-12-30, verdict fa18e628) Blocker 1: nothing in the app deleted (pins: `../js/app/handlers/offline.js`, `../js/app/offlineJobs.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/utils.js`, `../js/views/offline.js`)
 - `tests/mushaf-fonts-resumption.test.js` — the hint's promise, held. «ولو وقف بيكمل من حيث ما وقف» is a promise in reader-facing text. This drives the REAL batch runner twice against a cache: once with the run stopped partway, (pins: `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config/quran.js`, `../js/core/state.js`, `../js/domain/offline.js`)
@@ -9885,6 +9896,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/p0-tajweed-rounds.test.js` — P0-5 gates (v5.3.0): 1. shipped pool covers EVERY TAJWEED_RULES id with >= 5 real corpus rows (the "لا توجد آيات تدريب لهذا الحكم بعد" dead end is dead); (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/domain/quiz.js`, `../js/domain/tajweed.js`, `../js/domain/tajweedPractice.js`, `../js/views/tajweedPracticeView.js`, `./helpers/seedMode.mjs`)
 - `tests/p1-roadmap-fixes.test.js` — v5.2.74 P1 regressions for Nur-al-Dhikr-Agent2-Overhaul-Roadmap-v5.2.72: 1. BUG-05: Arabic scripture runs carry lang="ar" (WCAG 3.1.2). (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/restore.js`, `../js/core/state/store.js`, `../js/core/storage.js`, `../js/domain/gestures.js`, `../js/domain/tafsirSearch.js`, `../js/domain/translationCompare.js`, `../js/services/backup.js`, `../js/views/ayahStudy.js`, `../js/views/kids.js`, `../js/views/quran.js`, `../js/views/ramadan.js`, `../js/views/search.js`, `../js/views/tafsirPanel.js`)
 - `tests/p2-roadmap-fixes.test.js` — v5.2.75 P2 regressions for Nur-al-Dhikr-Agent2-Overhaul-Roadmap-v5.2.72: 1. BUG-08: rapid double-tap on two ayah play buttons must not toast a (pins: `../js/app/drawer.js`, `../js/app/hadithData.js`, `../js/core/config.js`, `../js/core/i18n.js`, `../js/core/state.js`, `../js/domain/hifz.js`, `../js/services/alertTriggers.js`, `../js/services/audioStore.js`, `../js/services/mushaf.js`, `../js/services/prayerSound.js`, `../js/services/recitation.js`, `../js/views/hadithCard.js`, `../js/views/qibla.js`, `../js/views/quran.js`, `../js/views/statistics.js`, `./helpers/seedMode.mjs`)
+- `tests/page-line.test.js` — (no header comment) (pins: `../js/core/pageTrace.js`, `../js/core/perf.js`)
 - `tests/pageSurfaces.test.js` — every surface that draws a Mushaf page reads that page, and the list of them is maintained by hand on purpose. WHY HAND-MAINTAINED. A grep for "state.quran" over js/views would flag the (pins: —)
 - `tests/palette-expansion.test.js` — (no header comment) (pins: `../js/views/palette.js`)
 - `tests/palette-glass.test.js` — v5.17.62 palette + liquid-glass upgrade (HANDOFF §5d: worship instrument, paper-not-screen, gilt restraint; 4-LLM consensus: cream paper, deep green ink, gold only for now/here, (pins: `../js/core/config.js`)
@@ -9946,6 +9958,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/quran-loading-target.test.js` — (v5.17.243, C46) the loading branch names the verse the reader tapped. A verse link lands on the reader with the skeleton on screen and, before (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quran-mushaf-segmentation.test.js` — the reader text and the page text must agree on where one word ends and the next begins. WHY THIS EXISTS (pins: —)
 - `tests/quran-quotations.test.js` — a card that quotes the Qur'an quotes the verse. (2026-12-28) The app ships two Qur'an texts in two hands: data/quran is the QPC Hafs text and data/mushaf is the same words in ordinary harakat, wh… (pins: —)
+- `tests/quran-uthmani.test.js` — the text the page draws must be the canonical Uthmani text. (2026-12-31, Main) The Qur'an is the one thing in this app that must never be wrong, and until now it was the one thing with no guard on it… (pins: —)
 - `tests/quran-window-range.test.js` — (v5.17.253, C53) the reader says which verses it is showing. The header already carries the surah's verse count. When the reader has a (pins: `../js/core/state/initial.js`, `../js/views/quran.js`)
 - `tests/quranSearch.test.js` — v3.6 — full-text Qur'an search: diacritic-insensitive Arabic matching, translation matching, hostile-input safety, and the bulk reducer. (pins: `../js/core/state.js`, `../js/core/utils.js`, `../js/domain/quranSearch.js`)
 - `tests/quranWordStudyCoverage.test.js` — / Full-corpus Quran word-study coverage gate. (pins: `../js/domain/wordStudy.js`, `./helpers/seedMode.mjs`)
