@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.405",
+      "title": "A page turn draws the page once",
+      "titleAr": "تقليب المصحف بقى أخف",
+      "date": "2026-12-31",
+      "en": "Turning a mushaf page is lighter now: the page is drawn once instead of three times.",
+      "ar": "تقليب صفحات المصحف بقى أخف. الصفحة بتترسم مرة واحدة بدل تلاتة."
+    },
+    {
       "version": "5.17.404",
       "title": "A link to a verse now opens on that verse",
       "titleAr": "رابط الآية يفتح على الآية نفسها",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "The printed page for the page you are about to turn to now loads before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.",
       "ar": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها، على أي تليفون، حتى لو المتصفح مابيقولش نوع النت. وسجل الأداء بيقول شغال بأنهي طريقة."
-    },
-    {
-      "version": "5.17.400",
-      "title": "The page you are about to turn to now loads before you get there",
-      "titleAr": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها",
-      "date": "2026-12-31",
-      "en": "The pages you are about to turn to now load their printed page before you get there, so the turn after the first no longer waits for it. On a connection the browser reports as slow or metered it holds back, and where the browser reports nothing at all it holds back rather than guess.",
-      "ar": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها، فالسحبة اللي بعد الأولى مابقتش تستنى. ولو النت بطيء أو محدود بيوقف، ولو المتصفح مابيقولش حاجة عن النت بيوقف برضه بدل ما يخمّن."
     }
   ]
 }

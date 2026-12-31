@@ -24,6 +24,22 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.405 - A page turn draws the page once
+
+Date: 2026-12-31
+
+- Turning a mushaf page is lighter now: the page is drawn once instead of three times.
+
+Arabic title: تقليب المصحف بقى أخف
+Arabic: تقليب صفحات المصحف بقى أخف. الصفحة بتترسم مرة واحدة بدل تلاتة.
+
+Reviewed before the merge: agentmsg-01MB59WA4WS4YMWKPKRBAAHMM1
+
+Repaired forward: a2f361eeed6b689933b5697450c6f0f597b3a152 (NO agentmsg-01MB58DJHQ8TFSA4Q8WCHBET45)
+Repaired forward: 74be849debd47071ee63be241a08ed698872812b (NO agentmsg-01MB58TY2T3B7G0YCX9V2FHN33)
+Repaired forward: 68d55668d89b7b95df8c36e4b0ea1a7fd806c8f4 (NO agentmsg-01MB59BRAEBJ57RP3GPQ0AQ3V2)
+Repaired forward: 2ffc515815c495005ffeee35732fd64115298079 (NO agentmsg-01MB59KREZVGYB8GHV59GE3MDR)
+
 ## v5.17.404 - A link to a verse now opens on that verse
 
 Date: 2026-12-31
@@ -39,6 +55,7 @@ Repaired forward: 4491e34375ffe65e5ace7d04a0c8d78f7fa7e1e8 (NO agentmsg-01MB4DG6
 Repaired forward: cf1064da4588cb63555f73467f580bb12d135508 (NO agentmsg-01MB4GJQSKQSP4FAMYD6ASJ26X)
 Repaired forward: 807b75c72667bbad93d145ff09d13e1f48e487d1 (NO agentmsg-01MB4SWSQCQF28JT8HDR8NG0QD)
 Repaired forward: b0386475f536aafd285c8448abe4a9f6419655f6 (NO agentmsg-01MB4WTSPRBM8MZCYTKKKPRJ6R)
+Repaired forward: fb3fda2ed4cff5b561ee9036ed52fe651de4cce8 (NO agentmsg-01MB4YRRBBE5GNA1A02A2ZV1RP)
 
 ## v5.17.403 - A reader who copies a link is now told the link copied
 
