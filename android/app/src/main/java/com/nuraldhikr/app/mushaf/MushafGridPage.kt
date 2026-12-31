@@ -489,7 +489,11 @@ fun MushafGridPage(
                     ),
                     style = Stroke(width = stroke),
                 )
-                val arm = 16.dp.toPx()
+                // THE ARM IS A PROPORTION, NOT A LENGTH. The web's step is 16px in a
+                // 1600px-wide window - one per cent of the page - so at a phone's width the
+                // same mark is about 4dp. Pinning it to 16dp made it 44px on a 1080px page,
+                // four per cent of the width, and four times the mark the web draws.
+                val arm = size.width * 0.01f
                 val cornerStroke = stroke * 2f
                 fun corner(x: Float, y: Float, dx: Float, dy: Float) {
                     drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
