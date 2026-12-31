@@ -369,7 +369,8 @@ export function initMushafSwipe() {
     // MEASURED ON THIS HEAD, windowed: the incoming page carries '' in 58 of 58
     // frames and settles at ''. So the windowed fit is not solved here and the
     // sentence that used to stand in this place - "fitted whatever the mode" -
-    // was describing a path that does not work. That is 5.17.413's work, not
+    // was describing a path that does not work. That is the windowed-fit
+    // release's work, not
     // this head's.
     fitMushafPreview(incoming);
     endFit({ built: true });
