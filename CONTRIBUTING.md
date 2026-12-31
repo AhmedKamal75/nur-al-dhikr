@@ -3,47 +3,65 @@
 Thanks for your interest. This project is deliberately small in process:
 vanilla code, executable documentation, and gates that run everywhere.
 
-Six rules. They are not style. They are the difference between a change that holds and a change that looks like it does.
+Eight rules. They are not style. They are the difference between a change that holds and a change that looks like it does.
+
+The owner asked, on 29 December 2026, that the council's independent read and what the best competing app does be kept as core tenets; that is rule 1, written at his instruction. On 30 December he asked for the rules of the work to be written down, apart from the syntax. Rules 2 to 8 are what this repository learned in the work since - some of it before he asked, and none of it his words. He asked for this to be written down; here is what we found.
 
 ## 1. The council and the competitor come before the decision
 
-No design or behaviour decision ships without two inputs behind it: the council's independent read, and what the best competing app does. Both are recorded in the change that carries the decision. A decision with neither is not ready for review, however small it looks.
+No design or behaviour decision ships without two inputs behind it: the council's independent read, and what the best competing app does. Both are recorded in the change that carries the decision.
 
-Evidence: 29 December, the owner made this a core tenet, not a preference.
+This is a requirement, not a description. As of 31 December 2026 no change in this repository records both inputs, and the reviewer's own verdicts are among them. A change that cannot name both says so, and why, rather than leaving the reader to assume it did.
 
-## 2. A guard that runs is not a guard that binds
+Evidence: the owner made this a core tenet on 29 December 2026. Three changes carry competitor evidence: 51080d26 (the tasbih dial, against measured competitor dial and numeral sizes), 53ab58d2 (the prayer method count, 7 against a competitor's 23) and 70777eff (the alert listing, read for a deaf reader's account). The council appears in four changes and its independent read is recorded as an input in none: 6762b1f2 states the read is owed before the build, beeabd29 states it was not obtained, 3c7e3c21 asserts a council decision without the read behind it, and 973cfe2d is where the requirement was first written. That gap is why this rule is written down.
+
+## 2. A path is a claim about where a change lives, not what it does
+
+A list of files is never a property, and a test that reads a source file tests a location.
+
+An exemption that says "this change only touches release files" can hide a behaviour in package.json, sw.js or a lint script, and a test that greps a source file for markup breaks the moment the markup moves - not because anything is wrong.
+
+Evidence: 31 December: the merge's "no source file changed" was false because js/core/config.js is a source file and it changed; two tests broke on the extraction because they read mushafReader.js for markup that moved to mushafPageArticle.js; the format check narrowed to the changed set was blind to a change in the rule; the release-shape exemption let a gutted lint script and a cache change through package.json.
+
+## 3. A guard that runs is not a guard that binds
 
 Every guard is proven by breaking the thing it guards and watching it go red, on the head it was written for. A test that passes on the broken tree is a comment with a runner around it.
 
-Evidence: the leave-and-return test passed on a2f361ee until its first visit was given 1.5s to settle (23757604 rewrote it to assert the draw, and it fails on a2f361ee with no draw at all); the offline-clear spec asserted a sentence the app no longer prints - it looked for "116 of 116 files missing on this device" while the screen reads "Not downloaded" - and 74be849d rewrote it to assert the fact instead of the wording; and on 31 December the reviewer proved two rewritten guards by breaking what they guard, renaming the name span so the cartouche test went red and defaulting the juz digits so the juz-label test went red.
+Evidence: the leave-and-return test passed on a2f361ee until its first visit was given 1.5s to settle (23757604 rewrote it to assert the draw, and it fails on a2f361ee with no draw at all); the offline-clear spec asserted the substring "missing on this device" while the screen reads "Not downloaded", and 74be849d rewrote it to assert the fact instead of the wording; and on 31 December the reviewer proved two rewritten guards by breaking what they guard, renaming the name span so the cartouche test went red and defaulting the juz digits so the juz-label test went red.
 
-## 3. Every claim carries its measurement
+## 4. Every claim carries its measurement
 
 A number without an instrument is an opinion. "Faster", "fixed", "works" are not findings. State the instrument, the conditions and the number, or say you did not measure.
 
-Evidence: the 800-line cap was crossed at 435a0e6c and stayed red through three heads because nobody ran the guard (803, 855, 865 lines; found by the push leg, not by the review); the render key was found incomplete three separate times by enumeration - the spread read from a field nobody sets, elder mode, then the fullscreen chrome's own inputs - and closed only by a test that adds a field nobody has thought of to each slice and demands the key move (tests/mushaf-render-key.test.js).
+Evidence: the 800-line cap was red at four heads because nobody ran the guard - 435a0e6c at 803, a2f361ee at 855, 6b0f4ade at 865, 23757604 at 865 - and the push leg found it, not the review; the render key was found incomplete three separate times by enumeration (the spread read from a field nobody sets, elder mode, then the fullscreen chrome's own inputs) and closed only by a test that adds a field nobody has thought of to each slice and demands the key move (tests/mushaf-render-key.test.js).
 
-## 4. Fix the cause, not the symptom
+## 5. Fix the cause, not the symptom
 
 A second code path that remembers to do the thing is not a fix; it is the next bug. One door, and it is idempotent.
 
-Evidence: three handlers dispatched the mushaf index without its line grid (handlers/audio.js, handlers/quranAudio.js, handlers/quran.js), and ensureMushafMeta's early return meant nothing ever healed it. The fix was to close the door, not to add a fourth caller that remembered.
+Evidence: three handlers dispatched the mushaf index without its line grid (js/app/handlers/audio.js, js/app/handlers/quranAudio.js, js/app/handlers/quran.js), and ensureMushafMeta's early return meant nothing ever healed it. The fix was to close the door, not to add a fourth caller that remembered.
 
-## 5. Extract, don't exempt
+## 6. Extract, don't exempt
 
 A threshold moves by making the thing smaller, never by raising the cap. If a file is at its limit, the code moves out; the limit stays.
 
 Evidence: mushafReader.js was capped at 800. The render key moved to js/views/mushafRenderKey.js and the page article to js/views/mushafPageArticle.js. The cap was never touched.
 
-## 6. Never tell the reader something untrue
+## 7. Never tell the reader something untrue
 
 An honest wait beats a plausible page. A skeleton says "wait"; a fallback that draws the right words on the wrong lines says nothing and lies.
 
-Evidence: the reflow fallback was deleted in v5.17.347 on the owner's screenshot of page 534. A missing grid waits; a failed grid offers the retry control. It never draws something that looks like the page and is not.
+Evidence: the reflow fallback was deleted in 8e3db3de (2026-12-26) on the owner's captures of pages 534 and 604, and first shipped in 5.17.348 (360bc0f6). A missing grid waits; a failed grid offers the retry control. It never draws something that looks like the page and is not.
+
+## 8. Copy identifiers, never retype them
+
+A verdict id, a sha, a message id, a commit: copy it from the tool result, never type it from memory. The cost is a wrong record, and a record is what the next person acts on.
+
+Evidence: 31 December: a verdict id was retyped with three characters wrong and had to be corrected in a follow-up message; the correction is what the record now holds.
 
 ## Before a release
 
-The reviewer answers one question before approving: which of these six does this change test, and how. A change that touches none of them needs no ceremony; a change that touches one without saying how is not ready.
+The reviewer answers the council question before approving, and says in the verdict what was run and what was not. A change that touches one of these eight without saying how is not ready.
 
 ## Setup
 
@@ -60,7 +78,7 @@ npm run push:green     # suite + format:check, then push, then PROVE it landed
 
 ### Pushing
 
-This section is rule 3 in practice: a push that is not proven to have landed is a claim with no instrument behind it.
+This section is rule 4 in practice: a push that is not proven to have landed is a claim with no instrument behind it.
 
 Push only through `npm run push:green`. It runs the suite and `format:check`
 under `set -euo pipefail`, pushes, and then checks that `HEAD` equals
@@ -76,12 +94,13 @@ enough to kill the test runner, and it presents as a memory fault in the machine
 rather than as a data file out of date.
 
 The repo root **is** the deployable site (GitHub Pages). `node_modules/`
-never ships; `data/` and `assets/icons/` are git-ignored build/packaging
-inputs — don't commit them.
+never ships. `data/**/*.gz` and `data/seed.json` are git-ignored build artifacts
+(`npm run compress-data`, `npm run build-seed`) — don't commit them. The rest of
+`data/` and all of `assets/icons/` are shipped and must be committed.
 
 ## Rules that matter
 
-The numbered list below is the repository's operational rules - how to serve it, how to ship it, what must never be committed. They serve the six rules above rather than competing with them: item 6 is rule 3 applied to scripture, and item 7 is rule 5 applied to generators.
+The numbered list below is the repository's operational rules - how to serve it, how to ship it, what must never be committed. They serve the eight rules above rather than competing with them, and item 6 is rule 4 applied to scripture.
 
 1. **Read [ARCHITECTURE.md](ARCHITECTURE.md) first.** Layer rules
    (`app → core/domain/services/ui/views`), one-directional data flow,
