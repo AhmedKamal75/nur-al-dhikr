@@ -5511,8 +5511,8 @@
     },
     {
       "path": "tafsir/gharib/10.json",
-      "bytes": 21737,
-      "sha256": "10077d41738ae1af304522251275361bb984550b62aa5c094b2d104e593f1566"
+      "bytes": 21744,
+      "sha256": "2fb33f69ae8254cc2ed62f33fe7d057b2f320bb5a1a280c2985596d9c08530cb"
     },
     {
       "path": "tafsir/gharib/100.json",
@@ -5696,8 +5696,8 @@
     },
     {
       "path": "tafsir/gharib/30.json",
-      "bytes": 11853,
-      "sha256": "6d36f1f3355ac7dde20961709052b0d69abd486c0c04621c20afc7b55a206be6"
+      "bytes": 11857,
+      "sha256": "f278c8fb1799fe8a0f06933805465bfe2a823cb05ef9a72285b4ff773f50b797"
     },
     {
       "path": "tafsir/gharib/31.json",
@@ -5802,7 +5802,7 @@
     {
       "path": "tafsir/gharib/5.json",
       "bytes": 31460,
-      "sha256": "c2eac2bd74da955f4f518f5fb796485336ff19272284f9db1770b2d781a8b569"
+      "sha256": "99e7b12f9ecf74b2a10a4583c8be00091cce1ab8a25b9eb3d4bfda3b7b1a6033"
     },
     {
       "path": "tafsir/gharib/50.json",
@@ -5821,8 +5821,8 @@
     },
     {
       "path": "tafsir/gharib/53.json",
-      "bytes": 7840,
-      "sha256": "5e7c67f158222c29ffd5737c9458a13a903e021cb86ed4ecab160fc4bbd4b364"
+      "bytes": 7740,
+      "sha256": "ce749d289487528beb414e36b2ef95d17709c108f8421bd30615ff50236e508b"
     },
     {
       "path": "tafsir/gharib/54.json",
@@ -5837,7 +5837,7 @@
     {
       "path": "tafsir/gharib/56.json",
       "bytes": 10156,
-      "sha256": "418730e0b0d4e83b9fb5e8c32c062989a3192724426b9f25562a33c807f87514"
+      "sha256": "ce6ffec87ef5435a17c545461b92a485e8f292efd0e83fbb85d08c3dbf7171e2"
     },
     {
       "path": "tafsir/gharib/57.json",
