@@ -4,7 +4,12 @@ import { clamp } from '../core/utils.js';
 import { perfInstall, perfMark, perfSpan } from '../core/perf.js';
 import { prefetchFacesAround } from '../core/fontPrefetch.js';
 import { traceRoute } from '../core/methodTrace.js';
-import { findTouch, isSwipeGuardTarget, mushafSwipeTurn } from '../domain/gestures.js';
+import {
+  MUSHAF_SWIPE_MIN_PX,
+  findTouch,
+  isSwipeGuardTarget,
+  mushafSwipeTurn,
+} from '../domain/gestures.js';
 import { fontUrlFor, glyphFontReady } from '../domain/mushafGlyphRows.js';
 import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
 import {
@@ -547,6 +552,18 @@ export function initMushafSwipe() {
     g.offset = clamp(dx, -g.width, g.width);
     g.outgoing.style.transform = `translateX(${g.offset}px)`;
     g.incoming.style.transform = `translateX(${g.offset - sign * g.width}px)`;
+    // (2026-12-31, Main) A TRANSFORM IS NOT A PAINT. The reader's question is whether the next page is
+    // ON SCREEN under his finger, and a style write that is still queued behind a blocked main thread
+    // has shown him nothing. The first frame after the first transform is the honest answer, so it is
+    // stamped once per gesture, from the finger landing.
+    if (!g.visibleAt) {
+      g.visibleAt = 0;
+      requestAnimationFrame(() => {
+        if (g.visibleAt || gesture !== g) return;
+        g.visibleAt = performance.now();
+        perfMark('mushafSwipe.visible', g.visibleAt - g.startedAt, { page: g.page });
+      });
+    }
   }
   /**
    * Build the next gesture's surfaces while nothing is happening.
@@ -678,6 +695,9 @@ export function initMushafSwipe() {
   }
   async function finish(g, turn) {
     const releasedAt = performance.now();
+    // (2026-12-31, Main) THE GESTURE'S OWN LENGTH, so "the page was painted before the finger lifted"
+    // is a comparison of two recorded numbers rather than a claim.
+    perfMark('mushafSwipe.released', releasedAt - g.startedAt, { page: g.page });
     active = g;
     settling = true;
     if (g.stage) {
@@ -840,6 +860,21 @@ export function initMushafSwipe() {
         }
         if (Math.abs(dx) < 12 || Math.abs(dx) <= Math.abs(dy)) return;
         g.dragging = true;
+        // (2026-12-31, Main) THE GESTURE IS RECOGNISED HERE, and the time from the finger landing to
+        // this point is what decides whether a fast flick can be shown anything: the reader's complaint
+        // is that the next page does not follow him, and following starts at recognition, not at the
+        // commit. Measured from g.startedAt so it is comparable with mushafSwipe.firstMove.
+        perfMark('mushafSwipe.recognised', performance.now() - g.startedAt, {
+          page: g.page,
+          dx: Math.round(dx),
+        });
+      }
+      if (!g.turned && Math.abs(dx) >= MUSHAF_SWIPE_MIN_PX) {
+        g.turned = true;
+        perfMark('mushafSwipe.threshold', performance.now() - g.startedAt, {
+          page: g.page,
+          dx: Math.round(dx),
+        });
       }
       e.preventDefault();
       const now = performance.now();
