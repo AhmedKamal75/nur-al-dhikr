@@ -496,15 +496,18 @@ fun MushafGridPage(
                 // dp that was four times the mark, then a proportion applied to a frame
                 // that is drawn in fixed pixels. The frame does not scale with the page,
                 // so neither does its corner.
+                // TWO SIDES, NOT FOUR. The web's `.mushaf-page__corner` is a 22px box
+                // with a 2px border, and then each corner rule REMOVES the two inner
+                // sides - `--tl` is `border-block-end: none; border-inline-end: none`, and
+                // the other three do the same for their own inner sides. So the mark is an
+                // L: 22px long on each of two sides, 2px thick. Drawing a closed square
+                // put four small boxes in the margins where the web has four brackets -
+                // the declaration was read and the per-corner override was not.
                 val bracket = 22.dp.toPx()
                 val bracketStroke = 2.dp.toPx()
                 fun corner(x: Float, y: Float, dx: Float, dy: Float) {
-                    drawRect(
-                        color = gold,
-                        topLeft = Offset(if (dx > 0) x else x - bracket, if (dy > 0) y else y - bracket),
-                        size = androidx.compose.ui.geometry.Size(bracket, bracket),
-                        style = Stroke(width = bracketStroke),
-                    )
+                    drawLine(gold, Offset(x, y), Offset(x + dx * bracket, y), strokeWidth = bracketStroke)
+                    drawLine(gold, Offset(x, y), Offset(x, y + dy * bracket), strokeWidth = bracketStroke)
                 }
                 corner(inset, inset, 1f, 1f)
                 corner(size.width - inset, inset, -1f, 1f)

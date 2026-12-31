@@ -58,9 +58,16 @@ So the 12 was the joint where the two arms meet, not the arm. The arm is 10.8px 
 construction and measures 9px at its own row, the difference being the threshold at
 the antialiased tip.
 
-## What this leaves open
+## The corner: decided, and drawn as two sides
 
-The web's corner is a 22px square with a 2px border - a bracket, not a line arm of one
-per cent. The native draws a 10.8px arm. That is a real difference and it is not yet
-resolved: it needs a decision on whether to draw a bracket of 22dp with a 2dp border,
-or to keep the arm and record the difference as deliberate.
+The web's `.mushaf-page__corner` is a 22px box with a 2px border, and each corner rule
+then removes the two inner sides - `--tl` is `border-block-end: none;
+border-inline-end: none`, and the other three do the same. The mark is an L, two sides
+of 22px at 2px thick.
+
+The native now draws exactly that: two 22dp sides of 2dp at each corner, at one CSS px
+to one dp. Two earlier versions were wrong in the same way, and both are recorded so
+neither is repeated - a fixed 16dp arm (four times the mark), then one per cent of the
+page width (a proportion applied to a frame drawn in fixed pixels), and then a closed
+22dp square, which was the base class read without the per-corner override that removes
+its inner sides.
