@@ -191,6 +191,10 @@ test('the tag counts are the ones the commit message reports', () => {
   // wraps into a sideways scroll is a layout fault, not a wording one. The scan
   // counts declarations, and the two widths come from one declaration in a loop,
   // so the count moves by one.
-  assert.equal(geometry, 64, `@geometry count moved to ${geometry}`);
+  // (2026-12-31) 64 -> 68: mushaf-reveal-contract was rewritten because the old six asserted a
+  // scroll model the app left. It carried two tagged tests and now carries six, every one pinned at
+  // 390x844 and measuring rects or the wrap's scroll position - the sixth is the frame trace that
+  // says the reveal glides rather than teleports.
+  assert.equal(geometry, 68, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

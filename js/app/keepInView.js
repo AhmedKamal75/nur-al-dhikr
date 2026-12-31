@@ -219,6 +219,43 @@ export function keepInView({
     clearTimeout(startTimer);
     startTimer = setTimeout(schedule, behavior === 'auto' ? INSTANT_PROOF_MS : SCROLL_START_MS);
     el.scrollIntoView({ behavior, block: resolveBlock(el) });
+    // (2026-12-31, Main) A NUDGE THAT RUNS SYNCHRONOUSLY CANCELS THE GLIDE IT FOLLOWS. `behavior` is
+    // smooth unless the reader asked for reduced motion, so a `box.scrollTop` write in the same task
+    // aborts the animation and jumps the page - on every platform, where the reader had a glide.
+    // The fallback therefore waits for the scroll to have had a chance to move things, and only
+    // then, if the element is still outside its scroller, writes. Where scrollIntoView works the
+    // animation is left alone; where it does not (WebKit, scaled sheet) the element is still outside
+    // after two frames and the repair lands.
+    if (behavior === 'auto') {
+      nudgeScroller(el);
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(() => nudgeScroller(el)));
+    }
+    // (2026-12-31, the reviewer) THE SAME PROMISE ON EVERY ENGINE. WebKit does not reliably scroll a
+    // nested overflow container for `scrollIntoView` when the sheet inside it is scaled, and the
+    // mushaf's page wrap is exactly that: a scroller whose child carries a zoom transform. So the
+    // arithmetic is done here as well, and only when the promise was not kept - if the element is
+    // already inside its scroller this is a no-op, and where scrollIntoView worked the two agree.
+  };
+
+  /**
+   * Scroll the element's own scroller just enough to show it, centred when it fits. Silent when the
+   * element is already inside, so it can follow every attempt without moving a page twice.
+   */
+  const nudgeScroller = (el) => {
+    let box = el.parentElement;
+    while (box && box !== document.body) {
+      const style = getComputedStyle(box);
+      if (/(auto|scroll)/.test(style.overflowY) && box.scrollHeight > box.clientHeight + 1) break;
+      box = box.parentElement;
+    }
+    if (!box || box === document.body) return;
+    const rect = el.getBoundingClientRect();
+    const bounds = box.getBoundingClientRect();
+    if (rect.top >= bounds.top && rect.bottom <= bounds.bottom) return;
+    const room = Math.max(0, (box.clientHeight - rect.height) / 2);
+    const wanted = box.scrollTop + (rect.top - bounds.top) - room;
+    box.scrollTop = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, wanted));
   };
 
   const check = () => {

@@ -12,6 +12,7 @@ import {
   ok,
   fail,
   toEasternArabicNumerals,
+  scrollBehavior,
 } from '../js/core/utils.js';
 
 describe('escapeHTML', () => {
@@ -132,4 +133,37 @@ describe('toEasternArabicNumerals', () => {
   test('leaves non-digit characters untouched', () => {
     assert.equal(toEasternArabicNumerals('2:255'), '٢:٢٥٥');
   });
+});
+
+/**
+ * (2026-12-31, Main) THE READER WHO ASKED FOR NO ANIMATION GETS NONE. The reveal's WebKit fallback
+ * writes the wrap's scrollTop, so it must not do that after a smooth scrollIntoView - and it must
+ * still be instant when the reader asked for reduced motion. This is the decision half of that,
+ * asserted where it can be: the media query, and the attribute the app can set on its own.
+ */
+test('scrollBehavior is auto for reduced motion and smooth otherwise', () => {
+  const originalWindow = globalThis.window;
+  const originalDocument = globalThis.document;
+  let attribute = null;
+  const element = {
+    getAttribute: () => attribute,
+    setAttribute: (_name, value) => {
+      attribute = value;
+    },
+    removeAttribute: () => {
+      attribute = null;
+    },
+  };
+  try {
+    globalThis.document = { documentElement: element };
+    globalThis.window = { matchMedia: () => ({ matches: true }) };
+    assert.equal(scrollBehavior(), 'auto', 'prefers-reduced-motion: reduce is auto');
+    globalThis.window = { matchMedia: () => ({ matches: false }) };
+    assert.equal(scrollBehavior(), 'smooth', 'no preference is smooth');
+    attribute = 'true';
+    assert.equal(scrollBehavior(), 'auto', 'the app-level reduce-motion attribute is auto');
+  } finally {
+    globalThis.window = originalWindow;
+    globalThis.document = originalDocument;
+  }
 });

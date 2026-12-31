@@ -254,6 +254,12 @@ function lazyPlaceholderHTML(state) {
 
 let lastView = null;
 let lastViewKey = '';
+/**
+ * (2026-12-31) The mushaf route that has already been revealed, as `surah:ayah`. The reveal's
+ * token is one-shot, but the ROUTE is not: without this, every render of a mushaf deep link would
+ * arm it again and drag a reader who had scrolled away back to the verse.
+ */
+let lastMushafRevealKey = '';
 let lastTitleLang = null;
 const scrollMemory = new Map();
 // (v5.2.77, BUG-06) cap: 604 mushaf pages + search/tab keys used to grow
@@ -1117,6 +1123,27 @@ export function render(state) {
   // the hook reads the pages the reader can actually see and starts the clock
   // from them - two frames later, because a paint is what makes it true.
   if (state.activeView === VIEWS.MUSHAF) noteMushafDrawn();
+  // (2026-12-31, measured) A MUSHAF ROUTE THAT NAMES AN AYAH REVEALS IT EVEN WHEN THE VIEW DID NOT
+  // CHANGE. The reveal above lives inside `if (viewChanging)`, so the routes that navigate mushaf
+  // to mushaf - a search result, a bookmark jump, a similar verse - marked the ayah and never
+  // brought it into view: at zoom 1.71 the target sat 1266px inside an 844px wrap, the wrap at
+  // scrollTop 0, and scrollIntoView was never called once in three seconds. The token is one-shot
+  // and the key below is per route, so a render after the reveal cannot drag a reader back.
+  if (!viewChanging && state.activeView === VIEWS.MUSHAF) {
+    const sNum = Number(state.activeParams?.s);
+    const aNum = Number(state.activeParams?.ay);
+    const key =
+      Number.isFinite(sNum) && sNum > 0 && Number.isFinite(aNum) && aNum > 0
+        ? `${sNum}:${aNum}`
+        : '';
+    if (!key) {
+      lastMushafRevealKey = '';
+    } else if (key !== lastMushafRevealKey) {
+      lastMushafRevealKey = key;
+      setMushafTarget(sNum, aNum);
+      revealMushafTarget();
+    }
+  }
 
   // Persistent player bar: rendered into its own mount AFTER the main view
   // so it survives view switches (it lives outside #main in body flow).
@@ -1190,8 +1217,10 @@ export function render(state) {
         const aNum = Number(state.activeParams?.ay);
         if (Number.isFinite(sNum) && sNum > 0 && Number.isFinite(aNum) && aNum > 0) {
           setMushafTarget(sNum, aNum);
+          lastMushafRevealKey = `${sNum}:${aNum}`;
         } else {
           clearMushafTarget();
+          lastMushafRevealKey = '';
         }
         revealMushafTarget();
       }

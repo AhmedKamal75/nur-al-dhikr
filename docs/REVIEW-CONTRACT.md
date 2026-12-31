@@ -159,8 +159,8 @@ actually meets. They are the same fault: the guard was written against the layou
 head, and the test was written against that layout too, so it could not fail.
 
 1. **The count that described a third of what was read.** format-check printed 4263 files formatted
-   when `.prettierignore` meant 1242 of them were ever looked at. A number right about the wrong
-   thing is the most convincing kind of wrong.
+   when `.prettierignore` meant 3019 of them were never looked at and 1244 were. A number right
+   about the wrong thing is the most convincing kind of wrong.
 2. **The fixer that could not reach what the checker checked.** `npm run format` carried no mjs
    while `format:check` had started checking mjs, so the project's own fixer could not clear the
    check it was meant to clear.
