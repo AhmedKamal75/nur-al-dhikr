@@ -27,7 +27,14 @@ import { mushafRoutePage, mushafSpreadActive } from '../services/mushaf.js';
  *
  * THE ONE SLICE NOT HASHED WHOLE IS state.mushaf.pages, and the reason is weight, not memory: the
  * loaded page documents are megabytes of verse text, and stringifying them on a page turn is the cost
- * this whole release removed. Their verse COUNTS stand in, which is what the page draws from them.
+ * this whole release removed. What stands in for them is PRESENCE, NOT CONTENT: the value hashed is
+ * `pages[key].length ?? Object.keys(pages[key]).length`, and every page document has exactly three
+ * top-level keys (page, juz, chapters), so it says a document is here and nothing about what is in it.
+ * That is safe for the reason it is safe and not for the reason it used to claim: page documents are
+ * static, fetched once, dispatched under the key they were fetched for, and served from the cache
+ * afterwards. The residual it leaves, written down rather than papered over: a document stored under
+ * a page number whose contents are not that page's would not redraw. Nothing produces one today; if
+ * something ever does, the key will not notice.
  *
  * The hash is cached by object identity. State is updated immutably, so an unchanged slice is the
  * same object and costs a map lookup; a changed one is a new object and is re-serialised once.
