@@ -127,8 +127,10 @@ class NotificationAskTest {
         val green = (brightest shr 8) and 0xFF
         val blue = brightest and 0xFF
         assertTrue(
-            "the ask is enabled but not painted in the theme's action colour: the brightest " +
-                "pixel inside its bounds is rgb($red,$green,$blue). The dark theme's primary is " +
+            "the node with tag \"notification-ask\" on the settings screen is enabled but not " +
+                "painted in the theme's action colour. Measured inside its own bounds " +
+                "[${bounds.left.toInt()},${bounds.top.toInt()} .. ${bounds.right.toInt()},${bounds.bottom.toInt()}], " +
+                "the brightest pixel is rgb($red,$green,$blue). The dark theme's primary is " +
                 "rgb(216,178,90); a disabled action is drawn around rgb(104,103,95).",
             red > 150 && green > 110 && blue < 130,
         )
