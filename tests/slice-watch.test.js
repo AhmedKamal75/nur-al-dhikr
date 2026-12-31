@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 
 import { checkSlices, resetSliceWatch } from '../js/core/state/sliceWatch.js';
 import { perfSetVerbose } from '../js/core/perf.js';
+import { store } from '../js/core/state/store.js';
 
 const state = () => ({
   settings: { language: 'ar' },
@@ -55,4 +56,44 @@ test('the check costs nothing when the timing log is off', () => {
   s.ui.playerMin = true;
   assert.deepEqual(checkSlices(s), [], 'a production dispatch must not pay for this');
   resetSliceWatch();
+});
+
+/**
+ * (2026-12-31, Main, on the reviewer's NO on 9e136a56) THE WIRING IS WHAT GETS TESTED, NOT THE
+ * DETECTOR. The reviewer moved the call below `if (next === prev) return;` - one line, nothing else -
+ * and the suite stayed green: the guard had stopped seeing the exact case it was built for and no
+ * test said a word. So this drives the store, mutates its state by hand the way an in-place reducer
+ * would, and asserts that the NEXT DISPATCH reports it. With the call above the early return this
+ * passes; moved below it, the report never happens and this fails.
+ */
+test('the guard is wired into dispatch above the no-op return, and names the action', () => {
+  perfSetVerbose(true);
+  resetSliceWatch();
+  const reports = [];
+  const realError = console.error;
+  console.error = (...args) => reports.push(args.join(' '));
+  try {
+    // the first sight of a state records it and reports nothing
+    store.dispatch({ type: 'SLICE_WATCH_SEED' });
+    assert.deepEqual(reports, [], 'seeding must report nothing');
+
+    // stand in for a reducer that mutates the slice it was handed instead of replacing it
+    store.getState().settings.__sliceWatchProbe = true;
+    // a no-op dispatch: the reducer returns the same state object, which is the case the guard exists
+    // for and the case the early return would hide it from
+    store.dispatch({ type: 'SLICE_WATCH_NOOP' });
+
+    assert.equal(reports.length, 1, 'a dispatch after an in-place mutation must report it');
+    assert.match(reports[0], /in-place mutation of settings/);
+    assert.match(
+      reports[0],
+      /during SLICE_WATCH_NOOP/,
+      'the report must name the action that carried it'
+    );
+  } finally {
+    console.error = realError;
+    delete store.getState().settings.__sliceWatchProbe;
+    perfSetVerbose(false);
+    resetSliceWatch();
+  }
 });

@@ -49,8 +49,14 @@ function stableJSON(value) {
 /**
  * Compare every watched slice with what was last seen. Returns the names that kept their identity
  * while their contents changed - an in-place mutation the identity cache cannot see.
+ *
+ * (2026-12-31, Main, on the reviewer's NO on 9e136a56) THE REPORT NAMES THE ACTION THAT CARRIED IT.
+ * The dispatch has the action in hand and this function does not, so the caller passes its type: a
+ * developer reading "settings mutated during UPDATE_SETTINGS" knows where to look, and one reading
+ * "settings mutated" knows only that something is wrong. A dispatch with no action type - a test
+ * harness calling this directly - still reports, with no "during" clause rather than a guessed name.
  */
-export function checkSlices(state) {
+export function checkSlices(state, actionType = null) {
   if (!perfVerbose()) return [];
   const mutated = [];
   for (const [name, pick] of SLICES) {
@@ -63,8 +69,9 @@ export function checkSlices(state) {
     seen.set(name, { obj, json: now });
   }
   if (mutated.length) {
+    const during = actionType ? ` during ${actionType}` : '';
     console.error(
-      `[state] in-place mutation of ${mutated.join(', ')} - the render key caches these slices by identity and cannot see this`
+      `[state] in-place mutation of ${mutated.join(', ')}${during} - the render key caches these slices by identity and cannot see this`
     );
   }
   return mutated;
