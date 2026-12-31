@@ -142,12 +142,9 @@ function homeOf(quote, surah, ayah, ayahMap) {
   for (let other = 1; other <= 286; other += 1) {
     const text = ayahMap.get(`${surah}:${other}`);
     if (!text) continue;
-    // skeleton() ON BOTH SIDES, as the four-ayah version had it. When this loop was widened to the
-    // surah the call was dropped by mistake, and for the length of one commit a skeletonised quote
-    // was compared against the print's own marks and matched nothing. That slip was mine, in the
-    // same commit that claimed a defect in the version before it - and the reviewer's test on
-    // 678c0f4d settled it: the four-ayah version found a home through a mark difference, so it was
-    // never blind, and the widening alone was the whole change.
+    // skeleton() on both sides. The four-ayah version already called it here; the comparison is
+    // identical in 678c0f4d, 4c780ac5 and 1c1a19da, which the test on 678c0f4d settled. The claim
+    // in 4c780ac5 that this check had been blind to marks was wrong.
     if (other !== ayah && skeleton(text).includes(quote)) hits.push(other);
   }
   return hits;
