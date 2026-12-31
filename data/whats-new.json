@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.406",
+      "title": "Controls on the page while a recitation runs",
+      "titleAr": "أزرار التلاوة جوه المصحف",
+      "date": "2026-12-31",
+      "en": "Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.",
+      "ar": "لما تشغّل تلاوة وانت جوه صفحة المصحف، بقى عندك أزرار التشغيل والإيقاف والتالي، وخروج من غير ما تسيب الصفحة."
+    },
+    {
       "version": "5.17.405",
       "title": "A page turn draws the page once",
       "titleAr": "تقليب المصحف بقى أخف",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "The pages you are about to turn to start loading before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.",
       "ar": "الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها، على أي تليفون، حتى لو المتصفح مابيقولش نوع النت. وسجل الأداء بيقول شغال بأنهي طريقة."
-    },
-    {
-      "version": "5.17.401",
-      "title": "The page you are about to turn to now loads before you get there, on any phone",
-      "titleAr": "الصفحة اللي جاية بتتحمّل قبل ما توصلها على أي تليفون",
-      "date": "2026-12-31",
-      "en": "The printed page for the page you are about to turn to now loads before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.",
-      "ar": "الصفحة اللي جاية بقت بتتحمّل قبل ما توصلها، على أي تليفون، حتى لو المتصفح مابيقولش نوع النت. وسجل الأداء بيقول شغال بأنهي طريقة."
     }
   ]
 }

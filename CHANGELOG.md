@@ -1,3 +1,7 @@
+# v5.17.406 - Controls on the page while a recitation runs
+
+- Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.
+
 # v5.17.405 - A page turn draws the page once
 
 - Turning a mushaf page is lighter now: the page is drawn once instead of three times.

@@ -24,6 +24,19 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.406 - Controls on the page while a recitation runs
+
+Date: 2026-12-31
+
+- Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.
+
+Arabic title: أزرار التلاوة جوه المصحف
+Arabic: لما تشغّل تلاوة وانت جوه صفحة المصحف، بقى عندك أزرار التشغيل والإيقاف والتالي، وخروج من غير ما تسيب الصفحة.
+
+Reviewed before the merge: agentmsg-01MB5AVG5YG3A1KBTBWWN5X5KC
+
+Repaired forward: a03d13486144c8ef575fde8715450d3cba59e5e5 (NO agentmsg-01MB5AGQWK325446QQZE0QNY5W)
+
 ## v5.17.405 - A page turn draws the page once
 
 Date: 2026-12-31
