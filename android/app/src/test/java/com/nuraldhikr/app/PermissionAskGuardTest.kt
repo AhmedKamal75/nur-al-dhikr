@@ -17,9 +17,10 @@ import java.io.File
  * source tree. The next reminder type cannot invent its own permission behaviour: it
  * has to call the one component, or the build stops.
  *
- * The two allowed readers are the pair the design is made of:
- * - `ui/PermissionAsk.kt` raises the request and is the only place a result launcher
- *   may exist, which is what keeps "close our surface first, ask two frames later"
+ * The allowed files are exactly what the design is made of:
+ * - `ui/PermissionAsk.kt` raises the notification request, and `ui/LocationAsk.kt`
+ *   raises the location one. Those two are the only files that may hold a result
+ *   launcher, which is what keeps "close our surface first, ask two frames later"
  *   true for every caller.
  * - `alerts/AlertPermissions.kt` answers whether the app may post, and never asks.
  */
@@ -82,13 +83,22 @@ class PermissionAskGuardTest {
             .filter { it.readText().contains("NotificationStateAndAsk(") }
             .map { it.relativeTo(root).invariantSeparatorsPath }
             .toList()
-        // The prayer surface, the occasions list and the settings section: one ask, and
-        // it is reachable from where the reader actually is rather than from one room.
+        // THE PROPERTY, NOT THE TALLY. This used to assert exactly three callers, which
+        // meant a fourth legitimate surface broke the build and the obvious repair was to
+        // change the 3 - a check that punishes the thing it wants. What the guard is for
+        // is that the ask reaches the places a reader actually is, so it names those and
+        // allows any surface added later.
+        val required = setOf(
+            "ui/PrayerAlertsSection.kt",
+            "ui/OccasionsScreen.kt",
+            "ui/HomeScreen.kt",
+        )
+        val missing = required - callers.toSet()
         assertEquals(
-            "the ask is mounted on ${callers.size} surface(s), expected the prayer screen, " +
-                "the occasions list and the settings section: $callers",
-            3,
-            callers.size,
+            "the ask is not mounted where the reader is - missing $missing. " +
+                "Callers found: $callers",
+            emptySet<String>(),
+            missing,
         )
     }
 }

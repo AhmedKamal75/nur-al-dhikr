@@ -33,10 +33,13 @@ import com.nuraldhikr.app.alerts.AlertPermissions
  * Settings, which is a room most readers never enter, and the occasions screen said
  * nothing at all. So the alerts worked and nobody was asked.
  *
- * This file is now the only place a permission request can be raised. That is not a
- * convention to remember - `PermissionAskGuardTest` fails the build if any other
- * file mentions the permission or a result launcher - so the next reminder type
- * cannot invent its own permission behaviour by accident.
+ * This file is one of exactly two that may hold a result launcher: this one for the
+ * notification permission, and `ui/LocationAsk.kt` for location. That is not a
+ * convention to remember - `PermissionAskGuardTest` fails the build if a launcher
+ * appears in any third file, and if any file other than this one and
+ * `alerts/AlertPermissions.kt` both names the notification permission and checks or
+ * launches it - so the next reminder type cannot invent its own permission behaviour
+ * by accident.
  *
  * AND THE ASK LEAVES FROM UNDER NOTHING OF OURS. The web app's location prompt was
  * blocked by the app's own sheet still being open, and the reader was told to close
