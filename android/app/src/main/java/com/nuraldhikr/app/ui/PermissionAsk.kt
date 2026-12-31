@@ -90,15 +90,17 @@ fun rememberNotificationAsk(
     // disabled for the whole screen: enabled nowhere, grey everywhere, on the one control
     // the screen asks the reader to press. Reading it per composition lets the ask become
     // pressable as soon as the registry is there.
-    return NotificationAsk(
-        request = {
-            if (launcher != null) {
-                closeOurSurface()
-                pending = true
-            }
-        },
-        canAsk = launcher != null,
-    )
+    return remember(launcher) {
+        NotificationAsk(
+            request = {
+                if (launcher != null) {
+                    closeOurSurface()
+                    pending = true
+                }
+            },
+            canAsk = launcher != null,
+        )
+    }
 }
 
 /**
