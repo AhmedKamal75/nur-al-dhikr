@@ -37,6 +37,7 @@ export function setVerseAudioFetcherForTests(fetcher) {
 import {
   QURAN_RECITER_IDS,
   DEFAULT_RECITER,
+  VERSE_VOICE_OF,
   quranAudioUrl,
   VERSE_BITRATES,
 } from '../core/config/quran.js';
@@ -136,32 +137,35 @@ const pad3 = (n) => String(Math.floor(Number(n))).padStart(3, '0');
  * bypasses it (a stored file needs no mirror).
  */
 /**
- * (2026-12-31, Main) A SILENT COERCION IS THE SAME FAULT AS A SILENT FALLBACK. Any stored id outside
- * QURAN_RECITER_IDS used to become DEFAULT_RECITER with nothing said, so a reader whose voice was
- * removed heard someone else and the app never mentioned it. This names the substitution; the caller
- * decides what to say, and the sentence and the bar read the same value so they cannot disagree.
+ * (2026-12-31, Main) WHICH VOICE A VERSE SESSION PLAYS, RESOLVED IN THREE STEPS, AND ONLY THE LAST
+ * ONE MAY SPEAK.
+ *
+ *   1. The reader's verse voice, if it is one we serve verse audio for. Nothing was substituted.
+ *   2. Otherwise his full-surah reciter, IF that person exists in the verse catalog (VERSE_VOICE_OF).
+ *      qa-5 and ar.alafasy are one man in two catalogs, and telling a reader he has no verse
+ *      recitation in his own voice was the fault this step exists to end. Nothing was substituted.
+ *   3. Only when neither works: the default, and then the notice.
+ *
+ * The id-space mismatch is not a fact about the reader, so it never produces a sentence about him:
+ * a difference between two catalogs' strings is our plumbing, not his problem. `substituted` is
+ * therefore the only thing the notice is allowed to key on.
  */
 export function verseVoiceFor(reciterId) {
-  const id = QURAN_RECITER_IDS.has(reciterId) ? reciterId : DEFAULT_RECITER;
-  return { id, substituted: reciterId != null && reciterId !== id };
+  if (QURAN_RECITER_IDS.has(reciterId)) return { id: reciterId, substituted: false };
+  const mapped = VERSE_VOICE_OF[reciterId]?.verseId;
+  if (mapped && QURAN_RECITER_IDS.has(mapped)) return { id: mapped, substituted: false };
+  return { id: DEFAULT_RECITER, substituted: reciterId != null && reciterId !== DEFAULT_RECITER };
 }
 
 /**
- * (2026-12-31, Main) WHICH NOTICE, IF ANY. Two ways a reader hears a voice that is not the one they
- * think they chose: their stored verse id is outside QURAN_RECITER_IDS and gets coerced, or they
- * picked a full-surah reciter that has no verse-by-verse recording at all. Pure, so the rule is
- * testable without a session: returns the id the reader believed in and the id that will play, or
- * null when they agree.
+ * (2026-12-31, Main) WHICH NOTICE, IF ANY - and it is only ever about a substitution. Returns the id
+ * the reader chose and the id that will play, or null when they are the same voice. Pure, so the
+ * rule is testable without a session. The caller shows it once, when the verse session starts.
  */
-export function verseVoiceNotice({ reciter, moshafId } = {}) {
+export function verseVoiceNotice({ reciter } = {}) {
   const voice = verseVoiceFor(reciter);
-  const chosenId = voice.substituted
-    ? reciter
-    : moshafId && moshafId !== voice.id
-      ? moshafId
-      : null;
-  if (!chosenId || chosenId === voice.id) return null;
-  return { chosenId, voiceId: voice.id };
+  if (!voice.substituted) return null;
+  return { chosenId: reciter, voiceId: voice.id };
 }
 
 export function verseAudioCandidates(reciterId, surah, ayah, globalNum) {

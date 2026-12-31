@@ -960,7 +960,7 @@ job: the seven-section chrome map (IA-7, v5.17.61). The single source of truth f
 
 job: Qur'an corpus, Mushaf, tafsir, tajweed-pool, hadith and reciter data URLs + translation-edition helpers. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_FONT_CUT` (const), `MUSHAF_FONT_CACHE_PREFIX` (const), `MUSHAF_FONT_CACHE` (const), `MUSHAF_FONT_HOST` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
+- exports: `QURAN_META_URL` (const), `QURAN_SURAH_URL` (function), `TRANSLATION_EDITIONS` (const), `DEFAULT_TRANSLATION_EDITION` (const), `TRANSLATION_URL` (function), `overlayTranslation` (function), `asTranslationEdition` (function), `MUSHAF_META_URL` (const), `MUSHAF_LINES_URL` (const), `MUSHAF_PAGE_URL` (function), `MUSHAF_GLYPH_FONT_BASE` (const), `MUSHAF_GLYPH_FONT_URL` (function), `MUSHAF_FONT_CUT` (const), `MUSHAF_FONT_CACHE_PREFIX` (const), `MUSHAF_FONT_CACHE` (const), `MUSHAF_FONT_HOST` (function), `MUSHAF_SURAH_NAMES_FONT_URL` (const), `MUSHAF_PAGE_COUNT` (const), `RECITERS_URL` (const), `DEFAULT_RECITER` (const), `AUDIO_PROVIDERS_URL` (const), `quranAudioUrl` (function), `VERSE_BITRATES` (const), `quranAudioSurahUrl` (function), `QURAN_WORDS_URL` (function), `QURAN_WORD_STUDY_URL` (function), `QURAN_ROOTS_URL` (const), `QURAN_DICT_URL` (const), `ROOTS_MEANING_URL` (const), `QURAN_ROOTS_FULL_URL` (const), `TAFSIR_EDITIONS_URL` (const), `TAFSIR_TEXT_URL` (function), `TAFSIR_REMOTE_URL` (function), `TAJWEED_PRACTICE_POOL_URL` (const), `TAJWEED_RULE_ID_SET` (const), `TAJWEED_FAMILY_ID_SET` (const), `HADITH_INDEX_URL` (const), `HADITH_BOOK_URL` (function), `QURAN_RECITERS` (const), `VERSE_VOICE_OF` (const), `QURAN_RECITER_IDS` (const), `reciterDisplayName` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4216,6 +4216,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `UNDO_WINDOW_MS`: `js/services/countUndo.js`
 - `VERSE_BITRATES`: `js/core/config/quran.js`
 - `VERSE_RATES`: `js/services/surahPlayback.js`
+- `VERSE_VOICE_OF`: `js/core/config/quran.js`
 - `VIEWS`: `js/core/config/views.js`
 - `VIEW_ENTER_MS`: `js/app/renderer.js`
 - `VOICES`: `js/app/audioEngine.js`
@@ -9479,7 +9480,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `visual`: `js/ui/viewSheet.js`
 - `visualization`: `js/domain/garden.js`
 - `vocabulary`: `js/domain/grades.js`
-- `voice`: `js/app/handlers/speech.js`, `js/services/speech.js`
+- `voice`: `js/app/handlers/speech.js`, `js/core/config/quran.js`, `js/services/speech.js`
 - `voices`: `js/app/audioEngine.js`
 - `voicesstate`: `js/services/speech.js`
 - `volumeat`: `js/domain/sleepTimer.js`
@@ -10077,7 +10078,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/validate-lexicon-parity.test.js` — validator/domain citation parity. Pins that scripts/validate-lexicon.mjs isValidCitation rejects everything js/domain/lexicalProvenance.js isValidCitation rejects: tracking/beacon (pins: `../js/domain/lexicalProvenance.js`)
 - `tests/verdict-line.test.js` — the verdict line is checked before main, not after. (2026-12-28) 5.17.376 reached main without a "Reviewed before the merge:" line in its release note. Every local gate passed: the contracts suite, t… (pins: —)
 - `tests/verify-all.test.js` — The guard on the guard: scripts/verify-all.mjs decides whether a run is complete, and a completeness check that cannot be seen failing is the same fault it exists to catch. Each test below is a run… (pins: —)
-- `tests/verse-voice-notice.test.js` — the app never plays a different reciter without saying so. (2026-12-31, Main) A reader selected Saleh al Taleb, played Ya-Sin and heard Mishary Alafasy with no notice anywhere. Two ways that happens:… (pins: `../js/core/config/quran.js`, `../js/services/surahPlayback.js`)
+- `tests/verse-voice-notice.test.js` — the app never plays a different reciter without saying so, and never says so when it did not. (2026-12-31, Main) A reader selected Saleh al Taleb, played Ya-Sin and heard Mishary Alafasy with no (pins: `../js/core/config/quran.js`, `../js/core/i18n.js`, `../js/services/surahPlayback.js`)
 - `tests/verseAudio.test.js` — item 18 (verse audio offline) gates: 1. verseKey shapes IDs; the verse layer degrades silently without IndexedDB (no-idb / null / false / []); (pins: `../js/core/config.js`, `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/audioStore.js`, `../js/views/audioManager.js`)
 - `tests/view-boundary.test.js` — F-013 prerequisite, permanent. The Mushaf view is the heaviest module in the app, and five app-layer modules used to import it just to set two one-shot animation tokens — (pins: `../js/ui/readingTokens.js`)
 - `tests/whats-new.test.js` — C40 (v5.17.224): the What's new surface. data/whats-new.json is generated from docs/RELEASES.md (staleness is a test failure), About lists the last five passively, Arabic shows the (pins: `../js/app/lazyData.js`, `../js/app/updatePrompt.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/whatsNew.js`, `../js/views/about.js`)
