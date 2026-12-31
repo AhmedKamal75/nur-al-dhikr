@@ -31,6 +31,46 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' 
   .filter((path) => path && EXTENSIONS.test(path));
 
 /**
+ * (2026-12-31, Main) THE FAST LEG DOES NOT NEED 1244 FILES TO KNOW A PUSH CHANGED FOUR OF THEM.
+ * `--changed` scopes the check to what this branch changes against origin/main - same resolver, same
+ * ignore rules, smaller input - because the fast leg's budget is the thing that decides whether a
+ * release goes out at three in the morning or waits. The full set stays in `npm run verify:all`,
+ * which is where a whole-tree claim belongs. Measured: the full set is ~35s, the changed set is
+ * under 3s on a release commit.
+ */
+const CHANGED_ONLY = process.argv.includes('--changed');
+let scope = tracked;
+if (CHANGED_ONLY) {
+  let base = '';
+  try {
+    base = execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim();
+  } catch {
+    base = 'HEAD^';
+  }
+  const changed = new Set(
+    // The working tree as well as the branch: `git diff --name-only <base>` compares base to what is
+    // on disk, so a file recorded with `git add -N` - which is how the fast-leg red proof plants a
+    // broken file without committing one - is in the set, and so is anything a person changed and
+    // has not committed yet. Stricter than the push strictly needs, and it is the set a person
+    // running the check by hand expects.
+    execFileSync('git', ['diff', '--name-only', base || 'HEAD^'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .filter(Boolean)
+  );
+  scope = tracked.filter((path) => changed.has(path));
+  if (scope.length === 0) {
+    console.log('format-check: this branch changes no formattable file against origin/main');
+    process.exit(0);
+  }
+}
+
+/**
  * (2026-12-31, the reviewer measured it) THE COUNT WAS NOT WHAT WAS CHECKED. `.prettierignore`
  * excludes 3021 of the files this script handed to prettier, and prettier SILENTLY SKIPS an ignored
  * file even when it is passed by name - so the green line "N tracked files are formatted" described
@@ -42,7 +82,7 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' 
  * because a copy is the same disagreement one layer down. What is counted here is what is checked.
  */
 const checked = [];
-for (const path of tracked) {
+for (const path of scope) {
   const info = await getFileInfo(join(ROOT, path), { ignorePath: join(ROOT, '.prettierignore') });
   if (!info.ignored) checked.push(path);
 }
@@ -69,5 +109,7 @@ if (failed) {
   process.exit(1);
 }
 console.log(
-  `format-check: ${checked.length} tracked files are formatted (${tracked.length} tracked files match the extensions, ${tracked.length - checked.length} are in .prettierignore and are not checked by anyone)`
+  CHANGED_ONLY
+    ? `format-check: ${checked.length} changed files are formatted (the fast leg checks what this push changes; npm run verify:all checks all ${tracked.length})`
+    : `format-check: ${checked.length} tracked files are formatted (${tracked.length} tracked files match the extensions, ${tracked.length - checked.length} are in .prettierignore and are not checked by anyone)`
 );

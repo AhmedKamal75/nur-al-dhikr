@@ -72,7 +72,7 @@ function shellGuardRange() {
 
 const FAST_LEG = [
   ['lint', ['npm', ['run', '--silent', 'lint']]],
-  ['format', ['npm', ['run', '--silent', 'format:check']]],
+  ['format', ['node', ['scripts/format-check.mjs', '--changed']]],
   ['shell', ['node', shellGuardRange]],
   ['releases', ['node', ['scripts/releases-version-guard.mjs']]],
   ['unit', ['npm', ['run', '--silent', 'test']]],
@@ -88,6 +88,17 @@ const DRY_RUN = has('--dry-run');
 const ONLY_FAST_LEG = has('--only-fast-leg');
 const SKIP_FAST_LEG = has('--skip-fast-leg');
 const REASON = (valueOf('--reason') || '').trim();
+
+/**
+ * (2026-12-31, Main) THE LEG'S BUDGET IS A NUMBER THIS SCRIPT ASSERTS, not a hope. The leg exists
+ * because a gate that costs an hour is a gate people route around; a leg that quietly grows to three
+ * minutes is the same failure with a slower clock. Measured at 5.17.403 on a one-core box: lint ~6s,
+ * format ~6s (scoped to what the push changes), shell and releases ~5s, unit ~80s.
+ *
+ * Exceeding it REFUSES the push rather than warning, because the night it stops fitting is the night
+ * someone starts looking for a reason to skip it.
+ */
+const FAST_LEG_BUDGET_SECONDS = 100;
 
 function runFastLeg() {
   // --pieces lint,format - a narrower run, so the refusal can be proven without
@@ -213,7 +224,22 @@ try {
 
 // (5.17.385) The fast leg runs on the head that is about to land, after the
 // verdict gate (which reads the release note) and before the push.
+const legStartedAt = Date.now();
 runFastLeg();
+const legSeconds = (Date.now() - legStartedAt) / 1000;
+if (legSeconds > FAST_LEG_BUDGET_SECONDS) {
+  console.error(
+    `push-reviewed: the fast leg took ${legSeconds.toFixed(1)}s against a ${FAST_LEG_BUDGET_SECONDS}s budget. Nothing was pushed.`
+  );
+  console.error(
+    'push-reviewed: a leg that no longer fits is a leg people route around. Make it fit or move the'
+  );
+  console.error('push-reviewed: budget with a reason, rather than pushing past it.');
+  process.exit(1);
+}
+console.log(
+  `push-reviewed: the fast leg took ${legSeconds.toFixed(1)}s of its ${FAST_LEG_BUDGET_SECONDS}s budget`
+);
 
 if (DRY_RUN) {
   console.error(
