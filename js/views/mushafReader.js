@@ -149,6 +149,54 @@ function surahNamesReady() {
 // (2026-12-31, Main) NO DRAW MAY CARRY A GUESSED TRIGGER. The default is the word for "nobody said
 // why", so a caller that has not been threaded shows up in the trace as `trigger=untriggered` instead
 // of passing as `initial` and leaving the instrument with a hole the next fault arrives through.
+/**
+ * (2026-12-31, Main) A RENDER KEY DERIVED FROM WHAT THE PAGE DRAWS, NOT A LIST OF ACTIONS.
+ *
+ * One tap of next drew the same page four times - for MUSHAF_BOOKMARK_SET, NAVIGATE,
+ * MUSHAF_PAGE_LOADED and QURAN_WORDS_LOADED - and "these four actions do not affect the mushaf" would be
+ * the fifth enumeration of the night: right about the four we have seen, silent about the fifth. So the
+ * renderer asks this function instead. It reads exactly the state renderMushaf below reads, and the
+ * renderer skips the rebuild when the answer has not changed. An action nobody has thought of costs
+ * nothing when it changes none of these, and re-renders when it changes one of them - including an
+ * action that does not exist yet.
+ *
+ * WHAT IS IN IT, and it is the list of what the page actually touches: the route (page, surah, ayah),
+ * the page documents for the sheet (their verse counts stand in for their contents), the glyph rows for
+ * the page, whether the face is ready and in the document, the reader's mushaf prefs, the language, the
+ * fullscreen flag, load errors, playback state, the study tray, the hifz session and the ayah bookmarks.
+ * Deliberately NOT in it: state.mushafBookmark, which the page does not read - the reader's last place
+ * is written for Home and for the jump drawer, and writing it does not change a single thing the page
+ * draws.
+ */
+export function mushafRenderKey(state) {
+  const { page, surah, ayah } = mushafRoutePage(state);
+  const pages = state?.mushaf?.pages || {};
+  const sheet = [String(page)];
+  const left = state?.mushaf?.spread === true ? String(Number(page) - 1) : null;
+  if (left) sheet.push(left);
+  const glyphRows = glyphRowsFor(state, page);
+  return JSON.stringify([
+    page,
+    surah ?? null,
+    ayah ?? null,
+    sheet.map((key) => (pages[key] ? (pages[key].length ?? Object.keys(pages[key]).length) : null)),
+    glyphRows ? (glyphRows.length ?? glyphRows.size ?? true) : false,
+    glyphFontReady(page) === true,
+    glyphFaceInDocument(page) === true,
+    state?.settings?.mushafPrefs ?? null,
+    // the field the page reads is `language`; `lang` here was a wrong name the key's own test caught
+    state?.settings?.language ?? null,
+    state?.mushafFullscreen === true,
+    state?.loadErrors ? Object.keys(state.loadErrors).sort() : null,
+    state?.surahPlayback?.active === true ? (state.surahPlayback.surah ?? null) : null,
+    state?.studyTray ?? null,
+    state?.hifzSession ?? null,
+    Array.isArray(state?.ayahBookmarks)
+      ? state.ayahBookmarks.map((mark) => `${mark?.surah}:${mark?.ayah}`).join(',')
+      : null,
+  ]);
+}
+
 export function renderMushaf(state, { preview = false, trigger = 'untriggered' } = {}) {
   const lang = state.settings.language;
   const meta = state.mushaf.meta;
@@ -793,6 +841,10 @@ export { buildMushafSheet } from './mushafSheet.js';
 // (v5.17.21) The jump drawer now lives in its own module because this file
 // crossed its 800-line cap. Re-exported so every existing importer — the
 // handler, the tests — keeps importing from the facade unchanged.
+// The renderer reaches the key through the function it already resolved, so no second import and no
+// second copy of "what the page reads" that could drift from this one.
+renderMushaf.renderKey = mushafRenderKey;
+
 // (v5.17.21, FIXED) mushafRoutePage rides the facade too: the app layer
 // resolves the mushaf route's page through this module (handlers/quran.js
 // awaits the mushaf chunk for it), and a static import of the view from the

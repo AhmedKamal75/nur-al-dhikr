@@ -955,6 +955,9 @@ export function paintChrome(state) {
  * it, or boot, or swipe), it reaches the view, and the mushaf's draw line prints it. A count becomes a
  * diagnosis, and the fix gets an assertion it can hold: one tap, one draw with trigger tap-next.
  */
+/** Last render key per view: a view that exposes renderKey is only rebuilt when its key changes. */
+const lastViewKeys = {};
+
 export function render(state, meta = {}) {
   if (!mainEl) mountShell();
   // (PERF-02-ARCH) the route-lazy book stylesheet goes in before the
@@ -1114,12 +1117,25 @@ export function render(state, meta = {}) {
   // A known lazy view whose module has not loaded yet renders the honest
   // loading/error placeholder — never Home (Home is only the fallback for
   // genuinely unknown routes, handled above).
-  patchHTML(
-    mainEl,
-    !resolvedFn && LAZY_VIEW_LOADERS[state.activeView]
-      ? lazyPlaceholderHTML(state)
-      : view(state, meta)
-  );
+  // (2026-12-31, Main) A VIEW MAY SAY WHAT IT DRAWS FROM, AND NOT BE REBUILT WHEN NONE OF IT MOVED.
+  // The mushaf exposes renderMushaf.renderKey(state) - the slice of state the page actually reads - so a
+  // store action that changes none of it (the reader's last-place bookmark, word data for another page,
+  // the recitation tick) no longer rebuilds the same page. This is a property of the page, not a list of
+  // actions to ignore: an action nobody has thought of is handled correctly by construction. A view
+  // without a key behaves exactly as before.
+  let viewHTML = null;
+  if (!resolvedFn && LAZY_VIEW_LOADERS[state.activeView]) {
+    viewHTML = lazyPlaceholderHTML(state);
+  } else {
+    const key = typeof view.renderKey === 'function' ? view.renderKey(state) : null;
+    if (key !== null && key === lastViewKeys[state.activeView]) {
+      viewHTML = null;
+    } else {
+      lastViewKeys[state.activeView] = key;
+      viewHTML = view(state, meta);
+    }
+  }
+  if (viewHTML !== null) patchHTML(mainEl, viewHTML);
   // (v5.17.229) The prayer ribbon stacks to 3x2 only when a name does not fit
   // its cell, and the measurement happens HERE: the same task that wrote the
   // ribbon, so the class lands before the first paint. A rAF or a timeout

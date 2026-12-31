@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 318 — data files: 34 — tests: 487
+- js modules: 318 — data files: 34 — tests: 488
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -3156,7 +3156,7 @@ job: (v5.12.0, Blueprint E part) the Mushaf's player surfaces: start-from-page m
 
 job: The 604-page Madani Mushaf, rendered the way a REAL printed mushaf looks (v4.4 "paper mushaf" redesign, modeled on the calm green/gold language of the popular Azkar/Freezikr family of apps):
 
-- exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `renderMushaf` (function), `juzLabelFor` (function), `fsRecitationState` (function), `buildMushafSheet` (re-export), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
+- exports: `buildMushafBookmarks` (re-export), `pageChapters` (re-export), `buildMushafPlayPick` (re-export), `setFlipDirection` (re-export), `setFullscreenAnim` (re-export), `mushafRenderKey` (function), `renderMushaf` (function), `juzLabelFor` (function), `fsRecitationState` (function), `buildMushafSheet` (re-export), `buildMushafJump` (re-export), `mushafRoutePage` (re-export), `buildMushafTrack` (re-export), `buildKhatmaPlanForm` (re-export), `buildMushafAyahDetail` (re-export)
 - emits: `debug-open`, `mushaf-more`, `mushaf-next`, `mushaf-open-jump`, `mushaf-open-page-find`, `mushaf-open-settings`, `mushaf-play-pick`, `mushaf-prev`, `mushaf-reveal-chrome`, `mushaf-toggle-fullscreen`, `navigate`, `surah-play`
 - handles: —
 - i18n: `audio.reciteStop`, `audio.reciteSurah`, `debug.title`, `mushaf.bookOrderNote`, `mushaf.findOnPage`, `mushaf.fullscreenEnter`, `mushaf.jumpTo`, `mushaf.juz`, `mushaf.more`, `mushaf.nextPage`, `mushaf.playSurahOnPage`, `mushaf.prevPage`, `mushaf.settingsTitle`, `mushaf.showToolbar`, `mushaf.swipeHint`, `mushaf.title`, `nav.home`, `study.trayTitle`
@@ -5101,6 +5101,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushafFitKey`: `js/domain/mushafFit.js`
 - `mushafFontUrls`: `js/domain/offline.js`
 - `mushafFontsCachedBytes`: `js/app/offlineJobs.js`
+- `mushafRenderKey`: `js/views/mushafReader.js`
 - `mushafRoutePage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafSpreadActive`: `js/services/mushaf.js`
 - `mushafSurahBannerHTML`: `js/views/mushafSurahBanner.js`
@@ -7864,6 +7865,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mushaffontscachedbytes`: `js/app/offlineJobs.js`
 - `mushaffonturls`: `js/domain/offline.js`
 - `mushafreader`: `js/ui/readingTokens.js`, `js/views/ayahStudy.js`, `js/views/khatma.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafBookmarks.js`, `js/views/mushafJump.js`, `js/views/mushafPlayer.js`, `js/views/mushafSheet.js`, `js/views/mushafSurahBanner.js`
+- `mushafrenderkey`: `js/views/mushafReader.js`
 - `mushafroutepage`: `js/services/mushaf.js`, `js/views/mushafJump.js`, `js/views/mushafReader.js`
 - `mushafs`: `js/services/audioCatalog.js`, `js/views/audioManager.js`
 - `mushafspreadactive`: `js/services/mushaf.js`
@@ -9782,6 +9784,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/mushaf-page-find.test.js` — (no header comment) (pins: `../js/views/mushafPageFind.js`)
 - `tests/mushaf-partial-page.test.js` — (no header comment) (pins: `../js/domain/mushafLineRanges.js`)
 - `tests/mushaf-render-draws-glyph-page.test.js` — the view can be made to draw the print page in a test at all. (2026-12-29) Three times today an assertion about this surface could not be (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafReader.js`, `./helpers/mushaf-page.mjs`)
+- `tests/mushaf-render-key.test.js` — the mushaf is rebuilt when what it draws changes, and not otherwise. (2026-12-31, Main) One tap of next drew the same page four times, for four store actions. The fix is a property, not a list of act… (pins: `../js/core/state/initial.js`, `../js/views/mushafReader.js`)
 - `tests/mushaf-reorg.test.js` — regroup guards for the Mushaf reorganization: navigation stays pure navigation, progress lives in its own TRACK panel, study owns memorize/hifz, and the two historic losses can never recur (pins: `../js/app/events.js`, `../js/core/config.js`, `../js/views/mushafReader.js`, `../js/views/playerBar.js`, `../js/views/studyTray.js`, `../js/views/tafsirPanel.js`, `../js/views/tajweedPracticeView.js`, `../js/views/tajweedSettings.js`)
 - `tests/mushaf-reveal-survives-render.test.js` — a re-render must not put the text page back under a reader who is reading the print page. (2026-12-30) THE DEFECT, measured on the page at 390x844 with 4x CPU: the (pins: `../js/domain/mushafGlyphRows.js`, `../js/views/mushafReader.js`, `./helpers/mushaf-page.mjs`)
 - `tests/mushaf-route-resolution.test.js` — v5.17.21, the APP layer half of the "open the mushaf at 2:255" fix. The view layer was corrected first: mushafRoutePage() resolves a mushaf (pins: `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/services/mushaf.js`, `../js/ui/readingTokens.js`, `../js/views/mushafJump.js`, `../js/views/mushafPlayer.js`, `../js/views/mushafReader.js`)

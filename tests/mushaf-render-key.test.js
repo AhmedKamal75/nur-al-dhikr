@@ -1,0 +1,54 @@
+/**
+ * tests/mushaf-render-key.test.js — the mushaf is rebuilt when what it draws changes, and not otherwise.
+ *
+ * (2026-12-31, Main) One tap of next drew the same page four times, for four store actions. The fix is
+ * a property, not a list of actions to ignore: renderMushaf.renderKey(state) reads the slice of state
+ * the page actually draws from, and the renderer skips the rebuild when the key is unchanged. These
+ * tests hold both halves of that - the fields that must move the key, and the one that must not.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { initialState } from '../js/core/state/initial.js';
+import { mushafRenderKey, renderMushaf } from '../js/views/mushafReader.js';
+
+const base = () => {
+  const state = initialState();
+  return {
+    ...state,
+    activeView: 'mushaf',
+    activeParams: { page: '42' },
+    settings: { ...state.settings, mushafPrefs: { ...(state.settings?.mushafPrefs || {}) } },
+  };
+};
+
+test('the key is exposed on the render function the renderer resolves', () => {
+  assert.equal(typeof renderMushaf.renderKey, 'function');
+  assert.equal(renderMushaf.renderKey, mushafRenderKey);
+});
+
+test('writing the reader last place does not move the key, because the page does not draw it', () => {
+  const before = base();
+  const after = { ...before, mushafBookmark: { page: 43, surah: 2, ayah: 255, ts: 1 } };
+  assert.equal(mushafRenderKey(after), mushafRenderKey(before));
+});
+
+test('a different page, fullscreen, prefs or the language does move the key', () => {
+  const state = base();
+  const key = mushafRenderKey(state);
+  assert.notEqual(mushafRenderKey({ ...state, activeParams: { page: '43' } }), key, 'page');
+  assert.notEqual(mushafRenderKey({ ...state, mushafFullscreen: true }), key, 'fullscreen');
+  assert.notEqual(
+    mushafRenderKey({ ...state, settings: { ...state.settings, language: 'ar' } }),
+    key,
+    'language'
+  );
+  assert.notEqual(
+    mushafRenderKey({
+      ...state,
+      settings: { ...state.settings, mushafPrefs: { ...state.settings.mushafPrefs, zoom: 1.5 } },
+    }),
+    key,
+    'prefs'
+  );
+});
