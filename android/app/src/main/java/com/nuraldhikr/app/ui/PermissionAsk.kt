@@ -82,23 +82,22 @@ fun rememberNotificationAsk(
         launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    // CAN ASK IS READ, NOT FROZEN. The first version wrapped this in remember(launcher),
-    // so the answer was decided on the composition that first ran and kept for the life
-    // of the host. When that composition happened before the activity result registry was
-    // reachable - a host that composes before its view is attached, which is what the
-    // screenshot harness does - launcher was null, canAsk was false, and the button stayed
-    // disabled for the whole screen: enabled nowhere, grey everywhere, on the one control
-    // the screen asks the reader to press. Reading it per composition lets the ask become
-    // pressable as soon as the registry is there.
-    return NotificationAsk(
-        request = {
-            if (launcher != null) {
-                closeOurSurface()
-                pending = true
-            }
-        },
-        canAsk = launcher != null,
-    )
+    // THE REMEMBER STAYS. An earlier commit removed it on the theory that freezing a null
+    // launcher left the ask permanently disabled; the stills that motivated it were captured
+    // in a host with no activity result registry, and removing the remember moved no pixel.
+    // Withdrawn, because a change nobody can give a reason for is a change the next reader
+    // copies. If freezing a null turns out to be real on a device, it gets its own evidence.
+    return remember(launcher) {
+        NotificationAsk(
+            request = {
+                if (launcher != null) {
+                    closeOurSurface()
+                    pending = true
+                }
+            },
+            canAsk = launcher != null,
+        )
+    }
 }
 
 /**
