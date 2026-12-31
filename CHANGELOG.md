@@ -1,3 +1,8 @@
+# v5.17.408 - The rules of the work are written down
+
+- Nothing in the app changed. The rules this work runs by are written down in the repository, and anyone working on it reads them first.
+- The eight rules are in CONTRIBUTING.md, with rule 1 stated as not yet met and rules 2 to 8 carrying their evidence. An instruction in the same file that would have had a new contributor delete data/ and assets/icons/ is corrected.
+
 # v5.17.407 - The book opens after a recitation
 
 - Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.

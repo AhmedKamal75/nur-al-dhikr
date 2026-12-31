@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.408",
+      "title": "The rules of the work are written down",
+      "titleAr": "قواعد الشغل بقت مكتوبة",
+      "date": "2026-12-31",
+      "en": "Nothing in the app changed. The rules this work runs by are written down in the repository, and anyone working on it reads them first. …",
+      "ar": "مفيش حاجة اتغيرت في البرنامج. القواعد اللي بنشتغل بيها بقت مكتوبة في الريبو، وأي حد يشتغل عليه بيقراها الأول."
+    },
+    {
       "version": "5.17.407",
       "title": "The book opens after a recitation",
       "titleAr": "المصحف بيفتح بعد التلاوة",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "A reader who follows a link to a verse from a card now lands on that verse instead of at the top of the page, and the page brings it into view.",
       "ar": "عند فتح رابط آية من بطاقة، تصل الآن إلى الآية نفسها وتأتي بها الصفحة أمامك، بدل أن تفتح على أعلى الصفحة."
-    },
-    {
-      "version": "5.17.403",
-      "title": "A reader who copies a link is now told the link copied",
-      "titleAr": "نسخ رابط الآية يعطي تأكيدًا تراه",
-      "date": "2026-12-31",
-      "en": "A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.",
-      "ar": "كان الرابط يُنسخ بالفعل، لكن رسالة التأكيد كانت تُخفى وأنت داخل صفحة المصحف، فلم تكن تراها. الآن تظهر لك فوق الصفحة."
     }
   ]
 }

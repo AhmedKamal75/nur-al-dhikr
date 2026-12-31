@@ -24,6 +24,25 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.408 - The rules of the work are written down
+
+Date: 2026-12-31
+
+- Nothing in the app changed. The rules this work runs by are written down in the repository, and anyone working on it reads them first.
+- The eight rules are in CONTRIBUTING.md. Rule 1 is the owner's instruction and is not yet met: no change in this repository records both the council's independent read and a competitor's study. Rules 2 to 8 are this repository's own findings, each with its evidence checked against the tree.
+- An instruction in the same file that would have had a new contributor delete the app's content and its icons is corrected: only data/**/*.gz and data/seed.json are build artifacts, and the rest of data/ and all of assets/icons/ are shipped.
+
+Arabic title: قواعد الشغل بقت مكتوبة
+Arabic: مفيش حاجة اتغيرت في البرنامج. القواعد اللي بنشتغل بيها بقت مكتوبة في الريبو، وأي حد يشتغل عليه بيقراها الأول.
+
+Repaired forward: 4672736c6af6810811c6359883c095c071551dcf (NO agentmsg-01MB5D025ESV5CT2A35NN305MQ)
+Repaired forward: 3b7d25dde833b5865e10851ca2ea63b5a6c10684 (NO agentmsg-01MB5D5H045YWZV8HDSNTN64MW)
+Repaired forward: 232d31a2bb2fc72c862fb4a69161413ff93f4aba (NO agentmsg-01MB5DNQB62PPDDMQNP21NZC31)
+Repaired forward: 7317d932b9aa09825dd6248e17fffd91171fd8bc (NO agentmsg-01MB5DYPFA0J5NTE79GGXT71CY)
+Repaired forward: e21a91c988b382a5aa541b400f7a5f15ad9534a0 (NO agentmsg-01MB5E3V4SG0D3JBA1D4MVNZ8V)
+
+Reviewed before the merge: agentmsg-01MB5EBB83ZW4KTYRQY9DXZT8S
+
 ## v5.17.407 - The book opens after a recitation
 
 Date: 2026-12-31
