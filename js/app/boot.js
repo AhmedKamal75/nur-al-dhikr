@@ -459,7 +459,7 @@ export async function boot() {
     });
     wirePlayer();
     initRouter(); // dispatches the first NAVIGATE
-    render(store.getState());
+    render(store.getState(), { trigger: 'boot' });
     // (v5.2.66, item 24) OS launch entry points (share/file/protocol)
     // override the boot route — after the first NAVIGATE so there is
     // always a sane route underneath, silent everywhere unsupported.

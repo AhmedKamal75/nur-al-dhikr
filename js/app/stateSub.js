@@ -598,7 +598,7 @@ export function onStateChange(stateArg, action) {
     // is a patch-engine no-op. Quiet recitation ticks cost a few integer
     // comparisons and no extra render.
     if (state.activeView === VIEWS.QURAN && syncReaderWindow(state)) state = store.getState();
-    if (!isSelfRenderedSettingsUpdate(action)) render(state);
+    if (!isSelfRenderedSettingsUpdate(action)) render(state, { trigger: `action:${action.type}` });
     // Reading timer follows navigation (entering/leaving the two readers
     // starts/stops the clock; same-view param changes never disturb it).
     syncReadingTimer(state, action);

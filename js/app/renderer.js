@@ -948,7 +948,14 @@ export function paintChrome(state) {
   }
 }
 
-export function render(state) {
+/**
+ * (2026-12-31, Main) THE TRIGGER TRAVELS WITH THE RENDER. Ahmed found the page built three times per
+ * turn and the trace could only say how many, not why - four identical `mushaf.page.draw` lines name
+ * nothing. Every entry into render() now carries a `trigger` string (the store action that asked for
+ * it, or boot, or swipe), it reaches the view, and the mushaf's draw line prints it. A count becomes a
+ * diagnosis, and the fix gets an assertion it can hold: one tap, one draw with trigger tap-next.
+ */
+export function render(state, meta = {}) {
   if (!mainEl) mountShell();
   // (PERF-02-ARCH) the route-lazy book stylesheet goes in before the
   // view patch so first entry paints styled as soon as it arrives.
@@ -1109,7 +1116,9 @@ export function render(state) {
   // genuinely unknown routes, handled above).
   patchHTML(
     mainEl,
-    !resolvedFn && LAZY_VIEW_LOADERS[state.activeView] ? lazyPlaceholderHTML(state) : view(state)
+    !resolvedFn && LAZY_VIEW_LOADERS[state.activeView]
+      ? lazyPlaceholderHTML(state)
+      : view(state, meta)
   );
   // (v5.17.229) The prayer ribbon stacks to 3x2 only when a name does not fit
   // its cell, and the measurement happens HERE: the same task that wrote the

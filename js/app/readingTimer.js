@@ -174,6 +174,14 @@ export function unlockReadingClock(nowMs = Date.now()) {
  * keeps) the clock; leaving one flushes. Runs from the store subscriber —
  * same-view param changes (surah turns, page flips) never disturb it.
  */
+/**
+ * (2026-12-31, the reviewer) WHAT A WRONG CLOCK BUYS, said out loud: `now` is the instant the reader
+ * arrived, and openGate starts the dwell from it. A caller that passes a time 15 seconds or more in the
+ * past credits the dwell at once - the gate is satisfied before the reader has been on the screen at
+ * all - so only a test, which is choosing the instant deliberately, may pass one. Every production call
+ * site passes two arguments and lets the default read the clock. This is a seam for measurement, not a
+ * way to skip the wait.
+ */
 export function syncReadingTimer(state, action, now = Date.now()) {
   if (!action || action.type !== 'NAVIGATE') return;
   if (isReadingView(action.view)) {

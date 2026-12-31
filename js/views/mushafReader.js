@@ -146,7 +146,10 @@ function surahNamesReady() {
   }
 }
 
-export function renderMushaf(state, { preview = false } = {}) {
+// (2026-12-31, Main) NO DRAW MAY CARRY A GUESSED TRIGGER. The default is the word for "nobody said
+// why", so a caller that has not been threaded shows up in the trace as `trigger=untriggered` instead
+// of passing as `initial` and leaving the instrument with a hole the next fault arrives through.
+export function renderMushaf(state, { preview = false, trigger = 'untriggered' } = {}) {
   const lang = state.settings.language;
   const meta = state.mushaf.meta;
   // (v5.17.21, FIXED) `s`/`ay` resolve the PAGE, not merely the marker. The
@@ -312,6 +315,7 @@ export function renderMushaf(state, { preview = false } = {}) {
         face: 'absent',
         layer: 'text',
         why: marked ? 'marked' : 'no-glyphs',
+        trigger,
       });
       return textHTML;
     }
@@ -326,6 +330,7 @@ export function renderMushaf(state, { preview = false } = {}) {
     tracePage('draw', pageNumber, {
       face: ready ? 'loaded' : 'absent',
       layer: ready ? 'glyph' : 'text',
+      trigger,
     });
     return glyphHostHTML(pageNumber, glyphRows, glyphFurniture(doc, glyphRows), ready, textHTML);
   };

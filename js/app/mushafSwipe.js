@@ -341,7 +341,7 @@ export function initMushafSwipe() {
     const endRender = perfSpan('mushafSwipe.render', { page: dest });
     holder.innerHTML = renderBook(
       { ...state, activeParams: { page: String(dest) } },
-      { preview: true }
+      { preview: true, trigger: 'swipe' }
     );
     endRender({ built: true });
     const incoming = holder.querySelector('.mushaf-book');

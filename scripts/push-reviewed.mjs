@@ -82,6 +82,12 @@ const FAST_LEG = [
   ['format', ['node', ['scripts/format-check.mjs', '--changed']]],
   ['shell', ['node', shellGuardRange]],
   ['releases', ['node', ['scripts/releases-version-guard.mjs']]],
+  // (2026-12-31, the reviewer, on f8f3d20a) A STALE SHELL SNAPSHOT RODE THROUGH A GREEN LEG.
+  // tests/app-shell-hashes.json was already drifted when that head was verdicted YES - keepInView.js
+  // and renderer.js had changed, and neither commit re-stamped - because the snapshot check lived in
+  // verify:all's preflight and not in the leg. The check that binds at release must run in the leg, or
+  // the next two commits drift the same way. `--check` exits 1 on drift and writes nothing.
+  ['snapshot', ['npm', ['run', '--silent', 'snapshot-shell', '--', '--check']]],
 ];
 
 /** Every piece this tree requires: the four above, then unit:1..unit:N derived from the test list. */
