@@ -2,7 +2,10 @@ package com.nuraldhikr.app
 
 import android.Manifest
 import android.content.pm.PackageManager
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -97,6 +100,37 @@ class NotificationAskTest {
         assertTrue(
             "the ask is on screen but rendered disabled, so pressing it does nothing:\n$tree",
             enabled,
+        )
+
+        // AN ENABLED ASK MUST NOT BE PAINTED AS A DISABLED ONE. The stills showed this
+        // button in the grey Material draws a disabled action in, while the semantics said
+        // enabled - the two disagreed and only the picture showed it. So the picture is
+        // measured here, inside the ask's own bounds, and the failure names the colour it
+        // got rather than only saying that something differed.
+        val bounds = ask.fetchSemanticsNode().boundsInRoot
+        val image = rule.onRoot().captureToImage().asAndroidBitmap()
+        var brightest = 0
+        var by = bounds.top.toInt()
+        while (by < bounds.bottom.toInt()) {
+            var bx = bounds.left.toInt()
+            while (bx < bounds.right.toInt()) {
+                if (bx in 0 until image.width && by in 0 until image.height) {
+                    val p = image.getPixel(bx, by)
+                    fun lum(c: Int) = ((c shr 16) and 0xFF) + ((c shr 8) and 0xFF) + (c and 0xFF)
+                    if (lum(p) > lum(brightest)) brightest = p
+                }
+                bx += 1
+            }
+            by += 1
+        }
+        val red = (brightest shr 16) and 0xFF
+        val green = (brightest shr 8) and 0xFF
+        val blue = brightest and 0xFF
+        assertTrue(
+            "the ask is enabled but not painted in the theme's action colour: the brightest " +
+                "pixel inside its bounds is rgb($red,$green,$blue). The dark theme's primary is " +
+                "rgb(216,178,90); a disabled action is drawn around rgb(104,103,95).",
+            red > 150 && green > 110 && blue < 130,
         )
 
         ask.performClick()
