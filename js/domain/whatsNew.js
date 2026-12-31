@@ -83,6 +83,15 @@ function parseEntries(markdown, limit) {
       .replace(/\*\*(.+?)\*\*/g, '$1');
   const finish = () => {
     if (!cur) return;
+    // (2026-12-31, Main) A RELEASE THAT CHANGED NOTHING A READER SEES PRODUCES NO CARD. A release
+    // commit carries machinery as often as it carries a feature, and every heading in
+    // docs/RELEASES.md became a row the app shows - so a bookkeeping release produced a card telling
+    // him nothing had changed, which is worse than silence: it teaches him that opening the card is
+    // not worth a tap. The note stays in the file, where the record belongs and where the version
+    // guard can find it; it simply has nothing to say to a reader, and an entry with nothing in it
+    // is already visibly an entry with nothing in it. Absence, not a marker: a marker is a thing
+    // someone has to remember to write and a check has to be taught to read.
+    if (!cur.bullets.length) return;
     // (B168) The in-app entry still carries the first bullet and one Arabic
     // line, but the entry now also carries the WHOLE block. The audit compares
     // the generated entry against these, because a check that reads the same
