@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,8 +23,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -62,12 +68,45 @@ import java.util.Locale
 @RunWith(AndroidJUnit4::class)
 class ScreenshotTest {
 
+    /**
+     * THE STILLS ARE COMPOSED IN A HOST THAT CAN CARRY AN ACTIVITY RESULT.
+     *
+     * `createComposeRule()` provided no activity result registry, and neither did a plain
+     * ComponentActivity host in this Compose version: `LocalActivityResultRegistryOwner` was
+     * null, `rememberLauncherForActivityResult` returned null, and every screen with a
+     * permission ask composed with its ask DISABLED. The settings still photographed that -
+     * the notification ask in Material's disabled grey - and it was read as a reader-facing
+     * fault by two agents before the semantics were checked beside the picture.
+     *
+     * So the owner is provided explicitly from the host activity.
+     */
+    private fun setScreenContent(content: @Composable () -> Unit) {
+        val activity = rule.activity
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalActivityResultRegistryOwner provides object : ActivityResultRegistryOwner {
+                    override val activityResultRegistry: ActivityResultRegistry =
+                        activity.activityResultRegistry
+                },
+            ) {
+                content()
+            }
+        }
+    }
+
     private companion object {
         const val TAG = "SCREENSHOT"
     }
 
+    // THE HOST HAS TO BE THE APP'S KIND OF HOST, or the stills lie about what a reader
+    // sees. createComposeRule() provides no activity result registry, so every screen
+    // carrying a permission ask composed with `rememberLauncherForActivityResult`
+    // returning null, `canAsk` false, and the button rendered DISABLED - and Material
+    // paints a disabled action in the grey that started this whole thread. The picture
+    // was of a state the app never enters. A ComponentActivity host carries a registry,
+    // so an ask in a still is the ask a reader gets.
     @get:Rule
-    val rule = createComposeRule()
+    val rule = createAndroidComposeRule<ComponentActivity>()
 
     /** Where the stills are written inside the app, before the shell copies them out. */
     private val localDir: File by lazy {
@@ -138,7 +177,7 @@ class ScreenshotTest {
     private fun capture(mode: ThemeMode, language: String, name: String) {
         val (context, config) = localizedContext(language)
         val country = CountryMethods.load(context).firstOrNull { it.iso2 == "EG" }
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -174,7 +213,7 @@ class ScreenshotTest {
     private fun captureAllVariants() {
         var mode by mutableStateOf(ThemeMode.Dark)
         var language by mutableStateOf("ar")
-        rule.setContent {
+        setScreenContent {
             val (context, config) = remember(language) { localizedContext(language) }
             val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
             CompositionLocalProvider(
@@ -225,7 +264,7 @@ class ScreenshotTest {
     @Test
     fun theBottomOfTheScreen() {
         var language by mutableStateOf("ar")
-        rule.setContent {
+        setScreenContent {
             val (context, config) = remember(language) { localizedContext(language) }
             val country = remember(context) { CountryMethods.load(context).firstOrNull { it.iso2 == "EG" } }
             CompositionLocalProvider(
@@ -354,7 +393,7 @@ class ScreenshotTest {
     @Test
     fun mushafPage534() {
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -379,7 +418,7 @@ class ScreenshotTest {
         // short by the rosette floor and the tail of the page fell off the
         // screen while the numbers said it fitted.
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -427,7 +466,7 @@ class ScreenshotTest {
 
     private fun captureSettings(language: String) {
         val (context, config) = localizedContext(language)
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -442,6 +481,24 @@ class ScreenshotTest {
             }
         }
         rule.waitForIdle()
+        // THE STILL AND THE SEMANTICS HAVE TO AGREE, OR THE STILL IS LYING.
+        // The settings still shows the notification ask in the colour Material draws a
+        // disabled action in - onSurface at 38% over the surface, rgb(104,103,95) - while
+        // the same node in an instrumented composition reports enabled. One of those two
+        // is wrong about the same button, so this captures the semantics state into the
+        // log right beside the picture. A disabled ask here means the still is a harness
+        // artefact; an enabled one means the paint is the defect.
+        val askNodes = rule.onAllNodesWithTag("notification-ask").fetchSemanticsNodes()
+        var askEnabled = "absent"
+        if (askNodes.size == 1) {
+            askEnabled = try {
+                rule.onNodeWithTag("notification-ask").assertIsEnabled()
+                "enabled"
+            } catch (e: AssertionError) {
+                "DISABLED"
+            }
+        }
+        Log.i("SCREENSHOT", "settings-$language: notification-ask nodes=${askNodes.size} state=$askEnabled")
         save("settings-$language.png", rule.onRoot().captureToImage().asAndroidBitmap())
     }
 
@@ -503,7 +560,7 @@ class ScreenshotTest {
     private fun measureFace(face: String) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -538,7 +595,7 @@ class ScreenshotTest {
     private fun captureKashida(page: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -622,7 +679,7 @@ class ScreenshotTest {
     private fun captureAtWidth(widthDp: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -663,7 +720,7 @@ class ScreenshotTest {
     @Test
     fun adhkarScreen() {
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -732,7 +789,7 @@ class ScreenshotTest {
 
     private fun captureOccasionsTonight(language: String) {
         val (context, config) = localizedContext(language)
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -748,7 +805,7 @@ class ScreenshotTest {
 
     private fun captureOccasions(language: String) {
         val (context, config) = localizedContext(language)
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -792,7 +849,7 @@ class ScreenshotTest {
     @Test
     fun mushafReader() {
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -836,7 +893,7 @@ class ScreenshotTest {
     @Test
     fun mushafReaderZoomAndFit() {
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -949,7 +1006,7 @@ class ScreenshotTest {
     @Test
     fun mushafFlow534() {
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -972,7 +1029,7 @@ class ScreenshotTest {
     private fun captureLadder(page: Int, fraction: Float?, typeRatio: Float? = null) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -1017,7 +1074,7 @@ class ScreenshotTest {
     private fun capturePaper(id: String, paper: com.nuraldhikr.app.mushaf.MushafPaper) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
@@ -1047,7 +1104,7 @@ class ScreenshotTest {
     private fun captureGridPage(page: Int) {
         var fit: com.nuraldhikr.app.mushaf.FitResult? = null
         val (context, config) = localizedContext("ar")
-        rule.setContent {
+        setScreenContent {
             CompositionLocalProvider(
                 LocalContext provides context,
                 LocalConfiguration provides config,
