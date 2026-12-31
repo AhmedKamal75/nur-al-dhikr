@@ -1,3 +1,7 @@
+# v5.17.405 - A page turn draws the page once
+
+- Turning a mushaf page is lighter now: the page is drawn once instead of three times.
+
 # v5.17.404 - A link to a verse now opens on that verse
 
 - A reader who follows a link to a verse from a card now lands on that verse instead of at the top of the page, and the page brings it into view.
