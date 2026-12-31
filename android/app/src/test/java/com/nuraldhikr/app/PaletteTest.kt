@@ -59,6 +59,16 @@ class PaletteTest {
     }
 
     @Test
+    fun `the accent stays the accent in dark, as it does on the web`() {
+        // theme.js injects the palette's own two values in both modes and never swaps
+        // them, so the dark scheme's secondary must still be the palette's accent.
+        val dark = schemeFor(Palette.Sapphire, dark = true)
+        val light = schemeFor(Palette.Sapphire, dark = false)
+        assertEquals(light.tertiary, dark.tertiary)
+        assertEquals(light.secondary, dark.secondary)
+    }
+
+    @Test
     fun `true black draws a pure black ground and the others do not`() {
         assertEquals(Color(0xFF000000), schemeFor(Palette.Amoled, dark = true).background)
         assertTrue(schemeFor(Palette.Emerald, dark = true).background != schemeFor(Palette.Amoled, dark = true).background)

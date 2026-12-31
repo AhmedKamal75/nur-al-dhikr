@@ -75,48 +75,95 @@ class PalettePreference(context: Context) {
 }
 
 /**
- * THE SCHEME IS DERIVED, NOT TABULATED. Two picked colours in, one scheme out - the same
- * contract the web has with --color-primary-raw and --color-accent-raw.
+ * THE SCHEME IS DERIVED, NOT TABULATED - and it follows the web rather than inventing.
  *
- * The grounds stay the app's own: cream in daylight, near-black at night, pure black for
- * True Black. What the palette changes is the ink: `primary` carries structure and body
- * emphasis, `accent` carries highlights.
+ * The web keeps each palette's own two values in BOTH modes: theme.js sets
+ * --color-primary-raw and --color-accent-raw from the palette and never swaps them, so
+ * in dark the accent stays the accent. The dark block in deslopify.css that carries
+ * different raw values is the pre-injection fallback, not a second palette.
  *
- * In dark mode the accent takes the primary role, because a palette's primary is chosen to
- * read as dark ink on paper and would disappear as text on near-black. That is a
- * derivation of ours, not a value copied from the web, and it is the one line here a
- * reviewer should push on if it looks wrong on a dark screen.
+ * What the web does instead, wherever a raw colour would be unreadable on a dark
+ * ground, is mix it toward the text colour at the use site - `color-mix(in srgb,
+ * var(--color-accent-raw) 60%, var(--color-text))` and the same for primary. That is
+ * the pattern copied here: `readable()` mixes toward the ground's ink until the colour
+ * carries enough contrast to be used as text.
+ *
+ * An earlier version of this file swapped the roles in dark - accent taking the primary
+ * role - which the web does not do. It is recorded here because it was plausible and
+ * wrong, and because the difference would have been visible to a reader moving between
+ * the site and the app with no reason for it.
  */
 fun schemeFor(palette: Palette, dark: Boolean): ColorScheme {
-    val ink = Color(if (dark) palette.accent else palette.primary)
-    val highlight = Color(palette.accent)
-    val ground = if (palette.forcesDark) Color(0xFF000000) else null
+    val ground = if (palette.forcesDark) Color(0xFF000000) else if (dark) Color(0xFF12140F) else Color(0xFFFFFBF5)
+    val ink = if (dark) Color(0xFFF5EFE2) else Color(0xFF1F1B14)
+    val primary = readable(Color(palette.primary), ground, ink)
+    // The accent is left exactly as the palette gives it: the web uses it for fills,
+    // borders and highlights rather than for body text, so it does not need the mixing
+    // that primary does. Mixing it would also mean the two apps showed different
+    // accents, which is the difference this whole change exists to remove.
+    val accent = Color(palette.accent)
 
     return if (dark) {
         darkColorScheme(
-            primary = ink,
-            onPrimary = Color(0xFF12140F),
+            primary = primary,
+            onPrimary = ground,
             primaryContainer = Color(0xFF1A1D17),
-            onPrimaryContainer = Color(0xFFF5EFE2),
-            secondary = highlight,
-            tertiary = highlight,
-            background = ground ?: Color(0xFF12140F),
-            onBackground = Color(0xFFF5EFE2),
-            surface = ground ?: Color(0xFF1A1D17),
-            onSurface = Color(0xFFF5EFE2),
+            onPrimaryContainer = ink,
+            secondary = accent,
+            tertiary = accent,
+            background = ground,
+            onBackground = ink,
+            surface = if (palette.forcesDark) ground else Color(0xFF1A1D17),
+            onSurface = ink,
         )
     } else {
         lightColorScheme(
-            primary = ink,
+            primary = primary,
             onPrimary = Color.White,
             primaryContainer = Color(0xFFF3EADF),
-            onPrimaryContainer = Color(0xFF1F1B14),
-            secondary = highlight,
-            tertiary = highlight,
-            background = Color(0xFFFFFBF5),
-            onBackground = Color(0xFF1F1B14),
-            surface = Color(0xFFFFFBF5),
-            onSurface = Color(0xFF1F1B14),
+            onPrimaryContainer = ink,
+            secondary = accent,
+            tertiary = accent,
+            background = ground,
+            onBackground = ink,
+            surface = ground,
+            onSurface = ink,
         )
     }
+}
+
+/** How far a colour is mixed toward the ink, matching the web's `color-mix(... 60%, text)`. */
+private const val MIX_TOWARD_INK = 0.6f
+
+/**
+ * A palette colour, mixed toward the ground's ink until it can be read as text on that
+ * ground. The web does this per use site; the app has one scheme, so it happens here.
+ * Below 3:1 the colour is not readable as anything but decoration, so it is mixed once
+ * at the web's own ratio and left alone if that is still not enough - a value that keeps
+ * being nudged until it passes is a value that stops being the palette's.
+ */
+private fun readable(colour: Color, ground: Color, ink: Color): Color {
+    if (contrast(colour, ground) >= 3f) return colour
+    return lerp(colour, ink, MIX_TOWARD_INK)
+}
+
+private fun lerp(from: Color, to: Color, t: Float) = Color(
+    red = from.red + (to.red - from.red) * t,
+    green = from.green + (to.green - from.green) * t,
+    blue = from.blue + (to.blue - from.blue) * t,
+    alpha = 1f,
+)
+
+/** WCAG contrast ratio, rounded to a float for comparison. */
+private fun contrast(a: Color, b: Color): Float {
+    val la = luminance(a)
+    val lb = luminance(b)
+    val lighter = maxOf(la, lb)
+    val darker = minOf(la, lb)
+    return (lighter + 0.05f) / (darker + 0.05f)
+}
+
+private fun luminance(c: Color): Float {
+    fun channel(v: Float) = if (v <= 0.03928f) v / 12.92f else Math.pow(((v + 0.055f) / 1.055f).toDouble(), 2.4).toFloat()
+    return 0.2126f * channel(c.red) + 0.7152f * channel(c.green) + 0.0722f * channel(c.blue)
 }
