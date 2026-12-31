@@ -67,20 +67,25 @@ test('one tap draws the destination page at most twice, and every draw names its
  * view's draw invalidates it - and this test leaves the view and comes back, which is the only shape
  * that catches it.
  */
-test('leaving the mushaf and coming back to the same page draws the mushaf again', async ({
-  page,
-}) => {
+test('leaving the mushaf and coming back to the same page DRAWS it again', async ({ page }) => {
+  // (2026-12-31, the reviewer) THE FIRST VERSION OF THIS TEST DID NOT BITE. It compared the DOM class,
+  // and it left the view before the glyph face had loaded - so the first visit's key recorded
+  // face-not-ready and the return's key differed for a reason that had nothing to do with the fix. On
+  // the broken head it passed. The assertion is the DRAW: with the trace on, returning to the same page
+  // must produce a mushaf.page.draw entry. On a2f361ee the trace after a return is [] - no draw at all -
+  // and on the fix it is ["action:NAVIGATE", ...]. A draw entry cannot be satisfied by a font finishing.
   await page.goto('/#/mushaf?p=42');
   await page.waitForSelector('.mushaf-page-wrap');
+  await page.waitForTimeout(1500);
   await page.goto('/#/');
   await page.waitForTimeout(400);
+  await enable(page);
   await page.goto('/#/mushaf?p=42');
-  await page.waitForTimeout(1200);
-  const seen = await page.evaluate(() => ({
-    activeView: document.querySelector('main')?.firstElementChild?.className || '',
-    wraps: document.querySelectorAll('.mushaf-page-wrap').length,
-  }));
-  if (!/mushaf/.test(seen.activeView) || seen.wraps === 0) {
-    throw new Error(`the mushaf was skipped on return: ${JSON.stringify(seen)}`);
+  await page.waitForTimeout(1500);
+  const lines = await draws(page);
+  // eslint-disable-next-line no-console
+  console.log('RETURN-DRAWS ' + JSON.stringify(lines));
+  if (!lines.length) {
+    throw new Error('returning to the same mushaf page drew nothing: the skip outlived its view');
   }
 });
