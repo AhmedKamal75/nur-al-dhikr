@@ -26,6 +26,8 @@
  */
 import { t, isRTL } from '../core/i18n.js';
 import { glyphFontReady, glyphFaceInDocument, glyphRowsFor } from '../domain/mushafGlyphRows.js';
+import { mushafRenderKey } from './mushafRenderKey.js';
+import { surahNamesReady, mushafSurahBannerHTML } from './mushafSurahBanner.js';
 import { tracePage } from '../core/pageTrace.js';
 import { traceDrawn } from '../core/methodTrace.js';
 import { glyphHostHTML } from './mushafGlyphPage.js';
@@ -62,7 +64,6 @@ import {
 // so the book and the jump drawer's "you are here" cannot drift apart — see
 // mushafRoutePage() there.
 import { mushafRoutePage } from './mushafJump.js';
-import { mushafSurahBannerHTML } from './mushafSurahBanner.js';
 import { createVerseMarkup } from './mushafAyahMarkup.js';
 import * as tafsirPanel from './tafsirPanel.js';
 // (v5.17.54, merged-plan item 7) the inline study tray lives in its own
@@ -116,96 +117,6 @@ export { pageChapters, buildMushafPlayPick } from './mushafPlayer.js';
  */
 export { setFlipDirection, setFullscreenAnim } from '../ui/readingTokens.js';
 import { consumeFlipDirection, consumeFullscreenAnim } from '../ui/readingTokens.js';
-import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
-
-/**
- * (2026-12-30) THE STRIP RENDERS THE STATE IT IS IN.
- *
- * `scheduleBandFacePass` stamps `data-cartouche="1"` on the FIRST strip-surah in
- * the document once the surah-names face has loaded, and the CSS shows the
- * composed cartouche only under that attribute. A drag preview is rendered
- * after that pass has already run, so its strip never got the stamp and fell
- * back to plain text - a strip 20.8px tall against the settled page's 23.8px,
- * which pushed the whole drawn page 3px up during the drag and dropped it back
- * at the settle. Measured page 4 -> 5 at 390x844: preview strip 20.8 / text top
- * 42.8, settled strip 23.8 / text top 45.8; in Arabic the same 3px is 5px.
- *
- * The question is asked of the font SET, not with `document.fonts.check`: check
- * answers TRUE for a family that is not in the set at all, and this face is
- * constructed in JS after its woff2 arrives, so check said ready while the strip
- * hid the plain name behind a serif number. surahNamesFaceLoaded asks whether the
- * face is there and loaded, so a render before it lands gets the plain name.
- */
-function surahNamesReady() {
-  try {
-    return typeof document !== 'undefined' && document.fonts
-      ? surahNamesFaceLoaded(document.fonts)
-      : false;
-  } catch {
-    return false;
-  }
-}
-
-// (2026-12-31, Main) NO DRAW MAY CARRY A GUESSED TRIGGER. The default is the word for "nobody said
-// why", so a caller that has not been threaded shows up in the trace as `trigger=untriggered` instead
-// of passing as `initial` and leaving the instrument with a hole the next fault arrives through.
-/**
- * (2026-12-31, Main) A RENDER KEY DERIVED FROM WHAT THE PAGE DRAWS, NOT A LIST OF ACTIONS.
- *
- * One tap of next drew the same page four times - for MUSHAF_BOOKMARK_SET, NAVIGATE,
- * MUSHAF_PAGE_LOADED and QURAN_WORDS_LOADED - and "these four actions do not affect the mushaf" would be
- * the fifth enumeration of the night: right about the four we have seen, silent about the fifth. So the
- * renderer asks this function instead. It reads exactly the state renderMushaf below reads, and the
- * renderer skips the rebuild when the answer has not changed. An action nobody has thought of costs
- * nothing when it changes none of these, and re-renders when it changes one of them - including an
- * action that does not exist yet.
- *
- * WHAT IS IN IT, and it is the list of what the page actually touches: the route (page, surah, ayah),
- * the page documents for the sheet (their verse counts stand in for their contents), the glyph rows for
- * the page, whether the face is ready and in the document, the reader's mushaf prefs, the language, the
- * fullscreen flag, load errors, playback state, the study tray, the hifz session and the ayah bookmarks.
- * Deliberately NOT in it: state.mushafBookmark, which the page does not read - the reader's last place
- * is written for Home and for the jump drawer, and writing it does not change a single thing the page
- * draws.
- */
-export function mushafRenderKey(state) {
-  const { page, surah, ayah } = mushafRoutePage(state);
-  const pages = state?.mushaf?.pages || {};
-  // (2026-12-31, the reviewer's NO on a2f361ee) THE SPREAD WAS READ FROM A FIELD NOBODY SETS. The key
-  // branched on state.mushaf.spread, which no state ever carries; the page decides with
-  // mushafSpreadActive(prefs) = prefs.spread && wideLayout, and wideLayout is module-level and moves on
-  // a breakpoint crossing. So on a wide screen the page drew two pages while the key hashed one, and a
-  // resize that flipped the spread - or the facing page's document arriving - moved neither.
-  const spread = mushafSpreadActive(state?.settings?.mushafPrefs);
-  const sheet = [String(page)];
-  const left = spread ? String(Number(page) - 1) : null;
-  if (left) sheet.push(left);
-  const glyphRows = glyphRowsFor(state, page);
-  return JSON.stringify([
-    page,
-    surah ?? null,
-    ayah ?? null,
-    sheet.map((key) => (pages[key] ? (pages[key].length ?? Object.keys(pages[key]).length) : null)),
-    glyphRows ? (glyphRows.length ?? glyphRows.size ?? true) : false,
-    glyphFontReady(page) === true,
-    glyphFaceInDocument(page) === true,
-    state?.settings?.mushafPrefs ?? null,
-    // the field the page reads is `language`; `lang` here was a wrong name the key's own test caught
-    state?.settings?.language ?? null,
-    // (2026-12-31, the reviewer's NO on a2f361ee) ELDER MODE MOVES THE PAGE'S TYPE SCALE at line 232 and
-    // was not in the key, so a reader who turned it on and came back to the same page got the old scale -
-    // the exact lapse v5.17.22 closed, reopened through another door.
-    state?.settings?.elderMode === true,
-    state?.mushafFullscreen === true,
-    state?.loadErrors ? Object.keys(state.loadErrors).sort() : null,
-    state?.surahPlayback?.active === true ? (state.surahPlayback.surah ?? null) : null,
-    state?.studyTray ?? null,
-    state?.hifzSession ?? null,
-    Array.isArray(state?.ayahBookmarks)
-      ? state.ayahBookmarks.map((mark) => `${mark?.surah}:${mark?.ayah}`).join(',')
-      : null,
-  ]);
-}
 
 export function renderMushaf(state, { preview = false, trigger = 'untriggered' } = {}) {
   const lang = state.settings.language;
@@ -854,6 +765,7 @@ export { buildMushafSheet } from './mushafSheet.js';
 // The renderer reaches the key through the function it already resolved, so no second import and no
 // second copy of "what the page reads" that could drift from this one.
 renderMushaf.renderKey = mushafRenderKey;
+export { mushafRenderKey };
 
 // (v5.17.21, FIXED) mushafRoutePage rides the facade too: the app layer
 // resolves the mushaf route's page through this module (handlers/quran.js

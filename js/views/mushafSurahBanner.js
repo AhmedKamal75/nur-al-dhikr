@@ -15,6 +15,7 @@
  * and tests/mushafText.test.js proves it is that ayah's own bytes.
  */
 import { t } from '../core/i18n.js';
+import { surahNamesFaceLoaded } from '../domain/surahNamesFace.js';
 import { ayahCountPhrase } from '../core/i18n/plural.js';
 import { escapeHTML } from '../core/utils.js';
 import { buildBismillahHTML } from './tafsirPanel.js';
@@ -81,4 +82,32 @@ export function mushafSurahBannerHTML(state, chapter, lang, { showBanner, withBi
               })
             : ''
         }`;
+}
+
+/**
+ * (2026-12-30) THE STRIP RENDERS THE STATE IT IS IN.
+ *
+ * `scheduleBandFacePass` stamps `data-cartouche="1"` on the FIRST strip-surah in
+ * the document once the surah-names face has loaded, and the CSS shows the
+ * composed cartouche only under that attribute. A drag preview is rendered
+ * after that pass has already run, so its strip never got the stamp and fell
+ * back to plain text - a strip 20.8px tall against the settled page's 23.8px,
+ * which pushed the whole drawn page 3px up during the drag and dropped it back
+ * at the settle. Measured page 4 -> 5 at 390x844: preview strip 20.8 / text top
+ * 42.8, settled strip 23.8 / text top 45.8; in Arabic the same 3px is 5px.
+ *
+ * The question is asked of the font SET, not with `document.fonts.check`: check
+ * answers TRUE for a family that is not in the set at all, and this face is
+ * constructed in JS after its woff2 arrives, so check said ready while the strip
+ * hid the plain name behind a serif number. surahNamesFaceLoaded asks whether the
+ * face is there and loaded, so a render before it lands gets the plain name.
+ */
+export function surahNamesReady() {
+  try {
+    return typeof document !== 'undefined' && document.fonts
+      ? surahNamesFaceLoaded(document.fonts)
+      : false;
+  } catch {
+    return false;
+  }
 }

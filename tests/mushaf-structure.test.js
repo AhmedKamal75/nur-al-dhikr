@@ -47,6 +47,10 @@ test('E: mushafReader.js imports only layers + its extracted parts', () => {
     // fit, extracted when the page became a facsimile of the printed page
     // instead of a justified text block. Extracted, not exempted.
     './mushafGlyphPage.js',
+    // (2026-12-31) the render key, extracted when the draw-count work took the
+    // reader over its 800-line cap. Extracted, not exempted, and it imports
+    // layers only - the key reads what the page reads.
+    './mushafRenderKey.js',
     // (2026-12-30) the translation tray, extracted at the cap after the strip
     // and face fixes pushed this file over it. Extracted, not exempted - and the
     // helpers it needs are imports, so the move is the component and nothing

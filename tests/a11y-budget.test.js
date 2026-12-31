@@ -75,6 +75,10 @@ describe('accessibility budget (static)', () => {
       // inside the page, no document structure of its own - the page owns the
       // heading and the band. Extracted from the reader, same precedent.
       'mushafGlyphPage.js',
+      // (2026-12-31) the render key is pure logic: it returns a string the
+      // renderer compares and draws no markup at all. Extracted from the
+      // reader when the draw-count work took it over its line cap.
+      'mushafRenderKey.js',
       'playerBar.js',
       'installRow.js',
       'studyTray.js',
