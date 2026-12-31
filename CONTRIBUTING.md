@@ -3,9 +3,47 @@
 Thanks for your interest. This project is deliberately small in process:
 vanilla code, executable documentation, and gates that run everywhere.
 
-## Before a design decision
+Six rules. They are not style. They are the difference between a change that holds and a change that looks like it does.
 
-No design or behaviour decision ships without two inputs behind it: the council's independent read, and what the best competing app does. Both are recorded in the change that carries the decision. A decision with neither is not ready for review, however small it looks. This applies to every agent working on this repository, not only to the one who took the request.
+## 1. The council and the competitor come before the decision
+
+No design or behaviour decision ships without two inputs behind it: the council's independent read, and what the best competing app does. Both are recorded in the change that carries the decision. A decision with neither is not ready for review, however small it looks.
+
+Evidence: 29 December, the owner made this a core tenet, not a preference.
+
+## 2. A guard that runs is not a guard that binds
+
+Every guard is proven by breaking the thing it guards and watching it go red, on the head it was written for. A test that passes on the broken tree is a comment with a runner around it.
+
+Evidence: the leave-and-return test passed on a2f361ee until its first visit was given 1.5s to settle (23757604 rewrote it to assert the draw, and it fails on a2f361ee with no draw at all); the offline-clear spec asserted a sentence the app no longer prints - it looked for "116 of 116 files missing on this device" while the screen reads "Not downloaded" - and 74be849d rewrote it to assert the fact instead of the wording; and on 31 December the reviewer proved two rewritten guards by breaking what they guard, renaming the name span so the cartouche test went red and defaulting the juz digits so the juz-label test went red.
+
+## 3. Every claim carries its measurement
+
+A number without an instrument is an opinion. "Faster", "fixed", "works" are not findings. State the instrument, the conditions and the number, or say you did not measure.
+
+Evidence: the 800-line cap was crossed at 435a0e6c and stayed red through three heads because nobody ran the guard (803, 855, 865 lines; found by the push leg, not by the review); the render key was found incomplete three separate times by enumeration - the spread read from a field nobody sets, elder mode, then the fullscreen chrome's own inputs - and closed only by a test that adds a field nobody has thought of to each slice and demands the key move (tests/mushaf-render-key.test.js).
+
+## 4. Fix the cause, not the symptom
+
+A second code path that remembers to do the thing is not a fix; it is the next bug. One door, and it is idempotent.
+
+Evidence: three handlers dispatched the mushaf index without its line grid (handlers/audio.js, handlers/quranAudio.js, handlers/quran.js), and ensureMushafMeta's early return meant nothing ever healed it. The fix was to close the door, not to add a fourth caller that remembered.
+
+## 5. Extract, don't exempt
+
+A threshold moves by making the thing smaller, never by raising the cap. If a file is at its limit, the code moves out; the limit stays.
+
+Evidence: mushafReader.js was capped at 800. The render key moved to js/views/mushafRenderKey.js and the page article to js/views/mushafPageArticle.js. The cap was never touched.
+
+## 6. Never tell the reader something untrue
+
+An honest wait beats a plausible page. A skeleton says "wait"; a fallback that draws the right words on the wrong lines says nothing and lies.
+
+Evidence: the reflow fallback was deleted in v5.17.347 on the owner's screenshot of page 534. A missing grid waits; a failed grid offers the retry control. It never draws something that looks like the page and is not.
+
+## Before a release
+
+The reviewer answers one question before approving: which of these six does this change test, and how. A change that touches none of them needs no ceremony; a change that touches one without saying how is not ready.
 
 ## Setup
 
@@ -21,6 +59,8 @@ npm run push:green     # suite + format:check, then push, then PROVE it landed
 ```
 
 ### Pushing
+
+This section is rule 3 in practice: a push that is not proven to have landed is a claim with no instrument behind it.
 
 Push only through `npm run push:green`. It runs the suite and `format:check`
 under `set -euo pipefail`, pushes, and then checks that `HEAD` equals
@@ -40,6 +80,8 @@ never ships; `data/` and `assets/icons/` are git-ignored build/packaging
 inputs — don't commit them.
 
 ## Rules that matter
+
+The numbered list below is the repository's operational rules - how to serve it, how to ship it, what must never be committed. They serve the six rules above rather than competing with them: item 6 is rule 3 applied to scripture, and item 7 is rule 5 applied to generators.
 
 1. **Read [ARCHITECTURE.md](ARCHITECTURE.md) first.** Layer rules
    (`app → core/domain/services/ui/views`), one-directional data flow,
