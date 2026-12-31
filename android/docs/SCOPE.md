@@ -14,7 +14,7 @@ recitation.
 This is a scope decision taken when the app was started, not an unfinished piece of
 it. The native app was asked for as a native reader with its own surfaces - the
 prayer countdown, the times, the adhkar, the widget, the alerts - carrying the deep
-reading inside it. The reading *tools* stayed on the web, where they already existed
+reading inside it. The reading _tools_ stayed on the web, where they already existed
 and where the text, the translations and the recitation audio are maintained.
 
 What that means in the app, so it is not discovered by surprise:

@@ -17,10 +17,13 @@ import java.io.File
  * source tree. The next reminder type cannot invent its own permission behaviour: it
  * has to call the one component, or the build stops.
  *
- * The two allowed readers are the pair the design is made of:
- * - `ui/PermissionAsk.kt` raises the request and is the only place a result launcher
- *   may exist, which is what keeps "close our surface first, ask two frames later"
- *   true for every caller.
+ * The allowed files are the pair the design is made of, plus the second ask that landed
+ * with the alerts screen:
+ * - `ui/PermissionAsk.kt` raises the notification request, which is what keeps "close our
+ *   surface first, ask two frames later" true for every caller.
+ * - `ui/LocationAsk.kt` raises the location request the alerts screen needs. It exists
+ *   because the prayer times cannot be computed without a place; it is not an exception
+ *   to the rule, it is the second of the two asks, and the allowlist below names both.
  * - `alerts/AlertPermissions.kt` answers whether the app may post, and never asks.
  */
 class PermissionAskGuardTest {
