@@ -525,7 +525,7 @@ export function renderMushaf(state, { preview = false, trigger = 'untriggered' }
     <h1 class="sr-only">${t('mushaf.title', lang)}</h1>
     ${topbar}
     ${hifzBar}
-    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};">
+    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};${committedFitStyle(surfaceFitKey(prefs), rightPage)}">
       ${bookHTML}
     </div>
     ${studyRail}

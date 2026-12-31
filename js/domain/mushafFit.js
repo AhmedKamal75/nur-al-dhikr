@@ -50,9 +50,15 @@ export function mushafFitKey(prefs, box) {
  *  surface is sized in dvh (quran.css, `.view--mushaf-fullscreen`), so a mobile
  *  toolbar collapse really does change this box - and then re-measuring is the
  *  correct answer, not a flicker to live with. */
-export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-wrap') {
+export function surfaceFitKey(prefs, selector = '') {
   if (typeof document === 'undefined') return mushafFitKey(prefs, null);
-  const el = document.querySelector(selector);
+  // The fullscreen surface wins when it is on screen, otherwise the windowed
+  // reader's wrap. A combined selector returns whichever is first in the
+  // document, and during the switch to fullscreen a stale windowed wrap can come
+  // first.
+  const el =
+    document.querySelector(selector || '[data-mushaf-fs] .mushaf-page-wrap') ||
+    (selector ? null : document.querySelector('.view--mushaf .mushaf-page-wrap'));
   return mushafFitKey(prefs, el ? { w: el.clientWidth, h: el.clientHeight } : null);
 }
 
@@ -85,7 +91,17 @@ export function committedFitScale(key = '', page = '') {
     const exact = byPage.get(`${k}#${pg}`);
     if (exact) return exact;
   }
-  return last.scale && last.key === k ? last.scale : '';
+  if (last.scale && last.key === k) return last.scale;
+  // (2026-12-31) A BOX CHANGE KEEPS THE SCALE; A SETTINGS CHANGE DOES NOT. The
+  // key is `auto|manual:fontScale:WxH`, so entering or leaving fullscreen changes
+  // only the box and used to render nothing at all - measured: pressing the
+  // fullscreen button from the windowed reader left the page at base type,
+  // 12.558px, at 150ms and still at 3s, because no fit had ever been committed
+  // for the new box. The setting is what the key was built to guard; the box is
+  // a frame the fit corrects a frame later.
+  const sameSetting = (a, b) => String(a).split(':').slice(0, 2).join(':') === String(b).split(':').slice(0, 2).join(':');
+  if (last.scale && sameSetting(last.key, k)) return last.scale;
+  return '';
 }
 
 /** The style fragment a fullscreen wrap renders so a patch cannot drop it. */

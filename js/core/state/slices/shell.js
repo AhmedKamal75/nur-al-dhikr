@@ -140,12 +140,13 @@ export function reduceShell(state, action) {
         // so the page IS the landing state. Only an ARRIVAL changes the mode: a
         // page turn or a parameter change while the reader is already here keeps
         // whatever they chose, including leaving fullscreen.
-        mushafFullscreen:
-          view === VIEWS.MUSHAF
-            ? state.activeView === VIEWS.MUSHAF
-              ? !!state.mushafFullscreen
-              : true
-            : false,
+        // (2026-12-31) FULLSCREEN IS A BUTTON, NOT THE LANDING STATE. Arriving at
+        // the mushaf used to force it true whatever was stored, so a reader who
+        // left fullscreen got it back on the next visit and the button fought the
+        // router. The owner ruled on 31 December that the windowed reader is the
+        // default and fullscreen is entered by pressing a button: the arrival now
+        // carries the stored value through, and the stored default is false.
+        mushafFullscreen: view === VIEWS.MUSHAF ? !!state.mushafFullscreen : false,
         // (v4.5) reader immersive is likewise a reading gesture tied to
         // THIS view — leaving the classic reader restores the shell.
         readerImmersive: view === VIEWS.QURAN ? !!state.readerImmersive : false,

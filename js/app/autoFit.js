@@ -1566,7 +1566,12 @@ export function updateMushafAutoFitLifecycle(state) {
     scheduleGlyphPagePass();
     scheduleBandFacePass();
   }
-  const shouldRun = state.mushafFullscreen === true && state.activeView === VIEWS.MUSHAF;
+  // (2026-12-31) THE FIT RUNS FOR WHICHEVER CONTEXT IS SHOWING. Gated on fullscreen,
+  // the windowed reader was laid out and never fitted: nothing wrote
+  // --mushaf-fit-scale or --mushaf-row-pitch, so the page fell back to the
+  // stylesheet's 8.05cqw pitch and the raw slider scale. pageWrapEls() already
+  // falls back from the fullscreen wrap to any live wrap.
+  const shouldRun = state.activeView === VIEWS.MUSHAF;
   if (shouldRun) activateMushafAutoFit();
   else deactivateMushafAutoFit();
 }
