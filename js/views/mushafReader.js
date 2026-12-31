@@ -505,7 +505,7 @@ export function renderMushaf(state, { preview = false, trigger = 'untriggered' }
     return `
   <section class="view view--mushaf view--mushaf-fullscreen" data-mushaf-fs>
     <h1 class="sr-only">${t('mushaf.title', lang)}</h1>
-    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};${committedFitStyle(surfaceFitKey(prefs))}">
+    <div class="mushaf-page-wrap" data-mushaf-paper="${paper.id}" style="--mushaf-paper-bg:${paper.bg};--mushaf-paper-ink:${paper.ink};--mushaf-paper-border:${paper.border};${committedFitStyle(surfaceFitKey(prefs), rightPage)}">
       ${bookHTML}
     </div>
     ${buildFullscreenControls(state, rightPage, leftPage, headerChapter, pageSurahs, canPrev, canNext, lang)}

@@ -18,6 +18,16 @@
  */
 
 let last = { scale: '', key: '' };
+/**
+ * The fit measured for a page, under a surface key. The single slot above answers
+ * "what was the last fit on this surface", which is right for a forward turn -
+ * the prepared stage measures the page about to be shown - and wrong for a
+ * backward one, where the last fit belongs to the page the reader is leaving.
+ * Measured: prev painted page 2 at 1.493 while the same page in the same box was
+ * 1.828 from the forward pass, because 1.493 was page 4's prepared scale.
+ */
+const byPage = new Map();
+const PAGE_MEMORY_MAX = 64;
 
 /** The decision a fit was measured under. A page turn and a viewport change are
  *  neighbours of the right answer, so a held scale is a better frame than none;
@@ -47,7 +57,7 @@ export function surfaceFitKey(prefs, selector = '[data-mushaf-fs] .mushaf-page-w
 }
 
 /** Called by the auto-fit engine on every commit. */
-export function rememberMushafFit(scale, key = '') {
+export function rememberMushafFit(scale, key = '', page = '') {
   const k = String(key);
   // (2026-12-31) AN UNKEYED COMMIT IS NOT A CLAIM ABOUT THE SURFACE ON SCREEN.
   // The prepared stage's fit runs with no key, and it used to overwrite the
@@ -58,20 +68,29 @@ export function rememberMushafFit(scale, key = '') {
   // is real, but it is about a stage, and a stage does not get to erase what the
   // surface renders from.
   if (!k && last.key) return;
-  last = {
-    scale: scale == null || scale === '' ? '' : String(scale),
-    key: k,
-  };
+  const s = scale == null || scale === '' ? '' : String(scale);
+  last = { scale: s, key: k };
+  const pg = String(page ?? '');
+  if (pg && s) {
+    byPage.set(`${k}#${pg}`, s);
+    if (byPage.size > PAGE_MEMORY_MAX) byPage.delete(byPage.keys().next().value);
+  }
 }
 
 /** The last committed scale for this setting, or '' when there is none. */
-export function committedFitScale(key = '') {
-  return last.scale && last.key === String(key) ? last.scale : '';
+export function committedFitScale(key = '', page = '') {
+  const k = String(key);
+  const pg = String(page ?? '');
+  if (pg) {
+    const exact = byPage.get(`${k}#${pg}`);
+    if (exact) return exact;
+  }
+  return last.scale && last.key === k ? last.scale : '';
 }
 
 /** The style fragment a fullscreen wrap renders so a patch cannot drop it. */
-export function committedFitStyle(key = '') {
-  const scale = committedFitScale(key);
+export function committedFitStyle(key = '', page = '') {
+  const scale = committedFitScale(key, page);
   return scale ? `--mushaf-fit-scale:${scale};` : '';
 }
 

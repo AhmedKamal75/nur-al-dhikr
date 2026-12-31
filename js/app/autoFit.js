@@ -277,6 +277,9 @@ function widestInk(textEl) {
 const wrapBox = (wrap) => ({ w: wrap.clientWidth, h: wrap.clientHeight });
 
 function fitOneWrap(wrap, fitKey = '') {
+  // Which page this wrap is showing: the fit is remembered against it, so a
+  // backward turn renders the page it is going TO at that page's own scale.
+  const fitPage = wrap.querySelector('.mushaf-page')?.dataset.page || '';
   // (2026-12-28) A FIT DOES NOT START WHILE ONE IS SETTLING. Writing the row pitch
   // changes the wrap's content height, which fires the ResizeObserver, which asked
   // for another fit - and each new fit grew the type again from its own starting
@@ -496,7 +499,7 @@ function fitOneWrap(wrap, fitKey = '') {
   // a box the natural row already fits.
   wrap.dataset.mushafFit = 'settling';
   wrap.dataset.mushafFitGen = String(gen);
-  rememberMushafFit(effective, fitKey);
+  rememberMushafFit(effective, fitKey, fitPage);
   // A BISECTION ON THE INK, not a ratio step. The ratio is right for a justified
   // row, whose width is proportional to the type, and wrong for a CENTRED page:
   // Al-Fatihah and Al-Baqarah's opening grow in discrete steps, so page 2 read
@@ -588,7 +591,7 @@ function fitOneWrap(wrap, fitKey = '') {
         wrap.style.setProperty('--mushaf-fit-scale', String(lo));
         effective = lo;
         lastAutoFit = lo;
-        rememberMushafFit(lo, fitKey);
+        rememberMushafFit(lo, fitKey, fitPage);
         afterPaint(() => settle(pass));
         return;
       }
@@ -648,7 +651,7 @@ function fitOneWrap(wrap, fitKey = '') {
         wrap.style.setProperty('--mushaf-fit-scale', String(lo));
         effective = lo;
         lastAutoFit = lo;
-        rememberMushafFit(lo, fitKey);
+        rememberMushafFit(lo, fitKey, fitPage);
         afterPaint(() => settle(INK_PASS_MAX));
         return;
       }
@@ -699,7 +702,7 @@ function fitOneWrap(wrap, fitKey = '') {
           wrap.style.setProperty('--mushaf-fit-scale', String(stepped));
           effective = stepped;
           lastAutoFit = stepped;
-          rememberMushafFit(stepped, fitKey);
+          rememberMushafFit(stepped, fitKey, fitPage);
           afterPaint(() => settle(pass + 1));
           return;
         }
@@ -719,7 +722,7 @@ function fitOneWrap(wrap, fitKey = '') {
     wrap.style.setProperty('--mushaf-fit-scale', String(next));
     effective = next;
     lastAutoFit = next;
-    rememberMushafFit(next, fitKey);
+    rememberMushafFit(next, fitKey, fitPage);
     afterPaint(() => settle(pass + 1));
   };
   if (typeof requestAnimationFrame === 'function') {
