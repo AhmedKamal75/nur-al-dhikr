@@ -1,3 +1,7 @@
+# v5.17.412 - The page you turn to arrives at its own size
+
+- A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.
+
 # v5.17.411 - bookkeeping
 
 - No change to what the app shows. One assertion in the unit suite encoded the rule this afternoon replaced, so a bookkeeping release could not be cut; it now names the newest entry that carries a bullet, which is the last thing a reader was told.

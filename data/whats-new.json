@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.412",
+      "title": "The page you turn to arrives at its own size",
+      "titleAr": null,
+      "date": "2026-12-31",
+      "en": "A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.",
+      "ar": "الصفحة الجديدة بقت بتوصل بحجمها الصح من أول لحظة، مفيش ثانية التأخير اللي كانت بتحصل لما تسحب بسرعة."
+    },
+    {
       "version": "5.17.409",
       "title": "You can see who recites what",
       "titleAr": "تشوف مين بيقرأ إيه",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "Starting a recitation on the mushaf page now keeps play, pause, next and a way out on screen, without leaving the page.",
       "ar": "لما تشغّل تلاوة وانت جوه صفحة المصحف، بقى عندك أزرار التشغيل والإيقاف والتالي، وخروج من غير ما تسيب الصفحة."
-    },
-    {
-      "version": "5.17.405",
-      "title": "A page turn draws the page once",
-      "titleAr": "تقليب المصحف بقى أخف",
-      "date": "2026-12-31",
-      "en": "Turning a mushaf page is lighter now: the page is drawn once instead of three times.",
-      "ar": "تقليب صفحات المصحف بقى أخف. الصفحة بتترسم مرة واحدة بدل تلاتة."
     }
   ]
 }

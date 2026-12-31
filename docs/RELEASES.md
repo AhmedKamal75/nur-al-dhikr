@@ -24,6 +24,14 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.412 - The page you turn to arrives at its own size
+
+- A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.
+  Arabic: الصفحة الجديدة بقت بتوصل بحجمها الصح من أول لحظة، مفيش ثانية التأخير اللي كانت بتحصل لما تسحب بسرعة.
+  Date: 2026-12-31
+
+Reviewed before the merge: agentmsg-01MB6BQ7BVKSEFK8CMQ70WQ7DZ
+
 ## v5.17.411 - bookkeeping
 
 No change to what the app shows. One assertion in the unit suite said the card's newest row must be the
