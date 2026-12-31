@@ -425,6 +425,8 @@ export const ar = {
   'audio.reciteVerseFailed':
     'تعذر تحميل إحدى الآيات فتوقفت التلاوة. اضغط تشغيل للاستئناف من حيث توقفت.',
   'audio.verseVoiceNotice': 'مفيش عندنا تلاوة آية بآية بصوت {chosen}، فالتلاوة الآن بصوت {voice}.',
+  'audio.verseVoiceRow': 'صوت تلاوة الآيات',
+  'audio.fullSurahRow': 'قارئ التلاوة الكاملة',
   'audio.verseVoicePair': 'تلاوة الآيات بصوت {voice}، والتلاوة الكاملة اللي اخترتها بصوت {chosen}.',
   'audio.fallbackVoice': 'تعذر الوصول إلى خادم القارئ — يتم التشغيل بصوت {name} بدلاً منه.',
   'audio.verseFallbackSurah': 'تعذر تشغيل التلاوة آيةً بآية — يتم تشغيل السورة كاملة بدلاً من ذلك.',

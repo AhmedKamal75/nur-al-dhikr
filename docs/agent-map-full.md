@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 321 — data files: 34 — tests: 491
+- js modules: 321 — data files: 34 — tests: 492
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -2869,7 +2869,7 @@ job: Reciters & offline downloads: - searchable catalog of 312 mushafs (mp3quran
 - exports: `resumeBannerHTML` (function), `AUDIO_RECENT_MAX` (const), `renderAudio` (function)
 - emits: `audio-audition-toggle`, `audio-batch-dismiss`, `audio-batch-stop`, `audio-catalog-all`, `audio-catalog-more`, `audio-delete-moshaf`, `audio-delete-surah`, `audio-download-all`, `audio-play-moshaf`, `audio-remove-custom`, `audio-select-moshaf`, `audio-sleep-cycle`, `playlist-create`, `playlist-delete`, `playlist-move-item`, `playlist-play`, `playlist-remove-item`, `playlist-rename`, `set-setting`, `surah-play` (+ dynamic `data-action="${...}"`)
 - handles: —
-- i18n: `audio.allDone`, `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadFile`, `audio.fileModeNote`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce`, `audio.noResultsHint` (+41 more)
+- i18n: `audio.allDone`, `audio.batchResume`, `audio.batchResumeGo`, `audio.batchStop`, `audio.catalogAll`, `audio.catalogCount`, `audio.catalogNext`, `audio.customHint`, `audio.customName`, `audio.customNamePh`, `audio.customServer`, `audio.customTitle`, `audio.deleteAll`, `audio.deleteFile`, `audio.downloadFile`, `audio.fileModeNote`, `audio.fullSurahRow`, `audio.loopMode`, `audio.loopNeedsSession`, `audio.loopOnce` (+43 more)
 - routes: `VIEWS.QURAN`
 
 ### `js/views/ayahStudy.js`
@@ -10084,6 +10084,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verse-voice-notice.test.js` — the app says why a verse session plays a voice other than the full-surah reciter the reader chose, and says it once per pair. (2026-12-31, Main) The report: a reader chose Saleh al Taleb, played Ya-S… (pins: `../js/core/config/quran.js`, `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/core/state/actions.js`, `../js/core/state/store.js`, `../js/services/surahPlayback.js`)
 - `tests/verseAudio.test.js` — item 18 (verse audio offline) gates: 1. verseKey shapes IDs; the verse layer degrades silently without IndexedDB (no-idb / null / false / []); (pins: `../js/core/config.js`, `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/audioStore.js`, `../js/views/audioManager.js`)
 - `tests/view-boundary.test.js` — F-013 prerequisite, permanent. The Mushaf view is the heaviest module in the app, and five app-layer modules used to import it just to set two one-shot animation tokens — (pins: `../js/ui/readingTokens.js`)
+- `tests/voice-pair-row.test.js` — the audio settings panel says, in the reader's own words, which voice the verses use and which reciter the full surah uses. (2026-12-31, Main) A toast shown once per pair can be missed forever, so th… (pins: `../js/core/config/quran.js`, `../js/core/i18n.js`, `../js/core/state/initial.js`, `../js/services/surahPlayback.js`, `../js/views/audioManager.js`)
 - `tests/whats-new.test.js` — C40 (v5.17.224): the What's new surface. data/whats-new.json is generated from docs/RELEASES.md (staleness is a test failure), About lists the last five passively, Arabic shows the (pins: `../js/app/lazyData.js`, `../js/app/updatePrompt.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/whatsNew.js`, `../js/views/about.js`)
 - `tests/word-follow-spike.test.js` — (v5.11.0 B) pins the pure shapes behind the word-follow spike: segment normalization (drop hostile rows, never repair), audio URL validation, and the feasibility verdict. The live (pins: —)
 - `tests/word-study-failure-state.test.js` — (v5.17.368, reviewer) The word sheet's failure state. With every word-study file blocked the sheet kept its title, the word and the verse, dropped every heading, and printed "grammar and roots appear… (pins: `../js/core/i18n/en.js`, `../js/views/tafsirPanel.js`)

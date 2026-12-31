@@ -460,6 +460,8 @@ export const en = {
     'A verse failed to load, so the recitation stopped. Tap play to resume from where it stopped.',
   'audio.verseVoiceNotice':
     'We don\u2019t have verse-by-verse recitation in {chosen}\u2019s voice, so reciting with {voice}.',
+  'audio.verseVoiceRow': 'Verse-by-verse voice',
+  'audio.fullSurahRow': 'Full-surah reciter',
   'audio.verseVoicePair':
     'Verse-by-verse recitation uses {voice}. Your full-surah reciter is {chosen}.',
   'audio.fallbackVoice': 'Reciter server unreachable \u2014 playing {name} instead.',
