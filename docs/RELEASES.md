@@ -22,6 +22,18 @@ shape how an entry has to be written:
   the file is newest-first, and anything cutting a release by hand should not
   assume the first line of the file is the last entry.
 
+## v5.17.403 - A reader who copies a link is now told the link copied
+
+Date: 2026-12-31
+
+- A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.
+
+Arabic title: نسخ رابط الآية يعطي تأكيدًا تراه
+
+Arabic: كان الرابط يُنسخ بالفعل، لكن رسالة التأكيد كانت تُخفى وأنت داخل صفحة المصحف، فلم تكن تراها. الآن تظهر لك فوق الصفحة.
+
+Reviewed before the merge: agentmsg-01MB4TBJE8WVW5JNFZA69XJ7CQ
+
 ## v5.17.402 - The pages you are about to turn to start loading before you get there, on any phone
 
 Date: 2026-12-31

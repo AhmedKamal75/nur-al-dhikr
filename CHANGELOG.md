@@ -1,3 +1,7 @@
+# v5.17.403 - A reader who copies a link is now told the link copied
+
+- A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.
+
 # v5.17.402 - The pages you are about to turn to start loading before you get there, on any phone
 
 - The pages you are about to turn to start loading before you get there, including on a phone whose browser will not say what kind of connection it is on. The timing log shows which way it is behaving.

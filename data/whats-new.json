@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.403",
+      "title": "A reader who copies a link is now told the link copied",
+      "titleAr": "نسخ رابط الآية يعطي تأكيدًا تراه",
+      "date": "2026-12-31",
+      "en": "A reader who copies a link from a verse is now told that the link copied. The link was copied all along, but the confirmation was hidden while the reader was on the page, and it now appears over it.",
+      "ar": "كان الرابط يُنسخ بالفعل، لكن رسالة التأكيد كانت تُخفى وأنت داخل صفحة المصحف، فلم تكن تراها. الآن تظهر لك فوق الصفحة."
+    },
+    {
       "version": "5.17.402",
       "title": "The pages you are about to turn to start loading before you get there, on any phone",
       "titleAr": "الصفحات اللي جاية بقت بتتحمّل قبل ما توصلها",
@@ -32,14 +40,6 @@
       "date": "2026-12-30",
       "en": "The timing log now says what it measures and what it does not. A line it did not measure no longer prints as a zero, a part of the app it does not cover yet says so instead of going quiet, and the numbers are the first thing you see when you open it.",
       "ar": "سجل الأداء بقى بيقول اللي بيقيسه واللي لسه. السطر اللي مامتقاسش مابقاش يطلع صفر، والجزء اللي لسه مش متغطي بقى يقول كده بدل ما يسكت، والأرقام بقت أول حاجة تشوفها لما تفتحه."
-    },
-    {
-      "version": "5.17.398",
-      "title": "The timing log is in Settings, under Developer options",
-      "titleAr": "سجل الأداء بقى في الإعدادات",
-      "date": "2026-12-30",
-      "en": "The timing log is now in Settings, under Developer options, and it reaches more of the app than the mushaf did. It also says in its own panel which parts of the app it does not cover yet, so a quiet log is not mistaken for a fast app. And the slowest line now names the slowest thing, including a stall you feel.",
-      "ar": "سجل الأداء بقى في الإعدادات تحت «خيارات المطوّر»، وبيوصل لأكتر من المصحف. وبيقول في اللوحة نفسها إيه اللي لسه مش متغطي، عشان السجل الساكت ما يتفهمش إن البرنامج سريع. وأبطأ سطر بقى بيسمّي أبطأ حاجة فعلاً، حتى لو كانت وقفة حاسس بيها."
     }
   ]
 }
