@@ -3,7 +3,7 @@ package com.nuraldhikr.app
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.nuraldhikr.app.ui.SettingsScreen
@@ -50,19 +50,23 @@ class PaletteRowTest {
             }
         }
 
+        // NON-THROWING ON PURPOSE. `assertIsDisplayed()` aborts the loop on the first
+        // swatch that fails, so "collect them all and report together" was a comment
+        // about the intent and not what the code did: the first version named one
+        // swatch out of the three that were off the edge. `isDisplayed()` returns a
+        // boolean, so every palette gets looked at and the assertion at the end speaks
+        // once for the whole set.
         val offScreen = mutableListOf<String>()
         Palette.entries.forEach { palette ->
             rule.runOnIdle { chosen = palette }
             rule.waitForIdle()
-            Palette.entries.forEach { option ->
-                val node = rule.onNodeWithTag("palette-${option.id}", useUnmergedTree = true)
-                try {
-                    node.assertIsDisplayed()
-                } catch (failure: AssertionError) {
-                    // Reported together at the end, so a reader sees the whole set that
-                    // fell off the screen rather than only the first one to fail.
-                    offScreen += "${option.id} (while ${palette.id} was chosen): ${failure.message}"
+            val missing = Palette.entries
+                .filterNot { option ->
+                    rule.onNodeWithTag("palette-${option.id}", useUnmergedTree = true).isDisplayed()
                 }
+                .map { it.id }
+            if (missing.isNotEmpty()) {
+                offScreen += "while ${palette.id} was chosen: ${missing.joinToString(", ")}"
             }
         }
 
