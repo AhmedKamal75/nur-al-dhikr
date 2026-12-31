@@ -18,6 +18,7 @@ import {
 } from '../storage.js';
 import { initialState, pickPersisted, PERSISTED_KEYS } from './initial.js';
 import { reduce } from './reducer.js';
+import { checkSlices } from './sliceWatch.js';
 import { sanitizeRestoredPayload, freshSessionCounters, isFuturePayload } from './restore.js';
 
 /**
@@ -399,6 +400,11 @@ class Store {
   dispatch(action) {
     const prev = this.state;
     const next = reduce(prev, action);
+    // (2026-12-31, Main) BEFORE THE NO-OP RETURN, because an in-place mutation often leaves the
+    // reducer returning the same state object - which is exactly the case this has to see. The
+    // dispatch is the only place that holds the action, so it is the only place that can say which
+    // one carried the mutation; the guard itself has no way to name it.
+    checkSlices(next, action?.type);
     if (next === prev) return; // no-op action, skip render + persist churn
     const persistedChanged = this._persistedChanged(prev, next);
     this.state = next;

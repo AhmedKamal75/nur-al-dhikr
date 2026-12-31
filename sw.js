@@ -11,7 +11,7 @@
  *    network. offline.html is the last-resort fallback.
  */
 
-const VERSION = 'nur-al-dhikr-v5.17.408';
+const VERSION = 'nur-al-dhikr-v5.17.409';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 /**
@@ -351,6 +351,7 @@ const APP_SHELL = [
   'js/views/onboardingPanel.js',
   'js/views/mushafReader.js',
   'js/views/mushafSurahBanner.js',
+  'js/core/state/sliceWatch.js',
   'js/views/mushafRenderKey.js',
   'js/views/mushafPageArticle.js',
   'js/views/mutashabihat.js',

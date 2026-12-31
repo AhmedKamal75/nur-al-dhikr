@@ -14,8 +14,9 @@
 import { t, isRTL } from '../core/i18n.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML, highlightMatch, pickLocale, toEasternArabicNumerals } from '../core/utils.js';
-import { QURAN_RECITERS } from '../core/config/quran.js';
+import { QURAN_RECITERS, reciterDisplayName } from '../core/config/quran.js';
 import {
+  verseVoiceFor,
   queueSignature,
   normalizeRepeat,
   normalizeLoop,
@@ -353,9 +354,42 @@ export function renderAudio(state) {
   // List/Word/Audio switch carries the hop back to the mushaf and the
   // reader with existing navigate actions only — no new view, no new
   // handler, no interstitial. The Audio segment is active here.
+  // (2026-12-31, Main) THE TWO PREFERENCES, SIDE BY SIDE, WHERE THEY ARE SET.
+  // A reader who wonders why the verse session plays a different voice goes where the voice is chosen,
+  // and this reads the SAME state the notice and the console bar read: verseVoiceFor(settings.reciter)
+  // is what verse playback will use, and settings.audio.moshafId is the full-surah choice. When both
+  // resolve to one person the two lines simply carry the same name - that is the state a reader most
+  // wants to confirm, so nothing here may look like a warning: no chip, no accent, no colour.
+  const verseVoiceName = reciterDisplayName(verseVoiceFor(state.settings.reciter).id, lang);
+  const fullSurahName = (() => {
+    const id = state.settings.audio?.moshafId;
+    // (2026-12-31, Main) TWO EMPTY STATES, AND THEY ARE DIFFERENT. A reader who has never chosen a
+    // full-surah reciter gets a word; an id we cannot name gets a dash. The dash is not "unavailable" -
+    // that would assert something about the reciter - it says we cannot say, and when the catalog has
+    // failed the same screen already carries the error and its retry. Never "loading": the row and the
+    // error state must not be on screen saying two different things, which is the fault 5.17.407 removed
+    // from the mushaf.
+    if (!id) return t('audio.voicePairNotSet', lang);
+    const found = findMoshaf(id, state.settings.customReciters || []);
+    if (found) return pickLocale({ en: found.nameEn, ar: found.nameAr }, lang);
+    return '\u2014';
+  })();
+  const voicePairRow = `
+    <dl class="voice-pair" data-voice-pair>
+      <div class="voice-pair__row">
+        <dt class="voice-pair__label">${t('audio.verseVoiceRow', lang)}</dt>
+        <dd class="voice-pair__value" data-voice-pair-verse>${escapeHTML(verseVoiceName)}</dd>
+      </div>
+      <div class="voice-pair__row">
+        <dt class="voice-pair__label">${t('audio.fullSurahRow', lang)}</dt>
+        <dd class="voice-pair__value" data-voice-pair-full>${escapeHTML(fullSurahName)}</dd>
+      </div>
+    </dl>`;
+
   return `
   <section class="view view--audio">
     <h1 class="view__title">${t('audio.title', lang)}</h1>
+    ${voicePairRow}
     <p class="view__subtitle">${t('audio.subtitle', lang)}</p>
     <div class="search-bar audio-search">
       <span class="search-bar__icon" aria-hidden="true">${icon('search', { size: 18 })}</span>

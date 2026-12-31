@@ -7,7 +7,7 @@
 import { claimSpeaker } from '../audioEngine.js';
 import { fetchJSON } from '../net.js';
 
-import { MUSHAF_META_URL, QURAN_META_URL, QURAN_RECITERS } from '../../core/config.js';
+import { QURAN_META_URL, QURAN_RECITERS } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
 import { actions, store } from '../../core/state.js';
 import { escapeHTML } from '../../core/utils.js';
@@ -19,8 +19,9 @@ import { rt } from '../rt.js';
 import * as mediaSession from '../../services/mediaSession.js';
 import * as player from '../../services/player.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
-import { loadCatalog, searchReciters } from '../../services/audioCatalog.js';
+import { findMoshaf, loadCatalog, searchReciters } from '../../services/audioCatalog.js';
 import { minuteCount, verseCount, digits } from '../../core/i18n/plural.js';
+import { reciterDisplayName } from '../../core/config/quran.js';
 
 /**
  * (v5.10.5) Start a verse-by-verse session for a surah, ensuring metadata
@@ -82,6 +83,50 @@ export async function startVerseSurah(
       speed: state.settings.audio?.verseRate ?? 1,
       baseVolume: state.settings.audio?.verseVolume ?? 1,
     });
+    // (2026-12-31, Main) THE APP NEVER PLAYS A DIFFERENT RECITER WITHOUT SAYING SO. Two ways a reader
+    // ends up hearing a voice that is not the one they think they chose: a stored verse id outside
+    // QURAN_RECITER_IDS is coerced to the default, and a reader who picked a full-surah reciter never
+    // had a verse voice of that reciter at all. Both get the same sentence, once, at the start of the
+    // session - and the {voice} it names is the same value the bar reads, so the two cannot disagree.
+    const now = store.getState();
+    // (2026-12-31, Main) THE SENTENCE IS ABOUT A SUBSTITUTION AND NOTHING ELSE. The old call passed
+    // the full-surah moshafId, and a difference between two catalogs' id strings for the same man was
+    // enough to produce a sentence about the reader. verseVoiceNotice now returns a notice only when
+    // verseVoiceFor says a substitution happened.
+    const notice = surahPlayback.verseVoiceNotice({
+      reciter: now.settings.reciter,
+      moshafId: now.settings.audio?.moshafId,
+    });
+    // (2026-12-31, Main) ONCE PER PAIR, THROUGH THE STORE. The pair we last told the reader about is
+    // an audio pref, so it persists with them and a restore keeps a pair quiet. Writing it here means
+    // the dispatch carries a new settings object - the slice watch reports an in-place write, and this
+    // is not one: the reducer replaces the slice, so the identity cache sees the change.
+    const noticeKey = surahPlayback.verseVoiceNoticeKey(notice);
+    const isNews = surahPlayback.verseVoiceNoticeIsNews(
+      notice,
+      now.settings.audio?.verseVoiceNoticeSeen
+    );
+    if (isNews) {
+      store.dispatch(
+        actions.updateSettings({
+          audio: { ...now.settings.audio, verseVoiceNoticeSeen: noticeKey },
+        })
+      );
+    }
+    if (notice && isNews) {
+      const langNow = now.settings.language;
+      const moshaf = findMoshaf(notice.chosenId, now.settings.customReciters || []);
+      const chosenName = moshaf
+        ? (langNow === 'ar' ? moshaf.nameAr || moshaf.nameEn : moshaf.nameEn || moshaf.nameAr) ||
+          String(notice.chosenId)
+        : reciterDisplayName(notice.chosenId, langNow);
+      showToast(
+        t(notice.kind === 'pair' ? 'audio.verseVoicePair' : 'audio.verseVoiceNotice', langNow, {
+          chosen: chosenName,
+          voice: reciterDisplayName(notice.voiceId, langNow),
+        })
+      );
+    }
   } catch (err) {
     console.error('[surah-playback] failed to start', err);
     const lang = store.getState().settings.language;

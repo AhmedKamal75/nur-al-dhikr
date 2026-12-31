@@ -458,6 +458,13 @@ export const en = {
   'audio.reciteStartFailed': 'Could not start recitation — check your connection and try again.',
   'audio.reciteVerseFailed':
     'A verse failed to load, so the recitation stopped. Tap play to resume from where it stopped.',
+  'audio.verseVoiceNotice':
+    'We don\u2019t have verse-by-verse recitation in {chosen}\u2019s voice, so reciting with {voice}.',
+  'audio.verseVoiceRow': 'Verse-by-verse voice',
+  'audio.fullSurahRow': 'Full-surah reciter',
+  'audio.voicePairNotSet': 'Not set',
+  'audio.verseVoicePair':
+    'Verse-by-verse recitation uses {voice}. Your full-surah reciter is {chosen}.',
   'audio.fallbackVoice': 'Reciter server unreachable \u2014 playing {name} instead.',
   'audio.verseFallbackSurah': 'Verse audio is unavailable \u2014 playing the full surah instead.',
   // v3.17 hifz: per-ayah repeat + skips on the recitation console
