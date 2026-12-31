@@ -462,6 +462,7 @@ export const en = {
     'We don\u2019t have verse-by-verse recitation in {chosen}\u2019s voice, so reciting with {voice}.',
   'audio.verseVoiceRow': 'Verse-by-verse voice',
   'audio.fullSurahRow': 'Full-surah reciter',
+  'audio.voicePairNotSet': 'Not set',
   'audio.verseVoicePair':
     'Verse-by-verse recitation uses {voice}. Your full-surah reciter is {chosen}.',
   'audio.fallbackVoice': 'Reciter server unreachable \u2014 playing {name} instead.',

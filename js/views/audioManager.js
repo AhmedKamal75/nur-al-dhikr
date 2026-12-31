@@ -363,12 +363,16 @@ export function renderAudio(state) {
   const verseVoiceName = reciterDisplayName(verseVoiceFor(state.settings.reciter).id, lang);
   const fullSurahName = (() => {
     const id = state.settings.audio?.moshafId;
-    if (!id) return '\u2014';
+    // (2026-12-31, Main) TWO EMPTY STATES, AND THEY ARE DIFFERENT. A reader who has never chosen a
+    // full-surah reciter gets a word; an id we cannot name gets a dash. The dash is not "unavailable" -
+    // that would assert something about the reciter - it says we cannot say, and when the catalog has
+    // failed the same screen already carries the error and its retry. Never "loading": the row and the
+    // error state must not be on screen saying two different things, which is the fault 5.17.407 removed
+    // from the mushaf.
+    if (!id) return t('audio.voicePairNotSet', lang);
     const found = findMoshaf(id, state.settings.customReciters || []);
     if (found) return pickLocale({ en: found.nameEn, ar: found.nameAr }, lang);
-    // Before the catalog lands there is no name to show, and a raw id in a reader's panel is worse
-    // than saying the name is coming: the audio list itself is skeletons at that moment.
-    return t('common.loading', lang);
+    return '\u2014';
   })();
   const voicePairRow = `
     <dl class="voice-pair" data-voice-pair>
