@@ -3,6 +3,8 @@ package com.nuraldhikr.app.ui
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -44,6 +46,7 @@ import com.nuraldhikr.app.ui.theme.ThemeMode
  * offers yet, and it belongs here rather than on the screen a reader opens to
  * see the next prayer.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     themeMode: ThemeMode,
@@ -115,7 +118,20 @@ fun SettingsScreen(
             text = stringResource(R.string.theme_colour_title),
             style = MaterialTheme.typography.titleSmall,
         )
-        ScrollEdgeFadeRow(modifier = Modifier.testTag("palette-row")) {
+        //
+        // THE ROW WRAPS, THE WAY THE WEB'S DOES. `.swatch-row { display: flex; flex-wrap:
+        // wrap; gap: var(--space-2) }` (components.css:3131-3135): eleven squares do not
+        // fit one phone width, and the web puts the overflow on a second line rather than
+        // off the side. This was a scrolling row until a still showed why that fails - the
+        // True Black capture had no ring anywhere, because its swatch is the eleventh and
+        // sat past the right edge. A reader whose colour is one of the last would open
+        // Settings and see no mark of what is in force, which is the one thing the ring
+        // exists to answer.
+        FlowRow(
+            modifier = Modifier.testTag("palette-row"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Palette.entries.forEach { option ->
                 val chosen = option == palette
                 Box(
