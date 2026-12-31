@@ -20,6 +20,7 @@
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getFileInfo } from 'prettier';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EXTENSIONS = /\.(js|mjs|cjs|css|html|json|md)$/;
@@ -29,14 +30,31 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' 
   .split('\n')
   .filter((path) => path && EXTENSIONS.test(path));
 
-if (tracked.length === 0) {
-  console.error('format-check: git ls-files returned no formattable files; refusing to pass blind');
+/**
+ * (2026-12-31, the reviewer measured it) THE COUNT WAS NOT WHAT WAS CHECKED. `.prettierignore`
+ * excludes 3021 of the files this script handed to prettier, and prettier SILENTLY SKIPS an ignored
+ * file even when it is passed by name - so the green line "N tracked files are formatted" described
+ * a third of N. Proven three ways on 807b75c7: a four-space-indented data/manifest.json still
+ * printed "All matched files use Prettier code style!", the same for docs/BACKLOG.md, and the count
+ * of listed files outside the ignored prefixes was 1242 against 4263 printed.
+ *
+ * The list is now filtered through PRETTIER'S OWN RESOLVER rather than a copy of the ignore rules,
+ * because a copy is the same disagreement one layer down. What is counted here is what is checked.
+ */
+const checked = [];
+for (const path of tracked) {
+  const info = await getFileInfo(join(ROOT, path), { ignorePath: join(ROOT, '.prettierignore') });
+  if (!info.ignored) checked.push(path);
+}
+
+if (checked.length === 0) {
+  console.error('format-check: no tracked file survived the ignore rules; refusing to pass blind');
   process.exit(1);
 }
 
 let failed = 0;
-for (let i = 0; i < tracked.length; i += CHUNK) {
-  const batch = tracked.slice(i, i + CHUNK);
+for (let i = 0; i < checked.length; i += CHUNK) {
+  const batch = checked.slice(i, i + CHUNK);
   try {
     execFileSync('npx', ['prettier', '--check', ...batch], { cwd: ROOT, stdio: 'inherit' });
   } catch {
@@ -46,8 +64,10 @@ for (let i = 0; i < tracked.length; i += CHUNK) {
 
 if (failed) {
   console.error(
-    `format-check: ${failed} batch(es) of ${tracked.length} tracked files are not formatted. Run \`npx prettier --write\` on the files named above.`
+    `format-check: ${failed} batch(es) of the ${checked.length} tracked files prettier checks are not formatted. Run \`npm run format\` on the files named above.`
   );
   process.exit(1);
 }
-console.log(`format-check: ${tracked.length} tracked files are formatted`);
+console.log(
+  `format-check: ${checked.length} tracked files are formatted (${tracked.length} tracked files match the extensions, ${tracked.length - checked.length} are in .prettierignore and are not checked by anyone)`
+);
