@@ -30,13 +30,15 @@ test('scripture corpora contain no replacement or control characters', () => {
 });
 
 // (2027-01-01, Main) WHAT THIS TEST MEASURES CHANGED WHEN THE PRETEST HOOK ARRIVED, and the change
-// is written here rather than left to be discovered. Before the hook, a clean checkout had no .gz at
-// all, so this skipped and the case was red on a bare local run and green in CI, which runs
-// compress-data in every job. Now `npm test` compresses first, so the twins always exist: the test no
-// longer detects STALENESS (a local stale twin cannot survive the hook) and instead detects that
-// compress-data is DETERMINISTIC - the same input bytes producing the same archive on this machine.
-// If the hook is ever removed, this test goes back to measuring nothing and still passing, which is
-// exactly the shape of check this repository has spent a day removing. Remove the hook only together
+// is written here rather than left to be discovered. This test SKIPS when the twins are absent - its
+// first branch is `if (packaged.length === 0) t.skip(...)` - so on a clean checkout it exits 0 with
+// the case skipped rather than red. The test that was actually RED on a clean tree is
+// tests/offline-gzip.test.js, 10 pass 1 fail there, and the hook repairs that one by compressing
+// before the suite starts; it repairs this one by turning a skip into a run.
+// With the hook, the twins always exist, so this test no longer detects STALENESS (a stale local twin
+// cannot survive the hook) and instead detects that compress-data is DETERMINISTIC - the same input
+// bytes producing the same archive on this machine. If the hook is removed, this test goes back to
+// skipping, which is a check that measures nothing while still passing. Remove the hook only together
 // with this test.
 test('generated scripture gzip twins match their plain JSON bytes', (t) => {
   const packaged = files.filter((file) => existsSync(new URL(`${file}.gz`, dataDir)));
