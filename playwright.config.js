@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { machine, resolveWorkers } from './scripts/playwright-workers.mjs';
 
 /**
  * Playwright safety net (Phase 1): the defect class unit tests cannot see —
@@ -51,6 +52,17 @@ const E2E_PORT = Number(process.env.E2E_PORT ?? 8123);
 // that forgets the scope looks perfect at the site root.
 const E2E_SUBPATH_PORT = Number(process.env.E2E_SUBPATH_PORT ?? 8124);
 
+// Resolved once, here, so the value the run uses and the value it prints cannot disagree.
+const WORKERS = (() => {
+  const box = machine();
+  const choice = resolveWorkers({ ...box, override: process.env.PW_WORKERS });
+  // stderr, because Playwright owns stdout for its reporter and this must survive a JSON reporter.
+  console.error(
+    `playwright: ${choice.workers} worker(s) - ${box.cpus} core(s), ${box.availableMb} MB free, ${choice.why}`
+  );
+  return choice;
+})();
+
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.js',
@@ -80,7 +92,15 @@ export default defineConfig({
   // Playwright reads as "no limit" rather than "the default". The matrix leg now
   // takes PW_WORKERS from a dispatch input, and an unset input arrives as an
   // empty string, so the fallback has to be on the empty case too.
-  workers: Number(process.env.PW_WORKERS || 4),
+  // (2027-01-01, Main) THE DEFAULT IS DERIVED FROM THIS MACHINE, AND IT SAYS SO AT RUN START.
+  //
+  // This was the literal 4 (via `Number(process.env.PW_WORKERS || 4)`). Four was measured as the
+  // honest point on one server, then applied to every machine, including a one-core box where four
+  // browsers could not stay alive - and that contention is what the reds on 31 December were.
+  // resolveWorkers() reads cores, free memory and the server's own ceiling of four, and the line
+  // below prints what it decided. An instrument that does not report its own setting is how
+  // contention reds get carried as faults.
+  workers: WORKERS.workers,
   // (v5.17.228) RETRIES ARE VISIBLE, NOT ABSORBED.
   //
   // This was `process.env.CI ? 2 : 0`, so on CI a first-attempt failure was
