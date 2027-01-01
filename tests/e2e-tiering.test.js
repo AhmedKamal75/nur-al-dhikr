@@ -195,8 +195,9 @@ test('the tag counts are the ones the commit message reports', () => {
   // scroll model the app left. It carried two tagged tests and now carries six, every one pinned at
   // 390x844 and measuring rects or the wrap's scroll position - the sixth is the frame trace that
   // says the reveal glides rather than teleports.
-  // (2027-01-01) 69 -> 70: hadith-count-grouping declares one @geometry test and walks two
-  // locales through it, so the count moves by one and the two widths stay in one declaration.
-  assert.equal(geometry, 70, `@geometry count moved to ${geometry}`);
+  // (2027-01-01) 69 -> 71: hadith-count-grouping and count-grouping-sweep each declare their
+  // @geometry tests once and walk both locales through them, so the count moves by two and every
+  // width stays in one declaration.
+  assert.equal(geometry, 71, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
