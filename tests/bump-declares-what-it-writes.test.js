@@ -69,7 +69,11 @@ test('every file the bump declares is a file a generator actually writes, and no
       GIT_COMMITTER_EMAIL: 't@example.invalid',
     };
     execFileSync('git', ['add', '-A'], { cwd: dir, stdio: 'pipe', env: identity });
-    execFileSync('git', ['commit', '-q', '-m', 'settle the generators'], {
+    // (2027-01-01, Main) --allow-empty, because at a RELEASE commit the generators write nothing:
+    // the tree is settled by construction, so this commit had nothing to commit and the test died
+    // in its own setup at exactly the tree it is meant to bless. The failure was the fixture, not
+    // the declaration.
+    execFileSync('git', ['commit', '-q', '--allow-empty', '-m', 'settle the generators'], {
       cwd: dir,
       stdio: 'pipe',
       env: identity,
