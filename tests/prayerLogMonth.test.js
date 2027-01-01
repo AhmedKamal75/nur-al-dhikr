@@ -109,21 +109,27 @@ describe('C16 month ref reducer', () => {
   test('set, clamp to the 12-month window, null returns to Today', () => {
     const s0 = initialState();
     assert.equal(s0.prayerLogMonthRef, null);
-    const s1 = reduce(s0, actions.setPrayerLogMonth('2026-01', BASE_REF));
-    assert.equal(s1.prayerLogMonthRef, '2026-01');
+    // (2027-01-01) THE CLOCK IS PINNED HERE, and the assertions stay literal. This test passed
+    // BASE_REF - the live month - while asserting the literal '2026-01': inside the twelve-month
+    // window on 31 December 2026, outside it on 1 January 2027, so the reducer clamped correctly
+    // and the test went red at midnight with nothing in the app moving. The property it tests - a
+    // month inside the window is kept rather than clamped, a future month clamps to the current
+    // one, a month older than eleven back clamps to the floor - is worth testing tomorrow, so the
+    // ref is a fixed one and every expectation stays a written value.
+    const REF = '2027-01';
+    const FLOOR = '2026-02';
+    const s1 = reduce(s0, actions.setPrayerLogMonth(FLOOR, REF));
+    assert.equal(s1.prayerLogMonthRef, FLOOR);
     // Future clamps to the current month.
-    const s2 = reduce(s1, actions.setPrayerLogMonth('2099-12', BASE_REF));
-    assert.equal(s2.prayerLogMonthRef, BASE_REF);
+    const s2 = reduce(s1, actions.setPrayerLogMonth('2099-12', REF));
+    assert.equal(s2.prayerLogMonthRef, REF);
     // Too far back clamps to current - 11.
-    const [by, bm] = BASE_REF.split('-').map(Number);
-    const minD = new Date(by, bm - 1 - 11, 1);
-    const minRef = `${minD.getFullYear()}-${String(minD.getMonth() + 1).padStart(2, '0')}`;
-    const s3 = reduce(s2, actions.setPrayerLogMonth('2000-01', BASE_REF));
-    assert.equal(s3.prayerLogMonthRef, minRef);
+    const s3 = reduce(s2, actions.setPrayerLogMonth('2000-01', REF));
+    assert.equal(s3.prayerLogMonthRef, FLOOR);
     // null (Today) clears the ref; clearing twice is a no-op.
-    const s4 = reduce(s3, actions.setPrayerLogMonth(null, BASE_REF));
+    const s4 = reduce(s3, actions.setPrayerLogMonth(null, REF));
     assert.equal(s4.prayerLogMonthRef, null);
-    assert.equal(reduce(s4, actions.setPrayerLogMonth(null, BASE_REF)), s4);
+    assert.equal(reduce(s4, actions.setPrayerLogMonth(null, REF)), s4);
   });
 
   test('malformed refs and bases change nothing', () => {
