@@ -13,24 +13,31 @@ This record begins at 5.17.398. Notes before it cite verdicts that predate the f
 docs/RELEASES.md and their heads are in the release commits, and neither has been backfilled here
 because the received times are not recorded and a guessed one would be a fabrication.
 
-**Coverage is by SHA: merge a verdicted branch, never rebase it.** A row names the head the
-verdict was given on, and a trailer only covers a commit when that head is an ancestor of it. A
-rebase preserves every commit's content and loses every row's coverage at the same moment - the
-commits look identical and the gate is right to refuse them. The same rule covers a docs-only
-commit inside a branch: it sits between the verdicted head and the tip, so it needs its own
-`Verdict: <id>` trailer naming the verdict it records, whichever way that verdict went. 5.17.415's
-branch hit both halves of this in one night.
+**Where a verdict is given.** The verdict is taken on the code commit - the last commit below the
+release - and the release commit sits on top carrying the note that cites it. That order is not a
+preference: `scripts/verdict-gate.mjs` requires the head a verdict was given on to be an ancestor of
+the head being pushed. A verdict given on the release commit itself cannot be cited, because the
+release commit would have to be amended to carry the citation, and amending it replaces the head the
+reviewer measured. If a verdict does land on a release commit, the repair is a docs-only RECORD
+commit on top carrying a `Verdict: <id>` trailer, never an amend.
 
-**Where a verdict is given, and why it is never given on the release commit.** The verdict is
-taken on the code commit - the last commit below the release - and the release commit sits on top
-of it carrying the note, which cites the id. That order is not a preference: `scripts/verdict-gate.mjs`
-requires the head a verdict was given on to be an ancestor of the head being pushed. A verdict
-given on the release commit itself cannot be cited, because the release commit has to be amended
-to carry the citation, and amending it replaces the head the reviewer measured - so the cited head
-is no longer in the pushed history and the gate refuses the release it just approved. 5.17.415 hit
-exactly this: the verdict was given on the release commit, the amend that added the citation moved
-the head, and the release had to be re-confirmed. From 5.17.416 onward the reviewer verdicts the
-code commit, and the release commit is built on top of it.
+**One branch, one verdict on its final head.** A branch that carries content is not merged into main
+and it is not rebased onto it: the gate exempts a merge only when the tip has two parents AND the
+merge adds nothing of its own on top of the second parent, and it refuses a rebase because a rebase
+keeps every commit's content while losing every row's coverage - the rows name shas that no longer
+exist. So everything for one release goes on one branch, the reviewer verdicts its final head, and
+the release commit is built on top of that. That is what 5.17.414 and 5.17.415 did, and it is the
+only route the gate accepts.
+
+**A `Verdict: <id>` trailer has three conditions** (`scripts/verdict-gate.mjs:156-166`): the id must
+already have a row in this file, that row's head must be an ancestor of the commit carrying the
+trailer, and the diff from that head must touch nothing outside `docs/` and must include this file.
+A trailer for a verdict with no row is refused with no hint, so write the row first.
+
+**A commit that records a verdict needs its trailer whichever way the verdict went.** A NO row's
+commit sits between the verdicted head and the tip exactly as a YES row's does, and the gate covers
+it the same way - a NO row that records only "NO", or that omits its trailer, leaves an unnamed
+commit on the release's history.
 
 | Verdict id                          | Head                                     | Verdict                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Relayed by | Received         |
 | ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------------- |
@@ -114,6 +121,7 @@ code commit, and the release commit is built on top of it.
 | agentmsg-01MB7S33WCG00S6N34R5YG12XG | 373fa644ad1a4d578618b9705b6597d03b4c2857 | YES on 373fa644ad1a4d578618b9705b6597d03b4c2857. The tree is main's tree: git rev-parse on the trees of 373fa644 and 109f2f00 both print a4fd8746096033ea59e3dd0bdd4432e847d06ca2, and git diff between them is empty. | Release reviewer | 2027-01-01 06:46 |
 | agentmsg-01MB7S36KM9EPRGS14G9Z1RJ74 | 0145d17dd522f8a36d2c2bb186c763ba1e116ea5 | YES on 0145d17dd522f8a36d2c2bb186c763ba1e116ea5. Seven paths: the five gharib files, data/manifest.json and tests/gharib-keys.test.js (+198), checked key by key on the parsed maps. Guard 3 pass 0 fail, manifest valid 2362 files, contracts 20 pass; agent-map 12 pass 1 fail at THIS commit - red only because the generated map is stale here, and the very next commit regenerates it and clears it. | Release reviewer | 2027-01-01 06:46 |
 | agentmsg-01MB7SNXS34CKV7E96N3SR9VXX | 1d26f94be32acaa426c5b711b789c82414efa03c | YES on 1d26f94be32acaa426c5b711b789c82414efa03c, the date-roll fix. Relayed by Main at 06:56, who reports the assertion is pinned with literals and still binds, and that the wrong fix is gone: 266fde39 carries no verdict and the ref points at the pinned version. | Release reviewer, relayed by Main | 2027-01-01 06:56 |
+| agentmsg-01MB7ZWKDMF3530HMM22K6CYCM | dbcdff324cf2eb130d0a30b1e55cc67f89d937ad | NO on dbcdff324cf2eb130d0a30b1e55cc67f89d937ad - the merge rule is refused by the gate on its own branch. Measured both routes: merged with --no-ff into main, exit 0, verdict-gate exits 1 ("this merge adds changes of its own on top of the release commit: docs/VERDICTS.md"); rebased onto main, exit 0, verdict-gate exits 1 naming both commits as never verdicted. So the paragraph prescribed a repair the tool will not accept, and the rule was the fault rather than its writing. Release reviewer. | Main | 2027-01-01 08:45 |
 
 ## Voided
 
