@@ -90,3 +90,18 @@ test('the committed whats-new rows are the rows the note builds', () => {
       'If an entry gained a bullet by accident, that bullet is what put a card on the screen.'
   );
 });
+
+/**
+ * (2027-01-01, Main) THE GATE'S BOOKKEEPING NEVER REACHES A READER.
+ *
+ * docs/RELEASES.md is what data/whats-new.json is generated from, so a line added to the note for
+ * the verdict gate's sake is one edit away from a reader's What's new list - a commit sha and a
+ * verdict id in front of someone opening the app. The parser ignores a bare `Repaired forward:`
+ * line, and this pins the generated file rather than the parser: if a future change starts passing
+ * those lines through, the file the app ships is what fails.
+ */
+test('the generated notes carry none of the gate bookkeeping', () => {
+  const text = readFileSync(join(ROOT, 'data', 'whats-new.json'), 'utf8');
+  assert.ok(!/Repaired forward:/i.test(text), 'a reader would see the gate line');
+  assert.ok(!/\b[0-9a-f]{40}\b/.test(text), 'a reader would see a commit sha');
+});
