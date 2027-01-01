@@ -319,7 +319,7 @@ export const ar = {
   'audio.offlineBadge': 'دون اتصال',
   // v5.3.0: offline library (one-tap bulk text downloads)
   'nav.offline': 'المكتبة دون اتصال',
-  'offline.lead': 'حمّل كل الكتب مرة واحدة، ثم اقرأ في أي مكان — دون حاجة للاتصال.',
+  'offline.lead': 'نزّل كل الكتب مرة واحدة، ثم اقرأ في أي مكان — دون حاجة للاتصال.',
   'offline.downloadAll': 'تحميل الكل (نحو {size})',
   'offline.groupAbout': 'نحو {size}',
   'offline.stop': 'إيقاف',
@@ -371,6 +371,7 @@ export const ar = {
   'offline.essentialsBody':
     'يُحمّل نور الذكر نص القرآن كاملًا والمصحف بتمامه مرة واحدة (نحو {size})، فيفتحان دون أي اتصال. يمكنك إيقافه لتحميل ما تختاره فقط.',
   'offline.essentialsOff': 'التحميل التلقائي دون اتصال مُعطّل.',
+  'offline.essentialsOn': 'التحميل التلقائي دون اتصال مُفعّل.',
   'offline.essentialsAlready': 'القرآن والمصحف مُحمّلان بالفعل للعمل دون اتصال.',
   'offline.clearStudy': 'مسح بيانات الدراسة المحمّلة',
   'offline.clearStudyBody':
@@ -1664,9 +1665,9 @@ export const ar = {
   'preset.added': 'تمت الإضافة — يمكنك تغيير وقتها في أي وقت',
   'settings.data': 'إدارة البيانات',
   // v3.26 فحص سلامة البيانات — النسخ الاحتياطية التي لا تُجرّب أُمل لا نسخ
-  'offline.storageMeter': 'تخزين الجهاز: {used} من أصل {quota}',
+  'offline.storageMeter': 'تخزين التطبيق: {used}',
   'offline.audioCacheMeter': 'مخبأ الصوت: {used} من أصل {cap}',
-  'settings.dataStorage': 'التخزين: {used} من أصل {quota} على هذا الجهاز',
+  'settings.dataStorage': 'التخزين: {used} على هذا الجهاز',
   'settings.dataStoragePending': 'التخزين: جارٍ القياس…',
   'settings.dataStorageUnsupported': 'التخزين: هذا المتصفح لا يبلّغ عن المساحة المستخدمة',
   'settings.dataLastBackupNever': 'آخر نسخة احتياطية: أبدًا — النسخ التي لا تُجرّب أُمل لا نسخ',

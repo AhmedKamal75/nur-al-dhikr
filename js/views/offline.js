@@ -170,6 +170,10 @@ export function renderOffline(state) {
         }).length
       : null;
 
+  // (2027-01-01, the reviewer's answer taken into the record) NO DENOMINATOR ON THESE
+  // LINES, ANYWHERE. navigator.storage.estimate().quota is a per-origin budget the browser
+  // invents, not free space and not the disk, so it cannot be made honest by relabelling it.
+  // The number this screen owes a reader is the essentials size, which the card above states.
   const quota = jobs.quota;
   const meter =
     quota && quota.quota > 0
@@ -257,9 +261,9 @@ export function renderOffline(state) {
 
     <section class="offline-essentials offline-essentials--primary">
       <div class="panel__header"><h2>${t('offline.essentialsLabel', lang)}</h2></div>
-      <p class="panel__subtext">${t('offline.essentialsBody', lang, { size: essentialsSize })}</p>
+      <p class="panel__subtext">${escapeHTML(t('offline.essentialsBody', lang, { size: essentialsSize }))}</p>
       <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
-        <span class="mushaf-sheet__label">${essentialsAuto ? escapeHTML(t('offline.essentialsBody', lang, { size: essentialsSize })) : escapeHTML(t('offline.essentialsOff', lang))}</span>
+        <span class="mushaf-sheet__label">${essentialsAuto ? escapeHTML(t('offline.essentialsOn', lang)) : escapeHTML(t('offline.essentialsOff', lang))}</span>
         <span class="switch">
           <input type="checkbox" data-action="offline-toggle-essentials-auto" ${essentialsAuto ? 'checked' : ''} />
           <span class="switch__track"></span>

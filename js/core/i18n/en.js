@@ -402,6 +402,7 @@ export const en = {
   'offline.essentialsBody':
     'Nūr al-Dhikr downloads the Qur’an text and the whole mushaf once (about {size}), so they open with no connection at all. Turn it off to download only what you choose.',
   'offline.essentialsOff': 'Automatic offline download is off.',
+  'offline.essentialsOn': 'Automatic offline download is on.',
   'offline.essentialsAlready': 'The Qur’an and mushaf are already downloaded for offline use.',
   'offline.clearStudy': 'Clear downloaded study data',
   'offline.clearStudyBody':
@@ -1779,9 +1780,9 @@ export const en = {
   'preset.added': 'Added — you can change its time anytime',
   'settings.data': 'Data Management',
   // v3.26 data health check — "backups people never test are hopes, not backups"
-  'offline.storageMeter': 'Device storage: {used} of {quota}',
+  'offline.storageMeter': 'App storage: {used}',
   'offline.audioCacheMeter': 'Audio cache: {used} of {cap}',
-  'settings.dataStorage': 'Storage: {used} of {quota} on this device',
+  'settings.dataStorage': 'Storage: {used} on this device',
   'settings.dataStoragePending': 'Storage: measuring…',
   'settings.dataStorageUnsupported': 'Storage: this browser does not report usage',
   'settings.dataLastBackupNever':
