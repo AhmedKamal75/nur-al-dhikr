@@ -280,6 +280,24 @@ export function renderOffline(state) {
       <p class="panel__subtext" dir="ltr">${jobs.done} / ${jobs.total}</p>
       <button type="button" class="btn btn--secondary" data-action="offline-stop">${icon('stop', { size: 14 })} ${t('offline.stop', lang)}</button>`
           : `
+      ${
+        // (2027-01-01, Main) A STOPPED BATCH LEAVES ITS BYTES BEHIND, AND THE SCREEN SAID NOTHING.
+        // Pressing Stop cleared the progress line and the button and the panel went back to
+        // "Download everything", while the files already fetched stayed in the cache - a reader
+        // told nothing was downloaded while tens of megabytes of his storage were still occupied.
+        // The counters are in the state the view already reads, so the line costs no new state and
+        // no new CSS: it takes the same panel__subtext slot the progress line uses.
+        //
+        // It says only that the files stay. Whether the next batch skips what is cached is a
+        // separate claim (runOfflineBatchInner is cached-first, CR-99) and belongs in its own
+        // sentence if it is made at all.
+        // `!running` is already implied by this arm - the ternary above selects it only when a batch
+        // is not running - so it is repeated here to keep the line's own condition complete rather
+        // than relying on the arm it sits in.
+        !running && Number(jobs.done) > 0
+          ? `<p class="panel__subtext">${escapeHTML(t('offline.stoppedPartial', lang, { done: jobs.done, total: jobs.total }))}</p>`
+          : ''
+      }
       <button type="button" class="btn btn--primary" data-action="offline-download-all">${icon('download', { size: 16 })} ${escapeHTML(t('offline.downloadAll', lang, { size: formatBytes(downloadAllMB * 1024 * 1024, lang) }))}</button>`
       }
     </section>

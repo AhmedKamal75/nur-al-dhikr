@@ -323,6 +323,7 @@ export const ar = {
   'offline.downloadAll': 'تحميل الكل (نحو {size})',
   'offline.groupAbout': 'نحو {size}',
   'offline.stop': 'إيقاف',
+  'offline.stoppedPartial': 'توقّف عند {done} من {total}. ما نُزّل على جهازك يبقى.',
   'offline.downloading': 'جارٍ التحميل…',
   'offline.manageTitle': 'إدارة التخزين دون اتصال',
   'offline.manageMeta': 'يمكن تنزيل {size} من نصوص الدراسة.',
