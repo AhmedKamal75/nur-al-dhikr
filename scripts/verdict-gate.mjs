@@ -224,14 +224,10 @@ export function recordOnlyCommit(sha, records, run) {
      * later head on the same line has since taken a NO on. Any NO row whose head is a descendant of
      * the cited head and an ancestor of this commit refuses the trailer.
      */
-    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. It exists to
-    // stop a NO'd head being treated as released; a record commit releases nothing, and applying it
-    // here refused the very commit that wrote a NO down beside the YES that replaced it.
-    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. It exists to
-    // stop a NO'd head being treated as released; a record commit releases nothing, and applying it
-    // here refused the very commit that wrote a NO down beside the YES that replaced it. The check
-    // stays where it belongs, on the release path, where a cited NO still fails.
-    const superseded = null;
+    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. Recording a NO
+    // is not releasing anything, and applying the rule here refused the very commit that wrote a NO
+    // down beside the YES that replaced it. The rule itself lives on the release path below, which is
+    // where an approval is spent.
     const cited = String(row.verdict || '').trim();
     // (2026-12-31, the reviewer) THE TRAILER PATH DID NOT RUN THE QUOTE RULE. quoteProblem was
     // applied to the release note's row and to nothing else, so row 67's own sentence - the one
@@ -245,12 +241,6 @@ export function recordOnlyCommit(sha, records, run) {
     // The old message sent the next reader looking for a head that does not exist.
     if (/^NO\b/i.test(cited) || row.no === true) {
       return { ok: false, why: `${id} is a NO, not a YES, and cannot cover anything` };
-    }
-    if (superseded) {
-      return {
-        ok: false,
-        why: `${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it`,
-      };
     }
     // (2026-12-31, the reviewer) THE RECORD PATH COULD REWRITE A SHIPPED LINE. The tip path refuses a
     // docs change that loses or rewrites a line; this path checked only that paths start with docs/
@@ -724,6 +714,42 @@ function main() {
     process.exit(1);
   }
   console.log(`verdict-gate: ${version} cites ${id} on ${record.head}: "${record.verdict.trim()}"`);
+
+  /**
+   * (2027-01-01, Main) A SUPERSEDED APPROVAL DOES NOT CARRY. Rows accumulate, so a YES on an ancestor
+   * still resolves - and without this, a release could cite an approval that a later NO on a
+   * descendant head has since withdrawn. The rule is about RELEASING, so it runs here and only here:
+   * a record commit may write a NO down, and this refuses to spend the YES it replaced.
+   */
+  const superseded = records.find((other) => {
+    if (!/^NO\b/i.test(String(other.verdict || '').trim())) return false;
+    let afterCited = true;
+    let beforeThis = true;
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', record.head, other.head], {
+        cwd: ROOT,
+        stdio: 'pipe',
+      });
+    } catch {
+      afterCited = false;
+    }
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', other.head, 'HEAD'], {
+        cwd: ROOT,
+        stdio: 'pipe',
+      });
+    } catch {
+      beforeThis = false;
+    }
+    return afterCited && beforeThis;
+  });
+  if (superseded) {
+    console.error(
+      `verdict-gate: ${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it.`
+    );
+    console.error('verdict-gate: an approval that a later NO withdrew cannot release anything.');
+    process.exit(1);
+  }
 
   // AND IT MUST BE A VERDICT ABOUT THIS LINE OF WORK: the head it was given on has to be in this
   // commit's history, so a verdict for an abandoned branch cannot certify a release.
