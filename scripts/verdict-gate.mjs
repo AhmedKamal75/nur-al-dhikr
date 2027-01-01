@@ -99,7 +99,20 @@ export function verdictRecords(markdown) {
  */
 export function isReleaseCommit(sha, run) {
   const subject = run(['log', '-1', '--format=%s', sha]).trim();
-  if (!/^release: /.test(subject)) return false;
+  /**
+   * (2027-01-01, Main) THE RELEASE EXEMPTION FOLLOWS THE COMMIT, NOT THE TIP.
+   *
+   * A release commit's content does not change when something lands above it, so its exemption must
+   * not change either. It was reachable only while the release was the tip, which meant a docs
+   * commit on top of one made the release itself unverdicted - a requirement that depends on what
+   * lands afterwards, which is the arbitrary shape that produced tonight's confusion.
+   *
+   * This repo's stamps are titled with the bare version ("5.17.425"), not only "release: ...", so
+   * both subjects are recognised. The password this check was written to close is still closed: the
+   * subject alone never decides - the commit's own diff against its parent must be bookkeeping, and
+   * that is checked below.
+   */
+  if (!/^(release: |v?\d+\.\d+\.\d+\b)/.test(subject)) return false;
   const versionOf = (rev) => {
     try {
       return (
