@@ -1779,9 +1779,9 @@ export const en = {
   'preset.added': 'Added — you can change its time anytime',
   'settings.data': 'Data Management',
   // v3.26 data health check — "backups people never test are hopes, not backups"
-  'offline.storageMeter': 'Device storage: {used} of {quota}',
+  'offline.storageMeter': 'App storage: {used}',
   'offline.audioCacheMeter': 'Audio cache: {used} of {cap}',
-  'settings.dataStorage': 'Storage: {used} of {quota} on this device',
+  'settings.dataStorage': 'Storage: {used} on this device',
   'settings.dataStoragePending': 'Storage: measuring…',
   'settings.dataStorageUnsupported': 'Storage: this browser does not report usage',
   'settings.dataLastBackupNever':

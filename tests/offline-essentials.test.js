@@ -185,3 +185,18 @@ test('the essentials card says it once, beside the switch it describes', () => {
     'the paragraph renders once, in the row label beside the switch, not also above the toggle'
   );
 });
+
+test('neither storage line asks the reader for a quota the browser invented', () => {
+  for (const lang of ['en', 'ar']) {
+    const src = read(`js/core/i18n/${lang}.js`);
+    for (const key of ['offline.storageMeter', 'settings.dataStorage']) {
+      const line = src.split('\n').find((l) => l.trim().startsWith(`'${key}'`));
+      assert.ok(line, `${lang} is missing ${key}`);
+      assert.ok(
+        !line.includes('{quota}'),
+        `${lang} ${key} still shows a denominator: quota is a per-origin budget, not free space`
+      );
+      assert.ok(line.includes('{used}'), `${lang} ${key} lost the number it exists to show`);
+    }
+  }
+});
