@@ -34,6 +34,9 @@ Arabic title: السنة في التقويم بأرقام عربية
 
 Reviewed before the merge: agentmsg-01MB855JT9DGHV1Z64QJ01YF5A
 
+Repaired forward: 38a3b17c54b08bb3a004c56fadae2dec4d8faf88 (NO agentmsg-01MB7XXBFX1XERVGX8S6XJ7ZR6)
+Repaired forward: 86ff4ed08d03d5217c77b05268c9e3331a4837fb (the guard it judged, replayed)
+
 ## v5.17.419 - The calendar year in Arabic digits
 
 Arabic title: السنة في التقويم بأرقام عربية
