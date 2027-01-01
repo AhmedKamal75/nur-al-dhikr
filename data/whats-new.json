@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.423",
+      "title": "The stray N is gone",
+      "titleAr": "حرف N لم يعد يظهر",
+      "date": "2027-01-01",
+      "en": "Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.",
+      "ar": "جمل في دليل التطبيق وفي إعدادات التسبيح كانت تعرض حرف N مكان رقم. أُزيلت، والإعداد يعرض الفترة التي اخترتها بنفسه."
+    },
+    {
       "version": "5.17.422",
       "title": "The app name shows in full",
       "titleAr": "اسم التطبيق يظهر كاملاً",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in: ٢٠٢٧ in Arabic, 2027 in English.",
       "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها: ٢٠٢٧ بالعربية، و2027 بالإنجليزية."
-    },
-    {
-      "version": "5.17.418",
-      "title": "Citations are in Arabic now",
-      "titleAr": "المراجع بقت عربي",
-      "date": "2027-01-01",
-      "en": "Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.",
-      "ar": "أسماء السور والمجموعات في سند الدعاء بقيت بالعربي. كان بيكتب Tirmidhi جوه سطر عربي، ودلوقتي بقى الترمذي."
     }
   ]
 }

@@ -1,3 +1,7 @@
+# v5.17.423 - The stray N is gone
+
+- Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.
+
 # v5.17.422 - The app name shows in full
 
 - In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.

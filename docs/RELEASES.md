@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.423 - The stray N is gone
+
+Arabic title: حرف N لم يعد يظهر
+
+- Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.
+  Arabic: جمل في دليل التطبيق وفي إعدادات التسبيح كانت تعرض حرف N مكان رقم. أُزيلت، والإعداد يعرض الفترة التي اخترتها بنفسه.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB8PQYRRDMEMNXE85HY7WX8V
+
 ## v5.17.422 - The app name shows in full
 
 Arabic title: اسم التطبيق يظهر كاملاً

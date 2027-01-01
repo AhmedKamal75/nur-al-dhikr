@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 516
+- js modules: 322 — data files: 34 — tests: 517
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9979,6 +9979,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/player-pause.test.js` — F-001/U-01: pause() must win over an in-flight play(). Two windows: pause during the offline-blob lookup must not be overridden when it resolves; pause during a pending a.play() must not (pins: —)
 - `tests/player-race.test.js` — B1 regression: concurrent play() calls must be safe. Loser unwinds silently (no ghost error), winner owns the element src, and blob URLs are never leaked. (pins: —)
 - `tests/playlists.test.js` — recitation queues: the reducer contract (create/rename/delete/add/remove with hostile-shape guards) + the restore sanitizer boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`)
+- `tests/playwright-workers.test.js` — - how many browsers this machine can run, and whether the config actually asks. (2027-01-01, Main) The default was the literal 4, so a one-core box started four browsers and the (pins: —)
 - `tests/practice-retry-action.test.js` — (no header comment) (pins: —)
 - `tests/prayer-countries-ar.test.js` — the Arabic country rows cover the asset exactly, and each row says how its name was obtained. WHY THIS EXISTS. The country notes a reader sees are English in the Arabic (pins: —)
 - `tests/prayer-location-request.test.js` — (v5.17.366, video walk) The Prayer tab's one control was unreachable on a phone: the permission prompt never appeared, the browser told the reader to close an overlay the app had opened, and the mess… (pins: —)
