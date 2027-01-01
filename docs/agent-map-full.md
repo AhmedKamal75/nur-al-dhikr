@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 509
+- js modules: 322 — data files: 34 — tests: 510
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10153,6 +10153,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/v4.5-fixes.test.js` — regression suite for the v4.5 wave: - double-page spread math (right/left/next/prev) and its gating, - juz eighths ("Juz 18 · 3/8") from the real mushaf-meta index, (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/mushaf.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tafsirPanel.js`)
 - `tests/v4.5-flow.test.js` — the APP-FLOW.md invariant suite (v4.5). docs/APP-FLOW.md specifies the app as a DFA with eight navigation invariants (I1–I8). These tests pin the machine-checkable ones: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/ui/card.js`, `../js/views/focus.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tasbih.js`)
 - `tests/validate-lexicon-parity.test.js` — validator/domain citation parity. Pins that scripts/validate-lexicon.mjs isValidCitation rejects everything js/domain/lexicalProvenance.js isValidCitation rejects: tracking/beacon (pins: `../js/domain/lexicalProvenance.js`)
+- `tests/verdict-gate-blank-line.test.js` — a blank line is not a line a release can lose. 5.17.420 deleted one empty line between the 5.17.419 and 5.17.418 sections of docs/RELEASES.md and the release-shape check refused the release for it: "… (pins: —)
 - `tests/verdict-line.test.js` — the verdict line is checked before main, not after. (2026-12-28) 5.17.376 reached main without a "Reviewed before the merge:" line in its release note. Every local gate passed: the contracts suite, t… (pins: —)
 - `tests/verdict-merge.test.js` — the gate must read a merge commit as a landing, not as a release. (2026-12-31, the reviewer re-ran the exit code on main) Every release before 5.17.409 reached main by fast-forward, so the tip and th… (pins: —)
 - `tests/verdict-quote.test.js` — a verdict row must quote the message, not describe it. (2026-12-31, the reviewer refused 5.17.409 for this) docs/VERDICTS.md recorded a NO as "YES on that head, carried into 5.17.409", and scripts/ve… (pins: —)
