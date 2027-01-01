@@ -40,9 +40,9 @@ for (const c of CASES) {
     await expect(bukhari).toContainText(c.tile, { timeout: 20000 });
 
     await expect(page.locator('.view--hadith .view__subtitle')).toContainText(c.subtitle);
-    await expect(page.locator('.hadith-tile[data-id="abudawud"] .hadith-tile__count')).toContainText(
-      c.other
-    );
+    await expect(
+      page.locator('.hadith-tile[data-id="abudawud"] .hadith-tile__count')
+    ).toContainText(c.other);
 
     // No bare four-digit run survives in the list: every count line carries a
     // separator, in both locales.

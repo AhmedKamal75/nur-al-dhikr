@@ -75,9 +75,10 @@ for (const lang of ['en', 'ar']) {
         return out;
       }, SELECTORS);
 
-      expect(bad, `count lines that do not fit on ${route.name} (${lang}): ${JSON.stringify(bad)}`).toEqual(
-        []
-      );
+      expect(
+        bad,
+        `count lines that do not fit on ${route.name} (${lang}): ${JSON.stringify(bad)}`
+      ).toEqual([]);
 
       // The sweep is only worth something if a grouped count was actually on
       // screen: a screen with nothing above 999 proves nothing about a
@@ -94,9 +95,15 @@ for (const lang of ['en', 'ar']) {
         }
         return found;
       }, SELECTORS);
-      testInfo.annotations.push({ type: 'grouped-counts-seen', description: JSON.stringify(grouped) });
+      testInfo.annotations.push({
+        type: 'grouped-counts-seen',
+        description: JSON.stringify(grouped),
+      });
       if (route.name === 'search') {
-        expect(grouped.length, `no grouped count on screen for ${route.name} (${lang})`).toBeGreaterThan(0);
+        expect(
+          grouped.length,
+          `no grouped count on screen for ${route.name} (${lang})`
+        ).toBeGreaterThan(0);
       }
       await page.screenshot({ path: testInfo.outputPath(`${route.name}-${lang}.png`) });
     });
