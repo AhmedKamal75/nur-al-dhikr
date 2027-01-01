@@ -24,6 +24,14 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.417 - Big numbers read as numbers now
+
+Arabic title: الأرقام الكبيرة بقت تتقري
+
+- Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.
+  Arabic: ٧٬٥٨٠ حديثًا بدل 7580. العدّادات الكبيرة بقت بفاصلة تفصل الآلاف، عربية في العربي وعادية في الإنجليزي.
+  Date: 2027-01-01
+
 ## v5.17.416 - An answered dua counts in the month it was answered
 
 Arabic title: الدعاء اللي اترد بيتحسب في وقته
