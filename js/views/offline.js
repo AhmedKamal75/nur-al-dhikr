@@ -288,13 +288,19 @@ export function renderOffline(state) {
         // The counters are in the state the view already reads, so the line costs no new state and
         // no new CSS: it takes the same panel__subtext slot the progress line uses.
         //
-        // It says only that the files stay. Whether the next batch skips what is cached is a
-        // separate claim (runOfflineBatchInner is cached-first, CR-99) and belongs in its own
-        // sentence if it is made at all.
-        // This arm IS the not-running arm - the ternary above selects it only when no batch runs -
-        // so the line needs no `running` test of its own, and a repeated guard here could never
-        // fail. What decides the line is only whether anything was downloaded.
-        Number(jobs.done) > 0
+        // This arm IS the not-running arm - the ternary above selects it only when no batch runs - so
+        // the line needs no `running` test of its own. What decides it is jobs.stopped, which the batch
+        // sets from rt.offlineBatchCancelled: a batch that FINISHED leaves done > 0 too, and so does a
+        // repair on a device that already had everything, so the tally cannot decide this sentence.
+        //
+        // The sentence makes two claims and both are true: the files stay, and the next download picks
+        // up from there, because runOfflineBatchInner reads the cache once and skips what is already in
+        // it (CR-99). An earlier version of this comment said the resume claim was withheld; it was
+        // not, and saying so left the next reader with the wrong idea about what shipped.
+        // Both halves are needed: stopped alone would print "Stopped at 0 of 722. What is already on
+        // your device stays." for a reader who pressed Stop before the first file, and the second
+        // clause would be false.
+        jobs.stopped === true && Number(jobs.done) > 0
           ? `<p class="panel__subtext">${escapeHTML(t('offline.stoppedPartial', lang, { done: jobs.done, total: jobs.total }))}</p>`
           : ''
       }

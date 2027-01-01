@@ -221,6 +221,10 @@ export function reduceAudio(state, action) {
         done: Math.max(0, Math.floor(Number(action.progress.done) || 0)),
         total: Math.max(0, Math.floor(Number(action.progress.total) || 0)),
         failed: Math.max(0, Math.floor(Number(action.progress.failed) || 0)),
+        // (2027-01-01, Main) TRUE ONLY WHEN THE READER PRESSED STOP. It is a separate field from the
+        // counters on purpose: done > 0 is true after a batch that finished, so the stopped sentence
+        // cannot be decided from the tally.
+        stopped: action.progress.stopped === true,
         quota,
       };
       if (
@@ -229,6 +233,7 @@ export function reduceAudio(state, action) {
         prev.done === next.done &&
         prev.total === next.total &&
         prev.failed === next.failed &&
+        prev.stopped === next.stopped &&
         prev.quota?.usage === next.quota?.usage &&
         prev.quota?.quota === next.quota?.quota
       ) {

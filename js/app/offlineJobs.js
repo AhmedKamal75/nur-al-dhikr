@@ -574,7 +574,15 @@ async function runOfflineBatchInner(groupIds) {
   // A lone one-book job names its row from the start: it can finish before
   // the first throttled flush, and the book page needs the key to show Stop.
   const soloKey = !ids.length && customJobs.length === 1 ? customJobs[0].key : null;
-  setProgress({ running: true, group: soloKey, done: 0, total, failed: 0, quota: null });
+  setProgress({
+    running: true,
+    group: soloKey,
+    done: 0,
+    total,
+    failed: 0,
+    quota: null,
+    stopped: false,
+  });
   showToast(t('offline.started', lang, { n: fileCount(total, lang, { grammaticalCase: 'gen' }) }));
 
   let done = 0;
@@ -681,7 +689,18 @@ async function runOfflineBatchInner(groupIds) {
       store.dispatch(actions.updateSettings({ offline: next }));
       // Through setProgress, so the phase change is seen by the gate and the
       // next batch starts from a running:false that was actually recorded.
-      setProgress({ running: false, group: null, done, total, failed });
+      // (2027-01-01, Main) THE FLAG, NOT THE COUNTERS. done > 0 is true after every batch that
+      // finished, so a reader whose 722 files all downloaded was told "Stopped at 722 of 722", and a
+      // repair on a device that already had everything printed it too. What makes the sentence true
+      // is that the batch was cancelled, so that is what travels.
+      setProgress({
+        running: false,
+        group: null,
+        done,
+        total,
+        failed,
+        stopped: rt.offlineBatchCancelled === true,
+      });
     });
     // (CR-99) The row the reader is looking at is redrawn from the same
     // source that drew it, so a repair that finished updates the gap it just
