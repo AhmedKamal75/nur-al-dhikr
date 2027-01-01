@@ -46,28 +46,57 @@ import { execFileSync } from 'node:child_process';
 export const RELEASE_SUBJECT = /^release:\s+\d+\.\d+\.\d+\b/i;
 
 /**
+ * The only files a commit may carry AFTER the newest release bump.
+ *
+ * (2027-01-01, Main) A verdict row can only be written after the commit it names exists, so every
+ * release in this repository lands as a bump with a record commit on top. "The bump must be the
+ * tip" therefore refuses every release, which is what preflight did to 5.17.421 and 5.17.422: two
+ * runs, one failure each, thirteen steps skipped, no unit job and no browser job on either release.
+ * The guard was blind this morning and it was right about the pattern and wrong about the
+ * repository this afternoon; neither state is a check.
+ *
+ * The protection the tip rule was reaching for is narrower than the tip rule: nothing but the
+ * record may follow a bump. The record is docs/VERDICTS.md gaining lines, and the verdict gate
+ * already refuses a row that is not covered by a verdict - so this file does not need to re-prove
+ * the verdict, only that the tail is the record and nothing else.
+ */
+export const RECORD_FILES = new Set(['docs/VERDICTS.md']);
+
+/**
  * Pure verdict over a range, so the rule can be tested without a git repo.
- * @param {{commits: {sha: string, subject: string}[]}} range oldest first
- * @returns {{ok: boolean, reason: string, bump?: string, after?: {sha: string, subject: string}[]}}
+ * @param {{commits: {sha: string, subject: string, versionMoved?: boolean, files?: string[]}[]}} range oldest first
+ * @returns {{ok: boolean, reason: string, bump?: string, after?: {sha: string, subject: string, files?: string[]}[]}}
  */
 export function judgeOrder({ commits }) {
   if (!Array.isArray(commits) || commits.length === 0) {
     return { ok: true, reason: 'empty range' };
   }
-  const bumps = commits
-    .map((c, i) => (RELEASE_SUBJECT.test(c.subject) ? i : -1))
-    .filter((i) => i >= 0);
+  // (2027-01-01, Main) THE BUMP IS THE COMMIT WHERE THE VERSION MOVED, not the commit that says so.
+  // The subject is a label and this morning's fault was a label: the pattern matched none of 68
+  // releases and the guard passed on everything. `versionMoved` is read from sw.js at the commit and
+  // at its parent, the same walk scripts/verdict-gate.mjs uses. A commit that calls itself a release
+  // without moving the version is not one, and one that moves the version without saying so is.
+  const bumps = commits.map((c, i) => (c.versionMoved ? i : -1)).filter((i) => i >= 0);
   if (bumps.length === 0) return { ok: true, reason: 'no release bump in the range' };
   const at = bumps[bumps.length - 1];
   const after = commits.slice(at + 1);
   if (after.length === 0) {
     return { ok: true, reason: 'the bump is the tip', bump: commits[at].sha };
   }
+  const offending = after.filter((c) => (c.files || []).some((f) => !RECORD_FILES.has(f)));
+  if (offending.length === 0) {
+    return {
+      ok: true,
+      reason: `${after.length} record commit(s) follow the release bump, and nothing else`,
+      bump: commits[at].sha,
+      after,
+    };
+  }
   return {
     ok: false,
-    reason: `${after.length} commit(s) follow the release bump`,
+    reason: `${offending.length} commit(s) after the release bump carry more than the record`,
     bump: commits[at].sha,
-    after,
+    after: offending,
   };
 }
 
@@ -86,6 +115,23 @@ function main(argv) {
     console.error('usage: node scripts/release-order-guard.mjs --from <ref> [--to <ref>]');
     process.exit(2);
   }
+  const versionAt = (rev) => {
+    try {
+      return (
+        (git(['show', `${rev}:sw.js`]).match(/const VERSION = 'nur-al-dhikr-v([\d.]+)'/) ||
+          [])[1] || ''
+      );
+    } catch {
+      return '';
+    }
+  };
+  const filesAt = (sha) => {
+    try {
+      return git(['show', '--name-only', '--format=', sha]).split('\n').filter(Boolean);
+    } catch {
+      return [];
+    }
+  };
   let commits;
   try {
     const raw = git(['log', '--reverse', '--format=%H%x09%s', `${from}..${to}`]);
@@ -94,7 +140,14 @@ function main(argv) {
       .filter(Boolean)
       .map((line) => {
         const [sha, ...rest] = line.split('\t');
-        return { sha, subject: rest.join('\t') };
+        const here = versionAt(sha);
+        const parent = versionAt(`${sha}^`);
+        return {
+          sha,
+          subject: rest.join('\t'),
+          versionMoved: Boolean(here && parent && here !== parent),
+          files: filesAt(sha),
+        };
       });
   } catch {
     console.error(`release-order-guard: cannot read the range ${from}..${to}`);
@@ -107,8 +160,13 @@ function main(argv) {
   }
   console.error(`release-order-guard: ${verdict.reason} in ${from}..${to}`);
   console.error(`  bump: ${verdict.bump}`);
-  for (const c of verdict.after) console.error(`  after: ${c.sha.slice(0, 8)} ${c.subject}`);
-  console.error('  fix: squash the later commit into the bump, or move the bump to the tip.');
+  for (const c of verdict.after) {
+    console.error(`  after: ${c.sha.slice(0, 8)} ${c.subject}`);
+    for (const f of c.files || []) console.error(`         ${f}`);
+  }
+  console.error(
+    '  fix: a commit after the bump may only touch docs/VERDICTS.md (the record). Fold the rest into the bump.'
+  );
   process.exit(1);
 }
 

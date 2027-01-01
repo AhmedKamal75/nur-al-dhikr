@@ -8,15 +8,20 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { judgeOrder, RELEASE_SUBJECT } from '../scripts/release-order-guard.mjs';
 import { initTempRepo } from './helpers/git-fixture.mjs';
 
-const c = (subject, sha = subject) => ({ sha, subject });
+const c = (subject, sha = subject, extra = {}) => ({ sha, subject, ...extra });
+// A bump is a commit where sw.js's version moved. The subject is a label; this is the fact.
+const bump = (sha, subject = 'release: 9.9.9 - a fix', files = ['sw.js', 'package.json']) =>
+  c(subject, sha, { versionMoved: true, files });
+const work = (sha, subject = 'fix: a tap', files = ['js/app.js']) =>
+  c(subject, sha, { versionMoved: false, files });
 
 // The subject form below is copied from a real commit in this repository
 // (`git log --format=%s | grep '^release:'`), not invented: the first version of the
@@ -33,14 +38,14 @@ test('no bump in the range passes', () => {
 });
 
 test('a bump at the tip passes', () => {
-  const v = judgeOrder({ commits: [c('fix: a tap', 'a'), c(REAL_RELEASE_SUBJECT, 'b')] });
+  const v = judgeOrder({ commits: [work('a'), bump('b', REAL_RELEASE_SUBJECT)] });
   assert.equal(v.ok, true);
   assert.match(v.reason, /the bump is the tip/);
 });
 
 test('a commit after the bump fails and names it', () => {
   const v = judgeOrder({
-    commits: [c(REAL_RELEASE_SUBJECT, 'b'), c('fix: one more thing', 'c')],
+    commits: [bump('b', REAL_RELEASE_SUBJECT), work('c', 'fix: one more thing')],
   });
   assert.equal(v.ok, false);
   assert.equal(v.bump, 'b');
@@ -48,7 +53,7 @@ test('a commit after the bump fails and names it', () => {
     v.after.map((x) => x.sha),
     ['c']
   );
-  assert.match(v.reason, /1 commit\(s\) follow/);
+  assert.match(v.reason, /carry more than the record/);
 });
 
 test('the pattern matches the newest release commit in this repository', () => {
@@ -77,64 +82,63 @@ test('the pattern does not match a word that merely starts with release', () => 
 test('the LAST bump is the one that matters', () => {
   const v = judgeOrder({
     commits: [
-      c('release: 5.17.339 - old', 'a'),
-      c('fix: between', 'b'),
-      c('release: 5.17.340 - new', 'd'),
+      bump('a', 'release: 5.17.339 - old'),
+      work('b', 'fix: between'),
+      bump('d', 'release: 5.17.340 - new'),
     ],
   });
   assert.equal(v.ok, true);
   assert.equal(v.bump, 'd');
 });
 
-test('the script exits 1 on a bump followed by a commit, and 0 when the bump is the tip', () => {
-  // (v5.17.373) A helper that asserts the temp repo is really a temp repo
-  // before anything is written: three commits once landed in the working clone
-  // from a run of this test.
+test('the script exits 0 for a record tail and 1 for a work tail', () => {
+  // (v5.17.373) A helper that asserts the temp repo is really a temp repo before anything is
+  // written: three commits once landed in the working clone from a run of this test.
   const repo = initTempRepo('release-order-');
   const { dir, env, git } = repo;
   const script = new URL('../scripts/release-order-guard.mjs', import.meta.url).pathname;
-  try {
-    repo.write('a.txt', 'one\n');
-    git(['add', '.']);
-    git(['commit', '-q', '-m', 'fix: before the bump']);
-    const before = execFileSync('git', ['rev-parse', 'HEAD'], {
+  const run = () => {
+    const r = spawnSync(process.execPath, [script, '--from', before, '--to', 'HEAD'], {
       cwd: dir,
       env,
       encoding: 'utf8',
-    }).trim();
-    repo.write('b.txt', 'two\n');
-    git(['add', '.']);
-    git(['commit', '-q', '-m', REAL_RELEASE_SUBJECT]);
-    // the bump is the tip: pass
-    execFileSync('node', [script, '--from', before, '--to', 'HEAD'], {
-      cwd: dir,
-      env,
-      stdio: 'pipe',
     });
-    // now one more commit after it: fail, exit 1
-    repo.write('c.txt', 'three\n');
+    return { code: r.status, out: `${r.stdout}${r.stderr}` };
+  };
+  let before = '';
+  try {
+    mkdirSync(join(dir, 'docs'), { recursive: true });
+    mkdirSync(join(dir, 'js'), { recursive: true });
+    repo.write('sw.js', "const VERSION = 'nur-al-dhikr-v9.9.8';\n");
+    repo.write('docs/VERDICTS.md', '# Verdicts received\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'base']);
+    before = git(['rev-parse', 'HEAD']).trim();
+
+    // the bump, at the tip: pass
+    repo.write('sw.js', "const VERSION = 'nur-al-dhikr-v9.9.9';\n");
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'release: 9.9.9 - a fix']);
+    assert.equal(run().code, 0, 'the bump at the tip must pass');
+
+    // the record commit on top: still pass - it is the only shape this repo can make
+    repo.write(
+      'docs/VERDICTS.md',
+      '# Verdicts received\n\n| id | head | YES | Main | 2027-01-01 |\n'
+    );
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'docs: the verdict']);
+    const record = run();
+    assert.equal(record.code, 0, `a record commit on top must pass; got: ${record.out}`);
+    assert.match(record.out, /record commit\(s\) follow the release bump/);
+
+    // a work commit on top: refuse, and name what it carried
+    repo.write('js/app.js', '// a change\n');
     git(['add', '.']);
     git(['commit', '-q', '-m', 'fix: one more thing']);
-    let code = 0;
-    let stderr = '';
-    try {
-      execFileSync('node', [script, '--from', before, '--to', 'HEAD'], {
-        cwd: dir,
-        env,
-        stdio: 'pipe',
-      });
-    } catch (err) {
-      code = err.status;
-      stderr = String(err.stderr || '');
-    }
-    assert.equal(code, 1);
-    // The count means nothing without the range it was counted in: the same repository gives 15
-    // or 16 depending on --to, so a bare number reads as a fact about the tree.
-    assert.match(
-      stderr,
-      new RegExp(`in ${before}\\.\\.HEAD`),
-      `the refusal must name the range it counted in; stderr was: ${stderr}`
-    );
+    const work = run();
+    assert.equal(work.code, 1, 'a work commit after the bump must be refused');
+    assert.match(work.out, /js\/app\.js/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

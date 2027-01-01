@@ -159,6 +159,16 @@ what you were told, say so instead of proceeding.
     about the app, and a claim measured in one place is not measured - the 5.17.421 card said the name
     was no longer cut, and at 390 on the deployed build it was.
 
+12. **A check that passes everything and a check that refuses everything are the same failure.** (2027-01-01,
+    the release-order guard, twice in one afternoon.) In the morning its pattern matched none of the 68
+    release commits, so it passed on exactly the shape it exists to refuse; by the afternoon the pattern was
+    right and the rule it enforced - "the release bump must be the tip" - was wrong about this repository,
+    which lands every release as a bump with a record commit on top because a verdict row can only be written
+    after the commit it names exists. Preflight then refused both releases and skipped thirteen steps on each.
+    When a check starts refusing work that the process cannot produce, the check is the thing to read: it is
+    not stricter than before, it is measuring a rule instead of a property. Enforce the property - here,
+    "nothing but the record follows the bump" - and prove the old rule was wrong by watching it red.
+
 ## 2. The version-and-snapshot ritual
 
 Cache-first bytes are pinned on purpose. Any `js/`, `assets/css/`, or `sw.js`
