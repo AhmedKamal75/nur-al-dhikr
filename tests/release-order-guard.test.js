@@ -13,7 +13,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { judgeOrder, RELEASE_SUBJECT } from '../scripts/release-order-guard.mjs';
+import { judgeOrder } from '../scripts/release-order-guard.mjs';
 import { initTempRepo } from './helpers/git-fixture.mjs';
 
 const c = (subject, sha = subject, extra = {}) => ({ sha, subject, ...extra });
@@ -54,29 +54,6 @@ test('a commit after the bump fails and names it', () => {
     ['c']
   );
   assert.match(v.reason, /carry more than the record/);
-});
-
-test('the pattern matches the newest release commit in this repository', () => {
-  const subjects = execFileSync('git', ['log', '--format=%s', '-400'], {
-    cwd: root,
-    encoding: 'utf8',
-  })
-    .split('\n')
-    .filter((subject) => /^release\b/i.test(subject));
-  assert.ok(
-    subjects.length >= 10,
-    `this history should carry release commits; found ${subjects.length}`
-  );
-  assert.match(
-    subjects[0],
-    RELEASE_SUBJECT,
-    `the newest release commit is written differently from the pattern: ${subjects[0]}`
-  );
-});
-
-test('the pattern does not match a word that merely starts with release', () => {
-  assert.equal(RELEASE_SUBJECT.test('released the audio catalog'), false);
-  assert.equal(RELEASE_SUBJECT.test('release notes for the calendar'), false);
 });
 
 test('the LAST bump is the one that matters', () => {

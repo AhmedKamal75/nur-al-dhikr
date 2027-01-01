@@ -42,8 +42,14 @@
  */
 import { execFileSync } from 'node:child_process';
 
-/** A release bump's subject, as every release commit in this repo is written. */
-export const RELEASE_SUBJECT = /^release:\s+\d+\.\d+\.\d+\b/i;
+/**
+ * (2027-01-01, Main) RELEASE_SUBJECT IS GONE, AND THE DAY IS WHY. judgeOrder decides by the version
+ * move and no longer reads a subject pattern, so the export was a label nothing decided by - kept
+ * alive only by the two tests that asserted on it. That is the same shape as the morning's fault,
+ * one level up: the guard passed on everything because a pattern that matched nothing was still
+ * treated as the rule. The shape a release subject takes here is `release: <version> - <words>`,
+ * which scripts/verdict-gate.mjs still keys on for its own purposes; this guard does not.
+ */
 
 /**
  * The only files a commit may carry AFTER the newest release bump.
