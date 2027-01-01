@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.420",
+      "title": "The calendar year in Arabic digits",
+      "titleAr": "السنة في التقويم بأرقام عربية",
+      "date": "2027-01-01",
+      "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.",
+      "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها."
+    },
+    {
       "version": "5.17.419",
       "title": "The calendar year in Arabic digits",
       "titleAr": "السنة في التقويم بأرقام عربية",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "The journal counted both of its numbers by the month a dua was written, so a dua written in November and answered on 1 January was shown with its Answered badge beside \"Entries: 0 - answered: 0 this month\", and a December answer counted as January. The answered count now uses the answer's own timestamp. And the backup check ran a dry run of the live state without ever asking whether a backup existed: on a device with none it answered \"Restore check passed - your backup would restore cleanly\" while the same panel said \"Last backup: never\", so a reader was told his data was safe by the screen he opened to find out. It now refuses before the dry run, and an automatic snapshot counts as a backup.",
       "ar": "الجورنال بقى يحسب الدعاء في الشهر اللي اترد فيه، مش الشهر اللي اتكتب فيه. والنسخة الاحتياطية مابقاش يقولك إن كل حاجة تمام وفيه ولا نسخة على الجهاز."
-    },
-    {
-      "version": "5.17.415",
-      "title": "The counter now names the page",
-      "titleAr": "العدّاد بقى يقولك أنهي صفحة",
-      "date": "2027-01-01",
-      "en": "The debug panel's borrowed-pitch counter now names the page that borrowed a neighbour's pitch, which of the two paths it came from and the value it used, on the screen and in the copy the panel sends, so the number he reads arrives with the page it belongs to. The log ring keeps a whole session instead of losing marks, and says at the top of the panel when it has lost any.",
-      "ar": "لما صفحة تاخد مقاس جارها، وضع الديباج بيقولك رقمها و المقاس اللي أخدته. و اللوج بقى يمسك الجلسة كلها، و لو رمى حاجة بيقولك فوق."
     }
   ]
 }

@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.420 - The calendar year in Arabic digits
+
+Arabic title: السنة في التقويم بأرقام عربية
+
+- The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.
+  Arabic: كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB855JT9DGHV1Z64QJ01YF5A
+
 ## v5.17.419 - The calendar year in Arabic digits
 
 Arabic title: السنة في التقويم بأرقام عربية
@@ -35,7 +45,6 @@ Arabic title: السنة في التقويم بأرقام عربية
 Reviewed before the merge: agentmsg-01MB855JT9DGHV1Z64QJ01YF5A
 
 Repaired forward: 0a5a67c18e2454111b5c25efbb2b8e7268f1112c (NO agentmsg-01MB832PQ75TWE2487ZW4W1JV5)
-
 
 ## v5.17.418 - Citations are in Arabic now
 
