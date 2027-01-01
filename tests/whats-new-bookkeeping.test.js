@@ -102,6 +102,13 @@ test('the committed whats-new rows are the rows the note builds', () => {
  */
 test('the generated notes carry none of the gate bookkeeping', () => {
   const text = readFileSync(join(ROOT, 'data', 'whats-new.json'), 'utf8');
-  assert.ok(!/Repaired forward:/i.test(text), 'a reader would see the gate line');
+  // (2027-01-01, the reviewer) THE FORM THE LEAK ACTUALLY TAKES IS THE REFORMATTED ONE.
+  // A parser that renders markdown rewrites "Repaired forward: <sha> (NO <id>)" - the colon
+  // becomes a hyphen, the sha gets shortened - so a guard keyed on the literal phrase and on a
+  // 40-character sha passed on a line that had leaked. The verdict id is the part that cannot
+  // survive that: it appears in no reader copy, and ten or more alphanumerics after "agentmsg-"
+  // is what identifies it however the line is dressed.
+  assert.ok(!/agentmsg-[A-Za-z0-9]{10,}/.test(text), 'a reader would see a verdict id');
+  assert.ok(!/Repaired\s*forward/i.test(text), 'a reader would see the gate line');
   assert.ok(!/\b[0-9a-f]{40}\b/.test(text), 'a reader would see a commit sha');
 });
