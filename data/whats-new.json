@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.417",
+      "title": "Big numbers read as numbers now",
+      "titleAr": "الأرقام الكبيرة بقت تتقري",
+      "date": "2027-01-01",
+      "en": "Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.",
+      "ar": "٧٬٥٨٠ حديثًا بدل 7580. العدّادات الكبيرة بقت بفاصلة تفصل الآلاف، عربية في العربي وعادية في الإنجليزي."
+    },
+    {
       "version": "5.17.416",
       "title": "An answered dua counts in the month it was answered",
       "titleAr": "الدعاء اللي اترد بيتحسب في وقته",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "A page that reaches the screen with no size measured for it yet now takes the size of the page beside it instead of the print's default size, so a page you swipe to arrives at a real size on the frame it appears; and the debug panel carries a count of every page that took a neighbour's size, so a page that still arrives at the default can be reported as a number rather than described.",
       "ar": "الصفحة اللي كانت بتوصل بمقاس المصحف الافتراضي بقت بتاخد مقاس متقاس على شاشتك. و لو شفتها تاني، وضع الديباج فيه رقم بيعدّها — لو أكبر من صفر ابعتلي الصورة."
-    },
-    {
-      "version": "5.17.412",
-      "title": "The page you turn to arrives at its own size",
-      "titleAr": null,
-      "date": "2026-12-31",
-      "en": "A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.",
-      "ar": "الصفحة الجديدة بقت بتوصل بحجمها الصح من أول لحظة، مفيش ثانية التأخير اللي كانت بتحصل لما تسحب بسرعة."
     }
   ]
 }
