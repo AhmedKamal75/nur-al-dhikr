@@ -75,11 +75,17 @@ test('the slowest operation of the session is kept while the switch is on', () =
 test('the ring is bounded and says how much it dropped', () => {
   perfReset();
   perfSetVerbose(true);
-  for (let i = 0; i < 450; i++) perfMark('mushafSwipe.paint', 1, { dx: i });
+  // (2027-01-01) THE BOUND IS THE CAPACITY THE SNAPSHOT REPORTS, NOT THE NUMBER 400. The
+  // property this holds is "kept + dropped = what was pushed, and the newest survives" -
+  // the ring's size was raised from 400 to 2000 on the owner's log, which dropped 464 of
+  // 864 marks, and a test pinned to the old number would have called that fix a fault.
+  const capacity = perfSnapshot().capacity;
+  for (let i = 0; i < capacity + 50; i++) perfMark('mushafSwipe.paint', 1, { dx: i });
   const snapshot = perfSnapshot();
-  assert.equal(snapshot.kept, 400);
+  assert.equal(snapshot.kept, capacity);
   assert.equal(snapshot.dropped, 50);
-  assert.equal(snapshot.entries.at(-1).dx, 449, 'the newest survives');
+  assert.equal(snapshot.kept + snapshot.dropped, capacity + 50);
+  assert.equal(snapshot.entries.at(-1).dx, capacity + 49, 'the newest survives');
   perfSetVerbose(false);
 });
 
@@ -160,7 +166,8 @@ test('the slowest operation survives rotation in the snapshot, which is the cont
   perfReset();
   perfSetVerbose(true);
   perfMark('mushafSwipe.commit', 900, { turn: 'next' });
-  for (let i = 0; i < 401; i++) perfMark('mushafSwipe.paint', 2, { dx: i });
+  // One more than the ring holds, whatever the ring holds today.
+  for (let i = 0; i < perfSnapshot().capacity + 1; i++) perfMark('mushafSwipe.paint', 2, { dx: i });
   const snapshot = perfSnapshot();
   assert.equal(snapshot.slowest.name, 'mushafSwipe.commit');
   assert.equal(snapshot.slowest.ms, 900);
