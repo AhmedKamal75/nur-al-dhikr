@@ -13,6 +13,14 @@ This record begins at 5.17.398. Notes before it cite verdicts that predate the f
 docs/RELEASES.md and their heads are in the release commits, and neither has been backfilled here
 because the received times are not recorded and a guessed one would be a fabrication.
 
+**Coverage is by SHA: merge a verdicted branch, never rebase it.** A row names the head the
+verdict was given on, and a trailer only covers a commit when that head is an ancestor of it. A
+rebase preserves every commit's content and loses every row's coverage at the same moment - the
+commits look identical and the gate is right to refuse them. The same rule covers a docs-only
+commit inside a branch: it sits between the verdicted head and the tip, so it needs its own
+`Verdict: <id>` trailer naming the verdict it records, whichever way that verdict went. 5.17.415's
+branch hit both halves of this in one night.
+
 **Where a verdict is given, and why it is never given on the release commit.** The verdict is
 taken on the code commit - the last commit below the release - and the release commit sits on top
 of it carrying the note, which cites the id. That order is not a preference: `scripts/verdict-gate.mjs`
