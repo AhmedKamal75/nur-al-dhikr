@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.424",
+      "title": "Stricter release checks",
+      "titleAr": "فحص أدقّ لكل تحديث",
+      "date": "2027-01-01",
+      "en": "Nothing changes on screen. This release tightens how every update is checked before it ships.",
+      "ar": "لا تغيير في الشاشات. هذا الإصدار يشدّد الفحص الذي يمرّ به كل تحديث قبل نزوله."
+    },
+    {
       "version": "5.17.423",
       "title": "The stray N is gone",
       "titleAr": "حرف N لم يعد يظهر",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.",
       "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها."
-    },
-    {
-      "version": "5.17.419",
-      "title": "The calendar year in Arabic digits",
-      "titleAr": "السنة في التقويم بأرقام عربية",
-      "date": "2027-01-01",
-      "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in: ٢٠٢٧ in Arabic, 2027 in English.",
-      "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها: ٢٠٢٧ بالعربية، و2027 بالإنجليزية."
     }
   ]
 }

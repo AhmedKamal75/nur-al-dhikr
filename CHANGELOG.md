@@ -1,3 +1,7 @@
+# v5.17.424 - Stricter release checks
+
+- Nothing changes on screen. This release tightens how every update is checked before it ships.
+
 # v5.17.423 - The stray N is gone
 
 - Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.
