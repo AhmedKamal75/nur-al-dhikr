@@ -14,9 +14,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { store } from '../js/core/state.js';
-import { actions } from '../js/core/state.js';
+import { actions, store } from '../js/core/state.js';
 import { t } from '../js/core/i18n.js';
+import { dryRunVerdict } from '../js/services/dataHealth.js';
 
 /** A node just rich enough for js/ui/toast.js: it appends children and holds text. */
 function node() {
@@ -97,12 +97,46 @@ test('with no backup the handler refuses, says so, and stores no report', async 
       t('settings.dataBackupNever', store.getState().settings.language),
       'the refusal is the panel’s own no-export sentence, so the two lines cannot disagree'
     );
+    // The panel reads dataHealth.dryRun (js/views/settings.js:939) and the reducer writes there
+    // (js/core/state/slices/shell.js:539-551), storing null for a cleared report. Reading
+    // `dataHealthDryRun` - a key the store does not have - made this assertion true either way.
     assert.equal(
-      store.getState().dataHealthDryRun ?? null,
+      store.getState().dataHealth.dryRun,
       null,
       'no dry-run report is stored when there is nothing to check'
     );
   } finally {
+    dom.restore();
+  }
+});
+
+test('a lossy snapshot is reported as lossy, not as clean', async () => {
+  const dom = installDom();
+  try {
+    // A favorite that is not a string is dropped by the restore sanitizer, so the dry run has a
+    // total above what survives - the reader whose backup would lose something. The junk entry goes
+    // in through the public action, so this is a state the app can actually hold.
+    store.dispatch(actions.toggleFavorite('quran:1:1'));
+    store.dispatch(actions.toggleFavorite(12345));
+    store.dispatch(actions.markBackupExported());
+    store.dispatch(actions.setDataHealthDryRun(null));
+
+    const verify = await handler();
+    verify();
+
+    const stored = store.getState().dataHealth.dryRun;
+    assert.equal(dryRunVerdict(stored), 'lossy', 'precondition: the snapshot loses an entry');
+    const lang = store.getState().settings.language;
+    const said = dom.toasts();
+    assert.equal(said.length, 1, `one toast, got ${JSON.stringify(said)}`);
+    assert.equal(
+      said[0],
+      t('settings.dataVerifyLossy', lang, stored),
+      'a backup that would lose an entry is not reported as clean'
+    );
+  } finally {
+    store.dispatch(actions.toggleFavorite(12345));
+    store.dispatch(actions.toggleFavorite('quran:1:1'));
     dom.restore();
   }
 });
@@ -121,19 +155,24 @@ test('with a backup the handler runs the check and reports its verdict', async (
     verify();
 
     const lang = store.getState().settings.language;
+    const stored = store.getState().dataHealth.dryRun;
+    assert.ok(stored && typeof stored === 'object', 'the report is stored for the panel to render');
+
+    // The sentence must follow the report. Deriving the key from the stored report and comparing
+    // the whole sentence is what makes a swapped pair of verdict keys red; a `||` over a key that
+    // does not exist passed either way.
+    const key = {
+      clean: 'settings.dataVerifyClean',
+      lossy: 'settings.dataVerifyLossy',
+      failed: 'settings.dataVerifyFailed',
+    }[dryRunVerdict(stored)];
     const said = dom.toasts();
     assert.equal(said.length, 1, `one toast, got ${JSON.stringify(said)}`);
-    const allowed = [
-      'settings.dataVerifyClean',
-      'settings.dataVerifyLossy',
-      'settings.dataVerifyFailed',
-    ].map((key) => t(key, lang, store.getState().dataHealthDryRun));
-    assert.ok(said[0].length > 0, 'the reader is told something');
-    assert.ok(
-      allowed.includes(said[0]) || store.getState().dataHealthDryRun !== null,
-      `a verdict sentence or a stored report, got ${JSON.stringify(said[0])}`
+    assert.equal(
+      said[0],
+      t(key, lang, stored),
+      `the reader is told the report's own verdict (${key})`
     );
-    assert.ok(store.getState().dataHealthDryRun !== null, 'the report is stored for the panel');
   } finally {
     dom.restore();
   }
