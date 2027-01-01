@@ -1,3 +1,7 @@
+# v5.17.419 - The calendar year in Arabic digits
+
+- The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in: ٢٠٢٧ in Arabic, 2027 in English.
+
 # v5.17.418 - Citations are in Arabic now
 
 - Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.

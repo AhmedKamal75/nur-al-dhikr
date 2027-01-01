@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.419",
+      "title": "The calendar year in Arabic digits",
+      "titleAr": "السنة في التقويم بأرقام عربية",
+      "date": "2027-01-01",
+      "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in: ٢٠٢٧ in Arabic, 2027 in English.",
+      "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها: ٢٠٢٧ بالعربية، و2027 بالإنجليزية."
+    },
+    {
       "version": "5.17.418",
       "title": "Citations are in Arabic now",
       "titleAr": "المراجع بقت عربي",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "The debug panel's borrowed-pitch counter now names the page that borrowed a neighbour's pitch, which of the two paths it came from and the value it used, on the screen and in the copy the panel sends, so the number he reads arrives with the page it belongs to. The log ring keeps a whole session instead of losing marks, and says at the top of the panel when it has lost any.",
       "ar": "لما صفحة تاخد مقاس جارها، وضع الديباج بيقولك رقمها و المقاس اللي أخدته. و اللوج بقى يمسك الجلسة كلها، و لو رمى حاجة بيقولك فوق."
-    },
-    {
-      "version": "5.17.414",
-      "title": "The word-by-word tafsir was showing a neighbouring ayah",
-      "titleAr": "شرح الكلمات كان بيجيب آية تانية",
-      "date": "2027-01-01",
-      "en": "In five places the tafsir's word box explained a word from the ayah after the one on screen: three entries were filed one ayah early, one quoted a word from a different ayah while glossing the right one, and one carried a gloss for a word that only the next ayah has. Each is now under the ayah whose words it explains, and a check runs on every build that fails if a quoted word is not in the ayah its entry names, or if an ayah whose words are glossed is left without an entry of its own.",
-      "ar": "في خمس مواضع كان صندوق التفسير بيشرح كلمة من الآية اللي بعدها. دلوقتي كل شرح تحت الآية بتاعته."
     }
   ]
 }
