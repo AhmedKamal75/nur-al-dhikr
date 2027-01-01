@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { releaseCommitFor } from '../scripts/verdict-gate.mjs';
+import { recordOnlyMerge, releaseCommitFor } from '../scripts/verdict-gate.mjs';
 import { initTempRepo } from './helpers/git-fixture.mjs';
 
 const gitIn = (repo) => (args) => repo.git(args);
@@ -141,6 +141,100 @@ test('a merge that resolves a conflict in any other file is refused', () => {
       landing.ownRecordOnly,
       false,
       'a code conflict resolved in the merge is not record-only'
+    );
+  } finally {
+    repo.cleanup();
+  }
+});
+
+test('a record-only merge three commits back is still the record', () => {
+  // (2027-01-01, Main) A COMMIT IS COVERED BY WHAT IT IS, NOT BY WHERE IT SITS. The first version of
+  // this rule exempted the merge only while it was the tip, so main went green on the merge and red
+  // on the next push of anything. This is the shape the reviewer built to catch that.
+  const repo = initTempRepo('record-only-merge-');
+  const { dir, git } = repo;
+  const at = (f) => join(dir, f);
+  mkdirSync(join(dir, 'docs'), { recursive: true });
+  try {
+    writeFileSync(at('docs/VERDICTS.md'), 'one\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'base']);
+    git(['checkout', '-q', '-b', 'side']);
+    writeFileSync(at('docs/VERDICTS.md'), 'side row\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'the record']);
+    git(['checkout', '-q', '-']);
+    writeFileSync(at('docs/VERDICTS.md'), 'main row\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'main moves']);
+    try {
+      git(['merge', '--no-ff', '-q', 'side']);
+    } catch {
+      /* the conflict is the point */
+    }
+    writeFileSync(at('docs/VERDICTS.md'), 'main row\nside row\n');
+    git(['add', '.']);
+    git(['commit', '-q', '--no-edit']);
+    const mergeSha = git(['rev-parse', 'HEAD']).trim();
+    // Three ordinary commits on top, so the merge is no longer the tip.
+    for (const n of ['one', 'two', 'three']) {
+      writeFileSync(at(`${n}.txt`), `${n}\n`);
+      git(['add', '.']);
+      git(['commit', '-q', '-m', `after ${n}`]);
+    }
+    const run = (args) => git(args);
+    assert.equal(
+      recordOnlyMerge(mergeSha, run),
+      true,
+      'a record-only merge is the record at any position'
+    );
+    assert.equal(
+      recordOnlyMerge(git(['rev-parse', 'HEAD']).trim(), run),
+      false,
+      'a plain commit is not a merge'
+    );
+  } finally {
+    repo.cleanup();
+  }
+});
+
+test('a merge whose own work touches js/ is not exempt at any position', () => {
+  const repo = initTempRepo('record-only-merge-');
+  const { dir, git } = repo;
+  const at = (f) => join(dir, f);
+  mkdirSync(join(dir, 'docs'), { recursive: true });
+  mkdirSync(join(dir, 'js'), { recursive: true });
+  try {
+    writeFileSync(at('docs/VERDICTS.md'), 'one\n');
+    writeFileSync(at('js/app.js'), 'one\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'base']);
+    git(['checkout', '-q', '-b', 'side']);
+    writeFileSync(at('docs/VERDICTS.md'), 'side row\n');
+    writeFileSync(at('js/app.js'), 'side code\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'a record and a fix']);
+    git(['checkout', '-q', '-']);
+    writeFileSync(at('docs/VERDICTS.md'), 'main row\n');
+    writeFileSync(at('js/app.js'), 'main code\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'main moves']);
+    try {
+      git(['merge', '--no-ff', '-q', 'side']);
+    } catch {
+      /* conflicts in both files */
+    }
+    writeFileSync(at('docs/VERDICTS.md'), 'main row\nside row\n');
+    writeFileSync(at('js/app.js'), 'main code\nside code\n');
+    git(['add', '.']);
+    git(['commit', '-q', '--no-edit']);
+    const mergeSha = git(['rev-parse', 'HEAD']).trim();
+    writeFileSync(at('after.txt'), 'after\n');
+    git(['add', '.']);
+    git(['commit', '-q', '-m', 'after']);
+    assert.equal(
+      recordOnlyMerge(mergeSha, (args) => git(args)),
+      false
     );
   } finally {
     repo.cleanup();
