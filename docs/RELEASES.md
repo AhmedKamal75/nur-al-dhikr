@@ -24,6 +24,18 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.424 - Stricter release checks
+
+Arabic title: فحص أدقّ لكل تحديث
+
+- Nothing changes on screen. This release tightens how every update is checked before it ships.
+  Arabic: لا تغيير في الشاشات. هذا الإصدار يشدّد الفحص الذي يمرّ به كل تحديث قبل نزوله.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB8SV4JRRF33RMBJP6MP4945
+Repaired forward: 3ab2e2ab60a46873103dfd350309325af7a5c178 (NO agentmsg-01MB8PQFS68QWJDWDS9ER2THVZ)
+Repaired forward: 213f1942bc805238a775cf415ea1616165df69a8 (NO agentmsg-01MB8NF9AW58VMT74ZSETCS0M0)
+
 ## v5.17.423 - The stray N is gone
 
 Arabic title: حرف N لم يعد يظهر
