@@ -24,6 +24,8 @@
  * Usage: node scripts/verdict-gate.mjs [--ref <sha>]
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { parseAppShell, shellEntryToPath } from '../tests/helpers/shell-hash.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -364,6 +366,48 @@ export const GENERATED_FILES = {
   'data/whats-new.json': ['scripts/whats-new.mjs', '--write'],
   'tests/app-shell-hashes.json': ['scripts/snapshot-shell.mjs'],
 };
+
+/**
+ * (2027-01-01, Main) THE SHELL FINGERPRINT IS A RELEASE'S CLAIM, SO THE RELEASE PROVES IT.
+ *
+ * tests/app-shell-hashes.json used to be checked on every push, by a manual step nobody runs
+ * between releases: 7 of 9 pushes went straight into it. A fingerprint re-stamped on every push
+ * records HEAD, so a green check said "someone ran the script", not "the shipped shell is the
+ * recorded one" - a copy of the thing it claims to verify. At a release commit it makes a claim
+ * that can be false, which is what a check is for.
+ *
+ * The release path already re-runs every GENERATED_FILES entry and compares the bytes, so a
+ * release that re-stamps wrongly is refused. What it could not see is a release that changes the
+ * shell in the commits below it and never re-stamps at all: then the stamp is not in the release's
+ * own diff, no generator runs, and the release ships a fingerprint of the shell as it was. This
+ * compares the stamp at the release against the shell at the release, whatever the diff says.
+ *
+ * @param {{snapshot: {version?: string, files?: Record<string, string>}, shellFiles: string[],
+ *          version: string, readBlob: (path: string) => Buffer | null}} input
+ * @returns {string[]} one line per disagreement, empty when the stamp is true
+ */
+export function shellStampDrift({ snapshot, shellFiles = [], version = '', readBlob }) {
+  const drift = [];
+  if (!snapshot || typeof snapshot !== 'object') return ['the stamp is not readable JSON'];
+  const stamped = snapshot.files || {};
+  if (snapshot.version !== version) {
+    drift.push(
+      `version: stamped ${snapshot.version || '(none)'} vs release ${version || '(none)'}`
+    );
+  }
+  for (const [file, hash] of Object.entries(stamped)) {
+    const bytes = readBlob(file);
+    if (!bytes) {
+      drift.push(`${file} (missing at the release)`);
+      continue;
+    }
+    if (createHash('sha256').update(bytes).digest('hex') !== hash) drift.push(`${file} (changed)`);
+  }
+  for (const file of shellFiles) {
+    if (!(file in stamped)) drift.push(`${file} (ships but is not stamped)`);
+  }
+  return drift;
+}
 
 /** The parent's text with the old version put where the new one goes. Anything else survives. */
 export function normalisedParent(parentText, oldVersion, newVersion) {
@@ -728,6 +772,46 @@ function main() {
       );
     } catch {
       console.error(`verdict-gate: could not restore ${file} after the regeneration test.`);
+    }
+  }
+  // The release's own shell claim. Runs on a release commit regardless of whether the stamp is in
+  // its diff: that is the gap the per-push check used to cover by accident and could not cover
+  // honestly, since between releases there is no claim to check.
+  if (tipVersion !== '' && tipVersion !== parentVersion) {
+    const readAt = (rev, file) => {
+      try {
+        return execFileSync('git', ['show', `${rev}:${file}`], {
+          cwd: ROOT,
+          maxBuffer: 64 * 1024 * 1024,
+        });
+      } catch {
+        return null;
+      }
+    };
+    const stampBytes = readAt(tip, 'tests/app-shell-hashes.json');
+    let snapshot = null;
+    try {
+      snapshot = stampBytes ? JSON.parse(stampBytes.toString('utf8')) : null;
+    } catch {
+      snapshot = null;
+    }
+    if (!snapshot) {
+      problems.push('tests/app-shell-hashes.json is missing at the release');
+    } else {
+      let shellFiles = [];
+      try {
+        shellFiles = parseAppShell(readAt(tip, 'sw.js').toString('utf8')).map(shellEntryToPath);
+      } catch {
+        shellFiles = [];
+      }
+      for (const line of shellStampDrift({
+        snapshot,
+        shellFiles,
+        version: tipVersion,
+        readBlob: (file) => readAt(tip, file),
+      })) {
+        problems.push(`tests/app-shell-hashes.json: ${line}`);
+      }
     }
   }
   const tipIsRelease =

@@ -87,14 +87,15 @@ jobs:
     # seconds, that reason becomes an entry here rather than a habit someone has
     # to remember.
     #
-    #   1. The release bump must be the tip — scripts/release-order-guard.mjs.
-    #      2026-12-25: a branch gained an app-byte commit after its bump, and the
-    #      gate went red forty minutes later in a job that looked unrelated. Two
-    #      trees under one version number.
-    #   2. The shell snapshot must be current — npm run snapshot-shell -- --check.
-    #      2026-12-25: a stale tests/app-shell-hashes.json reddened a gate at
-    #      minute 46. The check that catches it runs in five seconds.
-    #   3. Whether the change touched anything but docs — published as a job
+    #   1. The release's declaration must be true — scripts/verdict-gate.mjs, in the
+    #      release-shape checks. Two rules that used to run here, on every push, moved
+    #      there on 2027-01-01: no code after the last release bump, and the shell
+    #      snapshot matching the release it ships with. Both ask whether a RELEASE's
+    #      claim is true, and a development push makes no such claim - run on every
+    #      push, the release-order rule refused the ordinary cycle of release, work,
+    #      release, and the snapshot recorded HEAD so a green check meant "someone ran
+    #      the script".
+    #   2. Whether the change touched anything but docs — published as a job
     #      output, not asserted. 2026-12-25: a docs-only pull request ran the
     #      full forty-minute matrix to prove that markdown does not move a pixel.
     #
@@ -141,37 +142,18 @@ jobs:
       # neither. In order of preference: the merge base with the branch this
       # change targets, then the pushed `before`, then the parent commit. An
       # empty range is not an error; it is a first commit.
-      - name: The release bump must be the tip
-        run: |
-          base="${{ github.base_ref }}"
-          if [ -z "$base" ] && [ "${{ github.event_name }}" = "pull_request" ]; then base="main"; fi
-          from=""
-          if [ -n "$base" ]; then from=$(git merge-base "origin/$base" HEAD || true); fi
-          if [ -z "$from" ]; then from="${{ github.event.before }}"; fi
-          if [ "$from" = "0000000000000000000000000000000000000000" ]; then from=""; fi
-          # (2026-12-25, C114) A dispatch has neither a base ref nor `before`, and
-          # the first fallback here was HEAD^ - which makes the range the tip
-          # commit alone. A range that STARTS at the bump cannot contain the bump,
-          # so on a dispatch this rule passed on exactly the branch it exists to
-          # catch: probe/release-order, bump one commit below the tip, log read
-          # "ok (no release bump in the range)" while the job went red on the
-          # shell snapshot instead. The merge base with main is the range the rule
-          # needs; HEAD^ stays as the last resort for a branch main cannot reach.
-          #
-          # A long-lived branch makes that range large and it may hold more than
-          # one release bump. The guard names the bump it judged and lists every
-          # commit after it by sha and subject, so the objection is never "a bump
-          # is in the range".
-          if [ -z "$from" ] && git rev-parse --verify -q origin/main >/dev/null; then
-            from=$(git merge-base origin/main HEAD || true)
-          fi
-          if [ -z "$from" ]; then from=$(git rev-parse HEAD^ 2>/dev/null || true); fi
-          if [ -z "$from" ]; then echo "no range to check (first commit)"; exit 0; fi
-          echo "range: $from..HEAD"
-          node scripts/release-order-guard.mjs --from "$from" --to HEAD
-      - name: The shell snapshot must be current
-        # --check exits 1 on drift; the script has had that mode since v5.17.0.
-        run: npm run snapshot-shell -- --check
+      # (2027-01-01, Main) THE RELEASE-ORDER GUARD RUNS AT THE RELEASE, NOT ON EVERY PUSH. Its rule
+      # - no code after the last bump - is a claim a release makes, and asking it of every
+      # development push refused the ordinary cycle of release, work, release. See the note below
+      # where the shell snapshot step used to be.
+      # (2027-01-01, Main) THE SHELL SNAPSHOT IS NOT CHECKED ON A PUSH ANY MORE, AND THE
+      # RELEASE-ORDER GUARD IS NOT EITHER. Both ask one question - is this head's release
+      # declaration true? - and a development push makes no such declaration. Re-stamped on
+      # every push, tests/app-shell-hashes.json records HEAD and a green check means "someone
+      # ran the script"; 7 of the last 9 pushes went straight into it. Both checks live in
+      # scripts/verdict-gate.mjs's release-shape checks now, where a release commit claims its
+      # shell and is refused if the claim is untrue, and where the release-order rule refuses
+      # code after the last bump at the moment a bump is claimed.
       - name: Did this change touch anything but docs
         id: paths
         run: |
