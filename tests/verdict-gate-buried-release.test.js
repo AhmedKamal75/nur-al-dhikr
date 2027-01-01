@@ -34,6 +34,8 @@ function fixture() {
   for (const sub of ['scripts', 'docs', 'js', 'tests'])
     mkdirSync(join(dir, sub), { recursive: true });
   cpSync(join(ROOT, 'scripts', 'verdict-gate.mjs'), join(dir, 'scripts', 'verdict-gate.mjs'));
+  // The gate now imports the bump's declaration, so the fixture needs that file beside it.
+  cpSync(join(ROOT, 'scripts', 'bump-version.mjs'), join(dir, 'scripts', 'bump-version.mjs'));
   // A generator that writes a fixed snapshot, so the release's corrupted one is provably not what
   // its generator writes rather than merely missing.
   writeFileSync(

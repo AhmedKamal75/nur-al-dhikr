@@ -390,7 +390,7 @@ export function isCoveredCommit(sha, ctx) {
   const {
     verdicted,
     recordCovered,
-    seen,
+    seen = new Set(),
     runGit,
     isReleaseCommit,
     releaseTip,
@@ -921,8 +921,19 @@ function main() {
   // that gets muted within a week. At the release the stamp must equal a fresh run at that commit,
   // and that is the only place the property can hold. Where it is skipped, the output says so: a
   // reader must be able to tell "checked and clean" from "not checked here".
-  const generatedTouched = tipIsRelease ? tipFiles.filter((path) => GENERATED_FILES[path]) : [];
-  if (!tipIsRelease && tipFiles.some((path) => GENERATED_FILES[path])) {
+  const tipIsRelease =
+    tipFiles.length > 0 &&
+    tipVersion !== '' &&
+    tipVersion !== parentVersion &&
+    !problems.length &&
+    !notStamp.length;
+
+  // The test is "does this commit move the version", not "is it a pure stamp": a release that carries
+  // work still has to carry a stamp that matches a fresh run, and it is only ordinary tips - which by
+  // construction follow a release by commits the generators have not seen - that cannot.
+  const movesVersion = tipVersion !== '' && tipVersion !== parentVersion;
+  const generatedTouched = movesVersion ? tipFiles.filter((path) => GENERATED_FILES[path]) : [];
+  if (!movesVersion && tipFiles.some((path) => GENERATED_FILES[path])) {
     console.log(
       'verdict-gate: this tip is not a release commit, so the generated-file comparison was skipped: ' +
         'the stamp is compared at the release, where a fresh run is the same tree.'
@@ -966,12 +977,6 @@ function main() {
       console.error(`verdict-gate: could not restore ${file} after the regeneration test.`);
     }
   }
-  const tipIsRelease =
-    tipFiles.length > 0 &&
-    tipVersion !== '' &&
-    tipVersion !== parentVersion &&
-    !problems.length &&
-    !notStamp.length;
 
   // Every OTHER commit between the verdicted head and the tip needs a row of its own.
   const runGit = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
