@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 514
+- js modules: 322 — data files: 34 — tests: 515
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10162,6 +10162,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verdict-quote.test.js` — a verdict row must quote the message, not describe it. (2026-12-31, the reviewer refused 5.17.409 for this) docs/VERDICTS.md recorded a NO as "YES on that head, carried into 5.17.409", and scripts/ve… (pins: —)
 - `tests/verdict-record-only-merge.test.js` — a merge may land a verdicted head when its own work is the record, and nothing else. The rule was "a merge may only land a verdicted release, not add to it", which deadlocked the (pins: `./helpers/git-fixture.mjs`)
 - `tests/verdict-record-only.test.js` — a commit that changes only the record is covered by the verdict it records. (2026-12-31, Main) The gate refused every ordinary commit that followed a release: the release commit stops being exempt th… (pins: —)
+- `tests/verdict-release-carries-work.test.js` — a release that carries work needs a verdict, not a refusal. (2027-01-01, Main) isReleaseCommit answers one question - may this commit SKIP review - and the whitelist that narrows it is right. What wa… (pins: —)
 - `tests/verdicts-record.test.js` — the record parses, or it cannot be cited. A row's head is what verdict-gate resolves a citation against: it must be the full sha the verdict was given on. An eight-character abbreviation looks (pins: —)
 - `tests/verify-all.test.js` — The guard on the guard: scripts/verify-all.mjs decides whether a run is complete, and a completeness check that cannot be seen failing is the same fault it exists to catch. Each test below is a run… (pins: —)
 - `tests/verse-voice-notice.test.js` — the app says why a verse session plays a voice other than the full-surah reciter the reader chose, and says it once per pair. (2026-12-31, Main) The report: a reader chose Saleh al Taleb, played Ya-S… (pins: `../js/core/config/quran.js`, `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/core/state/actions.js`, `../js/core/state/store.js`, `../js/services/surahPlayback.js`)

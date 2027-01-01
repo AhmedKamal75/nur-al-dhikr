@@ -178,6 +178,10 @@ export function recordOnlyCommit(sha, records, run) {
       .filter(Boolean)
       .reverse();
     for (const candidate of range) {
+      // (2027-01-01, Main) THE BASE IS THE LAST COMMIT THAT WAS A PURE STAMP. A commit that moves the
+      // version and carries work is not one - isReleaseCommit answers false for it - so the base does
+      // not move up to it and the commit stays in the range that needs verdicts. That is the answer
+      // to "which base does a work-carrying release leave behind": the previous stamp, unchanged.
       if (isReleaseCommit(candidate, run)) from = candidate;
     }
     const files = run(['diff', '--name-only', from, sha]).trim().split('\n').filter(Boolean);
@@ -466,6 +470,17 @@ export const GENERATED_FILES = {
 };
 
 /** The parent's text with the old version put where the new one goes. Anything else survives. */
+/**
+ * (2027-01-01, Main) THE SENTENCE A WORK-CARRYING RELEASE GETS. It used to read "is not a file a
+ * release carries", which reads as a refusal of the file and refuses the commit with it. What is
+ * true is narrower and actionable: this commit is not a stamp, so it is not exempt, so it needs a
+ * verdict covering it. Exported so a test can hold the words still - the behaviour was already
+ * right and the words were the fault.
+ */
+export function releaseCarriesWorkProblem(file) {
+  return `${file} moves with the version, so this commit is not a stamp: it carries work and needs a verdict covering it`;
+}
+
 export function normalisedParent(parentText, oldVersion, newVersion) {
   if (!oldVersion || !newVersion || oldVersion === newVersion) return parentText;
   return parentText.split(oldVersion).join(newVersion);
@@ -786,7 +801,18 @@ function main() {
         problems.push(`${file} loses or rewrites a line instead of gaining one`);
       }
     } else if (!GENERATED_FILES[file]) {
-      problems.push(`${file} is not a file a release carries`);
+      // (2027-01-01, Main) A COMMIT THAT MOVES THE VERSION AND CARRIES WORK IS NOT A BROKEN
+      // RELEASE, IT IS NOT A STAMP. "is not a file a release carries" refused the commit outright,
+      // and the one shape a release actually needs became impossible: the bump, the code it stamps,
+      // that code's tests and the re-stamped shell all have to be in the SAME tree, because
+      // tests/contracts.test.js compares the snapshot's version to package.json in the tree being
+      // tested. Refusing it left three rules - this one, the release-order guard and the APP_SHELL
+      // contract - with no legal shape between them.
+      // The sentence now says what happens instead: the commit is not exempt, so it needs a verdict
+      // like any other commit. That is the protection the whitelist was built for. It is not a
+      // loosening: nothing unreviewed gets the exemption, and isReleaseCommit (:128-140) still
+      // answers false for it, so :397 does not exempt it either.
+      problems.push(releaseCarriesWorkProblem(file));
     }
   }
   // (2026-12-31, the reviewer) RECORD EVERY GENERATED FILE'S BLOB HASH BEFORE RUNNING ANY GENERATOR,
