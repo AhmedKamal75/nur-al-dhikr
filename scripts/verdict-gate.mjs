@@ -187,7 +187,17 @@ export function recordOnlyCommit(sha, records, run) {
      * unchanged and is proven separately: a row commit that also edits a code file is still refused,
      * because its own parent's diff contains that file.
      */
-    const from = `${sha}^`;
+    // (2027-01-01, Main) A RECORD COMMIT THAT IS ALSO A MERGE IS REFUSED OUTRIGHT. Measured against
+    // its first parent, a file introduced through the second parent never appears in the path list;
+    // the coverage loop still catches the commit, but knowing about a hole is not the same as closing
+    // it. This workflow produces merges - one was made when main moved under the release branch - so
+    // the shape is reachable rather than theoretical.
+    const parentCount =
+      run(['rev-list', '--parents', '-n', '1', sha]).trim().split(/\s+/).length - 1;
+    if (parentCount > 1) {
+      return { ok: false, why: 'a record commit cannot be a merge' };
+    }
+    const from = `${sha}^1`;
     const files = run(['diff', '--name-only', from, sha]).trim().split('\n').filter(Boolean);
     const outside = files.filter((file) => !file.startsWith('docs/'));
     if (outside.length) {

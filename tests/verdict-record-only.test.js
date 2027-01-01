@@ -117,6 +117,35 @@ test('a docs-only row after a merge that carried code is covered, and the merge 
   assert.equal(recordOnlyCommit(merge, rows, run).ok, false, 'the merge that carried code is not');
 });
 
+test('a record commit that is also a merge is refused outright', () => {
+  // (2027-01-01, Main) Measured against its first parent, a file introduced through the second parent
+  // would not appear in the path list. The coverage loop still catches the commit, but the shape is
+  // refused outright rather than known about: this workflow produces merges.
+  const { run, verdicted, tip, merge } = repo(({ dir, git }) => {
+    const base = git(['rev-parse', 'HEAD^']).trim();
+    git(['checkout', '-q', '-b', 'side', base]);
+    writeFileSync(join(dir, 'js', 'app.js'), '// a change on the side branch\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'side work']);
+    git(['checkout', '-q', 'main']);
+    git(['merge', '--no-ff', '-m', `a merge that carries a row\n\nVerdict: ${ID}`, 'side']);
+    const parents =
+      git(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(/\s+/).length - 1;
+    if (parents !== 2) throw new Error(`the fixture did not make a merge (parents: ${parents})`);
+    const merged = git(['rev-parse', 'HEAD']).trim();
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | ${base} | YES on ${base}. |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: a row\n\nVerdict: ${ID}`]);
+    return merged;
+  });
+  const rows = rowsFor(verdicted);
+  const parents = run(['rev-list', '--parents', '-n', '1', merge]).trim().split(/\s+/).length - 1;
+  assert.equal(parents, 2, 'precondition: the commit under test is a merge');
+  assert.equal(recordOnlyCommit(merge, rows, run).ok, false);
+  assert.match(recordOnlyCommit(merge, rows, run).why, /cannot be a merge/);
+  assert.equal(recordOnlyCommit(tip, rows, run).ok, true, 'the row above it is still docs-only');
+});
+
 test('a trailer naming an id with no row is refused', () => {
   const { run, tip } = repo(({ dir, git }) => {
     appendFileSync(join(dir, 'docs', 'RELEASES.md'), 'a repaired line\n');
