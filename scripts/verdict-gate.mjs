@@ -658,10 +658,21 @@ function main() {
    * record as it stood when this release was made". A row committed above a release can no longer
    * certify it after the fact, which is how 5.17.423's tip was shaped.
    */
+  // A MERGE TIP LANDS ITS OWN ROW, so reading below it would hide the record it exists to carry. A
+  // plain tip is judged against the record as it stood at its parent: that is what makes a row
+  // committed above a release unable to certify it after the fact.
+  const tipParents = execFileSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+    .trim()
+    .split(/\s+/)
+    .slice(1);
+  const recordRef = tipParents.length > 1 ? 'HEAD:docs/VERDICTS.md' : 'HEAD^:docs/VERDICTS.md';
   let records = [];
   try {
     records = verdictRecords(
-      execFileSync('git', ['show', 'HEAD^:docs/VERDICTS.md'], { cwd: ROOT, encoding: 'utf8' })
+      execFileSync('git', ['show', recordRef], { cwd: ROOT, encoding: 'utf8' })
     );
   } catch {
     try {
