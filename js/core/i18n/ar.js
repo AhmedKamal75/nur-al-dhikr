@@ -371,7 +371,7 @@ export const ar = {
   'offline.essentialsBody':
     'يُحمّل نور الذكر نص القرآن كاملًا والمصحف بتمامه مرة واحدة (نحو {size})، فيفتحان دون أي اتصال. يمكنك إيقافه لتحميل ما تختاره فقط.',
   'offline.essentialsOff': 'التحميل التلقائي دون اتصال مُعطّل.',
-  'offline.essentialsOn': 'التحميل التلقائي دون اتصال مفعّل.',
+  'offline.essentialsOn': 'التحميل التلقائي دون اتصال مُفعّل.',
   'offline.essentialsAlready': 'القرآن والمصحف مُحمّلان بالفعل للعمل دون اتصال.',
   'offline.clearStudy': 'مسح بيانات الدراسة المحمّلة',
   'offline.clearStudyBody':
