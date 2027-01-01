@@ -1,3 +1,7 @@
+# v5.17.414 - The word-by-word tafsir was showing a neighbouring ayah
+
+- In five places the tafsir's word box explained a word from the ayah after the one on screen; each is now under the ayah whose words it explains, and a check on every build fails if a quoted word is not in the ayah its entry names.
+
 # v5.17.413 - The page takes a size measured on your screen, and the panel counts it
 
 - A page that reaches the screen with no size measured for it yet now takes the size of the page beside it instead of the print's default size, so a page you swipe to arrives at a real size on the frame it appears; and the debug panel carries a count of every page that took a neighbour's size, so a page that still arrives at the default can be reported as a number rather than described.

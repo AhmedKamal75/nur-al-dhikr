@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.414",
+      "title": "The word-by-word tafsir was showing a neighbouring ayah",
+      "titleAr": "شرح الكلمات كان بيجيب آية تانية",
+      "date": "2027-01-01",
+      "en": "In five places the tafsir's word box explained a word from the ayah after the one on screen: three entries were filed one ayah early, one quoted a word from a different ayah while glossing the right one, and one carried a gloss for a word that only the next ayah has. Each is now under the ayah whose words it explains, and a check runs on every build that fails if a quoted word is not in the ayah its entry names, or if an ayah whose words are glossed is left without an entry of its own.",
+      "ar": "في خمس مواضع كان صندوق التفسير بيشرح كلمة من الآية اللي بعدها. دلوقتي كل شرح تحت الآية بتاعته."
+    },
+    {
       "version": "5.17.413",
       "title": "The page takes a size measured on your screen, and the panel counts it",
       "titleAr": "مقاس الصفحة بقى صح",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "Nothing in the app changed. The rules this work runs by are written down in the repository, and anyone working on it reads them first. …",
       "ar": "مفيش حاجة اتغيرت في البرنامج. القواعد اللي بنشتغل بيها بقت مكتوبة في الريبو، وأي حد يشتغل عليه بيقراها الأول."
-    },
-    {
-      "version": "5.17.407",
-      "title": "The book opens after a recitation",
-      "titleAr": "المصحف بيفتح بعد التلاوة",
-      "date": "2026-12-31",
-      "en": "Starting a recitation before opening the mushaf used to leave the page on its loading bars; it opens now, and a download that fails shows a retry control.",
-      "ar": "لو شغّلت تلاوة قبل ما تفتح المصحف، الصفحة كانت بتقعد على التحميل ومش بتفتح. دلوقتي بتفتح عادي، ولو التحميل فشل بيظهرلك زرار تحاول تاني."
     }
   ]
 }

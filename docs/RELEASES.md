@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.414 - The word-by-word tafsir was showing a neighbouring ayah
+
+Arabic title: شرح الكلمات كان بيجيب آية تانية
+
+- In five places the tafsir's word box explained a word from the ayah after the one on screen: three entries were filed one ayah early, one quoted a word from a different ayah while glossing the right one, and one carried a gloss for a word that only the next ayah has. Each is now under the ayah whose words it explains, and a check runs on every build that fails if a quoted word is not in the ayah its entry names, or if an ayah whose words are glossed is left without an entry of its own.
+  Arabic: في خمس مواضع كان صندوق التفسير بيشرح كلمة من الآية اللي بعدها. دلوقتي كل شرح تحت الآية بتاعته.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB7SNXS34CKV7E96N3SR9VXX
+
 ## v5.17.413 - The page takes a size measured on your screen, and the panel counts it
 
 Arabic title: مقاس الصفحة بقى صح

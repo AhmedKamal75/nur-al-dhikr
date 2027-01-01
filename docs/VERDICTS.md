@@ -94,6 +94,7 @@ because the received times are not recorded and a guessed one would be a fabrica
 
 | agentmsg-01MB7S33WCG00S6N34R5YG12XG | 373fa644ad1a4d578618b9705b6597d03b4c2857 | YES on 373fa644ad1a4d578618b9705b6597d03b4c2857. The tree is main's tree: git rev-parse on the trees of 373fa644 and 109f2f00 both print a4fd8746096033ea59e3dd0bdd4432e847d06ca2, and git diff between them is empty. | Release reviewer | 2027-01-01 06:46 |
 | agentmsg-01MB7S36KM9EPRGS14G9Z1RJ74 | 0145d17dd522f8a36d2c2bb186c763ba1e116ea5 | YES on 0145d17dd522f8a36d2c2bb186c763ba1e116ea5. Seven paths: the five gharib files, data/manifest.json and tests/gharib-keys.test.js (+198), checked key by key on the parsed maps. Guard 3 pass 0 fail, manifest valid 2362 files, contracts 20 pass; agent-map 12 pass 1 fail at THIS commit - red only because the generated map is stale here, and the very next commit regenerates it and clears it. | Release reviewer | 2027-01-01 06:46 |
+| agentmsg-01MB7SNXS34CKV7E96N3SR9VXX | 1d26f94be32acaa426c5b711b789c82414efa03c | YES on 1d26f94be32acaa426c5b711b789c82414efa03c, the date-roll fix. Relayed by Main at 06:56, who reports the assertion is pinned with literals and still binds, and that the wrong fix is gone: 266fde39 carries no verdict and the ref points at the pinned version. | Release reviewer, relayed by Main | 2027-01-01 06:56 |
 
 ## Voided
 
