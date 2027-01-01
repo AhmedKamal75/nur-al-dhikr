@@ -765,7 +765,6 @@ function main() {
   if (landing.ownRecordOnly) {
     for (const line of mergeNoticeLines(landing)) console.error(line);
   }
-  const tipParent = `${releaseTip}^`;
   const show = (rev, file) =>
     execFileSync('git', ['show', `${rev}:${file}`], { cwd: ROOT, encoding: 'utf8' });
   const versionAt = (rev) => {
@@ -777,11 +776,78 @@ function main() {
       return '';
     }
   };
-  const tipVersion = versionAt(releaseTip);
-  const parentVersion = versionAt(tipParent);
+  /**
+   * (2027-01-01, the reviewer's fixture, rebuilt) THE RELEASE COMMIT UNDER A ROW WAS NEVER LOOKED AT.
+   * Every release-shape check below is computed over one commit's own diff, and that commit was
+   * `releaseTip` - which is the TIP whenever the tip has one parent. So the moment a record commit
+   * carrying the verdict row lands on top of a release, the checks run over the row and the release
+   * underneath is never inspected: a release could carry a corrupted tests/app-shell-hashes.json and
+   * the gate exited 0 with nothing printed, because `problems` was empty for the only reason that
+   * matters - nothing was ever collected.
+   * The commit to inspect is the one where the version MOVED. Walk first-parent history from the tip
+   * and take the first commit whose sw.js version differs from its parent's.
+   */
+  const versionMover = (from) => {
+    let sha = from;
+    for (let i = 0; i < 60 && sha; i += 1) {
+      // A MERGE IS NOT THE RELEASE COMMIT EVEN WHEN THE VERSION MOVES ACROSS IT: its first-parent
+      // diff is the whole branch, so every release merged into main would look like one. Skip it and
+      // keep walking to the commit the branch itself made.
+      let parents = '';
+      try {
+        parents = execFileSync('git', ['rev-list', '--parents', '-n', '1', sha], {
+          cwd: ROOT,
+          encoding: 'utf8',
+        }).trim();
+      } catch {
+        return '';
+      }
+      if (parents.split(' ').length > 2) {
+        sha = parents.split(' ')[1] || '';
+        continue;
+      }
+      const here = versionAt(sha);
+      const parent = versionAt(`${sha}^`);
+      if (here && parent && here !== parent) return sha;
+      try {
+        sha = execFileSync('git', ['rev-parse', '--verify', '--quiet', `${sha}^`], {
+          cwd: ROOT,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }).trim();
+      } catch {
+        break;
+      }
+    }
+    // The first-parent chain misses a release that arrived as a merge's second parent, which is how
+    // most of them reach main. Fall back to the newest commit whose subject says it is one.
+    try {
+      const list = execFileSync('git', ['log', '--format=%H%x09%s', '-40', from], {
+        cwd: ROOT,
+        encoding: 'utf8',
+      })
+        .split('\n')
+        .filter(Boolean);
+      for (const line of list) {
+        const [sha, ...rest] = line.split('\t');
+        if (!/^release: /.test(rest.join('\t'))) continue;
+        const here = versionAt(sha);
+        const parent = versionAt(`${sha}^`);
+        if (here && parent && here !== parent) return sha;
+      }
+    } catch {
+      return '';
+    }
+    return '';
+  };
+  // A merge lands the release as its second parent; otherwise it is the commit below the row.
+  const inspected = isMerge ? releaseTip : versionMover(tip) || releaseTip;
+  const tipVersion = versionAt(inspected);
+  const parentVersion = versionAt(`${inspected}^`);
+  const tipParent = `${inspected}^`;
   let tipFiles = [];
   try {
-    tipFiles = execFileSync('git', ['diff', '--name-only', tipParent, releaseTip], {
+    tipFiles = execFileSync('git', ['diff', '--name-only', tipParent, inspected], {
       cwd: ROOT,
       encoding: 'utf8',
     })
@@ -791,9 +857,10 @@ function main() {
     tipFiles = [];
   }
   const problems = [];
+  const notStamp = [];
   for (const file of tipFiles) {
     if (MARKER_FILES.has(file)) {
-      if (!isVersionBump(show(tipParent, file), show(tip, file), parentVersion, tipVersion)) {
+      if (!isVersionBump(show(tipParent, file), show(inspected, file), parentVersion, tipVersion)) {
         problems.push(`${file} changes more than the version string`);
       }
     } else if (DOC_FILES.has(file)) {
@@ -812,7 +879,13 @@ function main() {
       // like any other commit. That is the protection the whitelist was built for. It is not a
       // loosening: nothing unreviewed gets the exemption, and isReleaseCommit (:128-140) still
       // answers false for it, so :397 does not exempt it either.
-      problems.push(releaseCarriesWorkProblem(file));
+      // (2027-01-01, Main) TWO SPECIES, TWO ARRAYS. "carries work" is a CLASSIFICATION - this
+      // commit is not a stamp, so it needs a verdict - and a verdicted commit of that shape is
+      // legitimate. A stale generated file, a docs file that loses a line, a marker that changes
+      // more than the version: those are DEFECTS, and a defect is a failure whether or not
+      // something else already failed. They were in one array, printed only inside the unreviewed
+      // branch, so a fully verdicted head could carry a defect and the gate exited 0 in silence.
+      notStamp.push(releaseCarriesWorkProblem(file));
     }
   }
   // (2026-12-31, the reviewer) RECORD EVERY GENERATED FILE'S BLOB HASH BEFORE RUNNING ANY GENERATOR,
@@ -862,7 +935,11 @@ function main() {
     }
   }
   const tipIsRelease =
-    tipFiles.length > 0 && tipVersion !== '' && tipVersion !== parentVersion && !problems.length;
+    tipFiles.length > 0 &&
+    tipVersion !== '' &&
+    tipVersion !== parentVersion &&
+    !problems.length &&
+    !notStamp.length;
 
   // Every OTHER commit between the verdicted head and the tip needs a row of its own.
   const runGit = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
@@ -904,12 +981,39 @@ function main() {
       }
       console.error(`verdict-gate:   ${sha.slice(0, 8)} ${subject}`);
     }
-    if (!tipIsRelease && problems.length) {
+    if (!tipIsRelease && (problems.length || notStamp.length)) {
       console.error('verdict-gate: the tip is not a release commit, for these reasons:');
-      for (const problem of problems) console.error(`verdict-gate:   ${problem}`);
+      for (const problem of [...problems, ...notStamp]) console.error(`verdict-gate:   ${problem}`);
     }
     console.error('verdict-gate: a release sits on reviewed commits only. Get these reviewed, or');
     console.error('verdict-gate: fold them into the head the verdict was given on.');
+    process.exit(1);
+  }
+
+  // (2027-01-01, Main) A DEFECT IS A FAILURE WHETHER OR NOT SOMETHING ELSE ALREADY FAILED. These
+  // were printed only inside the branch above, so a head whose every commit was verdicted could
+  // carry a stale generated file and the gate exited 0 saying nothing. That shape could not exist
+  // before a release commit was allowed to carry work - the commit was refused outright - so
+  // allowing it made this silence reachable, and it is closed here rather than left as the one
+  // thing the gate sees and does not say.
+  if (problems.length) {
+    // A defect reported without its commit is the same fault one level down, and with a row on top
+    // the commit carrying it is not the tip, so the sha has to be in the sentence.
+    let inspectedSubject = '';
+    try {
+      inspectedSubject = execFileSync('git', ['log', '-1', '--format=%s', inspected], {
+        cwd: ROOT,
+        encoding: 'utf8',
+      }).trim();
+    } catch {
+      inspectedSubject = '(subject unavailable)';
+    }
+    const where =
+      inspected === tip
+        ? 'the release commit at this head'
+        : `the release commit ${inspected.slice(0, 8)} (${inspectedSubject}), which is below the tip`;
+    console.error(`verdict-gate: ${where} carries these problems, verdicted or not:`);
+    for (const problem of problems) console.error(`verdict-gate:   ${problem}`);
     process.exit(1);
   }
 

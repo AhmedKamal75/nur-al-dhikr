@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 515
+- js modules: 322 — data files: 34 — tests: 516
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10155,6 +10155,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/v4.5-flow.test.js` — the APP-FLOW.md invariant suite (v4.5). docs/APP-FLOW.md specifies the app as a DFA with eight navigation invariants (I1–I8). These tests pin the machine-checkable ones: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/ui/card.js`, `../js/views/focus.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tasbih.js`)
 - `tests/validate-lexicon-parity.test.js` — validator/domain citation parity. Pins that scripts/validate-lexicon.mjs isValidCitation rejects everything js/domain/lexicalProvenance.js isValidCitation rejects: tracking/beacon (pins: `../js/domain/lexicalProvenance.js`)
 - `tests/verdict-gate-blank-line.test.js` — a blank line is not a line a release can lose. 5.17.420 deleted one empty line between the 5.17.419 and 5.17.418 sections of docs/RELEASES.md and the release-shape check refused the release for it: "… (pins: —)
+- `tests/verdict-gate-buried-release.test.js` — the release commit under a row is still inspected. (2027-01-01, the reviewer's fixture, rebuilt) Every release-shape check in the gate is computed over ONE commit's own diff, and that commit was rel… (pins: —)
 - `tests/verdict-line.test.js` — the verdict line is checked before main, not after. (2026-12-28) 5.17.376 reached main without a "Reviewed before the merge:" line in its release note. Every local gate passed: the contracts suite, t… (pins: —)
 - `tests/verdict-merge-coverage.test.js` — the coverage decision itself, at the call site. The unit tests beside this one pin recordOnlyMerge, which is position-independent by construction, so they cannot see where it is called from. The fi… (pins: `./helpers/git-fixture.mjs`)
 - `tests/verdict-merge-notice.test.js` — the notice must be true of the merge it prints on. ownRecordOnly became true for every clean merge, so the record-only sentence was printed on a clean merge of a branch that adds js/probe-clean.js - … (pins: —)
