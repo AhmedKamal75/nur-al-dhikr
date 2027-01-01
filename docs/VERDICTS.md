@@ -92,6 +92,9 @@ because the received times are not recorded and a guessed one would be a fabrica
 | agentmsg-01MB5YPT7JYEHSWYKV5X7J9517 | 469c91710da7615fcd0128bc53e2e8052a65c636 | YES on 469c91710da7615fcd0128bc53e2e8052a65c636. mushaf: the corner is two sides, because the web's per-corner rules remove the other two | Release reviewer | 2027-01-01 06:43 |
 | agentmsg-01MB63QQ7HW10MSEM41PKY684G | 201190f39ed50c9671a2935f5c79cd8bbb5c0ef3 | YES on 201190f39ed50c9671a2935f5c79cd8bbb5c0ef3. alerts: the guard checks the colour it names, and the header stops claiming a rule the guard does not keep | Release reviewer | 2027-01-01 06:43 |
 
+| agentmsg-01MB7S33WCG00S6N34R5YG12XG | 373fa644ad1a4d578618b9705b6597d03b4c2857 | YES on 373fa644ad1a4d578618b9705b6597d03b4c2857. The tree is main's tree: git rev-parse on the trees of 373fa644 and 109f2f00 both print a4fd8746096033ea59e3dd0bdd4432e847d06ca2, and git diff between them is empty. | Release reviewer | 2027-01-01 06:46 |
+| agentmsg-01MB7S36KM9EPRGS14G9Z1RJ74 | 0145d17dd522f8a36d2c2bb186c763ba1e116ea5 | YES on 0145d17dd522f8a36d2c2bb186c763ba1e116ea5. Seven paths: the five gharib files, data/manifest.json and tests/gharib-keys.test.js (+198), checked key by key on the parsed maps. Guard 3 pass 0 fail, manifest valid 2362 files, contracts 20 pass; agent-map 12 pass 1 fail at THIS commit - red only because the generated map is stale here, and the very next commit regenerates it and clears it. | Release reviewer | 2027-01-01 06:46 |
+
 ## Voided
 
 - `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned
