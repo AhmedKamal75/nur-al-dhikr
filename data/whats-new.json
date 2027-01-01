@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.421",
+      "title": "The name is no longer cut",
+      "titleAr": "الاسم ما بقاش يتقطع",
+      "date": "2027-01-01",
+      "en": "On screens 360px wide or narrower, the app's name was cut off in the top bar and read \"Nūr al-...\". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.",
+      "ar": "على الشاشات اللي عرضها ٣٦٠ بكسل أو أقل، كان اسم التطبيق بيتقطع في الشريط اللي فوق ويظهر «Nūr al-...». دلوقتي في العرض ده بيظهر الرمز لوحده، والاسم الكامل لسه موجود على الشاشات الأوسع وللقارئ اللي بيستخدم قارئ شاشة."
+    },
+    {
       "version": "5.17.420",
       "title": "The calendar year in Arabic digits",
       "titleAr": "السنة في التقويم بأرقام عربية",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.",
       "ar": "٧٬٥٨٠ حديثًا بدل 7580. العدّادات الكبيرة بقت بفاصلة تفصل الآلاف، عربية في العربي وعادية في الإنجليزي."
-    },
-    {
-      "version": "5.17.416",
-      "title": "An answered dua counts in the month it was answered",
-      "titleAr": "الدعاء اللي اترد بيتحسب في وقته",
-      "date": "2027-01-01",
-      "en": "The journal counted both of its numbers by the month a dua was written, so a dua written in November and answered on 1 January was shown with its Answered badge beside \"Entries: 0 - answered: 0 this month\", and a December answer counted as January. The answered count now uses the answer's own timestamp. And the backup check ran a dry run of the live state without ever asking whether a backup existed: on a device with none it answered \"Restore check passed - your backup would restore cleanly\" while the same panel said \"Last backup: never\", so a reader was told his data was safe by the screen he opened to find out. It now refuses before the dry run, and an automatic snapshot counts as a backup.",
-      "ar": "الجورنال بقى يحسب الدعاء في الشهر اللي اترد فيه، مش الشهر اللي اتكتب فيه. والنسخة الاحتياطية مابقاش يقولك إن كل حاجة تمام وفيه ولا نسخة على الجهاز."
     }
   ]
 }

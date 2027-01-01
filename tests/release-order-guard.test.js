@@ -22,7 +22,8 @@ const c = (subject, sha = subject) => ({ sha, subject });
 // (`git log --format=%s | grep '^release:'`), not invented: the first version of the
 // pattern was written the way a release commit reads in a book, matched none of the 68
 // releases in this history, and passed on every shape it was built to refuse.
-const REAL_RELEASE_SUBJECT = 'release: 5.17.420 - The calendar year in Arabic digits, note corrected';
+const REAL_RELEASE_SUBJECT =
+  'release: 5.17.420 - The calendar year in Arabic digits, note corrected';
 const root = resolve(import.meta.dirname, '..');
 
 test('no bump in the range passes', () => {

@@ -11,7 +11,20 @@ import {
 } from '../js/core/perf.js';
 import { coverage } from '../js/core/traceSurfaces.js';
 
+// (2027-01-01, Main) WAIT ON THE SIGNAL, NOT ON A CLOCK. This was a fixed 25ms setTimeout, and in
+// the full suite at --test-concurrency=8 the delivery had not always happened by then, so the test
+// was red one run in N on a tree where nothing was wrong. A retry would have hidden the same race;
+// this waits for the thing the assertion is about, with a ceiling so a real fault still fails fast.
 const tick = () => new Promise((resolve) => setTimeout(resolve, 25));
+
+const waitForEntry = async (predicate, ms = 2000) => {
+  const started = Date.now();
+  while (Date.now() - started < ms) {
+    if (predicate()) return true;
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+  return predicate();
+};
 
 /**
  * THE CLAIM THIS HEAD EXISTS FOR, as a test: a line written in another thread arrives in
@@ -29,7 +42,7 @@ test('a line carrying this session token arrives in the ring, and the channel re
   try {
     assert.equal(coverage(perfSnapshot()).arrivedChannels.includes('worker'), false);
     traceReport(token, 'worker', 'jsonParse', 42, { bytes: 1000 });
-    await tick();
+    await waitForEntry(() => perfSnapshot().entries.some((entry) => entry.channel === 'worker'));
     const snapshot = perfSnapshot();
     const line = snapshot.entries.find((entry) => entry.channel === 'worker');
     assert.ok(line, 'the worker line is in the page ring');

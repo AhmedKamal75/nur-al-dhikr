@@ -1,3 +1,7 @@
+# v5.17.421 - The name is no longer cut
+
+- On screens 360px wide or narrower, the app's name was cut off in the top bar and read "Nūr al-...". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.
+
 # v5.17.420 - The calendar year in Arabic digits
 
 - The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.

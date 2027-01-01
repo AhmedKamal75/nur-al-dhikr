@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.421 - The name is no longer cut
+
+Arabic title: الاسم ما بقاش يتقطع
+
+- On screens 360px wide or narrower, the app's name was cut off in the top bar and read "Nūr al-...". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.
+  Arabic: على الشاشات اللي عرضها ٣٦٠ بكسل أو أقل، كان اسم التطبيق بيتقطع في الشريط اللي فوق ويظهر «Nūr al-...». دلوقتي في العرض ده بيظهر الرمز لوحده، والاسم الكامل لسه موجود على الشاشات الأوسع وللقارئ اللي بيستخدم قارئ شاشة.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB8FEQM9M2YGJENXE40YESVS
+
 ## v5.17.420 - The calendar year in Arabic digits
 
 Arabic title: السنة في التقويم بأرقام عربية

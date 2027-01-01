@@ -77,10 +77,13 @@ test('a channel is not wired, wired and nothing yet, or arrived', () => {
 test('the panel says the three states with three different words', () => {
   perfReset();
   const html = channelRows({}, perfSnapshot());
-  assert.match(html, /worker<\/span><span class="debug-panel__channel-state">wired, nothing yet/);
   assert.match(
     html,
-    /service worker<\/span><span class="debug-panel__channel-state">not wired/,
+    /worker<\/span>(?:<span class="debug-panel__channel-sep"[^>]*>[^<]*<\/span>)?<span class="debug-panel__channel-state">wired, nothing yet/
+  );
+  assert.match(
+    html,
+    /service worker<\/span>(?:<span class="debug-panel__channel-sep"[^>]*>[^<]*<\/span>)?<span class="debug-panel__channel-state">not wired/,
     'an unwired channel does not borrow the word for a quiet one'
   );
   assert.doesNotMatch(html, /not arrived/, 'the old two-state word is gone');

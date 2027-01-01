@@ -255,7 +255,11 @@ export function surfaceStateRows(labels, snapshot = perfSnapshot()) {
       : state.quiet.includes(surface.id)
         ? 'channelWiredQuiet'
         : 'channelArrived';
-    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${surface.id}</span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
+    // (2027-01-01, Main) THE NAME AND THE STATE NEED A SEPARATOR IN THE TEXT, NOT ONLY IN THE CSS.
+    // Two adjacent spans read as "workerarrived" to anything that takes the text - a copy, a screen
+    // reader, an agent reading the panel - and the trace report of the nightly carried exactly that
+    // string. The text export has always written "worker: arrived"; the panel now says the same.
+    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${surface.id}</span><span class="debug-panel__channel-sep" aria-hidden="true">: </span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
   }).join('');
 }
 
@@ -267,7 +271,7 @@ export function channelRows(labels, snapshot = perfSnapshot()) {
     // not a channel that has been quiet; printing the same word for both made the four
     // unwired channels read as measured the moment the worker arrived.
     const key = arrived ? 'channelArrived' : channel.wired ? 'channelWiredQuiet' : 'channelUnwired';
-    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${channel.id}</span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
+    return `<li class="debug-panel__channel"><span class="debug-panel__channel-name">${channel.id}</span><span class="debug-panel__channel-sep" aria-hidden="true">: </span><span class="debug-panel__channel-state">${label(labels, key)}</span></li>`;
   }).join('');
 }
 

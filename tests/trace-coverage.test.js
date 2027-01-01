@@ -123,9 +123,18 @@ test('a traced surface with no lines reads wired and nothing yet, not missing', 
   assert.ok(state.quiet.includes('search'), 'search is traced and had no work: quiet');
   assert.ok(!state.untraced.includes('search'), 'and it is not reported as untraced');
   const rows = surfaceStateRows({}, snapshot);
-  assert.match(rows, /search<\/span><span class="debug-panel__channel-state">wired, nothing yet/);
-  assert.match(rows, /tasbih<\/span><span class="debug-panel__channel-state">arrived/);
-  assert.match(rows, /hadith<\/span><span class="debug-panel__channel-state">not wired/);
+  assert.match(
+    rows,
+    /search<\/span>(?:<span class="debug-panel__channel-sep"[^>]*>[^<]*<\/span>)?<span class="debug-panel__channel-state">wired, nothing yet/
+  );
+  assert.match(
+    rows,
+    /tasbih<\/span>(?:<span class="debug-panel__channel-sep"[^>]*>[^<]*<\/span>)?<span class="debug-panel__channel-state">arrived/
+  );
+  assert.match(
+    rows,
+    /hadith<\/span>(?:<span class="debug-panel__channel-sep"[^>]*>[^<]*<\/span>)?<span class="debug-panel__channel-state">not wired/
+  );
 });
 
 test('the panel groups by surface, and the surface he just used is first', () => {

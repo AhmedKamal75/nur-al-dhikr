@@ -115,11 +115,19 @@ test('an ordinary clone whose main disagrees with its upstream is refused, from 
     repo.write('a.txt', 'one\n');
     repo.git(['add', '.']);
     repo.git(['commit', '-q', '-m', 'fix: first']);
-    const first = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo.dir, env: repo.env, encoding: 'utf8' }).trim();
+    const first = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: repo.dir,
+      env: repo.env,
+      encoding: 'utf8',
+    }).trim();
     repo.write('b.txt', 'two\n');
     repo.git(['add', '.']);
     repo.git(['commit', '-q', '-m', 'fix: second']);
-    const second = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo.dir, env: repo.env, encoding: 'utf8' }).trim();
+    const second = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: repo.dir,
+      env: repo.env,
+      encoding: 'utf8',
+    }).trim();
     repo.git(['branch', 'main']); // the clone's own main, at the tip
     repo.git(['update-ref', 'refs/remotes/origin/main', first]);
     let code = 0;
@@ -135,7 +143,7 @@ test('an ordinary clone whose main disagrees with its upstream is refused, from 
       stderr = String(err.stderr || '');
     }
     assert.equal(code, 1, 'a disagreement must exit 1');
-    assert.match(stderr, new RegExp(second), 'the clone\'s main is named');
+    assert.match(stderr, new RegExp(second), "the clone's main is named");
     assert.match(stderr, new RegExp(first), 'its upstream is named');
   } finally {
     rmSync(repo.dir, { recursive: true, force: true });

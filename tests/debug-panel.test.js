@@ -15,6 +15,7 @@ import {
   debugExportText,
   gestureSummary,
   shouldFade,
+  channelRows,
 } from '../js/views/debugPanel.js';
 
 const labels = {
@@ -171,4 +172,25 @@ test('the fade is on only while there is more below', () => {
     false,
     'a panel that fits does not fade'
   );
+});
+
+test('a channel row separates the name from the state in its TEXT, not only in the CSS', () => {
+  // (2027-01-01, Main) Two adjacent spans read as "workerarrived" to anything that takes the text -
+  // a copy, a screen reader, an agent reading the panel - and the nightly's trace report carried
+  // exactly that string. The text export has always written "worker: arrived".
+  const labels = {
+    'debug.channelArrived': 'arrived',
+    'debug.channelWiredQuiet': 'wired, nothing yet',
+    'debug.channelUnwired': 'not wired',
+  };
+  const snapshot = { entries: [{ source: 'channel', channel: 'worker' }] };
+  const html = channelRows(labels, snapshot);
+  assert.ok(html.includes('worker'), 'the row names the channel');
+  const text = html.replace(/<[^>]+>/g, '');
+  assert.match(
+    text,
+    /worker: arrived/,
+    `the row's text reads "worker: arrived", got: ${text.slice(0, 80)}`
+  );
+  assert.doesNotMatch(text, /workerarrived/);
 });
