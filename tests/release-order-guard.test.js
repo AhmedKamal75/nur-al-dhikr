@@ -29,6 +29,11 @@ const work = (sha, subject = 'fix: a tap', files = ['js/app.js']) =>
 // releases in this history, and passed on every shape it was built to refuse.
 const REAL_RELEASE_SUBJECT =
   'release: 5.17.420 - The calendar year in Arabic digits, note corrected';
+
+// (2027-01-01, the reviewer) THIS SUBJECT IS A REAL COMMIT'S AND IT WILL AGE. It is data, not a
+// pattern - nothing in the guard decides by a subject any more - so when it needs refreshing, take
+// the newest release subject out of `git log` at that moment rather than editing the string to fit
+// whatever the test expects.
 const root = resolve(import.meta.dirname, '..');
 
 test('no bump in the range passes', () => {

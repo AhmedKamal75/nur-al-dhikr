@@ -29,6 +29,15 @@ test('scripture corpora contain no replacement or control characters', () => {
   assert.deepEqual(offenders, []);
 });
 
+// (2027-01-01, Main) WHAT THIS TEST MEASURES CHANGED WHEN THE PRETEST HOOK ARRIVED, and the change
+// is written here rather than left to be discovered. Before the hook, a clean checkout had no .gz at
+// all, so this skipped and the case was red on a bare local run and green in CI, which runs
+// compress-data in every job. Now `npm test` compresses first, so the twins always exist: the test no
+// longer detects STALENESS (a local stale twin cannot survive the hook) and instead detects that
+// compress-data is DETERMINISTIC - the same input bytes producing the same archive on this machine.
+// If the hook is ever removed, this test goes back to measuring nothing and still passing, which is
+// exactly the shape of check this repository has spent a day removing. Remove the hook only together
+// with this test.
 test('generated scripture gzip twins match their plain JSON bytes', (t) => {
   const packaged = files.filter((file) => existsSync(new URL(`${file}.gz`, dataDir)));
   if (packaged.length === 0) {

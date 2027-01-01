@@ -11,6 +11,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,mjs,cjs,css,html,json,md}\" --ignore-path .prettierignore",
     "format:check": "node scripts/format-check.mjs",
+    "pretest": "node scripts/compress-data.mjs",
     "test": "node --test --test-concurrency=8 tests/*.test.js",
     "check:fast": "npm run lint && npm run format:check && npm test",
     "check:gate": "npm run lint && npm run format:check && npm run manifest:check && npm run whats-new:check && node scripts/changelog-marker.mjs",
