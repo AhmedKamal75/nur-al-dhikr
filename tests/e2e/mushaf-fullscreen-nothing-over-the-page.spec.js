@@ -34,10 +34,17 @@ test('nothing outside the page covers the juz medallion @geometry', async ({ pag
   await page.waitForTimeout(12_000);
 
   const state = await page.evaluate(() => {
-    const medallion = document.querySelector('.mushaf-page__juz-medallion');
-    if (!medallion) return { found: false };
-    const pageEl = medallion.closest('.mushaf-page');
-    const m = medallion.getBoundingClientRect();
+    // (2027-01-01, Main) THE MEDALLION IS NOT IN THE MARKUP ANY MORE. 5e0297c8 (28 December)
+    // replaced the page head - the juz rosette, the surah cartouche and the foot numeral -
+    // with one strip at the top, and the juz lives in that strip's own cell now. The class
+    // this line used to query survives only in quran.css, so the guard found nothing, said
+    // so, and the clearance rule went unverified. It asks about the cell that exists, and
+    // requires it to carry the juz number: a selector that matches an empty placeholder
+    // would be the same blind guard again.
+    const juzCell = document.querySelector('.mushaf-page__strip-juz');
+    if (!juzCell || !juzCell.textContent.trim()) return { found: false };
+    const pageEl = juzCell.closest('.mushaf-page');
+    const m = juzCell.getBoundingClientRect();
     const inPage = (el) => !!pageEl && pageEl.contains(el);
     const covered = [];
     for (const el of document.querySelectorAll('body *')) {
@@ -45,7 +52,7 @@ test('nothing outside the page covers the juz medallion @geometry', async ({ pag
       // An ANCESTOR is not a cover: the wrap, the book and the view all contain
       // the medallion legitimately, and counting them would make the assertion
       // fail on the page's own structure.
-      if (el.contains(medallion)) continue;
+      if (el.contains(juzCell)) continue;
       const cs = getComputedStyle(el);
       // A thing that does not PAINT is not drawn over the page. The page-turn tap
       // zones are full-page hit targets with no background, border or text; they
@@ -77,7 +84,7 @@ test('nothing outside the page covers the juz medallion @geometry', async ({ pag
     return {
       found: true,
       fullscreen: document.body.classList.contains('is-mushaf-fullscreen'),
-      medallion: {
+      juzCell: {
         x: Math.round(m.x),
         y: Math.round(m.y),
         w: Math.round(m.width),

@@ -158,8 +158,8 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
     };
     const widest = Math.max(...rows.map(inkWidth));
     const sheet = document.querySelector('.mushaf-page');
-    const juz = document.querySelector('.mushaf-page__juz-medallion');
-    const cartouche = document.querySelector('.mushaf-page__surah-cartouche');
+    const juz = document.querySelector('.mushaf-page__strip-juz');
+    const cartouche = document.querySelector('.mushaf-page__strip-surah');
     const box = sheet.getBoundingClientRect();
     const inside = (n) => {
       if (!n) return null;
@@ -188,7 +188,8 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
   expect(m.sheet.y).toBe(0);
   // One pixel of slack for sub-pixel rounding, and not a pixel more.
   expect(m.widest - m.measure, 'the widest row is inside the measure').toBeLessThanOrEqual(1);
-  // The juz medallion and the surah cartouche sit inside the sheet, not cut by it.
+  // The juz cell and the surah cell of the page strip sit inside the sheet, not cut by it
+  // (the medallion and the cartouche retired with 5e0297c8; the strip carries both now).
   expect(m.juzInside, 'the juz label is not clipped by the sheet').toBe(true);
   expect(m.cartoucheInside, 'the surah cartouche is not clipped by the sheet').toBe(true);
   expect(pageErrors).toEqual([]);

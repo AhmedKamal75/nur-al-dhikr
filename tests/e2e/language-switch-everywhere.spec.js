@@ -43,24 +43,14 @@ const MODES = [
       await expect(page.locator('body.is-ambient')).toHaveCount(1, { timeout: 15000 });
     },
   },
-  {
-    name: 'mushaf fullscreen',
-    enter: async (page) => {
-      await page.goto('./#/mushaf?page=1');
-      await expect(page.locator('.mushaf-page').first()).toBeVisible({ timeout: 25000 });
-      await page.evaluate(() => {
-        // The same dispatch the quran handler makes; there is no DOM affordance
-        // for fullscreen in a headless run.
-        window.__store?.dispatch?.({ type: 'setMushafFullscreen', payload: { on: true } });
-      });
-      // Fall back to clicking the real control if the store is not exposed.
-      if (!(await page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')))) {
-        const fs = page.locator('[data-action*="fullscreen"]').first();
-        if (await fs.count()) await fs.click();
-      }
-      await page.waitForTimeout(600);
-    },
-  },
+  // (2027-01-01, Main) MUSHAF FULLSCREEN IS NOT IN THIS LOOP, AND IT IS NOT A HOLE.
+  // The shipped rule (assets/css/layout.css, 2026-12-28 in 0ca49a6b) is that the page is
+  // the only thing on screen in mushaf fullscreen: the chrome hosts and the floating
+  // switch are off with them, and a reader who wants another language leaves the reader
+  // and switches there. This loop asks every mode for a visible switch, which is the
+  // right question for the others and the wrong one here - it has been arguing with that
+  // decision since 28 December and reddening shard 2, the cross-engine job and the matrix
+  // with it. The mode gets its own test, below, which asserts the decision that exists.
   {
     name: 'immersive classic reader',
     enter: async (page) => {
@@ -122,6 +112,60 @@ for (const mode of MODES) {
     expect(after).toMatch(/^(en|ar)$/);
   });
 }
+
+test('mushaf fullscreen: nothing of ours over the page, and the switch works on the way out', async ({
+  page,
+}) => {
+  // Both halves of the shipped rule, and no third one invented: in fullscreen there is no
+  // switch on the page, the reader leaves fullscreen with the exit control, and the switch
+  // is there and working the moment he is out - then the same page comes back. What this
+  // refuses to accept is the old reading, that a hidden switch is a missing one.
+  await page.goto('./#/mushaf?page=1');
+  await expect(page.locator('.mushaf-page').first()).toBeVisible({ timeout: 25000 });
+  await page.evaluate(() => {
+    window.__store?.dispatch?.({ type: 'setMushafFullscreen', payload: { on: true } });
+  });
+  if (!(await page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')))) {
+    const fs = page.locator('[data-action*="fullscreen"]').first();
+    if (await fs.count()) await fs.click();
+  }
+  await expect(page.locator('body.is-mushaf-fullscreen')).toHaveCount(1, { timeout: 8000 });
+
+  // Nothing of ours is over the page: the hosts are off, and no copy of the switch is
+  // visible anywhere - not the topbar's, not the floating one.
+  await expect(page.locator('#immersive-chrome')).toBeHidden();
+  await expect(page.locator('#topbar')).toBeHidden();
+  await expect(page.locator('.topbar__lang:visible')).toHaveCount(0);
+
+  // The way out is on screen, and it is the app's own control rather than a store poke.
+  // The bar auto-fades after a few seconds, so wake it the way a reader does.
+  await page.mouse.move(180, 400);
+  const exit = page.locator('.mushaf-fs-exit').first();
+  await expect(exit).toBeVisible({ timeout: 8000 });
+  await exit.click();
+  await expect(page.locator('body.is-mushaf-fullscreen')).toHaveCount(0, { timeout: 8000 });
+
+  // Out of fullscreen the switch is there, at a real size, and it changes the language.
+  const sw = page.locator('.topbar__lang:visible').first();
+  await expect(sw).toBeVisible({ timeout: 8000 });
+  const box = await sw.boundingBox();
+  expect(box.width, 'switch width after leaving fullscreen').toBeGreaterThanOrEqual(24);
+  expect(box.height, 'switch height after leaving fullscreen').toBeGreaterThanOrEqual(24);
+  const before = await page.evaluate(() => document.documentElement.lang);
+  await sw.click();
+  await page.waitForTimeout(600);
+  const after = await page.evaluate(() => document.documentElement.lang);
+  expect(after, 'the switch must change the language once the reader is out').not.toBe(before);
+  expect(after).toMatch(/^(en|ar)$/);
+
+  // And he is not left out of the mushaf: back into fullscreen with the reader's own control
+  // in the mushaf topbar, which is the route he would take, not a store poke.
+  const back = page.locator('.mushaf-topbar [data-action="mushaf-toggle-fullscreen"]').first();
+  await expect(back).toBeVisible({ timeout: 8000 });
+  await back.click();
+  await expect(page.locator('body.is-mushaf-fullscreen')).toHaveCount(1, { timeout: 8000 });
+  await expect(page.locator('.mushaf-page[data-page="1"]')).toHaveCount(1, { timeout: 15000 });
+});
 
 test('in normal chrome the floating copy stays out of the way', async ({ page }) => {
   await page.goto('./#/');
