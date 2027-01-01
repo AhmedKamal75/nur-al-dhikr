@@ -307,8 +307,69 @@ export function releaseCommitFor(
   // WHAT THIS DOES NOT SAY: that the merged tree is verified. The branch was verdicted against the
   // main of its own day and main has moved under it, so each half is verified and the combination
   // is not. CI MUST RUN ON THE MERGE COMMIT BEFORE ANYTHING IS RELEASED FROM IT.
-  const ownRecordOnly = own.length > 0 && own.every((file) => file === 'docs/VERDICTS.md');
+  // A merge that adds NOTHING of its own is confined to the record by definition: there is no change
+  // of its own to be anything else. That is the ordinary landing of a verdicted branch, and the
+  // empty set belongs on the record-only side rather than being refused for having no work.
+  const ownRecordOnly = own.every((file) => file === 'docs/VERDICTS.md');
   return { releaseTip, isMerge: true, own, ownRecordOnly };
+}
+
+/**
+ * (2027-01-01, Main) A COMMIT IS COVERED BY WHAT IT IS, NOT BY WHERE IT SITS. A record-only merge is
+ * the record whether it is the tip or three commits back. The tip path asked `sha === tip`, so a
+ * record-only merge landed, main was green only while it was the tip, and the next push of anything
+ * turned main red - minutes, at this push rate. And nothing above can heal it: a record commit's
+ * diff from any row head spans the merge, and therefore spans a code change.
+ *
+ * @param {string} sha any commit
+ * @param {(args: string[]) => string} run git runner rooted at the repository
+ */
+export function recordOnlyMerge(sha, run) {
+  let parents = [];
+  try {
+    parents = run(['rev-list', '--parents', '-n', '1', sha]).trim().split(' ').slice(1);
+  } catch {
+    return false;
+  }
+  // A merge is a merge: a commit with one parent has no two sides to intersect.
+  if (parents.length < 2) return false;
+  try {
+    return releaseCommitFor(sha, run).ownRecordOnly === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * (2027-01-01, Main) THE COVERAGE TEST, AS ONE FUNCTION, SO A TEST CAN SEE THE CALL SITE.
+ * The filter that decides which commits in the range are unreviewed used to be an inline chain, and
+ * the first version of the merge rule exempted a merge only while it was the tip - which a unit test
+ * of the helper could not see. This is the chain itself, exported: a commit is covered if a row
+ * names it, if it changes only the record, if it is a release commit, if it is a record-only merge,
+ * or if it is the release/merge the release-shape path already judges.
+ *
+ * @param {string} sha
+ * @param {{verdicted: Set<string>, recordCovered: Map<string, unknown>, runGit: (a: string[]) => string,
+ *          isReleaseCommit: (sha: string, run: Function) => boolean, releaseTip: string,
+ *          isMerge: boolean, tip: string, tipIsRelease: boolean}} ctx
+ */
+export function isCoveredCommit(sha, ctx) {
+  const {
+    verdicted,
+    recordCovered,
+    runGit,
+    isReleaseCommit,
+    releaseTip,
+    isMerge,
+    tip,
+    tipIsRelease,
+  } = ctx;
+  if (verdicted.has(sha)) return true;
+  if (recordCovered.has(sha)) return true;
+  if (isReleaseCommit(sha, runGit)) return true;
+  if (recordOnlyMerge(sha, runGit)) return true;
+  if ((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease) return true;
+  return false;
 }
 
 /**
@@ -770,18 +831,17 @@ function main() {
       );
     }
   }
-  const unreviewed = between.filter(
-    (sha) =>
-      !verdicted.has(sha) &&
-      !recordCovered.has(sha) &&
-      !isReleaseCommit(sha, runGit) &&
-      // (2027-01-01, Main) A RECORD-ONLY MERGE IS THE RECORD. The rule allows a merge whose own work
-      // is docs/VERDICTS.md to land a verdicted head; without this the merge commit itself is then
-      // reported as unverdicted and the rule cannot do the one thing it exists for. It is covered
-      // the way a record commit is: the rows it carries are the rows of the head it lands.
-      !(isMerge && sha === tip && landing.ownRecordOnly) &&
-      !((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease)
-  );
+  const coverCtx = {
+    verdicted,
+    recordCovered,
+    runGit,
+    isReleaseCommit,
+    releaseTip,
+    isMerge,
+    tip,
+    tipIsRelease,
+  };
+  const unreviewed = between.filter((sha) => !isCoveredCommit(sha, coverCtx));
   if (unreviewed.length) {
     console.error(
       `verdict-gate: ${unreviewed.length} commit(s) between the verdicted head ${record.head.slice(0, 8)} and this head were never verdicted:`
