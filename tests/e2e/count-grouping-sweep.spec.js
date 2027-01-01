@@ -40,7 +40,25 @@ for (const lang of ['en', 'ar']) {
         );
       }, lang);
       await page.goto(route.hash);
-      await page.waitForTimeout(2500);
+      // Wait on the condition, never on the clock. A fixed 2500ms lost the race
+      // against the search index on a clean checkout, which made the sweep red
+      // before any mutation and the mutation-red worthless: it failed the same
+      // way with the code correct. The count has to be on screen before the
+      // overflow measurement means anything.
+      await expect(page.locator('.view').first()).toBeVisible({ timeout: 20000 });
+      if (route.name === 'search') {
+        await expect(page.locator('.view__meta').first()).toContainText(
+          lang === 'ar' ? '\u066C' : /[0-9],[0-9]{3}/,
+          { timeout: 20000 }
+        );
+      } else {
+        await page.waitForFunction(
+          () =>
+            document.querySelectorAll('.view__meta, .stat-card__value, .panel__subtext').length > 0,
+          null,
+          { timeout: 20000 }
+        );
+      }
 
       const bad = await page.evaluate((selectors) => {
         const out = [];
