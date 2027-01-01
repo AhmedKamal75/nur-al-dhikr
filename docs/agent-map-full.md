@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 508
+- js modules: 322 — data files: 34 — tests: 509
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10157,6 +10157,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verdict-merge.test.js` — the gate must read a merge commit as a landing, not as a release. (2026-12-31, the reviewer re-ran the exit code on main) Every release before 5.17.409 reached main by fast-forward, so the tip and th… (pins: —)
 - `tests/verdict-quote.test.js` — a verdict row must quote the message, not describe it. (2026-12-31, the reviewer refused 5.17.409 for this) docs/VERDICTS.md recorded a NO as "YES on that head, carried into 5.17.409", and scripts/ve… (pins: —)
 - `tests/verdict-record-only.test.js` — a commit that changes only the record is covered by the verdict it records. (2026-12-31, Main) The gate refused every ordinary commit that followed a release: the release commit stops being exempt th… (pins: —)
+- `tests/verdicts-record.test.js` — the record parses, or it cannot be cited. A row's head is what verdict-gate resolves a citation against: it must be the full sha the verdict was given on. An eight-character abbreviation looks (pins: —)
 - `tests/verify-all.test.js` — The guard on the guard: scripts/verify-all.mjs decides whether a run is complete, and a completeness check that cannot be seen failing is the same fault it exists to catch. Each test below is a run… (pins: —)
 - `tests/verse-voice-notice.test.js` — the app says why a verse session plays a voice other than the full-surah reciter the reader chose, and says it once per pair. (2026-12-31, Main) The report: a reader chose Saleh al Taleb, played Ya-S… (pins: `../js/core/config/quran.js`, `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/core/state/actions.js`, `../js/core/state/store.js`, `../js/services/surahPlayback.js`)
 - `tests/verseAudio.test.js` — item 18 (verse audio offline) gates: 1. verseKey shapes IDs; the verse layer degrades silently without IndexedDB (no-idb / null / false / []); (pins: `../js/core/config.js`, `../js/core/config/quran.js`, `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/audioStore.js`, `../js/views/audioManager.js`)

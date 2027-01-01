@@ -300,7 +300,7 @@ export function renderCalendar(state) {
         ? `
     <section class="panel">
       <div class="panel__header"><h2>${t('calendar.events', lang)}</h2></div>
-      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: digits(events.length, lang), total: digits(allEvents.length, lang) })} · ${today.getFullYear()}</p>
+      <p class="panel__subtext" data-calendar-event-count>${t('list.shown', lang, { n: digits(events.length, lang), total: digits(allEvents.length, lang) })} · ${digits(today.getFullYear(), lang)}</p>
       <div class="event-list">
         ${events
           .map(
