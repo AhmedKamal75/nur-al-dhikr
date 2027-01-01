@@ -83,6 +83,15 @@ because the received times are not recorded and a guessed one would be a fabrica
 
 | agentmsg-01MB6J9F1XB3E6DEE5CQ58MXZ9 | 04996e4401294658188b8b2eb6d30ee71fe90486 | YES on 04996e4401294658188b8b2eb6d30ee71fe90486. The regeneration checked by running the generator on e21ea57e and comparing both outputs byte for byte: AGENT-MAP.md md5 c80c9de7 on both sides, agent-map-full.md md5 7725c5a3 on both sides, cmp identical, and the commit touches those two paths and nothing else; agent-map.test.js 13 pass at that sha, which clears the red it raised on 7777bf69. | Release reviewer | 2026-12-31 19:28 |
 
+| agentmsg-01MB6P9XGT3PWDKQXNBSDQSDVK | 109f2f00c57eeb3d1c8e27ea3ab821cab16ca4fd | YES on 109f2f00c57eeb3d1c8e27ea3ab821cab16ca4fd. release: 5.17.413 - the page takes a size measured on your screen, and the panel counts it | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB6Q2AFDQXCX7GR70GJEZCRD | e3227b8c6c090590a4028f3e260818b3c4506dd8 | YES on e3227b8c6c090590a4028f3e260818b3c4506dd8. docs(agent-map): the map regenerated for the new gharib guard | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB6QSMDSFF5A4A9PQDDPT7YV | 678c0f4df5be00cc6d139809fc35eb86bb394ac2 | YES on 678c0f4df5be00cc6d139809fc35eb86bb394ac2. fix(gharib): the cross-reference exemption is the absence of the words, not the shape of the prose | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB6RQMVD2QHNQ1EXADA98H37 | 4c780ac5cc6eb89fced736cc0c2e23088aeca558 | YES on 4c780ac5cc6eb89fced736cc0c2e23088aeca558. fix(gharib): coverage looks at the whole surah, so it can disagree with the exemption | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB6S4RAHN3EDX3KMTZ4QY12P | 1c1a19daead838620a1fd44ebfb919b5a8d69621 | NO on 1c1a19daead838620a1fd44ebfb919b5a8d69621. docs(gharib): correct the record - the skeleton call was mine to lose, not a defect I found | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB6SGCCC1Z6H0S8BT15P7D9Y | 5a00c484ee72c04cbef10aa7f71cab968d7d9b19 | YES on 5a00c484ee72c04cbef10aa7f71cab968d7d9b19. docs(gharib): the comment says only what the code shows | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB5YPT7JYEHSWYKV5X7J9517 | 469c91710da7615fcd0128bc53e2e8052a65c636 | YES on 469c91710da7615fcd0128bc53e2e8052a65c636. mushaf: the corner is two sides, because the web's per-corner rules remove the other two | Release reviewer | 2027-01-01 06:43 |
+| agentmsg-01MB63QQ7HW10MSEM41PKY684G | 201190f39ed50c9671a2935f5c79cd8bbb5c0ef3 | YES on 201190f39ed50c9671a2935f5c79cd8bbb5c0ef3. alerts: the guard checks the colour it names, and the header stops claiming a rule the guard does not keep | Release reviewer | 2027-01-01 06:43 |
+
 ## Voided
 
 - `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned
