@@ -747,10 +747,17 @@ function main() {
     return afterCited && beforeThis;
   });
   // (2027-01-01, the reviewer) THE LIMIT OF THIS CHECK, SAID WHERE IT IS WRITTEN: it walks ANCESTRY, so
-  // a NO whose commit was squashed before landing is invisible to it - the rejection and the head it
-  // was given on both vanish, and the release it should have stopped reads clean. The gate is only as
-  // good as the rule that NO'd heads are not squashed away. If you are reaching for a squash, read
-  // this sentence first.
+  // a NO whose commit was squashed before landing cannot be seen. What is lost is the LINK, not the
+  // rejection - the row stays in docs/VERDICTS.md, which is the point of that file, but it names a sha
+  // that appears in no history, so nothing can tell whether the content it refused landed under
+  // another name. That is the sharper version of the sentence and it is the true one.
+  //
+  // AND THE SAME BLINDNESS SITS IN A SECOND RULE: openNoRows below filters on isOnMain(row.head), so a
+  // squashed NO's head is not on main there either and the repaired-forward rule skips it too. Both NO
+  // rules share one ancestor test; fixing one is not fixing the other.
+  //
+  // The gate is only as good as the rule that NO'd heads are not squashed away. If you are reaching
+  // for a squash, read this first.
   if (superseded) {
     console.error(
       `verdict-gate: ${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it.`
