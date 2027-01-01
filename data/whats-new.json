@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.425",
+      "title": "Clearer offline download card",
+      "titleAr": "بطاقة أوضح للتحميل دون اتصال",
+      "date": "2027-01-01",
+      "en": "The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.",
+      "ar": "المكتبة دون اتصال تقول الآن ما سيكلّفه التحميل قبل أن تشغّله، ولم تعد تعرض سعة تخزين لا وجود لها على أي جهاز."
+    },
+    {
       "version": "5.17.424",
       "title": "Stricter release checks",
       "titleAr": "فحص أدقّ لكل تحديث",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "On screens 360px wide or narrower, the app's name was cut off in the top bar and read \"Nūr al-...\". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.",
       "ar": "على الشاشات اللي عرضها ٣٦٠ بكسل أو أقل، كان اسم التطبيق بيتقطع في الشريط اللي فوق ويظهر «Nūr al-...». دلوقتي في العرض ده بيظهر الرمز لوحده، والاسم الكامل لسه موجود على الشاشات الأوسع وللقارئ اللي بيستخدم قارئ شاشة."
-    },
-    {
-      "version": "5.17.420",
-      "title": "The calendar year in Arabic digits",
-      "titleAr": "السنة في التقويم بأرقام عربية",
-      "date": "2027-01-01",
-      "en": "The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.",
-      "ar": "كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها."
     }
   ]
 }

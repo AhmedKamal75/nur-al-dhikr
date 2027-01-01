@@ -24,6 +24,17 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.425 - Clearer offline download card
+
+Arabic title: بطاقة أوضح للتحميل دون اتصال
+
+- The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.
+  Arabic: المكتبة دون اتصال تقول الآن ما سيكلّفه التحميل قبل أن تشغّله، ولم تعد تعرض سعة تخزين لا وجود لها على أي جهاز.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB8XXTV2Y57Y208ZDVYE948V
+Repaired forward: f266433c0ef98cf3b5e8b6296b59fac23cd0de95 (NO agentmsg-01MB8Y9S2H8R913FD8YQXPTG4M)
+
 ## v5.17.424 - Stricter release checks
 
 Arabic title: فحص أدقّ لكل تحديث

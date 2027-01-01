@@ -1,3 +1,7 @@
+# v5.17.425 - Clearer offline download card
+
+- The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.
+
 # v5.17.424 - Stricter release checks
 
 - Nothing changes on screen. This release tightens how every update is checked before it ships.
