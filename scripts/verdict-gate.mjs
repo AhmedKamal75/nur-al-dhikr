@@ -155,6 +155,38 @@ export function isReleaseCommit(sha, run) {
 }
 
 export function recordOnlyCommit(sha, records, run) {
+  /**
+   * (2027-01-01, Main) A COMMIT THAT CHANGES ONLY docs/VERDICTS.md NEEDS NO VERDICT.
+   *
+   * The trailer was only ever how this identified WHICH verdict covered a commit. A record commit
+   * releases nothing: its diff is the record, and the classification is the proof - a stronger
+   * statement than any field, because it is what the commit actually did rather than what it says.
+   * So the diff decides first, and a commit that touches nothing but the record is covered with no
+   * trailer at all. A commit that edits the record AND anything else is not record-only and falls
+   * through to the trailer path below, which is where a code change cannot ride in.
+   *
+   * This does not weaken the NO rules: the seen-NO and superseded checks run on the RELEASE path,
+   * which does not consult this classification at all.
+   */
+  const parentCount = run(['rev-list', '--parents', '-n', '1', sha]).trim().split(/\s+/).length - 1;
+  if (parentCount > 1) return { ok: false, why: 'a record commit cannot be a merge' };
+  const touched = run(['diff', '--name-only', `${sha}^1`, sha])
+    .trim()
+    .split('\n')
+    .filter(Boolean);
+  if (touched.length && touched.every((file) => file === 'docs/VERDICTS.md')) {
+    const message = run(['log', '-1', '--format=%B', sha]);
+    const ids = [...message.matchAll(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/gm)].map(
+      (match) => match[1]
+    );
+    const named =
+      ids.find((candidate) =>
+        records.some(
+          (row) => row.id === candidate && /^YES/i.test(String(row.verdict || '').trim())
+        )
+      ) ?? ids[0];
+    return { ok: true, id: named ?? 'record-only', quote: 'changes only the record' };
+  }
   const message = run(['log', '-1', '--format=%B', sha]);
   // (2027-01-01, Main) A RECORD COMMIT RECORDS VERDICTS IN THE PLURAL. This read the FIRST Verdict
   // trailer, so a commit carrying a NO and a YES was decided by whichever came first - an ordered
