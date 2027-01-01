@@ -324,6 +324,34 @@ export function releaseCommitFor(
  * @param {string} sha any commit
  * @param {(args: string[]) => string} run git runner rooted at the repository
  */
+/**
+ * (2027-01-01, Main) THE NOTICE MUST BE TRUE OF THE MERGE IT PRINTS ON. Since ownRecordOnly became
+ * true for every clean merge - an empty own set is confined to the record by definition - the
+ * sentence "this merge adds only docs/VERDICTS.md" was printed on a clean merge of a branch that
+ * adds js/probe-clean.js. It adds nothing of its own; it does not add the record. Two sentences, one
+ * for each case, and the two warnings that are true of both.
+ *
+ * @param {{own: string[], ownRecordOnly: boolean}} landing
+ * @returns {string[]} lines, each already prefixed for the gate's stderr
+ */
+export function mergeNoticeLines(landing) {
+  const lines = [];
+  if (landing.own && landing.own.length > 0) {
+    lines.push(
+      'verdict-gate: this merge adds only docs/VERDICTS.md, so it lands a verdicted head and its record together.'
+    );
+  } else {
+    lines.push(
+      'verdict-gate: this merge adds nothing of its own: every byte came from a parent, and each parent is covered or named below.'
+    );
+  }
+  lines.push(
+    'verdict-gate: THE MERGED TREE IS NOT VERIFIED BY EITHER VERDICT - each half is, the combination is not.'
+  );
+  lines.push('verdict-gate: CI must run on this merge commit before anything is released from it.');
+  return lines;
+}
+
 export function recordOnlyMerge(sha, run) {
   let parents = [];
   try {
@@ -720,15 +748,7 @@ function main() {
     process.exit(1);
   }
   if (landing.ownRecordOnly) {
-    console.error(
-      'verdict-gate: this merge adds only docs/VERDICTS.md, so it lands a verdicted head and its record together.'
-    );
-    console.error(
-      'verdict-gate: THE MERGED TREE IS NOT VERIFIED BY EITHER VERDICT - each half is, the combination is not.'
-    );
-    console.error(
-      'verdict-gate: CI must run on this merge commit before anything is released from it.'
-    );
+    for (const line of mergeNoticeLines(landing)) console.error(line);
   }
   const tipParent = `${releaseTip}^`;
   const show = (rev, file) =>
