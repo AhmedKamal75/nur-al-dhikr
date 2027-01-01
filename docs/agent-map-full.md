@@ -2458,7 +2458,7 @@ job: "Undo last tap" (v5.17.182, C14): one-level undo of the most recent count t
 
 job: the Settings "data health check" (v3.26.0). Pure, DOM-free helpers. The TODO's framing is the spec: "Backups people never test are hopes,
 
-- exports: `hasBackup` (function), `daysSinceBackup` (function), `formatBytes` (function), `dryRunVerdict` (function)
+- exports: `hasBackup` (function), `verifyBackupFlow` (function), `daysSinceBackup` (function), `formatBytes` (function), `dryRunVerdict` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -5960,6 +5960,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `validateEntries`: `js/domain/occasionContent.js`
 - `validateHadithDoc`: `js/services/hadith.js`
 - `validateHadithIndex`: `js/services/hadith.js`
+- `verifyBackupFlow`: `js/services/dataHealth.js`
 - `verifySourceArabic`: `js/domain/occasionContent.js`
 - `verseAudioCandidates`: `js/services/surahPlayback.js`
 - `verseCount`: `js/core/i18n/plural.js`
@@ -9509,6 +9510,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `verb`: `js/domain/grammarDrill.js`, `js/domain/wordStudy.js`
 - `verbatim`: `js/views/quiz.js`
 - `verification`: `js/views/tajweedConvention.js`
+- `verifybackupflow`: `js/services/dataHealth.js`
 - `verifysourcearabic`: `js/domain/occasionContent.js`
 - `verse`: `js/app/audioMirrors.js`, `js/app/listeningStamp.js`, `js/core/config/quran.js`, `js/domain/ambient.js`, `js/domain/audioQueue.js`, `js/domain/ayahClipboard.js`, `js/domain/dailyAyah.js`, `js/domain/hadithRef.js`, `js/domain/mushafLineRanges.js`, `js/domain/playerShortcuts.js`, `js/domain/reminderPresets.js`, `js/services/surahPlayback.js`, `js/ui/readerNotice.js`, `js/views/ambient.js`
 - `verseaudiocandidates`: `js/services/surahPlayback.js`
