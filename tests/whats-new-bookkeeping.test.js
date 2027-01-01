@@ -90,3 +90,37 @@ test('the committed whats-new rows are the rows the note builds', () => {
       'If an entry gained a bullet by accident, that bullet is what put a card on the screen.'
   );
 });
+
+/**
+ * (2027-01-01, Main) THE GATE'S BOOKKEEPING NEVER REACHES A READER.
+ *
+ * docs/RELEASES.md is what data/whats-new.json is generated from, so a line added to the note for
+ * the verdict gate's sake is one edit away from a reader's What's new list - a commit sha and a
+ * verdict id in front of someone opening the app. The parser ignores a bare `Repaired forward:`
+ * line, and this pins the generated file rather than the parser: if a future change starts passing
+ * those lines through, the file the app ships is what fails.
+ */
+test('the generated notes carry none of the gate bookkeeping', () => {
+  const text = readFileSync(join(ROOT, 'data', 'whats-new.json'), 'utf8');
+  // (2027-01-01, the reviewer) THE FORM THE LEAK ACTUALLY TAKES IS THE REFORMATTED ONE.
+  // A parser that renders markdown rewrites "Repaired forward: <sha> (NO <id>)" - the colon
+  // becomes a hyphen, the sha gets shortened - so a guard keyed on the literal phrase and on a
+  // 40-character sha passed on a line that had leaked. The verdict id is the part that cannot
+  // survive that: it appears in no reader copy, and ten or more alphanumerics after "agentmsg-"
+  // is what identifies it however the line is dressed.
+  // (2027-01-01, the reviewer) TWO EVASIONS, EACH CHECKED SEPARATELY rather than trusting a red
+  // suite: "Repaired-forward 5e7e6ddfe0 (NO 01MB8SP0ZZBKM0781GKABBWY36)" passed everything. The
+  // hyphen defeats /Repaired\s*forward/i, and stripping the "agentmsg-" transport prefix defeats an
+  // id pattern keyed on it. So the hyphen is allowed for, and the id is matched on its own body:
+  // every verdict id begins 01MB and runs 24 alphanumerics after it, prefix or no prefix.
+  assert.ok(!/agentmsg-[A-Za-z0-9]{10,}/.test(text), 'a reader would see a verdict id');
+  assert.ok(
+    !/\b01MB[A-Z0-9]{20,}\b/.test(text),
+    'a reader would see a verdict id without its prefix'
+  );
+  assert.ok(
+    !/Repaired[\s-]*forward/i.test(text),
+    'a reader would see the gate line, hyphen or colon'
+  );
+  assert.ok(!/\b[0-9a-f]{40}\b/.test(text), 'a reader would see a commit sha');
+});
