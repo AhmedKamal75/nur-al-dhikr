@@ -410,12 +410,21 @@ export function sameLine(left, right) {
   return left.replace(/\s+/g, ' ').trim() === right.replace(/\s+/g, ' ').trim();
 }
 
+// (2027-01-01, Main) A BLANK LINE CARRIES NO INFORMATION, SO IT IS NOT A LINE THE TIP CAN LOSE.
+// The release at 95b822ed deleted one empty line between the 5.17.419 and 5.17.418 sections of
+// docs/RELEASES.md and this check refused the whole release for it - "loses or rewrites a line
+// instead of gaining one", the deleted line being nothing at all. A rule that can fail on
+// whitespace will fail on whitespace again, to someone without this conversation to explain it.
+// The walk ignores whitespace-only lines on both sides; every line that says something is still
+// matched in order, and a deleted line that says something still fails.
+const saysSomething = (text) => text.split('\n').filter((line) => line.trim() !== '');
+
 export function gainsOnly(parentText, tipText, oldVersion, newVersion, file = '') {
-  const parent = parentText.split('\n');
+  const parent = saysSomething(parentText);
   let at = 0;
   let headings = 0;
   let sawHeading = false;
-  for (const line of tipText.split('\n')) {
+  for (const line of saysSomething(tipText)) {
     // A parent line matches as it stands, or with the version moved on it - docs/BACKLOG.md states
     // the version the tree is on. It does NOT match after the version is rewritten inside an older
     // heading, which is what normalising the whole file would do to every past release title.
