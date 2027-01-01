@@ -19,7 +19,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { referenceLineFor, referenceSourceFor } from '../js/domain/localeContent.js';
+import {
+  referenceLineFor,
+  referenceSourceFor,
+  setReferenceLocalisation,
+} from '../js/domain/localeContent.js';
 import { setSurahMetaList } from '../js/domain/surahMeta.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -50,6 +54,14 @@ function latinTokens(line) {
 }
 
 function catalogs() {
+  // BOTH tables the app loads at boot. The collection map is handed in by
+  // net.js through setReferenceLocalisation; without it every collection that is
+  // not the Qur'an maps to '' and this test measures the app before boot - it
+  // passed on a tree that rendered 22 Arabic lines with Latin in them, which is
+  // exactly the blind spot a guard must not have.
+  setReferenceLocalisation(
+    JSON.parse(readFileSync(join(DATA, 'reference-localisation.json'), 'utf8'))
+  );
   const meta = JSON.parse(readFileSync(join(DATA, 'quran-meta.json'), 'utf8'));
   setSurahMetaList(meta.surahs || []);
   const out = [];
@@ -68,6 +80,19 @@ function catalogs() {
   }
   return out;
 }
+
+// THE PIN. Everything below is green when the localisation map is loaded and,
+// before this line existed, equally green when it was not - one deleted line
+// returned the guard to green-on-blind. A count floor cannot tell the two
+// states apart (987 lines with the map, 825 without); a named expectation can.
+test('the collection map is loaded, or the walk below measures nothing', () => {
+  catalogs();
+  const line = referenceLineFor(
+    { reference: { collection: 'Sahih al-Bukhari', hadith: '1' } },
+    'ar'
+  );
+  assert.match(line, /صحيح البخاري/, `the map is not loaded: got ${JSON.stringify(line)}`);
+});
 
 test('no Arabic reference line carries a Latin character but two lettered hadith numbers', () => {
   const offenders = [];

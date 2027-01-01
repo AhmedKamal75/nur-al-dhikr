@@ -187,7 +187,15 @@ function mapSingleCollection(segment) {
   }
   for (const [prefix, ar] of COLLECTION_FOLDED) {
     if (folded === prefix || folded.startsWith(`${prefix} `) || folded.startsWith(`${prefix},`)) {
-      return ar + raw.slice(rawPrefixEnd(raw, prefix.length));
+      // (2027-01-01) THE REMAINDER IS KEPT ONLY WHEN IT IS NOT LATIN. It carries
+      // the number ('Sahih al-Bukhari 1145') and that belongs in the line; it can
+      // also carry a transliteration of the same work ('‘Amal al-Yawm wa
+      // al-Laylah' matched as far as 'amal al-yawm', leaving 'wa al-Laylah'), and
+      // appending that put Latin back inside an Arabic citation - which is the
+      // fault this whole file exists to stop. Arabic remainder, digits and
+      // punctuation stay; a remainder with Latin letters is dropped.
+      const rest = raw.slice(rawPrefixEnd(raw, prefix.length));
+      return /[A-Za-z]/.test(rest) ? ar : ar + rest;
     }
   }
   return '';
@@ -232,12 +240,27 @@ function mapCollectionPrefix(collection) {
   const raw = String(collection || '').trim();
   if (!raw) return '';
   if (containsArabic(raw)) return raw;
-  // Multi-source strings ('Bukhari 444, Muslim 714') map segment by
-  // segment; unmapped Latin segments are dropped rather than leaked.
+  // Multi-source strings map segment by segment; unmapped Latin segments are
+  // dropped rather than leaked. (2027-01-01) THE SEPARATORS ARE THE ONES THE DATA
+  // ACTUALLY USES, measured over the catalogs: ';' and ',' as before, then '/'
+  // ('Sahih al-Bukhari 1145 / Sahih Muslim 769'), '&' ('Sahih al-Bukhari &
+  // Muslim'), a parenthetical naming the author ('al-Mu'jam al-Kabir
+  // (Tabarani)') and ' of ' ('Al-Mu'jamul-Kabir of At-Tabarani'). Nothing else:
+  // a general parser for citation grammar is how a citation gets mangled, and
+  // the test catches the twenty-first shape.
   const seen = new Set();
   const mapped = [];
-  for (const segment of raw.split(/[;؛]/).flatMap((s) => s.split(','))) {
-    const m = mapSingleCollection(segment);
+  const segments = raw
+    .split(/[;؛,\/&]|\s+—\s+|\s+of\s+/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (const segment of segments) {
+    // The whole segment first: the map carries names WITH their parenthetical
+    // ('sunan an-nasa'i (al-kubra)' -> سنن النسائي الكبرى), so stripping it up
+    // front lost الكبرى. Only when the whole segment does not map is the
+    // parenthetical dropped and the bare name tried.
+    let m = mapSingleCollection(segment);
+    if (!m) m = mapSingleCollection(segment.replace(/\([^)]*\)/g, ' ').trim());
     if (m && !seen.has(m)) {
       seen.add(m);
       mapped.push(m);

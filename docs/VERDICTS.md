@@ -21,6 +21,12 @@ release commit would have to be amended to carry the citation, and amending it r
 reviewer measured. If a verdict does land on a release commit, the repair is a docs-only RECORD
 commit on top carrying a `Verdict: <id>` trailer, never an amend.
 
+**A verdict row commit belongs above the code it records, never below it.** A row below the code forces every
+commit above it to be rewritten, which throws away the verdicts those commits carried; a row above changes
+nothing underneath it. And nothing is rebased after a YES: if a stack has to be rebuilt because a fault was
+found, that is a new verdict on the new head and it says so plainly rather than being absorbed as housekeeping.
+Three reviews were spent today on rewrites that rule would have prevented.
+
 **One branch, one verdict on its final head.** A branch that carries content is not merged into main
 and it is not rebased onto it: the gate exempts a merge only when the tip has two parents AND the
 merge adds nothing of its own on top of the second parent, and it refuses a rebase because a rebase
