@@ -68,6 +68,26 @@ test('an explicit PW_WORKERS wins over both, and an empty one is not an override
   assert.equal(resolveWorkers({ cpus: 2, availableMb: 64000, override: '0' }).workers, 2);
 });
 
+test('an unreadable memory figure is one browser, and the label says so', () => {
+  for (const box of [{ cpus: 8, availableMb: 0 }, { cpus: 8 }]) {
+    const { workers, why } = resolveWorkers(box);
+    assert.equal(
+      workers,
+      1,
+      `no memory reading must not resolve to the maximum: ${JSON.stringify(box)}`
+    );
+    assert.match(why, /free-memory reading failed/, why);
+  }
+});
+
+test('the two numbers that stopped the contention reds are pinned as literals', () => {
+  // Asserted against themselves they cannot go red when they change: setting the ceiling to 8 or
+  // the per-worker figure to 50 left the suite green. "Never more than four" is the number that
+  // matters, so it is written here once, as a number.
+  assert.equal(SERVER_CEILING, 4);
+  assert.equal(MB_PER_WORKER, 500);
+});
+
 test('the config asks for the derived number, and reports it', () => {
   const box = machine();
   const derived = resolveWorkers({ ...box, override: '' }).workers;

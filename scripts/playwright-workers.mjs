@@ -37,6 +37,19 @@ export function resolveWorkers({ cpus, availableMb, override } = {}) {
     // An unset dispatch input arrives as an empty string and Number('') is 0, which Playwright
     // reads as "no limit" rather than "the default". A non-positive value is not an override.
   }
+  // (2027-01-01, Main) A MEMORY READING OF ZERO IS A FAILED READING, NOT A FULL MACHINE.
+  // os.freemem() can report 0, and a caller can omit the figure entirely; both used to fall
+  // through to the memory bound of zero and then resolve to the MAXIMUM, labelled "bound by 0 MB
+  // available" - a sentence that says no memory and four browsers at once. The shipped path cannot
+  // reach it because machine() always passes freemem(), so it was latent, which is exactly the
+  // kind of number that becomes live the day someone calls this with a partial object. It
+  // resolves to one browser and says the reading failed.
+  //
+  // A caveat that belongs here rather than in a head: os.freemem() is the HOST's free memory, not
+  // a container's cgroup limit. On a memory-capped container this bound measures the wrong pool;
+  // the server ceiling of four is what caps the damage.
+  if (!(mem > 0)) return { workers: 1, why: 'the free-memory reading failed, so one browser' };
+
   // Each bound is named with its own value, and the SMALLEST one is what binds. Picking the label
   // afterwards by comparing the final count back against each bound gets the answer wrong exactly
   // when the clamp to one fires: 8 cores with 499 MB free gives memory=0, so the count is 1 but
