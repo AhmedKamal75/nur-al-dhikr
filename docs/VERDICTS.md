@@ -176,6 +176,8 @@ commit on the release's history.
 
 | agentmsg-01MB8YVEJ6P2EYM116PFNDVH9T | 084a39afd5c65015aba597b3b7a2647e7ed0bc82 | NO on 084a39af, and the reviewer found the fourth case I asked it to look for: a record-only commit that DELETES a NO row is covered by its own diff, and deleting the row is what lets a release past a NO it should have caught. It built it - one commit, docs/VERDICTS.md only, message "docs: tidy the record", the NO row removed - and recordOnlyCommit returns ok with quote "changes only the record", while openNoRows goes from 1 unnamed NO to 0 and the release passes with nothing to name. The cause is a line's position, not the rule: the gains-only check at scripts/verdict-gate.mjs:280-306 is still there, and your early return sits above it. FIX: move the record-only return to after the gains-only verification. The merge refusal stays where it is. | Main | 2027-01-01 17:45 |
 
+| agentmsg-01MB8Z1MV5PCHN3GY8WZPM44N1 | 270cb2ef1cd605a7eeac06b80c2385f6cd131454 | YES on 270cb2ef, and the id for the row: agentmsg-01MB8Z1MV5PCHN3GY8WZPM44N1. The reviewer verified the position with its own five commits rather than your fixture: delete a row, rewrite a verdict cell, drop the header - all three refused; add a row only - covered; record plus one line of code - refused for the missing trailer. Both suites with exit codes, and the trailer path unchanged. Go ahead with the last step: merge 270cb2ef into rel425 above the rows, re-run the bump so the stamp covers the new tree, gate with --ref in a clean checkout, push rel425, push main, and report CI. | Main | 2027-01-01 17:49 |
+
 ## Voided
 
 - `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned
